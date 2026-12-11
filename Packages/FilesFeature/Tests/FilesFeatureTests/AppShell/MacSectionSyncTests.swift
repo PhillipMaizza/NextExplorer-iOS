@@ -155,6 +155,8 @@ import TestUtils
                     previousName: TestFile.aText
                 ))] }
             }
+            await store.receive(\.browse.root.delegate.contentsChanged)
+            await store.receive(\.browse.root.delegate.renamed)
             await store.receive(\.favorites.refreshDirectory)
         }
 
@@ -194,6 +196,7 @@ import TestUtils
                 $0.favorites.path[id: pushedID]?.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
                 $0.favorites.path[id: pushedID]?.createdFolderIDs = [folder.id]
             }
+            await store.receive(\.favorites.path[id: pushedID].delegate.contentsChanged)
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.browse.path[id: browseID].refreshButtonTapped) {
                 $0.browse.path[id: browseID]?.phase = .loading
@@ -203,6 +206,7 @@ import TestUtils
                 $0.browse.path[id: browseID]?.phase = .loaded
                 $0.browse.path[id: browseID]?.access = BrowseTestSupport.readOnlyAccess
             }
+            await store.receive(\.browse.path[id: browseID].delegate.listingAnswered)
             await store.receive(\.browse.path[id: browseID].favoritesResponse) {
                 $0.browse.path[id: browseID]?.hasLoadedFavorites = true
             }

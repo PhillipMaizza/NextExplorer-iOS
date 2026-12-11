@@ -66,6 +66,7 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.searchResults = [photoMatch]
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.searchResultsResponse) {
@@ -91,6 +92,7 @@ struct BrowseSearchRefreshTests {
             $0.items = [photo]
             $0.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
@@ -115,6 +117,7 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.searchResults = [photoMatch]
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         #expect(queries.value.isEmpty)
     }
@@ -158,6 +161,7 @@ struct BrowseSearchRefreshTests {
             $0.phase = .failed(error.userMessage)
             $0.searchResults = []
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
     }
 
     func answeredSearchState() -> BrowseFeature.State {
@@ -201,6 +205,7 @@ struct BrowseSearchRefreshTests {
             $0.phase = .loaded
             $0.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         search.open()
         await store.receive(\.searchResultsResponse) {

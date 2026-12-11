@@ -62,9 +62,11 @@ import TestUtils
                 .send(.previewHost(.presented(.deleteResponse(.success(
                     BrowseFeature
                         .DeleteResult(removedIDs: [TestPath.docsAText])
-                ))))) {
-                    $0.previewHost = nil
-                }
+                )))))
+            await store.receive(\.previewHost.presented.delegate.contentsChanged)
+            await store.receive(.previewHost(.presented(.delegate(.removed)))) {
+                $0.previewHost = nil
+            }
             await store.receive(\.searchRetryTapped)
         }
 
@@ -90,6 +92,8 @@ import TestUtils
                     previousName: TestFile.aText
                 ))] }
             }
+            await store.receive(\.previewHost.presented.delegate.contentsChanged)
+            await store.receive(.previewHost(.presented(.delegate(.renamed))))
             await store.receive(\.searchRetryTapped)
         }
 

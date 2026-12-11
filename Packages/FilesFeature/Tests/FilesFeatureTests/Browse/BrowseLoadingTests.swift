@@ -30,6 +30,7 @@ struct BrowseLoadingTests {
             $0.items = [item]
             $0.access = readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -49,6 +50,7 @@ struct BrowseLoadingTests {
             $0.phase = .loaded
             $0.access = readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -67,6 +69,7 @@ struct BrowseLoadingTests {
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .failed(FilesClientError.sessionExpired.userMessage)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -105,6 +108,7 @@ struct BrowseLoadingTests {
             $0.items = [refreshed]
             $0.access = readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -133,6 +137,7 @@ struct BrowseLoadingTests {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -175,6 +180,7 @@ struct BrowseLoadingTests {
             $0.items = [volume]
             $0.access = BrowseTestSupport.fullAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -200,6 +206,7 @@ struct BrowseLoadingTests {
             $0.phase = .loaded
             $0.access = readOnlyAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -268,6 +275,7 @@ struct BrowseLoadingTests {
             $0.shareName = shareInfo.name
             $0.title = title
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }

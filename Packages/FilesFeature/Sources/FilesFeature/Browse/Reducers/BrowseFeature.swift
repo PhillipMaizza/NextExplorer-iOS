@@ -235,6 +235,7 @@ public struct BrowseFeature {
         case gallery(GalleryAction)
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
             case openFolder(FileItem)
             case openPath(path: String, title: String)
@@ -264,6 +265,16 @@ public struct BrowseFeature {
             /// An Offline tab screen took its own folder off the device with its last items: the
             /// parent closes it and drops `removedPaths` from the screens below.
             case keptFolderEmptied(removedPaths: [String])
+            case previewClosed
+            case renamed
+            case removed
+            case contentsChanged(FolderContentsChange)
+            case listingAnswered(ListingAnswer)
+        }
+
+        public enum ListingAnswer: Equatable, Sendable {
+            case ok
+            case notFound
         }
     }
 

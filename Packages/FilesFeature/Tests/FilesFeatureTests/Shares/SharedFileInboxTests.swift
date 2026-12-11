@@ -174,6 +174,7 @@ struct SharedFileInboxTests {
         await store.receive(\.reviewSharedFiles) {
             $0.uploadReview = Review(serverURL: serverURL, startingDestination: "")
         }
+        await store.receive(.delegate(.previewClosed))
         await receiveStaging(store, file)
     }
 

@@ -196,6 +196,7 @@ enum BrowseFixtures {
             }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @MainActor

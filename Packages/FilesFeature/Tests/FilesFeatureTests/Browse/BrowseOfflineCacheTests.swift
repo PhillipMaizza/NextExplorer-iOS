@@ -51,6 +51,7 @@ struct BrowseOfflineCacheTests {
         }
         browse.open()
         await store.receive(\.itemsResponse.failure)
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.isShowingCachePaint = false
             $0.phase = .loaded
@@ -92,6 +93,7 @@ struct BrowseOfflineCacheTests {
         }
         browse.open()
         await store.receive(\.itemsResponse.failure)
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.isShowingCachePaint = false
             $0.phase = .loaded
@@ -118,6 +120,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loading
         }
         await store.receive(\.itemsResponse.failure)
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failure(.offline)
         }
@@ -157,6 +160,7 @@ struct BrowseOfflineCacheTests {
             $0.items = [fresh]
             $0.isShowingCachePaint = false
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -186,6 +190,7 @@ struct BrowseOfflineCacheTests {
             $0.items = [folder, file]
             $0.access = access
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -204,6 +209,7 @@ struct BrowseOfflineCacheTests {
         }
 
         await store.send(.itemsResponse(.failure(.offline)))
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.items = [cachedItem]
             $0.access = access
@@ -222,9 +228,15 @@ struct BrowseOfflineCacheTests {
 
     @Test(
         "A server error after the saved copy was painted shows the error, not the stale list",
-        arguments: [404, 403]
+        arguments: [
+            (404, BrowseFeature.Action.ListingAnswer.notFound),
+            (403, BrowseFeature.Action.ListingAnswer.ok),
+        ]
     )
-    func aServerErrorAfterTheCachePaintShowsTheErrorNotTheStaleList(statusCode: Int) async {
+    func aServerErrorAfterTheCachePaintShowsTheErrorNotTheStaleList(
+        statusCode: Int,
+        answer: BrowseFeature.Action.ListingAnswer
+    ) async {
         let error = FilesClientError.server(statusCode: statusCode)
         let browse = AsyncGate()
         let cached = cachedListing([cachedItem])
@@ -253,6 +265,7 @@ struct BrowseOfflineCacheTests {
             $0.isShowingCachePaint = false
             $0.listingFailure = BrowseFeature.ListingFailure(error)
         }
+        await store.receive(.delegate(.listingAnswered(answer)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -278,6 +291,7 @@ struct BrowseOfflineCacheTests {
             $0.dataSource = .live
             $0.listingFailure = .folderMissing
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }

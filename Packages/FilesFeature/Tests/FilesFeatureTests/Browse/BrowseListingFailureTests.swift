@@ -32,6 +32,7 @@ struct BrowseListingFailureTests {
             $0.phase = .failed(error.userMessage)
             $0.listingFailure = .folderMissing
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
         }
@@ -72,6 +73,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: statusCode)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.isShowingCachePaint = false
             $0.phase = .loaded
@@ -99,6 +101,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 502)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .loaded
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
@@ -128,6 +131,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failed(error.userMessage, reason: .serverProblem)
         }
@@ -157,6 +161,7 @@ struct BrowseListingFailureTests {
             $0.access = nil
             $0.phase = .failed(gone.userMessage)
         }
+        await store.receive(.delegate(.listingAnswered(.notFound)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -193,6 +198,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 500)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .failure(serverError)
         }
@@ -207,6 +213,7 @@ struct BrowseListingFailureTests {
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .failed(refused.userMessage)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.favoritesResponse)
     }
 }

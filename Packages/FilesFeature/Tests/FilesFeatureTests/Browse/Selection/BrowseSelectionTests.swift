@@ -135,6 +135,7 @@ struct BrowseSelectionTests {
             $0.selectedItemIDs = []
         }
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(\.delegate.contentsChanged)
         #expect(deleted.value == [["A", "B.txt"]])
     }
 
@@ -168,6 +169,7 @@ struct BrowseSelectionTests {
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(deleted.value == [[folder.id, file.id]])
     }
 
@@ -227,6 +229,7 @@ struct BrowseSelectionTests {
             $0.items = []
             $0.selectedItemIDs = []
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true

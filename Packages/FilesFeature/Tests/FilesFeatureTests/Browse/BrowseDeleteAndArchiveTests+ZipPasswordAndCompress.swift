@@ -60,6 +60,7 @@ extension BrowseDeleteAndArchiveTests {
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(sent.value == [
             nil,
             BrowseDeleteAndArchiveConstants.wrongPassword,
@@ -113,9 +114,11 @@ extension BrowseDeleteAndArchiveTests {
             $0.scrollTargetID = archive.id
             $0.phase = .loading
         }
+        await store.receive(\.delegate.contentsChanged)
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {

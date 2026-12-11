@@ -292,8 +292,8 @@ public struct MainTabFeature {
             Reduce(reduceMainTab)
             Reduce(reduceOfflineAndDeviceSave)
             #if os(macOS)
-                Reduce { state, action in
-                    Self.syncSections(after: action, in: state)
+                Reduce { _, action in
+                    Self.syncSections(after: action)
                 }
             #endif
         }

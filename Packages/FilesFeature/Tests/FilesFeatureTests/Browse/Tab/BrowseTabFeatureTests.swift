@@ -48,6 +48,7 @@ struct BrowseTabFeatureTests {
             $0.root.phase = .loaded
             $0.root.access = readOnlyAccess
         }
+        await store.receive(.root(.delegate(.listingAnswered(.ok))))
         await store.receive(\.root.favoritesResponse) {
             $0.root.hasLoadedFavorites = true
         }
@@ -59,6 +60,7 @@ struct BrowseTabFeatureTests {
             $0.path[id: id]?.phase = .loaded
             $0.path[id: id]?.access = readOnlyAccess
         }
+        await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok)))))
         await store.receive(\.path[id: id].favoritesResponse) {
             $0.path[id: id]?.hasLoadedFavorites = true
         }

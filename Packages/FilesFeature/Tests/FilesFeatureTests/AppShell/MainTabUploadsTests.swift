@@ -109,6 +109,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }
@@ -175,6 +176,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }

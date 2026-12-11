@@ -85,12 +85,14 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
         await store.receive(\.favorites.path[id: pushedID].itemsResponse.success) {
             $0.favorites.path[id: pushedID]?.phase = .loaded
             $0.favorites.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.favorites.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
         gates.favoritesCalls.release(1)
         await store.receive(\.browse.root.favoritesResponse) {
@@ -123,6 +125,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.readOnlyAccess
         }
+        await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }

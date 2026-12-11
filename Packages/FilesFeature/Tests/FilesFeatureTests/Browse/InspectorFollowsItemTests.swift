@@ -65,6 +65,8 @@ struct InspectorFollowsItemTests {
             $0.infoItem = nil
             $0.infoPhase = .idle
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Deleting another item keeps the inspector open on its item")
@@ -74,6 +76,8 @@ struct InspectorFollowsItemTests {
         await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [TestPath.docsNotes])))) {
             $0.items = [report]
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Renaming the inspected item repoints the inspector and loads the new path")
@@ -103,6 +107,8 @@ struct InspectorFollowsItemTests {
             $0.infoItem = renamed
             $0.infoPhase = .loading
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
         await store.receive(\.infoMetadataResponse.success) {
             $0.infoPhase = .loaded
             $0.infoMetadata = metadata
@@ -121,6 +127,8 @@ struct InspectorFollowsItemTests {
             $0.items = [report, renamedNotes]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     @Test("A selected row stays selected under its new name")
@@ -138,6 +146,8 @@ struct InspectorFollowsItemTests {
             $0.selectedItemIDs = [report.id, renamedNotes.id]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedNotes, previousName: SampleName.notesText))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     // MARK: The selection moves
@@ -241,6 +251,7 @@ struct InspectorFollowsItemTests {
             $0.infoItem = folder
             $0.infoPhase = .loading
         }
+        await store.receive(\.delegate.contentsChanged)
         await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
         await store.receive(\.infoMetadataResponse.success) {
             $0.infoPhase = .loaded

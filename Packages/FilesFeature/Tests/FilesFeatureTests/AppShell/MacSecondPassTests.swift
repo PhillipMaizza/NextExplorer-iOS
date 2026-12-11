@@ -60,8 +60,7 @@ import TestUtils
             let moved = BrowseFixtures.file(TestFile.aText, in: TestFolder.docs, kind: TestKind.text, size: 1)
             let transferred = LockIsolated<[String]>([])
             let transfer = AsyncGate()
-            let state = dropTarget()
-            let store = TestStore(initialState: state) {
+            let store = TestStore(initialState: dropTarget()) {
                 BrowseFeature()
             } withDependencies: {
                 installRecordedTransfer(&$0, transferred: transferred, transfer: transfer)
@@ -93,6 +92,7 @@ import TestUtils
                 $0.arrivalChecksLeft = 3
             }
             await store.receive(.delegate(.directoryContentsChanged))
+            await store.receive(.delegate(.contentsChanged(.everything)))
 
             #expect(transferred.value == ["Other/a.txt Docs move"])
         }

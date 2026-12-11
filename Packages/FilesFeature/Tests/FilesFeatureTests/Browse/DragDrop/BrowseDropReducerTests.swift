@@ -86,6 +86,7 @@ struct BrowseDropReducerTests {
             }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @Test(
@@ -220,6 +221,7 @@ struct BrowseDropReducerTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.items = []
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true

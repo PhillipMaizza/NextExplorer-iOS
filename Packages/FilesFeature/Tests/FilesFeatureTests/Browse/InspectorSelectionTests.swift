@@ -189,6 +189,8 @@ import CoreModels
                 $0.infoItem = report
                 $0.infoPhase = .loading
             }
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
             await store.receive(\.infoMetadataResponse.success) {
                 $0.infoPhase = .loaded
                 $0.infoMetadata = reportMetadata
@@ -210,6 +212,8 @@ import CoreModels
                 $0.infoItem = folder
                 $0.infoPhase = .loading
             }
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
             await store.receive(\.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)
             }
@@ -233,6 +237,8 @@ import CoreModels
                 $0.items = [report]
                 $0.infoPhase = .loading
             }
+            await store.receive(\.delegate.contentsChanged)
+            await store.receive(.delegate(.removed))
             await clock.advance(by: BrowseFeature.Constants.inspectorFollowDelay)
             await store.receive(\.infoMetadataResponse.failure) {
                 $0.infoPhase = .failed(L10n.Error.offline)

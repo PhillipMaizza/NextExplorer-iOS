@@ -43,6 +43,8 @@ struct SearchHitActionsTests {
         await store.send(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [hit.id])))) {
             $0.searchResults = [folderHit]
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Renaming a hit shows its new name in the results")
@@ -60,6 +62,8 @@ struct SearchHitActionsTests {
             $0.searchResults = [renamedHit, folderHit]
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.reportPDF))) }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     @Test("Compressing a hit elsewhere adds no row here and searches again")
@@ -73,6 +77,7 @@ struct SearchHitActionsTests {
         await store.send(.compressResponse(.success(archive))) {
             $0.searchPhase = .loading
         }
+        await store.receive(\.delegate.contentsChanged)
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [hit]

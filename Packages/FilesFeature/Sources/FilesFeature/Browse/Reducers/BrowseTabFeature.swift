@@ -264,8 +264,9 @@ public struct BrowseTabFeature {
                 && ReceivedShareSpace.shareRoot(of: path) == nil:
                 return .send(.delegate(.openOutsideShare(path: path, title: title)))
 
-            case let .path(.element(id, action: .itemsResponse(result))) where state.isOpeningLaunchFolder(id):
-                guard case let .failure(error) = result, error.isNotFound else {
+            case let .path(.element(id, action: .delegate(.listingAnswered(answer))))
+                where state.isOpeningLaunchFolder(id):
+                guard answer == .notFound else {
                     state.pendingLaunchFolder = nil
                     return askRootForFeatures(state)
                 }

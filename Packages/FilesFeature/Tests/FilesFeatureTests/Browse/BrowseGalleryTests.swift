@@ -81,6 +81,7 @@ struct BrowseGalleryTests {
             $0.previewItem = nil
             $0.isPreviewOutsideListing = false
         }
+        await store.receive(.delegate(.previewClosed))
         #expect(store.state.galleryItems(startingAt: report).map(\.name) == [
             TestFile.aPhoto,
             SampleName.notesText,
@@ -183,6 +184,7 @@ struct BrowseGalleryTests {
             $0.textContent = nil
             $0.textPhase = .idle
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("Opening another file from the list leaves the editor")

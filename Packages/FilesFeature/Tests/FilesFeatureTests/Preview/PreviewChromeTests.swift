@@ -32,6 +32,7 @@ struct PreviewChromeTests {
 
         await store.send(.textPreview(.discardAndClose)) { $0.textPreview.closeFlow = .idle }
         await store.receive(.previewDismissed) { $0.previewItem = nil; $0.textContent = nil }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("Don't Save from the gallery's editor goes back to the gallery")
@@ -69,6 +70,8 @@ struct PreviewChromeTests {
             $0.textContent = nil
             $0.textPreview = TextPreviewState()
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("A failed save while closing keeps the editor open and shows no notice")
@@ -146,5 +149,6 @@ struct PreviewChromeTests {
             $0.previewItem = nil
             $0.gallery = GalleryChrome()
         }
+        await store.receive(.delegate(.previewClosed))
     }
 }

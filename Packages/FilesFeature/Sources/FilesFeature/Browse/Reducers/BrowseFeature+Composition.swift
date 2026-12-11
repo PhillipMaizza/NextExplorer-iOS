@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesClient
 import FolderPickerFeature
 import Foundation
 
@@ -53,6 +54,28 @@ extension BrowseFeature {
         }
     }
 
+    func reduceParentNotices(_ state: inout State, _ action: Action) -> Effect<Action> {
+        let change = Self.folderContentsChange(after: action, directoryPath: state.directoryPath)
+        let notice: Action.Delegate? = switch action {
+        case let .itemsResponse(.failure(error)) where error.isNotFound:
+            .listingAnswered(.notFound)
+        case .itemsResponse:
+            .listingAnswered(.ok)
+        case .previewDismissed where state.previewItem == nil:
+            .previewClosed
+        case .renameResponse(.success):
+            .renamed
+        case let .deleteResponse(.success(result)) where !result.removedIDs.isEmpty:
+            .removed
+        default:
+            nil
+        }
+        return .concatenate(
+            [change.map(Action.Delegate.contentsChanged), notice].compactMap { $0 }
+                .map { .send(.delegate($0)) }
+        )
+    }
+
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
@@ -70,6 +93,7 @@ extension BrowseFeature {
             Reduce(reducePreviewChrome)
             Reduce(reduceFolderSizes)
             Reduce(reduceLaunchFolder)
+            Reduce(reduceParentNotices)
         }
         .ifLet(\.$destinationPicker, action: \.destinationPicker) {
             DestinationPickerFeature()

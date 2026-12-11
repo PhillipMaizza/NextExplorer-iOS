@@ -60,6 +60,8 @@ struct BrowseFileOperationsTests {
             $0.items = [renamed]
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
         #expect(requested.value == ["vacation.jpg to beach.jpg"])
     }
 
@@ -103,6 +105,8 @@ struct BrowseFileOperationsTests {
             $0.previewItem = renamed
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     // MARK: New folder
@@ -147,6 +151,7 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.createdFolderIDs = [created.id]
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(requested.value == [TestPath.docsReports])
     }
 
@@ -190,6 +195,7 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(newFolder))) }
             $0.createdFolderIDs = [newFolder.id]
         }
+        await store.receive(\.delegate.contentsChanged)
 
         let cached = cache.read(serverURL: BrowseTestSupport.serverURL, path: TestFolder.docs)
         #expect(cached?.items == [existing, newFolder])
@@ -258,20 +264,6 @@ struct BrowseFileOperationsTests {
         await store.send(.newFolderTapped)
     }
 
-    func installGatedCreateFile(
-        _ deps: inout DependencyValues,
-        created: FileItem,
-        requested: LockIsolated<[String]>,
-        gate: AsyncGate
-    ) {
-        deps.filesClient.createFile = { _, path, name in
-            requested.withValue { $0.append("\(path)/\(name)") }
-            try await gate.wait()
-            return created
-        }
-        deps.filesClient.fetchTextContent = { _, _ in "" }
-    }
-
     @Test("A created file is listed, recorded for undo, and opened in the editor once the sheet has closed")
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
         let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
@@ -281,8 +273,7 @@ struct BrowseFileOperationsTests {
         let gate = AsyncGate()
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
-            $0.continuousClock = clock
-            installGatedCreateFile(&$0, created: created, requested: requested, gate: gate)
+            installGatedCreateFile(&$0, created: created, requested: requested, gate: gate, clock: clock)
         }
 
         await store.send(.newFileConfirmed("  notes.txt  ")) { $0.isPerformingFileAction = true }
@@ -296,6 +287,7 @@ struct BrowseFileOperationsTests {
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
             $0.newlyCreatedFileID = created.id
         }
+        await store.receive(\.delegate.contentsChanged)
         // Opens only once the New File sheet has finished closing; an early open fails the send below.
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
@@ -314,6 +306,7 @@ struct BrowseFileOperationsTests {
             $0.textPhase = .idle
             $0.textContent = nil
         }
+        await store.receive(.delegate(.previewClosed))
         #expect(requested.value == [TestPath.docsNotes])
     }
 
@@ -346,4 +339,20 @@ struct BrowseFileOperationsTests {
             $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }
     }
+}
+
+private func installGatedCreateFile(
+    _ deps: inout DependencyValues,
+    created: FileItem,
+    requested: LockIsolated<[String]>,
+    gate: AsyncGate,
+    clock: TestClock<Duration>
+) {
+    deps.continuousClock = clock
+    deps.filesClient.createFile = { _, path, name in
+        requested.withValue { $0.append("\(path)/\(name)") }
+        try await gate.wait()
+        return created
+    }
+    deps.filesClient.fetchTextContent = { _, _ in "" }
 }

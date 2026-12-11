@@ -166,6 +166,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
                 $0.path[id: pathIDs[index]]?.items = [refreshed]
                 $0.path[id: pathIDs[index]]?.access = access
             }
+            await store.receive(.path(.element(id: pathIDs[index], action: .delegate(.listingAnswered(.ok)))))
             await store.receive(\.path[id: pathIDs[index]].offlineAvailabilityComputed)
         }
         await store.finish()
@@ -227,6 +228,9 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         }
         await store.receive(\.previewHost.rowTapped)
         await store.send(.previewHost(.presented(.previewDismissed))) {
+            $0.previewHost?.previewItem = nil
+        }
+        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
             $0.previewHost = nil
         }
     }

@@ -92,8 +92,7 @@ extension FavoritesFeature {
              let .previewHost(.presented(.delegate(.saveRequested(requests)))):
             return .send(.delegate(.saveRequested(requests)))
 
-        case .previewHost(.presented(.previewDismissed)):
-            guard state.previewHost?.previewItem == nil else { return .none }
+        case .previewHost(.presented(.delegate(.previewClosed))):
             state.previewHost = nil
             return .none
 
@@ -111,10 +110,10 @@ extension FavoritesFeature {
             state.previewHost = nil
             return .send(.delegate(.goToSharedTab))
 
-        case .previewHost(.presented(.renameResponse(.success))):
+        case .previewHost(.presented(.delegate(.renamed))):
             return .send(.searchRetryTapped)
 
-        case let .previewHost(.presented(.deleteResponse(.success(result)))) where !result.removedIDs.isEmpty:
+        case .previewHost(.presented(.delegate(.removed))):
             state.previewHost = nil
             return .send(.searchRetryTapped)
 

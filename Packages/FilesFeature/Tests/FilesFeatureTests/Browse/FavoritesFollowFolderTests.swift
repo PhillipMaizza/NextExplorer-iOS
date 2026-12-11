@@ -63,6 +63,8 @@ struct FavoritesFollowFolderTests {
             $0.favoritePaths = [renamedDocs.id, "\(renamedDocs.id)/\(SampleName.photos)", documents.id]
         }
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     @Test("Renaming a folder with no favorite in it leaves Favorites alone")
@@ -76,6 +78,8 @@ struct FavoritesFollowFolderTests {
             $0.items = [renamedDocs, documents]
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedDocs, previousName: TestFolder.docs))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
     }
 
     @Test("Deleting the folder that holds a favorite drops its star and refreshes Favorites")
@@ -87,6 +91,8 @@ struct FavoritesFollowFolderTests {
             $0.favoritePaths = [documents.id]
         }
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Undoing a folder rename or move refreshes Favorites; undoing a copy does not")

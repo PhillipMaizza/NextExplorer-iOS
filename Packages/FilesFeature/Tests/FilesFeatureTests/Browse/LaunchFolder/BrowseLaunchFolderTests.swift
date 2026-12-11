@@ -67,13 +67,7 @@ struct BrowseLaunchFolderTests {
             $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
             $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
         }
-        let renamed = FileItem(
-            name: Constants.renamedPhotos,
-            path: SampleName.media,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
+        let renamed = BrowseFixtures.folder(Constants.renamedPhotos, in: SampleName.media)
 
         await store.send(.renameResponse(.success(BrowseFeature.RenameResult(
             originalID: folder.id,
@@ -82,6 +76,8 @@ struct BrowseLaunchFolderTests {
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))] }
             $0.$launchFolder.withLock { $0 = renamed.id }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
         #expect(launchFolders.load(Constants.account) == renamed.id)
 
         let entry = FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))
@@ -92,6 +88,7 @@ struct BrowseLaunchFolderTests {
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(Constants.account) == folder.id)
 
         await store.send(.redoResponse(.success(entry))) {
@@ -101,6 +98,7 @@ struct BrowseLaunchFolderTests {
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(Constants.account) == renamed.id)
     }
 
@@ -127,6 +125,7 @@ struct BrowseLaunchFolderTests {
             $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(Constants.account) == "Archive/Media/Photos")
     }
 

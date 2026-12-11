@@ -76,6 +76,7 @@ struct FileRedoTests {
             $0.$undoStack.withLock { $0 = [entry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
 
         #expect(moves.value == ["Docs/report.pdf>Docs/Archive move"])
     }
@@ -97,6 +98,7 @@ struct FileRedoTests {
             $0.$undoStack.withLock { $0 = [entry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
 
         #expect(renames.value == ["Photos/vacation.jpg>beach.jpg"])
     }
@@ -115,6 +117,7 @@ struct FileRedoTests {
             $0.reveal = .select(renamedPhoto.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @Test
@@ -140,6 +143,7 @@ struct FileRedoTests {
             $0.$redoStack.withLock { $0 = [FileUndoEntry(.madeNew(made))] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
 
         await store.redo(holding: answers)
         // The server may pick another name: the next undo deletes what it made this time.
@@ -148,6 +152,7 @@ struct FileRedoTests {
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(remade))] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
 
         #expect(deleted.value == ["Docs/Untitled Folder"])
         #expect(created.value == ["Docs/Untitled Folder"])
@@ -163,6 +168,7 @@ struct FileRedoTests {
         await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) { $0.isPerformingFileAction = false }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @Test
@@ -179,6 +185,7 @@ struct FileRedoTests {
             $0.$redoStack.withLock { $0 = [] }
             $0.createdFolderIDs = [made.id]
         }
+        await store.receive(\.delegate.contentsChanged)
     }
 
     @Test

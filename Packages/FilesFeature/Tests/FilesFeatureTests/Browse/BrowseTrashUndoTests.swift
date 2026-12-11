@@ -54,6 +54,8 @@ struct BrowseTrashUndoTests {
             #endif
             $0.$undoStack.withLock { $0 = [trashed] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("Undo after Move to Trash restores the item and selects it; Redo puts it back in the trash")
@@ -79,6 +81,7 @@ struct BrowseTrashUndoTests {
             $0.reveal = .select(photo.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(restored.value == [.items([Constants.firstTrashID])])
 
         trashID.setValue(Constants.secondTrashID)
@@ -90,6 +93,7 @@ struct BrowseTrashUndoTests {
             }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(deletes.value == [false, false])
     }
 
@@ -149,6 +153,8 @@ struct BrowseTrashUndoTests {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(store.state.undoStack.isEmpty)
     }
 }

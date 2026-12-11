@@ -167,6 +167,7 @@ struct BrowsePreviewTests {
             $0.previewFileURL = nil
             $0.previewPhase = .idle
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     // MARK: Google Drive stubs and the browser
@@ -266,6 +267,7 @@ struct BrowsePreviewTests {
                 .changing(dateModified: MockDate.date, size: Int64(TestValue.helloWorld.utf8.count))
             $0.textPreview.notice = .saved
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(saved.value == ["notes.txt: hello world"])
     }
 
@@ -332,6 +334,7 @@ struct BrowsePreviewTests {
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
+        await store.receive(.delegate(.previewClosed))
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown)
         await clock.advance(by: .milliseconds(1))

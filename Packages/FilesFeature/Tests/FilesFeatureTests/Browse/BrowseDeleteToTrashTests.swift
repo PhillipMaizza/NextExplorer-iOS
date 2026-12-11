@@ -102,6 +102,8 @@ struct BrowseDeleteToTrashTests {
             $0.trashNotice = .init(count: 1, sequence: 1)
             $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(asked.value == [false])
         let cached = try #require(cache.read(serverURL: BrowseTestSupport.serverURL, path: TestFolder.docs))
         #expect(cached.items.map(\.name) == [TestFile.aText])
@@ -127,6 +129,8 @@ struct BrowseDeleteToTrashTests {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(asked.value == [true])
     }
 
@@ -183,6 +187,7 @@ struct BrowseDeleteToTrashTests {
             $0.trashNotice = .init(count: 1, sequence: 1)
             $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
+        await store.receive(\.delegate.contentsChanged)
         await store.send(.keptDeletePermanentlyConfirmed) {
             $0.keptDeletes = []
             $0.isPerformingFileAction = true
@@ -191,6 +196,8 @@ struct BrowseDeleteToTrashTests {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(calls.value == [false, true])
     }
 
@@ -220,6 +227,7 @@ struct BrowseDeleteToTrashTests {
             $0.selectedItemIDs = []
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(asked.value == [true])
     }
 
@@ -245,6 +253,8 @@ struct BrowseDeleteToTrashTests {
             $0.trashNotice = .init(count: 1, sequence: 5)
             $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("The Trash row and Open Trash ask the tab to open the trash")

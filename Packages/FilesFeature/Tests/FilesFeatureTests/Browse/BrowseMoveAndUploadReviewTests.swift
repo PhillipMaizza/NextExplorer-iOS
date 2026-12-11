@@ -88,6 +88,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(events.value == ["copy [\"\(here.id)\"] to Archive"])
     }
 
@@ -154,6 +155,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @Test("Confirming the picker moves the items to the chosen folder and leaves the copy clipboard alone")

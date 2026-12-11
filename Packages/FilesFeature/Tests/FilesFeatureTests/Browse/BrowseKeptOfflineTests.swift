@@ -40,6 +40,7 @@ struct BrowseKeptOfflineTests {
             $0.phase = .loaded
             $0.access = Constants.keptOfflineAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
     }
 
     @Test("A listing on any other screen keeps the server's access")
@@ -50,6 +51,7 @@ struct BrowseKeptOfflineTests {
             $0.phase = .loaded
             $0.access = BrowseTestSupport.fullAccess
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
     }
 
     private let keptPhoto = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
@@ -109,6 +111,7 @@ struct BrowseKeptOfflineTests {
         }
 
         await store.send(.itemsResponse(.failure(.offline)))
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .loaded
             $0.items = [keptPhoto, savedNotes]

@@ -79,6 +79,8 @@ struct BrowseDeleteAndArchiveTests {
             $0.favoritePaths = []
         }
         await store.receive(.delegate(.favoritesChanged))
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(deleted.value == [[photo.id]])
     }
 
@@ -98,6 +100,8 @@ struct BrowseDeleteAndArchiveTests {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
     }
 
     @Test("A failed delete shows a readable message and keeps the item")
@@ -143,12 +147,15 @@ struct BrowseDeleteAndArchiveTests {
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
+        await store.receive(.delegate(.previewClosed))
         #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.deleteResponse.success) {
             $0.isPerformingFileAction = false
             $0.items = []
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
         #expect(deletes.value == 1)
     }
 
@@ -173,6 +180,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
         }
+        await store.receive(\.delegate.contentsChanged)
     }
 
     @Test("Extract here puts every entry of the archive in the folder on screen")
@@ -195,6 +203,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.selectedItemIDs = [notes.id, photo.id]
             $0.scrollTargetID = notes.id
         }
+        await store.receive(\.delegate.contentsChanged)
     }
 
     @Test("Entries picked inside an archive come out beside it through the archive route")
@@ -220,6 +229,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.selectedItemIDs = [extracted.id]
             $0.scrollTargetID = extracted.id
         }
+        await store.receive(\.delegate.contentsChanged)
         #expect(asked.value == [SampleName.notesText])
     }
 

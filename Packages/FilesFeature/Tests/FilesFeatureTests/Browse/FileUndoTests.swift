@@ -138,10 +138,12 @@ struct FileUndoTests {
             $0.arrivalChecksLeft = 3
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
 
         await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) { $0.isPerformingFileAction = false }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         await store.finish()
 
         #expect(deleted.value.map(\.id) == ["Docs/Misc (2)"])
@@ -177,6 +179,7 @@ struct FileUndoTests {
             $0.$undoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
     }
 
     @Test
@@ -203,6 +206,7 @@ struct FileUndoTests {
             $0.$redoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         await store.finish()
 
         #expect(moves.value == [[TestPath.docsReportPDF], ["Docs/Archive/report.pdf"]])
@@ -234,6 +238,8 @@ struct FileUndoTests {
             $0.items = IdentifiedArray(uniqueElements: [renamedItem])
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedItem, previousName: SampleName.vacationJPG))] }
         }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
 
         await store.undo(holding: answers)
         await store.receive(\.undoResponse.success) {
@@ -242,6 +248,7 @@ struct FileUndoTests {
             $0.reveal = .select(original.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
         await store.finish()
 
         #expect(renames.value == ["Photos/vacation.jpg>beach.jpg", "Photos/beach.jpg>vacation.jpg"])

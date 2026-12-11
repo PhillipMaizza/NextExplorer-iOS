@@ -87,6 +87,7 @@ struct BrowseOfficeEditorTests {
             $0.previewItem = nil
             $0.officeEditor = nil
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("Closing after editing reloads the folder so the row shows the saved file")
@@ -115,9 +116,11 @@ struct BrowseOfficeEditorTests {
             $0.previewItem = nil
             $0.officeEditor = nil
         }
+        await store.receive(.delegate(.previewClosed))
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 502)
         }
+        await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offlineListingResolved) {
             $0.phase = .loaded
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
@@ -152,6 +155,10 @@ struct BrowseOfficeEditorTests {
         }
         await store.receive(.previewHost(.presented(.officeEditor(.presented(.delegate(.closed))))))
         await store.receive(.previewHost(.presented(.previewDismissed))) {
+            $0.previewHost?.previewItem = nil
+            $0.previewHost?.officeEditor = nil
+        }
+        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
             $0.previewHost = nil
         }
     }
@@ -172,6 +179,7 @@ struct BrowseOfficeEditorTests {
             $0.previewItem = nil
             $0.officeEditor = nil
         }
+        await store.receive(.delegate(.previewClosed))
     }
 
     @Test("A Favorites preview stays up until the editor has closed")
@@ -194,6 +202,10 @@ struct BrowseOfficeEditorTests {
         }
         await store.receive(.previewHost(.presented(.officeEditor(.presented(.delegate(.closed))))))
         await store.receive(.previewHost(.presented(.previewDismissed))) {
+            $0.previewHost?.previewItem = nil
+            $0.previewHost?.officeEditor = nil
+        }
+        await store.receive(.previewHost(.presented(.delegate(.previewClosed)))) {
             $0.previewHost = nil
         }
     }
