@@ -54,6 +54,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         ) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.recentDestinations = { _ in [] }
             $0.continuousClock = clock
             $0.filesClient.browse = { _, _ in
@@ -85,6 +86,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         ) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.recentDestinations = { _ in [] }
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, query, _ in
@@ -155,6 +157,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: state) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, query, _ in
                 queries.withValue { $0.append(query) }
