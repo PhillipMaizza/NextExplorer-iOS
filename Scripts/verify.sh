@@ -14,16 +14,16 @@ checks() {
 }
 
 mac_tests() {
-  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-pkgtests-mac)
+  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-pkgtests-mac -skipMacroValidation -skipPackagePluginValidation)
   xcodebuild build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
 }
 
 app() {
   case "$1" in
-    ios) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPHONE" -derivedDataPath /tmp/nextplorer-build ENABLE_DEBUG_DYLIB=NO build ;;
-    ipad) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPAD" -derivedDataPath /tmp/nextplorer-build ENABLE_DEBUG_DYLIB=NO build ;;
-    mac) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-build-mac build ;;
+    ios) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPHONE" -derivedDataPath /tmp/nextplorer-build -skipMacroValidation -skipPackagePluginValidation ENABLE_DEBUG_DYLIB=NO build ;;
+    ipad) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPAD" -derivedDataPath /tmp/nextplorer-build -skipMacroValidation -skipPackagePluginValidation ENABLE_DEBUG_DYLIB=NO build ;;
+    mac) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-build-mac -skipMacroValidation -skipPackagePluginValidation build ;;
     *) echo "usage: $0 app ios|ipad|mac" >&2; exit 2 ;;
   esac
 }
