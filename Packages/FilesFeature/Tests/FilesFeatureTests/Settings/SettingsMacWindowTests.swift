@@ -78,7 +78,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: tokens)
 
         await store.send(.categoryLeft(.apiTokens))
-        await store.receive(\.security.apiTokensLeft) { $0.apiTokens = nil }
+        await store.receive(\.security.apiTokens.dismiss) { $0.apiTokens = nil }
     }
 
     @Test

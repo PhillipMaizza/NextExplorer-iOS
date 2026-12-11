@@ -214,12 +214,22 @@ struct AccountSecurityFeatureTests {
     }
 
     @Test
-    func leavingTheTokensPaneClosesTheTokensScreen() async {
+    func theTwoFactorScreenHandlesItsOwnActions() async {
+        let store = makeStore()
+        await store.send(.twoFactorButtonTapped) { $0.twoFactor = TwoFactorFeature.State(serverURL: serverURL) }
+
+        await store.send(.twoFactor(.presented(.codeChanged("12")))) { $0.twoFactor?.code = "12" }
+    }
+
+    @Test
+    func theAPITokensScreenHandlesItsOwnActions() async {
         var state = makeState()
-        state.apiTokens = APITokensFeature.State(serverURL: serverURL, isPasswordRequired: false)
+        state.apiTokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded)
         let store = makeStore(state: state)
 
-        await store.send(.apiTokensLeft) { $0.apiTokens = nil }
+        await store.send(.apiTokens(.presented(.newTokenTapped))) {
+            $0.apiTokens?.createForm = APITokensFeature.CreateForm()
+        }
     }
 
     @Test

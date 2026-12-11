@@ -38,7 +38,6 @@ public struct AccountSecurityFeature {
         case twoFactor(PresentationAction<TwoFactorFeature.Action>)
         case apiTokensButtonTapped
         case apiTokens(PresentationAction<APITokensFeature.Action>)
-        case apiTokensLeft
         case requireSignInChanged(RequireSignIn?)
         case clientCertificateButtonTapped
         case clientCertificateStatusLoaded(ClientCertificateSummary?)
@@ -137,10 +136,6 @@ public struct AccountSecurityFeature {
             )
             return .none
 
-        case .apiTokensLeft:
-            state.apiTokens = nil
-            return .none
-
         case let .requireSignInChanged(requireSignIn):
             let accountID = state.accountID
             state.$accounts.withLock { accounts in
@@ -206,7 +201,7 @@ public struct AccountSecurityFeature {
         case .changePassword, .twoFactor, .apiTokens, .clientCertificate, .delegate,
              .signInStatusRequested, .appeared, .statusReloadRequested, .authMethodsResponse, .authStatusResponse,
              .changePasswordButtonTapped, .twoFactorButtonTapped, .apiTokensButtonTapped,
-             .apiTokensLeft, .requireSignInChanged:
+             .requireSignInChanged:
             return .none
         }
     }

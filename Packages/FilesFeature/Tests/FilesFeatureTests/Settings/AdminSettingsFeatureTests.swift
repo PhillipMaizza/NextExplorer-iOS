@@ -95,4 +95,78 @@ struct AdminSettingsFeatureTests {
 
         await store.send(.uploadSettings(.dismiss)) { $0.uploadSettings = nil }
     }
+
+    private func dismissAction(_ pane: Pane) -> AdminSettingsFeature.Action {
+        switch pane {
+        case .server: .serverDetails(.dismiss)
+        case .users: .userManagement(.dismiss)
+        case .thumbnails: .thumbnailSettings(.dismiss)
+        case .accessRules: .accessRules(.dismiss)
+        case .uploads: .uploadSettings(.dismiss)
+        case .searchIndex: .searchIndexSettings(.dismiss)
+        case .folderSize: .folderSizeSettings(.dismiss)
+        case .ffmpeg: .ffmpegSettings(.dismiss)
+        case .activity: .activityLog(.dismiss)
+        case .trash: .trashSettings(.dismiss)
+        case .versions: .versionedFiles(.dismiss)
+        case .serverTools: .serverTools(.dismiss)
+        }
+    }
+
+    @Test(arguments: Pane.allCases)
+    func dismissingAnyPaneBySwipeClosesIt(_ pane: Pane) async {
+        let store = makeStore()
+        await store.send(.paneOpened(pane)) { $0.open(pane) }
+
+        await store.send(dismissAction(pane)) { $0.close(pane) }
+    }
+
+    @Test(arguments: [Pane.ffmpeg, .searchIndex, .folderSize])
+    func savingThesePanesConfirmsIt(_ pane: Pane) async {
+        let store = makeStore()
+        await store.send(.paneOpened(pane)) { $0.open(pane) }
+
+        let saved: AdminSettingsFeature.Action = switch pane {
+        case .ffmpeg: .ffmpegSettings(.presented(.delegate(.saved)))
+        case .searchIndex: .searchIndexSettings(.presented(.delegate(.saved)))
+        default: .folderSizeSettings(.presented(.delegate(.saved)))
+        }
+        await store.send(saved) { $0.savedToast = L10n.Settings.changesSaved }
+    }
+
+    @Test
+    func savingTheActivityLogSettingsConfirmsIt() async {
+        let store = makeStore()
+        store.dependencies.filesClient.fetchActivity = { _, _, _ in ActivityPage(events: [], nextBefore: nil) }
+        await store.send(.paneOpened(.activity)) { $0.open(.activity) }
+        let saved = ActivitySettings(isEnabled: true, retentionDays: 30)
+
+        await store.send(.activityLog(.presented(.saveSettingsResponse(.success(saved))))) {
+            $0.savedToast = L10n.Settings.changesSaved
+            $0.activityLog?.loadedSettings = saved
+            $0.activityLog?.draft.isEnabled = true
+            $0.activityLog?.draft.retentionText = "30"
+            $0.activityLog?.phase = .loading
+        }
+        await store.receive(\.activityLog.presented.pageResponse) { $0.activityLog?.phase = .loaded }
+    }
+
+    @Test
+    func savingTheTrashSettingsConfirmsIt() async {
+        let store = makeStore()
+        store.dependencies.filesClient.fetchTrashZones = { _ in [] }
+        store.dependencies.filesClient.listUsers = { _ in [] }
+        await store.send(.paneOpened(.trash)) { $0.open(.trash) }
+
+        await store.send(.trashSettings(.presented(.saveResponse(.success(
+            TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
+        ))))) {
+            $0.savedToast = L10n.Settings.changesSaved
+            $0.trashSettings?.phase = .loaded
+            $0.trashSettings?.zonesPhase = .loading
+        }
+        await store.receive(\.trashSettings.presented.zonesResponse.success) {
+            $0.trashSettings?.zonesPhase = .loaded
+        }
+    }
 }

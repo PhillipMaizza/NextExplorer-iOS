@@ -130,4 +130,27 @@ struct OfflineSettingsFeatureTests {
 
         await store.send(.offlineManage(.dismiss)) { $0.offlineManage = nil }
     }
+
+    @Test
+    func thePickerHandlesItsOwnActions() async {
+        let store = makeStore()
+        let note = FileItem(name: TestFile.aText, path: "", dateModified: MockDate.date, size: 100, kind: TestKind.text)
+        await store.send(.offlineDownloadButtonTapped) {
+            $0.offlineSelection = OfflineSelectionFeature.State(serverURL: SettingsTestSupport.serverURL)
+        }
+
+        await store.send(.offlineSelection(.presented(.selectionToggled(note)))) {
+            $0.offlineSelection?.selection[note.id] = note
+        }
+    }
+
+    @Test
+    func theManageListHandlesItsOwnActions() async {
+        let store = makeStore()
+        await store.send(.offlineManageButtonTapped) {
+            $0.offlineManage = OfflineManageFeature.State()
+        }
+
+        await store.send(.offlineManage(.presented(.removeCancelled)))
+    }
 }
