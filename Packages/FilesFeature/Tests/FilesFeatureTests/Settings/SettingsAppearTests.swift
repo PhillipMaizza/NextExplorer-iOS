@@ -54,7 +54,7 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
             }
         }
 
-        await store.send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: false))) {
+        await store.send(.serverInfo(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: false)))) {
             $0.features = ServerFeatures(isVolumeUsageEnabled: false)
         }
 
@@ -74,7 +74,7 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         let store = makeStore()
         #expect(!store.state.isOfficeEditorAvailable)
 
-        await store.send(.serverFeaturesResponse(ServerFeatures(officeExtensions: officeExtensions))) {
+        await store.send(.serverInfo(.serverFeaturesResponse(ServerFeatures(officeExtensions: officeExtensions)))) {
             $0.features = ServerFeatures(officeExtensions: officeExtensions)
         }
 
@@ -102,18 +102,18 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         }
 
         await store
-            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) {
+            .send(.serverInfo(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true)))) {
                 $0.features = ServerFeatures(isVolumeUsageEnabled: true)
             }
-        await store.receive(\.volumesResponse) {
+        await store.receive(\.serverInfo.volumesResponse) {
             $0.serverUsage = [
                 SettingsFeature.VolumeUsage(volume: media, usage: nil),
                 SettingsFeature.VolumeUsage(volume: home, usage: nil),
             ]
         }
-        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "media"]?.usage = mediaUsage }
+        await store.receive(\.serverInfo.serverUsageResponse) { $0.serverUsage[id: "media"]?.usage = mediaUsage }
         homeGate.open()
-        await store.receive(\.serverUsageResponse) { $0.serverUsage[id: "home"]?.usage = homeUsage }
+        await store.receive(\.serverInfo.serverUsageResponse) { $0.serverUsage[id: "home"]?.usage = homeUsage }
 
         // `home` came back all zeros: still stored, the view decides not to draw a bar.
         #expect(store.state.serverUsage[id: "home"]?.usage?.isMeaningful == false)
@@ -131,13 +131,13 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         }
 
         await store
-            .send(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true))) {
+            .send(.serverInfo(.serverFeaturesResponse(ServerFeatures(isVolumeUsageEnabled: true)))) {
                 $0.features = ServerFeatures(isVolumeUsageEnabled: true)
             }
-        await store.receive(\.volumesResponse) { $0.serverUsage = [SettingsFeature.VolumeUsage(
+        await store.receive(\.serverInfo.volumesResponse) { $0.serverUsage = [SettingsFeature.VolumeUsage(
             volume: media,
             usage: nil
         )] }
-        await store.receive(\.serverUsageResponse)
+        await store.receive(\.serverInfo.serverUsageResponse)
     }
 }

@@ -146,15 +146,8 @@ extension SettingsFeature {
             state.tipToast = nil
             return .none
 
-        case let .brandingResponse(.success(branding)):
-            state.$branding.withLock { $0 = branding }
-            return .none
-
-        case .brandingResponse(.failure):
-            return .none
-
         default:
-            return reduceServerFeaturesResponseAndVolumesResponse(&state, action)
+            return reduceOnAppear(&state, action)
         }
     }
 }

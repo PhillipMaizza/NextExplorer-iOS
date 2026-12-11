@@ -10,45 +10,6 @@ import NetworkClient
 import ShareUploads
 
 extension SettingsFeature {
-    func reduceServerFeaturesResponseAndVolumesResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .serverFeaturesResponse(features):
-            state.features = features
-            guard features.isVolumeUsageEnabled else { return .none }
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .run { send in
-                guard let volumes = try? await filesClient.volumes(serverURL) else { return }
-                await send(.volumesResponse(volumes))
-            }
-            .cancellable(id: CancelID.serverUsage, cancelInFlight: true)
-
-        case let .volumesResponse(volumes):
-            state.serverUsage = IdentifiedArrayOf.firstWins(volumes.map { VolumeUsage(volume: $0, usage: nil) })
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .merge(volumes.map { volume in
-                .run { send in
-                    try await send(.serverUsageResponse(
-                        path: volume.path,
-                        apiResult { try await filesClient.fetchUsage(serverURL, volume.path) }
-                    ))
-                }
-            })
-            .cancellable(id: CancelID.volumeUsage, cancelInFlight: false)
-
-        case let .serverUsageResponse(path, .success(usage)):
-            state.serverUsage[id: path]?.usage = usage
-            return .none
-
-        case .serverUsageResponse(_, .failure):
-            return .none
-
-        default:
-            return reduceOnAppear(&state, action)
-        }
-    }
-
     func clientCertificateLookup(_ state: State) -> Effect<Action> {
         let clientCertificateClient = clientCertificateClient
         let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
@@ -99,17 +60,10 @@ extension SettingsFeature {
             guard state.preferencesPhase != .loading else { return checks }
             state.preferencesPhase = .loading
             let serverURL = state.serverURL
-            let filesClient = filesClient
             return .merge(
                 loadSignInStatus(serverURL: serverURL),
                 checks,
-                .run { send in
-                    try await send(.brandingResponse(apiResult { try await filesClient.fetchBranding(serverURL) }))
-                },
-                .run { send in
-                    guard let features = try? await filesClient.serverFeatures(serverURL) else { return }
-                    await send(.serverFeaturesResponse(features))
-                },
+                ServerInfoFeature().load(state.serverInfoContext).map(Action.serverInfo),
                 fetchPreferences(serverURL: serverURL)
             )
 

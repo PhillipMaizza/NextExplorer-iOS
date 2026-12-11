@@ -235,10 +235,7 @@ public struct SettingsFeature {
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
         case savedToastShown
-        case brandingResponse(Result<Branding, FilesClientError>)
-        case serverFeaturesResponse(ServerFeatures)
-        case volumesResponse([Volume])
-        case serverUsageResponse(path: String, Result<StorageUsage, FilesClientError>)
+        case serverInfo(ServerInfoFeature.Action)
         case loadPreferences
         case launchFolderClearTapped
         case launchFolderChooseTapped
@@ -303,15 +300,16 @@ public struct SettingsFeature {
     @Dependency(\.cacheScope) var cacheScope
     @Dependency(\.launchFolders) var launchFolders
 
-    enum CancelID: Hashable { case serverUsage, volumeUsage, offlineSize,
-                                   authMethods, authStatus, preferences
-    }
+    enum CancelID: Hashable { case offlineSize, authMethods, authStatus, preferences }
 
     public init() {}
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.uploadDefaults, action: \.uploadDefaults) {
             UploadDefaultsFeature()
+        }
+        Scope(state: \.serverInfoContext, action: \.serverInfo) {
+            ServerInfoFeature()
         }
         Reduce(reduceSettings)
             .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {
