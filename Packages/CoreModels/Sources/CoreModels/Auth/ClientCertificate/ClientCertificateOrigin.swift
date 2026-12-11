@@ -17,12 +17,4 @@ public struct ClientCertificateOrigin: Hashable, Sendable, Codable {
         let defaultPort = url.scheme?.lowercased() == "http" ? DefaultPort.http : DefaultPort.https
         self.init(host: host, port: url.port ?? defaultPort)
     }
-
-    init(protectionSpace: URLProtectionSpace) {
-        self.init(host: protectionSpace.host, port: protectionSpace.port)
-    }
-
-    var keychainKey: String {
-        "clientIdentity.\(host):\(port)"
-    }
 }

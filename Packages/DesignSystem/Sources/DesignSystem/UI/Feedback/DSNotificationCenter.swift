@@ -1,3 +1,4 @@
+import CoreModels
 #if os(macOS) || os(iOS)
     import SwiftUI
 

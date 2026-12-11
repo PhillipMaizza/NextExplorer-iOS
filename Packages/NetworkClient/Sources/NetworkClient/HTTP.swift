@@ -64,11 +64,6 @@ public func ~= (status: HTTPStatus, code: Int?) -> Bool {
     code == status.rawValue
 }
 
-public enum DefaultPort {
-    public static let http = 80
-    public static let https = 443
-}
-
 /// Header field names, so a typo in `"Content-Type"` can't slip past the compiler.
 public enum HTTPHeaderField {
     public static let contentType = "Content-Type"

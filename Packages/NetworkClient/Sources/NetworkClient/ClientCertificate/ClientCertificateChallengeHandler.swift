@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 
 /// Answers `NSURLAuthenticationMethodClientCertificate` challenges from the identity store and

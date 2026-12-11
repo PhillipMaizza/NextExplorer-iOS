@@ -35,10 +35,3 @@ public struct ClientCertificateSummary: Equatable, Sendable, Codable {
         return expiresAt.timeIntervalSince(now) <= Self.expiryWarningWindow ? .expiringSoon : .valid
     }
 }
-
-public enum ClientCertificateImportError: Error, Equatable, Sendable {
-    case wrongPassword
-    case invalidFile
-    case noIdentity
-    case storage
-}

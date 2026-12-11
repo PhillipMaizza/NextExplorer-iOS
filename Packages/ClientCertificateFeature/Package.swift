@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "ClientCertificateFeature", targets: ["ClientCertificateFeature"]),
     ],
     dependencies: [
+        .package(path: "../CoreModels"),
         .package(path: "../TestUtils"),
         .package(path: "../NetworkClient"),
         .package(path: "../FilesClient"),
@@ -19,6 +20,7 @@ let package = Package(
         .target(
             name: "ClientCertificateFeature",
             dependencies: [
+                "CoreModels",
                 "NetworkClient",
                 "FilesClient",
                 "DesignSystem",
@@ -30,6 +32,7 @@ let package = Package(
         .testTarget(
             name: "ClientCertificateFeatureTests",
             dependencies: [
+                "CoreModels",
                 "TestUtils",
                 "ClientCertificateFeature",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),

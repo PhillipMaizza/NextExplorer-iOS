@@ -1,3 +1,4 @@
+import CoreModels
 import Foundation
 import Keychain
 @testable import NetworkClient

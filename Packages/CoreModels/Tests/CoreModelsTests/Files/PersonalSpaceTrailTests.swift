@@ -1,4 +1,4 @@
-@testable import DesignSystem
+@testable import CoreModels
 import Localization
 import Testing
 import TestUtils
