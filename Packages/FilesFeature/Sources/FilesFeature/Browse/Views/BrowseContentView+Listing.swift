@@ -107,7 +107,7 @@ extension BrowseContentView {
                 subtitle: store.headerSubtitle,
                 crumbs: store.headerCrumbs,
                 onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
-                searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
                 shouldFadeIntoContent: viewMode != .table,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle

@@ -41,7 +41,7 @@ struct BrowseSearchTests {
             }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
                 name: SampleName.vacationJPG,
@@ -51,7 +51,7 @@ struct BrowseSearchTests {
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
@@ -75,7 +75,7 @@ struct BrowseSearchTests {
         }
 
         // One character is never searched, so the instant match is all there is.
-        await store.send(.searchQueryChanged("p")) {
+        await store.send(.search(.searchQueryChanged("p"))) {
             $0.searchQuery = "p"
             $0.searchResults = [SearchResultItem(
                 name: Constants.payslips,
@@ -83,7 +83,7 @@ struct BrowseSearchTests {
                 kind: SearchResultItem.directoryKind
             )]
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [:]
         }
         await clock.advance(by: FilesClient.searchDebounce)
@@ -102,7 +102,7 @@ struct BrowseSearchTests {
         }
 
         // "This Folder": only the favorite under Photos, ready to open before the backend answers.
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
                 name: Constants.vacation2024,
@@ -112,7 +112,7 @@ struct BrowseSearchTests {
             $0.searchPhase = .loading
         }
         // "Everywhere": every matching favorite. A tap asks at once, replacing the pending search.
-        await store.send(.searchScopeChanged(.everywhere)) {
+        await store.send(.search(.searchScopeChanged(.everywhere))) {
             $0.searchScope = .everywhere
             $0.searchResults = [
                 SearchResultItem(
@@ -127,7 +127,7 @@ struct BrowseSearchTests {
                 ),
             ]
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = []
@@ -147,19 +147,19 @@ struct BrowseSearchTests {
             }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
         }
         // A focus change or keyboard dismiss re-sends the same text through the binding.
-        await store.send(.searchQueryChanged(TestSearch.term))
+        await store.send(.search(.searchQueryChanged(TestSearch.term)))
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
         #expect(calls.value == 1)
@@ -177,7 +177,7 @@ struct BrowseSearchTests {
             }
         }
 
-        await store.send(.searchQueryChanged(TestValue.blank)) {
+        await store.send(.search(.searchQueryChanged(TestValue.blank))) {
             $0.searchQuery = TestValue.blank
         }
         await clock.advance(by: FilesClient.searchDebounce)
@@ -205,13 +205,13 @@ struct BrowseSearchTests {
         }
 
         // No loaded items, so the pre-fill is empty; the network result fills the list.
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [result]
@@ -231,7 +231,7 @@ struct BrowseSearchTests {
             }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
                 name: SampleName.vacationJPG,
@@ -240,7 +240,7 @@ struct BrowseSearchTests {
             )]
             $0.searchPhase = .loading
         }
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
             $0.searchPhase = .idle
@@ -265,7 +265,7 @@ struct BrowseSearchTests {
         }
 
         // Both long enough to search, so both would really be sent.
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = [SearchResultItem(
                 name: SampleName.vacationJPG,
@@ -274,11 +274,11 @@ struct BrowseSearchTests {
             )]
             $0.searchPhase = .loading
         }
-        await store.send(.searchQueryChanged(TestSearch.longerTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.longerTerm))) {
             $0.searchQuery = TestSearch.longerTerm
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.longerTerm
             $0.searchPhase = .loaded
             $0.searchResults = [result]

@@ -23,18 +23,6 @@ extension BrowseFeature {
         case .offlineAvailabilityRequested:
             return offlineAvailabilityEffect(&state)
 
-        case .searchOnDeviceInputsChanged:
-            return .searchOnDevice(
-                (state.searchResults?.elements ?? []) + state.volumeSearch.results,
-                ids: &state.searchOnDeviceIDs,
-                store: offlineFileStore.pinned(to: state.cacheScope),
-                cancelID: state.cancelID(.searchOnDevice)
-            ) { .searchOnDeviceComputed($0) }
-
-        case let .searchOnDeviceComputed(ids):
-            state.searchOnDeviceIDs = ids
-            return .none
-
         default:
             return reduceOfflineRemoval(&state, action)
         }

@@ -70,7 +70,7 @@ struct BrowseSearchLaneTests {
         lanes[1].onRetry?()
         lanes[1].onShowMore?()
 
-        #expect(sent.value == [.searchRetryTapped, .searchVolumesShowMoreTapped])
+        #expect(sent.value == [.search(.searchRetryTapped), .search(.searchVolumesShowMoreTapped)])
     }
 
     @Test("Moving to the trash is undoable on a Mac only")

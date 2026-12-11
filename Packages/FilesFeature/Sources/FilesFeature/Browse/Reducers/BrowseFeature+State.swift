@@ -54,27 +54,19 @@ public extension BrowseFeature.State {
     }
 
     var isSearchingMyFilesAndVolumes: Bool {
-        effectiveSearchScope == .everywhere
-            && directoryPath.split(separator: "/").first.map(String.init) == PersonalSpace.rootPath
-    }
-
-    internal var folderDepth: Int {
-        directoryPath.split(separator: "/").count
+        searchContext.isSearchingMyFilesAndVolumes
     }
 
     var canWidenSearch: Bool {
-        folderDepth > 0 && searchScope == .thisFolder
+        searchContext.canWidenSearch
     }
 
     var effectiveSearchScope: BrowseFeature.SearchScope {
-        folderDepth == 0 ? .everywhere : searchScope
+        searchContext.effectiveSearchScope
     }
 
     internal var searchBasePath: String {
-        if isSearchingMyFilesAndVolumes {
-            return PersonalSpace.rootPath
-        }
-        return effectiveSearchScope == .everywhere ? "" : directoryPath
+        searchContext.searchBasePath
     }
 
     var sortOption: BrowseFeature.SortOption {
@@ -175,15 +167,7 @@ public extension BrowseFeature.State {
     }
 
     var isSearchOffline: Bool {
-        searchPhase == .failed(FilesClientError.offline.userMessage)
-    }
-
-    internal var mayAnswerFromSavedListings: Bool {
-        SearchTerm(searchQuery).isTooShort || isSearchOffline
-    }
-
-    internal var isShowingSearchAnswer: Bool {
-        searchAnsweredTerm != nil && searchResults?.isEmpty == false
+        searchContext.isSearchOffline
     }
 
     var searchFailureMessage: String? {
@@ -195,8 +179,7 @@ public extension BrowseFeature.State {
     }
 
     var canShowMoreSearchResults: Bool {
-        guard case .firstOnly = searchShortfall else { return false }
-        return searchLimit < (FilesClient.searchLimitSteps.last ?? searchLimit)
+        searchContext.canShowMoreSearchResults
     }
 
     var displayedItems: IdentifiedArrayOf<FileItem> {
@@ -281,13 +264,11 @@ public extension BrowseFeature.State {
     }
 
     internal var visibleVolumeResults: [SearchResultItem] {
-        preferences.shouldShowHiddenFiles
-            ? volumeSearch.results
-            : volumeSearch.results.filter { !isHiddenFileName($0.name) }
+        searchContext.visibleVolumeResults
     }
 
     var availableSearchCategories: [FileCategory] {
-        FileCategory.present(in: visibleSearchResults + visibleVolumeResults)
+        searchContext.availableSearchCategories
     }
 
     var searchCategoryCounts: [FileCategory: Int] {
@@ -295,10 +276,7 @@ public extension BrowseFeature.State {
     }
 
     internal var visibleSearchResults: [SearchResultItem] {
-        guard let searchResults else { return [] }
-        return preferences.shouldShowHiddenFiles
-            ? searchResults.elements
-            : searchResults.filter { !isHiddenFileName($0.name) }.elements
+        searchContext.visibleSearchResults
     }
 
     internal static func category(of result: SearchResultItem) -> FileCategory {

@@ -3,7 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 
-extension BrowseFeature {
+extension BrowseSearchFeature {
     /// Both scopes run a recursive, content aware `/api/search` (only the base path differs).
     /// Typing is debounced so a burst of keystrokes fires one request; a tap (scope) is a
     /// decision already made and asks at once. A client side prefill from the already loaded
@@ -16,7 +16,6 @@ extension BrowseFeature {
         state.elsewherePhase = .idle
         state.elsewhereResults = []
         guard !term.isEmpty else {
-            let closesInspector = state.isInfoFromSearch ? closeInfo(&state) : .none
             state.searchResults = nil
             state.searchAnsweredTerm = nil
             state.searchSavedItems = nil
@@ -24,9 +23,8 @@ extension BrowseFeature {
             state.searchShortfall = nil
             state.selectedSearchCategories = []
             state.searchScope = .thisFolder
-            state.volumeSearch = VolumeSearch()
+            state.volumeSearch = BrowseFeature.VolumeSearch()
             return .merge(
-                closesInspector,
                 .cancel(id: state.cancelID(.search)),
                 .cancel(id: state.cancelID(.searchVolumes)),
                 .cancel(id: state.cancelID(.searchSavedItems))
@@ -38,7 +36,7 @@ extension BrowseFeature {
             showInstantMatches(&state, query: query)
             state.searchPhase = .idle
             state.searchShortfall = nil
-            state.volumeSearch = VolumeSearch()
+            state.volumeSearch = BrowseFeature.VolumeSearch()
             // The server never sees this term: the listings saved below the folder answer too.
             return .merge(
                 .cancel(id: state.cancelID(.search)),
@@ -60,7 +58,7 @@ extension BrowseFeature {
     func fetchSearchLanes(_ state: inout State, isDebounced: Bool) -> Effect<Action> {
         let myFiles = fetchSearchResults(state, isDebounced: isDebounced)
         guard state.isSearchingMyFilesAndVolumes else {
-            state.volumeSearch = VolumeSearch()
+            state.volumeSearch = BrowseFeature.VolumeSearch()
             return .merge(myFiles, .cancel(id: state.cancelID(.searchVolumes)))
         }
         state.volumeSearch.phase = .loading
@@ -95,16 +93,10 @@ extension BrowseFeature {
         let term = SearchTerm(query)
         let base = state.searchBasePath
         let saved = state.mayAnswerFromSavedListings ? Array((state.searchSavedItems ?? [:]).values) : []
-        let inFolder = searchMatches(state.items.elements + saved, term: term, below: base)
+        let inFolder = BrowseFeature.searchMatches(state.items.elements + saved, term: term, below: base)
         // In the server's order, so its answer lands without shuffling what is already there.
         let results = term.ranked(inFolder + favoriteMatches(state, term: term))
         return IdentifiedArrayOf.firstWins(results)
-    }
-
-    /// `path` as the server sees it below the search's folder: the whole path from the root.
-    nonisolated static func relativePath(_ path: String, below base: String) -> String {
-        guard !base.isEmpty, path.hasPrefix(base + "/") else { return path }
-        return String(path.dropFirst(base.count + 1))
     }
 
     /// Deliberately does NOT prune `selectedSearchCategories`: the instant matches see only this
@@ -150,7 +142,7 @@ extension BrowseFeature {
         _ state: State,
         _ call: SearchCall,
         isDebounced: Bool,
-        id: CancelID,
+        id: BrowseFeature.CancelID,
         respond: @escaping @Sendable (Result<SearchPage, FilesClientError>) -> Action
     ) -> Effect<Action> {
         let serverURL = state.serverURL
@@ -173,13 +165,15 @@ extension BrowseFeature {
     static func favoriteMatches(_ state: State, term: SearchTerm) -> [SearchResultItem] {
         let base = state.searchBasePath
         return state.favoritePaths.compactMap { favoritePath in
-            let isInScope = base.isEmpty ? isSearchedFromRoot(favoritePath) : favoritePath.hasPrefix(base + "/")
+            let isInScope = base.isEmpty
+                ? BrowseFeature.isSearchedFromRoot(favoritePath)
+                : favoritePath.hasPrefix(base + "/")
             guard isInScope else { return nil }
             let name = (favoritePath as NSString).lastPathComponent
             let isDirectory = state.items[id: favoritePath]?.isDirectory ?? true
             guard term.matches(
                 name: name,
-                relativePath: relativePath(favoritePath, below: base),
+                relativePath: BrowseFeature.relativePath(favoritePath, below: base),
                 isDirectory: isDirectory
             ) else { return nil }
             return SearchResultItem(

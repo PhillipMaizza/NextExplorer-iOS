@@ -21,9 +21,6 @@ public struct BrowseFeature {
         /// Recompute which visible items are available offline (from the offline store), off the
         /// main actor. Sent on appear and when a download finishes.
         case offlineAvailabilityRequested
-        /// The results changed, or what is kept offline did: find which results are on the device.
-        case searchOnDeviceInputsChanged
-        case searchOnDeviceComputed(Set<String>)
         case offline(BrowseOfflineFeature.Action)
         /// Pin the item for offline use, or unpin it when the user pinned it already. An item that is
         /// offline only through a pinned parent folder does nothing.
@@ -43,23 +40,11 @@ public struct BrowseFeature {
         case personalSpaceTapped
         case trashTapped
         case rowTapped(FileItem)
-        case searchQueryChanged(String)
-        case searchScopeChanged(SearchScope)
-        case searchCategoryToggled(FileCategory)
-        case searchFilterCleared
+        case search(BrowseSearchFeature.Action)
         case folderCategoryToggled(FileCategory)
         case folderFilterCleared
         case searchResultTapped(SearchResultItem)
         case searchResultInspected(SearchResultItem)
-        case searchShowMoreTapped
-        /// Retry under a search that could not answer: asks again at once.
-        case searchRetryTapped
-        /// The listings saved below the search's folder, read off the main actor.
-        case searchSavedItemsLoaded([FileItem])
-        case searchResultsResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchElsewhereResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchVolumesResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchVolumesShowMoreTapped
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)
         case sortChanged(SortOption, SortDirection)

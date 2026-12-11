@@ -78,7 +78,7 @@ struct SearchHitActionsTests {
             $0.searchPhase = .loading
         }
         await store.receive(\.delegate.contentsChanged)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [hit]
         }

@@ -55,7 +55,7 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
@@ -69,7 +69,7 @@ struct BrowseSearchRefreshTests {
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offline.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [deepHit]
@@ -105,11 +105,11 @@ struct BrowseSearchRefreshTests {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(loadedState(), clock: clock, queries: queries)
 
-        await store.send(.searchQueryChanged(TestSearch.shortTerm)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.shortTerm))) {
             $0.searchQuery = TestSearch.shortTerm
             $0.searchResults = []
         }
-        await store.receive(\.searchSavedItemsLoaded) {
+        await store.receive(\.search.searchSavedItemsLoaded) {
             $0.searchSavedItems = [:]
         }
         await store.send(.itemsResponse(.success(listed([photo])))) {
@@ -208,7 +208,7 @@ struct BrowseSearchRefreshTests {
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offline.offlineAvailabilityComputed)
         search.open()
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchResults = [refreshed]
         }

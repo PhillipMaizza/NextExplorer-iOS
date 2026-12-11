@@ -47,19 +47,19 @@ struct SearchScopeDepthTests {
     /// Types the query and lets the debounced server search answer with nothing.
     private func searchForQuery(_ store: TestStoreOf<BrowseFeature>, clock: TestClock<Duration>) async {
         let looksElsewhere = Constants.searchesElsewhere && store.state.canWidenSearch
-        await store.send(.searchQueryChanged(Constants.query)) {
+        await store.send(.search(.searchQueryChanged(Constants.query))) {
             $0.searchQuery = Constants.query
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.query
             $0.searchPhase = .loaded
             $0.elsewherePhase = looksElsewhere ? .loading : .idle
         }
         guard looksElsewhere else { return }
-        await store.receive(\.searchElsewhereResponse) {
+        await store.receive(\.search.searchElsewhereResponse) {
             $0.elsewherePhase = .loaded
         }
     }
@@ -101,13 +101,13 @@ struct SearchScopeDepthTests {
 
         await searchForQuery(store, clock: clock)
         // The folder's answer was empty, so there is nothing to keep: the instant matches stand in.
-        await store.send(.searchScopeChanged(.everywhere)) {
+        await store.send(.search(.searchScopeChanged(.everywhere))) {
             $0.searchScope = .everywhere
             $0.searchPhase = .loading
             $0.searchAnsweredTerm = nil
             $0.elsewherePhase = .idle
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchAnsweredTerm = Constants.query
         }
@@ -130,7 +130,7 @@ struct SearchScopeDepthTests {
         initial.searchQuery = Constants.query
         let store = BrowseFixtures.store(initial)
 
-        await store.send(.searchQueryChanged("")) {
+        await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchScope = .thisFolder
         }

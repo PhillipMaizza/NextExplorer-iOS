@@ -79,7 +79,7 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
         #if os(iOS)
             if !isRegularLayout {
                 EmptyStateView(icon: IconKit.warning, message: message) {
-                    store.send(.searchRetryTapped)
+                    store.send(.search(.searchRetryTapped))
                 }
             } else {
                 searchFailedGuide(message)
@@ -97,10 +97,10 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
             tip: message
         ) {
             SearchGuideButton(title: L10n.Common.retry) {
-                store.send(.searchRetryTapped)
+                store.send(.search(.searchRetryTapped))
             }
             SearchGuideButton(title: L10n.EmptyGuide.clearSearch, isPrimary: false) {
-                store.send(.searchQueryChanged(""))
+                store.send(.search(.searchQueryChanged("")))
             }
         }
     }

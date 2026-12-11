@@ -72,7 +72,7 @@ private struct BrowseResultsLifecycle: ViewModifier {
                 results: (store.searchResults?.ids.elements ?? []) + store.volumeSearch.results.map(\.id),
                 offline: store.offlineItemIDs
             )) {
-                store.send(.searchOnDeviceInputsChanged)
+                store.send(.search(.searchOnDeviceInputsChanged))
             }
             // A finished offline download can change what's available here, so refresh the badges.
             // The completion mutates shared state, so this `onChange` fires mid reduce; hop to the next
@@ -81,7 +81,7 @@ private struct BrowseResultsLifecycle: ViewModifier {
                 if phase == .completed {
                     Task { @MainActor in
                         store.send(.offlineAvailabilityRequested)
-                        store.send(.searchOnDeviceInputsChanged)
+                        store.send(.search(.searchOnDeviceInputsChanged))
                     }
                 }
             }

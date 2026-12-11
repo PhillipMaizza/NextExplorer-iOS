@@ -16,13 +16,13 @@ extension BrowseSearchTests {
             $0.filesClient.search = { _, _, _, _ in throw FilesClientError.rateLimited }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .failed(L10n.Browse.searchFailed)
         }
         #expect(store.state.searchFailureMessage == L10n.Browse.searchFailed)
@@ -44,12 +44,12 @@ extension BrowseSearchTests {
             $0.filesClient.search = { _, _, _, _ in [result] }
         }
 
-        await store.send(.searchScopeChanged(.everywhere)) {
+        await store.send(.search(.searchScopeChanged(.everywhere))) {
             $0.searchScope = .everywhere
             $0.searchResults = []
             $0.searchPhase = .loading
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchPhase = .loaded
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchResults = [result]
@@ -101,13 +101,13 @@ extension BrowseSearchTests {
         ranked: RankedResults
     ) async {
         let (closest, content) = (ranked.closest, ranked.content)
-        await store.send(.searchQueryChanged(Constants.zetas)) {
+        await store.send(.search(.searchQueryChanged(Constants.zetas))) {
             $0.searchQuery = Constants.zetas
             $0.searchLimit = 100
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.zetas
             $0.searchPhase = .loaded
             $0.searchResults = [closest, content]
@@ -128,13 +128,13 @@ extension BrowseSearchTests {
             installRankedSearch(&$0, ranked: ranked, limits: limits)
         }
 
-        await store.send(.searchQueryChanged(Constants.zeta)) {
+        await store.send(.search(.searchQueryChanged(Constants.zeta))) {
             $0.searchQuery = Constants.zeta
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.zeta
             $0.searchPhase = .loaded
             $0.searchResults = [closest, content]
@@ -142,11 +142,11 @@ extension BrowseSearchTests {
         }
         #expect(store.state.canShowMoreSearchResults)
 
-        await store.send(.searchShowMoreTapped) {
+        await store.send(.search(.searchShowMoreTapped)) {
             $0.searchLimit = 300
             $0.searchPhase = .loading
         }
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = Constants.zeta
             $0.searchPhase = .loaded
             $0.searchResults = [closest, content, more]
@@ -179,13 +179,13 @@ extension BrowseSearchTests {
             ) }
         }
 
-        await store.send(.searchQueryChanged(TestSearch.term)) {
+        await store.send(.search(.searchQueryChanged(TestSearch.term))) {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
-        await store.receive(\.searchResultsResponse) {
+        await store.receive(\.search.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
             $0.searchPhase = .loaded
             $0.searchResults = [hit]
