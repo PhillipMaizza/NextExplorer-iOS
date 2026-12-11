@@ -51,11 +51,9 @@ extension LoginFormFeature {
         guard let serverURL = state.serverURL, let logoURL = branding.resolvedLogoURL(serverURL: serverURL) else {
             return .none
         }
-        let networkClient = networkClient
+        let authClient = authClient
         return .run { send in
-            guard let (imageData, response) = try? await networkClient.send(URLRequest(url: logoURL)),
-                  HTTPStatus.success ~= response.statusCode
-            else { return }
+            guard let imageData = try? await authClient.fetchLogo(logoURL) else { return }
             await send(.logoLoaded(imageData))
         }
         .cancellable(id: CancelID.logoFetch, cancelInFlight: true)

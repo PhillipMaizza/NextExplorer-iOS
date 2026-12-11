@@ -1,4 +1,5 @@
 import Combine
+import Dependencies
 import Foundation
 import VLCKitSPM
 
@@ -46,6 +47,12 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
     /// While the user drags the scrubber, ignore incoming time updates so the thumb doesn't
     /// fight the drag.
     private var isScrubbing = false
+
+    @Dependency(\.clientCertificateClient) private var certificates
+
+    func isBlockedByClientCertificate(_ url: URL) -> Bool {
+        !url.isFileURL && certificates.hasCertificate(url)
+    }
 
     override init() {
         super.init()

@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import NetworkClient
 import Testing
 import TestUtils
 
@@ -16,12 +17,10 @@ struct LoginBrandingTests {
 
     private let logoBytes = Data([0x89, 0x50, 0x4E, 0x47])
 
-    private func logoResponse(statusCode: Int) -> @Sendable (URLRequest) async throws -> (Data, HTTPURLResponse) {
-        { [logoBytes] request in
-            guard let url = request.url,
-                  let response = HTTPURLResponse(url: url, statusCode: statusCode, httpVersion: nil, headerFields: nil)
-            else { throw AuthClientError.network(TestFailure.offline) }
-            return (logoBytes, response)
+    private func logoResponse(statusCode: Int) -> @Sendable (URL) async throws -> Data {
+        { [logoBytes] _ in
+            guard HTTPStatus.success ~= statusCode else { throw AuthClientError.server(statusCode: statusCode) }
+            return logoBytes
         }
     }
 
@@ -34,7 +33,7 @@ struct LoginBrandingTests {
             LoginFormFeature()
         } withDependencies: {
             $0.authClient.fetchBranding = fetchBranding
-            $0.networkClient.send = logoResponse(statusCode: logoStatusCode)
+            $0.authClient.fetchLogo = logoResponse(statusCode: logoStatusCode)
             $0.continuousClock = clock
             $0.clientCertificateClient = .inMemory([:])
         }

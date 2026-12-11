@@ -111,7 +111,6 @@ public struct ShareUploadFeature {
     @Dependency(\.uploadDefaults) var uploadDefaults
     @Dependency(\.sharedItems) var sharedItems
     @Dependency(\.continuousClock) var clock
-    @Dependency(\.cookieStorage) var cookieStorage
     @Dependency(\.openApp) var openApp
     @Dependency(\.shareAccessibility) var accessibility
 
@@ -150,9 +149,7 @@ public struct ShareUploadFeature {
                 }
                 state.phase = .checking
                 // This extension's own cookie jar only: the app's active account stays as it is.
-                if let cookie = credentials.httpCookie {
-                    cookieStorage.setCookie(cookie)
-                }
+                authClient.useSession(credentials)
                 return .merge(.cancel(id: CancelID.folder), checkConnection(credentials))
 
             case let .sessionLoaded(credentials, defaults):

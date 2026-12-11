@@ -1,4 +1,5 @@
 import AVFoundation
+import Dependencies
 import Foundation
 import NetworkClient
 
@@ -14,6 +15,7 @@ final class StreamingPlayback {
     private let url: URL
     private let fileExtension: String
     private var loader: ClientCertificateAssetLoader?
+    @Dependency(\.clientCertificateClient) private var certificates
 
     init(url: URL, fileExtension: String) {
         self.url = url
@@ -35,7 +37,7 @@ final class StreamingPlayback {
             // `AVPlayer(url:)` does NOT send cookies from `HTTPCookieStorage.appSession`, so the session
             // cookie `GET /api/preview` is authorized by would never go out and the stream 401s.
             let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
-            if ClientIdentityStore.shared.hasCertificate(for: url),
+            if certificates.hasCertificate(url),
                let loader = ClientCertificateAssetLoader(remoteURL: url, cookies: cookies, fileExtension: fileExtension)
             {
                 self.loader = loader

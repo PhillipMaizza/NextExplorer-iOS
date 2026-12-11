@@ -99,7 +99,6 @@ public struct LoginFormFeature {
     @Dependency(\.loginLogDate) var logDate
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.localNetworkPrimer) var localNetworkPrimer
-    @Dependency(\.networkClient) var networkClient
 
     public init() {}
 

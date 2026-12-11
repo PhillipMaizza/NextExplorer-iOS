@@ -152,7 +152,7 @@ struct VLCPlayerView: View {
                 }
                 // Checked once here, not in init: SwiftUI rebuilds the struct on every parent update.
                 let isBlocked = stage.isBlockedByClientCertificate
-                    || !url.isFileURL && ClientIdentityStore.shared.hasCertificate(for: url)
+                    || controller.isBlockedByClientCertificate(url)
                 stage.streamChecked(isBlocked: isBlocked)
                 guard !isBlocked else { return }
                 controller.start(url: url)

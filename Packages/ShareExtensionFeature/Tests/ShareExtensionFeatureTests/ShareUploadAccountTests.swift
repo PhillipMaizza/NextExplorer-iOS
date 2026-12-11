@@ -18,10 +18,7 @@ extension ShareUploadFeatureTests {
             calls: Calls = Calls(),
             browse: @escaping @Sendable (URL, String) async throws -> BrowseResult
         ) -> Store {
-            let cookies = HTTPCookieStorage
-                .sharedCookieStorage(forGroupContainerIdentifier: "share-tests-\(TestID.name())")
-            cookies.cookieAcceptPolicy = .always
-            return TestStore(initialState: ShareUploadFeature.State()) {
+            TestStore(initialState: ShareUploadFeature.State()) {
                 ShareUploadFeature()
             } withDependencies: {
                 $0.sharedItems.count = { 1 }
@@ -45,15 +42,12 @@ extension ShareUploadFeatureTests {
                     ),
                     SessionCredentials.previewSecond.accountID: UploadDefaults(folderPath: Constants.familyFolder),
                 ])
-                $0.cookieStorage = cookies
             }
         }
 
         @Test
         func anotherAccountCanBeChosenWithItsOwnFolder() async {
-            let cookies = HTTPCookieStorage
-                .sharedCookieStorage(forGroupContainerIdentifier: "share-tests-\(TestID.name())")
-            cookies.cookieAcceptPolicy = .always
+            let used = LockIsolated<[String]>([])
             let store = TestStore(initialState: ShareUploadFeature.State()) {
                 ShareUploadFeature()
             } withDependencies: {
@@ -68,7 +62,7 @@ extension ShareUploadFeatureTests {
                         shouldUploadWithoutAsking: true
                     ),
                 ])
-                $0.cookieStorage = cookies
+                $0.authClient.useSession = { credentials in used.withValue { $0.append(credentials.accountID) } }
             }
             await store.send(.onAppear) { $0.itemCount = 1 }
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview, .previewSecond] }
@@ -87,13 +81,12 @@ extension ShareUploadFeatureTests {
             }
             await store.receive(\.connectionChecked) { $0.phase = .ready }
             #expect(store.state.entry != .direct, "choosing an account never uploads on its own")
-            #expect(cookies.cookies(for: SessionCredentials.previewSecond.serverBaseURL)?.first?.value == "preview")
+            #expect(used.value == [SessionCredentials.previewSecond.accountID])
         }
 
         @Test
         func choosingALockedAccountUploadsNothingAndInstallsNoCookie() async {
-            let cookies = HTTPCookieStorage
-                .sharedCookieStorage(forGroupContainerIdentifier: "share-tests-\(TestID.name())")
+            let used = LockIsolated<[String]>([])
             let locked = SessionCredentials.previewSecond.locked
             let store = TestStore(initialState: ShareUploadFeature.State()) {
                 ShareUploadFeature()
@@ -103,7 +96,7 @@ extension ShareUploadFeatureTests {
                 $0.authClient.listSessions = { [.preview, locked] }
                 $0.authClient.me = { _ in Self.user }
                 $0.uploadDefaults = .inMemory([:])
-                $0.cookieStorage = cookies
+                $0.authClient.useSession = { credentials in used.withValue { $0.append(credentials.accountID) } }
             }
             await store.send(.onAppear) { $0.itemCount = 1 }
             await store.receive(\.accountsLoaded) { $0.accounts = [.preview, locked] }
@@ -118,7 +111,7 @@ extension ShareUploadFeatureTests {
                 $0.phase = .locked
             }
             #expect(!store.state.canUpload)
-            #expect(cookies.cookies(for: locked.serverBaseURL)?.isEmpty ?? true)
+            #expect(used.value.isEmpty)
         }
 
         @Test

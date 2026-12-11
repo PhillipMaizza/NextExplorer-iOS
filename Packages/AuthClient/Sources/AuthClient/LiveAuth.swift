@@ -7,6 +7,12 @@ struct LiveAuth: Sendable {
     let localAuthService: LocalAuthService
     let cookieStore: SessionCookieStore
 
+    func useSession(_ credentials: SessionCredentials) {
+        if let cookie = credentials.httpCookie {
+            cookieStore.cookieStorage.setCookie(cookie)
+        }
+    }
+
     private let cookieQueue = DispatchQueue(label: "\(AppIdentity.bundleIdentifier).session-cookies", qos: .default)
 
     private func onCookieQueue<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {

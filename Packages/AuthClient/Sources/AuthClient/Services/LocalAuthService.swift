@@ -30,6 +30,13 @@ struct LocalAuthService: Sendable {
         return try await send(request, decoding: Branding.self)
     }
 
+    func logo(at url: URL) async throws -> Data {
+        let (data, response) = try await networkClient.send(URLRequest(url: url))
+        guard HTTPStatus.success ~= response.statusCode
+        else { throw AuthClientError.server(statusCode: response.statusCode) }
+        return data
+    }
+
     private static func decode<T: Decodable>(_: T.Type, _ data: Data) throws -> T {
         do {
             return try JSONDecoder().decode(T.self, from: data)
