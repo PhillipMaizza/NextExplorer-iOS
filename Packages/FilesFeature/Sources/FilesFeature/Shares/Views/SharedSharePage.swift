@@ -136,7 +136,7 @@ struct SharedSharePage: View {
         .navigationTitle(isPushed ? item.title : "")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
-            .navigationDestination(item: $store.scope(state: \.editSheet, action: \.editSheet)) { editStore in
+            .navigationDestination(item: $store.scope(state: \.edit, action: \.edit)) { editStore in
                 EditSharePage(store: editStore)
             }
         #endif

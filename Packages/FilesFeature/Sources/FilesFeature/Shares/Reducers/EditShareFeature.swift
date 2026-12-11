@@ -17,6 +17,16 @@ public struct EditShareFeature {
         case custom
     }
 
+    public enum Presentation: Equatable, Sendable {
+        case sheet
+        case popover(SharedFeature.EditPopover)
+    }
+
+    public enum InlineChange: Equatable, Sendable {
+        case access(ShareAccessChoice)
+        case permissions(SharePermissions)
+    }
+
     public enum FieldError: Equatable, Sendable {
         case pastExpiration
         case passwordRequired
@@ -26,6 +36,7 @@ public struct EditShareFeature {
     public struct State: Equatable, Identifiable, ShareRecipientsState {
         public let serverURL: URL
         public let share: Share
+        public let presentation: Presentation
         /// When the page opened: the reference for the days left line and for an expired share.
         public let openedAt: Date
         /// The expiry the page opened on, which differs from the saved one for an expired share.
@@ -65,9 +76,10 @@ public struct EditShareFeature {
         public var errorMessage: String?
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
 
-        init(serverURL: URL, share: Share, now: Date) {
+        init(serverURL: URL, share: Share, now: Date, presentation: Presentation = .sheet) {
             self.serverURL = serverURL
             self.share = share
+            self.presentation = presentation
             openedAt = now
             label = share.displayName
             accessChoice = ShareAccessChoice(accessMode: share.accessMode, permissions: share.permissions)
@@ -85,6 +97,21 @@ public struct EditShareFeature {
             expiresAt = opened.date
             openedExpiryPreset = opened.preset
             openedExpiresAt = opened.date
+            if presentation == .popover(.limit) {
+                target = .users
+            }
+        }
+
+        init(serverURL: URL, share: Share, now: Date, inline change: InlineChange) {
+            self.init(serverURL: serverURL, share: share, now: now, presentation: .popover(.inline))
+            switch change {
+            case let .access(choice):
+                permissions = choice.applied(to: permissions, from: accessChoice)
+                accessChoice = choice
+            case let .permissions(permissions):
+                accessChoice = .custom
+                self.permissions = permissions
+            }
         }
     }
 
@@ -107,10 +134,13 @@ public struct EditShareFeature {
         case discardCancelled
         case saveTapped
         case saveResponse(Result<Share, FilesClientError>)
+        case labelEditEnded
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
             case updated(Share)
+            case saveFailed(String)
+            case dismissed
         }
     }
 
@@ -256,7 +286,14 @@ public struct EditShareFeature {
             case let .saveResponse(.failure(error)):
                 state.stage = .editing
                 state.errorMessage = error.userMessage
-                return .none
+                return .send(.delegate(.saveFailed(error.userMessage)))
+
+            case .labelEditEnded:
+                guard state.presentation == .popover(.label) else { return .none }
+                if state.hasChanges, !state.trimmedLabel.isEmpty {
+                    return .send(.saveTapped)
+                }
+                return .send(.delegate(.dismissed))
 
             case .delegate:
                 return .none

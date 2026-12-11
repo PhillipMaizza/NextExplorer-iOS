@@ -180,6 +180,7 @@ struct EditShareFeatureTests {
             $0.stage = .editing
             $0.errorMessage = FilesClientError.server(statusCode: 403).userMessage
         }
+        await store.receive(.delegate(.saveFailed(FilesClientError.server(statusCode: 403).userMessage)))
     }
 
     @Test

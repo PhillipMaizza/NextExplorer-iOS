@@ -19,8 +19,8 @@ struct ShareTitle: View {
     @State private var appearedAt = Date.distantPast
 
     private var editStore: StoreOf<EditShareFeature>? {
-        guard store.editPopover == .label, store.editSheet?.share.id == share?.id else { return nil }
-        return store.scope(state: \.editSheet, action: \.editSheet.presented)
+        guard store.edit?.presentation == .popover(.label), store.edit?.share.id == share?.id else { return nil }
+        return store.scope(state: \.edit, action: \.edit.presented)
     }
 
     var body: some View {
@@ -42,14 +42,14 @@ struct ShareTitle: View {
                 isFieldFocused = true
                 DispatchQueue.main.async { isFieldFocused = true }
             }
-            .onSubmit { store.send(.labelEditEnded) }
+            .onSubmit { editStore.send(.labelEditEnded) }
             .onEscape { store.send(.editPopoverDismissed) }
             .onChange(of: isFieldFocused) { _, isFocused in
-                guard !isFocused, store.editPopover == .label else { return }
+                guard !isFocused, store.edit?.presentation == .popover(.label) else { return }
                 if Date.now.timeIntervalSince(appearedAt) < InlineRenameField.focusSettleInterval {
                     isFieldFocused = true
                 } else {
-                    store.send(.labelEditEnded)
+                    editStore.send(.labelEditEnded)
                 }
             }
         } else if isEditable, let share {

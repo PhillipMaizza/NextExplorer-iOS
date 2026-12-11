@@ -16,15 +16,15 @@ extension SharedDetailTests {
         }
 
         await store.send(.editPopoverTapped(share, .label)) {
-            $0.editPopover = .label
-            $0.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+            $0.edit = EditShareFeature.State(
+                serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.label)
+            )
         }
-        await store.send(.labelEditEnded)
+        await store.send(.edit(.presented(.labelEditEnded)))
+        await store.receive(.edit(.presented(.delegate(.dismissed))))
         await store.receive(\.editPopoverDismissed) {
-            $0.editPopover = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
-        await store.send(.labelEditEnded)
     }
 
     @Test
@@ -86,25 +86,27 @@ extension SharedDetailTests {
                 throw failure
             }
         }
-        var edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+        var edit = EditShareFeature.State(
+            serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.inline)
+        )
         edit.accessChoice = .canEdit
 
         await store.send(.accessChoiceChosen(share, .canDownload))
         await store.send(.accessChoiceChosen(share, .canEdit)) {
-            $0.editPopover = .inline
-            $0.editSheet = edit
+            $0.edit = edit
         }
-        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.stage = .saving }
+        await store.receive(\.edit.saveTapped) { $0.edit?.stage = .saving }
         await store.send(.accessChoiceChosen(share, .canEdit))
         gate.open()
-        await store.receive(\.editSheet.saveResponse.failure) {
-            $0.editSheet?.stage = .editing
-            $0.editSheet?.errorMessage = failure.userMessage
+        await store.receive(\.edit.saveResponse.failure) {
+            $0.edit?.stage = .editing
+            $0.edit?.errorMessage = failure.userMessage
+        }
+        await store.receive(.edit(.presented(.delegate(.saveFailed(failure.userMessage))))) {
             $0.actionErrorMessage = failure.userMessage
         }
         await store.receive(\.editPopoverDismissed) {
-            $0.editPopover = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
     }
 
@@ -121,24 +123,26 @@ extension SharedDetailTests {
         }
         var permissions = share.permissions.effective(for: share.accessMode)
         permissions.canUpload = true
-        var edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+        var edit = EditShareFeature.State(
+            serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.inline)
+        )
         edit.accessChoice = .custom
         edit.permissions = permissions
 
         await store.send(.accessChoiceChosen(share, .custom)) { $0.customShareID = share.id }
         await store.send(.permissionsChosen(share, permissions)) {
-            $0.editPopover = .inline
-            $0.editSheet = edit
+            $0.edit = edit
         }
-        await store.receive(\.editSheet.saveTapped) { $0.editSheet?.stage = .saving }
-        await store.receive(\.editSheet.saveResponse.failure) {
-            $0.editSheet?.stage = .editing
-            $0.editSheet?.errorMessage = FilesClientError.offline.userMessage
+        await store.receive(\.edit.saveTapped) { $0.edit?.stage = .saving }
+        await store.receive(\.edit.saveResponse.failure) {
+            $0.edit?.stage = .editing
+            $0.edit?.errorMessage = FilesClientError.offline.userMessage
+        }
+        await store.receive(.edit(.presented(.delegate(.saveFailed(FilesClientError.offline.userMessage))))) {
             $0.actionErrorMessage = FilesClientError.offline.userMessage
         }
         await store.receive(\.editPopoverDismissed) {
-            $0.editPopover = nil
-            $0.editSheet = nil
+            $0.edit = nil
         }
 
         #expect(sent.value?.accessMode == .readwrite)

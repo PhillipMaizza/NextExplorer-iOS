@@ -208,7 +208,7 @@ struct SharedFeatureTests {
         }
 
         await store.send(.editTapped(share)) {
-            $0.editSheet = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
+            $0.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         }
 
         let updated = Share(
@@ -217,9 +217,9 @@ struct SharedFeatureTests {
             accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
             expiresAt: nil, label: TestFolder.q3Report, createdAt: share.createdAt, updatedAt: MockDate.date
         )
-        await store.send(.editSheet(.presented(.delegate(.updated(updated))))) {
+        await store.send(.edit(.presented(.delegate(.updated(updated))))) {
             $0.byMe[id: "s1"] = updated
-            $0.editSheet = nil
+            $0.edit = nil
             $0.actionSuccessMessage = L10n.EditShare.saved
         }
     }

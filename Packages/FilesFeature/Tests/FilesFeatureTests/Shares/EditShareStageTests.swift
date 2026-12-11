@@ -74,6 +74,7 @@ struct EditShareStageTests {
             $0.stage = .editing
             $0.errorMessage = failure.userMessage
         }
+        await store.receive(.delegate(.saveFailed(failure.userMessage)))
         #expect(requests.value == 1)
     }
 

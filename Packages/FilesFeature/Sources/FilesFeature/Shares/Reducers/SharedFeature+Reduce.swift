@@ -236,17 +236,13 @@ extension SharedFeature {
             return .none
 
         case let .editTapped(share):
-            state.editPopover = nil
-            state.editSheet = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
+            state.edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
             return .none
 
         case let .editPopoverTapped(share, popover):
-            var edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
-            if popover == .limit {
-                edit.target = .users
-            }
-            state.editPopover = popover
-            state.editSheet = edit
+            state.edit = EditShareFeature.State(
+                serverURL: state.serverURL, share: share, now: date.now, presentation: .popover(popover)
+            )
             return .none
 
         default:
@@ -257,62 +253,48 @@ extension SharedFeature {
     func reduceAccessChoiceChosenAndPermissionsChosen(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .accessChoiceChosen(share, choice):
-            var edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
-            guard edit.accessChoice != choice, state.editPopover != .inline else { return .none }
+            guard share.accessChoice != choice, state.edit?.presentation != .popover(.inline) else { return .none }
             if choice == .custom {
                 state.customShareID = share.id
                 return .none
             }
             state.customShareID = nil
-            edit.permissions = choice.applied(to: edit.permissions, from: edit.accessChoice)
-            edit.accessChoice = choice
-            state.editPopover = .inline
-            state.editSheet = edit
-            return .send(.editSheet(.presented(.saveTapped)))
+            return saveInline(&state, share, .access(choice))
 
         case let .permissionsChosen(share, permissions):
-            guard state.editPopover != .inline else { return .none }
-            var edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
-            edit.accessChoice = .custom
-            edit.permissions = permissions
+            guard state.edit?.presentation != .popover(.inline) else { return .none }
             state.customShareID = share.id
-            state.editPopover = .inline
-            state.editSheet = edit
-            return .send(.editSheet(.presented(.saveTapped)))
+            return saveInline(&state, share, .permissions(permissions))
 
-        case let .editSheet(.presented(.saveResponse(.failure(error))))
-            where state.editPopover == .inline || state.editPopover == .label:
-            state.actionErrorMessage = error.userMessage
+        case let .edit(.presented(.delegate(.saveFailed(message)))):
+            guard let presentation = state.edit?.presentation,
+                  presentation == .popover(.inline) || presentation == .popover(.label)
+            else { return .none }
+            state.actionErrorMessage = message
             return .send(.editPopoverDismissed)
 
-        case .labelEditEnded:
-            guard state.editPopover == .label, let edit = state.editSheet else { return .none }
-            if edit.hasChanges, !edit.trimmedLabel.isEmpty {
-                return .send(.editSheet(.presented(.saveTapped)))
-            }
+        case .edit(.presented(.delegate(.dismissed))):
             return .send(.editPopoverDismissed)
 
         default:
-            return reduceEditPopoverDismissedAndEditSheet(&state, action)
+            return reduceEditPopoverDismissedAndEdit(&state, action)
         }
     }
 
-    func reduceEditPopoverDismissedAndEditSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceEditPopoverDismissedAndEdit(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .editPopoverDismissed:
-            state.editPopover = nil
-            state.editSheet = nil
+            state.edit = nil
             return .none
 
-        case let .editSheet(.presented(.delegate(.updated(share)))):
+        case let .edit(.presented(.delegate(.updated(share)))):
             state.byMe[id: share.id] = share
-            state.editSheet = nil
-            state.editPopover = nil
+            state.edit = nil
             state.actionSuccessMessage = L10n.EditShare.saved
             state.sharesChanged()
             return .none
 
-        case .editSheet:
+        case .edit:
             return .none
 
         case .actionToastShown:
@@ -326,12 +308,12 @@ extension SharedFeature {
 
         case .detailDismissed:
             state.detail = nil
-            state.editSheet = nil
+            state.edit = nil
             return .none
 
         case let .detailShareSelected(id):
             if id != state.detail?.pushedShareID {
-                state.editSheet = nil
+                state.edit = nil
             }
             state.detail?.pushedShareID = id
             return .none
@@ -361,5 +343,14 @@ extension SharedFeature {
         default:
             return .none
         }
+    }
+
+    private func saveInline(
+        _ state: inout State,
+        _ share: Share,
+        _ change: EditShareFeature.InlineChange
+    ) -> Effect<Action> {
+        state.edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now, inline: change)
+        return .send(.edit(.presented(.saveTapped)))
     }
 }
