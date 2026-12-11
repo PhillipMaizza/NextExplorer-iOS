@@ -154,6 +154,10 @@ public extension BrowseFeature {
                 jsonCacheStore, BrowseFeature.officeExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
                 as: [String].self
             )?.value ?? []
+            isVersionsEnabled = ListCache.load(
+                jsonCacheStore, BrowseFeature.versionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
+                as: Bool.self
+            )?.value ?? false
             if directoryPath.isEmpty {
                 isPersonalSpaceEnabled = ListCache.load(
                     jsonCacheStore, BrowseFeature.personalSpaceCacheNamespace, serverURL: serverURL, scope: cacheScope,

@@ -290,6 +290,7 @@ extension BrowseFeature {
                 }
                 save(Self.personalSpaceCacheNamespace, features.isPersonalEnabled)
                 save(Self.userVolumesCacheNamespace, features.isUserVolumesEnabled)
+                save(Self.versionsCacheNamespace, features.isVersionsEnabled)
                 save(Self.archiveExtensionsCacheNamespace, archiveExtensions)
                 save(Self.officeExtensionsCacheNamespace, features.officeExtensions)
             },

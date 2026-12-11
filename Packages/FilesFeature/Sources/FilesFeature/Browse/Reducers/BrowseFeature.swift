@@ -274,6 +274,7 @@ public struct BrowseFeature {
     @Dependency(\.jsonCacheStore) var jsonCacheStore
     static let personalSpaceCacheNamespace = "personalSpace"
     static let userVolumesCacheNamespace = "userVolumes"
+    static let versionsCacheNamespace = "versions"
     static let folderSizeModeCacheNamespace = "folderSizeMode"
     static let archiveExtensionsCacheNamespace = "archiveExtensions"
     static let officeExtensionsCacheNamespace = "officeExtensions"

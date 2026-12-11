@@ -82,6 +82,25 @@ struct BrowseTabServerFeaturesTests {
         }
     }
 
+    @Test("Once the root has learned Versions is on, a folder opened later by any route starts with it")
+    func laterFoldersStartWithVersions() async {
+        let cache = JSONCacheStore.inMemory()
+        let store = TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL)) {
+            BrowseTabFeature()
+        } withDependencies: {
+            $0.jsonCacheStore = cache
+        }
+
+        await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
+            $0.root.serverFeatures = .versions
+        }
+        await store.finish()
+        let opened = withDependencies { $0.jsonCacheStore = cache } operation: {
+            BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.launch, title: "")
+        }
+        #expect(opened.isVersionsEnabled)
+    }
+
     struct LaunchAnswer: Sendable {
         let name: String
         let result: Result<BrowseResult, FilesClientError>

@@ -37,7 +37,7 @@ enum BrowseNavigation {
         var screen = BrowseFeature.State(serverURL: serverURL, directoryPath: item.id, title: item.name)
         screen.isKeptOffline = isKeptOffline
         screen.isShowingCachePaint = opener?.createdFolderIDs.contains(item.id) ?? false
-        screen.serverFeatures = opener?.serverFeatures ?? []
+        screen.isTrashAvailable = opener?.isTrashAvailable ?? false
         return screen
     }
 
@@ -64,13 +64,7 @@ enum BrowseNavigation {
 
     /// Opens `path` on top of the folders already open, so Back returns to where the user was.
     /// A folder already open is popped to; the root is no screen, so going there clears the stack.
-    static func push(
-        to path: String,
-        title: String,
-        serverURL: URL,
-        serverFeatures: BrowseFeature.State.ServerCapabilities = [],
-        stack: inout StackState<BrowseFeature.State>
-    ) {
+    static func push(to path: String, title: String, serverURL: URL, stack: inout StackState<BrowseFeature.State>) {
         if let open = stack.ids.last(where: { stack[id: $0]?.directoryPath == path }) {
             stack.pop(to: open)
             return
@@ -79,9 +73,7 @@ enum BrowseNavigation {
             stack.removeAll()
             return
         }
-        var screen = BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: title)
-        screen.serverFeatures = serverFeatures
-        stack.append(screen)
+        stack.append(BrowseFeature.State(serverURL: serverURL, directoryPath: path, title: title))
     }
 }
 

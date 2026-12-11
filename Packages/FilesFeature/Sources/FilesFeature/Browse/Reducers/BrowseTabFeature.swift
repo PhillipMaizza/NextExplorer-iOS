@@ -169,13 +169,7 @@ public struct BrowseTabFeature {
             case let .root(.delegate(.revealInFolder(path, title, itemID))),
                  let .path(.element(id: _, action: .delegate(.revealInFolder(path, title, itemID)))):
                 state.forwardStack = []
-                BrowseNavigation.push(
-                    to: path,
-                    title: title,
-                    serverURL: state.root.serverURL,
-                    serverFeatures: state.root.serverFeatures,
-                    stack: &state.path
-                )
+                BrowseNavigation.push(to: path, title: title, serverURL: state.root.serverURL, stack: &state.path)
                 state.reveal(.select(itemID))
                 return .none
 
@@ -296,13 +290,7 @@ public struct BrowseTabFeature {
 
             case let .navigateToItem(folder, title, itemID):
                 state.forwardStack = []
-                BrowseNavigation.push(
-                    to: folder,
-                    title: title,
-                    serverURL: state.root.serverURL,
-                    serverFeatures: state.root.serverFeatures,
-                    stack: &state.path
-                )
+                BrowseNavigation.push(to: folder, title: title, serverURL: state.root.serverURL, stack: &state.path)
                 guard let itemID else { return .none }
                 state.reveal(.open(itemID))
                 return .none
