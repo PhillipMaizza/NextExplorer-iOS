@@ -21,14 +21,13 @@ extension OfflineTabFeature {
     func resolveLocalFile(of row: OfflineTableRow) -> Effect<Action> {
         let item = row.inspectorItem
         let offlineFileStore = offlineFileStore
+        let localDownloadStore = localDownloadStore
         return .run { send in
             let resolved = await Task.detached(priority: .userInitiated) { () -> URL? in
                 switch row {
                 case .pinned where item.isDirectory: nil
                 case .pinned: offlineFileStore.localURLIgnoringStaleness(item)
-                case let .saved(download): FileManager.default.fileExists(atPath: download.url.path)
-                    ? download.url
-                    : nil
+                case let .saved(download): localDownloadStore.exists(download.url) ? download.url : nil
                 }
             }.value
             await send(.inspectedLocalFileResolved(rowID: row.id, resolved))

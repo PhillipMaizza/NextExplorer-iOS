@@ -29,6 +29,7 @@ public struct LegacyDownloadStore: Sendable {
     public var save: @Sendable (_ sourceURL: URL, _ fileName: String, _ scope: String) throws -> URL
     public var list: @Sendable (_ scope: String) throws -> [LocalDownload]
     public var delete: @Sendable (_ url: URL) throws -> Void
+    public var exists: @Sendable (_ url: URL) -> Bool
     /// Renames the local copy in place (same folder), returning its new URL. Local only, like
     /// `delete`: the server file is never touched.
     public var rename: @Sendable (_ url: URL, _ newName: String) throws -> URL
@@ -50,6 +51,7 @@ public struct LegacyDownloadStore: Sendable {
         save: @escaping @Sendable (_ sourceURL: URL, _ fileName: String, _ scope: String) throws -> URL,
         list: @escaping @Sendable (_ scope: String) throws -> [LocalDownload],
         delete: @escaping @Sendable (_ url: URL) throws -> Void,
+        exists: @escaping @Sendable (_ url: URL) -> Bool = { _ in false },
         rename: @escaping @Sendable (_ url: URL, _ newName: String) throws -> URL,
         recordOwner: @escaping @Sendable (_ accountID: String, _ scope: String) -> Void = { _, _ in },
         ownerScope: @escaping @Sendable (_ accountID: String) -> String? = { _ in nil },
@@ -60,6 +62,7 @@ public struct LegacyDownloadStore: Sendable {
         self.save = save
         self.list = list
         self.delete = delete
+        self.exists = exists
         self.rename = rename
         self.recordOwner = recordOwner
         self.ownerScope = ownerScope
@@ -76,6 +79,7 @@ extension LegacyDownloadStore: DependencyKey {
             save: { try disk.save($0, fileName: $1, scope: $2) },
             list: { try disk.list(scope: $0) },
             delete: { try FileManager.default.removeItem(at: $0) },
+            exists: { FileManager.default.fileExists(atPath: $0.path) },
             rename: { try SavedEarlierDisk.rename($0, to: $1) },
             recordOwner: { disk.recordOwner(accountID: $0, scope: $1) },
             ownerScope: { disk.ownerScope(accountID: $0) },

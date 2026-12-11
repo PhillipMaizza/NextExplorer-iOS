@@ -65,20 +65,20 @@ struct OfflineTabInspectorTests {
     }
 
     @Test
-    func aSavedFileResolvesOnlyWhileItExistsOnDisk() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let present = directory.appendingPathComponent("present.pdf")
-        try Data("x".utf8).write(to: present)
-        let missing = directory.appendingPathComponent("missing.pdf")
+    func aSavedFileResolvesOnlyWhileItExistsOnDisk() async {
+        let present = URL(fileURLWithPath: "/saved/present.pdf")
+        let missing = URL(fileURLWithPath: "/saved/missing.pdf")
         let presentRow = OfflineTableRow.saved(
             LocalDownload(url: present, fileName: "present.pdf", size: 1, modifiedDate: MockDate.date)
         )
         let missingRow = OfflineTableRow.saved(
             LocalDownload(url: missing, fileName: "missing.pdf", size: 1, modifiedDate: MockDate.date)
         )
-        let store = TestStore(initialState: inspectedState(presentRow)) { OfflineTabFeature() }
+        let store = TestStore(initialState: inspectedState(presentRow)) {
+            OfflineTabFeature()
+        } withDependencies: {
+            $0.localDownloadStore.exists = { $0 == present }
+        }
 
         await store.send(.inspectedLocalFileRequested(presentRow))
         await store.receive(\.inspectedLocalFileResolved) {
