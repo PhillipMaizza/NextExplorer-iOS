@@ -149,7 +149,7 @@ struct SettingsProfileSection: View {
         Section {
             if store.user.isAdmin {
                 DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
-                    store.send(.serverDetailsButtonTapped)
+                    store.send(.admin(.paneOpened(.server)))
                 }
                 .disabled(store.isSigningOut)
             } else {
@@ -175,19 +175,19 @@ struct SettingsServerAdminSection: View {
         if store.user.isAdmin {
             Section {
                 DSNavigationRow(title: L10n.Settings.rowThumbnails, icon: IconKit.photo) {
-                    store.send(.thumbnailSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.thumbnails)))
                 }
                 DSNavigationRow(title: L10n.UploadSettings.navigationTitle, icon: IconKit.upload) {
-                    store.send(.uploadSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.uploads)))
                 }
                 DSNavigationRow(title: L10n.FolderSizeSettings.navigationTitle, icon: IconKit.folder) {
-                    store.send(.folderSizeSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.folderSize)))
                 }
                 DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
-                    store.send(.searchIndexSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.searchIndex)))
                 }
                 DSNavigationRow(title: L10n.FfmpegSettings.navigationTitle, icon: IconKit.film) {
-                    store.send(.ffmpegSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.ffmpeg)))
                 }
             } header: {
                 AdminGroupHeader(title: L10n.Settings.sectionFiles)
@@ -195,13 +195,13 @@ struct SettingsServerAdminSection: View {
             .listRowBackground(Color.backgroundSecondary)
             Section {
                 DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
-                    store.send(.accessRulesButtonTapped)
+                    store.send(.admin(.paneOpened(.accessRules)))
                 }
                 DSNavigationRow(title: L10n.TrashSettings.navigationTitle, icon: IconKit.delete) {
-                    store.send(.trashSettingsButtonTapped)
+                    store.send(.admin(.paneOpened(.trash)))
                 }
                 DSNavigationRow(title: L10n.VersionedFiles.navigationTitle, icon: IconKit.archiveDocument) {
-                    store.send(.versionedFilesButtonTapped)
+                    store.send(.admin(.paneOpened(.versions)))
                 }
             } header: {
                 AdminGroupHeader(title: L10n.Settings.adminGroupAccess)
@@ -209,10 +209,10 @@ struct SettingsServerAdminSection: View {
             .listRowBackground(Color.backgroundSecondary)
             Section {
                 DSNavigationRow(title: L10n.ActivityLog.navigationTitle, icon: IconKit.time) {
-                    store.send(.activityLogButtonTapped)
+                    store.send(.admin(.paneOpened(.activity)))
                 }
                 DSNavigationRow(title: L10n.ServerTools.navigationTitle, icon: IconKit.gearshape) {
-                    store.send(.serverToolsButtonTapped)
+                    store.send(.admin(.paneOpened(.serverTools)))
                 }
             } header: {
                 AdminGroupHeader(title: L10n.Settings.adminGroupMonitoring)

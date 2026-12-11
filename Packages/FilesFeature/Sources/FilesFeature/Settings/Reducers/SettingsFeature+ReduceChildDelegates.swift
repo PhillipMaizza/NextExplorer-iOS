@@ -9,48 +9,38 @@ import NetworkClient
 import ShareUploads
 
 extension SettingsFeature {
-    func reduceAdminPaneLeftAndOfflineDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceChildDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .adminPaneLeft(pane):
-            switch pane {
-            case .server: state.serverDetails = nil
-            case .users: state.userManagement = nil
-            case .thumbnails: state.thumbnailSettings = nil
-            case .accessRules: state.accessRules = nil
-            case .uploads: state.uploadSettings = nil
-            case .searchIndex: state.searchIndexSettings = nil
-            case .folderSize: state.folderSizeSettings = nil
-            case .ffmpeg: state.ffmpegSettings = nil
-            case .activity: state.activityLog = nil
-            case .trash: state.trashSettings = nil
-            case .versions: state.versionedFiles = nil
-            case .serverTools: state.serverTools = nil
-            }
-            return .none
+        case .storage(.delegate(.allDownloadsRemoved)):
+            .send(.delegate(.allDownloadsRemoved))
 
         case let .offline(.delegate(.startOfflineDownload(items))):
-            return .send(.delegate(.startOfflineDownload(items)))
+            .send(.delegate(.startOfflineDownload(items)))
 
         case .offline(.delegate(.cancelOfflineDownload)):
-            return .send(.delegate(.cancelOfflineDownload))
+            .send(.delegate(.cancelOfflineDownload))
 
         case .offline(.delegate(.openDownloadQueue)):
-            return .send(.delegate(.openDownloadQueue))
+            .send(.delegate(.openDownloadQueue))
 
         case .offline(.delegate(.resyncOffline)):
-            return .send(.delegate(.resyncOffline))
+            .send(.delegate(.resyncOffline))
 
         case .offline(.delegate(.removeOfflineFiles)):
-            return .send(.delegate(.removeOfflineFiles))
+            .send(.delegate(.removeOfflineFiles))
 
         case .offline(.delegate(.offlineRootsRemoved)):
-            return .send(.delegate(.offlineRootsRemoved))
+            .send(.delegate(.offlineRootsRemoved))
 
-        case .offline:
-            return .none
+        case .macCategorySelected, .categoryLeft, .selectionDiscardConfirmed, .selectionDiscardCancelled,
+             .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesTapped, .promptDismissed:
+            reduceMacWindow(&state, action)
+
+        case .serverInfo, .preferences, .storage, .offline, .security, .account, .admin:
+            .none
 
         default:
-            return reduceTipJarButtonAndPagesChanged(&state, action)
+            reduceTipJarButtonAndPagesChanged(&state, action)
         }
     }
 

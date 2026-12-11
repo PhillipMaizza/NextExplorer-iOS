@@ -14,27 +14,27 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         arguments: [
             SavedPane(
                 open: { $0.thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: $1) },
-                saved: .thumbnailSettings(.presented(.delegate(.saved)))
+                saved: .admin(.thumbnailSettings(.presented(.delegate(.saved))))
             ),
             SavedPane(
                 open: { $0.accessRules = AccessRulesFeature.State(serverURL: $1) },
-                saved: .accessRules(.presented(.delegate(.saved)))
+                saved: .admin(.accessRules(.presented(.delegate(.saved))))
             ),
             SavedPane(
                 open: { $0.uploadSettings = UploadSettingsFeature.State(serverURL: $1) },
-                saved: .uploadSettings(.presented(.delegate(.saved)))
+                saved: .admin(.uploadSettings(.presented(.delegate(.saved))))
             ),
             SavedPane(
                 open: { $0.ffmpegSettings = FFmpegSettingsFeature.State(serverURL: $1) },
-                saved: .ffmpegSettings(.presented(.delegate(.saved)))
+                saved: .admin(.ffmpegSettings(.presented(.delegate(.saved))))
             ),
             SavedPane(
                 open: { $0.searchIndexSettings = SearchIndexSettingsFeature.State(serverURL: $1) },
-                saved: .searchIndexSettings(.presented(.delegate(.saved)))
+                saved: .admin(.searchIndexSettings(.presented(.delegate(.saved))))
             ),
             SavedPane(
                 open: { $0.folderSizeSettings = FolderSizeSettingsFeature.State(serverURL: $1) },
-                saved: .folderSizeSettings(.presented(.delegate(.saved)))
+                saved: .admin(.folderSizeSettings(.presented(.delegate(.saved))))
             ),
         ]
     )
@@ -46,7 +46,7 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         await store.send(pane.saved) {
             $0.savedToast = L10n.Settings.changesSaved
         }
-        await store.send(.savedToastShown) { $0.savedToast = nil }
+        await store.send(.admin(.savedToastShown)) { $0.savedToast = nil }
     }
 
     @Test("Saving the trash settings confirms it once")
@@ -60,14 +60,14 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
             $0.filesClient.listUsers = { _ in [] }
         }
 
-        await store.send(.trashSettings(.presented(.saveResponse(.success(
+        await store.send(.admin(.trashSettings(.presented(.saveResponse(.success(
             TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
-        ))))) {
+        )))))) {
             $0.savedToast = L10n.Settings.changesSaved
             $0.trashSettings?.phase = .loaded
             $0.trashSettings?.zonesPhase = .loading
         }
-        await store.receive(\.trashSettings.presented.zonesResponse.success) {
+        await store.receive(\.admin.trashSettings.presented.zonesResponse.success) {
             $0.trashSettings?.zonesPhase = .loaded
         }
     }
@@ -82,16 +82,16 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
             $0.filesClient.fetchActivity = { _, _, _ in ActivityPage(events: [], nextBefore: nil) }
         }
 
-        await store.send(.activityLog(.presented(.saveSettingsResponse(.success(
+        await store.send(.admin(.activityLog(.presented(.saveSettingsResponse(.success(
             ActivitySettings(isEnabled: true, retentionDays: 30)
-        ))))) {
+        )))))) {
             $0.savedToast = L10n.Settings.changesSaved
             $0.activityLog?.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
             $0.activityLog?.draft.isEnabled = true
             $0.activityLog?.draft.retentionText = "30"
             $0.activityLog?.phase = .loading
         }
-        await store.receive(\.activityLog.presented.pageResponse) {
+        await store.receive(\.admin.activityLog.presented.pageResponse) {
             $0.activityLog?.phase = .loaded
         }
     }

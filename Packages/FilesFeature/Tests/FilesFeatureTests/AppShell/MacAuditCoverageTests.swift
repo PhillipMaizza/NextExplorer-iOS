@@ -198,13 +198,13 @@ import TestUtils
                 SettingsFeature()
             }
 
-            await store.send(.adminPaneLeft(.users)) {
+            await store.send(.admin(.paneLeft(.users))) {
                 $0.userManagement = nil
             }
-            await store.send(.adminPaneLeft(.server)) {
+            await store.send(.admin(.paneLeft(.server))) {
                 $0.serverDetails = nil
             }
-            await store.send(.adminPaneLeft(.thumbnails))
+            await store.send(.admin(.paneLeft(.thumbnails)))
         }
 
         @Test("A save requested from a search preview reaches the app shell")

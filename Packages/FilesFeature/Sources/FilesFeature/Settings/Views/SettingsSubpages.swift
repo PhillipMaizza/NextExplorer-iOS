@@ -184,7 +184,7 @@ struct SettingsMenuSection<Footer: View>: View {
                 store.send(.offline(.offlineDownloadButtonTapped))
             }
         case .administration: onOpen(.administration)
-        case .users: store.send(.userManagementButtonTapped)
+        case .users: store.send(.admin(.paneOpened(.users)))
         case .developers: store.send(.security(.apiTokensButtonTapped))
         case .support: onOpen(.support)
         case .legal: onOpen(.legal)

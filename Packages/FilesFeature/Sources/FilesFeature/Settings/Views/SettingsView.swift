@@ -171,7 +171,7 @@ struct SettingsView: View {
     private func serverDetailsDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.serverDetails,
-            action: \.serverDetails
+            action: \.admin.serverDetails
         )) { serverDetailsStore in
             ServerDetailsView(store: serverDetailsStore)
         }
@@ -207,7 +207,7 @@ struct SettingsView: View {
     private func userManagementDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.userManagement,
-            action: \.userManagement
+            action: \.admin.userManagement
         )) { userManagementStore in
             UserManagementView(store: userManagementStore)
         }
@@ -334,7 +334,7 @@ struct SettingsView: View {
             set: { newValue in
                 userManagementToast = newValue
                 if newValue == nil {
-                    store.send(.userManagement(.presented(.toastDismissed)))
+                    store.send(.admin(.userManagement(.presented(.toastDismissed))))
                 }
             }
         )

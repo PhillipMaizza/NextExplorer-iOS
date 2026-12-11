@@ -163,35 +163,8 @@ public struct SettingsFeature {
     public enum Action: Sendable {
         case onAppear
         case pagesChanged([SettingsPage])
-        case userManagementButtonTapped
-        case userManagement(PresentationAction<UserManagementFeature.Action>)
         case accountSettingsTapped
         case categoryPathChanged([SettingsCategory])
-        case serverDetailsButtonTapped
-        case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
-        case thumbnailSettingsButtonTapped
-        case thumbnailSettings(PresentationAction<ThumbnailSettingsFeature.Action>)
-        case uploadSettingsButtonTapped
-        case uploadSettings(PresentationAction<UploadSettingsFeature.Action>)
-        case serverToolsButtonTapped
-        case serverTools(PresentationAction<ServerToolsFeature.Action>)
-        case ffmpegSettingsButtonTapped
-        case ffmpegSettings(PresentationAction<FFmpegSettingsFeature.Action>)
-        case searchIndexSettingsButtonTapped
-        case searchIndexSettings(PresentationAction<SearchIndexSettingsFeature.Action>)
-        case folderSizeSettingsButtonTapped
-        case folderSizeSettings(PresentationAction<FolderSizeSettingsFeature.Action>)
-        case activityLogButtonTapped
-        case activityLog(PresentationAction<ActivityLogFeature.Action>)
-        case trashSettingsButtonTapped
-        case trashSettings(PresentationAction<TrashSettingsFeature.Action>)
-        case versionedFilesButtonTapped
-        case versionedFiles(PresentationAction<VersionedFilesFeature.Action>)
-        case accessRulesButtonTapped
-        case accessRules(PresentationAction<AccessRulesFeature.Action>)
-        /// The Mac Settings window left an admin pane (another category, or the window closed):
-        /// it is released so coming back loads it fresh.
-        case adminPaneLeft(AdminPane)
         case macCategorySelected(SettingsCategory)
         case categoryLeft(SettingsCategory)
         case selectionDiscardConfirmed
@@ -206,13 +179,13 @@ public struct SettingsFeature {
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
-        case savedToastShown
         case serverInfo(ServerInfoFeature.Action)
         case preferences(FilePreferencesFeature.Action)
         case storage(LocalStorageFeature.Action)
         case offline(OfflineSettingsFeature.Action)
         case security(AccountSecurityFeature.Action)
         case account(AccountSwitcherFeature.Action)
+        case admin(AdminSettingsFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -264,47 +237,12 @@ public struct SettingsFeature {
         Scope(state: \.accountContext, action: \.account) {
             AccountSwitcherFeature()
         }
+        Scope(state: \.adminContext, action: \.admin) {
+            AdminSettingsFeature()
+        }
         Reduce(reduceSettings)
-            .ifLet(\.$userManagement, action: \.userManagement) {
-                UserManagementFeature()
-            }
-            .ifLet(\.$serverDetails, action: \.serverDetails) {
-                ServerDetailsFeature()
-            }
-            .ifLet(\.$thumbnailSettings, action: \.thumbnailSettings) {
-                ThumbnailSettingsFeature()
-            }
-            .ifLet(\.$accessRules, action: \.accessRules) {
-                AccessRulesFeature()
-            }
             .ifLet(\.$tipJar, action: \.tipJar) {
                 TipJarFeature()
-            }
-        EmptyReducer()
-            .ifLet(\.$uploadSettings, action: \.uploadSettings) {
-                UploadSettingsFeature()
-            }
-            .ifLet(\.$ffmpegSettings, action: \.ffmpegSettings) {
-                FFmpegSettingsFeature()
-            }
-            .ifLet(\.$serverTools, action: \.serverTools) {
-                ServerToolsFeature()
-            }
-            .ifLet(\.$searchIndexSettings, action: \.searchIndexSettings) {
-                SearchIndexSettingsFeature()
-            }
-            .ifLet(\.$folderSizeSettings, action: \.folderSizeSettings) {
-                FolderSizeSettingsFeature()
-            }
-        EmptyReducer()
-            .ifLet(\.$activityLog, action: \.activityLog) {
-                ActivityLogFeature()
-            }
-            .ifLet(\.$trashSettings, action: \.trashSettings) {
-                TrashSettingsFeature()
-            }
-            .ifLet(\.$versionedFiles, action: \.versionedFiles) {
-                VersionedFilesFeature()
             }
     }
 }
