@@ -15,6 +15,7 @@ public struct OfflineSettingsFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case appeared
         case offlineDownloadButtonTapped
         case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
         case offlineManageButtonTapped
@@ -55,15 +56,34 @@ public struct OfflineSettingsFeature {
             }
     }
 
-    func load() -> Effect<Action> {
+    private func load() -> Effect<Action> {
         let offlineFileStore = offlineFileStore
         return .run { send in
             await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
         }
     }
 
+    func reduceSize(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .refreshOfflineSize:
+            return load().cancellable(id: CancelID.offlineSize, cancelInFlight: true)
+
+        case let .offlineSizeResponse(size):
+            state.offlineSize = size
+            return .none
+
+        case .appeared, .offlineDownloadButtonTapped, .offlineSelection, .offlineManageButtonTapped, .offlineManage,
+             .cancelOfflineDownloadTapped, .openDownloadQueueTapped, .resyncOfflineTapped, .removeOfflineTapped,
+             .removeOfflineCancelled, .removeOfflineConfirmed, .delegate:
+            return .none
+        }
+    }
+
     func reduceOffline(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .appeared:
+            return load()
+
         case .offlineDownloadButtonTapped:
             state.offlineSelection = OfflineSelectionFeature.State(serverURL: state.serverURL)
             return .none
@@ -105,15 +125,8 @@ public struct OfflineSettingsFeature {
             state.offlineSize = 0
             return .send(.delegate(.removeOfflineFiles))
 
-        case .refreshOfflineSize:
-            return load().cancellable(id: CancelID.offlineSize, cancelInFlight: true)
-
-        case let .offlineSizeResponse(size):
-            state.offlineSize = size
-            return .none
-
-        case .offlineSelection, .offlineManage, .delegate:
-            return .none
+        default:
+            return reduceSize(&state, action)
         }
     }
 }

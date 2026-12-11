@@ -96,7 +96,7 @@ struct MainTabSidebar: View {
 
         private var sidebarProfile: some View {
             Button {
-                store.send(.settings(.accountPanelChanged(isAccountOpen ? .closed : .accounts)))
+                store.send(.settings(.account(.accountPanelChanged(isAccountOpen ? .closed : .accounts))))
             } label: { accountLabel }
                 .buttonStyle(.plain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)

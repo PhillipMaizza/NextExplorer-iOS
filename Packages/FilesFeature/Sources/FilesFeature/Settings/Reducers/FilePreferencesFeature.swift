@@ -41,7 +41,7 @@ public struct FilePreferencesFeature {
             }
     }
 
-    func fetchPreferences(serverURL: URL) -> Effect<Action> {
+    private func fetchPreferences(serverURL: URL) -> Effect<Action> {
         let filesClient = filesClient
         let cacheScope = cacheScope
         let askingScope = cacheScope.current()

@@ -104,7 +104,7 @@
 
         private func closeAccountPanel() {
             guard store.settings.accountPanel.isOpen else { return }
-            store.send(.settings(.accountPanelChanged(.closed)))
+            store.send(.settings(.account(.accountPanelChanged(.closed))))
         }
 
         private func toggleSidebar() {

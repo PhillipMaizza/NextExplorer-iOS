@@ -1,41 +1,209 @@
 import ComposableArchitecture
 import CoreModels
+import FilesClient
 @testable import FilesFeature
+import Foundation
+import ShareUploads
 import Testing
+import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
 struct LocalStorageFeatureTests {
-    private func state() -> LocalStorageFeature.State {
-        LocalStorageFeature.State(
+    private let scope = "account-a"
+
+    private nonisolated static func download(_ name: String, size: Int64) -> LocalDownload {
+        LocalDownload(
+            url: URL(fileURLWithPath: "/tmp/\(name)"),
+            fileName: name,
+            size: size,
+            modifiedDate: MockDate.date
+        )
+    }
+
+    private func makeStore(
+        downloads: LocalStorageFeature.State? = nil,
+        configure: @escaping (inout DependencyValues) -> Void = { _ in }
+    ) -> TestStoreOf<LocalStorageFeature> {
+        let state = downloads ?? LocalStorageFeature.State(
             hasDownloads: true,
             downloadsSize: 0,
             cacheSize: 0,
             removeAllDownloadsPhase: .idle,
             clearCachePhase: .idle
         )
+        state.$downloadScope.withLock { $0 = scope }
+        return TestStore(initialState: state) {
+            LocalStorageFeature()
+        } withDependencies: {
+            $0.cacheScope.current = { [scope] in scope }
+            configure(&$0)
+        }
     }
 
     @Test
-    func theConfirmationsAskAndCancelWithoutTouchingTheStores() async {
-        let store = TestStore(initialState: state()) {
-            LocalStorageFeature()
+    func appearingReadsTheDownloadsThenTheCacheSize() async {
+        let listed = LockIsolated<[String]>([])
+        let store = makeStore {
+            $0.localDownloadStore.list = { scope in
+                listed.withValue { $0.append(scope) }
+                return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+            }
+            $0.previewCacheStore.size = { _ in 1000 }
+            $0.directoryCacheStore = .inMemory()
+            $0.directoryCacheStore.totalSizeBytes = { 100 }
+            $0.jsonCacheStore = .inMemory()
+            $0.jsonCacheStore.totalSizeBytes = { 10 }
+            $0.localThumbnailStore.totalSizeBytes = { 1 }
         }
 
-        await store.send(.removeAllDownloadsTapped) {
-            $0.removeAllDownloadsPhase = .confirming
+        await store.send(.appeared)
+        await store.receive(\.hasDownloadsResponse)
+        await store.receive(\.downloadsSizeResponse) { $0.downloadsSize = 30 }
+        await store.receive(\.cacheSizeResponse) { $0.cacheSize = 1111 }
+
+        #expect(listed.value == [scope])
+    }
+
+    @Test
+    func appearingWithAnUnreadableDownloadsFolderShowsNoDownloads() async {
+        let store = makeStore {
+            $0.localDownloadStore.list = { _ in throw FilesClientError.offline }
+            $0.previewCacheStore.size = { _ in 0 }
+            $0.directoryCacheStore = .inMemory()
+            $0.jsonCacheStore = .inMemory()
+            $0.localThumbnailStore.totalSizeBytes = { 0 }
         }
-        await store.send(.removeAllDownloadsCancelled) {
+
+        await store.send(.appeared)
+        await store.receive(\.hasDownloadsResponse) { $0.hasDownloads = false }
+        await store.receive(\.downloadsSizeResponse)
+        await store.receive(\.cacheSizeResponse)
+    }
+
+    @Test
+    func theResponsesFillInTheSizes() async {
+        let store = makeStore()
+
+        await store.send(.hasDownloadsResponse(false)) { $0.hasDownloads = false }
+        await store.send(.downloadsSizeResponse(5)) { $0.downloadsSize = 5 }
+        await store.send(.cacheSizeResponse(7)) { $0.cacheSize = 7 }
+    }
+
+    @Test
+    func removingAllDownloadsAsksFirstAndCanBeCancelled() async {
+        let store = makeStore()
+
+        await store.send(.removeAllDownloadsTapped) { $0.removeAllDownloadsPhase = .confirming }
+        await store.send(.removeAllDownloadsCancelled) { $0.removeAllDownloadsPhase = .idle }
+    }
+
+    @Test
+    func confirmingDeletesEveryDownloadOfThisAccountAndTellsTheParent() async {
+        let listed = LockIsolated<[String]>([])
+        let deleted = LockIsolated<[URL]>([])
+        let store = makeStore {
+            $0.localDownloadStore.list = { scope in
+                listed.withValue { $0.append(scope) }
+                return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+            }
+            $0.localDownloadStore.delete = { url in deleted.withValue { $0.append(url) } }
+        }
+
+        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.receive(\.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
+            $0.hasDownloads = false
+            $0.downloadsSize = 0
         }
-        await store.send(.cacheSizeResponse(7)) {
-            $0.cacheSize = 7
+        await store.receive(\.delegate, .allDownloadsRemoved)
+
+        #expect(listed.value == [scope])
+        #expect(deleted.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
+    }
+
+    @Test
+    func aDownloadThatCannotBeDeletedDoesNotStopTheRest() async {
+        let attempted = LockIsolated<[URL]>([])
+        let store = makeStore {
+            $0.localDownloadStore.list = { _ in [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)] }
+            $0.localDownloadStore.delete = { url in
+                attempted.withValue { $0.append(url) }
+                if url.lastPathComponent == "a.pdf" {
+                    throw FilesClientError.offline
+                }
+            }
         }
-        await store.send(.clearCacheTapped) {
-            $0.clearCachePhase = .confirming
+
+        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.receive(\.removeAllDownloadsResponse) {
+            $0.removeAllDownloadsPhase = .idle
+            $0.hasDownloads = false
         }
-        await store.send(.clearCacheCancelled) {
+        await store.receive(\.delegate, .allDownloadsRemoved)
+
+        #expect(attempted.value.count == 2)
+    }
+
+    @Test
+    func removingWithAnUnreadableFolderStillFinishes() async {
+        let store = makeStore {
+            $0.localDownloadStore.list = { _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.receive(\.removeAllDownloadsResponse) {
+            $0.removeAllDownloadsPhase = .idle
+            $0.hasDownloads = false
+        }
+        await store.receive(\.delegate, .allDownloadsRemoved)
+    }
+
+    @Test
+    func clearingTheCacheAsksFirstAndCanBeCancelled() async {
+        let store = makeStore()
+
+        await store.send(.clearCacheTapped) { $0.clearCachePhase = .confirming }
+        await store.send(.clearCacheCancelled) { $0.clearCachePhase = .idle }
+    }
+
+    @Test
+    func confirmingClearsOnlyTheActiveAccountAndResetsTheSize() async {
+        let previewClears = LockIsolated<[String]>([])
+        let thumbnailClears = LockIsolated<[String]>([])
+        let store = makeStore {
+            $0.localThumbnailStore.clearScope = { scope in thumbnailClears.withValue { $0.append(scope) } }
+            $0.previewCacheStore.clearAccount = { scope in previewClears.withValue { $0.append(scope) } }
+        }
+        await store.send(.cacheSizeResponse(4096)) { $0.cacheSize = 4096 }
+
+        await store.send(.clearCacheConfirmed) { $0.clearCachePhase = .running }
+        await store.receive(\.clearCacheResponse) {
             $0.clearCachePhase = .idle
+            $0.cacheSize = 0
         }
+
+        #expect(previewClears.value == [scope])
+        #expect(thumbnailClears.value == [scope])
+    }
+
+    @Test
+    func theCacheSizeCountsThePreviewsTheSavedCopiesAndTheSeededThumbnails() {
+        var uploadThumbnails = LocalThumbnailStore.testValue
+        uploadThumbnails.totalSizeBytes = { 512 }
+        var directories = DirectoryCacheStore.inMemory()
+        directories.totalSizeBytes = { 64 }
+        var lists = JSONCacheStore.inMemory()
+        lists.totalSizeBytes = { 8 }
+
+        let size = LocalStorageFeature.cacheSizeBytes(
+            scope: scope,
+            preview: PreviewCacheStore(size: { _ in 1024 }, clear: {}, clearAccount: { _ in }),
+            directories: directories,
+            lists: lists,
+            uploadThumbnails: uploadThumbnails
+        )
+
+        #expect(size == 1024 + 512 + 64 + 8)
     }
 }

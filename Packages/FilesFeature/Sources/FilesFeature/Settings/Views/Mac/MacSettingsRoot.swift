@@ -60,7 +60,7 @@
                     } tools: {
                         RegularSettingsHeaderTools(
                             tools: store.state.headerTools(for: visibleSelection),
-                            onAddAccount: { store.send(.addAccountTapped(on: $0)) },
+                            onAddAccount: { store.send(.account(.addAccountTapped(on: $0))) },
                             onTap: { store.send($0) }
                         )
                     }

@@ -25,15 +25,30 @@ extension SettingsFeature {
             state.categoryPath = [.accounts]
             return .none
 
-        case let .accountPanelChanged(panel):
-            state.accountPanel = panel
-            return .none
+        case .account(.delegate(.signOut)):
+            return .send(.delegate(.signOutButtonTapped))
+
+        case let .account(.delegate(.switchRequested(id))):
+            guard !state.hasUnsavedAdminChanges else {
+                state.accountPendingSwitch = id
+                return .none
+            }
+            return .send(.delegate(.switchAccount(id)))
+
+        case let .account(.delegate(.switchAccount(id))):
+            return .send(.delegate(.switchAccount(id)))
+
+        case let .account(.delegate(.removeAccount(id))):
+            return .send(.delegate(.removeAccount(id)))
+
+        case let .account(.delegate(.addAccountRequested(serverURL))):
+            return .send(.delegate(.addAccountRequested(on: serverURL)))
 
         case let .categoryPathChanged(path):
             state.categoryPath = path
             return .none
 
-        case .security:
+        case .security, .account:
             return .none
 
         default:

@@ -34,23 +34,11 @@ struct SettingsClientCertificateTests {
         TestStore(initialState: state) { SettingsFeature() }
     }
 
-    // The appearance fan out (downloads, caches, offline size, certificate, preferences, branding) starts
-    // several effects whose answers arrive in no fixed order, so the lookup itself is covered by the
-    // origin the reducer derives and by delivering its answer, not by running `onAppear` end to end.
-
     @Test
-    @available(*, deprecated, message: "Calls the reducer directly to leave out the rest of the onAppear fan out.")
     func theRowLooksTheCertificateUpForThisServersHostAndPort() async {
         let asked = LockIsolated<[ClientCertificateOrigin]>([])
         let store = TestStore(initialState: state(status: .loading)) {
-            Reduce<SettingsFeature.State, SettingsFeature.Action> { state, action in
-                switch action {
-                case .onAppear:
-                    AccountSecurityFeature().lookUpCertificate(state.securityContext)
-                        .map(SettingsFeature.Action.security)
-                default: SettingsFeature().reduce(into: &state, action: action)
-                }
-            }
+            SettingsFeature()
         } withDependencies: {
             $0.clientCertificateClient.summary = { origin in
                 asked.withValue { $0.append(origin) }
@@ -58,7 +46,7 @@ struct SettingsClientCertificateTests {
             }
         }
 
-        await store.send(.onAppear)
+        await store.send(.security(.appeared))
         await store
             .receive(\.security.clientCertificateStatusLoaded) { $0.clientCertificateStatus = .installed(summary) }
 

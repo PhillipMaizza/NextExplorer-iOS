@@ -66,8 +66,8 @@ struct AccountSwitchPanel: View {
                 ForEach(store.accountRows) { account in
                     AccountSwitchRow(
                         account: account,
-                        onSwitch: { dismissThen { store.send(.switchAccountTapped(account.id)) } },
-                        onRemove: { confirm(.removeAccountTapped(account)) }
+                        onSwitch: { dismissThen { store.send(.account(.switchAccountTapped(account.id))) } },
+                        onRemove: { confirm(.account(.removeAccountTapped(account))) }
                     )
                 }
             }
@@ -83,8 +83,8 @@ struct AccountSwitchPanel: View {
 
     private var addAccount: some View {
         #if os(macOS)
-            AccountAddRow(isShown: isAddPageShown) { store.send(.accountPanelChanged(.addAccount)) }
-                .onHoverEnter { store.send(.accountPanelChanged(.addAccount)) }
+            AccountAddRow(isShown: isAddPageShown) { store.send(.account(.accountPanelChanged(.addAccount))) }
+                .onHoverEnter { store.send(.account(.accountPanelChanged(.addAccount))) }
                 .overlay(alignment: .bottomLeading) {
                     if isAddPageShown {
                         addChoices
@@ -96,14 +96,14 @@ struct AccountSwitchPanel: View {
                     }
                 }
         #else
-            AccountAddRow(isShown: false) { store.send(.accountPanelChanged(.addAccount)) }
+            AccountAddRow(isShown: false) { store.send(.account(.accountPanelChanged(.addAccount))) }
         #endif
     }
 
     #if os(iOS)
         private var addPage: some View {
             VStack(alignment: .leading, spacing: .space4) {
-                Button { store.send(.accountPanelChanged(.accounts)) } label: {
+                Button { store.send(.account(.accountPanelChanged(.accounts))) } label: {
                     HStack(spacing: .space8) {
                         IconKit.back
                             .iconFrame(.iconXSmall)
@@ -130,7 +130,7 @@ struct AccountSwitchPanel: View {
             let showsHeader = false
         #endif
         return AddAccountChoiceList(servers: store.accountRows.servers, showsHeader: showsHeader) { serverURL in
-            dismissThen { store.send(.addAccountTapped(on: serverURL)) }
+            dismissThen { store.send(.account(.addAccountTapped(on: serverURL))) }
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel(L10n.MacSettings.addAccountOnHeader)
@@ -150,7 +150,7 @@ struct AccountSwitchPanel: View {
                 title: L10n.Settings.signOutButton,
                 tone: .negative
             ) {
-                confirm(.signOutButtonTapped)
+                confirm(.account(.signOutButtonTapped))
             }
         }
     }
@@ -171,7 +171,7 @@ struct AccountSwitchPanel: View {
     private func collapseAddMenu() {
         #if os(macOS)
             if isAddPageShown {
-                store.send(.accountPanelChanged(.accounts))
+                store.send(.account(.accountPanelChanged(.accounts)))
             }
         #endif
     }

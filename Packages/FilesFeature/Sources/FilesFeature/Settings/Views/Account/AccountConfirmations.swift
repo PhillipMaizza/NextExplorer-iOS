@@ -84,8 +84,8 @@ struct AccountConfirmations: ViewModifier {
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
             isConfirmLoading: store.isSigningOut,
-            onConfirm: { store.send(.confirmSignOutTapped) },
-            onDismiss: { store.send(.cancelSignOutTapped) }
+            onConfirm: { store.send(.account(.confirmSignOutTapped)) },
+            onDismiss: { store.send(.account(.cancelSignOutTapped)) }
         )
     }
 
@@ -97,8 +97,8 @@ struct AccountConfirmations: ViewModifier {
             confirmTitle: L10n.Settings.signOutButton,
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
-            onConfirm: { store.send(.removeAccountConfirmed) },
-            onDismiss: { store.send(.removeAccountCancelled) }
+            onConfirm: { store.send(.account(.removeAccountConfirmed)) },
+            onDismiss: { store.send(.account(.removeAccountCancelled)) }
         )
     }
 
@@ -110,8 +110,8 @@ struct AccountConfirmations: ViewModifier {
             confirmTitle: L10n.EditShare.discard,
             dismissTitle: L10n.EditShare.keepEditing,
             role: .destructive,
-            onConfirm: { store.send(.switchDiscardingChangesConfirmed) },
-            onDismiss: { store.send(.switchDiscardingChangesCancelled) }
+            onConfirm: { store.send(.account(.switchDiscardingChangesConfirmed)) },
+            onDismiss: { store.send(.account(.switchDiscardingChangesCancelled)) }
         )
     }
 

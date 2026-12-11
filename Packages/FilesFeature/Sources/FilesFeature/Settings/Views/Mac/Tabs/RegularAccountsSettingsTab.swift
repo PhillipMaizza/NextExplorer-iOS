@@ -83,11 +83,11 @@ struct RegularAccountsSettingsTab: View {
     private func accountActions(_ account: AccountSummary) -> some View {
         HStack(spacing: .space8) {
             if !account.isActive {
-                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountTapped(account.id))) }
                     .buttonStyle(.regularDS(.primary))
             }
             Button(L10n.MacSettings.signOut, role: .destructive) {
-                store.send(account.isActive ? .signOutButtonTapped : .removeAccountTapped(account))
+                store.send(account.isActive ? .account(.signOutButtonTapped) : .account(.removeAccountTapped(account)))
             }
             .buttonStyle(.regularDS(.secondary))
         }
@@ -126,7 +126,7 @@ private struct RegularAccountRow: View {
             if account.isActive {
                 DSChip(text: L10n.Settings.badgeActive, tone: .green)
             } else if !isSelected {
-                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountTapped(account.id))) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
                     .fixedSize()
             }
@@ -148,14 +148,14 @@ private struct RegularAccountRow: View {
         )
         .accessibilityActions {
             if !account.isActive {
-                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountTapped(account.id))) }
             }
         }
         .contextMenu {
             if !account.isActive {
-                Button(L10n.MacSettings.switchAccount) { store.send(.switchAccountTapped(account.id)) }
+                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountTapped(account.id))) }
                 Button(L10n.MacSettings.signOut, role: .destructive) {
-                    store.send(.removeAccountTapped(account))
+                    store.send(.account(.removeAccountTapped(account)))
                 }
             }
         }

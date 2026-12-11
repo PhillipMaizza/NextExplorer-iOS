@@ -27,6 +27,8 @@ public struct AccountSecurityFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case appeared
+        case statusReloadRequested
         case signInStatusRequested
         case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
         case authStatusResponse(Result<AuthStatus, FilesClientError>)
@@ -71,7 +73,7 @@ public struct AccountSecurityFeature {
             }
     }
 
-    func loadSignInStatus(serverURL: URL) -> Effect<Action> {
+    private func loadSignInStatus(serverURL: URL) -> Effect<Action> {
         let filesClient = filesClient
         return .merge(
             .run { send in
@@ -91,7 +93,7 @@ public struct AccountSecurityFeature {
         )
     }
 
-    func lookUpCertificate(_ state: State) -> Effect<Action> {
+    private func lookUpCertificate(_ state: State) -> Effect<Action> {
         let clientCertificateClient = clientCertificateClient
         let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
         return .run { send in
@@ -102,6 +104,12 @@ public struct AccountSecurityFeature {
 
     func reduceSecurity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .appeared:
+            return lookUpCertificate(state)
+
+        case .statusReloadRequested:
+            return loadSignInStatus(serverURL: state.serverURL)
+
         case .signInStatusRequested:
             guard !state.isSignInStatusSettled else { return .none }
             return loadSignInStatus(serverURL: state.serverURL)
@@ -196,7 +204,7 @@ public struct AccountSecurityFeature {
             return .none
 
         case .changePassword, .twoFactor, .apiTokens, .clientCertificate, .delegate,
-             .signInStatusRequested, .authMethodsResponse, .authStatusResponse,
+             .signInStatusRequested, .appeared, .statusReloadRequested, .authMethodsResponse, .authStatusResponse,
              .changePasswordButtonTapped, .twoFactorButtonTapped, .apiTokensButtonTapped,
              .apiTokensLeft, .requireSignInChanged:
             return .none

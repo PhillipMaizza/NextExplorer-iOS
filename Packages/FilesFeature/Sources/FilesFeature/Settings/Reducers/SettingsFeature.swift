@@ -167,7 +167,6 @@ public struct SettingsFeature {
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case accountSettingsTapped
         case categoryPathChanged([SettingsCategory])
-        case accountPanelChanged(State.AccountPanel)
         case serverDetailsButtonTapped
         case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
         case thumbnailSettingsButtonTapped
@@ -213,16 +212,7 @@ public struct SettingsFeature {
         case storage(LocalStorageFeature.Action)
         case offline(OfflineSettingsFeature.Action)
         case security(AccountSecurityFeature.Action)
-        case signOutButtonTapped
-        case cancelSignOutTapped
-        case confirmSignOutTapped
-        case switchAccountTapped(String)
-        case addAccountTapped(on: URL?)
-        case removeAccountTapped(AccountSummary)
-        case removeAccountCancelled
-        case switchDiscardingChangesConfirmed
-        case switchDiscardingChangesCancelled
-        case removeAccountConfirmed
+        case account(AccountSwitcherFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -270,6 +260,9 @@ public struct SettingsFeature {
         }
         Scope(state: \.securityContext, action: \.security) {
             AccountSecurityFeature()
+        }
+        Scope(state: \.accountContext, action: \.account) {
+            AccountSwitcherFeature()
         }
         Reduce(reduceSettings)
             .ifLet(\.$userManagement, action: \.userManagement) {

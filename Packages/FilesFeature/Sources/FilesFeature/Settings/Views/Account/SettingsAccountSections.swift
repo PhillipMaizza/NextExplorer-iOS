@@ -65,7 +65,7 @@ struct SettingsAccountsSection: View {
             role: .destructive,
             isLoading: store.isSigningOut
         ) {
-            store.send(.signOutButtonTapped)
+            store.send(.account(.signOutButtonTapped))
         }
         .animation(DSMotion.quickFade, value: store.isSigningOut)
     }
@@ -74,10 +74,10 @@ struct SettingsAccountsSection: View {
         guard case let .picked(pick) = card else { return }
         card = .hidden
         switch pick {
-        case let .account(id): store.send(.switchAccountTapped(id))
-        case let .server(serverURL): store.send(.addAccountTapped(on: serverURL))
-        case let .remove(account): store.send(.removeAccountTapped(account))
-        case .signOut: store.send(.signOutButtonTapped)
+        case let .account(id): store.send(.account(.switchAccountTapped(id)))
+        case let .server(serverURL): store.send(.account(.addAccountTapped(on: serverURL)))
+        case let .remove(account): store.send(.account(.removeAccountTapped(account)))
+        case .signOut: store.send(.account(.signOutButtonTapped))
         }
     }
 }

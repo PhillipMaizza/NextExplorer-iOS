@@ -13,6 +13,7 @@ public struct ServerInfoFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case appeared
         case brandingResponse(Result<Branding, FilesClientError>)
         case serverFeaturesResponse(ServerFeatures)
         case volumesResponse([Volume])
@@ -29,7 +30,7 @@ public struct ServerInfoFeature {
         Reduce(reduceServerInfo)
     }
 
-    func load(_ state: State) -> Effect<Action> {
+    private func load(_ state: State) -> Effect<Action> {
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .merge(
@@ -45,6 +46,9 @@ public struct ServerInfoFeature {
 
     func reduceServerInfo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .appeared:
+            return load(state)
+
         case let .brandingResponse(.success(branding)):
             state.$branding.withLock { $0 = branding }
             return .none

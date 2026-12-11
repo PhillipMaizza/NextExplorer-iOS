@@ -16,6 +16,7 @@ public struct LocalStorageFeature {
     }
 
     public enum Action: Equatable, Sendable {
+        case appeared
         case removeAllDownloadsTapped
         case removeAllDownloadsCancelled
         case removeAllDownloadsConfirmed
@@ -47,7 +48,7 @@ public struct LocalStorageFeature {
         Reduce(reduceLocalStorage)
     }
 
-    func load(_ state: State) -> Effect<Action> {
+    private func load(_ state: State) -> Effect<Action> {
         let localDownloadStore = localDownloadStore
         let downloadScope = state.downloadScope
         let previewCacheStore = previewCacheStore
@@ -55,19 +56,15 @@ public struct LocalStorageFeature {
         let jsonCacheStore = jsonCacheStore
         let localThumbnailStore = localThumbnailStore
         let sizeScope = cacheScope.current()
-        return .merge(
-            .run { send in
-                let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
-                await send(.hasDownloadsResponse(!downloads.isEmpty))
-                await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }))
-            },
-            .run { send in
-                await send(.cacheSizeResponse(Self.cacheSizeBytes(
-                    scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
-                    lists: jsonCacheStore, uploadThumbnails: localThumbnailStore
-                )))
-            }
-        )
+        return .run { send in
+            let downloads = (try? localDownloadStore.list(downloadScope)) ?? []
+            await send(.hasDownloadsResponse(!downloads.isEmpty))
+            await send(.downloadsSizeResponse(downloads.reduce(0) { $0 + $1.size }))
+            await send(.cacheSizeResponse(Self.cacheSizeBytes(
+                scope: sizeScope, preview: previewCacheStore, directories: directoryCacheStore,
+                lists: jsonCacheStore, uploadThumbnails: localThumbnailStore
+            )))
+        }
     }
 
     static func cacheSizeBytes(
@@ -105,6 +102,28 @@ public struct LocalStorageFeature {
 
     func reduceLocalStorage(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .appeared:
+            return load(state)
+
+        case let .hasDownloadsResponse(hasDownloads):
+            state.hasDownloads = hasDownloads
+            return .none
+
+        case let .downloadsSizeResponse(size):
+            state.downloadsSize = size
+            return .none
+
+        case let .cacheSizeResponse(size):
+            state.cacheSize = size
+            return .none
+
+        default:
+            return reduceRemovals(&state, action)
+        }
+    }
+
+    func reduceRemovals(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case .removeAllDownloadsTapped:
             state.removeAllDownloadsPhase.ask()
             return .none
@@ -123,18 +142,6 @@ public struct LocalStorageFeature {
             state.downloadsSize = 0
             return .send(.delegate(.allDownloadsRemoved))
 
-        case let .hasDownloadsResponse(hasDownloads):
-            state.hasDownloads = hasDownloads
-            return .none
-
-        case let .downloadsSizeResponse(size):
-            state.downloadsSize = size
-            return .none
-
-        case let .cacheSizeResponse(size):
-            state.cacheSize = size
-            return .none
-
         case .clearCacheTapped:
             state.clearCachePhase.ask()
             return .none
@@ -152,7 +159,7 @@ public struct LocalStorageFeature {
             state.cacheSize = 0
             return .none
 
-        case .delegate:
+        case .appeared, .hasDownloadsResponse, .downloadsSizeResponse, .cacheSizeResponse, .delegate:
             return .none
         }
     }
