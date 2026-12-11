@@ -32,6 +32,7 @@ struct VersionsFeatureTests {
     ) -> StoreOf<VersionsFeature> {
         withDependencies {
             $0.filesClient.fetchVersions = { _, path in Self.history(for: path) }
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             prepare(&$0)
         } operation: {
             Store(initialState: VersionsFeature.State()) {
