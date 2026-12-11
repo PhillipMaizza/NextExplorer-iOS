@@ -44,7 +44,7 @@ import TestUtils
 
         private func searchPreview() -> FavoritesFeature.State {
             var state = FavoritesFeature.State(serverURL: serverURL)
-            state.previewHost = BrowseFeature.State(
+            state.previewCover.host = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestFolder.docs,
                 title: TestFolder.docs
@@ -66,7 +66,7 @@ import TestUtils
             await store.receive(\.previewCover.host.presented.delete.delegate.deleted)
             await store.receive(\.previewCover.host.presented.delegate.contentsChanged)
             await store.receive(.previewCover(.host(.presented(.delegate(.removed))))) {
-                $0.previewHost = nil
+                $0.previewCover.host = nil
             }
             await store.receive(.previewCover(.delegate(.removed)))
             await store.receive(\.search.searchRetryTapped)
@@ -89,7 +89,7 @@ import TestUtils
                 originalID: TestPath.docsAText,
                 renamed: renamed
             ))))))) {
-                $0.previewHost?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
+                $0.previewCover.host?.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(
                     renamed,
                     previousName: TestFile.aText
                 ))] }

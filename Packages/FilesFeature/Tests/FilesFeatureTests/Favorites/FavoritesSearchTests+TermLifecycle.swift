@@ -138,7 +138,7 @@ extension FavoritesSearchTests {
         folder.reveal = .select(hit.id)
         await store.send(.searchResultEnclosingFolderTapped(hit))
         await store.receive(\.stack.folderPushedAndRevealed) {
-            $0.path[id: 0] = folder
+            $0.stack.path[id: 0] = folder
         }
         #expect(store.state.search.searchQuery == Constants.term)
         #expect(store.state.search.fileSearchResults == [hit])

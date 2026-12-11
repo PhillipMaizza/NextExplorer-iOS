@@ -74,6 +74,23 @@ struct SavedFileActionsFeatureTests {
         await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
     }
 
+    @Test
+    func closingThePreviewClearsIt() async {
+        let item = download()
+        let store = TestStore(initialState: state(previewed: item)) { SavedFileActionsFeature() }
+
+        await store.send(.previewDismissed) { $0.previewedDownload = nil }
+    }
+
+    @Test
+    func theBindingsOfTheSheetsWriteTheirItems() async {
+        let item = download()
+        let store = TestStore(initialState: state(renaming: item, previewed: item)) { SavedFileActionsFeature() }
+
+        await store.send(.binding(.set(\.renameItem, nil))) { $0.renameItem = nil }
+        await store.send(.binding(.set(\.previewedDownload, nil))) { $0.previewedDownload = nil }
+    }
+
     // MARK: delete
 
     @Test

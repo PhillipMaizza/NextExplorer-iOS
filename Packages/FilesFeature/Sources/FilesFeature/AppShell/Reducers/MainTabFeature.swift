@@ -122,7 +122,7 @@ public struct MainTabFeature {
             switch selectedTab {
             case .browse: browse.visibleFolder.failureGuide
             case .shared: sharedBrowse.path.last?.failureGuide
-            case .favorites: favorites.path.last?.failureGuide
+            case .favorites: favorites.stack.path.last?.failureGuide
             case .downloads, .settings, .trash: nil
             }
         }

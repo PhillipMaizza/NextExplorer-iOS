@@ -13,7 +13,7 @@ private struct DownloadDeleteAlerts: ViewModifier {
         content
             // Each sheet is dismiss disabled and only closes through its own buttons, which drive the
             // reducer, so the presentation never writes back.
-            .dsAlert(isPresented: .constant(store.deleteConfirmationItem != nil)) {
+            .dsAlert(isPresented: .constant(store.savedFile.deleteConfirmationItem != nil)) {
                 DSAlertSheet(
                     icon: .delete,
                     title: store.deleteConfirmationTitle,
@@ -48,7 +48,7 @@ extension View {
 
 #Preview("Delete one") {
     var state = OfflineTabFeature.State()
-    state.deleteConfirmationItem = LocalDownload(
+    state.savedFile.deleteConfirmationItem = LocalDownload(
         url: URL(fileURLWithPath: "/tmp/report.pdf"),
         fileName: SampleName.reportPDF,
         size: 1_200_000,

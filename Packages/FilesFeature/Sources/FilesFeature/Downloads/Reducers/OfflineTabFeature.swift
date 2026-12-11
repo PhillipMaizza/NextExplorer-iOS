@@ -46,9 +46,7 @@ public struct OfflineTabFeature {
             phase.errorMessage
         }
 
-        public var deleteConfirmationItem: LocalDownload?
-        public var renameItem: LocalDownload?
-        public var previewedDownload: LocalDownload?
+        var savedFile = SavedFileActionsFeature.State()
         public var isSortSheetPresented = false
         public var searchQuery = ""
         public var sortOption: SortOption = .name
@@ -69,15 +67,15 @@ public struct OfflineTabFeature {
         /// Where pinned folders open: the tab browses them like Browse does. Nil only in tests and
         /// previews that never open one.
         public var serverURL: URL?
-        public var path = StackState<BrowseFeature.State>()
-        public var forwardStack: [BrowseFeature.State] = []
-        @Presents public var previewHost: BrowseFeature.State?
+        var stack: BrowseStackFeature.State
+        var previewCover = PreviewCoverFeature.State()
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
         let cacheScope: String
         let keptCopyLookup: OfflineKeptCopyLookup
 
         public init(serverURL: URL? = nil) {
             self.serverURL = serverURL
+            stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.offlineFileStore) var offlineFileStore
@@ -147,9 +145,9 @@ public struct OfflineTabFeature {
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
-        Scope(state: \.savedFileContext, action: \.savedFile) { SavedFileActionsFeature() }
-        Scope(state: \.previewCoverContext, action: \.previewCover) { PreviewCoverFeature() }
-        Scope(state: \.stackContext, action: \.stack) { BrowseStackFeature() }
+        Scope(state: \.savedFile, action: \.savedFile) { SavedFileActionsFeature() }
+        Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)
     }
 }

@@ -7,15 +7,18 @@ import Localization
 
 @Reducer
 public struct SavedFileActionsFeature {
+    @ObservableState
     public struct State: Equatable {
         var deleteConfirmationItem: LocalDownload?
         var renameItem: LocalDownload?
         var previewedDownload: LocalDownload?
-        var downloadScope: String
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case downloadPreviewTapped(LocalDownload)
+        case previewDismissed
         case deleteTapped(LocalDownload)
         case deleteCancelled
         case deleteConfirmed
@@ -38,6 +41,7 @@ public struct SavedFileActionsFeature {
     public init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce(reduceSavedFile)
     }
 
@@ -45,6 +49,13 @@ public struct SavedFileActionsFeature {
         switch action {
         case let .downloadPreviewTapped(download):
             state.previewedDownload = download
+            return .none
+
+        case .previewDismissed:
+            state.previewedDownload = nil
+            return .none
+
+        case .binding:
             return .none
 
         case let .deleteTapped(download):
@@ -135,23 +146,5 @@ public struct SavedFileActionsFeature {
             L10n.Downloads.errorGeneric
         }
         return .serverMessage(statusCode: 0, message: message)
-    }
-}
-
-extension OfflineTabFeature.State {
-    var savedFileContext: SavedFileActionsFeature.State {
-        get {
-            SavedFileActionsFeature.State(
-                deleteConfirmationItem: deleteConfirmationItem,
-                renameItem: renameItem,
-                previewedDownload: previewedDownload,
-                downloadScope: downloadScope
-            )
-        }
-        set {
-            deleteConfirmationItem = newValue.deleteConfirmationItem
-            renameItem = newValue.renameItem
-            previewedDownload = newValue.previewedDownload
-        }
     }
 }

@@ -28,7 +28,7 @@ struct OfflineTabRenameAndDeleteTests {
     private func state(downloads: [LocalDownload], renameItem: LocalDownload? = nil) -> OfflineTabFeature.State {
         var state = OfflineTabFeature.State()
         state.downloads = IdentifiedArray(uniqueElements: downloads)
-        state.renameItem = renameItem
+        state.savedFile.renameItem = renameItem
         return state
     }
 
@@ -39,8 +39,8 @@ struct OfflineTabRenameAndDeleteTests {
         let item = download(Constants.oldName)
         let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.renameTapped(item))) { $0.renameItem = item }
-        await store.send(.savedFile(.renameCancelled)) { $0.renameItem = nil }
+        await store.send(.savedFile(.renameTapped(item))) { $0.savedFile.renameItem = item }
+        await store.send(.savedFile(.renameCancelled)) { $0.savedFile.renameItem = nil }
     }
 
     @Test
@@ -65,7 +65,7 @@ struct OfflineTabRenameAndDeleteTests {
         }
 
         await store.send(.savedFile(.renameConfirmed("  \(Constants.newName)\n")))
-        await store.receive(\.savedFile.renameResponse.success) { $0.renameItem = nil }
+        await store.receive(\.savedFile.renameResponse.success) { $0.savedFile.renameItem = nil }
         await store.receive(\.savedFile.delegate.renamed) { $0.downloads = [renamed] }
 
         #expect(renames.value == ["\(Constants.oldName)>\(Constants.newName)"])
@@ -77,7 +77,7 @@ struct OfflineTabRenameAndDeleteTests {
         let item = download(Constants.oldName)
         let store = TestStore(initialState: state(downloads: [item], renameItem: item)) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.renameConfirmed(name))) { $0.renameItem = nil }
+        await store.send(.savedFile(.renameConfirmed(name))) { $0.savedFile.renameItem = nil }
     }
 
     @Test
@@ -131,7 +131,7 @@ struct OfflineTabRenameAndDeleteTests {
         }
 
         await store.send(.savedFile(.renameConfirmed(Constants.newName)))
-        await store.receive(\.savedFile.renameResponse.failure) { $0.renameItem = nil }
+        await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
         await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = testCase.expected.userMessage }
 
         #expect(store.state.downloads == [item])

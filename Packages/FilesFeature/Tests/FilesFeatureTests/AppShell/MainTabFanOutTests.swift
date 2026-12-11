@@ -60,7 +60,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loading
         }
         await store.receive(\.favorites.stack.path[id: pushedID].refreshButtonTapped) {
-            $0.favorites.path[id: pushedID]?.phase = .loading
+            $0.favorites.stack.path[id: pushedID]?.phase = .loading
         }
     }
 
@@ -89,8 +89,8 @@ struct MainTabFanOutTests: MainTabTestSupport {
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
         await store.receive(\.favorites.stack.path[id: pushedID].itemsResponse.success) {
-            $0.favorites.path[id: pushedID]?.phase = .loaded
-            $0.favorites.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
+            $0.favorites.stack.path[id: pushedID]?.phase = .loaded
+            $0.favorites.stack.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
         await store.receive(\.favorites.stack.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
@@ -100,7 +100,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         }
         gates.favoritesCalls.release(2)
         await store.receive(\.favorites.stack.path[id: pushedID].favoritesResponse) {
-            $0.favorites.path[id: pushedID]?.hasLoadedFavorites = true
+            $0.favorites.stack.path[id: pushedID]?.hasLoadedFavorites = true
         }
     }
 
@@ -134,13 +134,13 @@ struct MainTabFanOutTests: MainTabTestSupport {
     @Test("Reconnecting reloads every tab, and the folder pushed in Favorites too, not just the Favorites root")
     func connectivityRestoredRefreshesTheFavoritesTabPushedStackNotJustItsRoot() async throws {
         let state = makeState {
-            $0.favorites.path.append(BrowseFeature.State(
+            $0.favorites.stack.path.append(BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: SampleName.photos,
                 title: SampleName.photos
             ))
         }
-        let pushedID = state.favorites.path.ids[0]
+        let pushedID = state.favorites.stack.path.ids[0]
         let gates = FanOutGates()
         let store = makeStore(state) { installFanOutDependencies(&$0, gates: gates) }
 

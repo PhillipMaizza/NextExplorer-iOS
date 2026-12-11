@@ -24,29 +24,14 @@ extension FavoritesFeature {
             return .send(.delegate(.uploadRequested(files)))
 
         case .offlineAvailabilityChanged:
-            var effects: [Effect<Action>] = [.send(.stack(.offlineAvailabilityRequested))]
-            if state.search.fileSearchResults != nil {
-                effects.append(.send(.search(.computeSearchOnDevice)))
-            }
-            return .merge(effects)
+            guard state.search.fileSearchResults != nil else { return .none }
+            return .send(.search(.computeSearchOnDevice))
 
         case .stack, .delegate:
             return .none
 
         default:
             return .none
-        }
-    }
-}
-
-extension FavoritesFeature.State {
-    var stackContext: BrowseStackFeature.State {
-        get {
-            BrowseStackFeature.State(path: path, forwardStack: forwardStack, serverURL: serverURL, origin: .favorites)
-        }
-        set {
-            path = newValue.path
-            forwardStack = newValue.forwardStack
         }
     }
 }

@@ -23,25 +23,25 @@ struct OfflineTabPresentationTests {
         let item = download("a.pdf")
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.previewedDownload = item }
-        await store.send(.binding(.set(\.previewedDownload, nil))) { $0.previewedDownload = nil }
+        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.savedFile.previewedDownload = item }
+        await store.send(.savedFile(.binding(.set(\.previewedDownload, nil)))) { $0.savedFile.previewedDownload = nil }
     }
 
     @Test
     func renameAndDeleteFromThePreviewCloseItFirst() async {
         let item = download("a.pdf")
         var initial = OfflineTabFeature.State()
-        initial.previewedDownload = item
+        initial.savedFile.previewedDownload = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
         await store.send(.savedFile(.renameTapped(item))) {
-            $0.previewedDownload = nil
-            $0.renameItem = item
+            $0.savedFile.previewedDownload = nil
+            $0.savedFile.renameItem = item
         }
-        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.previewedDownload = item }
+        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.savedFile.previewedDownload = item }
         await store.send(.savedFile(.deleteTapped(item))) {
-            $0.previewedDownload = nil
-            $0.deleteConfirmationItem = item
+            $0.savedFile.previewedDownload = nil
+            $0.savedFile.deleteConfirmationItem = item
         }
     }
 
@@ -57,10 +57,10 @@ struct OfflineTabPresentationTests {
     func closingTheRenameSheetThroughItsBindingClearsTheItem() async {
         let item = download("a.pdf")
         var initial = OfflineTabFeature.State()
-        initial.renameItem = item
+        initial.savedFile.renameItem = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.binding(.set(\.renameItem, nil))) { $0.renameItem = nil }
+        await store.send(.savedFile(.binding(.set(\.renameItem, nil)))) { $0.savedFile.renameItem = nil }
     }
 
     @Test
@@ -70,7 +70,7 @@ struct OfflineTabPresentationTests {
         var state = OfflineTabFeature.State()
         state.downloads = [first, second]
         #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmTitle)
-        state.deleteConfirmationItem = first
+        state.savedFile.deleteConfirmationItem = first
         #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmOne("a.pdf"))
 
         state.selectedDownloadIDs = [second.id]

@@ -23,6 +23,7 @@ extension MainTabFeature {
                 .send(.offline(.pinnedRootsRemoved)),
                 .send(.browse(.offlineAvailabilityChanged)),
                 .send(.sharedBrowse(.offlineAvailabilityChanged)),
+                .send(.favorites(.stack(.offlineAvailabilityRequested))),
                 .send(.favorites(.offlineAvailabilityChanged)),
                 .send(.downloads(.stack(.offlineAvailabilityRequested)))
             )

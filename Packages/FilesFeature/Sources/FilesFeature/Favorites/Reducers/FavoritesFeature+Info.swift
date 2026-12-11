@@ -127,7 +127,7 @@ extension FavoritesFeature.State {
     }
 
     var isInspectorShown: Bool {
-        infoItem != nil && path.isEmpty
+        infoItem != nil && stack.path.isEmpty
     }
 
     var infoSharedLinks: [Share]? {

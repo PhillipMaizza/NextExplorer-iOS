@@ -140,7 +140,7 @@ struct BrowseOfficeEditorTests {
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
-        initial.previewHost = host
+        initial.previewCover.host = host
         let store = TestStore(initialState: initial) {
             FavoritesFeature()
         } withDependencies: {
@@ -152,15 +152,15 @@ struct BrowseOfficeEditorTests {
         await store.receive(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.delegate(.goToSharedTab))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
-            $0.previewHost?.officeEditor?.isClosing = true
+            $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
         await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewHost?.previewItem = nil
-            $0.previewHost?.officeEditor = nil
+            $0.previewCover.host?.previewItem = nil
+            $0.previewCover.host?.officeEditor = nil
         }
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
-            $0.previewHost = nil
+            $0.previewCover.host = nil
         }
     }
 
@@ -190,7 +190,7 @@ struct BrowseOfficeEditorTests {
         host.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
-        initial.previewHost = host
+        initial.previewCover.host = host
         let store = TestStore(initialState: initial) {
             FavoritesFeature()
         } withDependencies: {
@@ -199,15 +199,15 @@ struct BrowseOfficeEditorTests {
 
         await store.send(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
-            $0.previewHost?.officeEditor?.isClosing = true
+            $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
         await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewHost?.previewItem = nil
-            $0.previewHost?.officeEditor = nil
+            $0.previewCover.host?.previewItem = nil
+            $0.previewCover.host?.officeEditor = nil
         }
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
-            $0.previewHost = nil
+            $0.previewCover.host = nil
         }
     }
 

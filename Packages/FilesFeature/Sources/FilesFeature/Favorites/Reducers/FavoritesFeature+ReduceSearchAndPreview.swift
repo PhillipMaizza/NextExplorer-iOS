@@ -128,10 +128,3 @@ extension FavoritesFeature {
         }
     }
 }
-
-extension FavoritesFeature.State {
-    var previewCoverContext: PreviewCoverFeature.State {
-        get { PreviewCoverFeature.State(host: previewHost) }
-        set { previewHost = newValue.host }
-    }
-}

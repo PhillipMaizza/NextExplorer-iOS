@@ -31,8 +31,8 @@ extension MainTabFeature.State {
             directoryPath = browse.currentDirectoryPath
             isSelecting = browse.path.last?.isSelecting ?? browse.root.isSelecting
         case .favorites:
-            directoryPath = favorites.path.last?.directoryPath ?? ""
-            isSelecting = favorites.path.last?.isSelecting ?? false
+            directoryPath = favorites.stack.path.last?.directoryPath ?? ""
+            isSelecting = favorites.stack.path.last?.isSelecting ?? false
         case .shared:
             directoryPath = sharedBrowse.path.last?.directoryPath ?? ""
             isSelecting = sharedBrowse.path.last?.isSelecting ?? false
@@ -46,8 +46,8 @@ extension MainTabFeature.State {
     private func root(of directoryPath: String) -> SplitBreadcrumb.Root {
         if selectedTab == .favorites {
             return .favorite(
-                title: favorites.path.first?.title ?? "",
-                path: favorites.path.first?.directoryPath ?? ""
+                title: favorites.stack.path.first?.title ?? "",
+                path: favorites.stack.path.first?.directoryPath ?? ""
             )
         }
         if let shareRoot = ReceivedShareSpace.shareRoot(of: directoryPath) {

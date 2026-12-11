@@ -289,20 +289,3 @@ extension OfflineTabFeature {
         }
     }
 }
-
-extension OfflineTabFeature.State {
-    var stackContext: BrowseStackFeature.State {
-        get {
-            BrowseStackFeature.State(path: path, forwardStack: forwardStack, serverURL: serverURL, origin: .offline)
-        }
-        set {
-            path = newValue.path
-            forwardStack = newValue.forwardStack
-        }
-    }
-
-    var previewCoverContext: PreviewCoverFeature.State {
-        get { PreviewCoverFeature.State(host: previewHost) }
-        set { previewHost = newValue.host }
-    }
-}

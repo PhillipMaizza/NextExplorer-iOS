@@ -7,6 +7,10 @@ public struct BrowseStackFeature {
     public enum Origin: Equatable, Sendable {
         case favorites
         case offline
+
+        var isKeptOffline: Bool {
+            self == .offline
+        }
     }
 
     public struct State: Equatable, BrowseHistoryState {
@@ -73,7 +77,7 @@ public struct BrowseStackFeature {
 
         case .goToEnclosingFolder:
             guard let serverURL = state.serverURL else { return .none }
-            state.goToEnclosingFolder(serverURL: serverURL, isFirstScreenTop: state.origin == .favorites)
+            state.goToEnclosingFolder(serverURL: serverURL, isFirstScreenTop: !state.origin.isKeptOffline)
             return .none
 
         case .refreshAllRequested:
@@ -86,7 +90,9 @@ public struct BrowseStackFeature {
             return state.broadcast(.offlineAvailabilityRequested)
 
         case let .path(.popFrom(id)):
-            state.recordToolbarBack(from: id)
+            if !state.origin.isKeptOffline {
+                state.recordPop(from: id)
+            }
             return .none
 
         case let .path(.element(id: id, action: .delegate(delegate))):
@@ -111,32 +117,20 @@ public struct BrowseStackFeature {
             return .send(.folderJumped(path: path, title: title))
 
         case let .revealInFolder(path, title, itemID):
-            switch state.origin {
-            case .favorites:
-                return .send(.folderRevealed(path: path, title: title, itemID: itemID))
-            case .offline:
-                return .none
-            }
+            guard !state.origin.isKeptOffline else { return .none }
+            return .send(.folderRevealed(path: path, title: title, itemID: itemID))
 
         case .directoryContentsChanged:
             return .send(.refreshAllRequested)
 
         case let .keptFolderEmptied(removedPaths):
-            switch state.origin {
-            case .favorites:
-                return .none
-            case .offline:
-                state.path.pop(from: id)
-                return state.broadcast(.keptItemsRemoved(paths: removedPaths))
-            }
+            guard state.origin.isKeptOffline else { return .none }
+            state.path.pop(from: id)
+            return state.broadcast(.keptItemsRemoved(paths: removedPaths))
 
         case .openDownloadsTapped:
-            switch state.origin {
-            case .favorites:
-                return .send(.delegate(.browse(delegate)))
-            case .offline:
-                return .none
-            }
+            guard !state.origin.isKeptOffline else { return .none }
+            return .send(.delegate(.browse(delegate)))
 
         case .favoritesChanged, .uploadRequested, .downloadRequested, .offlinePinRequested,
              .offlineUnpinRequested, .saveRequested, .openTrashTapped, .goToSharedTab:
@@ -158,15 +152,6 @@ extension BrowseStackFeature.State {
         })
     }
 
-    mutating func recordToolbarBack(from id: StackElementID) {
-        switch origin {
-        case .favorites:
-            recordPop(from: id)
-        case .offline:
-            break
-        }
-    }
-
     mutating func push(_ path: String, title: String, revealing itemID: FileItem.ID?) {
         guard let serverURL else { return }
         forwardStack = []
@@ -185,29 +170,22 @@ extension BrowseStackFeature.State {
 
     mutating func jumpToFolder(_ directoryPath: String, title: String) {
         guard let serverURL else { return }
-        switch origin {
-        case .favorites:
+        guard origin.isKeptOffline else {
             jump(to: directoryPath, title: title, serverURL: serverURL)
-        case .offline:
-            forwardStack = []
-            BrowseNavigation.jump(
-                to: directoryPath,
-                title: title,
-                serverURL: serverURL,
-                isKeptOffline: true,
-                stack: &path
-            )
+            return
         }
+        forwardStack = []
+        BrowseNavigation.jump(to: directoryPath, title: title, serverURL: serverURL, isKeptOffline: true, stack: &path)
     }
 
     mutating func open(_ item: FileItem, from id: StackElementID) {
         guard let serverURL else { return }
         forwardStack = []
-        switch origin {
-        case .favorites:
-            path.append(BrowseNavigation.screen(for: item, serverURL: serverURL, openedFrom: path[id: id]))
-        case .offline:
-            path.append(BrowseNavigation.screen(for: item, serverURL: serverURL, isKeptOffline: true))
-        }
+        path.append(BrowseNavigation.screen(
+            for: item,
+            serverURL: serverURL,
+            isKeptOffline: origin.isKeptOffline,
+            openedFrom: origin.isKeptOffline ? nil : path[id: id]
+        ))
     }
 }

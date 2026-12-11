@@ -66,7 +66,7 @@ struct OfflineTabFeatureTests {
         let download = makeDownload()
         var state = OfflineTabFeature.State()
         state.downloads = [download]
-        state.deleteConfirmationItem = download
+        state.savedFile.deleteConfirmationItem = download
 
         let deletedURLs = LockIsolated<[URL]>([])
         let store = TestStore(initialState: state) {
@@ -76,7 +76,7 @@ struct OfflineTabFeatureTests {
         }
 
         await store.send(.savedFile(.deleteConfirmed)) {
-            $0.deleteConfirmationItem = nil
+            $0.savedFile.deleteConfirmationItem = nil
         }
         await store.receive(\.savedFile.delegate.removed) {
             $0.downloads = []
@@ -105,7 +105,7 @@ struct OfflineTabFeatureTests {
         let download = makeDownload()
         var state = OfflineTabFeature.State()
         state.downloads = [download]
-        state.deleteConfirmationItem = download
+        state.savedFile.deleteConfirmationItem = download
 
         let store = TestStore(initialState: state) {
             OfflineTabFeature()
@@ -114,7 +114,7 @@ struct OfflineTabFeatureTests {
         }
 
         await store.send(.savedFile(.deleteConfirmed)) {
-            $0.deleteConfirmationItem = nil
+            $0.savedFile.deleteConfirmationItem = nil
         }
         await store.receive(\.savedFile.delegate.failed) {
             $0.actionErrorMessage = FilesClientError.network("permission denied").userMessage

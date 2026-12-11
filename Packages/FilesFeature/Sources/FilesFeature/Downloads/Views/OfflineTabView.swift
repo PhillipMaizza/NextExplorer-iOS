@@ -58,7 +58,7 @@ struct OfflineTabView: FileListModeView {
     }
 
     var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.stack.path)) {
+        NavigationStack(path: $store.scope(state: \.stack.path, action: \.stack.path)) {
             Group {
                 FileListModeContent(
                     isTable: isTable,
@@ -164,23 +164,7 @@ struct OfflineTabView: FileListModeView {
                     },
                     onCancel: { offlineStore.send(.removeCancelled) }
                 )
-                .downloadRenameSheet(store: store)
-                .modifier(PreviewHostCover(
-                    host: $store.scope(state: \.previewHost, action: \.previewCover.host),
-                    zoom: zoom,
-                    onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
-                ))
-                .fullScreenCover(item: $store.previewedDownload) { download in
-                    ZoomingPreview(sourceID: download.id, context: zoom) {
-                        FilePreviewContainerView(
-                            fileURL: download.url,
-                            errorMessage: nil,
-                            onDismiss: { store.send(.binding(.set(\.previewedDownload, nil))) },
-                            onRename: { store.send(.savedFile(.renameTapped(download))) },
-                            onDelete: { store.send(.savedFile(.deleteTapped(download))) }
-                        )
-                    }
-                }
+                .downloadSavedFileSheets(store: store, zoom: zoom)
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationHistoryTitle(L10n.Tab.offline)
                 .task {
@@ -212,6 +196,6 @@ struct OfflineTabView: FileListModeView {
         #if os(iOS)
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
-            .instantPushOnMac(depth: store.path.count)
+            .instantPushOnMac(depth: store.stack.path.count)
     }
 }

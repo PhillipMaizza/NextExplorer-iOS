@@ -34,7 +34,7 @@ struct OfflineTabFolderTests {
 
         await store.send(.openFolderTapped(path: TestPath.docsTrips))
         await store.receive(\.stack.folderJumped) {
-            $0.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
+            $0.stack.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
         }
     }
 
@@ -44,12 +44,12 @@ struct OfflineTabFolderTests {
 
         await store.send(.openFolderTapped(path: TestPath.docsTrips))
         await store.receive(\.stack.folderJumped) {
-            $0.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
+            $0.stack.path[id: 0] = browseScreen(TestPath.docsTrips, TestFolder.trips)
         }
         await store.send(.openFolderTapped(path: Constants.childPath))
         await store.receive(\.stack.folderJumped) {
-            $0.path.removeAll()
-            $0.path[id: 1] = browseScreen(Constants.childPath, Constants.childName)
+            $0.stack.path.removeAll()
+            $0.stack.path[id: 1] = browseScreen(Constants.childPath, Constants.childName)
         }
     }
 
@@ -64,19 +64,19 @@ struct OfflineTabFolderTests {
     @Test
     func drillingIntoASubfolderPushesItOnTop() async {
         var state = OfflineTabFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
+        state.stack.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
         let child = BrowseFixtures.folder(Constants.childName, in: TestPath.docsTrips)
 
         await store.send(.stack(.path(.element(id: 0, action: .delegate(.openFolder(child)))))) {
-            $0.path.append(browseScreen(Constants.childPath, Constants.childName))
+            $0.stack.path.append(browseScreen(Constants.childPath, Constants.childName))
         }
     }
 
     @Test
     func pinRequestsFromAPushedScreenGoUpToTheShell() async {
         var state = OfflineTabFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
+        state.stack.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
         let child = BrowseFixtures.folder(Constants.childName, in: TestPath.docsTrips)
 
@@ -121,7 +121,7 @@ struct OfflineTabFolderTests {
     )
     func requestsFromAPushedFolderGoUpToTheShell(_ request: Request) async {
         var state = OfflineTabFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
+        state.stack.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
         await store.send(.stack(.path(.element(id: 0, action: .delegate(request.fromScreen)))))
@@ -132,8 +132,8 @@ struct OfflineTabFolderTests {
     @Test
     func aChangeInPinsMakesEveryPushedScreenRecomputeItsBadges() async {
         var state = OfflineTabFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
-        state.path.append(browseScreen(Constants.childPath, Constants.childName))
+        state.stack.path.append(browseScreen(TestPath.docsTrips, TestFolder.trips))
+        state.stack.path.append(browseScreen(Constants.childPath, Constants.childName))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
         await store.send(.stack(.offlineAvailabilityRequested))

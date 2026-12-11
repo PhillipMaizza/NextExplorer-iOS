@@ -54,20 +54,18 @@ public struct FavoritesFeature {
         /// preview cover over the results: so tapping a file result opens it directly (no visible
         /// folder navigation) and dismissing returns straight to the results. Reuses Browse's whole
         /// preview subsystem rather than duplicating it.
-        @Presents public var previewHost: BrowseFeature.State?
+        var previewCover = PreviewCoverFeature.State()
         public var isSelecting = false
         public var selectedFavoriteIDs: Set<Favorite.ID> = []
         public var bulkRemovePhase: ConfirmPhase = .idle
         public var removingIDs: Set<Favorite.ID> = []
         /// Browsing into a favorited folder pushes here, same shape as `BrowseTabFeature`:
         /// this keeps navigation inside the Favorites tab rather than jumping to Browse.
-        public var path = StackState<BrowseFeature.State>()
-        /// Folders left by going back, nearest last, so Forward (⌘]) can reopen them. Opening
-        /// anything else clears it, as in Finder.
-        public var forwardStack: [BrowseFeature.State] = []
+        var stack: BrowseStackFeature.State
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
+            stack = BrowseStackFeature.State(serverURL: serverURL, origin: .favorites)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             // Paint the last saved copy synchronously at construction, so the very first frame of
@@ -216,7 +214,7 @@ public struct FavoritesFeature {
         case bulkRemoveConfirmed
         case bulkRemoveResponse(removedPaths: [String], attempted: Int)
         case stack(BrowseStackFeature.Action)
-        /// A download landed: recompute the "available offline" badges on pushed folders.
+        /// A download landed: find the on device search results again.
         case offlineAvailabilityChanged
         case tableSelectionChanged(Set<Favorite.ID>)
         case infoSelectionTapped
@@ -262,8 +260,8 @@ public struct FavoritesFeature {
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
-        Scope(state: \.previewCoverContext, action: \.previewCover) { PreviewCoverFeature() }
-        Scope(state: \.stackContext, action: \.stack) { BrowseStackFeature() }
+        Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceFavorites)
             .ifLet(\.$editSheet, action: \.editSheet) {
                 FavoriteEditFeature()

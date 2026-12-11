@@ -185,7 +185,7 @@ struct OfflineTabListTests {
 
         await store.send(.tableSelectionChanged([appleRow])) { $0.tableSelection = [appleRow] }
         var pushed = store.state
-        pushed.path.append(BrowseFeature.State(
+        pushed.stack.path.append(BrowseFeature.State(
             serverURL: TestHost.serverURL,
             directoryPath: SampleName.documents,
             title: SampleName.documents

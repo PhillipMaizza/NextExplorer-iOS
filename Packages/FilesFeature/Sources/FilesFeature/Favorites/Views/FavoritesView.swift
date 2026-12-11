@@ -71,7 +71,7 @@ struct FavoritesView: FileListModeView {
     /// The folder path bar is `SplitDetailBreadcrumb`, floating over the split view: an iPhone
     /// shows none.
     var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.stack.path)) {
+        NavigationStack(path: $store.scope(state: \.stack.path, action: \.stack.path)) {
             rootContent
             #if os(macOS)
                 .modifier(FavoritesInspector(store: store))
@@ -86,7 +86,7 @@ struct FavoritesView: FileListModeView {
             .modifier(FavoritesInspector(store: store))
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
-            .instantPushOnMac(depth: store.path.count)
+            .instantPushOnMac(depth: store.stack.path.count)
     }
 
     var rootContent: some View {
@@ -197,7 +197,7 @@ struct FavoritesView: FileListModeView {
                 FavoriteEditSheet(store: editStore, onClose: { store.send(.editSheet(.dismiss)) })
             }
             .modifier(PreviewHostCover(
-                host: $store.scope(state: \.previewHost, action: \.previewCover.host),
+                host: $store.scope(state: \.previewCover.host, action: \.previewCover.host),
                 zoom: zoom,
                 onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
             ))
