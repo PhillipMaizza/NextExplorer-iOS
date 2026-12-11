@@ -9,6 +9,12 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct FavoriteSearchFeatureTests: FavoritesTestSupport {
+    private enum Constants {
+        static let hiddenPhoto = ".internet.jpg"
+        static let keptPlan = "vacation-plan.pdf"
+        static let noMatchTerm = "zzzzzz"
+    }
+
     private let term = "internet"
     private let hit = SearchResultItem(name: "internet.pdf", path: TestFolder.bills, kind: SearchResultItem.fileKind)
 
@@ -176,6 +182,85 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
             $0.fileSearchResults = [hit]
             $0.searchPhase = .loaded
         }
+    }
+
+    @Test(
+        "A fresh answer keeps a picked category that only a hidden file has only while hidden files show",
+        arguments: [false, true]
+    )
+    func hiddenFileCategoryFollowsThePreference(showsHidden: Bool) async {
+        let hiddenPhoto = SearchResultItem(
+            name: Constants.hiddenPhoto,
+            path: TestFolder.bills,
+            kind: SearchResultItem.fileKind
+        )
+        var initial = state(phase: .loading)
+        initial.selectedSearchCategories = [.image]
+        initial.shouldShowHiddenFiles = showsHidden
+        let store = store(initial)
+        await store.send(.fileSearchResponse(.success([hiddenPhoto]), term: "internet")) {
+            $0.fileSearchResults = [hiddenPhoto]
+            $0.searchPhase = .loaded
+            $0.selectedSearchCategories = showsHidden ? [.image] : []
+        }
+    }
+
+    struct KeptCase: Sendable {
+        let paths: [String]
+        let term: String
+        let matches: [String]
+        let heldItems: Bool
+    }
+
+    @Test(
+        "Offline, every favorite's saved listing and kept folders answer the term, and say whether anything was held",
+        arguments: [
+            KeptCase(
+                paths: [TestFolder.docs, TestFolder.bills],
+                term: TestSearch.term,
+                matches: [SampleName.vacationJPG, Constants.keptPlan],
+                heldItems: true
+            ),
+            KeptCase(paths: [TestFolder.docs], term: Constants.noMatchTerm, matches: [], heldItems: true),
+            KeptCase(paths: [TestFolder.bills], term: TestSearch.term, matches: [], heldItems: false),
+            KeptCase(paths: [], term: TestSearch.term, matches: [], heldItems: false),
+        ]
+    )
+    func keptMatches(_ testCase: KeptCase) {
+        let cache = DirectoryCacheStore.inMemory()
+        cache.write(
+            serverURL: serverURL,
+            path: TestFolder.docs,
+            result: BrowseResult(
+                items: [
+                    BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs),
+                    BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs),
+                ],
+                access: BrowseTestSupport.readOnlyAccess,
+                path: TestFolder.docs
+            ),
+            etag: nil,
+            fetchedAt: MockDate.date
+        )
+        let offline = OfflineFileStore.inMemory()
+        offline.setPinnedRoots([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
+        offline.saveListing(CachedDirectory(
+            path: TestPath.docsTrips,
+            items: [BrowseFixtures.file(Constants.keptPlan, in: TestPath.docsTrips)],
+            access: BrowseTestSupport.readOnlyAccess,
+            fetchedAt: MockDate.date
+        ))
+
+        let kept = FavoriteSearchFeature.keptMatches(
+            under: testCase.paths,
+            term: SearchTerm(testCase.term),
+            serverURL: serverURL,
+            directoryCacheStore: cache,
+            offlineFileStore: offline
+        )
+
+        #expect(kept.matches.map(\.name) == testCase.matches)
+        #expect(kept.heldItems == testCase.heldItems)
     }
 
     @Test("A category toggles in and out, and Show All clears the pick")
