@@ -6,29 +6,6 @@ import Localization
 import SwiftUI
 
 extension BrowseFeature {
-    func reduceNewFileFinishAndDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .newFileResponse(.success(file)):
-            state.isPerformingFileAction = false
-            state.isNewFileSheetPresented = false
-            state.items.append(file)
-            state.selectedItemIDs = [file.id]
-            state.scrollTargetID = file.id
-            recordUndo(&state, FileUndoEntry(.madeNew(file)))
-            syncListingCache(state)
-            state.newlyCreatedFileID = file.id
-            return sendAfterSettle(state, .rowTapped(file))
-
-        case let .newFileResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            state.fileActionErrorMessage = error.userMessage
-            return .none
-
-        default:
-            return reduceDeleteOutcome(&state, action)
-        }
-    }
-
     func reduceDeleteOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .deleteConfirmedFromPreview:

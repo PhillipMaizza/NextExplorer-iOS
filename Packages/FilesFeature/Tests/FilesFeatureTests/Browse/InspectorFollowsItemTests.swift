@@ -246,11 +246,13 @@ struct InspectorFollowsItemTests {
             $0.filesClient.fetchUsage = { _, _ in usage }
         }
 
-        await store.send(.newFolderResponse(.success(folder))) {
+        await store.send(.newItem(.newFolderResponse(.success(folder)))) {
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
+        }
+        await store.receive(\.newItem.delegate.created) {
             $0.items = [report, folder]
             $0.selectedItemIDs = [folder.id]
             $0.scrollTargetID = folder.id
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
             $0.createdFolderIDs = [folder.id]
             $0.infoItem = folder
             $0.infoPhase = .loading

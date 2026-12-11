@@ -23,14 +23,14 @@
                     folderActions(folder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFolderHere {
-                    Button { store.send(.newFolderTapped) } label: {
+                    Button { store.send(.newItem(.newFolderTapped)) } label: {
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { MenuIcon.newFolder.image }
                     }
                     .tint(.primaryDS)
                     .regularMenuShortcut(BrowseShortcut.newFolder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFileHere {
-                    Button { store.send(.newFileTapped) } label: {
+                    Button { store.send(.newItem(.newFileTapped)) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { MenuIcon.newFile.image }
                     }
                     .tint(.primaryDS)

@@ -129,13 +129,13 @@ public struct BrowseTabFeature {
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFolderTapped)))
+                return .send(.path(.element(id: id, action: .newItem(.newFolderTapped))))
 
             case .newFileInVisibleFolder:
                 guard let id = state.path.ids.last,
                       state.path[id: id]?.directoryPath.isEmpty == false
                 else { return .none }
-                return .send(.path(.element(id: id, action: .newFileTapped)))
+                return .send(.path(.element(id: id, action: .newItem(.newFileTapped))))
 
             case .goForward:
                 state.goForward()

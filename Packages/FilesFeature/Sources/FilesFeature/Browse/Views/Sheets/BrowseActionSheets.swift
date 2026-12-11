@@ -352,8 +352,8 @@ struct BrowseListSheets: ViewModifier {
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(name, in: items)
             },
-            onConfirm: { store.send(.newFolderConfirmed($0)) },
-            onCancel: { store.send(.newFolderCancelled) }
+            onConfirm: { store.send(.newItem(.newFolderConfirmed($0))) },
+            onCancel: { store.send(.newItem(.newFolderCancelled)) }
         )
     }
 
@@ -371,17 +371,17 @@ struct BrowseListSheets: ViewModifier {
             },
             hint: L10n.Browse.newFileTypeHint,
             shouldCapitalizeWords: false,
-            onConfirm: { store.send(.newFileConfirmed($0)) },
-            onCancel: { store.send(.newFileCancelled) }
+            onConfirm: { store.send(.newItem(.newFileConfirmed($0))) },
+            onCancel: { store.send(.newItem(.newFileCancelled)) }
         )
     }
 
     private var newFileBinding: Binding<Bool> {
-        cancelling(store.isNewFileSheetPresented, .newFileCancelled)
+        cancelling(store.isNewFileSheetPresented, .newItem(.newFileCancelled))
     }
 
     private var newFolderBinding: Binding<Bool> {
-        cancelling(store.isNewFolderSheetPresented, .newFolderCancelled)
+        cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))
     }
 
     private func cancelling(_ isPresented: Bool, _ action: BrowseFeature.Action) -> Binding<Bool> {

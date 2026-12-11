@@ -63,12 +63,12 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "new folder",
-                    action: .newFolderResponse(.success(item)),
+                    action: .newItem(.delegate(.created(item, opensEditor: false))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
                     name: "new file",
-                    action: .newFileResponse(.success(item)),
+                    action: .newItem(.delegate(.created(item, opensEditor: true))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -189,7 +189,8 @@ import TestUtils
             }
             let browseID = store.state.browse.path.ids[0]
 
-            await store.send(.favorites(.path(.element(id: pushedID, action: .newFolderResponse(.success(folder)))))) {
+            let created = BrowseFeature.Action.newItem(.delegate(.created(folder, opensEditor: false)))
+            await store.send(.favorites(.path(.element(id: pushedID, action: created)))) {
                 $0.favorites.path[id: pushedID]?.items = [folder]
                 $0.favorites.path[id: pushedID]?.selectedItemIDs = [folder.id]
                 $0.favorites.path[id: pushedID]?.scrollTargetID = folder.id

@@ -10,7 +10,7 @@ public enum FolderContentsChange: Equatable, Sendable {
 extension BrowseFeature {
     static func folderContentsChange(after action: Action, directoryPath: String) -> FolderContentsChange? {
         switch action {
-        case .renameResponse(.success), .newFolderResponse(.success), .newFileResponse(.success),
+        case .renameResponse(.success), .newItem(.delegate(.created)),
              .delete(.delegate(.deleted)),
              .delete(.delegate(.bulkDeleted)), .archive(.delegate(.extracted)), .archive(.delegate(.compressed)),
              .preview(.textSaveResponse(_, .success)):

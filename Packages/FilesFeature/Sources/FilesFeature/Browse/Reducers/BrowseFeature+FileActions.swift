@@ -52,44 +52,6 @@ extension BrowseFeature {
         }
     }
 
-    func confirmNewFolder(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.isPerformingFileAction else { return .none }
-        let trimmedName = name.trimmed
-        guard !trimmedName.isEmpty else {
-            state.isNewFolderSheetPresented = false
-            return .none
-        }
-        state.isPerformingFileAction = true
-        let serverURL = state.serverURL
-        let directoryPath = state.directoryPath
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.newFolderResponse(apiResult {
-                try await filesClient.createFolder(serverURL, directoryPath, trimmedName)
-            }), animation: DSMotion.listDiff)
-        }
-    }
-
-    /// Only names the text editor opens get through (the sheet already checks; this guards the
-    /// action itself), since the new file opens in the editor straight away.
-    func confirmNewFile(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.isPerformingFileAction else { return .none }
-        let trimmedName = name.trimmed
-        guard
-            FileNameValidation.isAcceptable(trimmed: trimmedName),
-            EditableTextFiles.isEditable(name: trimmedName, serverExtensions: state.newFileServerExtensions)
-        else { return .none }
-        state.isPerformingFileAction = true
-        let serverURL = state.serverURL
-        let directoryPath = state.directoryPath
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.newFileResponse(apiResult {
-                try await filesClient.createFile(serverURL, directoryPath, trimmedName)
-            }), animation: DSMotion.listDiff)
-        }
-    }
-
     /// Drops the rows a delete removed, keeps the ones the trash refused for the follow up
     /// prompt, and announces what went to the trash.
     func applyDeleteResult(_ state: inout State, _ result: DeleteResult) -> Effect<Action> {

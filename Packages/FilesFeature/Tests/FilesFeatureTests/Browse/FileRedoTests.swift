@@ -177,12 +177,14 @@ struct FileRedoTests {
         let pending = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
         let store = store(redo: [pending]) { $0.directoryCacheStore = .inMemory() }
 
-        await store.send(.newFolderResponse(.success(made))) {
+        await store.send(.newItem(.newFolderResponse(.success(made)))) {
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(made))] }
+            $0.$redoStack.withLock { $0 = [] }
+        }
+        await store.receive(\.newItem.delegate.created) {
             $0.items = [made]
             $0.selectedItemIDs = [made.id]
             $0.scrollTargetID = made.id
-            $0.$undoStack.withLock { $0 = [FileUndoEntry(.madeNew(made))] }
-            $0.$redoStack.withLock { $0 = [] }
             $0.createdFolderIDs = [made.id]
         }
         await store.receive(\.delegate.contentsChanged)

@@ -140,80 +140,34 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
+        case let .newItem(.delegate(delegate)):
+            return applyNewItem(&state, delegate)
+
         default:
-            return reduceNewFolder(&state, action)
+            return reduceDeleteOutcome(&state, action)
         }
     }
 
-    func reduceNewFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .newFolderTapped:
-            // The menu hides it where the folder refuses new folders; a keyboard shortcut
-            // must not get past that either.
-            guard state.canCreateFolderHere else { return .none }
-            state.isNewFolderSheetPresented = true
-            return .none
-
-        case .newFolderCancelled:
-            state.isNewFolderSheetPresented = false
-            return .none
-
-        case let .newFolderConfirmed(name):
-            return confirmNewFolder(&state, name: name)
-
-        case let .newFolderResponse(.success(folder)):
-            state.isPerformingFileAction = false
-            state.isNewFolderSheetPresented = false
-            state.items.append(folder)
-            state.selectedItemIDs = [folder.id]
-            state.scrollTargetID = folder.id
-            recordUndo(&state, FileUndoEntry(.madeNew(folder)))
-            syncListingCache(state)
-            state.createdFolderIDs.insert(folder.id)
-            return .none
-
-        case let .newFolderResponse(.failure(error)):
-            state.isPerformingFileAction = false
-            // Keep the sheet open (mirrors rename) so a server rejection (a name taken, a
-            // permission) leaves the typed name in place for the user to correct and retry.
+    func applyNewItem(_ state: inout State, _ delegate: BrowseNewItemFeature.Action.Delegate) -> Effect<Action> {
+        let (item, opensEditor): (FileItem, Bool)
+        switch delegate {
+        case let .created(created, opens):
+            (item, opensEditor) = (created, opens)
+        case let .failed(error):
             state.fileActionErrorMessage = error.userMessage
             return .none
-
-        default:
-            return reduceNewFileStart(&state, action)
         }
-    }
-
-    func reduceNewFileStart(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .newFileTapped:
-            guard state.canCreateFileHere else { return .none }
-            state.isNewFileSheetPresented = true
-            let serverURL = state.serverURL
-            let filesClient = filesClient
-            return .run { send in
-                if let extensions = try? await filesClient.serverFeatures(serverURL).editorExtensions,
-                   !extensions.isEmpty
-                {
-                    await send(.newFileExtensionsLoaded(extensions))
-                }
-            }
-            .cancellable(id: state.cancelID(.newFileExtensions), cancelInFlight: true)
-
-        case .newFileCancelled:
-            state.isNewFileSheetPresented = false
-            return .cancel(id: state.cancelID(.newFileExtensions))
-
-        case let .newFileExtensionsLoaded(extensions):
-            state.newFileServerExtensions = extensions
+        state.items.append(item)
+        state.selectedItemIDs = [item.id]
+        state.scrollTargetID = item.id
+        recordUndo(&state, FileUndoEntry(.madeNew(item)))
+        syncListingCache(state)
+        guard opensEditor else {
+            state.createdFolderIDs.insert(item.id)
             return .none
-
-        case let .newFileConfirmed(name):
-            return confirmNewFile(&state, name: name)
-
-        default:
-            return reduceNewFileFinishAndDelete(&state, action)
         }
+        state.newlyCreatedFileID = item.id
+        return sendAfterSettle(state, .rowTapped(item))
     }
 
     func extract(
