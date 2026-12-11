@@ -20,6 +20,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         ) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.recentDestinations = { _ in [] }
             $0.filesClient.browse = { _, _ in
                 BrowseResult(
@@ -96,6 +97,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         ) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.browse = { _, path in
                 BrowseResult(items: [folder(PickerConstants.childFolder, path: path)], access: access(), path: path)
             }
@@ -131,6 +133,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: state) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.browse = { _, _ in BrowseResult(items: [], access: access(), path: "") }
         }
 
@@ -153,6 +156,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         ) {
             DestinationPickerFeature()
         } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.recentDestinations = { _ in [] }
             $0.filesClient.browse = { _, _ in throw FilesClientError.server(statusCode: 500) }
         }
