@@ -36,6 +36,7 @@ struct MainTabOfflineParityTests: MainTabTestSupport {
                 onProgress(1)
                 return URL(fileURLWithPath: Fixture.offlineFolder).appendingPathComponent(item.id)
             }
+            $0.filesClient.flushDownloadConnections = {}
             configure(&$0)
         }
     }
