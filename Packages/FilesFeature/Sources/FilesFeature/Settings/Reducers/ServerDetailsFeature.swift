@@ -91,6 +91,7 @@ public struct ServerDetailsFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.cameraAccess) var cameraAccess
+    @Dependency(\.pickedFile) var pickedFile
 
     private static func logoResult(_ image: PlatformImage?) -> Action {
         image.flatMap(prepareLogo).map(Action.logoPicked) ?? .logoPickFailed
@@ -154,14 +155,10 @@ public struct ServerDetailsFeature {
                 return .none
 
             case let .logoFileChosen(url):
+                let pickedFile = pickedFile
                 return .run(priority: .userInitiated) { send in
-                    let scoped = url.startAccessingSecurityScopedResource()
-                    defer {
-                        if scoped {
-                            url.stopAccessingSecurityScopedResource()
-                        }
-                    }
-                    await send(Self.logoResult((try? Data(contentsOf: url)).flatMap(PlatformImage.init(data:))))
+                    let data = await pickedFile.read(url, nil)
+                    await send(Self.logoResult(data.flatMap(PlatformImage.init(data:))))
                 }
 
             case let .logoBytesChosen(bytes):

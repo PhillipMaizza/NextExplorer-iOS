@@ -224,12 +224,14 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func chosenFileIsReadAndPreparedLikeBytes() async throws {
-        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
         let encoded = try #require(Data(base64Encoded: Constants.onePixelPNG))
         let expected = try #require(PlatformImage(data: encoded).flatMap(ServerDetailsFeature.prepareLogo))
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-        try encoded.write(to: file)
-        defer { try? FileManager.default.removeItem(at: file) }
+        let file = URL(fileURLWithPath: "/picked/" + TestID.name())
+        let store = TestStore(initialState: makeState()) {
+            ServerDetailsFeature()
+        } withDependencies: {
+            $0.pickedFile.read = { url, maxBytes in url == file && maxBytes == nil ? encoded : nil }
+        }
 
         await store.send(.logoFileChosen(file))
         await store.receive(\.logoPicked) {
@@ -239,8 +241,12 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func missingChosenFileFailsTheLogoPick() async {
-        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
-        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        let store = TestStore(initialState: makeState()) {
+            ServerDetailsFeature()
+        } withDependencies: {
+            $0.pickedFile.read = { _, _ in nil }
+        }
+        let missing = URL(fileURLWithPath: "/picked/" + TestID.name())
 
         await store.send(.logoFileChosen(missing))
         await store.receive(\.logoPickFailed) {
