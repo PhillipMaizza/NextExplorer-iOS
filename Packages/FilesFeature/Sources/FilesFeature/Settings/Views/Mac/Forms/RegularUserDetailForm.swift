@@ -11,22 +11,25 @@ private enum Metrics {
 }
 
 struct RegularUserDetailForm: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
-    let user: User
+    @Bindable var store: StoreOf<UserDetailFeature>
 
-    private var tabs: [UserManagementFeature.DetailTab] {
-        UserManagementFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
+    private var user: User {
+        store.user
+    }
+
+    private var tabs: [UserDetailFeature.DetailTab] {
+        UserDetailFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space16) {
             header
-            switch store.detailTab {
+            switch store.tab {
             case .profile: profileTab
             case .security: securityTab
             case .volumes: volumesTab
             }
-            if let error = store.detailErrorMessage {
+            if let error = store.errorMessage {
                 DSNote(error, kind: .error)
             }
         }
@@ -46,7 +49,7 @@ struct RegularUserDetailForm: View {
             DSSegmentedControl(
                 L10n.UserManagement.tabProfile,
                 options: tabs,
-                selection: $store.detailTab.sending(\.detailTabChanged)
+                selection: $store.tab.sending(\.tabChanged)
             ) { $0.title }
         }
         .padding(.horizontal, .space4)
@@ -70,7 +73,7 @@ struct RegularUserDetailForm: View {
                 roleRow
             }
             .padding(.top, .space8)
-            if !store.isViewingOwnAccount {
+            if !store.isOwnAccount {
                 dangerZone
                     .padding(.top, .space16)
             }
@@ -156,7 +159,7 @@ struct RegularUserDetailForm: View {
                     .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
-            let recoveryRows = store.isViewingOwnAccount ? [] : UserRecoveryRow.rows(for: user)
+            let recoveryRows = store.isOwnAccount ? [] : UserRecoveryRow.rows(for: user)
             if !recoveryRows.isEmpty {
                 FormGroup(L10n.UserDetail.sectionAccountRecovery) {
                     ForEach(recoveryRows) { row in
@@ -273,28 +276,17 @@ struct RegularUserDetailForm: View {
 }
 
 @MainActor
-private func userDetailPreview(_ tab: UserManagementFeature.DetailTab) -> some View {
-    var state = UserManagementFeature.State(
-        serverURL: SampleServer.cloudURL,
-        currentUserID: "u1"
-    )
-    state.users = IdentifiedArray(uniqueElements: User.previewManagedUsers)
-    state.phase = .loaded
-    state.isUserVolumesEnabled = true
-    state.detailTab = tab
+private func userDetailPreview(_ tab: UserDetailFeature.DetailTab) -> some View {
+    var state = previewDetailState(userID: "u2", tab: tab)
     state.volumesPhase = .loaded
-    let user = User.previewManagedUsers.last ?? User(id: "u2", username: "jane", email: "jane@example.com")
-    state.detailUserID = user.id
-    state.editDisplayName = user.displayLabel
-    state.editEmail = user.email ?? ""
     state.volumes = [UserVolume(
         id: "v1",
-        userId: user.id,
+        userId: "u2",
         label: "Media",
         path: "/mnt/media",
         accessMode: .readonly
     )]
-    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, user: user)
+    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() })
         .padding(.space32)
         .previewCanvasWidth(.table)
         .background(Color.regularCard)

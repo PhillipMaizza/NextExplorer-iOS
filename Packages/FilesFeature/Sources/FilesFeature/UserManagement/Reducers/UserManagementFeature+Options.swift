@@ -33,18 +33,4 @@ public extension UserManagementFeature {
         case hidden
         case shown
     }
-
-    enum DetailTab: String, Hashable, Sendable, CaseIterable {
-        case profile
-        case security
-        case volumes
-
-        var title: String {
-            switch self {
-            case .profile: L10n.UserManagement.tabProfile
-            case .security: L10n.UserManagement.tabSecurity
-            case .volumes: L10n.UserManagement.tabVolumes
-            }
-        }
-    }
 }

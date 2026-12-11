@@ -1,22 +1,14 @@
 import ComposableArchitecture
 import CoreModels
-import DesignSystem
 import FilesClient
 import Foundation
 import Localization
-import SwiftUI
 
-extension UserManagementFeature {
-    func reducePasswordResponseAndAddVolumeTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+extension UserDetailFeature {
+    func reduceVolumeSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .passwordResponse(.failure(error)):
-            state.passwordSheet?.isSubmitting = false
-            state.passwordSheet?.errorMessage = error.userMessage
-            return .none
-
         case .addVolumeTapped:
-            guard let id = state.detailUserID else { return .none }
-            state.volumeSheet = VolumeSheetState(userID: id, otherVolumes: Array(state.volumes))
+            state.volumeSheet = VolumeSheetState(userID: state.user.id, otherVolumes: Array(state.volumes))
             return .none
 
         case let .editVolumeTapped(volume):
@@ -42,7 +34,7 @@ extension UserManagementFeature {
             return .none
 
         default:
-            return reduceVolumeBrowse(&state, action)
+            return .none
         }
     }
 
@@ -72,11 +64,11 @@ extension UserManagementFeature {
             return .none
 
         default:
-            return reduceVolumeSubmitTapped(&state, action)
+            return .none
         }
     }
 
-    func reduceVolumeSubmitTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceVolumeSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .volumeSubmitTapped:
             guard let sheet = state.volumeSheet, sheet.isSubmitEnabled else { return .none }
@@ -104,8 +96,7 @@ extension UserManagementFeature {
         case let .volumeResponse(.success(volume)):
             state.volumeSheet = nil
             state.volumes[id: volume.id] = volume
-            state.toast = L10n.UserManagement.toastVolumeSaved
-            return .none
+            return .send(.delegate(.toast(L10n.UserManagement.toastVolumeSaved)))
 
         case let .volumeResponse(.failure(error)):
             state.volumeSheet?.isSubmitting = false
@@ -113,11 +104,11 @@ extension UserManagementFeature {
             return .none
 
         default:
-            return reduceRemoveVolumeTappedAndRemoveVolumeCancelled(&state, action)
+            return .none
         }
     }
 
-    func reduceRemoveVolumeTappedAndRemoveVolumeCancelled(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceVolumeRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .removeVolumeTapped(volume):
             state.volumeToRemove = volume
@@ -144,18 +135,11 @@ extension UserManagementFeature {
         case let .removeVolumeResponse(volume, .success):
             state.removingVolumeIDs.remove(volume.id)
             state.volumes.remove(id: volume.id)
-            state.toast = L10n.UserManagement.toastVolumeRemoved
-            return .none
+            return .send(.delegate(.toast(L10n.UserManagement.toastVolumeRemoved)))
 
         case let .removeVolumeResponse(volume, .failure(error)):
             state.removingVolumeIDs.remove(volume.id)
-            if state.detailUserID == volume.userId {
-                state.detailErrorMessage = error.userMessage
-            }
-            return .none
-
-        case .toastDismissed:
-            state.toast = nil
+            state.errorMessage = error.userMessage
             return .none
 
         default:

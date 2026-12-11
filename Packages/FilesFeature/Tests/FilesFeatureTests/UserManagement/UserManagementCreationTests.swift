@@ -25,16 +25,12 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.send(.binding(.set(\.createPassword, "secret1")))
         await store.send(.binding(.set(\.isNewUserAdmin, true)))
         await store.send(.binding(.set(\.newPassword, "secret1")))
-        await store.send(.binding(.set(\.volumeLabel, "media")))
-        await store.send(.binding(.set(\.volumeAccessMode, .readonly)))
 
         #expect(store.state.createEmail.isEmpty)
         #expect(store.state.createUsername.isEmpty)
         #expect(store.state.createPassword.isEmpty)
         #expect(!store.state.isNewUserAdmin)
         #expect(store.state.newPassword.isEmpty)
-        #expect(store.state.volumeLabel.isEmpty)
-        #expect(store.state.volumeAccessMode == .readwrite)
     }
 
     @Test
@@ -103,14 +99,15 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     ) async {
         #if os(macOS)
             await store.receive(\.userTapped) {
-                $0.detailUserID = created.id
-                $0.editDisplayName = created.displayName ?? ""
-                $0.editUsername = created.username
-                $0.editEmail = created.email ?? ""
+                let state = $0
+                $0.detail = detailState(of: created, in: state)
             }
         #endif
         await store.receive(\.usersResponse.success) {
             $0.users[id: listed.id] = listed
+            #if os(macOS)
+                $0.detail?.user = listed
+            #endif
         }
         #expect(store.state.users[id: created.id]?.hasLocalPassword == true)
     }
@@ -208,7 +205,8 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         let refreshed = [makeUser(id: "2", password: true, oidc: true)]
         let store = makeStore(loadedState([user], detail: "2"), users: { refreshed }, setPassword: {})
 
-        await store.send(.setPasswordTapped) {
+        await store.send(.detail(.presented(.setPasswordTapped)))
+        await store.receive(\.detail.presented.delegate.setPasswordRequested) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: false)
         }
         await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
@@ -217,7 +215,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.passwordSheet = nil
             $0.toast = L10n.UserManagement.toastPasswordUpdated
         }
-        await store.receive(\.usersResponse.success) { $0.users = IdentifiedArray(uniqueElements: refreshed) }
+        await store.receive(\.usersResponse.success) {
+            $0.users = IdentifiedArray(uniqueElements: refreshed)
+            $0.detail?.user = refreshed[0]
+        }
         #expect(calls.value == [.setPassword(userID: "2", password: "secret1")])
         #expect(store.state.users[id: "2"]?.hasLocalPassword == true)
     }
@@ -231,7 +232,8 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             )
         })
 
-        await store.send(.setPasswordTapped) {
+        await store.send(.detail(.presented(.setPasswordTapped)))
+        await store.receive(\.detail.presented.delegate.setPasswordRequested) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: true)
         }
         await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
@@ -304,13 +306,13 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     @Test
     func aProfileEditCannotTakeAnotherUsersUsernameOrEmail() {
         var state = loadedState([makeUser(id: "1"), makeUser(id: "2")], detail: "2")
-        state.editUsername = "USER1"
-        state.editEmail = "user1@example.com"
-        #expect(state.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
-        #expect(state.profileEmailError == L10n.UserManagement.errorEmailTaken)
-        state.editUsername = TestUser.user2
-        state.editEmail = TestUser.user2Email
-        #expect(state.profileUsernameError == nil)
-        #expect(state.profileEmailError == nil)
+        state.detail?.editUsername = "USER1"
+        state.detail?.editEmail = "user1@example.com"
+        #expect(state.detail?.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
+        #expect(state.detail?.profileEmailError == L10n.UserManagement.errorEmailTaken)
+        state.detail?.editUsername = TestUser.user2
+        state.detail?.editEmail = TestUser.user2Email
+        #expect(state.detail?.profileUsernameError == nil)
+        #expect(state.detail?.profileEmailError == nil)
     }
 }

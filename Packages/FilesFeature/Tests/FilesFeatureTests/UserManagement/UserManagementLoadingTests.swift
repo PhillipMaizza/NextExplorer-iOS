@@ -114,7 +114,7 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
             $0.users = IdentifiedArray(uniqueElements: remaining)
-            $0.detailUserID = nil
+            $0.detail = nil
         }
         await store.receive(\.featuresResponse)
     }
@@ -125,10 +125,12 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
         let store = makeStore(loadedState([user], detail: "2"), users: { [user] }, features: { ServerFeatures() })
 
         await store
-            .send(.binding(.set(\.editDisplayName, "Half-typed name"))) { $0.editDisplayName = "Half-typed name" }
+            .send(.detail(.presented(.binding(.set(\.editDisplayName, "Half-typed name"))))) {
+                $0.detail?.editDisplayName = "Half-typed name"
+            }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success)
         await store.receive(\.featuresResponse)
-        #expect(store.state.editDisplayName == "Half-typed name")
+        #expect(store.state.detail?.editDisplayName == "Half-typed name")
     }
 }

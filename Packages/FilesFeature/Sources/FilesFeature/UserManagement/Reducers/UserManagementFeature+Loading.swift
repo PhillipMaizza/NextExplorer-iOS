@@ -34,22 +34,4 @@ extension UserManagementFeature {
         }
         .cancellable(id: CancelID.reload, cancelInFlight: true)
     }
-
-    func loadVolumes(_ state: inout State, userID: String) -> Effect<Action> {
-        state.volumesPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.volumesResponse(apiResult {
-                try await filesClient.userVolumes(serverURL, userID)
-            }))
-        }
-        .cancellable(id: CancelID.volumes, cancelInFlight: true)
-    }
-
-    func seedProfileForm(_ state: inout State, from user: User) {
-        state.editDisplayName = user.displayName ?? ""
-        state.editUsername = user.username
-        state.editEmail = user.email ?? ""
-    }
 }

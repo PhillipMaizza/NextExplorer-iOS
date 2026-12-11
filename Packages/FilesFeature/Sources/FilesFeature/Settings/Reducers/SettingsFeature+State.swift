@@ -24,7 +24,7 @@ public extension SettingsFeature.State {
         case .ffmpeg: ffmpegSettings?.isDirty == true
         case .activity: activityLog?.isSettingsDirty == true
         case .trash: trashSettings?.isDirty == true
-        case .users: userManagement?.isProfileDirty == true
+        case .users: userManagement?.detail?.isProfileDirty == true
         case .versions, .serverTools: false
         }
     }

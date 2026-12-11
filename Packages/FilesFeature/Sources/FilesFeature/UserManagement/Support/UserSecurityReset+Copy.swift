@@ -84,7 +84,7 @@ struct UserRecoveryRow: Identifiable {
 
 /// The confirmation for a two factor or passkey reset. Releasing a lock never presents it.
 @MainActor
-func removeVolumeAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
+func removeVolumeAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
     DSAlertSheet(
         icon: .drive,
         title: L10n.UserDetail.removeVolumeTitle,
@@ -97,7 +97,7 @@ func removeVolumeAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
 }
 
 @MainActor
-func removeUserAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
+func removeUserAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
     DSAlertSheet(
         icon: .delete,
         title: L10n.UserDetail.removeUserTitle,
@@ -110,12 +110,12 @@ func removeUserAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
 }
 
 @MainActor
-func securityResetAlert(store: StoreOf<UserManagementFeature>) -> DSAlertSheet {
+func securityResetAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
     let reset = store.securityResetToConfirm
     return DSAlertSheet(
         icon: .shield,
         title: reset?.confirmTitle ?? "",
-        message: reset.flatMap { $0.confirmMessage(for: store.detailUser?.displayLabel ?? "") },
+        message: reset.flatMap { $0.confirmMessage(for: store.user.displayLabel) },
         confirmTitle: reset?.actionTitle ?? "",
         role: .destructive,
         onConfirm: { store.send(.securityResetConfirmed) },

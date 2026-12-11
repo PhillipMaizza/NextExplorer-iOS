@@ -1,0 +1,140 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesClient
+import Foundation
+import Localization
+
+extension UserDetailFeature {
+    func reduceRoles(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .grantAdminTapped:
+            guard !state.user.isAdmin, !state.isUpdatingRoles else { return .none }
+            state.userToGrantAdmin = state.user
+            return .none
+
+        case .grantAdminCancelled:
+            state.userToGrantAdmin = nil
+            return .none
+
+        case .grantAdminConfirmed:
+            guard let user = state.userToGrantAdmin else { return .none }
+            state.userToGrantAdmin = nil
+            guard !user.isAdmin, !state.isUpdatingRoles else { return .none }
+            state.running.insert(.updatingRoles)
+            state.errorMessage = nil
+            let request = UpdateUserRequest(roles: (Set(user.roles).union([UserRole.admin])).sorted())
+            let serverURL = state.serverURL
+            let filesClient = filesClient
+            let id = user.id
+            return .run { send in
+                try await send(.rolesResponse(apiResult {
+                    try await filesClient.updateUser(serverURL, id, request)
+                }))
+            }
+            .cancellable(id: CancelID.grantRole, cancelInFlight: true)
+
+        case let .rolesResponse(.success(user)):
+            state.running.remove(.updatingRoles)
+            state.user = user.withListFields(from: state.user)
+            return .concatenate(
+                .send(.delegate(.updated(state.user))),
+                .send(.delegate(.toast(L10n.UserManagement.toastAdminGranted)))
+            )
+
+        case let .rolesResponse(.failure(error)):
+            state.running.remove(.updatingRoles)
+            state.errorMessage = error.userMessage
+            return .none
+
+        default:
+            return .none
+        }
+    }
+
+    func reduceSecurity(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .securityResetTapped(reset):
+            state.securityResetToConfirm = reset
+            return reset == .lock ? .send(.securityResetConfirmed) : .none
+
+        case .securityResetCancelled:
+            state.securityResetToConfirm = nil
+            return .none
+
+        case .securityResetConfirmed:
+            let reset = state.securityResetToConfirm
+            state.securityResetToConfirm = nil
+            guard let reset, !state.isResettingSecurity else { return .none }
+            state.running.insert(.resettingSecurity)
+            state.errorMessage = nil
+            let serverURL = state.serverURL
+            let filesClient = filesClient
+            let id = state.user.id
+            return .run { send in
+                try await send(.securityResetResponse(id, reset, apiResult {
+                    try await filesClient.resetUserSecurity(serverURL, id, reset)
+                    return true
+                }))
+            }
+            .cancellable(id: CancelID.securityReset, cancelInFlight: true)
+
+        case let .securityResetResponse(_, reset, .success):
+            state.running.remove(.resettingSecurity)
+            state.user = state.user.afterReset(reset)
+            return .concatenate(
+                .send(.delegate(.updated(state.user))),
+                .send(.delegate(.toast(reset.toast)))
+            )
+
+        case let .securityResetResponse(_, _, .failure(error)):
+            state.running.remove(.resettingSecurity)
+            state.errorMessage = error.userMessage
+            return .none
+
+        default:
+            return .none
+        }
+    }
+
+    func reduceDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .deleteUserTapped(user):
+            state.userToDelete = user
+            return .none
+
+        case .deleteUserCancelled:
+            state.userToDelete = nil
+            return .none
+
+        case .deleteUserConfirmed:
+            guard let user = state.userToDelete else { return .none }
+            state.userToDelete = nil
+            let serverURL = state.serverURL
+            let filesClient = filesClient
+            return .run { send in
+                try await send(
+                    .deleteUserResponse(user.id, apiResult {
+                        try await filesClient.deleteUser(serverURL, user.id)
+                        return true
+                    }),
+                    animation: DSMotion.listDiff
+                )
+            }
+            .cancellable(id: CancelID.deleteUser, cancelInFlight: true)
+
+        case let .deleteUserResponse(id, .success):
+            return .send(.delegate(.deleted(id)), animation: DSMotion.listDiff)
+
+        case let .deleteUserResponse(_, .failure(error)):
+            state.errorMessage = error.userMessage
+            return .none
+
+        case .setPasswordTapped:
+            return .send(.delegate(.setPasswordRequested(state.user)))
+
+        default:
+            return .none
+        }
+    }
+}

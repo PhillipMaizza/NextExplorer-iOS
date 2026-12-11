@@ -13,7 +13,7 @@ private enum Metrics {
 /// Assign or edit a user volume as a native sheet: a label, the access mode, and for a new
 /// volume a folder browser on the server (click to choose, double click to open).
 struct RegularVolumeAssignSheet: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
+    @Bindable var store: StoreOf<UserDetailFeature>
 
     /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
     /// opening folders quickly cancels the listing before the next.
@@ -165,16 +165,13 @@ private struct BrowseRequest: Hashable {
 
 @MainActor
 private func volumeSheetPreview(editing volumeID: String? = nil, error: String? = nil) -> some View {
-    var state = UserManagementFeature.State(
-        serverURL: SampleServer.cloudURL,
-        currentUserID: "u1"
-    )
-    var sheet = UserManagementFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
+    var state = previewDetailState(userID: "u2")
+    var sheet = UserDetailFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
     sheet.label = volumeID == nil ? "" : "Media"
     sheet.selectedPath = volumeID == nil ? "" : "/mnt/media"
     sheet.errorMessage = error
     state.volumeSheet = sheet
-    return RegularVolumeAssignSheet(store: Store(initialState: state) { UserManagementFeature() })
+    return RegularVolumeAssignSheet(store: Store(initialState: state) { UserDetailFeature() })
         .dependency(\.filesClient, .previewValue)
 }
 

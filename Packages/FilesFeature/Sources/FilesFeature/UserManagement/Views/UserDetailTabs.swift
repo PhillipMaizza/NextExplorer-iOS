@@ -11,7 +11,7 @@ private typealias Metrics = UserDetailMetrics
 /// General info form + roles card, plus the Danger Zone (remove user) unless the admin is
 /// viewing their own account.
 struct ProfileTabView: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
+    @Bindable var store: StoreOf<UserDetailFeature>
     let user: User
 
     var body: some View {
@@ -94,7 +94,7 @@ struct ProfileTabView: View {
                 }
             }
 
-            if !store.isViewingOwnAccount {
+            if !store.isOwnAccount {
                 dangerZone
             }
         }
@@ -124,7 +124,7 @@ struct ProfileTabView: View {
 /// Local password state (set/reset) and the linked SSO providers, both read only summaries
 /// with a single action.
 struct SecurityTabView: View {
-    let store: StoreOf<UserManagementFeature>
+    let store: StoreOf<UserDetailFeature>
     let user: User
 
     var body: some View {
@@ -152,7 +152,7 @@ struct SecurityTabView: View {
                 }
             }
 
-            if !store.isViewingOwnAccount {
+            if !store.isOwnAccount {
                 Card(L10n.UserDetail.sectionAccountRecovery) {
                     VStack(alignment: .leading, spacing: .space24) {
                         ForEach(UserRecoveryRow.rows(for: user)) { row in
@@ -214,7 +214,7 @@ struct SecurityTabView: View {
 /// Assigned volumes list (edit / remove each) plus the assign action, gated behind the
 /// `USER_VOLUMES` server feature by the parent.
 struct VolumesTabView: View {
-    let store: StoreOf<UserManagementFeature>
+    let store: StoreOf<UserDetailFeature>
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
@@ -280,19 +280,15 @@ struct VolumesTabView: View {
 
 #Preview("Tabs: profile") {
     let state = previewDetailState(userID: "u2")
-    if let user = state.users[id: "u2"] {
-        ScrollView {
-            ProfileTabView(store: Store(initialState: state) { UserManagementFeature() }, user: user)
-        }
+    ScrollView {
+        ProfileTabView(store: Store(initialState: state) { UserDetailFeature() }, user: state.user)
     }
 }
 
 #Preview("Tabs: security") {
     let state = previewDetailState(userID: "u2", tab: .security)
-    if let user = state.users[id: "u2"] {
-        ScrollView {
-            SecurityTabView(store: Store(initialState: state) { UserManagementFeature() }, user: user)
-        }
+    ScrollView {
+        SecurityTabView(store: Store(initialState: state) { UserDetailFeature() }, user: state.user)
     }
 }
 
@@ -302,6 +298,6 @@ struct VolumesTabView: View {
         $0.volumesPhase = .loaded
     }
     ScrollView {
-        VolumesTabView(store: Store(initialState: state) { UserManagementFeature() })
+        VolumesTabView(store: Store(initialState: state) { UserDetailFeature() })
     }
 }

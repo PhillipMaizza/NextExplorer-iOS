@@ -10,7 +10,7 @@ private typealias Metrics = UserDetailMetrics
 /// Assign or edit a user volume: label, access mode, and (for a new volume) a drill down
 /// admin directory picker. Presented from `UserDetailView`'s Volumes tab.
 struct VolumeAssignSheet: View {
-    @Bindable var store: StoreOf<UserManagementFeature>
+    @Bindable var store: StoreOf<UserDetailFeature>
     @Environment(\.dismiss) private var dismiss
 
     /// The directory currently being listed; `nil` is the server's volume root. Bound to a
@@ -18,7 +18,7 @@ struct VolumeAssignSheet: View {
     /// since rapid taps otherwise race and the slower one wins.
     @State private var browsePath: String?
 
-    private var sheet: UserManagementFeature.VolumeSheetState? {
+    private var sheet: UserDetailFeature.VolumeSheetState? {
         store.volumeSheet
     }
 
@@ -173,10 +173,10 @@ struct VolumeAssignSheet: View {
 }
 
 @MainActor
-private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState) -> some View {
+private func volumeSheetPreview(_ sheet: UserDetailFeature.VolumeSheetState) -> some View {
     Color.clear.dsSheet(isPresented: .constant(true)) {
-        VolumeAssignSheet(store: Store(initialState: previewListState { $0.volumeSheet = sheet }) {
-            UserManagementFeature()
+        VolumeAssignSheet(store: Store(initialState: previewDetailState(userID: "u2") { $0.volumeSheet = sheet }) {
+            UserDetailFeature()
         } withDependencies: {
             $0.filesClient = .previewValue
         })
@@ -184,11 +184,11 @@ private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState)
 }
 
 #Preview("New volume") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(userID: "u2"))
+    volumeSheetPreview(UserDetailFeature.VolumeSheetState(userID: "u2"))
 }
 
 #Preview("Editing volume") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(
+    volumeSheetPreview(UserDetailFeature.VolumeSheetState(
         userID: "u2",
         editingVolumeID: "v1",
         label: "Media",
@@ -198,5 +198,5 @@ private func volumeSheetPreview(_ sheet: UserManagementFeature.VolumeSheetState)
 }
 
 #Preview("Reserved label") {
-    volumeSheetPreview(UserManagementFeature.VolumeSheetState(userID: "u2", label: "Share", selectedPath: "/mnt/media"))
+    volumeSheetPreview(UserDetailFeature.VolumeSheetState(userID: "u2", label: "Share", selectedPath: "/mnt/media"))
 }
