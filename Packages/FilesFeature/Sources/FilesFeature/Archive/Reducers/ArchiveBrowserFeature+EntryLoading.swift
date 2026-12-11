@@ -47,7 +47,8 @@ extension ArchiveBrowserFeature {
             entry.path
         )
         else { return nil }
-        defer { try? FileManager.default.removeItem(at: destination) }
+        @Dependency(\.sessionScratchStore) var sessionScratchStore
+        defer { sessionScratchStore.remove(destination) }
         do {
             try await source.write(entry.path, of: archive, serverURL: serverURL, to: destination)
             return ThumbnailRendering.image(at: destination, maxPixel: maxThumbnailPixel).map(ArchiveThumbnail.init)
@@ -64,6 +65,24 @@ extension ArchiveBrowserFeature {
         return .loaded(text: text, markdownHTML: rendersMarkdown ? MarkdownRenderer.html(from: text) : "")
     }
 
+    func requestAsset(_ relativePath: String, in state: State) -> Effect<Action> {
+        guard let entry = state.entry else { return .none }
+        let directory = (entry.path as NSString).deletingLastPathComponent
+        let archive = state.archive
+        let serverURL = state.serverURL
+        let source = state.source
+        return .run { send in
+            let url = await Self.resolveAsset(
+                relativePath,
+                relativeTo: directory,
+                in: archive,
+                serverURL: serverURL,
+                source: source
+            )
+            await send(.assetResolved(entry: entry.path, relativePath: relativePath, url))
+        }
+    }
+
     static func resolveAsset(
         _ relativePath: String,
         relativeTo directory: String,
@@ -75,11 +94,8 @@ extension ArchiveBrowserFeature {
         let entryPath = resolved.parent.isEmpty ? resolved.name : "\(resolved.parent)/\(resolved.name)"
         let base = scratchDirectory(for: archive).appendingPathComponent(assetsFolder, isDirectory: true)
         guard let destination = SafeDestination.within(base, entryPath) else { return nil }
-        try? FileManager.default.createDirectory(
-            at: destination.deletingLastPathComponent(),
-            withIntermediateDirectories: true
-        )
-        try? FileManager.default.removeItem(at: destination)
+        @Dependency(\.sessionScratchStore) var sessionScratchStore
+        sessionScratchStore.prepare(destination)
         return await (try? source.write(entryPath, of: archive, serverURL: serverURL, to: destination)) != nil
             ? destination
             : nil

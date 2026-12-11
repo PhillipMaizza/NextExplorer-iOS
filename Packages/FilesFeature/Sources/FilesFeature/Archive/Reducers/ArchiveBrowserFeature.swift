@@ -68,6 +68,7 @@ public struct ArchiveBrowserFeature {
         let path: String
         var phase: Phase
         var text = ArchiveEntryText.loading
+        var assets: [String: URL] = [:]
 
         enum Phase: Equatable {
             case loading
@@ -94,6 +95,8 @@ public struct ArchiveBrowserFeature {
         case thumbnailLoaded(path: String, ArchiveThumbnail?)
         case textRequested(rendersMarkdown: Bool)
         case textResponse(path: String, ArchiveEntryText)
+        case assetRequested(String)
+        case assetResolved(entry: String, relativePath: String, URL?)
         case retryTapped
         case closed
     }
@@ -211,6 +214,14 @@ public struct ArchiveBrowserFeature {
                 state.entry?.text = text
                 return .none
 
+            case let .assetRequested(relativePath):
+                return requestAsset(relativePath, in: state)
+
+            case let .assetResolved(path, relativePath, url):
+                guard state.entry?.path == path else { return .none }
+                state.entry?.assets[relativePath] = url
+                return .none
+
             case .retryTapped:
                 if let entry = state.entry, let file = state.files.first(where: { $0.path == entry.path }) {
                     return .send(.fileOpened(file))
@@ -303,13 +314,6 @@ public struct ArchiveBrowserFeature {
             .appendingPathComponent(archive.id.replacingOccurrences(of: "/", with: "_"), isDirectory: true)
     }
 
-    fileprivate static func move(_ downloaded: URL, to destination: URL) throws {
-        let manager = FileManager.default
-        try manager.createDirectory(at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? manager.removeItem(at: destination)
-        try manager.moveItem(at: downloaded, to: destination)
-    }
-
     private static func attempt<Value>(_ operation: () async throws -> Value) async -> Result<Value, Failure> {
         do {
             return try await .success(operation())
@@ -363,12 +367,13 @@ extension ArchiveBrowserFeature.Source {
     func write(_ entryPath: String, of archive: FileItem, serverURL: URL, to destination: URL) async throws {
         @Dependency(\.filesClient) var filesClient
         @Dependency(\.archiveReader) var archiveReader
+        @Dependency(\.sessionScratchStore) var sessionScratchStore
         switch self {
         case .unresolved:
             throw ArchiveBrowserFeature.Failure(message: L10n.Archive.openFailed)
         case .server:
             let downloaded = try await filesClient.downloadArchiveEntry(serverURL, archive, entryPath)
-            try ArchiveBrowserFeature.move(downloaded, to: destination)
+            try sessionScratchStore.move(downloaded, destination)
         case let .local(url):
             try await archiveReader.extract(url, archive.kind, entryPath, destination)
         }

@@ -86,13 +86,8 @@
                         await store.send(.textRequested(rendersMarkdown: rendersMarkdown)).finish()
                     },
                     resolveAsset: { relativePath in
-                        await ArchiveBrowserFeature.resolveAsset(
-                            relativePath,
-                            relativeTo: preview.item.path,
-                            in: item,
-                            serverURL: serverURL,
-                            source: store.source
-                        )
+                        await store.send(.assetRequested(relativePath)).finish()
+                        return store.entry?.assets[relativePath]
                     },
                     onDismiss: { store.send(.backTapped) }
                 )

@@ -184,6 +184,7 @@ struct ArchivePreviewLoadingTests {
         let store = TestStore(initialState: state()) {
             ArchiveBrowserFeature()
         } withDependencies: {
+            $0.sessionScratchStore = .live()
             $0.filesClient.downloadArchiveEntry = { _, _, _ in
                 downloads.withValue { $0 += 1 }
                 let copy = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())

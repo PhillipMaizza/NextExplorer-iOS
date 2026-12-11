@@ -88,6 +88,7 @@ struct GalleryImageFeature: Reducer {
     @Dependency(\.filesClient) private var filesClient
     @Dependency(\.offlineFileStore) private var offlineFileStore
     @Dependency(\.connectivity) private var connectivity
+    @Dependency(\.imageStream) private var imageStream
 
     func reduce(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
@@ -166,9 +167,8 @@ struct GalleryImageFeature: Reducer {
     }
 
     private func stream(_ url: URL, load: Load, send: Send<Action>) async {
-        let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
         var lastFrame: PlatformImage?
-        for await frame in ProgressiveImageLoader.frames(url: url, cookies: cookies, maxPixelDimension: load.target) {
+        for await frame in imageStream.frames(url, load.target) {
             if Task.isCancelled {
                 return
             }

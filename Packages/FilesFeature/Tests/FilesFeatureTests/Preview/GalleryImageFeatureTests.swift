@@ -59,6 +59,29 @@ struct GalleryImageFeatureTests {
     }
 
     @Test
+    func streamedFramesShowAsTheyArriveAndTheLastOneStays() async throws {
+        let rough = try #require(PlatformImageRenderer.image(size: .init(width: 2, height: 2), opaque: true) { _ in })
+        let sharp = try #require(PlatformImageRenderer.image(size: .init(width: 4, height: 4), opaque: true) { _ in })
+        let asked = LockIsolated<[CGFloat]>([])
+        let store = makeStore {
+            $0.connectivity = ConnectivityClient(isOnline: { true }, events: { AsyncStream { $0.finish() } })
+            $0.imageStream.frames = { _, target in
+                asked.withValue { $0.append(target) }
+                return AsyncStream { continuation in
+                    continuation.yield(rough)
+                    continuation.yield(sharp)
+                    continuation.finish()
+                }
+            }
+        }
+        await store.send(load()) { $0.loadedSignature = photo.cacheSignature }
+        await store.receive(\.phaseChanged) { $0.phase = .streaming(rough) }
+        await store.receive(\.phaseChanged) { $0.phase = .streaming(sharp) }
+        await store.receive(\.phaseChanged) { $0.phase = .loaded(sharp) }
+        #expect(asked.value == [Constants.target])
+    }
+
+    @Test
     func aGIFLoadsItsFileForPlayback() async {
         let gif = FileItem(
             name: "loop.gif", path: SampleName.documents, dateModified: MockDate.date, size: 10, kind: "gif"
