@@ -1,5 +1,4 @@
 import ComposableArchitecture
-import FilesClient
 import Foundation
 import WebKit
 
@@ -30,18 +29,13 @@ struct HTMLPageFeature: Reducer {
         case staged(Staged)
     }
 
+    @Dependency(\.htmlStaging) var htmlStaging
+
     func reduce(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .stageRequested(request):
             return .run { send in
-                let directory = FileManager.default.temporaryDirectory
-                    .appendingPathComponent(SessionScratchLocation.htmlPreview, isDirectory: true)
-                    .appendingPathComponent(
-                        request.cacheKey.replacingOccurrences(of: "/", with: "_"), isDirectory: true
-                    )
-                guard let mainFileURL = await HTMLPageStaging.writePage(
-                          request.html, into: directory, resolveAsset: request.resolveAsset
-                      ),
+                guard let mainFileURL = await htmlStaging.stage(request.cacheKey, request.html, request.resolveAsset),
                       let rules = await LocalOnlyContentRules.compiled(),
                       !Task.isCancelled
                 else { return }
