@@ -288,7 +288,7 @@ struct LoginFormFeatureTests {
         state.identifier = "a"
         state.submitPhase = .submitting
         #expect(state.canSubmitCredentials && !state.canSubmitCode)
-        state.certificateInUse = nil
+        state.certificate.inUse = nil
         state.host = ""
         #expect(!state.canAddCertificate)
     }

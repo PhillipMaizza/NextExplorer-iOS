@@ -27,12 +27,13 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
             $0.connectionPhase = .success
             $0.authStatus = passwordOnly
         }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = summary }
-        await store.send(.changeClientCertificateTapped) {
-            $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+        await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = summary }
+        await store.send(.changeClientCertificateTapped)
+        await store.receive(\.certificate.changeTapped) {
+            $0.certificate.sheet = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
         }
-        await store.send(.clientCertificate(.presented(.delegate(.removed)))) {
-            $0.certificateInUse = nil
+        await store.send(.certificate(.sheet(.presented(.delegate(.removed))))) {
+            $0.certificate.inUse = nil
         }
         await finishSuccessBeat(store, clock: clock)
     }
@@ -42,17 +43,16 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, kind: .missing),
-                certificateInUse: summary
+                certificate: .init(prompt: .init(origin: origin, kind: .missing), inUse: summary)
             ),
             clock: TestClock()
         )
 
         await store.send(.binding(.set(\.host, "\(TestHost.server):844"))) {
             $0.host = "\(TestHost.server):844"
-            $0.certificatePrompt = nil
+            $0.certificate.prompt = nil
         }
-        await store.receive(\.certificateInUseLoaded) { $0.certificateInUse = nil }
+        await store.receive(\.certificate.inUseLoaded) { $0.certificate.inUse = nil }
     }
 
     @Test("The text field re-reporting the same address keeps the certificate offer")
@@ -60,7 +60,7 @@ struct LoginClientCertificatePromptTests: LoginClientCertificateSupport {
         let store = makeStore(
             LoginFormFeature.State(
                 host: TestHost.serverWithPort,
-                certificatePrompt: .init(origin: origin, kind: .missing)
+                certificate: .init(prompt: .init(origin: origin, kind: .missing))
             ),
             clock: TestClock()
         )

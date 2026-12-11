@@ -149,7 +149,7 @@ public extension LoginFormFeature {
         }
 
         var canAddCertificate: Bool {
-            certificatePrompt == nil && certificateInUse == nil && serverURL != nil
+            certificate.prompt == nil && certificate.inUse == nil && serverURL != nil
         }
 
         var canSubmitCredentials: Bool {
@@ -175,9 +175,7 @@ public extension LoginFormFeature {
         public var invalidFieldsScope: InvalidFieldScope?
         public var authStatus: AuthStatus?
         public var branding: Branding?
-        public var certificatePrompt: CertificatePrompt?
-        public var certificateInUse: ClientCertificateSummary?
-        @Presents public var clientCertificate: ClientCertificateFeature.State?
+        public var certificate: LoginCertificateFeature.State
         public var browserSession: OIDCBrowserSession = .shared
 
         public init(
@@ -196,9 +194,7 @@ public extension LoginFormFeature {
             invalidFieldsScope: InvalidFieldScope? = nil,
             authStatus: AuthStatus? = nil,
             branding: Branding? = nil,
-            certificatePrompt: CertificatePrompt? = nil,
-            certificateInUse: ClientCertificateSummary? = nil,
-            clientCertificate: ClientCertificateFeature.State? = nil
+            certificate: LoginCertificateFeature.State = .init()
         ) {
             self.currentPage = currentPage
             self.connectionPhase = connectionPhase
@@ -215,9 +211,7 @@ public extension LoginFormFeature {
             self.invalidFieldsScope = invalidFieldsScope
             self.authStatus = authStatus
             self.branding = branding
-            self.certificatePrompt = certificatePrompt
-            self.certificateInUse = certificateInUse
-            self.clientCertificate = clientCertificate
+            self.certificate = certificate
         }
 
         public init(knownServer serverURL: URL, identifier: String = "") {
@@ -258,9 +252,9 @@ public extension LoginFormFeature {
             branding = nil
             logoImageData = nil
             clearError()
-            certificatePrompt = nil
+            certificate.prompt = nil
             if LoginFormFeature.origin(scheme: scheme, host: host) == nil {
-                certificateInUse = nil
+                certificate.inUse = nil
             }
         }
 

@@ -142,12 +142,14 @@ struct LoginServerPage: View {
             VStack(alignment: .leading, spacing: .space16) {
                 addressField { store.send(.serverInfoButtonTapped) }
                 message
-                if store.certificatePrompt != nil {
+                if store.certificate.prompt != nil {
                     certificate
                 }
                 testConnectionButton
                     .disabled(store.host.isEmpty)
-                if store.certificatePrompt == nil, store.connectionPhase == .idle || store.connectionPhase == .failure {
+                if store.certificate.prompt == nil,
+                   store.connectionPhase == .idle || store.connectionPhase == .failure
+                {
                     phoneCertificateRow
                 }
                 if store.scheme == .http {
@@ -167,7 +169,7 @@ struct LoginServerPage: View {
 
         @ViewBuilder
         private var phoneCertificateRow: some View {
-            if let summary = store.certificateInUse {
+            if let summary = store.certificate.inUse {
                 VStack(alignment: .leading, spacing: .space8) {
                     DSLinkRow(
                         L10n.Login.usingClientCertificate(summary.subject),
@@ -272,18 +274,18 @@ struct LoginServerPage: View {
     }
 
     private var errorKind: DSNote.Kind {
-        store.certificatePrompt?.kind.noteKind ?? .error
+        store.certificate.prompt?.kind.noteKind ?? .error
     }
 
     @ViewBuilder
     private var certificate: some View {
-        if let prompt = store.certificatePrompt {
+        if let prompt = store.certificate.prompt {
             LoginCertificateButton(kind: prompt.kind) {
                 isHostFocused = false
-                store.send(.clientCertificateButtonTapped)
+                store.send(.certificate(.buttonTapped))
             }
             .transition(.opacity)
-        } else if let summary = store.certificateInUse {
+        } else if let summary = store.certificate.inUse {
             LoginCertificateStatus(summary: summary) {
                 isHostFocused = false
                 store.send(.changeClientCertificateTapped)

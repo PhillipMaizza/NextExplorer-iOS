@@ -82,10 +82,8 @@ public struct LoginFormFeature {
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
         case accountAlreadyAdded(String)
-        case clientCertificateButtonTapped
         case changeClientCertificateTapped
-        case certificateInUseLoaded(ClientCertificateSummary?)
-        case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
+        case certificate(LoginCertificateFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -94,10 +92,10 @@ public struct LoginFormFeature {
     }
 
     @Dependency(\.authClient) var authClient
+    @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
     @Dependency(\.loginLogDate) var logDate
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.localNetworkPrimer) var localNetworkPrimer
 
     public init() {}
@@ -113,13 +111,14 @@ public struct LoginFormFeature {
         .onChange(of: \.errorMessage) { _, errorMessage in
             Reduce { state, _ in errorMessageChanged(&state, to: errorMessage) }
         }
-        .ifLet(\.$clientCertificate, action: \.clientCertificate) {
-            ClientCertificateFeature()
-        }
     }
 
     @ReducerBuilder<State, Action>
     private var fieldAndActionReducers: some ReducerOf<Self> {
+        Scope(state: \.certificate, action: \.certificate) {
+            LoginCertificateFeature()
+        }
+
         BindingReducer()
             .onChange(of: \.host) { previousHost, editedHost in
                 Reduce { state, _ in hostEdited(&state, previous: previousHost, editedText: editedHost) }
@@ -255,7 +254,7 @@ public struct LoginFormFeature {
                 state.authStatus = nil
                 state.logError("server status", error, at: now)
                 state.errorMessage = Self.message(for: error)
-                state.certificatePrompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
+                state.certificate.prompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
                 return .merge(
                     Self.scheduleRevertToIdle(clock),
                     lookUpCertificateInUse(state)
@@ -351,34 +350,14 @@ public struct LoginFormFeature {
                 state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
                 return .none
 
-            case .clientCertificateButtonTapped:
-                guard let prompt = state.certificatePrompt else { return .none }
-                state.clientCertificate = ClientCertificateFeature.State(origin: prompt.origin)
-                return .none
-
-            case let .clientCertificate(.presented(.delegate(.installed(summary)))):
-                state.clientCertificate = nil
-                state.certificatePrompt = nil
-                state.certificateInUse = summary
-                return .send(.testConnectionButtonTapped)
-
-            case .clientCertificate(.presented(.delegate(.removed))):
-                state.certificateInUse = nil
-                return .none
-
             case .changeClientCertificateTapped:
                 guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
-                state.clientCertificate = ClientCertificateFeature.State(
-                    origin: origin,
-                    status: state.certificateInUse.map(ClientCertificateFeature.Status.installed) ?? .loading
-                )
-                return .none
+                return .send(.certificate(.changeTapped(origin)))
 
-            case let .certificateInUseLoaded(summary):
-                state.certificateInUse = summary
-                return .none
+            case .certificate(.delegate(.installed)):
+                return .send(.testConnectionButtonTapped)
 
-            case .clientCertificate:
+            case .certificate:
                 return .none
 
             case .delegate:

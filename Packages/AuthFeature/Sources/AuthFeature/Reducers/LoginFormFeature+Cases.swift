@@ -44,7 +44,7 @@ extension LoginFormFeature {
             "server status: password sign in \(status.isLocalEnabled ? "on" : "off"), single sign on \(status.isOIDCEnabled ? "on" : "off"), redirected to https \(status.isRedirectedToHTTPS)",
             at: now
         )
-        state.certificatePrompt = nil
+        state.certificate.prompt = nil
         if status.isRedirectedToHTTPS {
             state.scheme = .https
             if let host = Self.hostText(state.host, port: status.redirectedPort) {
