@@ -1,5 +1,4 @@
 #if os(macOS)
-    import AppStorageKeys
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
@@ -16,7 +15,6 @@
         let store: StoreOf<SettingsFeature>
         let close: () -> Void
         @Environment(\.openSettings) private var openSettings
-        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
 
         var body: some View {
             AccountSwitchPanel(
@@ -27,7 +25,7 @@
                     action()
                 },
                 openAccountSettings: {
-                    settingsPane = .accounts
+                    store.send(.macCategorySelected(.accounts))
                     openSettings()
                 }
             )

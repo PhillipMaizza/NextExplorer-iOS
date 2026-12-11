@@ -1,5 +1,4 @@
 #if os(macOS)
-    import AppStorageKeys
     import DesignSystem
     import Localization
     import SwiftUI
@@ -13,7 +12,7 @@
         @Entry var showMacEnclosingFolder: SectionOpener?
         @Entry var showMacPreviousFolder: SectionOpener?
         @Entry var retryMacFolder: SectionOpener?
-        @Entry var canOpenMacAccessRules = false
+        @Entry var showMacAccessRules: SectionOpener?
     }
 
     struct MacEmptyGuideKey: PreferenceKey {
@@ -104,9 +103,8 @@
         }
 
         @Environment(\.showMacEnclosingFolder) private var enclosingFolder
-        @Environment(\.canOpenMacAccessRules) private var canOpenAccessRules
+        @Environment(\.showMacAccessRules) private var accessRules
         @Environment(\.openSettings) private var openSettings
-        @AppStorage(AppStorageKeys.macSettingsPane) private var settingsPane = SettingsCategory.appearance
 
         var body: some View {
             EmptyGuide(title: guide.title) {
@@ -129,9 +127,9 @@
                         }
                         .buttonStyle(.regularDS(.primary))
                     }
-                    if canOpenAccessRules {
+                    if let accessRules {
                         Button(L10n.EmptyGuide.openAccessRules(L10n.AccessRules.navigationTitle)) {
-                            settingsPane = .accessRules
+                            accessRules()
                             openSettings()
                         }
                         .buttonStyle(.regularDS(.outline))

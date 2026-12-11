@@ -15,6 +15,7 @@
         @State private var enclosingFolderOpener: SectionOpener
         @State private var previousFolderOpener: SectionOpener
         @State private var retryFolderOpener: SectionOpener
+        @State private var accessRulesOpener: SectionOpener
 
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
@@ -24,6 +25,9 @@
             _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
             _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
             _retryFolderOpener = State(initialValue: SectionOpener { store.send(.refreshMenuTapped) })
+            _accessRulesOpener = State(initialValue: SectionOpener {
+                store.send(.settings(.macCategorySelected(.accessRules)))
+            })
         }
 
         var body: some View {
@@ -45,7 +49,7 @@
                 .environment(\.showMacEnclosingFolder, enclosingFolderOpener)
                 .environment(\.showMacPreviousFolder, previousFolderOpener)
                 .environment(\.retryMacFolder, retryFolderOpener)
-                .environment(\.canOpenMacAccessRules, store.browse.root.isAdmin)
+                .environment(\.showMacAccessRules, store.browse.root.isAdmin ? accessRulesOpener : nil)
                 .onPreferenceChange(InspectorReserveKey.self) { reserve in
                     withAnimation(DSMotion.stateFade) { inspectorReserve = reserve }
                 }
