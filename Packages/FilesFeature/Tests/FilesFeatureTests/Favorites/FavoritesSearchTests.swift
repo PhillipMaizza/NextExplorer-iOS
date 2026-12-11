@@ -135,9 +135,10 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
         await store.send(.bulkRemoveResponse(removedPaths: [vacation.path], attempted: 1)) {
             $0.favorites = [work]
+            $0.searchPhase = .loading
             $0.isSelecting = false
         }
-        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
+        await store.receive(\.search.searchRetryTapped)
         await store.receive(\.search.fileSearchResponse) {
             $0.fileSearchResults = []
             $0.searchPhase = .loaded

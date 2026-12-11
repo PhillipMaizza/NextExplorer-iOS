@@ -23,8 +23,9 @@ extension FavoritesSearchTests {
         await store.send(.favoritesResponse(.success([bills]))) {
             $0.phase = .loaded
             $0.favorites = [bills]
+            $0.searchPhase = .loading
         }
-        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
+        await store.receive(\.search.searchRetryTapped)
         #expect(store.state.isSearchPending)
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
@@ -66,8 +67,9 @@ extension FavoritesSearchTests {
 
         await store.send(.refreshButtonTapped) {
             $0.phase = .loading
+            $0.searchPhase = .loading
         }
-        await store.receive(\.search.refreshRequested) { $0.searchPhase = .loading }
+        await store.receive(\.search.searchRetryTapped)
         #expect(store.state.fileSearchResults == [])
         #expect(store.state.isSearchPending)
         await store.receive(\.favoritesResponse.success) {

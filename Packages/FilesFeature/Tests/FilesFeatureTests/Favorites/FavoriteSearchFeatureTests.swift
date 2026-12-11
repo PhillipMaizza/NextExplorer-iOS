@@ -178,17 +178,6 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         }
     }
 
-    @Test("A refresh asks again at once")
-    func refreshAsksAtOnce() async {
-        let hit = hit
-        let store = store(state(results: [], phase: .loaded)) { _ in [hit] }
-        await store.send(.refreshRequested) { $0.searchPhase = .loading }
-        await store.receive(\.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
-        }
-    }
-
     @Test("A category toggles in and out, and Show All clears the pick")
     func categoryFilter() async {
         let store = store(state(results: [hit], phase: .loaded))

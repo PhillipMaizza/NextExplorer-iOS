@@ -37,7 +37,7 @@ extension FavoritesFeature {
             return .merge(load(&state), availability)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(state))
+            return .merge(load(&state), refreshSearch(&state))
 
         case let .offlineRunPhaseChanged(phase):
             return phase == .completed ? .send(.offlineAvailabilityRequested) : .none

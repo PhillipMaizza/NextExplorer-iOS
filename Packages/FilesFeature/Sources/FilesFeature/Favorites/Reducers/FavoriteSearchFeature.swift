@@ -20,13 +20,28 @@ public struct FavoriteSearchFeature {
             let visible = fileSearchResults?.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) } ?? []
             return FileCategory.present(in: visible)
         }
+
+        mutating func beginSearch() -> Bool {
+            guard SearchTerm(searchQuery).isSearchable else {
+                fileSearchResults = nil
+                selectedSearchCategories = []
+                searchPhase = .idle
+                return false
+            }
+            guard !favoritePaths.isEmpty else {
+                fileSearchResults = []
+                searchPhase = .loaded
+                return false
+            }
+            searchPhase = .loading
+            return true
+        }
     }
 
     public enum Action: Equatable, Sendable {
         case searchQueryChanged(String)
         case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
         case searchRetryTapped
-        case refreshRequested
         case searchCategoryToggled(FileCategory)
         case searchFilterCleared
         case computeSearchOnDevice
@@ -83,9 +98,6 @@ public struct FavoriteSearchFeature {
         case .searchRetryTapped:
             return search(&state, isDebounced: false)
 
-        case .refreshRequested:
-            return search(&state, isDebounced: false)
-
         default:
             return reduceFilters(&state, action)
         }
@@ -113,29 +125,16 @@ public struct FavoriteSearchFeature {
             state.searchOnDeviceIDs = ids
             return .none
 
-        case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryTapped, .refreshRequested:
+        case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryTapped:
             return .none
         }
     }
 
     func search(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
-        let term = SearchTerm(state.searchQuery)
-        guard term.isSearchable else {
-            state.fileSearchResults = nil
-            state.selectedSearchCategories = []
-            state.searchPhase = .idle
-            return .cancel(id: CancelID.search)
-        }
-        let favoritePaths = state.favoritePaths
-        guard !favoritePaths.isEmpty else {
-            state.fileSearchResults = []
-            state.searchPhase = .loaded
-            return .cancel(id: CancelID.search)
-        }
-        state.searchPhase = .loading
+        guard state.beginSearch() else { return .cancel(id: CancelID.search) }
         let search = FavoriteSearch(
-            paths: favoritePaths,
-            term: term,
+            paths: state.favoritePaths,
+            term: SearchTerm(state.searchQuery),
             serverURL: state.serverURL,
             filesClient: filesClient,
             directoryCacheStore: directoryCacheStore.bound(to: state.cacheScope),

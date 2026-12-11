@@ -95,11 +95,12 @@ extension FavoritesFeature {
         let searchedPaths = Set(state.favorites.map(\.path))
         state.favorites = IdentifiedArrayOf.firstWins(favorites.sorted { $0.position < $1.position })
         guard Set(state.favorites.map(\.path)) != searchedPaths else { return .none }
-        return refreshSearch(state)
+        return refreshSearch(&state)
     }
 
-    func refreshSearch(_ state: State) -> Effect<Action> {
+    func refreshSearch(_ state: inout State) -> Effect<Action> {
         guard SearchTerm(state.searchQuery).isSearchable else { return .none }
-        return .send(.search(.refreshRequested))
+        _ = state.searchContext.beginSearch()
+        return .send(.search(.searchRetryTapped))
     }
 }
