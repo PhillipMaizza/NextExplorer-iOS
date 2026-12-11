@@ -69,6 +69,19 @@ struct BrowseTabServerFeaturesTests {
         }
     }
 
+    @Test("A folder open below the root learns that Versions is on, so its menu offers it")
+    func openFolderLearnsVersions() async {
+        let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
+        let store = makeStore(state)
+
+        await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
+            $0.root.serverFeatures = .versions
+            for id in $0.path.ids {
+                $0.path[id: id]?.serverFeatures = .versions
+            }
+        }
+    }
+
     struct LaunchAnswer: Sendable {
         let name: String
         let result: Result<BrowseResult, FilesClientError>

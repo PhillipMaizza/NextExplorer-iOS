@@ -160,7 +160,11 @@ extension BrowseFeature.State {
         shouldOpenOfficeInEditor && item.isOfficeDocument && officeExtensions.contains(item.kind.lowercased())
     }
 
-    mutating func adoptExtensions(from features: ServerFeatures) {
+    mutating func adoptServerFeatures(_ features: ServerFeatures) {
+        isPersonalSpaceEnabled = features.isPersonalEnabled
+        isTrashAvailable = features.trash != nil
+        isUserVolumesEnabled = features.isUserVolumesEnabled
+        isVersionsEnabled = features.isVersionsEnabled
         officeExtensions = features.officeExtensions
         archiveExtensions = features.archiveExtensions ?? []
     }

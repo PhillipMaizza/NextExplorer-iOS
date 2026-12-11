@@ -277,11 +277,7 @@ extension BrowseFeature {
     }
 
     func applyServerFeatures(_ state: inout State, _ features: ServerFeatures) -> Effect<Action> {
-        state.isPersonalSpaceEnabled = features.isPersonalEnabled
-        state.isTrashAvailable = features.trash != nil
-        state.isUserVolumesEnabled = features.isUserVolumesEnabled
-        state.isVersionsEnabled = features.isVersionsEnabled
-        state.adoptExtensions(from: features)
+        state.adoptServerFeatures(features)
         let archiveExtensions = state.archiveExtensions
         let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
         let jsonCacheStore = jsonCacheStore
