@@ -49,6 +49,7 @@
 
         func testBackReturnsToPasswordAndAWrongCodeClearsTheBoxes() {
             let (app, login) = reachCodePage()
+            login.declineSavePassword()
             app.buttons[L10n.Common.back].tap()
             XCTAssertTrue(
                 login.passwordField.waitToAppear(),
