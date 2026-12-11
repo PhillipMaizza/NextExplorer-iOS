@@ -37,7 +37,7 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.appBecameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
@@ -157,7 +157,7 @@ struct MainTabShellTests: MainTabTestSupport {
             }
             await store.receive(\.browse.refreshDirectory)
             await store.receive(\.sharedBrowse.refreshDirectory)
-            await store.receive(\.favorites.refreshDirectory)
+            await store.receive(\.favorites.stack.refreshRequested)
             await store.receive(\.offline.uploadsLanded)
             await store.finish()
             #expect(posted.value == ["\(L10n.Uploads.notifyDone)|\(L10n.Uploads.notifyBody(1))"])

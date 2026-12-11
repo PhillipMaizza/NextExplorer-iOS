@@ -136,8 +136,9 @@ extension FavoritesSearchTests {
 
         var folder = BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.bills, title: Constants.bills)
         folder.reveal = .select(hit.id)
-        await store.send(.searchResultEnclosingFolderTapped(hit)) {
-            $0.path.append(folder)
+        await store.send(.searchResultEnclosingFolderTapped(hit))
+        await store.receive(\.stack.folderPushedAndRevealed) {
+            $0.path[id: 0] = folder
         }
         #expect(store.state.search.searchQuery == Constants.term)
         #expect(store.state.search.fileSearchResults == [hit])

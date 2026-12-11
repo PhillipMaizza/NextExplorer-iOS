@@ -86,11 +86,6 @@ extension FavoritesFeature {
         .cancellable(id: CancelID.offlineAvailability, cancelInFlight: true)
     }
 
-    func pushFolder(_ path: String, title: String, in state: inout State) {
-        state.forwardStack = []
-        state.path.append(BrowseFeature.State(serverURL: state.serverURL, directoryPath: path, title: title))
-    }
-
     func replaceFavorites(_ favorites: [Favorite], in state: inout State) -> Effect<Action> {
         let searchedPaths = Set(state.favorites.map(\.path))
         state.favorites = IdentifiedArrayOf.firstWins(favorites.sorted { $0.position < $1.position })

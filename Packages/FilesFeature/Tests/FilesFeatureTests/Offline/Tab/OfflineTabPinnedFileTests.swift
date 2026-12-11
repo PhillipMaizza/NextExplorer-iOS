@@ -71,7 +71,8 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
 
         await store.send(.pinnedItemTapped(OfflinePinnedRoot(path: SampleName.photos, isDirectory: true)))
-        await store.receive(\.openFolderTapped) {
+        await store.receive(\.openFolderTapped)
+        await store.receive(\.stack.folderJumped) {
             var screen = BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
                 directoryPath: SampleName.photos,

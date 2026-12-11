@@ -14,7 +14,7 @@ struct SplitBreadcrumb: Equatable {
     func openAction(path: String, title: String) -> MainTabFeature.Action {
         switch root {
         case .browse: .browse(.directoryOpenRequested(path: path, title: title))
-        case .favorite: .favorites(.directoryOpenRequested(path: path, title: title))
+        case .favorite: .favorites(.stack(.folderJumped(path: path, title: title)))
         case .receivedShare: path.isEmpty
             ? .sharedWithMeRequested
             : .sharedBrowse(.directoryOpenRequested(path: path, title: title))

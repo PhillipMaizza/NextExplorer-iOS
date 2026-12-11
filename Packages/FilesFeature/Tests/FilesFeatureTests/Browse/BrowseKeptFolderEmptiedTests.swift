@@ -120,11 +120,11 @@ struct BrowseKeptFolderEmptiedTests {
         state.path.append(keptScreen([]))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
-        await store.send(.path(.element(id: 1, action: .delegate(.keptFolderEmptied(
+        await store.send(.stack(.path(.element(id: 1, action: .delegate(.keptFolderEmptied(
             removedPaths: [TestPath.docsLowercase]
-        ))))) {
+        )))))) {
             $0.path.pop(from: 1)
         }
-        await store.receive(\.path[id: 0].keptItemsRemoved)
+        await store.receive(\.stack.path[id: 0].keptItemsRemoved)
     }
 }

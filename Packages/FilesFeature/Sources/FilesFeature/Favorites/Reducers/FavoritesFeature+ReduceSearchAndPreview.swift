@@ -13,8 +13,7 @@ extension FavoritesFeature {
         switch action {
         case let .searchResultTapped(result):
             guard !result.isDirectory else {
-                pushFolder(result.id, title: result.name, in: &state)
-                return .none
+                return .send(.stack(.folderPushed(path: result.id, title: result.name)))
             }
             let item = offlineFileStore.pinned(to: state.cacheScope).matchingPinnedCopy(
                 result.previewItem(openedAt: date.now)
@@ -27,23 +26,25 @@ extension FavoritesFeature {
             return .send(.previewCover(.opened(host, item: item)))
 
         case let .searchResultEnclosingFolderTapped(result):
-            pushFolder(result.path, title: result.enclosingFolderTitle, in: &state)
-            BrowseNavigation.reveal(.select(result.id), on: &state.path)
-            return .none
+            return .send(.stack(.folderPushedAndRevealed(
+                path: result.path,
+                title: result.enclosingFolderTitle,
+                itemID: result.id
+            )))
 
-        case let .path(.element(id: _, action: .delegate(.downloadRequested(items)))),
+        case let .stack(.delegate(.browse(.downloadRequested(items)))),
              let .previewCover(.delegate(.downloadRequested(items))):
             return .send(.delegate(.downloadRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.offlinePinRequested(items)))),
+        case let .stack(.delegate(.browse(.offlinePinRequested(items)))),
              let .previewCover(.delegate(.offlinePinRequested(items))):
             return .send(.delegate(.offlinePinRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.offlineUnpinRequested(path)))),
+        case let .stack(.delegate(.browse(.offlineUnpinRequested(path)))),
              let .previewCover(.delegate(.offlineUnpinRequested(path))):
             return .send(.delegate(.offlineUnpinRequested(path: path)))
 
-        case let .path(.element(id: _, action: .delegate(.saveRequested(requests)))),
+        case let .stack(.delegate(.browse(.saveRequested(requests)))),
              let .previewCover(.delegate(.saveRequested(requests))):
             return .send(.delegate(.saveRequested(requests)))
 
@@ -123,7 +124,7 @@ extension FavoritesFeature {
             return search
 
         default:
-            return reducePathDelegates(&state, action)
+            return reduceStackDelegates(&state, action)
         }
     }
 }

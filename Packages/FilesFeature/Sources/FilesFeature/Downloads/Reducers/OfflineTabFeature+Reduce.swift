@@ -167,17 +167,8 @@ extension OfflineTabFeature {
     func reduceOpenFolderTappedAndPinnedFileTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .openFolderTapped(path):
-            guard let serverURL = state.serverURL else { return .none }
             let name = (path as NSString).lastPathComponent
-            state.forwardStack = []
-            BrowseNavigation.jump(
-                to: path,
-                title: name.isEmpty ? path : name,
-                serverURL: serverURL,
-                isKeptOffline: true,
-                stack: &state.path
-            )
-            return .none
+            return .send(.stack(.folderJumped(path: path, title: name.isEmpty ? path : name)))
 
         case let .pinnedFileTapped(path):
             guard let serverURL = state.serverURL else { return .none }
@@ -208,102 +199,67 @@ extension OfflineTabFeature {
     func reducePreviewHost(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .previewCover(.delegate(.offlinePinRequested(items))):
-            return .send(.delegate(.offlinePinRequested(items)))
+            .send(.delegate(.offlinePinRequested(items)))
 
         case let .previewCover(.delegate(.offlineUnpinRequested(path))):
-            return .merge(
+            .merge(
                 .send(.previewCover(.closeRequested)),
                 .send(.delegate(.offlineUnpinRequested(path: path)))
             )
 
         case let .previewCover(.delegate(.downloadRequested(items))):
-            return .send(.delegate(.downloadRequested(items)))
+            .send(.delegate(.downloadRequested(items)))
 
         case let .previewCover(.delegate(.saveRequested(requests))):
-            return .send(.delegate(.saveRequested(requests)))
+            .send(.delegate(.saveRequested(requests)))
 
         case .previewCover(.delegate(.goToSharedTab)):
-            return .send(.delegate(.goToSharedTab))
+            .send(.delegate(.goToSharedTab))
 
         case .previewCover(.delegate(.hostSharesRequested)):
-            return .send(.previewCover(.viewSharesTapped))
+            .send(.previewCover(.viewSharesTapped))
 
         case .previewCover:
-            return .none
-
-        case .goBack:
-            state.goBack()
-            return .none
-
-        case .goForward:
-            state.goForward()
-            return .none
+            .none
 
         default:
-            return reducePathDelegateRelays(&state, action)
+            reducePathDelegateRelays(&state, action)
         }
     }
 
     func reducePathDelegateRelays(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .path(.element(id: _, action: .delegate(.openFolder(item)))):
-            guard let serverURL = state.serverURL else { return .none }
-            state.forwardStack = []
-            state.path.append(BrowseNavigation.screen(for: item, serverURL: serverURL, isKeptOffline: true))
-            return .none
+        case let .stack(.delegate(.browse(.offlinePinRequested(items)))):
+            .send(.delegate(.offlinePinRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.openPath(path, title)))):
-            guard let serverURL = state.serverURL else { return .none }
-            state.forwardStack = []
-            BrowseNavigation.jump(
-                to: path,
-                title: title,
-                serverURL: serverURL,
-                isKeptOffline: true,
-                stack: &state.path
-            )
-            return .none
+        case let .stack(.delegate(.browse(.offlineUnpinRequested(path)))):
+            .send(.delegate(.offlineUnpinRequested(path: path)))
 
-        case let .path(.element(id: _, action: .delegate(.offlinePinRequested(items)))):
-            return .send(.delegate(.offlinePinRequested(items)))
+        case let .stack(.delegate(.browse(.uploadRequested(files)))):
+            .send(.delegate(.uploadRequested(files)))
 
-        case let .path(.element(id: _, action: .delegate(.offlineUnpinRequested(path)))):
-            return .send(.delegate(.offlineUnpinRequested(path: path)))
+        case let .stack(.delegate(.browse(.downloadRequested(items)))):
+            .send(.delegate(.downloadRequested(items)))
 
-        case let .path(.element(id: _, action: .delegate(.uploadRequested(files)))):
-            return .send(.delegate(.uploadRequested(files)))
+        case let .stack(.delegate(.browse(.saveRequested(requests)))):
+            .send(.delegate(.saveRequested(requests)))
 
-        case let .path(.element(id: _, action: .delegate(.downloadRequested(items)))):
-            return .send(.delegate(.downloadRequested(items)))
+        case .stack(.delegate(.browse(.favoritesChanged))):
+            .send(.delegate(.favoritesChanged))
 
-        case let .path(.element(id: _, action: .delegate(.saveRequested(requests)))):
-            return .send(.delegate(.saveRequested(requests)))
+        case .stack(.delegate(.browse(.goToSharedTab))):
+            .send(.delegate(.goToSharedTab))
 
-        case .path(.element(id: _, action: .delegate(.favoritesChanged))):
-            return .send(.delegate(.favoritesChanged))
-
-        case .path(.element(id: _, action: .delegate(.goToSharedTab))):
-            return .send(.delegate(.goToSharedTab))
-
-        case .path(.element(id: _, action: .delegate(.openTrashTapped))):
-            return .send(.delegate(.openTrashTapped))
+        case .stack(.delegate(.browse(.openTrashTapped))):
+            .send(.delegate(.openTrashTapped))
 
         default:
-            return reducePathContentsChanged(&state, action)
+            reduceOfflineRunPhaseChangedAndSortHeaderTapped(&state, action)
         }
     }
 
-    func reducePathContentsChanged(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceOfflineRunPhaseChangedAndSortHeaderTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .path(.element(id: id, action: .delegate(.keptFolderEmptied(removedPaths)))):
-            state.path.pop(from: id)
-            return .merge(state.path.ids.map {
-                .send(.path(.element(id: $0, action: .keptItemsRemoved(paths: removedPaths))))
-            })
-
-        case .path(.element(id: _, action: .delegate(.directoryContentsChanged))):
-            return .merge(state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) })
-
         case let .offlineRunPhaseChanged(phase):
             state.offlineRunPhase = phase
             return .none
@@ -325,13 +281,7 @@ extension OfflineTabFeature {
             state.isSortSheetPresented = true
             return .none
 
-        case .offlineAvailabilityChanged:
-            return .merge(
-                state.path.ids
-                    .map { .send(.path(.element(id: $0, action: .offlineAvailabilityRequested))) }
-            )
-
-        case .path, .delegate:
+        case .stack, .delegate:
             return .none
 
         default:
@@ -341,6 +291,16 @@ extension OfflineTabFeature {
 }
 
 extension OfflineTabFeature.State {
+    var stackContext: BrowseStackFeature.State {
+        get {
+            BrowseStackFeature.State(path: path, forwardStack: forwardStack, serverURL: serverURL, origin: .offline)
+        }
+        set {
+            path = newValue.path
+            forwardStack = newValue.forwardStack
+        }
+    }
+
     var previewCoverContext: PreviewCoverFeature.State {
         get { PreviewCoverFeature.State(host: previewHost) }
         set { previewHost = newValue.host }

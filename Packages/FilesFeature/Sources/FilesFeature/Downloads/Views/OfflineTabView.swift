@@ -58,7 +58,7 @@ struct OfflineTabView: FileListModeView {
     }
 
     var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
+        NavigationStack(path: $store.scope(state: \.path, action: \.stack.path)) {
             Group {
                 FileListModeContent(
                     isTable: isTable,

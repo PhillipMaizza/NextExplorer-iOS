@@ -75,17 +75,17 @@ extension MainTabFeature {
         case .backRequested:
             switch state.selectedTab {
             case .browse: return .send(.browse(.goBack))
-            case .favorites: return .send(.favorites(.goBack))
+            case .favorites: return .send(.favorites(.stack(.goBack)))
             case .trash: return Self.trashFolderUp(state)
-            case .downloads: return .send(.downloads(.goBack))
+            case .downloads: return .send(.downloads(.stack(.goBack)))
             case .shared, .settings: return .none
             }
 
         case .forwardRequested:
             switch state.selectedTab {
             case .browse: return .send(.browse(.goForward))
-            case .favorites: return .send(.favorites(.goForward))
-            case .downloads: return .send(.downloads(.goForward))
+            case .favorites: return .send(.favorites(.stack(.goForward)))
+            case .downloads: return .send(.downloads(.stack(.goForward)))
             case .shared, .settings, .trash: return .none
             }
 
@@ -159,9 +159,9 @@ extension MainTabFeature {
         case .enclosingFolderRequested:
             switch state.selectedTab {
             case .browse: return .send(.browse(.goToEnclosingFolder))
-            case .favorites: return .send(.favorites(.goToEnclosingFolder))
+            case .favorites: return .send(.favorites(.stack(.goToEnclosingFolder)))
             case .trash: return Self.trashFolderUp(state)
-            case .downloads: return .send(.downloads(.goBack))
+            case .downloads: return .send(.downloads(.stack(.goBack)))
             case .shared, .settings: return .none
             }
 
@@ -200,7 +200,7 @@ extension MainTabFeature {
                 .send(.browse(.offlineAvailabilityChanged)),
                 .send(.sharedBrowse(.offlineAvailabilityChanged)),
                 .send(.favorites(.offlineAvailabilityChanged)),
-                .send(.downloads(.offlineAvailabilityChanged))
+                .send(.downloads(.stack(.offlineAvailabilityRequested)))
             )
 
         default:
@@ -349,7 +349,7 @@ extension MainTabFeature {
             for path in summary.changedPaths {
                 effects.append(.send(.browse(.refreshDirectory(path: path))))
                 effects.append(.send(.sharedBrowse(.refreshDirectory(path: path))))
-                effects.append(.send(.favorites(.refreshDirectory(path: path))))
+                effects.append(.send(.favorites(.stack(.refreshRequested(path: path)))))
             }
             if summary.failedCount == 0, summary.uploadedCount > 0 {
                 let message = summary.uploadedCount == 1

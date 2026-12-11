@@ -40,7 +40,7 @@ struct MainTabHistoryTests {
         let store = TestStore(initialState: state) { MainTabFeature() }
 
         await store.send(.forwardRequested)
-        await store.receive(\.downloads.goForward) {
+        await store.receive(\.downloads.stack.goForward) {
             $0.downloads.forwardStack = []
             $0.downloads.path[id: 0] = docs
         }
@@ -48,7 +48,7 @@ struct MainTabHistoryTests {
         #expect(store.state.canGoUp)
 
         await store.send(.backRequested)
-        await store.receive(\.downloads.goBack) {
+        await store.receive(\.downloads.stack.goBack) {
             $0.downloads.path.removeAll()
             $0.downloads.forwardStack = [docs]
         }
@@ -88,7 +88,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.path[id: 0].inspector.infoDismissed) {
+        await store.receive(\.favorites.stack.path[id: 0].inspector.infoDismissed) {
             $0.favorites.path[id: 0]?.infoItem = nil
             $0.favorites.path[id: 0]?.infoPhase = .idle
         }

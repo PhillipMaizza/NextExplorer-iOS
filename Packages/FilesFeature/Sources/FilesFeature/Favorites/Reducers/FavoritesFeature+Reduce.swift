@@ -15,22 +15,6 @@ extension FavoritesFeature {
         case .sharedLinksRequested, .sharedLinksLoaded, .infoShareTapped:
             return reduceSharing(&state, action)
 
-        case .goBack:
-            state.goBack()
-            return .none
-
-        case .goToEnclosingFolder:
-            state.goToEnclosingFolder(serverURL: state.serverURL, isFirstScreenTop: true)
-            return .none
-
-        case .goForward:
-            state.goForward()
-            return .none
-
-        case let .path(.popFrom(id)):
-            state.recordPop(from: id)
-            return .none
-
         case .onAppear:
             let availability = offlineAvailabilityEffect(&state)
             guard state.phase.shouldLoadOnAppear else { return availability }
@@ -142,8 +126,7 @@ extension FavoritesFeature {
     func reduceRowTappedAndRemoveTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .rowTapped(favorite):
-            pushFolder(favorite.path, title: favorite.displayName, in: &state)
-            return .none
+            return .send(.stack(.folderPushed(path: favorite.path, title: favorite.displayName)))
 
         case let .removeTapped(favorite):
             guard state.removingIDs.insert(favorite.id).inserted else { return .none }

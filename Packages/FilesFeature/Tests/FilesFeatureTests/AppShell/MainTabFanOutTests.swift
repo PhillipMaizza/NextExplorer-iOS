@@ -51,7 +51,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.favorites.refreshButtonTapped) {
             $0.favorites.phase = .loading
         }
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.shared.refreshRequested) {
             $0.shared.phases[.byMe] = .loading
         }
@@ -59,7 +59,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }
-        await store.receive(\.favorites.path[id: pushedID].refreshButtonTapped) {
+        await store.receive(\.favorites.stack.path[id: pushedID].refreshButtonTapped) {
             $0.favorites.path[id: pushedID]?.phase = .loading
         }
     }
@@ -88,18 +88,18 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.browse.root.delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(1)
         gates.photosListing.open()
-        await store.receive(\.favorites.path[id: pushedID].itemsResponse.success) {
+        await store.receive(\.favorites.stack.path[id: pushedID].itemsResponse.success) {
             $0.favorites.path[id: pushedID]?.phase = .loaded
             $0.favorites.path[id: pushedID]?.access = BrowseTestSupport.readOnlyAccess
         }
-        await store.receive(\.favorites.path[id: pushedID].delegate.listingAnswered)
+        await store.receive(\.favorites.stack.path[id: pushedID].delegate.listingAnswered)
         try await gates.favoritesCalls.arrival(2)
         gates.favoritesCalls.release(1)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.hasLoadedFavorites = true
         }
         gates.favoritesCalls.release(2)
-        await store.receive(\.favorites.path[id: pushedID].favoritesResponse) {
+        await store.receive(\.favorites.stack.path[id: pushedID].favoritesResponse) {
             $0.favorites.path[id: pushedID]?.hasLoadedFavorites = true
         }
     }
@@ -111,7 +111,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.send(.appBecameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
-        await store.receive(\.favorites.pathStackRefreshRequested)
+        await store.receive(\.favorites.stack.refreshAllRequested)
         await store.receive(\.uploads.appResumed)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)

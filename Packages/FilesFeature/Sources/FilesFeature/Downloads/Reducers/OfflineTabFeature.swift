@@ -122,11 +122,7 @@ public struct OfflineTabFeature {
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileTapped(path: String)
         case previewCover(PreviewCoverFeature.Action)
-        /// Pins changed: pushed folders recompute which of their items are offline.
-        case offlineAvailabilityChanged
-        case path(StackActionOf<BrowseFeature>)
-        case goBack
-        case goForward
+        case stack(BrowseStackFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -153,9 +149,7 @@ public struct OfflineTabFeature {
         BindingReducer()
         Scope(state: \.savedFileContext, action: \.savedFile) { SavedFileActionsFeature() }
         Scope(state: \.previewCoverContext, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stackContext, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)
-            .forEach(\.path, action: \.path) {
-                BrowseFeature()
-            }
     }
 }

@@ -63,14 +63,14 @@
     extension StoreOf<OfflineTabFeature> {
         var visibleFolder: StoreOf<BrowseFeature>? {
             guard let id = state.path.ids.last else { return nil }
-            return scope(state: \.path[id: id], action: \.path[id: id])
+            return scope(state: \.path[id: id], action: \.stack.path[id: id])
         }
     }
 
     extension StoreOf<FavoritesFeature> {
         var visibleFolder: StoreOf<BrowseFeature>? {
             guard let id = state.path.ids.last else { return nil }
-            return scope(state: \.path[id: id], action: \.path[id: id])
+            return scope(state: \.path[id: id], action: \.stack.path[id: id])
         }
     }
 

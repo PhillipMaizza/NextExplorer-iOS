@@ -30,7 +30,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.path(.element(id: 0, action: .delegate(.openFolder(subfolder))))) {
+        await store.send(.stack(.path(.element(id: 0, action: .delegate(.openFolder(subfolder)))))) {
             $0.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Photos/2020", title: "2020"))
         }
     }
@@ -51,8 +51,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         // An empty path, because a pushed screen's stack id comes from a generator that a `receive`
         // assertion cannot rewind. What the stack holds after a jump to a real path is covered by
         // directoryOpenRequestedReplacesThePathStackWithASingleLevel.
-        await store.send(.path(.element(id: 0, action: .delegate(.openPath(path: "", title: "Home")))))
-        await store.receive(\.directoryOpenRequested) { $0.forwardStack = [$0.path.removeLast()] }
+        await store.send(.stack(.path(.element(id: 0, action: .delegate(.openPath(path: "", title: "Home"))))))
+        await store.receive(\.stack.folderJumped) { $0.forwardStack = [$0.path.removeLast()] }
     }
 
     @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
@@ -75,7 +75,8 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.path(.element(id: 0, action: .delegate(pushed))))
+        await store.send(.stack(.path(.element(id: 0, action: .delegate(pushed)))))
+        await store.receive(.stack(.delegate(.browse(pushed))))
         await store.receive(.delegate(delegate))
     }
 
@@ -88,7 +89,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.directoryOpenRequested(path: "Music", title: "Music")) {
+        await store.send(.stack(.folderJumped(path: "Music", title: "Music"))) {
             $0.path = StackState([BrowseFeature.State(serverURL: serverURL, directoryPath: "Music", title: "Music")])
         }
     }
@@ -102,7 +103,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.directoryOpenRequested(path: "", title: "Home")) {
+        await store.send(.stack(.folderJumped(path: "", title: "Home"))) {
             $0.forwardStack = [$0.path.removeLast()]
         }
     }
@@ -151,23 +152,23 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             $0.filesClient.favorites = { _ in throw FilesClientError.offline }
         }
 
-        await store.send(.pathStackRefreshRequested)
-        await store.receive(\.path[id: pathIDs[0]].refreshButtonTapped) {
+        await store.send(.stack(.refreshAllRequested))
+        await store.receive(\.stack.path[id: pathIDs[0]].refreshButtonTapped) {
             $0.path[id: pathIDs[0]]?.phase = .loading
         }
-        await store.receive(\.path[id: pathIDs[1]].refreshButtonTapped) {
+        await store.receive(\.stack.path[id: pathIDs[1]].refreshButtonTapped) {
             $0.path[id: pathIDs[1]]?.phase = .loading
         }
         // Each screen's answer is released in turn so its follow up actions arrive in a fixed order.
         for (index, gate) in [firstGate, secondGate].enumerated() {
             gate.open()
-            await store.receive(\.path[id: pathIDs[index]].itemsResponse.success) {
+            await store.receive(\.stack.path[id: pathIDs[index]].itemsResponse.success) {
                 $0.path[id: pathIDs[index]]?.phase = .loaded
                 $0.path[id: pathIDs[index]]?.items = [refreshed]
                 $0.path[id: pathIDs[index]]?.access = access
             }
-            await store.receive(.path(.element(id: pathIDs[index], action: .delegate(.listingAnswered(.ok)))))
-            await store.receive(\.path[id: pathIDs[index]].offline.offlineAvailabilityComputed)
+            await store.receive(.stack(.path(.element(id: pathIDs[index], action: .delegate(.listingAnswered(.ok))))))
+            await store.receive(\.stack.path[id: pathIDs[index]].offline.offlineAvailabilityComputed)
         }
         await store.finish()
 
@@ -180,7 +181,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.pathStackRefreshRequested)
+        await store.send(.stack(.refreshAllRequested))
     }
 
     @Test
@@ -194,11 +195,11 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         state.path.append(folder)
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
-        await store.send(.goToEnclosingFolder) {
+        await store.send(.stack(.goToEnclosingFolder)) {
             $0.path.removeLast()
             $0.forwardStack = [folder]
         }
-        await store.send(.goForward) {
+        await store.send(.stack(.goForward)) {
             $0.forwardStack = []
             $0.path.append(folder)
         }

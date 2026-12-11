@@ -42,12 +42,13 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite)) {
-            $0.path.append(BrowseFeature.State(
+        await store.send(.rowTapped(favorite))
+        await store.receive(\.stack.folderPushed) {
+            $0.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.photosVacation,
                 title: "My Trip"
-            ))
+            )
         }
     }
 
@@ -58,12 +59,13 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
 
-        await store.send(.rowTapped(favorite)) {
-            $0.path.append(BrowseFeature.State(
+        await store.send(.rowTapped(favorite))
+        await store.receive(\.stack.folderPushed) {
+            $0.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.photosVacation,
                 title: TestFolder.vacation
-            ))
+            )
         }
     }
 

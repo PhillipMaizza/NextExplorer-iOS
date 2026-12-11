@@ -77,7 +77,7 @@ struct SplitBreadcrumbTests: MainTabTestSupport {
             path: path,
             title: "V"
         )
-        .is(\.favorites.directoryOpenRequested))
+        .is(\.favorites.stack.folderJumped))
         let share = SplitBreadcrumb(directoryPath: path, root: .receivedShare(title: "", path: ""))
         #expect(share.openAction(path: path, title: "V").is(\.sharedBrowse.directoryOpenRequested))
     }

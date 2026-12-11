@@ -71,7 +71,7 @@ struct FavoritesView: FileListModeView {
     /// The folder path bar is `SplitDetailBreadcrumb`, floating over the split view: an iPhone
     /// shows none.
     var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
+        NavigationStack(path: $store.scope(state: \.path, action: \.stack.path)) {
             rootContent
             #if os(macOS)
                 .modifier(FavoritesInspector(store: store))

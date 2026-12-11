@@ -120,6 +120,7 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.offlineAvailabilityChanged)
+        await store.receive(\.stack.offlineAvailabilityRequested)
         await store.receive(\.search.computeSearchOnDevice)
         await store.receive(\.search.searchOnDeviceComputed) {
             $0.search.searchOnDeviceIDs = [planHit.id]
@@ -133,5 +134,6 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.offlineAvailabilityChanged)
+        await store.receive(\.stack.offlineAvailabilityRequested)
     }
 }

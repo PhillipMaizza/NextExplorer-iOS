@@ -215,21 +215,7 @@ public struct FavoritesFeature {
         case bulkRemoveCancelled
         case bulkRemoveConfirmed
         case bulkRemoveResponse(removedPaths: [String], attempted: Int)
-        case path(StackActionOf<BrowseFeature>)
-        /// Mac ⌘[: leave the visible folder for the screen under it.
-        case goBack
-        /// Mac ⌘↑: open the folder that contains the visible one, back to the list from a
-        /// favorite's own folder.
-        case goToEnclosingFolder
-        /// Mac ⌘]: reopen the folder last left by going back.
-        case goForward
-        case directoryOpenRequested(path: String, title: String)
-        /// Re-fetches every pushed subfolder currently on the live navigation stack: sent
-        /// when the app becomes active again after being backgrounded.
-        case pathStackRefreshRequested
-        /// Refetches only the pushed screens whose `directoryPath` equals `path`. Sent after
-        /// an upload finishes so just the affected folder reloads.
-        case refreshDirectory(path: String)
+        case stack(BrowseStackFeature.Action)
         /// A download landed: recompute the "available offline" badges on pushed folders.
         case offlineAvailabilityChanged
         case tableSelectionChanged(Set<Favorite.ID>)
@@ -277,10 +263,8 @@ public struct FavoritesFeature {
     public var body: some ReducerOf<Self> {
         Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
         Scope(state: \.previewCoverContext, action: \.previewCover) { PreviewCoverFeature() }
+        Scope(state: \.stackContext, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceFavorites)
-            .forEach(\.path, action: \.path) {
-                BrowseFeature()
-            }
             .ifLet(\.$editSheet, action: \.editSheet) {
                 FavoriteEditFeature()
             }

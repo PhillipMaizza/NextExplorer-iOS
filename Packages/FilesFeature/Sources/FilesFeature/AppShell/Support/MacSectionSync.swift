@@ -60,8 +60,8 @@ extension BrowseFeature {
                let change = BrowseTabFeature.folderContentsChange(after: browseAction)
             {
                 return change.refresh(
-                    directory: FavoritesFeature.Action.refreshDirectory,
-                    everything: .pathStackRefreshRequested
+                    directory: { FavoritesFeature.Action.stack(.refreshRequested(path: $0)) },
+                    everything: .stack(.refreshAllRequested)
                 )
                 .map(Action.favorites)
             }
@@ -80,7 +80,7 @@ extension BrowseFeature {
 
     extension FavoritesFeature {
         static func folderContentsChange(after action: Action) -> FolderContentsChange? {
-            guard case let .path(.element(_, .delegate(.contentsChanged(change)))) = action else { return nil }
+            guard case let .stack(.path(.element(_, .delegate(.contentsChanged(change))))) = action else { return nil }
             return change
         }
     }
