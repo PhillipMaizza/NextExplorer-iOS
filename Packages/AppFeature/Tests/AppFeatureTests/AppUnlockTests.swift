@@ -1,4 +1,5 @@
 @testable import AppFeature
+import AppStorageKeys
 import AuthClient
 import AuthFeature
 import ComposableArchitecture
@@ -160,6 +161,8 @@ extension AppSuites {
 
         @Test("Signing the last locked account out wipes it and returns to the login screen")
         func signOutFromLock() async {
+            @Dependency(\.defaultAppStorage) var defaults
+            defaults.set(true, forKey: AppStorageKeys.preferOfflineMedia)
             let store = makeStore(lockedState(), sessions: [])
 
             await store.send(.destination(.locked(.delegate(.signOutRequested))))
@@ -179,6 +182,7 @@ extension AppSuites {
                     + WipeRecorder.lastSignOutCredentialWipe
             )
             #expect(recorder.scopeCalls.value == [.markWiped(AppFixtures.accountA), .set(""), .markEveryAccountWiped])
+            #expect(defaults.object(forKey: AppStorageKeys.preferOfflineMedia) == nil)
         }
 
         @Test("A late 401 while locked never tears anything down")

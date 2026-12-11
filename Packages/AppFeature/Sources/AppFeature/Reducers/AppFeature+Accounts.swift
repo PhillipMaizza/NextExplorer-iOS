@@ -221,7 +221,10 @@ extension AppFeature {
             }
         }
         return .merge(
-            .run { @MainActor _ in AppStorageKeys.resetSessionPreferences() },
+            .run { @MainActor _ in
+                @Dependency(\.defaultAppStorage) var defaultAppStorage
+                AppStorageKeys.resetSessionPreferences(in: defaultAppStorage)
+            },
             .concatenate(wipe, refreshAccounts)
         )
     }

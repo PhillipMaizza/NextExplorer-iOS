@@ -7,7 +7,9 @@ public extension HTTPCookieStorage {
 
 private enum HTTPCookieStorageKey: DependencyKey {
     static let liveValue: HTTPCookieStorage = .appSession
-    static let testValue: HTTPCookieStorage = .shared
+    static var testValue: HTTPCookieStorage {
+        URLSessionConfiguration.ephemeral.httpCookieStorage ?? .shared
+    }
 }
 
 public extension DependencyValues {
