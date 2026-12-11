@@ -223,9 +223,9 @@ public struct LoginFormFeature {
                 return .merge(
                     .cancel(id: CancelID.successAdvance),
                     .run { send in
-                        async let statusResult = Self.result { try await authClient.fetchStatus(url) }
-                        try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-                        await send(.testConnectionResponse(statusResult))
+                        await send(.testConnectionResponse(
+                            Self.resultAfterMinimumSpinner(clock: clock) { try await authClient.fetchStatus(url) }
+                        ))
                     }
                     .cancellable(id: CancelID.connectionTest, cancelInFlight: true)
                 )

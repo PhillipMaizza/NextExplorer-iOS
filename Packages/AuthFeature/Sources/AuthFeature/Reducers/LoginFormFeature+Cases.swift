@@ -74,9 +74,10 @@ extension LoginFormFeature {
         let authClient = authClient
         let clock = clock
         return .run { send in
-            async let result = Self.result { try await authClient.login(url, identifier, password) }
-            try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-            switch await result {
+            switch await Self.resultAfterMinimumSpinner(
+                clock: clock,
+                { try await authClient.login(url, identifier, password) }
+            ) {
             case let .success(user): await send(.submitSucceeded(user, url))
             case .failure(.secondFactorRequired): await send(.secondFactorRequested)
             case let .failure(error): await send(.submitFailed(error))

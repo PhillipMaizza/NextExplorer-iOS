@@ -73,11 +73,26 @@ extension LoginFormFeature {
         sending action: Action,
         id: CancelID
     ) -> Effect<Action> {
+        afterFailureDisplay(action, clock: clock).cancellable(id: id, cancelInFlight: true)
+    }
+
+    static func afterFailureDisplay<FailureAction: Sendable>(
+        _ action: FailureAction,
+        clock: any Clock<Duration>
+    ) -> Effect<FailureAction> {
         .run { send in
             try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
             await send(action)
         }
-        .cancellable(id: id, cancelInFlight: true)
+    }
+
+    static func resultAfterMinimumSpinner<Value: Sendable>(
+        clock: any Clock<Duration>,
+        _ operation: @escaping @Sendable () async throws -> Value
+    ) async -> Result<Value, AuthClientError> {
+        async let result = Self.result(operation)
+        try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
+        return await result
     }
 
     static func scheduleRevertToIdle(_ clock: any Clock<Duration>) -> Effect<Action> {

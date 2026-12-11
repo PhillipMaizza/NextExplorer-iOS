@@ -132,12 +132,8 @@ public struct SecondFactorFeature {
         if error == .invalidCode, state.codeMode == .authenticator {
             state.code = ""
         }
-        let clock = clock
-        return .run { send in
-            try await clock.sleep(for: LoginFormConstants.failureDisplayDuration)
-            await send(.failureDisplayElapsed)
-        }
-        .cancellable(id: CancelID.failureDisplay, cancelInFlight: true)
+        return LoginFormFeature.afterFailureDisplay(.failureDisplayElapsed, clock: clock)
+            .cancellable(id: CancelID.failureDisplay, cancelInFlight: true)
     }
 
     private func submit(_ state: inout State) -> Effect<Action> {
@@ -147,9 +143,10 @@ public struct SecondFactorFeature {
         let authClient = authClient
         let clock = clock
         return .run { send in
-            async let result = LoginFormFeature.result { try await authClient.loginTOTP(url, code) }
-            try? await clock.sleep(for: LoginFormConstants.minimumSpinnerDuration)
-            switch await result {
+            switch await LoginFormFeature.resultAfterMinimumSpinner(
+                clock: clock,
+                { try await authClient.loginTOTP(url, code) }
+            ) {
             case let .success(user): await send(.delegate(.signedIn(user, url)))
             case let .failure(error): await send(.delegate(.failed(error)))
             }
