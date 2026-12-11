@@ -31,15 +31,13 @@ extension BackgroundUploadEventsTests {
         cleared: LockIsolated<[String]>,
         retried: LockIsolated<[SessionCredentials]> = LockIsolated([])
     ) -> ShareUploadsClient {
-        ShareUploadsClient(
-            cancel: { _ in },
-            accountsNeedingSignIn: { flagged },
-            clearNeedsSignIn: { id in cleared.withValue { $0.append(id) } },
-            retryRefused: { credentials in
-                retried.withValue { $0.append(credentials) }
-                return 1
-            },
-            pendingDeferred: { _ in [] }
-        )
+        var client = ShareUploadsClient.testValue
+        client.accountsNeedingSignIn = { flagged }
+        client.clearNeedsSignIn = { id in cleared.withValue { $0.append(id) } }
+        client.retryRefused = { credentials in
+            retried.withValue { $0.append(credentials) }
+            return 1
+        }
+        return client
     }
 }

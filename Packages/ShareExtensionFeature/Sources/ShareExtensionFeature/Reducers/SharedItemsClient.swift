@@ -108,10 +108,11 @@ extension SharedItemsClient: TestDependencyKey {
 }
 
 public extension SharedItemsClient {
-    /// Uploads `providers` through `BackgroundUploader.shared`. An item with no file (a link) is
+    /// Uploads `providers` through `uploads`. An item with no file (a link) is
     /// skipped quietly.
     static func live(
         providers: [NSItemProvider],
+        uploads: ShareUploadsClient = .liveValue,
         requestNotificationPermission: @escaping @Sendable () async
             -> Void = { await UploadNotifications.requestPermission() }
     ) -> SharedItemsClient {
@@ -130,22 +131,23 @@ public extension SharedItemsClient {
             prepare: BatchPreparer(
                 box: box,
                 pending: pending,
+                uploads: uploads,
                 requestNotificationPermission: requestNotificationPermission
             ).prepare,
             deferredCount: { pending.batch?.deferredCount ?? 0 },
             start: {
                 guard let batch = pending.take() else { throw CocoaError(.fileNoSuchFile) }
                 do {
-                    try BackgroundUploader.shared.start(batch)
+                    try uploads.start(batch)
                 } catch {
-                    BackgroundUploader.shared.discard(batch)
+                    uploads.discard(batch)
                     throw error
                 }
                 return batch.count
             },
             discard: {
                 guard let batch = pending.take() else { return }
-                BackgroundUploader.shared.discard(batch)
+                uploads.discard(batch)
             }
         )
     }
@@ -154,6 +156,7 @@ public extension SharedItemsClient {
 private struct BatchPreparer: Sendable {
     let box: ProviderBox
     let pending: PendingBatch
+    let uploads: ShareUploadsClient
     let requestNotificationPermission: @Sendable () async -> Void
 
     func prepare(
@@ -165,8 +168,7 @@ private struct BatchPreparer: Sendable {
     ) async throws -> PreparationReport {
         // Quiet permission for the "upload finished" notification, asked before anything goes out.
         await requestNotificationPermission()
-        let uploader = BackgroundUploader.shared
-        var batch = try pending.batch ?? uploader.makeBatch(credentials: credentials, destination: destination)
+        var batch = try pending.batch ?? uploads.makeBatch(credentials: credentials, destination: destination)
         pending.batch = batch
         let targets = indexes ?? Array(box.providers.indices)
         var failures: [ItemFailure] = []
@@ -180,7 +182,7 @@ private struct BatchPreparer: Sendable {
             onProgress(PreparationProgress(completed: targets.count))
             return PreparationReport(stagedCount: batch.count, failures: failures)
         } catch {
-            uploader.discard(batch)
+            uploads.discard(batch)
             pending.batch = nil
             throw error
         }

@@ -19,9 +19,8 @@ public enum BackgroundUploadEvents {
         sessionIdentifier identifier: String,
         completion: @escaping @Sendable () -> Void
     ) -> Bool {
-        guard BackgroundUploader.ownsSession(identifier) else { return false }
-        BackgroundUploader.shared.handleEvents(forSession: identifier, completion: completion)
-        return true
+        @Dependency(\.shareUploads) var shareUploads
+        return shareUploads.handleEvents(identifier, completion)
     }
 
     /// Picks up share uploads that finished or are still running without the app. The directory
@@ -29,12 +28,13 @@ public enum BackgroundUploadEvents {
     /// while no batch is pending.
     public static func reconnectPending() async {
         @Dependency(\.authClient) var authClient
+        @Dependency(\.shareUploads) var shareUploads
         let sessions: @Sendable () async -> [SessionCredentials] = { await authClient.listSessions() }
         await Task.detached(priority: .utility) {
             await reconnectPending(
-                hasPending: { BackgroundUploader.shared.hasPendingBatches() },
+                hasPending: shareUploads.hasPendingBatches,
                 sessions: sessions,
-                reconnect: { BackgroundUploader.shared.reconnectPending(sessions: $0) }
+                reconnect: shareUploads.reconnect
             )
         }.value
     }
@@ -74,8 +74,9 @@ public enum BackgroundUploadEvents {
     public static func sceneDidBecomeActive() async {
         await reconnectPending()
         @Dependency(\.authClient) var authClient
+        @Dependency(\.shareUploads) var shareUploads
         await checkRefusedSessions(
-            shareUploads: ShareUploadsClient.liveValue,
+            shareUploads: shareUploads,
             authClient: authClient,
             expireSession: {
                 @Shared(.inMemory(SessionExpiry.sharedKey)) var sessionDidExpire = false
@@ -88,11 +89,12 @@ public enum BackgroundUploadEvents {
     /// account's current session cookie. When nothing can be sent the user is told so.
     public static func retry(batchID: String) async {
         @Dependency(\.authClient) var authClient
+        @Dependency(\.shareUploads) var shareUploads
         await retry(
             batchID: batchID,
             authClient: authClient,
-            accountID: { BackgroundUploader.shared.accountID(ofBatch: $0) },
-            retryFailed: { BackgroundUploader.shared.retryFailed(batchID: $0, credentials: $1) },
+            accountID: shareUploads.accountID,
+            retryFailed: shareUploads.retryFailed,
             notifyFailure: { UploadNotifications.notifyRetryFailed($0) }
         )
     }
