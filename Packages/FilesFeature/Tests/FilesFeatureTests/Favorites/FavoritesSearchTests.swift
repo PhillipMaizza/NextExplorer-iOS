@@ -295,6 +295,24 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         #expect(queries.value == [Constants.term])
     }
 
+    @Test("A search that fails over results already shown keeps them and shows the error")
+    func failureOverShownResultsShowsTheError() async {
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.searchQuery = Constants.term
+        state.fileSearchResults = [hit]
+        state.searchPhase = .loading
+        let store = TestStore(initialState: state) {
+            FavoritesFeature()
+        }
+
+        await store.send(.search(.fileSearchResponse(.failure(.rateLimited), term: Constants.term))) {
+            $0.searchPhase = .loaded
+        }
+        await store.receive(.search(.delegate(.failed(FilesClientError.rateLimited.userMessage)))) {
+            $0.actionErrorMessage = FilesClientError.rateLimited.userMessage
+        }
+    }
+
     /// A store whose search waits on `gate`, records each term and answers `hit`; the favorites
     /// fetch answers `Bills`.
     func heldSearchStore(
