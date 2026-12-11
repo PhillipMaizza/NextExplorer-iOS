@@ -31,8 +31,8 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
-        await store.receive(\.folderSizesResponse) {
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [docs.id: 2048]
         }
 
@@ -48,7 +48,7 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
         #expect(store.state.folderSizes.isEmpty)
     }
 
@@ -69,13 +69,13 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
-        await store.receive(\.folderSizesResponse) {
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [docs.id: 1]
         }
-        await clock.advance(by: BrowseFeature.folderSizeRetryDelays[0])
-        await store.receive(\.folderSizesDue)
-        await store.receive(\.folderSizesResponse) {
+        await clock.advance(by: BrowseFolderSizesFeature.retryDelays[0])
+        await store.receive(\.folderSizes.folderSizesDue)
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [docs.id: 2]
         }
         #expect(calls.value == 2)
@@ -91,8 +91,8 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
-        await store.receive(\.folderSizesResponse) {
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [:]
         }
     }
@@ -105,8 +105,8 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
-        await store.receive(\.folderSizesResponse) {
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.excludedFolderSizeIDs = [docs.id]
         }
     }
@@ -121,11 +121,13 @@ struct BrowseFolderSizeTests {
             $0.filesClient.refreshFolderSize = { _, _ in throw FilesClientError.rateLimited }
         }
 
-        await store.send(.folderSizeRefreshTapped(other.id)) {
+        await store.send(.folderSizes(.folderSizeRefreshTapped(other.id))) {
             $0.refreshingFolderSizeIDs = [docs.id, other.id]
         }
-        await store.receive(\.folderSizeRefreshResponse) {
+        await store.receive(\.folderSizes.folderSizeRefreshResponse) {
             $0.refreshingFolderSizeIDs = [docs.id]
+        }
+        await store.receive(.folderSizes(.delegate(.refreshFailed(FilesClientError.rateLimited.userMessage)))) {
             $0.fileActionErrorMessage = FilesClientError.rateLimited.userMessage
             $0.toast.raise(.warning(FilesClientError.rateLimited.userMessage))
         }
@@ -140,7 +142,7 @@ struct BrowseFolderSizeTests {
         }
 
         await store.send(.delegate(.directoryContentsChanged))
-        await store.receive(\.folderSizesResponse) {
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [docs.id: 7]
         }
     }
@@ -155,8 +157,8 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizesDue(attempt: 0))
-        await store.receive(\.folderSizesUnavailable) {
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.folderSizesUnavailable) {
             $0.folderSizeMode = .off
             $0.folderSizes = [:]
         }
@@ -190,24 +192,24 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizeRefreshTapped(docs.id)) {
+        await store.send(.folderSizes(.folderSizeRefreshTapped(docs.id))) {
             $0.refreshingFolderSizeIDs = [docs.id]
         }
-        await store.receive(\.folderSizeRefreshResponse)
-        await store.receive(\.folderSizesResponse) {
+        await store.receive(\.folderSizes.folderSizeRefreshResponse)
+        await store.receive(\.folderSizes.folderSizesResponse) {
             $0.folderSizes = [docs.id: 9]
         }
         // The read repeats on its backoff while the rescan runs, then stops.
-        let delays = BrowseFeature.folderSizeRetryDelays
+        let delays = BrowseFolderSizesFeature.retryDelays
         for (index, delay) in delays.enumerated() {
             await clock.advance(by: delay)
-            await store.receive(\.folderSizesDue)
+            await store.receive(\.folderSizes.folderSizesDue)
             if index == delays.count - 1 {
-                await store.receive(\.folderSizesResponse) {
+                await store.receive(\.folderSizes.folderSizesResponse) {
                     $0.refreshingFolderSizeIDs = []
                 }
             } else {
-                await store.receive(\.folderSizesResponse)
+                await store.receive(\.folderSizes.folderSizesResponse)
             }
         }
         #expect(refreshed.value == [docs.id])
@@ -221,12 +223,14 @@ struct BrowseFolderSizeTests {
             }
         }
 
-        await store.send(.folderSizeRefreshTapped(docs.id)) {
+        await store.send(.folderSizes(.folderSizeRefreshTapped(docs.id))) {
             $0.refreshingFolderSizeIDs = [docs.id]
         }
-        await store.receive(\.folderSizeRefreshResponse) {
+        await store.receive(\.folderSizes.folderSizeRefreshResponse) {
             $0.refreshingFolderSizeIDs = []
             $0.refusedFolderSizeRefreshIDs = [docs.id]
+        }
+        await store.receive(.folderSizes(.delegate(.refreshFailed("Excluded.")))) {
             $0.fileActionErrorMessage = "Excluded."
             $0.toast.raise(.warning("Excluded."))
         }
@@ -249,8 +253,8 @@ struct BrowseFolderSizeTests {
             $0.refusedFolderSizeRefreshIDs = []
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.folderSizesResponse)
         await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.folderSizes.folderSizesResponse)
 
         #expect(store.state.offersFolderSizeRefresh(docs))
     }
@@ -263,7 +267,7 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await store.send(.folderSizeRefreshTapped(notesFile.id))
+        await store.send(.folderSizes(.folderSizeRefreshTapped(notesFile.id)))
 
         store.exhaustivity = .on
         let off = BrowseFixtures.store(loadedState(mode: .off)) {
@@ -272,7 +276,7 @@ struct BrowseFolderSizeTests {
                 return FolderSize()
             }
         }
-        await off.send(.folderSizeRefreshTapped(docs.id))
+        await off.send(.folderSizes(.folderSizeRefreshTapped(docs.id)))
     }
 
     @Test("The server's answer for the mode is kept for the folders pushed later")

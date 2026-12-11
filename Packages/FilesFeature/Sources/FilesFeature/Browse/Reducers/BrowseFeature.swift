@@ -41,11 +41,7 @@ public struct BrowseFeature {
         /// The listing kept with a pinned folder, read for an Offline tab screen; `nil` when none is kept.
         case keptListingResolved(CachedDirectory?)
         case serverFeaturesResponse(ServerFeatures)
-        case folderSizesResponse(attempt: Int, [FileItem.ID: FolderSize])
-        case folderSizesDue(attempt: Int)
-        case folderSizeRefreshTapped(FileItem.ID)
-        case folderSizeRefreshResponse(FileItem.ID, Result<FolderSize, FilesClientError>)
-        case folderSizesUnavailable
+        case folderSizes(BrowseFolderSizesFeature.Action)
         case personalSpaceTapped
         case trashTapped
         case rowTapped(FileItem)

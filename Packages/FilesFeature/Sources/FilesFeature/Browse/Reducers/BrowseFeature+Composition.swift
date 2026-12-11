@@ -83,6 +83,7 @@ extension BrowseFeature {
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
         #endif
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
+        Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
         CombineReducers {
             Reduce(reduceListing)
             Reduce(reduceSearch)
@@ -92,7 +93,7 @@ extension BrowseFeature {
             Reduce(reduceInfo)
             Reduce(reduceVersionsDelegates)
             Reduce(reducePreviewChrome)
-            Reduce(reduceFolderSizes)
+            Reduce(reduceFolderSizeDelegates)
             Reduce(reduceLaunchFolder)
             Reduce(reduceParentNotices)
         }

@@ -131,7 +131,6 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
-            state.refusedFolderSizeRefreshIDs = []
             state.shareName = result.shareInfo?.name
             let isShareRoot = ReceivedShareSpace.shareRoot(of: state.directoryPath) == state.directoryPath
             if isShareRoot, let shareName = state.shareName {
@@ -141,7 +140,7 @@ extension BrowseFeature {
             return .merge(
                 recheckArrivals(&state),
                 offlineAvailabilityEffect(&state),
-                loadFolderSizes(state),
+                folderSizesAfterListing(&state),
                 prefetch(
                     serverURL: state.serverURL,
                     paths: result.items.filter(\.isDirectory).map(\.id),
