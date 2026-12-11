@@ -114,6 +114,7 @@ struct CreateShareLinkSheet: View {
                     prompt: Text(verbatim: store.itemName)
                 )
                 .autocorrectionDisabled()
+                .onSubmit { store.send(.createTapped) }
             }
 
             #if os(iOS)
@@ -154,6 +155,7 @@ struct CreateShareLinkSheet: View {
                     text: $store.password.sending(\.passwordChanged),
                     prompt: Text(L10n.Common.password)
                 )
+                .onSubmit { store.send(.createTapped) }
                 .transition(Constants.fieldReveal)
             }
 

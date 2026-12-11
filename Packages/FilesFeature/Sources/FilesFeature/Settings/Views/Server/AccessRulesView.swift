@@ -84,6 +84,7 @@ struct AccessRulesView: View {
             )
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()
+            .onSubmit { store.send(.saveTapped) }
         }
     }
 

@@ -192,6 +192,7 @@ struct PermissionsSheet: View {
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
+                .onSubmit { store.send(.applyOwnershipTapped) }
             }
 
             if let error = store.ownershipError {

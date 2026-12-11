@@ -100,6 +100,7 @@ struct ServerDetailsView: View {
                     )
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
+                    .onSubmit { store.send(.updateTapped) }
                 }
 
                 section(L10n.ServerDetails.urlLabel) {
