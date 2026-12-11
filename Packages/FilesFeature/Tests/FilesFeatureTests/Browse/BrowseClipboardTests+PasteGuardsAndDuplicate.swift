@@ -28,18 +28,20 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = pasteRetry(shouldClearClipboard: true)
         }
-        await store.receive(\.transferResponse.failure) {
+        await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = "Nope."
             $0.toast.raise(.transferFailed("Nope."))
         }
-        await store.send(.retryTransferTapped) {
+        await store.receive(\.transfer.delegate.failed)
+        await store.send(.transfer(.retryTransferTapped)) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.transferErrorMessage = nil
@@ -104,7 +106,8 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.duplicateSelectionTapped) {
+        await store.send(.duplicateSelectionTapped)
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
@@ -159,12 +162,13 @@ extension BrowseClipboardTests {
             BrowseFixtures.folder(TestFolder.elsewhere, in: TestFolder.inbox),
             keepItemsAfterCopy: true
         ))
-        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true)) {
+        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = retry
         }
-        await store.receive(\.transferConflictCheckResponse.success) {
+        await store.receive(\.transfer.transferConflictCheckResponse.success) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferConflict = BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash])

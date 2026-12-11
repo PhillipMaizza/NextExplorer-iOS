@@ -90,6 +90,7 @@ extension BrowseFeature {
         Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
         Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
         Scope(state: \.newItemContext, action: \.newItem) { BrowseNewItemFeature() }
+        Scope(state: \.transferContext, action: \.transfer) { BrowseTransferFeature() }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {
@@ -103,9 +104,6 @@ extension BrowseFeature {
             Reduce(reduceFolderSizeDelegates)
             Reduce(reduceLaunchFolder)
             Reduce(reduceParentNotices)
-        }
-        .ifLet(\.$destinationPicker, action: \.destinationPicker) {
-            DestinationPickerFeature()
         }
         .ifLet(\.$permissions, action: \.permissions) {
             PermissionsFeature()

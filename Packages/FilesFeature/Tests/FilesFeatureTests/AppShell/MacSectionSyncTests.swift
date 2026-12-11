@@ -98,10 +98,9 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "transfer",
-                    action: .transferResponse(.success(.init(
-                        result: transferred,
-                        operation: .move,
-                        shouldClearClipboard: false
+                    action: .transfer(.delegate(.transferred(
+                        .init(result: transferred, operation: .move, shouldClearClipboard: false),
+                        sources: []
                     ))),
                     expected: .everything
                 ),
@@ -117,7 +116,7 @@ import TestUtils
                 ),
                 ChangeCase(name: "rename failure", action: .renameResponse(.failure(.offline)), expected: nil),
                 ChangeCase(name: "delete failure", action: .delete(.delegate(.failed(.offline))), expected: nil),
-                ChangeCase(name: "transfer failure", action: .transferResponse(.failure(.offline)), expected: nil),
+                ChangeCase(name: "transfer failure", action: .transfer(.delegate(.failed(.offline))), expected: nil),
                 ChangeCase(name: "undo failure", action: .undoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(

@@ -51,6 +51,31 @@ import TestUtils
             }
         }
 
+        func receiveMove(
+            _ store: TestStoreOf<BrowseFeature>,
+            moved: FileItem,
+            from other: String,
+            alreadyHere: FileItem
+        ) async {
+            await store.receive(\.transfer.transferResponse.success) {
+                $0.isPerformingFileAction = false
+                $0.transferProgress = nil
+                $0.pendingTransferRetry = nil
+                $0.$undoStack.withLock {
+                    $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: other)]))]
+                }
+            }
+            await store.receive(\.transfer.delegate.transferred) {
+                $0.items = [alreadyHere, moved]
+                $0.selectedItemIDs = [moved.id]
+                $0.scrollTargetID = moved.id
+                $0.awaitedArrivalIDs = [TestPath.docsAText]
+                $0.arrivalChecksLeft = 3
+            }
+            await store.receive(.delegate(.directoryContentsChanged))
+            await store.receive(.delegate(.contentsChanged(.everything)))
+        }
+
         @Test("Rows from another window move into this folder, but rows already here or the folder itself do not")
         func rowsFromAnotherWindowMoveHereButNotOntoThemselves() async {
             let other = TestFolder.capitalOther
@@ -69,7 +94,8 @@ import TestUtils
             await store.send(.itemsDroppedFromOtherWindow(
                 [elsewhere, alreadyHere, parent],
                 destination: TestFolder.docs
-            )) {
+            ))
+            await store.receive(\.transfer.run) {
                 $0.isPerformingFileAction = true
                 $0.transferProgress = 0
                 $0.pendingTransferRetry = BrowseFeature.TransferRetry(
@@ -78,21 +104,7 @@ import TestUtils
                 )
             }
             transfer.open()
-            await store.receive(\.transferResponse.success) {
-                $0.isPerformingFileAction = false
-                $0.transferProgress = nil
-                $0.pendingTransferRetry = nil
-                $0.items = [alreadyHere, moved]
-                $0.selectedItemIDs = [moved.id]
-                $0.scrollTargetID = moved.id
-                $0.$undoStack.withLock {
-                    $0 = [FileUndoEntry(.moved([FileUndoEntry.MovedItem(item: moved, originalParent: other)]))]
-                }
-                $0.awaitedArrivalIDs = [TestPath.docsAText]
-                $0.arrivalChecksLeft = 3
-            }
-            await store.receive(.delegate(.directoryContentsChanged))
-            await store.receive(.delegate(.contentsChanged(.everything)))
+            await receiveMove(store, moved: moved, from: other, alreadyHere: alreadyHere)
 
             #expect(transferred.value == ["Other/a.txt Docs move"])
         }

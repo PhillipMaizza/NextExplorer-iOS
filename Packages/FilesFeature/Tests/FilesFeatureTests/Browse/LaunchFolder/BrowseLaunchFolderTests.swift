@@ -119,10 +119,12 @@ struct BrowseLaunchFolderTests {
             shouldClearClipboard: false
         )
 
-        await store.send(.transferResponse(.success(outcome))) {
+        await store.send(.transfer(.transferResponse(.success(outcome)))) {
+            $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
+        }
+        await store.receive(\.transfer.delegate.transferred) {
             $0.transferSuccessMessage = BrowseFeature.transferSuccessMessage(for: outcome)
             $0.toast.raise(.transferred(BrowseFeature.transferSuccessMessage(for: outcome), canUndo: false))
-            $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))

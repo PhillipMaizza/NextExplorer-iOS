@@ -25,7 +25,7 @@ struct BrowseRunningOperation {
                 title: operation.progressTitle,
                 icon: operation.progressIcon,
                 progress: progress,
-                cancelAction: .transferCancelTapped
+                cancelAction: .transfer(.transferCancelTapped)
             )
         } else {
             return nil
@@ -183,7 +183,7 @@ extension BrowseRunningOperation {
             title: L10n.Browse.progressCopying,
             icon: IconKit.copy,
             progress: progress,
-            cancelAction: .transferCancelTapped
+            cancelAction: .transfer(.transferCancelTapped)
         )
     }
 
@@ -192,7 +192,7 @@ extension BrowseRunningOperation {
             title: L10n.Browse.progressMoving,
             icon: IconKit.move,
             progress: progress,
-            cancelAction: .transferCancelTapped
+            cancelAction: .transfer(.transferCancelTapped)
         )
     }
 }

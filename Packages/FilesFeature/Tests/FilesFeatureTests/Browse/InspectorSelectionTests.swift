@@ -165,7 +165,8 @@ import CoreModels
             state.access = BrowseTestSupport.fullAccess
             let store = BrowseFixtures.store(state)
 
-            await store.send(.copySelectionToTapped) {
+            await store.send(.copySelectionToTapped)
+            await store.receive(\.transfer.pickDestination) {
                 $0.destinationPicker = DestinationPickerFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     items: [notes, report],

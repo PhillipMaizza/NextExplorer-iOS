@@ -63,7 +63,8 @@ extension BrowseTabFeatureTests {
 
     func sendPaste(_ store: TestStoreOf<BrowseTabFeature>, id: StackElementID, scenario: PasteScenario) async {
         let misc = scenario.misc
-        await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false)))) {
+        await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
+        await store.receive(\.path[id: id].transfer.run) {
             $0.path[id: id]?.isPerformingFileAction = true
             $0.path[id: id]?.transferProgress = 0
             $0.path[id: id]?.pendingTransferRetry = BrowseFeature.TransferRetry(
@@ -81,18 +82,20 @@ extension BrowseTabFeatureTests {
         let (misc, copy) = (scenario.misc, scenario.copy)
         let transfer = scenario.transfer
         transfer.open()
-        await store.receive(\.path[id: id].transferResponse.success) {
+        await store.receive(\.path[id: id].transfer.transferResponse.success) {
             $0.path[id: id]?.isPerformingFileAction = false
             $0.path[id: id]?.transferProgress = nil
             $0.path[id: id]?.pendingTransferRetry = nil
             $0.path[id: id]?.$clipboard.withLock { $0 = nil }
+            $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
+        }
+        await store.receive(\.path[id: id].transfer.delegate.transferred) {
             $0.path[id: id]?.transferSuccessMessage = BrowseFixtures
                 .onScreenTransferMessage(L10n.Browse.transferCopied(1))
             if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
                 $0.path[id: id]?.toast.raise(toast)
             }
             $0.path[id: id]?.items = [misc, copy]
-            $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
             $0.path[id: id]?.selectedItemIDs = [copy.id]
             $0.path[id: id]?.scrollTargetID = copy.id
             $0.path[id: id]?.awaitedArrivalIDs = ["Docs/Misc (2)"]

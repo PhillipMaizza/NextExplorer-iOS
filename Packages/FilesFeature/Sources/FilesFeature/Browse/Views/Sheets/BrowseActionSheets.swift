@@ -77,7 +77,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private var transferConflictAlert: DSAlertSheet {
         DSAlertSheet.transferConflict(store.transferConflict) { choice in
-            store.send(.transferConflictResolved(choice), animation: choice == nil ? nil : DSMotion.listDiff)
+            store.send(.transfer(.transferConflictResolved(choice)), animation: choice == nil ? nil : DSMotion.listDiff)
         }
     }
 
@@ -176,7 +176,7 @@ struct BrowseActionSheets: ViewModifier {
 
     /// The folder picker over whichever surface is frontmost.
     private var destinationPickerBinding: Binding<StoreOf<DestinationPickerFeature>?> {
-        let scoped = $store.scope(state: \.destinationPicker, action: \.destinationPicker)
+        let scoped = $store.scope(state: \.destinationPicker, action: \.transfer.destinationPicker)
         return Binding(
             get: { isFrontmost ? scoped.wrappedValue : nil },
             set: { scoped.wrappedValue = $0 }

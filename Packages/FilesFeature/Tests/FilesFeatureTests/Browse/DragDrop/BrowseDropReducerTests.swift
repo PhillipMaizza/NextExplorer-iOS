@@ -65,17 +65,14 @@ struct BrowseDropReducerTests {
     private func receiveMoveIntoArchive(
         _ store: TestStoreOf<BrowseFeature>, moved: [FileItem], remaining: [FileItem], gate: AsyncGate
     ) async {
-        await store.receive(\.transferConflictCheckResponse) {
+        await store.receive(\.transfer.transferConflictCheckResponse) {
             $0.pendingTransferRetry?.resolution = .keepBoth
         }
         gate.open()
-        await store.receive(\.transferResponse.success) {
+        await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
-            $0.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
-            $0.toast.raise(.transferred(L10n.Browse.transferMoved(moved.count), canUndo: true))
-            $0.items = IdentifiedArray(uniqueElements: remaining)
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(
@@ -84,6 +81,11 @@ struct BrowseDropReducerTests {
                     )
                 })))
             }
+        }
+        await store.receive(\.transfer.delegate.transferred) {
+            $0.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
+            $0.toast.raise(.transferred(L10n.Browse.transferMoved(moved.count), canUndo: true))
+            $0.items = IdentifiedArray(uniqueElements: remaining)
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
@@ -110,7 +112,8 @@ struct BrowseDropReducerTests {
             }
         }
 
-        await store.send(.itemsDroppedOnFolder(ids: rows.map(\.id), folder: archive)) {
+        await store.send(.itemsDroppedOnFolder(ids: rows.map(\.id), folder: archive))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = movingRetry(rows, to: TestPath.docsArchive)
@@ -173,12 +176,13 @@ struct BrowseDropReducerTests {
             ) }
         }
 
-        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
+        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
-        await store.receive(\.transferConflictCheckResponse) {
+        await store.receive(\.transfer.transferConflictCheckResponse) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferConflict = BrowseFeature.TransferConflict(
@@ -205,15 +209,18 @@ struct BrowseDropReducerTests {
             }
         }
 
-        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
+        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
-        await store.send(.transferCancelTapped) {
+        await store.send(.transfer(.transferCancelTapped)) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
+        }
+        await store.receive(\.transfer.delegate.cancelled) {
             $0.phase = .loading
         }
         await store.receive(\.itemsResponse.success) {
@@ -242,20 +249,22 @@ struct BrowseDropReducerTests {
             $0.filesClient.transferItems = { _, _, _, _, _ in throw rejection }
         }
 
-        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
+        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = movingRetry([report], to: TestPath.docsArchive)
         }
-        await store.receive(\.transferConflictCheckResponse) {
+        await store.receive(\.transfer.transferConflictCheckResponse) {
             $0.pendingTransferRetry?.resolution = .keepBoth
         }
-        await store.receive(\.transferResponse.failure) {
+        await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = rejection.userMessage
             $0.toast.raise(.transferFailed(rejection.userMessage))
         }
+        await store.receive(\.transfer.delegate.failed)
     }
 
     @Test("Dropped files upload into the target folder")

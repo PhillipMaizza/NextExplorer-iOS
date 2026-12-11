@@ -113,7 +113,8 @@ struct FileUndoTests {
 
         let store = store(initial) { installDuplicateFakes(&$0, gate: gate, deleted: deleted) }
 
-        await store.send(.duplicateSelectionTapped) {
+        await store.send(.duplicateSelectionTapped)
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(
@@ -122,16 +123,15 @@ struct FileUndoTests {
             )
         }
         gate.open()
-        await store.receive(\.transferResponse.success) {
+        await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
-            $0.transferSuccessMessage = BrowseFixtures.onScreenTransferMessage(L10n.Browse.transferCopied(1))
-            if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
-                $0.toast.raise(toast)
-            }
-            $0.items = IdentifiedArray(uniqueElements: [misc, copy])
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
+        }
+        await store.receive(\.transfer.delegate.transferred) {
+            BrowseFixtures.noteOnScreenTransfer(&$0, L10n.Browse.transferCopied(1))
+            $0.items = IdentifiedArray(uniqueElements: [misc, copy])
             $0.selectedItemIDs = [copy.id]
             $0.scrollTargetID = copy.id
             $0.awaitedArrivalIDs = ["Docs/Misc (2)"]
@@ -160,23 +160,26 @@ struct FileUndoTests {
             items: [report], destination: TestPath.docsArchive, operation: .move, shouldClearClipboard: false
         )
 
-        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive)) {
+        await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = retry
         }
-        await store.receive(\.transferConflictCheckResponse.success) {
+        await store.receive(\.transfer.transferConflictCheckResponse.success) {
             $0.pendingTransferRetry = retry.resolved(.keepBoth)
         }
         gate.open()
-        await store.receive(\.transferResponse.success) {
+        await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.pendingTransferRetry = nil
+            $0.$undoStack.withLock { $0 = [movedEntry] }
+        }
+        await store.receive(\.transfer.delegate.transferred) {
             $0.transferSuccessMessage = L10n.Browse.transferMoved(1)
             $0.toast.raise(.transferred(L10n.Browse.transferMoved(1), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: [archive])
-            $0.$undoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))

@@ -35,7 +35,8 @@ struct BrowseTransferConflictTests {
     }
 
     private func pasteAndStopAtThePrompt(_ store: TestStoreOf<BrowseFeature>) async {
-        await store.send(.pasteTapped(keepItemsAfterCopy: false)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.receive(\.transfer.run) {
             $0.pendingTransferRetry = askRetry
             $0.transferConflict = BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing])
         }
@@ -66,7 +67,7 @@ struct BrowseTransferConflictTests {
         }
 
         await pasteAndStopAtThePrompt(store)
-        await store.send(.transferConflictResolved(.replace)) {
+        await store.send(.transfer(.transferConflictResolved(.replace))) {
             $0.transferConflict = nil
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
@@ -97,7 +98,7 @@ struct BrowseTransferConflictTests {
         }
 
         await pasteAndStopAtThePrompt(store)
-        await store.send(.transferConflictResolved(.replace)) {
+        await store.send(.transfer(.transferConflictResolved(.replace))) {
             $0.transferConflict = nil
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
@@ -106,12 +107,13 @@ struct BrowseTransferConflictTests {
                 resolution: .replace, itemsToReplace: [existing]
             )
         }
-        await store.receive(\.transferResponse.failure) {
+        await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transferProgress = nil
             $0.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
             $0.toast.raise(.transferFailed(L10n.Trash.replaceKept(existing.name)))
         }
+        await store.receive(\.transfer.delegate.failed)
     }
 
     @Test("Keep both transfers without deleting anything and lets the server number the copy")
@@ -133,7 +135,7 @@ struct BrowseTransferConflictTests {
         }
 
         await pasteAndStopAtThePrompt(store)
-        await store.send(.transferConflictResolved(.keepBoth)) {
+        await store.send(.transfer(.transferConflictResolved(.keepBoth))) {
             $0.transferConflict = nil
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
@@ -156,7 +158,7 @@ struct BrowseTransferConflictTests {
         let store = BrowseFixtures.store(conflictState())
 
         await pasteAndStopAtThePrompt(store)
-        await store.send(.transferConflictResolved(nil)) {
+        await store.send(.transfer(.transferConflictResolved(nil))) {
             $0.transferConflict = nil
             $0.pendingTransferRetry = nil
         }
@@ -176,7 +178,8 @@ struct BrowseTransferConflictTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: true)) {
+        await store.send(.pasteTapped(keepItemsAfterCopy: true))
+        await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transferProgress = 0
             $0.pendingTransferRetry = BrowseFeature.TransferRetry(

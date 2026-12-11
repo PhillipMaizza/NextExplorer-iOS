@@ -15,7 +15,7 @@ extension BrowseFeature {
              .delete(.delegate(.bulkDeleted)), .archive(.delegate(.extracted)), .archive(.delegate(.compressed)),
              .preview(.textSaveResponse(_, .success)):
             .folders([directoryPath])
-        case .transferResponse(.success), .undoResponse(.success), .redoResponse(.success):
+        case .transfer(.delegate(.transferred)), .undoResponse(.success), .redoResponse(.success):
             .everything
         default:
             nil

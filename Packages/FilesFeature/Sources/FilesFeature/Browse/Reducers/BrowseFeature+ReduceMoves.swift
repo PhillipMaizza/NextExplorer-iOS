@@ -28,7 +28,7 @@ extension BrowseFeature {
             let items = dropped.filter { item in
                 item.path != destination && item.id != destination && !destination.hasPrefix(item.id + "/")
             }
-            return runTransfer(&state, retry: TransferRetry(
+            return runTransfer(TransferRetry(
                 items: items, destination: destination, operation: .move, shouldClearClipboard: false
             ))
 
@@ -70,27 +70,16 @@ extension BrowseFeature {
 
         case let .moveTapped(item):
             guard state.actions(for: item).canMove else { return .none }
-            state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, items: [item])
-            return .none
+            return .send(.transfer(.pickDestination([item], isCopy: false)))
 
         case let .copyToTapped(item):
             guard state.actions(for: item).canCopy else { return .none }
-            state.destinationPicker = DestinationPickerFeature.State(
-                serverURL: state.serverURL,
-                items: [item],
-                isCopy: true
-            )
-            return .none
+            return .send(.transfer(.pickDestination([item], isCopy: true)))
 
         case .copySelectionToTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canCopy else { return .none }
-            state.destinationPicker = DestinationPickerFeature.State(
-                serverURL: state.serverURL,
-                items: items,
-                isCopy: true
-            )
-            return .none
+            return .send(.transfer(.pickDestination(items, isCopy: true)))
 
         default:
             return reduceClipboard(&state, action)
@@ -113,9 +102,8 @@ extension BrowseFeature {
         case .bulkMoveTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canMove else { return .none }
-            state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, items: items)
             leaveSelectMode(&state)
-            return .none
+            return .send(.transfer(.pickDestination(items, isCopy: false)))
 
         case .clipboardCleared:
             state.$clipboard.withLock { $0 = nil }

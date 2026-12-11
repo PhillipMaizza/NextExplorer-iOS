@@ -9,7 +9,7 @@ extension BrowseFeature {
     func paste(_ state: inout State, into destination: String, keepItemsAfterCopy: Bool) -> Effect<Action> {
         guard let clipboard = state.clipboard, state.canPaste(into: destination) else { return .none }
         let shouldClearClipboard = clipboard.operation == .move || !keepItemsAfterCopy
-        return runTransfer(&state, retry: TransferRetry(
+        return runTransfer(TransferRetry(
             items: clipboard.items,
             destination: destination,
             operation: clipboard.operation,
@@ -17,95 +17,8 @@ extension BrowseFeature {
         ))
     }
 
-    /// Entry point for every copy/move. Runs the name collision check first (unless the retry
-    /// already carries an answer), then either prompts or hands off to `performTransfer`.
-    func runTransfer(_ state: inout State, retry: TransferRetry) -> Effect<Action> {
-        guard !retry.items.isEmpty, !state.isPerformingFileAction else { return .none }
-        guard retry.resolution == .ask else { return performTransfer(&state, retry: retry) }
-
-        // A paste into the folder on screen has its listing right here in `state.items`: no
-        // round trip. Anywhere else asks the server for the destination listing.
-        if retry.destination == state.directoryPath {
-            return resolveTransfer(
-                &state,
-                retry: retry,
-                colliding: Self.collidingItems(for: retry, in: Array(state.items))
-            )
-        }
-
-        state.isPerformingFileAction = true
-        state.transferProgress = 0
-        state.transferErrorMessage = nil
-        state.transferSuccessMessage = nil
-        state.pendingTransferRetry = retry
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.transferConflictCheckResponse(apiResult {
-                try await filesClient.browse(serverURL, retry.destination).items
-            }))
-        }
-        .cancellable(id: state.cancelID(.transfer))
-    }
-
-    /// No collisions → straight through (server auto rename is a no op when nothing clashes).
-    /// Otherwise stash the pending transfer and let `BrowseContentView` raise the prompt.
-    func resolveTransfer(_ state: inout State, retry: TransferRetry, colliding: [FileItem]) -> Effect<Action> {
-        guard !colliding.isEmpty else { return performTransfer(&state, retry: retry.resolved(.keepBoth)) }
-        state.isPerformingFileAction = false
-        state.transferProgress = nil
-        state.pendingTransferRetry = retry
-        state.transferConflict = TransferConflict(retry: retry, collidingItems: colliding)
-        return .none
-    }
-
-    /// Actually moves the bytes: for `.replace`, deletes the clashing destination items first,
-    /// then transfers. The staged clipboard is never emptied until this confirms success.
-    func performTransfer(_ state: inout State, retry: TransferRetry) -> Effect<Action> {
-        guard !retry.items.isEmpty else { return .none }
-        state.isPerformingFileAction = true
-        state.transferProgress = 0
-        state.transferErrorMessage = nil
-        state.transferSuccessMessage = nil
-        state.transferConflict = nil
-        // Kept until the transfer confirms success, so the "Retry" action on a failure toast
-        // always has the exact params to rerun.
-        state.pendingTransferRetry = retry
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.transferResponse(apiResult {
-                if retry.resolution == .replace, !retry.itemsToReplace.isEmpty {
-                    // What is replaced goes to the trash. One the trash refused still holds its name,
-                    // so the transfer stops rather than landing beside it under another name.
-                    let outcome = try await filesClient.deleteItems(serverURL, retry.itemsToReplace, false, nil)
-                    if let kept = outcome.kept(of: retry.itemsToReplace).first {
-                        throw FilesClientError.serverMessage(
-                            statusCode: Constants.replaceRefusedStatus,
-                            message: L10n.Trash.replaceKept(kept.name)
-                        )
-                    }
-                }
-                let result = try await withProgressActions(
-                    send: send,
-                    action: Action.transferProgressed
-                ) { onProgress in
-                    try await filesClient.transferItems(
-                        serverURL,
-                        retry.items,
-                        retry.destination,
-                        retry.operation,
-                        onProgress
-                    )
-                }
-                return TransferOutcome(
-                    result: result,
-                    operation: retry.operation,
-                    shouldClearClipboard: retry.shouldClearClipboard
-                )
-            }), animation: DSMotion.listDiff)
-        }
-        .cancellable(id: state.cancelID(.transfer))
+    func runTransfer(_ retry: TransferRetry) -> Effect<Action> {
+        retry.items.isEmpty ? .none : .send(.transfer(.run(retry)))
     }
 
     /// A copy or move into the folder on screen: note what it created, and drop the folder's

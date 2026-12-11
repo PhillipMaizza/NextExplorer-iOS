@@ -119,9 +119,11 @@ struct BrowseMutationFailureTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.transferResponse(.failure(error))) {
+        await store.send(.transfer(.transferResponse(.failure(error)))) {
             $0.transferErrorMessage = error.userMessage
             $0.toast.raise(.transferFailed(error.userMessage))
+        }
+        await store.receive(\.transfer.delegate.failed) {
             $0.phase = .loading
         }
         // The server numbers the copy "a (2).txt", which sorts before "a.txt".
