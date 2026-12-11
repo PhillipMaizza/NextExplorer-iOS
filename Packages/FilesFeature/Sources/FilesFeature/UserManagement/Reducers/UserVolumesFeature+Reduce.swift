@@ -167,6 +167,7 @@ extension UserVolumesFeature {
 
         case let .removeVolumeResponse(volume, .failure(error)):
             state.removingVolumeIDs.remove(volume.id)
+            guard volume.userId == state.userID else { return .none }
             return .send(.delegate(.failed(error.userMessage)))
 
         default:

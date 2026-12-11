@@ -88,10 +88,16 @@ extension UserManagementVolumeTests {
             $0.detail?.volumes.volumeToRemove = nil
             $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
         }
-        await store.send(.userTapped("3")) {
-            $0.detail = detailState(of: second, in: state)
+        await store.send(.userTapped("3"))
+        await store.receive(\.detail.presented.switchedTo) {
+            var switched = detailState(of: second, in: state)
+            switched.volumes.removingVolumeIDs = [TestETag.first]
+            $0.detail = switched
         }
         gate.open()
+        await store.receive(\.detail.presented.volumes.removeVolumeResponse) {
+            $0.detail?.volumes.removingVolumeIDs = []
+        }
         await store.finish()
     }
 }

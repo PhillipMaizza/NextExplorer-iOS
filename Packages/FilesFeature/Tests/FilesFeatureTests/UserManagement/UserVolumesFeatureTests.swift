@@ -209,6 +209,14 @@ struct UserVolumesFeatureTests {
     }
 
     @Test
+    func aRemovalFailureForAnotherUsersVolumeIsNotReported() async {
+        let store = makeStore()
+        let theirs = UserVolume(id: "v3", userId: "3", label: "Theirs", path: "/srv/theirs", accessMode: .readwrite)
+
+        await store.send(.removeVolumeResponse(theirs, .failure(failure)))
+    }
+
+    @Test
     func aSecondConfirmWhileTheDeleteRunsIsIgnored() async {
         let gate = AsyncGate()
         let removed = LockIsolated(0)

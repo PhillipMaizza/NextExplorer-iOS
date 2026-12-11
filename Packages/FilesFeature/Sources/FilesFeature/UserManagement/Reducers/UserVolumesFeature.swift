@@ -15,7 +15,7 @@ public struct UserVolumesFeature {
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
-        public let userID: User.ID
+        public internal(set) var userID: User.ID
         public var volumes: IdentifiedArrayOf<UserVolume> = []
         public var phase: DataPhase = .idle
         public var volumeToRemove: UserVolume?

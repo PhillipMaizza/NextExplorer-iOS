@@ -191,7 +191,8 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             $0.detail?.editDisplayName = TestValue.renamed
         }
         await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
-        await store.send(.userTapped("3")) {
+        await store.send(.userTapped("3"))
+        await store.receive(\.detail.presented.switchedTo) {
             $0.detail = detailState(of: second, in: state)
         }
         await store.finish()

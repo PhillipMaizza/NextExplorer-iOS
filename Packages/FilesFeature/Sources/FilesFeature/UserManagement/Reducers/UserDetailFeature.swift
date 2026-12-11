@@ -11,9 +11,6 @@ public struct UserDetailFeature {
         case grantRole
         case deleteUser
         case securityReset
-        case volumes
-        case volumeSave
-        case volumeRemoval(String)
     }
 
     public enum Operation: Sendable {
@@ -35,13 +32,9 @@ public struct UserDetailFeature {
     }
 
     @ObservableState
-    public struct State: Equatable, Identifiable {
-        public var id: User.ID {
-            user.id
-        }
-
+    public struct State: Equatable {
         public let serverURL: URL
-        public let isOwnAccount: Bool
+        public internal(set) var isOwnAccount: Bool
         public internal(set) var user: User
         var otherUsers: [User]
         public var tab: DetailTab = .profile
@@ -133,6 +126,7 @@ public struct UserDetailFeature {
         case delegate(Delegate)
         case tabChanged(DetailTab)
         case reopened
+        case switchedTo(User, otherUsers: [User], isOwnAccount: Bool)
         case listAnswered(User, otherUsers: [User])
         case volumes(UserVolumesFeature.Action)
 

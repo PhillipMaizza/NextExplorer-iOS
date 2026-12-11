@@ -19,7 +19,26 @@ extension UserDetailFeature {
             state.seedProfileForm()
             return .none
 
+        case let .switchedTo(user, otherUsers, isOwnAccount):
+            state.running = []
+            state.user = user
+            state.otherUsers = otherUsers
+            state.isOwnAccount = isOwnAccount
+            state.tab = .profile
+            state.errorMessage = nil
+            state.volumes.userID = user.id
+            state.volumes.volumes = []
+            state.volumes.phase = .idle
+            state.seedProfileForm()
+            return .merge(
+                .cancel(id: CancelID.saveProfile),
+                .cancel(id: CancelID.grantRole),
+                .cancel(id: CancelID.securityReset),
+                .cancel(id: UserVolumesFeature.CancelID.load)
+            )
+
         case let .listAnswered(user, otherUsers):
+            guard user.id == state.user.id else { return .none }
             state.user = user
             state.otherUsers = otherUsers
             if !state.isProfileDirty {

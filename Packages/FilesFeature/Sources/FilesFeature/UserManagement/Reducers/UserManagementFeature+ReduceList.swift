@@ -101,14 +101,19 @@ extension UserManagementFeature {
     func openDetail(_ state: inout State, id: User.ID) -> Effect<Action> {
         guard let user = state.users[id: id] else { return .none }
         var effects: [Effect<Action>] = []
-        if state.detail?.user.id == id {
-            effects.append(.send(.detail(.presented(.reopened))))
+        let otherUsers = state.otherUsers(than: id)
+        let isOwnAccount = id == state.currentUserID
+        if let open = state.detail?.user.id {
+            let opened: UserDetailFeature.Action = open == id
+                ? .reopened
+                : .switchedTo(user, otherUsers: otherUsers, isOwnAccount: isOwnAccount)
+            effects.append(.send(.detail(.presented(opened))))
         } else {
             state.detail = UserDetailFeature.State(
                 serverURL: state.serverURL,
                 user: user,
-                otherUsers: state.otherUsers(than: id),
-                isOwnAccount: id == state.currentUserID
+                otherUsers: otherUsers,
+                isOwnAccount: isOwnAccount
             )
         }
         if state.isUserVolumesEnabled == nil {
