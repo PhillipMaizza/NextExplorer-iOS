@@ -109,7 +109,7 @@ public struct UserManagementFeature {
 
         @Presents public var detail: UserDetailFeature.State?
         public var detailUserID: User.ID? {
-            detail?.user.id
+            detail.flatMap { users[id: $0.user.id]?.id }
         }
 
         public var createSheet: CreateUserState?

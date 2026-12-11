@@ -114,9 +114,9 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
             $0.users = IdentifiedArray(uniqueElements: remaining)
-            $0.detail = nil
         }
         await store.receive(\.featuresResponse)
+        #expect(store.state.detailUserID == nil)
     }
 
     @Test

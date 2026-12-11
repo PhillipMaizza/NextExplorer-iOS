@@ -5,6 +5,5 @@
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseFeature+ReduceDeleteAndArchive.swift",
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseFeature+ReduceItemActions.swift",
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseFeature+ReduceSearch.swift",
- "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseFeature+ReduceSelection.swift",
- "Packages/FilesFeature/Sources/FilesFeature/Settings/Reducers/SettingsFeature+ReduceLoading.swift"
+ "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseFeature+ReduceSelection.swift"
 ]

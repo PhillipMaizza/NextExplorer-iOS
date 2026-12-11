@@ -118,4 +118,97 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         #expect(store.state.detail?.editDisplayName == TestValue.renamed)
         #expect(store.state.detail?.running == [.savingProfile])
     }
+
+    @Test
+    func aDeleteStillRunningWhenARefreshDropsTheOpenUserStillToasts() async {
+        let gate = AsyncGate()
+        let admin = makeUser(id: "1", admin: true)
+        let first = makeUser(id: "2")
+        let store = makeStore(
+            loadedState([admin, first], detail: "2"),
+            users: { [admin] },
+            features: { ServerFeatures() },
+            deleteUser: { try await gate.wait() }
+        )
+
+        await store.send(.detail(.presented(.deleteUserTapped(first)))) { $0.detail?.userToDelete = first }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store.send(.refreshRequested)
+        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.featuresResponse)
+        #expect(store.state.detailUserID == nil)
+        gate.open()
+        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.receive(\.detail.presented.delegate.deleted) {
+            $0.detail = nil
+            $0.toast = L10n.UserManagement.toastUserRemoved
+        }
+    }
+
+    @Test
+    func aProfileSaveStillRunningWhenARefreshDropsTheOpenUserStillToasts() async {
+        let gate = AsyncGate()
+        let admin = makeUser(id: "1", admin: true)
+        let first = makeUser(id: "2")
+        let store = makeStore(
+            loadedState([admin, first], detail: "2"),
+            users: { [admin] },
+            features: { ServerFeatures() },
+            updateUser: {
+                try await gate.wait()
+                return first
+            }
+        )
+
+        await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
+            $0.detail?.editDisplayName = TestValue.renamed
+        }
+        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.refreshRequested)
+        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.featuresResponse)
+        gate.open()
+        await store.receive(\.detail.presented.profileResponse.success) {
+            $0.detail?.running.remove(.savingProfile)
+            $0.detail?.editDisplayName = TestUser.user2Name
+        }
+        await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = first }
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastProfileUpdated }
+    }
+
+    @Test
+    func aVolumeSaveStillRunningWhenARefreshDropsTheOpenUserStillToasts() async {
+        let gate = AsyncGate()
+        let admin = makeUser(id: "1", admin: true)
+        let created = media
+        let store = makeStore(
+            loadedState([admin, makeUser(id: "2")], detail: "2"),
+            users: { [admin] },
+            features: { ServerFeatures() },
+            addVolume: {
+                try await gate.wait()
+                return created
+            }
+        )
+
+        await store.send(.detail(.presented(.volumes(.addVolumeTapped)))) {
+            $0.detail?.volumes.sheet = .init(userID: "2")
+        }
+        await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
+            $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
+            $0.detail?.volumes.sheet?.label = "media"
+        }
+        await store
+            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+        await store.send(.refreshRequested)
+        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.featuresResponse)
+        gate.open()
+        await store.receive(\.detail.presented.volumes.volumeResponse.success) {
+            $0.detail?.volumes.sheet = nil
+            $0.detail?.volumes.volumes[id: "v9"] = created
+        }
+        await store.receive(\.detail.presented.volumes.delegate.toast)
+        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+    }
 }

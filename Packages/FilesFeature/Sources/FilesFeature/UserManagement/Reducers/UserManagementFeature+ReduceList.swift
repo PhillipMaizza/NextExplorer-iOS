@@ -20,10 +20,7 @@ extension UserManagementFeature {
             state.phase = .loaded
             state.users = IdentifiedArrayOf.firstWins(users)
             if let id = state.detail?.user.id {
-                guard let user = state.users[id: id] else {
-                    state.detail = nil
-                    return .none
-                }
+                guard let user = state.users[id: id] else { return .none }
                 return .send(.detail(.presented(.listAnswered(user, otherUsers: state.otherUsers(than: id)))))
             }
             return .none

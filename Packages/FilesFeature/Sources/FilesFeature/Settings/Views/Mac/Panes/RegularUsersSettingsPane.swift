@@ -42,9 +42,12 @@ struct RegularUsersSettingsPane: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 .task { store.send(.onAppear) }
                 .modifier(UserManagementDialogs(store: store, isActive: store.detailUserID == nil))
-                .navigationDestination(item: $store.scope(state: \.detail, action: \.detail)) { detailStore in
+                .navigationDestination(isPresented: .shown(
+                    store.detailUserID != nil,
+                    onDismiss: { store.send(.detailDismissed) }
+                )) {
                     PadPushedPage(
-                        title: detailStore.user.displayLabel,
+                        title: store.detail?.user.displayLabel ?? "",
                         onBack: { store.send(.detailDismissed) }
                     ) {
                         detailForm
@@ -56,7 +59,7 @@ struct RegularUsersSettingsPane: View {
 
     private var detailForm: some View {
         FormPage {
-            if let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
+            if store.detailUserID != nil, let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
                 RegularUserDetailForm(store: detailStore, hasVolumesTab: store.isUserVolumesEnabled == true)
                     .modifier(UserDetailDialogs(store: detailStore))
             }
