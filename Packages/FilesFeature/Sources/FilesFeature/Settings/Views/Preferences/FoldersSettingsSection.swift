@@ -39,11 +39,11 @@ struct FoldersSettingsSection: View {
         if filter.matches(L10n.Settings.rowOpensAtLaunch) {
             Section {
                 LaunchFolderRow(path: store.launchFolder) {
-                    store.send(.launchFolderChooseTapped)
+                    store.send(.preferences(.launchFolderChooseTapped))
                 }
                 if store.launchFolder != nil {
                     Button {
-                        store.send(.launchFolderClearTapped, animation: DSMotion.listDiff)
+                        store.send(.preferences(.launchFolderClearTapped), animation: DSMotion.listDiff)
                     } label: {
                         Text(L10n.Settings.launchFolderClear)
                             .type(.body2(.semibold), style: .link)

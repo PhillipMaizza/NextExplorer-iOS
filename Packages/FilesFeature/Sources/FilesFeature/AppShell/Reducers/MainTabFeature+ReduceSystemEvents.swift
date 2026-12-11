@@ -28,7 +28,7 @@ extension MainTabFeature {
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
                 .send(.favorites(.pathStackRefreshRequested)),
                 .send(.uploads(.appResumed)),
-                .send(.settings(.loadPreferences)),
+                .send(.settings(.preferences(.loadPreferences))),
                 queueDeferredShares(state),
                 .send(.offline(.autoSync(force: false)))
             )
@@ -48,7 +48,7 @@ extension MainTabFeature {
             let certificateOrigin = ClientCertificateOrigin(url: state.browse.root.serverURL)
             return .merge(
                 sharedFiles,
-                .send(.settings(.loadPreferences)),
+                .send(.settings(.preferences(.loadPreferences))),
                 .send(.offline(.autoSync(force: false))),
                 queueDeferredShares(state),
                 .run { _ in

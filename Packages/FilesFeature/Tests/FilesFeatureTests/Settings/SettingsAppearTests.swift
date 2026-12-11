@@ -20,10 +20,10 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         state.preferencesPhase = .loading
         let store = makeStore(state: state)
 
-        await store.send(.preferencesResponse(.success(UserPreferences(
+        await store.send(.preferences(.preferencesResponse(.success(UserPreferences(
             shouldShowHiddenFiles: true,
             shouldShowThumbnails: false
-        )))) {
+        ))))) {
             $0.preferencesPhase = .loaded
             $0.$preferences.withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: false) }
         }
@@ -35,7 +35,7 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
         state.preferencesPhase = .loading
         let store = makeStore(state: state)
 
-        await store.send(.preferencesResponse(.failure(.sessionExpired))) {
+        await store.send(.preferences(.preferencesResponse(.failure(.sessionExpired)))) {
             $0.preferencesPhase = .failed(FilesClientError.sessionExpired.userMessage)
         }
 

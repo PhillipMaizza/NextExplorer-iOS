@@ -63,7 +63,7 @@ struct GeneralSettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowHiddenFiles,
                         icon: IconKit.eye,
-                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.showHiddenFilesToggled)
+                        isOn: $store.preferences.shouldShowHiddenFiles.sending(\.preferences.showHiddenFilesToggled)
                     )
                 }
                 if filter.matches(L10n.Settings.toggleRenderHTML) {
@@ -180,7 +180,7 @@ struct DisplaySettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowThumbnails,
                         icon: IconKit.photo,
-                        isOn: $store.preferences.shouldShowThumbnails.sending(\.setShowThumbnails)
+                        isOn: $store.preferences.shouldShowThumbnails.sending(\.preferences.setShowThumbnails)
                     )
                 }
                 if !Platform.isMac, filter.matches(L10n.Settings.rowThumbnailSize) {

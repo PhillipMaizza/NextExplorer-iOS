@@ -299,16 +299,7 @@ struct SettingsView: View {
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
-            // Here rather than on its section: a sheet attached inside a `List` section may not present.
-            .sheet(item: $store.scope(
-                state: \.uploadDefaults.folderPicker,
-                action: \.uploadDefaults.folderPicker
-            )) { pickerStore in
-                DestinationPickerView(store: pickerStore)
-            }
-            .sheet(item: $store.scope(state: \.launchFolderPicker, action: \.launchFolderPicker)) { pickerStore in
-                DestinationPickerView(store: pickerStore)
-            }
+            .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
                 if isRegularLayout {
                     RegularOfflineSelectionSheet(store: selectionStore)
@@ -345,5 +336,26 @@ struct SettingsView: View {
 #Preview("Settings") {
     NavigationStack {
         SettingsView(store: Store(initialState: .preview) { SettingsFeature() })
+    }
+}
+
+/// Here rather than on their sections: a sheet attached inside a `List` section may not present.
+private struct FolderPickerSheets: ViewModifier {
+    @Bindable var store: StoreOf<SettingsFeature>
+
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: $store.scope(
+                state: \.uploadDefaults.folderPicker,
+                action: \.uploadDefaults.folderPicker
+            )) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
+            .sheet(item: $store.scope(
+                state: \.launchFolderPicker,
+                action: \.preferences.launchFolderPicker
+            )) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
     }
 }

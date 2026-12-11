@@ -40,7 +40,8 @@ struct RegularFilesSettingsTab: View {
 extension RegularFilesSettingsTab {
     init(store: StoreOf<SettingsFeature>) {
         self.init(
-            showHiddenFiles: Bindable(store).preferences.shouldShowHiddenFiles.sending(\.showHiddenFilesToggled),
+            showHiddenFiles: Bindable(store).preferences.shouldShowHiddenFiles
+                .sending(\.preferences.showHiddenFilesToggled),
             isOfficeEditorAvailable: store.isOfficeEditorAvailable
         )
     }

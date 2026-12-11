@@ -237,7 +237,7 @@ import CoreModels
         private var shouldShowHiddenFiles: Binding<Bool> {
             Binding(
                 get: { store.showsHiddenFiles },
-                set: { send(.settings(.showHiddenFilesToggled($0))) }
+                set: { send(.settings(.preferences(.showHiddenFilesToggled($0)))) }
             )
         }
 

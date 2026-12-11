@@ -113,12 +113,12 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.pathStackRefreshRequested)
         await store.receive(\.uploads.appResumed)
-        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }
-        await store.receive(\.settings.preferencesResponse.success) {
+        await store.receive(\.settings.preferences.preferencesResponse.success) {
             $0.settings.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.itemsResponse.success) {

@@ -189,7 +189,6 @@ public struct SettingsFeature {
         case serverTools(PresentationAction<ServerToolsFeature.Action>)
         case ffmpegSettingsButtonTapped
         case ffmpegSettings(PresentationAction<FFmpegSettingsFeature.Action>)
-        case launchFolderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case searchIndexSettingsButtonTapped
         case searchIndexSettings(PresentationAction<SearchIndexSettingsFeature.Action>)
         case folderSizeSettingsButtonTapped
@@ -236,12 +235,7 @@ public struct SettingsFeature {
         case tipToastShown
         case savedToastShown
         case serverInfo(ServerInfoFeature.Action)
-        case loadPreferences
-        case launchFolderClearTapped
-        case launchFolderChooseTapped
-        case preferencesResponse(Result<UserPreferences, FilesClientError>)
-        case showHiddenFilesToggled(Bool)
-        case setShowThumbnails(Bool)
+        case preferences(FilePreferencesFeature.Action)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
@@ -298,9 +292,8 @@ public struct SettingsFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.cacheScope) var cacheScope
-    @Dependency(\.launchFolders) var launchFolders
 
-    enum CancelID: Hashable { case offlineSize, authMethods, authStatus, preferences }
+    enum CancelID: Hashable { case offlineSize, authMethods, authStatus }
 
     public init() {}
 
@@ -311,10 +304,10 @@ public struct SettingsFeature {
         Scope(state: \.serverInfoContext, action: \.serverInfo) {
             ServerInfoFeature()
         }
+        Scope(state: \.preferencesContext, action: \.preferences) {
+            FilePreferencesFeature()
+        }
         Reduce(reduceSettings)
-            .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {
-                DestinationPickerFeature()
-            }
             .ifLet(\.$userManagement, action: \.userManagement) {
                 UserManagementFeature()
             }
@@ -374,16 +367,5 @@ public struct SettingsFeature {
             .ifLet(\.$versionedFiles, action: \.versionedFiles) {
                 VersionedFilesFeature()
             }
-    }
-}
-
-extension SettingsFeature {
-    func saveLaunchFolder(_ state: inout State, _ path: String?) -> Effect<Action> {
-        LaunchFolder.save(
-            path,
-            to: state.$launchFolder,
-            accountID: state.uploadDefaults.accountID,
-            client: launchFolders
-        )
     }
 }

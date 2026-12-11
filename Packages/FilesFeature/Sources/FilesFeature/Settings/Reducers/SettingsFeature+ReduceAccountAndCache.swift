@@ -142,16 +142,4 @@ extension SettingsFeature {
             return .none
         }
     }
-
-    func fetchPreferences(serverURL: URL) -> Effect<Action> {
-        let filesClient = filesClient
-        let cacheScope = cacheScope
-        let askingScope = cacheScope.current()
-        return .run { send in
-            let result = try await apiResult { try await filesClient.fetchPreferences(serverURL) }
-            guard cacheScope.current() == askingScope else { return }
-            await send(.preferencesResponse(result))
-        }
-        .cancellable(id: CancelID.preferences, cancelInFlight: true)
-    }
 }

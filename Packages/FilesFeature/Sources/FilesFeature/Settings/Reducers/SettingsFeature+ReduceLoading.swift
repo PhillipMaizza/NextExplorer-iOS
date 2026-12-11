@@ -64,55 +64,16 @@ extension SettingsFeature {
                 loadSignInStatus(serverURL: serverURL),
                 checks,
                 ServerInfoFeature().load(state.serverInfoContext).map(Action.serverInfo),
-                fetchPreferences(serverURL: serverURL)
+                FilePreferencesFeature().fetchPreferences(serverURL: serverURL).map(Action.preferences)
             )
 
         default:
-            return reduceLoadPreferencesAndLaunchFolderClearTapped(&state, action)
+            return reduceSignOutTapped(&state, action)
         }
     }
 
-    func reduceLoadPreferencesAndLaunchFolderClearTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceSignOutTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .loadPreferences:
-            return fetchPreferences(serverURL: state.serverURL)
-
-        case .launchFolderClearTapped:
-            return saveLaunchFolder(&state, nil)
-
-        case .launchFolderChooseTapped:
-            state.launchFolderPicker = DestinationPickerFeature.State(
-                serverURL: state.serverURL,
-                launchFolderStartingAt: state.launchFolder.map { ($0 as NSString).deletingLastPathComponent } ?? ""
-            )
-            return .none
-
-        case let .launchFolderPicker(.presented(.delegate(.confirmed(path)))):
-            state.launchFolderPicker = nil
-            return saveLaunchFolder(&state, path)
-
-        case .launchFolderPicker(.presented(.delegate(.cancelled))):
-            state.launchFolderPicker = nil
-            return .none
-
-        case .launchFolderPicker:
-            return .none
-
-        case let .preferencesResponse(.success(preferences)):
-            state.preferencesPhase = .loaded
-            state.$preferences.withLock { $0.adopt(preferences) }
-            return .none
-
-        case let .preferencesResponse(.failure(error)):
-            state.preferencesPhase = .failed(error.userMessage)
-            return .none
-
-        case let .showHiddenFilesToggled(value):
-            return .syncPreference(.showHiddenFiles, value, in: state.$preferences, serverURL: state.serverURL)
-
-        case let .setShowThumbnails(value):
-            return .syncPreference(.showThumbnails, value, in: state.$preferences, serverURL: state.serverURL)
-
         case .signOutButtonTapped:
             guard state.accountChange == .idle || state.accountChange == .failed else { return .none }
             state.accountChange = .confirmingSignOut

@@ -39,10 +39,10 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.pathStackRefreshRequested)
         await store.receive(\.uploads.appResumed)
-        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
-        await store.receive(\.settings.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded
@@ -226,14 +226,14 @@ struct MainTabShellTests: MainTabTestSupport {
             $0.$sharedFileInbox.withLock { $0 = [] }
         }
         await store.receive(\.browse.receiveSharedFiles)
-        await store.receive(\.settings.loadPreferences)
+        await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {
             $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
-        await store.receive(\.settings.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
         await store.receive(\.browse.root.uploads.uploadReview) {
             $0.browse.root.uploadReview?.preparingCount = 0
             $0.browse.root.uploadReview?.staging = .failed
