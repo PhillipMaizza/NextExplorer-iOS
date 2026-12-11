@@ -207,10 +207,6 @@ struct SecondFactorFeatureTests {
                 )
             ),
             RefusalCase(
-                mode: .recovery, code: SampleSecret.recoveryCode, error: .secondFactorExpired,
-                expected: SecondFactorFeature.State(phase: .failure)
-            ),
-            RefusalCase(
                 mode: .authenticator, code: TestAccount.totpCode, error: .rateLimited,
                 expected: SecondFactorFeature.State(
                     serverURL: Self.serverURL,
@@ -234,6 +230,20 @@ struct SecondFactorFeatureTests {
         await store.receive(.delegate(.failed(testCase.error))) { $0 = testCase.expected }
         await clock.advance(by: .seconds(1))
         await store.receive(.failureDisplayElapsed) { $0.phase = .idle }
+    }
+
+    @Test("A sign in the server no longer waits on closes the page clean, leaving the failure to the form")
+    func expiredClosesThePage() async {
+        let clock = TestClock()
+        let store = store(state(code: SampleSecret.recoveryCode, mode: .recovery), clock: clock) { _, _ in
+            throw AuthClientError.secondFactorExpired
+        }
+
+        await store.send(.codeSubmitButtonTapped) { $0.phase = .submitting }
+        await clock.advance(by: .seconds(0.25))
+        await store.receive(.delegate(.failed(.secondFactorExpired))) { $0 = SecondFactorFeature.State() }
+        await clock.advance(by: .seconds(10))
+        await store.finish()
     }
 
     // MARK: - Focus

@@ -124,16 +124,13 @@ public struct SecondFactorFeature {
     }
 
     private func codeRefused(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
+        if error == .secondFactorExpired {
+            state = State()
+            return .none
+        }
         state.phase = .failure
-        switch error {
-        case .secondFactorExpired:
-            state.serverURL = nil
+        if error == .invalidCode, state.codeMode == .authenticator {
             state.code = ""
-            state.codeMode = .authenticator
-        case .invalidCode where state.codeMode == .authenticator:
-            state.code = ""
-        default:
-            break
         }
         let clock = clock
         return .run { send in

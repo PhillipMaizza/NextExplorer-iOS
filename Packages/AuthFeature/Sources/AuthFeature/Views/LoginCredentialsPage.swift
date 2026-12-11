@@ -301,7 +301,7 @@ struct LoginCredentialsPage: View {
                 #endif
                     .submitLabel(.go)
                     .onSubmit {
-                        guard isSubmitLocalEnabled, store.signInPhase == .idle else { return }
+                        guard isSubmitLocalEnabled, store.submitPhase == .idle else { return }
                         submit(.signIn)
                     }
 
@@ -345,7 +345,7 @@ struct LoginCredentialsPage: View {
 
 extension LoginCredentialsPage {
     private var continueButton: some View {
-        let phase = store.currentPage == .secondFactor ? .codeRequired : store.signInPhase
+        let phase = store.currentPage == .secondFactor ? .codeRequired : store.submitPhase
         let isCollapsed = phase != .idle
         return DSAnimatedButton(
             phase: phase,

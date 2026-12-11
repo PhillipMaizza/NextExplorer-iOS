@@ -117,17 +117,13 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
     }
 
-    nonisolated static let codeServer = URL(string: LoginFormTestSupport.serverURL)
-
     struct CodeFailureCase: Sendable {
         let mode: LoginFormFeature.CodeMode
         let code: String
         let error: AuthClientError
         let message: String
-        let page: LoginFormFeature.Page
         let expectedCode: String
         let expectedMode: LoginFormFeature.CodeMode
-        let expectedServer: URL?
         let sendingLog: String
         let resultLog: String
     }
@@ -138,46 +134,25 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             // Six boxes of a wrong code are cleared, not left to erase one by one.
             CodeFailureCase(
                 mode: .authenticator, code: "000000", error: .invalidCode, message: L10n.Login.errorInvalidCode,
-                page: .secondFactor, expectedCode: "", expectedMode: .authenticator,
-                expectedServer: Self.codeServer,
+                expectedCode: "", expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: code rejected by the server"
             ),
             // A wrong recovery code is kept, so a typo can be fixed.
             CodeFailureCase(
                 mode: .recovery, code: "2HSMP-G9ZSX", error: .invalidCode, message: L10n.Login.errorInvalidCode,
-                page: .secondFactor, expectedCode: "2HSMP-G9ZSX", expectedMode: .recovery,
-                expectedServer: Self.codeServer,
+                expectedCode: "2HSMP-G9ZSX", expectedMode: .recovery,
                 sendingLog: "code: sending, other, 11 characters", resultLog: "code: code rejected by the server"
-            ),
-            // A sign in the server no longer waits on sends the user back to the password page.
-            CodeFailureCase(
-                mode: .authenticator, code: "123456", error: .secondFactorExpired,
-                message: L10n.Login.errorSecondFactorExpired,
-                page: .credentials, expectedCode: "", expectedMode: .authenticator,
-                expectedServer: nil,
-                sendingLog: "code: sending, 6 digits",
-                resultLog: "code: server no longer has a sign in waiting for a code"
-            ),
-            CodeFailureCase(
-                mode: .recovery, code: "2HSMP-G9ZSX", error: .secondFactorExpired,
-                message: L10n.Login.errorSecondFactorExpired,
-                page: .credentials, expectedCode: "", expectedMode: .authenticator,
-                expectedServer: nil,
-                sendingLog: "code: sending, other, 11 characters",
-                resultLog: "code: server no longer has a sign in waiting for a code"
             ),
             CodeFailureCase(
                 mode: .authenticator, code: "123456", error: .rateLimited, message: L10n.Login.errorRateLimited,
-                page: .secondFactor, expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
-                expectedServer: Self.codeServer,
+                expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits",
                 resultLog: "code: server answered 429, too many attempts or account locked"
             ),
             CodeFailureCase(
                 mode: .authenticator, code: "123456", error: .network(TestFailure.offline),
                 message: L10n.Login.errorUnreachable,
-                page: .secondFactor, expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
-                expectedServer: Self.codeServer,
+                expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: network error: offline"
             ),
         ]
@@ -193,23 +168,92 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         await store.receive(.secondFactor(.delegate(.failed(testCase.error)))) {
             $0.secondFactor.phase = .failure
             $0.errorMessage = testCase.message
-            $0.currentPage = testCase.page
             $0.secondFactor.code = testCase.expectedCode
             $0.secondFactor.codeMode = testCase.expectedMode
-            $0.secondFactor.serverURL = testCase.expectedServer
         }
-        let highlight: LoginFormFeature.InvalidFieldHighlight? = testCase.page == .credentials ? .identifier : nil
-        await Support.revealError(store, clock: clock, message: testCase.message, highlighting: highlight)
+        await Support.revealError(store, clock: clock, message: testCase.message)
         await Support.expireCodeError(store, clock: clock)
-        if highlight != nil {
-            await Support.expireFieldHighlight(store, clock: clock)
-        }
 
         #expect(store.state.diagnostics.entries == [
             Support.entry(testCase.sendingLog),
             Support.entry(testCase.resultLog, isProblem: true),
         ])
         #expect(store.state.password == Self.password)
+    }
+
+    struct ExpiredCase: Sendable {
+        let mode: LoginFormFeature.CodeMode
+        let code: String
+        let sendingLog: String
+    }
+
+    @Test(
+        "A sign in the server no longer waits on sends the user back to the password page with the failure, clearing the code",
+        arguments: [
+            ExpiredCase(mode: .authenticator, code: "123456", sendingLog: "code: sending, 6 digits"),
+            ExpiredCase(mode: .recovery, code: "2HSMP-G9ZSX", sendingLog: "code: sending, other, 11 characters"),
+        ]
+    )
+    func expiredCodeReturnsToThePassword(_ testCase: ExpiredCase) async {
+        let clock = TestClock()
+        let store = Support.makeStore(secondFactorState(code: testCase.code, mode: testCase.mode), clock: clock) {
+            $0.authClient.loginTOTP = { _, _ in throw AuthClientError.secondFactorExpired }
+        }
+
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
+        await clock.advance(by: .seconds(0.25))
+        await store.receive(.secondFactor(.delegate(.failed(.secondFactorExpired)))) {
+            $0.submitPhase = .failure
+            $0.errorMessage = L10n.Login.errorSecondFactorExpired
+            $0.currentPage = .credentials
+            $0.secondFactor = SecondFactorFeature.State()
+        }
+        await Support.revealError(
+            store,
+            clock: clock,
+            message: L10n.Login.errorSecondFactorExpired,
+            highlighting: .identifier
+        )
+        await Support.expireSubmitError(store, clock: clock)
+        await Support.expireFieldHighlight(store, clock: clock)
+
+        #expect(store.state.diagnostics.entries == [
+            Support.entry(testCase.sendingLog),
+            Support.entry("code: server no longer has a sign in waiting for a code", isProblem: true),
+        ])
+        #expect(store.state.password == Self.password)
+    }
+
+    @Test("A password sign in started during an expired code's failure beat is set back to idle when the beat ends")
+    func passwordSignInDuringTheExpiredBeat() async {
+        let clock = TestClock()
+        let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock) {
+            $0.authClient.loginTOTP = { _, _ in throw AuthClientError.secondFactorExpired }
+            $0.authClient.login = { _, _, _ in
+                try await suspendUntilCancelled()
+                throw AuthClientError.secondFactorRequired
+            }
+        }
+
+        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
+        await clock.advance(by: .seconds(0.25))
+        await store.receive(.secondFactor(.delegate(.failed(.secondFactorExpired)))) {
+            $0.submitPhase = .failure
+            $0.errorMessage = L10n.Login.errorSecondFactorExpired
+            $0.currentPage = .credentials
+            $0.secondFactor = SecondFactorFeature.State()
+        }
+        await store.send(.continueButtonTapped) {
+            $0.submitPhase = .submitting
+            $0.errorMessage = nil
+        }
+        await clock.advance(by: .seconds(1))
+        await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
+        await store.send(.backButtonTapped) {
+            $0.currentPage = .server
+            $0.authStatus = nil
+        }
+        await store.receive(\.certificate.lookUpRequested)
     }
 
     struct BlockedSubmitCase: Sendable {

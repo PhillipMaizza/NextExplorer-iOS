@@ -96,11 +96,12 @@ extension LoginFormFeature {
         return Self.scheduleSubmitRevert(clock)
     }
 
-    func codeRefused(_ state: inout State, _ error: AuthClientError) {
+    func codeRefused(_ state: inout State, _ error: AuthClientError) -> Effect<Action> {
         showFailure(&state, error, step: "code")
-        if error == .secondFactorExpired {
-            state.currentPage = .credentials
-        }
+        guard error == .secondFactorExpired else { return .none }
+        state.currentPage = .credentials
+        state.submitPhase = .failure
+        return Self.scheduleSubmitRevert(clock)
     }
 
     private func showFailure(_ state: inout State, _ error: AuthClientError, step: String) {

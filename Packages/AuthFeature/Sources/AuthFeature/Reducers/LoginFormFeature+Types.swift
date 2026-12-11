@@ -154,8 +154,8 @@ public extension LoginFormFeature {
             !identifier.trimmed.isEmpty && !password.isEmpty
         }
 
-        var signInPhase: SubmitPhase {
-            submitPhase == .idle ? secondFactor.phase : submitPhase
+        var hasSignedIn: Bool {
+            submitPhase == .success || secondFactor.phase == .success
         }
 
         public var showsMissingPortHint: Bool {
@@ -224,7 +224,8 @@ public extension LoginFormFeature {
         }
 
         var isSignInLogOffered: Bool {
-            signInPhase == .idle
+            submitPhase == .idle
+                && secondFactor.phase == .idle
                 && oidcPhase == .idle
                 && diagnostics.problemCount >= LoginDiagnostics.problemsBeforeOffer
         }

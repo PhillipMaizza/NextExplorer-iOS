@@ -288,8 +288,7 @@ public struct LoginFormFeature {
                 return signedIn(&state, user, url)
 
             case let .secondFactor(.delegate(.failed(error))):
-                codeRefused(&state, error)
-                return .none
+                return codeRefused(&state, error)
 
             case let .submitFailed(error):
                 return submitFailed(&state, error)
