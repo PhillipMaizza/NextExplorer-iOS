@@ -10,6 +10,7 @@ let package = Package(
     dependencies: [
         .package(path: "../TestUtils"),
         .package(path: "../NetworkClient"),
+        .package(path: "../FilesClient"),
         .package(path: "../DesignSystem"),
         .package(path: "../Localization"),
         .package(url: "https://github.com/pointfreeco/swift-composable-architecture", from: "1.17.0"),
@@ -19,6 +20,7 @@ let package = Package(
             name: "ClientCertificateFeature",
             dependencies: [
                 "NetworkClient",
+                "FilesClient",
                 "DesignSystem",
                 "Localization",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),

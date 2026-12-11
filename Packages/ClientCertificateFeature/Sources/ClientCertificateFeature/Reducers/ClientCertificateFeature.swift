@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import FilesClient
 import Foundation
 import NetworkClient
 
@@ -159,6 +160,7 @@ public struct ClientCertificateFeature {
 
     @Dependency(\.clientCertificateClient) var clientCertificateClient
     @Dependency(\.dismiss) var dismiss
+    @Dependency(\.pickedFile) var pickedFile
 
     public init() {}
 
@@ -190,8 +192,10 @@ public struct ClientCertificateFeature {
 
             case let .filePicked(url):
                 state.presentation = nil
+                let pickedFile = pickedFile
                 return .run { send in
-                    await send(.fileLoaded(Self.readFile(at: url)))
+                    let data = await pickedFile.read(url, Constants.maxFileBytes)
+                    await send(.fileLoaded(data.map { PendingFile(name: url.lastPathComponent, data: $0) }))
                 }
                 .cancellable(id: CancelID.readFile, cancelInFlight: true)
 
@@ -277,23 +281,5 @@ public struct ClientCertificateFeature {
                 return .none
             }
         }
-    }
-
-    /// Reads a picked file inside its security scope. Runs in an effect, off the main actor.
-    static func readFile(at url: URL) -> PendingFile? {
-        let isScoped = url.startAccessingSecurityScopedResource()
-        defer {
-            if isScoped {
-                url.stopAccessingSecurityScopedResource()
-            }
-        }
-        guard
-            let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
-            size <= Constants.maxFileBytes,
-            let data = try? Data(contentsOf: url)
-        else {
-            return nil
-        }
-        return PendingFile(name: url.lastPathComponent, data: data)
     }
 }
