@@ -39,6 +39,29 @@ struct BrowseTransferGuardsTests {
         await store().send(.transferConflictCheckResponse(.success([])))
     }
 
+    @Test("Perform starts the transfer even while a file action is in flight, unlike run")
+    func performIgnoresInFlight() async {
+        var state = BrowseTransferFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
+        state.inFlight = .fileAction
+        let store = TestStore(initialState: state) {
+            BrowseTransferFeature()
+        } withDependencies: {
+            $0.filesClient.transferItems = { _, items, destination, _, _ in
+                BrowseFixtures.transferResult(items, to: destination)
+            }
+        }
+
+        await store.send(.run(Constants.retry))
+        await store.send(.perform(Constants.retry)) {
+            $0.phase = .running(Constants.retry, progress: 0)
+        }
+        await store.receive(\.transferResponse.success) {
+            $0.inFlight = []
+            $0.phase = .idle
+        }
+        await store.receive(\.delegate.transferred)
+    }
+
     @Test("Cancel is ignored while a prompt or a failure is showing", arguments: [
         BrowseFeature.TransferPhase.failed(Constants.retry),
         .conflict(BrowseFeature.TransferConflict(retry: Constants.retry, collidingItems: [Constants.incoming])),

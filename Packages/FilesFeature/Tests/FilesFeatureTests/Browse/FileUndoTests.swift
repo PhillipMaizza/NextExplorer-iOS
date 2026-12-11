@@ -114,7 +114,7 @@ struct FileUndoTests {
         let store = store(initial) { installDuplicateFakes(&$0, gate: gate, deleted: deleted) }
 
         await store.send(.duplicateSelectionTapped)
-        await store.receive(\.transfer.run) {
+        await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
             $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: false,

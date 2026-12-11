@@ -23,13 +23,14 @@ extension BrowseFeature {
         case .duplicateSelectionTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canDuplicate else { return .none }
-            return runTransfer(TransferRetry(
+            let retry = TransferRetry(
                 items: items,
                 destination: state.directoryPath,
                 operation: .copy,
                 shouldClearClipboard: false,
                 resolution: .keepBoth
-            ))
+            )
+            return retry.items.isEmpty ? .none : .send(.transfer(.perform(retry)))
 
         case .deleteSelectionTapped:
             let items = state.selectedItems

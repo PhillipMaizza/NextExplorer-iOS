@@ -5,7 +5,7 @@ import Foundation
 
 @Reducer
 public struct BrowsePreviewFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         var previewItem: FileItem?
         var previewTraits: BrowseFeature.State.PreviewTraits = []
         var previewFileURL: URL?
@@ -342,12 +342,6 @@ public struct BrowsePreviewFeature {
         case let .itemOpened(item):
             state.gallery.openedItem = item
         }
-    }
-}
-
-extension BrowsePreviewFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }
 

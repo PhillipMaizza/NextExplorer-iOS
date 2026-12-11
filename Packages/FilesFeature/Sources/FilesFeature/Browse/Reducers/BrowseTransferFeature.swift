@@ -9,7 +9,7 @@ import Localization
 @Reducer
 public struct BrowseTransferFeature {
     @ObservableState
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         @Presents var destinationPicker: DestinationPickerFeature.State?
         var transferSuccessMessage: String?
         var transferErrorMessage: String?
@@ -22,6 +22,7 @@ public struct BrowseTransferFeature {
 
     public enum Action: Equatable, Sendable {
         case run(BrowseFeature.TransferRetry)
+        case perform(BrowseFeature.TransferRetry)
         case pickDestination([FileItem], isCopy: Bool)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
         case retryTransferTapped
@@ -55,6 +56,9 @@ public struct BrowseTransferFeature {
         switch action {
         case let .run(retry):
             return run(&state, retry: retry)
+
+        case let .perform(retry):
+            return perform(&state, retry: retry)
 
         case .pickDestination, .destinationPicker:
             return reducePicker(&state, action)
@@ -152,7 +156,7 @@ public struct BrowseTransferFeature {
             state.transferErrorMessage = error.userMessage
             return .send(.delegate(.failed(error)))
 
-        case .run, .pickDestination, .destinationPicker, .retryTransferTapped, .transferConflictCheckResponse,
+        case .run, .perform, .pickDestination, .destinationPicker, .retryTransferTapped, .transferConflictCheckResponse,
              .delegate:
             return .none
         }
@@ -234,12 +238,6 @@ public struct BrowseTransferFeature {
             }), animation: DSMotion.listDiff)
         }
         .cancellable(id: state.cancelID(.transfer))
-    }
-}
-
-extension BrowseTransferFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }
 

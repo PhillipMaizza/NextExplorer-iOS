@@ -82,12 +82,16 @@ extension BrowseClipboardTests {
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
     }
 
-    @Test("Duplicate copies the selection into its own folder and lets the server number the copy")
-    func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename() async {
+    @Test(
+        "Duplicate copies the selection into its own folder and lets the server number the copy, busy or not",
+        arguments: [false, true]
+    )
+    func duplicateCopiesTheSelectionIntoItsOwnFolderLettingTheServerRename(anotherFileActionRuns: Bool) async {
         let original = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
         var state = makeState()
         state.items = [original]
         state.selectedItemIDs = [original.id]
+        state.isPerformingFileAction = anotherFileActionRuns
         let gate = AsyncGate()
         let requests = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(state) {
@@ -106,7 +110,7 @@ extension BrowseClipboardTests {
         }
 
         await store.send(.duplicateSelectionTapped)
-        await store.receive(\.transfer.run) {
+        await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
             $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,

@@ -6,7 +6,7 @@ import Foundation
 
 @Reducer
 public struct BrowseNewItemFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         var nameSheet: BrowseFeature.State.NameSheet?
         var newFileServerExtensions: [String] = []
         var inFlight: BrowseFeature.State.InFlightWork = []
@@ -143,12 +143,6 @@ public struct BrowseNewItemFeature {
                 try await filesClient.createFile(serverURL, directoryPath, trimmedName)
             }), animation: DSMotion.listDiff)
         }
-    }
-}
-
-extension BrowseNewItemFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }
 

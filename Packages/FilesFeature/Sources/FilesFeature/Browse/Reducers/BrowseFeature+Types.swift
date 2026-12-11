@@ -333,6 +333,16 @@ extension BrowseFeature {
     }
 }
 
+protocol BrowseScreenScoped {
+    var directoryPath: String { get }
+}
+
+extension BrowseScreenScoped {
+    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
+        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
+    }
+}
+
 extension BrowseFeature.State {
     func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
         BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
