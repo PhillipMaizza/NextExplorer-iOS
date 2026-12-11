@@ -85,16 +85,14 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(Constants.retry())) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = Constants.retry()
+            $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.success) {
-            $0.pendingTransferRetry = Constants.retry(resolution: .keepBoth)
+            $0.phase = .running(Constants.retry(resolution: .keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(.delegate(.transferred(Constants.outcome(), sources: [Constants.incoming])))
     }
@@ -110,13 +108,11 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(Constants.retry())) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = Constants.retry()
+            $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: Constants.retry(), collidingItems: [clash])
+            $0.phase = .conflict(BrowseFeature.TransferConflict(retry: Constants.retry(), collidingItems: [clash]))
         }
     }
 
@@ -131,16 +127,14 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(Constants.retry())) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = Constants.retry()
+            $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.failure) {
-            $0.pendingTransferRetry = Constants.retry(resolution: .keepBoth)
+            $0.phase = .running(Constants.retry(resolution: .keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
     }
@@ -155,27 +149,21 @@ struct BrowseTransferFeatureTests {
         let landing = Constants.retry(to: TestFolder.docs)
 
         await store.send(.run(landing)) {
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing])
-            $0.pendingTransferRetry = landing
+            $0.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         }
         await store.send(.transferConflictResolved(nil)) {
-            $0.transferConflict = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.send(.run(landing)) {
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing])
-            $0.pendingTransferRetry = landing
+            $0.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         }
         await store.send(.transferConflictResolved(.keepBoth)) {
-            $0.transferConflict = nil
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = landing.resolved(.keepBoth)
+            $0.phase = .running(landing.resolved(.keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
     }
@@ -191,13 +179,11 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(landing)) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = landing.resolved(.keepBoth)
+            $0.phase = .running(landing.resolved(.keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
     }
@@ -207,8 +193,7 @@ struct BrowseTransferFeatureTests {
         let events = LockIsolated<[String]>([])
         let landing = Constants.retry(to: TestFolder.docs)
         var initial = state(items: [Constants.existing])
-        initial.transferConflict = BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing])
-        initial.pendingTransferRetry = landing
+        initial.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         let store = store(initial) {
             $0.filesClient.deleteItems = { _, items, _, _ in
                 events.withValue { $0.append("delete \(items.map(\.id))") }
@@ -222,15 +207,12 @@ struct BrowseTransferFeatureTests {
         let replacing = landing.resolved(.replace, replacing: [Constants.existing])
 
         await store.send(.transferConflictResolved(.replace)) {
-            $0.transferConflict = nil
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = replacing
+            $0.phase = .running(replacing, progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
         #expect(events.value == ["delete [\"\(Constants.existing.id)\"]", "transfer"])
@@ -240,7 +222,7 @@ struct BrowseTransferFeatureTests {
     func replaceRefusedByTheTrash() async {
         let landing = Constants.retry(to: TestFolder.docs)
         var initial = state(items: [Constants.existing])
-        initial.transferConflict = BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing])
+        initial.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         let store = store(initial) {
             $0.filesClient.deleteItems = { _, items, _, _ in
                 DeleteOutcome(items: [.init(path: items[0].id, status: .kept)])
@@ -253,14 +235,12 @@ struct BrowseTransferFeatureTests {
         )
 
         await store.send(.transferConflictResolved(.replace)) {
-            $0.transferConflict = nil
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = replacing
+            $0.phase = .running(replacing, progress: 0)
         }
         await store.receive(\.transferResponse.failure) {
             $0.inFlight = []
-            $0.transferProgress = nil
+            $0.phase = .failed(replacing)
             $0.transferErrorMessage = refusal.userMessage
         }
         await store.receive(.delegate(.failed(refusal)))
@@ -286,24 +266,22 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(landing)) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = landing
+            $0.phase = .running(landing, progress: 0)
         }
         await store.receive(\.transferResponse.failure) {
             $0.inFlight = []
-            $0.transferProgress = nil
+            $0.phase = .failed(landing)
             $0.transferErrorMessage = Constants.failure.userMessage
         }
         await store.receive(.delegate(.failed(Constants.failure)))
         await store.send(.retryTransferTapped) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
+            $0.phase = .running(landing, progress: 0)
             $0.transferErrorMessage = nil
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
     }
@@ -315,20 +293,21 @@ struct BrowseTransferFeatureTests {
 
     @Test("Progress updates the bar")
     func progressUpdates() async {
-        await store(state()).send(.transferProgressed(0.4)) { $0.transferProgress = 0.4 }
+        var initial = state(inFlight: .fileAction)
+        initial.phase = .running(Constants.retry(), progress: 0)
+        await store(initial).send(.transferProgressed(0.4)) { $0.phase = .running(Constants.retry(), progress: 0.4) }
+        await store(state()).send(.transferProgressed(0.4))
     }
 
     @Test("Cancelling a running transfer clears it and asks the screen to read the folder again")
     func cancelRunning() async {
         var initial = state(inFlight: .fileAction)
-        initial.transferProgress = 0.3
-        initial.pendingTransferRetry = Constants.retry()
+        initial.phase = .running(Constants.retry(), progress: 0.3)
         let store = store(initial)
 
         await store.send(.transferCancelTapped) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(.delegate(.cancelled))
     }
@@ -351,13 +330,11 @@ struct BrowseTransferFeatureTests {
 
         await store.send(.run(landing)) {
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = landing
+            $0.phase = .running(landing, progress: 0)
         }
         await store.send(.transferCancelTapped) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(.delegate(.cancelled))
         gate.open()

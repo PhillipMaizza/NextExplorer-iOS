@@ -84,10 +84,9 @@ public extension BrowseFeature {
         @Presents var archiveBrowser: ArchiveBrowserFeature.State?
         public var transferSuccessMessage: String?
         public var transferErrorMessage: String?
-        public var pendingTransferRetry: TransferRetry?
+        var transferPhase: TransferPhase = .idle
         public var awaitedArrivalIDs: Set<FileItem.ID> = []
         public var arrivalChecksLeft = 0
-        public var transferConflict: TransferConflict?
         public var clipboardStagedMessage: String?
         public var launchFolderNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
@@ -101,7 +100,6 @@ public extension BrowseFeature {
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
         public var bulkDeleteProgress: Double?
-        public var transferProgress: Double?
         public var keptDeletes: [KeptDelete] = []
         public var archivePasswordPrompt: ArchivePasswordPrompt?
         public var bulkDownloadChoice: [FileItem]?

@@ -185,8 +185,7 @@ enum BrowseFixtures {
         let copies = alreadyListed + listed
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.created(copies))) }
             if clearsClipboard {
                 $0.$clipboard.withLock { $0 = nil }
@@ -258,5 +257,12 @@ enum BrowseFixtures {
             deps.date = .constant(MockDate.date)
             configure(&deps)
         }
+    }
+}
+
+extension BrowseFeature.TransferPhase {
+    var keepingBoth: Self {
+        guard case let .running(retry, progress) = self else { return self }
+        return .running(retry.resolved(.keepBoth), progress: progress)
     }
 }

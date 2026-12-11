@@ -52,13 +52,12 @@ struct BrowseMoveAndUploadReviewTests {
 
     func receiveCopyToArchive(_ store: TestStoreOf<BrowseFeature>, gate: AsyncGate) async {
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.pendingTransferRetry?.resolution = .keepBoth
+            $0.transferPhase = $0.transferPhase.keepingBoth
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.created([BrowseFixtures.file(TestFile.aText, in: TestFolder.archive)])))
             }
@@ -92,10 +91,9 @@ struct BrowseMoveAndUploadReviewTests {
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
                 $0.destinationPicker = nil
                 $0.isPerformingFileAction = true
-                $0.transferProgress = 0
-                $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+                $0.transferPhase = .running(BrowseFeature.TransferRetry(
                     items: [here], destination: TestFolder.archive, operation: .copy, shouldClearClipboard: false
-                )
+                ), progress: 0)
             }
         await receiveCopyToArchive(store, gate: gate)
         #expect(events.value == ["copy [\"\(here.id)\"] to Archive"])
@@ -147,13 +145,12 @@ struct BrowseMoveAndUploadReviewTests {
         gate: AsyncGate
     ) async {
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.pendingTransferRetry?.resolution = .keepBoth
+            $0.transferPhase = $0.transferPhase.keepingBoth
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(
@@ -200,10 +197,9 @@ struct BrowseMoveAndUploadReviewTests {
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
                 $0.destinationPicker = nil
                 $0.isPerformingFileAction = true
-                $0.transferProgress = 0
-                $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+                $0.transferPhase = .running(BrowseFeature.TransferRetry(
                     items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
-                )
+                ), progress: 0)
             }
         await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
         #expect(events.value == ["list Archive", "move [\"Inbox/a.txt\"] to Archive"])
@@ -232,11 +228,10 @@ struct BrowseMoveAndUploadReviewTests {
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
                 $0.destinationPicker = nil
                 $0.isPerformingFileAction = true
-                $0.transferProgress = 0
                 $0.transferSuccessMessage = nil
-                $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+                $0.transferPhase = .running(BrowseFeature.TransferRetry(
                     items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
-                )
+                ), progress: 0)
             }
         await receiveMoveToArchive(store, moved: [TestFile.aText], message: L10n.Browse.transferMoved(1), gate: gate)
     }
@@ -267,11 +262,10 @@ struct BrowseMoveAndUploadReviewTests {
             .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
                 $0.destinationPicker = nil
                 $0.isPerformingFileAction = true
-                $0.transferProgress = 0
-                $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+                $0.transferPhase = .running(BrowseFeature.TransferRetry(
                     items: [incoming, second, third], destination: TestFolder.archive, operation: .move,
                     shouldClearClipboard: false
-                )
+                ), progress: 0)
             }
         await receiveMoveToArchive(
             store,

@@ -85,16 +85,14 @@ struct BrowseTransferPickerTests {
         await store.send(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive))))) {
             $0.destinationPicker = nil
             $0.inFlight = .fileAction
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = retry
+            $0.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.success) {
-            $0.pendingTransferRetry = retry.resolved(.keepBoth)
+            $0.phase = .running(retry.resolved(.keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
             $0.inFlight = []
-            $0.transferProgress = nil
-            $0.pendingTransferRetry = nil
+            $0.phase = .idle
         }
         await store.receive(\.delegate.transferred)
     }

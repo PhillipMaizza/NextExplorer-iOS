@@ -182,4 +182,33 @@ struct BrowseNewItemFeatureTests {
         await store.receive(\.newFileResponse.failure) { $0.inFlight = [] }
         await store.receive(\.delegate.failed)
     }
+
+    @Test("A failed extension fetch leaves the built in types and the sheet open")
+    func failedExtensionFetchIsIgnored() async {
+        let store = TestStore(initialState: state()) {
+            BrowseNewItemFeature()
+        } withDependencies: {
+            $0.filesClient.serverFeatures = { _ in throw Constants.failure }
+        }
+
+        await store.send(.newFileTapped) { $0.nameSheet = .newFile }
+        await store.finish()
+    }
+
+    @Test("Cancelling New File leaves an open New Folder sheet alone")
+    func cancellingNewFileKeepsTheFolderSheet() async {
+        let store = TestStore(initialState: state(sheet: .newFolder)) { BrowseNewItemFeature() }
+
+        await store.send(.newFileCancelled)
+    }
+
+    @Test("A second file create while one runs is ignored, and the delegate does nothing by itself")
+    func oneFileCreateAtATime() async {
+        var initial = state(sheet: .newFile)
+        initial.inFlight = .fileAction
+        let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
+
+        await store.send(.newFileConfirmed("notes.md"))
+        await store.send(.delegate(.failed(Constants.failure)))
+    }
 }

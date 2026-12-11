@@ -37,8 +37,7 @@ struct BrowseTransferConflictTests {
     private func pasteAndStopAtThePrompt(_ store: TestStoreOf<BrowseFeature>) async {
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
-            $0.pendingTransferRetry = askRetry
-            $0.transferConflict = BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing])
+            $0.transferPhase = .conflict(BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing]))
         }
     }
 
@@ -68,13 +67,11 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
-            $0.transferConflict = nil
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
-            )
+            ), progress: 0)
         }
         gate.open()
         // The clashing row is still listed until the refresh, so the copy takes its place without a new row.
@@ -99,17 +96,18 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
-            $0.transferConflict = nil
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
-            )
+            ), progress: 0)
         }
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferProgress = nil
+            $0.transferPhase = .failed(BrowseFeature.TransferRetry(
+                items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
+                resolution: .replace, itemsToReplace: [existing]
+            ))
             $0.transferErrorMessage = L10n.Trash.replaceKept(existing.name)
             $0.toast.raise(.transferFailed(L10n.Trash.replaceKept(existing.name)))
         }
@@ -136,13 +134,11 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.keepBoth))) {
-            $0.transferConflict = nil
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth
-            )
+            ), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -159,8 +155,7 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(nil))) {
-            $0.transferConflict = nil
-            $0.pendingTransferRetry = nil
+            $0.transferPhase = .idle
         }
     }
 
@@ -181,11 +176,10 @@ struct BrowseTransferConflictTests {
         await store.send(.pasteTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
-            $0.transferProgress = 0
-            $0.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [existing], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
-            )
+            ), progress: 0)
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(

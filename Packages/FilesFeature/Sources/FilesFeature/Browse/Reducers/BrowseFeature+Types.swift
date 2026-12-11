@@ -252,6 +252,31 @@ public extension BrowseFeature {
         }
     }
 
+    enum TransferPhase: Equatable, Sendable {
+        case idle
+        case running(TransferRetry, progress: Double)
+        case conflict(TransferConflict)
+        case failed(TransferRetry)
+
+        var retry: TransferRetry? {
+            switch self {
+            case .idle: nil
+            case let .running(retry, _), let .failed(retry): retry
+            case let .conflict(conflict): conflict.retry
+            }
+        }
+
+        var progress: Double? {
+            guard case let .running(_, progress) = self else { return nil }
+            return progress
+        }
+
+        var conflict: TransferConflict? {
+            guard case let .conflict(conflict) = self else { return nil }
+            return conflict
+        }
+    }
+
     /// A pending transfer that's blocked on the user answering a name collision prompt.
     struct TransferConflict: Equatable, Sendable {
         public let retry: TransferRetry

@@ -13,9 +13,7 @@ public struct BrowseTransferFeature {
         @Presents var destinationPicker: DestinationPickerFeature.State?
         var transferSuccessMessage: String?
         var transferErrorMessage: String?
-        var pendingTransferRetry: BrowseFeature.TransferRetry?
-        var transferConflict: BrowseFeature.TransferConflict?
-        var transferProgress: Double?
+        var phase: BrowseFeature.TransferPhase = .idle
         var inFlight: BrowseFeature.State.InFlightWork = []
         var serverURL: URL
         var directoryPath: String
@@ -62,11 +60,11 @@ public struct BrowseTransferFeature {
             return reducePicker(&state, action)
 
         case .retryTransferTapped:
-            guard let retry = state.pendingTransferRetry else { return .none }
+            guard let retry = state.phase.retry else { return .none }
             return run(&state, retry: retry)
 
         case let .transferConflictCheckResponse(result):
-            guard let retry = state.pendingTransferRetry else { return .none }
+            guard let retry = state.phase.retry else { return .none }
             switch result {
             case let .success(destinationItems):
                 return resolve(
@@ -118,40 +116,39 @@ public struct BrowseTransferFeature {
     func reduceTransferOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .transferConflictResolved(choice):
-            guard let conflict = state.transferConflict else { return .none }
-            state.transferConflict = nil
+            guard case let .conflict(conflict) = state.phase else { return .none }
+            state.phase = .idle
             switch choice {
             case .replace:
                 return perform(&state, retry: conflict.retry.resolved(.replace, replacing: conflict.collidingItems))
             case .keepBoth:
                 return perform(&state, retry: conflict.retry.resolved(.keepBoth))
             case .none:
-                state.pendingTransferRetry = nil
                 return .none
             }
 
         case let .transferProgressed(fraction):
-            state.transferProgress = fraction
+            if case let .running(retry, _) = state.phase {
+                state.phase = .running(retry, progress: fraction)
+            }
             return .none
 
         case .transferCancelTapped:
-            guard state.transferProgress != nil else { return .none }
+            guard case .running = state.phase else { return .none }
             state.inFlight.remove(.fileAction)
-            state.transferProgress = nil
-            state.pendingTransferRetry = nil
+            state.phase = .idle
             return .merge(.cancel(id: state.cancelID(.transfer)), .send(.delegate(.cancelled)))
 
         case let .transferResponse(.success(outcome)):
-            let sources = state.pendingTransferRetry?.items ?? []
+            let sources = state.phase.retry?.items ?? []
             state.inFlight.remove(.fileAction)
-            state.transferProgress = nil
-            state.pendingTransferRetry = nil
+            state.phase = .idle
             state.transferErrorMessage = nil
             return .send(.delegate(.transferred(outcome, sources: sources)))
 
         case let .transferResponse(.failure(error)):
             state.inFlight.remove(.fileAction)
-            state.transferProgress = nil
+            state.phase = state.phase.retry.map(BrowseFeature.TransferPhase.failed) ?? .idle
             state.transferErrorMessage = error.userMessage
             return .send(.delegate(.failed(error)))
 
@@ -174,10 +171,9 @@ public struct BrowseTransferFeature {
         }
 
         state.inFlight.insert(.fileAction)
-        state.transferProgress = 0
+        state.phase = .running(retry, progress: 0)
         state.transferErrorMessage = nil
         state.transferSuccessMessage = nil
-        state.pendingTransferRetry = retry
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
@@ -195,20 +191,16 @@ public struct BrowseTransferFeature {
     ) -> Effect<Action> {
         guard !colliding.isEmpty else { return perform(&state, retry: retry.resolved(.keepBoth)) }
         state.inFlight.remove(.fileAction)
-        state.transferProgress = nil
-        state.pendingTransferRetry = retry
-        state.transferConflict = BrowseFeature.TransferConflict(retry: retry, collidingItems: colliding)
+        state.phase = .conflict(BrowseFeature.TransferConflict(retry: retry, collidingItems: colliding))
         return .none
     }
 
     func perform(_ state: inout State, retry: BrowseFeature.TransferRetry) -> Effect<Action> {
         guard !retry.items.isEmpty else { return .none }
         state.inFlight.insert(.fileAction)
-        state.transferProgress = 0
+        state.phase = .running(retry, progress: 0)
         state.transferErrorMessage = nil
         state.transferSuccessMessage = nil
-        state.transferConflict = nil
-        state.pendingTransferRetry = retry
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
@@ -258,9 +250,7 @@ extension BrowseFeature.State {
                 destinationPicker: destinationPicker,
                 transferSuccessMessage: transferSuccessMessage,
                 transferErrorMessage: transferErrorMessage,
-                pendingTransferRetry: pendingTransferRetry,
-                transferConflict: transferConflict,
-                transferProgress: transferProgress,
+                phase: transferPhase,
                 inFlight: inFlight,
                 serverURL: serverURL,
                 directoryPath: directoryPath,
@@ -271,9 +261,7 @@ extension BrowseFeature.State {
             destinationPicker = newValue.destinationPicker
             transferSuccessMessage = newValue.transferSuccessMessage
             transferErrorMessage = newValue.transferErrorMessage
-            pendingTransferRetry = newValue.pendingTransferRetry
-            transferConflict = newValue.transferConflict
-            transferProgress = newValue.transferProgress
+            transferPhase = newValue.phase
             inFlight = newValue.inFlight
         }
     }

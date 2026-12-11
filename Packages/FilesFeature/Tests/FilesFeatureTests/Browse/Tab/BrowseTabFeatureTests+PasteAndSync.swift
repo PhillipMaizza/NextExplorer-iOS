@@ -66,11 +66,10 @@ extension BrowseTabFeatureTests {
         await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
         await store.receive(\.path[id: id].transfer.run) {
             $0.path[id: id]?.isPerformingFileAction = true
-            $0.path[id: id]?.transferProgress = 0
-            $0.path[id: id]?.pendingTransferRetry = BrowseFeature.TransferRetry(
+            $0.path[id: id]?.transferPhase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth, itemsToReplace: []
-            )
+            ), progress: 0)
         }
     }
 
@@ -84,8 +83,7 @@ extension BrowseTabFeatureTests {
         transfer.open()
         await store.receive(\.path[id: id].transfer.transferResponse.success) {
             $0.path[id: id]?.isPerformingFileAction = false
-            $0.path[id: id]?.transferProgress = nil
-            $0.path[id: id]?.pendingTransferRetry = nil
+            $0.path[id: id]?.transferPhase = .idle
             $0.path[id: id]?.$clipboard.withLock { $0 = nil }
             $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
         }
