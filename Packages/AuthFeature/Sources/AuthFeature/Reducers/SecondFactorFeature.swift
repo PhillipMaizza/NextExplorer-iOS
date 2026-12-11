@@ -88,13 +88,8 @@ public struct SecondFactorFeature {
 
             case .focusRequested:
                 state.isCodeFocused = false
-                let clock = clock
-                let motionSpeed = motionSpeed
-                return .run { send in
-                    try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
-                    await send(.focusDelayElapsed)
-                }
-                .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
+                return LoginFormFeature.afterPageSettles(.focusDelayElapsed, clock: clock, motionSpeed: motionSpeed)
+                    .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
 
             case .focusDelayElapsed:
                 guard state.serverURL != nil else { return .none }

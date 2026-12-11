@@ -140,13 +140,8 @@ extension LoginFormFeature {
             state.invalidFieldHighlight = .none
             return .cancel(id: CancelID.errorReveal)
         }
-        let clock = clock
-        let motionSpeed = motionSpeed
-        return .run { send in
-            try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
-            await send(.errorRevealed(errorMessage))
-        }
-        .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
+        return Self.afterPageSettles(.errorRevealed(errorMessage), clock: clock, motionSpeed: motionSpeed)
+            .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
     }
 
     func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {

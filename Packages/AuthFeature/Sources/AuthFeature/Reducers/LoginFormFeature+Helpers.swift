@@ -53,13 +53,19 @@ extension LoginFormFeature {
     }
 
     func focusAfterPageSettles(_ action: Action) -> Effect<Action> {
-        let clock = clock
-        let motionSpeed = motionSpeed
-        return .run { send in
+        Self.afterPageSettles(action, clock: clock, motionSpeed: motionSpeed)
+            .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
+    }
+
+    static func afterPageSettles<PageAction: Sendable>(
+        _ action: PageAction,
+        clock: any Clock<Duration>,
+        motionSpeed: @escaping @Sendable () async -> Double
+    ) -> Effect<PageAction> {
+        .run { send in
             try await clock.waitForStep(LoginFormConstants.pageSettleDelay, speed: motionSpeed)
             await send(action)
         }
-        .cancellable(id: CancelID.focusDelay, cancelInFlight: true)
     }
 
     static func scheduleRevert(
