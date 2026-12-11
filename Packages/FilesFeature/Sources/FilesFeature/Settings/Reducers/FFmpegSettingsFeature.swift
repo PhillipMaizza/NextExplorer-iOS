@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// An admin pointing the server at its `ffmpeg` and `ffprobe` binaries via `PATCH /api/settings`.

@@ -1,7 +1,6 @@
-import ComposableArchitecture
 import CoreModels
-import FilesClient
 import Foundation
+import Sharing
 
 /// Shared by every feature that calls the server (Browse and the rest of FilesFeature, the
 /// folder picker, the Share Extension). Runs a throwing async call and boxes the outcome, mapping anything that isn't

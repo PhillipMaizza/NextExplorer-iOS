@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import DesignSystem
-import FolderPickerFeature
 import Localization
 import SwiftUI
 

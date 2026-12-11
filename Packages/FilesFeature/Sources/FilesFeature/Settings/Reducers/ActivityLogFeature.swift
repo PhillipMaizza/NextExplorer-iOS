@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// The admin activity log: the switch that fills it, how long a line is kept, and the list of

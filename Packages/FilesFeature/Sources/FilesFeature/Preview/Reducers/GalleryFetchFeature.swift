@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import FilesClient
-import FolderPickerFeature
 
 enum GalleryLoadPhase<Value: Equatable>: Equatable {
     case loading

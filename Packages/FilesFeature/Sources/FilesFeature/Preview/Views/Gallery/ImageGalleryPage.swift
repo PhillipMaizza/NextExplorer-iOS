@@ -2,7 +2,6 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-import FolderPickerFeature
 import Localization
 import NetworkClient
 import SwiftUI

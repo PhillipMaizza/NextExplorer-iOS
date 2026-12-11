@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 /// A text file in the trash, read before deciding what to do with it. Read only: nothing can be

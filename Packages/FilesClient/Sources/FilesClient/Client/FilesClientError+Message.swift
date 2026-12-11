@@ -1,5 +1,4 @@
 import CoreModels
-import FilesClient
 import Localization
 
 public extension FilesClientError {

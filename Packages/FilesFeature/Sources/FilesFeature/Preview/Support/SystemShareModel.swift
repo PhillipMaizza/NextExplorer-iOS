@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import FilesClient
-import FolderPickerFeature
 import Foundation
 
 enum SystemSharePhase: CaseIterable {
