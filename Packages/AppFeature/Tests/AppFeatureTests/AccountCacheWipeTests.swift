@@ -25,6 +25,7 @@ struct AccountCacheWipeTests {
         let savedEarlierRemovals = LockIsolated<[String]>([])
         let uploadThumbnailClears = LockIsolated<[String]>([])
         let stagedDiscards = LockIsolated(0)
+        let markedWiped = LockIsolated<[String]>([])
     }
 
     private func makeWipe(
@@ -64,7 +65,12 @@ struct AccountCacheWipeTests {
                 saver.discardAll = { counters.stagedDiscards.withValue { $0 += 1 } }
                 return saver
             }(),
-            pendingWipes: pending
+            pendingWipes: pending,
+            cacheScope: {
+                var scope = CacheScopeClient.testValue
+                scope.markWiped = { account in counters.markedWiped.withValue { $0.append(account) } }
+                return scope
+            }()
         )
     }
 
@@ -98,6 +104,7 @@ struct AccountCacheWipeTests {
         #expect(counters.savedEarlierRemovals.value == [TestAccountID.alice])
         #expect(counters.uploadThumbnailClears.value == [TestAccountID.alice])
         #expect(counters.stagedDiscards.value == 1)
+        #expect(counters.markedWiped.value == [TestAccountID.alice])
         #expect(pending.accounts() == [TestAccountID.alice])
     }
 

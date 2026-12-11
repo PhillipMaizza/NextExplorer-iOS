@@ -37,6 +37,12 @@ final class WipeRecorder: Sendable {
         case pendingRemoved(String)
     }
 
+    enum ScopeCall: Equatable, Sendable {
+        case set(String)
+        case markWiped(String)
+        case markEveryAccountWiped
+    }
+
     static func accountWipe(_ accountID: String) -> [Event] {
         [
             .thumbnailMemoryCleared,
@@ -69,6 +75,7 @@ final class WipeRecorder: Sendable {
     }
 
     let events = LockIsolated<[Event]>([])
+    let scopeCalls = LockIsolated<[ScopeCall]>([])
 
     func record(_ event: Event) {
         events.withValue { $0.append(event) }
@@ -91,6 +98,9 @@ final class WipeRecorder: Sendable {
         values.clientCertificateClient.removeAll = { self.record(.certificatesKept($0)) }
         values.uploadDefaults.retain = { self.record(.uploadDefaultsRetained($0)) }
         values.shareUploads.cancel = { self.record(.shareUploadsKept($0)) }
+        values.cacheScope.set = { scope in self.scopeCalls.withValue { $0.append(.set(scope)) } }
+        values.cacheScope.markWiped = { scope in self.scopeCalls.withValue { $0.append(.markWiped(scope)) } }
+        values.cacheScope.markEveryAccountWiped = { self.scopeCalls.withValue { $0.append(.markEveryAccountWiped) } }
         values.authClient.clearActiveSession = {
             self.record(.activeSessionCleared)
             return nil

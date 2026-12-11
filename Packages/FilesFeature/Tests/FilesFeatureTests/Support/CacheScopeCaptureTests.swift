@@ -17,8 +17,10 @@ struct CacheScopeCaptureTests {
         static let timestamp = MockDate.date
     }
 
-    private func scopeSource(_ box: LockIsolated<String>) -> CacheScopeSource {
-        CacheScopeSource(current: { box.value })
+    private func scopeSource(_ box: LockIsolated<String>) -> CacheScopeClient {
+        var client = CacheScopeClient.testValue
+        client.current = { box.value }
+        return client
     }
 
     private func favorite() -> Favorite {

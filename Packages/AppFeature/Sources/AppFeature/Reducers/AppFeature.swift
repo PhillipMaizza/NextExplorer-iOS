@@ -136,6 +136,7 @@ public struct AppFeature {
     @Dependency(\.thumbnailCache) var thumbnailCache
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.localDownloadStore) var localDownloadStore
+    @Dependency(\.cacheScope) var cacheScope
     @Dependency(\.pendingAccountWipes) var pendingAccountWipes
     @Dependency(\.sessionScratchStore) var sessionScratchStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient

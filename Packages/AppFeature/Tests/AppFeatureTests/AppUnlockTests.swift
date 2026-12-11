@@ -178,6 +178,7 @@ extension AppSuites {
                     + WipeRecorder.fullTeardown
                     + WipeRecorder.lastSignOutCredentialWipe
             )
+            #expect(recorder.scopeCalls.value == [.markWiped(AppFixtures.accountA), .set(""), .markEveryAccountWiped])
         }
 
         @Test("A late 401 while locked never tears anything down")

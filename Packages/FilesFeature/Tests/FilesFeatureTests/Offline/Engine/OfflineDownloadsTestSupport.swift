@@ -76,7 +76,7 @@ extension OfflineDownloadsTestSupport {
 
     func freshState(scope: String = TestID.name()) -> State {
         withDependencies {
-            $0.cacheScope = CacheScopeSource(current: { scope })
+            $0.cacheScope.current = { scope }
         } operation: {
             State(serverURL: serverURL)
         }

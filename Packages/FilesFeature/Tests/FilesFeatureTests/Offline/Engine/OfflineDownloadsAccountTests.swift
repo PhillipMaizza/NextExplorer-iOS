@@ -35,7 +35,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
 
     private func scopedState(_ box: LockIsolated<String>) -> State {
         withDependencies {
-            $0.cacheScope = CacheScopeSource(current: { box.value })
+            $0.cacheScope.current = { box.value }
         } operation: {
             State(serverURL: serverURL)
         }
@@ -53,7 +53,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
                 seen.withValue { _ = $0.insert(CacheAccountScope.current) }
                 return URL(fileURLWithPath: TestPath.tmpAText)
             },
-            configure: { $0.cacheScope = CacheScopeSource(current: { box.value }) }
+            configure: { $0.cacheScope.current = { box.value } }
         )
     }
 

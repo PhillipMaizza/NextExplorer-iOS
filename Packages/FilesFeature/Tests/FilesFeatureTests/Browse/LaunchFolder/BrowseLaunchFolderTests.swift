@@ -26,7 +26,7 @@ struct BrowseLaunchFolderTests {
 
     private func makeStore() -> TestStoreOf<BrowseFeature> {
         let state = withDependencies {
-            $0.cacheScope = CacheScopeSource { Constants.account }
+            $0.cacheScope.current = { Constants.account }
         } operation: {
             BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,

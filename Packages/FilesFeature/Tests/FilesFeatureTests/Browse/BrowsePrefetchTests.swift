@@ -83,7 +83,7 @@ struct BrowsePrefetchTests {
         let prefetched = LockIsolated<[String]>([])
         var state = withDependencies {
             if let capturedScope {
-                $0.cacheScope = CacheScopeSource(current: { capturedScope })
+                $0.cacheScope.current = { capturedScope }
             }
         } operation: {
             BrowseFixtures.state(TestPath.docsLowercase, title: TestFolder.docs)
