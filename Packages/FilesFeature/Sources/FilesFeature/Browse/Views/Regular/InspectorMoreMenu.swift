@@ -14,7 +14,7 @@ enum MacMenuShortcut {
 struct InspectorMoreMenu: View {
     let store: StoreOf<BrowseFeature>
     let item: FileItem
-    let onOpenWithFailed: (String) -> Void
+    let onOpenWithFailed: @MainActor @Sendable (String) -> Void
 
     @Environment(\.dismiss) private var dismiss
 
@@ -224,13 +224,18 @@ extension BrowseFeature.State {
 
 #if os(macOS)
     private struct MacInspectorOpenWithRow: View {
-        let item: FileItem
-        let serverURL: URL
-        let onFailure: (String) -> Void
+        @State private var store: StoreOf<OpenWithFeature>
         @Environment(\.dismiss) private var dismiss
 
+        init(item: FileItem, serverURL: URL, onFailure: @escaping @MainActor @Sendable (String) -> Void) {
+            _store = State(initialValue: OpenWithFeature.store(
+                source: .remote(item, serverURL: serverURL),
+                onFailure: onFailure
+            ))
+        }
+
         var body: some View {
-            let apps = MacOpenWithApp.apps(forFileNamed: item.name).all
+            let apps = store.apps?.all ?? []
             Menu {
                 ForEach(apps) { app in
                     Button { open(with: app) } label: {
@@ -248,7 +253,7 @@ extension BrowseFeature.State {
 
         private func open(with app: MacOpenWithApp) {
             dismiss()
-            MacOpenWithModel(source: .remote(item, serverURL: serverURL), onFailure: onFailure).open(with: app)
+            store.send(.openTapped(app))
         }
     }
 #endif

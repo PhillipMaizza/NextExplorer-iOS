@@ -1,4 +1,5 @@
 #if os(macOS)
+    import ComposableArchitecture
     import CoreModels
     import DesignSystem
     import Localization
@@ -25,128 +26,139 @@
     }
 
     struct MacOpenWithMenu: View {
-        @State private var model: MacOpenWithModel
+        @State private var store: StoreOf<OpenWithFeature>
 
         init(source: SystemShareSource) {
-            _model = State(initialValue: MacOpenWithModel(source: source))
+            _store = State(initialValue: OpenWithFeature.store(source: source))
         }
 
         var body: some View {
-            let apps = model.apps
+            let apps = store.apps
             Menu {
                 if let preferred = apps?.preferred {
-                    Button { model.open(with: nil) } label: {
+                    Button { store.send(.openTapped(nil)) } label: {
                         Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
                     }
                 }
                 if let all = apps?.all, !all.isEmpty {
                     Menu(L10n.OpenWith.openWith) {
-                        appItems(all) { model.open(with: $0) }
+                        appItems(all) { store.send(.openTapped($0)) }
                     }
                 }
                 Divider()
-                if model.canViewAsText {
-                    Button { model.viewAsText() } label: {
+                if store.canViewAsText {
+                    Button { store.send(.viewAsTextTapped) } label: {
                         Label { Text(L10n.OpenWith.viewAsText) } icon: { MenuIcon.viewAsText.image }
                     }
                 }
-                if model.printKind != nil {
-                    Button { model.print() } label: {
+                if store.printKind != nil {
+                    Button { store.send(.printTapped) } label: {
                         Label { Text(L10n.OpenWith.print) } icon: { MenuIcon.print.image }
                     }
                 }
             } label: {
                 IconGlyph(MenuIcon.openWith.image)
-                    .macWorking(model.isWorking)
+                    .macWorking(store.isWorking)
             }
             .menuStyle(.button)
             .buttonStyle(.plain)
             .menuIndicator(.hidden)
             .fixedSize()
             .accessibilityLabelWithTooltip(L10n.OpenWith.openWith)
-            .focusedSceneValue(\.printPreview, model.printKind == nil ? nil : FocusedMenuAction { model.print() })
-            .modifier(MacOpenWithPresentation(model: model))
+            .focusedSceneValue(
+                \.printPreview,
+                store.printKind == nil
+                    ? nil
+                    : FocusedMenuAction { store.send(.printTapped) }
+            )
+            .modifier(MacOpenWithPresentation(store: store))
         }
     }
 
     /// Open in the default app and Open With, for a file's right click menu in the Mac table.
-    /// The model downloads the file first; a failure goes to `onFailure` since a closed menu has
+    /// The feature downloads the file first; a failure goes to `onFailure` since a closed menu has
     /// nowhere to show it.
     struct MacOpenWithMenuItems: View {
-        let item: FileItem
-        let serverURL: URL
-        let onFailure: (String) -> Void
-        var includesDefaultApp = true
+        @State private var store: StoreOf<OpenWithFeature>
+        let isDefaultAppIncluded: Bool
+
+        init(
+            item: FileItem,
+            serverURL: URL,
+            onFailure: @escaping @MainActor @Sendable (String) -> Void,
+            isDefaultAppIncluded: Bool = true
+        ) {
+            _store = State(initialValue: OpenWithFeature.store(
+                source: .remote(item, serverURL: serverURL),
+                onFailure: onFailure
+            ))
+            self.isDefaultAppIncluded = isDefaultAppIncluded
+        }
 
         var body: some View {
-            let apps = MacOpenWithApp.apps(forFileNamed: item.name)
-            if includesDefaultApp, let preferred = apps.preferred {
-                Button { model().open(with: nil) } label: {
+            let apps = store.apps ?? MacOpenWithApps(preferred: nil, all: [])
+            if isDefaultAppIncluded, let preferred = apps.preferred {
+                Button { store.send(.openTapped(nil)) } label: {
                     Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
                 }
                 .tint(.primaryDS)
             }
             if !apps.all.isEmpty {
                 MacSubmenu {
-                    appItems(apps.all) { model().open(with: $0) }
+                    appItems(apps.all) { store.send(.openTapped($0)) }
                 } label: {
                     Label { Text(L10n.OpenWith.openWith) } icon: { MenuIcon.openWith.image }
                 }
                 .tint(.primaryDS)
             }
         }
-
-        /// A fresh model per click; its task keeps it alive until the open finishes.
-        private func model() -> MacOpenWithModel {
-            MacOpenWithModel(source: .remote(item, serverURL: serverURL), onFailure: onFailure)
-        }
     }
 
     struct MacOpenWithSplitButton: View {
-        @State private var model: MacOpenWithModel
+        @State private var store: StoreOf<OpenWithFeature>
         @Environment(\.macPreviewDownload) private var download
 
         init(source: SystemShareSource) {
-            _model = State(initialValue: MacOpenWithModel(source: source))
+            _store = State(initialValue: OpenWithFeature.store(source: source))
         }
 
         var body: some View {
-            let apps = model.apps
+            let apps = store.apps
             let others = apps.map { lookup in lookup.all.filter { $0.id != lookup.preferred?.id } } ?? []
             HStack(spacing: Metrics.buttonSpacing) {
-                if model.canViewAsText {
-                    Button(L10n.OpenWith.viewAsText) { model.viewAsText() }
+                if store.canViewAsText {
+                    Button(L10n.OpenWith.viewAsText) { store.send(.viewAsTextTapped) }
                         .buttonStyle(.regularDS(.outline))
                 }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
-                        Button { model.open(with: nil) } label: { openLabel(preferred) }
+                        Button { store.send(.openTapped(nil)) } label: { openLabel(preferred) }
                             .buttonStyle(.regularDS(.primary))
                     } else {
                         MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
-                            model.open(with: nil)
+                            store.send(.openTapped(nil))
                         } label: {
                             openLabel(preferred)
                         } items: {
-                            appItems(others) { model.open(with: $0) }
+                            appItems(others) { store.send(.openTapped($0)) }
                         }
                     }
                 } else if !others.isEmpty {
                     PopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
-                        appItems(others) { model.open(with: $0) }
+                        appItems(others) { store.send(.openTapped($0)) }
                     }
-                } else if apps != nil, !model.canViewAsText, let download {
+                } else if apps != nil, !store.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
                         .buttonStyle(.regularDS(.primary))
                 }
             }
-            .disabled(model.isWorking)
+            .disabled(store.isWorking)
             .overlay(alignment: .trailing) {
-                if model.isWorking {
+                if store.isWorking {
                     DSSpinner(size: .small).offset(x: Metrics.workingIndicatorOffset)
                 }
             }
-            .modifier(MacOpenWithPresentation(model: model))
+            .modifier(MacOpenWithPresentation(store: store))
         }
 
         private func openLabel(_ app: MacOpenWithApp) -> some View {
@@ -155,14 +167,14 @@
     }
 
     private struct MacOpenWithPresentation: ViewModifier {
-        @Bindable var model: MacOpenWithModel
+        @Bindable var store: StoreOf<OpenWithFeature>
 
         func body(content: Content) -> some View {
             content
-                .sheet(item: $model.rawText) { document in
+                .sheet(item: $store.rawText) { document in
                     RawTextSheet(document: document)
                 }
-                .featureToast(error: model.errorMessage)
+                .featureToast(error: store.errorMessage)
         }
     }
 
@@ -211,6 +223,6 @@
     }
 
     #Preview("Raw text") {
-        RawTextSheet(document: RawTextDocument(name: "README", text: "NextExplorer\nA native client."))
+        RawTextSheet(document: RawTextDocument(id: UUID(), name: "README", text: "NextExplorer\nA native client."))
     }
 #endif

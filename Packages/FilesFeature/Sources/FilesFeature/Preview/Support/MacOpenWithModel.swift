@@ -17,7 +17,12 @@
         static let appLookupLifetime: TimeInterval = 60
     }
 
-    struct MacOpenWithApp: Identifiable {
+    struct MacOpenWithApps: Equatable {
+        let preferred: MacOpenWithApp?
+        let all: [MacOpenWithApp]
+    }
+
+    struct MacOpenWithApp: Identifiable, Equatable {
         let url: URL
         let name: String
         let icon: Image
@@ -25,14 +30,16 @@
             url
         }
 
-        typealias Lookup = (preferred: MacOpenWithApp?, all: [MacOpenWithApp])
+        static func == (lhs: MacOpenWithApp, rhs: MacOpenWithApp) -> Bool {
+            lhs.url == rhs.url
+        }
 
-        @MainActor private static var lookups: [String: (date: Date, apps: Lookup)] = [:]
+        @MainActor private static var lookups: [String: (date: Date, apps: MacOpenWithApps)] = [:]
 
         /// Every candidate app's icon comes from Launch Services, so one lookup per file type
         /// is kept for a minute rather than repeated for each menu.
         @MainActor
-        static func apps(forFileNamed fileName: String) -> Lookup {
+        static func apps(forFileNamed fileName: String) -> MacOpenWithApps {
             let type = UTType(filenameExtension: (fileName as NSString).pathExtension) ?? .data
             let now = Date()
             if let cached = lookups[type.identifier], now.timeIntervalSince(cached.date) < Metrics.appLookupLifetime {
@@ -40,7 +47,7 @@
             }
             let workspace = NSWorkspace.shared
             let all = workspace.urlsForApplications(toOpen: type).map(app(at:))
-            let found: Lookup = (workspace.urlForApplication(toOpen: type).map(app(at:)), all)
+            let found = MacOpenWithApps(preferred: workspace.urlForApplication(toOpen: type).map(app(at:)), all: all)
             lookups[type.identifier] = (now, found)
             return found
         }
@@ -149,79 +156,44 @@
         let document: PDFDocument
     }
 
-    struct RawTextDocument: Identifiable {
-        let id = UUID()
+    struct RawTextDocument: Identifiable, Equatable {
+        let id: UUID
         let name: String
         let text: String
     }
 
-    /// Resolves the previewed file to a local copy (downloading a server file into the cache
-    /// first), then hands it to another app or reads it as text.
-    @MainActor
-    @Observable
-    final class MacOpenWithModel {
-        let source: SystemShareSource
-        var isWorking = false
-        var errorMessage: String?
-        var rawText: RawTextDocument?
-        /// Reports a failure where nothing observes `errorMessage`, as from a context menu.
-        @ObservationIgnored private let onFailure: ((String) -> Void)?
-
-        @ObservationIgnored @Dependency(\.filesClient) private var filesClient
-
-        init(source: SystemShareSource, onFailure: ((String) -> Void)? = nil) {
-            self.source = source
-            self.onFailure = onFailure
-        }
-
-        /// Launch Services lookups load every candidate app's icon, so they run once per preview
-        /// rather than on every render of the menu.
-        @ObservationIgnored lazy var apps: (preferred: MacOpenWithApp?, all: [MacOpenWithApp])? =
-            fileName.map { MacOpenWithApp.apps(forFileNamed: $0) }
-
-        var canViewAsText: Bool {
-            fileName.map(MacRawTextSupport.applies(toFileNamed:)) ?? false
-        }
-
+    extension SystemShareSource {
         var fileName: String? {
-            switch source {
+            switch self {
             case let .remote(item, _): item.name
             case let .local(url): url?.lastPathComponent
             case .unavailable: nil
             }
         }
+    }
 
-        /// Hands another app a locked copy of its own: the server never replaces a file on upload
-        /// (it saves "name (1)" instead), so edits made elsewhere could not reach it. Locked, the
-        /// other app says so instead of saving somewhere nobody looks, and the cache or an
-        /// offline copy is never changed behind the app's back.
-        func open(with app: MacOpenWithApp?) {
-            let name = fileName
-            run { cachedURL in
-                let url = try await MacOpenWithCopy.make(from: cachedURL, named: name ?? cachedURL.lastPathComponent)
-                if let app {
-                    _ = try await NSWorkspace.shared.open(
-                        [url],
-                        withApplicationAt: app.url,
-                        configuration: NSWorkspace.OpenConfiguration()
-                    )
-                } else if !NSWorkspace.shared.open(url) {
-                    throw CocoaError(.fileReadUnknown)
-                }
+    enum MacOpenWithFile {
+        static func readText(at url: URL) async throws -> String {
+            try await Task.detached(priority: .userInitiated) {
+                let handle = try FileHandle(forReadingFrom: url)
+                defer { try? handle.close() }
+                let data = try handle.read(upToCount: Metrics.rawTextByteLimit) ?? Data()
+                return String(decoding: data, as: UTF8.self)
+            }.value
+        }
+
+        /// Loads the file off the main actor, then shows the system print panel as a sheet.
+        @MainActor
+        static func print(_ url: URL, as kind: MacPrintKind) async throws {
+            let operation = try await printOperation(for: kind, at: url)
+            if let window = NSApp.keyWindow {
+                operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
+            } else {
+                operation.run()
             }
         }
 
-        func viewAsText() {
-            run { [weak self] url in
-                let text = try await MacOpenWithModel.readText(at: url)
-                self?.rawText = RawTextDocument(name: url.lastPathComponent, text: text)
-            }
-        }
-
-        var printKind: MacPrintKind? {
-            fileName.flatMap(MacPrintKind.init(fileName:))
-        }
-
+        @MainActor
         private static func printOperation(for kind: MacPrintKind, at url: URL) async throws -> NSPrintOperation {
             let printInfo = NSPrintInfo.shared
             switch kind {
@@ -250,63 +222,13 @@
                 imageView.imageScaling = .scaleProportionallyUpOrDown
                 return NSPrintOperation(view: imageView, printInfo: printInfo)
             case .text:
-                let text = try await Self.readText(at: url)
+                let text = try await readText(at: url)
                 let textView = NSTextView(frame: NSRect(origin: .zero, size: printInfo.imageablePageBounds.size))
                 textView.font = .monospacedSystemFont(ofSize: NSFont.smallSystemFontSize, weight: .regular)
                 textView.string = text
                 textView.isVerticallyResizable = true
                 textView.sizeToFit()
                 return NSPrintOperation(view: textView, printInfo: printInfo)
-            }
-        }
-
-        /// Loads the file off the main actor, then shows the system print panel as a sheet.
-        func print() {
-            guard let kind = printKind else { return }
-            run { url in
-                let operation = try await Self.printOperation(for: kind, at: url)
-                if let window = NSApp.keyWindow {
-                    operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
-                } else {
-                    operation.run()
-                }
-            }
-        }
-
-        private static func readText(at url: URL) async throws -> String {
-            try await Task.detached(priority: .userInitiated) {
-                let handle = try FileHandle(forReadingFrom: url)
-                defer { try? handle.close() }
-                let data = try handle.read(upToCount: Metrics.rawTextByteLimit) ?? Data()
-                return String(decoding: data, as: UTF8.self)
-            }.value
-        }
-
-        private func run(_ work: @escaping @MainActor (URL) async throws -> Void) {
-            guard !isWorking else { return }
-            isWorking = true
-            errorMessage = nil
-            Task {
-                defer { isWorking = false }
-                do {
-                    try await work(localURL())
-                } catch {
-                    guard !Task.isCancelled else { return }
-                    errorMessage = L10n.OpenWith.failed
-                    onFailure?(L10n.OpenWith.failed)
-                }
-            }
-        }
-
-        private func localURL() async throws -> URL {
-            switch source {
-            case let .local(url):
-                guard let url else { throw CocoaError(.fileNoSuchFile) }
-                return url
-            case let .remote(item, serverURL):
-                return try await filesClient.downloadRawFile(serverURL, item)
-            case .unavailable:
-                throw CocoaError(.fileNoSuchFile)
             }
         }
     }

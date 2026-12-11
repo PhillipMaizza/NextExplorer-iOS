@@ -16,7 +16,7 @@ struct FileActionsMenu: View {
     let item: FileItem
     let onShare: (FileItem) -> Void
     /// Where a failed Mac "Open With" reports, since the menu has closed by then.
-    var onOpenWithFailed: (String) -> Void = { _ in }
+    var onOpenWithFailed: @MainActor @Sendable (String) -> Void = { _ in }
 
     private var actions: FileItemActions {
         store.state.actions(for: item)
