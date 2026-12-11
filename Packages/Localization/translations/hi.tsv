@@ -1596,3 +1596,5 @@ macSettings.anotherServer	दूसरा सर्वर
 macSettings.anotherServerDetail	सर्वर पता दर्ज करें
 login.errorAccountAlreadyAdded	आप पहले से %@ के रूप में साइन इन हैं। इसके बजाय उस खाते पर जाएँ।
 common.saveFailed	सहेजा नहीं जा सका। फिर से कोशिश करें।
+dialog.keepFiles	फ़ाइलें रखें
+dialog.staySignedIn	साइन इन रहें

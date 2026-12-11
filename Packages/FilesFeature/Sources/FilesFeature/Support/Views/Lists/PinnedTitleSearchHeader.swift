@@ -112,7 +112,7 @@ struct PinnedTitleSearchHeader<Accessory: View>: View {
         VStack(alignment: .leading, spacing: .space12) {
             Text(shownTitle)
                 .type(.headline2, style: .primaryOnSurface)
-                .contentTransition(.interpolate)
+                .contentTransition(.numericText())
                 .animation(DSMotion.selectModeStep, value: shownTitle)
                 .lineLimit(1)
             #if os(iOS)

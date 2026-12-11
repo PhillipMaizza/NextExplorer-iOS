@@ -1676,3 +1676,5 @@ macSettings.anotherServer	Inny serwer
 macSettings.anotherServerDetail	Wpisz adres serwera
 login.errorAccountAlreadyAdded	Jesteś już zalogowany jako %@. Przełącz się na to konto.
 common.saveFailed	Nie udało się zapisać. Spróbuj ponownie.
+dialog.keepFiles	Zachowaj pliki
+dialog.staySignedIn	Pozostań zalogowany

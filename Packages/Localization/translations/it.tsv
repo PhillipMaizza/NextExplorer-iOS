@@ -1596,3 +1596,5 @@ macSettings.anotherServer	Un altro server
 macSettings.anotherServerDetail	Inserisci l’indirizzo di un server
 login.errorAccountAlreadyAdded	Hai già effettuato l’accesso come %@. Passa a quell’account.
 common.saveFailed	Impossibile salvare. Riprova.
+dialog.keepFiles	Mantieni i file
+dialog.staySignedIn	Resta connesso

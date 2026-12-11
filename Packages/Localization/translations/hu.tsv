@@ -1527,3 +1527,5 @@ macSettings.anotherServer	Másik szerver
 macSettings.anotherServerDetail	Adjon meg egy szervercímet
 login.errorAccountAlreadyAdded	Már be van jelentkezve mint %@. Váltson inkább arra a fiókra.
 common.saveFailed	Nem sikerült menteni. Próbáld újra.
+dialog.keepFiles	Fájlok megtartása
+dialog.staySignedIn	Maradok bejelentkezve

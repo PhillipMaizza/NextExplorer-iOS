@@ -106,7 +106,6 @@ private enum Constants {
     static let destructiveBorderOpacity: Double = 0.5
     /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
     static let invertedFillWhite: Double = 0.15
-    static let pressedScale: CGFloat = 0.97
 }
 
 /// A plain tappable row, icon or button that shrinks a little while pressed, without any of
@@ -115,24 +114,7 @@ public struct DSPressableButtonStyle: ButtonStyle {
     public init() {}
 
     public func makeBody(configuration: Configuration) -> some View {
-        PressFeedback(isPressed: configuration.isPressed) {
-            configuration.label
-        }
-    }
-
-    /// A subtle scale down on press, with no haptic: a tap on a plain button is not an event worth a
-    /// buzz, and haptics stay for outcomes and changing values. A nested view so it can read Reduce
-    /// Motion (a `ButtonStyle` can't observe `@Environment` directly).
-    private struct PressFeedback<Label: View>: View {
-        let isPressed: Bool
-        @ViewBuilder let label: Label
-        @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-        var body: some View {
-            label
-                .scaleEffect(reduceMotion || !isPressed ? 1 : Constants.pressedScale)
-                .animation(reduceMotion ? nil : DSMotion.quickFade, value: isPressed)
-        }
+        configuration.label.pressScale(configuration.isPressed)
     }
 }
 

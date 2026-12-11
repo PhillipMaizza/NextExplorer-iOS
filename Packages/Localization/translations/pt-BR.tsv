@@ -1591,3 +1591,5 @@ macSettings.anotherServer	Outro servidor
 macSettings.anotherServerDetail	Digite o endereço de um servidor
 login.errorAccountAlreadyAdded	Você já está conectado como %@. Mude para essa conta.
 common.saveFailed	Não foi possível salvar. Tente novamente.
+dialog.keepFiles	Manter arquivos
+dialog.staySignedIn	Continuar conectado

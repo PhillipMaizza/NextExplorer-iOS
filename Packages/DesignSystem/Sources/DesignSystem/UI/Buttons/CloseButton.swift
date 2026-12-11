@@ -97,7 +97,7 @@ public struct DSCloseButton: View {
                     .frame(width: .size32, height: .size32)
                     .background(Circle().fill(Color.regularChromeButton))
             }
-            .buttonStyle(.plain)
+            .buttonStyle(DSPressableButtonStyle())
             .keyboardShortcut(.cancelAction)
             .accessibilityLabel(accessibilityLabel)
         }

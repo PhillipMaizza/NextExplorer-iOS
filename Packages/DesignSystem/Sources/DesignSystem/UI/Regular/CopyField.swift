@@ -39,7 +39,7 @@ public struct CopyField: View {
                     .regularSquare(.size24)
                     .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
+            .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabelWithTooltip(copyLabel)
         }
         .padding(.leading, .space12)

@@ -1596,3 +1596,5 @@ macSettings.anotherServer	Andere server
 macSettings.anotherServerDetail	Voer een serveradres in
 login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daarvan over naar dat account.
 common.saveFailed	Opslaan is mislukt. Probeer het opnieuw.
+dialog.keepFiles	Bestanden bewaren
+dialog.staySignedIn	Ingelogd blijven

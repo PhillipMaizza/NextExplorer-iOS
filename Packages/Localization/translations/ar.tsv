@@ -1756,3 +1756,5 @@ macSettings.anotherServer	خادم آخر
 macSettings.anotherServerDetail	أدخل عنوان خادم
 login.errorAccountAlreadyAdded	أنت مسجّل الدخول بالفعل باسم %@. انتقل إلى ذلك الحساب بدلًا من ذلك.
 common.saveFailed	تعذّر الحفظ. حاول مرة أخرى.
+dialog.keepFiles	احتفظ بالملفات
+dialog.staySignedIn	ابقَ مسجّلاً الدخول

@@ -84,6 +84,7 @@
                 .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Color.regularLine))
                 .opacity(configuration.isPressed ? Self.pressedOpacity : 1)
                 .contentShape(Capsule())
+                .pressScale(configuration.isPressed)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
         }
     }

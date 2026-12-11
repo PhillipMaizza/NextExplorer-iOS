@@ -39,6 +39,7 @@ struct UploadSettingsView: View {
                             Text(L10n.UploadSettings.chunkSizeValue(store.chunkSizeMiB))
                                 .type(.body2(.semibold), style: .primaryOnSurface)
                                 .monospacedDigit()
+                                .rollingNumber(store.chunkSizeMiB)
                         }
                     }
                     Text(L10n.UploadSettings.chunkSizeHelp)

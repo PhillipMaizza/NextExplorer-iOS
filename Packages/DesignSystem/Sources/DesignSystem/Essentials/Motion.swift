@@ -14,7 +14,7 @@ public enum DSMotion {
 
     /// Row insert / remove / reorder inside a settled list.
     public static var listDiff: Animation {
-        .spring(response: 0.35, dampingFraction: 0.8)
+        .spring(response: 0.3, dampingFraction: 0.8)
     }
 
     public static let quickFadeDuration: Double = 0.15
@@ -23,6 +23,24 @@ public enum DSMotion {
     /// button, a press settling.
     public static var quickFade: Animation {
         .easeInOut(duration: quickFadeDuration)
+    }
+
+    public static var press: Animation {
+        .spring(response: 0.25, dampingFraction: 0.6)
+    }
+
+    public static let pressedScale: CGFloat = 0.97
+
+    public static let staggerStep: Double = 0.04
+
+    public static let swapScale: CGFloat = 0.6
+
+    public static var arcAcross: Animation {
+        .easeOut(duration: 0.3)
+    }
+
+    public static var arcAlong: Animation {
+        .easeInOut(duration: 0.3)
     }
 
     public static let stateFadeDuration: Double = 0.2
@@ -35,12 +53,12 @@ public enum DSMotion {
 
     /// Something arriving or filling on its own: an empty state, a usage bar.
     public static var appear: Animation {
-        .easeOut(duration: 0.35)
+        .easeOut(duration: 0.3)
     }
 
     /// A highlight letting go: a tapped row's flash, the accent flood after sign in.
     public static var fadeOut: Animation {
-        .easeOut(duration: 0.4)
+        .easeOut(duration: 0.3)
     }
 
     /// A badge, a checkmark or a chip popping in on a change of its own.
@@ -49,7 +67,7 @@ public enum DSMotion {
     }
 
     public static var paneResize: Animation {
-        .smooth(duration: 0.35)
+        .smooth(duration: 0.3)
     }
 
     public static let toastDuration: Double = 0.3
@@ -61,27 +79,27 @@ public enum DSMotion {
 
     /// A card sheet or alert rising over the screen.
     public static var sheetPresent: Animation {
-        .spring(response: 0.35, dampingFraction: 0.9)
+        .spring(response: 0.3, dampingFraction: 0.9)
     }
 
     public static var sheetDismiss: Animation {
-        .easeIn(duration: stateFadeDuration)
+        .easeOut(duration: stateFadeDuration)
     }
 
     /// One page of the sign in flow giving way to the next.
     public static var pageTransition: Animation {
-        .spring(response: 0.4, dampingFraction: 0.85)
+        .spring(response: 0.3, dampingFraction: 0.85)
     }
 
     /// The app moving between its top level screens (sign in and the app itself); a plain crossfade
     /// under Reduce Motion.
     public static func screenTransition(reduceMotion: Bool) -> Animation {
-        reduceMotion ? .easeInOut(duration: 0.25) : .smooth(duration: 0.45)
+        reduceMotion ? .easeInOut(duration: 0.25) : .smooth(duration: 0.3)
     }
 
     /// Something that turns or sweeps for as long as work runs: a spinner, a shimmer, a busy bar.
     public static func loop(duration: Double) -> Animation {
-        .linear(duration: duration).repeatForever(autoreverses: false)
+        .easeInOut(duration: duration).repeatForever(autoreverses: false)
     }
 
     /// Something that breathes for as long as a state lasts: a waiting icon, a status dot.
@@ -95,7 +113,7 @@ public enum DSMotion {
     }
 
     public static func splashExit(duration: Double) -> Animation {
-        .easeIn(duration: duration)
+        .easeOut(duration: duration)
     }
 
     /// A disclosure row expanding / collapsing (chevron rotation + body reveal).
@@ -149,5 +167,12 @@ public enum DSMotion {
         #elseif os(macOS)
             NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         #endif
+    }
+}
+
+public extension View {
+    func rollingNumber(_ value: some Hashable) -> some View {
+        contentTransition(.numericText())
+            .animation(DSMotion.quickFade, value: value)
     }
 }

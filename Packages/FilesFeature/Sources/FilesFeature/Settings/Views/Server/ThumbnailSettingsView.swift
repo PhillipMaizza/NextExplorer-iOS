@@ -136,6 +136,7 @@ struct ThumbnailSettingsView: View {
                         Text(option.unit.map { "\(value) \($0)" } ?? "\(value)")
                             .type(.body2(.semibold), style: .primaryOnSurface)
                             .monospacedDigit()
+                            .rollingNumber(value)
                     }
                 }
                 Text(option.footer)

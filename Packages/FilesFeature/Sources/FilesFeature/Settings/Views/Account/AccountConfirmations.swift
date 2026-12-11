@@ -81,6 +81,7 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.signOutAlertTitle,
             message: L10n.Settings.signOutMessage,
             confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
             isConfirmLoading: store.isSigningOut,
             onConfirm: { store.send(.confirmSignOutTapped) },
@@ -94,6 +95,7 @@ struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.accountSignOutTitle,
             message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
             confirmTitle: L10n.Settings.signOutButton,
+            dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
             onConfirm: { store.send(.removeAccountConfirmed) },
             onDismiss: { store.send(.removeAccountCancelled) }
