@@ -40,7 +40,8 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         state.detail?.editDisplayName = TestValue.renamed
         let store = makeStore(state)
 
-        await store.send(.userTapped("2")) {
+        await store.send(.userTapped("2"))
+        await store.receive(\.detail.presented.reopened) {
             $0.detail?.tab = .profile
             $0.detail?.errorMessage = nil
             $0.detail?.editDisplayName = TestUser.user2Name
@@ -67,7 +68,6 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         }
         await store.receive(\.featuresResponse) {
             $0.isUserVolumesEnabled = true
-            $0.detail?.isUserVolumesEnabled = true
         }
         #expect(featureCalls.value == 1)
     }

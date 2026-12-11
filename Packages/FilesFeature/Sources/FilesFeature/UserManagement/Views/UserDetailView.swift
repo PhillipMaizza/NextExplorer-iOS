@@ -11,10 +11,11 @@ private typealias Metrics = UserDetailMetrics
 /// stack by `UserManagementView`. Profile, Security and Volumes tabs, the last only with the
 /// `USER_VOLUMES` feature.
 struct UserDetailView: View {
+    let hasVolumesTab: Bool
     @Bindable var store: StoreOf<UserDetailFeature>
 
     private var tabs: [UserDetailFeature.DetailTab] {
-        store.isUserVolumesEnabled == true ? UserDetailFeature.DetailTab.allCases : [.profile, .security]
+        hasVolumesTab ? UserDetailFeature.DetailTab.allCases : [.profile, .security]
     }
 
     var body: some View {
@@ -126,7 +127,6 @@ struct UserDetailView: View {
 func previewDetailState(
     userID: User.ID,
     tab: UserDetailFeature.DetailTab = .profile,
-    volumesEnabled: Bool = true,
     mutate: (inout UserDetailFeature.State) -> Void = { _ in }
 ) -> UserDetailFeature.State {
     let users = User.previewManagedUsers
@@ -134,8 +134,7 @@ func previewDetailState(
         serverURL: SampleServer.url,
         user: users.first { $0.id == userID } ?? users[0],
         otherUsers: users.filter { $0.id != userID },
-        isOwnAccount: userID == "u1",
-        isUserVolumesEnabled: volumesEnabled
+        isOwnAccount: userID == "u1"
     )
     state.tab = tab
     mutate(&state)
@@ -144,7 +143,7 @@ func previewDetailState(
 
 #Preview("Detail: profile") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2")) {
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2")) {
             UserDetailFeature()
         } withDependencies: { $0.filesClient = .previewValue })
     }
@@ -152,15 +151,18 @@ func previewDetailState(
 
 #Preview("Detail: security (SSO only)") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u3", tab: .security)) {
-            UserDetailFeature()
-        } withDependencies: { $0.filesClient = .previewValue })
+        UserDetailView(
+            hasVolumesTab: true,
+            store: Store(initialState: previewDetailState(userID: "u3", tab: .security)) {
+                UserDetailFeature()
+            } withDependencies: { $0.filesClient = .previewValue }
+        )
     }
 }
 
 #Preview("Detail: volumes") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
             $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
             $0.volumes.phase = .loaded
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
@@ -169,7 +171,7 @@ func previewDetailState(
 
 #Preview("Detail: volumes loading") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2", tab: .volumes) {
             $0.volumes.phase = .loading
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
@@ -177,7 +179,7 @@ func previewDetailState(
 
 #Preview("Detail: admin viewing self") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u1", volumesEnabled: false)) {
+        UserDetailView(hasVolumesTab: false, store: Store(initialState: previewDetailState(userID: "u1")) {
             UserDetailFeature()
         } withDependencies: { $0.filesClient = .previewValue })
     }
@@ -185,7 +187,7 @@ func previewDetailState(
 
 #Preview("Detail: grant admin confirmation") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2") {
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
             $0.userToGrantAdmin = $0.user
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
@@ -193,7 +195,7 @@ func previewDetailState(
 
 #Preview("Detail: error banner") {
     NavigationStack {
-        UserDetailView(store: Store(initialState: previewDetailState(userID: "u2") {
+        UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
             $0.errorMessage = "Email already in use."
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }

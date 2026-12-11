@@ -130,6 +130,7 @@ struct UserManagementLoadingTests: UserManagementTestSupport {
             }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success)
+        await store.receive(\.detail.presented.listAnswered)
         await store.receive(\.featuresResponse)
         #expect(store.state.detail?.editDisplayName == "Half-typed name")
     }

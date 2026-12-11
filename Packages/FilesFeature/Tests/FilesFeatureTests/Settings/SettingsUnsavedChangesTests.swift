@@ -54,8 +54,7 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
             serverURL: serverURL,
             user: jane,
             otherUsers: [],
-            isOwnAccount: false,
-            isUserVolumesEnabled: false
+            isOwnAccount: false
         )
         var state = makeState()
         state.userManagement = users

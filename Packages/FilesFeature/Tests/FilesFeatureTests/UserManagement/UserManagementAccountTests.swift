@@ -268,9 +268,9 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.deleteUserResponse)
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "3")
-            $0.detail?.otherUsers = []
             $0.toast = L10n.UserManagement.toastUserRemoved
         }
+        await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(store.state.detailUserID == "2")
     }
 

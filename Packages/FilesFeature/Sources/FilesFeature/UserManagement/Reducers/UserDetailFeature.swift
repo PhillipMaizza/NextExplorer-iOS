@@ -44,8 +44,6 @@ public struct UserDetailFeature {
         public let isOwnAccount: Bool
         public internal(set) var user: User
         var otherUsers: [User]
-        public var isUserVolumesEnabled: Bool?
-
         public var tab: DetailTab = .profile
         public var errorMessage: String?
 
@@ -65,14 +63,12 @@ public struct UserDetailFeature {
             serverURL: URL,
             user: User,
             otherUsers: [User],
-            isOwnAccount: Bool,
-            isUserVolumesEnabled: Bool?
+            isOwnAccount: Bool
         ) {
             self.serverURL = serverURL
             self.user = user
             self.otherUsers = otherUsers
             self.isOwnAccount = isOwnAccount
-            self.isUserVolumesEnabled = isUserVolumesEnabled
             volumes = UserVolumesFeature.State(serverURL: serverURL, userID: user.id)
             seedProfileForm()
         }
@@ -130,28 +126,14 @@ public struct UserDetailFeature {
             editUsername = user.username
             editEmail = user.email ?? ""
         }
-
-        mutating func reopen() {
-            tab = .profile
-            errorMessage = nil
-            volumes.volumes = []
-            volumes.phase = .idle
-            seedProfileForm()
-        }
-
-        mutating func adopt(_ user: User, otherUsers: [User]) {
-            self.user = user
-            self.otherUsers = otherUsers
-            if !isProfileDirty {
-                seedProfileForm()
-            }
-        }
     }
 
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case delegate(Delegate)
         case tabChanged(DetailTab)
+        case reopened
+        case listAnswered(User, otherUsers: [User])
         case volumes(UserVolumesFeature.Action)
 
         case saveProfileTapped

@@ -105,10 +105,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         #endif
         await store.receive(\.usersResponse.success) {
             $0.users[id: listed.id] = listed
-            #if os(macOS)
-                $0.detail?.user = listed
-            #endif
         }
+        #if os(macOS)
+            await store.receive(\.detail.presented.listAnswered) { $0.detail?.user = listed }
+        #endif
         #expect(store.state.users[id: created.id]?.hasLocalPassword == true)
     }
 
@@ -217,8 +217,8 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         }
         await store.receive(\.usersResponse.success) {
             $0.users = IdentifiedArray(uniqueElements: refreshed)
-            $0.detail?.user = refreshed[0]
         }
+        await store.receive(\.detail.presented.listAnswered) { $0.detail?.user = refreshed[0] }
         #expect(calls.value == [.setPassword(userID: "2", password: "secret1")])
         #expect(store.state.users[id: "2"]?.hasLocalPassword == true)
     }

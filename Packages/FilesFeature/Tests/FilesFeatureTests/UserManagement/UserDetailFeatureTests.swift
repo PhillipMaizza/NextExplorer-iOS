@@ -18,15 +18,13 @@ struct UserDetailFeatureTests {
 
     func makeState(
         user: User? = nil,
-        isOwnAccount: Bool = false,
-        volumesEnabled: Bool? = false
+        isOwnAccount: Bool = false
     ) -> UserDetailFeature.State {
         UserDetailFeature.State(
             serverURL: SettingsTestSupport.serverURL,
             user: user ?? self.user,
             otherUsers: [other],
-            isOwnAccount: isOwnAccount,
-            isUserVolumesEnabled: volumesEnabled
+            isOwnAccount: isOwnAccount
         )
     }
 
@@ -260,38 +258,16 @@ struct UserDetailFeatureTests {
     }
 
     @Test
-    func theVolumesTabLoadsLazilyOnceWhenTheFeatureIsOn() async {
-        let loads = LockIsolated<[String]>([])
-        let volume = UserVolume(id: "v1", userId: "2", label: "Docs", path: "/srv/docs", accessMode: .readwrite)
-        let store = makeStore(makeState(volumesEnabled: true)) { client in
-            client.userVolumes = { _, id in
-                loads.withValue { $0.append(id) }
-                return [volume]
-            }
-        }
+    func switchingTabsOnlyChangesTheTab() async {
+        let store = makeStore(makeState())
 
         await store.send(.tabChanged(.security)) { $0.tab = .security }
-        await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
-        await store.receive(\.volumes.load) { $0.volumes.phase = .loading }
-        await store.receive(\.volumes.volumesResponse.success) {
-            $0.volumes.phase = .loaded
-            $0.volumes.volumes = [volume]
-        }
-        await store.send(.tabChanged(.profile)) { $0.tab = .profile }
-        await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
-        #expect(loads.value == ["2"])
-    }
-
-    @Test
-    func theVolumesTabNeverLoadsWhenTheFeatureIsOff() async {
-        let store = makeStore(makeState(volumesEnabled: false))
-
         await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
     }
 
     @Test
     func theVolumesChildReportsToastsAndFailuresThroughTheDetail() async {
-        let store = makeStore(makeState(volumesEnabled: true))
+        let store = makeStore(makeState())
 
         await store.send(.volumes(.delegate(.toast("Saved"))))
         await store.receive(\.delegate.toast)
@@ -299,18 +275,53 @@ struct UserDetailFeatureTests {
     }
 
     @Test
-    func reopeningStartsTheScreenOverAndAdoptingKeepsUnsavedEdits() {
+    func reopeningStartsTheScreenOver() async {
         var state = makeState(isOwnAccount: true)
         state.tab = .security
         state.errorMessage = "x"
         state.editDisplayName = "Typed"
-        state.adopt(other, otherUsers: [])
-        #expect(state.editDisplayName == "Typed")
-        #expect(state.user == other)
-        state.reopen()
-        #expect(state.tab == .profile)
-        #expect(state.errorMessage == nil)
-        #expect(state.editDisplayName == "Joe")
-        #expect(state.id == "3")
+        let store = makeStore(state)
+
+        await store.send(.reopened) {
+            $0.tab = .profile
+            $0.errorMessage = nil
+            $0.editDisplayName = "Jane"
+        }
+    }
+
+    @Test
+    func reopeningDoesNotCancelASaveInFlight() async {
+        let gate = AsyncGate()
+        let user = user
+        let store = makeStore(makeState()) { client in
+            client.updateUser = { _, _, _ in
+                try await gate.wait()
+                return user
+            }
+        }
+
+        await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
+        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
+        await store.send(.reopened) { $0.editUsername = "jane" }
+        gate.open()
+        await store.receive(\.profileResponse.success) { $0.running.remove(.savingProfile) }
+        await store.receive(\.delegate.updated)
+        await store.receive(\.delegate.toast)
+    }
+
+    @Test
+    func aListAnswerNeverOverwritesTheForm() async {
+        let renamed = User(id: "2", username: "janet", email: "jane@example.com", displayName: "Jane", roles: [])
+        let store = makeStore(makeState())
+
+        await store.send(.listAnswered(user, otherUsers: [])) { $0.otherUsers = [] }
+        await store.send(.listAnswered(renamed, otherUsers: [])) { $0.user = renamed }
+        #expect(store.state.editUsername == "jane")
+        await store.send(.binding(.set(\.editDisplayName, "Draft"))) { $0.editDisplayName = "Draft" }
+        await store.send(.listAnswered(user, otherUsers: [other])) {
+            $0.user = user
+            $0.otherUsers = [other]
+        }
+        #expect(store.state.editDisplayName == "Draft")
     }
 }

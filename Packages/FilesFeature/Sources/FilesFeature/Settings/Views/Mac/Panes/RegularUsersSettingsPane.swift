@@ -57,7 +57,7 @@ struct RegularUsersSettingsPane: View {
     private var detailForm: some View {
         FormPage {
             if let detailStore = store.scope(state: \.detail, action: \.detail.presented) {
-                RegularUserDetailForm(store: detailStore)
+                RegularUserDetailForm(store: detailStore, hasVolumesTab: store.isUserVolumesEnabled == true)
                     .modifier(UserDetailDialogs(store: detailStore))
             }
         }

@@ -12,13 +12,14 @@ private enum Metrics {
 
 struct RegularUserDetailForm: View {
     @Bindable var store: StoreOf<UserDetailFeature>
+    let hasVolumesTab: Bool
 
     private var user: User {
         store.user
     }
 
     private var tabs: [UserDetailFeature.DetailTab] {
-        UserDetailFeature.DetailTab.allCases.filter { $0 != .volumes || store.isUserVolumesEnabled == true }
+        UserDetailFeature.DetailTab.allCases.filter { $0 != .volumes || hasVolumesTab }
     }
 
     var body: some View {
@@ -286,7 +287,7 @@ private func userDetailPreview(_ tab: UserDetailFeature.DetailTab) -> some View 
         path: "/mnt/media",
         accessMode: .readonly
     )]
-    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() })
+    return RegularUserDetailForm(store: Store(initialState: state) { EmptyReducer() }, hasVolumesTab: true)
         .padding(.space32)
         .previewCanvasWidth(.table)
         .background(Color.regularCard)

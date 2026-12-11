@@ -50,16 +50,18 @@ extension UserManagementFeature {
         case let .createResponse(.success(user)):
             state.createSheet = nil
             state.users.append(user)
-            if let id = state.detail?.user.id {
-                let others = state.otherUsers(than: id)
-                state.detail?.otherUsers = others
-            }
             state.toast = L10n.UserManagement.toastUserCreated
+            var effects = [reloadUsers(&state)]
+            if let open = state.detail?.user {
+                effects.append(.send(.detail(.presented(.listAnswered(
+                    open,
+                    otherUsers: state.otherUsers(than: open.id)
+                )))))
+            }
             #if os(macOS)
-                return .merge(reloadUsers(&state), .send(.userTapped(user.id)))
-            #else
-                return reloadUsers(&state)
+                effects.append(.send(.userTapped(user.id)))
             #endif
+            return .merge(effects)
 
         case let .createResponse(.failure(error)):
             state.createSheet?.isSubmitting = false

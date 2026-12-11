@@ -24,8 +24,7 @@ extension UserManagementFeature {
                     state.detail = nil
                     return .none
                 }
-                let others = state.otherUsers(than: id)
-                state.detail?.adopt(user, otherUsers: others)
+                return .send(.detail(.presented(.listAnswered(user, otherUsers: state.otherUsers(than: id)))))
             }
             return .none
 
@@ -35,7 +34,6 @@ extension UserManagementFeature {
 
         case let .featuresResponse(features):
             state.isUserVolumesEnabled = features.isUserVolumesEnabled
-            state.detail?.isUserVolumesEnabled = features.isUserVolumesEnabled
             return .none
 
         case .toastDismissed:
@@ -77,36 +75,17 @@ extension UserManagementFeature {
     func reduceDetail(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .userTapped(id):
-            guard let user = state.users[id: id] else { return .none }
-            if state.detail?.user.id == id {
-                state.detail?.reopen()
-            } else {
-                state.detail = UserDetailFeature.State(
-                    serverURL: state.serverURL,
-                    user: user,
-                    otherUsers: state.otherUsers(than: id),
-                    isOwnAccount: id == state.currentUserID,
-                    isUserVolumesEnabled: state.isUserVolumesEnabled
-                )
-            }
-            var effects: [Effect<Action>] = []
-            if state.isUserVolumesEnabled == nil {
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                effects.append(.run { send in
-                    if let features = try? await filesClient.serverFeatures(serverURL) {
-                        await send(.featuresResponse(features))
-                    }
-                })
-            }
-            if state.isUserVolumesEnabled == true {
-                effects.append(.send(.detail(.presented(.volumes(.load)))))
-            }
-            return .merge(effects)
+            return openDetail(&state, id: id)
 
         case .detailDismissed:
             state.detail = nil
             return .none
+
+        case .detail(.presented(.tabChanged(.volumes))):
+            guard state.isUserVolumesEnabled == true, state.detail?.volumes.phase.shouldLoadOnAppear == true else {
+                return .none
+            }
+            return .send(.detail(.presented(.volumes(.load))))
 
         case let .detail(.presented(.delegate(delegate))):
             return reduceDetailDelegate(&state, delegate)
@@ -119,6 +98,34 @@ extension UserManagementFeature {
         }
     }
 
+    func openDetail(_ state: inout State, id: User.ID) -> Effect<Action> {
+        guard let user = state.users[id: id] else { return .none }
+        var effects: [Effect<Action>] = []
+        if state.detail?.user.id == id {
+            effects.append(.send(.detail(.presented(.reopened))))
+        } else {
+            state.detail = UserDetailFeature.State(
+                serverURL: state.serverURL,
+                user: user,
+                otherUsers: state.otherUsers(than: id),
+                isOwnAccount: id == state.currentUserID
+            )
+        }
+        if state.isUserVolumesEnabled == nil {
+            let serverURL = state.serverURL
+            let filesClient = filesClient
+            effects.append(.run { send in
+                if let features = try? await filesClient.serverFeatures(serverURL) {
+                    await send(.featuresResponse(features))
+                }
+            })
+        }
+        if state.isUserVolumesEnabled == true {
+            effects.append(.send(.detail(.presented(.volumes(.load)))))
+        }
+        return .merge(effects)
+    }
+
     func reduceDetailDelegate(_ state: inout State, _ delegate: UserDetailFeature.Action.Delegate) -> Effect<Action> {
         switch delegate {
         case let .updated(user):
@@ -127,14 +134,13 @@ extension UserManagementFeature {
 
         case let .deleted(id):
             state.users.remove(id: id)
-            if state.detail?.user.id == id {
-                state.detail = nil
-            } else if let open = state.detail?.user.id {
-                let others = state.otherUsers(than: open)
-                state.detail?.otherUsers = others
-            }
             state.toast = L10n.UserManagement.toastUserRemoved
-            return .none
+            guard let open = state.detail?.user else { return .none }
+            if open.id == id {
+                state.detail = nil
+                return .none
+            }
+            return .send(.detail(.presented(.listAnswered(open, otherUsers: state.otherUsers(than: open.id)))))
 
         case let .toast(message):
             state.toast = message

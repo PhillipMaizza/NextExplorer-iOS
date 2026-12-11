@@ -86,8 +86,7 @@ extension UserManagementTestSupport {
             serverURL: serverURL,
             user: user,
             otherUsers: state.otherUsers(than: user.id),
-            isOwnAccount: user.id == state.currentUserID,
-            isUserVolumesEnabled: state.isUserVolumesEnabled
+            isOwnAccount: user.id == state.currentUserID
         )
         if let volumes {
             detail.volumes.volumes = IdentifiedArray(uniqueElements: volumes)

@@ -9,8 +9,21 @@ extension UserDetailFeature {
         switch action {
         case let .tabChanged(tab):
             state.tab = tab
-            if tab == .volumes, state.isUserVolumesEnabled == true, state.volumes.phase.shouldLoadOnAppear {
-                return .send(.volumes(.load))
+            return .none
+
+        case .reopened:
+            state.tab = .profile
+            state.errorMessage = nil
+            state.volumes.volumes = []
+            state.volumes.phase = .idle
+            state.seedProfileForm()
+            return .none
+
+        case let .listAnswered(user, otherUsers):
+            state.user = user
+            state.otherUsers = otherUsers
+            if !state.isProfileDirty {
+                state.seedProfileForm()
             }
             return .none
 

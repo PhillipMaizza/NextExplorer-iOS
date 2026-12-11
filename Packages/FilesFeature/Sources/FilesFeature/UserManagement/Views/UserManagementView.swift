@@ -69,7 +69,7 @@ struct UserManagementView: View {
         .overlay { overlay }
         .refreshable { await store.send(.refreshRequested).finish() }
         .navigationDestination(item: $store.scope(state: \.detail, action: \.detail)) { detailStore in
-            UserDetailView(store: detailStore)
+            UserDetailView(hasVolumesTab: store.isUserVolumesEnabled == true, store: detailStore)
         }
         .dsSheet(isPresented: createSheetPresented) {
             CreateUserSheet(store: store)
