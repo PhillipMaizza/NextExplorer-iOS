@@ -107,6 +107,7 @@ struct TwoFactorView: View {
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
                 accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
             )
+            .onSubmit { store.send(.confirmTapped) }
             errorCard
             DSButton(L10n.TwoFactor.confirmButton, style: .primary, isLoading: store.isWorking) {
                 store.send(.confirmTapped)
@@ -161,6 +162,7 @@ struct TwoFactorView: View {
                     text: $store.promptPassword
                 )
                 .textContentType(.password)
+                .onSubmit { store.send(.passwordPromptConfirmed) }
             }
             DSButton(
                 L10n.TwoFactor.passwordConfirmButton,

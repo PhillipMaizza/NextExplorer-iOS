@@ -23,6 +23,7 @@ struct ProfileTabView: View {
                         text: $store.editDisplayName
                     )
                     .autocorrectionDisabled()
+                    .onSubmit { store.send(.saveProfileTapped) }
                 }
                 LabeledField(
                     L10n.UserDetail.profileUsernameField,
@@ -35,6 +36,7 @@ struct ProfileTabView: View {
                     )
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .onSubmit { store.send(.saveProfileTapped) }
                 }
                 LabeledField(
                     L10n.UserDetail.profileEmailField,
@@ -48,6 +50,7 @@ struct ProfileTabView: View {
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .onSubmit { store.send(.saveProfileTapped) }
                 }
                 DSButton(L10n.UserDetail.profileSave, style: .primary, isLoading: store.isSavingProfile) {
                     store.send(.saveProfileTapped)
