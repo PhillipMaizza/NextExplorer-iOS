@@ -48,7 +48,7 @@ struct BrowseOfficeEditorTests {
             $0.previewItem = letter
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.success) {
+        await store.receive(\.preview.previewFileResponse.success) {
             $0.previewPhase = .loaded
             $0.previewFileURL = downloaded
         }
@@ -68,7 +68,7 @@ struct BrowseOfficeEditorTests {
             $0.previewItem = report
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.success) {
+        await store.receive(\.preview.previewFileResponse.success) {
             $0.previewPhase = .loaded
             $0.previewFileURL = downloaded
         }
@@ -224,7 +224,7 @@ struct BrowseOfficeEditorTests {
             $0.officeEditor = nil
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.success) {
+        await store.receive(\.preview.previewFileResponse.success) {
             $0.previewPhase = .loaded
             $0.previewFileURL = downloaded
         }
@@ -237,11 +237,11 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 
-        await store.send(.previewWithoutEditorTapped(letter)) {
+        await store.send(.preview(.previewWithoutEditorTapped(letter))) {
             $0.previewItem = letter
             $0.previewPhase = .loading
         }
-        await store.receive(\.previewFileResponse.success) {
+        await store.receive(\.preview.previewFileResponse.success) {
             $0.previewPhase = .loaded
             $0.previewFileURL = downloaded
         }

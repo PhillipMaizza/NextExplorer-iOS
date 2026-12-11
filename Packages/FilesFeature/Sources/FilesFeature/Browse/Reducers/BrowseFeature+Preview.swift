@@ -33,81 +33,19 @@ extension BrowseFeature {
     }
 
     func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
-        switch PreviewKind(item) {
-        case .unsupported, .archive, .media, .image:
-            .none
-        case .document:
-            loadPreview(&state, item: item)
-        case .text:
-            loadTextContent(&state, item: item)
-        }
+        BrowsePreviewFeature().openPreview(&state.previewContext, item: item).map(Action.preview)
     }
 
-    /// Only reached for non streamable items: `rowTapped` already set `state.previewItem`
-    /// and skipped this for video/audio, which play live instead of downloading.
-    func loadPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
-        state.previewFileURL = nil
-        state.previewPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.previewFileResponse(apiResult { try await filesClient.previewDocument(serverURL, item) }))
-        }
-        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
-    }
-
-    func loadTextContent(_ state: inout State, item: FileItem) -> Effect<Action> {
-        state.textContent = nil
-        state.textSaveError = nil
-        state.textSaveConflict = nil
-        state.textPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let path = item.id
-        return .run { send in
-            try await send(.textContentResponse(apiResult { try await filesClient.fetchTextContent(serverURL, path) }))
-        }
-        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
-    }
-
-    /// Fetches a Google Drive stub file, reads the link out of its JSON, and hands it to the
-    /// system to open (the Google app or the browser). No preview state is touched unless the
-    /// fetch fails, in which case `googleDocsPointerResponse` falls back to the text viewer.
     func openGoogleDocsPointer(_ state: State, item: FileItem) -> Effect<Action> {
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let path = item.id
-        return .run { send in
-            try await send(.googleDocsPointerResponse(item: item, apiResult {
-                let contents = try await filesClient.fetchTextContent(serverURL, path)
-                guard let url = GoogleDocsPointer.targetURL(fromContents: contents) else {
-                    throw FilesClientError.decoding("Google Drive stub has no link")
-                }
-                return url
-            }))
-        }
-        .cancellable(id: state.cancelID(.googleDocsPointer), cancelInFlight: true)
+        BrowsePreviewFeature().openGoogleDocsPointer(state.previewContext, item: item).map(Action.preview)
     }
 
-    func confirmTextSave(_ state: inout State, newContent: String) -> Effect<Action> {
-        guard let item = state.previewItem, state.savingTexts[item.id] == nil else { return .none }
-        if state.textSaveConflict != nil {
-            state.textSaveConflict = State.TextSaveConflict(pendingText: newContent)
-            return .none
-        }
-        state.savingTexts[item.id] = newContent
-        state.textSaveError = nil
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let path = item.id
-        // Never cancelled: once the PUT is sent the server may apply it, so dropping the answer would
-        // leave the save state unresolved. Closing or switching the preview only stops showing it.
-        return .run { send in
-            try await send(.textSaveResponse(path: path, result: apiResult {
-                try await filesClient.saveTextContent(serverURL, path, newContent)
-                return newContent
-            }))
-        }
+    func closePreview(_ state: inout State) -> Effect<Action> {
+        BrowsePreviewFeature().close(&state.previewContext).map(Action.preview)
+    }
+
+    func resetPreviewChrome(_ state: inout State) {
+        BrowsePreviewFeature().resetChrome(&state.previewContext)
     }
 }
 

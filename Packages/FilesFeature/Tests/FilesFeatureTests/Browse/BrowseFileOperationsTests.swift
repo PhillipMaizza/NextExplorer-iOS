@@ -296,7 +296,7 @@ struct BrowseFileOperationsTests {
             $0.previewItem = created
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = ""
         }

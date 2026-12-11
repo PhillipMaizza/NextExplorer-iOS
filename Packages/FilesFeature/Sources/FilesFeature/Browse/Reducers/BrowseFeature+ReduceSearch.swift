@@ -36,11 +36,6 @@ extension BrowseFeature {
             }
             return .send(.delegate(.openFolder(item)))
 
-        case let .previewWithoutEditorTapped(item):
-            state.previewItem = item
-            state.isPreviewEditing = false
-            return openPreview(&state, item: item)
-
         default:
             return reduceFolderFilters(&state, action)
         }

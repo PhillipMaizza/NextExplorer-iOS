@@ -79,6 +79,7 @@ extension BrowseFeature {
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
         Scope(state: \.inspectorContext, action: \.inspector) { BrowseInspectorFeature() }
+        Scope(state: \.previewContext, action: \.preview) { BrowsePreviewFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
@@ -96,7 +97,6 @@ extension BrowseFeature {
             Reduce(reduceMoves)
             Reduce(reduceInfo)
             Reduce(reduceVersionsDelegates)
-            Reduce(reducePreviewChrome)
             Reduce(reduceFolderSizeDelegates)
             Reduce(reduceLaunchFolder)
             Reduce(reduceParentNotices)

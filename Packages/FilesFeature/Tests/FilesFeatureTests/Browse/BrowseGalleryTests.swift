@@ -141,13 +141,13 @@ struct BrowseGalleryTests {
             $0.filesClient.fetchTextContent = { _, _ in Constants.notesText }
         }
 
-        await store.send(.previewEditTapped(notes)) {
+        await store.send(.preview(.previewEditTapped(notes))) {
             $0.previewItem = notes
             $0.isPreviewEditing = true
             $0.textPhase = .loading
         }
         #expect(store.state.isPreviewContentReady)
-        await store.receive(\.textContentResponse) {
+        await store.receive(\.preview.textContentResponse) {
             $0.textPhase = .loaded
             $0.textContent = Constants.notesText
         }
@@ -162,7 +162,7 @@ struct BrowseGalleryTests {
         state.textSaveError = FilesClientError.changedOnServer.userMessage
         let store = BrowseFixtures.store(state)
 
-        await store.send(.previewEditorClosed) {
+        await store.send(.preview(.previewEditorClosed)) {
             $0.isPreviewEditing = false
             $0.textSaveError = nil
         }

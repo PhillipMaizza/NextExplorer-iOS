@@ -37,10 +37,10 @@ struct BrowseTextEditorTests {
 
     /// Saves `text` and lets the server answer that the file changed since the editor opened it.
     private func saveIntoAConflict(_ store: TestStoreOf<BrowseFeature>, text: String = TestValue.mine) async {
-        await store.send(.textSaveTapped(text)) {
+        await store.send(.preview(.textSaveTapped(text))) {
             $0.savingTexts[notes.id] = text
         }
-        await store.receive(\.textSaveResponse) {
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
             $0.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: text)
             $0.textSaveError = FilesClientError.changedOnServer.userMessage
@@ -56,7 +56,7 @@ struct BrowseTextEditorTests {
             $0.filesClient.saveTextContent = { _, _, _ in try await gate.wait() }
         }
 
-        await store.send(.textSaveTapped("new")) {
+        await store.send(.preview(.textSaveTapped("new"))) {
             $0.savingTexts[notes.id] = "new"
         }
         #expect(store.state.isSavingTextContent)
@@ -67,9 +67,11 @@ struct BrowseTextEditorTests {
         }
         await store.receive(.delegate(.previewClosed))
         gate.open()
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "new")
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
+        }
+        await store.receive(\.preview.delegate.saved) {
+            $0.items[id: notes.id] = afterSave(notes, "new")
         }
         await store.receive(\.delegate.contentsChanged)
     }
@@ -84,7 +86,7 @@ struct BrowseTextEditorTests {
             }
         }
 
-        await store.send(.textSaveTapped("new")) {
+        await store.send(.preview(.textSaveTapped("new"))) {
             $0.savingTexts[notes.id] = "new"
         }
         await store.send(.previewDismissed) {
@@ -94,8 +96,10 @@ struct BrowseTextEditorTests {
         }
         await store.receive(.delegate(.previewClosed))
         gate.open()
-        await store.receive(\.textSaveResponse) {
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
+        }
+        await store.receive(\.preview.delegate.saveFailed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
             $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
         }
@@ -115,8 +119,8 @@ struct BrowseTextEditorTests {
             $0.filesClient.fetchTextContent = { _, _ in "on the server" }
         }
 
-        await store.send(.textSaveTapped("one")) { $0.savingTexts[notes.id] = "one" }
-        await store.send(.textSaveTapped("two"))
+        await store.send(.preview(.textSaveTapped("one"))) { $0.savingTexts[notes.id] = "one" }
+        await store.send(.preview(.textSaveTapped("two")))
         await store.send(.previewDismissed) {
             $0.previewItem = nil
             $0.textContent = nil
@@ -127,18 +131,20 @@ struct BrowseTextEditorTests {
             $0.previewItem = notes
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = "on the server"
         }
-        await store.send(.textSaveTapped("three"))
+        await store.send(.preview(.textSaveTapped("three")))
         gate.open()
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "one")
+        await store.receive(\.preview.textSaveResponse) {
             $0.previewItem = afterSave(notes, "one")
             $0.savingTexts = [:]
             $0.textContent = "one"
             $0.textPreview.notice = .saved
+        }
+        await store.receive(\.preview.delegate.saved) {
+            $0.items[id: notes.id] = afterSave(notes, "one")
         }
         await store.receive(\.delegate.contentsChanged)
         #expect(saves.value == ["one"])
@@ -163,7 +169,7 @@ struct BrowseTextEditorTests {
             installGatedNotesSave(&$0, saved: saved, gate: gate)
         }
 
-        await store.send(.textSaveTapped("one")) { $0.savingTexts[notes.id] = "one" }
+        await store.send(.preview(.textSaveTapped("one"))) { $0.savingTexts[notes.id] = "one" }
         await store.send(.previewDismissed) {
             $0.previewItem = nil
             $0.textContent = nil
@@ -174,25 +180,25 @@ struct BrowseTextEditorTests {
             $0.previewItem = other
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = TestValue.other
         }
-        await store.send(.textSaveTapped("two")) { $0.savingTexts[other.id] = "two" }
+        await store.send(.preview(.textSaveTapped("two"))) { $0.savingTexts[other.id] = "two" }
         #expect(store.state.isSavingTextContent)
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: other.id] = afterSave(other, "two")
+        await store.receive(\.preview.textSaveResponse) {
             $0.previewItem = afterSave(other, "two")
             $0.savingTexts[other.id] = nil
             $0.textContent = "two"
             $0.textPreview.notice = .saved
         }
+        await store.receive(\.preview.delegate.saved) {
+            $0.items[id: other.id] = afterSave(other, "two")
+        }
         await store.receive(\.delegate.contentsChanged)
         gate.open()
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "one")
-            $0.savingTexts = [:]
-        }
+        await store.receive(\.preview.textSaveResponse) { $0.savingTexts = [:] }
+        await store.receive(\.preview.delegate.saved) { $0.items[id: notes.id] = afterSave(notes, "one") }
         await store.receive(\.delegate.contentsChanged)
         #expect(Set(saved.value) == [TestPath.docsNotes, "Docs/other.txt"])
     }
@@ -209,20 +215,22 @@ struct BrowseTextEditorTests {
             $0.filesClient.fetchTextContent = { _, _ in TestValue.other }
         }
 
-        await store.send(.textSaveTapped("one")) { $0.savingTexts[notes.id] = "one" }
+        await store.send(.preview(.textSaveTapped("one"))) { $0.savingTexts[notes.id] = "one" }
         await store.send(.rowTapped(other)) {
             $0.previewItem = other
             $0.textContent = nil
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = TestValue.other
         }
         gate.open()
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, "one")
+        await store.receive(\.preview.textSaveResponse) {
             $0.savingTexts = [:]
+        }
+        await store.receive(\.preview.delegate.saved) {
+            $0.items[id: notes.id] = afterSave(notes, "one")
         }
         await store.receive(\.delegate.contentsChanged)
         #expect(finished.value)
@@ -256,17 +264,19 @@ struct BrowseTextEditorTests {
         }
 
         await saveIntoAConflict(store)
-        await store.send(.textSaveOverwriteTapped) {
+        await store.send(.preview(.textSaveOverwriteTapped)) {
             $0.textSaveConflict = nil
             $0.textSaveError = nil
             $0.savingTexts[notes.id] = TestValue.mine
         }
-        await store.receive(\.textSaveResponse) {
-            $0.items[id: notes.id] = afterSave(notes, TestValue.mine)
+        await store.receive(\.preview.textSaveResponse) {
             $0.previewItem = afterSave(notes, TestValue.mine)
             $0.savingTexts = [:]
             $0.textContent = TestValue.mine
             $0.textPreview.notice = .saved
+        }
+        await store.receive(\.preview.delegate.saved) {
+            $0.items[id: notes.id] = afterSave(notes, TestValue.mine)
         }
         await store.receive(\.delegate.contentsChanged)
         #expect(sent.value == [TestValue.mine, TestValue.mine])
@@ -283,11 +293,11 @@ struct BrowseTextEditorTests {
         }
 
         await saveIntoAConflict(store)
-        await store.send(.textSaveConflictDismissed) {
+        await store.send(.preview(.textSaveConflictDismissed)) {
             $0.textSaveConflict?.phase = .dismissed
             $0.textSaveError = nil
         }
-        await store.send(.textSaveTapped("mine again")) {
+        await store.send(.preview(.textSaveTapped("mine again"))) {
             $0.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: "mine again")
         }
         #expect(attempts.value == 1)
@@ -300,13 +310,13 @@ struct BrowseTextEditorTests {
         }
 
         await saveIntoAConflict(store)
-        await store.send(.textSaveReloadTapped) {
+        await store.send(.preview(.textSaveReloadTapped)) {
             $0.textContent = nil
             $0.textSaveError = nil
             $0.textSaveConflict = nil
             $0.textPhase = .loading
         }
-        await store.receive(\.textContentResponse.success) {
+        await store.receive(\.preview.textContentResponse.success) {
             $0.textPhase = .loaded
             $0.textContent = "theirs"
         }

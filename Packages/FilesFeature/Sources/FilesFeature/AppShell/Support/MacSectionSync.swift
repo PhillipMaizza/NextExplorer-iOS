@@ -13,7 +13,7 @@ extension BrowseFeature {
         case .renameResponse(.success), .newFolderResponse(.success), .newFileResponse(.success),
              .deleteResponse(.success),
              .bulkDeleteResponse(.success), .extractResponse(.success), .compressResponse(.success),
-             .textSaveResponse(_, .success):
+             .preview(.textSaveResponse(_, .success)):
             .folders([directoryPath])
         case .transferResponse(.success), .undoResponse(.success), .redoResponse(.success):
             .everything

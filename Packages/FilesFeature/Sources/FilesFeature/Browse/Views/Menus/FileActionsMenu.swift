@@ -69,7 +69,7 @@ struct FileActionsMenu: View {
     private var previewAction: some View {
         if store.state.canOpenInOfficeEditor(item) {
             MenuAction(L10n.Browse.actionPreview, MenuIcon.preview.image) {
-                store.send(.previewWithoutEditorTapped(item))
+                store.send(.preview(.previewWithoutEditorTapped(item)))
             }
         }
     }
@@ -105,7 +105,7 @@ struct FileActionsMenu: View {
         }
         if item.isHTML, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionOpenInBrowser, MenuIcon.openInBrowser.image) {
-                store.send(.openInBrowserTapped(item))
+                store.send(.preview(.openInBrowserTapped(item)))
             }
         }
     }

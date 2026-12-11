@@ -178,22 +178,8 @@ public struct BrowseFeature {
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
         case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
-        case previewWithoutEditorTapped(FileItem)
         case previewDismissed
-        case previewEditTapped(FileItem)
-        case previewEditorClosed
-        case previewFileResponse(Result<URL, FilesClientError>)
-        case textContentResponse(Result<String, FilesClientError>)
-        case openInBrowserTapped(FileItem)
-        case googleDocsPointerResponse(item: FileItem, Result<URL, FilesClientError>)
-        case textSaveTapped(String)
-        case textContentRetryTapped
-        case textSaveResponse(path: String, result: Result<String, FilesClientError>)
-        case textSaveOverwriteTapped
-        case textSaveReloadTapped
-        case textSaveConflictDismissed
-        case textPreview(TextPreviewAction)
-        case gallery(GalleryAction)
+        case preview(BrowsePreviewFeature.Action)
         case delegate(Delegate)
 
         @CasePathable
@@ -253,7 +239,6 @@ public struct BrowseFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
     @Dependency(\.launchFolders) var launchFolders
-    @Dependency(\.openURL) var openURL
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker

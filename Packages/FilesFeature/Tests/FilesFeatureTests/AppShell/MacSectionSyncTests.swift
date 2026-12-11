@@ -93,7 +93,7 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "text save",
-                    action: .textSaveResponse(path: TestPath.docsAText, result: .success("etag")),
+                    action: .preview(.textSaveResponse(path: TestPath.docsAText, result: .success("etag"))),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(
@@ -122,7 +122,7 @@ import TestUtils
                 ChangeCase(name: "redo failure", action: .redoResponse(.failure(.offline)), expected: nil),
                 ChangeCase(
                     name: "text save failure",
-                    action: .textSaveResponse(path: TestPath.docsAText, result: .failure(.offline)),
+                    action: .preview(.textSaveResponse(path: TestPath.docsAText, result: .failure(.offline))),
                     expected: nil
                 ),
                 ChangeCase(name: "a refresh", action: .refreshButtonTapped, expected: nil),
