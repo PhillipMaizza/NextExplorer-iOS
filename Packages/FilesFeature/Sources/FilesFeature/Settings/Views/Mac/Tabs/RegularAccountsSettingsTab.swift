@@ -55,7 +55,7 @@ struct RegularAccountsSettingsTab: View {
         )) { pickerStore in
             DestinationPickerView(store: pickerStore)
         }
-        .task { store.send(.signInStatusRequested) }
+        .task { store.send(.security(.signInStatusRequested)) }
         .onChange(of: store.accounts.map(\.id)) { _, ids in
             if let selectedID, !ids.contains(selectedID) {
                 self.selectedID = nil

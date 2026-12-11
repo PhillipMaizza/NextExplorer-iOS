@@ -51,11 +51,11 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.changePassword, action: \.changePassword.presented)
+                return store.scope(state: \.changePassword, action: \.security.changePassword.presented)
             },
             set: { newValue in
                 if newValue == nil, store.changePassword != nil {
-                    store.send(.changePassword(.dismiss))
+                    store.send(.security(.changePassword(.dismiss)))
                 }
             }
         )
@@ -65,11 +65,11 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.twoFactor, action: \.twoFactor.presented)
+                return store.scope(state: \.twoFactor, action: \.security.twoFactor.presented)
             },
             set: { newValue in
                 if newValue == nil, store.twoFactor != nil {
-                    store.send(.twoFactor(.dismiss))
+                    store.send(.security(.twoFactor(.dismiss)))
                 }
             }
         )
@@ -118,10 +118,10 @@ struct AccountConfirmations: ViewModifier {
     func body(content: Content) -> some View {
         content
             .sheet(item: twoFactorSheet) { twoFactorStore in
-                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.twoFactor(.dismiss)) }
+                RegularTwoFactorSheet(store: twoFactorStore) { store.send(.security(.twoFactor(.dismiss))) }
             }
             .sheet(item: changePasswordSheet) { passwordStore in
-                RegularChangePasswordSheet(store: passwordStore) { store.send(.changePassword(.dismiss)) }
+                RegularChangePasswordSheet(store: passwordStore) { store.send(.security(.changePassword(.dismiss))) }
             }
             .dsAlert(isPresented: .shown(shouldShowPrompts && store.isConfirmingSignOut)) {
                 signOutSheet

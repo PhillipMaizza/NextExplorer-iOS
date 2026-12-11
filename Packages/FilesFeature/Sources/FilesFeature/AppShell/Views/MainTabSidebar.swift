@@ -101,7 +101,7 @@ struct MainTabSidebar: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(L10n.Settings.sectionAccounts)
                 .accessibilityValue(store.settings.activeAccount.displayName)
-                .task { store.send(.settings(.signInStatusRequested)) }
+                .task { store.send(.settings(.security(.signInStatusRequested))) }
         }
     #else
         private var isAccountOpen: Bool {

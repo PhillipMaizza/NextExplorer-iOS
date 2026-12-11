@@ -230,7 +230,7 @@ struct SettingsHeaderToolsTests {
 
     @Test
     func everyTapReachesItsPaneThroughThePresentedAction() {
-        #expect(SettingsHeaderTap.newToken.action.is(\.apiTokens.presented.newTokenTapped))
+        #expect(SettingsHeaderTap.newToken.action.is(\.security.apiTokens.presented.newTokenTapped))
         #expect(SettingsHeaderTap.serverSave.action.is(\.serverDetails.presented.updateTapped))
         #expect(SettingsHeaderTap.thumbnailsSave.action.is(\.thumbnailSettings.presented.saveTapped))
         #expect(SettingsHeaderTap.addAccessRule.action.is(\.accessRules.presented.addRuleTapped))

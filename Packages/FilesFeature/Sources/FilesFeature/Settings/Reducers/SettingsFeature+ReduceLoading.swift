@@ -10,21 +10,12 @@ import NetworkClient
 import ShareUploads
 
 extension SettingsFeature {
-    func clientCertificateLookup(_ state: State) -> Effect<Action> {
-        let clientCertificateClient = clientCertificateClient
-        let certificateOrigin = ClientCertificateOrigin(url: state.serverURL)
-        return .run { send in
-            guard let certificateOrigin else { return }
-            await send(.clientCertificateStatusLoaded(clientCertificateClient.summary(certificateOrigin)))
-        }
-    }
-
     func startupChecks(_ state: State) -> Effect<Action> {
         let loadUploadDefaults = Effect<Action>.send(.uploadDefaults(.onAppear))
         return .merge(
             LocalStorageFeature().load(state.storageContext).map(Action.storage),
             OfflineSettingsFeature().load().map(Action.offline),
-            clientCertificateLookup(state),
+            AccountSecurityFeature().lookUpCertificate(state.securityContext).map(Action.security),
             loadUploadDefaults
         )
     }
@@ -37,7 +28,7 @@ extension SettingsFeature {
             state.preferencesPhase = .loading
             let serverURL = state.serverURL
             return .merge(
-                loadSignInStatus(serverURL: serverURL),
+                AccountSecurityFeature().loadSignInStatus(serverURL: serverURL).map(Action.security),
                 checks,
                 ServerInfoFeature().load(state.serverInfoContext).map(Action.serverInfo),
                 FilePreferencesFeature().fetchPreferences(serverURL: serverURL).map(Action.preferences)

@@ -68,7 +68,7 @@ extension SettingsFeature {
         if let pane = category.adminPane {
             .send(.adminPaneLeft(pane))
         } else if category == .apiTokens, state.apiTokens != nil {
-            .send(.apiTokens(.dismiss))
+            .send(.security(.apiTokensLeft))
         } else {
             .none
         }

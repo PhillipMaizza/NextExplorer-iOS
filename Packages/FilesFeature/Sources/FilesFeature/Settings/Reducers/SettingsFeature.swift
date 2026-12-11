@@ -162,23 +162,12 @@ public struct SettingsFeature {
 
     public enum Action: Sendable {
         case onAppear
-        /// Asks the server which sign in rows the account gets, for a menu shown before Settings.
-        case signInStatusRequested
         case pagesChanged([SettingsPage])
         case userManagementButtonTapped
         case userManagement(PresentationAction<UserManagementFeature.Action>)
-        case changePasswordButtonTapped
-        case twoFactorButtonTapped
         case accountSettingsTapped
         case categoryPathChanged([SettingsCategory])
         case accountPanelChanged(State.AccountPanel)
-        case requireSignInChanged(RequireSignIn?)
-        case apiTokensButtonTapped
-        case authMethodsResponse(Result<[SignInMethod], FilesClientError>)
-        case authStatusResponse(Result<AuthStatus, FilesClientError>)
-        case changePassword(PresentationAction<ChangePasswordFeature.Action>)
-        case twoFactor(PresentationAction<TwoFactorFeature.Action>)
-        case apiTokens(PresentationAction<APITokensFeature.Action>)
         case serverDetailsButtonTapped
         case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
         case thumbnailSettingsButtonTapped
@@ -216,9 +205,6 @@ public struct SettingsFeature {
         case tipJarButtonTapped
         case tipThanked
         case tipJar(PresentationAction<TipJarFeature.Action>)
-        case clientCertificateButtonTapped
-        case clientCertificateStatusLoaded(ClientCertificateSummary?)
-        case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown
         case savedToastShown
@@ -226,6 +212,7 @@ public struct SettingsFeature {
         case preferences(FilePreferencesFeature.Action)
         case storage(LocalStorageFeature.Action)
         case offline(OfflineSettingsFeature.Action)
+        case security(AccountSecurityFeature.Action)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
@@ -263,10 +250,6 @@ public struct SettingsFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
-
-    enum CancelID: Hashable { case authMethods, authStatus }
-
     public init() {}
 
     public var body: some ReducerOf<Self> {
@@ -285,18 +268,12 @@ public struct SettingsFeature {
         Scope(state: \.offlineContext, action: \.offline) {
             OfflineSettingsFeature()
         }
+        Scope(state: \.securityContext, action: \.security) {
+            AccountSecurityFeature()
+        }
         Reduce(reduceSettings)
             .ifLet(\.$userManagement, action: \.userManagement) {
                 UserManagementFeature()
-            }
-            .ifLet(\.$changePassword, action: \.changePassword) {
-                ChangePasswordFeature()
-            }
-            .ifLet(\.$twoFactor, action: \.twoFactor) {
-                TwoFactorFeature()
-            }
-            .ifLet(\.$apiTokens, action: \.apiTokens) {
-                APITokensFeature()
             }
             .ifLet(\.$serverDetails, action: \.serverDetails) {
                 ServerDetailsFeature()
@@ -306,9 +283,6 @@ public struct SettingsFeature {
             }
             .ifLet(\.$accessRules, action: \.accessRules) {
                 AccessRulesFeature()
-            }
-            .ifLet(\.$clientCertificate, action: \.clientCertificate) {
-                ClientCertificateFeature()
             }
             .ifLet(\.$tipJar, action: \.tipJar) {
                 TipJarFeature()

@@ -35,7 +35,7 @@ struct AccountSwitchPanel: View {
             .frame(width: width)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
-            .task { store.send(.signInStatusRequested) }
+            .task { store.send(.security(.signInStatusRequested)) }
     }
 
     private var content: some View {

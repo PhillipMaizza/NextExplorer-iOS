@@ -82,29 +82,6 @@ extension SettingsFeature {
         case .tipJar:
             return .none
 
-        case .clientCertificateButtonTapped:
-            guard let origin = ClientCertificateOrigin(url: state.serverURL) else { return .none }
-            state.clientCertificate = ClientCertificateFeature.State(
-                origin: origin,
-                status: state.clientCertificateStatus
-            )
-            return .none
-
-        case let .clientCertificateStatusLoaded(summary):
-            state.clientCertificateStatus = summary.map(ClientCertificateFeature.Status.installed) ?? .empty
-            return .none
-
-        case let .clientCertificate(.presented(.delegate(.installed(summary)))):
-            state.clientCertificateStatus = .installed(summary)
-            return .none
-
-        case .clientCertificate(.presented(.delegate(.removed))):
-            state.clientCertificateStatus = .empty
-            return .none
-
-        case .clientCertificate, .uploadDefaults:
-            return .none
-
         case .tipToastShown:
             state.tipToast = nil
             return .none

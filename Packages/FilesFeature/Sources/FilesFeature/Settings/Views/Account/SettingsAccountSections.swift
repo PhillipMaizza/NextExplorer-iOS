@@ -158,7 +158,7 @@ struct SettingsProfileSection: View {
             SettingsClientCertificateRow(
                 detail: store.clientCertificateDetail,
                 isDisabled: store.isSigningOut
-            ) { store.send(.clientCertificateButtonTapped) }
+            ) { store.send(.security(.clientCertificateButtonTapped)) }
         }
         .listRowBackground(Color.backgroundSecondary)
     }

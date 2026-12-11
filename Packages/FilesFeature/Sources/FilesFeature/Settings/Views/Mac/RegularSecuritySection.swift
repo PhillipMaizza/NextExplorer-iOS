@@ -15,12 +15,12 @@ struct RegularSecuritySection: View {
         FormGroup(L10n.Settings.sectionSecurity) {
             if store.shouldShowPasswordRow {
                 FormRow(L10n.Common.password) {
-                    actionButton(L10n.MacSettings.changePassword) { store.send(.changePasswordButtonTapped) }
+                    actionButton(L10n.MacSettings.changePassword) { store.send(.security(.changePasswordButtonTapped)) }
                 }
             }
             if store.shouldShowTwoFactorRow {
                 FormRow(L10n.TwoFactor.navigationTitle) {
-                    actionButton(L10n.TwoFactor.manageButton) { store.send(.twoFactorButtonTapped) }
+                    actionButton(L10n.TwoFactor.manageButton) { store.send(.security(.twoFactorButtonTapped)) }
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
                 }
             }
@@ -33,7 +33,7 @@ struct RegularSecuritySection: View {
                 }
             } control: {
                 actionButton(L10n.Login.manageClientCertificate) {
-                    store.send(.clientCertificateButtonTapped)
+                    store.send(.security(.clientCertificateButtonTapped))
                 }
             }
             RegularSwitchRow(

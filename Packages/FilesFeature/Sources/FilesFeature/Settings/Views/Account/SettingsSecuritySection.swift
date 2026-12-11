@@ -16,13 +16,13 @@ struct SettingsSecuritySection: View {
                         : L10n.Settings.rowChangePassword,
                     icon: IconKit.lock
                 ) {
-                    store.send(.changePasswordButtonTapped)
+                    store.send(.security(.changePasswordButtonTapped))
                 }
                 .disabled(store.isSigningOut)
             }
             if store.shouldShowTwoFactorRow {
                 DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
-                    store.send(.twoFactorButtonTapped)
+                    store.send(.security(.twoFactorButtonTapped))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
                 .disabled(store.isSigningOut)
@@ -54,7 +54,7 @@ extension StoreOf<SettingsFeature> {
     var isRequiringSignIn: Binding<Bool> {
         Binding(
             get: { self.requireSignIn != nil },
-            set: { self.send(.requireSignInChanged($0 ? RequireSignIn() : nil)) }
+            set: { self.send(.security(.requireSignInChanged($0 ? RequireSignIn() : nil))) }
         )
     }
 
@@ -64,7 +64,7 @@ extension StoreOf<SettingsFeature> {
             set: { value in
                 guard var updated = self.requireSignIn else { return }
                 updated[keyPath: keyPath] = value
-                self.send(.requireSignInChanged(updated))
+                self.send(.security(.requireSignInChanged(updated)))
             }
         )
     }

@@ -69,16 +69,18 @@ struct SettingsView: View {
             ? .constant(nil)
             : $store.scope(
                 state: \.changePassword,
-                action: \.changePassword
+                action: \.security.changePassword
             )
     }
 
     private var twoFactorDestination: Binding<StoreOf<TwoFactorFeature>?> {
-        AccountConfirmations.isHostedByWindow ? .constant(nil) : $store.scope(state: \.twoFactor, action: \.twoFactor)
+        AccountConfirmations.isHostedByWindow
+            ? .constant(nil)
+            : $store.scope(state: \.twoFactor, action: \.security.twoFactor)
     }
 
     private var apiTokensDestination: Binding<StoreOf<APITokensFeature>?> {
-        $store.scope(state: \.apiTokens, action: \.apiTokens)
+        $store.scope(state: \.apiTokens, action: \.security.apiTokens)
     }
 
     var body: some View {
@@ -288,7 +290,10 @@ struct SettingsView: View {
             // On the Mac the main window hosts these too, for its sidebar account menu; whichever
             // window raised a prompt shows it.
             .modifier(AccountConfirmations(store: store))
-            .dsSheet(item: $store.scope(state: \.clientCertificate, action: \.clientCertificate)) { certificateStore in
+            .dsSheet(item: $store.scope(
+                state: \.clientCertificate,
+                action: \.security.clientCertificate
+            )) { certificateStore in
                 ClientCertificateSheet(store: certificateStore)
             }
             .dsAlert(isPresented: isConfirmingRemoveAllDownloads) {

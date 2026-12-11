@@ -24,7 +24,7 @@ enum SettingsHeaderTap: Equatable {
 
     var action: SettingsFeature.Action {
         switch self {
-        case .newToken: .apiTokens(.presented(.newTokenTapped))
+        case .newToken: .security(.apiTokens(.presented(.newTokenTapped)))
         case .serverSave: .serverDetails(.presented(.updateTapped))
         case .thumbnailsSave: .thumbnailSettings(.presented(.saveTapped))
         case .addAccessRule: .accessRules(.presented(.addRuleTapped))

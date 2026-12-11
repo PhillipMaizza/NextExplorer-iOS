@@ -45,7 +45,9 @@ struct SettingsClientCertificateTests {
         let store = TestStore(initialState: state(status: .loading)) {
             Reduce<SettingsFeature.State, SettingsFeature.Action> { state, action in
                 switch action {
-                case .onAppear: SettingsFeature().clientCertificateLookup(state)
+                case .onAppear:
+                    AccountSecurityFeature().lookUpCertificate(state.securityContext)
+                        .map(SettingsFeature.Action.security)
                 default: SettingsFeature().reduce(into: &state, action: action)
                 }
             }
@@ -57,7 +59,8 @@ struct SettingsClientCertificateTests {
         }
 
         await store.send(.onAppear)
-        await store.receive(\.clientCertificateStatusLoaded) { $0.clientCertificateStatus = .installed(summary) }
+        await store
+            .receive(\.security.clientCertificateStatusLoaded) { $0.clientCertificateStatus = .installed(summary) }
 
         #expect(asked.value == [origin])
     }
@@ -66,15 +69,18 @@ struct SettingsClientCertificateTests {
     func theLookupAnswerFillsTheRow() async {
         let store = makeStore(state(status: .loading))
 
-        await store.send(.clientCertificateStatusLoaded(summary)) { $0.clientCertificateStatus = .installed(summary) }
-        await store.send(.clientCertificateStatusLoaded(nil)) { $0.clientCertificateStatus = .empty }
+        await store
+            .send(.security(.clientCertificateStatusLoaded(summary))) {
+                $0.clientCertificateStatus = .installed(summary)
+            }
+        await store.send(.security(.clientCertificateStatusLoaded(nil))) { $0.clientCertificateStatus = .empty }
     }
 
     @Test("Tapping the row seeds the sheet with an installed certificate")
     func opensSheetWithInstalledCertificate() async {
         let store = makeStore(state(status: .installed(summary)))
 
-        await store.send(.clientCertificateButtonTapped) {
+        await store.send(.security(.clientCertificateButtonTapped)) {
             $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
         }
     }
@@ -83,10 +89,10 @@ struct SettingsClientCertificateTests {
     func delegateUpdatesRow() async {
         let store = makeStore(state(sheet: ClientCertificateFeature.State(origin: origin, status: .empty)))
 
-        await store.send(.clientCertificate(.presented(.delegate(.installed(summary))))) {
+        await store.send(.security(.clientCertificate(.presented(.delegate(.installed(summary)))))) {
             $0.clientCertificateStatus = .installed(summary)
         }
-        await store.send(.clientCertificate(.presented(.delegate(.removed)))) {
+        await store.send(.security(.clientCertificate(.presented(.delegate(.removed))))) {
             $0.clientCertificateStatus = .empty
         }
     }

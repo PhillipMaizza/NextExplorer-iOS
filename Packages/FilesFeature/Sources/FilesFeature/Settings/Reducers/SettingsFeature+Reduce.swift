@@ -18,60 +18,8 @@ extension SettingsFeature {
             )
             return .none
 
-        case .changePasswordButtonTapped:
-            state.changePassword = ChangePasswordFeature.State(
-                serverURL: state.serverURL,
-                mode: state.passwordStatus == .absent ? .add : .change
-            )
-            return .none
-
-        case let .authMethodsResponse(.success(methods)):
-            state.passwordStatus = methods.hasPassword ? .present : .absent
-            return .none
-
-        case .authMethodsResponse(.failure):
-            if state.passwordStatus == .unknown {
-                state.passwordStatus = .unconfirmed
-            }
-            return .none
-
-        case let .authStatusResponse(.success(status)):
-            state.localSignInStatus = status.isLocalEnabled ? .enabled : .disabled
-            return .none
-
-        case .authStatusResponse(.failure):
-            if state.localSignInStatus == .unknown {
-                state.localSignInStatus = .unconfirmed
-            }
-            return .none
-
-        case .signInStatusRequested:
-            guard !state.isSignInStatusSettled else { return .none }
-            return loadSignInStatus(serverURL: state.serverURL)
-
-        default:
-            return reduceChangePassword(&state, action)
-        }
-    }
-
-    func reduceChangePassword(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case .changePassword(.presented(.delegate(.passwordAdded))):
-            state.passwordStatus = .present
-            state.changePassword = nil
-            return .none
-
-        case let .requireSignInChanged(requireSignIn):
-            let accountID = state.activeAccount.id
-            state.$accounts.withLock { accounts in
-                guard let index = accounts.firstIndex(where: { $0.id == accountID }) else { return }
-                accounts[index].requireSignIn = requireSignIn
-            }
+        case let .security(.delegate(.requireSignInChanged(accountID, requireSignIn))):
             return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
-
-        case .twoFactorButtonTapped:
-            state.twoFactor = TwoFactorFeature.State(serverURL: state.serverURL)
-            return .none
 
         case .accountSettingsTapped:
             state.categoryPath = [.accounts]
@@ -85,19 +33,15 @@ extension SettingsFeature {
             state.categoryPath = path
             return .none
 
-        case .apiTokensButtonTapped:
-            state.apiTokens = APITokensFeature.State(
-                serverURL: state.serverURL,
-                isPasswordRequired: state.passwordStatus != .absent
-            )
+        case .security:
             return .none
 
         default:
-            return reduceApiTokensAndServerDetailsButtonTapped(&state, action)
+            return reduceServerDetailsAndSavedToast(&state, action)
         }
     }
 
-    func reduceApiTokensAndServerDetailsButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceServerDetailsAndSavedToast(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .serverDetailsButtonTapped:
             guard state.user.isAdmin else { return .none }
@@ -125,7 +69,7 @@ extension SettingsFeature {
         case .storage(.delegate(.allDownloadsRemoved)):
             return .send(.delegate(.allDownloadsRemoved))
 
-        case .userManagement, .changePassword, .twoFactor, .apiTokens, .serverDetails, .thumbnailSettings,
+        case .userManagement, .serverDetails, .thumbnailSettings,
              .accessRules, .uploadSettings, .serverTools, .ffmpegSettings, .searchIndexSettings,
              .folderSizeSettings, .activityLog, .trashSettings, .versionedFiles:
             return .none

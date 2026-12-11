@@ -68,10 +68,6 @@ public extension SettingsFeature.State {
     var shouldShowTwoFactorRow: Bool {
         shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
     }
-
-    internal var isSignInStatusSettled: Bool {
-        [.present, .absent].contains(passwordStatus) && [.enabled, .disabled].contains(localSignInStatus)
-    }
 }
 
 extension SettingsFeature.State {
