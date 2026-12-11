@@ -265,8 +265,9 @@ struct BrowseDropReducerTests {
             $0.uploadStaging = staging([stagedFile(TestFile.aPhoto)])
         }
 
-        await store.send(.filesDroppedOnFolder([url], folder: archive))
-        await store.receive(\.directUploadStaged)
+        await store.send(.uploads(.filesDroppedOnFolder([url], folder: archive)))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
@@ -284,7 +285,7 @@ struct BrowseDropReducerTests {
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
         let store = BrowseFixtures.store(state(items: [archive], access: access(canUpload: false)))
 
-        await store.send(.filesDroppedOnFolder([staged], folder: archive))
+        await store.send(.uploads(.filesDroppedOnFolder([staged], folder: archive)))
         await store.finish()
 
         #expect(!FileManager.default.fileExists(atPath: staged.path))
@@ -295,6 +296,6 @@ struct BrowseDropReducerTests {
         let report = BrowseDropFixtures.entry(SampleName.reportPDF)
         let store = BrowseFixtures.store(state(items: [report]))
 
-        await store.send(.filesDroppedOnFolder([URL(fileURLWithPath: TestPath.tmpAPhoto)], folder: report))
+        await store.send(.uploads(.filesDroppedOnFolder([URL(fileURLWithPath: TestPath.tmpAPhoto)], folder: report)))
     }
 }

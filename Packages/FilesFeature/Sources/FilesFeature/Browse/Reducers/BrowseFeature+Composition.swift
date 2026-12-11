@@ -82,6 +82,7 @@ extension BrowseFeature {
         #if os(iOS)
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
         #endif
+        Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
         CombineReducers {
             Reduce(reduceListing)
             Reduce(reduceSearch)
@@ -97,9 +98,6 @@ extension BrowseFeature {
         }
         .ifLet(\.$destinationPicker, action: \.destinationPicker) {
             DestinationPickerFeature()
-        }
-        .ifLet(\.$uploadReview, action: \.uploadReview) {
-            UploadReviewFeature()
         }
         .ifLet(\.$permissions, action: \.permissions) {
             PermissionsFeature()

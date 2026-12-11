@@ -181,7 +181,7 @@ public struct BrowseTabFeature {
                 return .send(.pathStackRefreshRequested)
 
             case let .receiveSharedFiles(urls):
-                return Self.sendToVisibleFolder(state, .receiveSharedFiles(urls))
+                return Self.sendToVisibleFolder(state, .uploads(.receiveSharedFiles(urls)))
 
             case .root(.delegate(.openDownloadsTapped)):
                 return .send(.delegate(.openDownloadsTapped))

@@ -278,12 +278,13 @@ struct BrowseMoveAndUploadReviewTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.uploadReview(.presented(.delegate(.confirmed(
+        await store.send(.uploads(.uploadReview(.presented(.delegate(.confirmed(
             files: files,
             destination: "Documents/Trips"
-        ))))) {
+        )))))) {
             $0.uploadReview = nil
         }
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested([
             PendingUpload(
                 id: UUID(0),

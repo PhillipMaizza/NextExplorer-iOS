@@ -9,16 +9,9 @@ import ShareUploads
 import SwiftUI
 
 extension BrowseFeature {
-    /// Uploads, drops, copy, move, paste, undo and the transfer conflict flow.
+    /// Drops, copy, move, paste, undo and the transfer conflict flow.
     func reduceMoves(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .uploadSourcePicked(source):
-            guard source.count > 0 else { return .none }
-            if Self.shouldUploadDirectlyIntoFolder, case let .documents(urls) = source, !state.directoryPath.isEmpty {
-                return stageDirectUpload(urls, destination: state.directoryPath)
-            }
-            return openUploadReview(source, state: &state)
-
         case let .searchResultEnclosingFolderTapped(result):
             let reveal = Effect<Action>.send(.delegate(.revealInFolder(
                 path: result.path,
@@ -39,76 +32,27 @@ extension BrowseFeature {
                 items: items, destination: destination, operation: .move, shouldClearClipboard: false
             ))
 
-        case let .filesDroppedOnFolder(urls, folder):
-            // Finder files dropped on a folder row go into that folder, as in Finder.
-            guard folder.isDirectory, !urls.isEmpty, state.access?.canUpload ?? false else {
-                return BrowseDropHandler.discardStagedFiles(urls)
-            }
-            return stageDirectUpload(urls, destination: folder.id)
-
         default:
-            return reduceUploadReview(&state, action)
+            return reduceUploadDelegates(&state, action)
         }
     }
 
-    func dropFiles(_ urls: [URL], state: inout State) -> Effect<Action> {
-        guard !urls.isEmpty else { return .none }
-        return Self.shouldUploadDirectlyIntoFolder
-            ? stageDirectUpload(urls, destination: state.directoryPath)
-            : openUploadReview(.documents(urls), state: &state)
-    }
-
-    static var shouldUploadDirectlyIntoFolder: Bool {
-        !Device.isPhone
-    }
-
-    func reduceUploadReview(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceUploadDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .filesDropped(urls):
-            return dropFiles(urls, state: &state)
+        case let .uploads(.delegate(.uploadRequested(files))):
+            return .send(.delegate(.uploadRequested(files)))
 
-        case let .directUploadStaged(files, destination, _):
-            guard !files.isEmpty else {
-                state.fileActionErrorMessage = L10n.Uploads.stagingFailed
-                return .none
-            }
-            return requestUploads(files, destination: destination, serverURL: state.serverURL)
+        case .uploads(.delegate(.stagingFailed)):
+            state.fileActionErrorMessage = L10n.Uploads.stagingFailed
+            return .none
 
-        case let .receiveSharedFiles(urls):
-            guard !urls.isEmpty else { return .none }
-            // Settings > Shared Files: a default folder with Upload Without Asking takes them
-            // straight there, no sheet.
-            let defaults = uploadDefaults.loadActive()
-            if let folder = defaults.directFolder {
-                return stageDirectUpload(urls, destination: folder)
-            }
-            if state.uploadReview != nil {
-                return .send(.uploadReview(.presented(.stage(.documents(urls)))))
-            }
-            let review = Action.reviewSharedFiles(urls, startingAt: defaults.folderPath)
-            // An open preview would cover the review sheet.
-            if state.previewItem != nil {
-                return .concatenate(.send(.previewDismissed), .send(review))
-            }
-            return .send(review)
+        case let .uploads(.delegate(.closePreviewFirst(urls, startingAt))):
+            return .concatenate(
+                .send(.previewDismissed),
+                .send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
+            )
 
-        case let .reviewSharedFiles(urls, startingAt):
-            return openUploadReview(.documents(urls), startingAt: startingAt, state: &state)
-
-        case let .uploadReview(.presented(.delegate(.confirmed(files, destination)))):
-            state.uploadReview = nil
-            guard !files.isEmpty, !destination.isEmpty else { return .none }
-            return requestUploads(Array(files), destination: destination, serverURL: state.serverURL)
-
-        case .uploadReview(.presented(.delegate(.cancelled))):
-            // Discard whatever staging already copied: those files are never uploaded now.
-            let staged = state.uploadReview?.files.map(\.fileURL) ?? []
-            state.uploadReview = nil
-            guard !staged.isEmpty else { return .none }
-            let uploadStaging = uploadStaging
-            return .run { _ in await uploadStaging.discard(staged) }
-
-        case .uploadReview:
+        case .uploads:
             return .none
 
         default:

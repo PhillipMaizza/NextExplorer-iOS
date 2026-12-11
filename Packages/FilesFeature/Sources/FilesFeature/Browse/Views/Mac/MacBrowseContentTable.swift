@@ -119,7 +119,10 @@
                     store.send(.itemsDroppedFromOtherWindow(items, destination: folder.id))
                 },
                 canUploadToFolders: store.canUploadHere,
-                onFilesDroppedOnFolder: { urls, folder in store.send(.filesDroppedOnFolder(urls, folder: folder)) },
+                onFilesDroppedOnFolder: { urls, folder in store.send(.uploads(.filesDroppedOnFolder(
+                    urls,
+                    folder: folder
+                ))) },
                 contextMenu: { ids in
                     MacBrowseTableContextMenu(
                         store: store,

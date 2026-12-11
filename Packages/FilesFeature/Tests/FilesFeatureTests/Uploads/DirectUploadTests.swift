@@ -6,7 +6,7 @@ import Localization
 import Testing
 import TestUtils
 
-@Suite(.isolatedDependencies, .enabled(if: BrowseFeature.shouldUploadDirectlyIntoFolder))
+@Suite(.isolatedDependencies, .enabled(if: BrowseUploadsFeature.shouldUploadDirectlyIntoFolder))
 @MainActor
 struct DirectUploadTests {
     private let serverURL = URL(string: TestHost.exampleURLString)!
@@ -45,11 +45,12 @@ struct DirectUploadTests {
             $0.uploadStaging = staging(files)
         }
 
-        await store.send(.filesDropped([
+        await store.send(.uploads(.filesDropped([
             URL(fileURLWithPath: TestPath.tmpAPhoto),
             URL(fileURLWithPath: TestPath.tmpBText),
-        ]))
-        await store.receive(\.directUploadStaged)
+        ])))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
         #expect(store.state.uploadReview == nil)
     }
@@ -63,8 +64,9 @@ struct DirectUploadTests {
             $0.uploadStaging = staging(files)
         }
 
-        await store.send(.filesDropped([URL(fileURLWithPath: TestPath.tmpAPhoto)]))
-        await store.receive(\.directUploadStaged)
+        await store.send(.uploads(.filesDropped([URL(fileURLWithPath: TestPath.tmpAPhoto)])))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
         #expect(store.state.uploadReview == nil)
     }
@@ -78,8 +80,9 @@ struct DirectUploadTests {
             $0.uploadStaging = staging(files)
         }
 
-        await store.send(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))
-        await store.receive(\.directUploadStaged)
+        await store.send(.uploads(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)]))))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
         #expect(store.state.uploadReview == nil)
     }
@@ -93,17 +96,17 @@ struct DirectUploadTests {
             $0.uploadStaging = staging([photo])
         }
 
-        await store.send(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)]))) {
+        await store.send(.uploads(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))) {
             $0.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
-        await store.receive(\.uploadReview.presented.stage) {
+        await store.receive(\.uploads.uploadReview.presented.stage) {
             $0.uploadReview?.preparingCount = 1
         }
-        await store.receive(\.uploadReview.presented.filePrepared) {
+        await store.receive(\.uploads.uploadReview.presented.filePrepared) {
             $0.uploadReview?.files.append(photo)
             $0.uploadReview?.preparingCount = 0
         }
-        await store.receive(\.uploadReview.presented.stagingBatchFinished)
+        await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
     }
 
     @Test("A dropped folder gets a folder of its own, as on the web: never merged into one of the same name")
@@ -125,9 +128,10 @@ struct DirectUploadTests {
             }
         }
 
-        await store.send(.filesDropped([URL(fileURLWithPath: "/tmp/\(trip)")]))
-        await store.receive(\.directUploadStaged)
+        await store.send(.uploads(.filesDropped([URL(fileURLWithPath: "/tmp/\(trip)")])))
+        await store.receive(\.uploads.directUploadStaged)
         let names = ["\(trip) (1)/a.jpg", "\(trip) (1)/Day 1/b.jpg", TestFile.bText]
+        await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested(zip(files, names).map { file, name in
             PendingUpload(
                 id: file.id,
@@ -159,8 +163,9 @@ struct DirectUploadTests {
             $0.uploadStaging = staging([])
         }
 
-        await store.send(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")]))
-        await store.receive(\.directUploadStaged) {
+        await store.send(.uploads(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")])))
+        await store.receive(\.uploads.directUploadStaged)
+        await store.receive(.uploads(.delegate(.stagingFailed))) {
             $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
             $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
         }

@@ -16,7 +16,7 @@ extension BrowseMoveAndUploadReviewTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
+        await store.send(.uploads(.uploadReview(.presented(.delegate(.cancelled))))) {
             $0.uploadReview = nil
         }
     }
@@ -35,7 +35,7 @@ extension BrowseMoveAndUploadReviewTests {
             $0.uploadStaging.discard = { urls in discarded.withValue { $0.append(urls) } }
         }
 
-        await store.send(.uploadReview(.presented(.delegate(.cancelled)))) {
+        await store.send(.uploads(.uploadReview(.presented(.delegate(.cancelled))))) {
             $0.uploadReview = nil
         }
         await store.finish()
@@ -48,7 +48,7 @@ extension BrowseMoveAndUploadReviewTests {
     #if os(iOS)
         @Test(
             "Beginning an upload opens the review sheet and stages every file into it",
-            .enabled(if: !BrowseFeature.shouldUploadDirectlyIntoFolder)
+            .enabled(if: !BrowseUploadsFeature.shouldUploadDirectlyIntoFolder)
         )
         func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
             let urls = [URL(fileURLWithPath: TestPath.tmpAPhoto), URL(fileURLWithPath: "/tmp/b.jpg")]
@@ -64,24 +64,24 @@ extension BrowseMoveAndUploadReviewTests {
                 }
             }
 
-            await store.send(.uploadSourcePicked(.documents(urls))) {
+            await store.send(.uploads(.uploadSourcePicked(.documents(urls)))) {
                 $0.uploadReview = UploadReviewFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     startingDestination: SampleName.documents
                 )
             }
-            await store.receive(\.uploadReview.presented.stage) {
+            await store.receive(\.uploads.uploadReview.presented.stage) {
                 $0.uploadReview?.preparingCount = 2
             }
-            await store.receive(\.uploadReview.presented.filePrepared) {
+            await store.receive(\.uploads.uploadReview.presented.filePrepared) {
                 $0.uploadReview?.files.append(first)
                 $0.uploadReview?.preparingCount = 1
             }
-            await store.receive(\.uploadReview.presented.filePrepared) {
+            await store.receive(\.uploads.uploadReview.presented.filePrepared) {
                 $0.uploadReview?.files.append(second)
                 $0.uploadReview?.preparingCount = 0
             }
-            await store.receive(\.uploadReview.presented.stagingBatchFinished)
+            await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
         }
     #endif
 }

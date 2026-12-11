@@ -174,7 +174,7 @@ struct BrowseDropRouterTests {
         #expect(actions == [
             .itemsDroppedOnFolder(ids: [TestPath.docsAPDF], folder: folder),
             .itemsDroppedFromOtherWindow([foreign], destination: folder.id),
-            .filesDroppedOnFolder([local], folder: folder),
+            .uploads(.filesDroppedOnFolder([local], folder: folder)),
         ])
     }
 
@@ -222,7 +222,7 @@ struct BrowseDropRouterTests {
             canUpload: true
         )
 
-        #expect(actions == [.filesDropped([local])])
+        #expect(actions == [.uploads(.filesDropped([local]))])
     }
 
     @Test("The background moves rows from another window into the folder on screen")

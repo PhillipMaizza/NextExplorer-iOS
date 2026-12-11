@@ -121,12 +121,7 @@ public struct BrowseFeature {
         case compressSelectionTapped
         case compressResponse(Result<FileItem, FilesClientError>)
         case downloadTapped(FileItem)
-        /// Files staged without the review sheet: a Mac drop or pick, or files shared from another
-        /// app when Settings says to upload them to the default folder without asking.
-        case directUploadStaged([PickedFile], destination: String, requested: Int)
         case searchResultEnclosingFolderTapped(SearchResultItem)
-        /// Files dropped on a folder row (Finder on a Mac, the Files app on an iPad).
-        case filesDroppedOnFolder([URL], folder: FileItem)
         /// Rows dragged in from another Browse window, moved into `destination`.
         case itemsDroppedFromOtherWindow([FileItem], destination: String)
         case selectModeToggled
@@ -157,13 +152,7 @@ public struct BrowseFeature {
         /// Pins every selected item that is not offline yet; when all of them are, unpins the ones
         /// the user pinned. Items offline only through a parent folder are left alone.
         case bulkOfflineTapped
-        case uploadSourcePicked(UploadReviewFeature.PickSource)
-        case filesDropped([URL])
-        /// Files another app shared in: opens the upload review here, or adds them to one already open.
-        case receiveSharedFiles([URL])
-        /// Shared files that go through the review sheet, starting in Settings' default folder.
-        case reviewSharedFiles([URL], startingAt: String?)
-        case uploadReview(PresentationAction<UploadReviewFeature.Action>)
+        case uploads(BrowseUploadsFeature.Action)
         case copyTapped(FileItem)
         case moveTapped(FileItem)
         case copyToTapped(FileItem)
@@ -291,8 +280,6 @@ public struct BrowseFeature {
     static let officeExtensionsCacheNamespace = "officeExtensions"
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
-    @Dependency(\.uploadStaging) var uploadStaging
-    @Dependency(\.uploadDefaults) var uploadDefaults
     @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.openURL) var openURL
     @Dependency(\.offlineFileStore) var offlineFileStore
@@ -303,31 +290,5 @@ public struct BrowseFeature {
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)
-    }
-}
-
-extension BrowseFeature {
-    func openUploadReview(
-        _ source: UploadReviewFeature.PickSource,
-        startingAt folder: String? = nil,
-        state: inout State
-    ) -> Effect<Action> {
-        state.uploadReview = UploadReviewFeature.State(
-            serverURL: state.serverURL,
-            startingDestination: folder.flatMap { $0.isEmpty ? nil : $0 } ?? state.directoryPath
-        )
-        return .send(.uploadReview(.presented(.stage(source))))
-    }
-
-    /// Stages the files and uploads them to `destination` straight away, no review sheet.
-    func stageDirectUpload(_ urls: [URL], destination: String) -> Effect<Action> {
-        let uploadStaging = uploadStaging
-        return .run { send in
-            var staged: [PickedFile] = []
-            for await file in uploadStaging.stageDocuments(urls) {
-                staged.append(file)
-            }
-            await send(.directUploadStaged(staged, destination: destination, requested: urls.count))
-        }
     }
 }

@@ -1,24 +1,4 @@
-import ComposableArchitecture
 import Foundation
-
-extension BrowseFeature {
-    func requestUploads(_ files: [PickedFile], destination: String, serverURL: URL) -> Effect<Action> {
-        let folders = Set(files.compactMap { UploadedFolder.root(of: $0.fileName) })
-        guard !folders.isEmpty else {
-            return .send(.delegate(.uploadRequested(UploadedFolder.pending(files, destination: destination))))
-        }
-        let filesClient = filesClient
-        return .run { send in
-            var reserved: [String: String] = [:]
-            for folder in folders.sorted() {
-                reserved[folder] = await (try? filesClient.reserveFolderUpload(serverURL, destination, folder)) ??
-                    folder
-            }
-            let renamed = files.map { UploadedFolder.renamed($0, reserved: reserved) }
-            await send(.delegate(.uploadRequested(UploadedFolder.pending(renamed, destination: destination))))
-        }
-    }
-}
 
 enum UploadedFolder {
     static let separator: Character = "/"

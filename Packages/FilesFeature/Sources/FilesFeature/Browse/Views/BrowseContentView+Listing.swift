@@ -145,15 +145,15 @@ extension BrowseContentView {
                 photosSelection: $photosSelection,
                 onDocumentsPicked: { urls in
                     guard !urls.isEmpty else { return }
-                    store.send(.uploadSourcePicked(.documents(urls)))
+                    store.send(.uploads(.uploadSourcePicked(.documents(urls))))
                 },
                 onPhotosPicked: { items in
                     guard !items.isEmpty else { return }
-                    store.send(.uploadSourcePicked(.photos(items)))
+                    store.send(.uploads(.uploadSourcePicked(.photos(items))))
                     photosSelection = []
                 },
                 onCameraCaptured: { url in
-                    store.send(.uploadSourcePicked(.camera(url)))
+                    store.send(.uploads(.uploadSourcePicked(.camera(url))))
                 }
             ))
         #if os(macOS)
@@ -161,7 +161,7 @@ extension BrowseContentView {
                 serverURL: store.serverURL,
                 scope: store.cacheScope,
                 isEnabled: store.canUploadHere && !store.isSelecting,
-                onDrop: { urls in store.send(.filesDropped(urls)) },
+                onDrop: { urls in store.send(.uploads(.filesDropped(urls))) },
                 onDropItems: { items in
                     guard !store.directoryPath.isEmpty else { return }
                     store.send(.itemsDroppedFromOtherWindow(items, destination: store.directoryPath))
