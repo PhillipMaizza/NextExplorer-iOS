@@ -33,6 +33,9 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   view folder           a new feature package file declaring a View outside a Views folder
                         (both view rules skip the files listed in Scripts/view-rules-baseline.json,
                         code that predates them; the list only shrinks)
+  child reducer call   a feature package line where a parent builds a child reducer and calls its method
+                        (`FooFeature().load(...)`): send the child an input action and hear back through
+                        delegates; files in Scripts/child-calls-baseline.json predate it, the list only shrinks
   key material          a private key, App Store Connect key, GitHub token or signing file
   denylisted term       a term listed in .git/info/house-rules-denylist (local only, never committed);
                         a line "!prefix" there exempts paths starting with prefix
@@ -117,6 +120,8 @@ BYTE_STREAM = re.compile(r"URLSession\.bytes|\.bytes\((for|from):")
 RIGHT_CLICK = re.compile(r"\.rightClick\(\)")
 MAC_UI_HELPERS = "NextExplorerUITests/MacUITestCase.swift"
 VIEW_BASELINE = set(json.loads((ROOT / "Scripts/view-rules-baseline.json").read_text())) if (ROOT / "Scripts/view-rules-baseline.json").exists() else set()
+CHILD_BASELINE = set(json.loads((ROOT / "Scripts/child-calls-baseline.json").read_text())) if (ROOT / "Scripts/child-calls-baseline.json").exists() else set()
+CHILD_CALL = re.compile(r"\b[A-Z]\w*Feature\(\)\.[a-z]\w*\(")
 VIEW_RULE_MESSAGES = ("reads a dependency", "leaf view takes a store", "ad hoc Binding", "outside a Views folder")
 FEATURE_SOURCES = re.compile(r"^Packages/\w+Feature/Sources/")
 LEAF_VIEW_FILE = re.compile(r"(Row|Cell|Tile|Card|Button|Chip|Badge|Label|Header|Item)s?\w*\.swift$")
@@ -245,6 +250,8 @@ def check_lines(path, lines, content, denylist):
                 findings.append(f"{where}: leaf view takes a store, pass values and closures: {text.strip()}")
             if AD_HOC_BINDING.search(code) and "StoreOf<" in content:
                 findings.append(f"{where}: ad hoc Binding beside a store, use $store or @Presents: {text.strip()}")
+        if is_source(path) and FEATURE_SOURCES.match(path) and path not in CHILD_BASELINE and CHILD_CALL.search(code_of(text)):
+            findings.append(f"{where}: parent calls a child reducer's method, send the child an input action: {text.strip()}")
         if KEY_MATERIAL.search(text):
             findings.append(f"{where}: looks like key material")
         if not path.startswith(exempt):
@@ -354,6 +361,15 @@ def check_view_baseline(sources):
         f"{path}: no longer needs its view rules allowance"
         for path in sorted(VIEW_BASELINE)
         if path not in sources or not view_rule_findings(path, sources[path])
+    ]
+
+
+def check_child_baseline(sources):
+    """Baseline entries whose file is gone or no longer calls a child reducer: the list only shrinks."""
+    return [
+        f"{path}: no longer needs its child call allowance"
+        for path in sorted(CHILD_BASELINE)
+        if path not in sources or not any(CHILD_CALL.search(code_of(line)) for line in sources[path].splitlines())
     ]
 
 
@@ -587,6 +603,7 @@ def main():
         sources = {path: blob(f"HEAD:{path}") or "" for path in swift}
         findings += check_all_flags(sources)
         findings += check_view_baseline(sources)
+        findings += check_child_baseline(sources)
         findings += check_comments(changed, "HEAD")
         for sha in git("rev-list", "--no-merges", f"{base}..HEAD").split():
             for finding in check_commit_message(git("log", "-1", "--format=%B", sha), denylist):

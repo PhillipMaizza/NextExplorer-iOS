@@ -31,6 +31,18 @@ VIEW_FILE = "Packages/AuthFeature/Sources/AuthFeature/Views/LoginRow.swift"
 VIEW_CONTENT = "struct LoginRow: View {\n}\n"
 
 
+class ChildCallTests(unittest.TestCase):
+    PATH = "Packages/FilesFeature/Sources/FilesFeature/Browse/Reducers/BrowseSomethingNewFeature.swift"
+
+    def test_a_parent_calling_a_child_reducer_method_is_found(self):
+        found = lines_of(self.PATH, "return BrowseDeleteFeature().ask(&state.deleteContext)")
+        self.assertTrue(any("child reducer" in line for line in found))
+
+    def test_composing_a_child_and_sending_it_an_action_pass(self):
+        found = lines_of(self.PATH, "Scope(state: \\.deleteContext, action: \\.delete) { BrowseDeleteFeature() }", "return .send(.delete(.askButtonTapped))")
+        self.assertFalse(any("child reducer" in line for line in found))
+
+
 class AgnosticViewTests(unittest.TestCase):
     def test_a_view_reading_a_dependency_is_found(self):
         found = lines_of(VIEW_FILE, "@Dependency(\\.date) var date", content=VIEW_CONTENT)
