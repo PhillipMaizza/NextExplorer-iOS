@@ -167,7 +167,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
                 $0.path[id: pathIDs[index]]?.access = access
             }
             await store.receive(.path(.element(id: pathIDs[index], action: .delegate(.listingAnswered(.ok)))))
-            await store.receive(\.path[id: pathIDs[index]].offlineAvailabilityComputed)
+            await store.receive(\.path[id: pathIDs[index]].offline.offlineAvailabilityComputed)
         }
         await store.finish()
 

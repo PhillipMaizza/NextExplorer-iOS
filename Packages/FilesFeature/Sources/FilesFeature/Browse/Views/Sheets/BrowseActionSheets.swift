@@ -311,8 +311,8 @@ struct BrowseListSheets: ViewModifier {
             .dsSheet(isPresented: newFileBinding) { newFileSheet }
             .offlineRemovalAlert(
                 store.previewItem == nil ? store.offlineRemoval : nil,
-                onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
-                onCancel: { store.send(.offlineRemovalCancelled) }
+                onConfirm: { store.send(.offline(.offlineRemovalConfirmed), animation: DSMotion.listDiff) },
+                onCancel: { store.send(.offline(.offlineRemovalCancelled)) }
             )
         #if os(iOS)
             .keptFilesShareSheet(store.keptShare) { store.send(.keptShareDismissed) }

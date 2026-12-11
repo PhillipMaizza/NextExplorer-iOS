@@ -268,7 +268,7 @@ struct BrowseFavoritesTests {
             $0.access = BrowseTestSupport.readOnlyAccess
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await store.finish()
     }
 }

@@ -57,7 +57,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -99,7 +99,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offlineAvailabilityComputed) { $0.offlineItemIDs = [cachedItem.id] }
+        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offlineItemIDs = [cachedItem.id] }
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -161,7 +161,7 @@ struct BrowseOfflineCacheTests {
             $0.isShowingCachePaint = false
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -191,7 +191,7 @@ struct BrowseOfflineCacheTests {
             $0.access = access
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -215,7 +215,7 @@ struct BrowseOfflineCacheTests {
             $0.access = access
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
     }
 
     @Test("A saved copy that arrives after the live listing is dropped")

@@ -45,10 +45,11 @@ struct BrowseKeptFolderEmptiedTests {
                 emptiedFolderName: TestFolder.docs
             )
         }
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = []
         }
+        await store.receive(\.offline.delegate.keptFolderEmptied)
         await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsLowercase)))
         await store.receive(.delegate(.keptFolderEmptied(removedPaths: [TestPath.docsLowercase])))
     }
@@ -73,9 +74,11 @@ struct BrowseKeptFolderEmptiedTests {
         await store.send(.offlineToggleTapped(photo)) {
             $0.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
         }
-        await store.send(.offlineRemovalConfirmed) {
+        await store.send(.offline(.offlineRemovalConfirmed)) {
             $0.offlineRemoval = nil
             $0.offlineItemIDs = [notes.id]
+        }
+        await store.receive(\.offline.delegate.takenOff) {
             $0.items = [notes]
         }
         await store.receive(.delegate(.offlineUnpinRequested(path: photo.id)))

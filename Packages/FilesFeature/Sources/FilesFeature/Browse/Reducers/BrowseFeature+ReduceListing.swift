@@ -35,57 +35,29 @@ extension BrowseFeature {
             state.searchOnDeviceIDs = ids
             return .none
 
-        case let .offlineAvailabilityComputed(all, pinned):
-            // A search hit open in the preview is not in the listing this was worked out from:
-            // its marks stay, or its preview would offer to keep a file that already is.
-            var all = all
-            var pinned = pinned
-            if state.isPreviewOutsideListing, let hit = state.previewItem?.id, state.items[id: hit] == nil {
-                if state.offlineItemIDs.contains(hit) {
-                    all.insert(hit)
-                }
-                if state.offlinePinnedItemIDs.contains(hit) {
-                    pinned.insert(hit)
-                }
-            }
-            state.offlineItemIDs = all
-            state.offlinePinnedItemIDs = pinned
-            return .none
-
-        case .offlineRemovalCancelled:
-            state.offlineRemoval = nil
-            return .none
-
         default:
             return reduceOfflineRemoval(&state, action)
         }
     }
 
+    private func unpins(_ paths: [String], _ state: inout State) -> Effect<Action> {
+        state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !Self.isTakenOff($0, by: paths) }
+        return .merge(paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) })
+    }
+
     func reduceOfflineRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .offlineRemovalConfirmed:
-            guard let request = state.offlineRemoval else { return .none }
-            state.offlineRemoval = nil
-            state.offlineItemIDs.subtract(request.paths)
-            state.offlinePinnedItemIDs.subtract(request.paths)
-            state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !Self.isTakenOff($0, by: request.paths) }
-            // A removed folder takes the files kept through it off the device too, except one
-            // pinned on its own, which stays.
-            state.offlineItemIDs = state.offlineItemIDs.filter { id in
-                state.offlinePinnedItemIDs.contains(id) || !request.paths.contains { id.hasPrefix($0 + "/") }
-            }
-            let unpins = Effect<Action>.merge(
-                request.paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) }
-            )
+        case let .offline(.delegate(.keptFolderEmptied(paths))):
             // The folder on screen came off with its last items: back to where it was opened from.
-            if request.emptiedFolderName != nil {
-                return .concatenate(
-                    unpins,
-                    .send(.delegate(.keptFolderEmptied(removedPaths: request.paths)))
-                )
-            }
+            return .concatenate(
+                unpins(paths, &state),
+                .send(.delegate(.keptFolderEmptied(removedPaths: paths)))
+            )
+
+        case let .offline(.delegate(.takenOff(paths))):
+            let unpins = unpins(paths, &state)
             if state.isKeptOffline {
-                Self.dropTakenOff(request.paths, from: &state)
+                Self.dropTakenOff(paths, from: &state)
                 listingChanged(&state)
             }
             return unpins

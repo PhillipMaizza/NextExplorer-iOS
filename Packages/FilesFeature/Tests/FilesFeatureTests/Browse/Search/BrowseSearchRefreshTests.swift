@@ -67,7 +67,7 @@ struct BrowseSearchRefreshTests {
             $0.searchResults = [photoMatch]
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.searchResultsResponse) {
             $0.searchAnsweredTerm = TestSearch.term
@@ -93,7 +93,7 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
         #expect(queries.value.isEmpty)
@@ -118,7 +118,7 @@ struct BrowseSearchRefreshTests {
             $0.searchResults = [photoMatch]
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(queries.value.isEmpty)
     }
 
@@ -206,7 +206,7 @@ struct BrowseSearchRefreshTests {
             $0.access = BrowseTestSupport.readOnlyAccess
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         search.open()
         await store.receive(\.searchResultsResponse) {
             $0.searchPhase = .loaded

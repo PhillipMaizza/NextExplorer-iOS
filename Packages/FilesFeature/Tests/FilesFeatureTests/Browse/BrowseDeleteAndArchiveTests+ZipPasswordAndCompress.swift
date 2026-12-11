@@ -119,7 +119,7 @@ extension BrowseDeleteAndArchiveTests {
             $0.phase = .loaded
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true

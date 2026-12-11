@@ -24,12 +24,10 @@ public struct BrowseFeature {
         /// The results changed, or what is kept offline did: find which results are on the device.
         case searchOnDeviceInputsChanged
         case searchOnDeviceComputed(Set<String>)
-        case offlineAvailabilityComputed(all: Set<String>, pinned: Set<String>)
+        case offline(BrowseOfflineFeature.Action)
         /// Pin the item for offline use, or unpin it when the user pinned it already. An item that is
         /// offline only through a pinned parent folder does nothing.
         case offlineToggleTapped(FileItem)
-        case offlineRemovalConfirmed
-        case offlineRemovalCancelled
         /// A screen above this one took `paths` off the device: an Offline tab screen stops listing them.
         case keptItemsRemoved(paths: [String])
         case itemsResponse(Result<BrowseResult, FilesClientError>)

@@ -78,7 +78,7 @@ struct BrowseSearchHitOfflineTests {
         state.offlinePinnedItemIDs = [opened.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.offlineAvailabilityComputed(all: [], pinned: []))
+        await store.send(.offline(.offlineAvailabilityComputed(all: [], pinned: [])))
     }
 
     @Test("Once the hit's preview is closed, a recompute drops its marks")
@@ -87,7 +87,7 @@ struct BrowseSearchHitOfflineTests {
         state.offlineItemIDs = [opened.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.offlineAvailabilityComputed(all: [], pinned: [])) {
+        await store.send(.offline(.offlineAvailabilityComputed(all: [], pinned: []))) {
             $0.offlineItemIDs = []
         }
     }

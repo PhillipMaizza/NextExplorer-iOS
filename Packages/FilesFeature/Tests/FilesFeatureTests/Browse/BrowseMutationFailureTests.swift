@@ -68,7 +68,7 @@ struct BrowseMutationFailureTests {
         }
         await store.receive(.delegate(.listingAnswered(.ok)))
         if !listing.isEmpty {
-            await store.receive(\.offlineAvailabilityComputed)
+            await store.receive(\.offline.offlineAvailabilityComputed)
         }
         favorites.open()
         await store.receive(\.favoritesResponse) {

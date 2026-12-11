@@ -41,8 +41,8 @@ struct BrowsePreviewRouter: View {
                 .environment(\.canExportPreview, store.state.actions(for: item).canExport)
                 .offlineRemovalAlert(
                     store.offlineRemoval,
-                    onConfirm: { store.send(.offlineRemovalConfirmed, animation: DSMotion.listDiff) },
-                    onCancel: { store.send(.offlineRemovalCancelled) }
+                    onConfirm: { store.send(.offline(.offlineRemovalConfirmed), animation: DSMotion.listDiff) },
+                    onCancel: { store.send(.offline(.offlineRemovalCancelled)) }
                 )
         #endif
     }

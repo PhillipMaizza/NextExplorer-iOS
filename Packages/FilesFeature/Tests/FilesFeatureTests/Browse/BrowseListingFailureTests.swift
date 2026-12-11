@@ -79,7 +79,7 @@ struct BrowseListingFailureTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -107,7 +107,7 @@ struct BrowseListingFailureTests {
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
             $0.dataSource = .cached(fetchedAt: MockDate.date)
         }
-        await store.receive(\.offlineAvailabilityComputed)
+        await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(store.state.failureGuide == nil)
         favorites.open()
         await store.receive(\.favoritesResponse) {

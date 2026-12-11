@@ -137,7 +137,7 @@ extension BrowseTabFeatureTests {
             $0.path[id: id]?.arrivalChecksLeft = 0
         }
         await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok)))))
-        await store.receive(\.path[id: id].offlineAvailabilityComputed)
+        await store.receive(\.path[id: id].offline.offlineAvailabilityComputed)
         try await favoritesCalls.arrival(1)
         favoritesCalls.release(1)
         await store.receive(\.path[id: id].favoritesResponse) {
