@@ -196,7 +196,7 @@ struct SettingsView: View {
     private func offlineDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
             state: \.offlineManage,
-            action: \.offlineManage
+            action: \.offline.offlineManage
         )) { manageStore in
             OfflineManageView(store: manageStore)
         }
@@ -277,8 +277,8 @@ struct SettingsView: View {
             message: L10n.Offline.removeConfirmMessage,
             confirmTitle: L10n.Offline.removeConfirm,
             role: .destructive,
-            onConfirm: { store.send(.removeOfflineConfirmed) },
-            onDismiss: { store.send(.removeOfflineCancelled) }
+            onConfirm: { store.send(.offline(.removeOfflineConfirmed)) },
+            onDismiss: { store.send(.offline(.removeOfflineCancelled)) }
         )
     }
 
@@ -300,7 +300,10 @@ struct SettingsView: View {
             .modifier(TipJarPresentation(store: store, host: .settings))
             .modifier(SettingsSavedToast(store: store))
             .modifier(FolderPickerSheets(store: store))
-            .sheet(item: $store.scope(state: \.offlineSelection, action: \.offlineSelection)) { selectionStore in
+            .sheet(item: $store.scope(
+                state: \.offlineSelection,
+                action: \.offline.offlineSelection
+            )) { selectionStore in
                 if isRegularLayout {
                     RegularOfflineSelectionSheet(store: selectionStore)
                 } else {
@@ -315,7 +318,7 @@ struct SettingsView: View {
             }
             .onChange(of: store.offlineProgress.phase) { _, phase in
                 if phase == .completed {
-                    store.send(.refreshOfflineSize)
+                    store.send(.offline(.refreshOfflineSize))
                 }
             }
     }

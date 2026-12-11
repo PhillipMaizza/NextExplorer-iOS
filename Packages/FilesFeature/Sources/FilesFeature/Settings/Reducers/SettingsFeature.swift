@@ -213,18 +213,6 @@ public struct SettingsFeature {
         case promptDismissed(State.Prompt)
         case macWindowAppeared
         case macWindowDisappeared
-        case offlineDownloadButtonTapped
-        case offlineSelection(PresentationAction<OfflineSelectionFeature.Action>)
-        case offlineManageButtonTapped
-        case offlineManage(PresentationAction<OfflineManageFeature.Action>)
-        case cancelOfflineDownloadTapped
-        case openDownloadQueueTapped
-        case resyncOfflineTapped
-        case removeOfflineTapped
-        case removeOfflineCancelled
-        case removeOfflineConfirmed
-        case refreshOfflineSize
-        case offlineSizeResponse(Int64)
         case tipJarButtonTapped
         case tipThanked
         case tipJar(PresentationAction<TipJarFeature.Action>)
@@ -237,6 +225,7 @@ public struct SettingsFeature {
         case serverInfo(ServerInfoFeature.Action)
         case preferences(FilePreferencesFeature.Action)
         case storage(LocalStorageFeature.Action)
+        case offline(OfflineSettingsFeature.Action)
         case signOutButtonTapped
         case cancelSignOutTapped
         case confirmSignOutTapped
@@ -274,10 +263,9 @@ public struct SettingsFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.clientCertificateClient) var clientCertificateClient
 
-    enum CancelID: Hashable { case offlineSize, authMethods, authStatus }
+    enum CancelID: Hashable { case authMethods, authStatus }
 
     public init() {}
 
@@ -293,6 +281,9 @@ public struct SettingsFeature {
         }
         Scope(state: \.storageContext, action: \.storage) {
             LocalStorageFeature()
+        }
+        Scope(state: \.offlineContext, action: \.offline) {
+            OfflineSettingsFeature()
         }
         Reduce(reduceSettings)
             .ifLet(\.$userManagement, action: \.userManagement) {
@@ -315,12 +306,6 @@ public struct SettingsFeature {
             }
             .ifLet(\.$accessRules, action: \.accessRules) {
                 AccessRulesFeature()
-            }
-            .ifLet(\.$offlineSelection, action: \.offlineSelection) {
-                OfflineSelectionFeature()
-            }
-            .ifLet(\.$offlineManage, action: \.offlineManage) {
-                OfflineManageFeature()
             }
             .ifLet(\.$clientCertificate, action: \.clientCertificate) {
                 ClientCertificateFeature()

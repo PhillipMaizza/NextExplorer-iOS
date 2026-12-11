@@ -181,7 +181,7 @@ struct SettingsMenuSection<Footer: View>: View {
             if store.isOfflineOnItsOwnPage {
                 onOpen(.offline)
             } else {
-                store.send(.offlineDownloadButtonTapped)
+                store.send(.offline(.offlineDownloadButtonTapped))
             }
         case .administration: onOpen(.administration)
         case .users: store.send(.userManagementButtonTapped)

@@ -104,7 +104,10 @@
                 SettingsPaneBody(store: store, category: category) { store.send(.licensesTapped) }
             }
             .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
-            .navigationDestination(item: $store.scope(state: \.offlineManage, action: \.offlineManage)) { manageStore in
+            .navigationDestination(item: $store.scope(
+                state: \.offlineManage,
+                action: \.offline.offlineManage
+            )) { manageStore in
                 RegularOfflineManagePane(store: manageStore)
             }
         }

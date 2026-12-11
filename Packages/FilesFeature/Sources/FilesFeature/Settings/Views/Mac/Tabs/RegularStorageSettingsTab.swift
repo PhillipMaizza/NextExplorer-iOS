@@ -134,18 +134,18 @@ struct RegularStorageSettingsTab: View {
                 FormRow {
                     if progress.phase == .waitingForNetwork {
                         OfflineWaitingNote(
-                            onResync: store.offlineSize > 0 ? { store.send(.resyncOfflineTapped) } : nil
+                            onResync: store.offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
                         )
                     } else {
                         Spacer(minLength: .zero)
                     }
                 } control: {
-                    Button(L10n.Offline.settingsRow) { store.send(.offlineDownloadButtonTapped) }
+                    Button(L10n.Offline.settingsRow) { store.send(.offline(.offlineDownloadButtonTapped)) }
                         .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
             if !progress.isActive, store.offlineSize > 0 {
-                Button { store.send(.offlineManageButtonTapped) } label: {
+                Button { store.send(.offline(.offlineManageButtonTapped)) } label: {
                     FormRow(L10n.Offline.manageRow) {
                         IconKit.chevronRight
                             .imageScale(.small)
@@ -168,9 +168,9 @@ struct RegularStorageSettingsTab: View {
                         #if os(macOS)
                             MacMainWindow.bringForward()
                         #endif
-                        store.send(.openDownloadQueueTapped)
+                        store.send(.offline(.openDownloadQueueTapped))
                     },
-                    onCancel: { store.send(.cancelOfflineDownloadTapped) }
+                    onCancel: { store.send(.offline(.cancelOfflineDownloadTapped)) }
                 )
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
@@ -181,10 +181,10 @@ struct RegularStorageSettingsTab: View {
             if !progress.isActive, store.offlineSize > 0 {
                 FormRow {
                     HStack(spacing: .space8) {
-                        Button(L10n.Offline.resyncRow) { store.send(.resyncOfflineTapped) }
+                        Button(L10n.Offline.resyncRow) { store.send(.offline(.resyncOfflineTapped)) }
                             .buttonStyle(.regularDS(.secondary, size: .small))
                         Button(L10n.Offline.removeRow, role: .destructive) {
-                            store.send(.removeOfflineTapped)
+                            store.send(.offline(.removeOfflineTapped))
                         }
                         .buttonStyle(.regularDS(.secondary, size: .small))
                     }

@@ -199,7 +199,7 @@ extension SettingsFeature {
             return reduceMacWindow(&state, action)
 
         default:
-            return reduceAdminPaneLeftAndOfflineDownloadButtonTapped(&state, action)
+            return reduceAdminPaneLeftAndOfflineDelegates(&state, action)
         }
     }
 }

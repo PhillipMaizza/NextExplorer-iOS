@@ -68,7 +68,7 @@
                     .toolbar(removing: .title)
                     .navigationDestination(item: $store.scope(
                         state: \.offlineManage,
-                        action: \.offlineManage
+                        action: \.offline.offlineManage
                     )) { manageStore in
                         RegularOfflineManagePane(store: manageStore)
                     }

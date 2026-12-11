@@ -9,7 +9,7 @@ import NetworkClient
 import ShareUploads
 
 extension SettingsFeature {
-    func reduceAdminPaneLeftAndOfflineDownloadButtonTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceAdminPaneLeftAndOfflineDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .adminPaneLeft(pane):
             switch pane {
@@ -28,74 +28,37 @@ extension SettingsFeature {
             }
             return .none
 
-        case .offlineDownloadButtonTapped:
-            state.offlineSelection = OfflineSelectionFeature.State(serverURL: state.serverURL)
-            return .none
-
-        case let .offlineSelection(.presented(.delegate(.confirmed(items)))):
-            state.offlineSelection = nil
+        case let .offline(.delegate(.startOfflineDownload(items))):
             return .send(.delegate(.startOfflineDownload(items)))
 
-        case .offlineSelection(.presented(.delegate(.cancelled))):
-            state.offlineSelection = nil
-            return .none
+        case .offline(.delegate(.cancelOfflineDownload)):
+            return .send(.delegate(.cancelOfflineDownload))
 
-        case .offlineSelection:
-            return .none
+        case .offline(.delegate(.openDownloadQueue)):
+            return .send(.delegate(.openDownloadQueue))
 
-        case .offlineManageButtonTapped:
-            state.offlineManage = OfflineManageFeature.State()
-            return .none
+        case .offline(.delegate(.resyncOffline)):
+            return .send(.delegate(.resyncOffline))
 
-        case .offlineManage(.presented(.delegate(.changed))):
-            return .merge(.send(.refreshOfflineSize), .send(.delegate(.offlineRootsRemoved)))
+        case .offline(.delegate(.removeOfflineFiles)):
+            return .send(.delegate(.removeOfflineFiles))
 
-        case .offlineManage:
+        case .offline(.delegate(.offlineRootsRemoved)):
+            return .send(.delegate(.offlineRootsRemoved))
+
+        case .offline:
             return .none
 
         default:
-            return reduceCancelOfflineDownloadTappedAndOpenDownloadQueueTapped(&state, action)
+            return reduceTipJarButtonAndPagesChanged(&state, action)
         }
     }
 
-    func reduceCancelOfflineDownloadTappedAndOpenDownloadQueueTapped(
+    func reduceTipJarButtonAndPagesChanged(
         _ state: inout State,
         _ action: Action
     ) -> Effect<Action> {
         switch action {
-        case .cancelOfflineDownloadTapped:
-            return .send(.delegate(.cancelOfflineDownload))
-
-        case .openDownloadQueueTapped:
-            return .send(.delegate(.openDownloadQueue))
-
-        case .resyncOfflineTapped:
-            return .send(.delegate(.resyncOffline))
-
-        case .removeOfflineTapped:
-            state.removeOfflinePhase = .confirming
-            return .none
-
-        case .removeOfflineCancelled:
-            state.removeOfflinePhase = .idle
-            return .none
-
-        case .removeOfflineConfirmed:
-            state.removeOfflinePhase = .idle
-            state.offlineSize = 0
-            return .send(.delegate(.removeOfflineFiles))
-
-        case .refreshOfflineSize:
-            let offlineFileStore = offlineFileStore
-            return .run { send in
-                await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
-            }
-            .cancellable(id: CancelID.offlineSize, cancelInFlight: true)
-
-        case let .offlineSizeResponse(size):
-            state.offlineSize = size
-            return .none
-
         case .tipJarButtonTapped:
             state.tipJar = TipJarFeature.State()
             return .none

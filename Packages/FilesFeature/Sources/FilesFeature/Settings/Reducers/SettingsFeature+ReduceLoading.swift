@@ -20,14 +20,10 @@ extension SettingsFeature {
     }
 
     func startupChecks(_ state: State) -> Effect<Action> {
-        let offlineFileStore = offlineFileStore
-        let checkOfflineSize = Effect<Action>.run { send in
-            await send(.offlineSizeResponse(offlineFileStore.totalSizeBytes()))
-        }
         let loadUploadDefaults = Effect<Action>.send(.uploadDefaults(.onAppear))
         return .merge(
             LocalStorageFeature().load(state.storageContext).map(Action.storage),
-            checkOfflineSize,
+            OfflineSettingsFeature().load().map(Action.offline),
             clientCertificateLookup(state),
             loadUploadDefaults
         )
