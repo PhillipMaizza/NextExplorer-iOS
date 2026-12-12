@@ -149,5 +149,41 @@
 
             await store.send(.printButtonTapped)
         }
+
+        @Test(
+            "View as Text is offered for text and source files and for names with no extension, not for others",
+            arguments: [
+                ("notes.txt", true),
+                ("main.swift", true),
+                ("Makefile", true),
+                ("photo.png", false),
+                ("report.pdf", false),
+                ("data.zzunknown", false),
+            ]
+        )
+        func viewAsTextFollowsTheFileType(name: String, canView: Bool) {
+            let state = OpenWithFeature.State(source: .local(URL(fileURLWithPath: "/device/\(name)")), apps: nil)
+
+            #expect(state.canViewAsText == canView)
+        }
+
+        @Test("A file with no name cannot be viewed as text")
+        func anUnavailableSourceCannotBeViewedAsText() {
+            #expect(!OpenWithFeature.State(source: .unavailable, apps: nil).canViewAsText)
+        }
+
+        @Test("Working and failed phases are reported for the spinner and the message")
+        func phasesDriveTheSpinnerAndTheMessage() {
+            var state = OpenWithFeature.State(source: .unavailable, apps: nil)
+            #expect(!state.isWorking)
+            #expect(state.errorMessage == nil)
+
+            state.phase = .working
+            #expect(state.isWorking)
+
+            state.phase = .failed
+            #expect(!state.isWorking)
+            #expect(state.errorMessage == L10n.OpenWith.failed)
+        }
     }
 #endif

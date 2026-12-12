@@ -3,6 +3,7 @@ import CoreModels
 @testable import FilesFeature
 import FolderPickerFeature
 import Foundation
+import Localization
 import ShareUploads
 import Testing
 import TestUtils
@@ -132,5 +133,19 @@ struct UploadDefaultsFeatureTests {
         await store.send(.shouldUploadWithoutAskingChanged(false)) { $0.defaults.shouldUploadWithoutAsking = false }
 
         #expect(saves.value == [Saved(accountID: TestAccountID.alice, defaults: UploadDefaults())])
+    }
+}
+
+extension UploadDefaultsFeatureTests {
+    @Test("The default folder row shows the path, or None when there is no folder or an empty path", arguments: [
+        (String?.none, L10n.Settings.uploadDefaultsFolderNone),
+        ("", L10n.Settings.uploadDefaultsFolderNone),
+        ("Inbox", "Inbox"),
+    ])
+    func folderTitleShowsThePathOrNone(path: String?, title: String) {
+        var state = UploadDefaultsFeature.State(serverURL: TestHost.serverURL, accountID: TestAccountID.alice)
+        state.defaults.folderPath = path
+
+        #expect(state.folderTitle == title)
     }
 }
