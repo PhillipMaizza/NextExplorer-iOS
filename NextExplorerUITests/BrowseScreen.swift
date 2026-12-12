@@ -5,7 +5,25 @@ import XCTest
 struct BrowseScreen {
     let app: XCUIApplication
     func folderNavigationBar(_ name: String) -> XCUIElement {
-        app.navigationBars[name].firstMatch
+        UITestDevice.isPad ? app.staticTexts[name] : app.navigationBars[name].firstMatch
+    }
+
+    func listedRow(_ name: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "\(name), ")).firstMatch
+    }
+
+    var backButton: XCUIElement {
+        UITestDevice.isPad ? app.buttons["BackButton"] : app.navigationBars.buttons.firstMatch
+    }
+
+    var searchButton: XCUIElement {
+        app.labeledButton(L10n.Common.search)
+    }
+
+    func revealSearchField() {
+        if UITestDevice.isPad, !searchField.exists {
+            searchButton.tap()
+        }
     }
 
     var searchField: XCUIElement {
@@ -45,8 +63,14 @@ struct BrowseScreen {
         )).firstMatch
     }
 
-    var newFolderMenuItem: XCUIElement {
+    var newMenu: XCUIElement {
         app.labeledButton(L10n.Browse.actionNewFolder)
+    }
+
+    var newFolderMenuItem: XCUIElement {
+        UITestDevice.isPad
+            ? app.collectionViews.buttons.labeled(L10n.Browse.actionNewFolder)
+            : app.labeledButton(L10n.Browse.actionNewFolder)
     }
 
     var newFolderNameField: XCUIElement {
@@ -74,7 +98,7 @@ struct BrowseScreen {
     }
 
     var cancelButton: XCUIElement {
-        app.labeledButton(L10n.Common.cancel)
+        app.labeledButton(UITestDevice.isPad ? L10n.Common.done : L10n.Common.cancel)
     }
 
     var pasteMenuItem: XCUIElement {
@@ -102,11 +126,19 @@ struct BrowseScreen {
     }
 
     var copyProgressPill: XCUIElement {
-        app.labeledButton(L10n.Browse.progressCopying)
+        progressPill(L10n.Browse.progressCopying)
     }
 
     var deleteProgressPill: XCUIElement {
-        app.labeledButton(L10n.Browse.progressDeleting)
+        progressPill(L10n.Browse.progressDeleting)
+    }
+
+    private func progressPill(_ title: String) -> XCUIElement {
+        UITestDevice.isPad ? app.staticTexts.labeled(title) : app.labeledButton(title)
+    }
+
+    var progressCancelButton: XCUIElement {
+        app.labeledButton(L10n.Common.cancel)
     }
 
     var availableOfflineAction: XCUIElement {
@@ -158,7 +190,9 @@ struct BrowseScreen {
     }
 
     var separatorNameError: XCUIElement {
-        app.staticTexts[L10n.Browse.nameErrorSeparators]
+        UITestDevice.isPad
+            ? app.staticTexts.containing(L10n.Browse.nameErrorSeparators)
+            : app.staticTexts[L10n.Browse.nameErrorSeparators]
     }
 
     var addToFavoritesAction: XCUIElement {
@@ -183,6 +217,10 @@ struct BrowseScreen {
 
     var sortMenuItem: XCUIElement {
         app.labeledButton(L10n.Common.sort)
+    }
+
+    var nameColumnHeader: XCUIElement {
+        app.labeledButton(L10n.Sort.name)
     }
 
     var sortSheetTitle: XCUIElement {

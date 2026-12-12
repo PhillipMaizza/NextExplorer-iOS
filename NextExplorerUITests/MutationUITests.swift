@@ -8,12 +8,8 @@
         func testNewFolderRefusesBadNamesAndCreatesAGoodOne() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
-            XCTAssertTrue(browse.item(Fixture.folder).waitToAppear())
-            // New Folder only appears below root; pushing can drop the first tap, so retry until the
-            // folder's navigation bar proves the push landed.
-            openMenu({ browse.item(Fixture.folder).tap() }, until: browse.folderNavigationBar(Fixture.folder))
-            openMenu({ browse.uploadMenu.tap() }, until: browse.newFolderMenuItem)
-            browse.newFolderMenuItem.tap()
+            openFolder(Fixture.folder, in: browse)
+            openNewFolderSheet(in: browse)
             XCTAssertTrue(browse.newFolderNameField.waitToAppear())
 
             browse.newFolderNameField.clearAndType("a/b")

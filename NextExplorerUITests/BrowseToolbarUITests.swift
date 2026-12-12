@@ -24,12 +24,16 @@
                 "Name ascending should place Documents before Photos"
             )
 
-            openMenu({ browse.moreMenu.tap() }, until: browse.sortMenuItem)
-            browse.sortMenuItem.tap()
-            XCTAssertTrue(browse.sortSheetTitle.waitToAppear(), "Sort sheet should open")
-            browse.sortDescendingOption.tap()
-            browse.sortSheetClose.tap()
-            XCTAssertTrue(browse.sortSheetTitle.waitToVanish(), "Sort sheet should close")
+            if UITestDevice.isPad {
+                browse.nameColumnHeader.tap()
+            } else {
+                openMenu({ browse.moreMenu.tap() }, until: browse.sortMenuItem)
+                browse.sortMenuItem.tap()
+                XCTAssertTrue(browse.sortSheetTitle.waitToAppear(), "Sort sheet should open")
+                browse.sortDescendingOption.tap()
+                browse.sortSheetClose.tap()
+                XCTAssertTrue(browse.sortSheetTitle.waitToVanish(), "Sort sheet should close")
+            }
 
             XCTAssertTrue(photos.waitToAppear())
             XCTAssertTrue(
@@ -37,7 +41,9 @@
                 "Name descending should place Photos before Documents"
             )
 
-            openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
+            if !UITestDevice.isPad {
+                openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
+            }
             browse.gridViewToggle.tap()
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear(), "Grid view should still render the items")
             XCTAssertTrue(browse.item(Fixture.file).exists)

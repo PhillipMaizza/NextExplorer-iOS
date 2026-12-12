@@ -201,7 +201,17 @@ class UITestCase: XCTestCase {
 
         func openFolder(_ name: String, in browse: BrowseScreen) {
             XCTAssertTrue(browse.item(name).waitToAppear())
-            openMenu({ browse.item(name).tap() }, until: browse.folderNavigationBar(name))
+            guard UITestDevice.isPad else {
+                openMenu({ browse.item(name).tap() }, until: browse.folderNavigationBar(name))
+                return
+            }
+            for _ in 0 ..< 2 {
+                browse.item(name).tap()
+                if browse.listedRow(name).waitToVanish(UITestTimeout.standard) {
+                    return
+                }
+            }
+            XCTFail("Folder \(name) did not open")
         }
 
         @discardableResult

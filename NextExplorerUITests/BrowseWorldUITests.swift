@@ -30,7 +30,7 @@
             open(.projects, in: browse)
             open(.drafts, in: browse)
             XCTAssertTrue(browse.emptyStateMessage.waitToAppear(), "A folder with nothing in it says so")
-            app.navigationBars.buttons.firstMatch.tap()
+            browse.backButton.tap()
             XCTAssertTrue(browse.folderNavigationBar(Folder.projects.name).waitToAppear())
 
             for folder in Folder.nestedChain {
@@ -39,7 +39,7 @@
             XCTAssertTrue(browse.item(File.agenda.name).waitToAppear(), "The deepest folder lists its file")
 
             for parent in ([Folder.projects] + Folder.nestedChain.dropLast()).reversed() {
-                app.navigationBars.buttons.firstMatch.tap()
+                browse.backButton.tap()
                 XCTAssertTrue(browse.folderNavigationBar(parent.name).waitToAppear(), "Back lands on \(parent.name)")
             }
         }
@@ -52,6 +52,7 @@
             XCTAssertTrue(browse.item(Series.cameraRollPhoto(1)).waitToAppear())
             XCTAssertFalse(browse.item(Series.lastCameraRollPhoto).isHittable, "The last photo starts off screen")
 
+            browse.revealSearchField()
             XCTAssertTrue(browse.searchField.waitToAppear())
             browse.searchField.clearAndType(Series.lastCameraRollPhoto)
             XCTAssertTrue(
