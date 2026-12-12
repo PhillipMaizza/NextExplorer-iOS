@@ -53,8 +53,10 @@
                     options: OfflineTabFeature.SortOption.allCases,
                     sortOption: store.sortOption,
                     sortDirection: store.sortDirection,
-                    onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                    onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                    onSelectOption: { store.send(.sortChanged($0, store.sortDirection), animation: DSMotion.listChange)
+                    },
+                    onSelectDirection: { store.send(.sortChanged(store.sortOption, $0), animation: DSMotion.listChange)
+                    },
                     onDismiss: { isPresented = false }
                 )
             }

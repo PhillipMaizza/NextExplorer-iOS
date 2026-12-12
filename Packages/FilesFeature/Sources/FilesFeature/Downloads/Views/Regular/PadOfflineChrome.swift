@@ -39,8 +39,14 @@
                         sortDirection: store.sortDirection,
                         optionTitle: { $0.title },
                         directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                        onSelectOption: { store.send(
+                            .sortChanged($0, store.sortDirection),
+                            animation: DSMotion.listChange
+                        ) },
+                        onSelectDirection: { store.send(
+                            .sortChanged(store.sortOption, $0),
+                            animation: DSMotion.listChange
+                        ) },
                         icon: IconKit.regularToolbarSort
                     )
                 )
