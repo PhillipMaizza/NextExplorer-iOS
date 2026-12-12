@@ -148,7 +148,7 @@ extension BrowseFeature.State {
             BrowseArchiveFeature.State(
                 archivePasswordPrompt: archivePasswordPrompt,
                 fileActionProgressMessage: fileActionProgressMessage,
-                inFlight: inFlight,
+                inFlight: fileWork,
                 serverURL: serverURL,
                 canExtractPromptedArchive: archivePasswordPrompt.map { actions(for: $0.item).canExtract } ?? false
             )
@@ -156,7 +156,7 @@ extension BrowseFeature.State {
         set {
             archivePasswordPrompt = newValue.archivePasswordPrompt
             fileActionProgressMessage = newValue.fileActionProgressMessage
-            inFlight = newValue.inFlight
+            applyChildWork(newValue.inFlight)
         }
     }
 }

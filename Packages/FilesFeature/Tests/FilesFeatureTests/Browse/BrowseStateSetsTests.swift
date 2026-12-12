@@ -74,27 +74,23 @@ struct BrowseStateSetsTests {
         roundTrip(testCase, all: Constants.allTraits, in: \.previewTraits)
     }
 
-    struct NameSheetCase: Sendable {
-        let current: State.NameSheet?
-        let flag: Flag
-        let value: Bool
-        let expected: State.NameSheet?
+    @Test("Each name sheet flag reads only its own sheet", arguments: [nil, State.NameSheet.newFolder, .newFile])
+    func nameSheet(_ sheet: State.NameSheet?) {
+        var state = BrowseFixtures.state()
+        state.newItem.nameSheet = sheet
+
+        #expect(state.isNewFolderSheetPresented == (sheet == .newFolder))
+        #expect(state.isNewFileSheetPresented == (sheet == .newFile))
     }
 
-    @Test("Each name sheet flag drives its own sheet and leaves the other one's", arguments: [
-        NameSheetCase(current: .newFile, flag: \State.isNewFolderSheetPresented, value: true, expected: .newFolder),
-        NameSheetCase(current: .newFile, flag: \State.isNewFolderSheetPresented, value: false, expected: .newFile),
-        NameSheetCase(current: .newFolder, flag: \State.isNewFileSheetPresented, value: true, expected: .newFile),
-        NameSheetCase(current: .newFolder, flag: \State.isNewFileSheetPresented, value: false, expected: .newFolder),
-    ])
-    func nameSheet(_ testCase: NameSheetCase) {
+    @Test("A bulk delete that starts during a create hands back only its own work when both end")
+    func childWorkDuringACreateLeavesNoLock() {
         var state = BrowseFixtures.state()
-        state.nameSheet = testCase.current
+        state.newItem.isCreating = true
+        state.deleteContext.inFlight.insert(.bulkAction)
+        state.newItem.isCreating = false
+        state.deleteContext.inFlight.remove(.bulkAction)
 
-        state[keyPath: testCase.flag] = testCase.value
-
-        #expect(state.nameSheet == testCase.expected)
-        #expect(state.isNewFolderSheetPresented == (testCase.expected == .newFolder))
-        #expect(state.isNewFileSheetPresented == (testCase.expected == .newFile))
+        #expect(state.inFlight == [])
     }
 }

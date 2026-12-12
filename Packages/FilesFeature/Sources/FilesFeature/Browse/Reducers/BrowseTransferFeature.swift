@@ -249,7 +249,7 @@ extension BrowseFeature.State {
                 transferSuccessMessage: transferSuccessMessage,
                 transferErrorMessage: transferErrorMessage,
                 phase: transferPhase,
-                inFlight: inFlight,
+                inFlight: fileWork,
                 serverURL: serverURL,
                 directoryPath: directoryPath,
                 items: items
@@ -260,7 +260,7 @@ extension BrowseFeature.State {
             transferSuccessMessage = newValue.transferSuccessMessage
             transferErrorMessage = newValue.transferErrorMessage
             transferPhase = newValue.phase
-            inFlight = newValue.inFlight
+            applyChildWork(newValue.inFlight)
         }
     }
 }

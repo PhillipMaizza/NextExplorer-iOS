@@ -105,13 +105,11 @@ public extension BrowseFeature.State {
     }
 
     var isNewFolderSheetPresented: Bool {
-        get { nameSheet[presenting: .newFolder] }
-        set { nameSheet[presenting: .newFolder] = newValue }
+        newItem.nameSheet == .newFolder
     }
 
     var isNewFileSheetPresented: Bool {
-        get { nameSheet[presenting: .newFile] }
-        set { nameSheet[presenting: .newFile] = newValue }
+        newItem.nameSheet == .newFile
     }
 
     var transferProgress: Double? {
@@ -127,8 +125,16 @@ public extension BrowseFeature.State {
     }
 
     var isPerformingFileAction: Bool {
-        get { inFlight.contains(.fileAction) }
+        get { fileWork.contains(.fileAction) }
         set { inFlight.set(.fileAction, to: newValue) }
+    }
+
+    var fileWork: InFlightWork {
+        newItem.isCreating ? inFlight.union(.fileAction) : inFlight
+    }
+
+    mutating func applyChildWork(_ childWork: InFlightWork) {
+        inFlight = inFlight.union(childWork.subtracting(fileWork)).subtracting(fileWork.subtracting(childWork))
     }
 
     var isBulkActionInFlight: Bool {

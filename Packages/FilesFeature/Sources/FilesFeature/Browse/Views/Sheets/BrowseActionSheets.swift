@@ -352,7 +352,7 @@ struct BrowseListSheets: ViewModifier {
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(name, in: items)
             },
-            onConfirm: { store.send(.newItem(.newFolderConfirmed($0))) },
+            onConfirm: { store.send(.newFolderConfirmed($0)) },
             onCancel: { store.send(.newItem(.newFolderCancelled)) }
         )
     }
@@ -364,14 +364,14 @@ struct BrowseListSheets: ViewModifier {
             placeholder: L10n.Browse.newFilePlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
-            additionalRule: { [extensions = store.newFileServerExtensions, items = store.items] name in
+            additionalRule: { [extensions = store.newItem.newFileServerExtensions, items = store.items] name in
                 EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
                     ? FileNameValidation.takenMessage(name, in: items)
                     : L10n.Browse.newFileTypeHint
             },
             hint: L10n.Browse.newFileTypeHint,
             shouldCapitalizeWords: false,
-            onConfirm: { store.send(.newItem(.newFileConfirmed($0))) },
+            onConfirm: { store.send(.newFileConfirmed($0)) },
             onCancel: { store.send(.newItem(.newFileCancelled)) }
         )
     }

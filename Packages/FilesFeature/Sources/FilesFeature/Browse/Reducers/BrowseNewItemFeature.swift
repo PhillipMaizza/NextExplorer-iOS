@@ -6,23 +6,23 @@ import Foundation
 
 @Reducer
 public struct BrowseNewItemFeature {
-    public struct State: Equatable, BrowseScreenScoped {
+    @ObservableState
+    public struct State: Equatable, Sendable, BrowseScreenScoped {
         var nameSheet: BrowseFeature.State.NameSheet?
         var newFileServerExtensions: [String] = []
-        var inFlight: BrowseFeature.State.InFlightWork = []
-        var serverURL: URL
-        var directoryPath: String
-        var creatable: Set<BrowseFeature.State.NameSheet> = []
+        var isCreating = false
+        let serverURL: URL
+        let directoryPath: String
     }
 
     public enum Action: Equatable, Sendable {
-        case newFolderTapped
+        case newFolderSheetRequested
         case newFolderCancelled
-        case newFolderConfirmed(String)
+        case createFolder(String)
         case newFolderResponse(Result<FileItem, FilesClientError>)
-        case newFileTapped
+        case newFileSheetRequested
         case newFileCancelled
-        case newFileConfirmed(String)
+        case createFile(String)
         case newFileExtensionsLoaded([String])
         case newFileResponse(Result<FileItem, FilesClientError>)
         case delegate(Delegate)
@@ -44,8 +44,7 @@ public struct BrowseNewItemFeature {
 
     func reduceNewItem(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .newFolderTapped:
-            guard state.creatable.contains(.newFolder) else { return .none }
+        case .newFolderSheetRequested:
             state.nameSheet = .newFolder
             return .none
 
@@ -53,19 +52,19 @@ public struct BrowseNewItemFeature {
             state.nameSheet[presenting: .newFolder] = false
             return .none
 
-        case let .newFolderConfirmed(name):
+        case let .createFolder(name):
             return confirmNewFolder(&state, name: name)
 
         case let .newFolderResponse(.success(folder)):
-            state.inFlight.remove(.fileAction)
+            state.isCreating = false
             state.nameSheet[presenting: .newFolder] = false
             return .send(.delegate(.created(folder, opensEditor: false)))
 
         case let .newFolderResponse(.failure(error)), let .newFileResponse(.failure(error)):
-            state.inFlight.remove(.fileAction)
+            state.isCreating = false
             return .send(.delegate(.failed(error)))
 
-        case .newFileTapped, .newFileCancelled, .newFileConfirmed, .newFileExtensionsLoaded, .newFileResponse,
+        case .newFileSheetRequested, .newFileCancelled, .createFile, .newFileExtensionsLoaded, .newFileResponse,
              .delegate:
             return reduceNewFile(&state, action)
         }
@@ -73,8 +72,7 @@ public struct BrowseNewItemFeature {
 
     func reduceNewFile(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .newFileTapped:
-            guard state.creatable.contains(.newFile) else { return .none }
+        case .newFileSheetRequested:
             state.nameSheet = .newFile
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -95,28 +93,29 @@ public struct BrowseNewItemFeature {
             state.newFileServerExtensions = extensions
             return .none
 
-        case let .newFileConfirmed(name):
+        case let .createFile(name):
             return confirmNewFile(&state, name: name)
 
         case let .newFileResponse(.success(file)):
-            state.inFlight.remove(.fileAction)
+            state.isCreating = false
             state.nameSheet[presenting: .newFile] = false
             return .send(.delegate(.created(file, opensEditor: true)))
 
-        case .newFolderTapped, .newFolderCancelled, .newFolderConfirmed, .newFolderResponse, .newFileResponse(.failure),
+        case .newFolderSheetRequested, .newFolderCancelled, .createFolder, .newFolderResponse,
+             .newFileResponse(.failure),
              .delegate:
             return .none
         }
     }
 
     private func confirmNewFolder(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.inFlight.contains(.fileAction) else { return .none }
+        guard !state.isCreating else { return .none }
         let trimmedName = name.trimmed
         guard !trimmedName.isEmpty else {
             state.nameSheet[presenting: .newFolder] = false
             return .none
         }
-        state.inFlight.insert(.fileAction)
+        state.isCreating = true
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient
@@ -128,13 +127,13 @@ public struct BrowseNewItemFeature {
     }
 
     private func confirmNewFile(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.inFlight.contains(.fileAction) else { return .none }
+        guard !state.isCreating else { return .none }
         let trimmedName = name.trimmed
         guard
             FileNameValidation.isAcceptable(trimmed: trimmedName),
             EditableTextFiles.isEditable(name: trimmedName, serverExtensions: state.newFileServerExtensions)
         else { return .none }
-        state.inFlight.insert(.fileAction)
+        state.isCreating = true
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient
@@ -142,30 +141,6 @@ public struct BrowseNewItemFeature {
             try await send(.newFileResponse(apiResult {
                 try await filesClient.createFile(serverURL, directoryPath, trimmedName)
             }), animation: DSMotion.listDiff)
-        }
-    }
-}
-
-extension BrowseFeature.State {
-    var newItemContext: BrowseNewItemFeature.State {
-        get {
-            let creatable = Set([
-                canCreateFolderHere ? NameSheet.newFolder : nil,
-                canCreateFileHere ? NameSheet.newFile : nil,
-            ].compactMap { $0 })
-            return BrowseNewItemFeature.State(
-                nameSheet: nameSheet,
-                newFileServerExtensions: newFileServerExtensions,
-                inFlight: inFlight,
-                serverURL: serverURL,
-                directoryPath: directoryPath,
-                creatable: creatable
-            )
-        }
-        set {
-            nameSheet = newValue.nameSheet
-            newFileServerExtensions = newValue.newFileServerExtensions
-            inFlight = newValue.inFlight
         }
     }
 }

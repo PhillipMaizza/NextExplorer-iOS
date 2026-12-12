@@ -91,8 +91,7 @@ public extension BrowseFeature {
         public var launchFolderNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var renameSheetItem: FileItem?
-        public var nameSheet: NameSheet?
-        public var newFileServerExtensions: [String] = []
+        public var newItem: BrowseNewItemFeature.State
         public var newlyCreatedFileID: FileItem.ID?
         var deletePhase: BrowseDeleteFeature.Phase = .idle
         public var inFlight: InFlightWork = []
@@ -135,6 +134,7 @@ public extension BrowseFeature {
             self.serverURL = serverURL
             self.directoryPath = directoryPath
             self.title = title
+            newItem = BrowseNewItemFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.jsonCacheStore) var jsonCacheStore

@@ -17,25 +17,14 @@ private enum Constants {
 struct BrowseNewItemFeatureTests {
     private func state(
         sheet: BrowseFeature.State.NameSheet? = nil,
-        extensions: [String] = [],
-        canCreate: Bool = true
+        extensions: [String] = []
     ) -> BrowseNewItemFeature.State {
         BrowseNewItemFeature.State(
             nameSheet: sheet,
             newFileServerExtensions: extensions,
             serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            creatable: canCreate ? [.newFolder, .newFile] : []
+            directoryPath: TestFolder.docs
         )
-    }
-
-    @Test("A folder that refuses new items ignores the taps", arguments: [
-        BrowseNewItemFeature.Action.newFolderTapped, .newFileTapped,
-    ])
-    func refusedTapsDoNothing(action: BrowseNewItemFeature.Action) async {
-        let store = TestStore(initialState: state(canCreate: false)) { BrowseNewItemFeature() }
-
-        await store.send(action)
     }
 
     @Test("Cancelling one sheet leaves the other one open")
@@ -50,7 +39,7 @@ struct BrowseNewItemFeatureTests {
     func editorlessNamesAreRefused(name: String) async {
         let store = TestStore(initialState: state(sheet: .newFile)) { BrowseNewItemFeature() }
 
-        await store.send(.newFileConfirmed(name))
+        await store.send(.createFile(name))
     }
 
     @Test("A server extension makes its files creatable")
@@ -62,9 +51,9 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in created }
         }
 
-        await store.send(.newFileConfirmed("query.sql")) { $0.inFlight = .fileAction }
+        await store.send(.createFile("query.sql")) { $0.isCreating = true }
         await store.receive(\.newFileResponse.success) {
-            $0.inFlight = []
+            $0.isCreating = false
             $0.nameSheet = nil
         }
         await store.receive(\.delegate.created)
@@ -73,10 +62,10 @@ struct BrowseNewItemFeatureTests {
     @Test("A second create while one runs is ignored")
     func oneCreateAtATime() async {
         var initial = state(sheet: .newFolder)
-        initial.inFlight = .fileAction
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.newFolderConfirmed("Reports"))
+        await store.send(.createFolder("Reports"))
     }
 
     @Test("A created folder reports back without opening the editor, a created file opens it")
@@ -92,14 +81,14 @@ struct BrowseNewItemFeatureTests {
     @Test("A failed create frees the work slot, keeps the sheet and reports the error")
     func failureKeepsTheSheet() async {
         var initial = state(sheet: .newFolder)
-        initial.inFlight = .fileAction
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.newFolderResponse(.failure(Constants.failure))) { $0.inFlight = [] }
+        await store.send(.newFolderResponse(.failure(Constants.failure))) { $0.isCreating = false }
         await store.receive(.delegate(.failed(Constants.failure)))
     }
 
-    @Test("Tapping New File opens the sheet and loads the server's editor types, cancelling closes it")
+    @Test("Asking for New File opens the sheet and loads the server's editor types, cancelling closes it")
     func newFileTapLoadsExtensions() async {
         let store = TestStore(initialState: state()) {
             BrowseNewItemFeature()
@@ -107,7 +96,7 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(editorExtensions: ["sql"]) }
         }
 
-        await store.send(.newFileTapped) { $0.nameSheet = .newFile }
+        await store.send(.newFileSheetRequested) { $0.nameSheet = .newFile }
         await store.receive(\.newFileExtensionsLoaded) { $0.newFileServerExtensions = ["sql"] }
         await store.send(.newFileCancelled) { $0.nameSheet = nil }
     }
@@ -124,7 +113,7 @@ struct BrowseNewItemFeatureTests {
             }
         }
 
-        await store.send(.newFileTapped) { $0.nameSheet = .newFile }
+        await store.send(.newFileSheetRequested) { $0.nameSheet = .newFile }
         await store.send(.newFileCancelled) { $0.nameSheet = nil }
         gate.open()
     }
@@ -137,16 +126,16 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.serverFeatures = { _ in ServerFeatures(editorExtensions: []) }
         }
 
-        await store.send(.newFileTapped) { $0.nameSheet = .newFile }
+        await store.send(.newFileSheetRequested) { $0.nameSheet = .newFile }
         await store.finish()
     }
 
-    @Test("Tapping New Folder opens its sheet, a blank name closes it without calling the server")
+    @Test("Asking for New Folder opens its sheet, a blank name closes it without calling the server")
     func blankFolderNameCloses() async {
         let store = TestStore(initialState: state()) { BrowseNewItemFeature() }
 
-        await store.send(.newFolderTapped) { $0.nameSheet = .newFolder }
-        await store.send(.newFolderConfirmed("   ")) { $0.nameSheet = nil }
+        await store.send(.newFolderSheetRequested) { $0.nameSheet = .newFolder }
+        await store.send(.createFolder("   ")) { $0.nameSheet = nil }
     }
 
     @Test("A folder name is trimmed, sent with its parent path, and answered with the created folder")
@@ -161,9 +150,9 @@ struct BrowseNewItemFeatureTests {
             }
         }
 
-        await store.send(.newFolderConfirmed("  Reports  ")) { $0.inFlight = .fileAction }
+        await store.send(.createFolder("  Reports  ")) { $0.isCreating = true }
         await store.receive(\.newFolderResponse.success) {
-            $0.inFlight = []
+            $0.isCreating = false
             $0.nameSheet = nil
         }
         await store.receive(\.delegate.created)
@@ -178,8 +167,8 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in throw Constants.failure }
         }
 
-        await store.send(.newFileConfirmed("notes.md")) { $0.inFlight = .fileAction }
-        await store.receive(\.newFileResponse.failure) { $0.inFlight = [] }
+        await store.send(.createFile("notes.md")) { $0.isCreating = true }
+        await store.receive(\.newFileResponse.failure) { $0.isCreating = false }
         await store.receive(\.delegate.failed)
     }
 
@@ -191,7 +180,7 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.serverFeatures = { _ in throw Constants.failure }
         }
 
-        await store.send(.newFileTapped) { $0.nameSheet = .newFile }
+        await store.send(.newFileSheetRequested) { $0.nameSheet = .newFile }
         await store.finish()
     }
 
@@ -205,10 +194,10 @@ struct BrowseNewItemFeatureTests {
     @Test("A second file create while one runs is ignored, and the delegate does nothing by itself")
     func oneFileCreateAtATime() async {
         var initial = state(sheet: .newFile)
-        initial.inFlight = .fileAction
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.newFileConfirmed("notes.md"))
+        await store.send(.createFile("notes.md"))
         await store.send(.delegate(.failed(Constants.failure)))
     }
 }

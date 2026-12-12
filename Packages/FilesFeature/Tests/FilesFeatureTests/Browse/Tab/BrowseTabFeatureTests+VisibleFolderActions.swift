@@ -29,8 +29,9 @@ extension BrowseTabFeatureTests {
         let store = makeStore(state)
 
         await store.send(.newFolderInVisibleFolder)
-        await store.receive(\.path[id: id].newItem.newFolderTapped) {
-            $0.path[id: id]?.isNewFolderSheetPresented = true
+        await store.receive(\.path[id: id].newFolderTapped)
+        await store.receive(\.path[id: id].newItem.newFolderSheetRequested) {
+            $0.path[id: id]?.newItem.nameSheet = .newFolder
         }
     }
 
@@ -50,8 +51,9 @@ extension BrowseTabFeatureTests {
         let store = makeStore(state) { $0.filesClient.serverFeatures = { _ in throw FilesClientError.offline } }
 
         await store.send(.newFileInVisibleFolder)
-        await store.receive(\.path[id: id].newItem.newFileTapped) {
-            $0.path[id: id]?.isNewFileSheetPresented = true
+        await store.receive(\.path[id: id].newFileTapped)
+        await store.receive(\.path[id: id].newItem.newFileSheetRequested) {
+            $0.path[id: id]?.newItem.nameSheet = .newFile
         }
         await store.finish()
     }

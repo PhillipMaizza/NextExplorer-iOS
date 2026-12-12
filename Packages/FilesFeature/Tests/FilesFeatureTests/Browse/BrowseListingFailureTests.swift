@@ -174,8 +174,8 @@ struct BrowseListingFailureTests {
         state.phase = .failed(FilesClientError.server(statusCode: 404).userMessage)
         let store = BrowseFixtures.store(state)
 
-        await store.send(.newItem(.newFolderTapped))
-        await store.send(.newItem(.newFileTapped))
+        await store.send(.newFolderTapped)
+        await store.send(.newFileTapped)
     }
 
     @Test("A server error with nothing saved fails, and Try Again clears the failure")

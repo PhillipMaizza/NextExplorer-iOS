@@ -89,7 +89,7 @@ extension BrowseFeature {
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
         Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
         Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
-        Scope(state: \.newItemContext, action: \.newItem) { BrowseNewItemFeature() }
+        Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
         Scope(state: \.transferContext, action: \.transfer) { BrowseTransferFeature() }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }

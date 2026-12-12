@@ -69,6 +69,10 @@ public struct BrowseFeature {
         case inspectorToastRaised(BrowseToastSlot.Kind)
         case padToastDismissed
         case renameResponse(Result<RenameResult, FilesClientError>)
+        case newFolderTapped
+        case newFileTapped
+        case newFolderConfirmed(String)
+        case newFileConfirmed(String)
         case newItem(BrowseNewItemFeature.Action)
         /// Confirm came from a full screen preview: dismiss the cover, then delete after a
         /// short settle so the list row animates out where the user can see it.

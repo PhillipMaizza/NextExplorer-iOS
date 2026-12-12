@@ -11,7 +11,7 @@ import TestUtils
 struct BrowseCreatedFileTests {
     private static func docsWithNewFileSheet() -> BrowseFeature.State {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.isNewFileSheetPresented = true
+        state.newItem.nameSheet = .newFile
         return state
     }
 
@@ -19,17 +19,17 @@ struct BrowseCreatedFileTests {
     func newFileConfirmedCreatesTheFileAndOpensIt() async {
         let created = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
         let requested = LockIsolated<[String]>([])
-        let gate = AsyncGate()
-        let clock = TestClock()
+        let (gate, clock) = (AsyncGate(), TestClock())
         let store = BrowseFixtures.store(Self.docsWithNewFileSheet()) {
             installGatedCreateFile(&$0, created: created, requested: requested, gate: gate, clock: clock)
         }
 
-        await store.send(.newItem(.newFileConfirmed("  notes.txt  "))) { $0.isPerformingFileAction = true }
+        await store.send(.newFileConfirmed("  notes.txt  "))
+        await store.receive(\.newItem.createFile) { $0.newItem.isCreating = true }
         gate.open()
         await store.receive(\.newItem.newFileResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.isNewFileSheetPresented = false
+            $0.newItem.isCreating = false
+            $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
         }
         await store.receive(\.newItem.delegate.created) {

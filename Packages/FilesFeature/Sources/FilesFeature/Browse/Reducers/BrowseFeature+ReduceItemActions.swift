@@ -140,11 +140,30 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return refetchAfterAmbiguousFailure(&state, error)
 
+        default:
+            return reduceNewItem(&state, action)
+        }
+    }
+
+    func reduceNewItem(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .newFolderTapped:
+            state.canCreateFolderHere ? .send(.newItem(.newFolderSheetRequested)) : .none
+
+        case .newFileTapped:
+            state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
+
+        case let .newFolderConfirmed(name):
+            state.isPerformingFileAction ? .none : .send(.newItem(.createFolder(name)))
+
+        case let .newFileConfirmed(name):
+            state.isPerformingFileAction ? .none : .send(.newItem(.createFile(name)))
+
         case let .newItem(.delegate(delegate)):
-            return applyNewItem(&state, delegate)
+            applyNewItem(&state, delegate)
 
         default:
-            return reduceDeleteOutcome(&state, action)
+            reduceDeleteOutcome(&state, action)
         }
     }
 

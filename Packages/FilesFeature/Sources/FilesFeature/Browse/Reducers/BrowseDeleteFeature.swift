@@ -216,7 +216,7 @@ extension BrowseFeature.State {
                 phase: deletePhase,
                 bulkDeleteProgress: bulkDeleteProgress,
                 keptDeletes: keptDeletes,
-                inFlight: inFlight,
+                inFlight: fileWork,
                 serverURL: serverURL,
                 directoryPath: directoryPath,
                 selectedItems: selectedItems
@@ -226,7 +226,7 @@ extension BrowseFeature.State {
             deletePhase = newValue.phase
             bulkDeleteProgress = newValue.bulkDeleteProgress
             keptDeletes = newValue.keptDeletes
-            inFlight = newValue.inFlight
+            applyChildWork(newValue.inFlight)
         }
     }
 
