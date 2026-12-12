@@ -6,19 +6,25 @@ import Localization
 
 @Reducer
 public struct BrowseArchiveFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, Sendable {
         var archivePasswordPrompt: BrowseFeature.ArchivePasswordPrompt?
         var fileActionProgressMessage: String?
         var inFlight: BrowseFeature.State.InFlightWork = []
         var serverURL: URL
-        var canExtractPromptedArchive = false
+    }
+
+    public enum Extraction: Equatable, Sendable {
+        case entries(FileItem, [String])
+        case zip(BrowseFeature.ArchivePasswordPrompt)
     }
 
     public enum Action: Equatable, Sendable {
+        case extractRequested(Extraction, screenWork: BrowseFeature.State.InFlightWork)
+        case compressRequested([FileItem], screenWork: BrowseFeature.State.InFlightWork)
         case extractResponse(Result<[FileItem], FilesClientError>)
         case archivePasswordRequired(BrowseFeature.ArchivePasswordPrompt)
-        case archivePasswordSubmitted(String)
-        case archivePasswordCancelled
+        case archivePasswordSubmitted(String, canExtract: Bool, screenWork: BrowseFeature.State.InFlightWork)
+        case archivePasswordCancelled(screenWork: BrowseFeature.State.InFlightWork)
         case compressResponse(Result<FileItem, FilesClientError>)
         case delegate(Delegate)
 
@@ -38,26 +44,31 @@ public struct BrowseArchiveFeature {
         Reduce(reduceArchive)
     }
 
-    func extract(
+    func extractEntries(
         _ state: inout State,
-        operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
+        _ item: FileItem,
+        _ entryPaths: [String],
+        screenWork: BrowseFeature.State.InFlightWork
     ) -> Effect<Action> {
-        guard !state.inFlight.contains(.fileAction) else { return .none }
+        guard !screenWork.contains(.fileAction) else { return .none }
         state.inFlight.insert(.fileAction)
         state.fileActionProgressMessage = L10n.Browse.progressExtracting
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
-            try await send(.extractResponse(apiResult { try await operation(filesClient, serverURL) }))
+            try await send(.extractResponse(apiResult {
+                try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
+            }))
         }
     }
 
     func extractZip(
         _ state: inout State,
         _ prompt: BrowseFeature.ArchivePasswordPrompt,
-        password: String?
+        password: String?,
+        screenWork: BrowseFeature.State.InFlightWork
     ) -> Effect<Action> {
-        guard !state.inFlight.contains(.fileAction) else { return .none }
+        guard !screenWork.contains(.fileAction) else { return .none }
         state.inFlight.insert(.fileAction)
         state.fileActionProgressMessage = L10n.Browse.progressExtracting
         let serverURL = state.serverURL
@@ -79,8 +90,12 @@ public struct BrowseArchiveFeature {
         }
     }
 
-    func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
-        guard !state.inFlight.contains(.fileAction) else { return .none }
+    func compress(
+        _ state: inout State,
+        items: [FileItem],
+        screenWork: BrowseFeature.State.InFlightWork
+    ) -> Effect<Action> {
+        guard !screenWork.contains(.fileAction) else { return .none }
         state.inFlight.insert(.fileAction)
         state.fileActionProgressMessage = L10n.Browse.progressCompressing
         let serverURL = state.serverURL
@@ -97,6 +112,23 @@ public struct BrowseArchiveFeature {
 
     func reduceArchive(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .extractRequested(.entries(item, entryPaths), screenWork):
+            extractEntries(&state, item, entryPaths, screenWork: screenWork)
+
+        case let .extractRequested(.zip(prompt), screenWork):
+            extractZip(&state, prompt, password: nil, screenWork: screenWork)
+
+        case let .compressRequested(items, screenWork):
+            compress(&state, items: items, screenWork: screenWork)
+
+        case .archivePasswordRequired, .archivePasswordSubmitted, .archivePasswordCancelled, .extractResponse,
+             .compressResponse, .delegate:
+            reduceOutcome(&state, action)
+        }
+    }
+
+    func reduceOutcome(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
         case var .archivePasswordRequired(prompt):
             finish(&state)
             if let shown = state.archivePasswordPrompt, shown.item == prompt.item,
@@ -108,13 +140,12 @@ public struct BrowseArchiveFeature {
             state.archivePasswordPrompt = prompt
             return .none
 
-        case let .archivePasswordSubmitted(password):
-            guard let prompt = state.archivePasswordPrompt, !password.isEmpty, state.canExtractPromptedArchive
-            else { return .none }
-            return extractZip(&state, prompt, password: password)
+        case let .archivePasswordSubmitted(password, canExtract, screenWork):
+            guard let prompt = state.archivePasswordPrompt, !password.isEmpty, canExtract else { return .none }
+            return extractZip(&state, prompt, password: password, screenWork: screenWork)
 
-        case .archivePasswordCancelled:
-            guard !state.inFlight.contains(.fileAction) else { return .none }
+        case let .archivePasswordCancelled(screenWork):
+            guard !screenWork.contains(.fileAction) else { return .none }
             state.archivePasswordPrompt = nil
             return .none
 
@@ -136,27 +167,8 @@ public struct BrowseArchiveFeature {
             finish(&state)
             return .send(.delegate(.failed(error)))
 
-        case .delegate:
+        case .extractRequested, .compressRequested, .delegate:
             return .none
-        }
-    }
-}
-
-extension BrowseFeature.State {
-    var archiveContext: BrowseArchiveFeature.State {
-        get {
-            BrowseArchiveFeature.State(
-                archivePasswordPrompt: archivePasswordPrompt,
-                fileActionProgressMessage: fileActionProgressMessage,
-                inFlight: inFlight,
-                serverURL: serverURL,
-                canExtractPromptedArchive: archivePasswordPrompt.map { actions(for: $0.item).canExtract } ?? false
-            )
-        }
-        set {
-            archivePasswordPrompt = newValue.archivePasswordPrompt
-            fileActionProgressMessage = newValue.fileActionProgressMessage
-            inFlight = newValue.inFlight
         }
     }
 }

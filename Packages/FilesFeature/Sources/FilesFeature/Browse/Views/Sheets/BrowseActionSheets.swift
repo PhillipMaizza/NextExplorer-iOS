@@ -87,8 +87,8 @@ struct BrowseActionSheets: ViewModifier {
             ArchivePasswordAlert(
                 prompt: prompt,
                 isBusy: store.isPerformingFileAction,
-                onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
-                onCancel: { store.send(.archive(.archivePasswordCancelled)) }
+                onSubmit: { store.send(.archivePasswordSubmitted($0)) },
+                onCancel: { store.send(.archivePasswordCancelled) }
             )
         }
     }
@@ -118,8 +118,8 @@ struct BrowseActionSheets: ViewModifier {
                 ArchivePasswordSheet(
                     prompt: prompt,
                     isBusy: store.isPerformingFileAction,
-                    onSubmit: { store.send(.archive(.archivePasswordSubmitted($0))) },
-                    onCancel: { store.send(.archive(.archivePasswordCancelled)) }
+                    onSubmit: { store.send(.archivePasswordSubmitted($0)) },
+                    onCancel: { store.send(.archivePasswordCancelled) }
                 )
             }
         }
@@ -158,7 +158,7 @@ struct BrowseActionSheets: ViewModifier {
 
     private func cancelArchivePassword() {
         if store.archivePasswordPrompt != nil {
-            store.send(.archive(.archivePasswordCancelled))
+            store.send(.archivePasswordCancelled)
         }
     }
 

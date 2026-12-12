@@ -95,10 +95,9 @@ public extension BrowseFeature {
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
         public var delete: BrowseDeleteFeature.State
-        public var archivePasswordPrompt: ArchivePasswordPrompt?
+        public var archive: BrowseArchiveFeature.State
         public var bulkDownloadChoice: [FileItem]?
         public var trashNotice: MovedToTrashNotice?
-        public var fileActionProgressMessage: String?
         public var downloadSuccessMessage: String?
         public var infoItem: FileItem?
         public var infoMetadata: FileMetadata?
@@ -132,6 +131,7 @@ public extension BrowseFeature {
             newItem = BrowseNewItemFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             transfer = BrowseTransferFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             delete = BrowseDeleteFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            archive = BrowseArchiveFeature.State(serverURL: serverURL)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.jsonCacheStore) var jsonCacheStore

@@ -186,13 +186,16 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZip = { _, _, _ in extracted }
         }
 
-        await store.send(.extractTapped(archive)) {
+        await store.send(.extractTapped(archive))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
         await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
@@ -211,13 +214,16 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZipHere = { _, _, _ in [notes, photo] }
         }
 
-        await store.send(.extractHereTapped(archive)) {
+        await store.send(.extractHereTapped(archive))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
         await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, notes, photo]
@@ -239,13 +245,16 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.extractTapped(archive, entryPaths: [SampleName.notesText])) {
+        await store.send(.extractTapped(archive, entryPaths: [SampleName.notesText]))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
         await store.receive(\.archive.extractResponse.success) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.extracted) {
             $0.items = [archive, extracted]
@@ -262,13 +271,16 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZip = { _, _, _ in throw FilesClientError.server(statusCode: 415) }
         }
 
-        await store.send(.extractTapped(BrowseFixtures.file(FilesFeatureTestValue.bundleName))) {
+        await store.send(.extractTapped(BrowseFixtures.file(FilesFeatureTestValue.bundleName)))
+        await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
-            $0.fileActionProgressMessage = "Extracting…"
+            $0.archive.inFlight = .fileAction
+            $0.archive.fileActionProgressMessage = "Extracting…"
         }
         await store.receive(\.archive.extractResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.fileActionProgressMessage = nil
+            $0.archive.inFlight = []
+            $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415).userMessage

@@ -189,22 +189,15 @@ extension BrowseFeature {
         return sendAfterSettle(state, .rowTapped(item))
     }
 
-    func extract(
-        _ state: inout State,
-        _ item: FileItem,
-        operation: @escaping @Sendable (FilesClient, URL) async throws -> [FileItem]
-    ) -> Effect<Action> {
-        guard state.actions(for: item).canExtract else { return .none }
-        return BrowseArchiveFeature().extract(&state.archiveContext, operation: operation).map(Action.archive)
+    func extract(_ state: State, _ item: FileItem, _ extraction: BrowseArchiveFeature.Extraction) -> Effect<Action> {
+        state.actions(for: item).canExtract
+            ? .send(.archive(.extractRequested(extraction, screenWork: state.inFlight)))
+            : .none
     }
 
-    func extractZip(_ state: inout State, _ prompt: ArchivePasswordPrompt) -> Effect<Action> {
-        guard state.actions(for: prompt.item).canExtract else { return .none }
-        return BrowseArchiveFeature().extractZip(&state.archiveContext, prompt, password: nil).map(Action.archive)
-    }
-
-    func compress(_ state: inout State, items: [FileItem]) -> Effect<Action> {
-        guard state.actions(for: items).canCompress else { return .none }
-        return BrowseArchiveFeature().compress(&state.archiveContext, items: items).map(Action.archive)
+    func compress(_ state: State, items: [FileItem]) -> Effect<Action> {
+        state.actions(for: items).canCompress
+            ? .send(.archive(.compressRequested(items, screenWork: state.inFlight)))
+            : .none
     }
 }

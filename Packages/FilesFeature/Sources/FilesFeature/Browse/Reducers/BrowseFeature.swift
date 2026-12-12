@@ -82,6 +82,8 @@ public struct BrowseFeature {
         case delete(BrowseDeleteFeature.Action)
         case extractTapped(FileItem, entryPaths: [String]? = nil)
         case extractHereTapped(FileItem)
+        case archivePasswordSubmitted(String)
+        case archivePasswordCancelled
         case compressTapped(FileItem)
         case compressSelectionTapped
         case archive(BrowseArchiveFeature.Action)

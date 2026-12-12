@@ -137,6 +137,14 @@ public extension BrowseFeature.State {
         transfer.phase.isRunning ? .fileAction : []
     }
 
+    var archivePasswordPrompt: BrowseFeature.ArchivePasswordPrompt? {
+        archive.archivePasswordPrompt
+    }
+
+    var fileActionProgressMessage: String? {
+        archive.fileActionProgressMessage
+    }
+
     var bulkDeleteProgress: Double? {
         delete.bulkDeleteProgress
     }

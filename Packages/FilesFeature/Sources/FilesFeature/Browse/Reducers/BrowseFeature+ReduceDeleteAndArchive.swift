@@ -18,15 +18,21 @@ extension BrowseFeature {
             return applyDeleteResult(&state, result)
 
         case let .extractTapped(item, entryPaths):
-            guard let entryPaths else {
-                return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .newFolder))
-            }
-            return extract(&state, item) { filesClient, serverURL in
-                try await filesClient.extractArchiveEntries(serverURL, item, entryPaths)
-            }
+            let extraction = entryPaths.map { BrowseArchiveFeature.Extraction.entries(item, $0) }
+                ?? .zip(ArchivePasswordPrompt(item: item, destination: .newFolder))
+            return extract(state, item, extraction)
 
         case let .extractHereTapped(item):
-            return extractZip(&state, ArchivePasswordPrompt(item: item, destination: .currentFolder))
+            return extract(state, item, .zip(ArchivePasswordPrompt(item: item, destination: .currentFolder)))
+
+        case let .archivePasswordSubmitted(password):
+            let canExtract = state.archivePasswordPrompt.map { state.actions(for: $0.item).canExtract } ?? false
+            return .send(.archive(.archivePasswordSubmitted(
+                password, canExtract: canExtract, screenWork: state.inFlight
+            )))
+
+        case .archivePasswordCancelled:
+            return .send(.archive(.archivePasswordCancelled(screenWork: state.inFlight)))
 
         default:
             return reduceArchivePassword(&state, action)
@@ -58,10 +64,10 @@ extension BrowseFeature {
             return refetchAfterAmbiguousFailure(&state, error)
 
         case let .compressTapped(item):
-            return compress(&state, items: [item])
+            return compress(state, items: [item])
 
         case .compressSelectionTapped:
-            return compress(&state, items: state.selectedItems)
+            return compress(state, items: state.selectedItems)
 
         case let .archive(.delegate(.compressed(compressed))):
             guard compressed.path == state.directoryPath else { return refreshSearch(&state) }

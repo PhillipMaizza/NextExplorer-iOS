@@ -97,11 +97,12 @@ extension BrowseFeature {
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
         CombineReducers {
             Scope(state: \.delete, action: \.delete) { BrowseDeleteFeature() }
-            Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
+            Scope(state: \.archive, action: \.archive) { BrowseArchiveFeature() }
             Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
             Scope(state: \.transfer, action: \.transfer) { BrowseTransferFeature() }
         }
         .onChange(of: \.delete.inFlight) { mirrorChildWork($0, $1) }
+        .onChange(of: \.archive.inFlight) { mirrorChildWork($0, $1) }
         .onChange(of: \.createWork) { mirrorChildWork($0, $1) }
         .onChange(of: \.transferWork) { mirrorChildWork($0, $1) }
         Reduce(reduceSearchInspector)

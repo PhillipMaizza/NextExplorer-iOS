@@ -144,7 +144,7 @@ extension BrowseClipboardTests {
         state.isPerformingFileAction = true
         switch holder {
         case .delete: state.delete.inFlight = [.fileAction]
-        case .extraction: break
+        case .extraction: state.archive.inFlight = [.fileAction]
         case .create: state.newItem.isCreating = true
         }
         let gate = AsyncGate()
@@ -192,6 +192,7 @@ extension BrowseClipboardTests {
             await store.receive(\.delete.delegate.failed, assert: shown)
         case .extraction:
             await store.send(.archive(.extractResponse(.failure(error)))) {
+                $0.archive.inFlight = []
                 $0.isPerformingFileAction = false
             }
             await store.receive(\.archive.delegate.failed, assert: shown)
