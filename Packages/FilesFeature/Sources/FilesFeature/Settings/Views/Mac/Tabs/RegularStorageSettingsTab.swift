@@ -128,13 +128,15 @@ struct RegularStorageSettingsTab: View {
             FormRow {
                 FormRowTitle(title: L10n.Offline.manageTitle, subtitle: L10n.Offline.footnote)
             } control: {
-                sizeValue(store.offlineSize)
+                sizeValue(store.offline.offlineSize)
             }
             if !progress.isActive {
                 FormRow {
                     if progress.phase == .waitingForNetwork {
                         OfflineWaitingNote(
-                            onResync: store.offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
+                            onResync: store.offline.offlineSize > 0
+                                ? { store.send(.offline(.resyncOfflineTapped)) }
+                                : nil
                         )
                     } else {
                         Spacer(minLength: .zero)
@@ -144,7 +146,7 @@ struct RegularStorageSettingsTab: View {
                         .buttonStyle(.regularDS(.secondary, size: .small))
                 }
             }
-            if !progress.isActive, store.offlineSize > 0 {
+            if !progress.isActive, store.offline.offlineSize > 0 {
                 Button { store.send(.offline(.offlineManageButtonTapped)) } label: {
                     FormRow(L10n.Offline.manageRow) {
                         IconKit.chevronRight
@@ -178,7 +180,7 @@ struct RegularStorageSettingsTab: View {
             if case let .failed(message) = progress.phase {
                 DSNote(message, kind: .error)
             }
-            if !progress.isActive, store.offlineSize > 0 {
+            if !progress.isActive, store.offline.offlineSize > 0 {
                 FormRow {
                     HStack(spacing: .space8) {
                         Button(L10n.Offline.resyncRow) { store.send(.offline(.resyncOfflineTapped)) }
@@ -244,7 +246,7 @@ private struct RegularOfflineProgress: View {
 
 #Preview("Storage: offline files") {
     var state = SettingsFeature.State.preview
-    state.offlineSize = Metrics.previewOfflineSizeBytes
+    state.offline.offlineSize = Metrics.previewOfflineSizeBytes
     return RegularStorageSettingsTab(store: Store(initialState: state) { SettingsFeature() })
         .previewCanvas(.settingsWindow)
 }
@@ -253,7 +255,7 @@ private struct RegularOfflineProgress: View {
     @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var progress = OfflineDownloadProgress()
     $progress.withLock { $0.phase = .waitingForNetwork }
     var state = SettingsFeature.State.preview
-    state.offlineSize = Metrics.previewOfflineSizeBytes
+    state.offline.offlineSize = Metrics.previewOfflineSizeBytes
     return RegularStorageSettingsTab(store: Store(initialState: state) { SettingsFeature() })
         .previewCanvas(.settingsPane)
 }

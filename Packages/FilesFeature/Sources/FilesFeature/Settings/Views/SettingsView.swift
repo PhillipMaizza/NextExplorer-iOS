@@ -59,7 +59,7 @@ struct SettingsView: View {
     }
 
     private var isConfirmingRemoveOffline: Binding<Bool> {
-        .shown(store.removeOfflinePhase.isConfirming)
+        .shown(store.offline.removeOfflinePhase.isConfirming)
     }
 
     /// The Mac shows Change Password as a window sheet (`AccountConfirmations`), opened from the
@@ -197,7 +197,7 @@ struct SettingsView: View {
 
     private func offlineDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.offlineManage,
+            state: \.offline.offlineManage,
             action: \.offline.offlineManage
         )) { manageStore in
             OfflineManageView(store: manageStore)
@@ -306,7 +306,7 @@ struct SettingsView: View {
             .modifier(SettingsSavedToast(store: store))
             .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
-                state: \.offlineSelection,
+                state: \.offline.offlineSelection,
                 action: \.offline.offlineSelection
             )) { selectionStore in
                 if isRegularLayout {

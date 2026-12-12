@@ -56,12 +56,11 @@ public struct SettingsFeature {
         var windowOwnerAccountID: String?
 
         @Presents public var launchFolderPicker: DestinationPickerFeature.State?
-        @Presents public var offlineSelection: OfflineSelectionFeature.State?
-        @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         public var uploadDefaults: UploadDefaultsFeature.State
         var security: AccountSecurityFeature.State
         var admin: AdminSettingsFeature.State
+        var offline: OfflineSettingsFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
@@ -96,14 +95,10 @@ public struct SettingsFeature {
         /// run is showing its progress; only then does it earn a page of its own. Until then its
         /// menu row opens the picker straight away.
         public var isOfflineOnItsOwnPage: Bool {
-            offlineSize > 0 || offlineProgress.phase != .idle
+            offline.offlineSize > 0 || offlineProgress.phase != .idle
         }
 
         public var clearCachePhase: ConfirmPhase = .idle
-        /// Durable offline store size for this account, read from `OfflineFileStore` on appear and
-        /// refreshed when a download run completes.
-        public var offlineSize: Int64 = 0
-        public var removeOfflinePhase: ConfirmPhase = .idle
         /// Live offline download progress, published by the session lifetime engine so this screen
         /// reflects a run started here even after the user navigated away and back.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
@@ -128,6 +123,7 @@ public struct SettingsFeature {
                 serverURL: serverURL,
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
             )
+            offline = OfflineSettingsFeature.State(serverURL: serverURL)
             admin = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, userID: user.id)
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
@@ -204,7 +200,7 @@ public struct SettingsFeature {
         Scope(state: \.storageContext, action: \.storage) {
             LocalStorageFeature()
         }
-        Scope(state: \.offlineContext, action: \.offline) {
+        Scope(state: \.offline, action: \.offline) {
             OfflineSettingsFeature()
         }
         Scope(state: \.security, action: \.security) {

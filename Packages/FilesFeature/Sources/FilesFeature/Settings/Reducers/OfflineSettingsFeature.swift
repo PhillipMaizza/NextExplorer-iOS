@@ -8,8 +8,8 @@ public struct OfflineSettingsFeature {
     @ObservableState
     public struct State: Equatable {
         var serverURL: URL
-        var offlineSize: Int64
-        var removeOfflinePhase: ConfirmPhase
+        var offlineSize: Int64 = 0
+        var removeOfflinePhase = ConfirmPhase.idle
         @Presents var offlineSelection: OfflineSelectionFeature.State?
         @Presents var offlineManage: OfflineManageFeature.State?
     }
@@ -127,26 +127,6 @@ public struct OfflineSettingsFeature {
 
         default:
             return reduceSize(&state, action)
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var offlineContext: OfflineSettingsFeature.State {
-        get {
-            OfflineSettingsFeature.State(
-                serverURL: serverURL,
-                offlineSize: offlineSize,
-                removeOfflinePhase: removeOfflinePhase,
-                offlineSelection: offlineSelection,
-                offlineManage: offlineManage
-            )
-        }
-        set {
-            offlineSize = newValue.offlineSize
-            removeOfflinePhase = newValue.removeOfflinePhase
-            offlineSelection = newValue.offlineSelection
-            offlineManage = newValue.offlineManage
         }
     }
 }
