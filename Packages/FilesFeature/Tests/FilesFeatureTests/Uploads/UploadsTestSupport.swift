@@ -49,7 +49,7 @@ extension UploadsTestSupport {
     }
 
     nonisolated func job(
-        _ name: String, _ id: Int, _ status: Job.Status,
+        _ name: String, _ id: Int, _ status: TransferJobStatus,
         destination: String = TestFolder.inbox, autoRetryCount: Int = 0,
         startedAt: Date? = nil
     ) -> Job {
@@ -105,7 +105,7 @@ extension UploadsTestSupport {
     }
 
     func markUploading(_ state: inout State, _ id: Int) {
-        state.jobs[id: UUID(id)]?.status = .uploading
+        state.jobs[id: UUID(id)]?.status = .running
         state.jobs[id: UUID(id)]?.startedAt = now
     }
 

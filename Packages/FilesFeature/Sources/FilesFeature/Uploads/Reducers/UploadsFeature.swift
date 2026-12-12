@@ -22,9 +22,9 @@ public struct UploadsFeature {
     public enum Action: Equatable, Sendable {
         case enqueue([PendingUpload])
         /// The app returned to the foreground. Jobs that already surfaced as `.failed` (the
-        /// connection dropped while suspended) are requeued, as is any job still `.uploading`
+        /// connection dropped while suspended) are requeued, as is any job still `.running`
         /// well past a plausible transfer time, which means it wedged on a half open
-        /// connection. A job that is `.uploading` and recent is left alone to finish or fail
+        /// connection. A job that is `.running` and recent is left alone to finish or fail
         /// on its own: restarting a healthy transfer from zero risks duplicating the file on
         /// the server, which the backend has no idempotency key to prevent. Also sweeps stale
         /// staging temp files.
@@ -53,7 +53,7 @@ public struct UploadsFeature {
     private enum CancelID: Hashable { case job(UUID) }
 
     private enum Constants {
-        /// A job still `.uploading` after this long across a background/resume is treated as
+        /// A job still `.running` after this long across a background/resume is treated as
         /// wedged (a half open connection that never surfaced an error) and restarted. Well
         /// past any realistic single file transfer that a foreground `URLSession` would keep.
         static let wedgedUploadAge: TimeInterval = 300
@@ -91,7 +91,7 @@ public struct UploadsFeature {
                 let cutoff = date.now.addingTimeInterval(-Constants.wedgedUploadAge)
                 let stalled = state.jobs.filter { job in
                     job.status.isInterrupted
-                        || (job.status == .uploading && (job.startedAt ?? date.now) < cutoff)
+                        || (job.status == .running && (job.startedAt ?? date.now) < cutoff)
                 }
                 guard !stalled.isEmpty else { return sweep }
                 var effects: [Effect<Action>] = [sweep]
@@ -107,7 +107,7 @@ public struct UploadsFeature {
                             state.jobs[id: job.id]?.status = .failed(message)
                         case .failed:
                             break
-                        case .queued, .uploading, .completed:
+                        case .queued, .running, .completed:
                             state.jobs[id: job.id]?.status = .failed(L10n.Uploads.failedGeneric)
                             hasNewlyFailed = true
                         }
@@ -129,7 +129,7 @@ public struct UploadsFeature {
                 guard state.currentJob == nil,
                       let next = state.jobs.first(where: { $0.status == .queued })
                 else { return .none }
-                state.jobs[id: next.id]?.status = .uploading
+                state.jobs[id: next.id]?.status = .running
                 state.jobs[id: next.id]?.progress = 0
                 state.jobs[id: next.id]?.startedAt = date.now
                 state.jobs[id: next.id]?.fractionPerSecond = nil
@@ -224,7 +224,7 @@ public struct UploadsFeature {
 
     /// Best effort delete of staged temp files once their jobs finish or are removed. Binds the
     /// dependency locally so the `@Sendable` effect closure doesn't capture `self`.
-    private func clear(_ state: inout State, where shouldClear: (UploadJob.Status) -> Bool) -> Effect<Action> {
+    private func clear(_ state: inout State, where shouldClear: (TransferJobStatus) -> Bool) -> Effect<Action> {
         let stagedURLs = state.jobs.filter { shouldClear($0.status) }.map(\.fileURL)
         state.jobs.removeAll { shouldClear($0.status) }
         return .merge(discard(stagedURLs), emptied(state))

@@ -17,7 +17,7 @@ extension UploadsFeature.State {
     }
 
     var currentJob: UploadsFeature.UploadJob? {
-        jobs.first { $0.status == .uploading }
+        jobs.first { $0.status == .running }
     }
 
     var completedCount: Int {
@@ -45,7 +45,7 @@ extension UploadsFeature.State {
 
     var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
-        let inFlight = jobs.filter { $0.status == .uploading }.map(\.progress).reduce(0, +)
+        let inFlight = jobs.filter { $0.status == .running }.map(\.progress).reduce(0, +)
         return (Double(completedCount) + inFlight) / Double(jobs.count)
     }
 

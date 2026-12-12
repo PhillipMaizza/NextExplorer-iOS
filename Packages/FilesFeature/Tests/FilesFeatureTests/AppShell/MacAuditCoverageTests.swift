@@ -183,7 +183,7 @@ import TestUtils
             state.downloadQueue.jobs.append(DownloadQueueFeature.DownloadJob(
                 id: UUID(0),
                 item: item,
-                status: .downloading
+                status: .running
             ))
             #expect(state.hasTransfersInFlight)
             state.downloadQueue.jobs[id: UUID(0)]?.status = .completed

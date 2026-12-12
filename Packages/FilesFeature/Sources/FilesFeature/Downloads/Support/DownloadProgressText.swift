@@ -6,7 +6,7 @@ import Localization
 /// zip streamed on the fly) it is just the byte count; the estimate appears once a rate settles.
 enum DownloadProgressText {
     static func detail(for job: DownloadQueueFeature.DownloadJob, locale: Locale) -> String? {
-        guard job.status == .downloading, job.receivedBytes > 0 || job.expectedBytes != nil else { return nil }
+        guard job.status == .running, job.receivedBytes > 0 || job.expectedBytes != nil else { return nil }
         let received = bytes(job.receivedBytes, locale: locale)
         guard let expected = job.expectedBytes else { return received }
         var parts = [L10n.DownloadQueue.bytesOf(received, bytes(expected, locale: locale))]

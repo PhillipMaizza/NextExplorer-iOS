@@ -148,7 +148,7 @@ struct MainTabShellTests: MainTabTestSupport {
             )
             let running = UploadsFeature.UploadJob(
                 id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+                destination: TestFolder.inbox, progress: 0.5, status: .running
             )
             let store = makeStore(makeState { $0.uploads.jobs = [finished, running] }) {
                 $0.transferNotifications = TransferNotificationClient(
@@ -180,7 +180,7 @@ struct MainTabShellTests: MainTabTestSupport {
             let posted = LockIsolated(0)
             let running = UploadsFeature.UploadJob(
                 id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 0.5, status: .uploading
+                destination: TestFolder.inbox, progress: 0.5, status: .running
             )
             let store = makeStore(makeState { $0.uploads.jobs = [running] }) {
                 $0.transferNotifications = TransferNotificationClient(

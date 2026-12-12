@@ -20,7 +20,7 @@ extension DownloadQueueFeature.State {
     }
 
     var currentJob: DownloadQueueFeature.DownloadJob? {
-        jobs.first { $0.status == .downloading }
+        jobs.first { $0.status == .running }
     }
 
     var hasClearableJobs: Bool {

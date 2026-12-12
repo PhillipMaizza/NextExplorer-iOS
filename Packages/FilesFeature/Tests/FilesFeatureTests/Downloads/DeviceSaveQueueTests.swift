@@ -65,7 +65,7 @@ import CoreModels
 
         private func receiveStart(_ store: TestStoreOf<DownloadQueueFeature>, id: Int) async {
             await store.receive(\.startNextIfIdle) {
-                $0.jobs[id: UUID(id)]?.status = .downloading
+                $0.jobs[id: UUID(id)]?.status = .running
                 $0.jobs[id: UUID(id)]?.startedAt = MockDate.date
             }
         }

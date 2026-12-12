@@ -15,7 +15,7 @@ struct DownloadQueueLabelsTests {
         name: "a.pdf", path: TestFolder.files, dateModified: MockDate.date, size: 2_000_000, kind: "pdf"
     )
 
-    private func job(_ status: Job.Status, received: Int64 = 0, id: Int = 0) -> Job {
+    private func job(_ status: TransferJobStatus, received: Int64 = 0, id: Int = 0) -> Job {
         var job = Job(id: UUID(id), item: item, status: status)
         job.receivedBytes = received
         return job

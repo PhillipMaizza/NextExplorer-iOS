@@ -42,13 +42,13 @@ struct PresentationMappingTests {
     }
 
     @Test(arguments: [
-        (DownloadQueueFeature.DownloadJob.Status.queued, TransferQueueRow.Status.waiting),
-        (.downloading, .running(progress: nil, detail: TestFile.bText)),
+        (TransferJobStatus.queued, TransferQueueRow.Status.waiting),
+        (.running, .running(progress: nil, detail: TestFile.bText)),
         (.completed, .done(SampleName.notesText)),
         (.failed(TestFailure.serverDown), .failed(TestFailure.serverDown)),
     ])
     func downloadJobMapsToTransferStatus(
-        status: DownloadQueueFeature.DownloadJob.Status,
+        status: TransferJobStatus,
         expected: TransferQueueRow.Status
     ) {
         let item = FileItem(

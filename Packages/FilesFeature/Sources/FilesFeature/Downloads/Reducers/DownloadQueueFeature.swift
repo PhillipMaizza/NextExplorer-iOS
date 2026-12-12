@@ -92,12 +92,12 @@ public struct DownloadQueueFeature {
                 guard state.currentJob == nil,
                       let next = state.jobs.first(where: { $0.status == .queued })
                 else { return .none }
-                state.jobs[id: next.id]?.status = .downloading
+                state.jobs[id: next.id]?.status = .running
                 state.jobs[id: next.id]?.resetTransfer(startedAt: date.now)
                 return download(next, serverURL: state.serverURL, scope: state.downloadScope)
 
             case let .progress(id, progress):
-                guard var job = state.jobs[id: id], job.status == .downloading else { return .none }
+                guard var job = state.jobs[id: id], job.status == .running else { return .none }
                 job.receivedBytes = progress.receivedBytes
                 job.expectedBytes = progress.expectedBytes
                 if let startedAt = job.startedAt {

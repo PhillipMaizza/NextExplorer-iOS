@@ -75,7 +75,7 @@ import CoreModels
                 )]
             }
             await store.receive(\.startNextIfIdle) {
-                $0.jobs[id: jobID]?.status = .downloading
+                $0.jobs[id: jobID]?.status = .running
                 $0.jobs[id: jobID]?.startedAt = MockDate.date
             }
             await store.receive(\.progress) {
