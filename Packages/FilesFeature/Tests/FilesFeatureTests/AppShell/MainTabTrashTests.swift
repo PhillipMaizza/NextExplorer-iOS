@@ -48,6 +48,7 @@ struct MainTabTrashTests: MainTabTestSupport {
         }
 
         await store.send(.tabSelected(.shared)) { $0.selectedTab = .shared }
+        await store.receive(\.shared.reopened)
         await store.receive(\.shared.segmentChanged)
         await store.receive(\.shared.sharesResponse) {
             $0.shared.dataSources[.byMe] = .live
@@ -56,6 +57,7 @@ struct MainTabTrashTests: MainTabTestSupport {
 
         let fresh = makeStore()
         await fresh.send(.tabSelected(.shared)) { $0.selectedTab = .shared }
+        await fresh.receive(\.shared.reopened)
     }
 
     @Test("Go to Shared from the empty Browse root opens Shared on the links shared with me")

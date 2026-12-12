@@ -39,4 +39,34 @@ struct SharedByMeRefreshTests {
         }
         await store.receive(\.usersResponse)
     }
+
+    @Test("Showing the tab again re-reads the segment on screen once it has loaded, and not before")
+    func reopenedRevalidatesOnlyALoadedSegment() async {
+        var loaded = SharedFeature.State(serverURL: TestHost.serverURL)
+        loaded.segment = .withMe
+        loaded.phases = [.withMe: .loaded]
+        let calls = LockIsolated(0)
+        let store = TestStore(initialState: loaded) {
+            SharedFeature()
+        } withDependencies: {
+            $0.filesClient.sharedWithMeLinks = { _ in
+                calls.withValue { $0 += 1 }
+                return []
+            }
+        }
+
+        await store.send(.reopened)
+        await store.receive(\.segmentChanged)
+        await store.receive(\.sharesResponse) { $0.dataSources[.withMe] = .live }
+        #expect(calls.value == 1)
+    }
+
+    @Test("Showing the tab before its first load finishes leaves the load alone", arguments: [DataPhase.idle, .loading])
+    func reopenedWaitsForAFirstLoad(phase: DataPhase) async {
+        var state = SharedFeature.State(serverURL: TestHost.serverURL)
+        state.phases = [.byMe: phase]
+        let store = TestStore(initialState: state) { SharedFeature() }
+
+        await store.send(.reopened)
+    }
 }

@@ -72,6 +72,10 @@ extension SharedFeature {
             state.filters[segment] = filter == .all ? nil : filter
             return .none
 
+        case .reopened:
+            guard state.phase.hasLoaded else { return .none }
+            return .send(.segmentChanged(state.segment))
+
         case .refreshRequested:
             return refresh(&state)
 

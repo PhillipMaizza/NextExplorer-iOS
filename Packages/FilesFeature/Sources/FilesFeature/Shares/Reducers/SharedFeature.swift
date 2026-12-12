@@ -207,6 +207,7 @@ public struct SharedFeature {
         case expiryTick(Date)
         case externalRevisionChanged
         case segmentChanged(Segment)
+        case reopened
         case searchQueryChanged(String)
         case filterChanged(Segment, Filter)
         case refreshRequested

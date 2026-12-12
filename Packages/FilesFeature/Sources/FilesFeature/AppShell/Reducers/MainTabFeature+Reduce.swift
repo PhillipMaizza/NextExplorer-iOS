@@ -12,8 +12,8 @@ extension MainTabFeature {
             state.selectedTab = tab
             switch tab {
             case .trash: return .send(.trash(.refreshIfLoaded))
-            case .shared where state.shared.phase.hasLoaded:
-                return .send(.shared(.segmentChanged(state.shared.segment)))
+            case .shared:
+                return .send(.shared(.reopened))
             default: return .none
             }
 
