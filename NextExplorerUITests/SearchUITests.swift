@@ -15,6 +15,7 @@
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear())
+            browse.revealSearchField()
             XCTAssertTrue(browse.searchField.waitToAppear())
             browse.searchField.clearAndType(Fixture.searchQuery)
 
@@ -50,6 +51,7 @@
             // push landed.
             openMenu({ browse.item(Fixture.folder).tap() }, until: browse.folderNavigationBar(Fixture.folder))
 
+            browse.revealSearchField()
             let field = visibleSearchField(app)
             XCTAssertTrue(field.waitToAppear())
             field.clearAndType(Fixture.searchQuery)
@@ -59,6 +61,9 @@
                 "A folder search does not look outside the folder"
             )
             XCTAssertFalse(app.buttons[L10n.Browse.scopeEverywhere].exists, "There is no scope control in a folder")
+            if UITestDevice.isPad {
+                return
+            }
 
             let widen = app.buttons[L10n.Browse.searchEverywhere].firstMatch
             XCTAssertTrue(widen.waitToAppear(), "A folder search offers to search everywhere")

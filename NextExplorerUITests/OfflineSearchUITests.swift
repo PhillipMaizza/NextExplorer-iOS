@@ -13,6 +13,7 @@
         }
 
         private func search(_ browse: BrowseScreen) {
+            browse.revealSearchField()
             XCTAssertTrue(browse.searchField.waitToAppear())
             browse.searchField.clearAndType(Fixture.fileSearchTerm)
         }
@@ -45,8 +46,7 @@
             XCTAssertTrue(scrollTo(browse.item(Fixture.searchHit), in: app), "Server hits are listed too")
             clearSearch(browse)
 
-            openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
-            browse.gridViewToggle.tap()
+            openGridView(in: browse)
             search(browse)
             XCTAssertTrue(browse.sectionHeader(L10n.Search.onDevice).waitToAppear(), "The grid has the heading too")
             XCTAssertTrue(browse.sectionHeader(L10n.Search.remote).exists)
@@ -59,10 +59,7 @@
             pinFile(browse)
             search(browse)
 
-            XCTAssertTrue(
-                browse.sectionHeader(L10n.Search.onDevice).waitToAppear(),
-                "Without a connection the kept file is still found, as on the device"
-            )
+            expectFoundOnDevice(in: browse)
             XCTAssertTrue(browse.item(Fixture.file).exists)
             XCTAssertFalse(browse.item(Fixture.searchHit).exists, "Nothing the server alone knows is invented")
 

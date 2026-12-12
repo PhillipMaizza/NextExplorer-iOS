@@ -83,7 +83,7 @@
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.removeFromOfflineAction)
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing must ask first")
-            browse.cancelButton.tap()
+            browse.alertCancelButton.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToVanish())
 
             openMenu({ browse.row(Fixture.file).longPress() }, until: browse.removeFromOfflineAction)
@@ -115,7 +115,8 @@
             offline.backButton.tap()
             XCTAssertTrue(offline.row(Fixture.folder).waitToAppear(), "Back returns to the Offline list")
 
-            selectTab(TabBar(app: app).browse, until: browse.searchField)
+            selectTab(TabBar(app: app).browse, until: browse.item(Fixture.folder))
+            browse.revealSearchField()
             browse.searchField.clearAndType(Fixture.fileSearchTerm)
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
             browse.item(Fixture.searchHit).tap()
@@ -141,8 +142,7 @@
 
             let offline = OfflineTabScreen(app: app)
             selectTab(TabBar(app: app).downloads, until: offline.row(Fixture.file))
-            openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem)
-            browse.selectMenuItem.tap()
+            beginSelecting(in: browse)
 
             let remove = offline.removeFromOfflineSelectionButton
             XCTAssertTrue(offline.row(Fixture.file).waitToAppear())
@@ -150,7 +150,10 @@
             offline.row(Fixture.file).tap()
             XCTAssertTrue(remove.waitToAppear(), "A picked pinned item offers Remove from Offline")
             XCTAssertTrue(remove.isEnabled(within: UITestTimeout.standard), "It can be tapped")
-            XCTAssertFalse(offline.deleteAction.isEnabled, "Delete is only for files saved earlier")
+            XCTAssertFalse(
+                UITestDevice.isPad ? offline.deleteAction.exists : offline.deleteAction.isEnabled,
+                "Delete is only for files saved earlier"
+            )
 
             remove.tap()
             XCTAssertTrue(offline.removeConfirmButton.waitToAppear(), "Removing asks first")

@@ -1,5 +1,4 @@
 #if os(iOS)
-    import Localization
     import XCTest
 
     /// Opening the app with no connection at all: the signed in account stays in, Browse shows the
@@ -10,8 +9,9 @@
             let browse = BrowseScreen(app: app)
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear(), "The saved listing shows, not the login")
 
+            browse.revealSearchField()
             browse.searchField.clearAndType(Fixture.fileSearchTerm)
-            XCTAssertTrue(browse.sectionHeader(L10n.Search.onDevice).waitToAppear(), "Found, as on the device")
+            expectFoundOnDevice(in: browse)
             XCTAssertTrue(browse.item(Fixture.file).exists)
             browse.searchField.clearAndType("")
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear())
