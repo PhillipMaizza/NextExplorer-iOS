@@ -128,7 +128,7 @@ extension BrowseFeature {
             ) ? .send(.delegate(.favoritesChanged)) : .none
             // The Mac inspector follows the rename instead of showing the old path.
             if state.infoItem?.id == result.originalID {
-                return .merge(loadInfo(&state, item: result.renamed), favoritesSync)
+                return .merge(loadInfo(item: result.renamed), favoritesSync)
             }
             return favoritesSync
 

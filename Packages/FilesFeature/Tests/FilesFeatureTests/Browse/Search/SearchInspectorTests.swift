@@ -44,13 +44,14 @@ struct SearchInspectorTests {
         state.selectedItemIDs = [report.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.infoSelectionTapped) {
-            $0.infoSource = .search(nil)
+        await store.send(.infoSelectionTapped)
+        await store.receive(\.inspector.searchPanelOpened) {
+            $0.inspector.infoSource = .search(nil)
         }
         #expect(store.state.isInspectorOpen)
         await store.send(.infoSelectionTapped)
         await store.receive(\.inspector.infoDismissed) {
-            $0.infoSource = .browse
+            $0.inspector.infoSource = .browse
         }
     }
 
@@ -58,20 +59,21 @@ struct SearchInspectorTests {
     func inspectingAHitLoadsItsInfo() async {
         let hitMetadata = metadata(of: report)
         var state = searching()
-        state.infoSource = .search(nil)
+        state.inspector.infoSource = .search(nil)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.fetchMetadata = { _, _ in hitMetadata }
         }
 
-        await store.send(.searchResultInspected(hit)) {
-            $0.infoSource = .search(hit)
-            $0.infoItem = hit.actionItem
-            $0.infoPhase = .loading
+        await store.send(.searchResultInspected(hit))
+        await store.receive(\.inspector.searchResultInspected) {
+            $0.inspector.infoSource = .search(hit)
+            $0.inspector.infoItem = hit.actionItem
+            $0.inspector.infoPhase = .loading
         }
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = hitMetadata
-            $0.infoItem = FileItem(
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = hitMetadata
+            $0.inspector.infoItem = FileItem(
                 name: hit.name,
                 path: hit.path,
                 dateModified: MockDate.date,
@@ -91,13 +93,16 @@ struct SearchInspectorTests {
         #expect(hit.id == report.id)
 
         await store.send(.inspector(.infoTapped(report))) {
-            $0.infoSource = .search(hit)
-            $0.infoItem = report
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = report
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.tapped)
+        await store.receive(\.inspector.sourceSet) {
+            $0.inspector.infoSource = .search(hit)
         }
         await store.receive(\.inspector.infoMetadataResponse.success) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = reportMetadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = reportMetadata
         }
     }
 
@@ -110,17 +115,19 @@ struct SearchInspectorTests {
     @Test("Clearing the search closes a search inspector", arguments: [true, false])
     func clearingTheSearchClosesASearchInspector(isInspectingHit: Bool) async {
         var state = searching()
-        state.infoSource = .search(isInspectingHit ? hit : nil)
-        state.infoItem = isInspectingHit ? hit.actionItem : nil
-        state.infoPhase = isInspectingHit ? .loaded : .idle
+        state.inspector.infoSource = .search(isInspectingHit ? hit : nil)
+        state.inspector.infoItem = isInspectingHit ? hit.actionItem : nil
+        state.inspector.infoPhase = isInspectingHit ? .loaded : .idle
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
-            $0.infoSource = .browse
-            $0.infoItem = nil
-            $0.infoPhase = .idle
+        }
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoSource = .browse
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
         }
         #expect(!store.state.isInspectorOpen)
     }
@@ -128,15 +135,15 @@ struct SearchInspectorTests {
     @Test("Clearing the search keeps an inspector opened on a folder row")
     func clearingTheSearchKeepsABrowseInspector() async {
         var state = searching()
-        state.infoItem = report
-        state.infoPhase = .loaded
+        state.inspector.infoItem = report
+        state.inspector.infoPhase = .loaded
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchQueryChanged(""))) {
             $0.searchQuery = ""
             $0.searchResults = nil
         }
-        #expect(store.state.infoItem == report)
+        #expect(store.state.inspector.infoItem == report)
     }
 
     @Test("Starting a search closes an inspector opened on a row")
@@ -144,8 +151,8 @@ struct SearchInspectorTests {
         let clock = TestClock()
         let deepHit = BrowseFixtures.deepSearchHit
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [report])
-        state.infoItem = report
-        state.infoPhase = .loaded
+        state.inspector.infoItem = report
+        state.inspector.infoPhase = .loaded
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, _, _ in [deepHit] }
@@ -155,8 +162,10 @@ struct SearchInspectorTests {
             $0.searchQuery = TestSearch.term
             $0.searchResults = []
             $0.searchPhase = .loading
-            $0.infoItem = nil
-            $0.infoPhase = .idle
+        }
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {

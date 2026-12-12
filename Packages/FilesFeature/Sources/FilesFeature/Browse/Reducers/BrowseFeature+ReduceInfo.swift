@@ -11,7 +11,7 @@ extension BrowseFeature {
             case let .versionsTapped(item):
                 guard state.isVersionsEnabled, !item.isDirectory else { return .none }
                 state.versionsItem = item
-                return closeInfo(&state)
+                return closeInfo()
 
             case .versionsClosed:
                 state.versionsItem = nil
@@ -25,6 +25,15 @@ extension BrowseFeature {
 
         case .permissions:
             return .none
+
+        case let .inspector(.delegate(.tapped(item))):
+            if state.isSearching, let hit = state.searchResults?[id: item.id] {
+                return .send(.inspector(.sourceSet(.search(hit))))
+            }
+            return state.previewItem == nil ? .none : .send(.inspector(.sourceSet(.preview)))
+
+        case .inspector(.delegate(.loadStarted)):
+            return state.previewItem == nil ? .none : .send(.inspector(.sourceSet(.preview)))
 
         default:
             return reducePreviewClose(&state, action)

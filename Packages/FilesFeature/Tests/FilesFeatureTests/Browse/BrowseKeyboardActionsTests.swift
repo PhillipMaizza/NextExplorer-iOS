@@ -137,12 +137,12 @@ struct BrowseKeyboardActionsTests {
     func getInfoOnTheItemAlreadyShownClosesTheInspector() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs, items: [first], access: access())
         state.selectedItemIDs = [first.id]
-        state.infoItem = first
+        state.inspector.infoItem = first
         let store = BrowseFixtures.store(state)
 
         await store.send(.infoSelectionTapped)
         await store.receive(\.inspector.infoDismissed) {
-            $0.infoItem = nil
+            $0.inspector.infoItem = nil
         }
     }
 
@@ -163,19 +163,20 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.infoSelectionTapped)
         await store.receive(\.inspector.infoTapped) {
-            $0.infoItem = folder
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = folder
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse.failure) {
-            $0.infoPhase = .failed(L10n.Error.offline)
+            $0.inspector.infoPhase = .failed(L10n.Error.offline)
         }
         usageGate.open()
         await store.receive(\.inspector.infoUsageResponse.failure)
 
         await store.send(.infoSelectionTapped)
         await store.receive(\.inspector.infoDismissed) {
-            $0.infoItem = nil
-            $0.infoPhase = .idle
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
         }
     }
 }

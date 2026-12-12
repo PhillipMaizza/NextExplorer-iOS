@@ -61,15 +61,15 @@ extension BrowseFeature {
         case .infoSelectionTapped:
             if state.isSearching {
                 guard !state.isInspectorOpen else { return .send(.inspector(.infoDismissed)) }
-                let close = closeInfo(&state)
-                state.infoSource = .search(nil)
-                return close
+                return .send(.inspector(.searchPanelOpened))
             }
             let items = state.selectedItems
             #if os(macOS)
                 guard !state.directoryPath.isEmpty else { return .none }
                 if items.count > 1 {
-                    return state.isInfoShowingSelection ? .send(.inspector(.infoDismissed)) : showSelectionInfo(&state)
+                    return state.isInfoShowingSelection
+                        ? .send(.inspector(.infoDismissed))
+                        : .send(.inspector(.selectionInfoShown))
                 }
             #endif
             guard let item = items.count == 1 ? items.first : items.isEmpty ? state.folderItem(now: date.now) : nil

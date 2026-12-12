@@ -256,7 +256,7 @@ private enum PreviewFixture {
         state.selectedItemIDs = Set(items.map(\.id))
         state.access = access
         state.folderSizing.folderSizes = folderSizes
-        state.infoSource = .selection
+        state.inspector.infoSource = .selection
         state.isTrashAvailable = true
         return Store(initialState: state) { BrowseFeature() }
     }

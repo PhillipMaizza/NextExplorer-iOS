@@ -53,8 +53,8 @@ import CoreModels
         func openingAFolderCarriesTheInspector() async {
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
-            state.root.infoItem = photos
-            state.root.infoPhase = .loaded
+            state.root.inspector.infoItem = photos
+            state.root.inspector.infoPhase = .loaded
             let metadataGate = AsyncGate()
             let usageGate = AsyncGate()
             let store = store(state, metadataGate: metadataGate, usageGate: usageGate)
@@ -64,17 +64,18 @@ import CoreModels
                 $0.inspectorLeftOpenPaths = [""]
             }
             await store.receive(\.path[id: 0].inspector.infoTapped) {
-                $0.path[id: 0]?.infoItem = photos
-                $0.path[id: 0]?.infoPhase = .loading
+                $0.path[id: 0]?.inspector.infoItem = photos
+                $0.path[id: 0]?.inspector.infoPhase = .loading
             }
             await store.receive(\.root.inspector.infoDismissed) {
-                $0.root.infoItem = nil
-                $0.root.infoPhase = .idle
+                $0.root.inspector.infoItem = nil
+                $0.root.inspector.infoPhase = .idle
             }
+            await store.receive(\.path[id: 0].inspector.delegate.tapped)
             metadataGate.open()
             await store.receive(\.path[id: 0].inspector.infoMetadataResponse.success) {
-                $0.path[id: 0]?.infoPhase = .loaded
-                $0.path[id: 0]?.infoMetadata = metadata(of: photos)
+                $0.path[id: 0]?.inspector.infoPhase = .loaded
+                $0.path[id: 0]?.inspector.infoMetadata = metadata(of: photos)
             }
             usageGate.open()
             await store.receive(\.path[id: 0].inspector.infoUsageResponse.success)
@@ -86,8 +87,8 @@ import CoreModels
             state.root.items = [photos]
             state.inspectorLeftOpenPaths = [""]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.infoItem = photos
-            pushed.infoPhase = .loaded
+            pushed.inspector.infoItem = photos
+            pushed.inspector.infoPhase = .loaded
             state.path.append(pushed)
             let metadataGate = AsyncGate()
             let usageGate = AsyncGate()
@@ -102,13 +103,14 @@ import CoreModels
                 $0.root.selectedItemIDs = [photos.id]
             }
             await store.receive(\.root.inspector.infoTapped) {
-                $0.root.infoItem = photos
-                $0.root.infoPhase = .loading
+                $0.root.inspector.infoItem = photos
+                $0.root.inspector.infoPhase = .loading
             }
+            await store.receive(\.root.inspector.delegate.tapped)
             metadataGate.open()
             await store.receive(\.root.inspector.infoMetadataResponse.success) {
-                $0.root.infoPhase = .loaded
-                $0.root.infoMetadata = metadata(of: photos)
+                $0.root.inspector.infoPhase = .loaded
+                $0.root.inspector.infoMetadata = metadata(of: photos)
             }
             usageGate.open()
             await store.receive(\.root.inspector.infoUsageResponse.success)
@@ -119,14 +121,14 @@ import CoreModels
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.infoItem = photos
-            pushed.infoPhase = .loaded
+            pushed.inspector.infoItem = photos
+            pushed.inspector.infoPhase = .loaded
             state.path.append(pushed)
             let clock = TestClock()
             let store = store(state, metadataGate: AsyncGate(), usageGate: AsyncGate(), clock: clock)
             var closed = pushed
-            closed.infoItem = nil
-            closed.infoPhase = .idle
+            closed.inspector.infoItem = nil
+            closed.inspector.infoPhase = .idle
 
             await store.send(.goBack)
             await store.receive(\.path[id: 0].inspector.infoDismissed) {
@@ -144,8 +146,8 @@ import CoreModels
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.infoItem = photos
-            pushed.infoPhase = .loaded
+            pushed.inspector.infoItem = photos
+            pushed.inspector.infoPhase = .loaded
             state.path.append(pushed)
             let clock = TestClock()
             let store = store(state, metadataGate: AsyncGate(), usageGate: AsyncGate(), clock: clock)
@@ -153,8 +155,8 @@ import CoreModels
 
             await store.send(.goBack)
             await store.receive(\.path[id: 0].inspector.infoDismissed) {
-                $0.path[id: 0]?.infoItem = nil
-                $0.path[id: 0]?.infoPhase = .idle
+                $0.path[id: 0]?.inspector.infoItem = nil
+                $0.path[id: 0]?.inspector.infoPhase = .idle
             }
             await store.send(.path(.element(id: 0, action: .delegate(.openFolder(inbox))))) {
                 $0.path.append(BrowseNavigation.screen(for: inbox, serverURL: serverURL, openedFrom: $0.path[id: 0]))
@@ -169,12 +171,12 @@ import CoreModels
             var state = BrowseTabFeature.State(serverURL: serverURL)
             state.root.items = [photos]
             var pushed = BrowseNavigation.screen(for: photos, serverURL: serverURL)
-            pushed.infoSource = .selection
+            pushed.inspector.infoSource = .selection
             state.path.append(pushed)
             let clock = TestClock()
             let store = store(state, metadataGate: AsyncGate(), usageGate: AsyncGate(), clock: clock)
             var closed = pushed
-            closed.infoSource = .browse
+            closed.inspector.infoSource = .browse
 
             await store.send(.goBack)
             await store.receive(\.path[id: 0].inspector.infoDismissed) {

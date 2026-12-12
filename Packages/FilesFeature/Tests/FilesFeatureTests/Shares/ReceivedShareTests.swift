@@ -253,12 +253,13 @@ struct ReceivedShareInfoTests {
         }
 
         await store.send(.inspector(.infoTapped(folder))) {
-            $0.infoItem = folder
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = folder
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata
         }
     }
 }

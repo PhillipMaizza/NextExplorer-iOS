@@ -104,7 +104,7 @@ extension BrowseFeature {
 
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
-        Scope(state: \.inspectorContext, action: \.inspector) { BrowseInspectorFeature() }
+        Scope(state: \.inspector, action: \.inspector) { BrowseInspectorFeature() }
         Scope(state: \.previewContext, action: \.preview) { BrowsePreviewFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)
@@ -168,10 +168,10 @@ extension BrowseFeature {
                 guard let shown = state.infoItem else { return .none }
                 if shown.id == state.directoryPath {
                     guard old.count != items.count, let folder = state.folderItem(now: date.now) else { return .none }
-                    return loadInfo(&state, item: folder, settle: Constants.inspectorFollowDelay)
+                    return loadInfo(item: folder, settle: Constants.inspectorFollowDelay)
                 }
                 guard items[id: shown.id] == nil else { return .none }
-                return closeInfo(&state)
+                return .send(.inspector(.infoItemRemoved(shown.id)))
             }
         }
         .onChange(of: \.selectedItemIDs) { _, _ in

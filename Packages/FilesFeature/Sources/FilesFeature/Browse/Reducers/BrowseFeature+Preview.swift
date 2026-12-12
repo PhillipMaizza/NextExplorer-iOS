@@ -4,32 +4,26 @@ import FilesClient
 import Foundation
 
 extension BrowseFeature {
-    func closeInfo(_ state: inout State) -> Effect<Action> {
-        BrowseInspectorFeature().closeInfo(&state.inspectorContext).map(Action.inspector)
-    }
-
-    func showSelectionInfo(_ state: inout State) -> Effect<Action> {
-        let effect = closeInfo(&state)
-        state.infoSource = .selection
-        return effect
+    func closeInfo() -> Effect<Action> {
+        .send(.inspector(.infoDismissed))
     }
 
     func settleSelectionInfo(_ state: inout State) -> Effect<Action> {
         guard state.isInspectorOpen, !state.isSelecting else { return .none }
         let selected = state.selectedItems
         if selected.count > 1 {
-            return state.isInfoShowingSelection ? .none : showSelectionInfo(&state)
+            return state.isInfoShowingSelection ? .none : .send(.inspector(.selectionInfoShown))
         }
         if state.isInfoShowingSelection {
-            guard let item = selected.first ?? state.folderItem(now: date.now) else { return closeInfo(&state) }
-            return loadInfo(&state, item: item)
+            guard let item = selected.first ?? state.folderItem(now: date.now) else { return closeInfo() }
+            return loadInfo(item: item)
         }
         guard let item = selected.first, item.id != state.infoItem?.id else { return .none }
-        return loadInfo(&state, item: item, settle: Constants.inspectorFollowDelay)
+        return loadInfo(item: item, settle: Constants.inspectorFollowDelay)
     }
 
-    func loadInfo(_ state: inout State, item: FileItem, settle: Duration? = nil) -> Effect<Action> {
-        BrowseInspectorFeature().loadInfo(&state.inspectorContext, item: item, settle: settle).map(Action.inspector)
+    func loadInfo(item: FileItem, settle: Duration? = nil) -> Effect<Action> {
+        .send(.inspector(.infoLoadRequested(item, settle: settle)))
     }
 
     func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {

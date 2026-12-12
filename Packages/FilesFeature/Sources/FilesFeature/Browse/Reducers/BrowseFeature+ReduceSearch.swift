@@ -55,9 +55,7 @@ extension BrowseFeature {
 
         case let .searchResultInspected(result):
             guard state.isSearching else { return .none }
-            let load = loadInfo(&state, item: result.actionItem)
-            state.infoSource = .search(result)
-            return load
+            return .send(.inspector(.searchResultInspected(result)))
 
         default:
             return reduceSearchHits(&state, action)
@@ -122,12 +120,12 @@ extension BrowseFeature {
         let term = SearchTerm(query)
         guard term != SearchTerm(state.searchQuery) else { return .none }
         let closes = (!state.isSearching && state.isInspectorOpen) || (term.isEmpty && state.isInfoFromSearch)
-        return closes ? closeInfo(&state) : .none
+        return closes ? closeInfo() : .none
     }
 
     func search(_ state: inout State) -> Effect<Action> {
         let closesInspector = SearchTerm(state.searchQuery).isEmpty && state.isInfoFromSearch
-            ? closeInfo(&state)
+            ? closeInfo()
             : .none
         return .merge(closesInspector, BrowseSearchFeature().search(&state.searchContext).map(Action.search))
     }

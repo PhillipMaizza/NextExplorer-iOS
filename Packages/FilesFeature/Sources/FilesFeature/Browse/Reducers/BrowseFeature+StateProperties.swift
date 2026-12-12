@@ -92,14 +92,8 @@ public extension BrowseFeature {
         public var bulkDownloadChoice: [FileItem]?
         public var trashNotice: MovedToTrashNotice?
         public var downloadSuccessMessage: String?
-        public var infoItem: FileItem?
-        public var infoMetadata: FileMetadata?
-        public var infoUsage: StorageUsage?
-        public var infoPhase: DataPhase = .idle
-        var infoPermissions: FilePermissions?
-        var sharedLinks: [Share]?
+        var inspector: BrowseInspectorFeature.State
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
-        public var infoSource = InfoSource.browse
 
         public var previewItem: FileItem?
         var previewTraits: PreviewTraits = []
@@ -128,6 +122,7 @@ public extension BrowseFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             folderSizing = BrowseFolderSizesFeature.State(
                 serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath
             )

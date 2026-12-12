@@ -150,6 +150,34 @@ public extension BrowseFeature.State {
         delete.bulkDeleteProgress
     }
 
+    var infoItem: FileItem? {
+        inspector.infoItem
+    }
+
+    var infoMetadata: FileMetadata? {
+        inspector.infoMetadata
+    }
+
+    var infoUsage: StorageUsage? {
+        inspector.infoUsage
+    }
+
+    var infoPhase: DataPhase {
+        inspector.infoPhase
+    }
+
+    internal var infoPermissions: FilePermissions? {
+        inspector.infoPermissions
+    }
+
+    internal var sharedLinks: [Share]? {
+        inspector.sharedLinks
+    }
+
+    var infoSource: BrowseFeature.InfoSource {
+        inspector.infoSource
+    }
+
     var folderSizeMode: FolderSizeMode {
         folderSizing.folderSizeMode
     }

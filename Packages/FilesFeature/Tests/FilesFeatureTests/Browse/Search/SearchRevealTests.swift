@@ -215,12 +215,13 @@ struct SearchRevealTests {
         }
 
         await store.send(.inspector(.infoTapped(item))) {
-            $0.infoItem = item
-            $0.infoPhase = .loading
+            $0.inspector.infoItem = item
+            $0.inspector.infoPhase = .loading
         }
+        await store.receive(\.inspector.delegate.tapped)
         await store.receive(\.inspector.infoMetadataResponse) {
-            $0.infoMetadata = metadata
-            $0.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata
+            $0.inspector.infoPhase = .loaded
         }
     }
 }
