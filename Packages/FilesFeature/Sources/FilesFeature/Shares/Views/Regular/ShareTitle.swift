@@ -16,7 +16,6 @@ struct ShareTitle: View {
 
     @State private var isHovering = false
     @FocusState private var isFieldFocused: Bool
-    @State private var appearedAt = Date.distantPast
 
     private var editStore: StoreOf<EditShareFeature>? {
         guard store.edit?.presentation == .popover(.label), store.edit?.share.id == share?.id else { return nil }
@@ -32,26 +31,17 @@ struct ShareTitle: View {
             )
             .textFieldStyle(.plain)
             .type(.headline4)
-            .focused($isFieldFocused)
+            .settledFocus(
+                $isFieldFocused,
+                isEditing: { store.edit?.presentation == .popover(.label) },
+                onLoss: { editStore.send(.labelEditEnded) }
+            )
             .padding(.horizontal, Metrics.hoverInset)
             .regularFieldChrome(isFocused: isFieldFocused, size: .flexible)
             .padding(.horizontal, -Metrics.hoverInset)
             .disabled(editStore.isSaving)
-            .onAppear {
-                appearedAt = .now
-                isFieldFocused = true
-                DispatchQueue.main.async { isFieldFocused = true }
-            }
             .onSubmit { editStore.send(.labelEditEnded) }
             .onEscape { store.send(.editPopoverDismissed) }
-            .onChange(of: isFieldFocused) { _, isFocused in
-                guard !isFocused, store.edit?.presentation == .popover(.label) else { return }
-                if Date.now.timeIntervalSince(appearedAt) < InlineRenameField.focusSettleInterval {
-                    isFieldFocused = true
-                } else {
-                    editStore.send(.labelEditEnded)
-                }
-            }
         } else if isEditable, let share {
             Text(name)
                 .type(.headline4)
