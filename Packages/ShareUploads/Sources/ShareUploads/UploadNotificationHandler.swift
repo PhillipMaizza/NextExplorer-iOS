@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import UserNotifications
 
 final class UploadNotificationHandler: NSObject, UNUserNotificationCenterDelegate, Sendable {
@@ -8,8 +9,7 @@ final class UploadNotificationHandler: NSObject, UNUserNotificationCenterDelegat
         case ignore
     }
 
-    private static let retained = NSLock()
-    private nonisolated(unsafe) static var instance: UploadNotificationHandler?
+    private static let retained = Mutex<UploadNotificationHandler?>(nil)
 
     private let retry: @Sendable (String) async -> Void
     private let open: @Sendable (String, String) -> Void
@@ -24,7 +24,7 @@ final class UploadNotificationHandler: NSObject, UNUserNotificationCenterDelegat
 
     /// The center keeps its delegate weakly.
     static func retain(_ handler: UploadNotificationHandler) {
-        retained.withLock { instance = handler }
+        retained.withLock { $0 = handler }
     }
 
     /// While the app is frontmost (always on a Mac) the system would show nothing by default.
