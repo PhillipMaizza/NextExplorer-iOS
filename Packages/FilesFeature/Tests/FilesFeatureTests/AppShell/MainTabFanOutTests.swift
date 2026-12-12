@@ -168,6 +168,9 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.favorites.phase = .loaded
             $0.favorites.favorites = [Self.favorite]
         }
+        await store.receive(\.favorites.search.favoritesChanged) {
+            $0.favorites.search.favoritePaths = [Self.favorite.path]
+        }
         await store.receive(\.favorites.offlineAvailabilityComputed)
     }
 
