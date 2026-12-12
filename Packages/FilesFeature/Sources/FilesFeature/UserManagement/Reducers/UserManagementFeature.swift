@@ -92,6 +92,11 @@ public struct UserManagementFeature {
         }
     }
 
+    /// `.hidden` once a refresh no longer lists the open user: its requests keep running, but nothing shows it.
+    public enum DetailVisibility: Sendable {
+        case shown, hidden
+    }
+
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
@@ -108,8 +113,9 @@ public struct UserManagementFeature {
         public var isUserVolumesEnabled: Bool?
 
         @Presents public var detail: UserDetailFeature.State?
+        public var detailVisibility: DetailVisibility = .shown
         public var detailUserID: User.ID? {
-            detail.flatMap { users[id: $0.user.id]?.id }
+            detailVisibility == .shown ? detail?.user.id : nil
         }
 
         public var createSheet: CreateUserState?

@@ -19,8 +19,11 @@ extension UserManagementFeature {
         case let .usersResponse(.success(users)):
             state.phase = .loaded
             state.users = IdentifiedArrayOf.firstWins(users)
-            if let id = state.detail?.user.id {
-                guard let user = state.users[id: id] else { return .none }
+            if let id = state.detailUserID {
+                guard let user = state.users[id: id] else {
+                    state.detailVisibility = .hidden
+                    return .none
+                }
                 return .send(.detail(.presented(.listAnswered(user, otherUsers: state.otherUsers(than: id)))))
             }
             return .none
@@ -97,6 +100,7 @@ extension UserManagementFeature {
 
     func openDetail(_ state: inout State, id: User.ID) -> Effect<Action> {
         guard let user = state.users[id: id] else { return .none }
+        state.detailVisibility = .shown
         var effects: [Effect<Action>] = []
         let otherUsers = state.otherUsers(than: id)
         let isOwnAccount = id == state.currentUserID

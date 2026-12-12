@@ -134,7 +134,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.deleteUserTapped(first)))) { $0.detail?.userToDelete = first }
         await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
         await store.send(.refreshRequested)
-        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.usersResponse.success) {
+            $0.users = [admin]
+            $0.detailVisibility = .hidden
+        }
         await store.receive(\.featuresResponse)
         #expect(store.state.detailUserID == nil)
         gate.open()
@@ -165,7 +168,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         }
         await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.send(.refreshRequested)
-        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.usersResponse.success) {
+            $0.users = [admin]
+            $0.detailVisibility = .hidden
+        }
         await store.receive(\.featuresResponse)
         gate.open()
         await store.receive(\.detail.presented.profileResponse.success) {
@@ -201,7 +207,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
         await store.send(.refreshRequested)
-        await store.receive(\.usersResponse.success) { $0.users = [admin] }
+        await store.receive(\.usersResponse.success) {
+            $0.users = [admin]
+            $0.detailVisibility = .hidden
+        }
         await store.receive(\.featuresResponse)
         gate.open()
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
@@ -210,5 +219,28 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.volumes.delegate.toast)
         await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+    }
+
+    @Test
+    func aLaterRefreshListingTheDroppedUserDoesNotBringTheDetailBack() async {
+        let admin = makeUser(id: "1", admin: true)
+        let first = makeUser(id: "2")
+        let answers = LockIsolated([[admin], [admin, first]])
+        let store = makeStore(
+            loadedState([admin, first], detail: "2"),
+            users: { answers.withValue { $0.removeFirst() } },
+            features: { ServerFeatures() }
+        )
+
+        await store.send(.refreshRequested)
+        await store.receive(\.usersResponse.success) {
+            $0.users = [admin]
+            $0.detailVisibility = .hidden
+        }
+        await store.receive(\.featuresResponse)
+        await store.send(.refreshRequested)
+        await store.receive(\.usersResponse.success) { $0.users = [admin, first] }
+        await store.receive(\.featuresResponse)
+        #expect(store.state.detailUserID == nil)
     }
 }
