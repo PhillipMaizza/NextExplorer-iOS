@@ -224,6 +224,32 @@ extension ShareUploadFeatureTests {
         }
 
         @Test
+        func aHandOffThatThrowsEndsInFailureAndSaysSo() async {
+            let calls = Calls()
+            let announcements = LockIsolated<[String]>([])
+            let store = store(
+                defaults: UploadDefaults(folderPath: SampleName.photos),
+                calls: calls,
+                startFails: true,
+                announcements: announcements
+            )
+            await becomeReady(store, folder: SampleName.photos)
+
+            await store.send(.uploadButtonTapped) {
+                $0.phase = .preparing
+                $0.preparingTotal = 3
+            }
+            await store.receive(\.preparationFinished) {
+                $0.stagedCount = 3
+                $0.phase = .handingOff
+            }
+            await store.receive(\.uploadResponse.failure) { $0.phase = .failed }
+            await store.finish()
+
+            #expect(announcements.value == [L10n.ShareUpload.failed])
+        }
+
+        @Test
         func theSheetDisappearingAfterTheUploadStartedLeavesItAlone() async {
             let calls = Calls()
             let store = store(defaults: UploadDefaults(folderPath: SampleName.photos), calls: calls)

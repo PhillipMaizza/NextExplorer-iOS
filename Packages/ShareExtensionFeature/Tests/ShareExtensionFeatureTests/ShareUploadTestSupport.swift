@@ -87,6 +87,7 @@ extension ShareUploadHarness {
         clock: any Clock<Duration> = TestClock(),
         isAssistive: Bool = false,
         deferredCount: Int = 0,
+        startFails: Bool = false,
         announcements: LockIsolated<[String]> = LockIsolated([])
     ) -> ShareUploadFeatureTests.Store {
         // Read before the closures: a closure that reaches `Self` captures a non Sendable metatype.
@@ -102,6 +103,9 @@ extension ShareUploadHarness {
             }
             $0.sharedItems.start = {
                 calls.record("start")
+                if startFails {
+                    throw CocoaError(.fileWriteUnknown)
+                }
                 return report?.stagedCount ?? count
             }
             $0.sharedItems.deferredCount = { deferredCount }
