@@ -215,3 +215,16 @@ extension OfficeEditorFeatureTests {
         #expect(calls.value.isEmpty)
     }
 }
+
+extension OfficeEditorFeatureTests {
+    @Test("A launch that fails shows the server's message instead of an editor")
+    func aFailedLaunchShowsTheMessage() async {
+        let error = FilesClientError.server(statusCode: 500)
+        var state = State(item: item, serverURL: serverURL)
+        state.phase = .loading
+        let store = makeStore(state) { throw error }
+
+        await store.send(.launchResponse(.failure(error))) { $0.phase = .failed(error.userMessage) }
+        #expect(calls.value.isEmpty)
+    }
+}

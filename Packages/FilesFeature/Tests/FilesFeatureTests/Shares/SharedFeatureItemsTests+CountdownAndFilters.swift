@@ -190,3 +190,17 @@ extension SharedFeatureItemsTests {
         #expect(current.displayedShares(for: .byMe).map(\.id) == ["never", "later", "soon"])
     }
 }
+
+extension SharedFeatureItemsTests {
+    @Test("Typing a search is kept as typed, and cancelling the delete confirmation drops the link it was for")
+    func searchAndDeleteCancelAreKept() async {
+        let doomed = byMe("a", path: "A")
+        var initial = state(byMe: [doomed])
+        initial.deleteConfirmationShare = doomed
+        let store = TestStore(initialState: initial) { SharedFeature() }
+
+        await store.send(.searchQueryChanged("rep")) { $0.searchQuery = "rep" }
+        await store.send(.deleteCancelled) { $0.deleteConfirmationShare = nil }
+        #expect(store.state.byMe.count == 1)
+    }
+}

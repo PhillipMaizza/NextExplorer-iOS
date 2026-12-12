@@ -70,3 +70,21 @@ struct VersionsTextAndDeleteAllTests {
         #expect(calls.value == ["\(item.id):0:true"])
     }
 }
+
+extension VersionsTextAndDeleteAllTests {
+    @Test("Asking to delete one version or all of them opens that confirmation, and nothing is deleted yet")
+    func deleteButtonsOnlyAsk() async {
+        let calls = LockIsolated(0)
+        let store = TestStore(initialState: VersionsFeature.State()) {
+            VersionsFeature()
+        } withDependencies: {
+            $0.filesClient.deleteVersions = { _, _, _, _ in calls.withValue { $0 += 1 } }
+        }
+
+        await store.send(.deleteButtonTapped(VersionsFeatureTests.sampleVersion)) {
+            $0.dialog = .delete(VersionsFeatureTests.sampleVersion)
+        }
+        await store.send(.deleteAllButtonTapped) { $0.dialog = .deleteAll }
+        #expect(calls.value == 0)
+    }
+}

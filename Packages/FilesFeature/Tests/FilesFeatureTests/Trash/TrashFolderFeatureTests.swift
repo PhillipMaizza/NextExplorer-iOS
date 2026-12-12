@@ -268,3 +268,16 @@ struct TrashFolderFeatureTests {
         }
     }
 }
+
+extension TrashFolderFeatureTests {
+    @Test("Ticking an entry selects it and ticking it again clears it")
+    func selectionToggles() async {
+        let store = TestStore(initialState: TrashFolderFeature.State(serverURL: TestHost.serverURL, item: folder)) {
+            TrashFolderFeature()
+        }
+
+        await store.send(.selectionToggled("a")) { $0.selectedNames = ["a"] }
+        await store.send(.selectionToggled("b")) { $0.selectedNames = ["a", "b"] }
+        await store.send(.selectionToggled("a")) { $0.selectedNames = ["b"] }
+    }
+}

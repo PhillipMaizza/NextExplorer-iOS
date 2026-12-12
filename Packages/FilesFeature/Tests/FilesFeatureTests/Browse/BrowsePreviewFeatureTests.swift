@@ -122,3 +122,15 @@ extension BrowsePreviewFeatureTests {
         await store.send(.textContentRetryButtonTapped)
     }
 }
+
+extension BrowsePreviewFeatureTests {
+    @Test("Dismissing the saved notice hides it and leaves the text alone")
+    func dismissingTheNoticeHidesIt() async {
+        var state = previewing()
+        state.textPreview.notice = .saved
+        let store = TestStore(initialState: state) { BrowsePreviewFeature() }
+
+        await store.send(.textPreview(.noticeDismissed)) { $0.textPreview.notice = .hidden }
+        #expect(store.state.textContent == TestValue.helloWorld)
+    }
+}
