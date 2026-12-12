@@ -146,7 +146,7 @@ public struct LoginFormFeature {
                 // https on that IP (an mTLS proxy) taps https and keeps going. A typed prefix
                 // would contradict the picker, so it goes.
                 state.host = Self.strippingSchemePrefix(state.host)
-                state.isSchemeSetByUser = true
+                state.schemeChoice = .chosen(state.scheme)
                 return resetConnection(&state)
 
             case .binding:
@@ -177,7 +177,9 @@ public struct LoginFormFeature {
                 return errorRevealed(&state, message: message)
 
             case .invalidFieldHighlightExpired:
-                state.invalidFieldHighlight = .none
+                if let message = state.displayedErrorMessage {
+                    state.errorReveal = .shown(message: message, highlight: .none)
+                }
                 return .none
 
             case let .logoLoaded(imageData):

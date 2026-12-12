@@ -247,7 +247,7 @@ struct LoginFormSignInTests {
         await store.send(.binding(.set(\.password, TestAccount.password + "x"))) {
             $0.password = TestAccount.password + "x"
             $0.errorMessage = nil
-            $0.displayedErrorMessage = nil
+            $0.errorReveal = .hidden
             $0.invalidFieldsScope = nil
         }
     }

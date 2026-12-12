@@ -37,7 +37,7 @@ struct LoginFormFeatureAddressTests {
 
         await store.send(.binding(.set(\.scheme, .http))) {
             $0.scheme = .http
-            $0.isSchemeSetByUser = true
+            $0.schemeChoice = .chosen($0.scheme)
         }
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) { $0.host = LoginFormConstants.nasHost }
@@ -48,7 +48,7 @@ struct LoginFormFeatureAddressTests {
 
         await store.send(.binding(.set(\.host, ""))) {
             $0.host = ""
-            $0.isSchemeSetByUser = false
+            $0.schemeChoice = .inferred($0.scheme)
         }
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, TestHost.example))) {
@@ -69,7 +69,7 @@ struct LoginFormFeatureAddressTests {
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.scheme, .https))) {
             $0.scheme = .https
-            $0.isSchemeSetByUser = true
+            $0.schemeChoice = .chosen($0.scheme)
         }
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.host, "192.168.1.187:36621"))) { $0.host = "192.168.1.187:36621" }
@@ -88,7 +88,7 @@ struct LoginFormFeatureAddressTests {
         await store.send(.binding(.set(\.scheme, .https))) {
             $0.host = LoginFormConstants.boxHostWithPort
             $0.scheme = .https
-            $0.isSchemeSetByUser = true
+            $0.schemeChoice = .chosen($0.scheme)
         }
         await store.receive(\.certificate.lookUpRequested)
     }

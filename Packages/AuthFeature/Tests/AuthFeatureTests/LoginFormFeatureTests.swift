@@ -227,7 +227,7 @@ struct LoginFormFeatureTests {
         await store.send(.binding(.set(\.host, Support.host + "x"))) {
             $0.host = Support.host + "x"
             $0.errorMessage = nil
-            $0.displayedErrorMessage = nil
+            $0.errorReveal = .hidden
         }
         await store.receive(\.certificate.lookUpRequested)
     }

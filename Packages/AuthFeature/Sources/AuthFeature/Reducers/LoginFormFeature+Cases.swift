@@ -11,14 +11,12 @@ extension LoginFormFeature {
         guard text != previous else { return .none }
         let trimmed = text.trimmed.lowercased()
         if trimmed.isEmpty {
-            state.isSchemeSetByUser = false
+            state.schemeChoice = .inferred(state.scheme)
         } else if trimmed.hasPrefix("http://") {
-            state.scheme = .http
-            state.isSchemeSetByUser = false
+            state.schemeChoice = .inferred(.http)
         } else if trimmed.hasPrefix("https://") {
-            state.scheme = .https
-            state.isSchemeSetByUser = false
-        } else if !state.isSchemeSetByUser, let first = trimmed.first {
+            state.schemeChoice = .inferred(.https)
+        } else if case .inferred = state.schemeChoice, let first = trimmed.first {
             state.scheme = first.isNumber ? .http : .https
         }
         return resetConnection(&state)
@@ -139,8 +137,7 @@ extension LoginFormFeature {
 
     func errorMessageChanged(_ state: inout State, to errorMessage: String?) -> Effect<Action> {
         guard let errorMessage, !errorMessage.isEmpty else {
-            state.displayedErrorMessage = nil
-            state.invalidFieldHighlight = .none
+            state.errorReveal = .hidden
             return .cancel(id: CancelID.errorReveal)
         }
         return Self.afterPageSettles(.errorRevealed(errorMessage), clock: clock, motionSpeed: motionSpeed)
@@ -148,9 +145,11 @@ extension LoginFormFeature {
     }
 
     func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {
-        state.displayedErrorMessage = message
-        guard state.currentPage == .credentials else { return .none }
-        state.invalidFieldHighlight = InvalidFieldHighlight(scope: state.invalidFieldsScope)
+        guard state.currentPage == .credentials else {
+            state.errorReveal = .shown(message: message, highlight: state.invalidFieldHighlight)
+            return .none
+        }
+        state.errorReveal = .shown(message: message, highlight: InvalidFieldHighlight(scope: state.invalidFieldsScope))
         let clock = clock
         return Self.after(
             clock, LoginFormConstants.invalidFieldsDuration, send: .invalidFieldHighlightExpired, id: .errorReveal
