@@ -15,14 +15,7 @@ public struct UploadSettingsFeature {
         public var draft = UploadSettings()
         public var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
         var phase: SettingsFormPhase = .idle
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
         public var errorMessage: String?
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL

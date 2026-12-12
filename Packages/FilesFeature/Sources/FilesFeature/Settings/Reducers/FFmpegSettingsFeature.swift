@@ -14,14 +14,7 @@ public struct FFmpegSettingsFeature {
         public var loaded: FFmpegSettings?
         public var draft = FFmpegSettings()
         var phase: SettingsFormPhase = .idle
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
         public var errorMessage: String?
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL

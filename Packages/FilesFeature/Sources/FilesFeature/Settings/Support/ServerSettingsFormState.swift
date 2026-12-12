@@ -2,11 +2,19 @@ import CoreModels
 import SwiftUI
 
 protocol ServerSettingsFormState {
-    var isUnavailable: Bool { get }
     var phase: SettingsFormPhase { get }
     var errorMessage: String? { get }
-    var isSaving: Bool { get }
     var hasLoaded: Bool { get }
+}
+
+extension ServerSettingsFormState {
+    var isSaving: Bool {
+        phase.isSaving
+    }
+
+    var isUnavailable: Bool {
+        phase.isUnavailable
+    }
 }
 
 extension ServerSettingsPage {

@@ -28,15 +28,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         public var newPath = ""
         public var lockedBy: String?
         var phase: SettingsFormPhase = .idle
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
         public var errorMessage: String?
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
-
         public var effectiveChoice: Section.Choice?
 
         public init(serverURL: URL) {
