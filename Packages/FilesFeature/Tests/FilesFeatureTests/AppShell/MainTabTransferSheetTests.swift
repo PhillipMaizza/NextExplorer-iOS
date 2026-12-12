@@ -113,6 +113,10 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         if case .downloadQueue(.cancelJobTapped) = emptying.action {
             await store.receive(\.downloadQueue.startNextIfIdle)
         }
+        switch emptying.queue {
+        case .uploads: await store.receive(\.uploads.delegate.queueEmptied)
+        case .downloads: await store.receive(\.downloadQueue.delegate.queueEmptied)
+        }
     }
 
     @Test(arguments: emptying)

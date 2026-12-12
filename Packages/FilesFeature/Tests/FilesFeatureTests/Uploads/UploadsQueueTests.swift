@@ -114,6 +114,8 @@ struct UploadsQueueTests: UploadsTestSupport {
         #expect(uploadCalls.value.isEmpty)
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 

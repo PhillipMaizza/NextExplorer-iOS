@@ -35,6 +35,8 @@ extension DownloadQueueFeatureTests {
         await iterator.next()
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(store.state.isBarVisible == false)
     }
@@ -72,6 +74,7 @@ extension DownloadQueueFeatureTests {
         await receiveStart(store, id: 2)
         await store.send(.cancelAllTapped) { $0.jobs = [] }
         await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 
@@ -95,11 +98,13 @@ extension DownloadQueueFeatureTests {
         let store = makeStore(state)
         await store.send(.cancelAllTapped) { $0.jobs = [] }
         await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
+        await store.receive(\.delegate.queueEmptied)
 
         var finished = DownloadQueueFeature.State(serverURL: serverURL)
         finished.jobs = [Job(id: UUID(2), item: file("c.mkv"), status: .completed)]
         let finishedStore = makeStore(finished)
         await finishedStore.send(.cancelAllTapped) { $0.jobs = [] }
+        await finishedStore.receive(\.delegate.queueEmptied)
     }
 
     @Test

@@ -269,10 +269,8 @@ import TestUtils
                 }
             })
 
-            await store.send(.browse(.delegate(.saveRequested([DownloadSaveRequest(
-                item: item,
-                target: .into(target)
-            )]))))
+            let request = DownloadSaveRequest(item: item, target: .into(target))
+            await store.send(.browse(.delegate(.saveRequested([request]))))
             await store.receive(\.downloadQueue.enqueueSaves) {
                 $0.downloadQueue.jobs = [DownloadQueueFeature.DownloadJob(
                     id: UUID(0),
@@ -289,6 +287,7 @@ import TestUtils
             await store.send(.downloadQueue(.cancelAllTapped)) {
                 $0.downloadQueue.jobs = []
             }
+            await store.receive(\.downloadQueue.delegate.queueEmptied)
             await store.finish()
             #expect(flushed.value == 1)
         }

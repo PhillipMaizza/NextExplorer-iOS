@@ -45,6 +45,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.send(.uploads(.cancelAllTapped)) {
             $0.uploads.jobs = []
         }
+        await store.receive(\.uploads.delegate.queueEmptied)
         await store.finish()
         #expect(uploaded.value == ["/tmp/a.txt a.txt Inbox"])
     }
@@ -222,6 +223,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.send(.uploads(.cancelAllTapped)) {
             $0.uploads.jobs = []
         }
+        await store.receive(\.uploads.delegate.queueEmptied)
         await store.finish()
         #expect(asked.value == [store.state.settings.uploadDefaults.accountID])
     }

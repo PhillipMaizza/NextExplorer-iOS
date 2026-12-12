@@ -121,6 +121,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 
@@ -255,6 +256,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 

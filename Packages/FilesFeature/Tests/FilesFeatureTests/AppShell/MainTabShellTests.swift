@@ -195,6 +195,7 @@ struct MainTabShellTests: MainTabTestSupport {
 
             await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
             await store.receive(\.uploads.startNextIfIdle)
+            await store.receive(\.uploads.delegate.queueEmptied)
             await store.finish()
             #expect(posted.value == 0)
         }

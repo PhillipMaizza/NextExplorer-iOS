@@ -60,6 +60,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         await store.send(.downloadQueue(.cancelAllTapped)) {
             $0.downloadQueue.jobs = []
         }
+        await store.receive(\.downloadQueue.delegate.queueEmptied)
         await store.finish()
         #expect(requested.value == ["Files/movie.mkv"])
     }

@@ -30,6 +30,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         await store.send(.cancelJobTapped(id: UUID(0))) { $0.jobs[id: UUID(0)] = nil }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 1) }
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText)])
     }
@@ -44,6 +45,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             $0.jobs = []
         }
         await store.receive(\.startNextIfIdle)
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }
@@ -81,6 +83,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         await store.receive(.delegate(.queueFinished(
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
         )))
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 
@@ -96,6 +99,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         await store.receive(.delegate(.queueFinished(
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
         )))
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText), fileURL(TestFile.cText)])
     }
@@ -105,6 +109,8 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         let store = makeStore(state([job(TestFile.dText, 0, .uploading)]))
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(discarded.value == [fileURL(TestFile.dText)])
     }
@@ -114,6 +120,8 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         let store = makeStore(state([job(TestFile.aText, 0, .completed)]))
 
         await store.send(.cancelAllTapped) { $0.jobs = [] }
+
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
 
@@ -126,6 +134,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         await store.send(.clearFinishedTapped) {
             $0.jobs = []
         }
+        await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText)])
     }
