@@ -40,13 +40,11 @@ public enum DateDisplayFormat: String, CaseIterable, Identifiable, Sendable {
     }
 
     /// Every case but `.system` is a fixed literal pattern by design: the whole point of
-    /// picking one is to *not* follow the device's locale. `string(from:)` runs once per
-    /// visible row, so the formatters are built once and cached (behind a lock, since Swift
-    /// Testing runs cases in parallel) rather than reallocated on every call.
+    /// picking one is to *not* follow the device's locale.
     public func string(from date: Date, includeTime: Bool = false) -> String {
-        let dateText = Self.cache.dateFormatter(for: self).string(from: date)
+        let dateText = dateText(from: date)
         guard includeTime else { return dateText }
-        return "\(dateText), \(Self.cache.timeFormatter.string(from: date))"
+        return "\(dateText), \(Self.timeText(from: date))"
     }
 
     public func tableString(from date: Date, now: Date, calendar: Calendar = .current) -> String {
@@ -59,51 +57,42 @@ public enum DateDisplayFormat: String, CaseIterable, Identifiable, Sendable {
         } else {
             return string(from: date)
         }
-        return "\(day), \(Self.cache.timeFormatter.string(from: date))"
+        return "\(day), \(Self.timeText(from: date))"
     }
 
-    private var dateFormatPattern: String? {
+    private func dateText(from date: Date) -> String {
+        guard let format = literalFormat else { return Self.systemFormatter.string(from: date) }
+        return date.formatted(
+            Date.VerbatimFormatStyle(
+                format: format, locale: .current, timeZone: .autoupdatingCurrent, calendar: .autoupdatingCurrent
+            )
+        )
+    }
+
+    private var literalFormat: Date.FormatString? {
         switch self {
         case .system: nil
-        case .slashMonthDayYear: "MM/dd/yyyy"
-        case .slashDayMonthYear: "dd/MM/yyyy"
-        case .dashYearMonthDay: "yyyy-MM-dd"
-        case .dashDayMonthYear: "dd-MM-yyyy"
-        case .dashMonthDayYear: "MM-dd-yyyy"
-        case .dotDayMonthYear: "dd.MM.yyyy"
-        case .abbreviatedMonthDayYear: "MMM d, yyyy"
-        case .dayAbbreviatedMonthYear: "d MMM yyyy"
+        case .slashMonthDayYear: "\(month: .twoDigits)/\(day: .twoDigits)/\(year: .padded(4))"
+        case .slashDayMonthYear: "\(day: .twoDigits)/\(month: .twoDigits)/\(year: .padded(4))"
+        case .dashYearMonthDay: "\(year: .padded(4))-\(month: .twoDigits)-\(day: .twoDigits)"
+        case .dashDayMonthYear: "\(day: .twoDigits)-\(month: .twoDigits)-\(year: .padded(4))"
+        case .dashMonthDayYear: "\(month: .twoDigits)-\(day: .twoDigits)-\(year: .padded(4))"
+        case .dotDayMonthYear: "\(day: .twoDigits).\(month: .twoDigits).\(year: .padded(4))"
+        case .abbreviatedMonthDayYear: "\(month: .abbreviated) \(day: .defaultDigits), \(year: .padded(4))"
+        case .dayAbbreviatedMonthYear: "\(day: .defaultDigits) \(month: .abbreviated) \(year: .padded(4))"
         }
     }
 
-    private static let cache = FormatterCache()
-
-    private final class FormatterCache: @unchecked Sendable {
-        private let lock = NSLock()
-        private var formatters: [DateDisplayFormat: DateFormatter] = [:]
-
-        let timeFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .none
-            formatter.timeStyle = .short
-            return formatter
-        }()
-
-        func dateFormatter(for format: DateDisplayFormat) -> DateFormatter {
-            lock.withLock {
-                if let existing = formatters[format] {
-                    return existing
-                }
-                let formatter = DateFormatter()
-                if let pattern = format.dateFormatPattern {
-                    formatter.dateFormat = pattern
-                } else {
-                    formatter.dateStyle = .medium
-                    formatter.timeStyle = .none
-                }
-                formatters[format] = formatter
-                return formatter
-            }
-        }
+    private static func timeText(from date: Date) -> String {
+        date.formatted(.dateTime.hour().minute())
     }
+
+    /// The device's own medium date: no format style prints it the same in every language (German and
+    /// Japanese differ), so this one keeps a `DateFormatter`, which is safe to share for formatting.
+    private nonisolated(unsafe) static let systemFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateStyle = .medium
+        formatter.timeStyle = .none
+        return formatter
+    }()
 }
