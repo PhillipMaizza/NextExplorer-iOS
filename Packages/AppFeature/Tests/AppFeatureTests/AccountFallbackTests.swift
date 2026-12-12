@@ -2,6 +2,7 @@
 import AuthClient
 import ComposableArchitecture
 import CoreModels
+@testable import FilesFeature
 import Foundation
 import Localization
 import Testing
@@ -48,8 +49,9 @@ extension AppSuites {
                 $0.returnAccountID = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
                 $0.expiredAccountNames = []
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
+                $0.destination = AppFixtures.validated(AppFixtures.serverB, AppFixtures.userB)
             }
+            await store.receiveSettingsUser(AppFixtures.serverB, AppFixtures.userB)
             await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
                 $0.destination = .authenticated(announced)
             }
@@ -75,6 +77,10 @@ extension AppSuites {
 
             await store.send(.sessionValidationResponse(.success(AppFixtures.userA), credentialsA)) {
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+                $0.destination = .authenticated(confirmed)
+            }
+            confirmed.mainTab.settings.admin.userID = AppFixtures.userA.id
+            await store.receive(\.destination.authenticated.mainTab.settings.admin.userChanged) {
                 $0.destination = .authenticated(confirmed)
             }
             await store.receive(\.accountsRefreshed)
@@ -220,7 +226,10 @@ extension AppSuites {
 
             await store.send(.sessionValidationResponse(.success(renamed), credentialsA)) {
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
-                $0.destination = AppFixtures.confirmed(AppFixtures.serverA, renamed)
+                $0.destination = AppFixtures.validated(AppFixtures.serverA, renamed, replacing: AppFixtures.userA)
+            }
+            if renamed != AppFixtures.userA {
+                await store.receiveSettingsUser(AppFixtures.serverA, renamed)
             }
             await store.receive(\.accountsRefreshed)
             await store.finish()

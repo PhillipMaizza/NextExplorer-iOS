@@ -89,7 +89,7 @@ struct SettingsView: View {
             .tint(Color.accent)
         #endif
             .dsToast(userManagementToastBinding)
-            .onChange(of: store.userManagement?.toast) { _, toast in
+            .onChange(of: store.admin.userManagement?.toast) { _, toast in
                 guard let toast else { return }
                 userManagementToast = .success(toast)
             }
@@ -170,7 +170,7 @@ struct SettingsView: View {
 
     private func serverDetailsDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.serverDetails,
+            state: \.admin.serverDetails,
             action: \.admin.serverDetails
         )) { serverDetailsStore in
             ServerDetailsView(store: serverDetailsStore)
@@ -206,7 +206,7 @@ struct SettingsView: View {
 
     private func userManagementDestination(_ content: some View) -> some View {
         content.navigationDestination(item: $store.scope(
-            state: \.userManagement,
+            state: \.admin.userManagement,
             action: \.admin.userManagement
         )) { userManagementStore in
             UserManagementView(store: userManagementStore)

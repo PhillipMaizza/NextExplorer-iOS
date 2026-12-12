@@ -3,7 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FilesFeature
+@testable import FilesFeature
 import Foundation
 import NetworkClient
 import ShareUploads
@@ -165,6 +165,20 @@ enum AppFixtures {
         .authenticated(AuthenticatedFeature.State(serverURL: serverURL, user: user))
     }
 
+    static func validated(
+        _ serverURL: URL,
+        _ user: User,
+        replacing previous: User? = nil
+    ) -> AppFeature.Destination.State {
+        let admin = AuthenticatedFeature.State(
+            serverURL: serverURL,
+            user: previous ?? User(id: "", username: user.username, email: nil)
+        ).mainTab.settings.admin
+        var state = AuthenticatedFeature.State(serverURL: serverURL, user: user)
+        state.mainTab.settings.admin = admin
+        return .authenticated(state)
+    }
+
     static func readOnlyListing() -> BrowseResult {
         BrowseResult(
             items: [],
@@ -178,5 +192,13 @@ enum AppFixtures {
             ),
             path: TestFolder.docs
         )
+    }
+}
+
+extension TestStore where State == AppFeature.State, Action == AppFeature.Action {
+    func receiveSettingsUser(_ serverURL: URL, _ user: User) async {
+        await receive(\.destination.authenticated.mainTab.settings.admin.userChanged) {
+            $0.destination = AppFixtures.confirmed(serverURL, user)
+        }
     }
 }

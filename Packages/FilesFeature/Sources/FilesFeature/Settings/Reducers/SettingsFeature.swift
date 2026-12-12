@@ -55,32 +55,16 @@ public struct SettingsFeature {
         @Shared(.appStorage(AppStorageKeys.macSettingsPane)) public var macCategory = SettingsCategory.appearance
         var windowOwnerAccountID: String?
 
-        /// Held by the feature, not created inline in the view: a `Store` built in a
-        /// `NavigationLink`'s destination builder is torn down and rebuilt empty on any
-        /// parent re render, such as returning from the background, which is what left the
-        /// user list blank.
-        @Presents public var userManagement: UserManagementFeature.State?
-        @Presents public var serverDetails: ServerDetailsFeature.State?
-        @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
-        @Presents public var uploadSettings: UploadSettingsFeature.State?
-        @Presents public var ffmpegSettings: FFmpegSettingsFeature.State?
         @Presents public var launchFolderPicker: DestinationPickerFeature.State?
-        @Presents public var serverTools: ServerToolsFeature.State?
-        @Presents public var searchIndexSettings: SearchIndexSettingsFeature.State?
-        @Presents public var folderSizeSettings: FolderSizeSettingsFeature.State?
-        @Presents public var activityLog: ActivityLogFeature.State?
-        @Presents public var trashSettings: TrashSettingsFeature.State?
-        @Presents public var versionedFiles: VersionedFilesFeature.State?
-        @Presents public var accessRules: AccessRulesFeature.State?
         @Presents public var offlineSelection: OfflineSelectionFeature.State?
         @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         public var uploadDefaults: UploadDefaultsFeature.State
         var security: AccountSecurityFeature.State
+        var admin: AdminSettingsFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
-        public var savedToast: String?
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
@@ -144,6 +128,7 @@ public struct SettingsFeature {
                 serverURL: serverURL,
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
             )
+            admin = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, userID: user.id)
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
@@ -228,7 +213,7 @@ public struct SettingsFeature {
         Scope(state: \.account, action: \.account) {
             AccountSwitcherFeature()
         }
-        Scope(state: \.adminContext, action: \.admin) {
+        Scope(state: \.admin, action: \.admin) {
             AdminSettingsFeature()
         }
         Reduce(reduceSettings)

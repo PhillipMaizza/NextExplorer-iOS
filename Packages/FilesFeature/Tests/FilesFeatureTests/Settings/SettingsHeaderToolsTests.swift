@@ -67,7 +67,7 @@ struct SettingsHeaderToolsTests {
     @Test
     func createUserShowsOnceTheUserListIsOpen() {
         let state = settings {
-            $0.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
+            $0.admin.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
         }
         #expect(state.headerTools(for: .users) == .createUser)
     }
@@ -76,13 +76,13 @@ struct SettingsHeaderToolsTests {
     func serverSaveFollowsTheNameDraft() {
         let branding = Branding(appName: "Explorer", appLogoUrl: Branding.defaultLogoPath)
         var details = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)
-        let clean = settings { $0.serverDetails = details }
+        let clean = settings { $0.admin.serverDetails = details }
         #expect(clean.headerTools(for: .server) == .save(.init(
             title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: false, tap: .serverSave
         )))
 
         details.nameDraft = "Rivendell"
-        let edited = settings { $0.serverDetails = details }
+        let edited = settings { $0.admin.serverDetails = details }
         #expect(edited.headerTools(for: .server) == .save(.init(
             title: L10n.ServerDetails.updateButton, isSaving: false, isEnabled: true, tap: .serverSave
         )))
@@ -95,9 +95,9 @@ struct SettingsHeaderToolsTests {
         var ffmpeg = FFmpegSettingsFeature.State(serverURL: serverURL)
 
         let ready = settings {
-            $0.thumbnailSettings = thumbnails
-            $0.uploadSettings = uploads
-            $0.ffmpegSettings = ffmpeg
+            $0.admin.thumbnailSettings = thumbnails
+            $0.admin.uploadSettings = uploads
+            $0.admin.ffmpegSettings = ffmpeg
         }
         #expect(ready.headerTools(for: .thumbnails) == .save(.init(
             title: L10n.ThumbnailSettings.saveButton, isSaving: false, isEnabled: false, tap: .thumbnailsSave
@@ -113,9 +113,9 @@ struct SettingsHeaderToolsTests {
         uploads.phase = .unavailable
         ffmpeg.phase = .unavailable
         let unavailable = settings {
-            $0.thumbnailSettings = thumbnails
-            $0.uploadSettings = uploads
-            $0.ffmpegSettings = ffmpeg
+            $0.admin.thumbnailSettings = thumbnails
+            $0.admin.uploadSettings = uploads
+            $0.admin.ffmpegSettings = ffmpeg
         }
         #expect(unavailable.headerTools(for: .thumbnails) == .none)
         #expect(unavailable.headerTools(for: .uploads) == .none)
@@ -125,21 +125,21 @@ struct SettingsHeaderToolsTests {
     @Test
     func accessRulesPairAddRuleWithSaveAndLockBothWhileSaving() {
         var rules = AccessRulesFeature.State(serverURL: serverURL)
-        let idle = settings { $0.accessRules = rules }
+        let idle = settings { $0.admin.accessRules = rules }
         #expect(idle.headerTools(for: .accessRules) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: false, tap: .addAccessRule),
             .init(title: L10n.AccessRules.saveButton, isSaving: false, isEnabled: false, tap: .accessRulesSave)
         ))
 
         rules.phase = .saving
-        let saving = settings { $0.accessRules = rules }
+        let saving = settings { $0.admin.accessRules = rules }
         #expect(saving.headerTools(for: .accessRules) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: true, tap: .addAccessRule),
             .init(title: L10n.AccessRules.saveButton, isSaving: true, isEnabled: false, tap: .accessRulesSave)
         ))
 
         rules.phase = .unavailable
-        #expect(settings { $0.accessRules = rules }.headerTools(for: .accessRules) == .none)
+        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules) == .none)
     }
 
     @Test
@@ -147,8 +147,8 @@ struct SettingsHeaderToolsTests {
         var search = SearchIndexSettingsFeature.State(serverURL: serverURL)
         var sizes = FolderSizeSettingsFeature.State(serverURL: serverURL)
         let clean = settings {
-            $0.searchIndexSettings = search
-            $0.folderSizeSettings = sizes
+            $0.admin.searchIndexSettings = search
+            $0.admin.folderSizeSettings = sizes
         }
         #expect(clean.headerTools(for: .searchIndex) == .buttonAndSave(
             .init(title: L10n.SearchIndexSettings.discardButton, isDisabled: true, tap: .searchIndexDiscard),
@@ -162,8 +162,8 @@ struct SettingsHeaderToolsTests {
         search.phase = .saving
         sizes.phase = .unavailable
         let mixed = settings {
-            $0.searchIndexSettings = search
-            $0.folderSizeSettings = sizes
+            $0.admin.searchIndexSettings = search
+            $0.admin.folderSizeSettings = sizes
         }
         #expect(mixed.headerTools(for: .folderSize) == .none)
         #expect(mixed.headerTools(for: .searchIndex) == .buttonAndSave(
@@ -175,7 +175,7 @@ struct SettingsHeaderToolsTests {
     @Test
     func activityClearIsDestructiveAndDisabledOnAnEmptyUnfilteredLog() {
         var log = ActivityLogFeature.State(serverURL: serverURL)
-        let empty = settings { $0.activityLog = log }
+        let empty = settings { $0.admin.activityLog = log }
         guard case let .buttonAndSave(clear, save) = empty.headerTools(for: .activity) else {
             Issue.record("expected the clear and save pair")
             return
@@ -188,7 +188,8 @@ struct SettingsHeaderToolsTests {
         #expect(save.tap == .activitySave)
 
         log.submittedFilter = ActivityFilter(query: "login")
-        guard case let .buttonAndSave(filtered, _) = settings({ $0.activityLog = log }).headerTools(for: .activity)
+        guard case let .buttonAndSave(filtered, _) = settings({ $0.admin.activityLog = log })
+            .headerTools(for: .activity)
         else {
             Issue.record("expected the clear and save pair")
             return
@@ -196,17 +197,17 @@ struct SettingsHeaderToolsTests {
         #expect(!filtered.isDisabled)
 
         log.phase = .failed("offline")
-        #expect(settings { $0.activityLog = log }.headerTools(for: .activity) == .none)
+        #expect(settings { $0.admin.activityLog = log }.headerTools(for: .activity) == .none)
 
         log.phase = .idle
         log.settingsStatus = .unavailable
-        #expect(settings { $0.activityLog = log }.headerTools(for: .activity) == .none)
+        #expect(settings { $0.admin.activityLog = log }.headerTools(for: .activity) == .none)
     }
 
     @Test
     func trashMaintenanceShowsASpinnerAndLocksWhileItRuns() {
         var trash = TrashSettingsFeature.State(serverURL: serverURL)
-        let noZones = settings { $0.trashSettings = trash }
+        let noZones = settings { $0.admin.trashSettings = trash }
         guard case let .buttonAndSave(idle, save) = noZones.headerTools(for: .trash) else {
             Issue.record("expected the maintenance and save pair")
             return
@@ -218,7 +219,8 @@ struct SettingsHeaderToolsTests {
         #expect(save.tap == .trashSave)
 
         trash.running = [.maintaining]
-        guard case let .buttonAndSave(running, _) = settings({ $0.trashSettings = trash }).headerTools(for: .trash)
+        guard case let .buttonAndSave(running, _) = settings({ $0.admin.trashSettings = trash })
+            .headerTools(for: .trash)
         else {
             Issue.record("expected the maintenance and save pair")
             return

@@ -15,16 +15,16 @@ extension SettingsFeature.State {
 
     func hasUnsavedChanges(in pane: SettingsFeature.AdminPane) -> Bool {
         switch pane {
-        case .server: serverDetails?.isDirty == true
-        case .thumbnails: thumbnailSettings?.isDirty == true
-        case .accessRules: accessRules?.isDirty == true
-        case .uploads: uploadSettings?.isDirty == true
-        case .searchIndex: searchIndexSettings?.isDirty == true
-        case .folderSize: folderSizeSettings?.isDirty == true
-        case .ffmpeg: ffmpegSettings?.isDirty == true
-        case .activity: activityLog?.isSettingsDirty == true
-        case .trash: trashSettings?.isDirty == true
-        case .users: userManagement?.detail?.isProfileDirty == true
+        case .server: admin.serverDetails?.isDirty == true
+        case .thumbnails: admin.thumbnailSettings?.isDirty == true
+        case .accessRules: admin.accessRules?.isDirty == true
+        case .uploads: admin.uploadSettings?.isDirty == true
+        case .searchIndex: admin.searchIndexSettings?.isDirty == true
+        case .folderSize: admin.folderSizeSettings?.isDirty == true
+        case .ffmpeg: admin.ffmpegSettings?.isDirty == true
+        case .activity: admin.activityLog?.isSettingsDirty == true
+        case .trash: admin.trashSettings?.isDirty == true
+        case .users: admin.userManagement?.detail?.isProfileDirty == true
         case .versions, .serverTools: false
         }
     }

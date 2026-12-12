@@ -15,10 +15,10 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
         thumbnails.loaded = loaded
         thumbnails.draft = loaded
-        state.thumbnailSettings = thumbnails
+        state.admin.thumbnailSettings = thumbnails
         #expect(!state.hasUnsavedChanges(in: .thumbnails))
 
-        state.thumbnailSettings?.draft.size = 256
+        state.admin.thumbnailSettings?.draft.size = 256
         #expect(state.hasUnsavedChanges(in: .thumbnails))
         #expect(!state.hasUnsavedChanges(in: .uploads))
         #expect(!state.hasUnsavedChanges(in: .users))
@@ -32,7 +32,7 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         thumbnails.loaded = loaded
         thumbnails.draft = loaded
         thumbnails.draft.size = 256
-        state.thumbnailSettings = thumbnails
+        state.admin.thumbnailSettings = thumbnails
         let store = makeStore(state: state)
 
         await store.send(.account(.switchAccountTapped(TestValue.other)))
@@ -59,10 +59,10 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
             isOwnAccount: false
         )
         var state = makeState()
-        state.userManagement = users
+        state.admin.userManagement = users
         #expect(!state.hasUnsavedChanges(in: .users))
 
-        state.userManagement?.detail?.editDisplayName = "Jane Dirty"
+        state.admin.userManagement?.detail?.editDisplayName = "Jane Dirty"
         #expect(state.hasUnsavedChanges(in: .users))
         let store = makeStore(state: state)
         await store.send(.account(.switchAccountTapped(TestValue.other)))

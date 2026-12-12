@@ -4,6 +4,7 @@ import CoreModels
 import Foundation
 import Localization
 import Testing
+import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
@@ -62,6 +63,19 @@ struct AdminSettingsFeatureTests {
         } else {
             await store.send(.paneOpened(pane))
         }
+    }
+
+    @Test
+    func aChangedUserDecidesWhichPanesOpenAndWhoseListShowsAsOwn() async {
+        let store = makeStore(isAdmin: false)
+        let admin = User(id: "9", username: TestUser.boss, email: nil, roles: [UserRole.admin])
+
+        await store.send(.userChanged(admin)) {
+            $0.isAdmin = true
+            $0.userID = "9"
+        }
+        await store.send(.paneOpened(.server)) { $0.open(.server) }
+        await store.send(.userChanged(admin))
     }
 
     @Test

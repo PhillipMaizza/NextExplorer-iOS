@@ -9,6 +9,7 @@ public struct AdminSettingsFeature {
     public struct State: Equatable {
         var serverURL: URL
         var isAdmin: Bool
+        var userID: String
         var savedToast: String?
         @Presents var userManagement: UserManagementFeature.State?
         @Presents var serverDetails: ServerDetailsFeature.State?
@@ -23,13 +24,13 @@ public struct AdminSettingsFeature {
         @Presents var versionedFiles: VersionedFilesFeature.State?
         @Presents var accessRules: AccessRulesFeature.State?
         @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()
-        var userID: String
     }
 
     public enum Action: Equatable, Sendable {
         case paneOpened(SettingsFeature.AdminPane)
         case paneLeft(SettingsFeature.AdminPane)
         case savedToastShown
+        case userChanged(User)
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
         case thumbnailSettings(PresentationAction<ThumbnailSettingsFeature.Action>)
@@ -88,6 +89,11 @@ public struct AdminSettingsFeature {
             state.savedToast = nil
             return .none
 
+        case let .userChanged(user):
+            state.isAdmin = user.isAdmin
+            state.userID = user.id
+            return .none
+
         case .userManagement, .serverDetails, .thumbnailSettings, .uploadSettings, .ffmpegSettings, .serverTools,
              .searchIndexSettings, .folderSizeSettings, .activityLog, .trashSettings, .versionedFiles, .accessRules:
             return .none
@@ -127,46 +133,6 @@ extension AdminSettingsFeature.State {
         case .trash: trashSettings = nil
         case .versions: versionedFiles = nil
         case .serverTools: serverTools = nil
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var adminContext: AdminSettingsFeature.State {
-        get {
-            AdminSettingsFeature.State(
-                serverURL: serverURL,
-                isAdmin: user.isAdmin,
-                savedToast: savedToast,
-                userManagement: userManagement,
-                serverDetails: serverDetails,
-                thumbnailSettings: thumbnailSettings,
-                uploadSettings: uploadSettings,
-                ffmpegSettings: ffmpegSettings,
-                serverTools: serverTools,
-                searchIndexSettings: searchIndexSettings,
-                folderSizeSettings: folderSizeSettings,
-                activityLog: activityLog,
-                trashSettings: trashSettings,
-                versionedFiles: versionedFiles,
-                accessRules: accessRules,
-                userID: user.id
-            )
-        }
-        set {
-            savedToast = newValue.savedToast
-            userManagement = newValue.userManagement
-            serverDetails = newValue.serverDetails
-            thumbnailSettings = newValue.thumbnailSettings
-            uploadSettings = newValue.uploadSettings
-            ffmpegSettings = newValue.ffmpegSettings
-            serverTools = newValue.serverTools
-            searchIndexSettings = newValue.searchIndexSettings
-            folderSizeSettings = newValue.folderSizeSettings
-            activityLog = newValue.activityLog
-            trashSettings = newValue.trashSettings
-            versionedFiles = newValue.versionedFiles
-            accessRules = newValue.accessRules
         }
     }
 }

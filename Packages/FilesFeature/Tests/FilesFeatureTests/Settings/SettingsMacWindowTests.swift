@@ -18,7 +18,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
             thumbnails.loaded = loaded
             thumbnails.draft = loaded
             thumbnails.draft.size = 256
-            state.thumbnailSettings = thumbnails
+            state.admin.thumbnailSettings = thumbnails
         }
         return state
     }
@@ -68,7 +68,7 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state(user: admin, category: .files, isThumbnailsDirty: true))
 
         await store.send(.categoryLeft(.thumbnails))
-        await store.receive(\.admin.paneLeft) { $0.thumbnailSettings = nil }
+        await store.receive(\.admin.paneLeft) { $0.admin.thumbnailSettings = nil }
     }
 
     @Test

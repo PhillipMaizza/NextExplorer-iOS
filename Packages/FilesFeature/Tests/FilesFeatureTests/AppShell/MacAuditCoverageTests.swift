@@ -194,17 +194,17 @@ import TestUtils
         func leavingAnAdminPaneReleasesItSoItLoadsFreshNextTime() async {
             let admin = User(id: "1", username: TestRole.admin, email: nil, displayName: nil, roles: [UserRole.admin])
             var state = SettingsFeature.State(serverURL: serverURL, user: admin)
-            state.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
-            state.serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: Branding())
+            state.admin.userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
+            state.admin.serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: Branding())
             let store = TestStore(initialState: state) {
                 SettingsFeature()
             }
 
             await store.send(.admin(.paneLeft(.users))) {
-                $0.userManagement = nil
+                $0.admin.userManagement = nil
             }
             await store.send(.admin(.paneLeft(.server))) {
-                $0.serverDetails = nil
+                $0.admin.serverDetails = nil
             }
             await store.send(.admin(.paneLeft(.thumbnails)))
         }
