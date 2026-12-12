@@ -226,6 +226,7 @@ struct BrowseSelectionTests {
     @Test("Cancel during a bulk delete ends the run and reads the folder again")
     func bulkDeleteCancelEndsTheRunAndReloads() async {
         var state = selectingState(selected: [folder.id])
+        state.isBulkActionInFlight = true
         state.delete.inFlight = .bulkAction
         state.delete.bulkDeleteProgress = 0.3
         let favorites = AsyncGate()
@@ -239,6 +240,7 @@ struct BrowseSelectionTests {
             $0.phase = .loading
         }
         await store.receive(\.delete.bulkDeleteStopped) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }
