@@ -1,16 +1,20 @@
 import CoreModels
 import Foundation
+import Synchronization
 
 public enum CacheAccountScope {
-    private static let lock = NSLock()
-    private nonisolated(unsafe) static var _value = ""
-    private nonisolated(unsafe) static var accountWipes: [String: Int] = [:]
-    private nonisolated(unsafe) static var everyAccountWipes = 0
+    private struct State {
+        var value = ""
+        var accountWipes: [String: Int] = [:]
+        var everyAccountWipes = 0
+    }
+
+    private static let state = Mutex(State())
     @TaskLocal private static var pinnedScope: String?
 
     /// The scope pinned to the running task by `withPinned`, else the process wide one.
     public static var current: String {
-        pinnedScope ?? lock.withLock { _value }
+        pinnedScope ?? state.withLock { $0.value }
     }
 
     /// Synchronous variant of `withPinned`.
@@ -27,7 +31,7 @@ public enum CacheAccountScope {
     }
 
     public static func set(_ value: String) {
-        lock.withLock { _value = value }
+        state.withLock { $0.value = value }
         guard !value.isEmpty else { return }
         Task.detached(priority: .utility) { OfflineCache.preloadManifest(scope: value) }
     }
@@ -35,17 +39,17 @@ public enum CacheAccountScope {
     /// Changes whenever `scope`'s caches, or every account's, are wiped. A writer stamps its work when
     /// it starts and drops the write if the stamp moved, so nothing lands after the wipe.
     public static func wipeStamp(_ scope: String) -> Int {
-        lock.withLock { accountWipes[scope, default: 0] + everyAccountWipes }
+        state.withLock { $0.accountWipes[scope, default: 0] + $0.everyAccountWipes }
     }
 
     /// Call before wiping one account's caches.
     public static func markWiped(_ scope: String) {
-        lock.withLock { accountWipes[scope, default: 0] += 1 }
+        state.withLock { $0.accountWipes[scope, default: 0] += 1 }
     }
 
     /// Call before wiping every account's caches.
     public static func markEveryAccountWiped() {
-        lock.withLock { everyAccountWipes += 1 }
+        state.withLock { $0.everyAccountWipes += 1 }
     }
 
     /// Removes one account's preview and raw download slots from `Library/Caches/PreviewCache`.
