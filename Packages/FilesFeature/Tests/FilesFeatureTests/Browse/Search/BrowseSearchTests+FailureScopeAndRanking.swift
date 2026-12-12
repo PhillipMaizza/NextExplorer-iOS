@@ -243,11 +243,13 @@ extension BrowseSearchTests {
             name: SampleName.clipMP4,
             path: SampleName.media,
             kind: SearchResultItem.fileKind
-        ))) {
-            $0.isPreviewOutsideListing = true
+        )))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
+        await store.receive(.rowTapped(opened))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = opened
         }
         await store.receive(\.offline.previewHitChanged) {
             $0.offline.previewHitID = opened.id

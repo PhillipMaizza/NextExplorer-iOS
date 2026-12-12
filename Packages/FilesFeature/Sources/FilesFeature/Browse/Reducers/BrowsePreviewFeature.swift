@@ -5,7 +5,7 @@ import Foundation
 
 @Reducer
 public struct BrowsePreviewFeature {
-    public struct State: Equatable, BrowseScreenScoped {
+    public struct State: Equatable, Sendable, BrowseScreenScoped {
         var previewItem: FileItem?
         var previewTraits: BrowseFeature.State.PreviewTraits = []
         var previewFileURL: URL?
@@ -18,12 +18,26 @@ public struct BrowsePreviewFeature {
         var textPreview = TextPreviewState()
         var gallery = GalleryChrome()
         var newlyCreatedFileID: FileItem.ID?
-        var serverURL: URL
-        var directoryPath: String
-        var canEditText = false
+        let serverURL: URL
+        let directoryPath: String
+
+        init(serverURL: URL, directoryPath: String) {
+            self.serverURL = serverURL
+            self.directoryPath = directoryPath
+        }
     }
 
     public enum Action: Equatable, Sendable {
+        case opened(FileItem)
+        case shownInOfficeEditor(FileItem)
+        case googleDocsPointerTapped(FileItem)
+        case reloadRequested
+        case dismissed
+        case chromeReset
+        case itemRenamed(from: FileItem.ID, to: FileItem)
+        case fileCreated(FileItem.ID)
+        case outsideListingMarked
+        case textSaveConfirmed(String)
         case previewWithoutEditorTapped(FileItem)
         case previewEditTapped(FileItem)
         case previewEditorClosed
@@ -44,6 +58,8 @@ public struct BrowsePreviewFeature {
         @CasePathable
         public enum Delegate: Equatable, Sendable {
             case dismissRequested
+            case closed
+            case saveRequested(String)
             case saved(path: String, dateModified: Date, size: Int64)
             case saveFailed(String)
         }
@@ -76,63 +92,6 @@ public struct BrowsePreviewFeature {
     func resetChrome(_ state: inout State) {
         state.textPreview = TextPreviewState()
         state.gallery = GalleryChrome()
-    }
-
-    func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
-        switch PreviewKind(item) {
-        case .unsupported, .archive, .media, .image:
-            .none
-        case .document:
-            loadPreview(&state, item: item)
-        case .text:
-            loadTextContent(&state, item: item)
-        }
-    }
-
-    /// Only reached for non streamable items: `rowTapped` already set `state.previewItem`
-    /// and skipped this for video/audio, which play live instead of downloading.
-    func loadPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
-        state.previewFileURL = nil
-        state.previewPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.previewFileResponse(apiResult { try await filesClient.previewDocument(serverURL, item) }))
-        }
-        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
-    }
-
-    func loadTextContent(_ state: inout State, item: FileItem) -> Effect<Action> {
-        state.textContent = nil
-        state.textSaveError = nil
-        state.textSaveConflict = nil
-        state.textPhase = .loading
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let path = item.id
-        return .run { send in
-            try await send(.textContentResponse(apiResult { try await filesClient.fetchTextContent(serverURL, path) }))
-        }
-        .cancellable(id: state.cancelID(.preview), cancelInFlight: true)
-    }
-
-    /// Fetches a Google Drive stub file, reads the link out of its JSON, and hands it to the
-    /// system to open (the Google app or the browser). No preview state is touched unless the
-    /// fetch fails, in which case `googleDocsPointerResponse` falls back to the text viewer.
-    func openGoogleDocsPointer(_ state: State, item: FileItem) -> Effect<Action> {
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        let path = item.id
-        return .run { send in
-            try await send(.googleDocsPointerResponse(item: item, apiResult {
-                let contents = try await filesClient.fetchTextContent(serverURL, path)
-                guard let url = GoogleDocsPointer.targetURL(fromContents: contents) else {
-                    throw FilesClientError.decoding("Google Drive stub has no link")
-                }
-                return url
-            }))
-        }
-        .cancellable(id: state.cancelID(.googleDocsPointer), cancelInFlight: true)
     }
 
     func confirmTextSave(_ state: inout State, newContent: String) -> Effect<Action> {
@@ -193,7 +152,7 @@ public struct BrowsePreviewFeature {
             return .none
 
         default:
-            return reduceText(&state, action)
+            return reduceOpening(&state, action)
         }
     }
 
@@ -229,7 +188,10 @@ public struct BrowsePreviewFeature {
             return loadTextContent(&state, item: item)
 
         case let .textSaveTapped(newContent):
-            guard state.previewItem != nil, state.canEditText else { return .none }
+            guard state.previewItem != nil else { return .none }
+            return .send(.delegate(.saveRequested(newContent)))
+
+        case let .textSaveConfirmed(newContent):
             return confirmTextSave(&state, newContent: newContent)
 
         case .textSaveConflictDismissed:
@@ -341,44 +303,6 @@ public struct BrowsePreviewFeature {
             state.gallery.playingItemID = nil
         case let .itemOpened(item):
             state.gallery.openedItem = item
-        }
-    }
-}
-
-extension BrowseFeature.State {
-    var previewContext: BrowsePreviewFeature.State {
-        get {
-            BrowsePreviewFeature.State(
-                previewItem: previewItem,
-                previewTraits: previewTraits,
-                previewFileURL: previewFileURL,
-                previewPhase: previewPhase,
-                textContent: textContent,
-                textPhase: textPhase,
-                savingTexts: savingTexts,
-                textSaveConflict: textSaveConflict,
-                textSaveError: textSaveError,
-                textPreview: textPreview,
-                gallery: gallery,
-                newlyCreatedFileID: newlyCreatedFileID,
-                serverURL: serverURL,
-                directoryPath: directoryPath,
-                canEditText: previewItem.map { actions(for: $0).canEditText } ?? false
-            )
-        }
-        set {
-            previewItem = newValue.previewItem
-            previewTraits = newValue.previewTraits
-            previewFileURL = newValue.previewFileURL
-            previewPhase = newValue.previewPhase
-            textContent = newValue.textContent
-            textPhase = newValue.textPhase
-            savingTexts = newValue.savingTexts
-            textSaveConflict = newValue.textSaveConflict
-            textSaveError = newValue.textSaveError
-            textPreview = newValue.textPreview
-            gallery = newValue.gallery
-            newlyCreatedFileID = newValue.newlyCreatedFileID
         }
     }
 }

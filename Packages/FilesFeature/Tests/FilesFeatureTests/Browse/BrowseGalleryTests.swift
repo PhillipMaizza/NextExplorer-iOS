@@ -25,7 +25,7 @@ struct BrowseGalleryTests {
 
     private func galleryState(previewing item: FileItem) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [folder, photo, notes, pointer, report])
-        state.previewItem = item
+        state.preview.previewItem = item
         return state
     }
 
@@ -71,19 +71,23 @@ struct BrowseGalleryTests {
             name: hit.name,
             path: SampleName.photos,
             kind: SearchResultItem.fileKind
-        ))) {
-            $0.isPreviewOutsideListing = true
+        )))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(hit)) { $0.previewItem = hit }
+        await store.receive(.rowTapped(hit))
+        await store.receive(\.preview.opened) { $0.preview.previewItem = hit }
         await store.receive(\.offline.previewHitChanged) { $0.offline.previewHitID = hit.id }
         #expect(store.state.galleryItems(startingAt: hit).map(\.name) == [SampleName.vacationJPG])
 
-        await store.send(.previewDismissed) {
-            $0.previewItem = nil
-            $0.isPreviewOutsideListing = false
+        await store.send(.previewDismissed)
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+            $0.preview.previewTraits.set(.outsideListing, to: false)
         }
-        await store.receive(.delegate(.previewClosed))
+        await store.receive(\.preview.delegate.closed)
         await store.receive(\.offline.previewHitChanged) { $0.offline.previewHitID = nil }
+        await store.receive(.delegate(.previewClosed))
         #expect(store.state.galleryItems(startingAt: report).map(\.name) == [
             TestFile.aPhoto,
             SampleName.notesText,
@@ -116,7 +120,7 @@ struct BrowseGalleryTests {
     func aDocumentHoldsTheCoverUntilItsFileIsFetched() {
         var state = galleryState(previewing: report)
         #expect(!state.isPreviewContentReady)
-        state.previewFileURL = URL(fileURLWithPath: SampleName.reportPDF)
+        state.preview.previewFileURL = URL(fileURLWithPath: SampleName.reportPDF)
         #expect(state.isPreviewContentReady)
         #expect(galleryState(previewing: photo).isPreviewContentReady)
     }
@@ -130,7 +134,7 @@ struct BrowseGalleryTests {
         #else
             #expect(!state.isPreviewInGallery)
         #endif
-        state.isPreviewEditing = true
+        state.preview.previewTraits.set(.editing, to: true)
         #expect(state.shouldShowTextEditor)
         #expect(!state.isPreviewInGallery)
     }
@@ -144,29 +148,29 @@ struct BrowseGalleryTests {
         }
 
         await store.send(.preview(.previewEditTapped(notes))) {
-            $0.previewItem = notes
-            $0.isPreviewEditing = true
-            $0.textPhase = .loading
+            $0.preview.previewItem = notes
+            $0.preview.previewTraits.set(.editing, to: true)
+            $0.preview.textPhase = .loading
         }
         #expect(store.state.isPreviewContentReady)
         await store.receive(\.preview.textContentResponse) {
-            $0.textPhase = .loaded
-            $0.textContent = Constants.notesText
+            $0.preview.textPhase = .loaded
+            $0.preview.textContent = Constants.notesText
         }
     }
 
     @Test("Closing the editor goes back to the gallery and keeps the text")
     func closingTheEditorGoesBackToTheGallery() async {
         var state = galleryState(previewing: notes)
-        state.isPreviewEditing = true
-        state.textContent = Constants.notesText
-        state.textPhase = .loaded
-        state.textSaveError = FilesClientError.changedOnServer.userMessage
+        state.preview.previewTraits.set(.editing, to: true)
+        state.preview.textContent = Constants.notesText
+        state.preview.textPhase = .loaded
+        state.preview.textSaveError = FilesClientError.changedOnServer.userMessage
         let store = BrowseFixtures.store(state)
 
         await store.send(.preview(.previewEditorClosed)) {
-            $0.isPreviewEditing = false
-            $0.textSaveError = nil
+            $0.preview.previewTraits.set(.editing, to: false)
+            $0.preview.textSaveError = nil
         }
         #expect(store.state.previewItem == notes)
         #expect(!store.state.shouldShowTextEditor)
@@ -175,29 +179,32 @@ struct BrowseGalleryTests {
     @Test("Closing the cover while editing ends editing")
     func closingTheCoverWhileEditingEndsEditing() async {
         var state = galleryState(previewing: notes)
-        state.isPreviewEditing = true
-        state.textContent = Constants.notesText
-        state.textPhase = .loaded
+        state.preview.previewTraits.set(.editing, to: true)
+        state.preview.textContent = Constants.notesText
+        state.preview.textPhase = .loaded
         let store = BrowseFixtures.store(state)
 
-        await store.send(.previewDismissed) {
-            $0.previewItem = nil
-            $0.isPreviewEditing = false
-            $0.textContent = nil
-            $0.textPhase = .idle
+        await store.send(.previewDismissed)
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+            $0.preview.previewTraits.set(.editing, to: false)
+            $0.preview.textContent = nil
+            $0.preview.textPhase = .idle
         }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
     }
 
     @Test("Opening another file from the list leaves the editor")
     func openingAnotherFileLeavesTheEditor() async {
         var state = galleryState(previewing: notes)
-        state.isPreviewEditing = true
+        state.preview.previewTraits.set(.editing, to: true)
         let store = BrowseFixtures.store(state)
 
-        await store.send(.rowTapped(photo)) {
-            $0.previewItem = photo
-            $0.isPreviewEditing = false
+        await store.send(.rowTapped(photo))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = photo
+            $0.preview.previewTraits.set(.editing, to: false)
         }
     }
 }

@@ -66,14 +66,6 @@ struct BrowseStateSetsTests {
         roundTrip(testCase, all: Constants.allWork, in: \.inFlight)
     }
 
-    @Test("Each preview trait sets and clears only its own member", arguments: [
-        MemberCase(flag: \State.isPreviewOutsideListing, member: State.PreviewTraits.outsideListing),
-        MemberCase(flag: \State.isPreviewEditing, member: .editing),
-    ])
-    func previewTraits(_ testCase: MemberCase<State.PreviewTraits>) {
-        roundTrip(testCase, all: Constants.allTraits, in: \.previewTraits)
-    }
-
     struct NameSheetCase: Sendable {
         let current: State.NameSheet?
         let sheet: State.NameSheet

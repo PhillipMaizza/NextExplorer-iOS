@@ -239,10 +239,10 @@ struct BrowsePreviewRouter: View {
         serverURL: SampleServer.url, directoryPath: "Docs",
         title: "Docs"
     )
-    state.previewItem = item
-    state.textContent = "Hello"
-    state.textPhase = .loaded
-    state.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: "Hello, edited")
+    state.preview.previewItem = item
+    state.preview.textContent = "Hello"
+    state.preview.textPhase = .loaded
+    state.preview.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: "Hello, edited")
     return BrowsePreviewRouter(
         store: Store(initialState: state) { BrowseFeature() },
         item: item,

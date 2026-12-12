@@ -129,7 +129,7 @@ extension BrowseFeature.State {
     /// set for the first frame; `rowTapped` then fetches it (or opens the kept copy offline).
     static func previewHost(for item: FileItem, serverURL: URL, folderTitle: String) -> Self {
         var host = Self(serverURL: serverURL, directoryPath: item.path, title: folderTitle)
-        host.previewItem = item
+        host.preview.previewItem = item
         return host
     }
 }

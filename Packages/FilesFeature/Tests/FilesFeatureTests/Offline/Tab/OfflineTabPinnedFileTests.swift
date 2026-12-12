@@ -54,6 +54,7 @@ struct OfflineTabPinnedFileTests {
             $0.previewCover.host = host
         }
         await store.receive(\.previewCover.host.rowTapped)
+        await store.receive(\.previewCover.host.preview.opened)
     }
 
     @Test("A pinned file opens in a preview of the copy kept on the device")
@@ -88,9 +89,11 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.previewItem = nil
+        await store.send(.previewCover(.host(.presented(.previewDismissed))))
+        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
+            $0.previewCover.host?.preview.previewItem = nil
         }
+        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewCover.host = nil
         }

@@ -24,8 +24,10 @@ struct BrowseOfficeEditorTests {
         let store = BrowseFixtures.store(state(officeExtensions: TestKind.officeEditorTypes))
 
         await store.send(.rowTapped(letter)) {
-            $0.previewItem = letter
             $0.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
+        }
+        await store.receive(\.preview.shownInOfficeEditor) {
+            $0.preview.previewItem = letter
         }
         #expect(store.state.isPreviewContentReady)
     }
@@ -44,13 +46,14 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 
-        await store.send(.rowTapped(letter)) {
-            $0.previewItem = letter
-            $0.previewPhase = .loading
+        await store.send(.rowTapped(letter))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = letter
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.success) {
-            $0.previewPhase = .loaded
-            $0.previewFileURL = downloaded
+            $0.preview.previewPhase = .loaded
+            $0.preview.previewFileURL = downloaded
         }
     }
 
@@ -64,29 +67,33 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.previewFile = { _, _ in downloaded }
         }
 
-        await store.send(.rowTapped(report)) {
-            $0.previewItem = report
-            $0.previewPhase = .loading
+        await store.send(.rowTapped(report))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = report
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.success) {
-            $0.previewPhase = .loaded
-            $0.previewFileURL = downloaded
+            $0.preview.previewPhase = .loaded
+            $0.preview.previewFileURL = downloaded
         }
     }
 
     @Test("Closing the editor closes the preview")
     func editorClosedDismisses() async {
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
-        initial.previewItem = letter
+        initial.preview.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         initial.officeEditor?.isClosing = true
         let store = BrowseFixtures.store(initial)
 
         await store.send(.officeEditor(.presented(.delegate(.closed))))
         await store.receive(\.previewDismissed) {
-            $0.previewItem = nil
             $0.officeEditor = nil
         }
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+        }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
     }
 
@@ -94,7 +101,7 @@ struct BrowseOfficeEditorTests {
     func closeAfterEditingReloads() async {
         let favorites = AsyncGate()
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
-        initial.previewItem = letter
+        initial.preview.previewItem = letter
         var editor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         editor.launch = OfficeLaunch(
             documentServerURL: BrowseTestSupport.serverURL,
@@ -112,10 +119,9 @@ struct BrowseOfficeEditorTests {
         await store.send(.officeEditor(.presented(.delegate(.closed)))) {
             $0.phase = .loading
         }
-        await store.receive(\.previewDismissed) {
-            $0.previewItem = nil
-            $0.officeEditor = nil
-        }
+        await store.receive(\.previewDismissed) { $0.officeEditor = nil }
+        await store.receive(\.preview.dismissed) { $0.preview.previewItem = nil }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
         await store.receive(\.itemsResponse.failure) {
             $0.listingFailure = .serverProblem(statusCode: 502)
@@ -138,7 +144,7 @@ struct BrowseOfficeEditorTests {
     func viewSharesWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
         var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
-        host.previewItem = letter
+        host.preview.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
         initial.previewCover.host = host
@@ -152,14 +158,18 @@ struct BrowseOfficeEditorTests {
         await store.receive(.previewCover(.delegate(.goToSharedTab)))
         await store.receive(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.delegate(.goToSharedTab))
+        await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
             $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
         await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.previewItem = nil
             $0.previewCover.host?.officeEditor = nil
         }
+        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
+            $0.previewCover.host?.preview.previewItem = nil
+        }
+        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewCover.host = nil
         }
@@ -168,19 +178,23 @@ struct BrowseOfficeEditorTests {
     @Test("Any other way of closing the preview runs the editor's close first")
     func dismissWaitsForEditorClose() async {
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
-        initial.previewItem = letter
+        initial.preview.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         let store = BrowseFixtures.store(initial)
 
         await store.send(.previewDismissed)
+        await store.receive(\.preview.chromeReset)
         await store.receive(.officeEditor(.presented(.closeTapped))) {
             $0.officeEditor?.isClosing = true
         }
         await store.receive(.officeEditor(.presented(.delegate(.closed))))
         await store.receive(\.previewDismissed) {
-            $0.previewItem = nil
             $0.officeEditor = nil
         }
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+        }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
     }
 
@@ -188,7 +202,7 @@ struct BrowseOfficeEditorTests {
     func hostWaitsForEditorClose() async {
         let serverURL = BrowseTestSupport.serverURL
         var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
-        host.previewItem = letter
+        host.preview.previewItem = letter
         host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
         var initial = FavoritesFeature.State(serverURL: serverURL)
         initial.previewCover.host = host
@@ -199,14 +213,18 @@ struct BrowseOfficeEditorTests {
         }
 
         await store.send(.previewCover(.host(.presented(.previewDismissed))))
+        await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
             $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
         await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.previewItem = nil
             $0.previewCover.host?.officeEditor = nil
         }
+        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
+            $0.previewCover.host?.preview.previewItem = nil
+        }
+        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
         await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
             $0.previewCover.host = nil
         }
@@ -216,7 +234,7 @@ struct BrowseOfficeEditorTests {
     func offlineFallsBackToPreview() async {
         let downloaded = downloaded
         var initial = state(officeExtensions: TestKind.officeEditorTypes)
-        initial.previewItem = letter
+        initial.preview.previewItem = letter
         initial.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         let store = BrowseFixtures.store(initial) {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
@@ -224,11 +242,13 @@ struct BrowseOfficeEditorTests {
 
         await store.send(.officeEditor(.presented(.delegate(.unavailableOffline)))) {
             $0.officeEditor = nil
-            $0.previewPhase = .loading
+        }
+        await store.receive(\.preview.reloadRequested) {
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.success) {
-            $0.previewPhase = .loaded
-            $0.previewFileURL = downloaded
+            $0.preview.previewPhase = .loaded
+            $0.preview.previewFileURL = downloaded
         }
     }
 
@@ -240,12 +260,12 @@ struct BrowseOfficeEditorTests {
         }
 
         await store.send(.preview(.previewWithoutEditorTapped(letter))) {
-            $0.previewItem = letter
-            $0.previewPhase = .loading
+            $0.preview.previewItem = letter
+            $0.preview.previewPhase = .loading
         }
         await store.receive(\.preview.previewFileResponse.success) {
-            $0.previewPhase = .loaded
-            $0.previewFileURL = downloaded
+            $0.preview.previewPhase = .loaded
+            $0.preview.previewFileURL = downloaded
         }
     }
 }

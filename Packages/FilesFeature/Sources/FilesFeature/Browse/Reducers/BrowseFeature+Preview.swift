@@ -25,22 +25,6 @@ extension BrowseFeature {
     func loadInfo(item: FileItem, settle: Duration? = nil) -> Effect<Action> {
         .send(.inspector(.infoLoadRequested(item, settle: settle)))
     }
-
-    func openPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
-        BrowsePreviewFeature().openPreview(&state.previewContext, item: item).map(Action.preview)
-    }
-
-    func openGoogleDocsPointer(_ state: State, item: FileItem) -> Effect<Action> {
-        BrowsePreviewFeature().openGoogleDocsPointer(state.previewContext, item: item).map(Action.preview)
-    }
-
-    func closePreview(_ state: inout State) -> Effect<Action> {
-        BrowsePreviewFeature().close(&state.previewContext).map(Action.preview)
-    }
-
-    func resetPreviewChrome(_ state: inout State) {
-        BrowsePreviewFeature().resetChrome(&state.previewContext)
-    }
 }
 
 extension BrowseFeature.State {

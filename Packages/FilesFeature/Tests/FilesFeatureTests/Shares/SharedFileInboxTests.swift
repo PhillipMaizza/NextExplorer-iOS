@@ -159,7 +159,7 @@ struct SharedFileInboxTests {
         let store = browseStore(
             directoryPath: "",
             title: "Browse",
-            state: { $0.previewItem = FileItem(
+            state: { $0.preview.previewItem = FileItem(
                 name: "Notes.txt",
                 path: "",
                 dateModified: MockDate.date,
@@ -171,12 +171,19 @@ struct SharedFileInboxTests {
 
         await store.send(.uploads(.receiveSharedFiles([scan])))
         await store.receive(.uploads(.delegate(.closePreviewFirst([scan], startingAt: nil))))
-        await store.receive(\.previewDismissed) { $0.previewItem = nil }
+        await store.receive(\.previewDismissed)
         await store.receive(\.uploads.reviewSharedFiles) {
             $0.uploadReview = Review(serverURL: serverURL, startingDestination: "")
         }
+        await store.receive(\.preview.dismissed) { $0.preview.previewItem = nil }
+        await store.receive(\.uploads.uploadReview.presented.stage) { $0.uploadReview?.preparingCount = 1 }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
-        await receiveStaging(store, file)
+        await store.receive(\.uploads.uploadReview.presented.filePrepared) {
+            $0.uploadReview?.files = [file]
+            $0.uploadReview?.preparingCount = 0
+        }
+        await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
     }
 
     // MARK: Settings > Shared Files

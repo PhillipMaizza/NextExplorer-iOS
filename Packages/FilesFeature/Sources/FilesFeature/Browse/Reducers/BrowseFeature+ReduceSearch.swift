@@ -16,7 +16,7 @@ extension BrowseFeature {
                 // Google Drive stub files (`.gsheet`, `.gdoc`, …) link out to a real
                 // Google document: open that, don't show the JSON stub.
                 if item.isGoogleDocsPointer {
-                    return openGoogleDocsPointer(state, item: item)
+                    return .send(.preview(.googleDocsPointerTapped(item)))
                 }
                 // Sets `previewItem` unconditionally so the viewer presents immediately.
                 // • Files the app has no viewer for (archives it can't browse, known
@@ -26,13 +26,11 @@ extension BrowseFeature {
                 // • Images/RAW load themselves per page in the gallery view.
                 // • Browsable archives (.zip/.rar) list themselves in `ArchiveBrowserView`.
                 // Only PDFs and plain text files need a fetch here.
-                state.previewItem = item
-                state.isPreviewEditing = false
                 if state.canOpenInOfficeEditor(item) {
                     state.officeEditor = OfficeEditorFeature.State(item: item, serverURL: state.serverURL)
-                    return .none
+                    return .send(.preview(.shownInOfficeEditor(item)))
                 }
-                return openPreview(&state, item: item)
+                return .send(.preview(.opened(item)))
             }
             return .send(.delegate(.openFolder(item)))
 
@@ -78,15 +76,22 @@ extension BrowseFeature {
             // A pinned copy opens first: the hit knows no size or date, so it takes the copy's own.
             let pinned = offlineFileStore.pinned(to: state.cacheScope)
             let item = pinned.matchingPinnedCopy(result.previewItem(openedAt: date.now))
-            state.isPreviewOutsideListing = true
             // The hit is not in the listing the offline marks come from, so its preview would
             // offer to keep a file that already is. Marked here, its removal is offered instead.
             if pinned.pinnedRoots().contains(where: { $0.path == item.id }) {
-                return .concatenate(.send(.offline(.kept([item.id], isPinned: true))), .send(.rowTapped(item)))
+                return .concatenate(
+                    .send(.preview(.outsideListingMarked)),
+                    .send(.offline(.kept([item.id], isPinned: true))),
+                    .send(.rowTapped(item))
+                )
             } else if pinned.coveringRoot(of: item.id) != nil {
-                return .concatenate(.send(.offline(.kept([item.id], isPinned: false))), .send(.rowTapped(item)))
+                return .concatenate(
+                    .send(.preview(.outsideListingMarked)),
+                    .send(.offline(.kept([item.id], isPinned: false))),
+                    .send(.rowTapped(item))
+                )
             }
-            return .send(.rowTapped(item))
+            return .concatenate(.send(.preview(.outsideListingMarked)), .send(.rowTapped(item)))
 
         default:
             return reduceSort(&state, action)

@@ -13,12 +13,12 @@ struct TextLoadStateTests {
     ) -> BrowseFeature.State {
         var state = BrowseFixtures.state(access: BrowseTestSupport.fullAccess)
         let item = BrowseFixtures.file(SampleName.notesText, size: 10)
-        state.previewItem = item
-        state.textContent = TestValue.hello
-        state.textPhase = phase
-        state.textSaveError = saveError
+        state.preview.previewItem = item
+        state.preview.textContent = TestValue.hello
+        state.preview.textPhase = phase
+        state.preview.textSaveError = saveError
         if isSaving {
-            state.savingTexts[item.id] = "draft"
+            state.preview.savingTexts[item.id] = "draft"
         }
         return state
     }

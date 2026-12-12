@@ -62,7 +62,7 @@ struct BrowseInfoAndPermissionsTests {
         var state = BrowseFixtures.state()
         state.inspector.infoItem = photos
         state.inspector.infoPhase = .loaded
-        state.previewItem = notes
+        state.preview.previewItem = notes
         let store = BrowseFixtures.store(state) {
             $0.filesClient.fetchMetadata = { _, _ in notesMetadata }
         }

@@ -11,12 +11,8 @@ import TestUtils
 struct BrowsePreviewFeatureTests {
     private let notes = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs, size: TestFile.byteCount)
 
-    private func previewing(canEditText: Bool = true) -> BrowsePreviewFeature.State {
-        var state = BrowsePreviewFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            canEditText: canEditText
-        )
+    private func previewing() -> BrowsePreviewFeature.State {
+        var state = BrowsePreviewFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
         state.previewItem = notes
         state.textContent = TestValue.helloWorld
         state.textPhase = .loaded
@@ -32,7 +28,9 @@ struct BrowsePreviewFeatureTests {
             $0.filesClient.saveTextContent = { _, _, _ in }
         }
 
-        await store.send(.textSaveTapped(edited)) {
+        await store.send(.textSaveTapped(edited))
+        await store.receive(.delegate(.saveRequested(edited)))
+        await store.send(.textSaveConfirmed(edited)) {
             $0.savingTexts = [notes.id: edited]
         }
         await store.receive(\.textSaveResponse) {
@@ -69,26 +67,29 @@ struct BrowsePreviewFeatureTests {
         await store.receive(\.delegate.dismissRequested)
     }
 
-    @Test("Save does nothing where the folder does not allow editing")
-    func aSaveWithoutWriteAccessIsIgnored() async {
-        let store = TestStore(initialState: previewing(canEditText: false)) { BrowsePreviewFeature() }
+    @Test("A save without an open file asks nothing of the screen")
+    func aSaveWithoutAFileIsIgnored() async {
+        let store = TestStore(initialState: .init(
+            serverURL: BrowseTestSupport.serverURL,
+            directoryPath: TestFolder.docs
+        )) {
+            BrowsePreviewFeature()
+        }
 
         await store.send(.textSaveTapped(TestValue.helloWorld))
     }
 
     @Test("Closing clears the file, its text and the chrome, and stops its reads")
-    func closeClearsEverything() {
-        var state = previewing()
-        state.previewTraits = [.editing, .outsideListing]
-        state.newlyCreatedFileID = notes.id
-        state.gallery.controls = .hidden
+    func closeClearsEverything() async {
+        var initial = previewing()
+        initial.previewTraits = [.editing, .outsideListing]
+        initial.newlyCreatedFileID = notes.id
+        initial.gallery.controls = .hidden
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() }
 
-        _ = BrowsePreviewFeature().close(&state)
-
-        #expect(state == BrowsePreviewFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            canEditText: true
-        ))
+        await store.send(.dismissed) {
+            $0 = BrowsePreviewFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
+        }
+        await store.receive(\.delegate.closed)
     }
 }

@@ -178,6 +178,54 @@ public extension BrowseFeature.State {
         inspector.infoSource
     }
 
+    var previewItem: FileItem? {
+        preview.previewItem
+    }
+
+    internal var previewTraits: PreviewTraits {
+        preview.previewTraits
+    }
+
+    var previewFileURL: URL? {
+        preview.previewFileURL
+    }
+
+    var previewPhase: DataPhase {
+        preview.previewPhase
+    }
+
+    var textContent: String? {
+        preview.textContent
+    }
+
+    var textPhase: DataPhase {
+        preview.textPhase
+    }
+
+    internal var savingTexts: [String: String] {
+        preview.savingTexts
+    }
+
+    internal var textSaveConflict: TextSaveConflict? {
+        preview.textSaveConflict
+    }
+
+    var textSaveError: String? {
+        preview.textSaveError
+    }
+
+    internal var textPreview: TextPreviewState {
+        preview.textPreview
+    }
+
+    internal var gallery: GalleryChrome {
+        preview.gallery
+    }
+
+    var newlyCreatedFileID: FileItem.ID? {
+        preview.newlyCreatedFileID
+    }
+
     var folderSizeMode: FolderSizeMode {
         folderSizing.folderSizeMode
     }
@@ -229,12 +277,10 @@ public extension BrowseFeature.State {
     }
 
     internal var isPreviewOutsideListing: Bool {
-        get { previewTraits.contains(.outsideListing) }
-        set { previewTraits.set(.outsideListing, to: newValue) }
+        previewTraits.contains(.outsideListing)
     }
 
     var isPreviewEditing: Bool {
-        get { previewTraits.contains(.editing) }
-        set { previewTraits.set(.editing, to: newValue) }
+        previewTraits.contains(.editing)
     }
 }

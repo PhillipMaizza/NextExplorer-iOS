@@ -18,7 +18,7 @@ struct BrowseFileOperationsTests {
         var state = BrowseFixtures.state(items: [original])
         state.renameSheetItem = original
         if previewing {
-            state.previewItem = original
+            state.preview.previewItem = original
         }
         return state
     }
@@ -102,8 +102,10 @@ struct BrowseFileOperationsTests {
             $0.isPerformingFileAction = false
             $0.renameSheetItem = nil
             $0.items = [renamed]
-            $0.previewItem = renamed
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.vacationJPG))) }
+        }
+        await store.receive(\.preview.itemRenamed) {
+            $0.preview.previewItem = renamed
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))

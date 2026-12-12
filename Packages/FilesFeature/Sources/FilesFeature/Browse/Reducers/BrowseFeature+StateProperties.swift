@@ -82,7 +82,6 @@ public extension BrowseFeature {
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var renameSheetItem: FileItem?
         public var newItem: BrowseNewItemFeature.State
-        public var newlyCreatedFileID: FileItem.ID?
         public var inFlight: InFlightWork = []
         public var fileActionErrorMessage: String?
         public var isSelecting = false
@@ -95,21 +94,7 @@ public extension BrowseFeature {
         var inspector: BrowseInspectorFeature.State
         @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
 
-        public var previewItem: FileItem?
-        var previewTraits: PreviewTraits = []
-
-        public var previewFileURL: URL?
-        public var previewPhase: DataPhase = .idle
-
-        public var textContent: String?
-        public var textPhase: DataPhase = .idle
-        var savingTexts: [String: String] = [:]
-
-        var textSaveConflict: TextSaveConflict?
-
-        public var textSaveError: String?
-        var textPreview = TextPreviewState()
-        var gallery = GalleryChrome()
+        var preview: BrowsePreviewFeature.State
 
         public init(serverURL: URL, directoryPath: String, title: String) {
             self.serverURL = serverURL
@@ -122,6 +107,7 @@ public extension BrowseFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            preview = BrowsePreviewFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             folderSizing = BrowseFolderSizesFeature.State(
                 serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath

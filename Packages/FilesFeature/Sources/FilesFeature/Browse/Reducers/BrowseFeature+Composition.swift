@@ -32,8 +32,19 @@ extension BrowseFeature {
         return .none
     }
 
+    func showingArchivePeek(_ id: FileItem.ID?) -> Reduce<State, Action> {
+        Reduce { state, _ in
+            let closing = state.archiveBrowser
+            state.archiveBrowser = id == nil
+                ? nil
+                : state.previewItem.map { ArchiveBrowserFeature.State(archive: $0, serverURL: state.serverURL) }
+            return closing.map { ArchiveBrowserFeature.release($0.source) } ?? .none
+        }
+    }
+
     func mirroringToasts(of base: some ReducerOf<Self>) -> some ReducerOf<Self> {
         base
+            .onChange(of: \.archivePeekID) { _, id in showingArchivePeek(id) }
             .onChange(of: \.fileActionErrorMessage) { _, message in
                 raising { _ in message.map(BrowseToastSlot.Kind.warning) }
             }
@@ -87,7 +98,7 @@ extension BrowseFeature {
             .listingAnswered(.notFound)
         case .itemsResponse:
             .listingAnswered(.ok)
-        case .previewDismissed where state.previewItem == nil:
+        case .preview(.delegate(.closed)):
             .previewClosed
         case .renameResponse(.success):
             .renamed
@@ -105,7 +116,7 @@ extension BrowseFeature {
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
         Scope(state: \.inspector, action: \.inspector) { BrowseInspectorFeature() }
-        Scope(state: \.previewContext, action: \.preview) { BrowsePreviewFeature() }
+        Scope(state: \.preview, action: \.preview) { BrowsePreviewFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
@@ -147,17 +158,6 @@ extension BrowseFeature {
         }
         .ifLet(\.$archiveBrowser, action: \.archiveBrowser) {
             ArchiveBrowserFeature()
-        }
-        .onChange(of: \.archivePeekID) { _, id in
-            Reduce { state, _ in
-                let closing = state.archiveBrowser
-                state.archiveBrowser = id == nil
-                    ? nil
-                    : state.previewItem.map {
-                        ArchiveBrowserFeature.State(archive: $0, serverURL: state.serverURL)
-                    }
-                return closing.map { ArchiveBrowserFeature.release($0.source) } ?? .none
-            }
         }
         .onChange(of: \.items) { old, items in
             Reduce { state, _ in

@@ -138,7 +138,7 @@ struct BrowseDeleteAndArchiveTests {
     @Test("Deleting from the preview closes the cover at once and deletes after the settle delay")
     func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.previewItem = photo
+        state.preview.previewItem = photo
         state.delete.phase = .confirming(.item(photo), .idle)
         let clock = TestClock()
         let deletes = LockIsolated(0)
@@ -153,14 +153,16 @@ struct BrowseDeleteAndArchiveTests {
         await store.send(.deleteConfirmedFromPreview)
         // The cover closes right away; the request waits for the settle so the row animates out of
         // the list, not in the middle of the transition.
-        await store.receive(.previewDismissed) {
-            $0.previewItem = nil
-        }
+        await store.receive(.previewDismissed)
         await store.receive(\.delete.deleteConfirmedAfterPreview) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+        }
+        await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
         #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))

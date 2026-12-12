@@ -34,14 +34,16 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedInsideAPinnedFolderMarksItKept() async {
         let store = store(pinning: [OfflinePinnedRoot(path: SampleName.media, isDirectory: true)])
 
-        await store.send(.searchResultTapped(hit)) {
-            $0.isPreviewOutsideListing = true
+        await store.send(.searchResultTapped(hit))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
         await store.receive(\.offline.kept) {
             $0.offline.offlineItemIDs = [opened.id]
         }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
+        await store.receive(.rowTapped(opened))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = opened
         }
         await store.receive(\.offline.previewHitChanged) {
             $0.offline.previewHitID = opened.id
@@ -52,15 +54,17 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedOnAPinnedFileMarksItPinned() async {
         let store = store(pinning: [OfflinePinnedRoot(path: opened.id, isDirectory: false)])
 
-        await store.send(.searchResultTapped(hit)) {
-            $0.isPreviewOutsideListing = true
+        await store.send(.searchResultTapped(hit))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
         await store.receive(\.offline.kept) {
             $0.offline.offlinePinnedItemIDs = [opened.id]
             $0.offline.offlineItemIDs = [opened.id]
         }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
+        await store.receive(.rowTapped(opened))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = opened
         }
         await store.receive(\.offline.previewHitChanged) {
             $0.offline.previewHitID = opened.id
@@ -71,11 +75,13 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedBesideAPinnedFolderStaysUnmarked() async {
         let store = store(pinning: [OfflinePinnedRoot(path: String(SampleName.media.dropLast()), isDirectory: true)])
 
-        await store.send(.searchResultTapped(hit)) {
-            $0.isPreviewOutsideListing = true
+        await store.send(.searchResultTapped(hit))
+        await store.receive(\.preview.outsideListingMarked) {
+            $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(opened)) {
-            $0.previewItem = opened
+        await store.receive(.rowTapped(opened))
+        await store.receive(\.preview.opened) {
+            $0.preview.previewItem = opened
         }
         await store.receive(\.offline.previewHitChanged) {
             $0.offline.previewHitID = opened.id
@@ -85,8 +91,8 @@ struct BrowseSearchHitOfflineTests {
     @Test("Working the listing's marks out again keeps the open hit's own marks")
     func aRecomputeKeepsTheOpenHitsMarks() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs)
-        state.isPreviewOutsideListing = true
-        state.previewItem = opened
+        state.preview.previewTraits.set(.outsideListing, to: true)
+        state.preview.previewItem = opened
         state.offline.previewHitID = opened.id
         state.offline.offlineItemIDs = [opened.id]
         state.offline.offlinePinnedItemIDs = [opened.id]

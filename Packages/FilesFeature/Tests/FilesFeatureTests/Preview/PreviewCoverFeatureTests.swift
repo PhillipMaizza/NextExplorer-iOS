@@ -31,11 +31,12 @@ struct PreviewCoverFeatureTests {
         await store.send(.opened(opened, item: item)) {
             $0.host = opened
         }
-        await store.receive(\.host.rowTapped) {
-            $0.host?.previewPhase = .loading
+        await store.receive(\.host.rowTapped)
+        await store.receive(\.host.preview.opened) {
+            $0.host?.preview.previewPhase = .loading
         }
         await store.receive(.host(.presented(.preview(.previewFileResponse(.failure(.sessionExpired)))))) {
-            $0.host?.previewPhase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.host?.preview.previewPhase = .failed(FilesClientError.sessionExpired.userMessage)
         }
     }
 
@@ -68,14 +69,18 @@ struct PreviewCoverFeatureTests {
         await store.send(.viewSharesTapped)
         await store.receive(\.delegate.goToSharedTab)
         await store.receive(\.host.previewDismissed)
+        await store.receive(\.host.preview.chromeReset)
         await store.receive(.host(.presented(.officeEditor(.presented(.closeTapped))))) {
             $0.host?.officeEditor?.isClosing = true
         }
         await store.receive(.host(.presented(.officeEditor(.presented(.delegate(.closed))))))
         await store.receive(\.host.previewDismissed) {
-            $0.host?.previewItem = nil
             $0.host?.officeEditor = nil
         }
+        await store.receive(\.host.preview.dismissed) {
+            $0.host?.preview.previewItem = nil
+        }
+        await store.receive(\.host.preview.delegate.closed)
         await store.receive(\.host.delegate.previewClosed) {
             $0.host = nil
         }
