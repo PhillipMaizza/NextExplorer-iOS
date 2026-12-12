@@ -32,7 +32,6 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
             await store.receive(\.offline.delegate.runChanged)
         }
         await store.receive(\.transfers.queueActivityChanged)
-        await store.receive(\.transfers.offlineRunChanged)
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
     }

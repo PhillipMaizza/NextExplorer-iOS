@@ -11,19 +11,13 @@ import TestUtils
 struct TransfersFeatureTests {
     private func makeStore(
         _ state: TransfersFeature.State = TransfersFeature.State(),
-        clock: TestClock<Duration> = TestClock(),
         configure: (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<TransfersFeature> {
         TestStore(initialState: state) {
             TransfersFeature()
         } withDependencies: {
-            $0.continuousClock = clock
             configure(&$0)
         }
-    }
-
-    private func setProgress(_ state: TransfersFeature.State, _ phase: OfflineDownloadProgress.Phase) {
-        state.$offlineProgress.withLock { $0.phase = phase }
     }
 
     @Test("Opening a queue shows its panel, the other queue replaces it, and nil closes it")
@@ -76,63 +70,6 @@ struct TransfersFeatureTests {
         let store = makeStore()
 
         await store.send(.queueEmptied(.uploads))
-    }
-
-    @Test("The offline activity waits for the reveal delay, and a run that ends first never shows it")
-    func revealWaitsForTheDelay() async {
-        let clock = TestClock()
-        let store = makeStore(clock: clock)
-        setProgress(store.state, .downloading)
-
-        await store.send(.offlineRunChanged(isActive: true)) { $0.offlineRunReveal = .pending }
-        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(1))
-        await clock.advance(by: .milliseconds(1))
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
-    }
-
-    @Test("A run that ends before the delay cancels the reveal")
-    func endedRunCancelsTheReveal() async {
-        let clock = TestClock()
-        let store = makeStore(clock: clock)
-        setProgress(store.state, .downloading)
-
-        await store.send(.offlineRunChanged(isActive: true)) { $0.offlineRunReveal = .pending }
-        setProgress(store.state, .completed)
-        await store.send(.offlineRunChanged(isActive: false)) { $0.offlineRunReveal = .hidden }
-        await clock.advance(by: TransfersFeature.offlineRevealDelay * 2)
-    }
-
-    @Test("A shown activity hides again when the run ends")
-    func shownActivityHides() async {
-        var state = TransfersFeature.State()
-        state.offlineRunReveal = .shown
-        let store = makeStore(state)
-
-        await store.send(.offlineRunChanged(isActive: false)) { $0.offlineRunReveal = .hidden }
-    }
-
-    @Test("A new run restarts the delay instead of adding a second timer")
-    func newRunRestartsTheDelay() async {
-        let clock = TestClock()
-        let store = makeStore(clock: clock)
-        setProgress(store.state, .downloading)
-
-        await store.send(.offlineRunChanged(isActive: true)) { $0.offlineRunReveal = .pending }
-        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(100))
-        await store.send(.offlineRunChanged(isActive: true))
-        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(1))
-        await clock.advance(by: .milliseconds(1))
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
-    }
-
-    @Test("A delay that elapses after the run went idle shows nothing")
-    func elapsedAfterIdleShowsNothing() async {
-        var state = TransfersFeature.State()
-        state.offlineRunReveal = .pending
-        let store = makeStore(state)
-        setProgress(store.state, .idle)
-
-        await store.send(.offlineRunRevealElapsed)
     }
 
     @Test("A finished upload toasts with the count and an Open action unless the folder is on screen", arguments: [
