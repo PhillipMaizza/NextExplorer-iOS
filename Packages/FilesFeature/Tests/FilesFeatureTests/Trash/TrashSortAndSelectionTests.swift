@@ -34,11 +34,11 @@ struct TrashSortAndSelectionTests {
     @Test("Sorting by size or name orders the list that way, in the chosen direction")
     func sortsBySizeAndName() async {
         let store = store()
-        await store.send(.sortOptionChanged(.size)) { $0.sortOption = .size }
+        await store.send(.sortChanged(.size, .descending)) { $0.sortOption = .size }
         #expect(store.state.displayedItems.map(\.id) == [big.id, small.id, undated.id])
-        await store.send(.sortDirectionChanged(.ascending)) { $0.sortDirection = .ascending }
+        await store.send(.sortChanged(.size, .ascending)) { $0.sortDirection = .ascending }
         #expect(store.state.displayedItems.map(\.id) == [undated.id, small.id, big.id])
-        await store.send(.sortOptionChanged(.name)) { $0.sortOption = .name }
+        await store.send(.sortChanged(.name, .ascending)) { $0.sortOption = .name }
         #expect(store.state.displayedItems.map(\.id) == [small.id, big.id, undated.id])
     }
 
@@ -68,15 +68,15 @@ struct TrashSortAndSelectionTests {
         )
         state.items = IdentifiedArray(uniqueElements: [photos, documents])
         let store = TestStore(initialState: state) { TrashFeature() }
-        await store.send(.sortDirectionChanged(.ascending)) { $0.sortDirection = .ascending }
-        await store.send(.sortOptionChanged(.location)) { $0.sortOption = .location }
+        await store.send(.sortChanged(.deletedOn, .ascending)) { $0.sortDirection = .ascending }
+        await store.send(.sortChanged(.location, .ascending)) { $0.sortOption = .location }
         #expect(store.state.displayedItems.map(\.id) == ["d", "p"])
         #expect(offline.sortLocation == L10n.Trash.unavailable)
-        await store.send(.sortOptionChanged(.deletedBy)) { $0.sortOption = .deletedBy }
+        await store.send(.sortChanged(.deletedBy, .ascending)) { $0.sortOption = .deletedBy }
         #expect(store.state.displayedItems.map(\.id) == ["p", "d"])
-        await store.send(.sortOptionChanged(.removed)) { $0.sortOption = .removed }
+        await store.send(.sortChanged(.removed, .ascending)) { $0.sortOption = .removed }
         #expect(store.state.displayedItems.map(\.id) == ["p", "d"])
-        await store.send(.sortDirectionChanged(.descending)) { $0.sortDirection = .descending }
+        await store.send(.sortChanged(.removed, .descending)) { $0.sortDirection = .descending }
         #expect(store.state.displayedItems.map(\.id) == ["d", "p"])
     }
 
