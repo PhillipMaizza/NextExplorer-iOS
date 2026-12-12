@@ -88,6 +88,7 @@ public struct OfflineTabFeature {
         case onAppear
         case sortSheetTapped
         case refreshButtonTapped
+        case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)

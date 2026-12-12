@@ -59,6 +59,10 @@ extension OfflineTabFeature {
 
     func reduceSavedFileDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .allDownloadsRemoved:
+            state.downloads = []
+            return .none
+
         case let .savedFile(.delegate(.removed(id))):
             state.downloads.remove(id: id)
             return .none

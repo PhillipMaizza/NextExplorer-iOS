@@ -148,8 +148,7 @@ extension MainTabFeature {
     func reduceSettings(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .settings(.delegate(.allDownloadsRemoved)):
-            state.downloads.downloads = []
-            return .none
+            return .send(.downloads(.allDownloadsRemoved))
 
         case let .settings(.delegate(.startOfflineDownload(items))):
             return .send(.offline(.startDownload(items)))

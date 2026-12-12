@@ -39,6 +39,17 @@ struct MainTabNavigationTests: MainTabTestSupport {
         await store.receive(\.delegate, handOff.upward)
     }
 
+    @Test("Removing every download in Settings empties the Offline tab list")
+    func removingAllDownloadsEmptiesTheOfflineList() async {
+        let download = LocalDownload(
+            url: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText, size: 1, modifiedDate: MockDate.date
+        )
+        let store = makeStore(makeState { $0.downloads.downloads = [download] })
+
+        await store.send(.settings(.delegate(.allDownloadsRemoved)))
+        await store.receive(\.downloads.allDownloadsRemoved) { $0.downloads.downloads = [] }
+    }
+
     @Test("Show All on the Settings offline progress opens the Downloads panel")
     func settingsShowAllOpensTheDownloadsPanel() async {
         let store = makeStore()
