@@ -25,8 +25,8 @@ import CoreModels
             state.renameSheetItem = report
             switch inspected {
             case .nothing: break
-            case .renamedItem: state.infoItem = report
-            case .otherItem: state.infoItem = notes
+            case .renamedItem: state.inspector.infoItem = report
+            case .otherItem: state.inspector.infoItem = notes
             }
             return state
         }

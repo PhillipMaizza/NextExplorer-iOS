@@ -291,7 +291,7 @@ struct BrowseSelectionTests {
                 title: TestFolder.files,
                 access: BrowseTestSupport.fullAccess
             )
-            state.previewItem = item
+            state.preview.previewItem = item
             let store = BrowseFixtures.store(state)
 
             await store.send(.downloadTapped(item)) {
