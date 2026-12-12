@@ -2,14 +2,14 @@ import SwiftUI
 
 public extension Binding where Value == Bool {
     static func shown(
-        _ isShown: @autoclosure @escaping () -> Bool,
-        onDismiss: @escaping () -> Void = {}
+        _ isShown: @autoclosure @escaping @MainActor () -> Bool,
+        onDismiss: @escaping @MainActor () -> Void = {}
     ) -> Binding<Bool> {
         Binding(
-            get: isShown,
+            get: { MainActor.assumeIsolated { isShown() } },
             set: { isPresented in
                 if !isPresented {
-                    onDismiss()
+                    MainActor.assumeIsolated { onDismiss() }
                 }
             }
         )

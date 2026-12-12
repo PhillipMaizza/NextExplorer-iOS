@@ -82,17 +82,21 @@ struct BrowseToastTests {
     }
 
     @Test("A shown binding reads the state when asked, and forwards only a close")
+    @MainActor
     func shownBindingForwardsOnlyClose() {
-        var isShown = false
-        var dismissals = 0
-        let binding = Binding<Bool>.shown(isShown, onDismiss: { dismissals += 1 })
+        final class Probe {
+            var isShown = false
+            var dismissals = 0
+        }
+        let probe = Probe()
+        let binding = Binding<Bool>.shown(probe.isShown, onDismiss: { probe.dismissals += 1 })
 
-        isShown = true
+        probe.isShown = true
         #expect(binding.wrappedValue)
         binding.wrappedValue = true
-        #expect(dismissals == 0)
+        #expect(probe.dismissals == 0)
         binding.wrappedValue = false
-        #expect(dismissals == 1)
+        #expect(probe.dismissals == 1)
     }
 
     @Test("The inspector's message shows on the iPad's own toast and on the Mac's screen toast, then dismisses")

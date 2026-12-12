@@ -22,6 +22,7 @@ struct SettingsClientCertificateRow: View {
     }
 }
 
+@MainActor
 private func previewRow(_ status: ClientCertificateFeature.Status) -> some View {
     List {
         SettingsClientCertificateRow(detail: status.settingsDetail(now: Date()), isDisabled: false) {}
