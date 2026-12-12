@@ -168,22 +168,3 @@ public struct DSTextField: View {
     }
     return Demo()
 }
-
-/// A placeholder `Text` that's guaranteed to render in `Color.secondaryDS` regardless of its
-/// content: `Text("literal")` resolves to the `LocalizedStringKey` initializer, which
-/// auto detects and linkifies email/URL shaped literals (blue, underlined) no matter what
-/// `.foregroundStyle` says. `Text(verbatim:)` skips that parsing entirely.
-public struct DSPlaceholderText: View {
-    private let text: String
-
-    public init(_ text: String) {
-        self.text = text
-    }
-
-    public var body: some View {
-        Text(verbatim: text)
-            .type(.body1(.regular))
-            .foregroundStyle(Color.secondaryDS)
-            .allowsHitTesting(false)
-    }
-}
