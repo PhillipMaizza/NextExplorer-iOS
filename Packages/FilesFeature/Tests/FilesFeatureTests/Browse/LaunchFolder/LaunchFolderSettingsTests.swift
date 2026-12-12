@@ -44,14 +44,14 @@ struct LaunchFolderSettingsTests {
         }
 
         await store.send(.preferences(.launchFolderChooseTapped)) {
-            $0.launchFolderPicker = DestinationPickerFeature.State(
+            $0.filePreferences.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media
             )
         }
         await store
             .send(.preferences(.launchFolderPicker(.presented(.delegate(.confirmed(destination: TestFolder.docs)))))) {
-                $0.launchFolderPicker = nil
+                $0.filePreferences.launchFolderPicker = nil
                 $0.$launchFolder.withLock { $0 = TestFolder.docs }
             }
         #expect(launchFolders.load(accountID) == TestFolder.docs)

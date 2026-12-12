@@ -7,16 +7,18 @@ import ShareUploads
 
 @Reducer
 public struct FilePreferencesFeature {
+    @ObservableState
     public struct State: Equatable {
         var serverURL: URL
         var accountID: String
-        var preferencesPhase: DataPhase
-        @PresentationState var launchFolderPicker: DestinationPickerFeature.State?
+        var preferencesPhase = DataPhase.idle
+        @Presents var launchFolderPicker: DestinationPickerFeature.State?
         @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
     }
 
     public enum Action: Sendable {
+        case loadRequested
         case loadPreferences
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
         case showHiddenFilesToggled(Bool)
@@ -59,6 +61,10 @@ public struct FilePreferencesFeature {
 
     func reducePreferences(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .loadRequested:
+            state.preferencesPhase = .loading
+            return .send(.loadPreferences)
+
         case .loadPreferences:
             return fetchPreferences(serverURL: state.serverURL)
 
@@ -97,23 +103,6 @@ public struct FilePreferencesFeature {
 
         case .launchFolderPicker:
             return .none
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var preferencesContext: FilePreferencesFeature.State {
-        get {
-            FilePreferencesFeature.State(
-                serverURL: serverURL,
-                accountID: uploadDefaults.accountID,
-                preferencesPhase: preferencesPhase,
-                launchFolderPicker: launchFolderPicker
-            )
-        }
-        set {
-            preferencesPhase = newValue.preferencesPhase
-            launchFolderPicker = newValue.launchFolderPicker
         }
     }
 }

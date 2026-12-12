@@ -119,7 +119,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.browse.root.phase = .loading
         }
         await store.receive(\.settings.preferences.preferencesResponse.success) {
-            $0.settings.preferencesPhase = .loaded
+            $0.settings.filePreferences.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.itemsResponse.success) {
             $0.browse.root.phase = .loaded

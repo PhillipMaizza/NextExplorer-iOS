@@ -49,6 +49,21 @@ struct FilePreferencesFeatureTests {
     }
 
     @Test
+    func theScreenAppearingStartsTheLoadAndShowsItAsLoading() async {
+        var state = makeState()
+        state.preferencesPhase = .idle
+        let store = makeStore(state: state) {
+            $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }
+        }
+
+        await store.send(.loadRequested) { $0.preferencesPhase = .loading }
+        await store.receive(\.loadPreferences)
+        await store.receive(\.preferencesResponse.failure) {
+            $0.preferencesPhase = .failed(FilesClientError.offline.userMessage)
+        }
+    }
+
+    @Test
     func aFailedReloadSaysWhy() async {
         let store = makeStore {
             $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }

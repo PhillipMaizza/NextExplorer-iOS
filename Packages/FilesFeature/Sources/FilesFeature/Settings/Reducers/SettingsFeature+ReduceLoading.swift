@@ -23,13 +23,12 @@ extension SettingsFeature {
         switch action {
         case .onAppear:
             let checks = startupChecks()
-            guard state.preferencesPhase != .loading else { return checks }
-            state.preferencesPhase = .loading
+            guard state.filePreferences.preferencesPhase != .loading else { return checks }
             return .merge(
                 .send(.security(.statusReloadRequested)),
                 checks,
                 .send(.serverInfo(.appeared)),
-                .send(.preferences(.loadPreferences))
+                .send(.preferences(.loadRequested))
             )
 
         default:

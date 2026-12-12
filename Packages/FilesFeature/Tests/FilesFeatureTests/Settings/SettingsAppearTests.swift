@@ -17,14 +17,14 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
     @Test
     func theLoadedPreferencesReplaceTheSharedOnes() async {
         var state = makeState()
-        state.preferencesPhase = .loading
+        state.filePreferences.preferencesPhase = .loading
         let store = makeStore(state: state)
 
         await store.send(.preferences(.preferencesResponse(.success(UserPreferences(
             shouldShowHiddenFiles: true,
             shouldShowThumbnails: false
         ))))) {
-            $0.preferencesPhase = .loaded
+            $0.filePreferences.preferencesPhase = .loaded
             $0.$preferences.withLock { $0 = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: false) }
         }
     }
@@ -32,11 +32,11 @@ struct SettingsAppearTests: SettingsFeatureTestSupport {
     @Test
     func aFailedPreferencesLoadKeepsTheSharedOnes() async {
         var state = makeState()
-        state.preferencesPhase = .loading
+        state.filePreferences.preferencesPhase = .loading
         let store = makeStore(state: state)
 
         await store.send(.preferences(.preferencesResponse(.failure(.sessionExpired)))) {
-            $0.preferencesPhase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.filePreferences.preferencesPhase = .failed(FilesClientError.sessionExpired.userMessage)
         }
 
         #expect(store.state.preferences == UserPreferences())

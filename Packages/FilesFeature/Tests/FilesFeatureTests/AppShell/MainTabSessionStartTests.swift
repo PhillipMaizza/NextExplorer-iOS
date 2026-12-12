@@ -30,7 +30,7 @@ struct MainTabSessionStartTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.settings.preferences.preferencesResponse.success) {
-            $0.settings.preferencesPhase = .loaded
+            $0.settings.filePreferences.preferencesPhase = .loaded
         }
         #expect(!store.state.isOfflineBarVisible)
     }

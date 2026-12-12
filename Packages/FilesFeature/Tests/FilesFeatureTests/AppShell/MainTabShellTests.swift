@@ -23,9 +23,7 @@ struct MainTabShellTests: MainTabTestSupport {
             }
         }
 
-        await store.send(.sceneBecameActive) {
-            $0.lastActiveSync = MockDate.date
-        }
+        await store.send(.sceneBecameActive) { $0.lastActiveSync = MockDate.date }
         #if os(macOS)
             now.setValue(MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval - 1))
             await store.send(.sceneBecameActive)
@@ -42,7 +40,10 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
-        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store
+            .receive(\.settings.preferences.preferencesResponse) {
+                $0.settings.filePreferences.preferencesPhase = .loaded
+            }
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded
@@ -233,7 +234,10 @@ struct MainTabShellTests: MainTabTestSupport {
             $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
-        await store.receive(\.settings.preferences.preferencesResponse) { $0.settings.preferencesPhase = .loaded }
+        await store
+            .receive(\.settings.preferences.preferencesResponse) {
+                $0.settings.filePreferences.preferencesPhase = .loaded
+            }
         await store.receive(\.browse.root.uploads.uploadReview) {
             $0.browse.root.uploadReview?.preparingCount = 0
             $0.browse.root.uploadReview?.staging = .failed

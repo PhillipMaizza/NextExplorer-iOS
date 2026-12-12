@@ -55,7 +55,6 @@ public struct SettingsFeature {
         @Shared(.appStorage(AppStorageKeys.macSettingsPane)) public var macCategory = SettingsCategory.appearance
         var windowOwnerAccountID: String?
 
-        @Presents public var launchFolderPicker: DestinationPickerFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
         public var uploadDefaults: UploadDefaultsFeature.State
         var security: AccountSecurityFeature.State
@@ -63,6 +62,7 @@ public struct SettingsFeature {
         var offline: OfflineSettingsFeature.State
         var storage = LocalStorageFeature.State()
         var serverInfo: ServerInfoFeature.State
+        var filePreferences: FilePreferencesFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
@@ -80,7 +80,6 @@ public struct SettingsFeature {
         /// actual switch / remove / add work is owned upstream (it needs `authClient`); this only
         /// renders the list and emits intent.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
-        public var preferencesPhase: DataPhase = .idle
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
@@ -106,6 +105,10 @@ public struct SettingsFeature {
             )
             offline = OfflineSettingsFeature.State(serverURL: serverURL)
             serverInfo = ServerInfoFeature.State(serverURL: serverURL)
+            filePreferences = FilePreferencesFeature.State(
+                serverURL: serverURL,
+                accountID: Self.accountID(serverURL: serverURL, username: user.username)
+            )
             admin = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, userID: user.id)
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
@@ -176,7 +179,7 @@ public struct SettingsFeature {
         Scope(state: \.serverInfo, action: \.serverInfo) {
             ServerInfoFeature()
         }
-        Scope(state: \.preferencesContext, action: \.preferences) {
+        Scope(state: \.filePreferences, action: \.preferences) {
             FilePreferencesFeature()
         }
         Scope(state: \.storage, action: \.storage) {

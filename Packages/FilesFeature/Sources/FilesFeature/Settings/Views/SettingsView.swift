@@ -360,7 +360,7 @@ private struct FolderPickerSheets: ViewModifier {
                 DestinationPickerView(store: pickerStore)
             }
             .sheet(item: $store.scope(
-                state: \.launchFolderPicker,
+                state: \.filePreferences.launchFolderPicker,
                 action: \.preferences.launchFolderPicker
             )) { pickerStore in
                 DestinationPickerView(store: pickerStore)
