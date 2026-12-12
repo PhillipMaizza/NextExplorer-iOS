@@ -43,6 +43,7 @@ public struct MainTabFeature {
         public var settings: SettingsFeature.State
         /// The trash as a sidebar section (iPad, Mac). Kept in memory only, so it ends with the session.
         public var trash: TrashFeature.State
+        public var session: SessionLifecycleFeature.State
         public var uploads: UploadsFeature.State
         public var transferSheet: TransferQueue?
         public var downloadQueue: DownloadQueueFeature.State
@@ -60,7 +61,6 @@ public struct MainTabFeature {
         public var uploadToast: UploadToast?
         var closedTransfers: Set<TransferQueue> = []
         var offlineRunReveal = OfflineRunReveal.hidden
-        var lastActiveSync: Date?
         public var downloadToast: String?
         public var signedOutNotice: String?
         public var saveFailedNotice: String?
@@ -82,6 +82,7 @@ public struct MainTabFeature {
             shared = SharedFeature.State(serverURL: serverURL)
             settings = SettingsFeature.State(serverURL: serverURL, user: user)
             trash = TrashFeature.State(serverURL: serverURL)
+            session = SessionLifecycleFeature.State(serverURL: serverURL)
             uploads = UploadsFeature.State(serverURL: serverURL)
             downloadQueue = DownloadQueueFeature.State(serverURL: serverURL)
             offline = OfflineDownloadsFeature.State(serverURL: serverURL)
@@ -155,17 +156,9 @@ public struct MainTabFeature {
         case spotlightOpened
         case macPrompt(PresentationAction<MacPrompt.Action>)
         case recentFoldersCleared
-        /// Sent when the scene becomes active again after being backgrounded: `BrowseTabFeature`
-        /// refetches the current folder and every pushed subfolder, since `BrowseFeature.onAppear`
-        /// deliberately no ops once a folder already has items loaded.
-        case appBecameActive
         case task
-        case sceneBecameActive
         /// Drains `SharedFileInbox` into an upload review on the Browse tab.
         case sharedFilesReceived
-        /// The connection came back: refresh the list tabs so their offline "saved copy"
-        /// banners clear and they show live data without a manual pull.
-        case connectivityRestored
         case browse(BrowseTabFeature.Action)
         case sharedBrowse(BrowseTabFeature.Action)
         case favorites(FavoritesFeature.Action)
@@ -173,6 +166,7 @@ public struct MainTabFeature {
         case downloads(OfflineTabFeature.Action)
         case settings(SettingsFeature.Action)
         case trash(TrashFeature.Action)
+        case session(SessionLifecycleFeature.Action)
         case uploads(UploadsFeature.Action)
         case downloadQueue(DownloadQueueFeature.Action)
         case offline(OfflineDownloadsFeature.Action)
@@ -206,25 +200,19 @@ public struct MainTabFeature {
         }
     }
 
-    @Dependency(\.connectivity) var connectivity
     @Dependency(\.deviceSaver) var deviceSaver
     @Dependency(\.shareUploads) var shareUploads
     @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.uuid) var uuid
-    @Dependency(\.date) var date
     @Dependency(\.continuousClock) var clock
     @Dependency(\.finder) var finder
     #if os(macOS)
         @Dependency(\.transferNotifications) var transferNotifications
         @Dependency(\.window) var window
     #endif
-    @Dependency(\.clientCertificateClient) var clientCertificateClient
 
-    enum CancelID { case connectivity, offlineRunReveal }
+    enum CancelID { case offlineRunReveal }
 
-    /// Coming back to the app refetches every open folder and checks offline pins. A Mac user
-    /// switches apps all day, so there it waits this long since the last time.
-    static let macActiveSyncInterval: TimeInterval = 30
     static let offlineRevealDelay: Duration = .milliseconds(700)
 
     public init() {}
@@ -276,6 +264,9 @@ public struct MainTabFeature {
             }
             Scope(state: \.trash, action: \.trash) {
                 TrashFeature()
+            }
+            Scope(state: \.session, action: \.session) {
+                SessionLifecycleFeature()
             }
             Scope(state: \.uploads, action: \.uploads) {
                 UploadsFeature()

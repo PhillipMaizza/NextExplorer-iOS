@@ -8,22 +8,8 @@ import ShareUploads
 extension MainTabFeature {
     func reduceAppBecameActive(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .sceneBecameActive:
-            let now = date.now
-            guard let last = state.lastActiveSync else {
-                state.lastActiveSync = now
-                return .none
-            }
-            #if os(macOS)
-                if now.timeIntervalSince(last) < Self.macActiveSyncInterval {
-                    return .none
-                }
-            #endif
-            state.lastActiveSync = now
-            return .send(.appBecameActive)
-
-        case .appBecameActive:
-            return .merge(
+        case .session(.delegate(.becameActive)):
+            .merge(
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),
                 .send(.favorites(.stack(.refreshAllRequested))),
@@ -34,7 +20,7 @@ extension MainTabFeature {
             )
 
         default:
-            return reduceObserveConnectivity(&state, action)
+            reduceObserveConnectivity(&state, action)
         }
     }
 
@@ -43,29 +29,12 @@ extension MainTabFeature {
         case .task:
             let sharedFiles = Self.drainSharedFileInbox(&state)
             state.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
-            let connectivity = connectivity
-            let clientCertificateClient = clientCertificateClient
-            let certificateOrigin = ClientCertificateOrigin(url: state.browse.root.serverURL)
             return .merge(
                 sharedFiles,
                 .send(.settings(.preferences(.loadPreferences))),
                 .send(.offline(.autoSync(force: false))),
                 queueDeferredShares(state),
-                .run { _ in
-                    if let certificateOrigin {
-                        _ = await clientCertificateClient.summary(certificateOrigin)
-                    }
-                },
-                .run { send in
-                    var isPreviouslyOnline = true
-                    for await online in connectivity.events() {
-                        defer { isPreviouslyOnline = online }
-                        if online, !isPreviouslyOnline {
-                            await send(.connectivityRestored)
-                        }
-                    }
-                }
-                .cancellable(id: CancelID.connectivity, cancelInFlight: true)
+                .send(.session(.task))
             )
 
         default:
@@ -83,7 +52,7 @@ extension MainTabFeature {
 
     func reduceConnectivityRestoredAndBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .connectivityRestored:
+        case .session(.delegate(.connectivityRestored)):
             return .merge(
                 .send(.browse(.pathStackRefreshRequested)),
                 .send(.sharedBrowse(.pathStackRefreshRequested)),

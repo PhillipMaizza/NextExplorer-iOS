@@ -110,7 +110,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
     func appBecameActiveSyncsTheBrowseTabsPathStack() async {
         let store = makeStore { $0.serveEmptyFolders() }
 
-        await store.send(.appBecameActive)
+        await store.send(.session(.delegate(.becameActive)))
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)
@@ -147,7 +147,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
         let gates = FanOutGates()
         let store = makeStore(state) { installFanOutDependencies(&$0, gates: gates) }
 
-        await store.send(.connectivityRestored)
+        await store.send(.session(.delegate(.connectivityRestored)))
         await receiveReconnectWave(store, pushedID: pushedID)
 
         try await receiveReconnectResponses(store, gates: gates, pushedID: pushedID)

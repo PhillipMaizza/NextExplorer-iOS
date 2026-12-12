@@ -197,7 +197,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
             installKeptUploadDependencies(&$0, kept: kept, asked: asked, started: started)
         }
 
-        await store.send(.appBecameActive)
+        await store.send(.session(.delegate(.becameActive)))
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)

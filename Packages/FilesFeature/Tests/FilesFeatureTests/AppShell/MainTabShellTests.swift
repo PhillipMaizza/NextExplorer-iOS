@@ -29,16 +29,16 @@ struct MainTabShellTests: MainTabTestSupport {
             }
         }
 
-        await store.send(.sceneBecameActive) { $0.lastActiveSync = MockDate.date }
+        await store.send(.session(.sceneBecameActive)) { $0.session.lastActiveSync = MockDate.date }
         #if os(macOS)
-            now.setValue(MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval - 1))
-            await store.send(.sceneBecameActive)
-            #expect(store.state.lastActiveSync == MockDate.date)
+            now.setValue(MockDate.date.addingTimeInterval(SessionLifecycleFeature.macActiveSyncInterval - 1))
+            await store.send(.session(.sceneBecameActive))
+            #expect(store.state.session.lastActiveSync == MockDate.date)
         #endif
-        let later = MockDate.date.addingTimeInterval(MainTabFeature.macActiveSyncInterval)
+        let later = MockDate.date.addingTimeInterval(SessionLifecycleFeature.macActiveSyncInterval)
         now.setValue(later)
-        await store.send(.sceneBecameActive) { $0.lastActiveSync = later }
-        await store.receive(\.appBecameActive)
+        await store.send(.session(.sceneBecameActive)) { $0.session.lastActiveSync = later }
+        await store.receive(\.session.delegate.becameActive)
         await store.receive(\.browse.pathStackRefreshRequested)
         await store.receive(\.sharedBrowse.pathStackRefreshRequested)
         await store.receive(\.favorites.stack.refreshAllRequested)
@@ -244,6 +244,7 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.browse.receiveSharedFiles)
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
+        await store.receive(\.session.task)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
         await store.receive(\.browse.root.uploads.delegate.reviewWanted)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {

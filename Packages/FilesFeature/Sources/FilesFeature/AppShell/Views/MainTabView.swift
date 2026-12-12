@@ -142,7 +142,7 @@ public struct MainTabView: View {
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
-                store.send(.sceneBecameActive)
+                store.send(.session(.sceneBecameActive))
             }
         }
         .task {
