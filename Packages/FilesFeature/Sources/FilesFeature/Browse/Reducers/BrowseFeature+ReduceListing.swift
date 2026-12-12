@@ -102,7 +102,7 @@ extension BrowseFeature {
             return .merge(
                 recheckArrivals(&state),
                 offlineAvailabilityEffect(&state),
-                folderSizesAfterListing(&state),
+                folderSizesAfterListing(state),
                 prefetch(
                     serverURL: state.serverURL,
                     paths: result.items.filter(\.isDirectory).map(\.id),
@@ -240,7 +240,6 @@ extension BrowseFeature {
     func applyServerFeatures(_ state: inout State, _ features: ServerFeatures) -> Effect<Action> {
         state.adoptServerFeatures(features)
         let archiveExtensions = state.archiveExtensions
-        let modeSaved = rememberFolderSizeMode(&state, features.folderSizeMode)
         let jsonCacheStore = jsonCacheStore
         let serverURL = state.serverURL
         let cacheScope = state.cacheScope
@@ -255,8 +254,7 @@ extension BrowseFeature {
                 save(Self.archiveExtensionsCacheNamespace, archiveExtensions)
                 save(Self.officeExtensionsCacheNamespace, features.officeExtensions)
             },
-            modeSaved,
-            loadFolderSizes(state)
+            .send(.folderSizes(.modeAdopted(features.folderSizeMode, state.folderSizeListing)))
         )
     }
 }

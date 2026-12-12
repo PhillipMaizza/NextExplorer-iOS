@@ -150,6 +150,30 @@ public extension BrowseFeature.State {
         delete.bulkDeleteProgress
     }
 
+    var folderSizeMode: FolderSizeMode {
+        folderSizing.folderSizeMode
+    }
+
+    var folderSizes: [FileItem.ID: Int64] {
+        folderSizing.folderSizes
+    }
+
+    var excludedFolderSizeIDs: Set<FileItem.ID> {
+        folderSizing.excludedFolderSizeIDs
+    }
+
+    var refusedFolderSizeRefreshIDs: Set<FileItem.ID> {
+        folderSizing.refusedFolderSizeRefreshIDs
+    }
+
+    internal var refreshingFolderSizeIDs: Set<FileItem.ID> {
+        folderSizing.refreshingFolderSizeIDs
+    }
+
+    internal var folderSizeListing: BrowseFolderSizesFeature.Listing {
+        BrowseFolderSizesFeature.Listing(folderIDs: items.filter(\.isDirectory).map(\.id), isLoaded: phase == .loaded)
+    }
+
     var offlineItemIDs: Set<String> {
         offline.offlineItemIDs
     }

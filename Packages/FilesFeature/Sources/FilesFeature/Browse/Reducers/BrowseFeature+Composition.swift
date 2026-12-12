@@ -111,7 +111,7 @@ extension BrowseFeature {
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
         #endif
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
-        Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
+        Scope(state: \.folderSizing, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offline, action: \.offline) { BrowseOfflineFeature() }
         Reduce(claimStart)
         CombineReducers {

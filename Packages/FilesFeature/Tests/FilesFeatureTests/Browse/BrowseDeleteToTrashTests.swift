@@ -311,8 +311,10 @@ struct BrowseDeleteToTrashTests {
         )))) {
             $0.isTrashAvailable = true
         }
+        await store.receive(\.folderSizes.modeAdopted)
         await store.send(.serverFeaturesResponse(ServerFeatures())) {
             $0.isTrashAvailable = false
         }
+        await store.receive(\.folderSizes.modeAdopted)
     }
 }

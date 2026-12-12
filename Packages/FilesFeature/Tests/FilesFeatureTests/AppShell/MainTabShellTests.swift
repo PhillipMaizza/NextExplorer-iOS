@@ -45,6 +45,7 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.settings.filePreferences.preferencesPhase = .loaded
             }
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
+        await store.receive(\.browse.root.folderSizes.modeAdopted)
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.fullAccess

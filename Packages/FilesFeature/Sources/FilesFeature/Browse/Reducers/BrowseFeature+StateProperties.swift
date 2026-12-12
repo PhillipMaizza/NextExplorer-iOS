@@ -33,12 +33,7 @@ public extension BrowseFeature {
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
         var archiveExtensions: [String] = []
         var officeExtensions: [String] = []
-        public var folderSizeMode: FolderSizeMode = .off
-        public var folderSizes: [FileItem.ID: Int64] = [:]
-        public var excludedFolderSizeIDs: Set<FileItem.ID> = []
-        public var refusedFolderSizeRefreshIDs: Set<FileItem.ID> = []
-
-        var refreshingFolderSizeIDs: Set<FileItem.ID> = []
+        public var folderSizing: BrowseFolderSizesFeature.State
         public var access: FileAccess?
         public var shareName: String?
         public var shareTarget: FileItem?
@@ -133,11 +128,10 @@ public extension BrowseFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            folderSizing = BrowseFolderSizesFeature.State(
+                serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath
+            )
             @Dependency(\.jsonCacheStore) var jsonCacheStore
-            folderSizeMode = ListCache.load(
-                jsonCacheStore, BrowseFeature.folderSizeModeCacheNamespace, serverURL: serverURL, scope: cacheScope,
-                as: FolderSizeMode.self
-            )?.value ?? .off
             archiveExtensions = ListCache.load(
                 jsonCacheStore, BrowseFeature.archiveExtensionsCacheNamespace, serverURL: serverURL, scope: cacheScope,
                 as: [String].self

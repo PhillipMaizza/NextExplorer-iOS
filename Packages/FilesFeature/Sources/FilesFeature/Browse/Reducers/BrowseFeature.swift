@@ -37,6 +37,7 @@ public struct BrowseFeature {
         case keptListingResolved(CachedDirectory?)
         case serverFeaturesResponse(ServerFeatures)
         case folderSizes(BrowseFolderSizesFeature.Action)
+        case folderSizeRefreshTapped(FileItem.ID)
         case personalSpaceTapped
         case trashTapped
         case rowTapped(FileItem)

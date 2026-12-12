@@ -171,13 +171,12 @@ struct BrowseLoadingTests {
             }
         }
 
-        await store.send(.refreshButtonTapped) {
-            $0.phase = .loading
-        }
+        await store.send(.refreshButtonTapped) { $0.phase = .loading }
         features.open()
         await store.receive(\.serverFeaturesResponse) {
             $0.isPersonalSpaceEnabled = true
         }
+        await store.receive(\.folderSizes.modeAdopted)
         listing.open()
         await store.receive(\.itemsResponse.success) {
             $0.phase = .loaded
@@ -235,6 +234,7 @@ struct BrowseLoadingTests {
         await store.send(.serverFeaturesResponse(ServerFeatures(isPersonalEnabled: true))) {
             $0.isPersonalSpaceEnabled = true
         }
+        await store.receive(\.folderSizes.modeAdopted)
         await store.finish()
 
         let next = withDependencies {

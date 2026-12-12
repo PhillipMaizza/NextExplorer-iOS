@@ -67,6 +67,7 @@ struct BrowseTabServerFeaturesTests {
         )))) {
             adopt(fresh, Constants.archives, in: &$0)
         }
+        await store.receive(\.root.folderSizes.modeAdopted)
     }
 
     @Test("A folder open below the root learns that Versions is on, so its menu offers it")
@@ -80,6 +81,7 @@ struct BrowseTabServerFeaturesTests {
                 $0.path[id: id]?.serverFeatures = .versions
             }
         }
+        await store.receive(\.root.folderSizes.modeAdopted)
     }
 
     @Test("Once the root has learned Versions is on, a folder opened later by any route starts with it")
@@ -94,6 +96,7 @@ struct BrowseTabServerFeaturesTests {
         await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
             $0.root.serverFeatures = .versions
         }
+        await store.receive(\.root.folderSizes.modeAdopted)
         await store.finish()
         let opened = withDependencies { $0.jsonCacheStore = cache } operation: {
             BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.launch, title: "")
@@ -148,6 +151,7 @@ struct BrowseTabServerFeaturesTests {
         await store.receive(\.root.serverFeaturesResponse) {
             adopt(Constants.office, Constants.archives, in: &$0)
         }
+        await store.receive(\.root.folderSizes.modeAdopted)
     }
 
     @Test("A start folder that is gone, under a folder already shown, still asks for the server's features")
@@ -171,5 +175,6 @@ struct BrowseTabServerFeaturesTests {
         await store.receive(\.root.serverFeaturesResponse) {
             adopt(Constants.office, Constants.archives, in: &$0)
         }
+        await store.receive(\.root.folderSizes.modeAdopted)
     }
 }

@@ -114,7 +114,7 @@ struct FileActionsMenu: View {
     private var editActions: some View {
         if store.state.offersFolderSizeRefresh(item) {
             MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
-                store.send(.folderSizes(.folderSizeRefreshTapped(item.id)))
+                store.send(.folderSizeRefreshTapped(item.id))
             }
         }
         #if os(iOS)
