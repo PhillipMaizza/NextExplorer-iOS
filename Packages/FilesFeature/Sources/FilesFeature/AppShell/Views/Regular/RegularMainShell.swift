@@ -70,7 +70,7 @@
                         .environment(\.showBrowse, browseOpener)
                         .environment(\.showOffline, offlineOpener)
                         .environment(\.serverHost, store.browse.root.serverURL.host())
-                        .monitorsDeviceNetwork()
+                        .environment(\.deviceNetwork, store.session.network)
                 }
                 .notificationPane()
                 .padding(.top, PaneBarMetrics.top)
