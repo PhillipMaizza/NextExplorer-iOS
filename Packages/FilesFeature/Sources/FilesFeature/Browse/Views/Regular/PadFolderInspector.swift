@@ -78,7 +78,7 @@
         var state = BrowseTabFeature
             .State(serverURL: SampleServer.cloudURL)
         state.root = .preview(items: browsePreviewItems)
-        state.root.infoItem = browsePreviewItems[1]
+        state.root.inspector.infoItem = browsePreviewItems[1]
         return BrowseTabView(store: Store(initialState: state) { BrowseTabFeature() } withDependencies: {
             $0.filesClient = .previewValue
         })

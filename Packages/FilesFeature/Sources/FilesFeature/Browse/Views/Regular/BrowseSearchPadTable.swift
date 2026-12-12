@@ -167,7 +167,7 @@
         let state = BrowseFeature.State.preview { state in
             state.searchQuery = "beach"
             state.searchResults = [result]
-            state.infoSource = .search(result)
+            state.inspector.infoSource = .search(result)
         }
         BrowseSearchPadTable(
             lanes: [],
