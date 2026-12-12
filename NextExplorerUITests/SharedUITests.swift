@@ -1,4 +1,6 @@
 #if os(iOS)
+    import CoreModels
+    import Localization
     import XCTest
 
     /// Critical path: the Shared tab, its By me / With me segments, and their lists. Backed by the
@@ -55,6 +57,10 @@
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let shared = SharedScreen(app: app)
             selectTab(TabBar(app: app).shared, until: shared.item(ShareFixture.byMe))
+            if UITestDevice.isPad {
+                padInspectorEditsAndDeletesShares(app, shared)
+                return
+            }
 
             shared.item(ShareFixture.byMe).tap()
             XCTAssertTrue(shared.copyLinkButton.waitToAppear(), "A one share item opens straight on its page")
@@ -86,6 +92,72 @@
             shared.closeSheetButton.tap()
             XCTAssertTrue(shared.copyLinkButton.waitToVanish(), "Close dismisses the sheet")
             editAndDeleteTheOnlyShare(app, shared)
+        }
+
+        private func padInspectorEditsAndDeletesShares(_ app: XCUIApplication, _ shared: SharedScreen) {
+            let hideInspector = app.labeledButton(L10n.Menu.hideInspector)
+            shared.item(ShareFixture.byMe).tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToAppear(), "A one share item opens straight on its page")
+            hideInspector.tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToVanish(), "Hide Inspector closes the pane")
+
+            XCTAssertTrue(scrollTo(shared.item(ShareFixture.twoShares), in: app), "The table lists the item")
+            shared.item(ShareFixture.twoShares).tap()
+            XCTAssertTrue(
+                shared.item(ShareFixture.twoSharesLabel).waitToAppear(),
+                "An item with two shares opens on their list"
+            )
+            XCTAssertFalse(shared.copyLinkButton.exists, "The list has no page level copy button")
+            shared.item(ShareFixture.twoSharesLabel).tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToAppear(), "A row opens its share page")
+
+            let inspectorTitle = app.buttons.matching(NSPredicate(format: "label == %@", ShareFixture.twoShares))
+                .allElementsBoundByIndex.max { $0.frame.minX < $1.frame.minX }
+            inspectorTitle?.tap()
+            let label = app.textFields.firstMatch
+            XCTAssertTrue(label.waitToAppear(), "Tapping the title edits the label")
+            label.clearAndType(ShareFixture.renamedLabel + "\n")
+            XCTAssertTrue(
+                app.staticTexts.containing(ShareFixture.renamedLabel).waitToAppear(),
+                "The inspector shows the saved label"
+            )
+            hideInspector.tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToVanish(), "Hide Inspector closes the pane")
+            padInspectorEditsExpiryAndDeletes(app, shared)
+        }
+
+        private func padInspectorEditsExpiryAndDeletes(_ app: XCUIApplication, _ shared: SharedScreen) {
+            shared.item(ShareFixture.byMe).tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToAppear(), "A one share item opens straight on its page")
+            let expires = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Shared.metaExpires))
+                .firstMatch
+            XCTAssertTrue(expires.waitToAppear(), "A share by me offers its expiry")
+            expires.tap()
+            let save = app.labeledButton(L10n.Common.save)
+            XCTAssertTrue(save.waitToAppear(), "Expiry opens its popover")
+            XCTAssertFalse(save.isEnabled, "Nothing to save before a change")
+            let month = shared.expiryPreset(L10n.Shared.inThirtyDays)
+            month.tap()
+            XCTAssertTrue(save.isEnabled, "A change lights up Save")
+            app.labeledButton(L10n.Common.cancel).tap()
+            XCTAssertTrue(save.waitToVanish(), "Cancel closes the popover")
+            XCTAssertTrue(expires.label.hasSuffix(L10n.Common.never), "Cancel keeps the expiry as it was")
+
+            expires.tap()
+            XCTAssertTrue(save.waitToAppear(), "Expiry opens again")
+            month.tap()
+            save.tap()
+            XCTAssertTrue(save.waitToVanish(), "Saving closes the popover")
+            XCTAssertTrue(shared.savedToast.waitToAppear(), "Saving confirms with a toast")
+            XCTAssertFalse(expires.label.hasSuffix(L10n.Common.never), "The share carries its new expiry")
+
+            XCTAssertTrue(shared.savedToast.waitToVanish(), "The toast leaves")
+            shared.deleteShareButton.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
+            let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
+            XCTAssertTrue(confirm.waitToAppear(), "Delete asks first")
+            confirm.tap()
+            XCTAssertTrue(shared.copyLinkButton.waitToVanish(), "Deleting the last share closes the pane")
+            XCTAssertTrue(shared.item(ShareFixture.byMe).waitToVanish(), "The item leaves the list")
         }
 
         private func editAndDeleteTheOnlyShare(_ app: XCUIApplication, _ shared: SharedScreen) {

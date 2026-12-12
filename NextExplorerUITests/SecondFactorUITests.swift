@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import Localization
     import XCTest
 
@@ -50,7 +51,11 @@
         func testBackReturnsToPasswordAndAWrongCodeClearsTheBoxes() {
             let (app, login) = reachCodePage()
             login.declineSavePassword()
-            app.buttons[L10n.Common.back].tap()
+            if UITestDevice.isPad {
+                app.buttons[AccessibilityIdentifiers.Login.backButton].tap()
+            } else {
+                app.buttons[L10n.Common.back].tap()
+            }
             XCTAssertTrue(
                 login.passwordField.waitToAppear(),
                 "Back from the code page should return to the password page"
