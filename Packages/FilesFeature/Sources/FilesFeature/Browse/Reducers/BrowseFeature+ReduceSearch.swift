@@ -84,10 +84,9 @@ extension BrowseFeature {
             // The hit is not in the listing the offline marks come from, so its preview would
             // offer to keep a file that already is. Marked here, its removal is offered instead.
             if pinned.pinnedRoots().contains(where: { $0.path == item.id }) {
-                state.offlinePinnedItemIDs.insert(item.id)
-                state.offlineItemIDs.insert(item.id)
+                return .concatenate(.send(.offline(.kept([item.id], isPinned: true))), .send(.rowTapped(item)))
             } else if pinned.coveringRoot(of: item.id) != nil {
-                state.offlineItemIDs.insert(item.id)
+                return .concatenate(.send(.offline(.kept([item.id], isPinned: false))), .send(.rowTapped(item)))
             }
             return .send(.rowTapped(item))
 

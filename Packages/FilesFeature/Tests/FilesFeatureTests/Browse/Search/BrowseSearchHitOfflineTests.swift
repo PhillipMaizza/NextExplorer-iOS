@@ -36,10 +36,15 @@ struct BrowseSearchHitOfflineTests {
 
         await store.send(.searchResultTapped(hit)) {
             $0.isPreviewOutsideListing = true
-            $0.offlineItemIDs = [opened.id]
+        }
+        await store.receive(\.offline.kept) {
+            $0.offline.offlineItemIDs = [opened.id]
         }
         await store.receive(.rowTapped(opened)) {
             $0.previewItem = opened
+        }
+        await store.receive(\.offline.previewHitChanged) {
+            $0.offline.previewHitID = opened.id
         }
     }
 
@@ -49,11 +54,16 @@ struct BrowseSearchHitOfflineTests {
 
         await store.send(.searchResultTapped(hit)) {
             $0.isPreviewOutsideListing = true
-            $0.offlinePinnedItemIDs = [opened.id]
-            $0.offlineItemIDs = [opened.id]
+        }
+        await store.receive(\.offline.kept) {
+            $0.offline.offlinePinnedItemIDs = [opened.id]
+            $0.offline.offlineItemIDs = [opened.id]
         }
         await store.receive(.rowTapped(opened)) {
             $0.previewItem = opened
+        }
+        await store.receive(\.offline.previewHitChanged) {
+            $0.offline.previewHitID = opened.id
         }
     }
 
@@ -67,6 +77,9 @@ struct BrowseSearchHitOfflineTests {
         await store.receive(.rowTapped(opened)) {
             $0.previewItem = opened
         }
+        await store.receive(\.offline.previewHitChanged) {
+            $0.offline.previewHitID = opened.id
+        }
     }
 
     @Test("Working the listing's marks out again keeps the open hit's own marks")
@@ -74,8 +87,9 @@ struct BrowseSearchHitOfflineTests {
         var state = BrowseFixtures.loadedState(TestFolder.docs)
         state.isPreviewOutsideListing = true
         state.previewItem = opened
-        state.offlineItemIDs = [opened.id]
-        state.offlinePinnedItemIDs = [opened.id]
+        state.offline.previewHitID = opened.id
+        state.offline.offlineItemIDs = [opened.id]
+        state.offline.offlinePinnedItemIDs = [opened.id]
         let store = BrowseFixtures.store(state)
 
         await store.send(.offline(.offlineAvailabilityComputed(all: [], pinned: [])))
@@ -84,11 +98,11 @@ struct BrowseSearchHitOfflineTests {
     @Test("Once the hit's preview is closed, a recompute drops its marks")
     func aRecomputeAfterThePreviewDropsTheHitsMarks() async {
         var state = BrowseFixtures.loadedState(TestFolder.docs)
-        state.offlineItemIDs = [opened.id]
+        state.offline.offlineItemIDs = [opened.id]
         let store = BrowseFixtures.store(state)
 
         await store.send(.offline(.offlineAvailabilityComputed(all: [], pinned: []))) {
-            $0.offlineItemIDs = []
+            $0.offline.offlineItemIDs = []
         }
     }
 }

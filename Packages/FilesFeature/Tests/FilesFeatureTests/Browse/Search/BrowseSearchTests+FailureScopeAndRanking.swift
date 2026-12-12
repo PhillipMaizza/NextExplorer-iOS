@@ -249,5 +249,8 @@ extension BrowseSearchTests {
         await store.receive(.rowTapped(opened)) {
             $0.previewItem = opened
         }
+        await store.receive(\.offline.previewHitChanged) {
+            $0.offline.previewHitID = opened.id
+        }
     }
 }

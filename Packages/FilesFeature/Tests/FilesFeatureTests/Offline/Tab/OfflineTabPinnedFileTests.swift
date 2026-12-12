@@ -49,8 +49,8 @@ struct OfflineTabPinnedFileTests {
                 serverURL: BrowseTestSupport.serverURL,
                 folderTitle: SampleName.photos
             )
-            host.offlineItemIDs = [TestPath.photosPhoto]
-            host.offlinePinnedItemIDs = [TestPath.photosPhoto]
+            host.offline.offlineItemIDs = [TestPath.photosPhoto]
+            host.offline.offlinePinnedItemIDs = [TestPath.photosPhoto]
             $0.previewCover.host = host
         }
         await store.receive(\.previewCover.host.rowTapped)
@@ -113,8 +113,8 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        #expect(store.state.previewCover.host?.offlinePinnedItemIDs == [keptPhoto.id])
-        #expect(store.state.previewCover.host?.offlineItemIDs == [keptPhoto.id])
+        #expect(store.state.previewCover.host?.offline.offlinePinnedItemIDs == [keptPhoto.id])
+        #expect(store.state.previewCover.host?.offline.offlineItemIDs == [keptPhoto.id])
         #expect(store.state.previewCover.host?.access == nil, "Offered even before any folder access is known")
     }
 
@@ -123,8 +123,12 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.offlineToggleTapped(keptPhoto))))) {
-            $0.previewCover.host?.offlineRemoval = OfflineRemovalRequest(paths: [keptPhoto.id], names: [keptPhoto.name])
+        await store.send(.previewCover(.host(.presented(.offlineToggleTapped(keptPhoto)))))
+        await store.receive(\.previewCover.host.presented.offline.removalRequested) {
+            $0.previewCover.host?.offline.offlineRemoval = OfflineRemovalRequest(
+                paths: [keptPhoto.id],
+                names: [keptPhoto.name]
+            )
         }
         await store
             .send(.previewCover(.host(.presented(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto))))))

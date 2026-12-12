@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Foundation
 
@@ -147,6 +148,23 @@ public extension BrowseFeature.State {
 
     var bulkDeleteProgress: Double? {
         delete.bulkDeleteProgress
+    }
+
+    var offlineItemIDs: Set<String> {
+        offline.offlineItemIDs
+    }
+
+    var offlinePinnedItemIDs: Set<String> {
+        offline.offlinePinnedItemIDs
+    }
+
+    internal var offlineRemoval: OfflineRemovalRequest? {
+        offline.offlineRemoval
+    }
+
+    internal var offlineHitOutsideListing: FileItem.ID? {
+        guard isPreviewOutsideListing, let id = previewItem?.id, items[id: id] == nil else { return nil }
+        return id
     }
 
     var keptDeletes: [BrowseFeature.KeptDelete] {

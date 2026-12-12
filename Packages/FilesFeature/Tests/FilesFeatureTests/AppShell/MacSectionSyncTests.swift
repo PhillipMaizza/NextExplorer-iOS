@@ -206,6 +206,7 @@ import TestUtils
                 $0.browse.path[id: browseID]?.phase = .loaded
                 $0.browse.path[id: browseID]?.access = BrowseTestSupport.readOnlyAccess
             }
+            await store.receive(\.browse.path[id: browseID].offline.availabilityRequested)
             await store.receive(\.browse.path[id: browseID].delegate.listingAnswered)
             await store.receive(\.browse.path[id: browseID].favoritesResponse) {
                 $0.browse.path[id: browseID]?.hasLoadedFavorites = true

@@ -282,8 +282,7 @@ private enum PreviewSample {
             directoryPath: "",
             title: "Files"
         )
-        state.offlineItemIDs = [folder.id]
-        state.offlinePinnedItemIDs = [folder.id]
+        state.offline = BrowseOfflineFeature.State(cacheScope: state.cacheScope, directoryPath: "", pinned: [folder.id])
         state.favoritePaths = [folder.id]
         return Menu(SampleName.projects) {
             FileActionsMenu(store: Store(initialState: state) { BrowseFeature() }, item: folder, onShare: { _ in })

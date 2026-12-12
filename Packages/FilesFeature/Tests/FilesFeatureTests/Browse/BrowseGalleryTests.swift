@@ -75,6 +75,7 @@ struct BrowseGalleryTests {
             $0.isPreviewOutsideListing = true
         }
         await store.receive(.rowTapped(hit)) { $0.previewItem = hit }
+        await store.receive(\.offline.previewHitChanged) { $0.offline.previewHitID = hit.id }
         #expect(store.state.galleryItems(startingAt: hit).map(\.name) == [SampleName.vacationJPG])
 
         await store.send(.previewDismissed) {
@@ -82,6 +83,7 @@ struct BrowseGalleryTests {
             $0.isPreviewOutsideListing = false
         }
         await store.receive(.delegate(.previewClosed))
+        await store.receive(\.offline.previewHitChanged) { $0.offline.previewHitID = nil }
         #expect(store.state.galleryItems(startingAt: report).map(\.name) == [
             TestFile.aPhoto,
             SampleName.notesText,

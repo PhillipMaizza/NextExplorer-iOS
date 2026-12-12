@@ -187,8 +187,11 @@ extension OfflineTabFeature {
                 serverURL: serverURL,
                 folderTitle: folderName.isEmpty ? L10n.Browse.navigationTitle : folderName
             )
-            host.offlineItemIDs = [item.id]
-            host.offlinePinnedItemIDs = [item.id]
+            host.offline = BrowseOfflineFeature.State(
+                cacheScope: host.cacheScope,
+                directoryPath: host.directoryPath,
+                pinned: [item.id]
+            )
             return .send(.previewCover(.opened(host, item: item)))
 
         default:

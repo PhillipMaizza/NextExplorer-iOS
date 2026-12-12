@@ -228,5 +228,8 @@ public struct BrowseFeature {
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)
+            .onChange(of: \.offlineHitOutsideListing) { _, id in
+                Reduce { _, _ in .send(.offline(.previewHitChanged(id))) }
+            }
     }
 }

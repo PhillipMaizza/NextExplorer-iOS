@@ -252,6 +252,7 @@ struct BrowseFolderSizeTests {
         )))) {
             $0.refusedFolderSizeRefreshIDs = []
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.folderSizes.folderSizesResponse)
         await store.receive(\.offline.offlineAvailabilityComputed)

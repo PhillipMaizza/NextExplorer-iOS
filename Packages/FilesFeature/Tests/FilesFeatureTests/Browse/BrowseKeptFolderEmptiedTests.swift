@@ -23,7 +23,7 @@ struct BrowseKeptFolderEmptiedTests {
         var state = BrowseFixtures.loadedState(TestPath.docsLowercase, items: items)
         state.title = TestFolder.docs
         state.isKeptOffline = isKeptOffline
-        state.offlineItemIDs = Set(items.map(\.id))
+        state.offline.offlineItemIDs = Set(items.map(\.id))
         return state
     }
 
@@ -38,16 +38,17 @@ struct BrowseKeptFolderEmptiedTests {
         let offline = pinnedDocs()
         let store = BrowseFixtures.store(keptScreen([photo])) { $0.offlineFileStore = offline }
 
-        await store.send(.offlineToggleTapped(photo)) {
-            $0.offlineRemoval = OfflineRemovalRequest(
+        await store.send(.offlineToggleTapped(photo))
+        await store.receive(\.offline.removalRequested) {
+            $0.offline.offlineRemoval = OfflineRemovalRequest(
                 paths: [TestPath.docsLowercase],
                 names: [TestFile.aPhoto],
                 emptiedFolderName: TestFolder.docs
             )
         }
         await store.send(.offline(.offlineRemovalConfirmed)) {
-            $0.offlineRemoval = nil
-            $0.offlineItemIDs = []
+            $0.offline.offlineRemoval = nil
+            $0.offline.offlineItemIDs = []
         }
         await store.receive(\.offline.delegate.keptFolderEmptied)
         await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsLowercase)))
@@ -58,8 +59,9 @@ struct BrowseKeptFolderEmptiedTests {
     func hiddenFilesDoNotCount() async {
         let store = BrowseFixtures.store(keptScreen([photo, hidden])) { $0.offlineFileStore = pinnedDocs() }
 
-        await store.send(.offlineToggleTapped(photo)) {
-            $0.offlineRemoval = OfflineRemovalRequest(
+        await store.send(.offlineToggleTapped(photo))
+        await store.receive(\.offline.removalRequested) {
+            $0.offline.offlineRemoval = OfflineRemovalRequest(
                 paths: [TestPath.docsLowercase],
                 names: [TestFile.aPhoto],
                 emptiedFolderName: TestFolder.docs
@@ -71,12 +73,13 @@ struct BrowseKeptFolderEmptiedTests {
     func otherItemsKeepTheFolder() async {
         let store = BrowseFixtures.store(keptScreen([photo, notes])) { $0.offlineFileStore = pinnedDocs() }
 
-        await store.send(.offlineToggleTapped(photo)) {
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
+        await store.send(.offlineToggleTapped(photo))
+        await store.receive(\.offline.removalRequested) {
+            $0.offline.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
         }
         await store.send(.offline(.offlineRemovalConfirmed)) {
-            $0.offlineRemoval = nil
-            $0.offlineItemIDs = [notes.id]
+            $0.offline.offlineRemoval = nil
+            $0.offline.offlineItemIDs = [notes.id]
         }
         await store.receive(\.offline.delegate.takenOff) {
             $0.items = [notes]
@@ -90,8 +93,9 @@ struct BrowseKeptFolderEmptiedTests {
             $0.offlineFileStore = pinnedDocs()
         }
 
-        await store.send(.offlineToggleTapped(photo)) {
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
+        await store.send(.offlineToggleTapped(photo))
+        await store.receive(\.offline.removalRequested) {
+            $0.offline.offlineRemoval = OfflineRemovalRequest(paths: [photo.id], names: [TestFile.aPhoto])
         }
     }
 
@@ -100,14 +104,16 @@ struct BrowseKeptFolderEmptiedTests {
         let folder = BrowseFixtures.folder(TestFolder.docs, in: "")
         var state = BrowseFixtures.loadedState("", items: [folder, notes])
         state.isKeptOffline = true
-        state.offlineItemIDs = [folder.id, notes.id]
+        state.offline.offlineItemIDs = [folder.id, notes.id]
         state.selectedItemIDs = [folder.id]
         let store = BrowseFixtures.store(state)
 
         await store.send(.keptItemsRemoved(paths: [folder.id])) {
-            $0.offlineItemIDs = [notes.id]
             $0.items = [notes]
             $0.selectedItemIDs = []
+        }
+        await store.receive(\.offline.keptItemsRemoved) {
+            $0.offline.offlineItemIDs = [notes.id]
         }
     }
 
@@ -126,5 +132,6 @@ struct BrowseKeptFolderEmptiedTests {
             $0.stack.path.pop(from: 1)
         }
         await store.receive(\.stack.path[id: 0].keptItemsRemoved)
+        await store.receive(\.stack.path[id: 0].offline.keptItemsRemoved)
     }
 }

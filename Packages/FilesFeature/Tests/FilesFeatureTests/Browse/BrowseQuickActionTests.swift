@@ -57,7 +57,7 @@ struct BrowseQuickActionTests {
             access: BrowseTestSupport.readOnlyAccess
         )
         state.isKeptOffline = true
-        state.offlineItemIDs = [notes.id]
+        state.offline.offlineItemIDs = [notes.id]
 
         #expect(titles(notes, state) == [L10n.Browse.actionRemoveFromOffline])
     }

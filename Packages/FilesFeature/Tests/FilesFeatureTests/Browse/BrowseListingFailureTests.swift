@@ -61,9 +61,7 @@ struct BrowseListingFailureTests {
             $0.directoryCacheStore.read = { _, _ in saved }
         }
 
-        await store.send(.onAppear) {
-            $0.phase = .loading
-        }
+        await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.cachedListingPainted) {
             $0.items = [savedItem]
             $0.access = access
@@ -79,6 +77,7 @@ struct BrowseListingFailureTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -107,6 +106,7 @@ struct BrowseListingFailureTests {
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
             $0.dataSource = .cached(fetchedAt: MockDate.date)
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(store.state.failureGuide == nil)
         favorites.open()

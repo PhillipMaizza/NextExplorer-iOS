@@ -207,6 +207,7 @@ struct BrowsePrefetchTests {
             $0.phase = .loaded
             $0.access = access
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.finish()
 

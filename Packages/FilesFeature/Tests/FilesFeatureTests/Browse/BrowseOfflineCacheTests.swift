@@ -57,6 +57,7 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {
@@ -99,7 +100,8 @@ struct BrowseOfflineCacheTests {
             $0.phase = .loaded
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
-        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offlineItemIDs = [cachedItem.id] }
+        await store.receive(\.offline.availabilityRequested)
+        await store.receive(\.offline.offlineAvailabilityComputed) { $0.offline.offlineItemIDs = [cachedItem.id] }
         favorites.open()
         await store.receive(\.favoritesResponse) {
             $0.hasLoadedFavorites = true
@@ -160,6 +162,7 @@ struct BrowseOfflineCacheTests {
             $0.items = [fresh]
             $0.isShowingCachePaint = false
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
@@ -190,6 +193,7 @@ struct BrowseOfflineCacheTests {
             $0.items = [folder, file]
             $0.access = access
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
@@ -215,6 +219,7 @@ struct BrowseOfflineCacheTests {
             $0.access = access
             $0.dataSource = .cached(fetchedAt: fetchedAt)
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(\.offline.offlineAvailabilityComputed)
     }
 

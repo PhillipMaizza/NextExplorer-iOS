@@ -222,6 +222,7 @@ struct BrowseDropReducerTests {
             $0.access = BrowseTestSupport.readOnlyAccess
             $0.items = []
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {

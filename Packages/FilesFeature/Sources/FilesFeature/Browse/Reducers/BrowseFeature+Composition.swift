@@ -112,7 +112,7 @@ extension BrowseFeature {
         #endif
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
         Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
-        Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
+        Scope(state: \.offline, action: \.offline) { BrowseOfflineFeature() }
         Reduce(claimStart)
         CombineReducers {
             Scope(state: \.delete, action: \.delete) { BrowseDeleteFeature() }

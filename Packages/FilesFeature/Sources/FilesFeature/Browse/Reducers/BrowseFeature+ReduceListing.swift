@@ -45,18 +45,20 @@ extension BrowseFeature {
         case let .offline(.delegate(.takenOff(paths))):
             let unpins = unpins(paths, &state)
             if state.isKeptOffline {
-                Self.dropTakenOff(paths, from: &state)
+                Self.dropTakenOff(paths, keeping: state.offlineItemIDs, from: &state)
                 listingChanged(&state)
             }
             return unpins
 
         case let .keptItemsRemoved(paths):
             guard state.isKeptOffline else { return .none }
-            state.offlineItemIDs = state.offlineItemIDs.filter { !Self.isTakenOff($0, by: paths) }
-            state.offlinePinnedItemIDs = state.offlinePinnedItemIDs.filter { !Self.isTakenOff($0, by: paths) }
-            Self.dropTakenOff(paths, from: &state)
+            Self.dropTakenOff(
+                paths,
+                keeping: state.offlineItemIDs.filter { !Self.isTakenOff($0, by: paths) },
+                from: &state
+            )
             listingChanged(&state)
-            return .none
+            return .send(.offline(.keptItemsRemoved(paths: paths)))
 
         default:
             return reduceOfflineToggle(&state, action)
@@ -67,16 +69,16 @@ extension BrowseFeature {
         switch action {
         case let .offlineToggleTapped(item):
             if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
-                state.offlineRemoval = offlineRemoval(of: [item], state: state)
-                return .none
+                return .send(.offline(.removalRequested(offlineRemoval(of: [item], state: state))))
             }
             guard state.actions(for: item).canKeepOffline else { return .none }
-            state.offlinePinnedItemIDs.insert(item.id)
-            state.offlineItemIDs.insert(item.id)
             if state.searchHit(id: item.id) != nil {
                 state.searchOnDeviceIDs.insert(item.id)
             }
-            return .send(.delegate(.offlinePinRequested([item])))
+            return .concatenate(
+                .send(.offline(.kept([item.id], isPinned: true))),
+                .send(.delegate(.offlinePinRequested([item])))
+            )
 
         default:
             return reduceItemsResponse(&state, action)

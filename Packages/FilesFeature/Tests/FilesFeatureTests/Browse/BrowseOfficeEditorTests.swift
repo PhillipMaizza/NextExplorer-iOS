@@ -126,6 +126,7 @@ struct BrowseOfficeEditorTests {
             $0.access = $0.access.map { BrowseFeature.shownAccess($0, isNarrowed: true) }
             $0.dataSource = .cached(fetchedAt: MockDate.date)
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(\.offline.offlineAvailabilityComputed)
         favorites.open()
         await store.receive(\.favoritesResponse) {

@@ -133,6 +133,9 @@ struct BrowseTabServerFeaturesTests {
                 $0.path[id: id]?.listingFailure = .serverProblem(statusCode: HTTPStatus.internalServerError.rawValue)
             }
         }
+        if case .success = answer.result {
+            await store.receive(\.path[id: id].offline.availabilityRequested)
+        }
         await store.receive(.path(.element(id: id, action: .delegate(.listingAnswered(.ok))))) {
             $0.pendingLaunchFolder = nil
         }

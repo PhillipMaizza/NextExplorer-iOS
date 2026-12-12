@@ -16,7 +16,7 @@ struct BrowseSelectionAvailabilityTests {
         state.isKeptOffline = isKeptOffline
         state.isSelecting = true
         state.selectedItemIDs = [photo.id, notes.id]
-        state.offlineItemIDs = kept
+        state.offline.offlineItemIDs = kept
         return state
     }
 

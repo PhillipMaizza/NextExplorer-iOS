@@ -250,6 +250,7 @@ struct BrowseSelectionTests {
             $0.items = []
             $0.selectedItemIDs = []
         }
+        await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
         favorites.open()
         await store.receive(\.favoritesResponse) {

@@ -126,6 +126,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         await store.receive(\.favorites.offlineAvailabilityChanged)
         await store.receive(\.downloads.stack.offlineAvailabilityRequested)
         await store.receive(\.browse.root.offlineAvailabilityRequested)
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.downloads.downloadsResponse.success) {
             $0.downloads.phase = .loaded
         }

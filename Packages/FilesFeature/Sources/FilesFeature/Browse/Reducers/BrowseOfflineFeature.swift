@@ -5,18 +5,29 @@ import Foundation
 
 @Reducer
 public struct BrowseOfflineFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, Sendable {
         var offlineItemIDs: Set<String> = []
         var offlinePinnedItemIDs: Set<String> = []
         var offlineRemoval: OfflineRemovalRequest?
-        var cacheScope: String
-        var directoryPath: String
-        var items: IdentifiedArrayOf<FileItem>
+        let cacheScope: String
+        let directoryPath: String
         var previewHitID: FileItem.ID?
+
+        init(cacheScope: String, directoryPath: String, pinned: Set<String> = []) {
+            self.cacheScope = cacheScope
+            self.directoryPath = directoryPath
+            offlineItemIDs = pinned
+            offlinePinnedItemIDs = pinned
+        }
     }
 
     public enum Action: Equatable, Sendable {
+        case availabilityRequested([FileItem])
         case offlineAvailabilityComputed(all: Set<String>, pinned: Set<String>)
+        case previewHitChanged(FileItem.ID?)
+        case kept(Set<String>, isPinned: Bool)
+        case keptItemsRemoved(paths: [String])
+        case removalRequested(OfflineRemovalRequest?)
         case offlineRemovalConfirmed
         case offlineRemovalCancelled
         case delegate(Delegate)
@@ -36,12 +47,11 @@ public struct BrowseOfflineFeature {
         Reduce(reduceOffline)
     }
 
-    /// Recomputes which of the current items are available offline, off the main actor (a per item
-    /// disk `stat`, too much for a large listing on the main thread), then commits the ids. An item
+    /// Recomputes which of `items` are available offline, off the main actor (a per item disk
+    /// `stat`, too much for a large listing on the main thread), then commits the ids. An item
     /// counts as available when it is a pinned root or sits under one, or a file has a stored copy.
     /// `pinned` is the part the user pinned directly.
-    func availability(_ state: inout State) -> Effect<Action> {
-        let items = state.items.elements
+    func availability(of items: [FileItem], _ state: inout State) -> Effect<Action> {
         guard !items.isEmpty else {
             state.offlineItemIDs = []
             state.offlinePinnedItemIDs = []
@@ -66,12 +76,15 @@ public struct BrowseOfflineFeature {
 
     func reduceOffline(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .availabilityRequested(items):
+            return availability(of: items, &state)
+
         case let .offlineAvailabilityComputed(all, pinned):
             // A search hit open in the preview is not in the listing this was worked out from:
             // its marks stay, or its preview would offer to keep a file that already is.
             var all = all
             var pinned = pinned
-            if let hit = state.previewHitID, state.items[id: hit] == nil {
+            if let hit = state.previewHitID {
                 if state.offlineItemIDs.contains(hit) {
                     all.insert(hit)
                 }
@@ -81,6 +94,33 @@ public struct BrowseOfflineFeature {
             }
             state.offlineItemIDs = all
             state.offlinePinnedItemIDs = pinned
+            return .none
+
+        case let .previewHitChanged(id):
+            state.previewHitID = id
+            return .none
+
+        case let .kept(ids, isPinned):
+            state.offlineItemIDs.formUnion(ids)
+            if isPinned {
+                state.offlinePinnedItemIDs.formUnion(ids)
+            }
+            return .none
+
+        case let .keptItemsRemoved(paths):
+            state.offlineItemIDs = state.offlineItemIDs.filter { !BrowseFeature.isTakenOff($0, by: paths) }
+            state.offlinePinnedItemIDs = state.offlinePinnedItemIDs.filter { !BrowseFeature.isTakenOff($0, by: paths) }
+            return .none
+
+        default:
+            return reduceRemoval(&state, action)
+        }
+    }
+
+    func reduceRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .removalRequested(request):
+            state.offlineRemoval = request
             return .none
 
         case .offlineRemovalCancelled:
@@ -101,7 +141,8 @@ public struct BrowseOfflineFeature {
                 ? .send(.delegate(.takenOff(paths: request.paths)))
                 : .send(.delegate(.keptFolderEmptied(paths: request.paths)))
 
-        case .delegate:
+        case .availabilityRequested, .offlineAvailabilityComputed, .previewHitChanged, .kept, .keptItemsRemoved,
+             .delegate:
             return .none
         }
     }
@@ -110,26 +151,5 @@ public struct BrowseOfflineFeature {
 extension BrowseOfflineFeature.State {
     var cancelID: BrowseFeature.ScreenCancelID {
         BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: .offlineAvailability)
-    }
-}
-
-extension BrowseFeature.State {
-    var offlineContext: BrowseOfflineFeature.State {
-        get {
-            BrowseOfflineFeature.State(
-                offlineItemIDs: offlineItemIDs,
-                offlinePinnedItemIDs: offlinePinnedItemIDs,
-                offlineRemoval: offlineRemoval,
-                cacheScope: cacheScope,
-                directoryPath: directoryPath,
-                items: items,
-                previewHitID: isPreviewOutsideListing ? previewItem?.id : nil
-            )
-        }
-        set {
-            offlineItemIDs = newValue.offlineItemIDs
-            offlinePinnedItemIDs = newValue.offlinePinnedItemIDs
-            offlineRemoval = newValue.offlineRemoval
-        }
     }
 }

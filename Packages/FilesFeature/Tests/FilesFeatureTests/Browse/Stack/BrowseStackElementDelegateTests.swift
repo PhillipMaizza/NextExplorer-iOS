@@ -110,6 +110,7 @@ struct BrowseStackElementDelegateTests {
             $0.path.pop(from: 1)
         }
         await store.receive(\.path[id: 0].keptItemsRemoved)
+        await store.receive(\.path[id: 0].offline.keptItemsRemoved)
     }
 
     @Test("An emptied kept folder means nothing in Favorites")

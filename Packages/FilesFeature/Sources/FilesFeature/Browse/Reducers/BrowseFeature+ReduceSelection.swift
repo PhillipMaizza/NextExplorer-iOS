@@ -136,12 +136,12 @@ extension BrowseFeature {
                 ? targets.filter { !state.offlineItemIDs.contains($0.id) }
                 : []
             if !toPin.isEmpty {
-                state.offlineItemIDs.formUnion(toPin.map(\.id))
-                state.offlinePinnedItemIDs.formUnion(toPin.map(\.id))
-                return .send(.delegate(.offlinePinRequested(Array(toPin))))
+                return .concatenate(
+                    .send(.offline(.kept(Set(toPin.map(\.id)), isPinned: true))),
+                    .send(.delegate(.offlinePinRequested(Array(toPin))))
+                )
             }
-            state.offlineRemoval = offlineRemoval(of: Array(targets), state: state)
-            return .none
+            return .send(.offline(.removalRequested(offlineRemoval(of: Array(targets), state: state))))
 
         default:
             return .none

@@ -49,6 +49,7 @@ struct MainTabShellTests: MainTabTestSupport {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.fullAccess
         }
+        await store.receive(\.browse.root.offline.availabilityRequested)
         await store.receive(\.browse.root.delegate.listingAnswered)
         await store.receive(\.browse.root.favoritesResponse) {
             $0.browse.root.favoritePaths = [SampleName.documents]

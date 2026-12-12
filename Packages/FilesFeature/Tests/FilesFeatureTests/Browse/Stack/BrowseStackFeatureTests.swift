@@ -184,6 +184,7 @@ struct BrowseStackFeatureTests {
             $0.path[id: 0]?.items = [listed]
             $0.path[id: 0]?.access = BrowseFixtures.writableAccess
         }
+        await store.receive(\.path[id: 0].offline.availabilityRequested)
         await store.receive(.path(.element(id: 0, action: .delegate(.listingAnswered(.ok)))))
         await store.receive(\.path[id: 0].offline.offlineAvailabilityComputed)
     }
@@ -232,6 +233,8 @@ struct BrowseStackFeatureTests {
         await store.send(.offlineAvailabilityRequested)
         await store.receive(\.path[id: 0].offlineAvailabilityRequested)
         await store.receive(\.path[id: 1].offlineAvailabilityRequested)
+        await store.receive(\.path[id: 0].offline.availabilityRequested)
+        await store.receive(\.path[id: 1].offline.availabilityRequested)
     }
 
     @Test("Leaving with the toolbar's Back keeps the levels for Forward in Favorites only", arguments: [

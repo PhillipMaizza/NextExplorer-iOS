@@ -21,9 +21,7 @@ public extension BrowseFeature {
         var scrollTargetID: FileItem.ID?
         public var favoritePaths: Set<String> = []
         public var listingFacts: ListingFacts = []
-        public var offlineItemIDs: Set<String> = []
-        public var offlinePinnedItemIDs: Set<String> = []
-        var offlineRemoval: OfflineRemovalRequest?
+        public var offline: BrowseOfflineFeature.State
         var keptShare: KeptFilesShare?
 
         public var serverFeatures: ServerCapabilities = []
@@ -134,6 +132,7 @@ public extension BrowseFeature {
             archive = BrowseArchiveFeature.State(serverURL: serverURL)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
+            offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
             @Dependency(\.jsonCacheStore) var jsonCacheStore
             folderSizeMode = ListCache.load(
                 jsonCacheStore, BrowseFeature.folderSizeModeCacheNamespace, serverURL: serverURL, scope: cacheScope,

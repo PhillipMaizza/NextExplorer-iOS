@@ -46,8 +46,7 @@ extension BrowseFeature {
         paths.contains { id == $0 || id.hasPrefix($0 + "/") }
     }
 
-    static func dropTakenOff(_ paths: [String], from state: inout State) {
-        let stillKept = state.offlineItemIDs
+    static func dropTakenOff(_ paths: [String], keeping stillKept: Set<String>, from state: inout State) {
         let countBefore = state.items.count
         state.items.removeAll { !stillKept.contains($0.id) && isTakenOff($0.id, by: paths) }
         if state.items.count != countBefore {
