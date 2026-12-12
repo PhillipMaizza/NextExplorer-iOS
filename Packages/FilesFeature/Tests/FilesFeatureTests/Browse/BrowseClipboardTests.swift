@@ -116,6 +116,7 @@ struct BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         gate.open()
@@ -140,6 +141,7 @@ struct BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         await store.receive(\.transfer.transferProgressed) {
@@ -204,6 +206,7 @@ struct BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: false), progress: 0)
         }
         gate.open()
@@ -228,6 +231,7 @@ struct BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming, second, third], destination: SampleName.documents, operation: .copy,
                 shouldClearClipboard: true, resolution: .keepBoth
@@ -255,6 +259,7 @@ struct BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         await store.receive(\.transfer.transferResponse.failure) {

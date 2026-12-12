@@ -107,7 +107,7 @@ public struct BrowseDeleteFeature {
     ) -> Effect<Action> {
         guard case let .confirming(.selection(itemsToDelete), _) = state.phase else { return .none }
         state.phase = .idle
-        guard !state.inFlight.union(screenWork).contains(.bulkAction), !itemsToDelete.isEmpty else { return .none }
+        guard !screenWork.contains(.bulkAction), !itemsToDelete.isEmpty else { return .none }
         state.inFlight.insert(.bulkAction)
         state.bulkDeleteProgress = 0
         let serverURL = state.serverURL
@@ -132,7 +132,7 @@ public struct BrowseDeleteFeature {
     func deleteKeptPermanently(_ state: inout State, screenWork: BrowseFeature.State.InFlightWork) -> Effect<Action> {
         let items = state.keptDeletes.map(\.item)
         state.keptDeletes = []
-        guard !items.isEmpty, !state.inFlight.union(screenWork).contains(.fileAction) else { return .none }
+        guard !items.isEmpty, !screenWork.contains(.fileAction) else { return .none }
         state.inFlight.insert(.fileAction)
         let serverURL = state.serverURL
         let filesClient = filesClient

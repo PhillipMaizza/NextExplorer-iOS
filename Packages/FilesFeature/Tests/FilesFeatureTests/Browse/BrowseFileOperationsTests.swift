@@ -141,10 +141,12 @@ struct BrowseFileOperationsTests {
 
         await store.send(.newFolderConfirmed("  Reports  "))
         await store.receive(\.newItem.createFolder) {
+            $0.isPerformingFileAction = true
             $0.newItem.isCreating = true
         }
         gate.open()
         await store.receive(\.newItem.newFolderResponse.success) {
+            $0.isPerformingFileAction = false
             $0.newItem.isCreating = false
             $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
@@ -169,9 +171,11 @@ struct BrowseFileOperationsTests {
 
         await store.send(.newFolderConfirmed(TestFolder.reports))
         await store.receive(\.newItem.createFolder) {
+            $0.isPerformingFileAction = true
             $0.newItem.isCreating = true
         }
         await store.receive(\.newItem.newFolderResponse.failure) {
+            $0.isPerformingFileAction = false
             $0.newItem.isCreating = false
         }
         await store.receive(\.newItem.delegate.failed) {
@@ -297,9 +301,11 @@ struct BrowseFileOperationsTests {
 
         await store.send(.newFileConfirmed("notes.md"))
         await store.receive(\.newItem.createFile) {
+            $0.isPerformingFileAction = true
             $0.newItem.isCreating = true
         }
         await store.receive(\.newItem.newFileResponse.failure) {
+            $0.isPerformingFileAction = false
             $0.newItem.isCreating = false
         }
         await store.receive(\.newItem.delegate.failed) {
@@ -308,17 +314,10 @@ struct BrowseFileOperationsTests {
         }
     }
 
-    enum BusyWork: CaseIterable, Sendable {
-        case screen, newItem
-    }
-
-    @Test("New Folder and New File wait while any file action runs", arguments: BusyWork.allCases)
-    func newItemsWaitForRunningWork(_ busy: BusyWork) async {
+    @Test("New Folder and New File wait while any file action runs")
+    func newItemsWaitForRunningWork() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        switch busy {
-        case .screen: state.inFlight = .fileAction
-        case .newItem: state.newItem.isCreating = true
-        }
+        state.inFlight = .fileAction
         let store = BrowseFixtures.store(state)
 
         await store.send(.newFolderConfirmed(TestFolder.reports))

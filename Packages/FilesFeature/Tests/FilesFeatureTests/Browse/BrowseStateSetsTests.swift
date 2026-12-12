@@ -97,15 +97,4 @@ struct BrowseStateSetsTests {
         #expect(state.isNewFolderSheetPresented == (testCase.expected == .newFolder))
         #expect(state.isNewFileSheetPresented == (testCase.expected == .newFile))
     }
-
-    @Test("Work the archive child adds during a create is handed back alone when both end")
-    func childWorkDuringACreateLeavesNoLock() {
-        var state = BrowseFixtures.state()
-        state.newItem.isCreating = true
-        state.archiveContext.inFlight.insert(.bulkAction)
-        state.newItem.isCreating = false
-        state.archiveContext.inFlight.remove(.bulkAction)
-
-        #expect(state.inFlight == [])
-    }
 }

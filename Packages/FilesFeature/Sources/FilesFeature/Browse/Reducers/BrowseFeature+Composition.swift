@@ -6,6 +6,14 @@ import FolderPickerFeature
 import Foundation
 
 extension BrowseFeature {
+    func mirrorChildWork(_ before: State.InFlightWork, _ after: State.InFlightWork) -> some ReducerOf<Self> {
+        Reduce { state, _ in
+            state.inFlight.formUnion(after.subtracting(before))
+            state.inFlight.subtract(before.subtracting(after))
+            return .none
+        }
+    }
+
     func mirroringToasts(of base: some ReducerOf<Self>) -> some ReducerOf<Self> {
         base
             .onChange(of: \.fileActionErrorMessage) { _, message in
@@ -93,12 +101,9 @@ extension BrowseFeature {
             Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
             Scope(state: \.transfer, action: \.transfer) { BrowseTransferFeature() }
         }
-        .onChange(of: \.childWork) { before, after in
-            Reduce { state, _ in
-                state.inFlight.subtract(before.subtracting(after))
-                return .none
-            }
-        }
+        .onChange(of: \.delete.inFlight) { mirrorChildWork($0, $1) }
+        .onChange(of: \.createWork) { mirrorChildWork($0, $1) }
+        .onChange(of: \.transferWork) { mirrorChildWork($0, $1) }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {

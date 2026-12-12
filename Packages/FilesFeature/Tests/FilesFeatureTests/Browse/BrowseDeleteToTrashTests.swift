@@ -91,10 +91,12 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -122,10 +124,12 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deletePermanentlyConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -181,11 +185,13 @@ struct BrowseDeleteToTrashTests {
 
         await store.send(.bulkDeleteConfirmed)
         await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
             $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }
@@ -205,10 +211,12 @@ struct BrowseDeleteToTrashTests {
     private func agreeToDeleteKeptForGood(_ store: TestStoreOf<BrowseFeature>) async {
         await store.send(.keptDeletePermanentlyConfirmed)
         await store.receive(\.delete.keptDeletePermanentlyConfirmed) {
+            $0.isPerformingFileAction = true
             $0.delete.keptDeletes = []
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -234,11 +242,13 @@ struct BrowseDeleteToTrashTests {
 
         await store.send(.bulkDeletePermanentlyConfirmed)
         await store.receive(\.delete.bulkDeletePermanentlyConfirmed) {
+            $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
             $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }
@@ -264,10 +274,12 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {

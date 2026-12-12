@@ -20,7 +20,7 @@ extension BrowseFeature {
     func runTransfer(_ state: State, _ retry: TransferRetry) -> Effect<Action> {
         retry.items.isEmpty || state.isPerformingFileAction
             ? .none
-            : .send(.transfer(.run(retry, onScreen: Array(state.items))))
+            : .send(.transfer(.run(retry, onScreen: Array(state.items), screenWork: state.inFlight)))
     }
 
     /// A copy or move into the folder on screen: note what it created, and drop the folder's

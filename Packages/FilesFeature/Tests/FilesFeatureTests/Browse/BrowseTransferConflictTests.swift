@@ -67,6 +67,7 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
@@ -95,6 +96,7 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.replace))) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .replace, itemsToReplace: [existing]
@@ -132,6 +134,7 @@ struct BrowseTransferConflictTests {
 
         await pasteAndStopAtThePrompt(store)
         await store.send(.transfer(.transferConflictResolved(.keepBoth))) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: SampleName.documents, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth
@@ -172,6 +175,7 @@ struct BrowseTransferConflictTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [existing], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth

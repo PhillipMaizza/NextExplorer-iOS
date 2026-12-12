@@ -25,9 +25,13 @@ struct BrowseCreatedFileTests {
         }
 
         await store.send(.newFileConfirmed("  notes.txt  "))
-        await store.receive(\.newItem.createFile) { $0.newItem.isCreating = true }
+        await store.receive(\.newItem.createFile) {
+            $0.isPerformingFileAction = true
+            $0.newItem.isCreating = true
+        }
         gate.open()
         await store.receive(\.newItem.newFileResponse.success) {
+            $0.isPerformingFileAction = false
             $0.newItem.isCreating = false
             $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
@@ -42,6 +46,11 @@ struct BrowseCreatedFileTests {
         await clock.advance(by: .milliseconds(349))
         await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
         await clock.advance(by: .milliseconds(1))
+        await receiveOpenedThenClosed(store, created)
+        #expect(requested.value == [TestPath.docsNotes])
+    }
+
+    private func receiveOpenedThenClosed(_ store: TestStoreOf<BrowseFeature>, _ created: FileItem) async {
         await store.receive(.rowTapped(created)) {
             $0.previewItem = created
             $0.textPhase = .loading
@@ -57,7 +66,6 @@ struct BrowseCreatedFileTests {
             $0.textContent = nil
         }
         await store.receive(.delegate(.previewClosed))
-        #expect(requested.value == [TestPath.docsNotes])
     }
 }
 

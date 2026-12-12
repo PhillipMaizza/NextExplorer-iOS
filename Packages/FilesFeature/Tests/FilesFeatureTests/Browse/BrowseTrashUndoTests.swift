@@ -40,10 +40,12 @@ struct BrowseTrashUndoTests {
 
     func confirmDelete(_ store: TestStoreOf<BrowseFeature>, trashed: FileUndoEntry) async {
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
             $0.$undoStack.withLock { $0 = [trashed] }
         }
@@ -148,10 +150,12 @@ struct BrowseTrashUndoTests {
         }
 
         await store.send(.delete(.deletePermanentlyConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {

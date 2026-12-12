@@ -72,8 +72,8 @@ struct BrowseTransferFeatureTests {
         let empty = BrowseFeature.TransferRetry(
             items: [], destination: TestFolder.archive, operation: .copy, shouldClearClipboard: false
         )
-        await store(state()).send(.run(empty, onScreen: []))
-        await store(state(.running(Constants.retry(), progress: 0))).send(.run(Constants.retry(), onScreen: []))
+        await store(state()).send(.run(empty, onScreen: [], screenWork: []))
+        await store(state()).send(.run(Constants.retry(), onScreen: [], screenWork: .fileAction))
     }
 
     @Test("A destination that is not the open folder is checked on the server before anything moves")
@@ -87,7 +87,7 @@ struct BrowseTransferFeatureTests {
             }
         }
 
-        await store.send(.run(Constants.retry(), onScreen: [])) {
+        await store.send(.run(Constants.retry(), onScreen: [], screenWork: [])) {
             $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.success) {
@@ -110,7 +110,7 @@ struct BrowseTransferFeatureTests {
             }
         }
 
-        await store.send(.run(Constants.retry(), onScreen: [])) {
+        await store.send(.run(Constants.retry(), onScreen: [], screenWork: [])) {
             $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.success) {
@@ -127,7 +127,7 @@ struct BrowseTransferFeatureTests {
             }
         }
 
-        await store.send(.run(Constants.retry(), onScreen: [])) {
+        await store.send(.run(Constants.retry(), onScreen: [], screenWork: [])) {
             $0.phase = .running(Constants.retry(), progress: 0)
         }
         await store.receive(\.transferConflictCheckResponse.failure) {
@@ -150,13 +150,13 @@ struct BrowseTransferFeatureTests {
         }
         let landing = Constants.retry(to: TestFolder.docs)
 
-        await store.send(.run(landing, onScreen: [Constants.existing])) {
+        await store.send(.run(landing, onScreen: [Constants.existing], screenWork: [])) {
             $0.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         }
         await store.send(.transferConflictResolved(nil)) {
             $0.phase = .idle
         }
-        await store.send(.run(landing, onScreen: [Constants.existing])) {
+        await store.send(.run(landing, onScreen: [Constants.existing], screenWork: [])) {
             $0.phase = .conflict(BrowseFeature.TransferConflict(retry: landing, collidingItems: [Constants.existing]))
         }
         await store.send(.transferConflictResolved(.keepBoth)) {
@@ -177,7 +177,7 @@ struct BrowseTransferFeatureTests {
         }
         let landing = Constants.retry(to: TestFolder.docs)
 
-        await store.send(.run(landing, onScreen: [])) {
+        await store.send(.run(landing, onScreen: [], screenWork: [])) {
             $0.phase = .running(landing.resolved(.keepBoth), progress: 0)
         }
         await store.receive(\.transferResponse.success) {
@@ -262,7 +262,7 @@ struct BrowseTransferFeatureTests {
             }
         }
 
-        await store.send(.run(landing, onScreen: [])) {
+        await store.send(.run(landing, onScreen: [], screenWork: [])) {
             $0.phase = .running(landing, progress: 0)
         }
         await store.receive(\.transferResponse.failure) {
@@ -270,7 +270,7 @@ struct BrowseTransferFeatureTests {
             $0.transferErrorMessage = Constants.failure.userMessage
         }
         await store.receive(.delegate(.failed(Constants.failure)))
-        await store.send(.run(landing, onScreen: [])) {
+        await store.send(.run(landing, onScreen: [], screenWork: [])) {
             $0.phase = .running(landing, progress: 0)
             $0.transferErrorMessage = nil
         }
@@ -316,7 +316,7 @@ struct BrowseTransferFeatureTests {
             }
         }
 
-        await store.send(.run(landing, onScreen: [])) {
+        await store.send(.run(landing, onScreen: [], screenWork: [])) {
             $0.phase = .running(landing, progress: 0)
         }
         await store.send(.transferCancelTapped) {

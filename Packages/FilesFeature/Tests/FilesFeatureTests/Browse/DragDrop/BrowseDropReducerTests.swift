@@ -113,6 +113,7 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: rows.map(\.id), folder: archive))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(movingRetry(rows, to: TestPath.docsArchive), progress: 0)
         }
         await receiveMoveIntoArchive(store, moved: rows, remaining: [archive], gate: gate)
@@ -175,6 +176,7 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse) {
@@ -205,6 +207,7 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.send(.transfer(.transferCancelTapped)) {
@@ -242,6 +245,7 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse) {

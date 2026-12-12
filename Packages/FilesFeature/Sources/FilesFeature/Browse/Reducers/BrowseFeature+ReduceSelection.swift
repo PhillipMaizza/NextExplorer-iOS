@@ -52,13 +52,13 @@ extension BrowseFeature {
             return .merge(.send(.delete(.bulkDeleteStopped)), load(&state))
 
         case .bulkDeleteConfirmed:
-            return .send(.delete(.bulkDeleteConfirmed(screenWork: state.fileWork)))
+            return .send(.delete(.bulkDeleteConfirmed(screenWork: state.inFlight)))
 
         case .bulkDeletePermanentlyConfirmed:
-            return .send(.delete(.bulkDeletePermanentlyConfirmed(screenWork: state.fileWork)))
+            return .send(.delete(.bulkDeletePermanentlyConfirmed(screenWork: state.inFlight)))
 
         case .keptDeletePermanentlyConfirmed:
-            return .send(.delete(.keptDeletePermanentlyConfirmed(screenWork: state.fileWork)))
+            return .send(.delete(.keptDeletePermanentlyConfirmed(screenWork: state.inFlight)))
 
         case let .delete(.delegate(.bulkDeleted(result))):
             state.isSelecting = false

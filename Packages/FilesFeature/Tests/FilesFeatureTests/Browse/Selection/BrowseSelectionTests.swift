@@ -120,6 +120,7 @@ struct BrowseSelectionTests {
 
         await store.send(.bulkDeleteConfirmed)
         await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
             $0.delete.bulkDeleteProgress = 0
@@ -128,6 +129,7 @@ struct BrowseSelectionTests {
             $0.delete.bulkDeleteProgress = 0.5
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }
@@ -162,11 +164,13 @@ struct BrowseSelectionTests {
 
         await store.send(.bulkDeleteConfirmed)
         await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
             $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }
@@ -203,11 +207,13 @@ struct BrowseSelectionTests {
 
         await store.send(.bulkDeleteConfirmed)
         await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
             $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.failure) {
+            $0.isBulkActionInFlight = false
             $0.delete.inFlight.remove(.bulkAction)
             $0.delete.bulkDeleteProgress = nil
         }

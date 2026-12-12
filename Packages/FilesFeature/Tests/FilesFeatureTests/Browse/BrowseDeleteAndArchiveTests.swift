@@ -70,10 +70,12 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -95,10 +97,12 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
@@ -117,10 +121,12 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.failure) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.failed) {
@@ -151,6 +157,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.previewItem = nil
         }
         await store.receive(\.delete.deleteConfirmedAfterPreview) {
+            $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
         }
@@ -158,6 +165,7 @@ struct BrowseDeleteAndArchiveTests {
         #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {

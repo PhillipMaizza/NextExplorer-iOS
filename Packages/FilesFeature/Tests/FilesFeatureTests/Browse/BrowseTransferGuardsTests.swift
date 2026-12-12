@@ -52,7 +52,7 @@ struct BrowseTransferGuardsTests {
             }
         }
 
-        await store.send(.run(Constants.retry, onScreen: []))
+        await store.send(.run(Constants.retry, onScreen: [], screenWork: .fileAction))
         await store.send(.perform(Constants.retry)) {
             $0.phase = .running(Constants.retry, progress: 0)
         }
@@ -87,7 +87,7 @@ struct BrowseTransferGuardsTests {
             }
         }
 
-        await store.send(.run(retry, onScreen: [])) {
+        await store.send(.run(retry, onScreen: [], screenWork: [])) {
             $0.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transferResponse.success) {

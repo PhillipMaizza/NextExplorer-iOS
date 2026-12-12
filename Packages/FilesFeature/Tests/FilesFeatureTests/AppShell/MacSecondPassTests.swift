@@ -95,6 +95,7 @@ import TestUtils
                 destination: TestFolder.docs
             ))
             await store.receive(\.transfer.run) {
+                $0.isPerformingFileAction = true
                 $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                     items: [elsewhere], destination: TestFolder.docs, operation: .move, shouldClearClipboard: false,
                     resolution: .keepBoth, itemsToReplace: []

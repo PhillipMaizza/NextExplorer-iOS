@@ -30,6 +30,7 @@ extension BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         await store.receive(\.transfer.transferResponse.failure) {
@@ -41,6 +42,7 @@ extension BrowseClipboardTests {
         await store.receive(\.transfer.delegate.failed)
         await store.send(.retryTransferTapped)
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
             $0.transfer.transferErrorMessage = nil
         }
@@ -110,6 +112,7 @@ extension BrowseClipboardTests {
 
         await store.send(.duplicateSelectionTapped)
         await store.receive(\.transfer.perform) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
@@ -123,6 +126,82 @@ extension BrowseClipboardTests {
             clearsClipboard: false
         )
         #expect(requests.value == ["Documents/a.txt to Documents as copy"])
+    }
+
+    enum SlotHolder: CaseIterable, Sendable {
+        case delete, extraction, create
+    }
+
+    @Test(
+        "A delete, extraction or create that ends while a busy Duplicate runs frees the file action slot",
+        arguments: SlotHolder.allCases
+    )
+    func aSlotHolderEndingDuringABusyDuplicateFreesTheSlot(holder: SlotHolder) async {
+        let original = BrowseFixtures.file(TestFile.aText, in: SampleName.documents)
+        var state = makeState()
+        state.items = [original]
+        state.selectedItemIDs = [original.id]
+        state.isPerformingFileAction = true
+        switch holder {
+        case .delete: state.delete.inFlight = [.fileAction]
+        case .extraction: break
+        case .create: state.newItem.isCreating = true
+        }
+        let gate = AsyncGate()
+        let store = BrowseFixtures.store(state) {
+            $0.filesClient.transferItems = { _, items, destination, _, _ in
+                try await gate.wait()
+                return BrowseFixtures.transferResult(
+                    items,
+                    to: destination,
+                    renamedTo: [TestFile.aText: TestFile.spacedText]
+                )
+            }
+        }
+
+        await store.send(.duplicateSelectionTapped)
+        await store.receive(\.transfer.perform) {
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
+                items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
+                resolution: .keepBoth
+            ), progress: 0)
+        }
+        await endSlotHolder(store, holder)
+        #expect(!store.state.isPerformingFileAction)
+        gate.open()
+        await BrowseFixtures.receiveCopyIntoOpenFolder(
+            store,
+            listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
+            message: L10n.Browse.transferCopied(1),
+            clearsClipboard: false
+        )
+    }
+
+    func endSlotHolder(_ store: TestStoreOf<BrowseFeature>, _ holder: SlotHolder) async {
+        let error = FilesClientError.server(statusCode: 500)
+        let shown: (inout BrowseFeature.State) -> Void = {
+            $0.fileActionErrorMessage = error.userMessage
+            $0.toast.raise(.warning(error.userMessage))
+        }
+        switch holder {
+        case .delete:
+            await store.send(.delete(.deleteResponse(.failure(error)))) {
+                $0.delete.inFlight = []
+                $0.isPerformingFileAction = false
+            }
+            await store.receive(\.delete.delegate.failed, assert: shown)
+        case .extraction:
+            await store.send(.archive(.extractResponse(.failure(error)))) {
+                $0.isPerformingFileAction = false
+            }
+            await store.receive(\.archive.delegate.failed, assert: shown)
+        case .create:
+            await store.send(.newItem(.newFolderResponse(.failure(error)))) {
+                $0.newItem.isCreating = false
+                $0.isPerformingFileAction = false
+            }
+            await store.receive(\.newItem.delegate.failed, assert: shown)
+        }
     }
 
     @Test("Duplicate does nothing at the root")
@@ -164,6 +243,7 @@ extension BrowseClipboardTests {
         ))
         await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse.success) {

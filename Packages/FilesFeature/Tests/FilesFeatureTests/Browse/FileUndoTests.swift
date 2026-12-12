@@ -115,6 +115,7 @@ struct FileUndoTests {
 
         await store.send(.duplicateSelectionTapped)
         await store.receive(\.transfer.perform) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth, itemsToReplace: []
@@ -159,6 +160,7 @@ struct FileUndoTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse.success) {

@@ -93,6 +93,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         await store.receive(\.transfer.delegate.destinationChosen)
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [here], destination: TestFolder.archive, operation: .copy, shouldClearClipboard: false
             ), progress: 0)
@@ -201,6 +202,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         await store.receive(\.transfer.delegate.destinationChosen)
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
             ), progress: 0)
@@ -234,6 +236,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         await store.receive(\.transfer.delegate.destinationChosen)
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.transferSuccessMessage = nil
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming], destination: TestFolder.archive, operation: .move, shouldClearClipboard: false
@@ -270,6 +273,7 @@ struct BrowseMoveAndUploadReviewTests {
             }
         await store.receive(\.transfer.delegate.destinationChosen)
         await store.receive(\.transfer.run) {
+            $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [incoming, second, third], destination: TestFolder.archive, operation: .move,
                 shouldClearClipboard: false

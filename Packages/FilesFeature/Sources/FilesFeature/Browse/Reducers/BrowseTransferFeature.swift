@@ -19,7 +19,7 @@ public struct BrowseTransferFeature {
     }
 
     public enum Action: Equatable, Sendable {
-        case run(BrowseFeature.TransferRetry, onScreen: [FileItem])
+        case run(BrowseFeature.TransferRetry, onScreen: [FileItem], screenWork: BrowseFeature.State.InFlightWork)
         case perform(BrowseFeature.TransferRetry)
         case pickDestination([FileItem], isCopy: Bool)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
@@ -52,8 +52,8 @@ public struct BrowseTransferFeature {
 
     func reduceTransfer(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .run(retry, onScreen):
-            return run(&state, retry: retry, onScreen: onScreen)
+        case let .run(retry, onScreen, screenWork):
+            return run(&state, retry: retry, onScreen: onScreen, screenWork: screenWork)
 
         case let .perform(retry):
             return perform(&state, retry: retry)
@@ -163,8 +163,13 @@ public struct BrowseTransferFeature {
         }
     }
 
-    func run(_ state: inout State, retry: BrowseFeature.TransferRetry, onScreen: [FileItem]) -> Effect<Action> {
-        guard !retry.items.isEmpty, !state.phase.isRunning else { return .none }
+    func run(
+        _ state: inout State,
+        retry: BrowseFeature.TransferRetry,
+        onScreen: [FileItem],
+        screenWork: BrowseFeature.State.InFlightWork
+    ) -> Effect<Action> {
+        guard !retry.items.isEmpty, !screenWork.contains(.fileAction) else { return .none }
         guard retry.resolution == .ask else { return perform(&state, retry: retry) }
 
         if retry.destination == state.directoryPath {

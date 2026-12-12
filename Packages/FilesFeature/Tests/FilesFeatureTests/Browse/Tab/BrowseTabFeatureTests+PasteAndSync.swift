@@ -65,6 +65,7 @@ extension BrowseTabFeatureTests {
         let misc = scenario.misc
         await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
         await store.receive(\.path[id: id].transfer.run) {
+            $0.path[id: id]?.isPerformingFileAction = true
             $0.path[id: id]?.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth, itemsToReplace: []
