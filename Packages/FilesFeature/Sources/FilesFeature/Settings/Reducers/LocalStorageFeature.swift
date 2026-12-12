@@ -133,6 +133,7 @@ public struct LocalStorageFeature {
             return .none
 
         case .removeAllDownloadsConfirmed:
+            guard state.removeAllDownloadsPhase == .confirming else { return .none }
             state.removeAllDownloadsPhase = .running
             return removeAllDownloads(scope: state.downloadScope)
 
@@ -151,6 +152,7 @@ public struct LocalStorageFeature {
             return .none
 
         case .clearCacheConfirmed:
+            guard state.clearCachePhase == .confirming else { return .none }
             state.clearCachePhase = .running
             return clearCache()
 
