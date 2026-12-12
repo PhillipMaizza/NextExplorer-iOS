@@ -268,11 +268,9 @@ public struct LoginFormFeature {
                 state.logError("sign in", .secondFactorRequired, at: now)
                 state.submitPhase = .codeRequired
                 let clock = clock
-                return .run { send in
-                    try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
-                    await send(.advanceToSecondFactor)
-                }
-                .cancellable(id: CancelID.successAdvance, cancelInFlight: true)
+                return Self.after(
+                    clock, LoginFormConstants.successDisplayDuration, send: .advanceToSecondFactor, id: .successAdvance
+                )
 
             case .advanceToSecondFactor:
                 state.submitPhase = .idle

@@ -182,9 +182,18 @@ extension LoginFormFeature {
     }
 
     func handOff(_ clock: any Clock<Duration>, _ user: User, _ url: URL, id: CancelID) -> Effect<Action> {
+        Self.after(clock, LoginFormConstants.successDisplayDuration, send: .delegate(.authenticated(user, url)), id: id)
+    }
+
+    static func after(
+        _ clock: any Clock<Duration>,
+        _ delay: Duration,
+        send action: Action,
+        id: CancelID
+    ) -> Effect<Action> {
         .run { send in
-            try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
-            await send(.delegate(.authenticated(user, url)))
+            try await clock.sleep(for: delay)
+            await send(action)
         }
         .cancellable(id: id, cancelInFlight: true)
     }

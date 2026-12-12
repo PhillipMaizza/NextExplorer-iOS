@@ -45,11 +45,9 @@ extension LoginFormFeature {
         }
         state.connectionPhase = .success
         return .merge(
-            .run { send in
-                try await clock.sleep(for: LoginFormConstants.successDisplayDuration)
-                await send(.advanceToCredentials)
-            }
-            .cancellable(id: CancelID.successAdvance, cancelInFlight: true),
+            Self.after(
+                clock, LoginFormConstants.successDisplayDuration, send: .advanceToCredentials, id: .successAdvance
+            ),
             lookUpCertificateInUse(state),
             fetchBranding(state)
         )
@@ -154,11 +152,9 @@ extension LoginFormFeature {
         guard state.currentPage == .credentials else { return .none }
         state.invalidFieldHighlight = InvalidFieldHighlight(scope: state.invalidFieldsScope)
         let clock = clock
-        return .run { send in
-            try await clock.sleep(for: LoginFormConstants.invalidFieldsDuration)
-            await send(.invalidFieldHighlightExpired)
-        }
-        .cancellable(id: CancelID.errorReveal, cancelInFlight: true)
+        return Self.after(
+            clock, LoginFormConstants.invalidFieldsDuration, send: .invalidFieldHighlightExpired, id: .errorReveal
+        )
     }
 
     func credentialsPageAppeared(_ state: State, isLocked: Bool) -> Effect<Action> {
