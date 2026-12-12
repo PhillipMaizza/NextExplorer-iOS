@@ -145,6 +145,61 @@ struct BackgroundUploaderRecoveryTests {
         #expect(harness.recorder.outcomes.first?.uploaded == 2)
     }
 
+    private final class Removals: @unchecked Sendable {
+        struct Entry {
+            let name: String
+            let hasClaim: Bool
+        }
+
+        private let lock = NSLock()
+        private var recorded: [Entry] = []
+        private var claimStarted = false
+        private var directory: URL?
+
+        var entries: [Entry] {
+            lock.withLock { recorded }
+        }
+
+        func watch(_ directory: URL) {
+            lock.withLock { self.directory = directory }
+        }
+
+        func add(_ url: URL) {
+            lock.withLock {
+                guard let directory else { return }
+                let hasClaim = Manifest.claimedAt(directory) != nil
+                claimStarted = claimStarted || hasClaim
+                if claimStarted {
+                    recorded.append(Entry(name: url.lastPathComponent, hasClaim: hasClaim))
+                }
+            }
+        }
+    }
+
+    @Test("A finished batch that cannot be renamed away keeps its claim until the batch itself is removed")
+    func failedRenameKeepsTheClaimUntilTheBatchGoes() throws {
+        let removals = Removals()
+        let harness = try Harness(files: FileOperations(
+            moveItem: { _, _ in throw CocoaError(.fileWriteNoPermission) },
+            removeItem: { url in
+                removals.add(url)
+                try? FileManager.default.removeItem(at: url)
+            }
+        ))
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch(names: [TestFile.aPhoto])
+        removals.watch(batch.directory)
+
+        harness.uploader.complete(batchID: batch.id, index: 0, result: .success)
+
+        let removed = removals.entries
+        #expect(removed.last?.name == batch.id, "the batch directory, with its claim inside, goes last")
+        #expect(Set(removed.dropLast().map(\.name)) == ["manifest.json", "results"])
+        #expect(removed.allSatisfy { $0.hasClaim }, "no late uploader can claim the batch again while it goes")
+        #expect(!FileManager.default.fileExists(atPath: batch.directory.path))
+        #expect(harness.recorder.outcomes.count == 1)
+    }
+
     // MARK: Files never submitted
 
     private func specs(_ harness: Harness) -> [[Int]] {

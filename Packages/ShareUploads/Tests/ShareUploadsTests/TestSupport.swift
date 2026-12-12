@@ -166,7 +166,8 @@ struct Harness {
     init(
         availableCapacity: @escaping @Sendable (URL) -> Int64? = { _ in nil },
         deferredUploads: DeferredUploads? = nil,
-        removeEnvelope: @escaping @Sendable (URL) -> Void = { try? FileManager.default.removeItem(at: $0) }
+        removeEnvelope: @escaping @Sendable (URL) -> Void = { try? FileManager.default.removeItem(at: $0) },
+        files: FileOperations = FileOperations()
     ) throws {
         root = FileManager.default.temporaryDirectory
             .appendingPathComponent("ShareUploadsHarness-\(TestID.uuid().uuidString)")
@@ -186,7 +187,8 @@ struct Harness {
             events: events.environment,
             startTasks: starter.start,
             queryTasks: tasks.query,
-            removeEnvelope: removeEnvelope
+            removeEnvelope: removeEnvelope,
+            files: files
         )
     }
 
