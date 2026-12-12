@@ -18,7 +18,7 @@ struct RegularUploadSettingsPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.UploadSettings.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil,
+            isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             FormGroup {
@@ -66,7 +66,7 @@ struct RegularFFmpegSettingsPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil,
+            isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             VStack(alignment: .leading, spacing: .space8) {
@@ -112,7 +112,7 @@ struct RegularSearchIndexSettingsPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.SearchIndexSettings.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil,
+            isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             VStack(alignment: .leading, spacing: .space8) {
@@ -187,7 +187,7 @@ struct RegularFolderSizeSettingsPane: View {
             isUnavailable: store.isUnavailable,
             unavailableMessage: L10n.FolderSizeSettings.unavailable,
             failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.phase == .loading && store.loaded == nil,
+            isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             VStack(alignment: .leading, spacing: .space8) {

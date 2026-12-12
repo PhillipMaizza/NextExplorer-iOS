@@ -29,7 +29,7 @@ struct RegularAccessRulesPane: View {
                 FormPage {
                     if store.isUnavailable {
                         DSNote(L10n.AccessRules.unavailable, kind: .info)
-                    } else if store.phase == .loading, store.loaded == nil {
+                    } else if store.isLoadingFirstTime {
                         DSSpinner(size: .small)
                             .frame(maxWidth: .infinity)
                     } else {

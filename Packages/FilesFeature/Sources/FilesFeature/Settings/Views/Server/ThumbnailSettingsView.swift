@@ -45,7 +45,7 @@ struct ThumbnailSettingsView: View {
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .overlay {
-            if store.phase == .loading, store.loaded == nil, !store.isUnavailable {
+            if store.isLoadingFirstTime {
                 DSSpinner()
             }
         }

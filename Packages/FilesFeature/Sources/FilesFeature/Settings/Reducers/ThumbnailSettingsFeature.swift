@@ -19,14 +19,6 @@ public struct ThumbnailSettingsFeature {
         var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
-        var isSaving: Bool {
-            phase.isSaving
-        }
-
-        /// True when the load came back without a `thumbnails` object, i.e. not an admin.
-        var isUnavailable: Bool {
-            phase.isUnavailable
-        }
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -157,5 +149,11 @@ public struct ThumbnailSettingsFeature {
 private extension Comparable {
     func clamped(to range: ClosedRange<Self>) -> Self {
         min(max(self, range.lowerBound), range.upperBound)
+    }
+}
+
+extension ThumbnailSettingsFeature.State: ServerSettingsFormState {
+    var hasLoaded: Bool {
+        loaded != nil
     }
 }

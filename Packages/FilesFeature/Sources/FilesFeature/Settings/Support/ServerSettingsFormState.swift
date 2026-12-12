@@ -15,6 +15,10 @@ extension ServerSettingsFormState {
     var isUnavailable: Bool {
         phase.isUnavailable
     }
+
+    var isLoadingFirstTime: Bool {
+        phase == .loading && !hasLoaded && !isUnavailable
+    }
 }
 
 extension ServerSettingsPage {
@@ -33,7 +37,7 @@ extension ServerSettingsPage {
             isUnavailable: form.isUnavailable,
             failureMessage: form.phase.errorMessage,
             errorMessage: form.errorMessage,
-            isLoadingFirstTime: form.phase == .loading && !form.hasLoaded && !form.isUnavailable,
+            isLoadingFirstTime: form.isLoadingFirstTime,
             isBusy: form.isSaving,
             onAppear: onAppear,
             content: content
