@@ -26,7 +26,7 @@ struct SearchScopeDepthTests {
 
     private func state(_ path: String, scope: BrowseFeature.SearchScope = .thisFolder) -> BrowseFeature.State {
         var state = BrowseFixtures.state(path)
-        state.searchScope = scope
+        state.search.searchScope = scope
         return state
     }
 
@@ -48,19 +48,21 @@ struct SearchScopeDepthTests {
     private func searchForQuery(_ store: TestStoreOf<BrowseFeature>, clock: TestClock<Duration>) async {
         let looksElsewhere = Constants.searchesElsewhere && store.state.canWidenSearch
         await store.send(.search(.searchQueryChanged(Constants.query))) {
-            $0.searchQuery = Constants.query
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.query
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.query
-            $0.searchPhase = .loaded
-            $0.elsewherePhase = looksElsewhere ? .loading : .idle
+            $0.search.searchAnsweredTerm = Constants.query
+            $0.search.searchPhase = .loaded
+            $0.search.elsewherePhase = looksElsewhere ? .loading : .idle
         }
         guard looksElsewhere else { return }
         await store.receive(\.search.searchElsewhereResponse) {
-            $0.elsewherePhase = .loaded
+            $0.search.elsewherePhase = .loaded
         }
     }
 
@@ -102,14 +104,16 @@ struct SearchScopeDepthTests {
         await searchForQuery(store, clock: clock)
         // The folder's answer was empty, so there is nothing to keep: the instant matches stand in.
         await store.send(.search(.searchScopeChanged(.everywhere))) {
-            $0.searchScope = .everywhere
-            $0.searchPhase = .loading
-            $0.searchAnsweredTerm = nil
-            $0.elsewherePhase = .idle
+            $0.search.searchScope = .everywhere
+        }
+        await store.receiveSearchStart {
+            $0.search.searchPhase = .loading
+            $0.search.searchAnsweredTerm = nil
+            $0.search.elsewherePhase = .idle
         }
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchAnsweredTerm = Constants.query
+            $0.search.searchPhase = .loaded
+            $0.search.searchAnsweredTerm = Constants.query
         }
         #expect(searchedPaths.value == [TestPath.filesDocuments] + Constants.elsewherePaths + [""])
     }
@@ -127,12 +131,14 @@ struct SearchScopeDepthTests {
     @Test
     func clearingTheSearchReturnsAWidenedFolderToItsOwnScope() async {
         var initial = state(TestPath.filesDocuments, scope: .everywhere)
-        initial.searchQuery = Constants.query
+        initial.search.searchQuery = Constants.query
         let store = BrowseFixtures.store(initial)
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.searchScope = .thisFolder
+            $0.search.searchQuery = ""
+        }
+        await store.receiveSearchStart {
+            $0.search.searchScope = .thisFolder
         }
         #expect(store.state.canWidenSearch)
     }
@@ -140,16 +146,17 @@ struct SearchScopeDepthTests {
     @Test
     func openingAFolderFromWidenedResultsEndsTheWidening() async {
         var initial = state(TestPath.filesDocuments, scope: .everywhere)
-        initial.searchQuery = Constants.query
+        initial.search.searchQuery = Constants.query
         let store = BrowseFixtures.store(initial)
 
         await store.send(.searchResultTapped(SearchResultItem(
             name: Constants.taxes,
             path: Constants.otherFolder,
             kind: SearchResultItem.directoryKind
-        ))) {
-            $0.searchQuery = ""
-            $0.searchScope = .thisFolder
+        )))
+        await store.receive(\.search.queryCleared) {
+            $0.search.searchQuery = ""
+            $0.search.searchScope = .thisFolder
         }
         await store.receive(\.delegate, .openPath(path: "Files/Other/Taxes", title: Constants.taxes))
     }

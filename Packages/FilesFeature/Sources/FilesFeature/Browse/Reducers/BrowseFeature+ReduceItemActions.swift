@@ -114,7 +114,6 @@ extension BrowseFeature {
             if state.selectedItemIDs.remove(result.originalID) != nil {
                 state.selectedItemIDs.insert(result.renamed.id)
             }
-            renameInSearch(&state, from: result.originalID, to: result.renamed)
             // A rename from a preview keeps the cover up: repoint it at the renamed item
             // so its title/actions follow.
             syncListingCache(state)
@@ -124,13 +123,16 @@ extension BrowseFeature {
                 to: result.renamed.id
             ) ? .send(.delegate(.favoritesChanged)) : .none
             // The Mac inspector follows the rename instead of showing the old path.
+            let searchRename: Effect<Action> = state.hasSearchState
+                ? .send(.search(.hitRenamed(from: result.originalID, to: result.renamed)))
+                : .none
             let repoint: Effect<Action> = state.previewItem?.id == result.originalID
                 ? .send(.preview(.itemRenamed(from: result.originalID, to: result.renamed)))
                 : .none
             if state.infoItem?.id == result.originalID {
-                return .merge(repoint, loadInfo(item: result.renamed), favoritesSync)
+                return .merge(searchRename, repoint, loadInfo(item: result.renamed), favoritesSync)
             }
-            return .merge(repoint, favoritesSync)
+            return .merge(searchRename, repoint, favoritesSync)
 
         case let .renameResponse(.failure(error)):
             state.isPerformingFileAction = false

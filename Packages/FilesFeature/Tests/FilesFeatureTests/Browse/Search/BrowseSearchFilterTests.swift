@@ -23,8 +23,8 @@ struct BrowseSearchFilterTests {
 
     private func searchingState(_ results: [SearchResultItem]) -> BrowseFeature.State {
         var state = BrowseFixtures.state("", title: TestFolder.files)
-        state.searchQuery = Constants.letterTerm
-        state.searchResults = IdentifiedArray(uniqueElements: results)
+        state.search.searchQuery = Constants.letterTerm
+        state.search.searchResults = IdentifiedArray(uniqueElements: results)
         return state
     }
 
@@ -40,12 +40,12 @@ struct BrowseSearchFilterTests {
         let store = BrowseFixtures.store(searchingState([image, document, video]))
 
         await store.send(.search(.searchCategoryToggled(.image))) {
-            $0.selectedSearchCategories = [.image]
+            $0.search.selectedSearchCategories = [.image]
         }
         #expect(store.state.displayedSearchResults?.map(\.id) == [image.id])
 
         await store.send(.search(.searchCategoryToggled(.video))) {
-            $0.selectedSearchCategories = [.image, .video]
+            $0.search.selectedSearchCategories = [.image, .video]
         }
         #expect(Set(store.state.displayedSearchResults?.map(\.id) ?? []) == [image.id, video.id])
     }
@@ -55,10 +55,10 @@ struct BrowseSearchFilterTests {
         let store = BrowseFixtures.store(searchingState([image, document, video]))
 
         await store.send(.search(.searchCategoryToggled(.image))) {
-            $0.selectedSearchCategories = [.image]
+            $0.search.selectedSearchCategories = [.image]
         }
         await store.send(.search(.searchCategoryToggled(.image))) {
-            $0.selectedSearchCategories = []
+            $0.search.selectedSearchCategories = []
         }
         #expect(store.state.displayedSearchResults?.count == 3)
     }
@@ -66,11 +66,11 @@ struct BrowseSearchFilterTests {
     @Test("Clearing the filter shows every result again")
     func clearingTheFilterResetsToAll() async {
         var state = searchingState([image, document, video])
-        state.selectedSearchCategories = [.image]
+        state.search.selectedSearchCategories = [.image]
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchFilterCleared)) {
-            $0.selectedSearchCategories = []
+            $0.search.selectedSearchCategories = []
         }
         #expect(store.state.displayedSearchResults?.count == 3)
     }
@@ -78,13 +78,15 @@ struct BrowseSearchFilterTests {
     @Test("Clearing the search query also clears the type filter")
     func clearingTheSearchQueryAlsoClearsTheTypeFilter() async {
         var state = searchingState([image, document])
-        state.selectedSearchCategories = [.image]
+        state.search.selectedSearchCategories = [.image]
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.searchResults = nil
-            $0.selectedSearchCategories = []
+            $0.search.searchQuery = ""
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = nil
+            $0.search.selectedSearchCategories = []
         }
     }
 
@@ -102,7 +104,7 @@ struct BrowseSearchFilterTests {
             title: SampleName.photos,
             items: [BrowseFixtures.file(SampleName.reportPDF, in: SampleName.photos)]
         )
-        state.selectedSearchCategories = [.video]
+        state.search.selectedSearchCategories = [.video]
         let clock = TestClock()
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
@@ -110,15 +112,17 @@ struct BrowseSearchFilterTests {
         }
 
         await store.send(.search(.searchQueryChanged(Constants.clipTerm))) {
-            $0.searchQuery = Constants.clipTerm
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.clipTerm
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = Constants.clipTerm
-            $0.searchPhase = .loaded
-            $0.searchResults = [videoHit]
+            $0.search.searchAnsweredTerm = Constants.clipTerm
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [videoHit]
         }
         #expect(store.state.selectedSearchCategories == [.video])
         #expect(store.state.displayedSearchResults?.map(\.id) == [videoHit.id])
@@ -127,15 +131,15 @@ struct BrowseSearchFilterTests {
     @Test("A new result set drops the selected categories it no longer contains")
     func aNewResultSetPrunesSelectedCategoriesNoLongerPresent() async {
         var state = searchingState([image, video])
-        state.selectedSearchCategories = [.image, .video]
+        state.search.selectedSearchCategories = [.image, .video]
         let store = BrowseFixtures.store(state)
 
         // Image and video are pruned instead of stranding the list on an empty, unofferable filter.
         await store.send(.search(.searchResultsResponse(.success([document]), term: Constants.letterTerm))) {
-            $0.searchPhase = .loaded
-            $0.searchAnsweredTerm = Constants.letterTerm
-            $0.searchResults = [document]
-            $0.selectedSearchCategories = []
+            $0.search.searchPhase = .loaded
+            $0.search.searchAnsweredTerm = Constants.letterTerm
+            $0.search.searchResults = [document]
+            $0.search.selectedSearchCategories = []
         }
         #expect(store.state.availableSearchCategories == [.document])
         #expect(store.state.displayedSearchResults?.map(\.id) == [document.id])

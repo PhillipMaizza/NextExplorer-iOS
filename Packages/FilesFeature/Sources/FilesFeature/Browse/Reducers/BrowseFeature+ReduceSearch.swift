@@ -51,6 +51,9 @@ extension BrowseFeature {
             state.selectedFolderCategories = []
             return .none
 
+        case let .search(.delegate(.inputsWanted(start))):
+            return .send(.search(.inputsProvided(state.searchInputs, start: start)))
+
         case let .searchResultInspected(result):
             guard state.isSearching else { return .none }
             return .send(.inspector(.searchResultInspected(result)))
@@ -66,9 +69,8 @@ extension BrowseFeature {
             guard !result.isDirectory else {
                 // Opening a folder ends the search, as in Finder, so the search never carries
                 // into the folder it opens.
-                state.searchQuery = ""
                 return .merge(
-                    search(&state),
+                    clearingSearch(state),
                     .send(.delegate(.openPath(path: result.id, title: result.name)))
                 )
             }
@@ -128,19 +130,18 @@ extension BrowseFeature {
         return closes ? closeInfo() : .none
     }
 
-    func search(_ state: inout State) -> Effect<Action> {
-        let closesInspector = SearchTerm(state.searchQuery).isEmpty && state.isInfoFromSearch
-            ? closeInfo()
+    func clearingSearch(_ state: State) -> Effect<Action> {
+        .merge(state.isInfoFromSearch ? closeInfo() : .none, .send(.search(.queryCleared)))
+    }
+
+    func refreshSearch(_ state: State) -> Effect<Action> {
+        SearchTerm(state.searchQuery).isSearchable ? .send(.search(.refreshRequested)) : .none
+    }
+
+    func listingChanged(_ state: State) -> Effect<Action> {
+        state.isSearching && !state.search.isShowingSearchAnswer
+            ? .send(.search(.listingChanged(state.searchInputs)))
             : .none
-        return .merge(closesInspector, BrowseSearchFeature().search(&state.searchContext).map(Action.search))
-    }
-
-    func refreshSearch(_ state: inout State) -> Effect<Action> {
-        BrowseSearchFeature().refreshSearch(&state.searchContext).map(Action.search)
-    }
-
-    func listingChanged(_ state: inout State) {
-        BrowseSearchFeature().listingChanged(&state.searchContext)
     }
 
     func saveSort(_ state: inout State, option: SortOption, direction: SortDirection) -> Effect<Action> {

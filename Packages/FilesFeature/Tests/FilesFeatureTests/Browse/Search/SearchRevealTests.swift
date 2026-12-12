@@ -137,7 +137,7 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder for a hit in this folder ends the search here")
     func showInEnclosingFolderForAHitHereEndsTheSearch() async {
         var state = BrowseFixtures.state(TestPath.documentsWork)
-        state.searchQuery = Constants.reportTerm
+        state.search.searchQuery = Constants.reportTerm
         let result = SearchResultItem(
             name: SampleName.reportPDF,
             path: TestPath.documentsWork,
@@ -146,8 +146,9 @@ struct SearchRevealTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultEnclosingFolderTapped(result)) {
-            $0.searchQuery = ""
+        await store.send(.searchResultEnclosingFolderTapped(result))
+        await store.receive(\.search.queryCleared) {
+            $0.search.searchQuery = ""
         }
         await store.receive(.delegate(.revealInFolder(
             path: TestPath.documentsWork,
@@ -159,7 +160,7 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder for a hit elsewhere keeps the search, so Back returns to it")
     func showInEnclosingFolderKeepsTheSearchAndOpensTheFolder() async {
         var state = BrowseFixtures.state()
-        state.searchQuery = Constants.reportTerm
+        state.search.searchQuery = Constants.reportTerm
         let result = SearchResultItem(
             name: SampleName.reportPDF,
             path: TestPath.documentsWork,
@@ -179,8 +180,8 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder on a hit at the top opens the root under its own title")
     func showInEnclosingFolderAtTheTopOpensTheRoot() async {
         var state = BrowseFixtures.state(SampleName.photos)
-        state.searchQuery = Constants.reportTerm
-        state.searchScope = .everywhere
+        state.search.searchQuery = Constants.reportTerm
+        state.search.searchScope = .everywhere
         let result = SearchResultItem(
             name: SampleName.reportPDF,
             path: "",

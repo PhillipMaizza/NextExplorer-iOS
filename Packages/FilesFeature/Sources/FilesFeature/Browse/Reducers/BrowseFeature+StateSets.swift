@@ -1,3 +1,4 @@
+import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
@@ -224,6 +225,70 @@ public extension BrowseFeature.State {
 
     var newlyCreatedFileID: FileItem.ID? {
         preview.newlyCreatedFileID
+    }
+
+    var searchQuery: String {
+        search.searchQuery
+    }
+
+    var searchScope: BrowseFeature.SearchScope {
+        search.searchScope
+    }
+
+    var elsewherePhase: DataPhase {
+        search.elsewherePhase
+    }
+
+    var elsewhereResults: [SearchResultItem] {
+        search.elsewhereResults
+    }
+
+    internal var volumeSearch: BrowseFeature.VolumeSearch {
+        search.volumeSearch
+    }
+
+    var searchResults: IdentifiedArrayOf<SearchResultItem>? {
+        search.searchResults
+    }
+
+    var searchPhase: DataPhase {
+        search.searchPhase
+    }
+
+    var searchAnsweredTerm: String? {
+        search.searchAnsweredTerm
+    }
+
+    var searchSavedItems: [String: FileItem]? {
+        search.searchSavedItems
+    }
+
+    var searchOnDeviceIDs: Set<String> {
+        search.searchOnDeviceIDs
+    }
+
+    var selectedSearchCategories: Set<FileCategory> {
+        search.selectedSearchCategories
+    }
+
+    var searchLimit: Int {
+        search.searchLimit
+    }
+
+    var searchShortfall: SearchShortfall? {
+        search.searchShortfall
+    }
+
+    internal var searchInputs: BrowseSearchFeature.Inputs {
+        BrowseSearchFeature.Inputs(
+            items: items,
+            favoritePaths: favoritePaths,
+            shouldShowHiddenFiles: preferences.shouldShowHiddenFiles
+        )
+    }
+
+    internal var hasSearchState: Bool {
+        searchResults != nil || !elsewhereResults.isEmpty || !searchOnDeviceIDs.isEmpty
     }
 
     var folderSizeMode: FolderSizeMode {

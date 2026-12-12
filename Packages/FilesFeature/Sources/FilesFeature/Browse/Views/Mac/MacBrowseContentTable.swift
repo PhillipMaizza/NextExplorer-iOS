@@ -164,7 +164,10 @@
 
     #Preview("Searching") {
         MacBrowseContentTable(
-            store: Store(initialState: .preview(items: browsePreviewItems, mutate: { $0.searchQuery = "notes" })) {
+            store: Store(initialState: .preview(
+                items: browsePreviewItems,
+                mutate: { $0.search.searchQuery = "notes" }
+            )) {
                 BrowseFeature()
             },
             shouldKeepClipboard: true,

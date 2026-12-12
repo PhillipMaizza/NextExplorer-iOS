@@ -18,7 +18,7 @@ extension BrowseFeature {
             return load(&state)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(&state))
+            return .merge(load(&state), refreshSearch(state))
 
         case .offlineAvailabilityRequested:
             return offlineAvailabilityEffect(&state)
@@ -29,8 +29,11 @@ extension BrowseFeature {
     }
 
     private func unpins(_ paths: [String], _ state: inout State) -> Effect<Action> {
-        state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !Self.isTakenOff($0, by: paths) }
-        return .merge(paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) })
+        let unpinRequests = paths.map { Effect<Action>.send(.delegate(.offlineUnpinRequested(path: $0))) }
+        let search: [Effect<Action>] = state.searchOnDeviceIDs.isEmpty
+            ? []
+            : [.send(.search(.onDeviceTakenOff(paths: paths)))]
+        return .merge(search + unpinRequests)
     }
 
     func reduceOfflineRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -46,7 +49,7 @@ extension BrowseFeature {
             let unpins = unpins(paths, &state)
             if state.isKeptOffline {
                 Self.dropTakenOff(paths, keeping: state.offlineItemIDs, from: &state)
-                listingChanged(&state)
+                return .merge(listingChanged(state), unpins)
             }
             return unpins
 
@@ -57,8 +60,7 @@ extension BrowseFeature {
                 keeping: state.offlineItemIDs.filter { !Self.isTakenOff($0, by: paths) },
                 from: &state
             )
-            listingChanged(&state)
-            return .send(.offline(.keptItemsRemoved(paths: paths)))
+            return .merge(listingChanged(state), .send(.offline(.keptItemsRemoved(paths: paths))))
 
         default:
             return reduceOfflineToggle(&state, action)
@@ -72,10 +74,11 @@ extension BrowseFeature {
                 return .send(.offline(.removalRequested(offlineRemoval(of: [item], state: state))))
             }
             guard state.actions(for: item).canKeepOffline else { return .none }
-            if state.searchHit(id: item.id) != nil {
-                state.searchOnDeviceIDs.insert(item.id)
-            }
+            let markOnDevice: Effect<Action> = state.searchHit(id: item.id) != nil
+                ? .send(.search(.onDeviceMarked(item.id)))
+                : .none
             return .concatenate(
+                markOnDevice,
                 .send(.offline(.kept([item.id], isPinned: true))),
                 .send(.delegate(.offlinePinRequested([item])))
             )
@@ -98,8 +101,8 @@ extension BrowseFeature {
             if isShareRoot, let shareName = state.shareName {
                 state.title = shareName
             }
-            listingChanged(&state)
             return .merge(
+                listingChanged(state),
                 recheckArrivals(&state),
                 offlineAvailabilityEffect(&state),
                 folderSizesAfterListing(state),
@@ -161,8 +164,7 @@ extension BrowseFeature {
                 state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(cached.items))
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
-                listingChanged(&state)
-                return offlineAvailabilityEffect(&state)
+                return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
             } else if !state.items.isEmpty {
                 state.phase = .loaded
                 state.access = state.access.map { Self.shownAccess($0, isNarrowed: true) }
@@ -178,8 +180,7 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
-            listingChanged(&state)
-            return offlineAvailabilityEffect(&state)
+            return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
 
         default:
             return reduceCachedListingPaint(&state, action)
@@ -193,8 +194,7 @@ extension BrowseFeature {
             state.items = IdentifiedArray(uniqueElements: Self.sortedAlphabetically(cached.items))
             state.access = Self.shownAccess(cached.access, isNarrowed: state.isKeptOffline)
             state.isShowingCachePaint = true
-            listingChanged(&state)
-            return .none
+            return listingChanged(state)
 
         default:
             return reduceServerFeatures(&state, action)

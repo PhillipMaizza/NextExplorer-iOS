@@ -137,7 +137,7 @@ extension BrowseFeature {
         .onChange(of: \.transferWork) { mirrorChildWork($0, $1) }
         Reduce(claimTransferStart)
         Reduce(reduceSearchInspector)
-        Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
+        Scope(state: \.search, action: \.search) { BrowseSearchFeature() }
         CombineReducers {
             Reduce(reduceListing)
             Reduce(reduceSearch)

@@ -44,22 +44,8 @@ public extension BrowseFeature {
         var listingFailure: ListingFailure?
         public var dataSource: DataSource = .live
         public var createdFolderIDs: Set<FileItem.ID> = []
-        public var searchQuery = ""
-        public var searchScope: SearchScope = .thisFolder
-        public var elsewherePhase: DataPhase = .idle
-        public var elsewhereResults: [SearchResultItem] = []
-
-        var volumeSearch = VolumeSearch()
-
-        public var searchResults: IdentifiedArrayOf<SearchResultItem>?
-        public var searchPhase: DataPhase = .idle
-        public var searchAnsweredTerm: String?
-        public var searchSavedItems: [String: FileItem]?
-        public var searchOnDeviceIDs: Set<String> = []
-        public var selectedSearchCategories: Set<FileCategory> = []
+        var search: BrowseSearchFeature.State
         public var selectedFolderCategories: Set<FileCategory> = []
-        public var searchLimit = FilesClient.searchLimitSteps[0]
-        public var searchShortfall: SearchShortfall?
         var rootSort: FolderSort?
         @Shared(.appStorage(AppStorageKeys.defaultSortOption)) var defaultSortOption = SortOption.name
         @Shared(.appStorage(AppStorageKeys.defaultSortDirection)) var defaultSortDirection = SortDirection.ascending
@@ -107,6 +93,7 @@ public extension BrowseFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            search = .init(serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath)
             preview = BrowsePreviewFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             folderSizing = BrowseFolderSizesFeature.State(

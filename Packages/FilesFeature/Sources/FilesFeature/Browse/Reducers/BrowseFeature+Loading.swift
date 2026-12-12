@@ -89,8 +89,7 @@ extension BrowseFeature {
             state.items = []
             state.access = nil
             state.phase = .failure(error)
-            listingChanged(&state)
-            return .none
+            return listingChanged(state)
         }
         if !state.items.isEmpty {
             state.phase = .loaded

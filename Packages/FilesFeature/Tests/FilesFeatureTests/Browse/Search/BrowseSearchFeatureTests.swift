@@ -15,11 +15,11 @@ struct BrowseSearchFeatureTests {
         kind: SearchResultItem.fileKind
     )
 
-    private func state() -> BrowseSearchFeature.State {
+    private func state(in directoryPath: String = TestFolder.docs) -> BrowseSearchFeature.State {
         BrowseSearchFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             cacheScope: TestID.name(),
-            directoryPath: TestFolder.docs
+            directoryPath: directoryPath
         )
     }
 
@@ -37,6 +37,9 @@ struct BrowseSearchFeatureTests {
 
         await store.send(.searchQueryChanged(TestSearch.term)) {
             $0.searchQuery = TestSearch.term
+        }
+        await store.receive(\.delegate.inputsWanted)
+        await store.send(.inputsProvided(BrowseSearchFeature.Inputs(), start: .typed)) {
             $0.searchResults = []
             $0.searchPhase = .loading
         }
@@ -75,6 +78,9 @@ struct BrowseSearchFeatureTests {
 
         await store.send(.searchQueryChanged("")) {
             $0.searchQuery = ""
+        }
+        await store.receive(\.delegate.inputsWanted)
+        await store.send(.inputsProvided(BrowseSearchFeature.Inputs(), start: .typed)) {
             $0.searchScope = .thisFolder
             $0.searchResults = nil
             $0.searchAnsweredTerm = nil
@@ -96,8 +102,7 @@ struct BrowseSearchFeatureTests {
 
     @Test("A server without volumes answers the volume lane with nothing rather than an error")
     func missingVolumesAreAnEmptyLane() async {
-        var initial = state()
-        initial.directoryPath = PersonalSpace.rootPath
+        var initial = state(in: PersonalSpace.rootPath)
         initial.searchQuery = TestSearch.term
         initial.searchScope = .everywhere
         initial.volumeSearch.phase = .loading
@@ -105,6 +110,54 @@ struct BrowseSearchFeatureTests {
 
         await store.send(.searchVolumesResponse(.failure(.forbidden(message: nil)), term: TestSearch.term)) {
             $0.volumeSearch.phase = .loaded
+        }
+    }
+
+    @Test("The screen drops, renames and marks hits without a server call")
+    func theScreenEditsHitsInPlace() async {
+        let renamed = BrowseFixtures.file(SampleName.notesText, in: TestFolder.docs)
+        let renamedHit = SearchResultItem(
+            name: SampleName.notesText,
+            path: TestFolder.docs,
+            kind: SearchResultItem.fileKind
+        )
+        let other = SearchResultItem(name: SampleName.reportPDF, path: TestFolder.docs, kind: SearchResultItem.fileKind)
+        var initial = state()
+        initial.searchResults = [hit, other]
+        initial.elsewhereResults = [hit]
+        initial.searchOnDeviceIDs = [hit.id]
+        let store = TestStore(initialState: initial) { BrowseSearchFeature() }
+
+        await store.send(.onDeviceMarked(other.id)) {
+            $0.searchOnDeviceIDs = [hit.id, other.id]
+        }
+        await store.send(.hitRenamed(from: hit.id, to: renamed)) {
+            $0.searchResults = [renamedHit, other]
+            $0.elsewhereResults = [renamedHit]
+            $0.searchOnDeviceIDs = [renamed.id, other.id]
+        }
+        await store.send(.onDeviceTakenOff(paths: [other.id])) {
+            $0.searchOnDeviceIDs = [renamed.id]
+        }
+        await store.send(.resultsDropped([renamed.id, other.id])) {
+            $0.searchResults = []
+            $0.elsewhereResults = []
+            $0.searchOnDeviceIDs = []
+        }
+    }
+
+    @Test("A listing that lands refreshes the instant matches from the rows it carries, not a server answer")
+    func aListingRefreshesTheInstantMatches() async {
+        var initial = state()
+        initial.searchQuery = TestSearch.term
+        initial.searchResults = []
+        let listed = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
+        let inputs = BrowseSearchFeature.Inputs(items: [listed])
+        let store = TestStore(initialState: initial) { BrowseSearchFeature() }
+
+        await store.send(.listingChanged(inputs)) {
+            $0.inputs = inputs
+            $0.searchResults = [hit]
         }
     }
 }

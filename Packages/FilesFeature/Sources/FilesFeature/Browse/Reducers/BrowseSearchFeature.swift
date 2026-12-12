@@ -6,7 +6,7 @@ import NetworkClient
 
 @Reducer
 public struct BrowseSearchFeature {
-    public struct State: Equatable, BrowseScreenScoped {
+    public struct State: Equatable, Sendable, BrowseScreenScoped {
         var searchQuery = ""
         var searchScope: BrowseFeature.SearchScope = .thisFolder
         var elsewherePhase: DataPhase = .idle
@@ -20,15 +20,33 @@ public struct BrowseSearchFeature {
         var selectedSearchCategories: Set<FileCategory> = []
         var searchLimit = FilesClient.searchLimitSteps[0]
         var searchShortfall: SearchShortfall?
-        var serverURL: URL
-        var cacheScope: String
-        var directoryPath: String
+        let serverURL: URL
+        let cacheScope: String
+        let directoryPath: String
+        var inputs = Inputs()
+    }
+
+    public enum Start: Equatable, Sendable {
+        case typed
+        case decided
+    }
+
+    public struct Inputs: Equatable, Sendable {
         var items: IdentifiedArrayOf<FileItem> = []
         var favoritePaths: Set<String> = []
         var shouldShowHiddenFiles = false
     }
 
     public enum Action: Equatable, Sendable {
+        case inputsProvided(Inputs, start: Start)
+        case listingChanged(Inputs)
+        case refreshRequested
+        case queryCleared
+        case resultsDropped(Set<String>)
+        case hitRenamed(from: String, to: FileItem)
+        case onDeviceTakenOff(paths: [String])
+        case onDeviceMarked(String)
+        case delegate(Delegate)
         case searchQueryChanged(String)
         case searchScopeChanged(BrowseFeature.SearchScope)
         case searchCategoryToggled(FileCategory)
@@ -45,6 +63,11 @@ public struct BrowseSearchFeature {
         /// The results changed, or what is kept offline did: find which results are on the device.
         case searchOnDeviceInputsChanged
         case searchOnDeviceComputed(Set<String>)
+
+        @CasePathable
+        public enum Delegate: Equatable, Sendable {
+            case inputsWanted(Start)
+        }
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -70,7 +93,7 @@ public struct BrowseSearchFeature {
             guard isNewTerm else { return .none }
             state.searchLimit = FilesClient.searchLimitSteps[0]
             state.volumeSearch.limit = FilesClient.searchLimitSteps[0]
-            return search(&state)
+            return .send(.delegate(.inputsWanted(.typed)))
 
         case let .searchScopeChanged(scope):
             guard scope != state.searchScope else { return .none }
@@ -79,7 +102,7 @@ public struct BrowseSearchFeature {
             state.volumeSearch = BrowseFeature.VolumeSearch()
             // Another folder to search from: what was saved below the old one says nothing.
             state.searchSavedItems = nil
-            return .merge(.cancel(id: state.cancelID(.searchSavedItems)), search(&state, isDebounced: false))
+            return .merge(.cancel(id: state.cancelID(.searchSavedItems)), .send(.delegate(.inputsWanted(.decided))))
 
         case .searchShowMoreTapped:
             guard state.canShowMoreSearchResults else { return .none }
@@ -89,6 +112,50 @@ public struct BrowseSearchFeature {
 
         case .searchRetryTapped:
             return refreshSearch(&state)
+
+        default:
+            return reduceScreenEdits(&state, action)
+        }
+    }
+
+    func reduceScreenEdits(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case let .inputsProvided(inputs, start):
+            state.inputs = inputs
+            return search(&state, isDebounced: start == .typed)
+
+        case let .listingChanged(inputs):
+            state.inputs = inputs
+            listingChanged(&state)
+            return .none
+
+        case .refreshRequested:
+            return refreshSearch(&state)
+
+        case .queryCleared:
+            state.searchQuery = ""
+            return search(&state)
+
+        case let .resultsDropped(ids):
+            state.searchResults?.removeAll { ids.contains($0.id) }
+            state.elsewhereResults.removeAll { ids.contains($0.id) }
+            state.searchOnDeviceIDs.subtract(ids)
+            return .none
+
+        case let .hitRenamed(originalID, renamed):
+            renameHit(&state, from: originalID, to: renamed)
+            return .none
+
+        case let .onDeviceTakenOff(paths):
+            state.searchOnDeviceIDs = state.searchOnDeviceIDs.filter { !BrowseFeature.isTakenOff($0, by: paths) }
+            return .none
+
+        case let .onDeviceMarked(id):
+            state.searchOnDeviceIDs.insert(id)
+            return .none
+
+        case .delegate:
+            return .none
 
         default:
             return reduceVolumes(&state, action)
@@ -172,7 +239,11 @@ public struct BrowseSearchFeature {
             state.searchShortfall = SearchShortfall(page)
             // Drop any selected category the new results no longer contain, so the filter
             // can't strand the list on an empty set the sheet doesn't even offer.
-            state.selectedSearchCategories.formIntersection(Set(state.availableSearchCategories))
+            state.selectedSearchCategories
+                .formIntersection(Set(
+                    state
+                        .availableSearchCategories(showingHidden: state.inputs.shouldShowHiddenFiles)
+                ))
             return searchElsewhereIfEmpty(&state, page: page, term: term)
 
         case let .searchResultsResponse(.failure(error), term):
@@ -225,6 +296,14 @@ public struct BrowseSearchFeature {
 }
 
 extension BrowseSearchFeature.State {
+    var items: IdentifiedArrayOf<FileItem> {
+        inputs.items
+    }
+
+    var favoritePaths: Set<String> {
+        inputs.favoritePaths
+    }
+
     var isSearchOffline: Bool {
         searchPhase == .failed(FilesClientError.offline.userMessage)
     }
@@ -266,63 +345,22 @@ extension BrowseSearchFeature.State {
         return effectiveSearchScope == .everywhere ? "" : directoryPath
     }
 
-    var visibleSearchResults: [SearchResultItem] {
+    func visibleSearchResults(showingHidden shouldShowHiddenFiles: Bool) -> [SearchResultItem] {
         guard let searchResults else { return [] }
         return shouldShowHiddenFiles
             ? searchResults.elements
             : searchResults.filter { !isHiddenFileName($0.name) }.elements
     }
 
-    var visibleVolumeResults: [SearchResultItem] {
+    func visibleVolumeResults(showingHidden shouldShowHiddenFiles: Bool) -> [SearchResultItem] {
         shouldShowHiddenFiles
             ? volumeSearch.results
             : volumeSearch.results.filter { !isHiddenFileName($0.name) }
     }
 
-    var availableSearchCategories: [FileCategory] {
-        FileCategory.present(in: visibleSearchResults + visibleVolumeResults)
-    }
-}
-
-extension BrowseFeature.State {
-    var searchContext: BrowseSearchFeature.State {
-        get {
-            BrowseSearchFeature.State(
-                searchQuery: searchQuery,
-                searchScope: searchScope,
-                elsewherePhase: elsewherePhase,
-                elsewhereResults: elsewhereResults,
-                volumeSearch: volumeSearch,
-                searchResults: searchResults,
-                searchPhase: searchPhase,
-                searchAnsweredTerm: searchAnsweredTerm,
-                searchSavedItems: searchSavedItems,
-                searchOnDeviceIDs: searchOnDeviceIDs,
-                selectedSearchCategories: selectedSearchCategories,
-                searchLimit: searchLimit,
-                searchShortfall: searchShortfall,
-                serverURL: serverURL,
-                cacheScope: cacheScope,
-                directoryPath: directoryPath,
-                items: items,
-                favoritePaths: favoritePaths,
-                shouldShowHiddenFiles: preferences.shouldShowHiddenFiles
-            )
-        }
-        set {
-            searchQuery = newValue.searchQuery
-            searchScope = newValue.searchScope
-            elsewherePhase = newValue.elsewherePhase
-            elsewhereResults = newValue.elsewhereResults
-            volumeSearch = newValue.volumeSearch
-            searchResults = newValue.searchResults
-            searchPhase = newValue.searchPhase
-            searchAnsweredTerm = newValue.searchAnsweredTerm
-            searchSavedItems = newValue.searchSavedItems
-            searchOnDeviceIDs = newValue.searchOnDeviceIDs
-            selectedSearchCategories = newValue.selectedSearchCategories
-            searchLimit = newValue.searchLimit
-            searchShortfall = newValue.searchShortfall
-        }
+    func availableSearchCategories(showingHidden: Bool) -> [FileCategory] {
+        FileCategory.present(
+            in: visibleSearchResults(showingHidden: showingHidden) + visibleVolumeResults(showingHidden: showingHidden)
+        )
     }
 }

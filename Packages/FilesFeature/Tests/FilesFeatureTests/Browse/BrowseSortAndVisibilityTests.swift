@@ -183,7 +183,7 @@ struct BrowseSortAndVisibilityTests {
     @Test("Hidden search results show only when the preference is on", arguments: hiddenCases)
     func displayedSearchResultsFollowThePreference(_ hidden: HiddenCase) {
         var state = makeState(shouldShowHiddenFiles: hidden.shouldShowHiddenFiles)
-        state.searchResults = [
+        state.search.searchResults = [
             SearchResultItem(name: "visible.txt", path: "", kind: TestKind.text),
             SearchResultItem(name: TestFile.hiddenFile, path: "", kind: TestKind.text),
         ]
@@ -195,7 +195,7 @@ struct BrowseSortAndVisibilityTests {
     @Test("A search that returned no matches shows an empty list, not no search")
     func displayedSearchResultsIsEmptyWhenSearchReturnedNoMatches() {
         var state = makeState()
-        state.searchResults = []
+        state.search.searchResults = []
 
         #expect(state.displayedSearchResults?.isEmpty == true)
     }

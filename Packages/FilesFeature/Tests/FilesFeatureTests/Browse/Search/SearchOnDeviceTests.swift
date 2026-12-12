@@ -157,15 +157,15 @@ struct SearchOnDeviceTests {
     @Test("Online, a result with a kept copy heads the list and the rest are Remote")
     func onlineAKeptCopyIsOnTheDevice() async {
         var state = docsState()
-        state.searchQuery = TestSearch.term
-        state.searchResults = [photoHit, planHit]
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [photoHit, planHit]
         let store = BrowseFixtures.store(state) {
             $0.offlineFileStore = .inMemory(localURLs: [photoHit.id: Constants.keptCopy])
         }
 
         await store.send(.search(.searchOnDeviceInputsChanged))
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [photoHit.id]
+            $0.search.searchOnDeviceIDs = [photoHit.id]
         }
 
         #expect(store.state.searchResultSections.onDevice == [photoHit])
@@ -183,21 +183,23 @@ struct SearchOnDeviceTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = [photoHit]
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = [photoHit]
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(FilesClientError.offline.userMessage)
+            $0.search.searchPhase = .failed(FilesClientError.offline.userMessage)
         }
         await store.receive(\.search.searchSavedItemsLoaded) {
-            $0.searchSavedItems = [plan.id: plan]
-            $0.searchResults = [photoHit, planHit]
+            $0.search.searchSavedItems = [plan.id: plan]
+            $0.search.searchResults = [photoHit, planHit]
         }
         await store.send(.search(.searchOnDeviceInputsChanged))
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
+            $0.search.searchOnDeviceIDs = [planHit.id]
         }
 
         #expect(store.state.searchResultSections.onDevice == [planHit])
@@ -227,21 +229,23 @@ struct SearchOnDeviceTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = [photoHit]
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = [photoHit]
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .failed(FilesClientError.offline.userMessage)
+            $0.search.searchPhase = .failed(FilesClientError.offline.userMessage)
         }
         await store.receive(\.search.searchSavedItemsLoaded) {
-            $0.searchSavedItems = [kept.id: kept]
-            $0.searchResults = [photoHit, planHit]
+            $0.search.searchSavedItems = [kept.id: kept]
+            $0.search.searchResults = [photoHit, planHit]
         }
         await store.send(.search(.searchOnDeviceInputsChanged))
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
+            $0.search.searchOnDeviceIDs = [planHit.id]
         }
     }
 
@@ -266,11 +270,11 @@ struct SearchOnDeviceTests {
     @Test("With no results the lookup clears at once and reads nothing")
     func noResultsClearsAtOnce() async {
         var state = docsState()
-        state.searchOnDeviceIDs = [planHit.id]
+        state.search.searchOnDeviceIDs = [planHit.id]
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchOnDeviceInputsChanged)) {
-            $0.searchOnDeviceIDs = []
+            $0.search.searchOnDeviceIDs = []
         }
     }
 

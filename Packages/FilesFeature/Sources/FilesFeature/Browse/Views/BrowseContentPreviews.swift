@@ -102,24 +102,24 @@ private let browsePreviewEmptyAccess = FileAccess(
 
 #Preview("Browse: no search results") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchResults = []
+        $0.search.searchQuery = "vacation"
+        $0.search.searchResults = []
     })
 }
 
 #Preview("Browse: searching everywhere") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchScope = .everywhere
-        $0.searchPhase = .loading
+        $0.search.searchQuery = "vacation"
+        $0.search.searchScope = .everywhere
+        $0.search.searchPhase = .loading
     })
 }
 
 #Preview("Browse: search failed") {
     browsePreview(mutateState: {
-        $0.searchQuery = "vacation"
-        $0.searchResults = []
-        $0.searchPhase = .failed(L10n.Browse.searchFailed)
+        $0.search.searchQuery = "vacation"
+        $0.search.searchResults = []
+        $0.search.searchPhase = .failed(L10n.Browse.searchFailed)
     })
 }
 

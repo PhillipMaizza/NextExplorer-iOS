@@ -22,8 +22,8 @@ struct SearchInspectorTests {
 
     private func searching(in path: String = TestFolder.docs) -> BrowseFeature.State {
         var state = BrowseFixtures.state(path, title: path, items: [report])
-        state.searchQuery = TestSearch.term
-        state.searchResults = [hit]
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [hit]
         return state
     }
 
@@ -121,13 +121,15 @@ struct SearchInspectorTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.searchResults = nil
+            $0.search.searchQuery = ""
         }
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoSource = .browse
             $0.inspector.infoItem = nil
             $0.inspector.infoPhase = .idle
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = nil
         }
         #expect(!store.state.isInspectorOpen)
     }
@@ -140,8 +142,10 @@ struct SearchInspectorTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.searchResults = nil
+            $0.search.searchQuery = ""
+        }
+        await store.receiveSearchStart {
+            $0.search.searchResults = nil
         }
         #expect(store.state.inspector.infoItem == report)
     }
@@ -159,19 +163,21 @@ struct SearchInspectorTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchResults = []
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
         }
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoItem = nil
             $0.inspector.infoPhase = .idle
         }
+        await store.receiveSearchStart {
+            $0.search.searchResults = []
+            $0.search.searchPhase = .loading
+        }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchAnsweredTerm = TestSearch.term
-            $0.searchPhase = .loaded
-            $0.searchResults = [deepHit]
+            $0.search.searchAnsweredTerm = TestSearch.term
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [deepHit]
         }
     }
 }

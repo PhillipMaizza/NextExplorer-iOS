@@ -24,19 +24,19 @@ struct BrowseSearchLaneTests {
 
     private func state(searchScope: BrowseFeature.SearchScope = .everywhere) -> BrowseFeature.State {
         var state = BrowseFixtures.state(TestPath.personalDocs)
-        state.searchScope = searchScope
+        state.search.searchScope = searchScope
         return state
     }
 
     @Test("Outside My Files and the volumes there are no lanes")
     func noLanesOutsideTheSplitSearch() {
         var narrowed = state(searchScope: .thisFolder)
-        narrowed.volumeSearch.results = [volumeHit]
+        narrowed.search.volumeSearch.results = [volumeHit]
         #expect(narrowed.searchLanes(send: { _ in }).isEmpty)
 
         var elsewhere = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        elsewhere.searchScope = .everywhere
-        elsewhere.volumeSearch.results = [volumeHit]
+        elsewhere.search.searchScope = .everywhere
+        elsewhere.search.volumeSearch.results = [volumeHit]
         #expect(elsewhere.searchLanes(send: { _ in }).isEmpty)
     }
 
@@ -47,15 +47,15 @@ struct BrowseSearchLaneTests {
         #expect(idle.map(\.title) == [L10n.Browse.myFiles, L10n.Search.volumes])
         #expect(idle.map(\.isShown) == [false, false])
 
-        state.searchResults = [myHit]
-        state.volumeSearch.phase = .loading
+        state.search.searchResults = [myHit]
+        state.search.volumeSearch.phase = .loading
         let loading = state.searchLanes(send: { _ in })
         #expect(loading.map(\.isShown) == [true, true])
         #expect(loading[0].rows == [myHit])
         #expect(loading[1].phase == .loading)
 
-        state.volumeSearch.phase = .loaded
-        state.volumeSearch.results = [volumeHit]
+        state.search.volumeSearch.phase = .loaded
+        state.search.volumeSearch.results = [volumeHit]
         let loaded = state.searchLanes(send: { _ in })
         #expect(loaded[1].rows == [volumeHit])
     }
@@ -64,7 +64,7 @@ struct BrowseSearchLaneTests {
     func laneButtonsSendTheirActions() {
         let sent = LockIsolated<[BrowseFeature.Action]>([])
         var state = state()
-        state.volumeSearch.shortfall = .firstOnly(count: 100)
+        state.search.volumeSearch.shortfall = .firstOnly(count: 100)
         let lanes = state.searchLanes(send: { action in sent.withValue { $0.append(action) } })
 
         lanes[1].onRetry?()

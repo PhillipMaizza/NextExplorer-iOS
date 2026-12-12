@@ -43,7 +43,7 @@ extension BrowseFeature {
         switch action {
         case let .archive(.delegate(.extracted(extracted))):
             let here = extracted.filter { $0.path == state.directoryPath }
-            guard !here.isEmpty else { return refreshSearch(&state) }
+            guard !here.isEmpty else { return refreshSearch(state) }
             for item in here where state.items[id: item.id] == nil {
                 state.items.append(item)
             }
@@ -70,7 +70,7 @@ extension BrowseFeature {
             return compress(state, items: state.selectedItems)
 
         case let .archive(.delegate(.compressed(compressed))):
-            guard compressed.path == state.directoryPath else { return refreshSearch(&state) }
+            guard compressed.path == state.directoryPath else { return refreshSearch(state) }
             state.items.append(compressed)
             state.selectedItemIDs = [compressed.id]
             state.scrollTargetID = compressed.id

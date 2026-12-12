@@ -29,10 +29,10 @@ struct SearchHitActionsTests {
 
     private func searching() -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(SampleName.documents)
-        state.searchQuery = TestSearch.term
-        state.searchResults = [hit, folderHit]
-        state.searchAnsweredTerm = TestSearch.term
-        state.searchPhase = .loaded
+        state.search.searchQuery = TestSearch.term
+        state.search.searchResults = [hit, folderHit]
+        state.search.searchAnsweredTerm = TestSearch.term
+        state.search.searchPhase = .loaded
         return state
     }
 
@@ -41,8 +41,9 @@ struct SearchHitActionsTests {
         let store = BrowseFixtures.store(searching())
 
         await store.send(.delete(.deleteResponse(.success(BrowseFeature.DeleteResult(removedIDs: [hit.id])))))
-        await store.receive(\.delete.delegate.deleted) {
-            $0.searchResults = [folderHit]
+        await store.receive(\.delete.delegate.deleted)
+        await store.receive(\.search.resultsDropped) {
+            $0.search.searchResults = [folderHit]
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
@@ -60,8 +61,10 @@ struct SearchHitActionsTests {
         )
 
         await store.send(.renameResponse(.success(.init(originalID: hit.id, renamed: renamed)))) {
-            $0.searchResults = [renamedHit, folderHit]
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.renamed(renamed, previousName: SampleName.reportPDF))) }
+        }
+        await store.receive(\.search.hitRenamed) {
+            $0.search.searchResults = [renamedHit, folderHit]
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
@@ -76,13 +79,14 @@ struct SearchHitActionsTests {
         }
 
         await store.send(.archive(.compressResponse(.success(archive))))
-        await store.receive(\.archive.delegate.compressed) {
-            $0.searchPhase = .loading
+        await store.receive(\.archive.delegate.compressed)
+        await store.receive(\.search.refreshRequested) {
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(\.search.searchResultsResponse) {
-            $0.searchPhase = .loaded
-            $0.searchResults = [hit]
+            $0.search.searchPhase = .loaded
+            $0.search.searchResults = [hit]
         }
     }
 
@@ -98,11 +102,12 @@ struct SearchHitActionsTests {
         let store = BrowseFixtures.store(searching())
 
         await store.send(.rowTapped(folderHit.actionItem))
-        await store.receive(\.searchResultTapped) {
-            $0.searchQuery = ""
-            $0.searchResults = nil
-            $0.searchAnsweredTerm = nil
-            $0.searchPhase = .idle
+        await store.receive(\.searchResultTapped)
+        await store.receive(\.search.queryCleared) {
+            $0.search.searchQuery = ""
+            $0.search.searchResults = nil
+            $0.search.searchAnsweredTerm = nil
+            $0.search.searchPhase = .idle
         }
         await store.receive(.delegate(.openPath(path: folderHit.id, title: folderHit.name)))
     }

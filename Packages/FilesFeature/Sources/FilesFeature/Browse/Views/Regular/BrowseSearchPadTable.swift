@@ -120,8 +120,8 @@
 
     #Preview("Results") {
         let state = BrowseFeature.State.preview { state in
-            state.searchQuery = "report"
-            state.searchResults = [
+            state.search.searchQuery = "report"
+            state.search.searchResults = [
                 SearchResultItem(
                     name: SampleName.quarterlyReport,
                     path: SampleName.documents,
@@ -165,8 +165,8 @@
             isNameMatch: true
         )
         let state = BrowseFeature.State.preview { state in
-            state.searchQuery = "beach"
-            state.searchResults = [result]
+            state.search.searchQuery = "beach"
+            state.search.searchResults = [result]
             state.inspector.infoSource = .search(result)
         }
         BrowseSearchPadTable(

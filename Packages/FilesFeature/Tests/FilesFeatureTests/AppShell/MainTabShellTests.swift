@@ -14,12 +14,18 @@ struct MainTabShellTests: MainTabTestSupport {
     @Test("The first activation only records its time; later ones sync, a Mac only after the pause")
     func activationsSyncAfterThePause() async {
         let now = LockIsolated(MockDate.date)
+        let (features, listing) = (AsyncGate(), AsyncGate())
         let store = makeStore {
             $0.date = DateGenerator { now.value }
             $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { $0.finish() } })
             $0.filesClient = FilesClient.previewValue
+            $0.filesClient.serverFeatures = { serverURL in
+                try await features.wait()
+                return try await FilesClient.previewValue.serverFeatures(serverURL)
+            }
             $0.filesClient.browse = { _, path in
-                BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
+                try await listing.wait()
+                return BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
             }
         }
 
@@ -40,12 +46,17 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.refreshButtonTapped) { $0.browse.root.phase = .loading }
-        await store
-            .receive(\.settings.preferences.preferencesResponse) {
-                $0.settings.filePreferences.preferencesPhase = .loaded
-            }
+        await store.receive(\.settings.preferences.preferencesResponse) {
+            $0.settings.filePreferences.preferencesPhase = .loaded
+        }
+        features.open()
         await store.receive(\.browse.root.serverFeaturesResponse) { $0.browse.root.serverFeatures = .userVolumes }
         await store.receive(\.browse.root.folderSizes.modeAdopted)
+        listing.open()
+        await receiveRootListing(store)
+    }
+
+    private func receiveRootListing(_ store: TestStoreOf<MainTabFeature>) async {
         await store.receive(\.browse.root.itemsResponse) {
             $0.browse.root.phase = .loaded
             $0.browse.root.access = BrowseTestSupport.fullAccess
@@ -236,10 +247,9 @@ struct MainTabShellTests: MainTabTestSupport {
             $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
-        await store
-            .receive(\.settings.preferences.preferencesResponse) {
-                $0.settings.filePreferences.preferencesPhase = .loaded
-            }
+        await store.receive(\.settings.preferences.preferencesResponse) {
+            $0.settings.filePreferences.preferencesPhase = .loaded
+        }
         await store.receive(\.browse.root.uploads.uploadReview) {
             $0.browse.root.uploadReview?.preparingCount = 0
             $0.browse.root.uploadReview?.staging = .failed

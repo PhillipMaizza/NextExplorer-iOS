@@ -19,8 +19,7 @@ extension BrowseFeature {
                 itemID: result.id
             )))
             guard result.path == state.directoryPath else { return reveal }
-            state.searchQuery = ""
-            return .merge(search(&state), reveal)
+            return .merge(clearingSearch(state), reveal)
 
         case let .itemsDroppedFromOtherWindow(dropped, destination):
             guard state.access?.canReceive(dropped) ?? false else { return .none }
