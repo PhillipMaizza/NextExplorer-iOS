@@ -6,7 +6,6 @@
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Mac/MacPeekContent.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Mac/MacPeekFolder.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/InspectorPreview.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Preview/Support/PlaybackSpeed.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Documents/QuickLookCover.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Documents/TextDocumentBody.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/FileGalleryPage.swift",
