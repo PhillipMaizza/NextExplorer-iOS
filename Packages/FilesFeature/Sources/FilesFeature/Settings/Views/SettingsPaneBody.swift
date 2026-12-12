@@ -30,19 +30,19 @@ struct SettingsPaneBody: View {
             if let tokensStore = store.scope(state: \.security.apiTokens, action: \.security.apiTokens.presented) {
                 RegularAPITokensPane(store: tokensStore)
             } else {
-                Color.clear.onAppear { store.send(.security(.apiTokensButtonTapped)) }
+                Color.clear
             }
         case .server:
             if let detailStore = store.scope(state: \.admin.serverDetails, action: \.admin.serverDetails.presented) {
                 RegularServerSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.server))) }
+                Color.clear
             }
         case .users:
             if let detailStore = store.scope(state: \.admin.userManagement, action: \.admin.userManagement.presented) {
                 RegularUsersSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.users))) }
+                Color.clear
             }
         case .thumbnails:
             if let detailStore = store.scope(
@@ -51,7 +51,7 @@ struct SettingsPaneBody: View {
             ) {
                 RegularThumbnailSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.thumbnails))) }
+                Color.clear
             }
         case .about:
             RegularSettingsInfoPane(
@@ -62,13 +62,13 @@ struct SettingsPaneBody: View {
             if let detailStore = store.scope(state: \.admin.accessRules, action: \.admin.accessRules.presented) {
                 RegularAccessRulesPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.accessRules))) }
+                Color.clear
             }
         case .uploads:
             if let detailStore = store.scope(state: \.admin.uploadSettings, action: \.admin.uploadSettings.presented) {
                 RegularUploadSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.uploads))) }
+                Color.clear
             }
         case .searchIndex:
             if let detailStore = store
@@ -76,7 +76,7 @@ struct SettingsPaneBody: View {
             {
                 RegularSearchIndexSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.searchIndex))) }
+                Color.clear
             }
         case .folderSize:
             if let detailStore = store
@@ -84,37 +84,37 @@ struct SettingsPaneBody: View {
             {
                 RegularFolderSizeSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.folderSize))) }
+                Color.clear
             }
         case .ffmpeg:
             if let detailStore = store.scope(state: \.admin.ffmpegSettings, action: \.admin.ffmpegSettings.presented) {
                 RegularFFmpegSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.ffmpeg))) }
+                Color.clear
             }
         case .activity:
             if let detailStore = store.scope(state: \.admin.activityLog, action: \.admin.activityLog.presented) {
                 RegularActivityLogPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.activity))) }
+                Color.clear
             }
         case .serverTools:
             if let detailStore = store.scope(state: \.admin.serverTools, action: \.admin.serverTools.presented) {
                 RegularServerToolsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.serverTools))) }
+                Color.clear
             }
         case .trash:
             if let detailStore = store.scope(state: \.admin.trashSettings, action: \.admin.trashSettings.presented) {
                 RegularTrashSettingsPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.trash))) }
+                Color.clear
             }
         case .versions:
             if let detailStore = store.scope(state: \.admin.versionedFiles, action: \.admin.versionedFiles.presented) {
                 RegularVersionedFilesPane(store: detailStore)
             } else {
-                Color.clear.onAppear { store.send(.admin(.paneOpened(.versions))) }
+                Color.clear
             }
         }
     }

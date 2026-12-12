@@ -119,6 +119,23 @@ extension AdminSettingsFeature.State {
         }
     }
 
+    func isOpen(_ pane: SettingsFeature.AdminPane) -> Bool {
+        switch pane {
+        case .server: serverDetails != nil
+        case .users: userManagement != nil
+        case .thumbnails: thumbnailSettings != nil
+        case .accessRules: accessRules != nil
+        case .uploads: uploadSettings != nil
+        case .searchIndex: searchIndexSettings != nil
+        case .folderSize: folderSizeSettings != nil
+        case .ffmpeg: ffmpegSettings != nil
+        case .activity: activityLog != nil
+        case .trash: trashSettings != nil
+        case .versions: versionedFiles != nil
+        case .serverTools: serverTools != nil
+        }
+    }
+
     mutating func close(_ pane: SettingsFeature.AdminPane) {
         switch pane {
         case .server: serverDetails = nil
