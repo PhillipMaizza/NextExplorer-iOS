@@ -151,6 +151,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.backRequested)
+        await store.receive(\.trash.folderUpRequested)
         await store.receive(\.trash.folder.dismiss) {
             $0.trash.folder = nil
         }

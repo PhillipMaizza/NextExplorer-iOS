@@ -11,7 +11,7 @@ extension MainTabFeature {
         case let .tabSelected(tab):
             state.selectedTab = tab
             switch tab {
-            case .trash: return Self.refreshTrashIfLoaded(state)
+            case .trash: return .send(.trash(.refreshIfLoaded))
             case .shared where state.shared.phase.hasLoaded:
                 return .send(.shared(.segmentChanged(state.shared.segment)))
             default: return .none
@@ -78,7 +78,7 @@ extension MainTabFeature {
             switch state.selectedTab {
             case .browse: return .send(.browse(.goBack))
             case .favorites: return .send(.favorites(.stack(.goBack)))
-            case .trash: return Self.trashFolderUp(state)
+            case .trash: return .send(.trash(.folderUpRequested))
             case .downloads: return .send(.downloads(.stack(.goBack)))
             case .shared, .settings: return .none
             }
@@ -162,7 +162,7 @@ extension MainTabFeature {
             switch state.selectedTab {
             case .browse: return .send(.browse(.goToEnclosingFolder))
             case .favorites: return .send(.favorites(.stack(.goToEnclosingFolder)))
-            case .trash: return Self.trashFolderUp(state)
+            case .trash: return .send(.trash(.folderUpRequested))
             case .downloads: return .send(.downloads(.stack(.goBack)))
             case .shared, .settings: return .none
             }

@@ -56,6 +56,7 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.shared.phases[.byMe] = .loading
         }
         await store.receive(\.offline.autoSync)
+        await store.receive(\.trash.refreshIfLoaded)
         await store.receive(\.browse.root.refreshButtonTapped) {
             $0.browse.root.phase = .loading
         }

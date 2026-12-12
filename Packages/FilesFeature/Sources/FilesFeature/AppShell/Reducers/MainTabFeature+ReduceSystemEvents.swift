@@ -60,7 +60,7 @@ extension MainTabFeature {
                 .send(.favorites(.stack(.refreshAllRequested))),
                 .send(.shared(.refreshRequested)),
                 .send(.offline(.autoSync(force: true))),
-                Self.refreshTrashIfLoaded(state)
+                .send(.trash(.refreshIfLoaded))
             )
 
         case .browse(.delegate(.favoritesChanged)),

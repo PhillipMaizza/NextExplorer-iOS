@@ -22,15 +22,6 @@ extension MainTabFeature {
         }
     }
 
-    static func trashFolderUp(_ state: State) -> Effect<Action> {
-        guard let folder = state.trash.folder else { return .none }
-        return .send(.trash(.folder(folder.canGoUp ? .presented(.upTapped) : .dismiss)))
-    }
-
-    static func refreshTrashIfLoaded(_ state: State) -> Effect<Action> {
-        state.trash.phase.hasLoaded ? .send(.trash(.refreshPulled)) : .none
-    }
-
     static func open(_ path: String, title: String, in state: inout State) -> Effect<Action> {
         guard ReceivedShareSpace.shareRoot(of: path) != nil else {
             state.selectedTab = .browse
