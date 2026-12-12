@@ -172,7 +172,7 @@ struct BrowseDeleteToTrashTests {
         var state = BrowseFixtures.state(items: [photo, notes])
         state.selectedItemIDs = [photo.id, notes.id]
         state.isSelecting = true
-        state.deletePhase = .confirming(.selection, .unavailable)
+        state.deletePhase = .confirming(.selection(state.selectedItems), .unavailable)
         let calls = LockIsolated<[Bool]>([])
         let answer = keptThenPermanentAnswer(calls: calls)
         let store = BrowseFixtures.store(state) {
@@ -217,7 +217,7 @@ struct BrowseDeleteToTrashTests {
         var state = BrowseFixtures.state(items: [photo])
         state.selectedItemIDs = [photo.id]
         state.isSelecting = true
-        state.deletePhase = .confirming(.selection, .idle)
+        state.deletePhase = .confirming(.selection(state.selectedItems), .idle)
         let asked = LockIsolated<[Bool]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, permanent, _ in

@@ -323,7 +323,7 @@ struct BrowseListSheets: ViewModifier {
 
     private var bulkDeleteAlert: DSAlertSheet {
         BrowseDeleteCopy.alert(
-            title: BrowseDeleteCopy.bulkTitle(selected: store.selectedItems),
+            title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems),
             check: store.deleteImpactCheck,
             onConfirm: { store.send(.delete(.bulkDeleteConfirmed)) },
             onDeletePermanently: { store.send(.delete(.bulkDeletePermanentlyConfirmed)) },

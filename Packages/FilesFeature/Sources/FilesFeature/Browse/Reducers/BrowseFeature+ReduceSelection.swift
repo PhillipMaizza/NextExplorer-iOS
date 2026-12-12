@@ -44,7 +44,8 @@ extension BrowseFeature {
         case .bulkDeleteTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
-            return BrowseDeleteFeature().ask(&state.deleteContext, .selection, items: selected).map(Action.delete)
+            return BrowseDeleteFeature().ask(&state.deleteContext, .selection(selected), items: selected)
+                .map(Action.delete)
 
         case .bulkDeleteCancelTapped:
             guard state.bulkDeleteProgress != nil else { return .none }

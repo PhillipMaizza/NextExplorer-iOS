@@ -95,10 +95,10 @@ struct BrowseSelectionTests {
         }
 
         await store.send(.bulkDeleteTapped) {
-            $0.deletePhase = .confirming(.selection, .checking)
+            $0.deletePhase = .confirming(.selection(inFolder), .checking)
         }
         await store.receive(\.delete.deleteImpactResponse.success) {
-            $0.deletePhase = .confirming(.selection, .loaded(DeleteImpact(shareCount: 3)))
+            $0.deletePhase = .confirming(.selection(inFolder), .loaded(DeleteImpact(shareCount: 3)))
         }
         #expect(checked.value == [["A", "B.txt"]])
     }
@@ -106,7 +106,7 @@ struct BrowseSelectionTests {
     @Test("Confirming a bulk delete deletes every selected item in one call and leaves select mode")
     func bulkDeleteConfirmedDeletesEverySelectedItemInOneCall() async {
         var state = selectingState(selected: [folder.id, file.id])
-        state.deletePhase = .confirming(.selection, .idle)
+        state.deletePhase = .confirming(.selection(state.selectedItems), .idle)
         state.favoritePaths = [folder.id]
         let deleted = LockIsolated<[Set<String>]>([])
         let store = BrowseFixtures.store(state) {
@@ -146,9 +146,9 @@ struct BrowseSelectionTests {
         var state = BrowseFixtures.state(items: [folder, file, dotfile])
         state.isSelecting = true
         state.selectedItemIDs = [folder.id, file.id, dotfile.id]
-        state.deletePhase = .confirming(.selection, .idle)
         // Turned off in another window while the three were selected.
         state.$preferences.withLock { $0.shouldShowHiddenFiles = false }
+        state.deletePhase = .confirming(.selection(state.selectedItems), .idle)
         let deleted = LockIsolated<[Set<String>]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -193,7 +193,7 @@ struct BrowseSelectionTests {
     @Test("A failed bulk delete shows a readable message and keeps the selection")
     func bulkDeleteConfirmedFailureSurfacesAReadableErrorMessage() async {
         var state = selectingState(selected: [folder.id])
-        state.deletePhase = .confirming(.selection, .unavailable)
+        state.deletePhase = .confirming(.selection(state.selectedItems), .unavailable)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }

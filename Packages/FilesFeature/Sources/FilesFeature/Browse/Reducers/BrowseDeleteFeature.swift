@@ -13,7 +13,6 @@ public struct BrowseDeleteFeature {
         var inFlight: BrowseFeature.State.InFlightWork = []
         var serverURL: URL
         var directoryPath: String
-        var selectedItems: [FileItem] = []
     }
 
     public enum Phase: Equatable, Sendable {
@@ -23,7 +22,7 @@ public struct BrowseDeleteFeature {
 
     public enum Target: Equatable, Sendable {
         case item(FileItem)
-        case selection
+        case selection([FileItem])
     }
 
     public enum Action: Equatable, Sendable {
@@ -95,11 +94,9 @@ public struct BrowseDeleteFeature {
     }
 
     func confirmBulk(_ state: inout State, permanent: Bool = false) -> Effect<Action> {
-        guard case .confirming(.selection, _) = state.phase else { return .none }
+        guard case let .confirming(.selection(itemsToDelete), _) = state.phase else { return .none }
         state.phase = .idle
-        guard !state.inFlight.contains(.bulkAction) else { return .none }
-        let itemsToDelete = state.selectedItems
-        guard !itemsToDelete.isEmpty else { return .none }
+        guard !state.inFlight.contains(.bulkAction), !itemsToDelete.isEmpty else { return .none }
         state.inFlight.insert(.bulkAction)
         state.bulkDeleteProgress = 0
         let serverURL = state.serverURL
@@ -219,8 +216,7 @@ extension BrowseFeature.State {
                 keptDeletes: keptDeletes,
                 inFlight: fileWork,
                 serverURL: serverURL,
-                directoryPath: directoryPath,
-                selectedItems: selectedItems
+                directoryPath: directoryPath
             )
         }
         set {
@@ -244,5 +240,10 @@ extension BrowseFeature.State {
     var isConfirmingBulkDelete: Bool {
         guard case .confirming(.selection, _) = deletePhase else { return false }
         return true
+    }
+
+    var bulkDeleteItems: [FileItem] {
+        guard case let .confirming(.selection(items), _) = deletePhase else { return [] }
+        return items
     }
 }
