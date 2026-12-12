@@ -314,6 +314,26 @@ struct ClientCertificateFeatureTests {
             .serverName == TestHost.shortHost)
         #expect(ClientCertificateFeature.State(origin: origin).serverName == TestHost.serverWithPort)
     }
+
+    @Test("An error that is not a known import problem is reported as a storage failure and keeps the file")
+    func anUnexpectedInstallErrorIsAStorageFailure() async {
+        let store = TestStore(
+            initialState: ClientCertificateFeature.State(origin: origin, status: .empty, pendingFile: file)
+        ) {
+            ClientCertificateFeature()
+        } withDependencies: {
+            $0.clientCertificateClient.install = { _, _, _ in throw URLError(.cannotWriteToFile) }
+        }
+
+        await store.send(.installButtonTapped) {
+            $0.importPhase = .importing
+        }
+        await store.receive(\.installResponse) {
+            $0.importPhase = .failed(.storage)
+        }
+        #expect(store.state.pendingFile == file)
+        #expect(store.state.failure == .storage)
+    }
 }
 
 private enum Constants {
