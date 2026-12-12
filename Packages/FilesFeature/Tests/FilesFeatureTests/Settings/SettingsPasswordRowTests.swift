@@ -28,7 +28,8 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     func theSignInMethodsDecideWhetherTheAccountHasAPassword(_ testCase: MethodsCase) async {
         let store = makeStore()
 
-        await store.send(.security(.authMethodsResponse(testCase.result))) { $0.passwordStatus = testCase.expected }
+        await store
+            .send(.security(.authMethodsResponse(testCase.result))) { $0.security.passwordStatus = testCase.expected }
     }
 
     struct StatusCase: Sendable {
@@ -44,7 +45,8 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     func theServerStatusDecidesWhetherPasswordSignInIsOn(_ testCase: StatusCase) async {
         let store = makeStore()
 
-        await store.send(.security(.authStatusResponse(testCase.result))) { $0.localSignInStatus = testCase.expected }
+        await store
+            .send(.security(.authStatusResponse(testCase.result))) { $0.security.localSignInStatus = testCase.expected }
     }
 
     struct RowsCase: Sendable {
@@ -67,18 +69,18 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     ])
     func thePasswordAndTwoFactorRowsFollowTheServerAndTheAccount(_ testCase: RowsCase) {
         var state = makeState()
-        state.localSignInStatus = testCase.signIn
-        state.passwordStatus = testCase.password
+        state.security.localSignInStatus = testCase.signIn
+        state.security.passwordStatus = testCase.password
 
-        #expect(state.shouldShowPasswordRow == testCase.showsPassword)
-        #expect(state.shouldShowTwoFactorRow == testCase.showsTwoFactor)
+        #expect(state.security.shouldShowPasswordRow == testCase.showsPassword)
+        #expect(state.security.shouldShowTwoFactorRow == testCase.showsTwoFactor)
     }
 
     @Test("A failed refetch keeps the answer the server already gave")
     func aFailedRefetchKeepsTheKnownStatus() async {
         var state = makeState()
-        state.passwordStatus = .absent
-        state.localSignInStatus = .disabled
+        state.security.passwordStatus = .absent
+        state.security.localSignInStatus = .disabled
         let store = makeStore(state: state)
 
         await store.send(.security(.authMethodsResponse(.failure(.server(statusCode: 500)))))
@@ -97,9 +99,9 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         }
 
         await store.send(.security(.signInStatusRequested))
-        await store.receive(\.security.authMethodsResponse) { $0.passwordStatus = .absent }
+        await store.receive(\.security.authMethodsResponse) { $0.security.passwordStatus = .absent }
         statusGate.open()
-        await store.receive(\.security.authStatusResponse) { $0.localSignInStatus = .enabled }
+        await store.receive(\.security.authStatusResponse) { $0.security.localSignInStatus = .enabled }
         await store.send(.security(.signInStatusRequested))
     }
 
@@ -113,11 +115,11 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         mode: ChangePasswordFeature.Mode
     ) async {
         var state = makeState()
-        state.passwordStatus = status
+        state.security.passwordStatus = status
         let store = makeStore(state: state)
 
         await store.send(.security(.changePasswordButtonTapped)) {
-            $0.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: mode)
+            $0.security.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: mode)
         }
     }
 
@@ -131,24 +133,24 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
         isPasswordRequired: Bool
     ) async {
         var state = makeState()
-        state.passwordStatus = status
+        state.security.passwordStatus = status
         let store = makeStore(state: state)
 
         await store.send(.security(.apiTokensButtonTapped)) {
-            $0.apiTokens = APITokensFeature.State(serverURL: serverURL, isPasswordRequired: isPasswordRequired)
+            $0.security.apiTokens = APITokensFeature.State(serverURL: serverURL, isPasswordRequired: isPasswordRequired)
         }
     }
 
     @Test
     func addingAPasswordClosesTheScreenAndTurnsTheRowIntoChangePassword() async {
         var state = makeState()
-        state.passwordStatus = .absent
-        state.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: .add)
+        state.security.passwordStatus = .absent
+        state.security.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: .add)
         let store = makeStore(state: state)
 
         await store.send(.security(.changePassword(.presented(.delegate(.passwordAdded))))) {
-            $0.passwordStatus = .present
-            $0.changePassword = nil
+            $0.security.passwordStatus = .present
+            $0.security.changePassword = nil
         }
     }
 }

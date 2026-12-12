@@ -68,7 +68,7 @@ struct SettingsView: View {
         AccountConfirmations.isHostedByWindow
             ? .constant(nil)
             : $store.scope(
-                state: \.changePassword,
+                state: \.security.changePassword,
                 action: \.security.changePassword
             )
     }
@@ -76,11 +76,11 @@ struct SettingsView: View {
     private var twoFactorDestination: Binding<StoreOf<TwoFactorFeature>?> {
         AccountConfirmations.isHostedByWindow
             ? .constant(nil)
-            : $store.scope(state: \.twoFactor, action: \.security.twoFactor)
+            : $store.scope(state: \.security.twoFactor, action: \.security.twoFactor)
     }
 
     private var apiTokensDestination: Binding<StoreOf<APITokensFeature>?> {
-        $store.scope(state: \.apiTokens, action: \.security.apiTokens)
+        $store.scope(state: \.security.apiTokens, action: \.security.apiTokens)
     }
 
     var body: some View {
@@ -291,7 +291,7 @@ struct SettingsView: View {
             // window raised a prompt shows it.
             .modifier(AccountConfirmations(store: store))
             .dsSheet(item: $store.scope(
-                state: \.clientCertificate,
+                state: \.security.clientCertificate,
                 action: \.security.clientCertificate
             )) { certificateStore in
                 ClientCertificateSheet(store: certificateStore)

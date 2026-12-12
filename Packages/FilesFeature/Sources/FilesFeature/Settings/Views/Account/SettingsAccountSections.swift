@@ -156,7 +156,7 @@ struct SettingsProfileSection: View {
                 DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server, accessory: .none)
             }
             SettingsClientCertificateRow(
-                detail: store.clientCertificateDetail,
+                detail: store.security.clientCertificateDetail,
                 isDisabled: store.isSigningOut
             ) { store.send(.security(.clientCertificateButtonTapped)) }
         }

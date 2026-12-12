@@ -92,7 +92,7 @@ extension SettingsFeature.State {
     }
 
     private var newTokenTools: SettingsHeaderTools {
-        guard let tokens = apiTokens else { return .none }
+        guard let tokens = security.apiTokens else { return .none }
         return .newToken(isDisabled: tokens.phase != .loaded || tokens.hasReachedLimit || tokens.isWorking)
     }
 

@@ -31,22 +31,22 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
             description: "change password",
             tap: .security(.changePasswordButtonTapped),
             dismiss: .security(.changePassword(.dismiss)),
-            present: { $0.changePassword = ChangePasswordFeature.State(serverURL: $1) },
-            clear: { $0.changePassword = nil }
+            present: { $0.security.changePassword = ChangePasswordFeature.State(serverURL: $1) },
+            clear: { $0.security.changePassword = nil }
         ),
         PresentCase(
             description: "two factor",
             tap: .security(.twoFactorButtonTapped),
             dismiss: .security(.twoFactor(.dismiss)),
-            present: { $0.twoFactor = TwoFactorFeature.State(serverURL: $1) },
-            clear: { $0.twoFactor = nil }
+            present: { $0.security.twoFactor = TwoFactorFeature.State(serverURL: $1) },
+            clear: { $0.security.twoFactor = nil }
         ),
         PresentCase(
             description: "api tokens",
             tap: .security(.apiTokensButtonTapped),
             dismiss: .security(.apiTokens(.dismiss)),
-            present: { $0.apiTokens = APITokensFeature.State(serverURL: $1, isPasswordRequired: true) },
-            clear: { $0.apiTokens = nil }
+            present: { $0.security.apiTokens = APITokensFeature.State(serverURL: $1, isPasswordRequired: true) },
+            clear: { $0.security.apiTokens = nil }
         ),
         PresentCase(
             description: "account settings",

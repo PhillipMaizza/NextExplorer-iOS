@@ -9,9 +9,9 @@ struct SettingsSecuritySection: View {
 
     var body: some View {
         Section {
-            if store.shouldShowPasswordRow {
+            if store.security.shouldShowPasswordRow {
                 DSNavigationRow(
-                    title: store.passwordStatus == .absent
+                    title: store.security.passwordStatus == .absent
                         ? L10n.Settings.rowAddPassword
                         : L10n.Settings.rowChangePassword,
                     icon: IconKit.lock
@@ -20,7 +20,7 @@ struct SettingsSecuritySection: View {
                 }
                 .disabled(store.isSigningOut)
             }
-            if store.shouldShowTwoFactorRow {
+            if store.security.shouldShowTwoFactorRow {
                 DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
                     store.send(.security(.twoFactorButtonTapped))
                 }

@@ -45,10 +45,6 @@ public struct SettingsFeature {
             case signOutFailed
         }
 
-        /// Whether the account has a password, from `GET /api/auth/methods`.
-        public var passwordStatus: PasswordStatus = .unknown
-        /// Whether the server allows password sign in, from `GET /api/auth/status`.
-        public var localSignInStatus: LocalSignInStatus = .unknown
         public var pendingSelection: SettingsCategory?
         public var prompt: Prompt?
 
@@ -65,9 +61,6 @@ public struct SettingsFeature {
         /// parent re render, such as returning from the background, which is what left the
         /// user list blank.
         @Presents public var userManagement: UserManagementFeature.State?
-        @Presents public var changePassword: ChangePasswordFeature.State?
-        @Presents public var twoFactor: TwoFactorFeature.State?
-        @Presents public var apiTokens: APITokensFeature.State?
         @Presents public var serverDetails: ServerDetailsFeature.State?
         @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
         @Presents public var uploadSettings: UploadSettingsFeature.State?
@@ -83,9 +76,8 @@ public struct SettingsFeature {
         @Presents public var offlineSelection: OfflineSelectionFeature.State?
         @Presents public var offlineManage: OfflineManageFeature.State?
         @Presents public var tipJar: TipJarFeature.State?
-        @Presents public var clientCertificate: ClientCertificateFeature.State?
-        public var clientCertificateStatus: ClientCertificateFeature.Status = .loading
         public var uploadDefaults: UploadDefaultsFeature.State
+        var security: AccountSecurityFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
@@ -153,6 +145,10 @@ public struct SettingsFeature {
         public init(serverURL: URL, user: User) {
             self.serverURL = serverURL
             self.user = user
+            security = AccountSecurityFeature.State(
+                serverURL: serverURL,
+                accountID: Self.accountID(serverURL: serverURL, username: user.username)
+            )
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
@@ -231,7 +227,7 @@ public struct SettingsFeature {
         Scope(state: \.offlineContext, action: \.offline) {
             OfflineSettingsFeature()
         }
-        Scope(state: \.securityContext, action: \.security) {
+        Scope(state: \.security, action: \.security) {
             AccountSecurityFeature()
         }
         Scope(state: \.accountContext, action: \.account) {

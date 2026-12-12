@@ -25,8 +25,8 @@ struct SettingsClientCertificateTests {
         sheet: ClientCertificateFeature.State? = nil
     ) -> SettingsFeature.State {
         var state = SettingsFeature.State(serverURL: serverURL, user: user)
-        state.clientCertificateStatus = status
-        state.clientCertificate = sheet
+        state.security.clientCertificateStatus = status
+        state.security.clientCertificate = sheet
         return state
     }
 
@@ -48,7 +48,9 @@ struct SettingsClientCertificateTests {
 
         await store.send(.security(.appeared))
         await store
-            .receive(\.security.clientCertificateStatusLoaded) { $0.clientCertificateStatus = .installed(summary) }
+            .receive(\.security.clientCertificateStatusLoaded) {
+                $0.security.clientCertificateStatus = .installed(summary)
+            }
 
         #expect(asked.value == [origin])
     }
@@ -59,9 +61,10 @@ struct SettingsClientCertificateTests {
 
         await store
             .send(.security(.clientCertificateStatusLoaded(summary))) {
-                $0.clientCertificateStatus = .installed(summary)
+                $0.security.clientCertificateStatus = .installed(summary)
             }
-        await store.send(.security(.clientCertificateStatusLoaded(nil))) { $0.clientCertificateStatus = .empty }
+        await store
+            .send(.security(.clientCertificateStatusLoaded(nil))) { $0.security.clientCertificateStatus = .empty }
     }
 
     @Test("Tapping the row seeds the sheet with an installed certificate")
@@ -69,7 +72,7 @@ struct SettingsClientCertificateTests {
         let store = makeStore(state(status: .installed(summary)))
 
         await store.send(.security(.clientCertificateButtonTapped)) {
-            $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
+            $0.security.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
         }
     }
 
@@ -78,10 +81,10 @@ struct SettingsClientCertificateTests {
         let store = makeStore(state(sheet: ClientCertificateFeature.State(origin: origin, status: .empty)))
 
         await store.send(.security(.clientCertificate(.presented(.delegate(.installed(summary)))))) {
-            $0.clientCertificateStatus = .installed(summary)
+            $0.security.clientCertificateStatus = .installed(summary)
         }
         await store.send(.security(.clientCertificate(.presented(.delegate(.removed))))) {
-            $0.clientCertificateStatus = .empty
+            $0.security.clientCertificateStatus = .empty
         }
     }
 
@@ -107,13 +110,15 @@ struct SettingsClientCertificateTests {
             subject: TestCertificate.subject,
             expiresAt: expiry
         )))
-        let early = withDependencies { $0.date = .constant(MockDate.date) } operation: { state.clientCertificateDetail }
-        let late = withDependencies { $0.date = .constant(expiry.addingTimeInterval(-Self.day)) } operation: {
-            state.clientCertificateDetail
+        let early = withDependencies { $0.date = .constant(MockDate.date) } operation: {
+            state.security.clientCertificateDetail
         }
-        state.clientCertificateStatus = .empty
+        let late = withDependencies { $0.date = .constant(expiry.addingTimeInterval(-Self.day)) } operation: {
+            state.security.clientCertificateDetail
+        }
+        state.security.clientCertificateStatus = .empty
         let removed = withDependencies { $0.date = .constant(MockDate.date) } operation: {
-            state.clientCertificateDetail
+            state.security.clientCertificateDetail
         }
         #expect(early == TestCertificate.subject)
         #expect(late == L10n.Settings.clientCertificateExpiresSoon)

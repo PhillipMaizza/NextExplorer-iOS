@@ -23,7 +23,7 @@ struct AccountConfirmations: ViewModifier {
 
     private var isPromptPending: Bool {
         store.isConfirmingSignOut || store.accountPendingRemoval != nil || store.accountPendingSwitch != nil
-            || store.changePassword != nil || store.twoFactor != nil
+            || store.security.changePassword != nil || store.security.twoFactor != nil
     }
 
     private var shouldShowPrompts: Bool {
@@ -51,10 +51,10 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.changePassword, action: \.security.changePassword.presented)
+                return store.scope(state: \.security.changePassword, action: \.security.changePassword.presented)
             },
             set: { newValue in
-                if newValue == nil, store.changePassword != nil {
+                if newValue == nil, store.security.changePassword != nil {
                     store.send(.security(.changePassword(.dismiss)))
                 }
             }
@@ -65,10 +65,10 @@ struct AccountConfirmations: ViewModifier {
         Binding(
             get: {
                 guard shouldShowPrompts, shouldHostSheets else { return nil }
-                return store.scope(state: \.twoFactor, action: \.security.twoFactor.presented)
+                return store.scope(state: \.security.twoFactor, action: \.security.twoFactor.presented)
             },
             set: { newValue in
-                if newValue == nil, store.twoFactor != nil {
+                if newValue == nil, store.security.twoFactor != nil {
                     store.send(.security(.twoFactor(.dismiss)))
                 }
             }
@@ -163,5 +163,5 @@ private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Voi
 }
 
 #Preview("Change password") {
-    confirmationsPreview { $0.changePassword = ChangePasswordFeature.State(serverURL: $0.serverURL) }
+    confirmationsPreview { $0.security.changePassword = ChangePasswordFeature.State(serverURL: $0.serverURL) }
 }

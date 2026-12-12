@@ -74,11 +74,11 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
     @Test
     func leavingTheAPITokensPaneDismissesIt() async {
         var tokens = state(user: user, category: .apiTokens)
-        tokens.apiTokens = APITokensFeature.State(serverURL: serverURL)
+        tokens.security.apiTokens = APITokensFeature.State(serverURL: serverURL)
         let store = makeStore(state: tokens)
 
         await store.send(.categoryLeft(.apiTokens))
-        await store.receive(\.security.apiTokens.dismiss) { $0.apiTokens = nil }
+        await store.receive(\.security.apiTokens.dismiss) { $0.security.apiTokens = nil }
     }
 
     @Test

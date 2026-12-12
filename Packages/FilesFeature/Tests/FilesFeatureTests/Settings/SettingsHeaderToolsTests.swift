@@ -50,16 +50,16 @@ struct SettingsHeaderToolsTests {
 
     @Test
     func newTokenIsEnabledOnlyWhenLoadedBelowTheLimitAndIdle() {
-        let loading = settings { $0.apiTokens = APITokensFeature.State(serverURL: serverURL) }
+        let loading = settings { $0.security.apiTokens = APITokensFeature.State(serverURL: serverURL) }
         #expect(loading.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
 
-        let loaded = settings { $0.apiTokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded) }
+        let loaded = settings { $0.security.apiTokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded) }
         #expect(loaded.headerTools(for: .apiTokens) == .newToken(isDisabled: false))
 
         let working = settings {
             var tokens = APITokensFeature.State(serverURL: serverURL, phase: .loaded)
             tokens.isWorking = true
-            $0.apiTokens = tokens
+            $0.security.apiTokens = tokens
         }
         #expect(working.headerTools(for: .apiTokens) == .newToken(isDisabled: true))
     }

@@ -60,19 +60,4 @@ public extension SettingsFeature.State {
         case .idle, .confirmingSignOut, .signingOut, .leaving: break
         }
     }
-
-    var shouldShowPasswordRow: Bool {
-        localSignInStatus == .enabled || localSignInStatus == .unconfirmed
-    }
-
-    var shouldShowTwoFactorRow: Bool {
-        shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
-    }
-}
-
-extension SettingsFeature.State {
-    var clientCertificateDetail: String {
-        @Dependency(\.date.now) var now
-        return clientCertificateStatus.settingsDetail(now: now)
-    }
 }

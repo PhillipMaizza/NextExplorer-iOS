@@ -27,7 +27,7 @@ struct SettingsPaneBody: View {
         case .storage:
             RegularStorageSettingsTab(store: store)
         case .apiTokens:
-            if let tokensStore = store.scope(state: \.apiTokens, action: \.security.apiTokens.presented) {
+            if let tokensStore = store.scope(state: \.security.apiTokens, action: \.security.apiTokens.presented) {
                 RegularAPITokensPane(store: tokensStore)
             } else {
                 Color.clear.onAppear { store.send(.security(.apiTokensButtonTapped)) }

@@ -13,19 +13,19 @@ struct RegularSecuritySection: View {
 
     var body: some View {
         FormGroup(L10n.Settings.sectionSecurity) {
-            if store.shouldShowPasswordRow {
+            if store.security.shouldShowPasswordRow {
                 FormRow(L10n.Common.password) {
                     actionButton(L10n.MacSettings.changePassword) { store.send(.security(.changePasswordButtonTapped)) }
                 }
             }
-            if store.shouldShowTwoFactorRow {
+            if store.security.shouldShowTwoFactorRow {
                 FormRow(L10n.TwoFactor.navigationTitle) {
                     actionButton(L10n.TwoFactor.manageButton) { store.send(.security(.twoFactorButtonTapped)) }
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
                 }
             }
             FormRow {
-                let detail = store.clientCertificateDetail
+                let detail = store.security.clientCertificateDetail
                 if detail.isEmpty {
                     Text(L10n.Settings.clientCertificate)
                 } else {
