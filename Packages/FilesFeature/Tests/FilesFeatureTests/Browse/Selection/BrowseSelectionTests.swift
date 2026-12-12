@@ -192,7 +192,9 @@ struct BrowseSelectionTests {
 
     @Test("A failed bulk delete shows a readable message and keeps the selection")
     func bulkDeleteConfirmedFailureSurfacesAReadableErrorMessage() async {
-        let store = BrowseFixtures.store(selectingState(selected: [folder.id])) {
+        var state = selectingState(selected: [folder.id])
+        state.deletePhase = .confirming(.selection, .unavailable)
+        let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 

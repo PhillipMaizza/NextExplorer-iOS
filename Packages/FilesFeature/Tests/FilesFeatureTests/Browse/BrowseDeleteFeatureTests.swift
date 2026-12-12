@@ -144,15 +144,25 @@ struct BrowseDeleteFeatureTests {
         )))
     }
 
+    @Test("A bulk confirm with no confirmation open deletes nothing", arguments: [false, true])
+    func bulkConfirmWithoutPrompt(permanent: Bool) async {
+        let store = TestStore(initialState: state()) {
+            BrowseDeleteFeature()
+        }
+
+        await store.send(permanent ? .bulkDeletePermanentlyConfirmed : .bulkDeleteConfirmed)
+    }
+
     @Test("A failed bulk delete clears its progress and hands the error to the screen")
     func bulkDeleteFailureReportsUp() async {
-        let store = TestStore(initialState: state()) {
+        let store = TestStore(initialState: state(.confirming(.selection, .loaded(Constants.twoShares)))) {
             BrowseDeleteFeature()
         } withDependencies: {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.offline }
         }
 
         await store.send(.bulkDeleteConfirmed) {
+            $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
         }

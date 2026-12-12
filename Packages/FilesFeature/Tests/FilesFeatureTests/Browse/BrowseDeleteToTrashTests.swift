@@ -172,6 +172,7 @@ struct BrowseDeleteToTrashTests {
         var state = BrowseFixtures.state(items: [photo, notes])
         state.selectedItemIDs = [photo.id, notes.id]
         state.isSelecting = true
+        state.deletePhase = .confirming(.selection, .unavailable)
         let calls = LockIsolated<[Bool]>([])
         let answer = keptThenPermanentAnswer(calls: calls)
         let store = BrowseFixtures.store(state) {
@@ -179,6 +180,7 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.bulkDeleteConfirmed)) {
+            $0.deletePhase = .idle
             $0.isBulkActionInFlight = true
             $0.bulkDeleteProgress = 0
         }

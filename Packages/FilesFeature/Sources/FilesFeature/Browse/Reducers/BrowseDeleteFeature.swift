@@ -95,6 +95,7 @@ public struct BrowseDeleteFeature {
     }
 
     func confirmBulk(_ state: inout State, permanent: Bool = false) -> Effect<Action> {
+        guard case .confirming(.selection, _) = state.phase else { return .none }
         state.phase = .idle
         guard !state.inFlight.contains(.bulkAction) else { return .none }
         let itemsToDelete = state.selectedItems
