@@ -55,6 +55,7 @@ public struct BrowseTabFeature {
         case newFolderInVisibleFolder
         case newFileInVisibleFolder
         /// Mac ⌘[: leave the visible folder for the screen under it.
+        case pathCleared
         case goBack
         case inspectorClosedForBack(StackElementID)
         /// Mac ⌘↑: open the folder that contains the visible one.
@@ -102,6 +103,10 @@ public struct BrowseTabFeature {
         }
         Reduce { state, action in
             switch action {
+            case .pathCleared:
+                state.path.removeAll()
+                return .none
+
             case .goBack:
                 return goBackOneScreen(&state)
 

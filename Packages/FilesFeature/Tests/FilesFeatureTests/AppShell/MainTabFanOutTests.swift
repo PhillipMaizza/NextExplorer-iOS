@@ -212,11 +212,9 @@ struct MainTabFanOutTests: MainTabTestSupport {
             $0.filesClient.shareableUsers = { _ in [] }
         }
 
-        await store.send(source.action) {
-            $0.selectedTab = .shared
+        await store.send(source.action) { $0.selectedTab = .shared }
+        await store.receive(\.shared.byMeRefreshRequested) {
             $0.shared.segment = .byMe
-        }
-        await store.receive(\.shared.refreshRequested) {
             $0.shared.phases[.byMe] = .loading
         }
         await store.receive(\.shared.sharesResponse) {

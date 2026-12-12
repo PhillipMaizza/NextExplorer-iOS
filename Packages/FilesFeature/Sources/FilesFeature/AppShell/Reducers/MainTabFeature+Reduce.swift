@@ -19,8 +19,10 @@ extension MainTabFeature {
 
         case .sharedWithMeRequested:
             state.selectedTab = .shared
-            state.sharedBrowse.path.removeAll()
-            return .send(.shared(.segmentChanged(.withMe)))
+            return .merge(
+                .send(.sharedBrowse(.pathCleared)),
+                .send(.shared(.segmentChanged(.withMe)))
+            )
 
         case .refreshMenuTapped where state.isBrowsingReceivedShare:
             return .send(.sharedBrowse(.refreshVisibleFolder))

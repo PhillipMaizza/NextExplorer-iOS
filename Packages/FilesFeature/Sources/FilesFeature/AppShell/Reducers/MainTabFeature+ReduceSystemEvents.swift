@@ -122,8 +122,7 @@ extension MainTabFeature {
              .favorites(.delegate(.goToSharedTab)),
              .downloads(.delegate(.goToSharedTab)):
             state.selectedTab = .shared
-            state.shared.segment = .byMe
-            return .send(.shared(.refreshRequested))
+            return .send(.shared(.byMeRefreshRequested))
 
         case .settings(.delegate(.signOutButtonTapped)):
             return .send(.delegate(.signOutButtonTapped))

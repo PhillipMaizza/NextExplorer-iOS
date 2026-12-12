@@ -64,6 +64,27 @@ struct MainTabTrashTests: MainTabTestSupport {
         }
 
         await store.send(.sharedWithMeRequested) { $0.selectedTab = .shared }
+        await store.receive(\.sharedBrowse.pathCleared)
+        await store.receive(\.shared.segmentChanged) {
+            $0.shared.segment = .withMe
+            $0.shared.phases[.withMe] = .loading
+        }
+        await store.receive(\.shared.sharesResponse) {
+            $0.shared.phases[.withMe] = .loaded
+            $0.shared.dataSources[.withMe] = .live
+        }
+    }
+
+    @Test("Go to Shared closes the folders pushed inside a received share")
+    func sharedWithMeRequestedClosesPushedFolders() async {
+        let state = makeState {
+            $0.selectedTab = .favorites
+            $0.sharedBrowse.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Share/A", title: "A"))
+        }
+        let store = makeStore(state) { $0.filesClient.sharedWithMeLinks = { _ in [] } }
+
+        await store.send(.sharedWithMeRequested) { $0.selectedTab = .shared }
+        await store.receive(\.sharedBrowse.pathCleared) { $0.sharedBrowse.path.removeAll() }
         await store.receive(\.shared.segmentChanged) {
             $0.shared.segment = .withMe
             $0.shared.phases[.withMe] = .loading
