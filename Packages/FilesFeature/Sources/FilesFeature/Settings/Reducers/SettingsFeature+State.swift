@@ -8,12 +8,12 @@ import Localization
 import NetworkClient
 import ShareUploads
 
-public extension SettingsFeature.State {
-    internal var hasUnsavedAdminChanges: Bool {
+extension SettingsFeature.State {
+    var hasUnsavedAdminChanges: Bool {
         SettingsFeature.AdminPane.allCases.contains(where: hasUnsavedChanges(in:))
     }
 
-    internal func hasUnsavedChanges(in pane: SettingsFeature.AdminPane) -> Bool {
+    func hasUnsavedChanges(in pane: SettingsFeature.AdminPane) -> Bool {
         switch pane {
         case .server: serverDetails?.isDirty == true
         case .thumbnails: thumbnailSettings?.isDirty == true
@@ -29,35 +29,11 @@ public extension SettingsFeature.State {
         }
     }
 
-    internal var accountID: String {
+    var accountID: String {
         Self.accountID(serverURL: serverURL, username: user.username)
     }
 
-    internal static func accountID(serverURL: URL, username: String) -> String {
+    static func accountID(serverURL: URL, username: String) -> String {
         serverURL.absoluteString + "|" + username
-    }
-
-    var isSigningOut: Bool {
-        accountChange == .signingOut || accountChange == .leaving
-    }
-
-    var isConfirmingSignOut: Bool {
-        [.confirmingSignOut, .signingOut, .signOutFailed].contains(accountChange)
-    }
-
-    var hasAccountChangeFailed: Bool {
-        accountChange == .failed || accountChange == .signOutFailed
-    }
-
-    mutating func accountChangeFailed() {
-        accountChange = accountChange == .signingOut ? .signOutFailed : .failed
-    }
-
-    mutating func clearAccountChangeFailure() {
-        switch accountChange {
-        case .failed: accountChange = .idle
-        case .signOutFailed: accountChange = .confirmingSignOut
-        case .idle, .confirmingSignOut, .signingOut, .leaving: break
-        }
     }
 }

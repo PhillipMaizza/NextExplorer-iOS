@@ -95,7 +95,7 @@ struct SettingsView: View {
             }
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
-            .featureToast(error: store.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
+            .featureToast(error: store.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
         #endif
     }
 

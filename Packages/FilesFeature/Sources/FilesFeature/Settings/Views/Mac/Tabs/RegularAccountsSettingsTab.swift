@@ -91,7 +91,7 @@ struct RegularAccountsSettingsTab: View {
             }
             .buttonStyle(.regularDS(.secondary))
         }
-        .disabled(store.isSigningOut)
+        .disabled(store.account.isSigningOut)
     }
 }
 
@@ -159,7 +159,7 @@ private struct RegularAccountRow: View {
                 }
             }
         }
-        .disabled(store.isSigningOut)
+        .disabled(store.account.isSigningOut)
     }
 }
 

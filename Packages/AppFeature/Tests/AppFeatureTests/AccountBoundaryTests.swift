@@ -4,7 +4,7 @@ import AuthFeature
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FilesFeature
+@testable import FilesFeature
 import Foundation
 import NetworkClient
 import Testing
@@ -205,11 +205,13 @@ extension AppSuites {
             let clock = TestClock()
             let store = makeAuthenticatedStore(AppFixtures.serverA, AppFixtures.userA, clock: clock)
 
-            await store.send(.mainTab(.delegate(.signOutButtonTapped))) {
-                $0.mainTab.settings.accountChange = .signingOut
+            await store.send(.mainTab(.delegate(.signOutButtonTapped)))
+            await store.receive(\.mainTab.settings.account.signOutStarted) {
+                $0.mainTab.settings.account.accountChange = .signingOut
             }
-            await store.receive(\.accountChangeResolved, nil) {
-                $0.mainTab.settings.accountChange = .leaving
+            await store.receive(\.accountChangeResolved, nil)
+            await store.receive(\.mainTab.settings.account.lastAccountLeft) {
+                $0.mainTab.settings.account.accountChange = .leaving
             }
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.delegate.activeAccountChanged, nil)
@@ -228,7 +230,9 @@ extension AppSuites {
             let store = makeAuthenticatedStore(AppFixtures.serverA, AppFixtures.userA, clock: clock)
 
             await store.send(.mainTab(.delegate(.removeAccount(AppFixtures.accountB))))
+            await store.receive(\.mainTab.settings.account.failureCleared)
             await store.receive(\.accountChangeResolved, nil)
+            await store.receive(\.mainTab.settings.account.lastAccountLeft)
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.delegate.activeAccountChanged, nil)
 

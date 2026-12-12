@@ -18,14 +18,14 @@ struct SettingsSecuritySection: View {
                 ) {
                     store.send(.security(.changePasswordButtonTapped))
                 }
-                .disabled(store.isSigningOut)
+                .disabled(store.account.isSigningOut)
             }
             if store.security.shouldShowTwoFactorRow {
                 DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
                     store.send(.security(.twoFactorButtonTapped))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
-                .disabled(store.isSigningOut)
+                .disabled(store.account.isSigningOut)
             }
             NavigationLink {
                 RequireSignInView(store: store)
@@ -38,7 +38,7 @@ struct SettingsSecuritySection: View {
                 .fullRowHitArea()
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInRow)
-            .disabled(store.isSigningOut)
+            .disabled(store.account.isSigningOut)
         } header: {
             SettingsSectionHeader(L10n.Settings.sectionSecurity)
         }

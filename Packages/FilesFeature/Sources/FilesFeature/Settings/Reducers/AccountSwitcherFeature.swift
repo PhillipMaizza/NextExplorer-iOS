@@ -4,12 +4,25 @@ import Foundation
 
 @Reducer
 public struct AccountSwitcherFeature {
+    @ObservableState
     public struct State: Equatable {
-        var accountChange: SettingsFeature.State.AccountChange
-        var accountPanel: SettingsFeature.State.AccountPanel
+        var accountChange = SettingsFeature.State.AccountChange.idle
+        var accountPanel = SettingsFeature.State.AccountPanel.closed
         var accountPendingRemoval: AccountSummary?
         var accountPendingSwitch: String?
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
+
+        var isSigningOut: Bool {
+            accountChange == .signingOut || accountChange == .leaving
+        }
+
+        var isConfirmingSignOut: Bool {
+            [.confirmingSignOut, .signingOut, .signOutFailed].contains(accountChange)
+        }
+
+        var hasAccountChangeFailed: Bool {
+            accountChange == .failed || accountChange == .signOutFailed
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -24,6 +37,12 @@ public struct AccountSwitcherFeature {
         case removeAccountTapped(AccountSummary)
         case removeAccountCancelled
         case removeAccountConfirmed
+        case signOutStarted
+        case changeFailed
+        case failureCleared
+        case changeResolved
+        case lastAccountLeft
+        case switchDiscardPrompted(String)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -102,27 +121,46 @@ public struct AccountSwitcherFeature {
             state.accountPendingRemoval = nil
             return .send(.delegate(.removeAccount(id)))
 
-        case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutTapped, .confirmSignOutTapped, .delegate:
-            return .none
+        default:
+            return reduceAccountChange(&state, action)
         }
     }
-}
 
-extension SettingsFeature.State {
-    var accountContext: AccountSwitcherFeature.State {
-        get {
-            AccountSwitcherFeature.State(
-                accountChange: accountChange,
-                accountPanel: accountPanel,
-                accountPendingRemoval: accountPendingRemoval,
-                accountPendingSwitch: accountPendingSwitch
-            )
-        }
-        set {
-            accountChange = newValue.accountChange
-            accountPanel = newValue.accountPanel
-            accountPendingRemoval = newValue.accountPendingRemoval
-            accountPendingSwitch = newValue.accountPendingSwitch
+    func reduceAccountChange(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .signOutStarted:
+            state.accountChange = .signingOut
+            return .none
+
+        case .changeFailed:
+            state.accountChange = state.accountChange == .signingOut ? .signOutFailed : .failed
+            return .none
+
+        case .failureCleared:
+            switch state.accountChange {
+            case .failed: state.accountChange = .idle
+            case .signOutFailed: state.accountChange = .confirmingSignOut
+            case .idle, .confirmingSignOut, .signingOut, .leaving: break
+            }
+            return .none
+
+        case .changeResolved:
+            state.accountChange = .idle
+            return .none
+
+        case .lastAccountLeft:
+            state.accountChange = state.isSigningOut ? .leaving : .idle
+            state.accountPendingRemoval = nil
+            return .none
+
+        case let .switchDiscardPrompted(id):
+            state.accountPendingSwitch = id
+            return .none
+
+        case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutTapped, .confirmSignOutTapped,
+             .switchAccountTapped, .switchDiscardingChangesConfirmed, .switchDiscardingChangesCancelled,
+             .addAccountTapped, .removeAccountTapped, .removeAccountCancelled, .removeAccountConfirmed, .delegate:
+            return .none
         }
     }
 }

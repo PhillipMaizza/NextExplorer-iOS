@@ -91,7 +91,7 @@ struct MainTabSidebar: View {
 
     #if os(macOS)
         private var isAccountOpen: Bool {
-            store.settings.accountPanel.isOpen
+            store.settings.account.accountPanel.isOpen
         }
 
         private var sidebarProfile: some View {

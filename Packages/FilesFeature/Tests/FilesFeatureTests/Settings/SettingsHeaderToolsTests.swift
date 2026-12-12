@@ -41,7 +41,7 @@ struct SettingsHeaderToolsTests {
         let idle = settings()
         #expect(idle.headerTools(for: .accounts) == .addAccount(servers: idle.accountRows.servers, isDisabled: false))
 
-        let leaving = settings { $0.accountChange = .signingOut }
+        let leaving = settings { $0.account.accountChange = .signingOut }
         #expect(leaving.headerTools(for: .accounts) == .addAccount(
             servers: leaving.accountRows.servers,
             isDisabled: true

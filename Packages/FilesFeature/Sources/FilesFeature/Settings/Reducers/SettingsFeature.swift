@@ -21,8 +21,7 @@ public struct SettingsFeature {
     public struct State: Equatable {
         public var serverURL: URL
         public var user: User
-        public var accountChange = AccountChange.idle
-        public var accountPanel = AccountPanel.closed
+        var account = AccountSwitcherFeature.State()
 
         public enum AccountPanel: Equatable, Sendable {
             case closed
@@ -96,10 +95,6 @@ public struct SettingsFeature {
         /// actual switch / remove / add work is owned upstream (it needs `authClient`); this only
         /// renders the list and emits intent.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
-        /// Set when the user taps to sign an account out of the switcher, driving the confirm
-        /// dialog; cleared on cancel or confirm.
-        public var accountPendingRemoval: AccountSummary?
-        public var accountPendingSwitch: String?
         public var preferencesPhase: DataPhase = .idle
         public var removeAllDownloadsPhase: ConfirmPhase = .idle
         /// Checked independently of the Downloads tab's own state (which may never have
@@ -230,7 +225,7 @@ public struct SettingsFeature {
         Scope(state: \.security, action: \.security) {
             AccountSecurityFeature()
         }
-        Scope(state: \.accountContext, action: \.account) {
+        Scope(state: \.account, action: \.account) {
             AccountSwitcherFeature()
         }
         Scope(state: \.adminContext, action: \.admin) {

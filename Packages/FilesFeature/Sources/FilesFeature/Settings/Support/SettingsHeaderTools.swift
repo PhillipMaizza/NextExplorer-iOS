@@ -75,7 +75,7 @@ enum SettingsHeaderTools: Equatable {
 extension SettingsFeature.State {
     func headerTools(for category: SettingsCategory) -> SettingsHeaderTools {
         switch category {
-        case .accounts: .addAccount(servers: accountRows.servers, isDisabled: isSigningOut)
+        case .accounts: .addAccount(servers: accountRows.servers, isDisabled: account.isSigningOut)
         case .apiTokens: newTokenTools
         case .server: serverDetailsTools
         case .thumbnails: thumbnailTools

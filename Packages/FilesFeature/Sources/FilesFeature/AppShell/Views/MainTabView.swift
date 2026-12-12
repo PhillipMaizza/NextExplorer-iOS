@@ -132,7 +132,7 @@ public struct MainTabView: View {
         .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))
         .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
         .featureToast(
-            error: store.settings.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
+            error: store.settings.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
             extraBottomInset: Constants.toastTabBarClearance
         )
         .environment(\.routesToastsToPane, true)

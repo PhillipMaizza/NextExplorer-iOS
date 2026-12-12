@@ -22,7 +22,8 @@ struct AccountConfirmations: ViewModifier {
     #endif
 
     private var isPromptPending: Bool {
-        store.isConfirmingSignOut || store.accountPendingRemoval != nil || store.accountPendingSwitch != nil
+        store.account.isConfirmingSignOut || store.account.accountPendingRemoval != nil || store.account
+            .accountPendingSwitch != nil
             || store.security.changePassword != nil || store.security.twoFactor != nil
     }
 
@@ -83,7 +84,7 @@ struct AccountConfirmations: ViewModifier {
             confirmTitle: L10n.Settings.signOutButton,
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
-            isConfirmLoading: store.isSigningOut,
+            isConfirmLoading: store.account.isSigningOut,
             onConfirm: { store.send(.account(.confirmSignOutTapped)) },
             onDismiss: { store.send(.account(.cancelSignOutTapped)) }
         )
@@ -93,7 +94,7 @@ struct AccountConfirmations: ViewModifier {
         DSAlertSheet(
             icon: .signOut,
             title: L10n.Settings.accountSignOutTitle,
-            message: L10n.Settings.accountSignOutMessage(store.accountPendingRemoval?.displayName ?? ""),
+            message: L10n.Settings.accountSignOutMessage(store.account.accountPendingRemoval?.displayName ?? ""),
             confirmTitle: L10n.Settings.signOutButton,
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
@@ -123,13 +124,13 @@ struct AccountConfirmations: ViewModifier {
             .sheet(item: changePasswordSheet) { passwordStore in
                 RegularChangePasswordSheet(store: passwordStore) { store.send(.security(.changePassword(.dismiss))) }
             }
-            .dsAlert(isPresented: .shown(shouldShowPrompts && store.isConfirmingSignOut)) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.isConfirmingSignOut)) {
                 signOutSheet
             }
-            .dsAlert(isPresented: .shown(shouldShowPrompts && store.accountPendingRemoval != nil)) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.accountPendingRemoval != nil)) {
                 removeAccountSheet
             }
-            .dsAlert(isPresented: .shown(shouldShowPrompts && store.accountPendingSwitch != nil)) {
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.accountPendingSwitch != nil)) {
                 discardSwitchSheet
             }
         #if os(macOS)
@@ -155,11 +156,11 @@ private func confirmationsPreview(_ mutate: (inout SettingsFeature.State) -> Voi
 }
 
 #Preview("Sign out") {
-    confirmationsPreview { $0.accountChange = .confirmingSignOut }
+    confirmationsPreview { $0.account.accountChange = .confirmingSignOut }
 }
 
 #Preview("Sign out failed") {
-    confirmationsPreview { $0.accountChange = .signOutFailed }
+    confirmationsPreview { $0.account.accountChange = .signOutFailed }
 }
 
 #Preview("Change password") {

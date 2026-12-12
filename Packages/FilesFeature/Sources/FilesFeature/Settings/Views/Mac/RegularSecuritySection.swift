@@ -61,7 +61,7 @@ struct RegularSecuritySection: View {
                 )
             }
         }
-        .disabled(store.isSigningOut)
+        .disabled(store.account.isSigningOut)
     }
 
     private func actionButton(_ title: String, action: @escaping () -> Void) -> some View {

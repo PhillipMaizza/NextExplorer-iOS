@@ -36,11 +36,13 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state)
 
         await store.send(.account(.switchAccountTapped(TestValue.other)))
-        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
-        await store.send(.account(.switchDiscardingChangesCancelled)) { $0.accountPendingSwitch = nil }
+        await store.receive(\.account.delegate)
+        await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
+        await store.send(.account(.switchDiscardingChangesCancelled)) { $0.account.accountPendingSwitch = nil }
         await store.send(.account(.switchAccountTapped(TestValue.other)))
-        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
-        await store.send(.account(.switchDiscardingChangesConfirmed)) { $0.accountPendingSwitch = nil }
+        await store.receive(\.account.delegate)
+        await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
+        await store.send(.account(.switchDiscardingChangesConfirmed)) { $0.account.accountPendingSwitch = nil }
         await store.receive(\.account.delegate)
         await store.receive(\.delegate, .switchAccount(TestValue.other))
     }
@@ -64,6 +66,7 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
         #expect(state.hasUnsavedChanges(in: .users))
         let store = makeStore(state: state)
         await store.send(.account(.switchAccountTapped(TestValue.other)))
-        await store.receive(\.account.delegate) { $0.accountPendingSwitch = TestValue.other }
+        await store.receive(\.account.delegate)
+        await store.receive(\.account.switchDiscardPrompted) { $0.account.accountPendingSwitch = TestValue.other }
     }
 }

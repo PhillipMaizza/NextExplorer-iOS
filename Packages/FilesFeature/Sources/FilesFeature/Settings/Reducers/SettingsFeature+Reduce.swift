@@ -23,8 +23,7 @@ extension SettingsFeature {
 
         case let .account(.delegate(.switchRequested(id))):
             guard !state.hasUnsavedAdminChanges else {
-                state.accountPendingSwitch = id
-                return .none
+                return .send(.account(.switchDiscardPrompted(id)))
             }
             return .send(.delegate(.switchAccount(id)))
 
