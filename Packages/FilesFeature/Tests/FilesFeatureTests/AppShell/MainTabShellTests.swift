@@ -243,17 +243,22 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
+        await store.receive(\.browse.root.uploads.delegate.reviewWanted)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {
-            $0.browse.root.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
+            $0.browse.root.uploads.uploadReview = UploadReviewFeature.State(
+                serverURL: serverURL,
+                startingDestination: ""
+            )
         }
-        await store.receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploadReview?.preparingCount = 1 }
+        await store
+            .receive(\.browse.root.uploads.uploadReview) { $0.browse.root.uploads.uploadReview?.preparingCount = 1 }
         await store.receive(\.settings.preferences.preferencesResponse) {
             $0.settings.filePreferences.preferencesPhase = .loaded
         }
         await store.receive(\.browse.root.uploads.uploadReview) {
-            $0.browse.root.uploadReview?.preparingCount = 0
-            $0.browse.root.uploadReview?.staging = .failed
-            $0.browse.root.uploadReview?.skippedCount = 1
+            $0.browse.root.uploads.uploadReview?.preparingCount = 0
+            $0.browse.root.uploads.uploadReview?.staging = .failed
+            $0.browse.root.uploads.uploadReview?.skippedCount = 1
         }
     }
 

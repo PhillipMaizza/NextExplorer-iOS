@@ -52,7 +52,7 @@ struct DirectUploadTests {
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
-        #expect(store.state.uploadReview == nil)
+        #expect(store.state.uploads.uploadReview == nil)
     }
 
     @Test("A drop at the root has no folder to ask about: it goes to the root, no review sheet")
@@ -68,7 +68,7 @@ struct DirectUploadTests {
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
-        #expect(store.state.uploadReview == nil)
+        #expect(store.state.uploads.uploadReview == nil)
     }
 
     @Test("The upload button in a folder uploads to that folder")
@@ -84,7 +84,7 @@ struct DirectUploadTests {
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(\.delegate)
-        #expect(store.state.uploadReview == nil)
+        #expect(store.state.uploads.uploadReview == nil)
     }
 
     @Test("Only the upload button at the root asks where the files go")
@@ -97,14 +97,14 @@ struct DirectUploadTests {
         }
 
         await store.send(.uploads(.uploadSourcePicked(.documents([URL(fileURLWithPath: TestPath.tmpAPhoto)])))) {
-            $0.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
+            $0.uploads.uploadReview = UploadReviewFeature.State(serverURL: serverURL, startingDestination: "")
         }
         await store.receive(\.uploads.uploadReview.presented.stage) {
-            $0.uploadReview?.preparingCount = 1
+            $0.uploads.uploadReview?.preparingCount = 1
         }
         await store.receive(\.uploads.uploadReview.presented.filePrepared) {
-            $0.uploadReview?.files.append(photo)
-            $0.uploadReview?.preparingCount = 0
+            $0.uploads.uploadReview?.files.append(photo)
+            $0.uploads.uploadReview?.preparingCount = 0
         }
         await store.receive(\.uploads.uploadReview.presented.stagingBatchFinished)
     }

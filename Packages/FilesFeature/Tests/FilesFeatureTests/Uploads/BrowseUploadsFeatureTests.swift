@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
 import Foundation
+import ShareUploads
 import Testing
 import TestUtils
 
@@ -10,13 +11,8 @@ import TestUtils
 struct BrowseUploadsFeatureTests {
     private let scan = URL(fileURLWithPath: TestPath.tmpAPhoto)
 
-    private func state(hasPreview: Bool = false) -> BrowseUploadsFeature.State {
-        BrowseUploadsFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            access: BrowseTestSupport.fullAccess,
-            hasPreview: hasPreview
-        )
+    private func state() -> BrowseUploadsFeature.State {
+        BrowseUploadsFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
     }
 
     private nonisolated func picked(_ id: UUID) -> PickedFile {
@@ -47,12 +43,12 @@ struct BrowseUploadsFeatureTests {
         }
     }
 
-    @Test("Shared files under an open preview ask the screen to close it before the review opens")
-    func sharedFilesUnderAPreviewAskForItToClose() async {
-        let store = store(state(hasPreview: true))
+    @Test("Shared files ask the screen to open the review, which may first have to close a preview")
+    func sharedFilesAskForTheReview() async {
+        let store = store(state())
 
         await store.send(.receiveSharedFiles([scan]))
-        await store.receive(.delegate(.closePreviewFirst([scan], startingAt: nil)))
+        await store.receive(.delegate(.reviewWanted([scan], startingAt: nil)))
     }
 
     @Test("Shared files with no preview open the review in the folder on screen")
@@ -60,8 +56,7 @@ struct BrowseUploadsFeatureTests {
         let file = picked(UUID(0))
         let store = store(state(), staged: [file])
 
-        await store.send(.receiveSharedFiles([scan]))
-        await store.receive(.reviewSharedFiles([scan], startingAt: nil)) {
+        await store.send(.reviewSharedFiles([scan], startingAt: nil)) {
             $0.uploadReview = UploadReviewFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
                 startingDestination: TestFolder.docs
@@ -109,13 +104,81 @@ struct BrowseUploadsFeatureTests {
         )])))
     }
 
-    @Test("Files dropped on a folder this screen cannot upload to are never staged", arguments: [false, true])
-    func aRefusedDropIsNeverStaged(isFolder: Bool) async {
-        var refused = state()
-        refused.access = isFolder ? BrowseTestSupport.readOnlyAccess : BrowseTestSupport.fullAccess
-        let target = isFolder ? BrowseFixtures.folder(TestFolder.archive) : BrowseFixtures.file(TestFile.aText)
-        let store = store(refused)
+    @Test("Files dropped on a file are never staged, and on a folder the screen is asked whether it takes them")
+    func aDropOnAFolderAsksTheScreen() async {
+        let store = store(state())
+        let folder = BrowseFixtures.folder(TestFolder.archive)
 
-        await store.send(.filesDroppedOnFolder([scan], folder: target))
+        await store.send(.filesDroppedOnFolder([scan], folder: BrowseFixtures.file(TestFile.aText)))
+        await store.send(.filesDroppedOnFolder([scan], folder: folder))
+        await store.receive(.delegate(.folderDropWanted([scan], folder: folder)))
+    }
+
+    @Test("A drop the screen allows is staged and requested into that folder")
+    func anAllowedDropIsStagedAndRequested() async {
+        let file = picked(UUID(0))
+        let folder = BrowseFixtures.folder(TestFolder.archive)
+        let store = store(state(), staged: [file])
+
+        await store.send(.folderDropAllowed([scan], folder: folder))
+        await store.receive(\.directUploadStaged)
+        await store.receive(\.delegate.uploadRequested)
+    }
+
+    @Test("Nothing picked or dropped is ignored, so no review opens and nothing is staged")
+    func nothingPickedOrDroppedIsIgnored() async {
+        let store = store(state())
+
+        await store.send(.uploadSourcePicked(.documents([])))
+        await store.send(.filesDropped([]))
+        await store.send(.receiveSharedFiles([]))
+    }
+
+    @Test("Files shared in while a review is open join that review instead of opening another")
+    func sharedFilesJoinAnOpenReview() async {
+        let file = picked(UUID(0))
+        var initial = state()
+        initial.uploadReview = UploadReviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            startingDestination: TestFolder.docs
+        )
+        let store = store(initial, staged: [file])
+        store.dependencies.uploadDefaults = .inMemory([:], activeAccountID: "account")
+
+        await store.send(.receiveSharedFiles([scan]))
+        await store.receive(\.uploadReview.presented.stage) { $0.uploadReview?.preparingCount = 1 }
+        await store.receive(\.uploadReview.presented.filePrepared) {
+            $0.uploadReview?.files = [file]
+            $0.uploadReview?.preparingCount = 0
+        }
+        await store.receive(\.uploadReview.presented.stagingBatchFinished)
+    }
+
+    @Test("Shared files go straight to the folder the account uploads to without asking")
+    func sharedFilesGoStraightToTheDefaultFolder() async {
+        let file = picked(UUID(0))
+        let store = store(state(), staged: [file])
+        store.dependencies.uploadDefaults = .inMemory(
+            ["account": UploadDefaults(folderPath: TestFolder.archive, shouldUploadWithoutAsking: true)],
+            activeAccountID: "account"
+        )
+
+        await store.send(.receiveSharedFiles([scan]))
+        await store.receive(\.directUploadStaged)
+        await store.receive(\.delegate.uploadRequested)
+    }
+
+    @Test("A confirmed review with no files or no destination closes and requests nothing")
+    func aConfirmedEmptyReviewRequestsNothing() async {
+        var initial = state()
+        initial.uploadReview = UploadReviewFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            startingDestination: TestFolder.docs
+        )
+        let store = store(initial)
+
+        await store.send(.uploadReview(.presented(.delegate(.confirmed(files: [], destination: TestFolder.docs))))) {
+            $0.uploadReview = nil
+        }
     }
 }

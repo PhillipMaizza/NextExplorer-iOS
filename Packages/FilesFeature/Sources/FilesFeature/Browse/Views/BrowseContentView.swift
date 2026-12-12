@@ -88,7 +88,7 @@ struct BrowseContentView: View {
     var body: some View {
         browsingContent
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomSafeInset = $0 }
-            .dsSheet(item: $store.scope(state: \.uploadReview, action: \.uploads.uploadReview)) { reviewStore in
+            .dsSheet(item: $store.scope(state: \.uploads.uploadReview, action: \.uploads.uploadReview)) { reviewStore in
                 UploadReviewView(store: reviewStore)
             }
             .dsSheet(item: $store.scope(state: \.permissions, action: \.permissions)) { permissionsStore in

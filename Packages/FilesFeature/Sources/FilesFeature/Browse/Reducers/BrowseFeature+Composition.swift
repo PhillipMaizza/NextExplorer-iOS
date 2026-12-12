@@ -121,7 +121,7 @@ extension BrowseFeature {
         #if os(iOS)
             Scope(state: \.infoSheetVersions, action: \.infoSheetVersions) { VersionsFeature() }
         #endif
-        Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
+        Scope(state: \.uploads, action: \.uploads) { BrowseUploadsFeature() }
         Scope(state: \.folderSizing, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offline, action: \.offline) { BrowseOfflineFeature() }
         Reduce(claimStart)

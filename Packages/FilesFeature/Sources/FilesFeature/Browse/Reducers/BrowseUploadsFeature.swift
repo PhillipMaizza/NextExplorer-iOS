@@ -7,12 +7,10 @@ import ShareUploads
 
 @Reducer
 public struct BrowseUploadsFeature {
-    public struct State: Equatable {
-        @PresentationState var uploadReview: UploadReviewFeature.State?
-        var serverURL: URL
-        var directoryPath: String
-        var access: FileAccess?
-        var hasPreview: Bool
+    public struct State: Equatable, Sendable {
+        @PresentationState public var uploadReview: UploadReviewFeature.State?
+        let serverURL: URL
+        let directoryPath: String
     }
 
     public enum Action: Equatable, Sendable {
@@ -21,6 +19,7 @@ public struct BrowseUploadsFeature {
         case filesDroppedOnFolder([URL], folder: FileItem)
         case receiveSharedFiles([URL])
         case reviewSharedFiles([URL], startingAt: String?)
+        case folderDropAllowed([URL], folder: FileItem)
         case directUploadStaged([PickedFile], destination: String, requested: Int)
         case uploadReview(PresentationAction<UploadReviewFeature.Action>)
         case delegate(Delegate)
@@ -29,7 +28,8 @@ public struct BrowseUploadsFeature {
         public enum Delegate: Equatable, Sendable {
             case uploadRequested([PendingUpload])
             case stagingFailed
-            case closePreviewFirst([URL], startingAt: String?)
+            case reviewWanted([URL], startingAt: String?)
+            case folderDropWanted([URL], folder: FileItem)
         }
     }
 
@@ -66,9 +66,10 @@ public struct BrowseUploadsFeature {
                 : openUploadReview(.documents(urls), state: &state)
 
         case let .filesDroppedOnFolder(urls, folder):
-            guard folder.isDirectory, !urls.isEmpty, state.access?.canUpload ?? false else {
-                return BrowseDropHandler.discardStagedFiles(urls)
-            }
+            guard folder.isDirectory, !urls.isEmpty else { return BrowseDropHandler.discardStagedFiles(urls) }
+            return .send(.delegate(.folderDropWanted(urls, folder: folder)))
+
+        case let .folderDropAllowed(urls, folder):
             return stageDirectUpload(urls, destination: folder.id)
 
         case let .directUploadStaged(files, destination, _):
@@ -91,10 +92,7 @@ public struct BrowseUploadsFeature {
             if state.uploadReview != nil {
                 return .send(.uploadReview(.presented(.stage(.documents(urls)))))
             }
-            guard !state.hasPreview else {
-                return .send(.delegate(.closePreviewFirst(urls, startingAt: defaults.folderPath)))
-            }
-            return .send(.reviewSharedFiles(urls, startingAt: defaults.folderPath))
+            return .send(.delegate(.reviewWanted(urls, startingAt: defaults.folderPath)))
 
         case let .reviewSharedFiles(urls, startingAt):
             return openUploadReview(.documents(urls), startingAt: startingAt, state: &state)
@@ -111,7 +109,8 @@ public struct BrowseUploadsFeature {
             let uploadStaging = uploadStaging
             return .run { _ in await uploadStaging.discard(staged) }
 
-        case .uploadSourcePicked, .filesDropped, .filesDroppedOnFolder, .directUploadStaged, .uploadReview, .delegate:
+        case .uploadSourcePicked, .filesDropped, .filesDroppedOnFolder, .folderDropAllowed, .directUploadStaged,
+             .uploadReview, .delegate:
             return .none
         }
     }
@@ -154,20 +153,5 @@ public struct BrowseUploadsFeature {
             let renamed = files.map { UploadedFolder.renamed($0, reserved: reserved) }
             await send(.delegate(.uploadRequested(UploadedFolder.pending(renamed, destination: destination))))
         }
-    }
-}
-
-extension BrowseFeature.State {
-    var uploadsContext: BrowseUploadsFeature.State {
-        get {
-            BrowseUploadsFeature.State(
-                uploadReview: uploadReview,
-                serverURL: serverURL,
-                directoryPath: directoryPath,
-                access: access,
-                hasPreview: previewItem != nil
-            )
-        }
-        set { uploadReview = newValue.uploadReview }
     }
 }

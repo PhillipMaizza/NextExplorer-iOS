@@ -272,6 +272,8 @@ struct BrowseDropReducerTests {
         }
 
         await store.send(.uploads(.filesDroppedOnFolder([url], folder: archive)))
+        await store.receive(\.uploads.delegate.folderDropWanted)
+        await store.receive(\.uploads.folderDropAllowed)
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested([
@@ -292,6 +294,7 @@ struct BrowseDropReducerTests {
         let store = BrowseFixtures.store(state(items: [archive], access: access(canUpload: false)))
 
         await store.send(.uploads(.filesDroppedOnFolder([staged], folder: archive)))
+        await store.receive(\.uploads.delegate.folderDropWanted)
         await store.finish()
 
         #expect(!FileManager.default.fileExists(atPath: staged.path))

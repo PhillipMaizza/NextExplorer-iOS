@@ -56,7 +56,7 @@ public extension BrowseFeature {
         @Shared(.inMemory(FileUndoEntry.sharedKey)) public var undoStack: [FileUndoEntry] = []
         @Shared(.inMemory(FileUndoEntry.redoSharedKey)) public var redoStack: [FileUndoEntry] = []
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
-        @Presents public var uploadReview: UploadReviewFeature.State?
+        public var uploads: BrowseUploadsFeature.State
         @Presents public var permissions: PermissionsFeature.State?
         @Presents public var officeEditor: OfficeEditorFeature.State?
         @Presents var archiveBrowser: ArchiveBrowserFeature.State?
@@ -93,6 +93,7 @@ public extension BrowseFeature {
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             offline = BrowseOfflineFeature.State(cacheScope: cacheScope, directoryPath: directoryPath)
+            uploads = BrowseUploadsFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             search = .init(serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath)
             preview = BrowsePreviewFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)

@@ -20,7 +20,7 @@ extension AppSuites {
             _ state: inout AppFeature.State,
             _ update: (inout UploadReviewFeature.State?) -> Void
         ) {
-            state.destination.modify(\.authenticated) { update(&$0.mainTab.browse.root.uploadReview) }
+            state.destination.modify(\.authenticated) { update(&$0.mainTab.browse.root.uploads.uploadReview) }
         }
 
         @Test("Files shared in while signed out wait in the inbox")
@@ -56,6 +56,7 @@ extension AppSuites {
             await store.receive(\.destination.authenticated.mainTab.sharedFilesReceived)
             await store.receive(\.destination.authenticated.mainTab.browse.receiveSharedFiles)
             await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.receiveSharedFiles)
+            await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.delegate.reviewWanted)
             await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.reviewSharedFiles) {
                 updateReview(&$0) {
                     $0 = UploadReviewFeature.State(serverURL: AppFixtures.serverA, startingDestination: "")

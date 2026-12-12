@@ -293,7 +293,7 @@ struct BrowseMoveAndUploadReviewTests {
     func confirmingTheReviewSheetEnqueuesWithTheChosenDestination() async {
         var state = makeState()
         let files = [picked(TestFile.aPhoto, id: UUID(0)), picked(TestFile.bText, id: UUID(1))]
-        state.uploadReview = UploadReviewFeature.State(
+        state.uploads.uploadReview = UploadReviewFeature.State(
             serverURL: BrowseTestSupport.serverURL,
             files: files,
             startingDestination: SampleName.documents
@@ -304,7 +304,7 @@ struct BrowseMoveAndUploadReviewTests {
             files: files,
             destination: "Documents/Trips"
         )))))) {
-            $0.uploadReview = nil
+            $0.uploads.uploadReview = nil
         }
         await store.receive(\.uploads.delegate.uploadRequested)
         await store.receive(.delegate(.uploadRequested([

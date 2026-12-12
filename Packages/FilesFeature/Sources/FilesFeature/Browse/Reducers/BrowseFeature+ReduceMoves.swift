@@ -45,11 +45,13 @@ extension BrowseFeature {
             state.fileActionErrorMessage = L10n.Uploads.stagingFailed
             return .none
 
-        case let .uploads(.delegate(.closePreviewFirst(urls, startingAt))):
-            return .concatenate(
-                .send(.previewDismissed),
-                .send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
-            )
+        case let .uploads(.delegate(.reviewWanted(urls, startingAt))):
+            let review = Effect<Action>.send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
+            return state.previewItem == nil ? review : .concatenate(.send(.previewDismissed), review)
+
+        case let .uploads(.delegate(.folderDropWanted(urls, folder))):
+            guard state.access?.canUpload ?? false else { return BrowseDropHandler.discardStagedFiles(urls) }
+            return .send(.uploads(.folderDropAllowed(urls, folder: folder)))
 
         case .uploads:
             return .none
