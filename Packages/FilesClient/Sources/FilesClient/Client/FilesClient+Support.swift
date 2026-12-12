@@ -31,3 +31,9 @@ public extension FilesClient {
     /// Show more) is a decision already made and never waits.
     static let searchDebounce: Duration = .milliseconds(350)
 }
+
+public extension FilesClient {
+    func isPersonalSpaceOffered(_ serverURL: URL) async -> Bool {
+        await (try? serverFeatures(serverURL))?.isPersonalEnabled == true
+    }
+}
