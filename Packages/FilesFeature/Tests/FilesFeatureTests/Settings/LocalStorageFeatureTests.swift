@@ -86,9 +86,9 @@ struct LocalStorageFeatureTests {
     func theResponsesFillInTheSizes() async {
         let store = makeStore()
 
-        await store.send(.hasDownloadsResponse(false)) { $0.hasDownloads = false }
-        await store.send(.downloadsSizeResponse(5)) { $0.downloadsSize = 5 }
-        await store.send(.cacheSizeResponse(7)) { $0.cacheSize = 7 }
+        await store.send(.hasDownloadsResponse(false, epoch: 0)) { $0.hasDownloads = false }
+        await store.send(.downloadsSizeResponse(5, epoch: 0)) { $0.downloadsSize = 5 }
+        await store.send(.cacheSizeResponse(7, epoch: 0)) { $0.cacheSize = 7 }
     }
 
     @Test
@@ -111,7 +111,10 @@ struct LocalStorageFeatureTests {
             $0.localDownloadStore.delete = { url in deleted.withValue { $0.append(url) } }
         }
 
-        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.send(.removeAllDownloadsConfirmed) {
+            $0.removeAllDownloadsPhase = .running
+            $0.downloadsEpoch = 1
+        }
         await store.receive(\.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
             $0.hasDownloads = false
@@ -136,7 +139,10 @@ struct LocalStorageFeatureTests {
             }
         }
 
-        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.send(.removeAllDownloadsConfirmed) {
+            $0.removeAllDownloadsPhase = .running
+            $0.downloadsEpoch = 1
+        }
         await store.receive(\.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
             $0.hasDownloads = false
@@ -152,7 +158,10 @@ struct LocalStorageFeatureTests {
             $0.localDownloadStore.list = { _ in throw FilesClientError.offline }
         }
 
-        await store.send(.removeAllDownloadsConfirmed) { $0.removeAllDownloadsPhase = .running }
+        await store.send(.removeAllDownloadsConfirmed) {
+            $0.removeAllDownloadsPhase = .running
+            $0.downloadsEpoch = 1
+        }
         await store.receive(\.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
             $0.hasDownloads = false
@@ -176,9 +185,12 @@ struct LocalStorageFeatureTests {
             $0.localThumbnailStore.clearScope = { scope in thumbnailClears.withValue { $0.append(scope) } }
             $0.previewCacheStore.clearAccount = { scope in previewClears.withValue { $0.append(scope) } }
         }
-        await store.send(.cacheSizeResponse(4096)) { $0.cacheSize = 4096 }
+        await store.send(.cacheSizeResponse(4096, epoch: 0)) { $0.cacheSize = 4096 }
 
-        await store.send(.clearCacheConfirmed) { $0.clearCachePhase = .running }
+        await store.send(.clearCacheConfirmed) {
+            $0.clearCachePhase = .running
+            $0.cacheEpoch = 1
+        }
         await store.receive(\.clearCacheResponse) {
             $0.clearCachePhase = .idle
             $0.cacheSize = 0
@@ -186,6 +198,45 @@ struct LocalStorageFeatureTests {
 
         #expect(previewClears.value == [scope])
         #expect(thumbnailClears.value == [scope])
+    }
+
+    @Test
+    func aCacheSizeReadFromBeforeTheClearNeverBringsTheOldSizeBack() async {
+        let store = makeStore(clearCachePhase: .confirming) {
+            $0.previewCacheStore.clearAccount = { _ in }
+        }
+        await store.send(.cacheSizeResponse(4096, epoch: 0)) { $0.cacheSize = 4096 }
+        await store.send(.clearCacheConfirmed) {
+            $0.clearCachePhase = .running
+            $0.cacheEpoch = 1
+        }
+        await store.receive(\.clearCacheResponse) {
+            $0.clearCachePhase = .idle
+            $0.cacheSize = 0
+        }
+
+        await store.send(.cacheSizeResponse(4096, epoch: 0))
+        await store.send(.cacheSizeResponse(512, epoch: 1)) { $0.cacheSize = 512 }
+    }
+
+    @Test
+    func aDownloadsReadFromBeforeTheRemovalNeverBringsTheOldFilesBack() async {
+        let store = makeStore(removeAllDownloadsPhase: .confirming) {
+            $0.localDownloadStore.list = { _ in [] }
+        }
+        await store.send(.removeAllDownloadsConfirmed) {
+            $0.removeAllDownloadsPhase = .running
+            $0.downloadsEpoch = 1
+        }
+        await store.receive(\.removeAllDownloadsResponse) {
+            $0.removeAllDownloadsPhase = .idle
+            $0.hasDownloads = false
+        }
+        await store.receive(\.delegate, .allDownloadsRemoved)
+
+        await store.send(.hasDownloadsResponse(true, epoch: 0))
+        await store.send(.downloadsSizeResponse(30, epoch: 0))
+        await store.send(.downloadsSizeResponse(5, epoch: 1)) { $0.downloadsSize = 5 }
     }
 
     @Test(

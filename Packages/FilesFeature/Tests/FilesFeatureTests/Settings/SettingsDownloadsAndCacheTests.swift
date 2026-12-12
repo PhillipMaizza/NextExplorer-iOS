@@ -45,6 +45,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
 
         await store.send(.storage(.removeAllDownloadsConfirmed)) {
             $0.storage.removeAllDownloadsPhase = .running
+            $0.storage.downloadsEpoch = 1
         }
         await store.receive(\.storage.removeAllDownloadsResponse) {
             $0.storage.removeAllDownloadsPhase = .idle
@@ -81,6 +82,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
 
         await store.send(.storage(.removeAllDownloadsConfirmed)) {
             $0.storage.removeAllDownloadsPhase = .running
+            $0.storage.downloadsEpoch = 1
         }
         await store.receive(\.storage.removeAllDownloadsResponse) {
             $0.storage.removeAllDownloadsPhase = .idle
@@ -109,6 +111,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
 
         await store.send(.storage(.clearCacheConfirmed)) {
             $0.storage.clearCachePhase = .running
+            $0.storage.cacheEpoch = 1
         }
         await store.receive(\.storage.clearCacheResponse) {
             $0.storage.clearCachePhase = .idle
