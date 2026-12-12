@@ -324,3 +324,26 @@ struct LockFeatureTests {
         await store.send(.signOutCancelled)
     }
 }
+
+@MainActor
+@Suite("Lock screen hover", .isolatedDependencies)
+struct LockHoverTests {
+    @Test("Hovering an account row or the add row is remembered, and leaving clears it")
+    func hoverFollowsThePointer() async {
+        let account = AccountSummary(
+            id: TestAccount.username,
+            username: TestAccount.username,
+            serverURL: URL(fileURLWithPath: "/"),
+            isActive: true,
+            email: nil,
+            authMode: .local,
+            requireSignIn: RequireSignIn(),
+            isLocked: true
+        )
+        let store = TestStore(initialState: LockFeature.State(account: account)) { LockFeature() }
+
+        await store.send(.hoverChanged(.account(account.id))) { $0.hovered = .account(account.id) }
+        await store.send(.hoverChanged(.addAccount)) { $0.hovered = .addAccount }
+        await store.send(.hoverChanged(nil)) { $0.hovered = nil }
+    }
+}
