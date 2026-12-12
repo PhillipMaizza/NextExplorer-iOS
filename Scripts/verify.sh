@@ -12,6 +12,7 @@ checks() {
   python3 Scripts/check-test-determinism.py
   for test in Scripts/test_*.py; do python3 "$test"; done
   python3 Scripts/check-house-rules.py --base origin/main
+  python3 Scripts/check-action-coverage.py
 }
 
 # One workspace and one DerivedData per platform, as CI does: a module built through a project
