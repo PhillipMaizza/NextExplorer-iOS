@@ -74,13 +74,28 @@ struct BrowseStateSetsTests {
         roundTrip(testCase, all: Constants.allTraits, in: \.previewTraits)
     }
 
-    @Test("Each name sheet flag reads only its own sheet", arguments: [nil, State.NameSheet.newFolder, .newFile])
-    func nameSheet(_ sheet: State.NameSheet?) {
-        var state = BrowseFixtures.state()
-        state.newItem.nameSheet = sheet
+    struct NameSheetCase: Sendable {
+        let current: State.NameSheet?
+        let sheet: State.NameSheet
+        let value: Bool
+        let expected: State.NameSheet?
+    }
 
-        #expect(state.isNewFolderSheetPresented == (sheet == .newFolder))
-        #expect(state.isNewFileSheetPresented == (sheet == .newFile))
+    @Test("Each name sheet flag drives its own sheet and leaves the other one's", arguments: [
+        NameSheetCase(current: .newFile, sheet: .newFolder, value: true, expected: .newFolder),
+        NameSheetCase(current: .newFile, sheet: .newFolder, value: false, expected: .newFile),
+        NameSheetCase(current: .newFolder, sheet: .newFile, value: true, expected: .newFile),
+        NameSheetCase(current: .newFolder, sheet: .newFile, value: false, expected: .newFolder),
+    ])
+    func nameSheet(_ testCase: NameSheetCase) {
+        var state = BrowseFixtures.state()
+        state.newItem.nameSheet = testCase.current
+
+        state.newItem.nameSheet[presenting: testCase.sheet] = testCase.value
+
+        #expect(state.newItem.nameSheet == testCase.expected)
+        #expect(state.isNewFolderSheetPresented == (testCase.expected == .newFolder))
+        #expect(state.isNewFileSheetPresented == (testCase.expected == .newFile))
     }
 
     @Test("A bulk delete that starts during a create hands back only its own work when both end")
