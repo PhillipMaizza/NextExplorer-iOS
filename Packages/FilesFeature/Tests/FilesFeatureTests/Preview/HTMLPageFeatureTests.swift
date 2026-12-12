@@ -43,7 +43,7 @@ struct HTMLPageFeatureTests {
             }
         }
         let request = HTMLPageFeature.Request(cacheKey: TestID.name(), html: Constants.pageWithAsset) { _ in
-            for await _ in AsyncStream<Void> { _ in } {}
+            for await _ in (AsyncStream<Void> { _ in }) {}
             return nil
         }
         let task = await store.send(.stageRequested(request))

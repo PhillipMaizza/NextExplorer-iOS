@@ -176,7 +176,7 @@ public struct BrowseDeleteFeature {
         switch action {
         case let .deleteResponse(.success(result)):
             state.inFlight.remove(.fileAction)
-            return .send(.delegate(.deleted(result)), animation: DSMotion.listDiff)
+            return .run { send in await send(.delegate(.deleted(result)), animation: DSMotion.listDiff) }
 
         case let .deleteResponse(.failure(error)):
             state.inFlight.remove(.fileAction)
@@ -195,7 +195,7 @@ public struct BrowseDeleteFeature {
         case let .bulkDeleteResponse(.success(result)):
             state.inFlight.remove(.bulkAction)
             state.bulkDeleteProgress = nil
-            return .send(.delegate(.bulkDeleted(result)), animation: DSMotion.listDiff)
+            return .run { send in await send(.delegate(.bulkDeleted(result)), animation: DSMotion.listDiff) }
 
         case let .bulkDeleteResponse(.failure(error)):
             state.inFlight.remove(.bulkAction)
