@@ -67,6 +67,21 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
         await store.receive(\.browse.newFolderInVisibleFolder)
     }
 
+    @Test("New File is ignored outside Browse")
+    func newFileRequestedIsIgnoredOutsideBrowse() async {
+        let store = makeStore(makeState { $0.selectedTab = .favorites })
+
+        await store.send(.newFileRequested)
+    }
+
+    @Test("New File at the Browse root is forwarded and then refused, the root is not writable")
+    func newFileRequestedForwardsToBrowse() async {
+        let store = makeStore()
+
+        await store.send(.newFileRequested)
+        await store.receive(\.browse.newFileInVisibleFolder)
+    }
+
     #if os(macOS)
         @Test("A folder stack popping while another section is shown is ignored")
         func aFolderStackPopWhileAnotherSectionIsShownIsIgnored() async {
