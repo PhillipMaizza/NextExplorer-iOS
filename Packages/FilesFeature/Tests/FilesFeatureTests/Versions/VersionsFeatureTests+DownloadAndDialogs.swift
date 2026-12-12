@@ -100,3 +100,66 @@ extension VersionsFeatureTests {
         #expect(store.state.renameDraft.count == FileVersion.maxLabelLength)
     }
 }
+
+extension VersionsFeatureTests {
+    private struct Projection: Equatable {
+        let restore: Bool
+        let delete: Bool
+        let rename: String?
+        let text: Bool
+        let replacement: Bool
+        let deleteAll: Bool
+    }
+
+    private func projection(of dialog: VersionsDialog?) -> Projection {
+        var state = VersionsFeature.State()
+        state.dialog = dialog
+        return Projection(
+            restore: state.versionToRestore != nil,
+            delete: state.versionToDelete != nil,
+            rename: state.versionToRename == nil ? nil : state.renameDraft,
+            text: state.textPreview != nil,
+            replacement: state.replacement != nil,
+            deleteAll: state.isConfirmingDeleteAll
+        )
+    }
+
+    @Test("Each open dialog shows up in exactly one of the state's views of it, and no dialog in none")
+    func aDialogIsSeenThroughItsOwnProjectionOnly() {
+        let none = Projection(
+            restore: false,
+            delete: false,
+            rename: nil,
+            text: false,
+            replacement: false,
+            deleteAll: false
+        )
+        let preview = VersionTextPreview(id: "v", title: "t", content: "c", isTruncated: false)
+
+        #expect(projection(of: nil) == none)
+        #expect(projection(of: .restore(Self.sampleVersion, target: nil)) == Projection(
+            restore: true, delete: false, rename: nil, text: false, replacement: false, deleteAll: false
+        ))
+        #expect(projection(of: .delete(Self.sampleVersion)) == Projection(
+            restore: false, delete: true, rename: nil, text: false, replacement: false, deleteAll: false
+        ))
+        #expect(projection(of: .rename(Self.sampleVersion, draft: "draft")) == Projection(
+            restore: false, delete: false, rename: "draft", text: false, replacement: false, deleteAll: false
+        ))
+        #expect(projection(of: .text(preview)) == Projection(
+            restore: false, delete: false, rename: nil, text: true, replacement: false, deleteAll: false
+        ))
+        #expect(projection(of: .replace(VersionReplacement(version: Self.sampleVersion, targetPath: "a"))) ==
+            Projection(
+                restore: false,
+                delete: false,
+                rename: nil,
+                text: false,
+                replacement: true,
+                deleteAll: false
+            ))
+        #expect(projection(of: .deleteAll) == Projection(
+            restore: false, delete: false, rename: nil, text: false, replacement: false, deleteAll: true
+        ))
+    }
+}
