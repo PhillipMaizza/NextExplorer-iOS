@@ -72,8 +72,8 @@ struct PreviewHostActions: ViewModifier {
                 BrowseDeleteCopy.alert(
                     title: BrowseDeleteCopy.title(confirming: host.deleteConfirmationItem),
                     check: host.deleteImpactCheck,
-                    onConfirm: { host.send(.delete(.deleteConfirmed)) },
-                    onDeletePermanently: { host.send(.delete(.deletePermanentlyConfirmed)) },
+                    onConfirm: { host.send(.delete(.deleteConfirmed(permanent: false))) },
+                    onDeletePermanently: { host.send(.delete(.deleteConfirmed(permanent: true))) },
                     onDismiss: { host.send(.delete(.deleteCancelled)) }
                 )
             }

@@ -90,7 +90,7 @@ struct BrowseDeleteToTrashTests {
             }
         }
 
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -123,7 +123,7 @@ struct BrowseDeleteToTrashTests {
             }
         }
 
-        await store.send(.delete(.deletePermanentlyConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: true))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)
@@ -183,7 +183,7 @@ struct BrowseDeleteToTrashTests {
             $0.filesClient.deleteItems = { _, items, permanent, _ in answer(items, permanent) }
         }
 
-        await store.send(.bulkDeleteConfirmed)
+        await store.send(.bulkDeleteConfirmed(permanent: false))
         await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
@@ -240,8 +240,8 @@ struct BrowseDeleteToTrashTests {
             }
         }
 
-        await store.send(.bulkDeletePermanentlyConfirmed)
-        await store.receive(\.delete.bulkDeletePermanentlyConfirmed) {
+        await store.send(.bulkDeleteConfirmed(permanent: true))
+        await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.bulkAction)
@@ -273,7 +273,7 @@ struct BrowseDeleteToTrashTests {
             ) }) }
         }
 
-        await store.send(.delete(.deleteConfirmed)) {
+        await store.send(.delete(.deleteConfirmed(permanent: false))) {
             $0.isPerformingFileAction = true
             $0.delete.phase = .idle
             $0.delete.inFlight.insert(.fileAction)

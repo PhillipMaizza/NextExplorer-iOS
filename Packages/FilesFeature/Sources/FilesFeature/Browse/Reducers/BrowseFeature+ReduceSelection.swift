@@ -51,11 +51,8 @@ extension BrowseFeature {
             // The server stops where it was: what it already removed is gone, so read the folder again.
             return .merge(.send(.delete(.bulkDeleteStopped)), load(&state))
 
-        case .bulkDeleteConfirmed:
-            return .send(.delete(.bulkDeleteConfirmed(screenWork: state.inFlight)))
-
-        case .bulkDeletePermanentlyConfirmed:
-            return .send(.delete(.bulkDeletePermanentlyConfirmed(screenWork: state.inFlight)))
+        case let .bulkDeleteConfirmed(permanent):
+            return .send(.delete(.bulkDeleteConfirmed(permanent: permanent, screenWork: state.inFlight)))
 
         case .keptDeletePermanentlyConfirmed:
             return .send(.delete(.keptDeletePermanentlyConfirmed(screenWork: state.inFlight)))

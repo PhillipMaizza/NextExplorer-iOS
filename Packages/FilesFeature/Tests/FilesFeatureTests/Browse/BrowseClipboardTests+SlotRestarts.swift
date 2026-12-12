@@ -72,7 +72,7 @@ extension BrowseClipboardTests {
                 $0.transfer.phase = .running(self.duplicateRetry, progress: 0)
             }
         case .delete:
-            await store.send(.delete(.deleteConfirmed)) {
+            await store.send(.delete(.deleteConfirmed(permanent: false))) {
                 $0.delete.phase = .idle
                 $0.isPerformingFileAction = true
             }
@@ -135,7 +135,7 @@ extension BrowseClipboardTests {
         state.delete.inFlight = [.fileAction]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.delete(.deleteConfirmed))
+        await store.send(.delete(.deleteConfirmed(permanent: false)))
         #expect(!store.state.isPerformingFileAction)
     }
 

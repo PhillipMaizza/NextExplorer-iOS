@@ -118,7 +118,7 @@ struct BrowseSelectionTests {
             }
         }
 
-        await store.send(.bulkDeleteConfirmed)
+        await store.send(.bulkDeleteConfirmed(permanent: false))
         await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
@@ -162,7 +162,7 @@ struct BrowseSelectionTests {
         }
         #expect(store.state.selectedItems.map(\.id) == [folder.id, file.id])
 
-        await store.send(.bulkDeleteConfirmed)
+        await store.send(.bulkDeleteConfirmed(permanent: false))
         await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
@@ -205,7 +205,7 @@ struct BrowseSelectionTests {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.bulkDeleteConfirmed)
+        await store.send(.bulkDeleteConfirmed(permanent: false))
         await store.receive(\.delete.bulkDeleteConfirmed) {
             $0.isBulkActionInFlight = true
             $0.delete.phase = .idle
