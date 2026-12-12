@@ -139,13 +139,7 @@ public struct PermissionsFeature {
                 return .none
 
             case let .toggle(scope, right):
-                var rights = state.grid[scope] ?? []
-                if rights.contains(right) {
-                    rights.remove(right)
-                } else {
-                    rights.insert(right)
-                }
-                state.grid[scope] = rights
+                state.grid[scope, default: []].formSymmetricDifference([right])
                 state.numericDraft = state.octalString
                 state.actionError = nil
                 return .none
