@@ -30,20 +30,19 @@ extension BrowseClipboardTests {
 
         await store.send(.pasteTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
+            $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
         }
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .failed(pasteRetry(shouldClearClipboard: true))
-            $0.transferErrorMessage = "Nope."
+            $0.transfer.phase = .failed(pasteRetry(shouldClearClipboard: true))
+            $0.transfer.transferErrorMessage = "Nope."
             $0.toast.raise(.transferFailed("Nope."))
         }
         await store.receive(\.transfer.delegate.failed)
-        await store.send(.transfer(.retryTransferTapped)) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
-            $0.transferErrorMessage = nil
+        await store.send(.retryTransferTapped)
+        await store.receive(\.transfer.run) {
+            $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
+            $0.transfer.transferErrorMessage = nil
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
@@ -111,8 +110,7 @@ extension BrowseClipboardTests {
 
         await store.send(.duplicateSelectionTapped)
         await store.receive(\.transfer.perform) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
                 resolution: .keepBoth
             ), progress: 0)
@@ -166,12 +164,11 @@ extension BrowseClipboardTests {
         ))
         await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(retry, progress: 0)
+            $0.transfer.phase = .running(retry, progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .conflict(BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash]))
+            $0.transfer.phase = .conflict(BrowseFeature.TransferConflict(retry: retry, collidingItems: [clash]))
         }
         #expect(asked.value == [photos.id])
     }

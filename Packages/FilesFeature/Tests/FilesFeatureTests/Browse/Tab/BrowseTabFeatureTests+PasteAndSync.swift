@@ -65,8 +65,7 @@ extension BrowseTabFeatureTests {
         let misc = scenario.misc
         await store.send(.path(.element(id: id, action: .pasteTapped(keepItemsAfterCopy: false))))
         await store.receive(\.path[id: id].transfer.run) {
-            $0.path[id: id]?.isPerformingFileAction = true
-            $0.path[id: id]?.transferPhase = .running(BrowseFeature.TransferRetry(
+            $0.path[id: id]?.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [misc], destination: TestFolder.docs, operation: .copy, shouldClearClipboard: true,
                 resolution: .keepBoth, itemsToReplace: []
             ), progress: 0)
@@ -83,12 +82,12 @@ extension BrowseTabFeatureTests {
         transfer.open()
         await store.receive(\.path[id: id].transfer.transferResponse.success) {
             $0.path[id: id]?.isPerformingFileAction = false
-            $0.path[id: id]?.transferPhase = .idle
+            $0.path[id: id]?.transfer.phase = .idle
             $0.path[id: id]?.$clipboard.withLock { $0 = nil }
             $0.path[id: id]?.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
         }
         await store.receive(\.path[id: id].transfer.delegate.transferred) {
-            $0.path[id: id]?.transferSuccessMessage = BrowseFixtures
+            $0.path[id: id]?.transfer.transferSuccessMessage = BrowseFixtures
                 .onScreenTransferMessage(L10n.Browse.transferCopied(1))
             if let toast = BrowseFixtures.onScreenTransferToast(L10n.Browse.transferCopied(1)) {
                 $0.path[id: id]?.toast.raise(toast)

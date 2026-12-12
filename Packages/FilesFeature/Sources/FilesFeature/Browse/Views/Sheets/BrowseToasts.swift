@@ -72,7 +72,7 @@ struct BrowseToasts: ViewModifier {
             }
         case let .transferFailed(text):
             .failure(text, actionTitle: L10n.Common.retry, id: id) {
-                store.send(.transfer(.retryTransferTapped), animation: DSMotion.listDiff)
+                store.send(.retryTransferTapped, animation: DSMotion.listDiff)
             }
         }
     }

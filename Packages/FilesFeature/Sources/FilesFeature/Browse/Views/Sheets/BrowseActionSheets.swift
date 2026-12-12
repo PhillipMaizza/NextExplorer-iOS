@@ -176,7 +176,7 @@ struct BrowseActionSheets: ViewModifier {
 
     /// The folder picker over whichever surface is frontmost.
     private var destinationPickerBinding: Binding<StoreOf<DestinationPickerFeature>?> {
-        let scoped = $store.scope(state: \.destinationPicker, action: \.transfer.destinationPicker)
+        let scoped = $store.scope(state: \.transfer.destinationPicker, action: \.transfer.destinationPicker)
         return Binding(
             get: { isFrontmost ? scoped.wrappedValue : nil },
             set: { scoped.wrappedValue = $0 }

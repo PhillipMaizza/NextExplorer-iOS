@@ -120,7 +120,7 @@ struct BrowseMutationFailureTests {
         }
 
         await store.send(.transfer(.transferResponse(.failure(error)))) {
-            $0.transferErrorMessage = error.userMessage
+            $0.transfer.transferErrorMessage = error.userMessage
             $0.toast.raise(.transferFailed(error.userMessage))
         }
         await store.receive(\.transfer.delegate.failed) {

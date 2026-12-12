@@ -271,6 +271,10 @@ public extension BrowseFeature {
             return progress
         }
 
+        var isRunning: Bool {
+            progress != nil
+        }
+
         var conflict: TransferConflict? {
             guard case let .conflict(conflict) = self else { return nil }
             return conflict

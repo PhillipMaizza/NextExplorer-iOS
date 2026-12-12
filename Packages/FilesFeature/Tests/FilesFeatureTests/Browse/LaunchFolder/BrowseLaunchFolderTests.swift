@@ -123,7 +123,7 @@ struct BrowseLaunchFolderTests {
             $0.$launchFolder.withLock { $0 = "Archive/Media/Photos" }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = BrowseFeature.transferSuccessMessage(for: outcome)
+            $0.transfer.transferSuccessMessage = BrowseFeature.transferSuccessMessage(for: outcome)
             $0.toast.raise(.transferred(BrowseFeature.transferSuccessMessage(for: outcome), canUndo: false))
         }
         await store.receive(.delegate(.directoryContentsChanged))

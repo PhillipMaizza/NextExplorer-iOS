@@ -167,13 +167,13 @@ import CoreModels
 
             await store.send(.copySelectionToTapped)
             await store.receive(\.transfer.pickDestination) {
-                $0.destinationPicker = DestinationPickerFeature.State(
+                $0.transfer.destinationPicker = DestinationPickerFeature.State(
                     serverURL: BrowseTestSupport.serverURL,
                     items: [notes, report],
                     isCopy: true
                 )
             }
-            #expect(store.state.destinationPicker?.purpose == .copy)
+            #expect(store.state.transfer.destinationPicker?.purpose == .copy)
         }
 
         @Test("Deleting all but one selected row shows the row left")

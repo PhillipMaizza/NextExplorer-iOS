@@ -15,16 +15,8 @@ private enum Constants {
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseTransferPickerTests {
-    private func state(
-        items: [FileItem] = [],
-        inFlight: BrowseFeature.State.InFlightWork = []
-    ) -> BrowseTransferFeature.State {
-        BrowseTransferFeature.State(
-            inFlight: inFlight,
-            serverURL: BrowseTestSupport.serverURL,
-            directoryPath: TestFolder.docs,
-            items: IdentifiedArray(uniqueElements: items)
-        )
+    private func state() -> BrowseTransferFeature.State {
+        BrowseTransferFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
     }
 
     private func store(
@@ -58,7 +50,7 @@ struct BrowseTransferPickerTests {
         }
     }
 
-    @Test("Confirming the picker runs the copy or move it was opened for", arguments: [true, false])
+    @Test("Confirming the picker hands the screen the copy or move it was opened for", arguments: [true, false])
     func pickerConfirms(isCopy: Bool) async {
         var initial = state()
         initial.destinationPicker = DestinationPickerFeature.State(
@@ -67,14 +59,7 @@ struct BrowseTransferPickerTests {
             isCopy: isCopy
         )
         let operation: TransferOperation = isCopy ? .copy : .move
-        let store = store(initial) {
-            $0.filesClient.browse = { _, path in
-                BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: path)
-            }
-            $0.filesClient.transferItems = { _, items, destination, _, _ in
-                BrowseFixtures.transferResult(items, to: destination)
-            }
-        }
+        let store = store(initial)
         let retry = BrowseFeature.TransferRetry(
             items: [Constants.incoming],
             destination: TestFolder.archive,
@@ -84,17 +69,30 @@ struct BrowseTransferPickerTests {
 
         await store.send(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive))))) {
             $0.destinationPicker = nil
-            $0.inFlight = .fileAction
-            $0.phase = .running(retry, progress: 0)
         }
-        await store.receive(\.transferConflictCheckResponse.success) {
-            $0.phase = .running(retry.resolved(.keepBoth), progress: 0)
-        }
-        await store.receive(\.transferResponse.success) {
-            $0.inFlight = []
-            $0.phase = .idle
-        }
-        await store.receive(\.delegate.transferred)
+        await store.receive(.delegate(.destinationChosen(retry)))
+    }
+
+    @Test("A destination chosen while another file action runs closes the picker and transfers nothing")
+    func pickerConfirmedWhileBusy() async {
+        var initial = BrowseFixtures.state(TestFolder.docs)
+        initial.isPerformingFileAction = true
+        initial.transfer.destinationPicker = DestinationPickerFeature.State(
+            serverURL: BrowseTestSupport.serverURL,
+            items: [Constants.incoming]
+        )
+        let store = BrowseFixtures.store(initial)
+
+        await store
+            .send(.transfer(.destinationPicker(.presented(.delegate(.confirmed(destination: TestFolder.archive)))))) {
+                $0.transfer.destinationPicker = nil
+            }
+        await store.receive(\.transfer.delegate.destinationChosen)
+    }
+
+    @Test("Retry with nothing to retry does nothing")
+    func retryWithoutPending() async {
+        await BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs)).send(.retryTransferTapped)
     }
 
     @Test("Swiping the picker away dismisses it and transfers nothing")

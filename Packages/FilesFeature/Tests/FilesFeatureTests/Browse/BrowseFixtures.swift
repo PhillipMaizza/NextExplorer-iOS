@@ -165,7 +165,7 @@ enum BrowseFixtures {
 
     @MainActor
     static func noteOnScreenTransfer(_ state: inout BrowseFeature.State, _ message: String) {
-        state.transferSuccessMessage = onScreenTransferMessage(message)
+        state.transfer.transferSuccessMessage = onScreenTransferMessage(message)
         if let toast = onScreenTransferToast(message) {
             state.toast.raise(toast)
         }
@@ -185,14 +185,14 @@ enum BrowseFixtures {
         let copies = alreadyListed + listed
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.created(copies))) }
             if clearsClipboard {
                 $0.$clipboard.withLock { $0 = nil }
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = onScreenTransferMessage(message)
+            $0.transfer.transferSuccessMessage = onScreenTransferMessage(message)
             if let toast = onScreenTransferToast(message) {
                 $0.toast.raise(toast)
             }

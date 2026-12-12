@@ -113,15 +113,15 @@ public extension BrowseFeature.State {
     }
 
     var transferProgress: Double? {
-        transferPhase.progress
+        transfer.phase.progress
     }
 
     var pendingTransferRetry: BrowseFeature.TransferRetry? {
-        transferPhase.retry
+        transfer.phase.retry
     }
 
     var transferConflict: BrowseFeature.TransferConflict? {
-        transferPhase.conflict
+        transfer.phase.conflict
     }
 
     var isPerformingFileAction: Bool {
@@ -130,7 +130,7 @@ public extension BrowseFeature.State {
     }
 
     var fileWork: InFlightWork {
-        newItem.isCreating ? inFlight.union(.fileAction) : inFlight
+        newItem.isCreating || transfer.phase.isRunning ? inFlight.union(.fileAction) : inFlight
     }
 
     mutating func applyChildWork(_ childWork: InFlightWork) {

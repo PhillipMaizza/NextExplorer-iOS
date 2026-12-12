@@ -14,7 +14,7 @@ extension BrowseFeature {
             .onChange(of: \.downloadSuccessMessage) { _, message in
                 raising { state in message.map { .downloaded($0, isInPreview: state.previewItem != nil) } }
             }
-            .onChange(of: \.transferSuccessMessage) { _, message in
+            .onChange(of: \.transfer.transferSuccessMessage) { _, message in
                 raising { state in message.map { .transferred($0, canUndo: !state.undoStack.isEmpty) } }
             }
             .onChange(of: \.trashNotice) { _, notice in
@@ -28,7 +28,7 @@ extension BrowseFeature {
             .onChange(of: \.launchFolderNotice) { _, message in
                 raising { _ in message.map(BrowseToastSlot.Kind.success) }
             }
-            .onChange(of: \.transferErrorMessage) { _, message in
+            .onChange(of: \.transfer.transferErrorMessage) { _, message in
                 raising { _ in message.map(BrowseToastSlot.Kind.transferFailed) }
             }
             .onChange(of: \.inspectorVersions.menuNotice) { _, notice in
@@ -90,7 +90,15 @@ extension BrowseFeature {
         Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
         Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
         Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
-        Scope(state: \.transferContext, action: \.transfer) { BrowseTransferFeature() }
+        Scope(state: \.transfer, action: \.transfer) { BrowseTransferFeature() }
+            .onChange(of: \.transfer.phase.isRunning) { wasRunning, isRunning in
+                Reduce { state, _ in
+                    if wasRunning, !isRunning {
+                        state.isPerformingFileAction = false
+                    }
+                    return .none
+                }
+            }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {

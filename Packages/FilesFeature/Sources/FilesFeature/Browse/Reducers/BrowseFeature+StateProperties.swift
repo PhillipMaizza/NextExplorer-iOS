@@ -77,14 +77,11 @@ public extension BrowseFeature {
         @Shared(.inMemory(FileUndoEntry.sharedKey)) public var undoStack: [FileUndoEntry] = []
         @Shared(.inMemory(FileUndoEntry.redoSharedKey)) public var redoStack: [FileUndoEntry] = []
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
-        @Presents public var destinationPicker: DestinationPickerFeature.State?
         @Presents public var uploadReview: UploadReviewFeature.State?
         @Presents public var permissions: PermissionsFeature.State?
         @Presents public var officeEditor: OfficeEditorFeature.State?
         @Presents var archiveBrowser: ArchiveBrowserFeature.State?
-        public var transferSuccessMessage: String?
-        public var transferErrorMessage: String?
-        var transferPhase: TransferPhase = .idle
+        public var transfer: BrowseTransferFeature.State
         public var awaitedArrivalIDs: Set<FileItem.ID> = []
         public var arrivalChecksLeft = 0
         public var clipboardStagedMessage: String?
@@ -135,6 +132,7 @@ public extension BrowseFeature {
             self.directoryPath = directoryPath
             self.title = title
             newItem = BrowseNewItemFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            transfer = BrowseTransferFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.jsonCacheStore) var jsonCacheStore

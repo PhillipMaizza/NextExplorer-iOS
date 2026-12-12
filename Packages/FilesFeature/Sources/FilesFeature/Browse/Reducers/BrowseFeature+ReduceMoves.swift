@@ -28,7 +28,7 @@ extension BrowseFeature {
             let items = dropped.filter { item in
                 item.path != destination && item.id != destination && !destination.hasPrefix(item.id + "/")
             }
-            return runTransfer(TransferRetry(
+            return runTransfer(state, TransferRetry(
                 items: items, destination: destination, operation: .move, shouldClearClipboard: false
             ))
 

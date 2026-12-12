@@ -66,12 +66,12 @@ struct BrowseDropReducerTests {
         _ store: TestStoreOf<BrowseFeature>, moved: [FileItem], remaining: [FileItem], gate: AsyncGate
     ) async {
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.transferPhase = $0.transferPhase.keepingBoth
+            $0.transfer.phase = $0.transfer.phase.keepingBoth
         }
         gate.open()
         await store.receive(\.transfer.transferResponse.success) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
             $0.$undoStack.withLock {
                 $0.record(FileUndoEntry(.moved(moved.map {
                     FileUndoEntry.MovedItem(
@@ -82,7 +82,7 @@ struct BrowseDropReducerTests {
             }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferMoved(moved.count)
             $0.toast.raise(.transferred(L10n.Browse.transferMoved(moved.count), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: remaining)
         }
@@ -113,8 +113,7 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: rows.map(\.id), folder: archive))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(movingRetry(rows, to: TestPath.docsArchive), progress: 0)
+            $0.transfer.phase = .running(movingRetry(rows, to: TestPath.docsArchive), progress: 0)
         }
         await receiveMoveIntoArchive(store, moved: rows, remaining: [archive], gate: gate)
         #expect(requests.value == ["move \(rows.map(\.id)) to Docs/Archive"])
@@ -176,12 +175,11 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
+            $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .conflict(BrowseFeature.TransferConflict(
+            $0.transfer.phase = .conflict(BrowseFeature.TransferConflict(
                 retry: movingRetry([report], to: TestPath.docsArchive),
                 collidingItems: [clash]
             ))
@@ -207,12 +205,11 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
+            $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.send(.transfer(.transferCancelTapped)) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .idle
+            $0.transfer.phase = .idle
         }
         await store.receive(\.transfer.delegate.cancelled) {
             $0.phase = .loading
@@ -245,19 +242,18 @@ struct BrowseDropReducerTests {
 
         await store.send(.itemsDroppedOnFolder(ids: [report.id], folder: archive))
         await store.receive(\.transfer.run) {
-            $0.isPerformingFileAction = true
-            $0.transferPhase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
+            $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
         await store.receive(\.transfer.transferConflictCheckResponse) {
-            $0.transferPhase = .running(
+            $0.transfer.phase = .running(
                 movingRetry([report], to: TestPath.docsArchive).resolved(.keepBoth),
                 progress: 0
             )
         }
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.transferPhase = .failed(movingRetry([report], to: TestPath.docsArchive).resolved(.keepBoth))
-            $0.transferErrorMessage = rejection.userMessage
+            $0.transfer.phase = .failed(movingRetry([report], to: TestPath.docsArchive).resolved(.keepBoth))
+            $0.transfer.transferErrorMessage = rejection.userMessage
             $0.toast.raise(.transferFailed(rejection.userMessage))
         }
         await store.receive(\.transfer.delegate.failed)

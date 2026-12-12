@@ -142,6 +142,7 @@ public struct BrowseFeature {
         /// Mac: rows dragged onto a folder row in the same listing move into it.
         case itemsDroppedOnFolder(ids: [FileItem.ID], folder: FileItem)
         case transfer(BrowseTransferFeature.Action)
+        case retryTransferTapped
         case inspector(BrowseInspectorFeature.Action)
         #if os(iOS)
             case versionsTapped(FileItem)

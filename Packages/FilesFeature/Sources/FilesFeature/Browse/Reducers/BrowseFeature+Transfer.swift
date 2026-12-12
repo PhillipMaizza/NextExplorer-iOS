@@ -9,7 +9,7 @@ extension BrowseFeature {
     func paste(_ state: inout State, into destination: String, keepItemsAfterCopy: Bool) -> Effect<Action> {
         guard let clipboard = state.clipboard, state.canPaste(into: destination) else { return .none }
         let shouldClearClipboard = clipboard.operation == .move || !keepItemsAfterCopy
-        return runTransfer(TransferRetry(
+        return runTransfer(state, TransferRetry(
             items: clipboard.items,
             destination: destination,
             operation: clipboard.operation,
@@ -17,8 +17,10 @@ extension BrowseFeature {
         ))
     }
 
-    func runTransfer(_ retry: TransferRetry) -> Effect<Action> {
-        retry.items.isEmpty ? .none : .send(.transfer(.run(retry)))
+    func runTransfer(_ state: State, _ retry: TransferRetry) -> Effect<Action> {
+        retry.items.isEmpty || state.isPerformingFileAction
+            ? .none
+            : .send(.transfer(.run(retry, onScreen: Array(state.items))))
     }
 
     /// A copy or move into the folder on screen: note what it created, and drop the folder's
