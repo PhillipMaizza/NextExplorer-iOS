@@ -4,7 +4,7 @@ import Foundation
 import Localization
 
 public extension UploadsFeature {
-    struct UploadJob: Equatable, Sendable, Identifiable {
+    struct UploadJob: Equatable, Sendable, TransferJob {
         public let id: UUID
         public let fileURL: URL
         public let fileName: String

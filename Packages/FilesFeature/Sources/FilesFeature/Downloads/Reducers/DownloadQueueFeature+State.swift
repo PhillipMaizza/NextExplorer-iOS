@@ -7,38 +7,6 @@ import Localization
 import NetworkClient
 
 extension DownloadQueueFeature.State {
-    public var isActive: Bool {
-        jobs.contains { !$0.status.isTerminal }
-    }
-
-    public var failedCount: Int {
-        jobs.filter(\.status.isFailed).count
-    }
-
-    public var isBarVisible: Bool {
-        isActive || failedCount > 0
-    }
-
-    var currentJob: DownloadQueueFeature.DownloadJob? {
-        jobs.first { $0.status == .running }
-    }
-
-    var hasClearableJobs: Bool {
-        jobs.contains { $0.status.isTerminal }
-    }
-
-    var hasCompletedJobs: Bool {
-        jobs.contains { $0.status == .completed }
-    }
-
-    var remainingCount: Int {
-        jobs.filter { !$0.status.isTerminal }.count
-    }
-
-    var savedCount: Int {
-        jobs.filter { $0.status == .completed }.count
-    }
-
     var barTitle: String {
         if remainingCount <= 1, let name = currentJob?.fileName {
             return L10n.DownloadQueue.barTitleOne(name)
@@ -48,7 +16,7 @@ extension DownloadQueueFeature.State {
 
     var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
-        return (Double(savedCount) + (currentJob?.progress ?? .zero)) / Double(jobs.count)
+        return (Double(completedCount) + (currentJob?.progress ?? .zero)) / Double(jobs.count)
     }
 
     var lastSavedURL: URL? {
@@ -73,7 +41,7 @@ extension DownloadQueueFeature.State {
 
     func queueSummary(locale: Locale) -> TransferQueueSummary {
         TransferQueueSummary(
-            done: L10n.DownloadQueue.summary(savedCount, jobs.count),
+            done: L10n.DownloadQueue.summary(completedCount, jobs.count),
             failure: failedCount > 0 ? TransferFailureText.downloads(failedCount) : nil,
             timeLeft: DownloadProgressText.timeLeft(currentJob?.estimatedSecondsRemaining, locale: locale)
         )

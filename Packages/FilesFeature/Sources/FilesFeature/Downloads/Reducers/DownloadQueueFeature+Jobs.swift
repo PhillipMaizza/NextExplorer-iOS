@@ -6,7 +6,7 @@ import Localization
 import NetworkClient
 
 public extension DownloadQueueFeature {
-    struct DownloadJob: Equatable, Sendable, Identifiable {
+    struct DownloadJob: Equatable, Sendable, TransferJob {
         public let id: UUID
         public let item: FileItem
         public var status: TransferJobStatus

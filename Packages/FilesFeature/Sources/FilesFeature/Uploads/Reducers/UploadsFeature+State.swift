@@ -4,38 +4,6 @@ import Foundation
 import Localization
 
 extension UploadsFeature.State {
-    public var isActive: Bool {
-        jobs.contains { !$0.status.isTerminal }
-    }
-
-    public var failedCount: Int {
-        jobs.filter(\.status.isFailed).count
-    }
-
-    public var isBarVisible: Bool {
-        isActive || failedCount > 0
-    }
-
-    var currentJob: UploadsFeature.UploadJob? {
-        jobs.first { $0.status == .running }
-    }
-
-    var completedCount: Int {
-        jobs.filter { $0.status == .completed }.count
-    }
-
-    var hasClearableJobs: Bool {
-        jobs.contains { $0.status.isTerminal }
-    }
-
-    var hasCompletedJobs: Bool {
-        jobs.contains { $0.status == .completed }
-    }
-
-    var remainingCount: Int {
-        jobs.filter { !$0.status.isTerminal }.count
-    }
-
     var barTitle: String {
         if remainingCount <= 1, let name = currentJob?.fileName {
             return L10n.Uploads.barTitleOne(name)

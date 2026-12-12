@@ -30,15 +30,17 @@
             let notifications = transferNotifications
             let queue = state.downloadQueue
             let started = Self.didStart(old: old, new: new)
-            let drained = Self.didDrain(old: old, new: new) && queue.savedCount + queue.failedCount > 0
+            let drained = Self.didDrain(old: old, new: new) && queue.completedCount + queue.failedCount > 0
             let title = queue.failedCount > 0
                 ? TransferFailureText.downloads(queue.failedCount)
                 : L10n.DownloadQueue
                     .notifyDone
             let body: String = if let lastSavedURL = queue.lastSavedURL {
-                TransfersFeature.macSavedMessage(count: queue.savedCount, lastSavedURL: lastSavedURL)
+                TransfersFeature.macSavedMessage(count: queue.completedCount, lastSavedURL: lastSavedURL)
             } else {
-                queue.savedCount == 1 ? L10n.DownloadQueue.savedOne : L10n.DownloadQueue.savedMany(queue.savedCount)
+                queue.completedCount == 1
+                    ? L10n.DownloadQueue.savedOne
+                    : L10n.DownloadQueue.savedMany(queue.completedCount)
             }
             return .run { _ in
                 await Self.notify(notifications, started: started, drained: drained, title: title, body: body)
