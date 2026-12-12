@@ -11,7 +11,7 @@ struct UploadFolderRouting: Reducer {
             state.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap)
             return openPendingFolder(&state)
 
-        case .destination(.authenticated(.mainTab(.task))):
+        case .destination(.authenticated(.mainTab(.delegate(.started)))):
             return openPendingFolder(&state)
 
         default:

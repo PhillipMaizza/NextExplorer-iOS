@@ -34,7 +34,8 @@ extension MainTabFeature {
                 .send(.settings(.preferences(.loadPreferences))),
                 .send(.offline(.autoSync(force: false))),
                 queueDeferredShares(state),
-                .send(.session(.task))
+                .send(.session(.task)),
+                .send(.delegate(.started))
             )
 
         default:

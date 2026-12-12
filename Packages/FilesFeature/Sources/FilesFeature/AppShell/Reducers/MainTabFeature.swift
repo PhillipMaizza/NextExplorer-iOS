@@ -157,7 +157,9 @@ public struct MainTabFeature {
         case signedOutAddAccountTapped
         case delegate(Delegate)
 
+        @CasePathable
         public enum Delegate: Equatable, Sendable {
+            case started
             case signOutButtonTapped
             case switchAccount(String)
             case removeAccount(String)

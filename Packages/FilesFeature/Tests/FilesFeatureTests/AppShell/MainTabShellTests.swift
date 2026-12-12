@@ -255,6 +255,7 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.receive(\.settings.preferences.loadPreferences)
         await store.receive(\.offline.autoSync)
         await store.receive(\.session.task)
+        await store.receive(\.delegate.started)
         await store.receive(\.browse.root.uploads.receiveSharedFiles)
         await store.receive(\.browse.root.uploads.delegate.reviewWanted)
         await store.receive(\.browse.root.uploads.reviewSharedFiles) {
