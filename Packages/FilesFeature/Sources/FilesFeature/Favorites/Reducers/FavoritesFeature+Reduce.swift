@@ -8,7 +8,8 @@ import Localization
 extension FavoritesFeature {
     func reduceFavorites(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tableSelectionChanged, .infoSelectionTapped, .infoTapped, .infoDismissed, .infoMetadataResponse,
+        case .tableSelectionChanged, .infoSelectionTapped, .infoTapped, .infoDismissed, .closeInspectorRequested,
+             .infoMetadataResponse,
              .infoUsageResponse, .infoPermissionsRequested, .infoPermissionsLoaded:
             return reduceInfo(&state, action)
 

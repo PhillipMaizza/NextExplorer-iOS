@@ -220,6 +220,7 @@ public struct FavoritesFeature {
         case infoSelectionTapped
         case infoTapped(Favorite)
         case infoDismissed
+        case closeInspectorRequested
         case infoPermissionsRequested
         case infoPermissionsLoaded(FilePermissions?)
         case sharedLinksRequested

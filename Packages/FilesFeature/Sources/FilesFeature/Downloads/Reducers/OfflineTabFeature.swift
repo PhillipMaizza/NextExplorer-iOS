@@ -98,6 +98,7 @@ public struct OfflineTabFeature {
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)
         case tableSelectionChanged(Set<String>)
+        case closeInspectorRequested
         case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         case inspectedLocalFileRequested(OfflineTableRow)
         case inspectedLocalFileResolved(rowID: String, URL?)

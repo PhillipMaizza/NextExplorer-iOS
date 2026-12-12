@@ -69,7 +69,7 @@ struct MainTabHistoryTests {
         state.selectedTab = .favorites
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.infoDismissed) {
+        await store.receive(\.favorites.closeInspectorRequested) {
             $0.favorites.infoItem = nil
             $0.favorites.infoPhase = .idle
         }
@@ -88,6 +88,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
+        await store.receive(\.favorites.closeInspectorRequested)
         await store.receive(\.favorites.stack.path[id: 0].inspector.infoDismissed) {
             $0.favorites.stack.path[id: 0]?.inspector.infoItem = nil
             $0.favorites.stack.path[id: 0]?.inspector.infoPhase = .idle
@@ -105,7 +106,7 @@ struct MainTabHistoryTests {
 
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.downloads.tableSelectionChanged) { $0.downloads.tableSelection = [] }
+        await store.receive(\.downloads.closeInspectorRequested) { $0.downloads.tableSelection = [] }
         #expect(!store.state.isInspectorOpen)
     }
 

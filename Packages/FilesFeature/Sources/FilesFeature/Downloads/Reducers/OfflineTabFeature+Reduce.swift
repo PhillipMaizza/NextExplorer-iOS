@@ -95,6 +95,13 @@ extension OfflineTabFeature {
             state.tableSelection = selection
             return .none
 
+        case .closeInspectorRequested:
+            guard let id = state.stack.path.ids.last else {
+                state.tableSelection = []
+                return .none
+            }
+            return .send(.stack(.path(.element(id: id, action: .inspector(.infoDismissed)))))
+
         case let .itemSelectionToggled(id):
             state.selectedDownloadIDs.formSymmetricDifference([id])
             return .none
