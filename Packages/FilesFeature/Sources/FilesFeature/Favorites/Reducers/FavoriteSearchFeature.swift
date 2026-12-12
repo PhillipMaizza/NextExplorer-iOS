@@ -5,41 +5,36 @@ import Foundation
 
 @Reducer
 public struct FavoriteSearchFeature {
+    @ObservableState
     public struct State: Equatable {
-        var searchQuery: String
-        var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
-        var searchPhase: DataPhase
-        var selectedSearchCategories: Set<FileCategory>
-        var searchOnDeviceIDs: Set<String>
+        public var searchQuery = ""
+        public var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
+        public var searchPhase: DataPhase = .idle
+        public var selectedSearchCategories: Set<FileCategory> = []
+        public var searchOnDeviceIDs: Set<String> = []
         var favoritePaths: [String]
-        var serverURL: URL
-        var cacheScope: String
-        var shouldShowHiddenFiles: Bool
+        let serverURL: URL
+        let cacheScope: String
+        @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
 
-        var availableSearchCategories: [FileCategory] {
-            let visible = fileSearchResults?.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) } ?? []
-            return FileCategory.present(in: visible)
+        init(serverURL: URL, cacheScope: String, favoritePaths: [String]) {
+            self.serverURL = serverURL
+            self.cacheScope = cacheScope
+            self.favoritePaths = favoritePaths
         }
 
-        mutating func beginSearch() -> Bool {
-            guard SearchTerm(searchQuery).isSearchable else {
-                fileSearchResults = nil
-                selectedSearchCategories = []
-                searchPhase = .idle
-                return false
-            }
-            guard !favoritePaths.isEmpty else {
-                fileSearchResults = []
-                searchPhase = .loaded
-                return false
-            }
-            searchPhase = .loading
-            return true
+        var visibleSearchResults: [SearchResultItem] {
+            fileSearchResults?.filter { preferences.shouldShowHiddenFiles || !isHiddenFileName($0.name) } ?? []
+        }
+
+        var availableSearchCategories: [FileCategory] {
+            FileCategory.present(in: visibleSearchResults)
         }
     }
 
     public enum Action: Equatable, Sendable {
         case searchQueryChanged(String)
+        case favoritesChanged([String])
         case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
         case searchRetryTapped
         case searchCategoryToggled(FileCategory)
@@ -125,16 +120,32 @@ public struct FavoriteSearchFeature {
             state.searchOnDeviceIDs = ids
             return .none
 
+        case let .favoritesChanged(paths):
+            state.favoritePaths = paths
+            return .none
+
         case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryTapped:
             return .none
         }
     }
 
     func search(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
-        guard state.beginSearch() else { return .cancel(id: CancelID.search) }
+        let term = SearchTerm(state.searchQuery)
+        guard term.isSearchable else {
+            state.fileSearchResults = nil
+            state.selectedSearchCategories = []
+            state.searchPhase = .idle
+            return .cancel(id: CancelID.search)
+        }
+        guard !state.favoritePaths.isEmpty else {
+            state.fileSearchResults = []
+            state.searchPhase = .loaded
+            return .cancel(id: CancelID.search)
+        }
+        state.searchPhase = .loading
         let search = FavoriteSearch(
             paths: state.favoritePaths,
-            term: SearchTerm(state.searchQuery),
+            term: term,
             serverURL: state.serverURL,
             filesClient: filesClient,
             directoryCacheStore: directoryCacheStore.bound(to: state.cacheScope),
@@ -248,30 +259,5 @@ public struct FavoriteSearchFeature {
             return BrowseFeature.searchMatches(items, term: term, below: path)
         }
         return (matches, heldItems)
-    }
-}
-
-extension FavoritesFeature.State {
-    var searchContext: FavoriteSearchFeature.State {
-        get {
-            FavoriteSearchFeature.State(
-                searchQuery: searchQuery,
-                fileSearchResults: fileSearchResults,
-                searchPhase: searchPhase,
-                selectedSearchCategories: selectedSearchCategories,
-                searchOnDeviceIDs: searchOnDeviceIDs,
-                favoritePaths: favorites.map(\.path),
-                serverURL: serverURL,
-                cacheScope: cacheScope,
-                shouldShowHiddenFiles: shouldShowHiddenFiles
-            )
-        }
-        set {
-            searchQuery = newValue.searchQuery
-            fileSearchResults = newValue.fileSearchResults
-            searchPhase = newValue.searchPhase
-            selectedSearchCategories = newValue.selectedSearchCategories
-            searchOnDeviceIDs = newValue.searchOnDeviceIDs
-        }
     }
 }

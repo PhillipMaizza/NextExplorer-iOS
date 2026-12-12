@@ -25,6 +25,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [first, second]
         }
+        await receiveSearchPaths(store, [first, second])
         await store.receive(\.offlineAvailabilityComputed)
 
         #expect(store.state.displayedFavorites == [first, second])
@@ -42,6 +43,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         ]
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b, c]
+        state.syncSearchPaths()
 
         let recorded = LockIsolated<[String]?>(nil)
         let store = TestStore(initialState: state) {
@@ -54,6 +56,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         }
 
         await store.send(.favoritesMoved(IndexSet(integer: 2), 0)) { $0.favorites = [c, a, b] }
+        await receiveSearchPaths(store, [c, a, b])
         await store.receive(\.reorderResponse.success) { $0.favorites = IdentifiedArray(uniqueElements: reordered) }
         await store.receive(.delegate(.favoritesChanged))
 
@@ -66,6 +69,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         let b = makeFavorite(id: "b", path: "B", position: 1)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b]
+        state.syncSearchPaths()
 
         let store = TestStore(initialState: state) {
             FavoritesFeature()
@@ -75,6 +79,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         }
 
         await store.send(.favoritesMoved(IndexSet(integer: 1), 0)) { $0.favorites = [b, a] }
+        await receiveSearchPaths(store, [b, a])
         await store.receive(\.reorderResponse.failure) {
             $0.actionErrorMessage = L10n.Favorites.reorderFailed
             $0.phase = .loading
@@ -83,6 +88,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
             $0.phase = .loaded
             $0.favorites = [a, b]
         }
+        await receiveSearchPaths(store, [a, b])
         await store.receive(\.offlineAvailabilityComputed)
     }
 
@@ -92,7 +98,8 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         let b = makeFavorite(id: "b", path: "B", position: 1)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b]
-        state.searchQuery = "a"
+        state.syncSearchPaths()
+        state.search.searchQuery = "a"
 
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
@@ -104,6 +111,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         let favorite = makeFavorite(id: "f1", path: SampleName.documents, label: TestFolder.docs)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
+        state.syncSearchPaths()
 
         let store = TestStore(initialState: state) { FavoritesFeature() }
 

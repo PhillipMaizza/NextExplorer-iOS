@@ -24,6 +24,7 @@ extension SearchOnDeviceTests {
         )
         var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
         state.favorites = [docsFavorite]
+        state.syncSearchPaths()
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -34,17 +35,17 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [photoHit, planHit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [photoHit, planHit]
+            $0.search.searchPhase = .loaded
         }
         await store.send(.search(.computeSearchOnDevice))
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
+            $0.search.searchOnDeviceIDs = [planHit.id]
         }
     }
 
@@ -53,6 +54,7 @@ extension SearchOnDeviceTests {
         let clock = TestClock()
         var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
         state.favorites = [docsFavorite]
+        state.syncSearchPaths()
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -63,12 +65,12 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.search(.searchQueryChanged(TestSearch.term))) {
-            $0.searchQuery = TestSearch.term
-            $0.searchPhase = .loading
+            $0.search.searchQuery = TestSearch.term
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.fileSearchResponse) {
-            $0.searchPhase = .failure(.offline)
+            $0.search.searchPhase = .failure(.offline)
         }
     }
 
@@ -85,6 +87,7 @@ extension SearchOnDeviceTests {
         )
         var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
         state.favorites = [docsFavorite]
+        state.syncSearchPaths()
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -95,21 +98,21 @@ extension SearchOnDeviceTests {
         }
 
         await store.send(.search(.searchQueryChanged(Constants.noMatchTerm))) {
-            $0.searchQuery = Constants.noMatchTerm
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.noMatchTerm
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = []
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = []
+            $0.search.searchPhase = .loaded
         }
     }
 
     @Test("A change in what is kept offline finds the on device results again")
     func favoritesRecomputesOnDeviceWhenAvailabilityChanges() async {
         var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.searchQuery = TestSearch.term
-        state.fileSearchResults = [photoHit, planHit]
+        state.search.searchQuery = TestSearch.term
+        state.search.fileSearchResults = [photoHit, planHit]
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -119,7 +122,7 @@ extension SearchOnDeviceTests {
         await store.send(.offlineAvailabilityChanged)
         await store.receive(\.search.computeSearchOnDevice)
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
+            $0.search.searchOnDeviceIDs = [planHit.id]
         }
     }
 

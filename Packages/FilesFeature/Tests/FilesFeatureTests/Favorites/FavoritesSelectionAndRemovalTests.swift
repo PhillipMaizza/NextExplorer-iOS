@@ -15,6 +15,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         let favorite = makeFavorite(id: "1", path: SampleName.documents)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [favorite]
+        state.syncSearchPaths()
         let gate = AsyncGate()
         let completions = LockIsolated(0)
 
@@ -35,6 +36,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             $0.removingIDs = []
             $0.favorites = []
         }
+        await receiveSearchPaths(store, [])
 
         #expect(completions.value == 1)
     }
@@ -46,6 +48,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             makeFavorite(id: "1", path: SampleName.documents),
             makeFavorite(id: "2", path: SampleName.photos),
         ]
+        state.syncSearchPaths()
         state.selectedFavoriteIDs = ["1"]
         #expect(state.canActOnSelection)
 
@@ -97,6 +100,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         let b = makeFavorite(id: "2", path: "B")
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b]
+        state.syncSearchPaths()
         state.isSelecting = true
 
         let store = TestStore(initialState: state) {
@@ -117,6 +121,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         let b = makeFavorite(id: "2", path: "B")
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b]
+        state.syncSearchPaths()
         state.isSelecting = true
         state.selectedFavoriteIDs = ["1", "2"]
 
@@ -137,6 +142,7 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
         }
+        await receiveSearchPaths(store, [])
     }
 
     @Test

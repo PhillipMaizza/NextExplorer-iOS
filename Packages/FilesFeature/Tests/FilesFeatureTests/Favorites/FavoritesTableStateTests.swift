@@ -13,7 +13,8 @@ struct FavoritesTableStateTests: FavoritesTestSupport {
             makeFavorite(id: "2", path: "/Apple", position: 1),
             makeFavorite(id: "3", path: "/Banana", position: 2),
         ]
-        state.searchQuery = searchQuery
+        state.syncSearchPaths()
+        state.search.searchQuery = searchQuery
         state.isSelecting = isSelecting
         return state
     }

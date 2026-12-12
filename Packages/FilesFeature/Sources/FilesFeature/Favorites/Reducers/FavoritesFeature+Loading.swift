@@ -94,13 +94,18 @@ extension FavoritesFeature {
     func replaceFavorites(_ favorites: [Favorite], in state: inout State) -> Effect<Action> {
         let searchedPaths = Set(state.favorites.map(\.path))
         state.favorites = IdentifiedArrayOf.firstWins(favorites.sorted { $0.position < $1.position })
-        guard Set(state.favorites.map(\.path)) != searchedPaths else { return .none }
-        return refreshSearch(&state)
+        guard Set(state.favorites.map(\.path)) != searchedPaths else { return favoritesChanged(state) }
+        return .concatenate(favoritesChanged(state), refreshSearch(state))
     }
 
-    func refreshSearch(_ state: inout State) -> Effect<Action> {
-        guard SearchTerm(state.searchQuery).isSearchable else { return .none }
-        _ = state.searchContext.beginSearch()
+    func refreshSearch(_ state: State) -> Effect<Action> {
+        guard state.isSearching else { return .none }
         return .send(.search(.searchRetryTapped))
+    }
+
+    func favoritesChanged(_ state: State) -> Effect<Action> {
+        let paths = state.favorites.map(\.path)
+        guard paths != state.search.favoritePaths else { return .none }
+        return .send(.search(.favoritesChanged(paths)))
     }
 }

@@ -16,22 +16,22 @@ extension FavoritesSearchTests {
         let store = heldSearchStore(FavoritesFeature.State(serverURL: serverURL), gate: gate, queries: queries)
 
         await store.send(.search(.searchQueryChanged(Constants.term))) {
-            $0.searchQuery = Constants.term
-            $0.fileSearchResults = []
-            $0.searchPhase = .loaded
+            $0.search.searchQuery = Constants.term
+            $0.search.fileSearchResults = []
+            $0.search.searchPhase = .loaded
         }
         await store.send(.favoritesResponse(.success([bills]))) {
             $0.phase = .loaded
             $0.favorites = [bills]
-            $0.searchPhase = .loading
         }
-        await store.receive(\.search.searchRetryTapped)
+        await receiveSearchPaths(store, [bills])
+        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
         #expect(store.state.isSearchPending)
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(!store.state.isSearchPending)
         #expect(queries.value == [Constants.term])
@@ -41,10 +41,11 @@ extension FavoritesSearchTests {
     func theSameFavoritesAgainLeaveTheResultsAlone() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.syncSearchPaths()
         state.phase = .loaded
-        state.searchQuery = Constants.term
-        state.fileSearchResults = [hit]
-        state.searchPhase = .loaded
+        state.search.searchQuery = Constants.term
+        state.search.fileSearchResults = [hit]
+        state.search.searchPhase = .loaded
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(state, gate: AsyncGate(), queries: queries)
 
@@ -57,20 +58,20 @@ extension FavoritesSearchTests {
     func refreshingWhileSearchingSearchesAgain() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.syncSearchPaths()
         state.phase = .loaded
-        state.searchQuery = Constants.term
-        state.fileSearchResults = []
-        state.searchPhase = .loaded
+        state.search.searchQuery = Constants.term
+        state.search.fileSearchResults = []
+        state.search.searchPhase = .loaded
         let gate = AsyncGate()
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(state, gate: gate, queries: queries)
 
         await store.send(.refreshButtonTapped) {
             $0.phase = .loading
-            $0.searchPhase = .loading
         }
-        await store.receive(\.search.searchRetryTapped)
-        #expect(store.state.fileSearchResults == [])
+        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
+        #expect(store.state.search.fileSearchResults == [])
         #expect(store.state.isSearchPending)
         await store.receive(\.favoritesResponse.success) {
             $0.phase = .loaded
@@ -78,8 +79,8 @@ extension FavoritesSearchTests {
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(!store.state.isSearchPending)
         #expect(queries.value == [Constants.term])
@@ -92,12 +93,13 @@ extension FavoritesSearchTests {
             makeFavorite(id: Constants.billsID, path: Constants.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
+        state.syncSearchPaths()
         state.phase = .loaded
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(state, gate: AsyncGate(), queries: queries)
 
         await store.send(.search(.searchQueryChanged(Constants.shortTerm))) {
-            $0.searchQuery = Constants.shortTerm
+            $0.search.searchQuery = Constants.shortTerm
         }
 
         #expect(!store.state.isSearching)
@@ -111,10 +113,11 @@ extension FavoritesSearchTests {
     func aShortTermMatchingNothingSaysSo() {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
-        state.searchQuery = Constants.unmatchedShortTerm
+        state.syncSearchPaths()
+        state.search.searchQuery = Constants.unmatchedShortTerm
 
         #expect(state.hasNoMatchingFavorites)
-        state.searchQuery = Constants.term
+        state.search.searchQuery = Constants.term
         #expect(!state.hasNoMatchingFavorites)
         #expect(state.isSearching)
     }
@@ -123,9 +126,10 @@ extension FavoritesSearchTests {
     func showInEnclosingFolderPushesTheFolderAndKeepsTheSearch() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
-        state.searchQuery = Constants.term
-        state.fileSearchResults = [hit]
-        state.searchPhase = .loaded
+        state.syncSearchPaths()
+        state.search.searchQuery = Constants.term
+        state.search.fileSearchResults = [hit]
+        state.search.searchPhase = .loaded
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         }
@@ -135,8 +139,8 @@ extension FavoritesSearchTests {
         await store.send(.searchResultEnclosingFolderTapped(hit)) {
             $0.path.append(folder)
         }
-        #expect(store.state.searchQuery == Constants.term)
-        #expect(store.state.fileSearchResults == [hit])
+        #expect(store.state.search.searchQuery == Constants.term)
+        #expect(store.state.search.fileSearchResults == [hit])
     }
 
     @Test("The favorites' answers merge in the server's order, closest name first and contents last")
@@ -146,7 +150,8 @@ extension FavoritesSearchTests {
             makeFavorite(id: Constants.billsID, path: Constants.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
-        state.searchQuery = Constants.term
+        state.syncSearchPaths()
+        state.search.searchQuery = Constants.term
         let contains = SearchResultItem(
             name: Constants.photosInternet,
             path: SampleName.photos,
@@ -167,8 +172,8 @@ extension FavoritesSearchTests {
         }
 
         await store.send(.search(.fileSearchResponse(.success([content, contains, hit]), term: Constants.term))) {
-            $0.fileSearchResults = [hit, contains, content]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit, contains, content]
+            $0.search.searchPhase = .loaded
         }
     }
 }

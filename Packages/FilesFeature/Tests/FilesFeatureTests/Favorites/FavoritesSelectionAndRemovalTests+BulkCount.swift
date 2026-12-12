@@ -15,6 +15,7 @@ extension FavoritesSelectionAndRemovalTests {
         let c = makeFavorite(id: "3", path: "C")
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [a, b, c]
+        state.syncSearchPaths()
         state.isSelecting = true
         state.selectedFavoriteIDs = ["1", "2"]
         let gate = AsyncGate()
@@ -39,5 +40,6 @@ extension FavoritesSelectionAndRemovalTests {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
         }
+        await receiveSearchPaths(store, [b, c])
     }
 }

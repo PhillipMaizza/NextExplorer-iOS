@@ -279,8 +279,8 @@ struct SearchOnDeviceTests {
     @Test("Favorites search puts what pinned folders keep under On device too")
     func favoritesSplitsItsResults() async {
         var state = FavoritesFeature.State(serverURL: BrowseTestSupport.serverURL)
-        state.searchQuery = TestSearch.term
-        state.fileSearchResults = [photoHit, planHit]
+        state.search.searchQuery = TestSearch.term
+        state.search.fileSearchResults = [photoHit, planHit]
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -289,7 +289,7 @@ struct SearchOnDeviceTests {
 
         await store.send(.search(.computeSearchOnDevice))
         await store.receive(\.search.searchOnDeviceComputed) {
-            $0.searchOnDeviceIDs = [planHit.id]
+            $0.search.searchOnDeviceIDs = [planHit.id]
         }
 
         #expect(store.state.searchResultSections.onDevice == [planHit])

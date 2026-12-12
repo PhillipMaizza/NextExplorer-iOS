@@ -24,17 +24,11 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         phase: DataPhase = .idle,
         paths: [String] = [TestFolder.bills]
     ) -> FavoriteSearchFeature.State {
-        FavoriteSearchFeature.State(
-            searchQuery: query,
-            fileSearchResults: results,
-            searchPhase: phase,
-            selectedSearchCategories: [],
-            searchOnDeviceIDs: [],
-            favoritePaths: paths,
-            serverURL: serverURL,
-            cacheScope: "",
-            shouldShowHiddenFiles: false
-        )
+        var state = FavoriteSearchFeature.State(serverURL: serverURL, cacheScope: "", favoritePaths: paths)
+        state.searchQuery = query
+        state.fileSearchResults = results
+        state.searchPhase = phase
+        return state
     }
 
     private func store(
@@ -196,7 +190,7 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         )
         var initial = state(phase: .loading)
         initial.selectedSearchCategories = [.image]
-        initial.shouldShowHiddenFiles = showsHidden
+        initial.$preferences.withLock { $0.shouldShowHiddenFiles = showsHidden }
         let store = store(initial)
         await store.send(.fileSearchResponse(.success([hiddenPhoto]), term: "internet")) {
             $0.fileSearchResults = [hiddenPhoto]
@@ -289,6 +283,14 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         let store = store(state(results: [hit], phase: .loaded))
         await store.send(.searchOnDeviceComputed([hit.id])) { $0.searchOnDeviceIDs = [hit.id] }
         await store.send(.searchOnDeviceComputed([])) { $0.searchOnDeviceIDs = [] }
+    }
+
+    @Test("New favorite paths are kept for the next search and start none")
+    func favoritesChangedKeepsThePaths() async {
+        let store = store(state(results: [hit], phase: .loaded))
+        await store.send(.favoritesChanged([TestFolder.docs, TestFolder.bills])) {
+            $0.favoritePaths = [TestFolder.docs, TestFolder.bills]
+        }
     }
 
     @Test("The delegate needs no handling in the child")

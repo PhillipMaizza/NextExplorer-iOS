@@ -38,17 +38,17 @@ struct FavoritesView: FileListModeView {
             hasNoResults: store.hasNoMatchingFavorites
         )
         guard base == .content, store.isSearching else { return base }
-        if store.searchPhase.errorMessage != nil, store.fileSearchResults == nil {
+        if store.search.searchPhase.errorMessage != nil, store.search.fileSearchResults == nil {
             return .error
         }
-        if !store.searchPhase.hasLoaded, store.fileSearchResults == nil {
+        if !store.search.searchPhase.hasLoaded, store.search.fileSearchResults == nil {
             return .loading
         }
         return store.displayedSearchResults.isEmpty ? .noResults : .content
     }
 
     var overlayLoadPhase: DataPhase {
-        store.isSearching ? store.searchPhase : store.phase
+        store.isSearching ? store.search.searchPhase : store.phase
     }
 
     var bulkRemoveConfirmationTitle: String {
@@ -61,7 +61,7 @@ struct FavoritesView: FileListModeView {
             loadPhase: overlayLoadPhase,
             emptyIcon: IconKit.star,
             emptyMessage: L10n.Favorites.emptyList,
-            noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
+            noResultsMessage: L10n.EmptyState.noSearchMatches(store.search.searchQuery),
             pullOffset: pullOffset,
             guide: .favorites,
             onRetry: { store.send(store.isSearching ? .search(.searchRetryTapped) : .refreshButtonTapped) }
@@ -122,8 +122,8 @@ struct FavoritesView: FileListModeView {
                     ? nil
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
-                searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
-                shouldShowSearchField: !store.favorites.isEmpty || !store.searchQuery.isEmpty,
+                searchText: $store.search.searchQuery.sending(\.search.searchQueryChanged),
+                shouldShowSearchField: !store.favorites.isEmpty || !store.search.searchQuery.isEmpty,
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle

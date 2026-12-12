@@ -47,7 +47,7 @@ extension FavoritesFeature {
         case .offlineAvailabilityChanged:
             var effects: [Effect<Action>] = state.path.ids
                 .map { .send(.path(.element(id: $0, action: .offlineAvailabilityRequested))) }
-            if state.fileSearchResults != nil {
+            if state.search.fileSearchResults != nil {
                 effects.append(.send(.search(.computeSearchOnDevice)))
             }
             return .merge(effects)

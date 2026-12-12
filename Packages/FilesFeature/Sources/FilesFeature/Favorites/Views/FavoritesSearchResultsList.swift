@@ -20,7 +20,7 @@ struct FavoritesSearchResultsList: View {
 
     var body: some View {
         content
-            .task(id: store.fileSearchResults?.ids.elements) {
+            .task(id: store.search.fileSearchResults?.ids.elements) {
                 store.send(.search(.computeSearchOnDevice))
             }
     }
@@ -35,7 +35,7 @@ struct FavoritesSearchResultsList: View {
                     MacSearchScopeBar(
                         availableCategories: store.availableSearchCategories,
                         counts: store.searchCategoryCounts,
-                        selectedCategories: store.selectedSearchCategories,
+                        selectedCategories: store.search.selectedSearchCategories,
                         onToggle: { store.send(.search(.searchCategoryToggled($0))) },
                         onShowAll: { store.send(.search(.searchFilterCleared)) }
                     )
@@ -142,10 +142,10 @@ func previewStore(
 ) -> StoreOf<FavoritesFeature> {
     var state = FavoritesFeature
         .State(serverURL: SampleServer.url)
-    state.searchQuery = "budget"
-    state.fileSearchResults = results.map { IdentifiedArray(uniqueElements: $0) }
-    state.searchPhase = phase
-    state.searchOnDeviceIDs = onDeviceIDs
+    state.search.searchQuery = "budget"
+    state.search.fileSearchResults = results.map { IdentifiedArray(uniqueElements: $0) }
+    state.search.searchPhase = phase
+    state.search.searchOnDeviceIDs = onDeviceIDs
     return Store(initialState: state) { EmptyReducer() }
 }
 

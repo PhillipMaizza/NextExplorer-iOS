@@ -48,17 +48,7 @@ public struct FavoritesFeature {
             dataSource == .live || selectedOfflineAction == .remove
         }
 
-        public var searchQuery = ""
-        /// Recursive file search across every favorited folder's subtree, run while `searchQuery`
-        /// is non-empty. `nil` until the first search of a session; the fan out merges one backend
-        /// search per favorite. Distinct from `displayedFavorites`, which only ever name filters the
-        /// favorite folders themselves.
-        public var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
-        public var searchOnDeviceIDs: Set<String> = []
-        /// Lifecycle of the file search above: `.loading` on first run with no prior results,
-        /// `.loaded` once merged results land, `.failed` when every favorite's search errored.
-        public var searchPhase: DataPhase = .idle
-        public var selectedSearchCategories: Set<FileCategory> = []
+        public var search: FavoriteSearchFeature.State
         @Presents public var editSheet: FavoriteEditFeature.State?
         /// A `BrowseFeature` scoped to a search hit's parent folder, presented as a full screen
         /// preview cover over the results: so tapping a file result opens it directly (no visible
@@ -88,46 +78,51 @@ public struct FavoritesFeature {
             // `onAppear` still refetches (stale-while-revalidate); `dataSource` stays `.live` so an
             // online refetch doesn't flash a "saved copy" banner.
             @Dependency(\.jsonCacheStore) var jsonCacheStore
-            if let cached = ListCache.load(
+            let cached = ListCache.load(
                 jsonCacheStore,
                 FavoritesFeature.cacheNamespace,
                 serverURL: serverURL,
                 scope: cacheScope,
                 as: [Favorite].self
-            ) {
-                favorites = IdentifiedArrayOf.firstWins(cached.value.sorted { $0.position < $1.position })
-            }
+            )
+            let cachedFavorites = IdentifiedArrayOf.firstWins(cached?.value.sorted { $0.position < $1.position } ?? [])
+            favorites = cachedFavorites
+            search = FavoriteSearchFeature.State(
+                serverURL: serverURL,
+                cacheScope: cacheScope,
+                favoritePaths: cachedFavorites.map(\.path)
+            )
         }
 
         /// Favorites are shown in the user's own order (`position`, drag to reorder): the
         /// only transform here is the search filter. `favorites` is kept in `position` order
         /// by `load` and every reorder response.
         public var displayedFavorites: [Favorite] {
-            let term = SearchTerm(searchQuery)
+            let term = SearchTerm(search.searchQuery)
             guard !term.isEmpty else { return Array(favorites) }
             return favorites.filter { term.matches($0.displayName) }
         }
 
         /// Drag reorder only makes sense over the full, unfiltered list.
         public var canReorder: Bool {
-            searchQuery.isEmpty && !isSelecting
+            search.searchQuery.isEmpty && !isSelecting
         }
 
         /// True once the term is long enough for the server, so the view swaps the favorites list
         /// for file results. A shorter term filters the favorites by name instead.
         public var isSearching: Bool {
-            SearchTerm(searchQuery).isSearchable
+            SearchTerm(search.searchQuery).isSearchable
         }
 
         /// Typed, but too short for the server: the favorites are filtered by name and a hint
         /// says how many characters the file search needs.
         public var isSearchTermTooShort: Bool {
-            SearchTerm(searchQuery).isTooShort
+            SearchTerm(search.searchQuery).isTooShort
         }
 
         /// A file search for the typed term is waiting or running, whatever is on screen.
         public var isSearchPending: Bool {
-            isSearching && searchPhase == .loading
+            isSearching && search.searchPhase == .loading
         }
 
         public var hasNoMatchingFavorites: Bool {
@@ -137,26 +132,21 @@ public struct FavoritesFeature {
         /// File search results with hidden entries dropped unless the preference is on.
         /// `displayedSearchResults` split into what is on this device and what is only on the server.
         public var searchResultSections: SearchResultSections {
-            SearchResultSections(displayedSearchResults, onDeviceIDs: searchOnDeviceIDs)
+            SearchResultSections(displayedSearchResults, onDeviceIDs: search.searchOnDeviceIDs)
         }
 
         public var displayedSearchResults: [SearchResultItem] {
-            let visible = visibleSearchResults
-            guard !selectedSearchCategories.isEmpty else { return visible }
-            return visible.filter { selectedSearchCategories.contains(BrowseFeature.State.category(of: $0)) }
+            let visible = search.visibleSearchResults
+            guard !search.selectedSearchCategories.isEmpty else { return visible }
+            return visible.filter { search.selectedSearchCategories.contains(BrowseFeature.State.category(of: $0)) }
         }
 
         public var availableSearchCategories: [FileCategory] {
-            FileCategory.present(in: visibleSearchResults)
+            search.availableSearchCategories
         }
 
         public var searchCategoryCounts: [FileCategory: Int] {
-            FileCategory.counts(in: visibleSearchResults)
-        }
-
-        private var visibleSearchResults: [SearchResultItem] {
-            guard let fileSearchResults else { return [] }
-            return fileSearchResults.filter { shouldShowHiddenFiles || !isHiddenFileName($0.name) }
+            FileCategory.counts(in: search.visibleSearchResults)
         }
 
         public var shouldShowHiddenFiles: Bool {
@@ -286,7 +276,7 @@ public struct FavoritesFeature {
     public init() {}
 
     public var body: some ReducerOf<Self> {
-        Scope(state: \.searchContext, action: \.search) { FavoriteSearchFeature() }
+        Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
         Reduce(reduceFavorites)
             .forEach(\.path, action: \.path) {
                 BrowseFeature()

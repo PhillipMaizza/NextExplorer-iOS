@@ -37,7 +37,7 @@ extension FavoritesFeature {
             return .merge(load(&state), availability)
 
         case .refreshButtonTapped:
-            return .merge(load(&state), refreshSearch(&state))
+            return .merge(load(&state), refreshSearch(state))
 
         case let .offlineRunPhaseChanged(phase):
             return phase == .completed ? .send(.offlineAvailabilityRequested) : .none
@@ -163,8 +163,8 @@ extension FavoritesFeature {
             let removedPath = state.favorites[id: id]?.path
             state.favorites.remove(id: id)
             syncCache(state)
-            guard let removedPath, removedPath == state.infoItem?.id else { return .none }
-            return closeInfo(&state)
+            guard let removedPath, removedPath == state.infoItem?.id else { return favoritesChanged(state) }
+            return .merge(favoritesChanged(state), closeInfo(&state))
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)
@@ -178,7 +178,7 @@ extension FavoritesFeature {
         case let .editSheet(.presented(.delegate(.updated(favorite)))):
             state.favorites[id: favorite.id] = favorite
             state.editSheet = nil
-            return .send(.delegate(.favoritesChanged))
+            return .merge(favoritesChanged(state), .send(.delegate(.favoritesChanged)))
 
         case .editSheet, .shareLink:
             return .none
@@ -199,12 +199,15 @@ extension FavoritesFeature {
             let orderedIDs = items.map(\.id)
             let serverURL = state.serverURL
             let filesClient = filesClient
-            return .run { send in
-                try await send(.reorderResponse(apiResult {
-                    try await filesClient.reorderFavorites(serverURL, orderedIDs)
-                }))
-            }
-            .cancellable(id: CancelID.reorder, cancelInFlight: true)
+            return .merge(
+                favoritesChanged(state),
+                .run { send in
+                    try await send(.reorderResponse(apiResult {
+                        try await filesClient.reorderFavorites(serverURL, orderedIDs)
+                    }))
+                }
+                .cancellable(id: CancelID.reorder, cancelInFlight: true)
+            )
 
         case let .reorderResponse(.success(favorites)):
             let search = replaceFavorites(favorites, in: &state)

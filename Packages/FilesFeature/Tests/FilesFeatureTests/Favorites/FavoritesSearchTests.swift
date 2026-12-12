@@ -37,6 +37,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     ) -> TestStoreOf<FavoritesFeature> {
         var initial = state ?? FavoritesFeature.State(serverURL: serverURL)
         initial.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        initial.syncSearchPaths()
         let hit = hit
         return TestStore(initialState: initial) {
             FavoritesFeature()
@@ -54,7 +55,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let dotFile = SearchResultItem(name: TestFile.dotFile, path: Constants.bills, kind: SearchResultItem.fileKind)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.$preferences.withLock { $0.shouldShowHiddenFiles = showsHidden }
-        state.fileSearchResults = [hit, dotFile]
+        state.search.fileSearchResults = [hit, dotFile]
         #expect(state.displayedSearchResults.map(\.name) == (showsHidden
                 ? [Constants.internetPDF, TestFile.dotFile]
                 : [Constants.internetPDF]))
@@ -69,21 +70,21 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             kind: SearchResultItem.fileKind
         )
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.searchQuery = Constants.term
-        state.fileSearchResults = [hit, photo]
-        state.searchPhase = .loaded
+        state.search.searchQuery = Constants.term
+        state.search.fileSearchResults = [hit, photo]
+        state.search.searchPhase = .loaded
         #expect(state.availableSearchCategories == [.image, .document])
         #expect(state.searchCategoryCounts == [.image: 1, .document: 1])
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
         await store.send(.search(.searchCategoryToggled(.image))) {
-            $0.selectedSearchCategories = [.image]
+            $0.search.selectedSearchCategories = [.image]
         }
         #expect(store.state.displayedSearchResults == [photo])
 
         await store.send(.search(.fileSearchResponse(.success([hit]), term: Constants.term))) {
-            $0.fileSearchResults = [hit]
-            $0.selectedSearchCategories = []
+            $0.search.fileSearchResults = [hit]
+            $0.search.selectedSearchCategories = []
         }
         #expect(store.state.displayedSearchResults == [hit])
     }
@@ -94,6 +95,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let work = makeFavorite(id: "2", path: TestPath.documentsWork)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [vacation, work]
+        state.syncSearchPaths()
 
         let clock = TestClock()
         let store = TestStore(initialState: state) {
@@ -106,15 +108,15 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         // The name filter over the favorite folders still applies (a query also kicks off the
         // recursive file search fan out, exercised in its own test).
         await store.send(.search(.searchQueryChanged("vaca"))) {
-            $0.searchQuery = "vaca"
-            $0.searchPhase = .loading
+            $0.search.searchQuery = "vaca"
+            $0.search.searchPhase = .loading
         }
         #expect(store.state.displayedFavorites == [vacation])
 
         await clock.advance(by: FilesClient.searchDebounce)
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = []
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = []
+            $0.search.searchPhase = .loaded
         }
     }
 
@@ -124,9 +126,10 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let work = makeFavorite(id: "2", path: TestPath.documentsWork)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [vacation, work]
-        state.searchQuery = "vaca"
-        state.fileSearchResults = [hit]
-        state.searchPhase = .loaded
+        state.syncSearchPaths()
+        state.search.searchQuery = "vaca"
+        state.search.fileSearchResults = [hit]
+        state.search.searchPhase = .loaded
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {
@@ -135,13 +138,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
         await store.send(.bulkRemoveResponse(removedPaths: [vacation.path], attempted: 1)) {
             $0.favorites = [work]
-            $0.searchPhase = .loading
             $0.isSelecting = false
         }
-        await store.receive(\.search.searchRetryTapped)
+        await receiveSearchPaths(store, [work])
+        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = []
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = []
+            $0.search.searchPhase = .loaded
         }
     }
 
@@ -152,6 +155,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             makeFavorite(id: Constants.billsID, path: Constants.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
+        state.syncSearchPaths()
 
         let billsHit = hit
         let photosHit = SearchResultItem(
@@ -177,14 +181,14 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         }
 
         await store.send(.search(.searchQueryChanged("internet"))) {
-            $0.searchQuery = "internet"
-            $0.searchPhase = .loading
+            $0.search.searchQuery = "internet"
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: FilesClient.searchDebounce)
         // Both hits merged into the results, alphabetically.
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [billsHit, photosHit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [billsHit, photosHit]
+            $0.search.searchPhase = .loaded
         }
 
         #expect(searchedPaths.value == [Constants.bills, SampleName.photos])
@@ -194,9 +198,10 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     func clearingTheQueryCancelsTheSearchAndClearsResults() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
-        state.searchQuery = "internet"
-        state.fileSearchResults = [hit]
-        state.searchPhase = .loaded
+        state.syncSearchPaths()
+        state.search.searchQuery = "internet"
+        state.search.fileSearchResults = [hit]
+        state.search.searchPhase = .loaded
         let clock = TestClock()
 
         let store = TestStore(initialState: state) {
@@ -207,9 +212,9 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         }
 
         await store.send(.search(.searchQueryChanged(""))) {
-            $0.searchQuery = ""
-            $0.fileSearchResults = nil
-            $0.searchPhase = .idle
+            $0.search.searchQuery = ""
+            $0.search.fileSearchResults = nil
+            $0.search.searchPhase = .idle
         }
         await clock.advance(by: FilesClient.searchDebounce)
         await store.finish()
@@ -222,16 +227,16 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let store = searchingStore(clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(Constants.term))) {
-            $0.searchQuery = Constants.term
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.term
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: TestSearchTiming.justBeforeDebounce)
         #expect(queries.value.isEmpty)
 
         await clock.advance(by: TestSearchTiming.lastMoment)
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(queries.value == [Constants.term])
     }
@@ -243,13 +248,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let store = searchingStore(clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(Constants.term))) {
-            $0.searchQuery = Constants.term
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.term
+            $0.search.searchPhase = .loading
         }
         await store.send(.search(.fileSearchResponse(.success([]), term: Constants.earlierTerm)))
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(queries.value == [Constants.term], "asked without waiting out the debounce")
     }
@@ -261,17 +266,17 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let store = searchingStore(clock: clock, queries: queries)
 
         await store.send(.search(.searchQueryChanged(Constants.term))) {
-            $0.searchQuery = Constants.term
-            $0.searchPhase = .loading
+            $0.search.searchQuery = Constants.term
+            $0.search.searchPhase = .loading
         }
         await clock.advance(by: TestSearchTiming.partOfDebounce)
         await store.send(.search(.searchQueryChanged(Constants.termWithSpace))) {
-            $0.searchQuery = Constants.termWithSpace
+            $0.search.searchQuery = Constants.termWithSpace
         }
         await clock.advance(by: TestSearchTiming.restOfDebounce)
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(queries.value == [Constants.term])
     }
@@ -279,18 +284,18 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     @Test("Retry searches at once, without the typing wait")
     func retrySearchesAtOnce() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.searchQuery = Constants.term
-        state.searchPhase = .failed(FilesClientError.offline.userMessage)
+        state.search.searchQuery = Constants.term
+        state.search.searchPhase = .failed(FilesClientError.offline.userMessage)
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(state, clock: clock, queries: queries)
 
         await store.send(.search(.searchRetryTapped)) {
-            $0.searchPhase = .loading
+            $0.search.searchPhase = .loading
         }
         await store.receive(\.search.fileSearchResponse) {
-            $0.fileSearchResults = [hit]
-            $0.searchPhase = .loaded
+            $0.search.fileSearchResults = [hit]
+            $0.search.searchPhase = .loaded
         }
         #expect(queries.value == [Constants.term])
     }
@@ -298,15 +303,15 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     @Test("A search that fails over results already shown keeps them and shows the error")
     func failureOverShownResultsShowsTheError() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.searchQuery = Constants.term
-        state.fileSearchResults = [hit]
-        state.searchPhase = .loading
+        state.search.searchQuery = Constants.term
+        state.search.fileSearchResults = [hit]
+        state.search.searchPhase = .loading
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         }
 
         await store.send(.search(.fileSearchResponse(.failure(.rateLimited), term: Constants.term))) {
-            $0.searchPhase = .loaded
+            $0.search.searchPhase = .loaded
         }
         await store.receive(.search(.delegate(.failed(FilesClientError.rateLimited.userMessage)))) {
             $0.actionErrorMessage = FilesClientError.rateLimited.userMessage
