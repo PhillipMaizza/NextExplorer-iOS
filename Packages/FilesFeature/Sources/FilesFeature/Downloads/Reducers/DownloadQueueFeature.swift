@@ -79,26 +79,14 @@ public struct DownloadQueueFeature {
                     // Save to Device takes files only: a folder has no single file to hand to Photos or Files.
                     let items = requested.filter { !$0.isDirectory }
                 #endif
-                guard !items.isEmpty else { return .none }
-                if !state.isActive {
-                    state.jobs.removeAll { $0.status.isTerminal }
-                }
-                for item in items {
-                    state.jobs.append(DownloadJob(id: uuid(), item: item, status: .queued))
-                }
-                return .send(.startNextIfIdle)
+                return enqueueJobs(&state, items.map { DownloadJob(id: uuid(), item: $0, status: .queued) })
 
             case let .enqueueSaves(requests):
-                guard !requests.isEmpty else { return .none }
-                if !state.isActive {
-                    state.jobs.removeAll { $0.status.isTerminal }
-                }
-                for request in requests {
+                return enqueueJobs(&state, requests.map { request in
                     var job = DownloadJob(id: uuid(), item: request.item, status: .queued, saveTarget: request.target)
                     job.archiveOf = request.archiveOf
-                    state.jobs.append(job)
-                }
-                return .send(.startNextIfIdle)
+                    return job
+                })
 
             case .startNextIfIdle:
                 guard state.currentJob == nil,
@@ -200,6 +188,15 @@ public struct DownloadQueueFeature {
 }
 
 private extension DownloadQueueFeature {
+    func enqueueJobs(_ state: inout State, _ jobs: [DownloadJob]) -> Effect<Action> {
+        guard !jobs.isEmpty else { return .none }
+        if !state.isActive {
+            state.jobs.removeAll { $0.status.isTerminal }
+        }
+        state.jobs.append(contentsOf: jobs)
+        return .send(.startNextIfIdle)
+    }
+
     func emptied(_ state: State) -> Effect<Action> {
         state.jobs.isEmpty ? .send(.delegate(.queueEmptied)) : .none
     }

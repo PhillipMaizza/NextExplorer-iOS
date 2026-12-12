@@ -91,7 +91,7 @@ extension OfflineDownloadsFeature {
         case let .autoSync(force):
             guard !state.progress.isActive, connectivity.isOnline() else { return .none }
             if state.progress.phase == .waitingForNetwork {
-                state.$progress.withLock { $0 = OfflineDownloadProgress() }
+                state.resetProgress()
             }
             if !force, let last = offlineFileStore.lastAutoSyncAt(),
                date.now.timeIntervalSince(last) < Constants.autoSyncMinInterval
@@ -129,7 +129,7 @@ extension OfflineDownloadsFeature {
 
         case let .accountDeactivated(scope):
             state.pendingPinPaths = []
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .cancel(id: CancelID(scope: scope))
 
         case .autoSyncFailed:
@@ -221,11 +221,11 @@ extension OfflineDownloadsFeature {
         switch action {
         case .cancelButtonTapped:
             offlineFileStore.setInterrupted(false)
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .concatenate(.cancel(id: CancelID(scope: state.scope)), rollBackPendingPins(&state))
 
         case .dismissStatusButtonTapped:
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .none
 
         case let .unpinButtonTapped(path):
@@ -235,7 +235,7 @@ extension OfflineDownloadsFeature {
                 await send(.unpinFinished)
             }
             guard state.progress.isActive else { return remove }
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .concatenate(
                 .cancel(id: CancelID(scope: state.scope)),
                 remove,
@@ -255,14 +255,14 @@ extension OfflineDownloadsFeature {
         switch action {
         case .pinnedRootsRemoved:
             guard state.progress.isActive else { return .none }
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .concatenate(
                 .cancel(id: CancelID(scope: state.scope)),
                 .send(.autoSync(force: true))
             )
 
         case .removeAllOfflineButtonTapped:
-            state.$progress.withLock { $0 = OfflineDownloadProgress() }
+            state.resetProgress()
             return .concatenate(
                 .cancel(id: CancelID(scope: state.scope)),
                 .run { _ in offlineFileStore.removeCurrentAccount() }

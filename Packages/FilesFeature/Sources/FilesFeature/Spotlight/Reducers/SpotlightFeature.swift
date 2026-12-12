@@ -38,6 +38,12 @@ public struct SpotlightFeature {
             SearchTerm(query).isTooShort
         }
 
+        mutating func clearResults() {
+            results = []
+            shortfall = nil
+            activeIndex = nil
+        }
+
         var canShowMore: Bool {
             guard case .firstOnly = shortfall, let last = FilesClient.searchLimitSteps.last else { return false }
             return limit < last
@@ -124,9 +130,8 @@ public struct SpotlightFeature {
                     state.limit = FilesClient.searchLimitSteps[0]
                 }
                 guard SearchTerm(query).isSearchable else {
-                    state.results = []
+                    state.clearResults()
                     state.onDeviceIDs = []
-                    state.shortfall = nil
                     state.phase = .idle
                     return .cancel(id: CancelID.search)
                 }
@@ -145,9 +150,7 @@ public struct SpotlightFeature {
 
             case .searchResponse(.failure(.offline), _):
                 // Without a connection what is kept on the device is still found, never invented.
-                state.results = []
-                state.shortfall = nil
-                state.activeIndex = nil
+                state.clearResults()
                 return savedMatches(state)
 
             case let .savedMatchesLoaded(matches):
@@ -161,10 +164,8 @@ public struct SpotlightFeature {
                 return .none
 
             case let .searchResponse(.failure(error), _):
-                state.results = []
+                state.clearResults()
                 state.onDeviceIDs = []
-                state.shortfall = nil
-                state.activeIndex = nil
                 state.phase = .failed(searchFailureMessage(error))
                 return .none
 

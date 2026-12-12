@@ -31,6 +31,10 @@ public struct OfflineDownloadsFeature {
             self.serverURL = serverURL
             scope = cacheScope.current()
         }
+
+        func resetProgress() {
+            $progress.withLock { $0 = OfflineDownloadProgress() }
+        }
     }
 
     public enum Action: Sendable {
