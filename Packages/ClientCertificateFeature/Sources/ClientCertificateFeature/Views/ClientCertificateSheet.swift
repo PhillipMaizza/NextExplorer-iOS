@@ -41,7 +41,7 @@ public struct ClientCertificateSheet: View {
                     store.send(.filePicked(url))
                 }
             }
-            .dsAlert(isPresented: Binding(get: { store.presentation == .removalConfirmation }, set: { _ in })) {
+            .dsAlert(isShown: store.presentation == .removalConfirmation) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.ClientCertificate.removeTitle,

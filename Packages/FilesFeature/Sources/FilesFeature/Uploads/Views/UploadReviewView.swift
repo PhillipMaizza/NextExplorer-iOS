@@ -46,14 +46,6 @@ struct UploadReviewView: View {
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
     }
 
-    private var isConfirmingCancel: Binding<Bool> {
-        // Alerts have no tap outside dismissal, so this alert only ever closes through one of
-        // its own buttons, and each button resets the flag through the reducer. A no op setter
-        // keeps SwiftUI from firing a second dismiss action into an already torn down
-        // presentation once "Discard" nils the whole feature.
-        Binding(get: { store.isConfirmingCancel }, set: { _ in })
-    }
-
     /// The whole sheet as one measured stack (header, the destination + size rows, the file
     /// list, then the two buttons) so `DSDynamicHeightSheet` sizes to exactly this: no
     /// per piece height guesses.
@@ -229,7 +221,7 @@ struct UploadReviewView: View {
                 }
             }
             .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
-            .dsAlert(isPresented: isConfirmingCancel) {
+            .dsAlert(isShown: store.isConfirmingCancel) {
                 DSAlertSheet(
                     icon: .delete,
                     title: L10n.Uploads.discardTitle,

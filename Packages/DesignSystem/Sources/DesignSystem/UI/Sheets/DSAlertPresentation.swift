@@ -4,6 +4,10 @@ public extension View {
     func dsAlert(isPresented: Binding<Bool>, alert: @escaping () -> DSAlertSheet) -> some View {
         modifier(DSAlertModifier(isPresented: isPresented, alert: alert))
     }
+
+    func dsAlert(isShown: Bool, alert: @escaping () -> DSAlertSheet) -> some View {
+        dsAlert(isPresented: Binding(get: { isShown }, set: { _ in }), alert: alert)
+    }
 }
 
 private struct DSAlertModifier: ViewModifier {
