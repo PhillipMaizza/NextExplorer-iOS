@@ -1,6 +1,7 @@
 import Dependencies
 import Foundation
 import Network
+import Synchronization
 
 /// Proactive reachability, so the app can react to the connection coming back (auto refresh the
 /// visible tab, drop the "saved copy" banner) instead of only discovering it through the next
@@ -44,24 +45,27 @@ extension ConnectivityClient: DependencyKey {
 
     public static let previewValue = ConnectivityClient.testValue
 
-    private final class Monitor: @unchecked Sendable {
-        private let lock = NSLock()
+    private final class Monitor: Sendable {
+        private struct State {
+            var isOnline = true
+            var isMetered = false
+            var continuations: [UUID: AsyncStream<Bool>.Continuation] = [:]
+        }
+
+        private let state = Mutex(State())
         private let monitor = NWPathMonitor()
         private let queue = DispatchQueue(label: "com.nextexplorer.connectivity")
-        private var isOnline = true
-        private var isMetered = false
-        private var continuations: [UUID: AsyncStream<Bool>.Continuation] = [:]
 
         init() {
             monitor.pathUpdateHandler = { [weak self] path in
                 guard let self else { return }
                 let online = path.status == .satisfied
-                lock.lock()
-                let changed = online != isOnline
-                isOnline = online
-                isMetered = path.isExpensive || path.isConstrained
-                let sinks = changed ? Array(continuations.values) : []
-                lock.unlock()
+                let sinks = state.withLock { state in
+                    let changed = online != state.isOnline
+                    state.isOnline = online
+                    state.isMetered = path.isExpensive || path.isConstrained
+                    return changed ? Array(state.continuations.values) : []
+                }
                 for sink in sinks {
                     sink.yield(online)
                 }
@@ -70,30 +74,23 @@ extension ConnectivityClient: DependencyKey {
         }
 
         var isCurrentlyOnline: Bool {
-            lock.withLock {
-                isOnline
-            }
+            state.withLock { $0.isOnline }
         }
 
         var isCurrentlyMetered: Bool {
-            lock.withLock {
-                isMetered
-            }
+            state.withLock { $0.isMetered }
         }
 
         func stream() -> AsyncStream<Bool> {
             AsyncStream { continuation in
                 let id = UUID()
-                lock.lock()
-                let current = isOnline
-                continuations[id] = continuation
-                lock.unlock()
+                let current = state.withLock { state in
+                    state.continuations[id] = continuation
+                    return state.isOnline
+                }
                 continuation.yield(current)
                 continuation.onTermination = { [weak self] _ in
-                    guard let self else { return }
-                    lock.withLock {
-                        continuations[id] = nil
-                    }
+                    self?.state.withLock { $0.continuations[id] = nil }
                 }
             }
         }

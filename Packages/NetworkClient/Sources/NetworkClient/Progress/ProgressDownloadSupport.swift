@@ -1,35 +1,35 @@
 import CoreModels
 import Foundation
+import Synchronization
 
 /// Shares a started task (a download, or a streamed read) with the cancellation handler wrapping
 /// it, so cancelling the Swift task cancels the URLSession task. Handles the race where
 /// cancellation arrives before the task is even created.
-final class DownloadTaskHolder: @unchecked Sendable {
+final class DownloadTaskHolder: Sendable {
     private enum State {
         case idle, running(URLSessionTask), cancelled
     }
 
-    private let lock = NSLock()
-    private var state = State.idle
+    private let state = Mutex(State.idle)
 
     /// Stores the started task, or returns `false` if cancellation already arrived (the caller then
     /// cancels the task immediately instead of resuming it).
     func store(_ task: URLSessionTask) -> Bool {
-        lock.withLock {
-            if case .cancelled = state {
+        state.withLock {
+            if case .cancelled = $0 {
                 return false
             }
-            state = .running(task)
+            $0 = .running(task)
             return true
         }
     }
 
     func cancel() {
-        lock.withLock {
-            if case let .running(task) = state {
+        state.withLock {
+            if case let .running(task) = $0 {
                 task.cancel()
             }
-            state = .cancelled
+            $0 = .cancelled
         }
     }
 }
@@ -37,11 +37,10 @@ final class DownloadTaskHolder: @unchecked Sendable {
 /// Rate limits transfer progress so a fast transfer doesn't fire the callback thousands of times.
 /// The KVO progress observation can be invoked from any thread, so the timestamp is lock guarded.
 /// A completed transfer always passes through.
-final class ProgressThrottle: @unchecked Sendable {
-    private let lock = NSLock()
+final class ProgressThrottle: Sendable {
+    private let lastEmit = Mutex(0.0)
     private let onProgress: @Sendable (TransferProgress) -> Void
     private let minInterval: TimeInterval
-    private var lastEmit = 0.0
 
     init(minInterval: TimeInterval = 0.1, onProgress: @escaping @Sendable (TransferProgress) -> Void) {
         self.minInterval = minInterval
@@ -49,13 +48,12 @@ final class ProgressThrottle: @unchecked Sendable {
     }
 
     func report(_ progress: TransferProgress) {
-        lock.lock()
-        let now = CFAbsoluteTimeGetCurrent()
-        let shouldEmit = progress.isComplete || now - lastEmit >= minInterval
-        if shouldEmit {
+        let shouldEmit = lastEmit.withLock { lastEmit in
+            let now = CFAbsoluteTimeGetCurrent()
+            guard progress.isComplete || now - lastEmit >= minInterval else { return false }
             lastEmit = now
+            return true
         }
-        lock.unlock()
         guard shouldEmit else { return }
         onProgress(progress)
     }
@@ -63,21 +61,18 @@ final class ProgressThrottle: @unchecked Sendable {
 
 /// Holds the KVO progress observation for the lifetime of a download and tears it down exactly once,
 /// from whichever of the completion handler or cancellation runs first.
-final class ProgressObservationBox: @unchecked Sendable {
-    private let lock = NSLock()
-    private var observation: NSKeyValueObservation?
+final class ProgressObservationBox: Sendable {
+    private let observation = Mutex<NSKeyValueObservation?>(nil)
 
     func set(_ observation: NSKeyValueObservation) {
-        lock.withLock {
-            self.observation = observation
-        }
+        self.observation.withLock { $0 = observation }
     }
 
     func invalidate() {
-        lock.lock()
-        let toInvalidate = observation
-        observation = nil
-        lock.unlock()
+        let toInvalidate = observation.withLock { observation in
+            defer { observation = nil }
+            return observation
+        }
         toInvalidate?.invalidate()
     }
 }
