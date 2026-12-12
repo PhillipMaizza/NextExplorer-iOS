@@ -222,8 +222,9 @@ import TestUtils
                     TestFolder.docs,
                     TestFolder.archive,
                 ]
-            ))))) {
-                $0.uploadToast = MainTabFeature.UploadToast(
+            )))))
+            await store.receive(\.transfers.uploadsFinished) {
+                $0.transfers.uploadToast = TransfersFeature.UploadToast(
                     message: L10n.Uploads.completeMany(2),
                     openDestination: TestFolder.docs
                 )
@@ -244,6 +245,7 @@ import TestUtils
             await store.send(.uploads(.delegate(.queueFinished(UploadsFeature.FinishSummary(
                 uploadedCount: 0, failedCount: 1, lastDestination: TestFolder.docs, changedPaths: []
             )))))
+            await store.receive(\.transfers.uploadsFinished)
         }
 
         // MARK: Saves
@@ -273,21 +275,21 @@ import TestUtils
             await store.send(.browse(.delegate(.saveRequested([request]))))
             await store.receive(\.downloadQueue.enqueueSaves) {
                 $0.downloadQueue.jobs = [DownloadQueueFeature.DownloadJob(
-                    id: UUID(0),
-                    item: item,
-                    status: .queued,
-                    saveTarget: .into(target)
+                    id: UUID(0), item: item, status: .queued, saveTarget: .into(target)
                 )]
             }
             await store.receive(\.downloadQueue.startNextIfIdle) {
                 $0.downloadQueue.jobs[id: UUID(0)]?.status = .downloading
                 $0.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
             }
+            await store.receive(\.transfers.queueActivityChanged)
             try await started.wait()
             await store.send(.downloadQueue(.cancelAllTapped)) {
                 $0.downloadQueue.jobs = []
             }
             await store.receive(\.downloadQueue.delegate.queueEmptied)
+            await store.receive(\.transfers.queueActivityChanged)
+            await store.receive(\.transfers.queueEmptied)
             await store.finish()
             #expect(flushed.value == 1)
         }
@@ -312,9 +314,10 @@ import TestUtils
 
             await store.send(.downloadQueue(.delegate(.queueFinished(DownloadQueueFeature.FinishSummary(
                 savedCount: toast.count, failedCount: 0, lastSavedURL: savedURL
-            ))))) {
-                $0.lastSavedDownloadURL = savedURL
-                $0.downloadToast = toast.message
+            )))))
+            await store.receive(\.transfers.downloadsFinished) {
+                $0.transfers.lastSavedDownloadURL = savedURL
+                $0.transfers.downloadToast = toast.message
             }
         }
     }

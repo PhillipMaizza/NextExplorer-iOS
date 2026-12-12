@@ -92,19 +92,19 @@ public struct MainTabView: View {
             }
         #else
             .sheet(item: Binding(
-                get: { store.transferSheet },
-                set: { store.send(.transferSheetPresented($0)) }
+                get: { store.transfers.transferSheet },
+                set: { store.send(.transfers(.transferSheetPresented($0))) }
             )) { queue in
                 switch queue {
                 case .uploads:
                     UploadsView(
                         store: store.scope(state: \.uploads, action: \.uploads),
-                        close: { store.send(.transferSheetPresented(nil)) }
+                        close: { store.send(.transfers(.transferSheetPresented(nil))) }
                     )
                 case .downloads:
                     DownloadQueueView(
                         store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
-                        close: { store.send(.transferSheetPresented(nil)) }
+                        close: { store.send(.transfers(.transferSheetPresented(nil))) }
                     )
                 }
             }
@@ -112,21 +112,25 @@ public struct MainTabView: View {
         #if os(iOS)
             .fileMover(
             isPresented: Binding(
-                get: { !store.pendingExportURLs.isEmpty },
+                get: { !store.transfers.deviceExport.pendingExportURLs.isEmpty },
                 set: { _ in }
             ),
-            files: store.pendingExportURLs,
+            files: store.transfers.deviceExport.pendingExportURLs,
             onCompletion: { result in
                 if case .success = result {
-                    store.send(.deviceExportFinished(didSave: true))
+                    store.send(.transfers(.deviceExport(.exportFinished(didSave: true))))
                 } else {
-                    store.send(.deviceExportFinished(didSave: false))
+                    store.send(.transfers(.deviceExport(.exportFinished(didSave: false))))
                 }
             },
-            onCancellation: { store.send(.deviceExportFinished(didSave: false)) }
+            onCancellation: { store.send(.transfers(.deviceExport(.exportFinished(didSave: false)))) }
         )
-        .keptFilesShareSheet(store.pendingExportURLs.isEmpty ? store.pendingShare : nil) {
-            store.send(.deviceShareFinished)
+        .keptFilesShareSheet(
+            store.transfers.deviceExport.pendingExportURLs.isEmpty
+                ? store.transfers.deviceExport.pendingShare
+                : nil
+        ) {
+            store.send(.transfers(.deviceExport(.shareFinished)))
         }
         #endif
         .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))

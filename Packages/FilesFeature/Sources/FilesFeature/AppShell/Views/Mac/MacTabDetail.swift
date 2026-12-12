@@ -145,7 +145,7 @@
                         ? MacUploadsActivity(
                             progress: store.uploads.isActive ? store.uploads.overallProgress ?? .zero : nil,
                             failedCount: store.uploads.failedCount,
-                            open: { store.send(.transferSheetPresented(.uploads)) }
+                            open: { store.send(.transfers(.transferSheetPresented(.uploads))) }
                         )
                         : nil
                 )

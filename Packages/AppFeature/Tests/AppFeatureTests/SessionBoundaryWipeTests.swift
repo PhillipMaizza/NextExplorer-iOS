@@ -232,6 +232,7 @@ extension AppSuites {
                         $0.mainTab.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
                     }
                 }
+                await store.receive(\.destination.authenticated.mainTab.transfers.queueActivityChanged)
                 try? await downloadStarted.wait()
 
                 await switchToAccount(

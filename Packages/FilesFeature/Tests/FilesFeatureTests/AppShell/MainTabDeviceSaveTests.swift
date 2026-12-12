@@ -131,8 +131,11 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             var summary = DownloadQueueFeature.FinishSummary(savedCount: 2, failedCount: 0)
             summary.photosCount = 2
 
-            await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {
-                $0.downloadToast = L10n.DownloadQueue.savedToPhotos
+            await store.send(.downloadQueue(.delegate(.queueFinished(summary))))
+            await store.receive(\.transfers.downloadsFinished)
+            await store.receive(\.transfers.deviceExport.queueFinished)
+            await store.receive(\.transfers.deviceExport.delegate.confirmed) {
+                $0.transfers.downloadToast = L10n.DownloadQueue.savedToPhotos
             }
         }
 
@@ -146,8 +149,10 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: failedCount)
             summary.exportURLs = [staged]
 
-            await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {
-                $0.pendingExportURLs = [staged]
+            await store.send(.downloadQueue(.delegate(.queueFinished(summary))))
+            await store.receive(\.transfers.downloadsFinished)
+            await store.receive(\.transfers.deviceExport.queueFinished) {
+                $0.transfers.deviceExport.pendingExportURLs = [staged]
             }
         }
 
@@ -158,19 +163,23 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             summary.photosCount = 1
 
             await store.send(.downloadQueue(.delegate(.queueFinished(summary))))
+            await store.receive(\.transfers.downloadsFinished)
+            await store.receive(\.transfers.deviceExport.queueFinished)
         }
 
         @Test
         func savingFromTheExportPanelConfirmsAndDropsTheStagedCopy() async {
             let staged = URL(fileURLWithPath: Constants.stagedPath)
             let discarded = LockIsolated<[URL]>([])
-            let store = makeStore(makeState { $0.pendingExportURLs = [staged] }) {
+            let store = makeStore(makeState { $0.transfers.deviceExport.pendingExportURLs = [staged] }) {
                 $0.deviceSaver.discard = { urls in discarded.withValue { $0 += urls } }
             }
 
-            await store.send(.deviceExportFinished(didSave: true)) {
-                $0.pendingExportURLs = []
-                $0.downloadToast = L10n.DownloadQueue.savedToDevice
+            await store.send(.transfers(.deviceExport(.exportFinished(didSave: true)))) {
+                $0.transfers.deviceExport.pendingExportURLs = []
+            }
+            await store.receive(\.transfers.deviceExport.delegate.confirmed) {
+                $0.transfers.downloadToast = L10n.DownloadQueue.savedToDevice
             }
             #expect(discarded.value == [staged])
         }
@@ -179,12 +188,12 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         func cancellingTheExportPanelShowsNoToastAndDropsTheStagedCopy() async {
             let staged = URL(fileURLWithPath: Constants.stagedPath)
             let discarded = LockIsolated<[URL]>([])
-            let store = makeStore(makeState { $0.pendingExportURLs = [staged] }) {
+            let store = makeStore(makeState { $0.transfers.deviceExport.pendingExportURLs = [staged] }) {
                 $0.deviceSaver.discard = { urls in discarded.withValue { $0 += urls } }
             }
 
-            await store.send(.deviceExportFinished(didSave: false)) {
-                $0.pendingExportURLs = []
+            await store.send(.transfers(.deviceExport(.exportFinished(didSave: false)))) {
+                $0.transfers.deviceExport.pendingExportURLs = []
             }
             #expect(discarded.value == [staged])
         }
@@ -199,11 +208,13 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
             var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: 0)
             summary.shareURLs = [staged]
 
-            await store.send(.downloadQueue(.delegate(.queueFinished(summary)))) {
-                $0.pendingShare = KeptFilesShare(urls: [staged])
+            await store.send(.downloadQueue(.delegate(.queueFinished(summary))))
+            await store.receive(\.transfers.downloadsFinished)
+            await store.receive(\.transfers.deviceExport.queueFinished) {
+                $0.transfers.deviceExport.pendingShare = KeptFilesShare(urls: [staged])
             }
-            await store.send(.deviceShareFinished) {
-                $0.pendingShare = nil
+            await store.send(.transfers(.deviceExport(.shareFinished))) {
+                $0.transfers.deviceExport.pendingShare = nil
             }
             #expect(discarded.value == [staged])
         }

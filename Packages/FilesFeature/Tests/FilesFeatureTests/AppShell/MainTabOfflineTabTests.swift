@@ -56,11 +56,14 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
             $0.downloadQueue.jobs[id: UUID(0)]?.status = .downloading
             $0.downloadQueue.jobs[id: UUID(0)]?.startedAt = MockDate.date
         }
+        await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
         await store.send(.downloadQueue(.cancelAllTapped)) {
             $0.downloadQueue.jobs = []
         }
         await store.receive(\.downloadQueue.delegate.queueEmptied)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.queueEmptied)
         await store.finish()
         #expect(requested.value == ["Files/movie.mkv"])
     }
@@ -78,13 +81,14 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         func downloadQueueFinishedShowsTheSavedToastAndOpenGoesToDownloads() async {
             let store = makeStore { $0.localDownloadStore.list = { _ in [] } }
 
-            await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 3, failedCount: 0))))) {
-                $0.downloadToast = L10n.DownloadQueue.savedMany(3)
+            await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 3, failedCount: 0)))))
+            await store.receive(\.transfers.downloadsFinished) {
+                $0.transfers.downloadToast = L10n.DownloadQueue.savedMany(3)
             }
-            await store.send(.openDownloadsTab) {
-                $0.downloadToast = nil
-                $0.selectedTab = .downloads
+            await store.send(.transfers(.openDownloadsTab)) {
+                $0.transfers.downloadToast = nil
             }
+            await store.receive(\.transfers.delegate.showDownloads) { $0.selectedTab = .downloads }
             await store.receive(\.downloads.refreshButtonTapped) {
                 $0.downloads.phase = .loading
             }
@@ -97,11 +101,12 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         func aSingleSavedFileGetsTheSingularToast() async {
             let store = makeStore()
 
-            await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 1, failedCount: 0))))) {
-                $0.downloadToast = L10n.DownloadQueue.savedOne
+            await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 1, failedCount: 0)))))
+            await store.receive(\.transfers.downloadsFinished) {
+                $0.transfers.downloadToast = L10n.DownloadQueue.savedOne
             }
-            await store.send(.downloadToastDismissed) {
-                $0.downloadToast = nil
+            await store.send(.transfers(.downloadToastDismissed)) {
+                $0.transfers.downloadToast = nil
             }
         }
     #endif
@@ -111,6 +116,10 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         let store = makeStore()
 
         await store.send(.downloadQueue(.delegate(.queueFinished(.init(savedCount: 1, failedCount: 1)))))
+        await store.receive(\.transfers.downloadsFinished)
+        #if os(iOS)
+            await store.receive(\.transfers.deviceExport.queueFinished)
+        #endif
     }
 
     @Test("A saved download refreshes the Downloads tab and the offline badges on both browse screens")

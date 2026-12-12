@@ -158,7 +158,7 @@ extension MainTabFeature {
             return .send(.offline(.cancelTapped))
 
         case .settings(.delegate(.openDownloadQueue)):
-            return .send(.transferSheetPresented(.downloads))
+            return .send(.transfers(.transferSheetPresented(.downloads)))
 
         case .settings(.delegate(.resyncOffline)):
             return .send(.offline(.resyncTapped))

@@ -48,13 +48,6 @@ extension BrowseFeature {
     }
 
     extension MainTabFeature {
-        static func macSavedMessage(count: Int, lastSavedURL: URL) -> String {
-            let folderName = lastSavedURL.deletingLastPathComponent().lastPathComponent
-            return count == 1
-                ? L10n.Browse.downloadSavedTo(folderName)
-                : L10n.Browse.downloadSavedAllTo(count, folderName)
-        }
-
         static func syncSections(after action: Action) -> Effect<Action> {
             if case let .browse(browseAction) = action,
                let change = BrowseTabFeature.folderContentsChange(after: browseAction)

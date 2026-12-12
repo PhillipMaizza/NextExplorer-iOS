@@ -46,8 +46,8 @@ struct MainTabNavigationTests: MainTabTestSupport {
         await store.send(.settings(.offline(.openDownloadQueueTapped)))
         await store.receive(\.settings.offline.delegate)
         await store.receive(\.settings.delegate, .openDownloadQueue)
-        await store.receive(\.transferSheetPresented, .downloads) {
-            $0.transferSheet = .downloads
+        await store.receive(\.transfers.transferSheetPresented, .downloads) {
+            $0.transfers.transferSheet = .downloads
         }
     }
 

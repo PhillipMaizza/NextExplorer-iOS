@@ -205,62 +205,24 @@ extension MainTabFeature {
             )
 
         default:
-            reduceDownloadQueueAndOpenDownloadsTab(&state, action)
+            reduceTransfers(&state, action)
         }
     }
 
-    func reduceDownloadQueueAndOpenDownloadsTab(_ state: inout State, _ action: Action) -> Effect<Action> {
+    func reduceTransfers(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .downloadQueue(.delegate(.queueFinished(summary))):
-            guard summary.failedCount == 0, summary.savedCount > 0 else { return .none }
-            #if os(macOS)
-                if let savedURL = summary.lastSavedURL {
-                    state.lastSavedDownloadURL = savedURL
-                    state.downloadToast = Self.macSavedMessage(
-                        count: summary.savedCount,
-                        lastSavedURL: savedURL
-                    )
-                    return .none
-                }
-                state.downloadToast = summary.savedCount == 1
-                    ? L10n.DownloadQueue.savedOne
-                    : L10n.DownloadQueue.savedMany(summary.savedCount)
-            #endif
-            return .none
+            return .send(.transfers(.downloadsFinished(summary)))
 
-        case .openDownloadsTab:
-            state.downloadToast = nil
-            if state.transferSheet == .downloads {
-                state.transferSheet = nil
-            }
+        case .transfers(.delegate(.showDownloads)):
             state.selectedTab = .downloads
             return .send(.downloads(.refreshButtonTapped))
 
-        case .downloadToastDismissed:
-            state.downloadToast = nil
-            return .none
+        case .uploads(.delegate(.queueEmptied)):
+            return .send(.transfers(.queueEmptied(.uploads)))
 
-        default:
-            return reduceTransferToasts(&state, action)
-        }
-    }
-
-    func reduceTransferToasts(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .transferToastClosed(queue):
-            state.closedTransfers.insert(queue)
-            return .none
-
-        case let .transferToastShowAllTapped(queue):
-            state.closedTransfers.remove(queue)
-            state.transferSheet = queue
-            return .none
-
-        case .offlineRunRevealElapsed:
-            if state.offlineProgress.isActive {
-                state.offlineRunReveal = .shown
-            }
-            return .none
+        case .downloadQueue(.delegate(.queueEmptied)):
+            return .send(.transfers(.queueEmptied(.downloads)))
 
         default:
             return reduceMacWindowActions(&state, action)
@@ -276,40 +238,6 @@ extension MainTabFeature {
             #else
                 return .none
             #endif
-
-        case .savedDownloadRevealTapped:
-            #if os(macOS)
-                guard let url = state.lastSavedDownloadURL else { return .none }
-                let finder = finder
-                return .run { _ in await finder.reveal(url) }
-            #else
-                return .none
-            #endif
-
-        default:
-            return reduceTransferSheet(&state, action)
-        }
-    }
-
-    func reduceTransferSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .transferSheetPresented(queue):
-            state.transferSheet = queue
-            return .none
-
-        case .uploads(.cancelJobTapped), .uploads(.cancelAllTapped), .uploads(.clearFinishedTapped),
-             .uploads(.clearCompletedTapped):
-            if state.uploads.jobs.isEmpty, state.transferSheet == .uploads {
-                state.transferSheet = nil
-            }
-            return .none
-
-        case .downloadQueue(.cancelJobTapped), .downloadQueue(.cancelAllTapped),
-             .downloadQueue(.clearFinishedTapped), .downloadQueue(.clearCompletedTapped):
-            if state.downloadQueue.jobs.isEmpty, state.transferSheet == .downloads {
-                state.transferSheet = nil
-            }
-            return .none
 
         default:
             return reduceNotices(&state, action)
@@ -346,37 +274,27 @@ extension MainTabFeature {
             return .send(.delegate(.addAccountRequested(on: nil)))
 
         case let .uploads(.delegate(.queueFinished(summary))):
-            var effects: [Effect<Action>] = []
+            var effects: [Effect<Action>] = [
+                .send(.transfers(.uploadsFinished(
+                    summary,
+                    isDestinationVisible: summary.lastDestination == state.visibleFolderPath
+                ))),
+            ]
             for path in summary.changedPaths {
                 effects.append(.send(.browse(.refreshDirectory(path: path))))
                 effects.append(.send(.sharedBrowse(.refreshDirectory(path: path))))
                 effects.append(.send(.favorites(.stack(.refreshRequested(path: path)))))
-            }
-            if summary.failedCount == 0, summary.uploadedCount > 0 {
-                let message = summary.uploadedCount == 1
-                    ? L10n.Uploads.complete
-                    : L10n.Uploads.completeMany(summary.uploadedCount)
-                let alreadyThere = summary.lastDestination == state.visibleFolderPath
-                state.uploadToast = UploadToast(
-                    message: message,
-                    openDestination: alreadyThere ? nil : summary.lastDestination
-                )
             }
             if summary.uploadedCount > 0 {
                 effects.append(.send(.offline(.uploadsLanded(destinations: summary.changedPaths))))
             }
             return .merge(effects)
 
-        case let .uploadToastOpenTapped(destination):
-            state.uploadToast = nil
+        case let .transfers(.delegate(.openFolder(destination))):
             let title = destination.isEmpty
                 ? L10n.Browse.navigationTitle
                 : (destination as NSString).lastPathComponent
             return Self.open(destination, title: title, in: &state)
-
-        case .uploadToastDismissed:
-            state.uploadToast = nil
-            return .none
 
         default:
             return reduceAppBecameActive(&state, action)

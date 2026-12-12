@@ -28,6 +28,8 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
             $0.hasUnseenOfflineFiles = showsDot
         }
         await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.offlineRunChanged)
         await store.receive(\.offlineManage.usagesLoaded)
     }
 

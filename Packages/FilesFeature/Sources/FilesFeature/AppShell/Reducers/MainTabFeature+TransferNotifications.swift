@@ -36,7 +36,7 @@
                 : L10n.DownloadQueue
                     .notifyDone
             let body: String = if let lastSavedURL = queue.lastSavedURL {
-                Self.macSavedMessage(count: queue.savedCount, lastSavedURL: lastSavedURL)
+                TransfersFeature.macSavedMessage(count: queue.savedCount, lastSavedURL: lastSavedURL)
             } else {
                 queue.savedCount == 1 ? L10n.DownloadQueue.savedOne : L10n.DownloadQueue.savedMany(queue.savedCount)
             }

@@ -6,25 +6,6 @@ import NetworkClient
 import ShareUploads
 
 extension MainTabFeature {
-    static func finishDeviceSave(
-        _ summary: DownloadQueueFeature.FinishSummary,
-        state: inout State
-    ) -> Effect<Action> {
-        #if os(macOS)
-            return .none
-        #else
-            if !summary.shareURLs.isEmpty {
-                state.pendingShare = KeptFilesShare(urls: (state.pendingShare?.urls ?? []) + summary.shareURLs)
-            }
-            if !summary.exportURLs.isEmpty {
-                state.pendingExportURLs += summary.exportURLs
-            } else if summary.shareURLs.isEmpty, summary.failedCount == 0, summary.photosCount > 0 {
-                state.downloadToast = L10n.DownloadQueue.savedToPhotos
-            }
-            return .none
-        #endif
-    }
-
     func queueDeferredShares(_ state: State) -> Effect<Action> {
         let accountID = state.settings.uploadDefaults.accountID
         let shareUploads = shareUploads

@@ -26,10 +26,10 @@ struct MainTabToasts: ViewModifier {
                 .dsToast(transferBinding(.uploads, $uploadTransfer), extraBottomInset: extraBottomInset)
                 .dsToast(transferBinding(.downloads, $downloadTransfer), extraBottomInset: extraBottomInset)
                 .onChange(of: transferMessage(.uploads), initial: true) { _, message in
-                    uploadTransfer = store.closedTransfers.contains(.uploads) ? nil : message
+                    uploadTransfer = store.transfers.closedTransfers.contains(.uploads) ? nil : message
                 }
                 .onChange(of: transferMessage(.downloads), initial: true) { _, message in
-                    downloadTransfer = store.closedTransfers.contains(.downloads) ? nil : message
+                    downloadTransfer = store.transfers.closedTransfers.contains(.downloads) ? nil : message
                 }
         #else
             outcomes(content)
@@ -54,14 +54,14 @@ struct MainTabToasts: ViewModifier {
     private func outcomes(_ content: Content) -> some View {
         content
             .dsToast(
-                dismissable($uploadMessage) { store.send(.uploadToastDismissed) },
+                dismissable($uploadMessage) { store.send(.transfers(.uploadToastDismissed)) },
                 extraBottomInset: extraBottomInset
             )
             .dsToast(
-                dismissable($downloadMessage) { store.send(.downloadToastDismissed) },
+                dismissable($downloadMessage) { store.send(.transfers(.downloadToastDismissed)) },
                 extraBottomInset: extraBottomInset
             )
-            .onChange(of: store.uploadToast, initial: true) { _, toast in
+            .onChange(of: store.transfers.uploadToast, initial: true) { _, toast in
                 uploadMessage = toast.map(uploadToastMessage)
             }
             .dsToast(dismissable($signedOutMessage) {
@@ -77,7 +77,7 @@ struct MainTabToasts: ViewModifier {
             .onChange(of: store.saveFailedNotice, initial: true) { _, notice in
                 saveFailedMessage = notice.map { DSToastMessage(icon: IconKit.errorFill, text: $0) }
             }
-            .onChange(of: store.downloadToast, initial: true) { _, message in
+            .onChange(of: store.transfers.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }
             .onChange(of: store.signedOutNotice, initial: true) { _, notice in
@@ -98,7 +98,7 @@ struct MainTabToasts: ViewModifier {
                 get: { message.wrappedValue },
                 set: {
                     if $0 == nil, message.wrappedValue != nil {
-                        store.send(.transferToastClosed(queue))
+                        store.send(.transfers(.transferToastClosed(queue)))
                     }
                     message.wrappedValue = $0
                 }
@@ -111,7 +111,7 @@ struct MainTabToasts: ViewModifier {
             #endif
             switch queue {
             case .uploads:
-                guard store.transferSheet != .uploads else { return nil }
+                guard store.transfers.transferSheet != .uploads else { return nil }
                 guard store.uploads.isActive else { return finishedUploads }
                 return .transfer(
                     store.uploads.barTitle,
@@ -130,7 +130,7 @@ struct MainTabToasts: ViewModifier {
                         cancelTitle: queue.cancelTitle,
                         cancel: { store.send(.uploads(.cancelAllTapped)) }
                     ),
-                    action: (L10n.Menu.showAll, { store.send(.transferToastShowAllTapped(.uploads)) })
+                    action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllTapped(.uploads))) })
                 )
             case .downloads:
                 guard store.showsDownloadActivity else { return nil }
@@ -162,22 +162,22 @@ struct MainTabToasts: ViewModifier {
         }
     #endif
 
-    private func uploadToastMessage(_ toast: MainTabFeature.UploadToast) -> DSToastMessage {
+    private func uploadToastMessage(_ toast: TransfersFeature.UploadToast) -> DSToastMessage {
         guard let destination = toast.openDestination else { return .success(toast.message) }
         return .success(
             toast.message,
             detail: destination.split(separator: "/").last.map(String.init),
             actionTitle: L10n.Browse.open
         ) {
-            store.send(.uploadToastOpenTapped(destination))
+            store.send(.transfers(.uploadToastOpenTapped(destination)))
         }
     }
 
     private func downloadToastMessage(_ message: String) -> DSToastMessage {
         #if os(macOS)
-            if store.lastSavedDownloadURL != nil {
+            if store.transfers.lastSavedDownloadURL != nil {
                 return .success(message, actionTitle: L10n.Browse.showInFinder) {
-                    store.send(.savedDownloadRevealTapped)
+                    store.send(.transfers(.savedDownloadRevealTapped))
                 }
             }
         #endif

@@ -74,11 +74,14 @@ struct MainTabShellTests: MainTabTestSupport {
         let clock = TestClock()
         let store = makeStore { $0.continuousClock = clock }
 
-        await store.send(.transferToastClosed(.uploads)) { $0.closedTransfers = [.uploads] }
-        await store.send(.transferToastClosed(.downloads)) { $0.closedTransfers = [.uploads, .downloads] }
-        await store.send(.transferToastShowAllTapped(.uploads)) {
-            $0.closedTransfers = [.downloads]
-            $0.transferSheet = .uploads
+        await store.send(.transfers(.transferToastClosed(.uploads))) { $0.transfers.closedTransfers = [.uploads] }
+        await store.send(.transfers(.transferToastClosed(.downloads))) { $0.transfers.closedTransfers = [
+            .uploads,
+            .downloads,
+        ] }
+        await store.send(.transfers(.transferToastShowAllTapped(.uploads))) {
+            $0.transfers.closedTransfers = [.downloads]
+            $0.transfers.transferSheet = .uploads
         }
         await store.send(.offline(.prepared(fileCount: 2))) {
             $0.$offlineProgress.withLock {
@@ -86,13 +89,13 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.filesTotal = 2
                 $0.downloadStartedAt = MockDate.date
             }
-            $0.offlineRunReveal = .pending
-            $0.closedTransfers = []
         }
         await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.transfers.queueActivityChanged) { $0.transfers.closedTransfers = [] }
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.usagesLoaded)
-        await clock.advance(by: MainTabFeature.offlineRevealDelay)
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+        await clock.advance(by: TransfersFeature.offlineRevealDelay)
+        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
     }
 
     @Test("The offline activity shows once a run has lasted past the reveal delay, and a failure at once")
@@ -106,23 +109,25 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.filesTotal = 2
                 $0.downloadStartedAt = MockDate.date
             }
-            $0.offlineRunReveal = .pending
         }
         await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
 
-        await clock.advance(by: MainTabFeature.offlineRevealDelay - .milliseconds(1))
+        await clock.advance(by: TransfersFeature.offlineRevealDelay - .milliseconds(1))
         #expect(!store.state.showsDownloadActivity)
         await clock.advance(by: .milliseconds(1))
-        await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
+        await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
         #expect(store.state.showsDownloadActivity)
 
         await store.send(.offline(.completed)) {
             $0.$offlineProgress.withLock { $0.phase = .completed }
-            $0.offlineRunReveal = .hidden
         }
         await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.transfers.queueActivityChanged)
+        await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .hidden }
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
     }
@@ -132,7 +137,7 @@ struct MainTabShellTests: MainTabTestSupport {
     ])
     func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
         let state = makeState {
-            $0.offlineRunReveal = .shown
+            $0.transfers.offlineRunReveal = .shown
             $0.$offlineProgress.withLock { $0.phase = phase }
         }
         #expect(!state.showsDownloadActivity)
@@ -165,8 +170,10 @@ struct MainTabShellTests: MainTabTestSupport {
 
             await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [finished] }
             await store.receive(\.uploads.startNextIfIdle)
-            await store.receive(\.uploads.delegate) {
-                $0.uploadToast = MainTabFeature.UploadToast(
+            await store.receive(\.uploads.delegate)
+            await store.receive(\.transfers.queueActivityChanged)
+            await store.receive(\.transfers.uploadsFinished) {
+                $0.transfers.uploadToast = TransfersFeature.UploadToast(
                     message: L10n.Uploads.complete,
                     openDestination: TestFolder.inbox
                 )
@@ -196,6 +203,8 @@ struct MainTabShellTests: MainTabTestSupport {
             await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
             await store.receive(\.uploads.startNextIfIdle)
             await store.receive(\.uploads.delegate.queueEmptied)
+            await store.receive(\.transfers.queueActivityChanged)
+            await store.receive(\.transfers.queueEmptied)
             await store.finish()
             #expect(posted.value == 0)
         }
@@ -204,11 +213,11 @@ struct MainTabShellTests: MainTabTestSupport {
         func savedDownloadReveal() async {
             let revealed = LockIsolated<[URL]>([])
             let saved = URL(fileURLWithPath: TestPath.tmpAText)
-            let store = makeStore(makeState { $0.lastSavedDownloadURL = saved }) {
+            let store = makeStore(makeState { $0.transfers.lastSavedDownloadURL = saved }) {
                 $0.finder = FinderClient(reveal: { url in revealed.withValue { $0.append(url) } })
             }
 
-            await store.send(.savedDownloadRevealTapped)
+            await store.send(.transfers(.savedDownloadRevealTapped))
             await store.finish()
             #expect(revealed.value == [saved])
         }
