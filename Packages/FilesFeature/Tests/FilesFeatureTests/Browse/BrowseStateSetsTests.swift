@@ -98,13 +98,13 @@ struct BrowseStateSetsTests {
         #expect(state.isNewFileSheetPresented == (testCase.expected == .newFile))
     }
 
-    @Test("A bulk delete that starts during a create hands back only its own work when both end")
+    @Test("Work the archive child adds during a create is handed back alone when both end")
     func childWorkDuringACreateLeavesNoLock() {
         var state = BrowseFixtures.state()
         state.newItem.isCreating = true
-        state.deleteContext.inFlight.insert(.bulkAction)
+        state.archiveContext.inFlight.insert(.bulkAction)
         state.newItem.isCreating = false
-        state.deleteContext.inFlight.remove(.bulkAction)
+        state.archiveContext.inFlight.remove(.bulkAction)
 
         #expect(state.inFlight == [])
     }

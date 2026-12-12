@@ -26,11 +26,12 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deleteTapped(photo)) {
-            $0.deletePhase = .confirming(.item(photo), .checking)
+        await store.send(.deleteTapped(photo))
+        await store.receive(\.delete.deleteRequested) {
+            $0.delete.phase = .confirming(.item(photo), .checking)
         }
         await store.receive(\.delete.deleteImpactResponse.success) {
-            $0.deletePhase = .confirming(.item(photo), .loaded(DeleteImpact(shareCount: 2)))
+            $0.delete.phase = .confirming(.item(photo), .loaded(DeleteImpact(shareCount: 2)))
         }
         #expect(checked.value == [[SampleName.vacationJPG]])
     }
@@ -44,11 +45,12 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.deleteImpact = { _, _ in throw FilesClientError.network(TestFailure.offline) }
         }
 
-        await store.send(.deleteTapped(photo)) {
-            $0.deletePhase = .confirming(.item(photo), .checking)
+        await store.send(.deleteTapped(photo))
+        await store.receive(\.delete.deleteRequested) {
+            $0.delete.phase = .confirming(.item(photo), .checking)
         }
         await store.receive(\.delete.deleteImpactResponse.failure) {
-            $0.deletePhase = .confirming(.item(photo), .unavailable)
+            $0.delete.phase = .confirming(.item(photo), .unavailable)
         }
     }
 
@@ -58,7 +60,7 @@ struct BrowseDeleteAndArchiveTests {
     func deleteConfirmedRemovesTheItemAndItsFavoriteOnSuccess() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.favoritePaths = [photo.id]
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let deleted = LockIsolated<[[String]]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, _, _ in
@@ -68,11 +70,11 @@ struct BrowseDeleteAndArchiveTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []
@@ -87,17 +89,17 @@ struct BrowseDeleteAndArchiveTests {
     @Test("Deleting an item that is not a favorite does not tell the Favorites tab to refresh")
     func deleteConfirmedOfANonFavoritedItemDoesNotSignalTheFavoritesTabToRefresh() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in DeleteOutcome() }
         }
 
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []
@@ -109,17 +111,17 @@ struct BrowseDeleteAndArchiveTests {
     @Test("A failed delete shows a readable message and keeps the item")
     func deleteConfirmedFailureSurfacesAReadableErrorMessageAndKeepsTheItem() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.failure) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -131,7 +133,7 @@ struct BrowseDeleteAndArchiveTests {
     func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle() async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.previewItem = photo
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let clock = TestClock()
         let deletes = LockIsolated(0)
         let store = BrowseFixtures.store(state) {
@@ -142,20 +144,21 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deleteConfirmedFromPreview) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
-        }
+        await store.send(.deleteConfirmedFromPreview)
         // The cover closes right away; the request waits for the settle so the row animates out of
         // the list, not in the middle of the transition.
         await store.receive(.previewDismissed) {
             $0.previewItem = nil
         }
+        await store.receive(\.delete.deleteConfirmedAfterPreview) {
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
+        }
         await store.receive(.delegate(.previewClosed))
         #expect(deletes.value == 0)
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []

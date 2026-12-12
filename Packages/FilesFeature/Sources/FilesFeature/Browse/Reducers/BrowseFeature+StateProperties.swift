@@ -90,13 +90,11 @@ public extension BrowseFeature {
         public var renameSheetItem: FileItem?
         public var newItem: BrowseNewItemFeature.State
         public var newlyCreatedFileID: FileItem.ID?
-        var deletePhase: BrowseDeleteFeature.Phase = .idle
         public var inFlight: InFlightWork = []
         public var fileActionErrorMessage: String?
         public var isSelecting = false
         public var selectedItemIDs: Set<FileItem.ID> = []
-        public var bulkDeleteProgress: Double?
-        public var keptDeletes: [KeptDelete] = []
+        public var delete: BrowseDeleteFeature.State
         public var archivePasswordPrompt: ArchivePasswordPrompt?
         public var bulkDownloadChoice: [FileItem]?
         public var trashNotice: MovedToTrashNotice?
@@ -133,6 +131,7 @@ public extension BrowseFeature {
             self.title = title
             newItem = BrowseNewItemFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             transfer = BrowseTransferFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            delete = BrowseDeleteFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
             @Dependency(\.jsonCacheStore) var jsonCacheStore

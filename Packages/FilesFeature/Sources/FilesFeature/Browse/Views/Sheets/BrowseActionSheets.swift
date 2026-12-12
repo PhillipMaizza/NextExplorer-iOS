@@ -213,7 +213,7 @@ struct BrowseActionSheets: ViewModifier {
     private var keptSheet: DSAlertSheet {
         BrowseDeleteCopy.keptAlert(
             store.keptDeletes,
-            onDeletePermanently: { store.send(.delete(.keptDeletePermanentlyConfirmed)) },
+            onDeletePermanently: { store.send(.keptDeletePermanentlyConfirmed) },
             onDismiss: { store.send(.delete(.keptDeleteDismissed)) }
         )
     }
@@ -325,8 +325,8 @@ struct BrowseListSheets: ViewModifier {
         BrowseDeleteCopy.alert(
             title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems),
             check: store.deleteImpactCheck,
-            onConfirm: { store.send(.delete(.bulkDeleteConfirmed)) },
-            onDeletePermanently: { store.send(.delete(.bulkDeletePermanentlyConfirmed)) },
+            onConfirm: { store.send(.bulkDeleteConfirmed) },
+            onDeletePermanently: { store.send(.bulkDeletePermanentlyConfirmed) },
             onDismiss: { store.send(.delete(.bulkDeleteCancelled)) }
         )
     }

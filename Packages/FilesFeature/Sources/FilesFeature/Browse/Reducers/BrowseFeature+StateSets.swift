@@ -130,15 +130,27 @@ public extension BrowseFeature.State {
     }
 
     var fileWork: InFlightWork {
-        newItem.isCreating || transfer.phase.isRunning ? inFlight.union(.fileAction) : inFlight
+        inFlight.union(childWork)
     }
 
-    mutating func applyChildWork(_ childWork: InFlightWork) {
-        inFlight = inFlight.union(childWork.subtracting(fileWork)).subtracting(fileWork.subtracting(childWork))
+    var childWork: InFlightWork {
+        newItem.isCreating || transfer.phase.isRunning ? delete.inFlight.union(.fileAction) : delete.inFlight
+    }
+
+    mutating func applyChildWork(_ returned: InFlightWork) {
+        inFlight = inFlight.union(returned.subtracting(fileWork)).subtracting(fileWork.subtracting(returned))
+    }
+
+    var bulkDeleteProgress: Double? {
+        delete.bulkDeleteProgress
+    }
+
+    var keptDeletes: [BrowseFeature.KeptDelete] {
+        delete.keptDeletes
     }
 
     var isBulkActionInFlight: Bool {
-        get { inFlight.contains(.bulkAction) }
+        get { fileWork.contains(.bulkAction) }
         set { inFlight.set(.bulkAction, to: newValue) }
     }
 

@@ -80,7 +80,7 @@ struct PreviewHostActions: ViewModifier {
             .dsAlert(isPresented: isShowingKept) {
                 BrowseDeleteCopy.keptAlert(
                     host.keptDeletes,
-                    onDeletePermanently: { host.send(.delete(.keptDeletePermanentlyConfirmed)) },
+                    onDeletePermanently: { host.send(.keptDeletePermanentlyConfirmed) },
                     onDismiss: { host.send(.delete(.keptDeleteDismissed)) }
                 )
             }

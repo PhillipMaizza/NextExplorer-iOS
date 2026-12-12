@@ -98,6 +98,9 @@ public struct BrowseFeature {
         case deselectAllTapped
         case bulkDeleteTapped
         case bulkDeleteCancelTapped
+        case bulkDeleteConfirmed
+        case bulkDeletePermanentlyConfirmed
+        case keptDeletePermanentlyConfirmed
         case bulkFavoriteTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
         case bulkDownloadTapped

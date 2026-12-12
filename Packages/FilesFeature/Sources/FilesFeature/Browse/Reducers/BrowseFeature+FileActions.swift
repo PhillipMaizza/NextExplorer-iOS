@@ -63,7 +63,6 @@ extension BrowseFeature {
                 hasFavorited = true
             }
         }
-        state.keptDeletes = result.kept
         if !result.trashed.isEmpty {
             recordUndo(&state, FileUndoEntry(.trashed(result.trashed)))
         }

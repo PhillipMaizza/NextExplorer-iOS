@@ -16,7 +16,7 @@ extension BrowseFeature {
 
         case let .deleteTapped(item):
             guard state.actions(for: item).canDelete else { return .none }
-            return BrowseDeleteFeature().ask(&state.deleteContext, .item(item), items: [item]).map(Action.delete)
+            return .send(.delete(.deleteRequested(.item(item))))
 
         case let .favoriteToggleButtonTapped(item):
             // Mirrors the real server: `favoritesService.validatePath` 400s on anything

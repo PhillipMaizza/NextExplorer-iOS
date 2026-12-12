@@ -87,18 +87,18 @@ extension BrowseFeature {
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
         Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
-        Scope(state: \.deleteContext, action: \.delete) { BrowseDeleteFeature() }
-        Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
-        Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
-        Scope(state: \.transfer, action: \.transfer) { BrowseTransferFeature() }
-            .onChange(of: \.transfer.phase.isRunning) { wasRunning, isRunning in
-                Reduce { state, _ in
-                    if wasRunning, !isRunning {
-                        state.isPerformingFileAction = false
-                    }
-                    return .none
-                }
+        CombineReducers {
+            Scope(state: \.delete, action: \.delete) { BrowseDeleteFeature() }
+            Scope(state: \.archiveContext, action: \.archive) { BrowseArchiveFeature() }
+            Scope(state: \.newItem, action: \.newItem) { BrowseNewItemFeature() }
+            Scope(state: \.transfer, action: \.transfer) { BrowseTransferFeature() }
+        }
+        .onChange(of: \.childWork) { before, after in
+            Reduce { state, _ in
+                state.inFlight.subtract(before.subtracting(after))
+                return .none
             }
+        }
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {

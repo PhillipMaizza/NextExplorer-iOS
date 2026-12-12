@@ -44,15 +44,21 @@ extension BrowseFeature {
         case .bulkDeleteTapped:
             let selected = state.selectedItems
             guard state.actions(for: selected).canDelete else { return .none }
-            return BrowseDeleteFeature().ask(&state.deleteContext, .selection(selected), items: selected)
-                .map(Action.delete)
+            return .send(.delete(.deleteRequested(.selection(selected))))
 
         case .bulkDeleteCancelTapped:
             guard state.bulkDeleteProgress != nil else { return .none }
-            state.isBulkActionInFlight = false
-            state.bulkDeleteProgress = nil
             // The server stops where it was: what it already removed is gone, so read the folder again.
-            return .merge(.cancel(id: state.cancelID(.bulkDelete)), load(&state))
+            return .merge(.send(.delete(.bulkDeleteStopped)), load(&state))
+
+        case .bulkDeleteConfirmed:
+            return .send(.delete(.bulkDeleteConfirmed(screenWork: state.fileWork)))
+
+        case .bulkDeletePermanentlyConfirmed:
+            return .send(.delete(.bulkDeletePermanentlyConfirmed(screenWork: state.fileWork)))
+
+        case .keptDeletePermanentlyConfirmed:
+            return .send(.delete(.keptDeletePermanentlyConfirmed(screenWork: state.fileWork)))
 
         case let .delete(.delegate(.bulkDeleted(result))):
             state.isSelecting = false

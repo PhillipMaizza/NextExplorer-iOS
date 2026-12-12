@@ -98,7 +98,7 @@ struct BrowseDeleteFeatureTests {
             }
         }
 
-        await store.send(.keptDeletePermanentlyConfirmed) {
+        await store.send(.keptDeletePermanentlyConfirmed(screenWork: [])) {
             $0.keptDeletes = []
             $0.inFlight = .fileAction
         }
@@ -133,7 +133,7 @@ struct BrowseDeleteFeatureTests {
             $0.filesClient.deleteItems = { _, items, _, _ in Constants.deleted(items) }
         }
 
-        await store.send(.bulkDeleteConfirmed) {
+        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
             $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0
@@ -153,7 +153,11 @@ struct BrowseDeleteFeatureTests {
             BrowseDeleteFeature()
         }
 
-        await store.send(permanent ? .bulkDeletePermanentlyConfirmed : .bulkDeleteConfirmed)
+        await store.send(
+            permanent
+                ? .bulkDeletePermanentlyConfirmed(screenWork: [])
+                : .bulkDeleteConfirmed(screenWork: [])
+        )
     }
 
     @Test("A failed bulk delete clears its progress and hands the error to the screen")
@@ -167,7 +171,7 @@ struct BrowseDeleteFeatureTests {
             $0.filesClient.deleteItems = { _, _, _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.bulkDeleteConfirmed) {
+        await store.send(.bulkDeleteConfirmed(screenWork: [])) {
             $0.phase = .idle
             $0.inFlight = .bulkAction
             $0.bulkDeleteProgress = 0

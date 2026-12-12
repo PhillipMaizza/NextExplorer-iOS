@@ -126,13 +126,13 @@ private let browsePreviewEmptyAccess = FileAccess(
 #Preview("Browse: delete alert, linked shares") {
     browsePreview(mutateState: {
         $0.items = IdentifiedArray(uniqueElements: browsePreviewItems)
-        $0.deletePhase = .confirming(.item(browsePreviewItems[1]), .loaded(DeleteImpact(shareCount: 2)))
+        $0.delete.phase = .confirming(.item(browsePreviewItems[1]), .loaded(DeleteImpact(shareCount: 2)))
     })
 }
 
 #Preview("Browse: delete alert, share check unavailable") {
     browsePreview(mutateState: {
         $0.items = IdentifiedArray(uniqueElements: browsePreviewItems)
-        $0.deletePhase = .confirming(.item(browsePreviewItems[1]), .unavailable)
+        $0.delete.phase = .confirming(.item(browsePreviewItems[1]), .unavailable)
     })
 }

@@ -80,7 +80,7 @@ struct BrowseDeleteToTrashTests {
     func moveToTrash() async throws {
         let cache = DirectoryCacheStore.inMemory()
         var state = BrowseFixtures.loadedState(TestFolder.docs, items: [photo, notes])
-        state.deletePhase = .confirming(.item(photo), .loaded(allToTrash))
+        state.delete.phase = .confirming(.item(photo), .loaded(allToTrash))
         let asked = LockIsolated<[Bool]>([])
         let store = BrowseFixtures.store(state) {
             $0.directoryCacheStore = cache
@@ -91,11 +91,11 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
@@ -112,7 +112,7 @@ struct BrowseDeleteToTrashTests {
     @Test("Delete Permanently asks the server for a permanent delete")
     func deletePermanently() async {
         var state = BrowseFixtures.state(items: [photo])
-        state.deletePhase = .confirming(.item(photo), .idle)
+        state.delete.phase = .confirming(.item(photo), .idle)
         let asked = LockIsolated<[Bool]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, permanent, _ in
@@ -122,11 +122,11 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deletePermanentlyConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []
@@ -172,44 +172,50 @@ struct BrowseDeleteToTrashTests {
         var state = BrowseFixtures.state(items: [photo, notes])
         state.selectedItemIDs = [photo.id, notes.id]
         state.isSelecting = true
-        state.deletePhase = .confirming(.selection(state.selectedItems), .unavailable)
+        state.delete.phase = .confirming(.selection(state.selectedItems), .unavailable)
         let calls = LockIsolated<[Bool]>([])
         let answer = keptThenPermanentAnswer(calls: calls)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, permanent, _ in answer(items, permanent) }
         }
 
-        await store.send(.delete(.bulkDeleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+        await store.send(.bulkDeleteConfirmed)
+        await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
-            $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.bulkDeleted) {
             $0.isSelecting = false
             $0.selectedItemIDs = []
             $0.items = [photo]
-            $0.keptDeletes = [keptPhoto]
+            $0.delete.keptDeletes = [keptPhoto]
             $0.trashNotice = .init(count: 1, sequence: 1)
             $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
         }
         await store.receive(\.delegate.contentsChanged)
-        await store.send(.delete(.keptDeletePermanentlyConfirmed)) {
-            $0.keptDeletes = []
-            $0.isPerformingFileAction = true
+        await agreeToDeleteKeptForGood(store)
+        #expect(calls.value == [false, true])
+    }
+
+    private func agreeToDeleteKeptForGood(_ store: TestStoreOf<BrowseFeature>) async {
+        await store.send(.keptDeletePermanentlyConfirmed)
+        await store.receive(\.delete.keptDeletePermanentlyConfirmed) {
+            $0.delete.keptDeletes = []
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
-        #expect(calls.value == [false, true])
     }
 
     @Test("Bulk Delete Permanently sends the permanent flag")
@@ -217,7 +223,7 @@ struct BrowseDeleteToTrashTests {
         var state = BrowseFixtures.state(items: [photo])
         state.selectedItemIDs = [photo.id]
         state.isSelecting = true
-        state.deletePhase = .confirming(.selection(state.selectedItems), .idle)
+        state.delete.phase = .confirming(.selection(state.selectedItems), .idle)
         let asked = LockIsolated<[Bool]>([])
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, _, permanent, _ in
@@ -226,14 +232,15 @@ struct BrowseDeleteToTrashTests {
             }
         }
 
-        await store.send(.delete(.bulkDeletePermanentlyConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+        await store.send(.bulkDeletePermanentlyConfirmed)
+        await store.receive(\.delete.bulkDeletePermanentlyConfirmed) {
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
-            $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.bulkDeleted) {
             $0.isSelecting = false
@@ -248,7 +255,7 @@ struct BrowseDeleteToTrashTests {
     func noticeRepeats() async {
         var state = BrowseFixtures.state(items: [notes])
         state.trashNotice = .init(count: 1, sequence: 4)
-        state.deletePhase = .confirming(.item(notes), .idle)
+        state.delete.phase = .confirming(.item(notes), .idle)
         let store = BrowseFixtures.store(state) {
             $0.filesClient.deleteItems = { _, items, _, _ in DeleteOutcome(items: items.map { .init(
                 path: $0.id,
@@ -257,11 +264,11 @@ struct BrowseDeleteToTrashTests {
         }
 
         await store.send(.delete(.deleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
         }
         await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.deleted) {
             $0.items = []

@@ -27,24 +27,26 @@ struct BrowseBulkDeleteItemsTests {
             }
         }
 
-        await store.send(.bulkDeleteTapped) {
-            $0.deletePhase = .confirming(.selection(inFolder), .checking)
+        await store.send(.bulkDeleteTapped)
+        await store.receive(\.delete.deleteRequested) {
+            $0.delete.phase = .confirming(.selection(inFolder), .checking)
         }
         await store.receive(\.delete.deleteImpactResponse.success) {
-            $0.deletePhase = .confirming(.selection(inFolder), .loaded(DeleteImpact(shareCount: 0)))
+            $0.delete.phase = .confirming(.selection(inFolder), .loaded(DeleteImpact(shareCount: 0)))
         }
         await store.send(.itemSelectionToggled(inFolder[1].id)) {
             $0.selectedItemIDs = [inFolder[0].id]
         }
         #expect(store.state.bulkDeleteItems == inFolder)
-        await store.send(.delete(.bulkDeleteConfirmed)) {
-            $0.deletePhase = .idle
-            $0.isBulkActionInFlight = true
-            $0.bulkDeleteProgress = 0
+        await store.send(.bulkDeleteConfirmed)
+        await store.receive(\.delete.bulkDeleteConfirmed) {
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.bulkAction)
+            $0.delete.bulkDeleteProgress = 0
         }
         await store.receive(\.delete.bulkDeleteResponse.success) {
-            $0.isBulkActionInFlight = false
-            $0.bulkDeleteProgress = nil
+            $0.delete.inFlight.remove(.bulkAction)
+            $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.bulkDeleted) {
             $0.items = []
