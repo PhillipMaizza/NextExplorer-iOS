@@ -44,6 +44,6 @@ struct TusResumeMemory {
             try handle.seek(toOffset: UInt64(max(sampleBytes, size - sampleBytes)))
             try hasher.update(data: handle.read(upToCount: sampleBytes) ?? Data())
         }
-        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
+        return hasher.finalize().hexString
     }
 }
