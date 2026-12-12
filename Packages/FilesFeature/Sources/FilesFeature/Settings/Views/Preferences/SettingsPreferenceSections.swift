@@ -109,7 +109,7 @@ struct GeneralSettingsSection: View {
             }
             .listRowBackground(Color.backgroundSecondary)
         }
-        if store.isOfficeEditorAvailable, filter.matches(L10n.Settings.toggleOpenInOnlyOffice) {
+        if store.serverInfo.isOfficeEditorAvailable, filter.matches(L10n.Settings.toggleOpenInOnlyOffice) {
             Section {
                 DSToggleRow(
                     title: L10n.Settings.toggleOpenInOnlyOffice,

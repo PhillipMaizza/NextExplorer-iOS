@@ -62,6 +62,7 @@ public struct SettingsFeature {
         var admin: AdminSettingsFeature.State
         var offline: OfflineSettingsFeature.State
         var storage = LocalStorageFeature.State()
+        var serverInfo: ServerInfoFeature.State
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
@@ -96,19 +97,6 @@ public struct SettingsFeature {
         /// reflects a run started here even after the user navigated away and back.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
 
-        /// `GET /api/features`, once it answers. Server disk usage (one row per volume) shows only
-        /// when it reports `volumeUsage.enabled`, the ONLYOFFICE switch only when it offers office types.
-        public var features: ServerFeatures?
-        public var isVolumeUsageEnabled: Bool {
-            features?.isVolumeUsageEnabled ?? false
-        }
-
-        public var isOfficeEditorAvailable: Bool {
-            !(features?.officeExtensions.isEmpty ?? true)
-        }
-
-        public var serverUsage: IdentifiedArrayOf<VolumeUsage> = []
-
         public init(serverURL: URL, user: User) {
             self.serverURL = serverURL
             self.user = user
@@ -117,6 +105,7 @@ public struct SettingsFeature {
                 accountID: Self.accountID(serverURL: serverURL, username: user.username)
             )
             offline = OfflineSettingsFeature.State(serverURL: serverURL)
+            serverInfo = ServerInfoFeature.State(serverURL: serverURL)
             admin = AdminSettingsFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, userID: user.id)
             uploadDefaults = UploadDefaultsFeature.State(
                 serverURL: serverURL,
@@ -184,7 +173,7 @@ public struct SettingsFeature {
         Scope(state: \.uploadDefaults, action: \.uploadDefaults) {
             UploadDefaultsFeature()
         }
-        Scope(state: \.serverInfoContext, action: \.serverInfo) {
+        Scope(state: \.serverInfo, action: \.serverInfo) {
             ServerInfoFeature()
         }
         Scope(state: \.preferencesContext, action: \.preferences) {

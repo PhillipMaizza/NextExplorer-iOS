@@ -31,7 +31,7 @@ struct RegularStorageSettingsTab: View {
     }
 
     private var hasServerUsage: Bool {
-        store.isVolumeUsageEnabled && !store.serverUsage.isEmpty
+        store.serverInfo.isVolumeUsageEnabled && !store.serverInfo.serverUsage.isEmpty
     }
 
     var body: some View {
@@ -72,7 +72,7 @@ struct RegularStorageSettingsTab: View {
     private var serverStorageGroup: some View {
         FormGroup(L10n.Settings.sectionServerStorage) {
             VStack(alignment: .leading, spacing: .space16) {
-                ForEach(store.serverUsage) { row in
+                ForEach(store.serverInfo.serverUsage) { row in
                     volumeUsage(row)
                 }
             }
@@ -84,7 +84,7 @@ struct RegularStorageSettingsTab: View {
     private func volumeUsage(_ row: SettingsFeature.VolumeUsage) -> some View {
         let isMeaningful = row.usage?.isMeaningful ?? false
         return VStack(alignment: .leading, spacing: .space8) {
-            if store.serverUsage.count > 1 || !isMeaningful {
+            if store.serverInfo.serverUsage.count > 1 || !isMeaningful {
                 Text(row.volume.name).type(.body3(.regular), style: .secondary)
             }
             if let usage = row.usage, isMeaningful {

@@ -239,9 +239,9 @@ struct SettingsServerStorageSection: View {
     let store: StoreOf<SettingsFeature>
 
     var body: some View {
-        if store.isVolumeUsageEnabled, !store.serverUsage.isEmpty {
+        if store.serverInfo.isVolumeUsageEnabled, !store.serverInfo.serverUsage.isEmpty {
             Section {
-                ForEach(store.serverUsage) { row in
+                ForEach(store.serverInfo.serverUsage) { row in
                     VStack(alignment: .leading, spacing: .space8) {
                         HStack {
                             Text(row.volume.name).type(.body2(.regular), style: .primaryOnSurface)
