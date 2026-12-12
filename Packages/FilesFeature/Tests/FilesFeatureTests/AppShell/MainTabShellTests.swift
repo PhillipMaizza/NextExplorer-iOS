@@ -71,7 +71,8 @@ struct MainTabShellTests: MainTabTestSupport {
 
     @Test("A closed transfer toast stays closed until its queue changes or Show All opens it")
     func closedTransferToastsComeBack() async {
-        let store = makeStore { $0.continuousClock = ImmediateClock() }
+        let clock = TestClock()
+        let store = makeStore { $0.continuousClock = clock }
 
         await store.send(.transferToastClosed(.uploads)) { $0.closedTransfers = [.uploads] }
         await store.send(.transferToastClosed(.downloads)) { $0.closedTransfers = [.uploads, .downloads] }
@@ -90,6 +91,7 @@ struct MainTabShellTests: MainTabTestSupport {
         }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
+        await clock.advance(by: MainTabFeature.offlineRevealDelay)
         await store.receive(\.offlineRunRevealElapsed) { $0.offlineRunReveal = .shown }
     }
 
