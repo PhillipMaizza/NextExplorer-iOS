@@ -195,3 +195,23 @@ private enum Constants {
     static let documentServer = "https://office.example.com/"
     static let config = "signed-config"
 }
+
+extension OfficeEditorFeatureTests {
+    @Test("Going to the background saves the open document so nothing is lost if the app is suspended")
+    func backgroundingForceSavesTheSession() async {
+        let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
+
+        await store.send(.backgrounded).finish()
+
+        #expect(calls.value == [.forceSave(Constants.session, .auto)])
+    }
+
+    @Test("Going to the background with no session open saves nothing")
+    func backgroundingWithoutASessionDoesNothing() async {
+        let store = makeStore(loaded(sessionID: nil)) { Self.launch(sessionID: nil) }
+
+        await store.send(.backgrounded)
+
+        #expect(calls.value.isEmpty)
+    }
+}

@@ -116,3 +116,38 @@
         }
     }
 #endif
+
+#if os(macOS)
+    extension OpenWithFeatureTests {
+        @Test("Print downloads a printable server file, sends it to the printer and goes idle")
+        func printsAPrintableFile() async {
+            let printed = LockIsolated<[URL]>([])
+            let store = TestStore(initialState: OpenWithFeature.State(
+                source: .remote(report, serverURL: BrowseTestSupport.serverURL),
+                apps: nil
+            )) {
+                OpenWithFeature(onFailure: { _ in })
+            } withDependencies: {
+                $0.filesClient.downloadRawFile = { _, _ in Constants.downloaded }
+                $0.workspaceClient.print = { url, _ in printed.withValue { $0.append(url) } }
+            }
+
+            await store.send(.printButtonTapped) { $0.phase = .working }
+            await store.receive(\.finished) { $0.phase = .idle }
+
+            #expect(printed.value == [Constants.downloaded])
+        }
+
+        @Test("Print does nothing for a file that cannot be printed")
+        func ignoresAnUnprintableFile() async {
+            let store = TestStore(initialState: OpenWithFeature.State(
+                source: .local(URL(fileURLWithPath: "/device/archive.zip")),
+                apps: nil
+            )) {
+                OpenWithFeature(onFailure: { _ in })
+            }
+
+            await store.send(.printButtonTapped)
+        }
+    }
+#endif

@@ -1,16 +1,4 @@
 [
-  "AppFeature.recordedDownloadScopeLoaded",
-  "BrowseFeature.clipboardCleared",
-  "BrowseFeature.deletePermanentlyConfirmedFromPreview",
   "BrowseFeature.infoSheetVersions",
-  "BrowseFeature.shareTargetChanged",
-  "BrowsePreviewFeature.textContentRetryButtonTapped",
-  "OfficeEditorFeature.backgrounded",
-  "OfflineSelectionFeature.breadcrumbButtonTapped",
-  "OpenWithFeature.printButtonTapped",
-  "SpotlightFeature.resultButtonTapped",
-  "VersionsFeature.deleteAllConfirmed",
-  "VersionsFeature.downloadReady",
-  "VersionsFeature.textFailed",
-  "VersionsFeature.textLoaded"
+  "VersionsFeature.downloadReady"
 ]

@@ -93,3 +93,32 @@ struct BrowsePreviewFeatureTests {
         await store.receive(\.delegate.closed)
     }
 }
+
+extension BrowsePreviewFeatureTests {
+    @Test("Retry after a failed text load asks the server again and shows the fresh text")
+    func retryReloadsTheText() async {
+        var initial = previewing()
+        initial.textContent = nil
+        initial.textPhase = .failed(FilesClientError.server(statusCode: 500).userMessage)
+        let store = TestStore(initialState: initial) {
+            BrowsePreviewFeature()
+        } withDependencies: {
+            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
+        }
+
+        await store.send(.textContentRetryButtonTapped) { $0.textPhase = .loading }
+        await store.receive(\.textContentResponse.success) {
+            $0.textPhase = .loaded
+            $0.textContent = TestValue.helloWorld
+        }
+    }
+
+    @Test("Retry with no file open does nothing")
+    func retryWithoutAFileDoesNothing() async {
+        var initial = previewing()
+        initial.previewItem = nil
+        let store = TestStore(initialState: initial) { BrowsePreviewFeature() }
+
+        await store.send(.textContentRetryButtonTapped)
+    }
+}

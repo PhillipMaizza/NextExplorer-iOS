@@ -144,3 +144,13 @@ extension SpotlightFeatureTests {
         #expect(asked.value.isEmpty)
     }
 }
+
+extension SpotlightFeatureTests {
+    @Test("Clicking a result opens exactly that hit, not the highlighted one")
+    func clickingAResultOpensThatHit() async {
+        let store = TestStore(initialState: state()) { SpotlightFeature() }
+
+        await store.send(.resultButtonTapped(otherHit))
+        await store.receive(.delegate(.openResult(otherHit)))
+    }
+}

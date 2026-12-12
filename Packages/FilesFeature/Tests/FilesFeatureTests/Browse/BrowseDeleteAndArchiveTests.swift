@@ -178,6 +178,47 @@ struct BrowseDeleteAndArchiveTests {
         #expect(deletes.value == 1)
     }
 
+    @Test("Deleting permanently from the preview closes the cover at once and deletes for good after the settle delay")
+    func deletePermanentlyConfirmedFromPreviewDeletesForGood() async {
+        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
+        state.preview.previewItem = photo
+        state.delete.phase = .confirming(.item(photo), .idle)
+        let clock = TestClock()
+        let permanent = LockIsolated<[Bool]>([])
+        let store = BrowseFixtures.store(state) {
+            $0.continuousClock = clock
+            $0.filesClient.deleteItems = { _, _, isPermanent, _ in
+                permanent.withValue { $0.append(isPermanent) }
+                return DeleteOutcome()
+            }
+        }
+
+        await store.send(.deletePermanentlyConfirmedFromPreview)
+        await store.receive(.previewDismissed)
+        await store.receive(\.delete.deleteConfirmedAfterPreview) {
+            $0.isPerformingFileAction = true
+            $0.delete.phase = .idle
+            $0.delete.inFlight.insert(.fileAction)
+        }
+        await store.receive(\.preview.dismissed) {
+            $0.preview.previewItem = nil
+        }
+        await store.receive(\.preview.delegate.closed)
+        await store.receive(.delegate(.previewClosed))
+        #expect(permanent.value.isEmpty)
+        await clock.advance(by: .milliseconds(350))
+        await store.receive(\.delete.deleteResponse.success) {
+            $0.isPerformingFileAction = false
+            $0.delete.inFlight.remove(.fileAction)
+        }
+        await store.receive(\.delete.delegate.deleted) {
+            $0.items = []
+        }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.removed))
+        #expect(permanent.value == [true])
+    }
+
     // MARK: Extract and compress
 
     @Test("Extracting a zip adds the extracted folder beside it")

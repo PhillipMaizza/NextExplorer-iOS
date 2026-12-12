@@ -104,3 +104,33 @@ extension OfflineSelectionFeatureTests {
         }
     }
 }
+
+extension OfflineSelectionFeatureTests {
+    @Test("A breadcrumb jumps up to that folder and forgets the folders it skipped over")
+    func aBreadcrumbJumpsUpAndDropsTheSkippedHistory() async {
+        let note = file(TestFile.nText, path: "A")
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.directoryPath = "A/B/C"
+        state.navigationHistory = ["", "A", "A/B"]
+        let store = makeStore(state) { $0.filesClient.browse = { _, path in listing([note], path: path) } }
+
+        await store.send(.breadcrumbButtonTapped(path: "A")) {
+            $0.navigationHistory = [""]
+            $0.directoryPath = "A"
+            $0.phase = .loading
+        }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = [note]
+        }
+    }
+
+    @Test("Tapping the breadcrumb of the folder already open does nothing")
+    func theCurrentBreadcrumbDoesNothing() async {
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.directoryPath = "A"
+        let store = makeStore(state)
+
+        await store.send(.breadcrumbButtonTapped(path: "A"))
+    }
+}
