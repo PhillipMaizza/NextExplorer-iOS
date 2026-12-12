@@ -173,3 +173,20 @@ extension SharedFeatureItemsTests {
         #expect(sections.expired.flatMap(\.shares).map(\.id) == ["lapsed"])
     }
 }
+
+extension SharedFeatureItemsTests {
+    @Test("Sorting by expiration puts the soonest first and the links that never expire last, and descending flips it")
+    func theExpirationSortKeepsNeverExpiringLast() {
+        let soon = byMe("soon", path: "A", expiresAt: MockDate.date.addingTimeInterval(day))
+        let later = byMe("later", path: "B", expiresAt: MockDate.date.addingTimeInterval(3 * day))
+        let never = byMe("never", path: "C")
+        var current = state(byMe: [never, later, soon])
+        current.sortOption = .expiration
+        current.sortDirection = .ascending
+
+        #expect(current.displayedShares(for: .byMe).map(\.id) == ["soon", "later", "never"])
+
+        current.sortDirection = .descending
+        #expect(current.displayedShares(for: .byMe).map(\.id) == ["never", "later", "soon"])
+    }
+}
