@@ -33,13 +33,13 @@ struct MainTabInspectorAndActivityTests {
     }
 
     @Test(
-        "An Offline run shows its activity while it prepares, downloads or has failed",
+        "An Offline run shows its activity while it downloads or has failed, not while it only prepares",
         arguments: [
             (OfflineDownloadProgress.Phase.idle, false),
             (.completed, false),
             (.waitingForNetwork, false),
             (.failed("x"), true),
-            (.preparing, true),
+            (.preparing, false),
             (.downloading, true),
         ]
     )
