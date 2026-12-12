@@ -48,10 +48,10 @@ public struct BrowseArchiveFeature {
         _ state: inout State,
         _ item: FileItem,
         _ entryPaths: [String],
-        screenWork: BrowseFeature.State.InFlightWork
+        claim: BrowseFeature.State.InFlightWork
     ) -> Effect<Action> {
-        guard !screenWork.contains(.fileAction) else { return .none }
-        state.inFlight.insert(.fileAction)
+        guard !claim.isEmpty else { return .none }
+        state.inFlight.formUnion(claim)
         state.fileActionProgressMessage = L10n.Browse.progressExtracting
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -66,10 +66,10 @@ public struct BrowseArchiveFeature {
         _ state: inout State,
         _ prompt: BrowseFeature.ArchivePasswordPrompt,
         password: String?,
-        screenWork: BrowseFeature.State.InFlightWork
+        claim: BrowseFeature.State.InFlightWork
     ) -> Effect<Action> {
-        guard !screenWork.contains(.fileAction) else { return .none }
-        state.inFlight.insert(.fileAction)
+        guard !claim.isEmpty else { return .none }
+        state.inFlight.formUnion(claim)
         state.fileActionProgressMessage = L10n.Browse.progressExtracting
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -93,10 +93,10 @@ public struct BrowseArchiveFeature {
     func compress(
         _ state: inout State,
         items: [FileItem],
-        screenWork: BrowseFeature.State.InFlightWork
+        claim: BrowseFeature.State.InFlightWork
     ) -> Effect<Action> {
-        guard !screenWork.contains(.fileAction) else { return .none }
-        state.inFlight.insert(.fileAction)
+        guard !claim.isEmpty else { return .none }
+        state.inFlight.formUnion(claim)
         state.fileActionProgressMessage = L10n.Browse.progressCompressing
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -112,14 +112,14 @@ public struct BrowseArchiveFeature {
 
     func reduceArchive(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .extractRequested(.entries(item, entryPaths), screenWork):
-            extractEntries(&state, item, entryPaths, screenWork: screenWork)
+        case let .extractRequested(.entries(item, entryPaths), _):
+            extractEntries(&state, item, entryPaths, claim: state.claim(for: action))
 
-        case let .extractRequested(.zip(prompt), screenWork):
-            extractZip(&state, prompt, password: nil, screenWork: screenWork)
+        case let .extractRequested(.zip(prompt), _):
+            extractZip(&state, prompt, password: nil, claim: state.claim(for: action))
 
-        case let .compressRequested(items, screenWork):
-            compress(&state, items: items, screenWork: screenWork)
+        case let .compressRequested(items, _):
+            compress(&state, items: items, claim: state.claim(for: action))
 
         case .archivePasswordRequired, .archivePasswordSubmitted, .archivePasswordCancelled, .extractResponse,
              .compressResponse, .delegate:
@@ -140,9 +140,9 @@ public struct BrowseArchiveFeature {
             state.archivePasswordPrompt = prompt
             return .none
 
-        case let .archivePasswordSubmitted(password, canExtract, screenWork):
-            guard let prompt = state.archivePasswordPrompt, !password.isEmpty, canExtract else { return .none }
-            return extractZip(&state, prompt, password: password, screenWork: screenWork)
+        case let .archivePasswordSubmitted(password, _, _):
+            guard let prompt = state.archivePasswordPrompt else { return .none }
+            return extractZip(&state, prompt, password: password, claim: state.claim(for: action))
 
         case let .archivePasswordCancelled(screenWork):
             guard !screenWork.contains(.fileAction) else { return .none }
@@ -169,6 +169,21 @@ public struct BrowseArchiveFeature {
 
         case .extractRequested, .compressRequested, .delegate:
             return .none
+        }
+    }
+}
+
+extension BrowseArchiveFeature.State {
+    func claim(for action: BrowseArchiveFeature.Action) -> BrowseFeature.State.InFlightWork {
+        switch action {
+        case let .extractRequested(_, screenWork), let .compressRequested(_, screenWork):
+            screenWork.contains(.fileAction) ? [] : .fileAction
+        case let .archivePasswordSubmitted(password, canExtract, screenWork):
+            archivePasswordPrompt == nil || password.isEmpty || !canExtract || screenWork.contains(.fileAction)
+                ? []
+                : .fileAction
+        case .archivePasswordRequired, .archivePasswordCancelled, .extractResponse, .compressResponse, .delegate:
+            []
         }
     }
 }

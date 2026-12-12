@@ -39,7 +39,7 @@ struct BrowseNewItemFeatureTests {
     func editorlessNamesAreRefused(name: String) async {
         let store = TestStore(initialState: state(sheet: .newFile)) { BrowseNewItemFeature() }
 
-        await store.send(.createFile(name))
+        await store.send(.createFile(name, screenWork: []))
     }
 
     @Test("A server extension makes its files creatable")
@@ -51,7 +51,7 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in created }
         }
 
-        await store.send(.createFile("query.sql")) { $0.isCreating = true }
+        await store.send(.createFile("query.sql", screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFileResponse.success) {
             $0.isCreating = false
             $0.nameSheet = nil
@@ -65,7 +65,7 @@ struct BrowseNewItemFeatureTests {
         initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.createFolder("Reports"))
+        await store.send(.createFolder("Reports", screenWork: .fileAction))
     }
 
     @Test("A created folder reports back without opening the editor, a created file opens it")
@@ -135,7 +135,7 @@ struct BrowseNewItemFeatureTests {
         let store = TestStore(initialState: state()) { BrowseNewItemFeature() }
 
         await store.send(.newFolderSheetRequested) { $0.nameSheet = .newFolder }
-        await store.send(.createFolder("   ")) { $0.nameSheet = nil }
+        await store.send(.createFolder("   ", screenWork: [])) { $0.nameSheet = nil }
     }
 
     @Test("A folder name is trimmed, sent with its parent path, and answered with the created folder")
@@ -150,7 +150,7 @@ struct BrowseNewItemFeatureTests {
             }
         }
 
-        await store.send(.createFolder("  Reports  ")) { $0.isCreating = true }
+        await store.send(.createFolder("  Reports  ", screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFolderResponse.success) {
             $0.isCreating = false
             $0.nameSheet = nil
@@ -167,7 +167,7 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in throw Constants.failure }
         }
 
-        await store.send(.createFile("notes.md")) { $0.isCreating = true }
+        await store.send(.createFile("notes.md", screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFileResponse.failure) { $0.isCreating = false }
         await store.receive(\.delegate.failed)
     }
@@ -197,7 +197,7 @@ struct BrowseNewItemFeatureTests {
         initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.createFile("notes.md"))
+        await store.send(.createFile("notes.md", screenWork: .fileAction))
         await store.send(.delegate(.failed(Constants.failure)))
     }
 }

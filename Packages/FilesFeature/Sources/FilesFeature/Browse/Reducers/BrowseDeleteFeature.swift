@@ -79,7 +79,7 @@ public struct BrowseDeleteFeature {
     }
 
     func confirm(_ state: inout State, deferred: Bool = false, permanent: Bool = false) -> Effect<Action> {
-        guard case let .confirming(.item(item), _) = state.phase else { return .none }
+        guard let item = state.confirmingItem else { return .none }
         state.phase = .idle
         state.inFlight.insert(.fileAction)
         let serverURL = state.serverURL
@@ -102,13 +102,13 @@ public struct BrowseDeleteFeature {
 
     func confirmBulk(
         _ state: inout State,
-        screenWork: BrowseFeature.State.InFlightWork,
+        claim: BrowseFeature.State.InFlightWork,
         permanent: Bool = false
     ) -> Effect<Action> {
         guard case let .confirming(.selection(itemsToDelete), _) = state.phase else { return .none }
         state.phase = .idle
-        guard !screenWork.contains(.bulkAction), !itemsToDelete.isEmpty else { return .none }
-        state.inFlight.insert(.bulkAction)
+        guard !claim.isEmpty else { return .none }
+        state.inFlight.formUnion(claim)
         state.bulkDeleteProgress = 0
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -129,11 +129,11 @@ public struct BrowseDeleteFeature {
     }
 
     /// The items the trash refused, deleted for good after the user agreed.
-    func deleteKeptPermanently(_ state: inout State, screenWork: BrowseFeature.State.InFlightWork) -> Effect<Action> {
+    func deleteKeptPermanently(_ state: inout State, claim: BrowseFeature.State.InFlightWork) -> Effect<Action> {
         let items = state.keptDeletes.map(\.item)
         state.keptDeletes = []
-        guard !items.isEmpty, !screenWork.contains(.fileAction) else { return .none }
-        state.inFlight.insert(.fileAction)
+        guard !claim.isEmpty else { return .none }
+        state.inFlight.formUnion(claim)
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
@@ -168,8 +168,8 @@ public struct BrowseDeleteFeature {
         case .deletePermanentlyConfirmed:
             return confirm(&state, permanent: true)
 
-        case let .keptDeletePermanentlyConfirmed(screenWork):
-            return deleteKeptPermanently(&state, screenWork: screenWork)
+        case .keptDeletePermanentlyConfirmed:
+            return deleteKeptPermanently(&state, claim: state.claim(for: action))
 
         case .keptDeleteDismissed:
             state.keptDeletes = []
@@ -197,11 +197,11 @@ public struct BrowseDeleteFeature {
             state.inFlight.remove(.fileAction)
             return .send(.delegate(.failed(error)))
 
-        case let .bulkDeleteConfirmed(screenWork):
-            return confirmBulk(&state, screenWork: screenWork)
+        case .bulkDeleteConfirmed:
+            return confirmBulk(&state, claim: state.claim(for: action))
 
-        case let .bulkDeletePermanentlyConfirmed(screenWork):
-            return confirmBulk(&state, screenWork: screenWork, permanent: true)
+        case .bulkDeletePermanentlyConfirmed:
+            return confirmBulk(&state, claim: state.claim(for: action), permanent: true)
 
         case .bulkDeleteStopped:
             guard state.bulkDeleteProgress != nil else { return .none }
@@ -235,10 +235,35 @@ public struct BrowseDeleteFeature {
     }
 }
 
+extension BrowseDeleteFeature.State {
+    var confirmingItem: FileItem? {
+        guard case let .confirming(.item(item), _) = phase else { return nil }
+        return item
+    }
+
+    var confirmingSelection: [FileItem] {
+        guard case let .confirming(.selection(items), _) = phase else { return [] }
+        return items
+    }
+
+    func claim(for action: BrowseDeleteFeature.Action) -> BrowseFeature.State.InFlightWork {
+        switch action {
+        case .deleteConfirmed, .deletePermanentlyConfirmed, .deleteConfirmedAfterPreview:
+            confirmingItem == nil ? [] : .fileAction
+        case let .keptDeletePermanentlyConfirmed(screenWork):
+            keptDeletes.isEmpty || screenWork.contains(.fileAction) ? [] : .fileAction
+        case let .bulkDeleteConfirmed(screenWork), let .bulkDeletePermanentlyConfirmed(screenWork):
+            confirmingSelection.isEmpty || screenWork.contains(.bulkAction) ? [] : .bulkAction
+        case .deleteRequested, .deleteCancelled, .keptDeleteDismissed, .deleteImpactResponse, .deleteResponse,
+             .bulkDeleteCancelled, .bulkDeleteStopped, .bulkDeleteProgressed, .bulkDeleteResponse, .delegate:
+            []
+        }
+    }
+}
+
 extension BrowseFeature.State {
     var deleteConfirmationItem: FileItem? {
-        guard case let .confirming(.item(item), _) = delete.phase else { return nil }
-        return item
+        delete.confirmingItem
     }
 
     var deleteImpactCheck: BrowseFeature.DeleteImpactCheck {
@@ -252,7 +277,6 @@ extension BrowseFeature.State {
     }
 
     var bulkDeleteItems: [FileItem] {
-        guard case let .confirming(.selection(items), _) = delete.phase else { return [] }
-        return items
+        delete.confirmingSelection
     }
 }

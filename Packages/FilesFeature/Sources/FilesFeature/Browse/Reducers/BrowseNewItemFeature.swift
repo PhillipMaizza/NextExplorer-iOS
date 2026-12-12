@@ -18,11 +18,11 @@ public struct BrowseNewItemFeature {
     public enum Action: Equatable, Sendable {
         case newFolderSheetRequested
         case newFolderCancelled
-        case createFolder(String)
+        case createFolder(String, screenWork: BrowseFeature.State.InFlightWork)
         case newFolderResponse(Result<FileItem, FilesClientError>)
         case newFileSheetRequested
         case newFileCancelled
-        case createFile(String)
+        case createFile(String, screenWork: BrowseFeature.State.InFlightWork)
         case newFileExtensionsLoaded([String])
         case newFileResponse(Result<FileItem, FilesClientError>)
         case delegate(Delegate)
@@ -52,7 +52,12 @@ public struct BrowseNewItemFeature {
             state.nameSheet[presenting: .newFolder] = false
             return .none
 
-        case let .createFolder(name):
+        case let .createFolder(name, screenWork):
+            guard !screenWork.contains(.fileAction) else { return .none }
+            guard !state.claim(for: action).isEmpty else {
+                state.nameSheet[presenting: .newFolder] = false
+                return .none
+            }
             return confirmNewFolder(&state, name: name)
 
         case let .newFolderResponse(.success(folder)):
@@ -93,8 +98,8 @@ public struct BrowseNewItemFeature {
             state.newFileServerExtensions = extensions
             return .none
 
-        case let .createFile(name):
-            return confirmNewFile(&state, name: name)
+        case let .createFile(name, _):
+            return state.claim(for: action).isEmpty ? .none : confirmNewFile(&state, name: name)
 
         case let .newFileResponse(.success(file)):
             state.isCreating = false
@@ -109,12 +114,7 @@ public struct BrowseNewItemFeature {
     }
 
     private func confirmNewFolder(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.isCreating else { return .none }
         let trimmedName = name.trimmed
-        guard !trimmedName.isEmpty else {
-            state.nameSheet[presenting: .newFolder] = false
-            return .none
-        }
         state.isCreating = true
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
@@ -127,12 +127,7 @@ public struct BrowseNewItemFeature {
     }
 
     private func confirmNewFile(_ state: inout State, name: String) -> Effect<Action> {
-        guard !state.isCreating else { return .none }
         let trimmedName = name.trimmed
-        guard
-            FileNameValidation.isAcceptable(trimmed: trimmedName),
-            EditableTextFiles.isEditable(name: trimmedName, serverExtensions: state.newFileServerExtensions)
-        else { return .none }
         state.isCreating = true
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
@@ -141,6 +136,24 @@ public struct BrowseNewItemFeature {
             try await send(.newFileResponse(apiResult {
                 try await filesClient.createFile(serverURL, directoryPath, trimmedName)
             }), animation: DSMotion.listDiff)
+        }
+    }
+}
+
+extension BrowseNewItemFeature.State {
+    func claim(for action: BrowseNewItemFeature.Action) -> BrowseFeature.State.InFlightWork {
+        switch action {
+        case let .createFolder(name, screenWork):
+            screenWork.contains(.fileAction) || name.trimmed.isEmpty ? [] : .fileAction
+        case let .createFile(name, screenWork):
+            screenWork.contains(.fileAction)
+                || !FileNameValidation.isAcceptable(trimmed: name.trimmed)
+                || !EditableTextFiles.isEditable(name: name.trimmed, serverExtensions: newFileServerExtensions)
+                ? []
+                : .fileAction
+        case .newFolderSheetRequested, .newFolderCancelled, .newFolderResponse, .newFileSheetRequested,
+             .newFileCancelled, .newFileExtensionsLoaded, .newFileResponse, .delegate:
+            []
         }
     }
 }

@@ -243,3 +243,20 @@ public struct BrowseTransferFeature {
         .cancellable(id: state.cancelID(.transfer))
     }
 }
+
+extension BrowseTransferFeature.State {
+    func claim(after action: BrowseTransferFeature.Action) -> BrowseFeature.State.InFlightWork {
+        guard phase.isRunning else { return [] }
+        return switch action {
+        case let .run(retry, _, screenWork):
+            retry.items.isEmpty || screenWork.contains(.fileAction) ? [] : .fileAction
+        case let .perform(retry):
+            retry.items.isEmpty ? [] : .fileAction
+        case .transferConflictCheckResponse:
+            .fileAction
+        case .pickDestination, .destinationPicker, .transferConflictResolved, .transferProgressed,
+             .transferCancelTapped, .transferResponse, .delegate:
+            []
+        }
+    }
+}

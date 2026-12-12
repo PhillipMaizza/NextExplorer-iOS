@@ -321,6 +321,8 @@ struct BrowseFileOperationsTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.newFolderConfirmed(TestFolder.reports))
+        await store.receive(\.newItem.createFolder)
         await store.send(.newFileConfirmed(SampleName.notesText))
+        await store.receive(\.newItem.createFile)
     }
 }

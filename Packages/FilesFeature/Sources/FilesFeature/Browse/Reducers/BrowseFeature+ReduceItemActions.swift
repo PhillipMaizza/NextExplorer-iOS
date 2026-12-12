@@ -154,10 +154,10 @@ extension BrowseFeature {
             state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
 
         case let .newFolderConfirmed(name):
-            state.isPerformingFileAction ? .none : .send(.newItem(.createFolder(name)))
+            .send(.newItem(.createFolder(name, screenWork: state.inFlight)))
 
         case let .newFileConfirmed(name):
-            state.isPerformingFileAction ? .none : .send(.newItem(.createFile(name)))
+            .send(.newItem(.createFile(name, screenWork: state.inFlight)))
 
         case let .newItem(.delegate(delegate)):
             applyNewItem(&state, delegate)

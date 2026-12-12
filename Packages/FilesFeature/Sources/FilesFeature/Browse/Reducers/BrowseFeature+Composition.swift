@@ -14,6 +14,24 @@ extension BrowseFeature {
         }
     }
 
+    func claimStart(_ state: inout State, _ action: Action) -> Effect<Action> {
+        if case let .delete(child) = action {
+            state.inFlight.formUnion(state.delete.claim(for: child))
+        } else if case let .archive(child) = action {
+            state.inFlight.formUnion(state.archive.claim(for: child))
+        } else if case let .newItem(child) = action {
+            state.inFlight.formUnion(state.newItem.claim(for: child))
+        }
+        return .none
+    }
+
+    func claimTransferStart(_ state: inout State, _ action: Action) -> Effect<Action> {
+        if case let .transfer(child) = action {
+            state.inFlight.formUnion(state.transfer.claim(after: child))
+        }
+        return .none
+    }
+
     func mirroringToasts(of base: some ReducerOf<Self>) -> some ReducerOf<Self> {
         base
             .onChange(of: \.fileActionErrorMessage) { _, message in
@@ -95,6 +113,7 @@ extension BrowseFeature {
         Scope(state: \.uploadsContext, action: \.uploads) { BrowseUploadsFeature() }
         Scope(state: \.folderSizesContext, action: \.folderSizes) { BrowseFolderSizesFeature() }
         Scope(state: \.offlineContext, action: \.offline) { BrowseOfflineFeature() }
+        Reduce(claimStart)
         CombineReducers {
             Scope(state: \.delete, action: \.delete) { BrowseDeleteFeature() }
             Scope(state: \.archive, action: \.archive) { BrowseArchiveFeature() }
@@ -105,6 +124,7 @@ extension BrowseFeature {
         .onChange(of: \.archive.inFlight) { mirrorChildWork($0, $1) }
         .onChange(of: \.createWork) { mirrorChildWork($0, $1) }
         .onChange(of: \.transferWork) { mirrorChildWork($0, $1) }
+        Reduce(claimTransferStart)
         Reduce(reduceSearchInspector)
         Scope(state: \.searchContext, action: \.search) { BrowseSearchFeature() }
         CombineReducers {
