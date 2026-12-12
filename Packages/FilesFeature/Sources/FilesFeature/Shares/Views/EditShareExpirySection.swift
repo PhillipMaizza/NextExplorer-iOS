@@ -80,7 +80,7 @@
         private func preset(_ preset: EditShareFeature.ExpiryPreset) -> some View {
             let isSelected = store.expiryPreset == preset
             return Button {
-                store.send(.expiryPresetTapped(preset), animation: DSMotion.stateFade)
+                store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
                 if preset == .custom {
                     withAnimation(DSMotion.stateFade) { calendar = .expanded }
                 }

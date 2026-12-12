@@ -118,7 +118,7 @@ public struct AppFeature {
         case scenePhaseChanged(ScenePhase)
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case incomingFiles([URL])
-        case uploadNotificationTapped(UploadNotificationTaps.Tap)
+        case uploadNotificationButtonTapped(UploadNotificationTaps.Tap)
         case appLeft
         case appReturned
         case lockShown(AccountSummary)
@@ -186,7 +186,7 @@ public struct AppFeature {
                         .cancellable(id: ObserverID.tipTransactions, cancelInFlight: true),
                     .run { send in
                         for await tap in observers.uploadNotificationTaps() {
-                            await send(.uploadNotificationTapped(tap))
+                            await send(.uploadNotificationButtonTapped(tap))
                         }
                     }
                     .cancellable(id: ObserverID.uploadNotificationTaps, cancelInFlight: true)
@@ -352,7 +352,7 @@ public struct AppFeature {
                 return adoptAddedAccount(&state)
 
             // UploadFolderRouting opens the folder of a tapped notification.
-            case .uploadNotificationTapped, .destination, .tipJar, .addAccount:
+            case .uploadNotificationButtonTapped, .destination, .tipJar, .addAccount:
                 return .none
             }
         }

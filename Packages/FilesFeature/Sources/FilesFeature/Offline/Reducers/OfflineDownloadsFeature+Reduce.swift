@@ -73,7 +73,7 @@ extension OfflineDownloadsFeature {
         case let .startDownload(roots):
             return beginDownload(&state, roots: roots)
 
-        case .resyncTapped:
+        case .resyncButtonTapped:
             guard !state.progress.isActive else { return .none }
             guard connectivity.isOnline() else {
                 state.$progress.withLock {
@@ -219,16 +219,16 @@ extension OfflineDownloadsFeature {
     func reduceCancelTappedAndDismissStatusTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         switch action {
-        case .cancelTapped:
+        case .cancelButtonTapped:
             offlineFileStore.setInterrupted(false)
             state.$progress.withLock { $0 = OfflineDownloadProgress() }
             return .concatenate(.cancel(id: CancelID(scope: state.scope)), rollBackPendingPins(&state))
 
-        case .dismissStatusTapped:
+        case .dismissStatusButtonTapped:
             state.$progress.withLock { $0 = OfflineDownloadProgress() }
             return .none
 
-        case let .unpinTapped(path):
+        case let .unpinButtonTapped(path):
             state.pendingPinPaths.remove(path)
             let remove: Effect<Action> = .run { send in
                 offlineFileStore.removeRoot(path)
@@ -261,7 +261,7 @@ extension OfflineDownloadsFeature {
                 .send(.autoSync(force: true))
             )
 
-        case .removeAllOfflineTapped:
+        case .removeAllOfflineButtonTapped:
             state.$progress.withLock { $0 = OfflineDownloadProgress() }
             return .concatenate(
                 .cancel(id: CancelID(scope: state.scope)),

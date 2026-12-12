@@ -44,12 +44,12 @@ struct SearchInspectorTests {
         state.selectedItemIDs = [report.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.infoSelectionTapped)
+        await store.send(.infoSelectionButtonTapped)
         await store.receive(\.inspector.searchPanelOpened) {
             $0.inspector.infoSource = .search(nil)
         }
         #expect(store.state.isInspectorOpen)
-        await store.send(.infoSelectionTapped)
+        await store.send(.infoSelectionButtonTapped)
         await store.receive(\.inspector.infoDismissed) {
             $0.inspector.infoSource = .browse
         }
@@ -92,7 +92,7 @@ struct SearchInspectorTests {
         }
         #expect(hit.id == report.id)
 
-        await store.send(.inspector(.infoTapped(report))) {
+        await store.send(.inspector(.infoButtonTapped(report))) {
             $0.inspector.infoItem = report
             $0.inspector.infoPhase = .loading
         }

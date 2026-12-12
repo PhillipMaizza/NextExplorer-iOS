@@ -58,7 +58,7 @@ extension UploadReviewFeatureTests {
     func closingWithNoFilesCancelsImmediately() async {
         let store = makeStore(state())
 
-        await store.send(.cancelTapped)
+        await store.send(.cancelButtonTapped)
         await store.receive(.delegate(.cancelled))
     }
 
@@ -66,8 +66,8 @@ extension UploadReviewFeatureTests {
     func closingWithStagedFilesRaisesTheDiscardConfirmationThenCancels() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
 
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
-        await store.send(.confirmCancelTapped) { $0.isConfirmingCancel = false }
+        await store.send(.cancelButtonTapped) { $0.isConfirmingCancel = true }
+        await store.send(.confirmCancelButtonTapped) { $0.isConfirmingCancel = false }
         await store.receive(.delegate(.cancelled))
     }
 
@@ -75,7 +75,7 @@ extension UploadReviewFeatureTests {
     func dismissingTheDiscardConfirmationKeepsTheSheet() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
 
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
+        await store.send(.cancelButtonTapped) { $0.isConfirmingCancel = true }
         await store.send(.cancelConfirmationDismissed) { $0.isConfirmingCancel = false }
     }
 
@@ -83,7 +83,7 @@ extension UploadReviewFeatureTests {
     func closingWhilePreparingWithNoFilesStillConfirms() async {
         let store = makeStore(state(preparingCount: 2))
 
-        await store.send(.cancelTapped) { $0.isConfirmingCancel = true }
+        await store.send(.cancelButtonTapped) { $0.isConfirmingCancel = true }
     }
 
     @Test
@@ -91,7 +91,7 @@ extension UploadReviewFeatureTests {
         let a = file(TestFile.aPhoto, id: 0, size: 1)
         let store = makeStore(state(files: [a]))
 
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [] }
+        await store.send(.removeFileButtonTapped(id: UUID(0))) { $0.files = [] }
         await store.receive(.delegate(.cancelled))
         await store.finish()
         #expect(discarded.value == [a.fileURL])
@@ -103,7 +103,7 @@ extension UploadReviewFeatureTests {
         let b = file(TestFile.bPhoto, id: 1, size: 2)
         let store = makeStore(state(files: [a, b]))
 
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [b] }
+        await store.send(.removeFileButtonTapped(id: UUID(0))) { $0.files = [b] }
         await store.finish()
         #expect(discarded.value == [a.fileURL])
     }
@@ -113,7 +113,7 @@ extension UploadReviewFeatureTests {
         let a = file(TestFile.aPhoto, id: 0, size: 1)
         let store = makeStore(state(files: [a], preparingCount: 1))
 
-        await store.send(.removeFileTapped(id: UUID(0))) { $0.files = [] }
+        await store.send(.removeFileButtonTapped(id: UUID(0))) { $0.files = [] }
         await store.finish()
         #expect(discarded.value == [a.fileURL])
     }
@@ -122,7 +122,7 @@ extension UploadReviewFeatureTests {
     func removingAnUnknownFileChangesNothingAndDiscardsNothing() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)]))
 
-        await store.send(.removeFileTapped(id: UUID(5)))
+        await store.send(.removeFileButtonTapped(id: UUID(5)))
         await store.finish()
         #expect(discarded.value.isEmpty)
     }

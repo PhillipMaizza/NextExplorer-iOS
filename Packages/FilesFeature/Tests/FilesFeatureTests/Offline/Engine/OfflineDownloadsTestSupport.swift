@@ -146,7 +146,7 @@ extension OfflineDownloadsTestSupport {
     /// A manual update: the tap shows preparing at once, and the held listing is released after it is asserted.
     func resync(_ store: Harness, hold: BrowseHold) async {
         let gate = hold.hold()
-        await store.send(.resyncTapped) { markPreparing(&$0) }
+        await store.send(.resyncButtonTapped) { markPreparing(&$0) }
         gate.open()
     }
 

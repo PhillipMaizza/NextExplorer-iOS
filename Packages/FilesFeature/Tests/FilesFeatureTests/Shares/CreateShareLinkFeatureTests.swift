@@ -57,7 +57,7 @@ struct CreateShareLinkFeatureTests {
 
         await store
             .send(.accessChoiceChanged(.viewOnly)) { $0.permissions.canDownload = false; $0.accessChoice = .viewOnly }
-        await store.send(.createTapped) { $0.step = .creating }
+        await store.send(.createButtonTapped) { $0.step = .creating }
         gate.open()
         await store.receive(\.createResponse.success) {
             $0.step = .created(created)
@@ -79,7 +79,7 @@ struct CreateShareLinkFeatureTests {
             $0.date = .constant(now)
         }
 
-        await store.send(.createTapped) {
+        await store.send(.createButtonTapped) {
             $0.errorMessage = L10n.CreateShare.errorPastExpiration
         }
     }
@@ -96,7 +96,7 @@ struct CreateShareLinkFeatureTests {
             $0.date = .constant(now)
         }
 
-        await store.send(.createTapped) {
+        await store.send(.createButtonTapped) {
             $0.errorMessage = L10n.CreateShare.errorPasswordRequired
         }
         await store.send(.passwordChanged(TestAccount.password)) {
@@ -127,7 +127,7 @@ struct CreateShareLinkFeatureTests {
         }
         #expect(store.state.isCreateEnabled == false)
         // No effect, no state change while nothing is selected.
-        await store.send(.createTapped)
+        await store.send(.createButtonTapped)
 
         await store.send(.userToggled(jamie.id)) { $0.selectedUserIDs = [jamie.id] }
         #expect(store.state.isCreateEnabled == true)
@@ -159,7 +159,7 @@ struct CreateShareLinkFeatureTests {
             }
         }
 
-        await store.send(.createTapped) { $0.step = .creating }
+        await store.send(.createButtonTapped) { $0.step = .creating }
         gate.open()
         await store.receive(\.createResponse.success) {
             $0.step = .created(created)
@@ -176,7 +176,7 @@ struct CreateShareLinkFeatureTests {
             $0.filesClient.createShareLink = { _, _ in throw FilesClientError.server(statusCode: 400) }
         }
 
-        await store.send(.createTapped) { $0.step = .creating }
+        await store.send(.createButtonTapped) { $0.step = .creating }
         await store.receive(\.createResponse.failure) {
             $0.step = .form
             $0.errorMessage = FilesClientError.server(statusCode: 400).userMessage

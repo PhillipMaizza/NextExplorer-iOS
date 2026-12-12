@@ -56,11 +56,11 @@
                         title: visibleSelection.headerTitle,
                         subtitle: SettingsPaneBody.subtitle(in: store, for: visibleSelection)
                     ) {
-                        SettingsPaneBody(store: store, category: visibleSelection) { store.send(.licensesTapped) }
+                        SettingsPaneBody(store: store, category: visibleSelection) { store.send(.licensesButtonTapped) }
                     } tools: {
                         RegularSettingsHeaderTools(
                             tools: store.state.headerTools(for: visibleSelection),
-                            onAddAccount: { store.send(.account(.addAccountTapped(on: $0))) },
+                            onAddAccount: { store.send(.account(.addAccountButtonTapped(on: $0))) },
                             onTap: { store.send($0) }
                         )
                     }

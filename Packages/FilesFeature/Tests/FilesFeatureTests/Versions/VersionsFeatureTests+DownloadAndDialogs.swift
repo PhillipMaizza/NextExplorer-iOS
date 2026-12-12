@@ -22,7 +22,7 @@ extension VersionsFeatureTests {
             await load(store, Self.file(TestFile.aText))
             let version = try #require(store.state.history?.versions.first)
 
-            await store.send(.downloadTapped(version)).finish()
+            await store.send(.downloadButtonTapped(version)).finish()
 
             let url = try #require(written.value)
             #expect(store.state.sharedDownload?.urls == [url])
@@ -42,7 +42,7 @@ extension VersionsFeatureTests {
             await load(store, Self.file(Constants.climbingName))
             let version = try #require(store.state.history?.versions.first)
 
-            await store.send(.downloadTapped(version)).finish()
+            await store.send(.downloadButtonTapped(version)).finish()
 
             let url = try #require(destination.value)
             #expect(url.deletingLastPathComponent().deletingLastPathComponent().standardizedFileURL.path
@@ -78,7 +78,7 @@ extension VersionsFeatureTests {
     func renamingKeepsItsDraftInTheDialog() async {
         let store = TestStore(initialState: VersionsFeature.State()) { VersionsFeature() }
 
-        await store.send(.renameTapped(Self.sampleVersion)) {
+        await store.send(.renameButtonTapped(Self.sampleVersion)) {
             $0.dialog = .rename(Self.sampleVersion, draft: "")
         }
         await store.send(.renameDraftChanged("Final")) {
@@ -91,7 +91,7 @@ extension VersionsFeatureTests {
         let store = TestStore(initialState: VersionsFeature.State()) { VersionsFeature() }
         let tooLong = String(repeating: "a", count: FileVersion.maxLabelLength + 5)
 
-        await store.send(.renameTapped(Self.sampleVersion)) {
+        await store.send(.renameButtonTapped(Self.sampleVersion)) {
             $0.dialog = .rename(Self.sampleVersion, draft: "")
         }
         await store.send(.renameDraftChanged(tooLong)) {

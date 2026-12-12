@@ -86,7 +86,7 @@ struct ChangePasswordFeatureTests {
         let store = makeStore(mode: .add, add: {})
         await fillNew(store, Constants.newPassword)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.success) {
             $0.newPassword = ""
             $0.confirmPassword = ""
@@ -105,7 +105,7 @@ struct ChangePasswordFeatureTests {
         })
         await fillNew(store, Constants.newPassword)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.failure) {
             $0.phase = .failed("You already have password authentication.")
         }
@@ -163,7 +163,7 @@ struct ChangePasswordFeatureTests {
     func aGuardedSubmitDoesNothing() async {
         let store = makeStore(change: {})
 
-        await store.send(.submitTapped)
+        await store.send(.submitButtonTapped)
         #expect(changeCalls.value.isEmpty)
         #expect(addCalls.value.isEmpty)
     }
@@ -175,7 +175,7 @@ struct ChangePasswordFeatureTests {
         let store = makeStore(change: {})
         await fillChange(store)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.success) {
             $0.currentPassword = ""
             $0.newPassword = ""
@@ -190,7 +190,7 @@ struct ChangePasswordFeatureTests {
         let store = makeStore(change: {})
         await fillChange(store)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.success) {
             $0.currentPassword = ""
             $0.newPassword = ""
@@ -243,7 +243,7 @@ struct ChangePasswordFeatureTests {
         })
         await fillChange(store, current: TestAccount.rejectedPassword)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.failure) {
             $0.phase = .failed("Current password is incorrect.")
         }
@@ -261,11 +261,11 @@ struct ChangePasswordFeatureTests {
         })
         await fillChange(store)
 
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.failure) {
             $0.phase = .failed(L10n.Error.rateLimited)
         }
-        await store.send(.submitTapped) { $0.phase = .submitting }
+        await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.success) {
             $0.currentPassword = ""
             $0.newPassword = ""

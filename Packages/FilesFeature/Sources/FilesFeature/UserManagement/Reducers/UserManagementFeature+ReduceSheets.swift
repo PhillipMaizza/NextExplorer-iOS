@@ -9,7 +9,7 @@ import SwiftUI
 extension UserManagementFeature {
     func reduceSheets(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .createUserTapped:
+        case .createUserButtonTapped:
             state.createSheet = CreateUserState(
                 takenUsernames: Set(state.users.map { CredentialRules.usernameKey($0.username) }).subtracting([""]),
                 passwordEmails: Set(
@@ -30,7 +30,7 @@ extension UserManagementFeature {
 
     func reduceCreateSubmit(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .createSubmitTapped:
+        case .createSubmitButtonTapped:
             guard let sheet = state.createSheet, sheet.isSubmitEnabled else { return .none }
             state.createSheet?.isSubmitting = true
             state.createSheet?.errorMessage = nil
@@ -59,7 +59,7 @@ extension UserManagementFeature {
                 )))))
             }
             #if os(macOS)
-                effects.append(.send(.userTapped(user.id)))
+                effects.append(.send(.userButtonTapped(user.id)))
             #endif
             return .merge(effects)
 
@@ -79,7 +79,7 @@ extension UserManagementFeature {
             state.passwordSheet = nil
             return .none
 
-        case .passwordSubmitTapped:
+        case .passwordSubmitButtonTapped:
             guard let sheet = state.passwordSheet, sheet.isSubmitEnabled else { return .none }
             state.passwordSheet?.isSubmitting = true
             state.passwordSheet?.errorMessage = nil

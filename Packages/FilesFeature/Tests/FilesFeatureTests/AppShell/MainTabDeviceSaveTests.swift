@@ -68,7 +68,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         let store = makeStore { $0.offlineFileStore = offline }
 
         await store.send(source.action)
-        await store.receive(\.offline.unpinTapped)
+        await store.receive(\.offline.unpinButtonTapped)
         await store.receive(\.offline.unpinFinished)
         await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.offlineManage.onAppear)

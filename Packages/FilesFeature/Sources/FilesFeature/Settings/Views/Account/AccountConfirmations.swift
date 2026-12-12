@@ -85,8 +85,8 @@ struct AccountConfirmations: ViewModifier {
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
             isConfirmLoading: store.account.isSigningOut,
-            onConfirm: { store.send(.account(.confirmSignOutTapped)) },
-            onDismiss: { store.send(.account(.cancelSignOutTapped)) }
+            onConfirm: { store.send(.account(.confirmSignOutButtonTapped)) },
+            onDismiss: { store.send(.account(.cancelSignOutButtonTapped)) }
         )
     }
 

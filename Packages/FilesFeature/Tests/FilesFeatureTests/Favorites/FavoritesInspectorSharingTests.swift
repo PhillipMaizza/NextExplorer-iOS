@@ -108,7 +108,7 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.infoShareTapped) {
+        await store.send(.infoShareButtonTapped) {
             $0.shareLink = CreateShareLinkFeature.State(
                 serverURL: serverURL,
                 itemName: SampleName.documents,
@@ -126,7 +126,7 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
     func shareWithNothingInspectedDoesNothing() async {
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) { FavoritesFeature() }
 
-        await store.send(.infoShareTapped)
+        await store.send(.infoShareButtonTapped)
     }
 
     // MARK: Permissions

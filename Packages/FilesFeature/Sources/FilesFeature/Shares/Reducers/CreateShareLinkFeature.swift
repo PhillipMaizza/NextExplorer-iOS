@@ -173,9 +173,9 @@ public struct CreateShareLinkFeature {
         case directLinkModeChanged(DirectLinkMode)
         case userToggled(User.ID)
         case shareableUsersResponse(Result<[User], FilesClientError>)
-        case copyTapped(CopiedField)
+        case copyButtonTapped(CopiedField)
         case copyFeedbackExpired
-        case createTapped
+        case createButtonTapped
         case createResponse(Result<CreatedShare, FilesClientError>)
     }
 
@@ -293,7 +293,7 @@ public struct CreateShareLinkFeature {
                 state.directLinkMode = mode
                 return .none
 
-            case let .copyTapped(field):
+            case let .copyButtonTapped(field):
                 state.copied = field
                 let clock = clock
                 let pasteboard = pasteboard
@@ -309,7 +309,7 @@ public struct CreateShareLinkFeature {
                 state.copied = nil
                 return .none
 
-            case .createTapped:
+            case .createButtonTapped:
                 guard state.isCreateEnabled else { return .none }
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.

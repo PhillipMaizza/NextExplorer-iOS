@@ -78,38 +78,38 @@
 
         func cancel() {
             if store.downloadQueue.isActive {
-                store.send(.downloadQueue(.cancelAllTapped))
+                store.send(.downloadQueue(.cancelAllButtonTapped))
             }
             if store.offlineProgress.isActive {
-                store.send(.offline(.cancelTapped), animation: DSMotion.stateFade)
+                store.send(.offline(.cancelButtonTapped), animation: DSMotion.stateFade)
             }
         }
 
         func clear() {
-            store.send(.downloadQueue(.clearFinishedTapped))
+            store.send(.downloadQueue(.clearFinishedButtonTapped))
             if offlineFailure != nil {
-                store.send(.offline(.dismissStatusTapped), animation: DSMotion.stateFade)
+                store.send(.offline(.dismissStatusButtonTapped), animation: DSMotion.stateFade)
             }
         }
 
         func retry() {
             if store.downloadQueue.failedCount > 0 {
-                store.send(.downloadQueue(.retryAllFailedTapped))
+                store.send(.downloadQueue(.retryAllFailedButtonTapped))
             }
             if offlineFailure != nil {
-                store.send(.offline(.resyncTapped), animation: DSMotion.stateFade)
+                store.send(.offline(.resyncButtonTapped), animation: DSMotion.stateFade)
             }
         }
 
         func cancelOfflineRow() {
             store.send(
-                .offline(store.offlineProgress.isActive ? .cancelTapped : .dismissStatusTapped),
+                .offline(store.offlineProgress.isActive ? .cancelButtonTapped : .dismissStatusButtonTapped),
                 animation: DSMotion.listDiff
             )
         }
 
         func retryOfflineRow() {
-            store.send(.offline(.resyncTapped), animation: DSMotion.listDiff)
+            store.send(.offline(.resyncButtonTapped), animation: DSMotion.listDiff)
         }
 
         var offlineSummary: TransferQueueSummary {
@@ -144,7 +144,7 @@
                     cancelTitle: TransferQueue.downloads.cancelTitle,
                     cancel: cancel
                 ),
-                action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllTapped(.downloads))) })
+                action: (L10n.Menu.showAll, { store.send(.transfers(.transferToastShowAllButtonTapped(.downloads))) })
             )
         }
     }

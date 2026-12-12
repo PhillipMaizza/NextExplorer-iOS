@@ -59,7 +59,7 @@ struct PreviewChromeTests {
             .send(.preview(.textPreview(.saveAndClose(TestValue.helloWorld)))) {
                 $0.preview.textPreview.closeFlow = .savingThenClosing
             }
-        await store.receive(\.preview.textSaveTapped)
+        await store.receive(\.preview.textSaveButtonTapped)
         await store.receive(\.preview.delegate.saveRequested)
         await store
             .receive(\.preview.textSaveConfirmed) {
@@ -96,7 +96,7 @@ struct PreviewChromeTests {
 
         await store
             .send(.preview(.textPreview(.saveAndClose("x")))) { $0.preview.textPreview.closeFlow = .savingThenClosing }
-        await store.receive(\.preview.textSaveTapped)
+        await store.receive(\.preview.textSaveButtonTapped)
         await store.receive(\.preview.delegate.saveRequested)
         await store.receive(\.preview.textSaveConfirmed) { $0.preview.savingTexts = [SampleName.notesText: "x"] }
         await store.receive(\.preview.textSaveResponse) {
@@ -122,7 +122,7 @@ struct PreviewChromeTests {
             ControlsCase(start: .shown, action: .controlsToggled, end: .hidden),
             ControlsCase(start: .hidden, action: .controlsToggled, end: .shown),
             ControlsCase(start: .hidden, action: .controlsRevealed, end: .shown),
-            ControlsCase(start: .hidden, action: .playTapped(SampleName.clipMP4), end: .shown),
+            ControlsCase(start: .hidden, action: .playButtonTapped(SampleName.clipMP4), end: .shown),
         ]
     )
     func galleryControls(_ testCase: ControlsCase) async {
@@ -132,7 +132,7 @@ struct PreviewChromeTests {
 
         await store.send(.preview(.gallery(testCase.action))) {
             $0.preview.gallery.controls = testCase.end
-            if case let .playTapped(id) = testCase.action {
+            if case let .playButtonTapped(id) = testCase.action {
                 $0.preview.gallery.playingItemID = id
             }
         }

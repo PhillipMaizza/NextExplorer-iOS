@@ -41,10 +41,10 @@ public struct TipJarFeature {
 
     public enum Action: Sendable {
         case task
-        case retryTapped
+        case retryButtonTapped
         case productsResponse([TipProduct])
         case productsFailed(String)
-        case tipTapped(String)
+        case tipButtonTapped(String)
         case purchaseResponse(TipPurchaseOutcome)
         case purchaseFailed(String)
         case delegate(Delegate)
@@ -62,7 +62,7 @@ public struct TipJarFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case .task, .retryTapped:
+            case .task, .retryButtonTapped:
                 guard state.productsPhase.shouldLoadOnAppear else { return .none }
                 state.productsPhase = .loading
                 let client = client
@@ -83,7 +83,7 @@ public struct TipJarFeature {
                 state.productsPhase = .failed(message)
                 return .none
 
-            case let .tipTapped(id):
+            case let .tipButtonTapped(id):
                 guard state.purchasingID == nil else { return .none }
                 state.purchase = .purchasing(id)
                 let client = client

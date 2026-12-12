@@ -39,7 +39,7 @@ struct OfflineTabRenameAndDeleteTests {
         let item = download(Constants.oldName)
         let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.renameTapped(item))) { $0.savedFile.renameItem = item }
+        await store.send(.savedFile(.renameButtonTapped(item))) { $0.savedFile.renameItem = item }
         await store.send(.savedFile(.renameCancelled)) { $0.savedFile.renameItem = nil }
     }
 
@@ -143,7 +143,7 @@ struct OfflineTabRenameAndDeleteTests {
     func bulkDeleteNeedsASelectionBeforeItAsksForConfirmation() async {
         let store = TestStore(initialState: state(downloads: [download(Constants.oldName)])) { OfflineTabFeature() }
 
-        await store.send(.bulkDeleteTapped)
+        await store.send(.bulkDeleteButtonTapped)
     }
 
     @Test
@@ -153,7 +153,7 @@ struct OfflineTabRenameAndDeleteTests {
         initial.selectedDownloadIDs = [item.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.bulkDeleteTapped) { $0.bulkDeletePhase = .confirming }
+        await store.send(.bulkDeleteButtonTapped) { $0.bulkDeletePhase = .confirming }
         await store.send(.bulkDeleteCancelled) { $0.bulkDeletePhase = .idle }
 
         #expect(store.state.selectedDownloadIDs == [item.id])

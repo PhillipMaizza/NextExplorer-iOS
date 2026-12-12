@@ -46,7 +46,7 @@ public struct ShareUploadView: View {
                         icon: IconKit.upload,
                         title: L10n.ShareUpload.title,
                         closeAccessibilityLabel: L10n.Common.close,
-                        onClose: { store.send(.cancelTapped) }
+                        onClose: { store.send(.cancelButtonTapped) }
                     )
                     ShareUploadStatus(store: store)
                     if store.shouldShowNames {
@@ -135,7 +135,7 @@ struct ShareUploadFolderButton: View {
 
     var body: some View {
         Button {
-            store.send(.chooseFolderTapped)
+            store.send(.chooseFolderButtonTapped)
         } label: {
             HStack(spacing: .space8) {
                 IconKit.folderFill.foregroundStyle(Color.accent)

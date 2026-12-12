@@ -138,7 +138,7 @@ struct BrowseKeptOfflineTests {
         state.selectedItemIDs = [keptPhoto.id, folder.id]
         let store = BrowseFixtures.store(state) { $0.offlineFileStore = .inMemory(localURLs: [keptPhoto.id: copy]) }
 
-        await store.send(.keptShareTapped([keptPhoto, folder]))
+        await store.send(.keptShareButtonTapped([keptPhoto, folder]))
         await store.receive(\.keptShareResolved) {
             $0.isSelecting = false
             $0.selectedItemIDs = []
@@ -154,7 +154,7 @@ struct BrowseKeptOfflineTests {
         state.selectedItemIDs = [keptPhoto.id]
         let store = BrowseFixtures.store(state) { $0.offlineFileStore = .inMemory() }
 
-        await store.send(.keptShareTapped([keptPhoto]))
+        await store.send(.keptShareButtonTapped([keptPhoto]))
         await store.receive(\.keptShareResolved) {
             $0.fileActionErrorMessage = L10n.Offline.shareNotKept
             $0.toast.raise(.warning(L10n.Offline.shareNotKept))

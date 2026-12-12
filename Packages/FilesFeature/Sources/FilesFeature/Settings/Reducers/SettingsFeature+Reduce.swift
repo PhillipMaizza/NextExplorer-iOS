@@ -14,7 +14,7 @@ extension SettingsFeature {
         case let .security(.delegate(.requireSignInChanged(accountID, requireSignIn))):
             return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
 
-        case .accountSettingsTapped:
+        case .accountSettingsButtonTapped:
             state.categoryPath = [.accounts]
             return .none
 

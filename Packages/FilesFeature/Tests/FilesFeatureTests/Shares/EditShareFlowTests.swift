@@ -58,17 +58,17 @@ struct EditShareFlowTests {
             $0.calendar = utcCalendar
         }
 
-        await store.send(.expiryPresetTapped(.day)) {
+        await store.send(.expiryPresetButtonTapped(.day)) {
             $0.expiryPreset = .day
             $0.expiresAt = fixedNow.addingTimeInterval(Constants.day)
         }
-        await store.send(.expiryPresetTapped(.month)) {
+        await store.send(.expiryPresetButtonTapped(.month)) {
             $0.expiryPreset = .month
             $0.expiresAt = utcCalendar.date(byAdding: .month, value: 1, to: fixedNow) ?? fixedNow
         }
-        await store.send(.expiryPresetTapped(.custom)) { $0.expiryPreset = .custom }
+        await store.send(.expiryPresetButtonTapped(.custom)) { $0.expiryPreset = .custom }
         let picked = fixedNow.addingTimeInterval(Constants.day * 40)
-        await store.send(.expiryPresetTapped(.never)) { $0.expiryPreset = .never }
+        await store.send(.expiryPresetButtonTapped(.never)) { $0.expiryPreset = .never }
         await store.send(.expiresAtChanged(picked)) {
             $0.expiresAt = picked
             $0.expiryPreset = .custom
@@ -127,7 +127,7 @@ struct EditShareFlowTests {
         }
 
         #expect(store.state.isPasswordMissing)
-        await store.send(.saveTapped) { $0.fieldError = .passwordRequired }
+        await store.send(.saveButtonTapped) { $0.fieldError = .passwordRequired }
         await store.send(.newPasswordChanged(TestAccount.password)) {
             $0.newPassword = TestAccount.password
             $0.fieldError = nil
@@ -142,7 +142,7 @@ struct EditShareFlowTests {
             $0.dismiss = DismissEffect { dismissals.withValue { $0 += 1 } }
         }
 
-        await store.send(.cancelTapped)
+        await store.send(.cancelButtonTapped)
         #expect(dismissals.value == 1)
     }
 
@@ -157,7 +157,7 @@ struct EditShareFlowTests {
             $0.dismiss = DismissEffect { dismissals.withValue { $0 += 1 } }
         }
 
-        await store.send(.cancelTapped)
+        await store.send(.cancelButtonTapped)
         #expect(dismissals.value == 1)
     }
 
@@ -170,10 +170,10 @@ struct EditShareFlowTests {
             $0.dismiss = DismissEffect { dismissals.withValue { $0 += 1 } }
         }
 
-        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.cancelButtonTapped) { $0.stage = .confirmingDiscard }
         await store.send(.discardCancelled) { $0.stage = .editing }
         #expect(dismissals.value == 0)
-        await store.send(.cancelTapped) { $0.stage = .confirmingDiscard }
+        await store.send(.cancelButtonTapped) { $0.stage = .confirmingDiscard }
         await store.send(.discardConfirmed) { $0.stage = .editing }
         #expect(dismissals.value == 1)
     }

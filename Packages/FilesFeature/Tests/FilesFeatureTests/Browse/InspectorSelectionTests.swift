@@ -40,11 +40,11 @@ import CoreModels
             state.selectedItemIDs = [report.id, notes.id]
             let store = BrowseFixtures.store(state)
 
-            await store.send(.infoSelectionTapped)
+            await store.send(.infoSelectionButtonTapped)
             await store.receive(\.inspector.selectionInfoShown) {
                 $0.inspector.infoSource = .selection
             }
-            await store.send(.infoSelectionTapped)
+            await store.send(.infoSelectionButtonTapped)
             await store.receive(\.inspector.infoDismissed) {
                 $0.inspector.infoSource = .browse
             }
@@ -54,11 +54,11 @@ import CoreModels
         func getInfoAtTheRootOpensNothing() async {
             var state = BrowseFixtures.state(items: [report, notes])
             let store = BrowseFixtures.store(state)
-            await store.send(.infoSelectionTapped)
+            await store.send(.infoSelectionButtonTapped)
 
             state.selectedItemIDs = [report.id]
             let selected = BrowseFixtures.store(state)
-            await selected.send(.infoSelectionTapped)
+            await selected.send(.infoSelectionButtonTapped)
         }
 
         @Test("An open inspector switches to the selection and drops the item load in flight")
@@ -73,7 +73,7 @@ import CoreModels
                 }
             }
 
-            await store.send(.inspector(.infoTapped(report))) {
+            await store.send(.inspector(.infoButtonTapped(report))) {
                 $0.inspector.infoItem = report
                 $0.inspector.infoPhase = .loading
             }
@@ -161,7 +161,7 @@ import CoreModels
                 $0.filesClient.addFavorite = { _, path in BrowseFixtures.favorite(path) }
             }
 
-            await store.send(.bulkFavoriteTapped) {
+            await store.send(.bulkFavoriteButtonTapped) {
                 $0.isBulkActionInFlight = true
             }
             await store.receive(\.bulkFavoriteResponse) {
@@ -177,7 +177,7 @@ import CoreModels
             state.access = BrowseTestSupport.fullAccess
             let store = BrowseFixtures.store(state)
 
-            await store.send(.copySelectionToTapped)
+            await store.send(.copySelectionToButtonTapped)
             await store.receive(\.transfer.pickDestination) {
                 $0.transfer.destinationPicker = DestinationPickerFeature.State(
                     serverURL: BrowseTestSupport.serverURL,

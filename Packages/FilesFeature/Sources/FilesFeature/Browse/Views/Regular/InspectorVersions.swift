@@ -91,7 +91,7 @@ struct InspectorVersionsSection: View {
                 count: history.versions.isEmpty ? nil : history.versions.count,
                 actionTitle: canDeleteAll ? L10n.FileInfo.deleteAll : nil,
                 isDestructive: true,
-                action: canDeleteAll ? { store.send(.deleteAllTapped) } : nil
+                action: canDeleteAll ? { store.send(.deleteAllButtonTapped) } : nil
             )
             VStack(alignment: .leading, spacing: .zero) {
                 entry(index: 0, isCurrent: true, isLast: history.versions.isEmpty) {
@@ -189,33 +189,33 @@ struct InspectorVersionsSection: View {
         let isAvailable = version.isAvailable != false
         return Menu {
             if history.rights.canRestore {
-                Button(L10n.FileInfo.versionRestore) { store.send(.restoreTapped(version)) }
+                Button(L10n.FileInfo.versionRestore) { store.send(.restoreButtonTapped(version)) }
                     .disabled(!isAvailable)
             }
             if store.canViewText {
-                Button(L10n.FileInfo.versionViewText) { store.send(.viewTextTapped(version)) }
+                Button(L10n.FileInfo.versionViewText) { store.send(.viewTextButtonTapped(version)) }
                     .disabled(!isAvailable)
             }
             if history.rights.canDownload {
                 Button(L10n.FileInfo.versionDownload) { downloadVersion(version) }
                     .disabled(!isAvailable)
                 if canSaveCopy {
-                    Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyTapped(version)) }
+                    Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyButtonTapped(version)) }
                         .disabled(!isAvailable)
                 }
-                Button(L10n.FileInfo.versionReplace) { store.send(.replaceTapped(version)) }
+                Button(L10n.FileInfo.versionReplace) { store.send(.replaceButtonTapped(version)) }
                     .disabled(!isAvailable)
             }
             if history.rights.canRestore {
                 Divider()
-                Button(L10n.FileInfo.versionRename) { store.send(.renameTapped(version)) }
+                Button(L10n.FileInfo.versionRename) { store.send(.renameButtonTapped(version)) }
                 Button(version.pinTitle) {
                     store.send(.pinToggled(version))
                 }
             }
             if history.rights.canRemove {
                 Divider()
-                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteTapped(version)) }
+                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
             }
         } label: {
             IconKit.moreOptions.foregroundStyle(Color.secondaryDS)
@@ -234,7 +234,7 @@ struct InspectorVersionsSection: View {
             guard panel.runModal() == .OK, let destination = panel.url else { return }
             store.send(.downloadDestinationChosen(version, of: nil, destination))
         #else
-            store.send(.downloadTapped(version))
+            store.send(.downloadButtonTapped(version))
         #endif
     }
 

@@ -27,8 +27,8 @@ struct DestinationPickerSheet: View {
                     PickerSidebar(
                         recentRows: store.sidebarRecentRows,
                         locationRows: store.sidebarLocationRows,
-                        onRecent: { store.send(.recentTapped($0)) },
-                        onLocation: { store.send(.locationTapped($0)) }
+                        onRecent: { store.send(.recentButtonTapped($0)) },
+                        onLocation: { store.send(.locationButtonTapped($0)) }
                     )
                     Hairline(.vertical)
                 }
@@ -36,7 +36,7 @@ struct DestinationPickerSheet: View {
                     PickerPathBar(
                         crumbs: store.crumbs,
                         isRefining: store.isRefiningSearch,
-                        onCrumb: { store.send(.breadcrumbTapped(path: $0)) }
+                        onCrumb: { store.send(.breadcrumbButtonTapped(path: $0)) }
                     )
                     Hairline()
                     if store.showsRootNotice {
@@ -114,11 +114,11 @@ struct DestinationPickerSheet: View {
         DialogButtons(
             confirmTitle: confirmTitle,
             isConfirmEnabled: store.canConfirm,
-            onCancel: { store.send(.cancelTapped) },
-            onConfirm: { store.send(.confirmTapped) }
+            onCancel: { store.send(.cancelButtonTapped) },
+            onConfirm: { store.send(.confirmButtonTapped) }
         ) {
             if store.showsNewFolderButton {
-                Button { store.send(.newFolderTapped) } label: {
+                Button { store.send(.newFolderButtonTapped) } label: {
                     Label { Text(L10n.Browse.newFolderTitle) } icon: {
                         IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
                     }
@@ -155,7 +155,7 @@ struct DestinationPickerSheet: View {
             searchResultsList
                 .regularDialogReveal()
         case let .failed(message):
-            messageRow(message, isError: true) { store.send(.retryTapped) }
+            messageRow(message, isError: true) { store.send(.retryButtonTapped) }
                 .regularDialogReveal()
         case .noFolders:
             messageRow(L10n.Browse.destinationPickerNoFolders)

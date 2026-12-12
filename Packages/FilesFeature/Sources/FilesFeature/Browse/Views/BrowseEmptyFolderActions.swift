@@ -25,7 +25,7 @@ struct BrowseEmptyFolderActions: View {
             } else if store.canUploadHere, !store.isSelecting {
                 MacBrowseDropZone(
                     canCreateFolder: store.createAvailability.canCreateFolder,
-                    onCreateFolder: { store.send(.newFolderTapped) },
+                    onCreateFolder: { store.send(.newFolderButtonTapped) },
                     onUpload: { picker = .files }
                 )
             } else if let guide = store.readOnlyEmptyGuide {
@@ -165,7 +165,7 @@ struct BrowseEmptyFolderActions: View {
     }
 
     private func paste() {
-        store.send(.pasteTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
+        store.send(.pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
     }
 
     private func uploadMenu(@ViewBuilder label: @escaping () -> some View) -> some View {
@@ -224,7 +224,7 @@ struct BrowseEmptyFolderActions: View {
                 title: L10n.Browse.actionNewFolder,
                 icon: IconKit.newFolder,
                 shortcut: BrowseShortcut.newFolder,
-                perform: { store.send(.newFolderTapped) }
+                perform: { store.send(.newFolderButtonTapped) }
             ))
         }
         if store.createAvailability.canCreateFile {
@@ -232,7 +232,7 @@ struct BrowseEmptyFolderActions: View {
                 title: L10n.Browse.actionNewFile,
                 icon: IconKit.newFile,
                 shortcut: BrowseShortcut.newFile,
-                perform: { store.send(.newFileTapped) }
+                perform: { store.send(.newFileButtonTapped) }
             ))
         }
         if showsPaste {

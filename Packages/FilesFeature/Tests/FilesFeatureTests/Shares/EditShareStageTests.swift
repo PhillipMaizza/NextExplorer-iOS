@@ -23,13 +23,13 @@ struct EditShareStageTests {
         (.confirmingDiscard, .confirmingDiscard),
         (.saving, .saving),
     ])
-    func cancelTapped(from: Stage, expected: Stage) async {
+    func cancelButtonTapped(from: Stage, expected: Stage) async {
         let store = TestStore(initialState: state(from)) { EditShareFeature() }
 
         if from == expected {
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
         } else {
-            await store.send(.cancelTapped) { $0.stage = expected }
+            await store.send(.cancelButtonTapped) { $0.stage = expected }
         }
     }
 
@@ -53,7 +53,7 @@ struct EditShareStageTests {
         (.confirmingDiscard, true),
         (.saving, false),
     ])
-    func saveTapped(from: Stage, sends: Bool) async {
+    func saveButtonTapped(from: Stage, sends: Bool) async {
         let requests = LockIsolated(0)
         let failure = FilesClientError.server(statusCode: 403)
         let store = TestStore(initialState: state(from)) { EditShareFeature() } withDependencies: {
@@ -65,11 +65,11 @@ struct EditShareStageTests {
         }
 
         guard sends else {
-            await store.send(.saveTapped)
+            await store.send(.saveButtonTapped)
             #expect(requests.value == 0)
             return
         }
-        await store.send(.saveTapped) { $0.stage = .saving }
+        await store.send(.saveButtonTapped) { $0.stage = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.stage = .editing
             $0.errorMessage = failure.userMessage

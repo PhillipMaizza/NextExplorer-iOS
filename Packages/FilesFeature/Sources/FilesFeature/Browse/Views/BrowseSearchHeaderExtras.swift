@@ -24,7 +24,7 @@ struct BrowseSearchHeaderExtras: View {
                 .padding(.bottom, isRegularLayout ? .space12 : .zero)
             if isRegularLayout, store.isSearchFailedBannerShown {
                 FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
-                    store.send(.search(.searchRetryTapped))
+                    store.send(.search(.searchRetryButtonTapped))
                 }
                 .transition(.opacity)
             }

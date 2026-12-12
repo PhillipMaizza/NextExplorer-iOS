@@ -23,7 +23,7 @@ struct OfflineTabPresentationTests {
         let item = download("a.pdf")
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.savedFile.previewedDownload = item }
+        await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
         await store.send(.savedFile(.binding(.set(\.previewedDownload, nil)))) { $0.savedFile.previewedDownload = nil }
     }
 
@@ -34,12 +34,12 @@ struct OfflineTabPresentationTests {
         initial.savedFile.previewedDownload = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.renameTapped(item))) {
+        await store.send(.savedFile(.renameButtonTapped(item))) {
             $0.savedFile.previewedDownload = nil
             $0.savedFile.renameItem = item
         }
-        await store.send(.savedFile(.downloadPreviewTapped(item))) { $0.savedFile.previewedDownload = item }
-        await store.send(.savedFile(.deleteTapped(item))) {
+        await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
+        await store.send(.savedFile(.deleteButtonTapped(item))) {
             $0.savedFile.previewedDownload = nil
             $0.savedFile.deleteConfirmationItem = item
         }
@@ -49,7 +49,7 @@ struct OfflineTabPresentationTests {
     func theSortSheetOpensAndClosesThroughItsBinding() async {
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
-        await store.send(.sortSheetTapped) { $0.isSortSheetPresented = true }
+        await store.send(.sortSheetButtonTapped) { $0.isSortSheetPresented = true }
         await store.send(.binding(.set(\.isSortSheetPresented, false))) { $0.isSortSheetPresented = false }
     }
 

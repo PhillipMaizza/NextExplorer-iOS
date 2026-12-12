@@ -294,7 +294,7 @@ struct BrowseTransferFeatureTests {
     func cancelRunning() async {
         let store = store(state(.running(Constants.retry(), progress: 0.3)))
 
-        await store.send(.transferCancelTapped) {
+        await store.send(.transferCancelButtonTapped) {
             $0.phase = .idle
         }
         await store.receive(.delegate(.cancelled))
@@ -302,7 +302,7 @@ struct BrowseTransferFeatureTests {
 
     @Test("Cancel with no transfer running does nothing")
     func cancelIdle() async {
-        await store(state()).send(.transferCancelTapped)
+        await store(state()).send(.transferCancelButtonTapped)
     }
 
     @Test("A cancelled transfer drops its answer")
@@ -319,7 +319,7 @@ struct BrowseTransferFeatureTests {
         await store.send(.run(landing, onScreen: [], screenWork: [])) {
             $0.phase = .running(landing, progress: 0)
         }
-        await store.send(.transferCancelTapped) {
+        await store.send(.transferCancelButtonTapped) {
             $0.phase = .idle
         }
         await store.receive(.delegate(.cancelled))

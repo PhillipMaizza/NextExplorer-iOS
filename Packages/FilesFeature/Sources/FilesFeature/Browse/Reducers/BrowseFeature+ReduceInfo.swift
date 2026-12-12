@@ -8,7 +8,7 @@ extension BrowseFeature {
     func reduceInfo(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         #if os(iOS)
-            case let .versionsTapped(item):
+            case let .versionsButtonTapped(item):
                 guard state.isVersionsEnabled, !item.isDirectory else { return .none }
                 state.versionsItem = item
                 return closeInfo()
@@ -18,7 +18,7 @@ extension BrowseFeature {
                 return .none
         #endif
 
-        case let .permissionsTapped(item):
+        case let .permissionsButtonTapped(item):
             guard state.actions(for: item).canEditPermissions else { return .none }
             state.permissions = PermissionsFeature.State(serverURL: state.serverURL, item: item)
             return .none
@@ -46,7 +46,7 @@ extension BrowseFeature {
             if state.hasOpenOfficeEditor {
                 return .concatenate(
                     .send(.preview(.chromeReset)),
-                    .send(.officeEditor(.presented(.closeTapped)))
+                    .send(.officeEditor(.presented(.closeButtonTapped)))
                 )
             }
             state.officeEditor = nil

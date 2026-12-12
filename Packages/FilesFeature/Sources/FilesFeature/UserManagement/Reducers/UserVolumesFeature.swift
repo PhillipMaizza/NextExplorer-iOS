@@ -33,16 +33,16 @@ public struct UserVolumesFeature {
         case delegate(Delegate)
         case load
         case volumesResponse(Result<[UserVolume], FilesClientError>)
-        case addVolumeTapped
-        case editVolumeTapped(UserVolume)
+        case addVolumeButtonTapped
+        case editVolumeButtonTapped(UserVolume)
         case volumeSheetDismissed
         case volumeBrowseRequested(String?)
         case volumeBrowseLoaded(AdminDirectoryListing)
         case volumeBrowseFailed(String)
         case volumePathSelected(String)
-        case volumeSubmitTapped
+        case volumeSubmitButtonTapped
         case volumeResponse(Result<UserVolume, FilesClientError>)
-        case removeVolumeTapped(UserVolume)
+        case removeVolumeButtonTapped(UserVolume)
         case removeVolumeConfirmed
         case removeVolumeCancelled
         case removeVolumeResponse(UserVolume, Result<Bool, FilesClientError>)

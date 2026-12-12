@@ -24,7 +24,7 @@ struct GalleryFetchFeature<Value: Equatable & Sendable>: Reducer {
     @CasePathable
     enum Action {
         case loadRequested(Load)
-        case retryTapped
+        case retryButtonTapped
         case fetched(Result<Value, FilesClientError>, failureMessage: String)
     }
 
@@ -45,7 +45,7 @@ struct GalleryFetchFeature<Value: Equatable & Sendable>: Reducer {
                 await send(.fetched(result, failureMessage: load.failureMessage))
             }
 
-        case .retryTapped:
+        case .retryButtonTapped:
             state.phase = .loading
             state.attempt += 1
             return .none

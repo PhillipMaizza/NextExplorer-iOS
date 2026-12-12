@@ -77,7 +77,7 @@
                 .focusedWhenOnTop($isFocused)
                 .onDeleteCommand {
                     if let share = ownShare(for: selection, in: rows) {
-                        store.send(.deleteTapped(share))
+                        store.send(.deleteButtonTapped(share))
                     }
                 }
                 .onChange(of: Self.allIDs(of: rows)) { _, ids in
@@ -116,15 +116,15 @@
                     MacSharedRowMenu(
                         share: share,
                         serverURL: store.serverURL,
-                        onEdit: { store.send(.editTapped(share)) },
-                        onDelete: { store.send(.deleteTapped(share)) },
+                        onEdit: { store.send(.editButtonTapped(share)) },
+                        onDelete: { store.send(.deleteButtonTapped(share)) },
                         onToast: onToast
                     )
                 } else if let share = receivedShare(for: ids, in: rows) {
                     MacReceivedShareMenu(
                         share: share,
                         serverURL: store.serverURL,
-                        onDownload: { store.send(.downloadTapped(share)) },
+                        onDownload: { store.send(.downloadButtonTapped(share)) },
                         onOpen: onOpen,
                         onToast: onToast
                     )

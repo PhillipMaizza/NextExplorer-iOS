@@ -113,7 +113,7 @@ struct LoginServerPage: View {
                 style: .outlined
             ) {
                 isHostFocused = false
-                store.send(.changeClientCertificateTapped)
+                store.send(.changeClientCertificateButtonTapped)
             }
             .padding(.top, .space8)
             .transition(.opacity)
@@ -178,7 +178,7 @@ struct LoginServerPage: View {
                         style: .outlined
                     ) {
                         isHostFocused = false
-                        store.send(.changeClientCertificateTapped)
+                        store.send(.changeClientCertificateButtonTapped)
                     }
                     ClientCertificateExpiryWarning(summary: summary)
                 }
@@ -288,7 +288,7 @@ struct LoginServerPage: View {
         } else if let summary = store.certificate.inUse {
             LoginCertificateStatus(summary: summary) {
                 isHostFocused = false
-                store.send(.changeClientCertificateTapped)
+                store.send(.changeClientCertificateButtonTapped)
             }
             .transition(.opacity)
         }

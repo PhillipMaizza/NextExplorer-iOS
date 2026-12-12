@@ -27,7 +27,7 @@ struct FileActionsMenu: View {
             // Finder's context menu starts with Open: the folder, or the in app preview.
             Section {
                 MenuAction(L10n.Browse.open, MenuIcon.open(isDirectory: item.isDirectory).image) {
-                    store.send(.rowTapped(item))
+                    store.send(.rowButtonTapped(item))
                 }
                 .regularMenuShortcut("o")
                 previewAction
@@ -58,7 +58,7 @@ struct FileActionsMenu: View {
             keepActions(removals: true)
             if actions.canDelete {
                 RemovableMenuButton(title: L10n.Browse.actionDelete, icon: MenuIcon.delete.image, isRemoval: true) {
-                    store.send(.deleteTapped(item))
+                    store.send(.deleteButtonTapped(item))
                 }
                 .regularMenuShortcut(.delete)
             }
@@ -69,7 +69,7 @@ struct FileActionsMenu: View {
     private var previewAction: some View {
         if store.state.canOpenInOfficeEditor(item) {
             MenuAction(L10n.Browse.actionPreview, MenuIcon.preview.image) {
-                store.send(.preview(.previewWithoutEditorTapped(item)))
+                store.send(.preview(.previewWithoutEditorButtonTapped(item)))
             }
         }
     }
@@ -81,7 +81,7 @@ struct FileActionsMenu: View {
         #endif
         if isGetInfoAvailable, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) {
-                store.send(.inspector(.infoTapped(item)))
+                store.send(.inspector(.infoButtonTapped(item)))
             }
             .regularMenuShortcut("i")
             #if os(macOS)
@@ -90,7 +90,7 @@ struct FileActionsMenu: View {
             #else
                 if store.isVersionsEnabled, !item.isDirectory {
                     MenuAction(L10n.Browse.actionVersions, MenuIcon.versions.image) {
-                        store.send(.versionsTapped(item))
+                        store.send(.versionsButtonTapped(item))
                     }
                 }
             #endif
@@ -100,12 +100,12 @@ struct FileActionsMenu: View {
         #endif
         if actions.canEditPermissions {
             MenuAction(L10n.Browse.actionPermissions, MenuIcon.permissions.image) {
-                store.send(.permissionsTapped(item))
+                store.send(.permissionsButtonTapped(item))
             }
         }
         if item.isHTML, !store.shouldShowDeviceContent {
             MenuAction(L10n.Browse.actionOpenInBrowser, MenuIcon.openInBrowser.image) {
-                store.send(.preview(.openInBrowserTapped(item)))
+                store.send(.preview(.openInBrowserButtonTapped(item)))
             }
         }
     }
@@ -114,7 +114,7 @@ struct FileActionsMenu: View {
     private var editActions: some View {
         if store.state.offersFolderSizeRefresh(item) {
             MenuAction(L10n.Browse.actionRefreshSize, MenuIcon.refresh.image) {
-                store.send(.folderSizeRefreshTapped(item.id))
+                store.send(.folderSizeRefreshButtonTapped(item.id))
             }
         }
         #if os(iOS)
@@ -125,32 +125,32 @@ struct FileActionsMenu: View {
         #endif
         if actions.canCopy {
             MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
-                store.send(.copyTapped(item), animation: DSMotion.listDiff)
+                store.send(.copyButtonTapped(item), animation: DSMotion.listDiff)
             }
             .regularMenuShortcut("c")
             #if os(macOS)
                 if actions.canDuplicate {
                     MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                         store.send(.tableSelectionChanged([item.id]))
-                        store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
+                        store.send(.duplicateSelectionButtonTapped, animation: DSMotion.listDiff)
                     }
                     .regularMenuShortcut("d")
                 }
                 if actions.canMove, isInListing {
                     MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                         store.send(.tableSelectionChanged([item.id]))
-                        store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
+                        store.send(.cutSelectionButtonTapped, animation: DSMotion.listDiff)
                     }
                     .regularMenuShortcut("x")
                 }
             #endif
             if actions.canMove {
                 MenuAction(MoveActionStyle.title, MenuIcon.move.image) {
-                    store.send(.moveTapped(item), animation: DSMotion.listDiff)
+                    store.send(.moveButtonTapped(item), animation: DSMotion.listDiff)
                 }
             }
             MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
-                store.send(.copyToTapped(item))
+                store.send(.copyToButtonTapped(item))
             }
         }
     }
@@ -159,7 +159,7 @@ struct FileActionsMenu: View {
     private var renameAction: some View {
         if actions.canRename {
             MenuAction(L10n.Browse.actionRename, MenuIcon.rename.image) {
-                store.send(.renameTapped(item))
+                store.send(.renameButtonTapped(item))
             }
         }
     }
@@ -168,14 +168,14 @@ struct FileActionsMenu: View {
     private var archiveActions: some View {
         if actions.canExtract {
             MenuAction(L10n.Browse.actionExtract, MenuIcon.extract.image) {
-                store.send(.extractTapped(item))
+                store.send(.extractButtonTapped(item))
             }
             MenuAction(L10n.Browse.actionExtractHere, MenuIcon.extract.image) {
-                store.send(.extractHereTapped(item))
+                store.send(.extractHereButtonTapped(item))
             }
         }
         MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
-            store.send(.compressTapped(item))
+            store.send(.compressButtonTapped(item))
         }
     }
 
@@ -205,13 +205,13 @@ struct FileActionsMenu: View {
            !store.shouldShowDeviceContent || (isKept && !Self.shouldSaveKeptCopyLocally)
         {
             MenuAction(SaveActionStyle.title, MenuIcon.download.image) {
-                store.send(.downloadTapped(item))
+                store.send(.downloadButtonTapped(item))
             }
         }
         if store.shouldShowDeviceContent {
             if isKept, !item.isDirectory, BrowseFeature.State.canShareKeptFiles {
                 MenuAction(L10n.PreviewToolbar.share, MenuIcon.systemShare.image) {
-                    store.send(.keptShareTapped([item]))
+                    store.send(.keptShareButtonTapped([item]))
                 }
             }
         } else if actions.canShare {
@@ -231,7 +231,7 @@ struct FileActionsMenu: View {
                 icon: MenuIcon.keepOffline.image,
                 isRemoval: isKept
             ) {
-                store.send(.offlineToggleTapped(item))
+                store.send(.offlineToggleButtonTapped(item))
             }
         }
         // Only folders can be favorited: the server 400s on anything else.

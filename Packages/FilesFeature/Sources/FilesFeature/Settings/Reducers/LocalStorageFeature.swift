@@ -20,14 +20,14 @@ public struct LocalStorageFeature {
 
     public enum Action: Equatable, Sendable {
         case appeared
-        case removeAllDownloadsTapped
+        case removeAllDownloadsButtonTapped
         case removeAllDownloadsCancelled
         case removeAllDownloadsConfirmed
         case removeAllDownloadsResponse
         case hasDownloadsResponse(Bool, epoch: Int)
         case downloadsSizeResponse(Int64, epoch: Int)
         case cacheSizeResponse(Int64, epoch: Int)
-        case clearCacheTapped
+        case clearCacheButtonTapped
         case clearCacheCancelled
         case clearCacheConfirmed
         case clearCacheResponse
@@ -132,7 +132,7 @@ public struct LocalStorageFeature {
 
     func reduceRemovals(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .removeAllDownloadsTapped:
+        case .removeAllDownloadsButtonTapped:
             state.removeAllDownloadsPhase.ask()
             return .none
 
@@ -152,7 +152,7 @@ public struct LocalStorageFeature {
             state.downloadsSize = 0
             return .send(.delegate(.allDownloadsRemoved))
 
-        case .clearCacheTapped:
+        case .clearCacheButtonTapped:
             state.clearCachePhase.ask()
             return .none
 

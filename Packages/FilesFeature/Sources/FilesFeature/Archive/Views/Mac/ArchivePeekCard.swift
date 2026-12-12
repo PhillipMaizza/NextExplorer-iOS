@@ -51,10 +51,10 @@
                 if store.isAtRoot {
                     ItemTile(kind: store.archive.kind, isDirectory: false, size: MacPeekMetrics.iconSize)
                 } else {
-                    DSIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
+                    DSIconButton(IconKit.back, label: L10n.Common.back) { store.send(.backButtonTapped) }
                 }
                 VStack(alignment: .leading, spacing: .space2) {
-                    ArchivePeekCrumbs(names: store.crumbs, onTap: { store.send(.crumbTapped($0)) })
+                    ArchivePeekCrumbs(names: store.crumbs, onTap: { store.send(.crumbButtonTapped($0)) })
                     Text(subtitle)
                         .type(.body3(.regular), style: .secondary)
                         .lineLimit(1)
@@ -156,7 +156,7 @@
             if store.isAtRoot {
                 onClose()
             } else {
-                store.send(.backTapped)
+                store.send(.backButtonTapped)
             }
         }
 

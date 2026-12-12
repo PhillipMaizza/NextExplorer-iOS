@@ -43,7 +43,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         }
         await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
-        await store.send(.uploads(.cancelAllTapped)) {
+        await store.send(.uploads(.cancelAllButtonTapped)) {
             $0.uploads.jobs = []
         }
         await store.receive(\.uploads.delegate.queueEmptied)
@@ -72,7 +72,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.sharedBrowse.refreshDirectory)
         await store.receive(\.favorites.stack.refreshRequested)
         await store.receive(\.offline.uploadsLanded)
-        await store.send(.transfers(.uploadToastOpenTapped(TestPath.documentsReports))) {
+        await store.send(.transfers(.uploadToastOpenButtonTapped(TestPath.documentsReports))) {
             $0.transfers.uploadToast = nil
         }
         await store.receive(\.transfers.delegate.openFolder)
@@ -230,7 +230,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.transfers.queueActivityChanged)
         await receiveResumeRefreshTail(store)
         try await started.wait()
-        await store.send(.uploads(.cancelAllTapped)) { $0.uploads.jobs = [] }
+        await store.send(.uploads(.cancelAllButtonTapped)) { $0.uploads.jobs = [] }
         await store.receive(\.uploads.delegate.queueEmptied)
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.transfers.queueEmptied)

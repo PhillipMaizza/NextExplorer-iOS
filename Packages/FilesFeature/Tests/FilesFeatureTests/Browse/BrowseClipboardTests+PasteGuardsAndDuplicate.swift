@@ -28,7 +28,7 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
@@ -40,7 +40,7 @@ extension BrowseClipboardTests {
             $0.toast.raise(.transferFailed("Nope."))
         }
         await store.receive(\.transfer.delegate.failed)
-        await store.send(.retryTransferTapped)
+        await store.send(.retryTransferButtonTapped)
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
@@ -59,7 +59,7 @@ extension BrowseClipboardTests {
         state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
         let store = BrowseFixtures.store(state)
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
     }
 
     @Test("Paste does nothing in a folder that is not writable")
@@ -68,7 +68,7 @@ extension BrowseClipboardTests {
         state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
         let store = BrowseFixtures.store(state)
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
     }
 
     @Test("Pasting a folder into a subdirectory of itself does nothing, instead of sending a doomed request")
@@ -80,7 +80,7 @@ extension BrowseClipboardTests {
         ) }
         let store = BrowseFixtures.store(state)
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
     }
 
     @Test(
@@ -110,7 +110,7 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.duplicateSelectionTapped)
+        await store.send(.duplicateSelectionButtonTapped)
         await store.receive(\.transfer.perform) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
@@ -159,7 +159,7 @@ extension BrowseClipboardTests {
             }
         }
 
-        await store.send(.duplicateSelectionTapped)
+        await store.send(.duplicateSelectionButtonTapped)
         await store.receive(\.transfer.perform) {
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
                 items: [original], destination: SampleName.documents, operation: .copy, shouldClearClipboard: false,
@@ -213,7 +213,7 @@ extension BrowseClipboardTests {
         state.selectedItemIDs = [volume.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.duplicateSelectionTapped)
+        await store.send(.duplicateSelectionButtonTapped)
     }
 
     @Test("Paste on a folder row checks that folder's listing for clashes, as the web's Paste on a folder does")
@@ -238,11 +238,11 @@ extension BrowseClipboardTests {
             shouldClearClipboard: false
         )
 
-        await store.send(.pasteIntoTapped(
+        await store.send(.pasteIntoButtonTapped(
             BrowseFixtures.folder(TestFolder.elsewhere, in: TestFolder.inbox),
             keepItemsAfterCopy: true
         ))
-        await store.send(.pasteIntoTapped(photos, keepItemsAfterCopy: true))
+        await store.send(.pasteIntoButtonTapped(photos, keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(retry, progress: 0)

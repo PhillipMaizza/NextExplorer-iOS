@@ -78,7 +78,7 @@ public struct FavoriteEditFeature {
         case iconSelected(String)
         case iconStyleSelected(IconStyle)
         case colorSelected(String?)
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<Favorite, FilesClientError>)
         case delegate(Delegate)
 
@@ -116,7 +116,7 @@ public struct FavoriteEditFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.isSaving = true
                 state.errorMessage = nil

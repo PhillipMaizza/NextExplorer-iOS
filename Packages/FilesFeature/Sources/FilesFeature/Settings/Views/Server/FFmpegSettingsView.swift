@@ -41,7 +41,7 @@ struct FFmpegSettingsView: View {
             }
 
             DSButton(L10n.FfmpegSettings.saveButton, style: .primary, isLoading: store.isSaving) {
-                store.send(.saveTapped)
+                store.send(.saveButtonTapped)
             }
             .disabled(!store.isSaveEnabled)
             .padding(.top, .space4)
@@ -56,7 +56,7 @@ struct FFmpegSettingsView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .keyboardType(.URL)
-                .onSubmit { store.send(.saveTapped) }
+                .onSubmit { store.send(.saveButtonTapped) }
         }
     }
 }

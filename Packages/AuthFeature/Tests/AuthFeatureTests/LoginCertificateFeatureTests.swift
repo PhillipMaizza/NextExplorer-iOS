@@ -66,12 +66,12 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
     @Test("Change opens the sheet showing the certificate in use, or loading when there is none")
     func changeShowsTheCertificateInUse() async {
         let installed = makeStore(.init(inUse: summary))
-        await installed.send(.changeTapped(origin)) {
+        await installed.send(.changeButtonTapped(origin)) {
             $0.sheet = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
         }
 
         let none = makeStore(.init())
-        await none.send(.changeTapped(origin)) {
+        await none.send(.changeButtonTapped(origin)) {
             $0.sheet = ClientCertificateFeature.State(origin: origin, status: .loading)
         }
     }

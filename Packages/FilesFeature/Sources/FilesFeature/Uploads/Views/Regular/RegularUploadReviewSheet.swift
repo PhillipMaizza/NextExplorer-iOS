@@ -33,8 +33,8 @@ struct RegularUploadReviewSheet: View {
             footnote: L10n.Uploads.reviewTotal(FileSizeFormat.string(store.totalSize)),
             width: Metrics.sheetWidth,
             layout: .stacked,
-            onCancel: { store.send(.cancelTapped) },
-            onConfirm: { store.send(.uploadTapped) }
+            onCancel: { store.send(.cancelButtonTapped) },
+            onConfirm: { store.send(.uploadButtonTapped) }
         ) {
             destinationCard
             filesBox
@@ -72,8 +72,9 @@ struct RegularUploadReviewSheet: View {
                 .truncationMode(.head)
             }
             Spacer(minLength: .space8)
-            Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathTapped) }
-                .buttonStyle(.regularDS(store.hasDestination ? .outline : .primary, size: .small))
+            Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathButtonTapped)
+            }
+            .buttonStyle(.regularDS(store.hasDestination ? .outline : .primary, size: .small))
         }
         .padding(.space12)
         .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
@@ -138,7 +139,7 @@ struct RegularUploadReviewSheet: View {
                 .type(.body3(.regular), style: .secondary)
                 .monospacedDigit()
             DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {
-                store.send(.removeFileTapped(id: file.id), animation: DSMotion.listDiff)
+                store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff)
             }
         }
         .foregroundStyle(Color.regularChromeText)

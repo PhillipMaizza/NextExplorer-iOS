@@ -60,7 +60,7 @@ struct TipJarDialog: View {
                 .frame(maxWidth: .infinity)
                 .regularMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
         case let .failed(message, _):
-            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
+            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
                 .accessibilityElement(children: .contain)
         case .loaded:
             FormGroup {
@@ -92,7 +92,7 @@ struct TipJarDialog: View {
             if store.purchasingID == product.id {
                 DSSpinner(size: .small)
             } else {
-                Button(product.displayPrice) { store.send(.tipTapped(product.id)) }
+                Button(product.displayPrice) { store.send(.tipButtonTapped(product.id)) }
                     .buttonStyle(.regularDS(.primary, size: .small))
                     .disabled(store.purchasingID != nil)
                     .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))

@@ -158,7 +158,7 @@ struct FilePreferencesFeatureTests {
             $0.launchFolders = launchFolders
         }
 
-        await store.send(.launchFolderClearTapped) {
+        await store.send(.launchFolderClearButtonTapped) {
             $0.$launchFolder.withLock { $0 = nil }
         }
         await store.finish()
@@ -170,7 +170,7 @@ struct FilePreferencesFeatureTests {
     func choosingOpensThePickerOneLevelAboveTheCurrentFolder() async {
         let store = makeStore(state: makeState(launchFolder: TestPath.mediaPhotos))
 
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media
@@ -182,7 +182,7 @@ struct FilePreferencesFeatureTests {
     func choosingWithNoFolderYetStartsAtTheTop() async {
         let store = makeStore()
 
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: ""
@@ -196,7 +196,7 @@ struct FilePreferencesFeatureTests {
         let store = makeStore(state: makeState(launchFolder: TestPath.mediaPhotos)) {
             $0.launchFolders = launchFolders
         }
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media
@@ -215,7 +215,7 @@ struct FilePreferencesFeatureTests {
     @Test
     func cancellingThePickerKeepsTheFolder() async {
         let store = makeStore(state: makeState(launchFolder: TestPath.mediaPhotos))
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media
@@ -230,7 +230,7 @@ struct FilePreferencesFeatureTests {
     @Test
     func dismissingThePickerBySwipeClosesItWithoutSaving() async {
         let store = makeStore()
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: ""
@@ -278,7 +278,7 @@ struct FilePreferencesFeatureTests {
     func theLaunchFolderPickerOpensAtTheTopForAFolderAtTheTopLevel() async {
         let store = makeStore(state: makeState(launchFolder: SampleName.media))
 
-        await store.send(.launchFolderChooseTapped) {
+        await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: ""

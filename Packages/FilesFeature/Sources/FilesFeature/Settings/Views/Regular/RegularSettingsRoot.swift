@@ -97,11 +97,11 @@
             ) {
                 RegularSettingsHeaderTools(
                     tools: store.state.headerTools(for: category),
-                    onAddAccount: { store.send(.account(.addAccountTapped(on: $0))) },
+                    onAddAccount: { store.send(.account(.addAccountButtonTapped(on: $0))) },
                     onTap: { store.send($0) }
                 )
             } content: {
-                SettingsPaneBody(store: store, category: category) { store.send(.licensesTapped) }
+                SettingsPaneBody(store: store, category: category) { store.send(.licensesButtonTapped) }
             }
             .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(

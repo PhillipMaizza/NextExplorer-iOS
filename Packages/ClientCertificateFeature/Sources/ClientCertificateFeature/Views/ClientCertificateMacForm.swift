@@ -29,9 +29,9 @@ struct ClientCertificateMacForm: View {
             destructiveTitle: store.pendingFile == nil && store.installedSummary != nil
                 ? L10n.ClientCertificate.remove
                 : nil,
-            onDestructive: { store.send(.removeTapped) },
+            onDestructive: { store.send(.removeButtonTapped) },
             width: Metrics.width,
-            onCancel: { store.send(.closeTapped) },
+            onCancel: { store.send(.closeButtonTapped) },
             onConfirm: confirmAction
         ) {
             VStack(alignment: .leading, spacing: .zero) {
@@ -60,7 +60,7 @@ struct ClientCertificateMacForm: View {
                                     .lineLimit(1)
                                     .truncationMode(.middle)
                                 Spacer(minLength: .zero)
-                                Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileTapped) }
+                                Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileButtonTapped) }
                                     .buttonStyle(.regularDS(.primary, size: .small))
                             }
                         }
@@ -87,7 +87,7 @@ struct ClientCertificateMacForm: View {
     }
 
     private func confirmAction() {
-        store.send(store.confirmButton == .install ? .installTapped : .chooseFileTapped)
+        store.send(store.confirmButton == .install ? .installButtonTapped : .chooseFileButtonTapped)
     }
 }
 

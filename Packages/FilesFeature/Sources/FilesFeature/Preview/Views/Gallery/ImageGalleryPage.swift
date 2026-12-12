@@ -49,7 +49,7 @@ struct ImageGalleryPage: View {
     }
 
     private func retry() {
-        store.send(.retryTapped)
+        store.send(.retryButtonTapped)
     }
 
     /// Decode ceiling for a still image. Generous enough that `ZoomableScrollView`'s 4x zoom

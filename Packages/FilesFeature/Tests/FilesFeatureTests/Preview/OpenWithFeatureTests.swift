@@ -56,7 +56,7 @@
         func downloadsThenOpens() async {
             let store = store(source: .remote(report, serverURL: BrowseTestSupport.serverURL))
 
-            await store.send(.openTapped(Constants.editor)) { $0.phase = .working }
+            await store.send(.openButtonTapped(Constants.editor)) { $0.phase = .working }
             await store.receive(\.finished) { $0.phase = .idle }
 
             #expect(opened.value == [Opened(
@@ -73,7 +73,7 @@
                 download: { _, _ in throw FilesClientError.offline }
             )
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.finished) { $0.phase = .idle }
 
             #expect(opened.value == [Opened(source: Constants.local, name: "notes.txt", app: nil)])
@@ -86,13 +86,13 @@
                 download: { _, _ in throw FilesClientError.offline }
             )
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
             #expect(store.state.errorMessage == L10n.OpenWith.failed)
             #expect(failures.value == [L10n.OpenWith.failed])
             #expect(opened.value.isEmpty)
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
         }
 
@@ -100,7 +100,7 @@
         func unavailableFails() async {
             let store = store(source: .unavailable)
 
-            await store.send(.openTapped(nil)) { $0.phase = .working }
+            await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.failed) { $0.phase = .failed }
         }
 
@@ -108,7 +108,7 @@
         func viewsAsText() async {
             let store = store(source: .local(Constants.local))
 
-            await store.send(.viewAsTextTapped) { $0.phase = .working }
+            await store.send(.viewAsTextButtonTapped) { $0.phase = .working }
             await store.receive(\.textRead) {
                 $0.phase = .idle
                 $0.rawText = RawTextDocument(id: UUID(0), name: "notes.txt", text: "hello")

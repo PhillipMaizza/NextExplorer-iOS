@@ -32,7 +32,7 @@
                     onOpen: onOpen,
                     onShare: item.map { store.state.actions(for: $0).canShare } ?? false ? onShare : nil,
                     onDownload: item.map { store.state.actions(for: $0).canDownload } ?? false
-                        ? { _ in store.send(.bulkDownloadTapped) }
+                        ? { _ in store.send(.bulkDownloadButtonTapped) }
                         : nil,
                     showsMore: item.map { !store.state.inspectorMoreRows(for: $0).isEmpty } ?? false,
                     more: more

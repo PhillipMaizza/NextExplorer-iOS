@@ -80,7 +80,7 @@
             if store.isLeavingGuarded {
                 // Stands in for the system Back, which cannot ask first, so leaving with edits confirms.
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { store.send(.cancelTapped) } label: {
+                    Button { store.send(.cancelButtonTapped) } label: {
                         IconKit.back.foregroundStyle(Color.primaryDS)
                     }
                     .disabled(store.isSaving)
@@ -88,7 +88,7 @@
                 }
             }
             ToolbarItem(placement: .confirmationAction) {
-                Button { store.send(.saveTapped) } label: {
+                Button { store.send(.saveButtonTapped) } label: {
                     if store.isSaving {
                         DSSpinner()
                     } else {
@@ -112,7 +112,7 @@
                 )
                 .type(.body2(.regular), style: .primaryOnSurface)
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.saveTapped) }
+                .onSubmit { store.send(.saveButtonTapped) }
                 .submitLabel(.done)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editLabel)
             } header: {
@@ -209,7 +209,7 @@
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)
-                    .onSubmit { store.send(.saveTapped) }
+                    .onSubmit { store.send(.saveButtonTapped) }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)

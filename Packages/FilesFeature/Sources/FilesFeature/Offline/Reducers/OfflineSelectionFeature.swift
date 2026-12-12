@@ -85,16 +85,16 @@ public struct OfflineSelectionFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case itemsResponse(Result<Listing, FilesClientError>)
-        case folderTapped(FileItem)
-        case backTapped
-        case locationTapped(String)
-        case breadcrumbTapped(path: String)
+        case folderButtonTapped(FileItem)
+        case backButtonTapped
+        case locationButtonTapped(String)
+        case breadcrumbButtonTapped(path: String)
         case selectionToggled(FileItem)
         case folderSizeResponse(path: String, Result<Int64, FilesClientError>)
         case listedFolderSizesResponse([FileItem.ID: FolderSize])
-        case retryTapped
-        case confirmTapped
-        case cancelTapped
+        case retryButtonTapped
+        case confirmButtonTapped
+        case cancelButtonTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -116,13 +116,13 @@ public struct OfflineSelectionFeature {
                 guard state.items.isEmpty, state.phase.shouldLoadOnAppear else { return .none }
                 return load(&state)
 
-            case let .locationTapped(path):
+            case let .locationButtonTapped(path):
                 guard path != state.directoryPath else { return .none }
                 state.navigationHistory.append(state.directoryPath)
                 state.directoryPath = path
                 return load(&state)
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 return load(&state)
 
             case let .itemsResponse(.success(listing)):
@@ -146,18 +146,18 @@ public struct OfflineSelectionFeature {
                 state.phase = .failed(error == .sessionExpired ? error.userMessage : L10n.Offline.selectionLoadFailed)
                 return .none
 
-            case let .folderTapped(folder):
+            case let .folderButtonTapped(folder):
                 guard folder.isDirectory else { return .none }
                 state.navigationHistory.append(state.directoryPath)
                 state.directoryPath = folder.id
                 return load(&state)
 
-            case .backTapped:
+            case .backButtonTapped:
                 guard let previous = state.navigationHistory.popLast() else { return .none }
                 state.directoryPath = previous
                 return load(&state)
 
-            case let .breadcrumbTapped(path):
+            case let .breadcrumbButtonTapped(path):
                 guard path != state.directoryPath else { return .none }
                 state.navigationHistory = state.navigationHistory.filter { entry in
                     entry.isEmpty ? !path.isEmpty : path.hasPrefix(entry + "/")
@@ -197,11 +197,11 @@ public struct OfflineSelectionFeature {
                 state.estimatingPaths.remove(path)
                 return .none
 
-            case .confirmTapped:
+            case .confirmButtonTapped:
                 guard state.canConfirm else { return .none }
                 return .send(.delegate(.confirmed(Array(state.selection.values))))
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 return .send(.delegate(.cancelled))
 
             case .delegate:

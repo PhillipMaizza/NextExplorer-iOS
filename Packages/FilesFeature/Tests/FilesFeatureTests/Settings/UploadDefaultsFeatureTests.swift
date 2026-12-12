@@ -58,20 +58,21 @@ struct UploadDefaultsFeatureTests {
     func choosingAFolderOpensThePickerAtTheSavedFolder() async {
         let store = store(defaults: UploadDefaults(folderPath: Constants.uploadFolder))
 
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: Constants.uploadFolder) }
+        await store
+            .send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: Constants.uploadFolder) }
     }
 
     @Test
     func choosingAFolderWithNoneSavedStartsThePickerAtTheRoot() async {
         let store = store()
 
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: "") }
+        await store.send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: "") }
     }
 
     @Test
     func confirmingAFolderClosesThePickerAndSavesItKeepingTheUploadWithoutAskingChoice() async {
         let store = store(defaults: UploadDefaults(folderPath: SampleName.photos, shouldUploadWithoutAsking: true))
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
+        await store.send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
         await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: Constants.uploadFolder))))) {
             $0.folderPicker = nil
@@ -87,7 +88,7 @@ struct UploadDefaultsFeatureTests {
     @Test
     func cancellingThePickerClosesItAndSavesNothing() async {
         let store = store(defaults: UploadDefaults(folderPath: SampleName.photos))
-        await store.send(.chooseFolderTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
+        await store.send(.chooseFolderButtonTapped) { $0.folderPicker = pickerState(startingAt: SampleName.photos) }
 
         await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
 
@@ -98,7 +99,7 @@ struct UploadDefaultsFeatureTests {
     func askEachTimeForgetsTheFolderAndTheUploadWithoutAskingChoice() async {
         let store = store(defaults: UploadDefaults(folderPath: Constants.uploadFolder, shouldUploadWithoutAsking: true))
 
-        await store.send(.askEachTimeTapped) { $0.defaults = UploadDefaults() }
+        await store.send(.askEachTimeButtonTapped) { $0.defaults = UploadDefaults() }
 
         #expect(saves.value == [Saved(accountID: TestAccountID.alice, defaults: UploadDefaults())])
     }

@@ -33,16 +33,16 @@ struct BrowseSelectionActionsMenu: View {
     var body: some View {
         SelectionActionsMenu(
             availability: store.selectionAvailability,
-            onInfo: { store.send(.inspector(.infoTapped($0))) },
-            onRename: { store.send(.renameTapped($0)) },
+            onInfo: { store.send(.inspector(.infoButtonTapped($0))) },
+            onRename: { store.send(.renameButtonTapped($0)) },
             onShareLink: onShareLink,
-            onShareKept: { store.send(.keptShareTapped(store.selectedItems)) },
-            onCopy: { store.send(.bulkCopyTapped, animation: DSMotion.listDiff) },
-            onMove: { store.send(.bulkMoveTapped, animation: DSMotion.listDiff) },
-            onSave: { store.send(.bulkDownloadTapped) },
-            onOffline: { store.send(.bulkOfflineTapped) },
-            onFavorite: { store.send(.bulkFavoriteTapped) },
-            onDelete: { store.send(.bulkDeleteTapped) }
+            onShareKept: { store.send(.keptShareButtonTapped(store.selectedItems)) },
+            onCopy: { store.send(.bulkCopyButtonTapped, animation: DSMotion.listDiff) },
+            onMove: { store.send(.bulkMoveButtonTapped, animation: DSMotion.listDiff) },
+            onSave: { store.send(.bulkDownloadButtonTapped) },
+            onOffline: { store.send(.bulkOfflineButtonTapped) },
+            onFavorite: { store.send(.bulkFavoriteButtonTapped) },
+            onDelete: { store.send(.bulkDeleteButtonTapped) }
         )
     }
 }

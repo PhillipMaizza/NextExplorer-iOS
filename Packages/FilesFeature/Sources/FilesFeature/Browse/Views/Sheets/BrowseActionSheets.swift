@@ -44,7 +44,7 @@ struct BrowseActionSheets: ViewModifier {
                     account: store.cacheScope,
                     versions: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions),
                     onDismiss: { store.send(.inspector(.infoDismissed)) },
-                    onShowAllVersions: { store.send(.versionsTapped($0)) }
+                    onShowAllVersions: { store.send(.versionsButtonTapped($0)) }
                 )
             }
             .navigationDestination(item: versionsBinding) { versionsPage($0) }

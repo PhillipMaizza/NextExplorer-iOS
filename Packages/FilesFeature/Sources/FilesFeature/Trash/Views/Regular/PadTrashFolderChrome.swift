@@ -16,14 +16,14 @@
                     canSelect: !store.entries.isEmpty,
                     isBarShown: store.isSelecting && !store.selectedNames.isEmpty,
                     onToggle: { store.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
-                    onSelectAll: { store.send(.selectAllTapped) }
+                    onSelectAll: { store.send(.selectAllButtonTapped) }
                 ) {
                     Group {
                         PadSelectionBarItem(L10n.Trash.restore, IconKit.restore) {
-                            store.send(.restoreTapped(store.selectedEntries))
+                            store.send(.restoreButtonTapped(store.selectedEntries))
                         }
                         PadSelectionBarItem(L10n.Trash.restoreTo, IconKit.restoreTo) {
-                            store.send(.restoreToTapped(store.selectedEntries))
+                            store.send(.restoreToButtonTapped(store.selectedEntries))
                         }
                     }
                     .disabled(store.restore.isRestoring)
@@ -38,7 +38,7 @@
                         }
                         if store.canGoUp, !store.isSelecting {
                             ToolbarItem(placement: .navigation) {
-                                Button { store.send(.upTapped) } label: {
+                                Button { store.send(.upButtonTapped) } label: {
                                     Label { Text(L10n.Common.back) } icon: { IconKit.levelUp }
                                 }
                                 .tint(Color.regularChromeText)

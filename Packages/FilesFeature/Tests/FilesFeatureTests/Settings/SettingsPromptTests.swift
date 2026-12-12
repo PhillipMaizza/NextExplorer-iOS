@@ -11,7 +11,7 @@ struct SettingsPromptTests: SettingsFeatureTestSupport {
     func tappingLicensesAndDismissingItClosesTheSheet() async {
         let store = makeStore(state: makeState(user: admin))
 
-        await store.send(.licensesTapped) { $0.prompt = .licenses }
+        await store.send(.licensesButtonTapped) { $0.prompt = .licenses }
         await store.send(.promptDismissed(.licenses)) { $0.prompt = nil }
     }
 
@@ -30,7 +30,7 @@ struct SettingsPromptTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state)
 
         await store.send(.promptDismissed(.licenses))
-        await store.send(.licensesTapped) { $0.prompt = .licenses }
+        await store.send(.licensesButtonTapped) { $0.prompt = .licenses }
         await store.send(.promptDismissed(.discardChanges))
     }
 }

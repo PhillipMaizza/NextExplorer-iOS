@@ -31,7 +31,7 @@ struct RegularUsersSettingsPane: View {
                 initial: true
             ) { _, firstID in
                 if let firstID {
-                    store.send(.userTapped(firstID))
+                    store.send(.userButtonTapped(firstID))
                 }
             }
             .modifier(UserManagementDialogs(store: store, isActive: true))

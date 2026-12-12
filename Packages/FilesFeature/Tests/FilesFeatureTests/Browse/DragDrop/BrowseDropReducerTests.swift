@@ -210,7 +210,7 @@ struct BrowseDropReducerTests {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(movingRetry([report], to: TestPath.docsArchive), progress: 0)
         }
-        await store.send(.transfer(.transferCancelTapped)) {
+        await store.send(.transfer(.transferCancelButtonTapped)) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .idle
         }

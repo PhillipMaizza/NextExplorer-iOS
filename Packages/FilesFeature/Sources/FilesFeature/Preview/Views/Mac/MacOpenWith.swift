@@ -36,23 +36,23 @@
             let apps = store.apps
             Menu {
                 if let preferred = apps?.preferred {
-                    Button { store.send(.openTapped(nil)) } label: {
+                    Button { store.send(.openButtonTapped(nil)) } label: {
                         Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
                     }
                 }
                 if let all = apps?.all, !all.isEmpty {
                     Menu(L10n.OpenWith.openWith) {
-                        appItems(all) { store.send(.openTapped($0)) }
+                        appItems(all) { store.send(.openButtonTapped($0)) }
                     }
                 }
                 Divider()
                 if store.canViewAsText {
-                    Button { store.send(.viewAsTextTapped) } label: {
+                    Button { store.send(.viewAsTextButtonTapped) } label: {
                         Label { Text(L10n.OpenWith.viewAsText) } icon: { MenuIcon.viewAsText.image }
                     }
                 }
                 if store.printKind != nil {
-                    Button { store.send(.printTapped) } label: {
+                    Button { store.send(.printButtonTapped) } label: {
                         Label { Text(L10n.OpenWith.print) } icon: { MenuIcon.print.image }
                     }
                 }
@@ -69,7 +69,7 @@
                 \.printPreview,
                 store.printKind == nil
                     ? nil
-                    : FocusedMenuAction { store.send(.printTapped) }
+                    : FocusedMenuAction { store.send(.printButtonTapped) }
             )
             .modifier(MacOpenWithPresentation(store: store))
         }
@@ -98,14 +98,14 @@
         var body: some View {
             let apps = store.apps ?? MacOpenWithApps(preferred: nil, all: [])
             if isDefaultAppIncluded, let preferred = apps.preferred {
-                Button { store.send(.openTapped(nil)) } label: {
+                Button { store.send(.openButtonTapped(nil)) } label: {
                     Label { Text(L10n.OpenWith.openIn(preferred.name)) } icon: { preferred.icon }
                 }
                 .tint(.primaryDS)
             }
             if !apps.all.isEmpty {
                 MacSubmenu {
-                    appItems(apps.all) { store.send(.openTapped($0)) }
+                    appItems(apps.all) { store.send(.openButtonTapped($0)) }
                 } label: {
                     Label { Text(L10n.OpenWith.openWith) } icon: { MenuIcon.openWith.image }
                 }
@@ -127,25 +127,25 @@
             let others = apps.map { lookup in lookup.all.filter { $0.id != lookup.preferred?.id } } ?? []
             HStack(spacing: Metrics.buttonSpacing) {
                 if store.canViewAsText {
-                    Button(L10n.OpenWith.viewAsText) { store.send(.viewAsTextTapped) }
+                    Button(L10n.OpenWith.viewAsText) { store.send(.viewAsTextButtonTapped) }
                         .buttonStyle(.regularDS(.outline))
                 }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
-                        Button { store.send(.openTapped(nil)) } label: { openLabel(preferred) }
+                        Button { store.send(.openButtonTapped(nil)) } label: { openLabel(preferred) }
                             .buttonStyle(.regularDS(.primary))
                     } else {
                         MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
-                            store.send(.openTapped(nil))
+                            store.send(.openButtonTapped(nil))
                         } label: {
                             openLabel(preferred)
                         } items: {
-                            appItems(others) { store.send(.openTapped($0)) }
+                            appItems(others) { store.send(.openButtonTapped($0)) }
                         }
                     }
                 } else if !others.isEmpty {
                     PopupMenu(L10n.OpenWith.openWith, valueLabel: L10n.OpenWith.openWith) {
-                        appItems(others) { store.send(.openTapped($0)) }
+                        appItems(others) { store.send(.openButtonTapped($0)) }
                     }
                 } else if apps != nil, !store.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)

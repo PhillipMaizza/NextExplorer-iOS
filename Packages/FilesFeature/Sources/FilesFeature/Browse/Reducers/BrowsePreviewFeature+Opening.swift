@@ -16,7 +16,7 @@ extension BrowsePreviewFeature {
             state.previewTraits.set(.editing, to: false)
             return .none
 
-        case let .googleDocsPointerTapped(item):
+        case let .googleDocsPointerButtonTapped(item):
             return openGoogleDocsPointer(state, item: item)
 
         case .reloadRequested:
@@ -60,7 +60,7 @@ extension BrowsePreviewFeature {
         }
     }
 
-    /// Only reached for non streamable items: `rowTapped` already set `state.previewItem`
+    /// Only reached for non streamable items: `rowButtonTapped` already set `state.previewItem`
     /// and skipped this for video/audio, which play live instead of downloading.
     func loadPreview(_ state: inout State, item: FileItem) -> Effect<Action> {
         state.previewFileURL = nil

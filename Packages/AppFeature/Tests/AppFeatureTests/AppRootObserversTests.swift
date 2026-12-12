@@ -35,7 +35,7 @@ extension AppSuites {
             await store.receive(\.accountsRefreshed)
             taps.continuation.yield(tap)
             taps.continuation.finish()
-            await store.receive(\.uploadNotificationTapped, tap) {
+            await store.receive(\.uploadNotificationButtonTapped, tap) {
                 $0.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap)
             }
             await store.finish()

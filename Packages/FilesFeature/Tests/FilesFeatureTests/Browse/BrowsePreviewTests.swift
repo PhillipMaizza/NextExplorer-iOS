@@ -16,7 +16,7 @@ struct BrowsePreviewTests {
         let item = BrowseFixtures.folder(TestFolder.docs)
         let store = BrowseFixtures.store()
 
-        await store.send(.rowTapped(item))
+        await store.send(.rowButtonTapped(item))
         await store.receive(.delegate(.openFolder(item)))
     }
 
@@ -44,7 +44,7 @@ struct BrowsePreviewTests {
         // No filesClient override: any preview, download or text fetch fails the test as unimplemented.
         let store = BrowseFixtures.store()
 
-        await store.send(.rowTapped(file))
+        await store.send(.rowButtonTapped(file))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             #if os(macOS)
@@ -62,7 +62,7 @@ struct BrowsePreviewTests {
             $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
         }
 
-        await store.send(.rowTapped(file))
+        await store.send(.rowButtonTapped(file))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             $0.preview.textPhase = .loading
@@ -80,7 +80,7 @@ struct BrowsePreviewTests {
             $0.filesClient.fetchTextContent = { _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.rowTapped(file))
+        await store.send(.rowButtonTapped(file))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             $0.preview.textPhase = .loading
@@ -130,7 +130,7 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.rowTapped(file))
+        await store.send(.rowButtonTapped(file))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             $0.preview.previewPhase = .loading
@@ -149,7 +149,7 @@ struct BrowsePreviewTests {
             $0.filesClient.previewFile = { _, _ in throw FilesClientError.server(statusCode: 415) }
         }
 
-        await store.send(.rowTapped(file))
+        await store.send(.rowButtonTapped(file))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             $0.preview.previewPhase = .loading
@@ -193,8 +193,8 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.rowTapped(stub))
-        await store.receive(\.preview.googleDocsPointerTapped)
+        await store.send(.rowButtonTapped(stub))
+        await store.receive(\.preview.googleDocsPointerButtonTapped)
         await store.receive(\.preview.googleDocsPointerResponse)
         await store.finish()
 
@@ -212,8 +212,8 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.rowTapped(stub))
-        await store.receive(\.preview.googleDocsPointerTapped)
+        await store.send(.rowButtonTapped(stub))
+        await store.receive(\.preview.googleDocsPointerButtonTapped)
         await store.receive(\.preview.googleDocsPointerResponse) {
             $0.preview.previewItem = stub
             $0.preview.textPhase = .loading
@@ -235,7 +235,7 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.preview(.openInBrowserTapped(page)))
+        await store.send(.preview(.openInBrowserButtonTapped(page)))
         await store.finish()
 
         #expect(opened.value == [URL(string: "\(TestHost.exampleURLString)/api/raw?path=site%2Findex.html")])
@@ -250,7 +250,7 @@ struct BrowsePreviewTests {
             }
         }
 
-        await store.send(.preview(.openInBrowserTapped(BrowseFixtures.file(SampleName.notesText, size: 4))))
+        await store.send(.preview(.openInBrowserButtonTapped(BrowseFixtures.file(SampleName.notesText, size: 4))))
     }
 
     // MARK: Saving text
@@ -266,7 +266,7 @@ struct BrowsePreviewTests {
                 .saveTextContent = { _, path, content in saved.withValue { $0.append("\(path): \(content)") } }
         }
 
-        await store.send(.preview(.textSaveTapped(TestValue.helloWorld)))
+        await store.send(.preview(.textSaveButtonTapped(TestValue.helloWorld)))
         await store.receive(\.preview.delegate.saveRequested)
         await store.receive(\.preview.textSaveConfirmed) {
             $0.preview.savingTexts = [SampleName.notesText: TestValue.helloWorld]
@@ -290,7 +290,7 @@ struct BrowsePreviewTests {
         state.preview.textContent = TestValue.hello
         let store = BrowseFixtures.store(state)
 
-        await store.send(.preview(.textSaveTapped("changed")))
+        await store.send(.preview(.textSaveButtonTapped("changed")))
         await store.receive(\.preview.delegate.saveRequested)
     }
 
@@ -303,7 +303,7 @@ struct BrowsePreviewTests {
             $0.filesClient.saveTextContent = { _, _, _ in throw FilesClientError.server(statusCode: 500) }
         }
 
-        await store.send(.preview(.textSaveTapped(TestValue.helloWorld)))
+        await store.send(.preview(.textSaveButtonTapped(TestValue.helloWorld)))
         await store.receive(\.preview.delegate.saveRequested)
         await store.receive(\.preview.textSaveConfirmed) {
             $0.preview.savingTexts = [SampleName.notesText: TestValue.helloWorld]
@@ -318,7 +318,7 @@ struct BrowsePreviewTests {
     func textSaveTappedWithNoPreviewItemDoesNothing() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.preview(.textSaveTapped("orphaned content")))
+        await store.send(.preview(.textSaveButtonTapped("orphaned content")))
     }
 
     // MARK: Actions that close the preview first
@@ -335,7 +335,7 @@ struct BrowsePreviewTests {
     @Test(
         "An action taken from the preview closes the cover first, then reaches the tab after the settle delay",
         arguments: [
-            Handoff(action: .previewDownloadsToastTapped, delegate: .openDownloadsTapped),
+            Handoff(action: .previewDownloadsToastButtonTapped, delegate: .openDownloadsButtonTapped),
             Handoff(action: .goToSharedTabFromPreview, delegate: .goToSharedTab),
         ]
     )

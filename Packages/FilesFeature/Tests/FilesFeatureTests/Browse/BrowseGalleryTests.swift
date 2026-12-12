@@ -67,7 +67,7 @@ struct BrowseGalleryTests {
             $0.date = .constant(MockDate.date)
             $0.offlineFileStore = .inMemory()
         }
-        await store.send(.searchResultTapped(SearchResultItem(
+        await store.send(.searchResultButtonTapped(SearchResultItem(
             name: hit.name,
             path: SampleName.photos,
             kind: SearchResultItem.fileKind
@@ -75,7 +75,7 @@ struct BrowseGalleryTests {
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(hit))
+        await store.receive(.rowButtonTapped(hit))
         await store.receive(\.preview.opened) { $0.preview.previewItem = hit }
         await store.receive(\.offline.previewHitChanged) { $0.offline.previewHitID = hit.id }
         #expect(store.state.galleryItems(startingAt: hit).map(\.name) == [SampleName.vacationJPG])
@@ -147,7 +147,7 @@ struct BrowseGalleryTests {
             $0.filesClient.fetchTextContent = { _, _ in Constants.notesText }
         }
 
-        await store.send(.preview(.previewEditTapped(notes))) {
+        await store.send(.preview(.previewEditButtonTapped(notes))) {
             $0.preview.previewItem = notes
             $0.preview.previewTraits.set(.editing, to: true)
             $0.preview.textPhase = .loading
@@ -201,7 +201,7 @@ struct BrowseGalleryTests {
         state.preview.previewTraits.set(.editing, to: true)
         let store = BrowseFixtures.store(state)
 
-        await store.send(.rowTapped(photo))
+        await store.send(.rowButtonTapped(photo))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = photo
             $0.preview.previewTraits.set(.editing, to: false)

@@ -26,7 +26,7 @@ extension PermissionsFeatureTests {
             $0.grid[.others] = [.read]
             $0.numericDraft = TestMode.standardFile
         }
-        await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
+        await store.send(.applyModeButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -51,9 +51,9 @@ extension PermissionsFeatureTests {
         state.ownerDraft = TestUser.alice
         let store = makeStore(state, fetch: { [self] in permissions() }, chmod: {}, chown: {})
 
-        await store.send(.saveTapped) { $0.saveStep = .savingModeThenOwnership }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingModeThenOwnership }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
-        await store.receive(\.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
+        await store.receive(\.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -70,7 +70,7 @@ extension PermissionsFeatureTests {
     func applyModeDoesNothingWhenTheGridIsUnchanged() async {
         let store = makeStore(loadedState(permissions()), chmod: {})
 
-        await store.send(.applyModeTapped)
+        await store.send(.applyModeButtonTapped)
         #expect(chmodCalls.value.isEmpty)
     }
 
@@ -81,7 +81,7 @@ extension PermissionsFeatureTests {
         state.saveStep = .savingMode
         let store = makeStore(state, chmod: {})
 
-        await store.send(.applyModeTapped)
+        await store.send(.applyModeButtonTapped)
         #expect(chmodCalls.value.isEmpty)
     }
 
@@ -93,7 +93,7 @@ extension PermissionsFeatureTests {
             $0.grid[.owner] = [.read, .execute]
             $0.numericDraft = "555"
         }
-        await store.send(.applyModeTapped) { $0.saveStep = .savingMode }
+        await store.send(.applyModeButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.failure) {
             $0.saveStep = .idle
             $0.actionError = L10n.Error.server(403)
@@ -110,7 +110,7 @@ extension PermissionsFeatureTests {
             $0.grid[.group] = [.read]
             $0.numericDraft = "745"
         }
-        await store.send(.saveTapped) { $0.saveStep = .savingMode }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -137,7 +137,7 @@ extension PermissionsFeatureTests {
         state.groupDraft = testCase.group
         let store = makeStore(state, fetch: { permissions() }, chown: {})
 
-        await store.send(.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
+        await store.send(.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -168,7 +168,7 @@ extension PermissionsFeatureTests {
         state.groupDraft = group
         let store = makeStore(state, chown: {})
 
-        await store.send(.applyOwnershipTapped)
+        await store.send(.applyOwnershipButtonTapped)
         #expect(chownCalls.value.isEmpty)
     }
 
@@ -179,7 +179,7 @@ extension PermissionsFeatureTests {
         state.ownerDraft = "root"
         let store = makeStore(state, chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) })
 
-        await store.send(.applyOwnershipTapped) { $0.saveStep = .savingOwnership }
+        await store.send(.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.failure) {
             $0.saveStep = .idle
             $0.actionError = message

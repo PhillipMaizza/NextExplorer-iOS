@@ -30,7 +30,7 @@ public struct BrowsePreviewFeature {
     public enum Action: Equatable, Sendable {
         case opened(FileItem)
         case shownInOfficeEditor(FileItem)
-        case googleDocsPointerTapped(FileItem)
+        case googleDocsPointerButtonTapped(FileItem)
         case reloadRequested
         case dismissed
         case chromeReset
@@ -38,18 +38,18 @@ public struct BrowsePreviewFeature {
         case fileCreated(FileItem.ID)
         case outsideListingMarked
         case textSaveConfirmed(String)
-        case previewWithoutEditorTapped(FileItem)
-        case previewEditTapped(FileItem)
+        case previewWithoutEditorButtonTapped(FileItem)
+        case previewEditButtonTapped(FileItem)
         case previewEditorClosed
         case previewFileResponse(Result<URL, FilesClientError>)
         case textContentResponse(Result<String, FilesClientError>)
-        case openInBrowserTapped(FileItem)
+        case openInBrowserButtonTapped(FileItem)
         case googleDocsPointerResponse(item: FileItem, Result<URL, FilesClientError>)
-        case textSaveTapped(String)
-        case textContentRetryTapped
+        case textSaveButtonTapped(String)
+        case textContentRetryButtonTapped
         case textSaveResponse(path: String, result: Result<String, FilesClientError>)
-        case textSaveOverwriteTapped
-        case textSaveReloadTapped
+        case textSaveOverwriteButtonTapped
+        case textSaveReloadButtonTapped
         case textSaveConflictDismissed
         case textPreview(TextPreviewAction)
         case gallery(GalleryAction)
@@ -117,12 +117,12 @@ public struct BrowsePreviewFeature {
 
     func reducePreview(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .previewWithoutEditorTapped(item):
+        case let .previewWithoutEditorButtonTapped(item):
             state.previewItem = item
             state.previewTraits.set(.editing, to: false)
             return openPreview(&state, item: item)
 
-        case let .previewEditTapped(item):
+        case let .previewEditButtonTapped(item):
             // The gallery swiped to this file, so it becomes the preview; a fresh read so the
             // edit starts from what the server holds now.
             state.previewItem = item
@@ -167,7 +167,7 @@ public struct BrowsePreviewFeature {
             state.textPhase = .failed(error.userMessage)
             return .none
 
-        case let .openInBrowserTapped(item):
+        case let .openInBrowserButtonTapped(item):
             guard item.isHTML,
                   let url = FilesClient.rawFileURL(serverURL: state.serverURL, item: item) else { return .none }
             return .run { [openURL] _ in await openURL(url) }
@@ -183,11 +183,11 @@ public struct BrowsePreviewFeature {
                 return loadTextContent(&state, item: item)
             }
 
-        case .textContentRetryTapped, .textSaveReloadTapped:
+        case .textContentRetryButtonTapped, .textSaveReloadButtonTapped:
             guard let item = state.previewItem else { return .none }
             return loadTextContent(&state, item: item)
 
-        case let .textSaveTapped(newContent):
+        case let .textSaveButtonTapped(newContent):
             guard state.previewItem != nil else { return .none }
             return .send(.delegate(.saveRequested(newContent)))
 
@@ -231,7 +231,7 @@ public struct BrowsePreviewFeature {
             }
             return followSave(&state, path: path, didSave: false)
 
-        case .textSaveOverwriteTapped:
+        case .textSaveOverwriteButtonTapped:
             guard let content = state.textSaveConflict?.pendingText else { return .none }
             state.textSaveConflict = nil
             state.textSaveError = nil
@@ -266,7 +266,7 @@ public struct BrowsePreviewFeature {
 
         case let .saveAndClose(text):
             state.textPreview.closeFlow = .savingThenClosing
-            return .send(.textSaveTapped(text))
+            return .send(.textSaveButtonTapped(text))
 
         case .discardAndClose:
             state.textPreview.closeFlow = .idle
@@ -296,7 +296,7 @@ public struct BrowsePreviewFeature {
             state.gallery.controls = state.gallery.controls.toggled
         case .controlsRevealed:
             state.gallery.controls = .shown
-        case let .playTapped(id):
+        case let .playButtonTapped(id):
             state.gallery.playingItemID = id
             state.gallery.controls = .shown
         case .playbackStopped:

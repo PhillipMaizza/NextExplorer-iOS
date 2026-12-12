@@ -59,7 +59,7 @@ struct SearchRevealTests {
         await store.receive(.tableSelectionChanged([folder.id])) {
             $0.selectedItemIDs = [folder.id]
         }
-        await store.receive(.rowTapped(folder))
+        await store.receive(.rowButtonTapped(folder))
         await store.receive(.delegate(.openFolder(folder)))
     }
 
@@ -146,7 +146,7 @@ struct SearchRevealTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultEnclosingFolderTapped(result))
+        await store.send(.searchResultEnclosingFolderButtonTapped(result))
         await store.receive(\.search.queryCleared) {
             $0.search.searchQuery = ""
         }
@@ -169,7 +169,7 @@ struct SearchRevealTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultEnclosingFolderTapped(result))
+        await store.send(.searchResultEnclosingFolderButtonTapped(result))
         await store.receive(.delegate(.revealInFolder(
             path: TestPath.documentsWork,
             title: FilesFeatureTestValue.workFolder,
@@ -190,7 +190,7 @@ struct SearchRevealTests {
         )
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultEnclosingFolderTapped(result))
+        await store.send(.searchResultEnclosingFolderButtonTapped(result))
         await store.receive(.delegate(.revealInFolder(path: "", title: L10n.Browse.navigationTitle, itemID: result.id)))
     }
 
@@ -215,7 +215,7 @@ struct SearchRevealTests {
             $0.filesClient.fetchMetadata = { _, _ in metadata }
         }
 
-        await store.send(.inspector(.infoTapped(item))) {
+        await store.send(.inspector(.infoButtonTapped(item))) {
             $0.inspector.infoItem = item
             $0.inspector.infoPhase = .loading
         }

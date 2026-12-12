@@ -23,7 +23,7 @@ struct BrowseInspector<More: View>: ViewModifier {
                 isOpen: screen.isInspectorOpen,
                 onOpen: screen.directoryPath.isEmpty && !screen.isSearching
                     ? nil
-                    : { screen.send(.infoSelectionTapped) },
+                    : { screen.send(.infoSelectionButtonTapped) },
                 onClose: { screen.send(.inspector(.infoDismissed)) }
             ) {
                 if let item = screen.infoItem {
@@ -51,7 +51,7 @@ struct BrowseInspector<More: View>: ViewModifier {
             isEditingPermissions: screen.permissions != nil,
             onLoadPermissions: { screen.send(.inspector(.infoPermissionsRequested)) },
             onEditPermissions: screen.state.actions(for: item).canEditPermissions
-                ? { screen.send(.permissionsTapped(item)) }
+                ? { screen.send(.permissionsButtonTapped(item)) }
                 : nil,
             isFavorite: item.isDirectory ? screen.favoritePaths.contains(item.id) : nil,
             onToggleFavorite: { screen.send(.favoriteToggleButtonTapped(item)) },
@@ -60,9 +60,9 @@ struct BrowseInspector<More: View>: ViewModifier {
             onShare: screen.state.actions(for: item).canShare ? { onShare(item) } : nil,
             onOpen: open(item, hit: hit),
             searchHit: hit,
-            onShowInFolder: hit.map { hit in { screen.send(.searchResultEnclosingFolderTapped(hit)) } },
+            onShowInFolder: hit.map { hit in { screen.send(.searchResultEnclosingFolderButtonTapped(hit)) } },
             onRetry: {
-                screen.send(hit.map(BrowseFeature.Action.searchResultInspected) ?? .inspector(.infoTapped(item)))
+                screen.send(hit.map(BrowseFeature.Action.searchResultInspected) ?? .inspector(.infoButtonTapped(item)))
             },
             shouldShowThumbnails: screen.preferences.shouldShowThumbnails,
             showsMore: (screen.items[id: item.id] != nil || item.id == screen.directoryPath)
@@ -94,7 +94,7 @@ struct BrowseInspector<More: View>: ViewModifier {
 
     private func open(_ item: FileItem, hit: SearchResultItem?) -> (() -> Void)? {
         if let hit {
-            return { screen.send(.searchResultTapped(hit)) }
+            return { screen.send(.searchResultButtonTapped(hit)) }
         }
         return item.id == screen.directoryPath ? nil : { onOpen(item) }
     }

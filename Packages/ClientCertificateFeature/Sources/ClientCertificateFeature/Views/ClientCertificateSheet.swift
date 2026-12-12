@@ -85,7 +85,7 @@ public struct ClientCertificateSheet: View {
                 Text(L10n.ClientCertificate.title)
                     .type(.body1(.semibold))
                     .accessibilityAddTraits(.isHeader)
-                DSCloseButton { store.send(.closeTapped) }
+                DSCloseButton { store.send(.closeButtonTapped) }
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(.horizontal, .space16)
@@ -133,7 +133,7 @@ public struct ClientCertificateSheet: View {
                             prompt: Text(verbatim: Metrics.passwordPlaceholder)
                         )
                         .submitLabel(.done)
-                        .onSubmit { store.send(.installTapped) }
+                        .onSubmit { store.send(.installButtonTapped) }
                     }
                 }
             }
@@ -146,21 +146,21 @@ public struct ClientCertificateSheet: View {
     private var footerButtons: some View {
         if store.pendingFile != nil {
             DSButton(store.confirmButton.title, style: .primary, isLoading: store.isImporting) {
-                store.send(.installTapped)
+                store.send(.installButtonTapped)
             }
             .disabled(!store.isConfirmButtonEnabled)
             DSButton(L10n.ClientCertificate.chooseAnother, style: .ghost) {
-                store.send(.chooseFileTapped)
+                store.send(.chooseFileButtonTapped)
             }
             .disabled(store.isImporting)
         } else {
             DSButton(store.confirmButton.title, style: store.confirmButton == .chooseFile ? .primary : .tertiary) {
-                store.send(.chooseFileTapped)
+                store.send(.chooseFileButtonTapped)
             }
             .disabled(!store.isConfirmButtonEnabled)
             if store.installedSummary != nil {
                 DSButton(L10n.ClientCertificate.remove, style: .destructiveOutline) {
-                    store.send(.removeTapped)
+                    store.send(.removeButtonTapped)
                 }
             }
         }

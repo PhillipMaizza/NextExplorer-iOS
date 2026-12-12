@@ -34,9 +34,9 @@ extension BrowseContentView {
                                 favoritePaths: store.favoritePaths,
                                 serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
                                 shareNames: store.receivedShareNames,
-                                onOpen: { store.send(.searchResultTapped($0)) },
+                                onOpen: { store.send(.searchResultButtonTapped($0)) },
                                 onInspect: { store.send(.searchResultInspected($0)) },
-                                onShowInFolder: { store.send(.searchResultEnclosingFolderTapped($0)) }
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) }
                             ) {
                                 if BrowseSearchFooter.isShown(store, isRegular: true) {
                                     BrowseSearchFooter(store: store, isRegular: true)

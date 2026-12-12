@@ -37,7 +37,7 @@ struct ServerDetailsView: View {
                 }
 
                 DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {
-                    store.send(.updateTapped)
+                    store.send(.updateButtonTapped)
                 }
                 .disabled(!store.isSaveEnabled)
                 .padding(.top, .space4)
@@ -100,7 +100,7 @@ struct ServerDetailsView: View {
                     )
                     .textInputAutocapitalization(.words)
                     .autocorrectionDisabled()
-                    .onSubmit { store.send(.updateTapped) }
+                    .onSubmit { store.send(.updateButtonTapped) }
                 }
 
                 section(L10n.ServerDetails.urlLabel) {
@@ -139,11 +139,11 @@ struct ServerDetailsView: View {
     private var logoPicker: some View {
         Menu {
             #if os(iOS)
-                Button { store.send(.cameraTapped) } label: {
+                Button { store.send(.cameraButtonTapped) } label: {
                     Label { Text(L10n.ServerDetails.takePhoto) } icon: { IconKit.camera }
                 }
             #endif
-            Button { store.send(.galleryTapped) } label: {
+            Button { store.send(.galleryButtonTapped) } label: {
                 Label { Text(L10n.ServerDetails.chooseFromGallery) } icon: { IconKit.photoLibrary }
             }
         } label: {

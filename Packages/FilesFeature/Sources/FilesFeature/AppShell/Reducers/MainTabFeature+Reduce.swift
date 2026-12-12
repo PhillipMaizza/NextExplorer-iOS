@@ -24,7 +24,7 @@ extension MainTabFeature {
                 .send(.shared(.segmentChanged(.withMe)))
             )
 
-        case .refreshMenuTapped where state.isBrowsingReceivedShare:
+        case .refreshMenuButtonTapped where state.isBrowsingReceivedShare:
             return .send(.sharedBrowse(.refreshVisibleFolder))
 
         case .newFolderRequested where state.isBrowsingReceivedShare:
@@ -52,7 +52,7 @@ extension MainTabFeature {
 
     func reduceRefreshSelectedTabAndNewFolderRequested(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .refreshMenuTapped:
+        case .refreshMenuButtonTapped:
             switch state.selectedTab {
             case .browse: return .send(.browse(.refreshVisibleFolder))
             case .favorites: return .send(.favorites(.refreshButtonTapped))
@@ -271,7 +271,7 @@ extension MainTabFeature {
 
     func reduceSignedOutAddAccountTappedAndUploads(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .signedOutAddAccountTapped:
+        case .signedOutAddAccountButtonTapped:
             state.signedOutNotice = nil
             return .send(.delegate(.addAccountRequested(on: nil)))
 

@@ -23,8 +23,8 @@ public struct FilePreferencesFeature {
         case preferencesResponse(Result<UserPreferences, FilesClientError>)
         case showHiddenFilesToggled(Bool)
         case setShowThumbnails(Bool)
-        case launchFolderClearTapped
-        case launchFolderChooseTapped
+        case launchFolderClearButtonTapped
+        case launchFolderChooseButtonTapped
         case launchFolderPicker(PresentationAction<DestinationPickerFeature.Action>)
     }
 
@@ -83,10 +83,10 @@ public struct FilePreferencesFeature {
         case let .setShowThumbnails(value):
             return .syncPreference(.showThumbnails, value, in: state.$preferences, serverURL: state.serverURL)
 
-        case .launchFolderClearTapped:
+        case .launchFolderClearButtonTapped:
             return saveLaunchFolder(&state, nil)
 
-        case .launchFolderChooseTapped:
+        case .launchFolderChooseButtonTapped:
             state.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: state.serverURL,
                 launchFolderStartingAt: state.launchFolder.map { ($0 as NSString).deletingLastPathComponent } ?? ""

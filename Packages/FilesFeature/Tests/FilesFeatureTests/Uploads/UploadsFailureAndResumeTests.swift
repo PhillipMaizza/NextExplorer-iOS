@@ -36,7 +36,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         ))))
         #expect(discarded.value.isEmpty)
 
-        await store.send(.retryTapped(id: UUID(0))) { $0.jobs[id: UUID(0)]?.status = .queued }
+        await store.send(.retryButtonTapped(id: UUID(0))) { $0.jobs[id: UUID(0)]?.status = .queued }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
         await store.receive(.delegate(.queueFinished(summary(
@@ -75,7 +75,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         #expect(store.state.failedCount == 2)
         #expect(store.state.isBarVisible)
 
-        await store.send(.retryAllFailedTapped) {
+        await store.send(.retryAllFailedButtonTapped) {
             $0.jobs[id: UUID(0)]?.status = .queued
             $0.jobs[id: UUID(1)]?.status = .queued
         }
@@ -98,10 +98,10 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     func retryingAJobThatDidNotFailDoesNothing() async {
         let store = makeStore(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .queued)]))
 
-        await store.send(.retryTapped(id: UUID(0)))
-        await store.send(.retryTapped(id: UUID(1)))
-        await store.send(.retryTapped(id: UUID(9)))
-        await store.send(.retryAllFailedTapped)
+        await store.send(.retryButtonTapped(id: UUID(0)))
+        await store.send(.retryButtonTapped(id: UUID(1)))
+        await store.send(.retryButtonTapped(id: UUID(9)))
+        await store.send(.retryAllFailedButtonTapped)
         #expect(uploadCalls.value.isEmpty)
     }
 
@@ -115,12 +115,12 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
             }
         )
 
-        await store.send(.retryTapped(id: UUID(0))) {
+        await store.send(.retryButtonTapped(id: UUID(0))) {
             $0.jobs[id: UUID(0)]?.status = .queued
             $0.jobs[id: UUID(0)]?.autoRetryCount = 0
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
@@ -255,7 +255,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
             $0.jobs[id: UUID(0)]?.autoRetryCount = 1
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
     }
@@ -299,7 +299,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         await store.send(.appResumed)
         #expect(attempts.value == 1)
 
-        await store.send(.retryTapped(id: UUID(0))) { $0.jobs[id: UUID(0)]?.status = .queued }
+        await store.send(.retryButtonTapped(id: UUID(0))) { $0.jobs[id: UUID(0)]?.status = .queued }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
         await store.receive(\.delegate)

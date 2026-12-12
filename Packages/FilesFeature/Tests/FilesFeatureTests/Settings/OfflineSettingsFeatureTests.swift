@@ -54,7 +54,7 @@ struct OfflineSettingsFeatureTests {
     func removingAsksFirstThenZeroesTheSizeAndTellsTheEngine() async {
         let store = makeStore(state: makeState(size: 9))
 
-        await store.send(.removeOfflineTapped) { $0.removeOfflinePhase = .confirming }
+        await store.send(.removeOfflineButtonTapped) { $0.removeOfflinePhase = .confirming }
         await store.send(.removeOfflineCancelled) { $0.removeOfflinePhase = .idle }
         await store.send(.removeOfflineConfirmed) { $0.offlineSize = 0 }
         await store.receive(\.delegate, .removeOfflineFiles)
@@ -64,11 +64,11 @@ struct OfflineSettingsFeatureTests {
     func theButtonsHandTheirIntentToTheEngine() async {
         let store = makeStore()
 
-        await store.send(.cancelOfflineDownloadTapped)
+        await store.send(.cancelOfflineDownloadButtonTapped)
         await store.receive(\.delegate, .cancelOfflineDownload)
-        await store.send(.openDownloadQueueTapped)
+        await store.send(.openDownloadQueueButtonTapped)
         await store.receive(\.delegate, .openDownloadQueue)
-        await store.send(.resyncOfflineTapped)
+        await store.send(.resyncOfflineButtonTapped)
         await store.receive(\.delegate, .resyncOffline)
     }
 

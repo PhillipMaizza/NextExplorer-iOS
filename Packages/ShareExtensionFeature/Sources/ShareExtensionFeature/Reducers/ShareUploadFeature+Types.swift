@@ -14,10 +14,10 @@ public extension ShareUploadFeature {
 
         var action: Action {
             switch self {
-            case .upload: .uploadTapped
-            case .uploadReady: .uploadReadyTapped
-            case .retryFailed, .retry: .retryTapped
-            case .openApp: .openAppTapped
+            case .upload: .uploadButtonTapped
+            case .uploadReady: .uploadReadyButtonTapped
+            case .retryFailed, .retry: .retryButtonTapped
+            case .openApp: .openAppButtonTapped
             }
         }
     }

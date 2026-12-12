@@ -154,7 +154,7 @@ struct BrowseSearchAnswerTests {
             throw FilesClientError.server(statusCode: Constants.serverError)
         }
 
-        await store.send(.search(.searchRetryTapped)) {
+        await store.send(.search(.searchRetryButtonTapped)) {
             $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
@@ -170,7 +170,7 @@ struct BrowseSearchAnswerTests {
         let newerHit = newerHit
         let store = store(state, clock: TestClock()) { _ in [newerHit] }
 
-        await store.send(.search(.searchRetryTapped)) {
+        await store.send(.search(.searchRetryButtonTapped)) {
             $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {
@@ -185,7 +185,7 @@ struct BrowseSearchAnswerTests {
         let clock = TestClock()
         let store = store(answeredState(), clock: clock) { _ in throw FilesClientError.sessionExpired }
 
-        await store.send(.search(.searchRetryTapped)) {
+        await store.send(.search(.searchRetryButtonTapped)) {
             $0.search.searchPhase = .loading
         }
         await store.receive(\.search.searchResultsResponse) {

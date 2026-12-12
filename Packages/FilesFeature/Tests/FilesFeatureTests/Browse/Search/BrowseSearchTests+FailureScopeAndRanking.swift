@@ -150,7 +150,7 @@ extension BrowseSearchTests {
         }
         #expect(store.state.canShowMoreSearchResults)
 
-        await store.send(.search(.searchShowMoreTapped)) {
+        await store.send(.search(.searchShowMoreButtonTapped)) {
             $0.search.searchLimit = 300
             $0.search.searchPhase = .loading
         }
@@ -224,7 +224,7 @@ extension BrowseSearchTests {
         state.search.searchPhase = .loading
         let store = BrowseFixtures.store(state)
 
-        await store.send(.searchResultTapped(result))
+        await store.send(.searchResultButtonTapped(result))
         await store.receive(\.search.queryCleared) {
             $0.search.searchQuery = ""
             $0.search.searchResults = nil
@@ -250,7 +250,7 @@ extension BrowseSearchTests {
             kind: TestKind.video
         )
 
-        await store.send(.searchResultTapped(SearchResultItem(
+        await store.send(.searchResultButtonTapped(SearchResultItem(
             name: SampleName.clipMP4,
             path: SampleName.media,
             kind: SearchResultItem.fileKind
@@ -258,7 +258,7 @@ extension BrowseSearchTests {
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(opened))
+        await store.receive(.rowButtonTapped(opened))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = opened
         }

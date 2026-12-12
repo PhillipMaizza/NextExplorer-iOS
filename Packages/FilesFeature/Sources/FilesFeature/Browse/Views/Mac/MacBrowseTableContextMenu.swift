@@ -23,14 +23,14 @@
                     folderActions(folder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFolderHere {
-                    Button { store.send(.newFolderTapped) } label: {
+                    Button { store.send(.newFolderButtonTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFolder) } icon: { MenuIcon.newFolder.image }
                     }
                     .tint(.primaryDS)
                     .regularMenuShortcut(BrowseShortcut.newFolder)
                 }
                 if !store.directoryPath.isEmpty, store.canCreateFileHere {
-                    Button { store.send(.newFileTapped) } label: {
+                    Button { store.send(.newFileButtonTapped) } label: {
                         Label { Text(L10n.Browse.actionNewFile) } icon: { MenuIcon.newFile.image }
                     }
                     .tint(.primaryDS)
@@ -47,7 +47,7 @@
                 if item.isDirectory, store.state.canPaste(into: item.id) {
                     MenuAction(L10n.Browse.actionPasteIntoFolder, MenuIcon.paste.image) {
                         store.send(
-                            .pasteIntoTapped(item, keepItemsAfterCopy: shouldKeepClipboard),
+                            .pasteIntoButtonTapped(item, keepItemsAfterCopy: shouldKeepClipboard),
                             animation: DSMotion.listDiff
                         )
                     }
@@ -57,40 +57,40 @@
                     if actions(items).canCopy {
                         MenuAction(L10n.Browse.actionCopy, MenuIcon.copy.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.copySelectionTapped, animation: DSMotion.listDiff)
+                            store.send(.copySelectionButtonTapped, animation: DSMotion.listDiff)
                         }
                         .regularMenuShortcut(KeyboardShortcut("c"))
                     }
                     if actions(items).canDuplicate {
                         MenuAction(L10n.Browse.actionDuplicate, MenuIcon.duplicate.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff)
+                            store.send(.duplicateSelectionButtonTapped, animation: DSMotion.listDiff)
                         }
                         .regularMenuShortcut(KeyboardShortcut("d"))
                     }
                     if actions(items).canMove {
                         MenuAction(L10n.Browse.actionCut, MenuIcon.cut.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.cutSelectionTapped, animation: DSMotion.listDiff)
+                            store.send(.cutSelectionButtonTapped, animation: DSMotion.listDiff)
                         }
                         .regularMenuShortcut(KeyboardShortcut("x"))
                     }
                     if actions(items).canMove {
                         MenuAction(L10n.Browse.actionMoveTo, MenuIcon.move.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.bulkMoveTapped, animation: DSMotion.listDiff)
+                            store.send(.bulkMoveButtonTapped, animation: DSMotion.listDiff)
                         }
                     }
                     if actions(items).canCopy {
                         MenuAction(L10n.Browse.actionCopyTo, MenuIcon.copyTo.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.copySelectionToTapped)
+                            store.send(.copySelectionToButtonTapped)
                         }
                     }
                     if actions(items).canCompress {
                         MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.compressSelectionTapped)
+                            store.send(.compressSelectionButtonTapped)
                         }
                     }
                 }
@@ -99,7 +99,7 @@
                     if actions(items).canDownload {
                         MenuAction(L10n.Browse.actionDownload, MenuIcon.download.image) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.bulkDownloadTapped)
+                            store.send(.bulkDownloadButtonTapped)
                         }
                     }
                     offlineAction(items, removals: false)
@@ -115,7 +115,7 @@
                             isRemoval: true
                         ) {
                             store.send(.tableSelectionChanged(ids))
-                            store.send(.deleteSelectionTapped)
+                            store.send(.deleteSelectionButtonTapped)
                         }
                         .regularMenuShortcut(KeyboardShortcut(.delete))
                     }
@@ -127,7 +127,7 @@
                         canPaste: store.canPasteHere,
                         onPaste: {
                             store.send(
-                                .pasteTapped(keepItemsAfterCopy: shouldKeepClipboard),
+                                .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboard),
                                 animation: DSMotion.listDiff
                             )
                         },
@@ -141,7 +141,7 @@
         @ViewBuilder
         private func folderActions(_ folder: FileItem) -> some View {
             Section {
-                Button { store.send(.inspector(.infoTapped(folder))) } label: {
+                Button { store.send(.inspector(.infoButtonTapped(folder))) } label: {
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                 }
                 .tint(.primaryDS)
@@ -173,7 +173,7 @@
                     isRemoval: removals
                 ) {
                     store.send(.tableSelectionChanged(ids))
-                    store.send(.bulkOfflineTapped)
+                    store.send(.bulkOfflineButtonTapped)
                 }
                 .disabled(action == nil)
             }
@@ -190,7 +190,7 @@
                     isRemoval: false
                 ) {
                     store.send(.tableSelectionChanged(ids))
-                    store.send(.bulkFavoriteTapped)
+                    store.send(.bulkFavoriteButtonTapped)
                 }
                 .disabled(!store.hasLoadedFavorites)
             }
@@ -203,26 +203,29 @@
             let canPaste = store.clipboard != nil && !store.directoryPath.isEmpty
             let selected = store.state.actions(for: store.selectedItems)
             self.init(
-                cut: selected.canMove ? { store.send(.cutSelectionTapped) } : nil,
-                copy: { store.send(.copySelectionTapped) },
+                cut: selected.canMove ? { store.send(.cutSelectionButtonTapped) } : nil,
+                copy: { store.send(.copySelectionButtonTapped) },
                 duplicate: selected.canDuplicate
-                    ? { store.send(.duplicateSelectionTapped, animation: DSMotion.listDiff) }
+                    ? { store.send(.duplicateSelectionButtonTapped, animation: DSMotion.listDiff) }
                     : nil,
-                undo: store.undoStack.isEmpty ? nil : { store.send(.undoTapped, animation: DSMotion.listDiff) },
+                undo: store.undoStack.isEmpty ? nil : { store.send(.undoButtonTapped, animation: DSMotion.listDiff) },
                 paste: {
                     guard canPaste else { return }
-                    store.send(.pasteTapped(keepItemsAfterCopy: shouldKeepClipboard), animation: DSMotion.listDiff)
+                    store.send(
+                        .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboard),
+                        animation: DSMotion.listDiff
+                    )
                 },
-                delete: selected.canDelete ? { store.send(.deleteSelectionTapped) } : nil,
-                rename: { store.send(.renameSelectionTapped) },
+                delete: selected.canDelete ? { store.send(.deleteSelectionButtonTapped) } : nil,
+                rename: { store.send(.renameSelectionButtonTapped) },
                 selectAll: { store.send(.tableSelectionChanged(Set(store.displayedItems.map(\.id)))) },
-                getInfo: { store.send(.infoSelectionTapped) },
+                getInfo: { store.send(.infoSelectionButtonTapped) },
                 canPaste: canPaste,
                 open: !store.isPersonalSpaceSelected && store.singleSelectedItem == nil
                     ? nil
                     : {
                         if store.isPersonalSpaceSelected {
-                            store.send(.personalSpaceTapped)
+                            store.send(.personalSpaceButtonTapped)
                             return
                         }
                         guard let item = store.singleSelectedItem else { return }
@@ -233,7 +236,7 @@
                     guard !paths.isEmpty else { return }
                     PlatformPasteboard.copy(paths.joined(separator: "\n"))
                 },
-                redo: store.redoStack.isEmpty ? nil : { store.send(.redoTapped, animation: DSMotion.listDiff) }
+                redo: store.redoStack.isEmpty ? nil : { store.send(.redoButtonTapped, animation: DSMotion.listDiff) }
             )
         }
     }

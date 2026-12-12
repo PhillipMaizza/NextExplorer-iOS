@@ -116,7 +116,7 @@ public struct MainTabFeature {
         case sharedWithMeRequested
         /// Mac menu bar commands: refresh whatever the selected tab shows, and create a folder
         /// in the visible Browse folder (only while Browse is the selected tab).
-        case refreshMenuTapped
+        case refreshMenuButtonTapped
         case newFolderRequested
         case newFileRequested
         /// iPad Edit menu: cut, copy, paste, delete or select all in the visible Browse folder.
@@ -156,7 +156,7 @@ public struct MainTabFeature {
         case signedOutNoticeDismissed
         case saveFailed
         case saveFailedNoticeDismissed
-        case signedOutAddAccountTapped
+        case signedOutAddAccountButtonTapped
         case delegate(Delegate)
 
         @CasePathable

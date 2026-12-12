@@ -24,7 +24,7 @@ public struct BrowseFeature {
         case offline(BrowseOfflineFeature.Action)
         /// Pin the item for offline use, or unpin it when the user pinned it already. An item that is
         /// offline only through a pinned parent folder does nothing.
-        case offlineToggleTapped(FileItem)
+        case offlineToggleButtonTapped(FileItem)
         /// A screen above this one took `paths` off the device: an Offline tab screen stops listing them.
         case keptItemsRemoved(paths: [String])
         case itemsResponse(Result<BrowseResult, FilesClientError>)
@@ -37,21 +37,21 @@ public struct BrowseFeature {
         case keptListingResolved(CachedDirectory?)
         case serverFeaturesResponse(ServerFeatures)
         case folderSizes(BrowseFolderSizesFeature.Action)
-        case folderSizeRefreshTapped(FileItem.ID)
-        case personalSpaceTapped
-        case trashTapped
-        case rowTapped(FileItem)
+        case folderSizeRefreshButtonTapped(FileItem.ID)
+        case personalSpaceButtonTapped
+        case trashButtonTapped
+        case rowButtonTapped(FileItem)
         case search(BrowseSearchFeature.Action)
         case folderCategoryToggled(FileCategory)
         case folderFilterCleared
-        case searchResultTapped(SearchResultItem)
+        case searchResultButtonTapped(SearchResultItem)
         case searchResultInspected(SearchResultItem)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(SortDirection)
         case sortChanged(SortOption, SortDirection)
         case folderSortSaved(path: String, FolderSort)
-        case renameTapped(FileItem)
-        case deleteTapped(FileItem)
+        case renameButtonTapped(FileItem)
+        case deleteButtonTapped(FileItem)
         case favoriteToggleButtonTapped(FileItem)
         case launchFolderToggled(FileItem)
         case favoriteToggleResponse(Result<FavoriteToggleResult, FilesClientError>)
@@ -59,7 +59,7 @@ public struct BrowseFeature {
         case renameConfirmed(String)
         /// "Open" tapped on the download toast while a preview cover is up: dismiss the cover,
         /// then jump to the Downloads tab once it's gone.
-        case previewDownloadsToastTapped
+        case previewDownloadsToastButtonTapped
         /// "View in Shared" tapped on the created share link sheet while a preview cover is up.
         case goToSharedTabFromPreview
         case shareTargetChanged(FileItem?)
@@ -70,8 +70,8 @@ public struct BrowseFeature {
         case inspectorToastRaised(BrowseToastSlot.Kind)
         case padToastDismissed
         case renameResponse(Result<RenameResult, FilesClientError>)
-        case newFolderTapped
-        case newFileTapped
+        case newFolderButtonTapped
+        case newFileButtonTapped
         case newFolderConfirmed(String)
         case newFileConfirmed(String)
         case newItem(BrowseNewItemFeature.Action)
@@ -81,15 +81,15 @@ public struct BrowseFeature {
         /// Delete Permanently on a confirmation that would otherwise move the item to the trash.
         case deletePermanentlyConfirmedFromPreview
         case delete(BrowseDeleteFeature.Action)
-        case extractTapped(FileItem, entryPaths: [String]? = nil)
-        case extractHereTapped(FileItem)
+        case extractButtonTapped(FileItem, entryPaths: [String]? = nil)
+        case extractHereButtonTapped(FileItem)
         case archivePasswordSubmitted(String)
         case archivePasswordCancelled
-        case compressTapped(FileItem)
-        case compressSelectionTapped
+        case compressButtonTapped(FileItem)
+        case compressSelectionButtonTapped
         case archive(BrowseArchiveFeature.Action)
-        case downloadTapped(FileItem)
-        case searchResultEnclosingFolderTapped(SearchResultItem)
+        case downloadButtonTapped(FileItem)
+        case searchResultEnclosingFolderButtonTapped(SearchResultItem)
         /// Rows dragged in from another Browse window, moved into `destination`.
         case itemsDroppedFromOtherWindow([FileItem], destination: String)
         case selectModeToggled
@@ -97,66 +97,66 @@ public struct BrowseFeature {
         case itemSelectionToggled(FileItem.ID)
         /// A finger slide across the listing in select mode picked this selection.
         case selectionSwept(Set<FileItem.ID>)
-        case selectAllTapped
-        case deselectAllTapped
-        case bulkDeleteTapped
-        case bulkDeleteCancelTapped
+        case selectAllButtonTapped
+        case deselectAllButtonTapped
+        case bulkDeleteButtonTapped
+        case bulkDeleteCancelButtonTapped
         case bulkDeleteConfirmed
         case bulkDeletePermanentlyConfirmed
         case keptDeletePermanentlyConfirmed
-        case bulkFavoriteTapped
+        case bulkFavoriteButtonTapped
         case bulkFavoriteResponse(BulkFavoriteToggleResult)
-        case bulkDownloadTapped
+        case bulkDownloadButtonTapped
         case bulkDownloadChoiceMade(BulkDownloadChoice?)
         #if os(iOS)
             case bulkDownloadSaved(BulkDownloadChoice, to: DeviceSaveDestination)
         #endif
         /// Share on device content: the kept copies of these files go to the system share sheet.
-        case keptShareTapped([FileItem])
+        case keptShareButtonTapped([FileItem])
         case keptShareResolved([URL])
         case keptShareDismissed
         /// Pins every selected item that is not offline yet; when all of them are, unpins the ones
         /// the user pinned. Items offline only through a parent folder are left alone.
-        case bulkOfflineTapped
+        case bulkOfflineButtonTapped
         case uploads(BrowseUploadsFeature.Action)
-        case copyTapped(FileItem)
-        case moveTapped(FileItem)
-        case copyToTapped(FileItem)
-        case copySelectionToTapped
-        case bulkCopyTapped
-        case bulkMoveTapped
+        case copyButtonTapped(FileItem)
+        case moveButtonTapped(FileItem)
+        case copyToButtonTapped(FileItem)
+        case copySelectionToButtonTapped
+        case bulkCopyButtonTapped
+        case bulkMoveButtonTapped
         case clipboardCleared
-        case pasteTapped(keepItemsAfterCopy: Bool)
-        case pasteIntoTapped(FileItem, keepItemsAfterCopy: Bool)
+        case pasteButtonTapped(keepItemsAfterCopy: Bool)
+        case pasteIntoButtonTapped(FileItem, keepItemsAfterCopy: Bool)
         /// Keyboard driven actions for the Mac file table, acting on whatever rows are selected
         /// there (tracked in `selectedItemIDs` without entering select mode).
         case tableSelectionChanged(Set<FileItem.ID>)
         /// The listing now holds the file a search sent the user to: select it, scroll to it, open it.
         case revealItemShown(FileItem.ID)
         case scrollTargetShown
-        case copySelectionTapped
-        case cutSelectionTapped
+        case copySelectionButtonTapped
+        case cutSelectionButtonTapped
         /// Copies the selection into its own folder; the server names the copies "Name (2)".
-        case duplicateSelectionTapped
-        case undoTapped
+        case duplicateSelectionButtonTapped
+        case undoButtonTapped
         case undoResponse(Result<FileUndoEntry, FilesClientError>)
-        case redoTapped
+        case redoButtonTapped
         case redoResponse(Result<FileUndoEntry, FilesClientError>)
-        case deleteSelectionTapped
-        case renameSelectionTapped
-        case infoSelectionTapped
+        case deleteSelectionButtonTapped
+        case renameSelectionButtonTapped
+        case infoSelectionButtonTapped
         /// Mac: rows dragged onto a folder row in the same listing move into it.
         case itemsDroppedOnFolder(ids: [FileItem.ID], folder: FileItem)
         case transfer(BrowseTransferFeature.Action)
-        case retryTransferTapped
+        case retryTransferButtonTapped
         case inspector(BrowseInspectorFeature.Action)
         #if os(iOS)
-            case versionsTapped(FileItem)
+            case versionsButtonTapped(FileItem)
             case versionsClosed
             case infoSheetVersions(VersionsFeature.Action)
         #endif
         case inspectorVersions(VersionsFeature.Action)
-        case permissionsTapped(FileItem)
+        case permissionsButtonTapped(FileItem)
         case permissions(PresentationAction<PermissionsFeature.Action>)
         case officeEditor(PresentationAction<OfficeEditorFeature.Action>)
         case archiveBrowser(PresentationAction<ArchiveBrowserFeature.Action>)
@@ -186,9 +186,9 @@ public struct BrowseFeature {
             case directoryContentsChanged
             /// The "Open" button on the download success toast: switches to the Downloads
             /// tab so the user can see where the file landed.
-            case openDownloadsTapped
+            case openDownloadsButtonTapped
             /// "Open Trash" on the toast after a delete moved items to the trash.
-            case openTrashTapped
+            case openTrashButtonTapped
             /// "View in Shared" on the created share link sheet: switches to the Shared tab.
             case goToSharedTab
             /// An Offline tab screen took its own folder off the device with its last items: the

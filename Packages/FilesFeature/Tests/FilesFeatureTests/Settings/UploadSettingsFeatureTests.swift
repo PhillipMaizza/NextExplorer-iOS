@@ -231,7 +231,7 @@ struct UploadSettingsFeatureTests {
     func savingIsOffUntilSomethingChanges() async {
         let store = store(state: loadedState())
 
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(!store.state.isSaveEnabled)
         #expect(patches.value.isEmpty)
@@ -244,7 +244,7 @@ struct UploadSettingsFeatureTests {
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
         await store.send(.chunkSizeChanged(24)) { $0.draft.chunkSizeBytes = 24 * 1_048_576 }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -265,7 +265,7 @@ struct UploadSettingsFeatureTests {
         let sizeAtCeiling = UploadSettings(isChunkedEnabled: true, chunkSizeBytes: 16 * mib)
         let store = store(state: state, update: { _ in SystemSettings(uploads: sizeAtCeiling) })
 
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = sizeAtCeiling
@@ -283,7 +283,7 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(held), update: { _ in SystemSettings(uploads: echoed) })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -300,7 +300,7 @@ struct UploadSettingsFeatureTests {
         })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = TestFailure.adminRequired
@@ -314,7 +314,7 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
         await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = L10n.Error.decoding

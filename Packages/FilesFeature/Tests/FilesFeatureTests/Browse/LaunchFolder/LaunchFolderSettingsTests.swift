@@ -25,7 +25,7 @@ struct LaunchFolderSettingsTests {
             $0.launchFolders = launchFolders
         }
 
-        await store.send(.preferences(.launchFolderClearTapped)) {
+        await store.send(.preferences(.launchFolderClearButtonTapped)) {
             $0.$launchFolder.withLock { $0 = nil }
         }
         #expect(launchFolders.load(accountID) == nil)
@@ -43,7 +43,7 @@ struct LaunchFolderSettingsTests {
             $0.launchFolders = launchFolders
         }
 
-        await store.send(.preferences(.launchFolderChooseTapped)) {
+        await store.send(.preferences(.launchFolderChooseButtonTapped)) {
             $0.filePreferences.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
                 launchFolderStartingAt: SampleName.media

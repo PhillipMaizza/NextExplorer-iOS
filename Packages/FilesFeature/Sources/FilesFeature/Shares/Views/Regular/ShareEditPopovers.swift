@@ -88,7 +88,7 @@ struct ShareExpiryPopover: View {
     }
 
     var body: some View {
-        ShareEditPopover(store: store, onSave: { store.send(.saveTapped) }, onCancel: onCancel) {
+        ShareEditPopover(store: store, onSave: { store.send(.saveButtonTapped) }, onCancel: onCancel) {
             Toggle(isOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged)) {
                 Text(L10n.Shared.linkExpires)
                     .type(.body2(.bold))
@@ -97,7 +97,7 @@ struct ShareExpiryPopover: View {
             .toggleStyle(.regularSwitch)
             HStack(spacing: .space8) {
                 ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
-                    Button(shortcut.title) { store.send(.expiryDaysTapped(shortcut.rawValue)) }
+                    Button(shortcut.title) { store.send(.expiryDaysButtonTapped(shortcut.rawValue)) }
                         .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                 }
             }
@@ -115,7 +115,7 @@ struct ShareAudiencePopover: View {
     let onCancel: () -> Void
 
     var body: some View {
-        ShareEditPopover(store: store, onSave: { store.send(.saveTapped) }, onCancel: onCancel) {
+        ShareEditPopover(store: store, onSave: { store.send(.saveButtonTapped) }, onCancel: onCancel) {
             Text(L10n.CreateShare.sectionWhoCanAccess)
                 .type(.body2(.bold))
                 .accessibilityAddTraits(.isHeader)
@@ -147,7 +147,7 @@ struct SharePasswordPopover: View {
         ShareEditPopover(
             store: store,
             isSaveEnabled: store.isSaveEnabled && !store.isPasswordMissing,
-            onSave: { store.send(.saveTapped) },
+            onSave: { store.send(.saveButtonTapped) },
             onCancel: onCancel
         ) {
             Toggle(isOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged)) {

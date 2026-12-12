@@ -74,7 +74,7 @@ struct TrashFeatureTests {
         await store.send(.task) { $0.phase = .loading }
         await store
             .receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Trash.loadFailed, reason: .serverProblem) }
-        await store.send(.retryTapped) { $0.phase = .loading }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
         await store.receive(\.loadResponse.failure) { $0.phase = .failure(.offline) }
     }
 
@@ -102,17 +102,17 @@ struct TrashFeatureTests {
             }
         }
 
-        await store.send(.itemTapped(photos)) {
+        await store.send(.itemButtonTapped(photos)) {
             $0.folder = TrashFolderFeature.State(serverURL: TestHost.serverURL, item: photos)
         }
         await store.send(.folder(.dismiss)) { $0.folder = nil }
         let opened = TrashTextPreview.Opened(itemID: notes.id, path: "", name: SampleName.notesText)
-        await store.send(.itemTapped(notes)) { $0.text = .loading(opened) }
+        await store.send(.itemButtonTapped(notes)) { $0.text = .loading(opened) }
         await store.receive(\.textResponse.success) {
             $0.text = .loaded(opened, TrashText(name: SampleName.notesText, content: "hi"))
         }
         await store.send(.textDismissed) { $0.text = .closed }
-        await store.send(.itemTapped(gone))
+        await store.send(.itemButtonTapped(gone))
     }
 
     @Test("The text page closes once its file leaves the trash, and stays while it is there", arguments: [true, false])
@@ -135,16 +135,16 @@ struct TrashFeatureTests {
     func binaryFileIsNotPreviewed() async {
         let store = store(loadedState([report]))
 
-        await store.send(.itemTapped(report))
+        await store.send(.itemButtonTapped(report))
     }
 
     @Test("Open Original Location hands the folder up, the personal space as My Files")
     func openLocation() async {
         let store = store(loadedState([report, photos]))
 
-        await store.send(.openLocationTapped(report))
+        await store.send(.openLocationButtonTapped(report))
         await store.receive(.delegate(.openPath(path: "personal/Reports", title: TestFolder.reports)))
-        await store.send(.openLocationTapped(photos))
+        await store.send(.openLocationButtonTapped(photos))
         await store.receive(.delegate(.openPath(path: SampleName.media, title: SampleName.media)))
     }
 
@@ -163,7 +163,7 @@ struct TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
 
-        await store.send(.restoreTapped([notes]))
+        await store.send(.restoreButtonTapped([notes]))
         await store.receive(\.restore.restore) { $0.restore.phase = .inPlace }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
@@ -194,7 +194,7 @@ struct TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
 
-        await store.send(.restoreTapped([report]))
+        await store.send(.restoreButtonTapped([report]))
         await store.receive(\.restore.restore) {
             $0.restore.awaitingShareChoice = .init(target: .items(["t1"]), destination: nil, shareCount: 2)
         }
@@ -243,7 +243,7 @@ struct TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
         }
 
-        await store.send(.restoreToTapped([notes]))
+        await store.send(.restoreToButtonTapped([notes]))
         await store.receive(\.restore.restoreTo) {
             $0.restore.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
             $0.restore.destinationPicker = DestinationPickerFeature.State(
@@ -292,7 +292,7 @@ struct TrashFeatureTests {
                 $0.restore.awaitingDestination = nil
                 $0.restore.phase = .toFolder(progress: nil)
             }
-        await store.send(.restore(.cancelTapped)) {
+        await store.send(.restore(.cancelButtonTapped)) {
             $0.restore.phase = .idle
         }
         await store.receive(.restore(.delegate(.finished)))

@@ -54,7 +54,7 @@ struct BrowsePreviewRouter: View {
         guard isOn || isPinned || store.state.actions(for: item).canKeepOffline else { return nil }
         return PreviewOfflineAction(
             isOn: isOn,
-            toggle: { store.send(.offlineToggleTapped(item)) }
+            toggle: { store.send(.offlineToggleButtonTapped(item)) }
         )
     }
 
@@ -63,7 +63,7 @@ struct BrowsePreviewRouter: View {
             let files = store.displayedItems.filter { !$0.isDirectory }
             guard let index = files.firstIndex(where: { $0.id == item.id }),
                   files.indices.contains(index + offset) else { return .ignored }
-            store.send(.rowTapped(files[index + offset]))
+            store.send(.rowButtonTapped(files[index + offset]))
             return .handled
         }
     #endif
@@ -73,14 +73,14 @@ struct BrowsePreviewRouter: View {
         let allowed = store.state.actions(for: item)
         return FileGalleryActions(
             onShare: allowed.canShare ? { onShareTarget($0) } : nil,
-            onRename: allowed.canRename ? { store.send(.renameTapped($0)) } : nil,
-            onDownload: allowed.canDownload ? { store.send(.downloadTapped($0)) } : nil,
+            onRename: allowed.canRename ? { store.send(.renameButtonTapped($0)) } : nil,
+            onDownload: allowed.canDownload ? { store.send(.downloadButtonTapped($0)) } : nil,
             offline: { offlineAction(for: $0) },
-            onDelete: allowed.canDelete ? { store.send(.deleteTapped($0)) } : nil,
-            onInfo: { store.send(.inspector(.infoTapped($0))) },
-            onMove: allowed.canMove ? { store.send(.moveTapped($0), animation: DSMotion.listDiff) } : nil,
-            onCopy: allowed.canCopy ? { store.send(.copyTapped($0), animation: DSMotion.listDiff) } : nil,
-            onEdit: allowed.canEditText ? { store.send(.preview(.previewEditTapped($0))) } : nil
+            onDelete: allowed.canDelete ? { store.send(.deleteButtonTapped($0)) } : nil,
+            onInfo: { store.send(.inspector(.infoButtonTapped($0))) },
+            onMove: allowed.canMove ? { store.send(.moveButtonTapped($0), animation: DSMotion.listDiff) } : nil,
+            onCopy: allowed.canCopy ? { store.send(.copyButtonTapped($0), animation: DSMotion.listDiff) } : nil,
+            onEdit: allowed.canEditText ? { store.send(.preview(.previewEditButtonTapped($0))) } : nil
         )
     }
 
@@ -195,8 +195,8 @@ struct BrowsePreviewRouter: View {
         return OfficeEditorView(
             store: editor,
             onShareLink: allowed.canShare ? { onShareTarget(item) } : nil,
-            onDownload: allowed.canDownload ? { store.send(.downloadTapped(item)) } : nil,
-            onInfo: { store.send(.inspector(.infoTapped(item))) }
+            onDownload: allowed.canDownload ? { store.send(.downloadButtonTapped(item)) } : nil,
+            onInfo: { store.send(.inspector(.infoButtonTapped(item))) }
         )
     }
 
@@ -208,8 +208,8 @@ struct BrowsePreviewRouter: View {
             kind: item.kind,
             content: store.textContent,
             load: store.textLoad,
-            onSave: { store.send(.preview(.textSaveTapped($0))) },
-            onRetry: { store.send(.preview(.textContentRetryTapped)) },
+            onSave: { store.send(.preview(.textSaveButtonTapped($0))) },
+            onRetry: { store.send(.preview(.textContentRetryButtonTapped)) },
             // Opened from the gallery's Edit, closing goes back to the gallery on this file.
             onDismiss: { store.send(store.isPreviewEditing ? .preview(.previewEditorClosed) : .previewDismissed) },
             state: store.textPreview,
@@ -225,8 +225,8 @@ struct BrowsePreviewRouter: View {
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
                 neutralTitle: L10n.TextPreview.conflictReload,
                 role: .destructive,
-                onConfirm: { store.send(.preview(.textSaveOverwriteTapped)) },
-                onNeutral: { store.send(.preview(.textSaveReloadTapped)) },
+                onConfirm: { store.send(.preview(.textSaveOverwriteButtonTapped)) },
+                onNeutral: { store.send(.preview(.textSaveReloadButtonTapped)) },
                 onDismiss: { store.send(.preview(.textSaveConflictDismissed)) }
             )
         }

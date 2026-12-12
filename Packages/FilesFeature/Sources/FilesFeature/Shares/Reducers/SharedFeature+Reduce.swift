@@ -169,7 +169,7 @@ extension SharedFeature {
             state.sharesChanged()
             return .none
 
-        case let .deleteTapped(share):
+        case let .deleteButtonTapped(share):
             state.deleteConfirmationShare = share
             return .none
 
@@ -241,11 +241,11 @@ extension SharedFeature {
             state.shareFiles[id] = share.fileItem(size: metadata.size, modified: metadata.dateModified)
             return .none
 
-        case let .editTapped(share):
+        case let .editButtonTapped(share):
             state.edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now)
             return .none
 
-        case let .editPopoverTapped(share, popover):
+        case let .editPopoverButtonTapped(share, popover):
             state.edit = EditShareFeature.State(
                 serverURL: state.serverURL, share: share, now: date.now, presentation: .popover(popover)
             )
@@ -331,13 +331,13 @@ extension SharedFeature {
 
     func reduceOpenTappedAndDownloadTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .openTapped(share):
+        case let .openButtonTapped(share):
             guard share.isDirectory, state.withMe[id: share.id] != nil, !state.isExpired(share) else {
                 return .none
             }
             return .send(.delegate(.openFolder(path: share.receivedPath, title: share.itemName)))
 
-        case let .downloadTapped(share):
+        case let .downloadButtonTapped(share):
             guard state.withMe[id: share.id] != nil, !state.isExpired(share), share.isDownloadAllowed,
                   let item = share.receivedFileItem
             else { return .none }
@@ -357,6 +357,6 @@ extension SharedFeature {
         _ change: EditShareFeature.InlineChange
     ) -> Effect<Action> {
         state.edit = EditShareFeature.State(serverURL: state.serverURL, share: share, now: date.now, inline: change)
-        return .send(.edit(.presented(.saveTapped)))
+        return .send(.edit(.presented(.saveButtonTapped)))
     }
 }

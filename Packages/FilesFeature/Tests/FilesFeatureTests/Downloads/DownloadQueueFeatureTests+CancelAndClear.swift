@@ -34,7 +34,7 @@ extension DownloadQueueFeatureTests {
         var iterator = started.stream.makeAsyncIterator()
         await iterator.next()
 
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
 
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
@@ -50,7 +50,7 @@ extension DownloadQueueFeatureTests {
         ]
         let store = makeStore(state)
 
-        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
+        await store.send(.cancelJobButtonTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
         await store.receive(\.startNextIfIdle)
         await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
     }
@@ -70,9 +70,9 @@ extension DownloadQueueFeatureTests {
             }
         }
 
-        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
+        await store.send(.cancelJobButtonTapped(id: UUID(1))) { $0.jobs.remove(id: UUID(1)) }
         await receiveStart(store, id: 2)
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
@@ -85,7 +85,7 @@ extension DownloadQueueFeatureTests {
         state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .completed), failed]
         let store = makeStore(state)
 
-        await store.send(.clearCompletedTapped) { $0.jobs = [failed] }
+        await store.send(.clearCompletedButtonTapped) { $0.jobs = [failed] }
     }
 
     @Test
@@ -96,14 +96,14 @@ extension DownloadQueueFeatureTests {
             Job(id: UUID(1), item: file(TestFile.bMKV), status: .downloading),
         ]
         let store = makeStore(state)
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(.delegate(.queueFinished(Summary(savedCount: 1, failedCount: 0))))
         await store.receive(\.delegate.queueEmptied)
 
         var finished = DownloadQueueFeature.State(serverURL: serverURL)
         finished.jobs = [Job(id: UUID(2), item: file("c.mkv"), status: .completed)]
         let finishedStore = makeStore(finished)
-        await finishedStore.send(.cancelAllTapped) { $0.jobs = [] }
+        await finishedStore.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await finishedStore.receive(\.delegate.queueEmptied)
     }
 

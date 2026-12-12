@@ -119,7 +119,7 @@ struct VersionsMenuTests {
         await load(model, item: selected, account: Constants.account)
         let version = try #require(model.state.history(for: other)?.versions.first)
 
-        model.send(.restoreTapped(version, of: other))
+        model.send(.restoreButtonTapped(version, of: other))
         await model.send(.restoreConfirmed(version)).finish()
 
         #expect(model.state.restoreTarget == nil)
@@ -143,7 +143,7 @@ struct VersionsMenuTests {
         await load(model, item: item, account: Constants.account)
         let version = try #require(model.state.history?.versions.first)
 
-        await model.send(.saveCopyTapped(version, of: item)).finish()
+        await model.send(.saveCopyButtonTapped(version, of: item)).finish()
 
         #expect(model.state.menuNotice?.message == Constants.refusal)
         #expect(model.state.menuNotice?.kind == .failure)

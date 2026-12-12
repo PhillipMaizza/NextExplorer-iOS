@@ -23,7 +23,7 @@ struct TrashSettingsValidationTests: TrashSettingsTestSupport {
         let store = store(state: loadedState())
 
         await store.send(.retentionChanged(text)) { $0.trashDraft.retentionText = text }
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(store.state.isTrashInvalid)
         #expect(!store.state.isSaveEnabled)

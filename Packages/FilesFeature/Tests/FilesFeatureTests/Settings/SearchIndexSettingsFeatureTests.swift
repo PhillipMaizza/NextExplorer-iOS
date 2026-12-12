@@ -161,11 +161,11 @@ struct SearchIndexSettingsFeatureTests {
         )
 
         await store.send(.newPathChanged("raw")) { $0.newPath = "raw" }
-        await store.send(.addPathTapped) {
+        await store.send(.addPathButtonTapped) {
             $0.draftPaths = ["raw"]
             $0.newPath = ""
         }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(.saveResponse(.success(echoed), replacesPaths: true)) {
             $0.phase = .loaded
             $0.loaded = echoed

@@ -78,7 +78,7 @@ extension StoreOf<BrowseFeature> {
             isShown: !state.isSelecting && (isOpen || state.isSearching || !state.directoryPath.isEmpty),
             isOpen: isOpen
         ) { [self] in
-            send(isOpen ? .inspector(.infoDismissed) : .infoSelectionTapped)
+            send(isOpen ? .inspector(.infoDismissed) : .infoSelectionButtonTapped)
         }
     }
 }

@@ -218,7 +218,7 @@ import CoreModels
             state.jobs = [finished]
             let store = makeStore(state: state, discarded: discarded)
 
-            await store.send(.cancelAllTapped) { $0.jobs = [] }
+            await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
 
             await store.receive(\.delegate.queueEmptied)
 

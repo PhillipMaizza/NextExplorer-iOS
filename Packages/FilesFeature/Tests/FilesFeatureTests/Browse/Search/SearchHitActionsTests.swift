@@ -94,15 +94,15 @@ struct SearchHitActionsTests {
     func aHitFromAnotherFolderIsNotKeptOffline() async {
         let store = BrowseFixtures.store(searching())
 
-        await store.send(.offlineToggleTapped(hit.actionItem))
+        await store.send(.offlineToggleButtonTapped(hit.actionItem))
     }
 
     @Test("Open on a folder hit opens it the way the result does, ending the search")
     func openOnAHitOpensItLikeTheResult() async {
         let store = BrowseFixtures.store(searching())
 
-        await store.send(.rowTapped(folderHit.actionItem))
-        await store.receive(\.searchResultTapped)
+        await store.send(.rowButtonTapped(folderHit.actionItem))
+        await store.receive(\.searchResultButtonTapped)
         await store.receive(\.search.queryCleared) {
             $0.search.searchQuery = ""
             $0.search.searchResults = nil

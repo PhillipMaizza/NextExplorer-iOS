@@ -127,7 +127,7 @@ struct OfflineInspectorPane: ViewModifier {
 
     private func open(_ row: OfflineTableRow) {
         switch row {
-        case let .pinned(usage): store.send(.pinnedItemTapped(usage.root))
+        case let .pinned(usage): store.send(.pinnedItemButtonTapped(usage.root))
         case let .saved(download): onPreview(download)
         }
     }
@@ -135,9 +135,9 @@ struct OfflineInspectorPane: ViewModifier {
     private func remove(_ row: OfflineTableRow) {
         switch row {
         case let .pinned(usage):
-            offlineStore.send(.removeSelectionTapped(paths: [usage.root.path]), animation: DSMotion.listDiff)
+            offlineStore.send(.removeSelectionButtonTapped(paths: [usage.root.path]), animation: DSMotion.listDiff)
         case let .saved(download):
-            store.send(.savedFile(.deleteTapped(download)))
+            store.send(.savedFile(.deleteButtonTapped(download)))
         }
     }
 }

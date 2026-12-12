@@ -48,12 +48,12 @@ public struct DestinationPickerView: View {
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         if store.canNavigateBack {
-                            Button { store.send(.backTapped) } label: {
+                            Button { store.send(.backButtonTapped) } label: {
                                 toolbarIcon(IconKit.back, color: Color.primaryDS)
                             }
                             .accessibilityLabel(L10n.Common.back)
                         } else {
-                            Button { store.send(.cancelTapped) } label: {
+                            Button { store.send(.cancelButtonTapped) } label: {
                                 toolbarIcon(IconKit.close, color: Color.primaryDS)
                             }
                             .accessibilityLabel(L10n.Common.close)
@@ -66,14 +66,14 @@ public struct DestinationPickerView: View {
                     }
                     if store.canCreateFolder {
                         ToolbarItem(placement: .topBarTrailing) {
-                            Button { store.send(.newFolderTapped) } label: {
+                            Button { store.send(.newFolderButtonTapped) } label: {
                                 toolbarIcon(IconKit.newFolder, color: Color.primaryDS)
                             }
                             .accessibilityLabel(L10n.Browse.newFolderTitle)
                         }
                     }
                     ToolbarItem(placement: .topBarTrailing) {
-                        Button { store.send(.confirmTapped) } label: {
+                        Button { store.send(.confirmButtonTapped) } label: {
                             toolbarIcon(IconKit.checkmark, color: store.canConfirm ? Color.accent : Color.tertiaryDS)
                         }
                         .disabled(!store.canConfirm)
@@ -100,7 +100,7 @@ public struct DestinationPickerView: View {
                         }
                         if !store.directoryPath.isEmpty {
                             BrowseBreadcrumbBar(directoryPath: store.directoryPath) { path, _ in
-                                store.send(.breadcrumbTapped(path: path))
+                                store.send(.breadcrumbButtonTapped(path: path))
                             }
                         }
                     }
@@ -138,7 +138,7 @@ public struct DestinationPickerView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .failed(message):
                 EmptyStateView(icon: IconKit.warning, message: message) {
-                    store.send(.retryTapped)
+                    store.send(.retryButtonTapped)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .searchFailed(message):
@@ -162,14 +162,14 @@ public struct DestinationPickerView: View {
                     if store.showsRecentsSection {
                         Section(L10n.Browse.destinationPickerRecent) {
                             ForEach(store.phoneRecentRows) { row in
-                                Button { store.send(.recentTapped(row.id)) } label: { folderRow(row) }
+                                Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         }
                     }
                     if store.showsLocationsSection {
                         Section(L10n.Browse.destinationPickerLocations) {
                             ForEach(store.phoneLocationRows) { row in
-                                Button { store.send(.locationTapped(row.id)) } label: { folderRow(row) }
+                                Button { store.send(.locationButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         }
                     }

@@ -41,7 +41,7 @@ struct BrowseMoveAndUploadReviewTests {
     func moveTappedPresentsTheDestinationPicker() async {
         let store = BrowseFixtures.store(makeState())
 
-        await store.send(.moveTapped(here))
+        await store.send(.moveButtonTapped(here))
         await store.receive(\.transfer.pickDestination) {
             $0.transfer.destinationPicker = DestinationPickerFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
@@ -78,7 +78,7 @@ struct BrowseMoveAndUploadReviewTests {
             installGatedTransfer(&$0, events: events, gate: gate)
         }
 
-        await store.send(.copyToTapped(here))
+        await store.send(.copyToButtonTapped(here))
         await store.receive(\.transfer.pickDestination) {
             $0.transfer.destinationPicker = DestinationPickerFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
@@ -112,7 +112,7 @@ struct BrowseMoveAndUploadReviewTests {
         state.selectedItemIDs = [first.id, second.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.bulkMoveTapped) {
+        await store.send(.bulkMoveButtonTapped) {
             $0.isSelecting = false
             $0.selectedItemIDs = []
         }

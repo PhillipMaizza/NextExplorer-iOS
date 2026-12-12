@@ -27,29 +27,29 @@ public struct DestinationPickerFeature {
         case onAppear
         case foldersResponse(Result<BrowseResult, FilesClientError>)
         case locationsResponse([FileItem])
-        case locationTapped(String)
-        case newFolderTapped
+        case locationButtonTapped(String)
+        case newFolderButtonTapped
         case newFolderConfirmed
         case newFolder(PresentationAction<NewFolderFeature.Action>)
         case newFolderResponse(Result<FileItem, FilesClientError>)
         case personalSpaceAvailable
         case searchQueryChanged(String)
         case searchResultsResponse(Result<[SearchResultItem], FilesClientError>, term: String)
-        case searchResultTapped(SearchResultItem)
+        case searchResultButtonTapped(SearchResultItem)
         case recentsResponse([String])
-        case recentTapped(String)
-        case folderTapped(FileItem)
+        case recentButtonTapped(String)
+        case folderButtonTapped(FileItem)
         /// `.replaceFile`: the row now highlighted, a file to pick or a folder to ignore.
         case rowSelected(String?)
         case rowOpened(String)
         case rowDoubleClicked(String)
         /// A breadcrumb segment tap: jump straight to `path` (same behavior as the bottom
         /// `BrowseBreadcrumbBar`).
-        case breadcrumbTapped(path: String)
-        case backTapped
-        case retryTapped
-        case confirmTapped
-        case cancelTapped
+        case breadcrumbButtonTapped(path: String)
+        case backButtonTapped
+        case retryButtonTapped
+        case confirmButtonTapped
+        case cancelButtonTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -74,7 +74,7 @@ public struct DestinationPickerFeature {
                 // keeps the two answers from racing each other.
                 return .concatenate(load(&state), loadRecents(state), loadLocations(state))
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 return load(&state)
 
             case let .foldersResponse(.success(result)):
@@ -144,10 +144,10 @@ public struct DestinationPickerFeature {
                 )
                 return .none
 
-            case let .searchResultTapped(result):
+            case let .searchResultButtonTapped(result):
                 return open(result, in: &state)
 
-            case let .folderTapped(folder):
+            case let .folderButtonTapped(folder):
                 guard folder.isDirectory else { return .none }
                 return drill(&state, into: folder.id)
 
@@ -164,11 +164,11 @@ public struct DestinationPickerFeature {
                 state.locations = locations
                 return .none
 
-            case let .locationTapped(path), let .recentTapped(path):
+            case let .locationButtonTapped(path), let .recentButtonTapped(path):
                 guard path != state.directoryPath else { return .none }
                 return drill(&state, into: path)
 
-            case .newFolderTapped:
+            case .newFolderButtonTapped:
                 guard state.canCreateFolder else { return .none }
                 state.newFolder = NewFolderFeature.State()
                 return .none
@@ -213,12 +213,12 @@ public struct DestinationPickerFeature {
                 state.newFolder?.phase = .failed(error.userMessage)
                 return .none
 
-            case let .breadcrumbTapped(path):
+            case let .breadcrumbButtonTapped(path):
                 guard path != state.directoryPath else { return .none }
                 truncateHistory(&state, to: path)
                 return go(&state, to: path)
 
-            case .backTapped:
+            case .backButtonTapped:
                 guard let previous = state.navigationHistory.popLast() else { return .none }
                 return go(&state, to: previous)
 
@@ -240,10 +240,10 @@ public struct DestinationPickerFeature {
                 }
                 return confirmation(for: state)
 
-            case .confirmTapped:
+            case .confirmButtonTapped:
                 return confirmation(for: state)
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 return .send(.delegate(.cancelled))
 
             case .delegate:

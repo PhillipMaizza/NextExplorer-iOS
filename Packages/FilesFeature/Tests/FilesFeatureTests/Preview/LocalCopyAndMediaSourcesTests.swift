@@ -47,7 +47,7 @@ struct LocalCopyAndMediaSourcesTests {
         }
         await store.send(.downloadRequested(clip, serverURL: serverURL))
         await store.receive(\.downloadFailed) { $0.phase = .failed(FilesClientError.network("down").userMessage) }
-        await store.send(.retryTapped) {
+        await store.send(.retryButtonTapped) {
             $0.phase = .downloading
             $0.attempt = 1
         }

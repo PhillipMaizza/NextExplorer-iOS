@@ -8,7 +8,7 @@ import Localization
 extension VersionsFeature {
     func reduceDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .restoreTapped(version, target):
+        case let .restoreButtonTapped(version, target):
             present(.restore(version, target: target), &state)
             return .none
 
@@ -32,7 +32,7 @@ extension VersionsFeature {
 
     func reduceRenameDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .renameTapped(version):
+        case let .renameButtonTapped(version):
             present(.rename(version, draft: version.label ?? ""), &state)
             return .none
 
@@ -56,7 +56,7 @@ extension VersionsFeature {
 
     func reduceDeleteDialogs(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .deleteTapped(version):
+        case let .deleteButtonTapped(version):
             present(.delete(version), &state)
             return .none
 
@@ -73,7 +73,7 @@ extension VersionsFeature {
 
     func reduceTextAndDeletion(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .deleteAllTapped:
+        case .deleteAllButtonTapped:
             present(.deleteAll, &state)
             return .none
 
@@ -83,7 +83,7 @@ extension VersionsFeature {
                 try await client.deleteVersions(serverURL, path, [], true)
             }
 
-        case let .viewTextTapped(version):
+        case let .viewTextButtonTapped(version):
             return viewText(&state, version)
 
         case let .textLoaded(preview, fileID):
@@ -108,7 +108,7 @@ extension VersionsFeature {
 
     func reduceReplacement(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .replaceTapped(version):
+        case let .replaceButtonTapped(version):
             guard let serverURL = state.serverURL, let item = state.item else { return .none }
             present(.picking(version), &state)
             state.replacePicker = DestinationPickerFeature.State(serverURL: serverURL, replacing: item)
@@ -144,7 +144,7 @@ extension VersionsFeature {
     func reduceVersionDownloads(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         #if os(iOS)
-            case let .downloadTapped(version, target):
+            case let .downloadButtonTapped(version, target):
                 return download(&state, version, of: target)
 
             case let .downloadReady(url):

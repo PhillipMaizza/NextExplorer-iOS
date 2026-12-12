@@ -71,7 +71,7 @@ struct SavedFileActionsFeatureTests {
         let item = download()
         let store = TestStore(initialState: state()) { SavedFileActionsFeature() }
 
-        await store.send(.downloadPreviewTapped(item)) { $0.previewedDownload = item }
+        await store.send(.downloadPreviewButtonTapped(item)) { $0.previewedDownload = item }
     }
 
     @Test
@@ -98,7 +98,7 @@ struct SavedFileActionsFeatureTests {
         let item = download()
         let store = TestStore(initialState: state(previewed: item)) { SavedFileActionsFeature() }
 
-        await store.send(.deleteTapped(item)) {
+        await store.send(.deleteButtonTapped(item)) {
             $0.previewedDownload = nil
             $0.deleteConfirmationItem = item
         }
@@ -156,7 +156,7 @@ struct SavedFileActionsFeatureTests {
         let item = download()
         let store = TestStore(initialState: state(previewed: item)) { SavedFileActionsFeature() }
 
-        await store.send(.renameTapped(item)) {
+        await store.send(.renameButtonTapped(item)) {
             $0.previewedDownload = nil
             $0.renameItem = item
         }

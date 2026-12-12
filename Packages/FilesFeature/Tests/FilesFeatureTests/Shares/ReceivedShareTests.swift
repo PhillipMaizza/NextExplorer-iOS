@@ -68,7 +68,7 @@ struct ReceivedShareOpenTests {
         let share = Fixture.received()
         let store = makeStore { $0.withMe = [share] }
 
-        await store.send(.openTapped(share))
+        await store.send(.openButtonTapped(share))
         await store.receive(\.delegate, .openFolder(path: Fixture.shareRoot, title: Fixture.folderName))
     }
 
@@ -82,9 +82,9 @@ struct ReceivedShareOpenTests {
             $0.byMe = [own]
         }
 
-        await store.send(.openTapped(expired))
-        await store.send(.openTapped(file))
-        await store.send(.openTapped(own))
+        await store.send(.openButtonTapped(expired))
+        await store.send(.openButtonTapped(file))
+        await store.send(.openButtonTapped(own))
     }
 
     @Test(
@@ -98,11 +98,11 @@ struct ReceivedShareOpenTests {
         let item = try #require(file.receivedFileItem)
         let store = makeStore { $0.withMe = [file, expired, folder, viewOnly] }
 
-        await store.send(.downloadTapped(file))
+        await store.send(.downloadButtonTapped(file))
         await store.receive(\.delegate, .downloadRequested([item]))
-        await store.send(.downloadTapped(expired))
-        await store.send(.downloadTapped(folder))
-        await store.send(.downloadTapped(viewOnly))
+        await store.send(.downloadButtonTapped(expired))
+        await store.send(.downloadButtonTapped(folder))
+        await store.send(.downloadButtonTapped(viewOnly))
     }
 }
 
@@ -253,7 +253,7 @@ struct ReceivedShareInfoTests {
             $0.filesClient.fetchMetadata = { _, _ in metadata }
         }
 
-        await store.send(.inspector(.infoTapped(folder))) {
+        await store.send(.inspector(.infoButtonTapped(folder))) {
             $0.inspector.infoItem = folder
             $0.inspector.infoPhase = .loading
         }

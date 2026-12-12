@@ -53,7 +53,7 @@
                     ),
                 ],
                 sections: sections,
-                onOpen: { store.send(.searchResultTapped($0)) }
+                onOpen: { store.send(.searchResultButtonTapped($0)) }
             ) { column, result in
                 switch column {
                 case .name:
@@ -70,8 +70,8 @@
             } menu: { result in
                 SearchResultMenu(
                     result: result,
-                    onOpen: { store.send(.searchResultTapped(result)) },
-                    onShowInFolder: { store.send(.searchResultEnclosingFolderTapped(result)) }
+                    onOpen: { store.send(.searchResultButtonTapped(result)) },
+                    onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
                 )
             } swipeActions: { _ in
                 EmptyView()

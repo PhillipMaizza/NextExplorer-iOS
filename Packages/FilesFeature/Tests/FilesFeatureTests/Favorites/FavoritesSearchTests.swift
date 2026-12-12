@@ -141,7 +141,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.isSelecting = false
         }
         await receiveSearchPaths(store, [work])
-        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
+        await store.receive(\.search.searchRetryButtonTapped) { $0.search.searchPhase = .loading }
         await store.receive(\.search.fileSearchResponse) {
             $0.search.fileSearchResults = []
             $0.search.searchPhase = .loaded
@@ -290,7 +290,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let queries = LockIsolated<[String]>([])
         let store = searchingStore(state, clock: clock, queries: queries)
 
-        await store.send(.search(.searchRetryTapped)) {
+        await store.send(.search(.searchRetryButtonTapped)) {
             $0.search.searchPhase = .loading
         }
         await store.receive(\.search.fileSearchResponse) {

@@ -59,7 +59,7 @@ struct ClientCertificateFeatureTests {
             }
         }
 
-        await store.send(.chooseFileTapped) {
+        await store.send(.chooseFileButtonTapped) {
             $0.presentation = .fileImporter
         }
         await store.send(.fileLoaded(file)) {
@@ -68,7 +68,7 @@ struct ClientCertificateFeatureTests {
         await store.send(.passphraseChanged(Constants.passphrase)) {
             $0.passphrase = Constants.passphrase
         }
-        await store.send(.installTapped) {
+        await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
         await store.receive(\.installResponse) {
@@ -98,7 +98,7 @@ struct ClientCertificateFeatureTests {
             $0.clientCertificateClient.install = { _, _, _ in throw ClientCertificateImportError.wrongPassword }
         }
 
-        await store.send(.installTapped) {
+        await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
         await store.receive(\.installResponse) {
@@ -122,7 +122,7 @@ struct ClientCertificateFeatureTests {
             $0.clientCertificateClient.install = { _, _, _ in throw ClientCertificateImportError.noIdentity }
         }
 
-        await store.send(.installTapped) {
+        await store.send(.installButtonTapped) {
             $0.importPhase = .importing
         }
         await store.receive(\.installResponse) {
@@ -156,7 +156,7 @@ struct ClientCertificateFeatureTests {
             ClientCertificateFeature()
         }
 
-        await store.send(.installTapped)
+        await store.send(.installButtonTapped)
     }
 
     @Test("Dismissing the file importer leaves a pending removal confirmation alone")
@@ -185,13 +185,13 @@ struct ClientCertificateFeatureTests {
             $0.clientCertificateClient.remove = { removed.setValue($0) }
         }
 
-        await store.send(.removeTapped) {
+        await store.send(.removeButtonTapped) {
             $0.presentation = .removalConfirmation
         }
         await store.send(.removeCancelled) {
             $0.presentation = nil
         }
-        await store.send(.removeTapped) {
+        await store.send(.removeButtonTapped) {
             $0.presentation = .removalConfirmation
         }
         await store.send(.removeConfirmed) {
@@ -240,9 +240,9 @@ struct ClientCertificateFeatureTests {
             ClientCertificateFeature()
         }
 
-        await store.send(.closeTapped)
-        await store.send(.discardFileTapped)
-        await store.send(.chooseFileTapped)
+        await store.send(.closeButtonTapped)
+        await store.send(.discardFileButtonTapped)
+        await store.send(.chooseFileButtonTapped)
     }
 
     @Test("Discarding a picked file returns to the overview")
@@ -255,7 +255,7 @@ struct ClientCertificateFeatureTests {
             ClientCertificateFeature()
         }
 
-        await store.send(.discardFileTapped) {
+        await store.send(.discardFileButtonTapped) {
             $0.pendingFile = nil
             $0.passphrase = ""
             $0.importPhase = .idle

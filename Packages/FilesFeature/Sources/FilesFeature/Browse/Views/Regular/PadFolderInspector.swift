@@ -16,7 +16,7 @@
                         store: screen,
                         isPeeking: .constant(false),
                         shareTarget: $shareTarget,
-                        onOpen: { screen.send(.rowTapped($0)) }
+                        onOpen: { screen.send(.rowButtonTapped($0)) }
                     ))
                     .dsSheet(item: $shareTarget) { item in
                         BrowseShareLinkSheet(store: screen, item: item) {

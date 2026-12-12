@@ -29,7 +29,7 @@ struct TrashRestorePrompts: ViewModifier {
         guard let notice else { return }
         switch notice.kind {
         case .failure: toast = .failure(notice.text)
-        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoTapped) }
+        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoButtonTapped) }
         case .success: toast = .success(notice.text)
         }
     }
@@ -57,7 +57,7 @@ struct TrashRestorePrompts: ViewModifier {
     }
 
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(get: { store.phase.progressToast { store.send(.cancelTapped) } }, set: { _ in })
+        Binding(get: { store.phase.progressToast { store.send(.cancelButtonTapped) } }, set: { _ in })
     }
 }
 

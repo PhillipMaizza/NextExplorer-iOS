@@ -95,7 +95,7 @@ extension FavoritesFeature {
 
     func refreshSearch(_ state: State) -> Effect<Action> {
         guard state.isSearching else { return .none }
-        return .send(.search(.searchRetryTapped))
+        return .send(.search(.searchRetryButtonTapped))
     }
 
     func favoritesChanged(_ state: State) -> Effect<Action> {

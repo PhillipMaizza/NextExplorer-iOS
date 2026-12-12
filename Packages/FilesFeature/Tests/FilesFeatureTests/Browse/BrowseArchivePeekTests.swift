@@ -60,7 +60,7 @@ import CoreModels
                 $0.filesClient.listArchive = { _, _, inside in ArchiveListing(inside: inside, entries: []) }
             }
 
-            await store.send(.archiveBrowser(.presented(.retryTapped))) {
+            await store.send(.archiveBrowser(.presented(.retryButtonTapped))) {
                 $0.archiveBrowser?.phase = .loading
             }
             await store.receive(\.archiveBrowser.presented.levelResponse) {

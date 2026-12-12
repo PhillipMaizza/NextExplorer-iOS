@@ -151,7 +151,7 @@ extension ShareUploadHarness {
 
     /// Taps Upload on a ready sheet and lets a clean pass hand off, ending started.
     func uploadCleanly(_ store: ShareUploadFeatureTests.Store, count: Int = 3, deferred: Int = 0) async {
-        await store.send(.uploadTapped) {
+        await store.send(.uploadButtonTapped) {
             $0.phase = .preparing
             $0.preparingTotal = count
         }

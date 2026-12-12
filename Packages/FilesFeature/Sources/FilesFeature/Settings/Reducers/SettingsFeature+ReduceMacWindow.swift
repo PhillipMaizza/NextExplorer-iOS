@@ -40,7 +40,7 @@ extension SettingsFeature {
             state.prompt = .discardChanges
             return .none
 
-        case .licensesTapped:
+        case .licensesButtonTapped:
             state.prompt = .licenses
             return .none
 

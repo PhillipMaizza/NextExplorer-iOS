@@ -26,7 +26,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.deleteTapped(photo))
+        await store.send(.deleteButtonTapped(photo))
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.item(photo), .checking)
         }
@@ -45,7 +45,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.deleteImpact = { _, _ in throw FilesClientError.network(TestFailure.offline) }
         }
 
-        await store.send(.deleteTapped(photo))
+        await store.send(.deleteButtonTapped(photo))
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.item(photo), .checking)
         }
@@ -188,7 +188,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZip = { _, _, _ in extracted }
         }
 
-        await store.send(.extractTapped(archive))
+        await store.send(.extractButtonTapped(archive))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -216,7 +216,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZipHere = { _, _, _ in [notes, photo] }
         }
 
-        await store.send(.extractHereTapped(archive))
+        await store.send(.extractHereButtonTapped(archive))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -247,7 +247,7 @@ struct BrowseDeleteAndArchiveTests {
             }
         }
 
-        await store.send(.extractTapped(archive, entryPaths: [SampleName.notesText]))
+        await store.send(.extractButtonTapped(archive, entryPaths: [SampleName.notesText]))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction
@@ -273,7 +273,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZip = { _, _, _ in throw FilesClientError.server(statusCode: 415) }
         }
 
-        await store.send(.extractTapped(BrowseFixtures.file(FilesFeatureTestValue.bundleName)))
+        await store.send(.extractButtonTapped(BrowseFixtures.file(FilesFeatureTestValue.bundleName)))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction

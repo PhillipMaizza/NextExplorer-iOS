@@ -48,7 +48,7 @@ public struct ThumbnailSettingsFeature {
         case sizeChanged(Int)
         case qualityChanged(Int)
         case concurrencyChanged(Int)
-        case saveTapped
+        case saveButtonTapped
         case saveResponse(Result<ThumbnailSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -121,7 +121,7 @@ public struct ThumbnailSettingsFeature {
                 state.errorMessage = nil
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 state.phase = .saving
                 state.errorMessage = nil

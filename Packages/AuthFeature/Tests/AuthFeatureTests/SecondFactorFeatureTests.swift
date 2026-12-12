@@ -96,11 +96,11 @@ struct SecondFactorFeatureTests {
     @Test("The toggle swaps the code mode both ways and clears the code")
     func toggleCodeMode() async {
         let store = store(state(code: "123"))
-        await store.send(.toggleCodeModeTapped) {
+        await store.send(.toggleCodeModeButtonTapped) {
             $0.codeMode = .recovery
             $0.code = ""
         }
-        await store.send(.toggleCodeModeTapped) { $0.codeMode = .authenticator }
+        await store.send(.toggleCodeModeButtonTapped) { $0.codeMode = .authenticator }
     }
 
     // MARK: - Opening and closing

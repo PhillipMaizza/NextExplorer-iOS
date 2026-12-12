@@ -13,29 +13,29 @@
             PadSelectionBar {
                 if store.selectionAvailability.canShareKept {
                     PadSelectionBarItem(L10n.PreviewToolbar.share, MenuIcon.systemShare.image) {
-                        store.send(.keptShareTapped(store.selectedItems))
+                        store.send(.keptShareButtonTapped(store.selectedItems))
                     }
                 } else if let single = store.selectionAvailability.single, store.selectionAvailability.canShare {
                     PadSelectionBarItem(L10n.Browse.actionShare, MenuIcon.shareLink.image) { onShareLink(single) }
                 }
                 if store.selectionAvailability.canTransfer, store.selectionAvailability.canMove {
                     PadSelectionBarItem(L10n.Browse.actionMove, MenuIcon.move.image) { store.send(
-                        .bulkMoveTapped,
+                        .bulkMoveButtonTapped,
                         animation: DSMotion.listDiff
                     ) }
                 }
                 if store.selectionAvailability.canTransfer {
                     PadSelectionBarItem(L10n.Browse.actionCopy, MenuIcon.copy.image) { store.send(
-                        .bulkCopyTapped,
+                        .bulkCopyButtonTapped,
                         animation: DSMotion.listDiff
                     ) }
                 }
                 if store.selectionAvailability.canKeepOffline, let action = store.selectionAvailability.offlineAction {
-                    PadSelectionBarItem(action.title, action.icon) { store.send(.bulkOfflineTapped) }
+                    PadSelectionBarItem(action.title, action.icon) { store.send(.bulkOfflineButtonTapped) }
                 }
                 if store.selectionAvailability.canDelete {
                     PadSelectionBarItem(L10n.Browse.actionDelete, MenuIcon.delete.image, role: .destructive) {
-                        store.send(.bulkDeleteTapped)
+                        store.send(.bulkDeleteButtonTapped)
                     }
                 }
                 BrowseSelectionActionsMenu(store: store, onShareLink: onShareLink)

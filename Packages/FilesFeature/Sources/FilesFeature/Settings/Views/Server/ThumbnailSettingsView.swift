@@ -31,7 +31,7 @@ struct ThumbnailSettingsView: View {
                     }
 
                     DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.isSaving) {
-                        store.send(.saveTapped)
+                        store.send(.saveButtonTapped)
                     }
                     .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)

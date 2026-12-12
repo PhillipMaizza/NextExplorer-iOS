@@ -35,8 +35,8 @@ public struct UploadDefaultsFeature {
 
     public enum Action: Equatable, Sendable {
         case onAppear
-        case chooseFolderTapped
-        case askEachTimeTapped
+        case chooseFolderButtonTapped
+        case askEachTimeButtonTapped
         case shouldUploadWithoutAskingChanged(Bool)
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
     }
@@ -52,7 +52,7 @@ public struct UploadDefaultsFeature {
                 state.defaults = uploadDefaults.load(state.accountID)
                 return .none
 
-            case .chooseFolderTapped:
+            case .chooseFolderButtonTapped:
                 state.folderPicker = DestinationPickerFeature.State(
                     serverURL: state.serverURL,
                     uploadStartingAt: state.defaults.folderPath ?? ""
@@ -71,7 +71,7 @@ public struct UploadDefaultsFeature {
             case .folderPicker:
                 return .none
 
-            case .askEachTimeTapped:
+            case .askEachTimeButtonTapped:
                 state.defaults = UploadDefaults()
                 return save(state)
 

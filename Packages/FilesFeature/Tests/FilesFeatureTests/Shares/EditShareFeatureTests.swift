@@ -133,7 +133,7 @@ struct EditShareFeatureTests {
             }
         }
 
-        await store.send(.saveTapped) { $0.stage = .saving }
+        await store.send(.saveButtonTapped) { $0.stage = .saving }
         gate.open()
         await store.receive(\.saveResponse.success) {
             $0.stage = .editing
@@ -159,7 +159,7 @@ struct EditShareFeatureTests {
             $0.date = .constant(fixedNow)
         }
 
-        await store.send(.saveTapped) {
+        await store.send(.saveButtonTapped) {
             $0.fieldError = .pastExpiration
         }
     }
@@ -175,7 +175,7 @@ struct EditShareFeatureTests {
             $0.filesClient.updateShareLink = { _, _, _ in throw FilesClientError.server(statusCode: 403) }
         }
 
-        await store.send(.saveTapped) { $0.stage = .saving }
+        await store.send(.saveButtonTapped) { $0.stage = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.stage = .editing
             $0.errorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -196,7 +196,7 @@ struct EditShareFeatureTests {
             $0.calendar = Calendar(identifier: .gregorian)
         }
 
-        await store.send(.expiryDaysTapped(7)) {
+        await store.send(.expiryDaysButtonTapped(7)) {
             $0.expiryPreset = .custom
             $0.expiresAt = fixedNow.addingTimeInterval(7 * 24 * 60 * 60)
         }

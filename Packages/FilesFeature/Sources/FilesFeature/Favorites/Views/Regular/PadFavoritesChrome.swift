@@ -57,11 +57,11 @@
                 offlineAction: state.selectedOfflineAction,
                 canRemove: state.dataSource == .live,
                 onToggleSelectMode: { self.send(.selectModeToggled, animation: DSMotion.selectModeStep) },
-                onSelectAll: { self.send(.selectAllTapped) },
-                onDeselectAll: { self.send(.deselectAllTapped) },
+                onSelectAll: { self.send(.selectAllButtonTapped) },
+                onDeselectAll: { self.send(.deselectAllButtonTapped) },
                 onPreferenceToggle: { self.send(.preferenceToggled($0, $1)) },
-                onBulkOffline: { self.send(.bulkOfflineTapped) },
-                onBulkRemove: { self.send(.bulkRemoveTapped) },
+                onBulkOffline: { self.send(.bulkOfflineButtonTapped) },
+                onBulkRemove: { self.send(.bulkRemoveButtonTapped) },
                 isGrid: isGrid
             )
         }

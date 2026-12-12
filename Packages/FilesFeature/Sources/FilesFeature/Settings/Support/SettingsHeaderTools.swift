@@ -24,22 +24,22 @@ enum SettingsHeaderTap: Equatable {
 
     var action: SettingsFeature.Action {
         switch self {
-        case .newToken: .security(.apiTokens(.presented(.newTokenTapped)))
-        case .serverSave: .admin(.serverDetails(.presented(.updateTapped)))
-        case .thumbnailsSave: .admin(.thumbnailSettings(.presented(.saveTapped)))
-        case .addAccessRule: .admin(.accessRules(.presented(.addRuleTapped)))
-        case .accessRulesSave: .admin(.accessRules(.presented(.saveTapped)))
-        case .uploadsSave: .admin(.uploadSettings(.presented(.saveTapped)))
-        case .ffmpegSave: .admin(.ffmpegSettings(.presented(.saveTapped)))
-        case .searchIndexDiscard: .admin(.searchIndexSettings(.presented(.discardTapped)))
-        case .searchIndexSave: .admin(.searchIndexSettings(.presented(.saveTapped)))
-        case .folderSizeDiscard: .admin(.folderSizeSettings(.presented(.discardTapped)))
-        case .folderSizeSave: .admin(.folderSizeSettings(.presented(.saveTapped)))
-        case .activityClear: .admin(.activityLog(.presented(.clearTapped)))
-        case .activitySave: .admin(.activityLog(.presented(.saveSettingsTapped)))
-        case .createUser: .admin(.userManagement(.presented(.createUserTapped)))
-        case .trashMaintenance: .admin(.trashSettings(.presented(.maintenanceTapped)))
-        case .trashSave: .admin(.trashSettings(.presented(.saveTapped)))
+        case .newToken: .security(.apiTokens(.presented(.newTokenButtonTapped)))
+        case .serverSave: .admin(.serverDetails(.presented(.updateButtonTapped)))
+        case .thumbnailsSave: .admin(.thumbnailSettings(.presented(.saveButtonTapped)))
+        case .addAccessRule: .admin(.accessRules(.presented(.addRuleButtonTapped)))
+        case .accessRulesSave: .admin(.accessRules(.presented(.saveButtonTapped)))
+        case .uploadsSave: .admin(.uploadSettings(.presented(.saveButtonTapped)))
+        case .ffmpegSave: .admin(.ffmpegSettings(.presented(.saveButtonTapped)))
+        case .searchIndexDiscard: .admin(.searchIndexSettings(.presented(.discardButtonTapped)))
+        case .searchIndexSave: .admin(.searchIndexSettings(.presented(.saveButtonTapped)))
+        case .folderSizeDiscard: .admin(.folderSizeSettings(.presented(.discardButtonTapped)))
+        case .folderSizeSave: .admin(.folderSizeSettings(.presented(.saveButtonTapped)))
+        case .activityClear: .admin(.activityLog(.presented(.clearButtonTapped)))
+        case .activitySave: .admin(.activityLog(.presented(.saveSettingsButtonTapped)))
+        case .createUser: .admin(.userManagement(.presented(.createUserButtonTapped)))
+        case .trashMaintenance: .admin(.trashSettings(.presented(.maintenanceButtonTapped)))
+        case .trashSave: .admin(.trashSettings(.presented(.saveButtonTapped)))
         }
     }
 

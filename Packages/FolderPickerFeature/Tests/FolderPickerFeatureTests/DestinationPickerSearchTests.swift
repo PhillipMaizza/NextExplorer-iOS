@@ -33,7 +33,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
         }
         #expect(searchScope.value == SampleName.media)
 
-        await store.send(.searchResultTapped(summerFolderResult(path: TestPath.mediaPhotos2024))) {
+        await store.send(.searchResultButtonTapped(summerFolderResult(path: TestPath.mediaPhotos2024))) {
             $0.searchQuery = ""
             $0.searchResults = []
             $0.searchPhase = .idle

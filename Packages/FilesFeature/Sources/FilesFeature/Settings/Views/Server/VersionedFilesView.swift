@@ -70,7 +70,7 @@ struct VersionedFilesView: View {
             }
         }
         DSButton(L10n.VersionedFiles.refresh, icon: IconKit.retry, style: .secondary, isLoading: store.isReloading) {
-            store.send(.refreshTapped)
+            store.send(.refreshButtonTapped)
         }
         .formActionAlignment()
         Card(L10n.VersionedFiles.stateHeader) {
@@ -167,11 +167,11 @@ struct VersionedFilesView: View {
                 count == 0 ? L10n.VersionedFiles.deleteSelectedNone : L10n.VersionedFiles.deleteSelected(count),
                 style: .secondary
             ) {
-                store.send(.deleteSelectedTapped(fileID: file.id))
+                store.send(.deleteSelectedButtonTapped(fileID: file.id))
             }
             .disabled(count == 0 || store.isWorking)
             DSButton(L10n.VersionedFiles.deleteAll, icon: IconKit.delete, style: .failure, isLoading: store.isWorking) {
-                store.send(.deleteAllTapped(fileID: file.id))
+                store.send(.deleteAllButtonTapped(fileID: file.id))
             }
             .disabled(store.isWorking)
         } else {
@@ -190,11 +190,11 @@ struct VersionedFilesView: View {
                     .type(.body3(.regular), style: .secondary)
                 HStack(spacing: ServerSettingsMetrics.rowSpacing) {
                     DSButton(L10n.VersionedFiles.previous, style: .secondary) {
-                        store.send(.previousPageTapped)
+                        store.send(.previousPageButtonTapped)
                     }
                     .disabled(!page.hasPrevious || store.isReloading)
                     DSButton(L10n.VersionedFiles.next, style: .secondary) {
-                        store.send(.nextPageTapped)
+                        store.send(.nextPageButtonTapped)
                     }
                     .disabled(!page.hasNext || store.isReloading)
                 }

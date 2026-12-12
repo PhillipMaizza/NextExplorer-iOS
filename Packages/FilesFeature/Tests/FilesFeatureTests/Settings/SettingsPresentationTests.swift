@@ -50,7 +50,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
         ),
         PresentCase(
             description: "account settings",
-            tap: .accountSettingsTapped,
+            tap: .accountSettingsButtonTapped,
             dismiss: .categoryPathChanged([]),
             present: { state, _ in state.categoryPath = [.accounts] },
             clear: { $0.categoryPath = [] }

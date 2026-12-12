@@ -35,11 +35,11 @@ extension UserVolumesFeature {
 
     func reduceVolumeSheet(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .addVolumeTapped:
+        case .addVolumeButtonTapped:
             state.sheet = VolumeSheetState(userID: state.userID, otherVolumes: Array(state.volumes))
             return .none
 
-        case let .editVolumeTapped(volume):
+        case let .editVolumeButtonTapped(volume):
             state.sheet = VolumeSheetState(
                 userID: volume.userId,
                 editingVolumeID: volume.id,
@@ -98,7 +98,7 @@ extension UserVolumesFeature {
 
     func reduceVolumeSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .volumeSubmitTapped:
+        case .volumeSubmitButtonTapped:
             guard let sheet = state.sheet, sheet.isSubmitEnabled else { return .none }
             state.sheet?.isSubmitting = true
             state.sheet?.errorMessage = nil
@@ -138,7 +138,7 @@ extension UserVolumesFeature {
 
     func reduceVolumeRemoval(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .removeVolumeTapped(volume):
+        case let .removeVolumeButtonTapped(volume):
             state.volumeToRemove = volume
             return .none
 

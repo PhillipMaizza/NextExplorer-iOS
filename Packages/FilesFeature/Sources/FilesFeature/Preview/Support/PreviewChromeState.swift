@@ -48,7 +48,7 @@ public enum GalleryAction: Equatable, Sendable {
     case appeared(FileItem)
     case controlsToggled
     case controlsRevealed
-    case playTapped(FileItem.ID)
+    case playButtonTapped(FileItem.ID)
     case playbackStopped
     case itemOpened(FileItem?)
 }

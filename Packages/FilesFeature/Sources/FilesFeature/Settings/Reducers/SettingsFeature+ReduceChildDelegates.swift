@@ -33,7 +33,8 @@ extension SettingsFeature {
             .send(.delegate(.offlineRootsRemoved))
 
         case .macCategorySelected, .categoryLeft, .selectionDiscardConfirmed, .selectionDiscardCancelled,
-             .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesTapped, .promptDismissed:
+             .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesButtonTapped,
+             .promptDismissed:
             reduceMacWindow(&state, action)
 
         case .serverInfo, .preferences, .storage, .offline, .security, .account, .admin:

@@ -192,7 +192,7 @@ struct BrowseTabFeatureTests {
         "What a screen asks of the app shell bubbles up, from the root and from a pushed screen alike",
         arguments: [
             Bubble(fromScreen: .favoritesChanged, upward: .favoritesChanged),
-            Bubble(fromScreen: .openDownloadsTapped, upward: .openDownloadsTapped),
+            Bubble(fromScreen: .openDownloadsButtonTapped, upward: .openDownloadsButtonTapped),
             Bubble(fromScreen: .goToSharedTab, upward: .goToSharedTab),
             Bubble(
                 fromScreen: .uploadRequested([BrowseFixtures.upload]),

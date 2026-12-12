@@ -72,7 +72,7 @@
                         store.send(retryControl.action)
                     }
                 },
-                onCancel: { store.send(.cancelTapped) },
+                onCancel: { store.send(.cancelButtonTapped) },
                 onConfirm: {
                     if let confirmControl {
                         store.send(confirmControl.action)
@@ -164,7 +164,7 @@
                                     .help(store.destination)
                             }
                             Button(store.folderButtonTitle) {
-                                store.send(.chooseFolderTapped)
+                                store.send(.chooseFolderButtonTapped)
                             }
                             .disabled(store.phase != .ready)
                             .accessibilityLabel(L10n.ShareUpload.folderLabel)

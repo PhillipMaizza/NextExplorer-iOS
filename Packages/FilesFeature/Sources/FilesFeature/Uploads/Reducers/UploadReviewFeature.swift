@@ -119,12 +119,12 @@ public struct UploadReviewFeature {
         case stagingBatchFinished(requested: Int, staged: Int)
         case pickerChanged(Picker?)
         case previewChanged(PickedFile.ID?)
-        case pathTapped
+        case pathButtonTapped
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
-        case removeFileTapped(id: PickedFile.ID)
-        case uploadTapped
-        case cancelTapped
-        case confirmCancelTapped
+        case removeFileButtonTapped(id: PickedFile.ID)
+        case uploadButtonTapped
+        case cancelButtonTapped
+        case confirmCancelButtonTapped
         case cancelConfirmationDismissed
         case delegate(Delegate)
 
@@ -203,7 +203,7 @@ public struct UploadReviewFeature {
                 state.previewedFileID = id
                 return .none
 
-            case .pathTapped:
+            case .pathButtonTapped:
                 state.folderPicker = DestinationPickerFeature.State(
                     serverURL: state.serverURL,
                     uploadStartingAt: state.destination,
@@ -223,7 +223,7 @@ public struct UploadReviewFeature {
             case .folderPicker:
                 return .none
 
-            case let .removeFileTapped(id):
+            case let .removeFileButtonTapped(id):
                 let removed = state.files[id: id]?.fileURL
                 state.files.remove(id: id)
                 let uploadStaging = uploadStaging
@@ -235,18 +235,18 @@ public struct UploadReviewFeature {
                 }
                 return discardEffect
 
-            case .uploadTapped:
+            case .uploadButtonTapped:
                 guard state.canUpload else { return .none }
                 return .send(.delegate(.confirmed(files: Array(state.files), destination: state.destination)))
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 guard state.files.isEmpty, !state.isPreparing else {
                     state.isConfirmingCancel = true
                     return .none
                 }
                 return .send(.delegate(.cancelled))
 
-            case .confirmCancelTapped:
+            case .confirmCancelButtonTapped:
                 state.isConfirmingCancel = false
                 return .send(.delegate(.cancelled))
 

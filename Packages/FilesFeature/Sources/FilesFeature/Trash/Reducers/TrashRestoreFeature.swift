@@ -52,9 +52,9 @@ public struct TrashRestoreFeature {
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
         case shareChoiceMade(ShareLinkChoice)
         case shareChoiceDismissed
-        case cancelTapped
+        case cancelButtonTapped
         case progressed(Double)
-        case undoTapped
+        case undoButtonTapped
         case undoResponse(Result<DeleteOutcome, FilesClientError>)
         case response(Result<TrashActionResult, FilesClientError>)
         case delegate(Delegate)
@@ -109,7 +109,7 @@ public struct TrashRestoreFeature {
                 state.awaitingShareChoice = nil
                 return .none
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 // Closing the request stops the server; what had not started stays in the trash.
                 guard state.isRestoring else { return .none }
                 state.phase = .idle
@@ -130,7 +130,7 @@ public struct TrashRestoreFeature {
                 )
                 return .send(.delegate(.finished))
 
-            case .undoTapped:
+            case .undoButtonTapped:
                 guard !state.isRestoring, !state.undoable.isEmpty else { return .none }
                 let items = state.undoable
                 state.undoable = []

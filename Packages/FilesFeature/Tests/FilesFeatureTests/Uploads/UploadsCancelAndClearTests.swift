@@ -27,9 +27,9 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             $0.jobs = [job(TestFile.aText, 0, .queued), job(TestFile.bText, 1, .queued)]
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.send(.cancelJobTapped(id: UUID(0))) { $0.jobs[id: UUID(0)] = nil }
+        await store.send(.cancelJobButtonTapped(id: UUID(0))) { $0.jobs[id: UUID(0)] = nil }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 1) }
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText)])
@@ -41,7 +41,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             [job(TestFile.aText, 0, .failed(TestAccount.rejectedPassword))]
         ))
 
-        await store.send(.cancelJobTapped(id: UUID(0))) {
+        await store.send(.cancelJobButtonTapped(id: UUID(0))) {
             $0.jobs = []
         }
         await store.receive(\.startNextIfIdle)
@@ -54,7 +54,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     func cancellingTheLastPendingJobAfterSomeFinishedStillReportsTheFinishedFiles() async {
         let store = makeStore(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading)]))
 
-        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs[id: UUID(1)] = nil }
+        await store.send(.cancelJobButtonTapped(id: UUID(1))) { $0.jobs[id: UUID(1)] = nil }
         await store.receive(\.startNextIfIdle)
         await store.receive(.delegate(.queueFinished(
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
@@ -77,9 +77,9 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             }
         )
 
-        await store.send(.cancelJobTapped(id: UUID(1))) { $0.jobs[id: UUID(1)] = nil }
+        await store.send(.cancelJobButtonTapped(id: UUID(1))) { $0.jobs[id: UUID(1)] = nil }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 2) }
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
         await store.receive(.delegate(.queueFinished(
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
         )))
@@ -93,7 +93,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .uploading), job(TestFile.cText, 2, .queued),
         ]))
 
-        await store.send(.cancelAllTapped) {
+        await store.send(.cancelAllButtonTapped) {
             $0.jobs = []
         }
         await store.receive(.delegate(.queueFinished(
@@ -108,7 +108,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     func cancelAllWithNothingFinishedStaysQuiet() async {
         let store = makeStore(state([job(TestFile.dText, 0, .uploading)]))
 
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
 
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
@@ -119,7 +119,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
     func cancelAllOnAQueueThatAlreadyAnnouncedItselfDoesNotAnnounceItAgain() async {
         let store = makeStore(state([job(TestFile.aText, 0, .completed)]))
 
-        await store.send(.cancelAllTapped) { $0.jobs = [] }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
 
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
@@ -131,7 +131,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
             [job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .failed(TestAccount.rejectedPassword))]
         ))
 
-        await store.send(.clearFinishedTapped) {
+        await store.send(.clearFinishedButtonTapped) {
             $0.jobs = []
         }
         await store.receive(\.delegate.queueEmptied)
@@ -144,7 +144,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         let failed = job(TestFile.bText, 1, .failed(TestAccount.rejectedPassword))
         let store = makeStore(state([job(TestFile.aText, 0, .completed), failed]))
 
-        await store.send(.clearCompletedTapped) { $0.jobs = [failed] }
+        await store.send(.clearCompletedButtonTapped) { $0.jobs = [failed] }
         await store.finish()
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }
@@ -154,7 +154,7 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         let running = job(TestFile.bText, 1, .uploading)
         let store = makeStore(state([job(TestFile.aText, 0, .completed), running]))
 
-        await store.send(.clearFinishedTapped) { $0.jobs = [running] }
+        await store.send(.clearFinishedButtonTapped) { $0.jobs = [running] }
         await store.finish()
         #expect(discarded.value == [fileURL(TestFile.aText)])
     }

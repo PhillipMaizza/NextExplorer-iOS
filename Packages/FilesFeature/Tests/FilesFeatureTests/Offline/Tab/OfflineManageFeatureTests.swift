@@ -78,7 +78,7 @@ struct OfflineManageFeatureTests {
         let offline = offlineStore()
         let store = loadedStore(offline: offline)
 
-        await store.send(.removeTapped(path: TestFolder.docs)) {
+        await store.send(.removeButtonTapped(path: TestFolder.docs)) {
             $0.removal = OfflineRemovalRequest(paths: [TestFolder.docs], names: [TestFolder.docs])
         }
 
@@ -91,7 +91,7 @@ struct OfflineManageFeatureTests {
         let offline = offlineStore()
         let store = loadedStore(offline: offline)
 
-        await store.send(.removeTapped(path: TestFolder.docs)) {
+        await store.send(.removeButtonTapped(path: TestFolder.docs)) {
             $0.removal = OfflineRemovalRequest(paths: [TestFolder.docs], names: [TestFolder.docs])
         }
         await store.send(.removeConfirmed) {
@@ -110,7 +110,7 @@ struct OfflineManageFeatureTests {
         let offline = offlineStore()
         let store = loadedStore(offline: offline)
 
-        await store.send(.removeTapped(path: TestFolder.docs)) {
+        await store.send(.removeButtonTapped(path: TestFolder.docs)) {
             $0.removal = OfflineRemovalRequest(paths: [TestFolder.docs], names: [TestFolder.docs])
         }
         await store.send(.removeCancelled) { $0.removal = nil }
@@ -125,7 +125,7 @@ struct OfflineManageFeatureTests {
         let store = loadedStore(offline: offline)
         let paths = [TestFolder.docs, TestFile.aPhoto]
 
-        await store.send(.removeSelectionTapped(paths: paths)) {
+        await store.send(.removeSelectionButtonTapped(paths: paths)) {
             $0.removal = OfflineRemovalRequest(paths: paths, names: [TestFolder.docs, TestFile.aPhoto])
         }
         await store.send(.removeConfirmed) {
@@ -142,7 +142,7 @@ struct OfflineManageFeatureTests {
     func removingAPathThatIsNotListedAsksNothing() async {
         let store = loadedStore(offline: offlineStore())
 
-        await store.send(.removeTapped(path: TestFolder.elsewhere))
+        await store.send(.removeButtonTapped(path: TestFolder.elsewhere))
         await store.send(.removeConfirmed)
     }
 }

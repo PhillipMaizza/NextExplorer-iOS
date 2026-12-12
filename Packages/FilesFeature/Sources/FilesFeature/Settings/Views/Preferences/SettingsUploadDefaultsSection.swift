@@ -20,7 +20,7 @@ struct SettingsUploadDefaultsSection: View {
                     icon: IconKit.folder,
                     accessory: .detail(store.folderTitle)
                 ) {
-                    store.send(.chooseFolderTapped)
+                    store.send(.chooseFolderButtonTapped)
                 }
                 DSToggleRow(
                     title: L10n.Settings.uploadDefaultsWithoutAsking,
@@ -29,7 +29,7 @@ struct SettingsUploadDefaultsSection: View {
                 )
                 .disabled(!store.hasFolder)
                 if store.hasFolder {
-                    Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeTapped) }
+                    Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeButtonTapped) }
                         .type(.body2(.regular), style: .secondary)
                 }
             } header: {

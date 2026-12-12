@@ -97,7 +97,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         state.selectedFilePath = picked.id
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: picked.id)))
     }
 
@@ -109,7 +109,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
 
-        await store.send(.folderTapped(folder(SampleName.documents))) {
+        await store.send(.folderButtonTapped(folder(SampleName.documents))) {
             $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.selectedFilePath = nil
@@ -123,7 +123,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
     func confirmWithNoPickedFileSendsNothing() async {
         let store = TestStore(initialState: loadedState()) { DestinationPickerFeature() }
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
     }
 
     @Test
@@ -152,7 +152,7 @@ struct DestinationPickerReplaceTests: DestinationPickerTestHelpers {
         }
         let hit = SearchResultItem(name: TestFile.bText, path: SampleName.documents, kind: TestKind.text)
 
-        await store.send(.searchResultTapped(hit)) {
+        await store.send(.searchResultButtonTapped(hit)) {
             $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.searchQuery = ""

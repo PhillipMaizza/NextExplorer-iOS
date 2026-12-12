@@ -20,7 +20,7 @@ extension BrowseFeature {
             state.fileActionErrorMessage = error.userMessage
             return .send(.delegate(.directoryContentsChanged))
 
-        case .duplicateSelectionTapped:
+        case .duplicateSelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canDuplicate else { return .none }
             let retry = TransferRetry(
@@ -32,15 +32,15 @@ extension BrowseFeature {
             )
             return retry.items.isEmpty ? .none : .send(.transfer(.perform(retry)))
 
-        case .deleteSelectionTapped:
+        case .deleteSelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canDelete else { return .none }
-            return items.count == 1 ? .send(.deleteTapped(items[0])) : .send(.bulkDeleteTapped)
+            return items.count == 1 ? .send(.deleteButtonTapped(items[0])) : .send(.bulkDeleteButtonTapped)
 
-        case .renameSelectionTapped:
+        case .renameSelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canRename else { return .none }
-            return .send(.renameTapped(items[0]))
+            return .send(.renameButtonTapped(items[0]))
 
         default:
             return reduceDropAndInfoSelection(&state, action)
@@ -58,7 +58,7 @@ extension BrowseFeature {
                 items: Array(items), destination: folder.id, operation: .move, shouldClearClipboard: false
             ))
 
-        case .infoSelectionTapped:
+        case .infoSelectionButtonTapped:
             if state.isSearching {
                 guard !state.isInspectorOpen else { return .send(.inspector(.infoDismissed)) }
                 return .send(.inspector(.searchPanelOpened))
@@ -77,7 +77,7 @@ extension BrowseFeature {
             if state.infoItem?.id == item.id {
                 return .send(.inspector(.infoDismissed))
             }
-            return .send(.inspector(.infoTapped(item)))
+            return .send(.inspector(.infoButtonTapped(item)))
 
         default:
             return reduceTransferDelegates(&state, action)
@@ -109,7 +109,7 @@ extension BrowseFeature {
         case let .transfer(.delegate(.destinationChosen(retry))):
             return runTransfer(state, retry)
 
-        case .retryTransferTapped:
+        case .retryTransferButtonTapped:
             guard let retry = state.transfer.phase.retry else { return .none }
             return runTransfer(state, retry)
 

@@ -47,7 +47,7 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let store = store(calls: calls)
             await becomeReady(store)
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
             await store.receive(.delegate(.close(completed: false)))
             #expect(store.state.phase == .ready)
             #expect(calls.all.isEmpty)
@@ -77,14 +77,14 @@ extension ShareUploadFeatureTests {
                 $0.continuousClock = TestClock()
             }
             await becomeReady(store, count: 2, folder: SampleName.photos)
-            await store.send(.uploadTapped) {
+            await store.send(.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 2
             }
             var iterator = entered.makeAsyncIterator()
             await iterator.next()
 
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
             await store.receive(.delegate(.close(completed: false)))
             await store.finish()
             #expect(wasCancelled.value, "the in flight preparation was cancelled, not left running")
@@ -104,7 +104,7 @@ extension ShareUploadFeatureTests {
                 report: PreparationReport(stagedCount: 1, failures: failures)
             )
             await becomeReady(store, folder: SampleName.photos)
-            await store.send(.uploadTapped) {
+            await store.send(.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
             }
@@ -113,7 +113,7 @@ extension ShareUploadFeatureTests {
                 $0.stagedCount = 1
                 $0.failures = failures
             }
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
             await store.receive(.delegate(.close(completed: false)))
             await store.finish()
             #expect(calls.all == [
@@ -132,7 +132,7 @@ extension ShareUploadFeatureTests {
                 report: PreparationReport(stagedCount: 1, failures: failures)
             )
             await becomeReady(store, folder: SampleName.photos)
-            await store.send(.uploadTapped) {
+            await store.send(.uploadButtonTapped) {
                 $0.phase = .preparing
                 $0.preparingTotal = 3
             }
@@ -155,7 +155,7 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let store = handingOffStore(calls: calls)
 
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
             await store.send(.viewDisappeared)
             await store.finish()
 
@@ -167,7 +167,7 @@ extension ShareUploadFeatureTests {
         func theHandOffResultStillLandsAfterAnIgnoredClose() async {
             let calls = Calls()
             let store = handingOffStore(calls: calls)
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
 
             await store.send(.uploadResponse(.success(3))) { $0.phase = .started }
             await store.send(.viewDisappeared)
@@ -180,9 +180,9 @@ extension ShareUploadFeatureTests {
             let calls = Calls()
             let store = handingOffStore(calls: calls)
 
-            await store.send(.uploadReadyTapped)
-            await store.send(.uploadTapped)
-            await store.send(.retryTapped)
+            await store.send(.uploadReadyButtonTapped)
+            await store.send(.uploadButtonTapped)
+            await store.send(.retryButtonTapped)
 
             #expect(calls.all.isEmpty)
             #expect(store.state.phase == .handingOff)
@@ -245,7 +245,7 @@ extension ShareUploadFeatureTests {
             await becomeReady(store, folder: SampleName.photos)
             await uploadCleanly(store)
 
-            await store.send(.cancelTapped)
+            await store.send(.cancelButtonTapped)
             await store.receive(.delegate(.close(completed: true)))
             await clock.advance(by: Self.longerThanAnyCloseDelay)
             await store.finish()

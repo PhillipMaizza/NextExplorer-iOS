@@ -21,9 +21,9 @@ extension OfflineTabView {
                 isSelecting: store.isSelecting,
                 isSelected: store.selectedDownloadIDs.contains(download.id),
                 onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
-                onPreview: { store.send(.savedFile(.downloadPreviewTapped(download))) },
-                onDelete: { store.send(.savedFile(.deleteTapped(download))) },
-                onRename: { store.send(.savedFile(.renameTapped(download))) }
+                onPreview: { store.send(.savedFile(.downloadPreviewButtonTapped(download))) },
+                onDelete: { store.send(.savedFile(.deleteButtonTapped(download))) },
+                onRename: { store.send(.savedFile(.renameButtonTapped(download))) }
             )
         }
     }
@@ -100,7 +100,7 @@ extension OfflineTabView {
     }
 
     func removePinned(path: String) {
-        offlineStore.send(.removeTapped(path: path), animation: DSMotion.listDiff)
+        offlineStore.send(.removeButtonTapped(path: path), animation: DSMotion.listDiff)
     }
 
     var dragToSelect: OfflineTabDragToSelect {
@@ -126,9 +126,9 @@ extension OfflineTabView {
                 isSelecting: store.isSelecting,
                 isSelected: store.selectedDownloadIDs.contains(download.id),
                 onToggleSelection: { store.send(.itemSelectionToggled(download.id)) },
-                onPreview: { store.send(.savedFile(.downloadPreviewTapped(download))) },
-                onDelete: { store.send(.savedFile(.deleteTapped(download))) },
-                onRename: { store.send(.savedFile(.renameTapped(download))) }
+                onPreview: { store.send(.savedFile(.downloadPreviewButtonTapped(download))) },
+                onDelete: { store.send(.savedFile(.deleteButtonTapped(download))) },
+                onRename: { store.send(.savedFile(.renameButtonTapped(download))) }
             )
         }
     }
@@ -153,7 +153,7 @@ extension OfflineTabView {
             pinned: displayedPinned,
             saved: store.displayedDownloads,
             favorites: favorites,
-            onPreview: { store.send(.savedFile(.downloadPreviewTapped($0))) }
+            onPreview: { store.send(.savedFile(.downloadPreviewButtonTapped($0))) }
         )
         #if os(iOS)
         .previewZoom(zoom)

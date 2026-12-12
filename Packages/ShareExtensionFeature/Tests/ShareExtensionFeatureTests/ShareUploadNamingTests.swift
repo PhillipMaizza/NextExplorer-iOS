@@ -82,7 +82,7 @@ extension ShareUploadFeatureTests {
             let store = await readyStore(renames: renames)
             await store.send(.nameChanged(index: 1, name)) { $0.names[1].text = name }
             #expect(!store.state.canUpload)
-            await store.send(.uploadTapped)
+            await store.send(.uploadButtonTapped)
             #expect(renames.value.isEmpty)
         }
 

@@ -29,7 +29,7 @@ extension OfflineDownloadsRunTests {
         _ = await iterator.next()
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
 
-        await run.store.send(.cancelTapped).finish()
+        await run.store.send(.cancelButtonTapped).finish()
         await task.finish()
         #expect(offline.pinnedRoots().isEmpty)
         #expect(run.phase == .idle)
@@ -54,7 +54,7 @@ extension OfflineDownloadsRunTests {
         var iterator = startedStream.stream.makeAsyncIterator()
         _ = await iterator.next()
 
-        await run.store.send(.cancelTapped).finish()
+        await run.store.send(.cancelButtonTapped).finish()
         await task.finish()
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "Old", isDirectory: true)])

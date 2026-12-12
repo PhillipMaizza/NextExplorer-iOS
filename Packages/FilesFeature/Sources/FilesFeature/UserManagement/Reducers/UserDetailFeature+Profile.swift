@@ -53,7 +53,7 @@ extension UserDetailFeature {
 
     func reduceProfile(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .saveProfileTapped:
+        case .saveProfileButtonTapped:
             guard state.isProfileSaveEnabled else { return .none }
             state.running.insert(.savingProfile)
             state.errorMessage = nil

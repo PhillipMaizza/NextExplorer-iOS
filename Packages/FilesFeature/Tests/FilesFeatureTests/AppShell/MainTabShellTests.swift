@@ -79,7 +79,7 @@ struct MainTabShellTests: MainTabTestSupport {
             .uploads,
             .downloads,
         ] }
-        await store.send(.transfers(.transferToastShowAllTapped(.uploads))) {
+        await store.send(.transfers(.transferToastShowAllButtonTapped(.uploads))) {
             $0.transfers.closedTransfers = [.downloads]
             $0.transfers.transferSheet = .uploads
         }
@@ -171,7 +171,7 @@ struct MainTabShellTests: MainTabTestSupport {
                 )
             }
 
-            await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [finished] }
+            await store.send(.uploads(.cancelJobButtonTapped(id: UUID(1)))) { $0.uploads.jobs = [finished] }
             await store.receive(\.uploads.startNextIfIdle)
             await store.receive(\.uploads.delegate)
             await store.receive(\.transfers.queueActivityChanged)
@@ -203,7 +203,7 @@ struct MainTabShellTests: MainTabTestSupport {
                 )
             }
 
-            await store.send(.uploads(.cancelJobTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
+            await store.send(.uploads(.cancelJobButtonTapped(id: UUID(1)))) { $0.uploads.jobs = [] }
             await store.receive(\.uploads.startNextIfIdle)
             await store.receive(\.uploads.delegate.queueEmptied)
             await store.receive(\.transfers.queueActivityChanged)
@@ -220,7 +220,7 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.finder = FinderClient(reveal: { url in revealed.withValue { $0.append(url) } })
             }
 
-            await store.send(.transfers(.savedDownloadRevealTapped))
+            await store.send(.transfers(.savedDownloadRevealButtonTapped))
             await store.finish()
             #expect(revealed.value == [saved])
         }

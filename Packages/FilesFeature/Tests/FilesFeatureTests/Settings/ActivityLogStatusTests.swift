@@ -78,7 +78,7 @@ struct ActivityLogStatusTests {
         .unavailable,
         .saving,
     ])
-    func saveTapped(from: Status) async {
+    func saveButtonTapped(from: Status) async {
         var state = state(from)
         state.loadedSettings = activity
         state.draft.retentionText = String(Constants.retentionDays)
@@ -91,11 +91,11 @@ struct ActivityLogStatusTests {
         }
 
         guard from == .ready else {
-            await store.send(.saveSettingsTapped)
+            await store.send(.saveSettingsButtonTapped)
             #expect(patches.value.isEmpty)
             return
         }
-        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
+        await store.send(.saveSettingsButtonTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.failure) {
             $0.settingsStatus = .ready
             $0.settingsError = L10n.Error.offline

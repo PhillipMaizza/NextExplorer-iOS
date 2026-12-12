@@ -56,10 +56,10 @@ struct BrowseSelectionTests {
     func selectAllTappedSelectsEveryDisplayedItem() async {
         let store = BrowseFixtures.store(selectingState())
 
-        await store.send(.selectAllTapped) {
+        await store.send(.selectAllButtonTapped) {
             $0.selectedItemIDs = [folder.id, file.id]
         }
-        await store.send(.deselectAllTapped) {
+        await store.send(.deselectAllButtonTapped) {
             $0.selectedItemIDs = []
         }
     }
@@ -67,7 +67,7 @@ struct BrowseSelectionTests {
     // MARK: Bulk delete
 
     @Test("Bulk delete and bulk download with nothing selected do nothing", arguments: [
-        BrowseFeature.Action.bulkDeleteTapped, .bulkDownloadTapped,
+        BrowseFeature.Action.bulkDeleteButtonTapped, .bulkDownloadButtonTapped,
     ])
     func bulkActionsWithAnEmptySelectionDoNothing(action: BrowseFeature.Action) async {
         var state = selectingState()
@@ -94,7 +94,7 @@ struct BrowseSelectionTests {
             }
         }
 
-        await store.send(.bulkDeleteTapped)
+        await store.send(.bulkDeleteButtonTapped)
         await store.receive(\.delete.deleteRequested) {
             $0.delete.phase = .confirming(.selection(inFolder), .checking)
         }
@@ -194,7 +194,7 @@ struct BrowseSelectionTests {
         #expect(!store.state.hasSelectionOnScreen)
         #expect(!store.state.isDeleteActionVisible)
 
-        await store.send(.bulkDeleteTapped)
+        await store.send(.bulkDeleteButtonTapped)
     }
 
     @Test("A failed bulk delete shows a readable message and keeps the selection")
@@ -236,7 +236,7 @@ struct BrowseSelectionTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.bulkDeleteCancelTapped) {
+        await store.send(.bulkDeleteCancelButtonTapped) {
             $0.phase = .loading
         }
         await store.receive(\.delete.bulkDeleteStopped) {
@@ -263,7 +263,7 @@ struct BrowseSelectionTests {
     func bulkDeleteCancelWithNothingRunningDoesNothing() async {
         let store = BrowseFixtures.store(selectingState(selected: [folder.id]))
 
-        await store.send(.bulkDeleteCancelTapped)
+        await store.send(.bulkDeleteCancelButtonTapped)
     }
 
     // MARK: Downloads
@@ -279,7 +279,7 @@ struct BrowseSelectionTests {
                 access: BrowseTestSupport.fullAccess
             ))
 
-            await store.send(.downloadTapped(item))
+            await store.send(.downloadButtonTapped(item))
             await store.receive(.delegate(.downloadRequested([item])))
         }
 
@@ -294,7 +294,7 @@ struct BrowseSelectionTests {
             state.preview.previewItem = item
             let store = BrowseFixtures.store(state)
 
-            await store.send(.downloadTapped(item)) {
+            await store.send(.downloadButtonTapped(item)) {
                 $0.downloadSuccessMessage = "Downloading movie.mkv"
                 $0.toast.raise(.downloaded("Downloading movie.mkv", isInPreview: true))
             }
@@ -316,7 +316,7 @@ struct BrowseSelectionTests {
             state.selectedItemIDs = [report.id, notes.id]
             let store = BrowseFixtures.store(state)
 
-            await store.send(.bulkDownloadTapped) {
+            await store.send(.bulkDownloadButtonTapped) {
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
@@ -332,7 +332,7 @@ struct BrowseSelectionTests {
                 access: BrowseTestSupport.fullAccess
             ))
 
-            await store.send(.downloadTapped(photos))
+            await store.send(.downloadButtonTapped(photos))
         }
     #endif
 }

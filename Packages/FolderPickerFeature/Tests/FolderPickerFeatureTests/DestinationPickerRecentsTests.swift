@@ -69,7 +69,7 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
 
-        await store.send(.recentTapped(SampleName.documents)) {
+        await store.send(.recentButtonTapped(SampleName.documents)) {
             $0.directoryPath = SampleName.documents
             $0.navigationHistory = [TestFolder.inbox]
             $0.phase = .loading
@@ -88,7 +88,7 @@ struct DestinationPickerRecentsTests: DestinationPickerTestHelpers {
         state.recents = [TestFolder.inbox]
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
-        await store.send(.recentTapped(TestFolder.inbox))
+        await store.send(.recentButtonTapped(TestFolder.inbox))
         #expect(state.displayedRecents.isEmpty)
     }
 

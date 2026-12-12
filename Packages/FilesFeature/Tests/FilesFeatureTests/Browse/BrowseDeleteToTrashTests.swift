@@ -295,8 +295,8 @@ struct BrowseDeleteToTrashTests {
     func openTrash() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.trashTapped)
-        await store.receive(.delegate(.openTrashTapped))
+        await store.send(.trashButtonTapped)
+        await store.receive(.delegate(.openTrashButtonTapped))
     }
 
     @Test("Features with a trash section offer the Trash row; an older server does not")

@@ -36,7 +36,7 @@
                                 item: item,
                                 selectedShareID: detail.pushedShareID,
                                 onSelectShare: { store.send(.detailShareSelected($0)) },
-                                onOpen: { store.send(.openTapped($0)) },
+                                onOpen: { store.send(.openButtonTapped($0)) },
                                 onToast: { toast = $0 }
                             )
                         }

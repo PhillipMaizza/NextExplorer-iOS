@@ -58,7 +58,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         }
         await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
-        await store.send(.downloadQueue(.cancelAllTapped)) {
+        await store.send(.downloadQueue(.cancelAllButtonTapped)) {
             $0.downloadQueue.jobs = []
         }
         await store.receive(\.downloadQueue.delegate.queueEmptied)

@@ -105,7 +105,7 @@ struct OfficeEditorFeatureTests {
         await clock.advance(by: OfficeEditorFeature.Timing.heartbeat)
         #expect(calls.value == [.heartbeat(Constants.session), .heartbeat(Constants.session)])
 
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await clock.advance(by: OfficeEditorFeature.Timing.closeFlush)
@@ -132,7 +132,7 @@ struct OfficeEditorFeatureTests {
         let store = makeStore(loaded(sessionID: Constants.session)) { Self.launch(sessionID: Constants.session) }
 
         await store.send(.editor(.documentStateChanged(isModified: false)))
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await clock.advance(by: OfficeEditorFeature.Timing.autoSave)
@@ -146,7 +146,7 @@ struct OfficeEditorFeatureTests {
 
         await store.send(.editor(.ready))
         await store.send(.editor(.documentStateChanged(isModified: false)))
-        await store.send(.closeTapped) {
+        await store.send(.closeButtonTapped) {
             $0.isClosing = true
         }
         await store.receive(.delegate(.closed))

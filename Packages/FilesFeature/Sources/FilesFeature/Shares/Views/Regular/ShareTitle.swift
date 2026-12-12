@@ -64,7 +64,7 @@ struct ShareTitle: View {
                 .padding(.horizontal, -Metrics.hoverInset)
                 .contentShape(Rectangle())
                 .onHover { isHovering = $0 }
-                .onTapGesture { store.send(.editPopoverTapped(share, .label)) }
+                .onTapGesture { store.send(.editPopoverButtonTapped(share, .label)) }
                 .accessibilityAddTraits(.isButton)
                 .accessibilityHint(L10n.Browse.renameTitle)
         } else {

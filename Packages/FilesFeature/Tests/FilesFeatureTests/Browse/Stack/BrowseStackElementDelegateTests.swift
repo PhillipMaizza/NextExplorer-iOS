@@ -126,15 +126,15 @@ struct BrowseStackElementDelegateTests {
     func theDownloadsShortcutInFavorites() async {
         let store = makeStore(origin: .favorites, screens: [screen(TestFolder.docs, TestFolder.docs)])
 
-        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsTapped))))
-        await store.receive(.delegate(.browse(.openDownloadsTapped)))
+        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsButtonTapped))))
+        await store.receive(.delegate(.browse(.openDownloadsButtonTapped)))
     }
 
     @Test("The Downloads shortcut stops at the Offline tab")
     func theDownloadsShortcutInOffline() async {
         let store = makeStore(origin: .offline, screens: [screen(TestFolder.docs, TestFolder.docs)])
 
-        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsTapped))))
+        await store.send(.path(.element(id: 0, action: .delegate(.openDownloadsButtonTapped))))
     }
 
     @Test("What a screen asks of the app goes up unchanged", arguments: [
@@ -144,7 +144,7 @@ struct BrowseStackElementDelegateTests {
         .offlinePinRequested([BrowseFixtures.textFile]),
         .offlineUnpinRequested(path: TestPath.docsAText),
         .saveRequested([BrowseFixtures.saveRequest]),
-        .openTrashTapped,
+        .openTrashButtonTapped,
         .goToSharedTab,
     ])
     func requestsGoUp(delegate: BrowseFeature.Action.Delegate) async {

@@ -74,16 +74,16 @@ extension MainTabFeature {
              .downloads(.delegate(.favoritesChanged)):
             return .send(.favorites(.refreshButtonTapped))
 
-        case .browse(.delegate(.openDownloadsTapped)),
-             .sharedBrowse(.delegate(.openDownloadsTapped)),
-             .favorites(.delegate(.openDownloadsTapped)):
+        case .browse(.delegate(.openDownloadsButtonTapped)),
+             .sharedBrowse(.delegate(.openDownloadsButtonTapped)),
+             .favorites(.delegate(.openDownloadsButtonTapped)):
             state.selectedTab = .downloads
             return .send(.downloads(.refreshButtonTapped))
 
-        case .browse(.delegate(.openTrashTapped)),
-             .sharedBrowse(.delegate(.openTrashTapped)),
-             .favorites(.delegate(.openTrashTapped)),
-             .downloads(.delegate(.openTrashTapped)):
+        case .browse(.delegate(.openTrashButtonTapped)),
+             .sharedBrowse(.delegate(.openTrashButtonTapped)),
+             .favorites(.delegate(.openTrashButtonTapped)),
+             .downloads(.delegate(.openTrashButtonTapped)):
             #if os(macOS)
                 return .send(.tabSelected(.trash))
             #else
@@ -158,16 +158,16 @@ extension MainTabFeature {
             return .send(.offline(.startDownload(items)))
 
         case .settings(.delegate(.cancelOfflineDownload)):
-            return .send(.offline(.cancelTapped))
+            return .send(.offline(.cancelButtonTapped))
 
         case .settings(.delegate(.openDownloadQueue)):
             return .send(.transfers(.transferSheetPresented(.downloads)))
 
         case .settings(.delegate(.resyncOffline)):
-            return .send(.offline(.resyncTapped))
+            return .send(.offline(.resyncButtonTapped))
 
         case .settings(.delegate(.removeOfflineFiles)):
-            return .send(.offline(.removeAllOfflineTapped))
+            return .send(.offline(.removeAllOfflineButtonTapped))
 
         case .settings(.delegate(.offlineRootsRemoved)):
             return .send(.offline(.pinnedRootsRemoved))

@@ -61,10 +61,10 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
         case loadResponse(Result<ServerSettingsSnapshot, FilesClientError>)
         case choiceChanged(Section.Choice)
         case newPathChanged(String)
-        case addPathTapped
+        case addPathButtonTapped
         case pathToggled(String)
-        case discardTapped
-        case saveTapped
+        case discardButtonTapped
+        case saveButtonTapped
         case saveResponse(Result<Section.Settings, FilesClientError>, replacesPaths: Bool)
         case delegate(Delegate)
 
@@ -144,7 +144,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 state.newPath = path
                 return .none
 
-            case .addPathTapped:
+            case .addPathButtonTapped:
                 state.addNewPath()
                 return .none
 
@@ -152,11 +152,11 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                 state.togglePath(path)
                 return .none
 
-            case .discardTapped:
+            case .discardButtonTapped:
                 state.discardPaths()
                 return .none
 
-            case .saveTapped:
+            case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
                 return save(&state, patch: Section.patch(excludedPaths: state.draftPaths), replacesPaths: true)
 

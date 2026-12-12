@@ -51,15 +51,15 @@ public struct BrowseSearchFeature {
         case searchScopeChanged(BrowseFeature.SearchScope)
         case searchCategoryToggled(FileCategory)
         case searchFilterCleared
-        case searchShowMoreTapped
+        case searchShowMoreButtonTapped
         /// Retry under a search that could not answer: asks again at once.
-        case searchRetryTapped
+        case searchRetryButtonTapped
         /// The listings saved below the search's folder, read off the main actor.
         case searchSavedItemsLoaded([FileItem])
         case searchResultsResponse(Result<SearchPage, FilesClientError>, term: String)
         case searchElsewhereResponse(Result<SearchPage, FilesClientError>, term: String)
         case searchVolumesResponse(Result<SearchPage, FilesClientError>, term: String)
-        case searchVolumesShowMoreTapped
+        case searchVolumesShowMoreButtonTapped
         /// The results changed, or what is kept offline did: find which results are on the device.
         case searchOnDeviceInputsChanged
         case searchOnDeviceComputed(Set<String>)
@@ -104,13 +104,13 @@ public struct BrowseSearchFeature {
             state.searchSavedItems = nil
             return .merge(.cancel(id: state.cancelID(.searchSavedItems)), .send(.delegate(.inputsWanted(.decided))))
 
-        case .searchShowMoreTapped:
+        case .searchShowMoreButtonTapped:
             guard state.canShowMoreSearchResults else { return .none }
             state.searchLimit = FilesClient.searchLimitSteps.first { $0 > state.searchLimit } ?? state.searchLimit
             state.searchPhase = .loading
             return fetchSearchResults(state, isDebounced: false)
 
-        case .searchRetryTapped:
+        case .searchRetryButtonTapped:
             return refreshSearch(&state)
 
         default:
@@ -164,7 +164,7 @@ public struct BrowseSearchFeature {
 
     func reduceVolumes(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .searchVolumesShowMoreTapped:
+        case .searchVolumesShowMoreButtonTapped:
             guard state.volumeSearch.canShowMore, state.volumeSearch.phase != .loading else { return .none }
             let steps = FilesClient.searchLimitSteps
             state.volumeSearch.limit = steps.first { $0 > state.volumeSearch.limit } ?? state.volumeSearch.limit

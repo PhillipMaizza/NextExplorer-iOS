@@ -95,7 +95,7 @@ struct LocalStorageFeatureTests {
     func removingAllDownloadsAsksFirstAndCanBeCancelled() async {
         let store = makeStore()
 
-        await store.send(.removeAllDownloadsTapped) { $0.removeAllDownloadsPhase = .confirming }
+        await store.send(.removeAllDownloadsButtonTapped) { $0.removeAllDownloadsPhase = .confirming }
         await store.send(.removeAllDownloadsCancelled) { $0.removeAllDownloadsPhase = .idle }
     }
 
@@ -173,7 +173,7 @@ struct LocalStorageFeatureTests {
     func clearingTheCacheAsksFirstAndCanBeCancelled() async {
         let store = makeStore()
 
-        await store.send(.clearCacheTapped) { $0.clearCachePhase = .confirming }
+        await store.send(.clearCacheButtonTapped) { $0.clearCachePhase = .confirming }
         await store.send(.clearCacheCancelled) { $0.clearCachePhase = .idle }
     }
 

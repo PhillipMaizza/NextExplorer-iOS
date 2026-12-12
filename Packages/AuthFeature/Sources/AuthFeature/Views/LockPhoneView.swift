@@ -47,8 +47,8 @@
             .addAccountCard(
                 $store.addAccountCard,
                 servers: store.listedAccounts.servers,
-                back: store.accountList == .leftForAdd ? { store.send(.accountListTapped) } : nil,
-                add: { store.send(.addAccountTapped(on: $0)) }
+                back: store.accountList == .leftForAdd ? { store.send(.accountListButtonTapped) } : nil,
+                add: { store.send(.addAccountButtonTapped(on: $0)) }
             )
             .dsSheet(
                 isPresented: $store.isAccountListOpen,
@@ -95,7 +95,7 @@
             return LockPhoneCard {
                 if others.count > 1 {
                     LockPhoneStackRow(accounts: Array(others.prefix(Constants.stackedAccounts))) {
-                        store.send(.accountListTapped)
+                        store.send(.accountListButtonTapped)
                     }
                 } else {
                     if let other = others.first {
@@ -103,14 +103,14 @@
                             AvatarView.person(other.displayName, size: Constants.rowAvatarSize)
                         } trailing: {
                             DSButton(L10n.Settings.switchAccountButton, style: .outline, size: .small) {
-                                store.send(.accountTapped(other.id))
+                                store.send(.accountButtonTapped(other.id))
                             }
                             .fixedSize()
                         }
                         Divider()
                     }
                     LockPhoneAddAccountRow {
-                        store.send(.addAccountRowTapped)
+                        store.send(.addAccountRowButtonTapped)
                     }
                 }
             }
@@ -136,7 +136,7 @@
                             row(account)
                             Divider()
                         }
-                        LockPhoneAddAccountRow { store.send(.accountListAddTapped) }
+                        LockPhoneAddAccountRow { store.send(.accountListAddButtonTapped) }
                     }
                 }
                 .padding(.space24)
@@ -146,7 +146,7 @@
         private func row(_ account: AccountSummary) -> some View {
             let isCurrent = account.id == store.account.id
             return Button {
-                store.send(.accountTapped(account.id))
+                store.send(.accountButtonTapped(account.id))
             } label: {
                 LockPhoneRow(name: account.displayName, detail: account.serverHost) {
                     AvatarView.person(account.displayName, size: Constants.rowAvatarSize)

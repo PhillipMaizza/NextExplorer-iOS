@@ -99,7 +99,7 @@ struct ThumbnailSettingsFeatureTests {
         await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
         #expect(store.state.isDirty)
 
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = echoed
@@ -115,7 +115,7 @@ struct ThumbnailSettingsFeatureTests {
     func savingIsOffUntilSomethingChanges() async {
         let store = store(state: loadedState())
 
-        await store.send(.saveTapped)
+        await store.send(.saveButtonTapped)
 
         #expect(!store.state.isSaveEnabled)
         #expect(sent.value.isEmpty)
@@ -160,7 +160,7 @@ struct ThumbnailSettingsFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequiredForSystemSettings)
         })
 
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.failure) {
             $0.phase = .loaded
             $0.errorMessage = TestFailure.adminRequiredForSystemSettings
@@ -227,7 +227,7 @@ struct ThumbnailSettingsFeatureTests {
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
-        await store.send(.saveTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
             $0.loaded = ThumbnailSettings(quality: 40)

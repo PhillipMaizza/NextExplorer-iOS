@@ -30,7 +30,7 @@ struct CreateShareLinkDialog: View {
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
-            onConfirm: { store.send(.createTapped) }
+            onConfirm: { store.send(.createButtonTapped) }
         ) {
             ShareFormFields(
                 itemName: store.itemName,
@@ -114,7 +114,7 @@ struct EditShareDialog: View {
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },
-            onConfirm: { store.send(.saveTapped) }
+            onConfirm: { store.send(.saveButtonTapped) }
         ) {
             ShareFormFields(
                 itemName: store.share.itemName,

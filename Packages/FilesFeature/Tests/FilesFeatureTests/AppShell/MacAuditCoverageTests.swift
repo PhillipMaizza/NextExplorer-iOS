@@ -69,7 +69,7 @@ import TestUtils
                 $0.previewCover.host = nil
             }
             await store.receive(.previewCover(.delegate(.removed)))
-            await store.receive(\.search.searchRetryTapped)
+            await store.receive(\.search.searchRetryButtonTapped)
         }
 
         @Test("Renaming the file of a search preview keeps the preview and refreshes the results behind it")
@@ -97,7 +97,7 @@ import TestUtils
             await store.receive(\.previewCover.host.presented.delegate.contentsChanged)
             await store.receive(.previewCover(.host(.presented(.delegate(.renamed)))))
             await store.receive(.previewCover(.delegate(.renamed)))
-            await store.receive(\.search.searchRetryTapped)
+            await store.receive(\.search.searchRetryButtonTapped)
         }
 
         struct TransferEdge: Sendable {

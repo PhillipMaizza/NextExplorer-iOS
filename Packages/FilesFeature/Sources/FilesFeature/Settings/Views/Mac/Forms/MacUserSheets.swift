@@ -17,7 +17,7 @@ struct RegularCreateUserSheet: View {
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
             onCancel: { store.send(.createSheetDismissed) },
-            onConfirm: { store.send(.createSubmitTapped) }
+            onConfirm: { store.send(.createSubmitButtonTapped) }
         ) {
             FormSheetRow(L10n.UserManagement.createEmailField) {
                 DSTextField(
@@ -93,7 +93,7 @@ struct RegularSetPasswordSheet: View {
             phase: FormSheetPhase(isWorking: sheet?.isSubmitting ?? false),
             errorMessage: sheet?.errorMessage,
             onCancel: { store.send(.passwordSheetDismissed) },
-            onConfirm: { store.send(.passwordSubmitTapped) }
+            onConfirm: { store.send(.passwordSubmitButtonTapped) }
         ) {
             FormSheetRow(L10n.UserManagement.setPasswordNewField) {
                 DSSecureField(
@@ -122,7 +122,7 @@ struct RegularChangePasswordSheet: View {
             cancelTitle: store.hasSucceeded ? L10n.Common.close : L10n.Common.cancel,
             layout: .platformDefault,
             onCancel: onClose,
-            onConfirm: { store.send(.submitTapped) }
+            onConfirm: { store.send(.submitButtonTapped) }
         ) {
             if store.mode == .change {
                 FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {

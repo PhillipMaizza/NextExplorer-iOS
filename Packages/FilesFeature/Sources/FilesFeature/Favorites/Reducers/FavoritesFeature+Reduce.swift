@@ -8,12 +8,13 @@ import Localization
 extension FavoritesFeature {
     func reduceFavorites(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tableSelectionChanged, .infoSelectionTapped, .infoTapped, .infoDismissed, .closeInspectorRequested,
+        case .tableSelectionChanged, .infoSelectionButtonTapped, .infoButtonTapped, .infoDismissed,
+             .closeInspectorRequested,
              .infoMetadataResponse,
              .infoUsageResponse, .infoPermissionsRequested, .infoPermissionsLoaded:
             return reduceInfo(&state, action)
 
-        case .sharedLinksRequested, .sharedLinksLoaded, .infoShareTapped:
+        case .sharedLinksRequested, .sharedLinksLoaded, .infoShareButtonTapped:
             return reduceSharing(&state, action)
 
         case .onAppear:
@@ -59,7 +60,7 @@ extension FavoritesFeature {
             state.offlineFavoriteIDs.subtract(below.map(\.id))
             return .merge(request.paths.map { .send(.delegate(.offlineUnpinRequested(path: $0))) })
 
-        case .bulkOfflineTapped:
+        case .bulkOfflineButtonTapped:
             let selected = state.favorites.filter { state.selectedFavoriteIDs.contains($0.id) }
             guard !selected.isEmpty else { return .none }
             state.isSelecting = false
@@ -73,7 +74,7 @@ extension FavoritesFeature {
             state.offlineRemoval = offlineRemoval(of: Array(selected), state: state)
             return .none
 
-        case let .offlineToggleTapped(favorite):
+        case let .offlineToggleButtonTapped(favorite):
             if state.offlineFavoriteIDs.contains(favorite.id) {
                 state.offlineRemoval = offlineRemoval(of: [favorite], state: state)
                 return .none
@@ -126,10 +127,10 @@ extension FavoritesFeature {
 
     func reduceRowTappedAndRemoveTapped(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .rowTapped(favorite):
+        case let .rowButtonTapped(favorite):
             return .send(.stack(.folderPushed(path: favorite.path, title: favorite.displayName)))
 
-        case let .removeTapped(favorite):
+        case let .removeButtonTapped(favorite):
             guard state.removingIDs.insert(favorite.id).inserted else { return .none }
             state.actionErrorMessage = nil
             let serverURL = state.serverURL
@@ -155,7 +156,7 @@ extension FavoritesFeature {
             state.actionErrorMessage = error.userMessage
             return .none
 
-        case let .editTapped(favorite):
+        case let .editButtonTapped(favorite):
             state.editSheet = FavoriteEditFeature.State(serverURL: state.serverURL, favorite: favorite)
             return .none
 

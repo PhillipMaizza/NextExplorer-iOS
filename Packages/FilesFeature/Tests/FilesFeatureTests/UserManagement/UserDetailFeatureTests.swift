@@ -65,7 +65,7 @@ struct UserDetailFeatureTests {
         await store.send(.binding(.set(\.editUsername, " "))) { $0.editUsername = " " }
         #expect(store.state.profileUsernameError == L10n.UserManagement.errorUsernameRequired)
         #expect(!store.state.isProfileSaveEnabled)
-        await store.send(.saveProfileTapped)
+        await store.send(.saveProfileButtonTapped)
     }
 
     @Test
@@ -82,7 +82,7 @@ struct UserDetailFeatureTests {
         await store.send(.binding(.set(\.editDisplayName, " Jay "))) { $0.editDisplayName = " Jay " }
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
         await store.send(.binding(.set(\.editEmail, "new@example.com"))) { $0.editEmail = "new@example.com" }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
+        await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.success) {
             $0.running.remove(.savingProfile)
             $0.user = saved
@@ -99,7 +99,7 @@ struct UserDetailFeatureTests {
         let store = makeStore(makeState()) { $0.updateUser = { _, _, _ in throw failure } }
 
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
+        await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.failure) {
             $0.running.remove(.savingProfile)
             $0.errorMessage = failure.userMessage
@@ -118,10 +118,10 @@ struct UserDetailFeatureTests {
             }
         }
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
+        await store.send(.grantAdminButtonTapped) { $0.userToGrantAdmin = user }
         await store.send(.grantAdminCancelled) { $0.userToGrantAdmin = nil }
         await store.send(.grantAdminConfirmed)
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
+        await store.send(.grantAdminButtonTapped) { $0.userToGrantAdmin = user }
         await store.send(.grantAdminConfirmed) {
             $0.userToGrantAdmin = nil
             $0.running.insert(.updatingRoles)
@@ -139,13 +139,13 @@ struct UserDetailFeatureTests {
     func grantingAdminIsIgnoredForAnAdminOrWhileRunning() async {
         let admin = User(id: "2", username: "jane", email: "jane@example.com", roles: [TestRole.admin])
         let adminStore = makeStore(makeState(user: admin))
-        await adminStore.send(.grantAdminTapped)
+        await adminStore.send(.grantAdminButtonTapped)
 
         var running = makeState()
         running.running.insert(.updatingRoles)
         running.userToGrantAdmin = user
         let runningStore = makeStore(running)
-        await runningStore.send(.grantAdminTapped)
+        await runningStore.send(.grantAdminButtonTapped)
         await runningStore.send(.grantAdminConfirmed) { $0.userToGrantAdmin = nil }
     }
 
@@ -154,7 +154,7 @@ struct UserDetailFeatureTests {
         let failure = failure
         let store = makeStore(makeState()) { $0.updateUser = { _, _, _ in throw failure } }
 
-        await store.send(.grantAdminTapped) { $0.userToGrantAdmin = user }
+        await store.send(.grantAdminButtonTapped) { $0.userToGrantAdmin = user }
         await store.send(.grantAdminConfirmed) {
             $0.userToGrantAdmin = nil
             $0.running.insert(.updatingRoles)
@@ -173,7 +173,7 @@ struct UserDetailFeatureTests {
             client.resetUserSecurity = { _, _, reset in calls.withValue { $0.append(reset) } }
         }
 
-        await store.send(.securityResetTapped(.lock)) { $0.securityResetToConfirm = .lock }
+        await store.send(.securityResetButtonTapped(.lock)) { $0.securityResetToConfirm = .lock }
         #expect(!store.state.isConfirmingSecurityReset)
         await store.receive(\.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
@@ -192,11 +192,11 @@ struct UserDetailFeatureTests {
     func aPasskeyResetAsksFirstAndCanBeCancelled() async {
         let store = makeStore(makeState()) { $0.resetUserSecurity = { _, _, _ in } }
 
-        await store.send(.securityResetTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
+        await store.send(.securityResetButtonTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
         #expect(store.state.isConfirmingSecurityReset)
         await store.send(.securityResetCancelled) { $0.securityResetToConfirm = nil }
         await store.send(.securityResetConfirmed)
-        await store.send(.securityResetTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
+        await store.send(.securityResetButtonTapped(.passkeys)) { $0.securityResetToConfirm = .passkeys }
         await store.send(.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
             $0.running.insert(.resettingSecurity)
@@ -211,7 +211,7 @@ struct UserDetailFeatureTests {
         let failure = failure
         let store = makeStore(makeState()) { $0.resetUserSecurity = { _, _, _ in throw failure } }
 
-        await store.send(.securityResetTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
+        await store.send(.securityResetButtonTapped(.twoFactor)) { $0.securityResetToConfirm = .twoFactor }
         await store.send(.securityResetConfirmed) {
             $0.securityResetToConfirm = nil
             $0.running.insert(.resettingSecurity)
@@ -229,10 +229,10 @@ struct UserDetailFeatureTests {
             client.deleteUser = { _, id in calls.withValue { $0.append(id) } }
         }
 
-        await store.send(.deleteUserTapped(user)) { $0.userToDelete = user }
+        await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
         await store.send(.deleteUserCancelled) { $0.userToDelete = nil }
         await store.send(.deleteUserConfirmed)
-        await store.send(.deleteUserTapped(user)) { $0.userToDelete = user }
+        await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
         await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
         await store.receive(\.deleteUserResponse)
         await store.receive(\.delegate.deleted)
@@ -244,7 +244,7 @@ struct UserDetailFeatureTests {
         let failure = failure
         let store = makeStore(makeState()) { $0.deleteUser = { _, _ in throw failure } }
 
-        await store.send(.deleteUserTapped(user)) { $0.userToDelete = user }
+        await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
         await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
         await store.receive(\.deleteUserResponse) { $0.errorMessage = failure.userMessage }
     }
@@ -253,7 +253,7 @@ struct UserDetailFeatureTests {
     func settingAPasswordAsksTheListToOpenItsSheet() async {
         let store = makeStore(makeState())
 
-        await store.send(.setPasswordTapped)
+        await store.send(.setPasswordButtonTapped)
         await store.receive(\.delegate.setPasswordRequested)
     }
 
@@ -301,7 +301,7 @@ struct UserDetailFeatureTests {
         }
 
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
-        await store.send(.saveProfileTapped) { $0.running.insert(.savingProfile) }
+        await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.send(.reopened) { $0.editUsername = "jane" }
         gate.open()
         await store.receive(\.profileResponse.success) { $0.running.remove(.savingProfile) }

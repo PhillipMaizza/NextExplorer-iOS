@@ -69,7 +69,7 @@
             if share.isDirectory {
                 afterMouseUp {
                     selection = []
-                    store.send(.openTapped(share))
+                    store.send(.openButtonTapped(share))
                 }
             } else if share.receivedFileItem != nil {
                 isPeeking = true

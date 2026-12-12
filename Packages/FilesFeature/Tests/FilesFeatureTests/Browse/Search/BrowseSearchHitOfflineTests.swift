@@ -34,14 +34,14 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedInsideAPinnedFolderMarksItKept() async {
         let store = store(pinning: [OfflinePinnedRoot(path: SampleName.media, isDirectory: true)])
 
-        await store.send(.searchResultTapped(hit))
+        await store.send(.searchResultButtonTapped(hit))
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
         await store.receive(\.offline.kept) {
             $0.offline.offlineItemIDs = [opened.id]
         }
-        await store.receive(.rowTapped(opened))
+        await store.receive(.rowButtonTapped(opened))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = opened
         }
@@ -54,7 +54,7 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedOnAPinnedFileMarksItPinned() async {
         let store = store(pinning: [OfflinePinnedRoot(path: opened.id, isDirectory: false)])
 
-        await store.send(.searchResultTapped(hit))
+        await store.send(.searchResultButtonTapped(hit))
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
@@ -62,7 +62,7 @@ struct BrowseSearchHitOfflineTests {
             $0.offline.offlinePinnedItemIDs = [opened.id]
             $0.offline.offlineItemIDs = [opened.id]
         }
-        await store.receive(.rowTapped(opened))
+        await store.receive(.rowButtonTapped(opened))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = opened
         }
@@ -75,11 +75,11 @@ struct BrowseSearchHitOfflineTests {
     func searchResultTappedBesideAPinnedFolderStaysUnmarked() async {
         let store = store(pinning: [OfflinePinnedRoot(path: String(SampleName.media.dropLast()), isDirectory: true)])
 
-        await store.send(.searchResultTapped(hit))
+        await store.send(.searchResultButtonTapped(hit))
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
-        await store.receive(.rowTapped(opened))
+        await store.receive(.rowButtonTapped(opened))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = opened
         }

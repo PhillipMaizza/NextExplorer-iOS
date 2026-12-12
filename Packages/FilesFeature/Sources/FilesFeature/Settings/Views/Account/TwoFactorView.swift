@@ -29,7 +29,7 @@ struct TwoFactorView: View {
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
                     DSNote(message, kind: .error)
-                    RetryLinkButton { store.send(.retryTapped) }
+                    RetryLinkButton { store.send(.retryButtonTapped) }
                 case .off:
                     offSection
                 case let .on(recoveryCodesLeft):
@@ -57,7 +57,7 @@ struct TwoFactorView: View {
             intro(L10n.TwoFactor.offTitle, L10n.TwoFactor.offIntro)
             errorCard
             DSButton(L10n.TwoFactor.turnOnButton, style: .primary, isLoading: store.isWorking) {
-                store.send(.turnOnTapped)
+                store.send(.turnOnButtonTapped)
             }
             .formActionAlignment()
         }
@@ -71,11 +71,11 @@ struct TwoFactorView: View {
                 passwordPrompt(prompt)
             } else {
                 DSButton(L10n.TwoFactor.newCodesButton, style: .secondary) {
-                    store.send(.newRecoveryCodesTapped)
+                    store.send(.newRecoveryCodesButtonTapped)
                 }
                 .formActionAlignment()
                 DSButton(L10n.TwoFactor.turnOffButton, style: .tertiary) {
-                    store.send(.turnOffTapped)
+                    store.send(.turnOffButtonTapped)
                 }
                 .formActionAlignment()
             }
@@ -107,15 +107,15 @@ struct TwoFactorView: View {
                 accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
                 accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
             )
-            .onSubmit { store.send(.confirmTapped) }
+            .onSubmit { store.send(.confirmButtonTapped) }
             errorCard
             DSButton(L10n.TwoFactor.confirmButton, style: .primary, isLoading: store.isWorking) {
-                store.send(.confirmTapped)
+                store.send(.confirmButtonTapped)
             }
             .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
             .formActionAlignment()
             DSButton(L10n.Common.cancel, style: .tertiary) {
-                store.send(.cancelSetupTapped)
+                store.send(.cancelSetupButtonTapped)
             }
             .formActionAlignment()
         }
@@ -146,7 +146,7 @@ struct TwoFactorView: View {
                 Text(L10n.TwoFactor.shareCodesButton).type(.label3, style: .link)
             }
             DSButton(L10n.TwoFactor.recoveryDoneButton, style: .primary) {
-                store.send(.recoveryCodesDoneTapped)
+                store.send(.recoveryCodesDoneButtonTapped)
             }
             .formActionAlignment()
         }

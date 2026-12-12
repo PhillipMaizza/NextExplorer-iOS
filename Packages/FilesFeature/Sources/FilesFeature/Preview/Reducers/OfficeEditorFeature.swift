@@ -45,8 +45,8 @@ public struct OfficeEditorFeature {
         case task(OfficeEditorTheme)
         case launchResponse(Result<OfficeLaunch, FilesClientError>)
         case editor(EditorEvent)
-        case retryTapped
-        case closeTapped
+        case retryButtonTapped
+        case closeButtonTapped
         case backgrounded
         case delegate(Delegate)
 
@@ -81,7 +81,7 @@ public struct OfficeEditorFeature {
                 state.theme = theme
                 return open(&state)
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 return open(&state)
 
             case let .launchResponse(.success(launch)):
@@ -117,7 +117,7 @@ public struct OfficeEditorFeature {
                     open(&state)
                 )
 
-            case .editor(.requestClose), .closeTapped:
+            case .editor(.requestClose), .closeButtonTapped:
                 guard !state.isClosing else { return .none }
                 state.isClosing = true
                 let stops: Effect<Action> = .merge(

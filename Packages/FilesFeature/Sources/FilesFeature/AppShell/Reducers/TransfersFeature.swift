@@ -33,18 +33,18 @@ public struct TransfersFeature {
     public enum Action: Sendable {
         case transferSheetPresented(TransferQueue?)
         case transferToastClosed(TransferQueue)
-        case transferToastShowAllTapped(TransferQueue)
+        case transferToastShowAllButtonTapped(TransferQueue)
         case queueActivityChanged(TransferQueue)
         case queueEmptied(TransferQueue)
         case offlineRunChanged(isActive: Bool)
         case offlineRunRevealElapsed
         case uploadsFinished(UploadsFeature.FinishSummary, isDestinationVisible: Bool)
-        case uploadToastOpenTapped(String)
+        case uploadToastOpenButtonTapped(String)
         case uploadToastDismissed
         case downloadsFinished(DownloadQueueFeature.FinishSummary)
         case downloadToastDismissed
         case openDownloadsTab
-        case savedDownloadRevealTapped
+        case savedDownloadRevealButtonTapped
         case deviceExport(DeviceExportFeature.Action)
         case delegate(Delegate)
 
@@ -78,7 +78,7 @@ public struct TransfersFeature {
                 state.closedTransfers.insert(queue)
                 return .none
 
-            case let .transferToastShowAllTapped(queue):
+            case let .transferToastShowAllButtonTapped(queue):
                 state.closedTransfers.remove(queue)
                 state.transferSheet = queue
                 return .none
@@ -122,7 +122,7 @@ public struct TransfersFeature {
                 )
                 return .none
 
-            case let .uploadToastOpenTapped(destination):
+            case let .uploadToastOpenButtonTapped(destination):
                 state.uploadToast = nil
                 return .send(.delegate(.openFolder(destination)))
 
@@ -157,7 +157,7 @@ public struct TransfersFeature {
                 }
                 return .send(.delegate(.showDownloads))
 
-            case .savedDownloadRevealTapped:
+            case .savedDownloadRevealButtonTapped:
                 #if os(macOS)
                     guard let url = state.lastSavedDownloadURL else { return .none }
                     let finder = finder

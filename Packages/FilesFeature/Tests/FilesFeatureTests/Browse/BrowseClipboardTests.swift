@@ -45,7 +45,7 @@ struct BrowseClipboardTests {
     func copyTappedStagesTheItemAndConfirmsWithAToast() async {
         let store = BrowseFixtures.store(makeState())
 
-        await store.send(.copyTapped(landed)) {
+        await store.send(.copyButtonTapped(landed)) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
             #if os(iOS)
@@ -64,7 +64,7 @@ struct BrowseClipboardTests {
         state.selectedItemIDs = [first.id, second.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.bulkCopyTapped) {
+        await store.send(.bulkCopyButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, second], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
             #if os(iOS)
@@ -84,7 +84,7 @@ struct BrowseClipboardTests {
         state.selectedItemIDs = [only.id]
         let store = BrowseFixtures.store(state)
 
-        await store.send(.bulkCopyTapped) {
+        await store.send(.bulkCopyButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [only], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(only.name)
             #if os(iOS)
@@ -114,7 +114,7 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
@@ -139,7 +139,7 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)
@@ -165,7 +165,7 @@ struct BrowseClipboardTests {
             $0.holdFavorites(favorites)
         }
 
-        await store.send(.transfer(.transferCancelTapped)) {
+        await store.send(.transfer(.transferCancelButtonTapped)) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .idle
         }
@@ -190,7 +190,7 @@ struct BrowseClipboardTests {
     func transferCancelWithNothingRunningDoesNothing() async {
         let store = BrowseFixtures.store(makeState())
 
-        await store.send(.transfer(.transferCancelTapped))
+        await store.send(.transfer(.transferCancelButtonTapped))
     }
 
     @Test("Paste keeps the clipboard when keep items after copy is on")
@@ -205,7 +205,7 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: true))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: true))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: false), progress: 0)
@@ -230,7 +230,7 @@ struct BrowseClipboardTests {
             }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(BrowseFeature.TransferRetry(
@@ -258,7 +258,7 @@ struct BrowseClipboardTests {
             ) }
         }
 
-        await store.send(.pasteTapped(keepItemsAfterCopy: false))
+        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
         await store.receive(\.transfer.run) {
             $0.isPerformingFileAction = true
             $0.transfer.phase = .running(pasteRetry(shouldClearClipboard: true), progress: 0)

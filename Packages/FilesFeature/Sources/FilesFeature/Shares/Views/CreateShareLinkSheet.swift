@@ -89,7 +89,7 @@ struct CreateShareLinkSheet: View {
                 HStack(spacing: .space12) {
                     DSButton(L10n.Common.cancel, style: .ghost) { dismiss() }
                     DSButton(L10n.CreateShare.submit, style: .primary, isLoading: store.isCreating) {
-                        store.send(.createTapped)
+                        store.send(.createButtonTapped)
                     }
                     .disabled(!store.isCreateEnabled)
                 }
@@ -114,7 +114,7 @@ struct CreateShareLinkSheet: View {
                     prompt: Text(verbatim: store.itemName)
                 )
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.createTapped) }
+                .onSubmit { store.send(.createButtonTapped) }
             }
 
             #if os(iOS)
@@ -155,7 +155,7 @@ struct CreateShareLinkSheet: View {
                     text: $store.password.sending(\.passwordChanged),
                     prompt: Text(L10n.Common.password)
                 )
-                .onSubmit { store.send(.createTapped) }
+                .onSubmit { store.send(.createButtonTapped) }
                 .transition(Constants.fieldReveal)
             }
 
@@ -299,7 +299,7 @@ struct CreateShareLinkSheet: View {
                 .frame(height: Constants.fieldHeight)
                 .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary))
 
-            Button { store.send(.copyTapped(field), animation: DSMotion.quickFade) } label: {
+            Button { store.send(.copyButtonTapped(field), animation: DSMotion.quickFade) } label: {
                 (store.copied == field ? IconKit.checkmark : IconKit.copy)
                     .resizable()
                     .scaledToFit()

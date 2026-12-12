@@ -84,18 +84,18 @@ public struct ShareUploadFeature {
         case connectionChecked(accountID: String, ConnectionCheck)
         case defaultFolderChecked(accountID: String, DefaultFolderCheck)
         case nameChanged(index: Int, String)
-        case chooseFolderTapped
+        case chooseFolderButtonTapped
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
-        case uploadTapped
+        case uploadButtonTapped
         case progressed(PreparationProgress)
         case preparationFinished(Result<PreparationReport, UploadFailure>)
-        case uploadReadyTapped
+        case uploadReadyButtonTapped
         case uploadResponse(Result<Int, UploadFailure>)
         /// How many of the files are kept for the app instead of being sent; sent only when some are.
         case deferredCounted(Int)
-        case retryTapped
-        case openAppTapped
-        case cancelTapped
+        case retryButtonTapped
+        case openAppButtonTapped
+        case cancelButtonTapped
         case viewDisappeared
         case delegate(Delegate)
 
@@ -195,7 +195,7 @@ public struct ShareUploadFeature {
                 switch check {
                 case .usable:
                     state.phase = .ready
-                    return .send(.uploadTapped)
+                    return .send(.uploadButtonTapped)
                 case .unavailable:
                     state.phase = .ready
                     state.destination = ""
@@ -216,7 +216,7 @@ public struct ShareUploadFeature {
                 state.names[index].text = text
                 return .none
 
-            case .chooseFolderTapped:
+            case .chooseFolderButtonTapped:
                 guard let credentials = state.credentials, state.phase == .ready else { return .none }
                 state.folderPicker = DestinationPickerFeature.State(
                     serverURL: credentials.serverBaseURL,
@@ -239,7 +239,7 @@ public struct ShareUploadFeature {
             case .folderPicker:
                 return .none
 
-            case .uploadTapped:
+            case .uploadButtonTapped:
                 guard state.canUpload, let credentials = state.credentials else { return .none }
                 if state.entry == .defaultFolderUnavailable {
                     state.entry = .ask
@@ -278,7 +278,7 @@ public struct ShareUploadFeature {
                 state.failures = []
                 return .merge(discardBatch(), announce(L10n.ShareUpload.failed))
 
-            case .uploadReadyTapped:
+            case .uploadReadyButtonTapped:
                 guard state.phase == .partiallyPrepared else { return .none }
                 // The hand off is quick but not instant: no second tap may start it twice.
                 state.phase = .handingOff
@@ -315,7 +315,7 @@ public struct ShareUploadFeature {
                 state.failures = []
                 return announce(L10n.ShareUpload.failed)
 
-            case .retryTapped:
+            case .retryButtonTapped:
                 switch state.phase {
                 case .signedOut, .locked, .sessionUnreadable:
                     state.phase = .loading
@@ -339,11 +339,11 @@ public struct ShareUploadFeature {
                     return .none
                 }
 
-            case .openAppTapped:
+            case .openAppButtonTapped:
                 let openApp = openApp
                 return .run { _ in openApp.open() }
 
-            case .cancelTapped:
+            case .cancelButtonTapped:
                 // The hand off finishes within moments and the sheet closes itself after it: a
                 // close now would race the start and could cut it short.
                 guard state.phase != .handingOff else { return .none }

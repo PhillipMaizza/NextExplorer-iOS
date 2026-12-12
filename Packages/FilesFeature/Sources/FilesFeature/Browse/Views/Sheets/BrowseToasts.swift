@@ -54,7 +54,7 @@ struct BrowseToasts: ViewModifier {
         case let .downloaded(text, isInPreview):
             .success(text, actionTitle: L10n.Browse.open, id: id) {
                 // From a preview, close the cover first, then switch tabs after a settle.
-                store.send(isInPreview ? .previewDownloadsToastTapped : .delegate(.openDownloadsTapped))
+                store.send(isInPreview ? .previewDownloadsToastButtonTapped : .delegate(.openDownloadsButtonTapped))
             }
         case let .transferred(text, canUndo):
             if canUndo {
@@ -67,17 +67,17 @@ struct BrowseToasts: ViewModifier {
                 .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Menu.undo, id: id, action: undo)
             } else {
                 .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Trash.openTrash, id: id) {
-                    store.send(.delegate(.openTrashTapped))
+                    store.send(.delegate(.openTrashButtonTapped))
                 }
             }
         case let .transferFailed(text):
             .failure(text, actionTitle: L10n.Common.retry, id: id) {
-                store.send(.retryTransferTapped, animation: DSMotion.listDiff)
+                store.send(.retryTransferButtonTapped, animation: DSMotion.listDiff)
             }
         }
     }
 
     private func undo() {
-        store.send(.undoTapped, animation: DSMotion.listDiff)
+        store.send(.undoButtonTapped, animation: DSMotion.listDiff)
     }
 }

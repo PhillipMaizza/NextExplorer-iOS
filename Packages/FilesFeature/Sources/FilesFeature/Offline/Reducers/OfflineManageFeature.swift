@@ -41,9 +41,9 @@ public struct OfflineManageFeature {
         case usagesLoaded([OfflinePinnedRootUsage])
         case offlineRunPhaseChanged(OfflineDownloadProgress.Phase)
         /// Asks first: removing deletes the copy on this device.
-        case removeTapped(path: String)
+        case removeButtonTapped(path: String)
         /// The Mac table removes several rows at once; one confirmation covers them all.
-        case removeSelectionTapped(paths: [String])
+        case removeSelectionButtonTapped(paths: [String])
         case removeConfirmed
         case removeCancelled
         case delegate(Delegate)
@@ -71,11 +71,11 @@ public struct OfflineManageFeature {
                 state.usages = IdentifiedArray(uniqueElements: usages)
                 return .none
 
-            case let .removeTapped(path):
+            case let .removeButtonTapped(path):
                 state.requestRemoval(of: [path])
                 return .none
 
-            case let .removeSelectionTapped(paths):
+            case let .removeSelectionButtonTapped(paths):
                 state.requestRemoval(of: paths)
                 return .none
 

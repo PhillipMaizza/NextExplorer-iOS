@@ -207,7 +207,7 @@ struct SharedFeatureTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.editTapped(share)) {
+        await store.send(.editButtonTapped(share)) {
             $0.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         }
 
@@ -237,7 +237,7 @@ struct SharedFeatureTests {
             $0.filesClient.deleteShareLink = { _, _ in }
         }
 
-        await store.send(.deleteTapped(share)) { $0.deleteConfirmationShare = share }
+        await store.send(.deleteButtonTapped(share)) { $0.deleteConfirmationShare = share }
         await store.send(.deleteConfirmed) {
             $0.deleteConfirmationShare = nil
             $0.deletingIDs = [share.id]

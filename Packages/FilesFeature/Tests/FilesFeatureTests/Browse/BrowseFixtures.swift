@@ -51,7 +51,7 @@ extension DependencyValues {
 extension TestStoreOf<BrowseFeature> {
     func undo(holding answers: AsyncGate) async {
         answers.close()
-        await send(.undoTapped) {
+        await send(.undoButtonTapped) {
             $0.$undoStack.withLock { $0 = [] }
             $0.isPerformingFileAction = true
         }
@@ -60,7 +60,7 @@ extension TestStoreOf<BrowseFeature> {
 
     func redo(holding answers: AsyncGate) async {
         answers.close()
-        await send(.redoTapped) {
+        await send(.redoButtonTapped) {
             $0.$redoStack.withLock { $0 = [] }
             $0.isPerformingFileAction = true
         }

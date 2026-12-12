@@ -127,18 +127,18 @@ public struct APITokensFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case task
-        case retryTapped
+        case retryButtonTapped
         case listResponse(Result<[APIToken], FilesClientError>)
-        case newTokenTapped
+        case newTokenButtonTapped
         case createCancelled
         case createSubmitted
         case createResponse(Result<IssuedAPIToken, FilesClientError>)
         case issuedDismissed
-        case renameTapped(APIToken)
+        case renameButtonTapped(APIToken)
         case renameCancelled
         case renameSubmitted
         case renameResponse(Result<APIToken, FilesClientError>)
-        case revokeTapped(APIToken)
+        case revokeButtonTapped(APIToken)
         case revokeCancelled
         case revokeConfirmed
         case revokeResponse(Result<String, FilesClientError>)
@@ -168,7 +168,7 @@ public struct APITokensFeature {
             case .binding:
                 return .none
 
-            case .task, .retryTapped:
+            case .task, .retryButtonTapped:
                 state.phase = .loading
                 state.errorMessage = nil
                 let serverURL = state.serverURL
@@ -187,7 +187,7 @@ public struct APITokensFeature {
                 state.phase = .failed(error.userMessage)
                 return .none
 
-            case .newTokenTapped:
+            case .newTokenButtonTapped:
                 guard state.phase == .loaded, !state.hasReachedLimit, !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.createForm = CreateForm()
@@ -243,7 +243,7 @@ public struct APITokensFeature {
                 state.issued = nil
                 return .none
 
-            case let .renameTapped(token):
+            case let .renameButtonTapped(token):
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.rename = Rename(id: token.id, name: token.name)
@@ -284,7 +284,7 @@ public struct APITokensFeature {
                 state.errorMessage = error.userMessage
                 return .none
 
-            case let .revokeTapped(token):
+            case let .revokeButtonTapped(token):
                 guard !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.tokenPendingRevoke = token

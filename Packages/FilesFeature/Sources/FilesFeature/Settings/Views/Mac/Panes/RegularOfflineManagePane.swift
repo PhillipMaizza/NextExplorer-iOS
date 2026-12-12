@@ -74,7 +74,7 @@ struct RegularOfflineManagePane: View {
                     .foregroundStyle(Color.regularChromeSecondary)
                     .monospacedDigit()
                 Button(L10n.Common.remove, role: .destructive) {
-                    store.send(.removeTapped(path: usage.root.path))
+                    store.send(.removeButtonTapped(path: usage.root.path))
                 }
                 .buttonStyle(.regularDS(.secondary, size: .small))
             }

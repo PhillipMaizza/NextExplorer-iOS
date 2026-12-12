@@ -31,7 +31,7 @@ struct PreviewCoverFeatureTests {
         await store.send(.opened(opened, item: item)) {
             $0.host = opened
         }
-        await store.receive(\.host.rowTapped)
+        await store.receive(\.host.rowButtonTapped)
         await store.receive(\.host.preview.opened) {
             $0.host?.preview.previewPhase = .loading
         }
@@ -44,7 +44,7 @@ struct PreviewCoverFeatureTests {
     func viewSharesClosesTheHost() async {
         let store = makeStore()
 
-        await store.send(.viewSharesTapped) {
+        await store.send(.viewSharesButtonTapped) {
             $0.host = nil
         }
         await store.receive(\.delegate.goToSharedTab)
@@ -54,7 +54,7 @@ struct PreviewCoverFeatureTests {
     func viewSharesWithoutAHost() async {
         let store = makeStore(open: false)
 
-        await store.send(.viewSharesTapped)
+        await store.send(.viewSharesButtonTapped)
         await store.receive(\.delegate.goToSharedTab)
     }
 
@@ -66,11 +66,11 @@ struct PreviewCoverFeatureTests {
             PreviewCoverFeature()
         }
 
-        await store.send(.viewSharesTapped)
+        await store.send(.viewSharesButtonTapped)
         await store.receive(\.delegate.goToSharedTab)
         await store.receive(\.host.previewDismissed)
         await store.receive(\.host.preview.chromeReset)
-        await store.receive(.host(.presented(.officeEditor(.presented(.closeTapped))))) {
+        await store.receive(.host(.presented(.officeEditor(.presented(.closeButtonTapped))))) {
             $0.host?.officeEditor?.isClosing = true
         }
         await store.receive(.host(.presented(.officeEditor(.presented(.delegate(.closed))))))
@@ -158,8 +158,8 @@ struct PreviewCoverFeatureTests {
         await store.send(.host(.presented(.delegate(.favoritesChanged))))
         await store.send(.host(.presented(.delegate(.uploadRequested([])))))
         await store.send(.host(.presented(.delegate(.directoryContentsChanged))))
-        await store.send(.host(.presented(.delegate(.openDownloadsTapped))))
-        await store.send(.host(.presented(.delegate(.openTrashTapped))))
+        await store.send(.host(.presented(.delegate(.openDownloadsButtonTapped))))
+        await store.send(.host(.presented(.delegate(.openTrashButtonTapped))))
         await store.send(.host(.presented(.delegate(.keptFolderEmptied(removedPaths: [])))))
         await store.send(.host(.presented(.delegate(.contentsChanged(.everything)))))
         await store.send(.host(.presented(.delegate(.listingAnswered(.ok)))))

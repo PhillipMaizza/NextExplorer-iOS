@@ -37,7 +37,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
         let favorite = makeFavorite(id: "A", path: Constants.nestedPath)
         let store = store()
 
-        await store.send(.offlineToggleTapped(favorite)) {
+        await store.send(.offlineToggleButtonTapped(favorite)) {
             $0.offlineFavoriteIDs = ["A"]
             $0.offlinePinnedFavoriteIDs = ["A"]
         }
@@ -54,9 +54,9 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
         }
         let request = OfflineRemovalRequest(paths: [Constants.nestedPath], names: [favorite.displayName])
 
-        await store.send(.offlineToggleTapped(favorite)) { $0.offlineRemoval = request }
+        await store.send(.offlineToggleButtonTapped(favorite)) { $0.offlineRemoval = request }
         await store.send(.offlineRemovalCancelled) { $0.offlineRemoval = nil }
-        await store.send(.offlineToggleTapped(favorite)) { $0.offlineRemoval = request }
+        await store.send(.offlineToggleButtonTapped(favorite)) { $0.offlineRemoval = request }
         await store.send(.offlineRemovalConfirmed) {
             $0.offlineRemoval = nil
             $0.offlineFavoriteIDs = []
@@ -97,7 +97,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlinePinnedFavoriteIDs = ["A"]
         }
 
-        await store.send(.bulkOfflineTapped) {
+        await store.send(.bulkOfflineButtonTapped) {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
             $0.offlineFavoriteIDs = ["A", "B"]
@@ -117,7 +117,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlinePinnedFavoriteIDs = ["A"]
         }
 
-        await store.send(.bulkOfflineTapped) {
+        await store.send(.bulkOfflineButtonTapped) {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
             $0.offlineRemoval = OfflineRemovalRequest(paths: [Constants.nestedPath], names: [first.displayName])
@@ -128,7 +128,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
     func bulkOfflineWithNothingSelectedDoesNothing() async {
         let store = store { $0.favorites = [makeFavorite(id: "A")] }
 
-        await store.send(.bulkOfflineTapped)
+        await store.send(.bulkOfflineButtonTapped)
     }
 
     @Test("A favorite kept only through a pinned parent comes off on its own, under its own name")
@@ -142,7 +142,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.offlineToggleTapped(favorite)) {
+        await store.send(.offlineToggleButtonTapped(favorite)) {
             $0.offlineRemoval = OfflineRemovalRequest(paths: [favorite.path], names: [favorite.displayName])
         }
     }
@@ -152,7 +152,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
         let favorite = makeFavorite(id: "B", path: Constants.nestedPath)
         let store = store { $0.offlineFavoriteIDs = ["B"] }
 
-        await store.send(.offlineToggleTapped(favorite))
+        await store.send(.offlineToggleButtonTapped(favorite))
     }
 
     @Test

@@ -33,9 +33,9 @@ struct OfflineSelectionView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     if store.canNavigateBack {
-                        toolbarButton(icon: IconKit.back, label: L10n.Common.back) { store.send(.backTapped) }
+                        toolbarButton(icon: IconKit.back, label: L10n.Common.back) { store.send(.backButtonTapped) }
                     } else {
-                        toolbarButton(icon: IconKit.close, label: L10n.Common.close) { store.send(.cancelTapped) }
+                        toolbarButton(icon: IconKit.close, label: L10n.Common.close) { store.send(.cancelButtonTapped) }
                     }
                 }
             }
@@ -43,7 +43,7 @@ struct OfflineSelectionView: View {
                 VStack(spacing: 0) {
                     if !store.directoryPath.isEmpty {
                         BrowseBreadcrumbBar(directoryPath: store.directoryPath) { path, _ in
-                            store.send(.breadcrumbTapped(path: path))
+                            store.send(.breadcrumbButtonTapped(path: path))
                         }
                     }
                     selectionFooter
@@ -68,7 +68,7 @@ struct OfflineSelectionView: View {
         if store.phase == .loading, store.items.isEmpty {
             DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let errorMessage = store.phase.errorMessage {
-            EmptyStateView(icon: IconKit.warning, message: errorMessage) { store.send(.retryTapped) }
+            EmptyStateView(icon: IconKit.warning, message: errorMessage) { store.send(.retryButtonTapped) }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if store.items.isEmpty {
             EmptyStateView(icon: IconKit.folder, message: L10n.Offline.selectionEmpty)
@@ -82,7 +82,9 @@ struct OfflineSelectionView: View {
                         isAlreadyOffline: store.alreadyOfflineIDs.contains(item.id),
                         onToggle: { store.send(.selectionToggled(item)) },
                         onDrill: item
-                            .isDirectory ? { store.send(.folderTapped(item)) } : { store.send(.selectionToggled(item)) }
+                            .isDirectory
+                            ? { store.send(.folderButtonTapped(item)) }
+                            : { store.send(.selectionToggled(item)) }
                     )
                 }
             }
@@ -108,7 +110,7 @@ struct OfflineSelectionView: View {
                 }
                 DSButton(
                     L10n.Offline.selectionDownload,
-                    action: { store.send(.confirmTapped) }
+                    action: { store.send(.confirmButtonTapped) }
                 )
                 .disabled(!store.canConfirm || store.isOverFreeSpace)
             }

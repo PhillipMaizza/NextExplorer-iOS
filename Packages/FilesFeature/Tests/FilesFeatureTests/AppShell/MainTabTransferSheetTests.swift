@@ -18,26 +18,38 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
     nonisolated static let emptying: [Emptying] = [
         Emptying(
             queue: .uploads,
-            action: .uploads(.cancelJobTapped(id: UUID(0))),
+            action: .uploads(.cancelJobButtonTapped(id: UUID(0))),
             testDescription: "uploads cancel job"
         ),
-        Emptying(queue: .uploads, action: .uploads(.cancelAllTapped), testDescription: "uploads cancel all"),
-        Emptying(queue: .uploads, action: .uploads(.clearFinishedTapped), testDescription: "uploads clear finished"),
-        Emptying(queue: .uploads, action: .uploads(.clearCompletedTapped), testDescription: "uploads clear completed"),
+        Emptying(queue: .uploads, action: .uploads(.cancelAllButtonTapped), testDescription: "uploads cancel all"),
+        Emptying(
+            queue: .uploads,
+            action: .uploads(.clearFinishedButtonTapped),
+            testDescription: "uploads clear finished"
+        ),
+        Emptying(
+            queue: .uploads,
+            action: .uploads(.clearCompletedButtonTapped),
+            testDescription: "uploads clear completed"
+        ),
         Emptying(
             queue: .downloads,
-            action: .downloadQueue(.cancelJobTapped(id: UUID(0))),
+            action: .downloadQueue(.cancelJobButtonTapped(id: UUID(0))),
             testDescription: "downloads cancel job"
         ),
-        Emptying(queue: .downloads, action: .downloadQueue(.cancelAllTapped), testDescription: "downloads cancel all"),
         Emptying(
             queue: .downloads,
-            action: .downloadQueue(.clearFinishedTapped),
+            action: .downloadQueue(.cancelAllButtonTapped),
+            testDescription: "downloads cancel all"
+        ),
+        Emptying(
+            queue: .downloads,
+            action: .downloadQueue(.clearFinishedButtonTapped),
             testDescription: "downloads clear finished"
         ),
         Emptying(
             queue: .downloads,
-            action: .downloadQueue(.clearCompletedTapped),
+            action: .downloadQueue(.clearCompletedButtonTapped),
             testDescription: "downloads clear completed"
         ),
     ]
@@ -106,10 +118,10 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
             case .downloads: $0.downloadQueue.jobs = []
             }
         }
-        if case .uploads(.cancelJobTapped) = emptying.action {
+        if case .uploads(.cancelJobButtonTapped) = emptying.action {
             await store.receive(\.uploads.startNextIfIdle)
         }
-        if case .downloadQueue(.cancelJobTapped) = emptying.action {
+        if case .downloadQueue(.cancelJobButtonTapped) = emptying.action {
             await store.receive(\.downloadQueue.startNextIfIdle)
         }
         switch emptying.queue {
@@ -158,9 +170,9 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         })
 
         switch queue {
-        case .uploads: await store.send(.uploads(.clearFinishedTapped)) { $0.uploads.jobs = [running] }
+        case .uploads: await store.send(.uploads(.clearFinishedButtonTapped)) { $0.uploads.jobs = [running] }
         case .downloads: await store
-            .send(.downloadQueue(.clearFinishedTapped)) { $0.downloadQueue.jobs = [downloading] }
+            .send(.downloadQueue(.clearFinishedButtonTapped)) { $0.downloadQueue.jobs = [downloading] }
         }
     }
 
@@ -189,10 +201,11 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
 
         switch queue {
         case .uploads:
-            await store.send(.uploads(.cancelJobTapped(id: UUID(0)))) { $0.uploads.jobs = [second] }
+            await store.send(.uploads(.cancelJobButtonTapped(id: UUID(0)))) { $0.uploads.jobs = [second] }
             await store.receive(\.uploads.startNextIfIdle)
         case .downloads:
-            await store.send(.downloadQueue(.cancelJobTapped(id: UUID(0)))) { $0.downloadQueue.jobs = [secondDownload] }
+            await store
+                .send(.downloadQueue(.cancelJobButtonTapped(id: UUID(0)))) { $0.downloadQueue.jobs = [secondDownload] }
             await store.receive(\.downloadQueue.startNextIfIdle)
         }
     }
@@ -221,9 +234,9 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         })
 
         switch queue {
-        case .uploads: await store.send(.uploads(.clearCompletedTapped)) { $0.uploads.jobs = [failed] }
+        case .uploads: await store.send(.uploads(.clearCompletedButtonTapped)) { $0.uploads.jobs = [failed] }
         case .downloads: await store
-            .send(.downloadQueue(.clearCompletedTapped)) { $0.downloadQueue.jobs = [failedDownload] }
+            .send(.downloadQueue(.clearCompletedButtonTapped)) { $0.downloadQueue.jobs = [failedDownload] }
         }
     }
 

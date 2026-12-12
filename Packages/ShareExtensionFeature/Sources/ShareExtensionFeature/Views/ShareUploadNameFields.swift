@@ -24,7 +24,7 @@ struct ShareUploadNameFields: View {
                 )
             }
         }
-        .onSubmit { store.send(.uploadTapped) }
+        .onSubmit { store.send(.uploadButtonTapped) }
     }
 }
 

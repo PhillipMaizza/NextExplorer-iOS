@@ -28,8 +28,8 @@ struct UploadsView: View {
                 onCancel: cancel,
                 onRetry: retry,
                 onUploadMore: onUploadMore,
-                onRetryFailed: { store.send(.retryAllFailedTapped, animation: DSMotion.listDiff) },
-                onClear: { store.send(.clearCompletedTapped, animation: DSMotion.listDiff) },
+                onRetryFailed: { store.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
+                onClear: { store.send(.clearCompletedButtonTapped, animation: DSMotion.listDiff) },
                 isMinimizable: store.isActive,
                 onClose: close
             )
@@ -92,15 +92,15 @@ struct UploadsView: View {
     }
 
     private func cancel(_ id: UUID) {
-        store.send(.cancelJobTapped(id: id), animation: DSMotion.listDiff)
+        store.send(.cancelJobButtonTapped(id: id), animation: DSMotion.listDiff)
     }
 
     private func retry(_ id: UUID) {
-        store.send(.retryTapped(id: id), animation: DSMotion.listDiff)
+        store.send(.retryButtonTapped(id: id), animation: DSMotion.listDiff)
     }
 
     private func clear() {
-        store.send(.clearFinishedTapped, animation: DSMotion.listDiff)
+        store.send(.clearFinishedButtonTapped, animation: DSMotion.listDiff)
     }
 }
 

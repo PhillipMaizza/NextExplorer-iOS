@@ -112,7 +112,7 @@ struct SharedDetailTests {
             $0.filesClient.deleteShareLink = { _, _ in }
         }
 
-        await store.send(.deleteTapped(pushed)) { $0.deleteConfirmationShare = pushed }
+        await store.send(.deleteButtonTapped(pushed)) { $0.deleteConfirmationShare = pushed }
         await store.send(.deleteConfirmed) {
             $0.deleteConfirmationShare = nil
             $0.deletingIDs = ["b"]
@@ -208,7 +208,7 @@ struct SharedDetailTests {
             $0.detail?.pushedShareID = nil
             $0.edit = nil
         }
-        await store.send(.editTapped(share)) {
+        await store.send(.editButtonTapped(share)) {
             $0.edit = EditShareFeature.State(serverURL: serverURL, share: share, now: MockDate.date)
         }
         await store.send(.detailDismissed) {
@@ -252,12 +252,12 @@ struct SharedDetailTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.editPopoverTapped(share, .password)) {
+        await store.send(.editPopoverButtonTapped(share, .password)) {
             $0.edit = EditShareFeature.State(
                 serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.password)
             )
         }
-        await store.send(.editPopoverTapped(share, .limit)) {
+        await store.send(.editPopoverButtonTapped(share, .limit)) {
             $0.edit = EditShareFeature.State(
                 serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.limit)
             )

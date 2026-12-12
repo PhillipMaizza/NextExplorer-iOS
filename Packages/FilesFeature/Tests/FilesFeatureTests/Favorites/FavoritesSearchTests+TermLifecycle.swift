@@ -25,7 +25,7 @@ extension FavoritesSearchTests {
             $0.favorites = [bills]
         }
         await receiveSearchPaths(store, [bills])
-        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
+        await store.receive(\.search.searchRetryButtonTapped) { $0.search.searchPhase = .loading }
         #expect(store.state.isSearchPending)
         await store.receive(\.offlineAvailabilityComputed)
         gate.open()
@@ -70,7 +70,7 @@ extension FavoritesSearchTests {
         await store.send(.refreshButtonTapped) {
             $0.phase = .loading
         }
-        await store.receive(\.search.searchRetryTapped) { $0.search.searchPhase = .loading }
+        await store.receive(\.search.searchRetryButtonTapped) { $0.search.searchPhase = .loading }
         #expect(store.state.search.fileSearchResults == [])
         #expect(store.state.isSearchPending)
         await store.receive(\.favoritesResponse.success) {
@@ -136,7 +136,7 @@ extension FavoritesSearchTests {
 
         var folder = BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.bills, title: Constants.bills)
         folder.reveal = .select(hit.id)
-        await store.send(.searchResultEnclosingFolderTapped(hit))
+        await store.send(.searchResultEnclosingFolderButtonTapped(hit))
         await store.receive(\.stack.folderPushedAndRevealed) {
             $0.stack.path[id: 0] = folder
         }

@@ -24,7 +24,7 @@
             _sharedWithMeOpener = State(initialValue: SectionOpener { store.send(.sharedWithMeRequested) })
             _enclosingFolderOpener = State(initialValue: SectionOpener { store.send(.enclosingFolderRequested) })
             _previousFolderOpener = State(initialValue: SectionOpener { store.send(.backRequested) })
-            _retryFolderOpener = State(initialValue: SectionOpener { store.send(.refreshMenuTapped) })
+            _retryFolderOpener = State(initialValue: SectionOpener { store.send(.refreshMenuButtonTapped) })
             _accessRulesOpener = State(initialValue: SectionOpener {
                 store.send(.settings(.macCategorySelected(.accessRules)))
             })

@@ -21,10 +21,10 @@ struct BrowseTabTrashTests {
         state.path.append(screen("A"))
         let store = TestStore(initialState: state) { BrowseTabFeature() }
 
-        await store.send(.path(.element(id: 0, action: .delegate(.openTrashTapped))))
+        await store.send(.path(.element(id: 0, action: .delegate(.openTrashButtonTapped))))
         #if os(macOS)
             await store.receive(\.openTrash)
-            await store.receive(.delegate(.openTrashTapped))
+            await store.receive(.delegate(.openTrashButtonTapped))
         #else
             await store.receive(\.openTrash) {
                 $0.path = StackState()

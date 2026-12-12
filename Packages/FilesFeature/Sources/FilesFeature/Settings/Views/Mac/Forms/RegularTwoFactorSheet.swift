@@ -84,14 +84,14 @@ struct RegularTwoFactorSheet: View {
                 confirmTitle: store.phase.confirmTitle,
                 cancelTitle: store.phase.cancelTitle,
                 onCancel: onClose
-            ) { store.send(.retryTapped) }
+            ) { store.send(.retryButtonTapped) }
         case .off:
             DialogButtons(
                 confirmTitle: store.phase.confirmTitle,
                 isWorking: store.isWorking,
                 cancelTitle: store.phase.cancelTitle,
                 onCancel: onClose
-            ) { store.send(.turnOnTapped) }
+            ) { store.send(.turnOnButtonTapped) }
         case .on:
             if let prompt = store.passwordPrompt {
                 passwordButtons(prompt)
@@ -101,11 +101,11 @@ struct RegularTwoFactorSheet: View {
                     cancelTitle: store.phase.cancelTitle,
                     secondaryTitle: L10n.TwoFactor.newCodesButton,
                     isSecondaryEnabled: !store.isWorking,
-                    onSecondary: { store.send(.newRecoveryCodesTapped) },
+                    onSecondary: { store.send(.newRecoveryCodesButtonTapped) },
                     onCancel: onClose,
                     onConfirm: onClose
                 ) {
-                    Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffTapped) }
+                    Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffButtonTapped) }
                         .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                         .disabled(store.isWorking)
                 }
@@ -115,8 +115,8 @@ struct RegularTwoFactorSheet: View {
                 confirmTitle: L10n.TwoFactor.confirmButton,
                 isConfirmEnabled: store.code.count == CredentialRules.authenticatorCodeLength,
                 isWorking: store.isWorking,
-                onCancel: { store.send(.cancelSetupTapped) }
-            ) { store.send(.confirmTapped) }
+                onCancel: { store.send(.cancelSetupButtonTapped) }
+            ) { store.send(.confirmButtonTapped) }
         case let .showingRecoveryCodes(codes):
             let text = codes.joined(separator: "\n")
             HStack(spacing: .space8) {
@@ -125,7 +125,7 @@ struct RegularTwoFactorSheet: View {
                     .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
                 ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
                     .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
-                Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneTapped) }
+                Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneButtonTapped) }
                     .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
             }

@@ -24,7 +24,9 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.addVolumeTapped)))) { $0.detail?.volumes.sheet = .init(userID: "2") }
+            .send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
+                $0.detail?.volumes.sheet = .init(userID: "2")
+            }
         await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
             $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
             $0.detail?.volumes.sheet?.label = "media"
@@ -38,7 +40,9 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
                 $0.detail?.volumes.sheet?.accessMode = .readonly
             }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: "v9"] = created
@@ -102,7 +106,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
 
         #expect(store.state.detail?.volumes.sheet?.isSubmitEnabled == testCase.isSubmitEnabled)
         if !testCase.isSubmitEnabled {
-            await store.send(.detail(.presented(.volumes(.volumeSubmitTapped))))
+            await store.send(.detail(.presented(.volumes(.volumeSubmitButtonTapped))))
             #expect(calls.value.isEmpty)
         }
     }
@@ -120,13 +124,17 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.addVolumeTapped)))) { $0.detail?.volumes.sheet = .init(userID: "2") }
+            .send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
+                $0.detail?.volumes.sheet = .init(userID: "2")
+            }
         await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
             $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
             $0.detail?.volumes.sheet?.label = "media"
         }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
         await store.receive(\.detail.presented.volumes.volumeResponse.failure) {
             $0.detail?.volumes.sheet?.isSubmitting = false
             $0.detail?.volumes.sheet?.errorMessage = "This path is already assigned to this user"
@@ -142,7 +150,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         #expect(calls.value.isEmpty)
@@ -167,7 +175,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store
@@ -184,7 +192,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
@@ -203,27 +211,28 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
     @Test
     func removingAVolumeWhileASaveIsInFlightDoesNotCancelTheSave() async {
         let saveGate = AsyncGate()
-        let created = media
         let store = makeStore(
             loadedState([makeUser(id: "2")], detail: "2", isVolumesEnabled: true, volumes: [projects]),
-            addVolume: {
+            addVolume: { [media] in
                 try await saveGate.wait()
-                return created
+                return media
             },
             removeVolume: { _ in }
         )
 
         let sheet = UserVolumesFeature.VolumeSheetState(userID: "2", otherVolumes: [projects])
-        await store.send(.detail(.presented(.volumes(.addVolumeTapped)))) { $0.detail?.volumes.sheet = sheet }
+        await store.send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) { $0.detail?.volumes.sheet = sheet }
         await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
             $0.detail?.volumes.sheet?.selectedPath = TestPath.srvMedia
             $0.detail?.volumes.sheet?.label = "media"
         }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
@@ -239,7 +248,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         saveGate.open()
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
-            $0.detail?.volumes.volumes[id: "v9"] = created
+            $0.detail?.volumes.volumes[id: "v9"] = media
         }
         await store.receive(\.detail.presented.volumes.delegate.toast)
         await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
@@ -255,7 +264,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         )
 
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
                 $0.detail?.volumes.volumeToRemove = projects
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
@@ -263,7 +272,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
         }
         await store
-            .send(.detail(.presented(.volumes(.removeVolumeTapped(second))))) {
+            .send(.detail(.presented(.volumes(.removeVolumeButtonTapped(second))))) {
                 $0.detail?.volumes.volumeToRemove = second
             }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {

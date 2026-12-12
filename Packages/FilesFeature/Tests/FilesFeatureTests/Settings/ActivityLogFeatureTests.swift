@@ -167,7 +167,7 @@ struct ActivityLogFeatureTests {
         state.events = [event("1")]
         let store = makeStore(state, page: { _, _ in throw FilesClientError.offline })
 
-        await store.send(.refreshTapped) { $0.refreshPhase = .running }
+        await store.send(.refreshButtonTapped) { $0.refreshPhase = .running }
         await store.receive(.pageResponse(.failure(.offline), isMore: false)) {
             $0.listError = L10n.Error.offline
             $0.refreshPhase = .idle
@@ -180,7 +180,7 @@ struct ActivityLogFeatureTests {
     func aRefreshShowsDoneThenSettlesBack() async {
         let store = makeStore(loadedState())
 
-        await store.send(.refreshTapped) { $0.refreshPhase = .running }
+        await store.send(.refreshButtonTapped) { $0.refreshPhase = .running }
         await store.receive(.pageResponse(.success(ActivityPage(isEnabled: true)), isMore: false)) {
             $0.refreshPhase = .done
             $0.isLogEnabled = true
@@ -235,7 +235,7 @@ struct ActivityLogFeatureTests {
         let page = ActivityPage(events: [second], nextBefore: nil, isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })
 
-        await store.send(.loadMoreTapped) { $0.morePhase = .loading }
+        await store.send(.loadMoreButtonTapped) { $0.morePhase = .loading }
         await store.receive(.pageResponse(.success(page), isMore: true)) {
             $0.morePhase = .idle
             $0.events = [event("1"), second]
@@ -249,7 +249,7 @@ struct ActivityLogFeatureTests {
     func showMoreDoesNothingAtTheEnd() async {
         let store = makeStore(loadedState())
 
-        await store.send(.loadMoreTapped)
+        await store.send(.loadMoreButtonTapped)
         #expect(!store.state.canLoadMore)
         #expect(pageCalls.value.isEmpty)
     }
@@ -261,7 +261,7 @@ struct ActivityLogFeatureTests {
         state.morePhase = .loading
         let store = makeStore(state)
 
-        await store.send(.loadMoreTapped)
+        await store.send(.loadMoreButtonTapped)
         #expect(!store.state.canLoadMore)
         #expect(pageCalls.value.isEmpty)
     }
@@ -273,7 +273,7 @@ struct ActivityLogFeatureTests {
         state.nextBefore = "cursor"
         let store = makeStore(state, page: { _, _ in throw FilesClientError.offline })
 
-        await store.send(.loadMoreTapped) { $0.morePhase = .loading }
+        await store.send(.loadMoreButtonTapped) { $0.morePhase = .loading }
         await store.receive(.pageResponse(.failure(.offline), isMore: true)) {
             $0.morePhase = .failed(L10n.Error.offline)
         }

@@ -46,25 +46,25 @@
         var body: some View {
             let isAvailable = version.isAvailable != false
             if rights.canRestore {
-                Button(L10n.FileInfo.versionRestore) { store.send(.restoreTapped(version)) }
+                Button(L10n.FileInfo.versionRestore) { store.send(.restoreButtonTapped(version)) }
                     .disabled(!isAvailable)
             }
             if rights.canDownload {
-                Button(L10n.FileInfo.versionDownload) { store.send(.downloadTapped(version)) }
+                Button(L10n.FileInfo.versionDownload) { store.send(.downloadButtonTapped(version)) }
                     .disabled(!isAvailable)
-                Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyTapped(version)) }
+                Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyButtonTapped(version)) }
                     .disabled(!isAvailable)
             }
             if rights.canRestore {
                 Divider()
-                Button(L10n.FileInfo.versionRename) { store.send(.renameTapped(version)) }
+                Button(L10n.FileInfo.versionRename) { store.send(.renameButtonTapped(version)) }
                 Button(version.pinTitle) {
                     store.send(.pinToggled(version))
                 }
             }
             if rights.canRemove {
                 Divider()
-                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteTapped(version)) }
+                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
             }
         }
     }

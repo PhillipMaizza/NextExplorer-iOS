@@ -18,7 +18,7 @@ extension ActivityLogFeatureTests {
         let page = ActivityPage(events: [second], isEnabled: true)
         let store = makeStore(state, page: { _, _ in page })
 
-        await store.send(.loadMoreTapped) { $0.morePhase = .loading }
+        await store.send(.loadMoreButtonTapped) { $0.morePhase = .loading }
         await store.receive(.pageResponse(.success(page), isMore: true)) {
             $0.morePhase = .idle
             $0.events = [event("1"), second]
@@ -95,7 +95,7 @@ extension ActivityLogFeatureTests {
         let store = makeStore(loadedState())
 
         await store.send(.retentionChanged(text)) { $0.draft.retentionText = text }
-        await store.send(.saveSettingsTapped)
+        await store.send(.saveSettingsButtonTapped)
 
         #expect(!store.state.isRetentionValid)
         #expect(!store.state.isSaveSettingsEnabled)
@@ -135,7 +135,7 @@ extension ActivityLogFeatureTests {
     func savingIsOffUntilSomethingChanges() async {
         let store = makeStore(loadedState())
 
-        await store.send(.saveSettingsTapped)
+        await store.send(.saveSettingsButtonTapped)
         #expect(!store.state.isSaveSettingsEnabled)
         #expect(patches.value.isEmpty)
     }
@@ -152,7 +152,7 @@ extension ActivityLogFeatureTests {
 
         await store.send(.enabledChanged(false)) { $0.draft.isEnabled = false }
         await store.send(.retentionChanged("14")) { $0.draft.retentionText = "14" }
-        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
+        await store.send(.saveSettingsButtonTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.success) {
             $0.settingsStatus = .ready
             $0.loadedSettings = echoed
@@ -172,7 +172,7 @@ extension ActivityLogFeatureTests {
         )
 
         await store.send(.retentionChanged("14")) { $0.draft.retentionText = "14" }
-        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
+        await store.send(.saveSettingsButtonTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.failure) {
             $0.settingsStatus = .ready
             $0.settingsError = "Bad retention."
@@ -186,7 +186,7 @@ extension ActivityLogFeatureTests {
         let store = makeStore(loadedState(), update: { _ in SystemSettings() })
 
         await store.send(.enabledChanged(false)) { $0.draft.isEnabled = false }
-        await store.send(.saveSettingsTapped) { $0.settingsStatus = .saving }
+        await store.send(.saveSettingsButtonTapped) { $0.settingsStatus = .saving }
         await store.receive(\.saveSettingsResponse.failure) {
             $0.settingsStatus = .ready
             $0.settingsError = L10n.Error.decoding
@@ -197,7 +197,7 @@ extension ActivityLogFeatureTests {
     func emptyingTheLogAsksFirstAndCancelLeavesItAlone() async {
         let store = makeStore(loadedState())
 
-        await store.send(.clearTapped) { $0.clearPhase = .confirming }
+        await store.send(.clearButtonTapped) { $0.clearPhase = .confirming }
         await store.send(.clearCancelled) { $0.clearPhase = .idle }
         #expect(clearCalls.value == 0)
     }
@@ -209,7 +209,7 @@ extension ActivityLogFeatureTests {
         let empty = ActivityPage(events: [], isEnabled: true)
         let store = makeStore(state, page: { _, _ in empty })
 
-        await store.send(.clearTapped) { $0.clearPhase = .confirming }
+        await store.send(.clearButtonTapped) { $0.clearPhase = .confirming }
         await store.send(.clearConfirmed) {
             $0.clearPhase = .running
         }

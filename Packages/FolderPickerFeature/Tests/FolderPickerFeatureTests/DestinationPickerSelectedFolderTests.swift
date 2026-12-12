@@ -37,7 +37,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
             $0.selectedFolderPath = documents.id
             $0.highlightedRow = documents.id
         }
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: documents.id)))
     }
 
@@ -51,7 +51,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
             $0.selectedFolderPath = inboxResult.id
             $0.highlightedRow = inboxResult.id
         }
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: inboxResult.id)))
     }
 
@@ -88,7 +88,7 @@ struct DestinationPickerSelectedFolderTests: DestinationPickerTestHelpers {
             $0.filesClient.browse = { _, path in BrowseResult(items: [], access: access(), path: path) }
         }
 
-        await store.send(.folderTapped(documents)) {
+        await store.send(.folderButtonTapped(documents)) {
             $0.directoryPath = documents.id
             $0.navigationHistory = [TestFolder.inbox]
             $0.selectedFolderPath = nil

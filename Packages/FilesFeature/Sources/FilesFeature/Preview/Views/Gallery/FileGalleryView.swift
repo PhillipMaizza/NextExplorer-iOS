@@ -148,7 +148,7 @@ struct FileGalleryView: View {
                             preload: preload,
                             isPlaying: playingItemID == item.id,
                             barInsets: barInsets,
-                            onPlay: { store.send(.preview(.gallery(.playTapped(item.id)))) },
+                            onPlay: { store.send(.preview(.gallery(.playButtonTapped(item.id)))) },
                             onOpen: { store.send(.preview(.gallery(.itemOpened(item)))) },
                             onToggleBars: toggleControls
                         )

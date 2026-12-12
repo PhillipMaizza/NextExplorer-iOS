@@ -25,7 +25,7 @@ struct DestinationPickerLaunchFolderTests: DestinationPickerTestHelpers {
             $0.selectedFolderPath = photos.id
             $0.highlightedRow = photos.id
         }
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: photos.id)))
     }
 
@@ -35,7 +35,7 @@ struct DestinationPickerLaunchFolderTests: DestinationPickerTestHelpers {
             DestinationPickerFeature()
         }
 
-        await store.send(.confirmTapped)
+        await store.send(.confirmButtonTapped)
         await store.receive(.delegate(.confirmed(destination: SampleName.media)))
     }
 

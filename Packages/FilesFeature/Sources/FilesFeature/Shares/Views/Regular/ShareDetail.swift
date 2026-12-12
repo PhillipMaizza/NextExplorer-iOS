@@ -74,7 +74,7 @@ struct ShareDetail: View {
                 facts.expiredNote ?? L10n.Shared.setNewDate,
                 kind: .error,
                 actionTitle: L10n.Shared.setNewDate
-            ) { store.send(.editPopoverTapped(share, .renew)) }
+            ) { store.send(.editPopoverButtonTapped(share, .renew)) }
                 .dsPopover(isPresented: isPresenting(.renew), arrowEdge: .top) { expiryPopover }
         } else {
             ShareLinkField(
@@ -106,7 +106,7 @@ struct ShareDetail: View {
                 count: isByMe && badge?.isAnyone == false ? (badge?.people.count ?? 0) + unnamedCount : nil,
                 actionTitle: canEdit && badge?.isAnyone == false ? L10n.Common.change : nil,
                 action: canEdit && badge?.isAnyone == false
-                    ? { store.send(.editPopoverTapped(share, .limit)) }
+                    ? { store.send(.editPopoverButtonTapped(share, .limit)) }
                     : nil
             )
             .dsPopover(
@@ -116,7 +116,7 @@ struct ShareDetail: View {
             ) { audiencePopover }
             InspectorGroup {
                 if badge?.isAnyone == true {
-                    ShareAnyoneRow(onLimit: canEdit ? { store.send(.editPopoverTapped(share, .limit)) } : nil)
+                    ShareAnyoneRow(onLimit: canEdit ? { store.send(.editPopoverButtonTapped(share, .limit)) } : nil)
                         .dsPopover(
                             isPresented: isPresenting(.limit),
                             attachmentAnchor: .point(.trailing),
@@ -206,7 +206,7 @@ struct ShareDetail: View {
         popover: SharedFeature.EditPopover,
         @ViewBuilder content: @escaping () -> some View
     ) -> some View {
-        Button { store.send(.editPopoverTapped(share, popover)) } label: {
+        Button { store.send(.editPopoverButtonTapped(share, popover)) } label: {
             InspectorRow(label, value, valueColor: color)
                 .contentShape(Rectangle())
         }

@@ -47,7 +47,7 @@ struct TransfersFeatureTests {
         await store.send(.queueActivityChanged(.downloads)) { $0.closedTransfers = [.uploads] }
         await store.send(.queueActivityChanged(.downloads))
         await store.send(.queueActivityChanged(.uploads)) { $0.closedTransfers = [] }
-        await store.send(.transferToastShowAllTapped(.downloads)) {
+        await store.send(.transferToastShowAllButtonTapped(.downloads)) {
             $0.closedTransfers = []
             $0.transferSheet = .downloads
         }
@@ -173,7 +173,7 @@ struct TransfersFeatureTests {
         state.uploadToast = TransfersFeature.UploadToast(message: "done", openDestination: "Inbox")
         let store = makeStore(state)
 
-        await store.send(.uploadToastOpenTapped("Inbox")) { $0.uploadToast = nil }
+        await store.send(.uploadToastOpenButtonTapped("Inbox")) { $0.uploadToast = nil }
         await store.receive(\.delegate.openFolder, "Inbox")
     }
 
@@ -256,12 +256,12 @@ struct TransfersFeatureTests {
                 revealed.withValue { $0.append(url) }
             }) }
 
-            await store.send(.savedDownloadRevealTapped)
+            await store.send(.savedDownloadRevealButtonTapped)
             state.lastSavedDownloadURL = saved
             let withSaved = makeStore(state) { $0.finder = FinderClient(reveal: { url in
                 revealed.withValue { $0.append(url) }
             }) }
-            await withSaved.send(.savedDownloadRevealTapped)
+            await withSaved.send(.savedDownloadRevealButtonTapped)
             await withSaved.finish()
             #expect(revealed.value == [saved])
         }

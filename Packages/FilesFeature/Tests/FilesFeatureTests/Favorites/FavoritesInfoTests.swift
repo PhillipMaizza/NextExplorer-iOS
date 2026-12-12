@@ -71,7 +71,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         let usageGate = AsyncGate()
         let store = store(state(selecting: ["1"]), usageGate: usageGate) { metadata(of: $0) }
 
-        await store.send(.infoSelectionTapped) {
+        await store.send(.infoSelectionButtonTapped) {
             $0.infoItem = documents
             $0.infoPhase = .loading
         }
@@ -83,7 +83,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         await store.receive(\.infoUsageResponse) {
             $0.infoUsage = usage
         }
-        await store.send(.infoSelectionTapped) {
+        await store.send(.infoSelectionButtonTapped) {
             $0.infoItem = nil
             $0.infoMetadata = nil
             $0.infoUsage = nil
@@ -93,8 +93,8 @@ struct FavoritesInfoTests: FavoritesTestSupport {
 
     @Test("Get Info opens nothing without exactly one selected favorite")
     func getInfoNeedsOneSelectedFavorite() async {
-        await store(state()) { metadata(of: $0) }.send(.infoSelectionTapped)
-        await store(state(selecting: ["1", "2"])) { metadata(of: $0) }.send(.infoSelectionTapped)
+        await store(state()) { metadata(of: $0) }.send(.infoSelectionButtonTapped)
+        await store(state(selecting: ["1", "2"])) { metadata(of: $0) }.send(.infoSelectionButtonTapped)
     }
 
     @Test("A failed load shows the error, with no disk figures kept")
@@ -106,7 +106,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             throw FilesClientError.offline
         }
 
-        await store.send(.infoTapped(makeFavorite(id: "1", path: SampleName.documents))) {
+        await store.send(.infoButtonTapped(makeFavorite(id: "1", path: SampleName.documents))) {
             $0.infoItem = documents
             $0.infoPhase = .loading
         }
@@ -154,7 +154,7 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         initial.infoPhase = .loaded
         let store = store(initial) { metadata(of: $0) }
 
-        await store.send(.removeTapped(favorite)) { $0.removingIDs = [favorite.id] }
+        await store.send(.removeButtonTapped(favorite)) { $0.removingIDs = [favorite.id] }
         await store.receive(\.removeResponse) {
             $0.removingIDs = []
             $0.favorites.remove(id: favorite.id)

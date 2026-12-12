@@ -170,20 +170,20 @@ public struct UserManagementFeature {
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
         case sortDirectionChanged(BrowseFeature.SortDirection)
-        case sortSheetTapped
+        case sortSheetButtonTapped
         case sortSheetDismissed
 
-        case userTapped(User.ID)
+        case userButtonTapped(User.ID)
         case detailDismissed
         case detail(PresentationAction<UserDetailFeature.Action>)
 
-        case createUserTapped
+        case createUserButtonTapped
         case createSheetDismissed
-        case createSubmitTapped
+        case createSubmitButtonTapped
         case createResponse(Result<User, FilesClientError>)
 
         case passwordSheetDismissed
-        case passwordSubmitTapped
+        case passwordSubmitButtonTapped
         case passwordResponse(Result<Bool, FilesClientError>)
 
         case toastDismissed

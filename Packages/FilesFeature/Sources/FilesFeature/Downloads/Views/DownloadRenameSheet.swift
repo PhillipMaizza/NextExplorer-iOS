@@ -33,7 +33,7 @@ private struct OfflinePreviewHostCover: ViewModifier {
         content.modifier(PreviewHostCover(
             host: $store.scope(state: \.previewCover.host, action: \.previewCover.host),
             zoom: zoom,
-            onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
+            onViewShares: { store.send(.previewCover(.viewSharesButtonTapped)) }
         ))
     }
 }
@@ -49,8 +49,8 @@ struct SavedFilePreviewCover: ViewModifier {
                     fileURL: download.url,
                     errorMessage: nil,
                     onDismiss: { store.send(.previewDismissed) },
-                    onRename: { store.send(.renameTapped(download)) },
-                    onDelete: { store.send(.deleteTapped(download)) }
+                    onRename: { store.send(.renameButtonTapped(download)) },
+                    onDelete: { store.send(.deleteButtonTapped(download)) }
                 )
             }
         }

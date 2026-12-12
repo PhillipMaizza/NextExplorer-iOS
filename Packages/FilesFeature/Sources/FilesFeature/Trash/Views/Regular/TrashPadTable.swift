@@ -31,17 +31,17 @@
                 sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedIDs : nil,
-                onOpen: { store.send(.itemTapped($0)) }
+                onOpen: { store.send(.itemButtonTapped($0)) }
             ) { column, item in
                 TrashCell(column: column, item: item, now: store.now, calendar: store.calendar)
             } menu: { item in
                 TrashItemMenu(item: item, store: store)
             } swipeActions: { item in
-                Button(role: .destructive) { store.send(.deletePermanentlyTapped([item])) } label: {
+                Button(role: .destructive) { store.send(.deletePermanentlyButtonTapped([item])) } label: {
                     Label { Text(L10n.Trash.deletePermanently) } icon: { MenuIcon.delete.image }
                 }
                 if item.isAvailable {
-                    Button { store.send(.restoreTapped([item])) } label: {
+                    Button { store.send(.restoreButtonTapped([item])) } label: {
                         Label { Text(L10n.Trash.restore) } icon: { MenuIcon.restore.image }
                     }
                     .tint(Color.accent)

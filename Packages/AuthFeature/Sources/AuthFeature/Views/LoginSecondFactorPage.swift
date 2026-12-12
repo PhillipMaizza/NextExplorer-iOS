@@ -168,13 +168,13 @@ struct LoginSecondFactorPage: View {
 
     private var codeModeButton: some View {
         #if os(macOS)
-            Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeTapped)) }
+            Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeButtonTapped)) }
                 .buttonStyle(.regularDS(.tertiary, size: .small))
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
             LoginLinkButton(title: secondFactor.codeMode.switchTitle) {
-                store.send(.secondFactor(.toggleCodeModeTapped))
+                store.send(.secondFactor(.toggleCodeModeButtonTapped))
             }
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)

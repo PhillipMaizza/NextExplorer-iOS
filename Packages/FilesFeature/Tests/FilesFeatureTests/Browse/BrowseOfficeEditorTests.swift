@@ -23,7 +23,7 @@ struct BrowseOfficeEditorTests {
     func officeFileOpensEditor() async {
         let store = BrowseFixtures.store(state(officeExtensions: TestKind.officeEditorTypes))
 
-        await store.send(.rowTapped(letter)) {
+        await store.send(.rowButtonTapped(letter)) {
             $0.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: BrowseTestSupport.serverURL)
         }
         await store.receive(\.preview.shownInOfficeEditor) {
@@ -46,7 +46,7 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 
-        await store.send(.rowTapped(letter))
+        await store.send(.rowButtonTapped(letter))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = letter
             $0.preview.previewPhase = .loading
@@ -67,7 +67,7 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.previewFile = { _, _ in downloaded }
         }
 
-        await store.send(.rowTapped(report))
+        await store.send(.rowButtonTapped(report))
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = report
             $0.preview.previewPhase = .loading
@@ -154,12 +154,12 @@ struct BrowseOfficeEditorTests {
             $0.date = .constant(MockDate.date)
         }
 
-        await store.send(.previewCover(.viewSharesTapped))
+        await store.send(.previewCover(.viewSharesButtonTapped))
         await store.receive(.previewCover(.delegate(.goToSharedTab)))
         await store.receive(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.delegate(.goToSharedTab))
         await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
-        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeButtonTapped)))))) {
             $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
@@ -184,7 +184,7 @@ struct BrowseOfficeEditorTests {
 
         await store.send(.previewDismissed)
         await store.receive(\.preview.chromeReset)
-        await store.receive(.officeEditor(.presented(.closeTapped))) {
+        await store.receive(.officeEditor(.presented(.closeButtonTapped))) {
             $0.officeEditor?.isClosing = true
         }
         await store.receive(.officeEditor(.presented(.delegate(.closed))))
@@ -214,7 +214,7 @@ struct BrowseOfficeEditorTests {
 
         await store.send(.previewCover(.host(.presented(.previewDismissed))))
         await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
-        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeTapped)))))) {
+        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeButtonTapped)))))) {
             $0.previewCover.host?.officeEditor?.isClosing = true
         }
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
@@ -259,7 +259,7 @@ struct BrowseOfficeEditorTests {
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
         }
 
-        await store.send(.preview(.previewWithoutEditorTapped(letter))) {
+        await store.send(.preview(.previewWithoutEditorButtonTapped(letter))) {
             $0.preview.previewItem = letter
             $0.preview.previewPhase = .loading
         }

@@ -64,7 +64,7 @@ struct FavoritesView: FileListModeView {
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.search.searchQuery),
             pullOffset: pullOffset,
             guide: .favorites,
-            onRetry: { store.send(store.isSearching ? .search(.searchRetryTapped) : .refreshButtonTapped) }
+            onRetry: { store.send(store.isSearching ? .search(.searchRetryButtonTapped) : .refreshButtonTapped) }
         )
     }
 
@@ -178,7 +178,11 @@ struct FavoritesView: FileListModeView {
                         ),
                         actions: SelectSortActions(
                             toggleSelectMode: { store.send(.selectModeToggled) },
-                            toggleSelectAll: { store.send(store.isAllSelected ? .deselectAllTapped : .selectAllTapped)
+                            toggleSelectAll: { store.send(
+                                store.isAllSelected
+                                    ? .deselectAllButtonTapped
+                                    : .selectAllButtonTapped
+                            )
                             },
                             toggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
@@ -199,7 +203,7 @@ struct FavoritesView: FileListModeView {
             .modifier(PreviewHostCover(
                 host: $store.scope(state: \.previewCover.host, action: \.previewCover.host),
                 zoom: zoom,
-                onViewShares: { store.send(.previewCover(.viewSharesTapped)) }
+                onViewShares: { store.send(.previewCover(.viewSharesButtonTapped)) }
             ))
             .toolbar {
                 // The bar's actions only once something is picked, never greyed out over nothing. Showing
@@ -220,7 +224,7 @@ struct FavoritesView: FileListModeView {
                             accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
                             isDisabled: action == nil
                         ) {
-                            store.send(.bulkOfflineTapped)
+                            store.send(.bulkOfflineButtonTapped)
                         }
                     }
                     if !isOffline {
@@ -234,7 +238,7 @@ struct FavoritesView: FileListModeView {
                                 accessibilityLabel: L10n.Favorites.actionRemoveFromFavorites,
                                 isDisabled: store.selectedFavoriteIDs.isEmpty
                             ) {
-                                store.send(.bulkRemoveTapped)
+                                store.send(.bulkRemoveButtonTapped)
                             }
                         }
                     }

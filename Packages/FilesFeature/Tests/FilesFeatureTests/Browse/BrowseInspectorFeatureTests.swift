@@ -43,7 +43,7 @@ struct BrowseInspectorFeatureTests {
             }
         }
 
-        await store.send(.infoTapped(report)) {
+        await store.send(.infoButtonTapped(report)) {
             $0.infoItem = report
             $0.infoPhase = .loading
         }

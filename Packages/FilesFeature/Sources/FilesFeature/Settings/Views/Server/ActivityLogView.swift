@@ -76,7 +76,7 @@ struct ActivityLogView: View {
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             DSButton(L10n.ActivityLog.saveButton, style: .primary, isLoading: store.isSavingSettings) {
-                store.send(.saveSettingsTapped)
+                store.send(.saveSettingsButtonTapped)
             }
             .disabled(!store.isSaveSettingsEnabled)
             .formActionAlignment()
@@ -115,7 +115,7 @@ struct ActivityLogView: View {
             .submitLabel(.search)
             .onSubmit { store.send(.searchSubmitted) }
             DSButton(L10n.ActivityLog.refresh, icon: IconKit.retry, style: .secondary) {
-                store.send(.refreshTapped)
+                store.send(.refreshButtonTapped)
             }
             .formActionAlignment()
         }
@@ -142,7 +142,7 @@ struct ActivityLogView: View {
                 }
                 if store.canLoadMore {
                     DSButton(L10n.ActivityLog.more, style: .secondary, isLoading: store.isLoadingMore) {
-                        store.send(.loadMoreTapped)
+                        store.send(.loadMoreButtonTapped)
                     }
                     .formActionAlignment()
                 }
@@ -182,7 +182,7 @@ struct ActivityLogView: View {
 
     private var clearButton: some View {
         DSButton(L10n.ActivityLog.clear, icon: IconKit.delete, style: .failure, isLoading: store.clearPhase.isRunning) {
-            store.send(.clearTapped)
+            store.send(.clearButtonTapped)
         }
         .formActionAlignment()
     }

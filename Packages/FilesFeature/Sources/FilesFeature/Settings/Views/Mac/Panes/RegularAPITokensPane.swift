@@ -23,7 +23,7 @@ struct RegularAPITokensPane: View {
                 DSSpinner(size: .small)
                     .frame(maxWidth: .infinity)
             case let .failed(message):
-                DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
+                DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
             case .loaded:
                 loadedContent
             }
@@ -48,9 +48,9 @@ struct RegularAPITokensPane: View {
                 } else {
                     ForEach(store.tokens) { token in
                         RegularAPITokenRow(token: token, now: store.now) {
-                            store.send(.renameTapped(token))
+                            store.send(.renameButtonTapped(token))
                         } onRevoke: {
-                            store.send(.revokeTapped(token))
+                            store.send(.revokeButtonTapped(token))
                         }
                     }
                 }

@@ -61,7 +61,7 @@
                 },
                 set: { preview in
                     if preview == nil, store.entry != nil {
-                        store.send(.backTapped)
+                        store.send(.backButtonTapped)
                     }
                 }
             )
@@ -89,13 +89,13 @@
                         await store.send(.assetRequested(relativePath)).finish()
                         return store.entry?.assets[relativePath]
                     },
-                    onDismiss: { store.send(.backTapped) }
+                    onDismiss: { store.send(.backButtonTapped) }
                 )
             }
             .onChange(of: entryFailure) { _, failure in
                 guard let failure else { return }
                 toastMessage = DSToastMessage(icon: IconKit.errorFill, text: failure)
-                store.send(.backTapped)
+                store.send(.backButtonTapped)
             }
             .task { store.send(.task) }
             .onDisappear { store.send(.closed) }
@@ -110,7 +110,7 @@
         private var toolbar: some ToolbarContent {
             if !store.path.isEmpty {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button { store.send(.backTapped) } label: {
+                    Button { store.send(.backButtonTapped) } label: {
                         IconKit.back
                             .resizable()
                             .scaledToFit()
@@ -131,7 +131,7 @@
         @ViewBuilder
         private var content: some View {
             if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure) { store.send(.retryTapped) }
+                EmptyStateView(icon: IconKit.warning, message: failure) { store.send(.retryButtonTapped) }
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.phase != .loaded {
                 DSSpinner()

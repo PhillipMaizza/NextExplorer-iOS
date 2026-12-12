@@ -40,14 +40,14 @@ struct RegularOfflineSelectionSheet: View {
                     rowHeight: Metrics.tileSize + 2 * .space8,
                     tileSize: Metrics.tileSize,
                     onRecent: { _ in },
-                    onLocation: { store.send(.locationTapped($0)) }
+                    onLocation: { store.send(.locationButtonTapped($0)) }
                 )
                 Hairline(.vertical)
                 VStack(spacing: .zero) {
                     PickerPathBar(
                         crumbs: PathCrumb.trail(for: store.directoryPath),
                         isRefining: false,
-                        onCrumb: { store.send(.breadcrumbTapped(path: $0)) }
+                        onCrumb: { store.send(.breadcrumbButtonTapped(path: $0)) }
                     )
                     Hairline()
                     list
@@ -94,7 +94,7 @@ struct RegularOfflineSelectionSheet: View {
             .accessibilityLabel(item.name)
             Button {
                 if item.isDirectory {
-                    store.send(.folderTapped(item))
+                    store.send(.folderButtonTapped(item))
                 } else if !isOffline {
                     store.send(.selectionToggled(item))
                 }
@@ -131,8 +131,8 @@ struct RegularOfflineSelectionSheet: View {
             DialogButtons(
                 confirmTitle: L10n.Offline.selectionDownload,
                 isConfirmEnabled: store.canConfirm && !store.isOverFreeSpace,
-                onCancel: { store.send(.cancelTapped) },
-                onConfirm: { store.send(.confirmTapped) }
+                onCancel: { store.send(.cancelButtonTapped) },
+                onConfirm: { store.send(.confirmButtonTapped) }
             ) {
                 estimate
             }
@@ -147,7 +147,7 @@ struct RegularOfflineSelectionSheet: View {
             DSSpinner(size: .small)
                 .regularDialogReveal()
         } else if let errorMessage = store.phase.errorMessage {
-            DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryTapped) }
+            DSNote(errorMessage, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
                 .regularDialogReveal()
         } else if store.items.isEmpty, store.phase == .loaded {
             Text(L10n.Offline.selectionEmpty)

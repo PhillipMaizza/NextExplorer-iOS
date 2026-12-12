@@ -11,9 +11,9 @@ struct RegularUploadDefaultsSection: View {
             FormGroup(L10n.Settings.uploadDefaultsRow) {
                 FormRow(L10n.Settings.uploadDefaultsFolder) {
                     PopupMenu(L10n.Settings.uploadDefaultsFolder, valueLabel: store.folderTitle) {
-                        Button(L10n.ShareUpload.folderChoose) { store.send(.chooseFolderTapped) }
+                        Button(L10n.ShareUpload.folderChoose) { store.send(.chooseFolderButtonTapped) }
                         if store.hasFolder {
-                            Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeTapped) }
+                            Button(L10n.Settings.uploadDefaultsClear) { store.send(.askEachTimeButtonTapped) }
                         }
                     }
                 }

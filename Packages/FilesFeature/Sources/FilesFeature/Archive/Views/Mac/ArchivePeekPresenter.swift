@@ -37,7 +37,7 @@
                 onExtract: browse.state.actions(for: archive).canExtract
                     ? { paths in
                         dismiss()
-                        browse.send(.extractTapped(archive, entryPaths: paths))
+                        browse.send(.extractButtonTapped(archive, entryPaths: paths))
                     }
                     : nil,
                 onClose: dismiss

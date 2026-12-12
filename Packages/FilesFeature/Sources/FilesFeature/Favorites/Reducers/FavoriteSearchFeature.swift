@@ -36,7 +36,7 @@ public struct FavoriteSearchFeature {
         case searchQueryChanged(String)
         case favoritesChanged([String])
         case fileSearchResponse(Result<[SearchResultItem], FilesClientError>, term: String)
-        case searchRetryTapped
+        case searchRetryButtonTapped
         case searchCategoryToggled(FileCategory)
         case searchFilterCleared
         case computeSearchOnDevice
@@ -90,7 +90,7 @@ public struct FavoriteSearchFeature {
             state.searchPhase = .failure(error)
             return .none
 
-        case .searchRetryTapped:
+        case .searchRetryButtonTapped:
             return search(&state, isDebounced: false)
 
         default:
@@ -124,7 +124,7 @@ public struct FavoriteSearchFeature {
             state.favoritePaths = paths
             return .none
 
-        case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryTapped:
+        case .delegate, .searchQueryChanged, .fileSearchResponse, .searchRetryButtonTapped:
             return .none
         }
     }

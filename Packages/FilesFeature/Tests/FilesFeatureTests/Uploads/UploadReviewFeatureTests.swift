@@ -135,7 +135,7 @@ struct UploadReviewFeatureTests {
     func pickingAFolderSetsTheDestinationAndPopsThePicker() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: ""))
 
-        await store.send(.pathTapped) {
+        await store.send(.pathButtonTapped) {
             $0.folderPicker = DestinationPickerFeature.State(
                 serverURL: serverURL,
                 uploadStartingAt: "",
@@ -164,7 +164,7 @@ struct UploadReviewFeatureTests {
     func cancellingTheFolderPickerKeepsTheDestination() async {
         let store = makeStore(state(files: [file(TestFile.aPhoto, id: 0, size: 1)], destination: TestFolder.inbox))
 
-        await store.send(.pathTapped) {
+        await store.send(.pathButtonTapped) {
             $0.folderPicker = DestinationPickerFeature.State(
                 serverURL: serverURL,
                 uploadStartingAt: TestFolder.inbox,
@@ -180,7 +180,7 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [], destination: ""))
         let photo = file(TestFile.aPhoto, id: 0, size: 1)
 
-        await store.send(.pathTapped) {
+        await store.send(.pathButtonTapped) {
             $0.folderPicker = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: "", files: [])
         }
         await store.send(.filePrepared(photo)) {
@@ -205,7 +205,7 @@ struct UploadReviewFeatureTests {
         let files = [file(TestFile.aPhoto, id: 0, size: 1), file(TestFile.bText, id: 1, size: 2)]
         let store = makeStore(state(files: files, destination: TestFolder.inbox))
 
-        await store.send(.uploadTapped)
+        await store.send(.uploadButtonTapped)
         await store.receive(.delegate(.confirmed(files: files, destination: TestFolder.inbox)))
     }
 
@@ -220,7 +220,7 @@ struct UploadReviewFeatureTests {
             preparingCount: preparingCount
         ))
 
-        await store.send(.uploadTapped)
+        await store.send(.uploadButtonTapped)
     }
 
     // MARK: Staging

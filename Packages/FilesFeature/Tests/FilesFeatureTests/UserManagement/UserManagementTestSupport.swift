@@ -95,7 +95,7 @@ extension UserManagementTestSupport {
         return detail
     }
 
-    /// A list that already loaded, optionally with a user's detail open and its form seeded the way `userTapped` does.
+    /// A loaded list, optionally with a user's detail open and its form seeded as `userButtonTapped` does.
     func loadedState(
         _ users: [User],
         detail: String? = nil,

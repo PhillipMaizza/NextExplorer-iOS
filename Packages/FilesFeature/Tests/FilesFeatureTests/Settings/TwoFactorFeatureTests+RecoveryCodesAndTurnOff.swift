@@ -22,7 +22,7 @@ extension TwoFactorFeatureTests {
     func newRecoveryCodesAskForThePasswordFirstAndNeedOneToConfirm() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
 
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
+        await store.send(.newRecoveryCodesButtonTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
         #expect(!store.state.isPasswordPromptConfirmEnabled)
         await store.send(.passwordPromptConfirmed)
         #expect(replaceCalls.value.isEmpty)
@@ -32,7 +32,7 @@ extension TwoFactorFeatureTests {
     func newRecoveryCodesSendThePasswordAndShowTheNewCodes() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { [codes] in codes })
 
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
+        await store.send(.newRecoveryCodesButtonTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
         await store
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
@@ -52,7 +52,7 @@ extension TwoFactorFeatureTests {
         let failure = wrongPassword
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), replace: { throw failure })
 
-        await store.send(.newRecoveryCodesTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
+        await store.send(.newRecoveryCodesButtonTapped) { $0.passwordPrompt = .init(action: .newRecoveryCodes) }
         await store
             .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
@@ -70,7 +70,7 @@ extension TwoFactorFeatureTests {
     func turningOffSendsThePasswordAndLandsOnOff() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: {})
 
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
+        await store.send(.turnOffButtonTapped) { $0.passwordPrompt = .init(action: .turnOff) }
         await store
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
@@ -90,7 +90,7 @@ extension TwoFactorFeatureTests {
         let failure = wrongPassword
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { throw failure })
 
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
+        await store.send(.turnOffButtonTapped) { $0.passwordPrompt = .init(action: .turnOff) }
         await store
             .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
@@ -121,7 +121,7 @@ extension TwoFactorFeatureTests {
         let gate = AsyncGate()
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { try await gate.wait() })
 
-        await store.send(.turnOffTapped) { $0.passwordPrompt = .init(action: .turnOff) }
+        await store.send(.turnOffButtonTapped) { $0.passwordPrompt = .init(action: .turnOff) }
         await store
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
@@ -139,15 +139,15 @@ extension TwoFactorFeatureTests {
     func thePromptCannotBeOpenedWhileOff() async {
         let store = makeStore(phase: .off)
 
-        await store.send(.turnOffTapped)
-        await store.send(.newRecoveryCodesTapped)
+        await store.send(.turnOffButtonTapped)
+        await store.send(.newRecoveryCodesButtonTapped)
     }
 
     @Test
     func thePromptCannotBeOpenedWhileWorking() async {
         let store = makeStore(phase: .on(recoveryCodesLeft: 1), initial: { $0.isWorking = true })
 
-        await store.send(.turnOffTapped)
-        await store.send(.newRecoveryCodesTapped)
+        await store.send(.turnOffButtonTapped)
+        await store.send(.newRecoveryCodesButtonTapped)
     }
 }

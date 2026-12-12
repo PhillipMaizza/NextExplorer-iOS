@@ -223,12 +223,12 @@ public struct SharedFeature {
         case shareFileNeeded(Share)
         case shareFileResponse(Share.ID, FileMetadata)
         case shareFileFailed(Share.ID)
-        case deleteTapped(Share)
+        case deleteButtonTapped(Share)
         case deleteConfirmed
         case deleteCancelled
         case deleteResponse(Share.ID, Result<Bool, FilesClientError>)
-        case editTapped(Share)
-        case editPopoverTapped(Share, EditPopover)
+        case editButtonTapped(Share)
+        case editPopoverButtonTapped(Share, EditPopover)
         case editPopoverDismissed
         case accessChoiceChosen(Share, ShareAccessChoice)
         case permissionsChosen(Share, SharePermissions)
@@ -237,8 +237,8 @@ public struct SharedFeature {
         case detailOpened(Segment, Item.ID)
         case detailDismissed
         case detailShareSelected(Share.ID?)
-        case openTapped(Share)
-        case downloadTapped(Share)
+        case openButtonTapped(Share)
+        case downloadButtonTapped(Share)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {

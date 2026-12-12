@@ -66,18 +66,18 @@ public struct TwoFactorFeature {
     public enum Action: BindableAction, Equatable, Sendable {
         case binding(BindingAction<State>)
         case task
-        case retryTapped
+        case retryButtonTapped
         case statusResponse(Result<TwoFactorStatus, FilesClientError>)
-        case turnOnTapped
+        case turnOnButtonTapped
         case setupResponse(Result<TwoFactorSetup, FilesClientError>)
         case qrCodeRendered(Data?)
         case codeChanged(String)
-        case confirmTapped
+        case confirmButtonTapped
         case confirmResponse(Result<[String], FilesClientError>)
-        case cancelSetupTapped
-        case recoveryCodesDoneTapped
-        case newRecoveryCodesTapped
-        case turnOffTapped
+        case cancelSetupButtonTapped
+        case recoveryCodesDoneButtonTapped
+        case newRecoveryCodesButtonTapped
+        case turnOffButtonTapped
         case passwordPromptCancelled
         case passwordPromptConfirmed
         case recoveryCodesResponse(Result<[String], FilesClientError>)
@@ -101,7 +101,7 @@ public struct TwoFactorFeature {
             case .binding:
                 return .none
 
-            case .task, .retryTapped:
+            case .task, .retryButtonTapped:
                 state.phase = .loading
                 state.errorMessage = nil
                 return loadStatus(serverURL: state.serverURL)
@@ -114,7 +114,7 @@ public struct TwoFactorFeature {
                 state.phase = .failed(error.userMessage)
                 return .none
 
-            case .turnOnTapped:
+            case .turnOnButtonTapped:
                 guard state.phase == .off, !state.isWorking else { return .none }
                 state.isWorking = true
                 state.errorMessage = nil
@@ -149,9 +149,9 @@ public struct TwoFactorFeature {
                 else {
                     return .none
                 }
-                return .send(.confirmTapped)
+                return .send(.confirmButtonTapped)
 
-            case .confirmTapped:
+            case .confirmButtonTapped:
                 guard case .enrolling = state.phase,
                       state.code.count == CredentialRules.authenticatorCodeLength,
                       !state.isWorking
@@ -187,7 +187,7 @@ public struct TwoFactorFeature {
                 }
                 return .none
 
-            case .cancelSetupTapped:
+            case .cancelSetupButtonTapped:
                 state.phase = .off
                 state.qrCodePNG = nil
                 state.code = ""
@@ -195,18 +195,18 @@ public struct TwoFactorFeature {
                 state.isWorking = false
                 return .cancel(id: CancelID.action)
 
-            case .recoveryCodesDoneTapped:
+            case .recoveryCodesDoneButtonTapped:
                 guard case let .showingRecoveryCodes(codes) = state.phase else { return .none }
                 state.phase = .on(recoveryCodesLeft: codes.count)
                 return .none
 
-            case .newRecoveryCodesTapped:
+            case .newRecoveryCodesButtonTapped:
                 guard case .on = state.phase, !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.passwordPrompt = PasswordPrompt(action: .newRecoveryCodes)
                 return .none
 
-            case .turnOffTapped:
+            case .turnOffButtonTapped:
                 guard case .on = state.phase, !state.isWorking else { return .none }
                 state.errorMessage = nil
                 state.passwordPrompt = PasswordPrompt(action: .turnOff)

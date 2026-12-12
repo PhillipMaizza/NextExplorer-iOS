@@ -23,9 +23,9 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         let state = loadedState([first, second], detail: "2")
         let store = makeStore(state, deleteUser: { try await gate.wait() })
 
-        await store.send(.detail(.presented(.deleteUserTapped(first)))) { $0.detail?.userToDelete = first }
+        await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
         await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
-        await store.send(.userTapped("3"))
+        await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) { $0.detail = detailState(of: second, in: state) }
         gate.open()
         await store.receive(\.detail.presented.deleteUserResponse)
@@ -48,7 +48,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             return created
         })
 
-        await store.send(.detail(.presented(.volumes(.addVolumeTapped)))) {
+        await store.send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
             $0.detail?.volumes.sheet = .init(userID: "2")
         }
         await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
@@ -56,9 +56,11 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             $0.detail?.volumes.sheet?.label = "media"
         }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
         let sheet = store.state.detail?.volumes.sheet
-        await store.send(.userTapped("3"))
+        await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) {
             var switched = detailState(of: second, in: state)
             switched.volumes.sheet = sheet
@@ -80,14 +82,14 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         let state = loadedState([makeUser(id: "2"), second], detail: "2", volumes: [projects])
         let store = makeStore(state, removeVolume: { _ in try await gate.wait() })
 
-        await store.send(.detail(.presented(.volumes(.removeVolumeTapped(projects))))) {
+        await store.send(.detail(.presented(.volumes(.removeVolumeButtonTapped(projects))))) {
             $0.detail?.volumes.volumeToRemove = projects
         }
         await store.send(.detail(.presented(.volumes(.removeVolumeConfirmed)))) {
             $0.detail?.volumes.volumeToRemove = nil
             $0.detail?.volumes.removingVolumeIDs = [TestETag.first]
         }
-        await store.send(.userTapped("3"))
+        await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) {
             var switched = detailState(of: second, in: state)
             switched.volumes.removingVolumeIDs = [TestETag.first]
@@ -131,7 +133,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             deleteUser: { try await gate.wait() }
         )
 
-        await store.send(.detail(.presented(.deleteUserTapped(first)))) { $0.detail?.userToDelete = first }
+        await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
         await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
@@ -166,7 +168,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.binding(.set(\.editDisplayName, TestValue.renamed))))) {
             $0.detail?.editDisplayName = TestValue.renamed
         }
-        await store.send(.detail(.presented(.saveProfileTapped))) { $0.detail?.running.insert(.savingProfile) }
+        await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
             $0.users = [admin]
@@ -197,7 +199,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             }
         )
 
-        await store.send(.detail(.presented(.volumes(.addVolumeTapped)))) {
+        await store.send(.detail(.presented(.volumes(.addVolumeButtonTapped)))) {
             $0.detail?.volumes.sheet = .init(userID: "2")
         }
         await store.send(.detail(.presented(.volumes(.volumePathSelected(TestPath.srvMedia))))) {
@@ -205,7 +207,9 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             $0.detail?.volumes.sheet?.label = "media"
         }
         await store
-            .send(.detail(.presented(.volumes(.volumeSubmitTapped)))) { $0.detail?.volumes.sheet?.isSubmitting = true }
+            .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
+                $0.detail?.volumes.sheet?.isSubmitting = true
+            }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
             $0.users = [admin]

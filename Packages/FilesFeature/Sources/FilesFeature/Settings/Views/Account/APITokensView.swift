@@ -45,7 +45,7 @@ struct APITokensView: View {
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
                     DSNote(message, kind: .error)
-                    RetryLinkButton { store.send(.retryTapped) }
+                    RetryLinkButton { store.send(.retryButtonTapped) }
                 case .loaded:
                     loadedContent
                 }
@@ -87,9 +87,9 @@ struct APITokensView: View {
         } else {
             ForEach(store.tokens) { token in
                 APITokenRow(token: token, now: store.now) {
-                    store.send(.renameTapped(token))
+                    store.send(.renameButtonTapped(token))
                 } onRevoke: {
-                    store.send(.revokeTapped(token))
+                    store.send(.revokeButtonTapped(token))
                 }
             }
         }
@@ -98,7 +98,7 @@ struct APITokensView: View {
                 .type(.body3(.regular), style: .secondary)
         }
         DSButton(L10n.ApiTokens.newButton, style: .primary) {
-            store.send(.newTokenTapped)
+            store.send(.newTokenButtonTapped)
         }
         .disabled(store.hasReachedLimit || store.isWorking)
         .formActionAlignment()

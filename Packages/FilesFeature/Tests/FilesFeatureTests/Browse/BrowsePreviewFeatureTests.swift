@@ -28,7 +28,7 @@ struct BrowsePreviewFeatureTests {
             $0.filesClient.saveTextContent = { _, _, _ in }
         }
 
-        await store.send(.textSaveTapped(edited))
+        await store.send(.textSaveButtonTapped(edited))
         await store.receive(.delegate(.saveRequested(edited)))
         await store.send(.textSaveConfirmed(edited)) {
             $0.savingTexts = [notes.id: edited]
@@ -76,7 +76,7 @@ struct BrowsePreviewFeatureTests {
             BrowsePreviewFeature()
         }
 
-        await store.send(.textSaveTapped(TestValue.helloWorld))
+        await store.send(.textSaveButtonTapped(TestValue.helloWorld))
     }
 
     @Test("Closing clears the file, its text and the chrome, and stops its reads")

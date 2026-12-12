@@ -49,7 +49,9 @@ struct OfflineSettingsSection: View {
                         if progress.phase == .waitingForNetwork {
                             OfflineWaitingNote(
                                 onResync: store
-                                    .offline.offlineSize > 0 ? { store.send(.offline(.resyncOfflineTapped)) } : nil
+                                    .offline.offlineSize > 0
+                                    ? { store.send(.offline(.resyncOfflineButtonTapped)) }
+                                    : nil
                             )
                         }
                     }
@@ -70,7 +72,7 @@ struct OfflineSettingsSection: View {
                             icon: IconKit.retry,
                             accessory: .none
                         ) {
-                            store.send(.offline(.resyncOfflineTapped))
+                            store.send(.offline(.resyncOfflineButtonTapped))
                         }
                     }
                     if filter.matches(L10n.Offline.preferOfflineToggle) {
@@ -88,7 +90,7 @@ struct OfflineSettingsSection: View {
                             accessory: .detail(FileSizeFormat.string(store.offline.offlineSize)),
                             role: .destructive
                         ) {
-                            store.send(.offline(.removeOfflineTapped))
+                            store.send(.offline(.removeOfflineButtonTapped))
                         }
                     }
                 }
@@ -144,7 +146,7 @@ struct OfflineSettingsSection: View {
                     .monospacedDigit()
                 Spacer()
                 Button {
-                    store.send(.offline(.cancelOfflineDownloadTapped))
+                    store.send(.offline(.cancelOfflineDownloadButtonTapped))
                 } label: {
                     Text(L10n.Common.cancel)
                         .type(.label4, style: .link)

@@ -40,7 +40,7 @@
             ZStack {
                 Color.black
                 if let errorMessage = store.failureMessage {
-                    PreviewErrorView(message: errorMessage) { store.send(.retryTapped) }
+                    PreviewErrorView(message: errorMessage) { store.send(.retryButtonTapped) }
                 } else {
                     DSSpinner()
                 }

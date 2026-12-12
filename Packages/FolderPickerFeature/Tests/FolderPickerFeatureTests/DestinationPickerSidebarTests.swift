@@ -62,12 +62,12 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
                 folder(SampleName.media),
             ]
         }
-        await store.send(.locationTapped(SampleName.media)) {
+        await store.send(.locationButtonTapped(SampleName.media)) {
             startLoading(&$0, at: SampleName.media, history: [TestFolder.inbox])
         }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
         #expect(store.state.activeLocation == SampleName.media)
-        await store.send(.backTapped) { startLoading(&$0, at: TestFolder.inbox, history: []) }
+        await store.send(.backButtonTapped) { startLoading(&$0, at: TestFolder.inbox, history: []) }
         await store.receive(\.foldersResponse.success) { finishLoad(&$0, folders: []) }
     }
 
@@ -86,7 +86,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
             }
         }
 
-        await store.send(.newFolderTapped) { $0.newFolder = .init() }
+        await store.send(.newFolderButtonTapped) { $0.newFolder = .init() }
         await store
             .send(.newFolder(.presented(.binding(.set(\.name, "  Archive "))))) { $0.newFolder?.name = "  Archive " }
         await store.send(.newFolderConfirmed) { $0.newFolder?.phase = .loading }
@@ -147,7 +147,7 @@ struct DestinationPickerSidebarTests: DestinationPickerTestHelpers {
             $0.filesClient.createFolder = { _, _, _ in throw FilesClientError.forbidden(message: nil) }
         }
 
-        await store.send(.newFolderTapped) { $0.newFolder = .init() }
+        await store.send(.newFolderButtonTapped) { $0.newFolder = .init() }
         await store
             .send(.newFolder(.presented(.binding(.set(\.name, TestFolder.archive))))) {
                 $0.newFolder?.name = TestFolder.archive

@@ -69,7 +69,7 @@ extension BrowseFeature {
 
     func reduceOfflineToggle(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .offlineToggleTapped(item):
+        case let .offlineToggleButtonTapped(item):
             if state.offlineItemIDs.contains(item.id) || state.searchOnDeviceIDs.contains(item.id) {
                 return .send(.offline(.removalRequested(offlineRemoval(of: [item], state: state))))
             }
@@ -213,11 +213,11 @@ extension BrowseFeature {
 
     func reduceSpaceShortcuts(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .personalSpaceTapped:
+        case .personalSpaceButtonTapped:
             return .send(.delegate(.openPath(path: PersonalSpace.rootPath, title: L10n.Browse.myFiles)))
 
-        case .trashTapped:
-            return .send(.delegate(.openTrashTapped))
+        case .trashButtonTapped:
+            return .send(.delegate(.openTrashButtonTapped))
 
         case let .favoritesResponse(favorites):
             state.favoritePaths = Set(favorites.map(\.path))
