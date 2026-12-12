@@ -26,6 +26,10 @@ extension MainTabFeature {
 
     func reduceObserveConnectivity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case let .userChanged(user):
+            state.$isAdmin.withLock { $0 = user.isAdmin }
+            return .send(.settings(.userChanged(user)))
+
         case .task:
             let sharedFiles = Self.drainSharedFileInbox(&state)
             state.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }

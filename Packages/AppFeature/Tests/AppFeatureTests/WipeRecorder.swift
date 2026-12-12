@@ -170,12 +170,12 @@ enum AppFixtures {
         _ user: User,
         replacing previous: User? = nil
     ) -> AppFeature.Destination.State {
-        let admin = AuthenticatedFeature.State(
+        let settings = AuthenticatedFeature.State(
             serverURL: serverURL,
             user: previous ?? User(id: "", username: user.username, email: nil)
-        ).mainTab.settings.admin
+        ).mainTab.settings
         var state = AuthenticatedFeature.State(serverURL: serverURL, user: user)
-        state.mainTab.settings.admin = admin
+        state.mainTab.settings = settings
         return .authenticated(state)
     }
 
@@ -197,8 +197,22 @@ enum AppFixtures {
 
 extension TestStore where State == AppFeature.State, Action == AppFeature.Action {
     func receiveSettingsUser(_ serverURL: URL, _ user: User) async {
+        await receive(\.destination.authenticated.mainTab.userChanged)
+        await receiveSettingsUserApplied(serverURL, user)
+    }
+
+    func receiveSettingsUserApplied(
+        _ serverURL: URL,
+        _ user: User,
+        announced: AuthenticatedFeature.State? = nil
+    ) async {
+        await receive(\.destination.authenticated.mainTab.settings.userChanged) {
+            guard case var .authenticated(current) = $0.destination else { return }
+            current.mainTab.settings.user = user
+            $0.destination = .authenticated(current)
+        }
         await receive(\.destination.authenticated.mainTab.settings.admin.userChanged) {
-            $0.destination = AppFixtures.confirmed(serverURL, user)
+            $0.destination = announced.map { .authenticated($0) } ?? AppFixtures.confirmed(serverURL, user)
         }
     }
 }

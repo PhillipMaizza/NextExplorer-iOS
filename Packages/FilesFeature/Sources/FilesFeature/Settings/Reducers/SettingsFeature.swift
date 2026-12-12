@@ -133,6 +133,7 @@ public struct SettingsFeature {
         case macWindowDisappeared
         case tipJarButtonTapped
         case tipThanked
+        case userChanged(User)
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
         case tipToastShown

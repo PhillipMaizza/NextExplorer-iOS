@@ -69,10 +69,8 @@ extension AppFeature {
             var settingsUser = Effect<Action>.none
             if current.user != user {
                 current.user = user
-                current.mainTab.settings.user = user
-                current.mainTab.browse.root.$isAdmin.withLock { $0 = user.isAdmin }
                 state.destination = .authenticated(current)
-                settingsUser = .send(.destination(.authenticated(.mainTab(.settings(.admin(.userChanged(user)))))))
+                settingsUser = .send(.destination(.authenticated(.mainTab(.userChanged(user)))))
             }
             return .merge(settingsUser, accounts, recordOwner, announceExpiredAccounts(&state))
         }

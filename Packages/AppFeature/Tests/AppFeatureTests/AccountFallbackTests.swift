@@ -51,10 +51,13 @@ extension AppSuites {
                 $0.expiredAccountNames = []
                 $0.destination = AppFixtures.validated(AppFixtures.serverB, AppFixtures.userB)
             }
-            await store.receiveSettingsUser(AppFixtures.serverB, AppFixtures.userB)
+            await store.receive(\.destination.authenticated.mainTab.userChanged)
             await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
-                $0.destination = .authenticated(announced)
+                guard case var .authenticated(current) = $0.destination else { return }
+                current.mainTab.signedOutNotice = announced.mainTab.signedOutNotice
+                $0.destination = .authenticated(current)
             }
+            await store.receiveSettingsUserApplied(AppFixtures.serverB, AppFixtures.userB, announced: announced)
             await store.receive(\.accountsRefreshed)
             await store.finish()
         }
@@ -73,10 +76,14 @@ extension AppSuites {
 
             var confirmed = loaded
             confirmed.user = AppFixtures.userA
-            confirmed.mainTab.settings.user = AppFixtures.userA
 
             await store.send(.sessionValidationResponse(.success(AppFixtures.userA), credentialsA)) {
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+                $0.destination = .authenticated(confirmed)
+            }
+            await store.receive(\.destination.authenticated.mainTab.userChanged)
+            confirmed.mainTab.settings.user = AppFixtures.userA
+            await store.receive(\.destination.authenticated.mainTab.settings.userChanged) {
                 $0.destination = .authenticated(confirmed)
             }
             confirmed.mainTab.settings.admin.userID = AppFixtures.userA.id

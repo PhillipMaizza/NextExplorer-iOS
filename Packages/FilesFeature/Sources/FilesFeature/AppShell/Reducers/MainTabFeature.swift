@@ -54,6 +54,7 @@ public struct MainTabFeature {
         public var saveFailedNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) public var launchFolder: String?
         public var launchFolderNotice: String?
+        @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false
 
         public init(serverURL: URL, user: User, launchFolder: String? = nil) {
             browse = BrowseTabFeature.State(serverURL: serverURL, isAdmin: user.isAdmin, launchFolder: launchFolder)
@@ -134,6 +135,7 @@ public struct MainTabFeature {
         case macPrompt(PresentationAction<MacPrompt.Action>)
         case recentFoldersCleared
         case task
+        case userChanged(User)
         /// Drains `SharedFileInbox` into an upload review on the Browse tab.
         case sharedFilesReceived
         case browse(BrowseTabFeature.Action)
