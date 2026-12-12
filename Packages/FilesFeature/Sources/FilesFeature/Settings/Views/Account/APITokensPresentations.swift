@@ -14,7 +14,7 @@ struct APITokensPresentations: ViewModifier {
             .sheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
                 APITokenCreateSheet(store: store)
             }
-            .sheet(item: Binding(get: { store.issued }, set: {
+            .sheet(item: .forwarding(store.issued, to: {
                 if $0 == nil {
                     store.send(.issuedDismissed)
                 }

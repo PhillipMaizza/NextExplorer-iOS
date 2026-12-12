@@ -10,14 +10,9 @@
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Documents/QuickLookCover.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Documents/TextDocumentBody.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/FileGalleryPage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/FileGalleryView.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Preview/Views/Gallery/GalleryFetchedPage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Settings/Views/Account/APITokensPresentations.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Settings/Views/Server/ThumbnailSettingsView.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Shares/Views/Regular/ShareTitle.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/DocumentThumbnailImage.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/ServerLogoThumbnail.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/ThumbnailImage.swift",
-  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/VideoThumbnail.swift",
-  "Packages/ShareExtensionFeature/Sources/ShareExtensionFeature/Views/ShareUploadNameFields.swift"
+  "Packages/FilesFeature/Sources/FilesFeature/Thumbnails/Views/VideoThumbnail.swift"
 ]

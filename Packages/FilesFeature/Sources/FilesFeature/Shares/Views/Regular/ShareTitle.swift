@@ -27,7 +27,7 @@ struct ShareTitle: View {
         if let editStore {
             TextField(
                 L10n.CreateShare.sectionLabel,
-                text: Binding(get: { editStore.label }, set: { editStore.send(.labelChanged($0)) }),
+                text: .forwarding(editStore.label, to: { editStore.send(.labelChanged($0)) }),
                 prompt: Text(name)
             )
             .textFieldStyle(.plain)
