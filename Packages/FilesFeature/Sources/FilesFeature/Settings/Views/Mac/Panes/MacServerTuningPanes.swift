@@ -15,17 +15,17 @@ struct RegularUploadSettingsPane: View {
 
     var body: some View {
         RegularAdminPane(
-            isUnavailable: store.isUnavailable,
+            isUnavailable: store.form.isUnavailable,
             unavailableMessage: L10n.UploadSettings.unavailable,
-            failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.isLoadingFirstTime,
+            failureMessage: store.form.phase.errorMessage,
+            isLoadingFirstTime: store.form.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             FormGroup {
                 RegularSwitchRow(
                     L10n.UploadSettings.chunkedEnable,
                     help: L10n.UploadSettings.chunkedEnableHelp,
-                    isOn: $store.draft.isChunkedEnabled.sending(\.chunkedChanged)
+                    isOn: $store.form.draft.isChunkedEnabled.sending(\.chunkedChanged)
                 )
                 FormRow {
                     FormRowTitle(
@@ -43,18 +43,18 @@ struct RegularUploadSettingsPane: View {
                         }
                     }
                 }
-                .disabled(!store.draft.isChunkedEnabled)
+                .disabled(!store.form.draft.isChunkedEnabled)
                 RegularSwitchRow(
                     L10n.UploadSettings.autoFallback,
                     help: L10n.UploadSettings.autoFallbackHelp,
-                    isOn: $store.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
+                    isOn: $store.form.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
                 )
             }
-            if let error = store.errorMessage {
+            if let error = store.form.errorMessage {
                 DSNote(error, kind: .error)
             }
         }
-        .disabled(store.isSaving)
+        .disabled(store.form.isSaving)
     }
 }
 
@@ -63,10 +63,10 @@ struct RegularFFmpegSettingsPane: View {
 
     var body: some View {
         RegularAdminPane(
-            isUnavailable: store.isUnavailable,
+            isUnavailable: store.form.isUnavailable,
             unavailableMessage: L10n.FfmpegSettings.unavailable,
-            failureMessage: store.phase.errorMessage,
-            isLoadingFirstTime: store.isLoadingFirstTime,
+            failureMessage: store.form.phase.errorMessage,
+            isLoadingFirstTime: store.form.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
             VStack(alignment: .leading, spacing: .space8) {
@@ -74,12 +74,12 @@ struct RegularFFmpegSettingsPane: View {
                     pathRow(
                         L10n.FfmpegSettings.ffmpegPath,
                         L10n.FfmpegSettings.ffmpegPlaceholder,
-                        $store.draft.ffmpegPath.sending(\.ffmpegPathChanged)
+                        $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
                     )
                     pathRow(
                         L10n.FfmpegSettings.ffprobePath,
                         L10n.FfmpegSettings.ffprobePlaceholder,
-                        $store.draft.ffprobePath.sending(\.ffprobePathChanged)
+                        $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
                     )
                 }
                 FormFootnote(L10n.FfmpegSettings.containerPathHelp, L10n.FfmpegSettings.defaultHelp)
@@ -87,11 +87,11 @@ struct RegularFFmpegSettingsPane: View {
             if !store.isValid {
                 DSNote(L10n.FfmpegSettings.invalid, kind: .error)
             }
-            if let error = store.errorMessage {
+            if let error = store.form.errorMessage {
                 DSNote(error, kind: .error)
             }
         }
-        .disabled(store.isSaving)
+        .disabled(store.form.isSaving)
     }
 
     private func pathRow(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
@@ -224,9 +224,9 @@ struct RegularFolderSizeSettingsPane: View {
 #Preview("Uploads") {
     let uploads = UploadSettings(isChunkedEnabled: true, chunkSizeBytes: 16 * UploadSettings.bytesPerMiB)
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.loaded = uploads
-    state.draft = uploads
-    state.phase = .loaded
+    state.form.loaded = uploads
+    state.form.draft = uploads
+    state.form.phase = .loaded
     return RegularUploadSettingsPane(store: Store(initialState: state) { UploadSettingsFeature() } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(uploads: uploads) }
     })
@@ -234,28 +234,28 @@ struct RegularFolderSizeSettingsPane: View {
 
 #Preview("Uploads loading") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .loading
+    state.form.phase = .loading
     return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("Uploads failed") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .failed(L10n.Common.retry)
+    state.form.phase = .failed(L10n.Common.retry)
     return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("Uploads unavailable") {
     var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.phase = .unavailable
+    state.form.phase = .unavailable
     return RegularUploadSettingsPane(store: Store(initialState: state) { EmptyReducer() })
 }
 
 #Preview("FFmpeg") {
     let ffmpeg = FFmpegSettings(ffmpegPath: "/usr/local/bin/ffmpeg", ffprobePath: "/usr/local/bin/ffprobe")
     var state = FFmpegSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-    state.loaded = ffmpeg
-    state.draft = ffmpeg
-    state.phase = .loaded
+    state.form.loaded = ffmpeg
+    state.form.draft = ffmpeg
+    state.form.phase = .loaded
     return RegularFFmpegSettingsPane(store: Store(initialState: state) { FFmpegSettingsFeature() } withDependencies: {
         $0.filesClient.fetchSystemSettings = { _ in SystemSettings(ffmpeg: ffmpeg) }
     })

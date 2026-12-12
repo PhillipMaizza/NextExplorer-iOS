@@ -15,7 +15,7 @@ struct UploadSettingsView: View {
             title: L10n.UploadSettings.navigationTitle,
             subtitle: L10n.UploadSettings.subtitle,
             unavailableMessage: L10n.UploadSettings.unavailable,
-            form: store.state,
+            form: store.form,
             onAppear: { store.send(.onAppear) }
         ) {
             Card {
@@ -23,7 +23,7 @@ struct UploadSettingsView: View {
                     title: L10n.UploadSettings.chunkedEnable,
                     subtitle: L10n.UploadSettings.chunkedEnableHelp,
                     icon: IconKit.upload,
-                    isOn: $store.draft.isChunkedEnabled.sending(\.chunkedChanged)
+                    isOn: $store.form.draft.isChunkedEnabled.sending(\.chunkedChanged)
                 )
             }
 
@@ -46,19 +46,19 @@ struct UploadSettingsView: View {
                         .type(.body3(.regular), style: .tertiary)
                 }
             }
-            .settingsDimmed(!store.draft.isChunkedEnabled)
-            .disabled(!store.draft.isChunkedEnabled)
+            .settingsDimmed(!store.form.draft.isChunkedEnabled)
+            .disabled(!store.form.draft.isChunkedEnabled)
 
             Card {
                 DSToggleRow(
                     title: L10n.UploadSettings.autoFallback,
                     subtitle: L10n.UploadSettings.autoFallbackHelp,
                     icon: IconKit.retry,
-                    isOn: $store.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
+                    isOn: $store.form.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
                 )
             }
 
-            DSButton(L10n.UploadSettings.saveButton, style: .primary, isLoading: store.isSaving) {
+            DSButton(L10n.UploadSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
                 store.send(.saveButtonTapped)
             }
             .disabled(!store.isSaveEnabled)
@@ -73,9 +73,9 @@ struct UploadSettingsView: View {
     return NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.loaded = uploads
-            state.draft = uploads
-            state.phase = .loaded
+            state.form.loaded = uploads
+            state.form.draft = uploads
+            state.form.phase = .loaded
             return state
         }()) { UploadSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings(uploads: uploads) }
@@ -88,10 +88,10 @@ struct UploadSettingsView: View {
     return NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.loaded = uploads
-            state.draft = uploads
-            state.phase = .loaded
-            state.phase = .saving
+            state.form.loaded = uploads
+            state.form.draft = uploads
+            state.form.phase = .loaded
+            state.form.phase = .saving
             return state
         }()) { UploadSettingsFeature() })
     }
@@ -101,7 +101,7 @@ struct UploadSettingsView: View {
     NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed(ServerSettingsPreview.errorMessage)
+            state.form.phase = .failed(ServerSettingsPreview.errorMessage)
             return state
         }()) { UploadSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in throw FilesClientError.offline }
@@ -113,7 +113,7 @@ struct UploadSettingsView: View {
     NavigationStack {
         UploadSettingsView(store: Store(initialState: {
             var state = UploadSettingsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .unavailable
+            state.form.phase = .unavailable
             return state
         }()) { UploadSettingsFeature() } withDependencies: {
             $0.filesClient.fetchSystemSettings = { _ in SystemSettings() }

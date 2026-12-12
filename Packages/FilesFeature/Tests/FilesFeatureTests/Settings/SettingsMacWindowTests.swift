@@ -15,9 +15,9 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
         if isThumbnailsDirty {
             let loaded = ThumbnailSettings(isEnabled: true, size: 200, quality: 70, concurrency: 10)
             var thumbnails = ThumbnailSettingsFeature.State(serverURL: serverURL)
-            thumbnails.loaded = loaded
-            thumbnails.draft = loaded
-            thumbnails.draft.size = 256
+            thumbnails.form.loaded = loaded
+            thumbnails.form.draft = loaded
+            thumbnails.form.draft.size = 256
             state.admin.thumbnailSettings = thumbnails
         }
         return state

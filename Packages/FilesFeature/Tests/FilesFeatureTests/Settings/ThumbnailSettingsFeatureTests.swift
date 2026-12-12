@@ -37,8 +37,8 @@ struct ThumbnailSettingsFeatureTests {
         draft: ThumbnailSettings? = nil
     ) -> ThumbnailSettingsFeature.State {
         var state = ThumbnailSettingsFeature.State(serverURL: serverURL)
-        state.loaded = loaded
-        state.draft = draft ?? loaded
+        state.form.loaded = loaded
+        state.form.draft = draft ?? loaded
         return state
     }
 
@@ -47,11 +47,11 @@ struct ThumbnailSettingsFeatureTests {
         let loaded = ThumbnailSettings(isEnabled: true, size: 300, quality: 85, concurrency: 8)
         let store = store(fetch: { SystemSettings(thumbnails: loaded) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = loaded
-            $0.draft = loaded
+            $0.form.phase = .loaded
+            $0.form.loaded = loaded
+            $0.form.draft = loaded
         }
 
         #expect(!store.state.isDirty)
@@ -61,9 +61,9 @@ struct ThumbnailSettingsFeatureTests {
     func aResponseWithoutThumbnailsMarksTheScreenUnavailable() async {
         let store = store(fetch: { SystemSettings() })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .unavailable
+            $0.form.phase = .unavailable
         }
     }
 
@@ -71,8 +71,8 @@ struct ThumbnailSettingsFeatureTests {
     func aLoadFailureIsTheFailedPhase() async {
         let store = store(fetch: { throw FilesClientError.offline })
 
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.settingsResponse.failure) { $0.phase = .failed(L10n.Error.offline) }
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.receive(\.settingsResponse.failure) { $0.form.phase = .failed(L10n.Error.offline) }
     }
 
     @Test
@@ -82,13 +82,13 @@ struct ThumbnailSettingsFeatureTests {
             fetch: { SystemSettings(thumbnails: ThumbnailSettings(size: 400)) }
         )
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = ThumbnailSettings(size: 400)
+            $0.form.phase = .loaded
+            $0.form.loaded = ThumbnailSettings(size: 400)
         }
 
-        #expect(store.state.draft == ThumbnailSettings(quality: 30))
+        #expect(store.state.form.draft == ThumbnailSettings(quality: 30))
     }
 
     @Test
@@ -96,14 +96,14 @@ struct ThumbnailSettingsFeatureTests {
         let echoed = ThumbnailSettings(isEnabled: true, size: 200, quality: 40, concurrency: 10)
         let store = store(state: loadedState(), update: { _ in echoed })
 
-        await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
+        await store.send(.qualityChanged(40)) { $0.form.draft.quality = 40 }
         #expect(store.state.isDirty)
 
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = echoed
-            $0.draft = echoed
+            $0.form.phase = .loaded
+            $0.form.loaded = echoed
+            $0.form.draft = echoed
         }
         await store.receive(.delegate(.saved))
 
@@ -124,12 +124,12 @@ struct ThumbnailSettingsFeatureTests {
     @Test
     func theSwitchEditsTheDraftAndClearsAShownError() async {
         var state = loadedState()
-        state.errorMessage = "Nope"
+        state.form.errorMessage = "Nope"
         let store = store(state: state)
 
         await store.send(.enabledChanged(false)) {
-            $0.draft.isEnabled = false
-            $0.errorMessage = nil
+            $0.form.draft.isEnabled = false
+            $0.form.errorMessage = nil
         }
         #expect(store.state.isDirty)
     }
@@ -151,7 +151,7 @@ struct ThumbnailSettingsFeatureTests {
     func numericChangesAreClampedToTheServerBounds(_ testCase: ClampCase) async {
         let store = store(state: loadedState())
 
-        await store.send(testCase.action) { $0.draft = testCase.expected }
+        await store.send(testCase.action) { $0.form.draft = testCase.expected }
     }
 
     @Test
@@ -160,20 +160,20 @@ struct ThumbnailSettingsFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequiredForSystemSettings)
         })
 
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.phase = .loaded
-            $0.errorMessage = TestFailure.adminRequiredForSystemSettings
+            $0.form.phase = .loaded
+            $0.form.errorMessage = TestFailure.adminRequiredForSystemSettings
         }
 
-        #expect(store.state.draft == ThumbnailSettings(quality: 30))
+        #expect(store.state.form.draft == ThumbnailSettings(quality: 30))
         #expect(store.state.isDirty)
     }
 
     @Test
     func aSaveInFlightIgnoresAReloadAndALateLoadAnswer() async {
         var saving = loadedState()
-        saving.phase = .saving
+        saving.form.phase = .saving
         let store = store(state: saving)
 
         await store.send(.onAppear)
@@ -184,20 +184,20 @@ struct ThumbnailSettingsFeatureTests {
     @Test
     func aLaterLoadWithThumbnailsLeavesTheUnavailableState() async {
         var unavailable = ThumbnailSettingsFeature.State(serverURL: serverURL)
-        unavailable.phase = .unavailable
+        unavailable.form.phase = .unavailable
         let store = store(state: unavailable)
 
         await store.send(.onAppear)
         await store.receive(\.settingsResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = ThumbnailSettings()
+            $0.form.phase = .loaded
+            $0.form.loaded = ThumbnailSettings()
         }
     }
 
     @Test
     func aFailedReloadKeepsTheNotAnAdminState() async {
         var unavailable = ThumbnailSettingsFeature.State(serverURL: serverURL)
-        unavailable.phase = .unavailable
+        unavailable.form.phase = .unavailable
         let store = store(state: unavailable)
 
         await store.send(.settingsResponse(.failure(.offline)))
@@ -208,7 +208,7 @@ struct ThumbnailSettingsFeatureTests {
         let store = store(state: loadedState(draft: ThumbnailSettings(size: 123)))
 
         await store.send(.settingsResponse(.failure(.offline))) {
-            $0.errorMessage = L10n.Error.offline
+            $0.form.errorMessage = L10n.Error.offline
         }
     }
 
@@ -225,13 +225,13 @@ struct ThumbnailSettingsFeatureTests {
             $0.filesClient.updateThumbnailSettings = { _, settings in settings }
         }
 
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.send(.qualityChanged(40)) { $0.draft.quality = 40 }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.send(.qualityChanged(40)) { $0.form.draft.quality = 40 }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = ThumbnailSettings(quality: 40)
-            $0.draft = ThumbnailSettings(quality: 40)
+            $0.form.phase = .loaded
+            $0.form.loaded = ThumbnailSettings(quality: 40)
+            $0.form.draft = ThumbnailSettings(quality: 40)
         }
         await store.receive(.delegate(.saved))
         gate.open()

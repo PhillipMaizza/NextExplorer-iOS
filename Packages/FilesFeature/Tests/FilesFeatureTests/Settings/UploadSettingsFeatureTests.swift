@@ -40,10 +40,10 @@ struct UploadSettingsFeatureTests {
         maxMiB: Int = 512
     ) -> UploadSettingsFeature.State {
         var state = UploadSettingsFeature.State(serverURL: serverURL)
-        state.loaded = uploads
-        state.draft = uploads
+        state.form.loaded = uploads
+        state.form.draft = uploads
         state.maxChunkSizeMiB = maxMiB
-        state.phase = .loaded
+        state.form.phase = .loaded
         return state
     }
 
@@ -57,12 +57,12 @@ struct UploadSettingsFeatureTests {
             features: { ServerFeatures(maxUploadChunkSizeBytes: 64 * 1_048_576) }
         )
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
+            $0.form.phase = .loaded
             $0.maxChunkSizeMiB = 64
-            $0.loaded = uploads
-            $0.draft = uploads
+            $0.form.loaded = uploads
+            $0.form.draft = uploads
         }
 
         #expect(!store.state.isDirty)
@@ -72,10 +72,10 @@ struct UploadSettingsFeatureTests {
     func theCeilingFallsBackWhenTheFeatureFlagsCannotBeRead() async {
         let store = store(features: { throw FilesClientError.server(statusCode: 500) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = UploadSettings()
+            $0.form.phase = .loaded
+            $0.form.loaded = UploadSettings()
         }
 
         #expect(store.state.maxChunkSizeMiB == 512)
@@ -85,10 +85,10 @@ struct UploadSettingsFeatureTests {
     func aMissingOrNonPositiveCeilingKeepsTheFallback(bytes: Int?) async {
         let store = store(features: { ServerFeatures(maxUploadChunkSizeBytes: bytes) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = UploadSettings()
+            $0.form.phase = .loaded
+            $0.form.loaded = UploadSettings()
         }
 
         #expect(store.state.maxChunkSizeMiB == 512)
@@ -98,11 +98,11 @@ struct UploadSettingsFeatureTests {
     func aCeilingBelowOneMiBStillAllowsOneMiB() async {
         let store = store(features: { ServerFeatures(maxUploadChunkSizeBytes: 100) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .loaded
+            $0.form.phase = .loaded
             $0.maxChunkSizeMiB = 1
-            $0.loaded = UploadSettings()
+            $0.form.loaded = UploadSettings()
         }
     }
 
@@ -110,20 +110,20 @@ struct UploadSettingsFeatureTests {
     func aNonAdminResponseWithoutUploadsIsUnavailable() async {
         let store = store(settings: { SystemSettings() })
 
-        await store.send(.onAppear) { $0.phase = .loading }
+        await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {
-            $0.phase = .unavailable
+            $0.form.phase = .unavailable
         }
 
-        #expect(store.state.loaded == nil)
+        #expect(store.state.form.loaded == nil)
     }
 
     @Test
     func aLoadFailureIsTheFailedPhase() async {
         let store = store(settings: { throw FilesClientError.server(statusCode: 500) })
 
-        await store.send(.onAppear) { $0.phase = .loading }
-        await store.receive(\.loadResponse.failure) { $0.phase = .failed(L10n.Error.server(500)) }
+        await store.send(.onAppear) { $0.form.phase = .loading }
+        await store.receive(\.loadResponse.failure) { $0.form.phase = .failed(L10n.Error.server(500)) }
     }
 
     @Test
@@ -131,29 +131,29 @@ struct UploadSettingsFeatureTests {
         let store = store(state: loadedState(), settings: { throw FilesClientError.timedOut })
 
         await store.send(.onAppear)
-        await store.receive(\.loadResponse.failure) { $0.errorMessage = L10n.Error.timedOut }
+        await store.receive(\.loadResponse.failure) { $0.form.errorMessage = L10n.Error.timedOut }
     }
 
     @Test
     func reloadingKeepsAnEditInProgress() async {
         var state = loadedState(UploadSettings(isChunkedEnabled: false))
-        state.draft.isChunkedEnabled = true
+        state.form.draft.isChunkedEnabled = true
         let store = store(state: state, settings: {
             SystemSettings(uploads: UploadSettings(isChunkedEnabled: false, chunkSizeBytes: 4 * 1_048_576))
         })
 
         await store.send(.onAppear)
         await store.receive(\.loadResponse.success) {
-            $0.loaded = UploadSettings(isChunkedEnabled: false, chunkSizeBytes: 4 * 1_048_576)
+            $0.form.loaded = UploadSettings(isChunkedEnabled: false, chunkSizeBytes: 4 * 1_048_576)
         }
 
-        #expect(store.state.draft == UploadSettings(isChunkedEnabled: true))
+        #expect(store.state.form.draft == UploadSettings(isChunkedEnabled: true))
     }
 
     @Test
     func nothingReloadsWhileASaveIsInFlight() async {
         var state = loadedState()
-        state.phase = .saving
+        state.form.phase = .saving
         let store = store(state: state, settings: {
             Issue.record("A save in flight must not trigger a reload")
             return SystemSettings()
@@ -178,14 +178,14 @@ struct UploadSettingsFeatureTests {
     func forcedChunkingAndTheAutoFallbackExcludeEachOther() async {
         let store = store(state: loadedState())
 
-        await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
+        await store.send(.chunkedChanged(true)) { $0.form.draft.isChunkedEnabled = true }
         await store.send(.autoFallbackChanged(true)) {
-            $0.draft.isChunkedAutoFallback = true
-            $0.draft.isChunkedEnabled = false
+            $0.form.draft.isChunkedAutoFallback = true
+            $0.form.draft.isChunkedEnabled = false
         }
         await store.send(.chunkedChanged(true)) {
-            $0.draft.isChunkedEnabled = true
-            $0.draft.isChunkedAutoFallback = false
+            $0.form.draft.isChunkedEnabled = true
+            $0.form.draft.isChunkedAutoFallback = false
         }
     }
 
@@ -195,14 +195,14 @@ struct UploadSettingsFeatureTests {
 
         await store.send(.chunkedChanged(false))
 
-        #expect(store.state.draft.isChunkedAutoFallback)
+        #expect(store.state.form.draft.isChunkedAutoFallback)
     }
 
     @Test(arguments: [(0, 1), (-3, 1), (1, 1), (32, 32), (64, 64), (65, 64), (10_000, 64)])
     func theChunkSizeIsClampedToOneAndTheCeiling(input: Int, expected: Int) async {
         let store = store(state: loadedState(maxMiB: 64))
 
-        await store.send(.chunkSizeChanged(input)) { $0.draft.chunkSizeBytes = expected * 1_048_576 }
+        await store.send(.chunkSizeChanged(input)) { $0.form.draft.chunkSizeBytes = expected * 1_048_576 }
     }
 
     @Test
@@ -216,12 +216,12 @@ struct UploadSettingsFeatureTests {
     @Test
     func editingClearsAPreviousSaveError() async {
         var state = loadedState()
-        state.errorMessage = "Nope"
+        state.form.errorMessage = "Nope"
         let store = store(state: state)
 
         await store.send(.autoFallbackChanged(true)) {
-            $0.draft.isChunkedAutoFallback = true
-            $0.errorMessage = nil
+            $0.form.draft.isChunkedAutoFallback = true
+            $0.form.errorMessage = nil
         }
     }
 
@@ -242,13 +242,13 @@ struct UploadSettingsFeatureTests {
         let echoed = UploadSettings(isChunkedEnabled: true, chunkSizeBytes: 24 * mib)
         let store = store(state: loadedState(), update: { _ in SystemSettings(uploads: echoed) })
 
-        await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.chunkSizeChanged(24)) { $0.draft.chunkSizeBytes = 24 * 1_048_576 }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.chunkedChanged(true)) { $0.form.draft.isChunkedEnabled = true }
+        await store.send(.chunkSizeChanged(24)) { $0.form.draft.chunkSizeBytes = 24 * 1_048_576 }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = echoed
-            $0.draft = echoed
+            $0.form.phase = .loaded
+            $0.form.loaded = echoed
+            $0.form.draft = echoed
         }
         await store.receive(.delegate(.saved))
 
@@ -260,16 +260,16 @@ struct UploadSettingsFeatureTests {
     @Test
     func aSavedSizeAboveALoweredCeilingIsSentAtTheCeiling() async {
         var state = loadedState(UploadSettings(chunkSizeBytes: 8 * mib), maxMiB: 16)
-        state.draft.isChunkedEnabled = true
-        state.draft.chunkSizeBytes = 100 * mib
+        state.form.draft.isChunkedEnabled = true
+        state.form.draft.chunkSizeBytes = 100 * mib
         let sizeAtCeiling = UploadSettings(isChunkedEnabled: true, chunkSizeBytes: 16 * mib)
         let store = store(state: state, update: { _ in SystemSettings(uploads: sizeAtCeiling) })
 
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = sizeAtCeiling
-            $0.draft = sizeAtCeiling
+            $0.form.phase = .loaded
+            $0.form.loaded = sizeAtCeiling
+            $0.form.draft = sizeAtCeiling
         }
         await store.receive(.delegate(.saved))
 
@@ -282,11 +282,11 @@ struct UploadSettingsFeatureTests {
         let echoed = UploadSettings(isChunkedEnabled: true, isChunkedAutoFallback: false, chunkSizeBytes: 5_000_000)
         let store = store(state: loadedState(held), update: { _ in SystemSettings(uploads: echoed) })
 
-        await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.chunkedChanged(true)) { $0.form.draft.isChunkedEnabled = true }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
-            $0.phase = .loaded
-            $0.loaded = echoed
+            $0.form.phase = .loaded
+            $0.form.loaded = echoed
         }
         await store.receive(.delegate(.saved))
 
@@ -299,11 +299,11 @@ struct UploadSettingsFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: TestFailure.adminRequired)
         })
 
-        await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.chunkedChanged(true)) { $0.form.draft.isChunkedEnabled = true }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.phase = .loaded
-            $0.errorMessage = TestFailure.adminRequired
+            $0.form.phase = .loaded
+            $0.form.errorMessage = TestFailure.adminRequired
         }
 
         #expect(store.state.isDirty)
@@ -313,11 +313,11 @@ struct UploadSettingsFeatureTests {
     func anEchoWithoutUploadsIsAFailedSave() async {
         let store = store(state: loadedState(), update: { _ in SystemSettings() })
 
-        await store.send(.chunkedChanged(true)) { $0.draft.isChunkedEnabled = true }
-        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.send(.chunkedChanged(true)) { $0.form.draft.isChunkedEnabled = true }
+        await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.failure) {
-            $0.phase = .loaded
-            $0.errorMessage = L10n.Error.decoding
+            $0.form.phase = .loaded
+            $0.form.errorMessage = L10n.Error.decoding
         }
     }
 

@@ -11,18 +11,15 @@ public struct UploadSettingsFeature {
     @ObservableState
     public struct State: Equatable {
         public let serverURL: URL
-        public var loaded: UploadSettings?
-        public var draft = UploadSettings()
+        var form = SettingsForm(draft: UploadSettings())
         public var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
-        var phase: SettingsFormPhase = .idle
-        public var errorMessage: String?
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
         var chunkSizeMiB: Int {
-            draft.chunkSizeMiB(maxMiB: maxChunkSizeMiB)
+            form.draft.chunkSizeMiB(maxMiB: maxChunkSizeMiB)
         }
 
         var chunkSizeOptions: [Int] {
@@ -32,14 +29,14 @@ public struct UploadSettingsFeature {
         }
 
         var isDirty: Bool {
-            guard let loaded else { return false }
-            return draft.isChunkedEnabled != loaded.isChunkedEnabled
-                || draft.isChunkedAutoFallback != loaded.isChunkedAutoFallback
+            guard let loaded = form.loaded else { return false }
+            return form.draft.isChunkedEnabled != loaded.isChunkedEnabled
+                || form.draft.isChunkedAutoFallback != loaded.isChunkedAutoFallback
                 || chunkSizeMiB != loaded.chunkSizeMiB(maxMiB: maxChunkSizeMiB)
         }
 
         var isSaveEnabled: Bool {
-            isDirty && !isSaving
+            isDirty && !form.isSaving
         }
     }
 
@@ -68,9 +65,8 @@ public struct UploadSettingsFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
-                guard !state.isSaving else { return .none }
-                state.phase.beginReload()
-                state.errorMessage = nil
+                guard !state.form.isSaving else { return .none }
+                state.form.begin()
                 return .loadSnapshot(
                     filesClient,
                     serverURL: state.serverURL,
@@ -78,56 +74,41 @@ public struct UploadSettingsFeature {
                     response: { .loadResponse($0) }
                 )
 
-            case .loadResponse(.success) where state.isSaving:
+            case .loadResponse(.success) where state.form.isSaving:
                 return .none
 
             case let .loadResponse(.success(snapshot)):
-                state.phase = .loaded
                 if let bytes = snapshot.features?.maxUploadChunkSizeBytes, bytes > 0 {
                     let mib = bytes / UploadSettings.bytesPerMiB
                     state.maxChunkSizeMiB = max(UploadSettings.minChunkSizeMiB, mib)
                 }
-                guard let uploads = snapshot.settings.uploads else {
-                    state.phase = .unavailable
-                    return .none
-                }
-                let untouched = !state.isDirty
-                state.loaded = uploads
-                if untouched {
-                    state.draft = uploads
-                }
+                state.form.received(snapshot.settings.uploads, isDirty: state.isDirty)
                 return .none
 
             case let .loadResponse(.failure(error)):
-                if state.loaded == nil {
-                    state.phase.loadFailed(error.userMessage)
-                } else {
-                    state.errorMessage = error.userMessage
-                }
+                state.form.loadFailed(error.userMessage)
                 return .none
 
             case let .chunkedChanged(isOn):
-                state.draft.isChunkedEnabled = isOn
-                state.errorMessage = nil
+                state.form.edit { $0.isChunkedEnabled = isOn }
                 return .none
 
             case let .autoFallbackChanged(isOn):
-                state.draft.isChunkedAutoFallback = isOn
-                state.errorMessage = nil
+                state.form.edit { $0.isChunkedAutoFallback = isOn }
                 return .none
 
             case let .chunkSizeChanged(mib):
                 let clamped = min(max(mib, UploadSettings.minChunkSizeMiB), state.maxChunkSizeMiB)
-                state.draft.chunkSizeBytes = clamped * UploadSettings.bytesPerMiB
-                state.errorMessage = nil
+                state.form.edit { $0.chunkSizeBytes = clamped * UploadSettings.bytesPerMiB }
                 return .none
 
             case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.phase = .saving
-                state.errorMessage = nil
-                var toSave = state.draft
-                if let loaded = state.loaded, state.chunkSizeMiB == loaded.chunkSizeMiB(maxMiB: state.maxChunkSizeMiB) {
+                state.form.saving()
+                var toSave = state.form.draft
+                if let loaded = state.form.loaded,
+                   state.chunkSizeMiB == loaded.chunkSizeMiB(maxMiB: state.maxChunkSizeMiB)
+                {
                     toSave.chunkSizeBytes = loaded.chunkSizeBytes
                 } else {
                     toSave.chunkSizeBytes = state.chunkSizeMiB * UploadSettings.bytesPerMiB
@@ -146,25 +127,16 @@ public struct UploadSettingsFeature {
                 )
 
             case let .saveResponse(.success(uploads)):
-                state.phase = .loaded
-                state.loaded = uploads
-                state.draft = uploads
+                state.form.saved(uploads)
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
-                state.phase = .loaded
-                state.errorMessage = error.userMessage
+                state.form.saveFailed(error.userMessage)
                 return .none
 
             case .delegate:
                 return .none
             }
         }
-    }
-}
-
-extension UploadSettingsFeature.State: ServerSettingsFormState {
-    var hasLoaded: Bool {
-        loaded != nil
     }
 }
