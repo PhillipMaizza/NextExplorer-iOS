@@ -51,11 +51,11 @@ struct SettingsView: View {
     // of `DSAlertSheet`'s own buttons, which drive the reducer directly.
 
     private var isConfirmingRemoveAllDownloads: Binding<Bool> {
-        .shown(store.removeAllDownloadsPhase.isConfirming)
+        .shown(store.storage.removeAllDownloadsPhase.isConfirming)
     }
 
     private var isConfirmingClearCache: Binding<Bool> {
-        .shown(store.clearCachePhase.isConfirming)
+        .shown(store.storage.clearCachePhase.isConfirming)
     }
 
     private var isConfirmingRemoveOffline: Binding<Bool> {

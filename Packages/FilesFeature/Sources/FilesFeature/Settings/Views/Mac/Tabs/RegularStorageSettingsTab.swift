@@ -111,14 +111,14 @@ struct RegularStorageSettingsTab: View {
             FormRow {
                 FormRowTitle(title: L10n.MacSettings.cachedFiles, subtitle: cacheFootnote)
             } control: {
-                sizeValue(store.cacheSize)
+                sizeValue(store.storage.cacheSize)
             }
             FormRow {
                 Spacer(minLength: .zero)
             } control: {
                 Button(L10n.Settings.rowClearCache) { store.send(.storage(.clearCacheTapped)) }
                     .buttonStyle(.regularDS(.secondary, size: .small))
-                    .disabled(store.clearCachePhase.isRunning || store.cacheSize == 0)
+                    .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
             }
         }
     }

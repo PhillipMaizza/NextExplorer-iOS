@@ -6,12 +6,13 @@ import ShareUploads
 
 @Reducer
 public struct LocalStorageFeature {
+    @ObservableState
     public struct State: Equatable {
-        var hasDownloads: Bool
-        var downloadsSize: Int64
-        var cacheSize: Int64
-        var removeAllDownloadsPhase: ConfirmPhase
-        var clearCachePhase: ConfirmPhase
+        var hasDownloads = true
+        var downloadsSize: Int64 = 0
+        var cacheSize: Int64 = 0
+        var removeAllDownloadsPhase = ConfirmPhase.idle
+        var clearCachePhase = ConfirmPhase.idle
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
     }
 
@@ -163,27 +164,6 @@ public struct LocalStorageFeature {
 
         case .appeared, .hasDownloadsResponse, .downloadsSizeResponse, .cacheSizeResponse, .delegate:
             return .none
-        }
-    }
-}
-
-extension SettingsFeature.State {
-    var storageContext: LocalStorageFeature.State {
-        get {
-            LocalStorageFeature.State(
-                hasDownloads: hasDownloads,
-                downloadsSize: downloadsSize,
-                cacheSize: cacheSize,
-                removeAllDownloadsPhase: removeAllDownloadsPhase,
-                clearCachePhase: clearCachePhase
-            )
-        }
-        set {
-            hasDownloads = newValue.hasDownloads
-            downloadsSize = newValue.downloadsSize
-            cacheSize = newValue.cacheSize
-            removeAllDownloadsPhase = newValue.removeAllDownloadsPhase
-            clearCachePhase = newValue.clearCachePhase
         }
     }
 }

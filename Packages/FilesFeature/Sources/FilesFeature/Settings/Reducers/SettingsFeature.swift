@@ -61,6 +61,7 @@ public struct SettingsFeature {
         var security: AccountSecurityFeature.State
         var admin: AdminSettingsFeature.State
         var offline: OfflineSettingsFeature.State
+        var storage = LocalStorageFeature.State()
         /// One shot signal: set when a tip completes so the view can raise the thank you toast,
         /// cleared by `tipToastShown`.
         public var tipToast: String?
@@ -79,13 +80,6 @@ public struct SettingsFeature {
         /// renders the list and emits intent.
         @Shared(.inMemory(AccountSummary.sharedKey)) public var accounts: [AccountSummary] = []
         public var preferencesPhase: DataPhase = .idle
-        public var removeAllDownloadsPhase: ConfirmPhase = .idle
-        /// Checked independently of the Downloads tab's own state (which may never have
-        /// loaded, if the user hasn't visited that tab this session): this is what actually
-        /// disables "Remove All Downloads" until there's proof there's nothing to remove.
-        public var hasDownloads = true
-        public var downloadsSize: Int64 = 0
-        public var cacheSize: Int64 = 0
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         public var pages: [SettingsPage] = []
@@ -98,7 +92,6 @@ public struct SettingsFeature {
             offline.offlineSize > 0 || offlineProgress.phase != .idle
         }
 
-        public var clearCachePhase: ConfirmPhase = .idle
         /// Live offline download progress, published by the session lifetime engine so this screen
         /// reflects a run started here even after the user navigated away and back.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
@@ -197,7 +190,7 @@ public struct SettingsFeature {
         Scope(state: \.preferencesContext, action: \.preferences) {
             FilePreferencesFeature()
         }
-        Scope(state: \.storageContext, action: \.storage) {
+        Scope(state: \.storage, action: \.storage) {
             LocalStorageFeature()
         }
         Scope(state: \.offline, action: \.offline) {
