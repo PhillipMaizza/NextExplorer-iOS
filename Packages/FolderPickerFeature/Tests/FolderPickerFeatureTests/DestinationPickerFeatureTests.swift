@@ -239,3 +239,15 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         #expect(state.canConfirm == false)
     }
 }
+
+extension DestinationPickerFeatureTests {
+    @Test("Cancel tells the parent the picker was cancelled and changes nothing else")
+    func cancelButtonReportsCancelled() async {
+        let store = TestStore(initialState: DestinationPickerFeature.State(serverURL: serverURL, items: [])) {
+            DestinationPickerFeature()
+        }
+
+        await store.send(.cancelButtonTapped)
+        await store.receive(.delegate(.cancelled))
+    }
+}
