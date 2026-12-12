@@ -184,12 +184,17 @@ extension AppSuites {
             await store.receive(\.accountsRefreshed)
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.addAccount.presented.errorRevealed) {
-                $0.addAccount?.displayedErrorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
-                $0.addAccount?.invalidFieldHighlight = LoginFormFeature.InvalidFieldHighlight(scope: nil)
+                $0.addAccount?.errorReveal = .shown(
+                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
+                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
+                )
             }
             await clock.advance(by: .seconds(2))
             await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
-                $0.addAccount?.invalidFieldHighlight = .none
+                $0.addAccount?.errorReveal = .shown(
+                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
+                    highlight: .none
+                )
             }
 
             #expect(switchedTo.value == [AppFixtures.accountA])
@@ -224,12 +229,17 @@ extension AppSuites {
             await store.receive(\.accountsRefreshed)
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.addAccount.presented.errorRevealed) {
-                $0.addAccount?.displayedErrorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
-                $0.addAccount?.invalidFieldHighlight = LoginFormFeature.InvalidFieldHighlight(scope: nil)
+                $0.addAccount?.errorReveal = .shown(
+                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
+                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
+                )
             }
             await clock.advance(by: .seconds(2))
             await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
-                $0.addAccount?.invalidFieldHighlight = .none
+                $0.addAccount?.errorReveal = .shown(
+                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
+                    highlight: .none
+                )
             }
         }
     }
