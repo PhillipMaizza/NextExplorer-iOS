@@ -6,7 +6,7 @@ import NetworkClient
 
 @Reducer
 public struct BrowseSearchFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         var searchQuery = ""
         var searchScope: BrowseFeature.SearchScope = .thisFolder
         var elsewherePhase: DataPhase = .idle
@@ -225,10 +225,6 @@ public struct BrowseSearchFeature {
 }
 
 extension BrowseSearchFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
-    }
-
     var isSearchOffline: Bool {
         searchPhase == .failed(FilesClientError.offline.userMessage)
     }

@@ -6,7 +6,7 @@ import Foundation
 
 @Reducer
 public struct BrowseDeleteFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         var phase: Phase = .idle
         var bulkDeleteProgress: Double?
         var keptDeletes: [BrowseFeature.KeptDelete] = []
@@ -206,12 +206,6 @@ public struct BrowseDeleteFeature {
              .deletePermanentlyConfirmed, .keptDeletePermanentlyConfirmed, .keptDeleteDismissed:
             return .none
         }
-    }
-}
-
-extension BrowseDeleteFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }
 

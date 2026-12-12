@@ -5,7 +5,7 @@ import Foundation
 
 @Reducer
 public struct BrowseInspectorFeature {
-    public struct State: Equatable {
+    public struct State: Equatable, BrowseScreenScoped {
         var infoItem: FileItem?
         var infoMetadata: FileMetadata?
         var infoUsage: StorageUsage?
@@ -124,12 +124,6 @@ public struct BrowseInspectorFeature {
             state.sharedLinks = links
             return .none
         }
-    }
-}
-
-extension BrowseInspectorFeature.State {
-    func cancelID(_ id: BrowseFeature.CancelID) -> BrowseFeature.ScreenCancelID {
-        BrowseFeature.ScreenCancelID(directoryPath: directoryPath, id: id)
     }
 }
 
