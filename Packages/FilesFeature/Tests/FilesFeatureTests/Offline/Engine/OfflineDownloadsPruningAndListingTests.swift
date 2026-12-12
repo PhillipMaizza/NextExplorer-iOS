@@ -156,6 +156,7 @@ struct OfflineDownloadsPruningAndListingTests: OfflineDownloadsTestSupport {
         await store.receive(\.failed) {
             $0.$progress.withLock { $0.phase = .failed(FilesClientError.forbidden(message: nil).userMessage) }
         }
+        await store.receive(\.delegate.runChanged)
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
     }

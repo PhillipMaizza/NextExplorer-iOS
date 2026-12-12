@@ -152,6 +152,7 @@ struct ReceivedShareBrowseTests: MainTabTestSupport {
     private func receiveWithMeList(_ store: TestStoreOf<MainTabFeature>) async {
         await store.receive(\.sharedBrowse.delegate, .openSharedWithMe)
         await store.receive(\.sharedWithMeRequested)
+        await store.receive(\.sharedBrowse.pathCleared)
         await store.receive(\.shared.segmentChanged) {
             $0.shared.segment = .withMe
             $0.shared.phases[.withMe] = .loading

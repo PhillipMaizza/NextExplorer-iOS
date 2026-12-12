@@ -199,6 +199,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
         await store.send(.unpinTapped(path: TestPath.docsTrips))
         await store.receive(\.unpinFinished)
+        await store.receive(\.delegate.runChanged)
         #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
     }
 
@@ -214,6 +215,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
         await store.send(.unpinTapped(path: TestPath.docsTrips))
         await store.receive(\.unpinFinished)
+        await store.receive(\.delegate.runChanged)
         #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
     }
 
@@ -229,6 +231,7 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
 
         await store.send(.unpinTapped(path: tripsPhoto.id))
         await store.receive(\.unpinFinished)
+        await store.receive(\.delegate.runChanged)
         #expect(offline.pinnedRoots() == [
             OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true, excludedPaths: [tripsPhoto.id]),
         ])

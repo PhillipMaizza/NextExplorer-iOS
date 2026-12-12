@@ -6,10 +6,10 @@ import Localization
 extension MainTabFeature {
     func reduceOfflineAndDeviceSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tabSelected(.downloads), .offline(.prepared), .offline(.completed),
-             .offline(.waitingForNetwork), .offline(.failed),
-             .offline(.unpinFinished):
-            if case .offline(.completed) = action,
+        case .tabSelected(.downloads):
+            return .send(.offlineManage(.onAppear))
+        case let .offline(.delegate(.runChanged(change))):
+            if change == .completed,
                state.selectedTab != .downloads,
                state.offlineProgress.filesDone > 0
             {

@@ -90,9 +90,10 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.downloadStartedAt = MockDate.date
             }
         }
-        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged) { $0.transfers.closedTransfers = [] }
         await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
+        await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         await clock.advance(by: TransfersFeature.offlineRevealDelay)
         await store.receive(\.transfers.offlineRunRevealElapsed) { $0.transfers.offlineRunReveal = .shown }
@@ -110,9 +111,10 @@ struct MainTabShellTests: MainTabTestSupport {
                 $0.downloadStartedAt = MockDate.date
             }
         }
-        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .pending }
+        await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
 
@@ -125,9 +127,10 @@ struct MainTabShellTests: MainTabTestSupport {
         await store.send(.offline(.completed)) {
             $0.$offlineProgress.withLock { $0.phase = .completed }
         }
-        await store.receive(\.offlineManage.onAppear)
+        await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.transfers.offlineRunChanged) { $0.transfers.offlineRunReveal = .hidden }
+        await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         #expect(!store.state.showsDownloadActivity)
     }

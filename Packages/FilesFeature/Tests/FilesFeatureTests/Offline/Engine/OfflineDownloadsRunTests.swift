@@ -23,6 +23,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
                 $0.downloadStartedAt = MockDate.date
             }
         }
+        await store.receive(\.delegate.runChanged)
         await store
             .send(.willDownload(name: TestFile.aText)) { $0.$progress.withLock { $0.currentName = TestFile.aText } }
         await store.send(.progressed(filesDone: 1, unitsDone: 1.5)) {
@@ -42,6 +43,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
                 $0.currentName = ""
             }
         }
+        await store.receive(\.delegate.runChanged)
         #expect(store.state.progress.fractionComplete == 1)
     }
 
@@ -62,6 +64,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             $0.pendingPinPaths = []
             $0.$progress.withLock { $0.phase = .failed("Boom") }
         }
+        await store.receive(\.delegate.runChanged)
 
         #expect(offline.wasInterrupted() == false)
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])

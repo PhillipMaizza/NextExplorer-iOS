@@ -148,7 +148,7 @@ extension OfflineDownloadsFeature {
                 $0.filesTotal = fileCount
                 $0.downloadStartedAt = now
             }
-            return .none
+            return .send(.delegate(.runChanged(.prepared)))
 
         case let .willDownload(name):
             state.$progress.withLock { $0.currentName = name }
@@ -159,14 +159,18 @@ extension OfflineDownloadsFeature {
         }
     }
 
-    private func finish(_ state: inout State, _ phase: OfflineDownloadProgress.Phase) -> Effect<Action> {
+    private func finish(
+        _ state: inout State,
+        _ phase: OfflineDownloadProgress.Phase,
+        as change: Action.RunChange
+    ) -> Effect<Action> {
         offlineFileStore.pinned(to: state.scope).setInterrupted(false)
         state.pendingPinPaths = []
         state.$progress.withLock {
             $0.phase = phase
             $0.currentName = ""
         }
-        return .none
+        return .send(.delegate(.runChanged(change)))
     }
 
     func reduceProgressedAndCompleted(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -180,16 +184,16 @@ extension OfflineDownloadsFeature {
             return .none
 
         case .completed:
-            return finish(&state, .completed)
+            return finish(&state, .completed, as: .completed)
 
         case .waitingForNetwork:
-            return finish(&state, .waitingForNetwork)
+            return finish(&state, .waitingForNetwork, as: .waitingForNetwork)
 
         case let .failed(message):
             offlineFileStore.setInterrupted(false)
             state.pendingPinPaths = []
             state.$progress.withLock { $0.phase = .failed(message) }
-            return .none
+            return .send(.delegate(.runChanged(.failed)))
 
         case .insufficientSpace:
             offlineFileStore.setInterrupted(false)
@@ -239,7 +243,7 @@ extension OfflineDownloadsFeature {
             )
 
         case .unpinFinished:
-            return .none
+            return .send(.delegate(.runChanged(.unpinned)))
 
         default:
             return reducePinnedRootsRemovedAndRemoveAllOfflineTapped(&state, action)

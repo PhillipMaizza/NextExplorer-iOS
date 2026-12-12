@@ -70,6 +70,7 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.send(source.action)
         await store.receive(\.offline.unpinTapped)
         await store.receive(\.offline.unpinFinished)
+        await store.receive(\.offline.delegate.runChanged)
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
         await store.finish()

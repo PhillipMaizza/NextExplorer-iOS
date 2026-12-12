@@ -25,11 +25,15 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
     private func finish(_ store: TestStoreOf<MainTabFeature>, showsDot: Bool) async {
         await store.send(.offline(.completed)) {
             $0.$offlineProgress.withLock { $0.phase = .completed }
-            $0.hasUnseenOfflineFiles = showsDot
         }
-        await store.receive(\.offlineManage.onAppear)
+        if showsDot {
+            await store.receive(\.offline.delegate.runChanged) { $0.hasUnseenOfflineFiles = true }
+        } else {
+            await store.receive(\.offline.delegate.runChanged)
+        }
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.transfers.offlineRunChanged)
+        await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded)
     }
 

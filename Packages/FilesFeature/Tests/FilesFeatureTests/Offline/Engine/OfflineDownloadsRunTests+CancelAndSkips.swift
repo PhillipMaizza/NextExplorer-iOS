@@ -102,6 +102,7 @@ extension OfflineDownloadsRunTests {
             $0.pendingPinPaths = []
             $0.$progress.withLock { $0.phase = .waitingForNetwork }
         }
+        await store.receive(\.delegate.runChanged)
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: "A", isDirectory: true)])
         #expect(offline.wasInterrupted() == false)

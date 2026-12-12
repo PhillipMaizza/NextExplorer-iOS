@@ -71,6 +71,16 @@ public struct OfflineDownloadsFeature {
         /// The app moved to another account: stop this account's sync and download and drop its
         /// progress, so it neither keeps running behind the new account nor shows up there.
         case accountDeactivated(scope: String)
+        case delegate(Delegate)
+
+        @CasePathable
+        public enum Delegate: Equatable, Sendable {
+            case runChanged(RunChange)
+        }
+
+        public enum RunChange: Equatable, Sendable {
+            case prepared, completed, waitingForNetwork, failed, unpinned
+        }
     }
 
     @Dependency(\.filesClient) var filesClient
