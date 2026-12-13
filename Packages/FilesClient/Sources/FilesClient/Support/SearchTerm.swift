@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import Synchronization
 
 public struct SearchTerm: Equatable, Sendable {
     public let text: String
@@ -132,11 +133,10 @@ public struct SearchTerm: Equatable, Sendable {
 /// whole path when it holds `/`, case insensitively. Every other character is itself: `a+b` is three
 /// characters, not an expression. The expression is compiled on the first match, once per term:
 /// computed state builds terms often, and most are never matched against anything.
-private final class Glob: @unchecked Sendable {
+private final class Glob: Sendable {
     let isPathPattern: Bool
     private let pattern: String
-    private let lock = NSLock()
-    private var compiled: NSRegularExpression??
+    private let compiled = Mutex<NSRegularExpression??>(nil)
 
     init?(_ text: String) {
         guard text.contains(where: { $0 == "*" || $0 == "?" }) else { return nil }
@@ -151,7 +151,7 @@ private final class Glob: @unchecked Sendable {
     }
 
     private var expression: NSRegularExpression? {
-        lock.withLock {
+        compiled.withLock { compiled in
             if let compiled {
                 return compiled
             }

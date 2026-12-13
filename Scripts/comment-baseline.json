@@ -872,7 +872,7 @@
  "Packages/Localization/Tests/LocalizationTests/CatalogTests.swift": 4,
  "Packages/Localization/Tests/LocalizationTests/L10nPluralTests.swift": 2,
  "Packages/NetworkClient/Package.swift": 1,
- "Packages/NetworkClient/Sources/NetworkClient/ClientCertificate/ClientCertificateChallengeHandler.swift": 27,
+ "Packages/NetworkClient/Sources/NetworkClient/ClientCertificate/ClientCertificateChallengeHandler.swift": 26,
  "Packages/NetworkClient/Sources/NetworkClient/ClientCertificate/ClientCertificateClient.swift": 6,
  "Packages/NetworkClient/Sources/NetworkClient/ClientCertificate/ClientIdentityStore.swift": 27,
  "Packages/NetworkClient/Sources/NetworkClient/ClientCertificate/PKCS12Identity.swift": 9,

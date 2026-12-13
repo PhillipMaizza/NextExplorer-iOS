@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import Foundation
 import ShareUploads
+import Synchronization
 
 /// The app's side of uploads started from the Share Extension: when the system wakes the app for
 /// one of their sessions, the uploader finishes the batch (cleanup, the "done" notification).
@@ -152,12 +153,11 @@ public enum BackgroundUploadEvents {
     }
 }
 
-final class PeriodicTask: @unchecked Sendable {
-    private let lock = NSLock()
-    private var task: Task<Void, Never>?
+final class PeriodicTask: Sendable {
+    private let task = Mutex<Task<Void, Never>?>(nil)
 
     var isRunning: Bool {
-        lock.withLock { task != nil }
+        task.withLock { $0 != nil }
     }
 
     /// `false` when it was already running: the existing timer is kept.
@@ -167,7 +167,7 @@ final class PeriodicTask: @unchecked Sendable {
         clock: some Clock<Duration>,
         perform: @escaping @Sendable () async -> Void
     ) -> Bool {
-        lock.withLock {
+        task.withLock { task in
             guard task == nil else { return false }
             let firstBeat = clock.now.advanced(by: interval)
             task = Task {
@@ -194,9 +194,9 @@ final class PeriodicTask: @unchecked Sendable {
     }
 
     func stop() {
-        lock.withLock {
-            task?.cancel()
-            task = nil
+        task.withLock {
+            $0?.cancel()
+            $0 = nil
         }
     }
 }
