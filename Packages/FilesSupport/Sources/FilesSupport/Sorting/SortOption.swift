@@ -2,8 +2,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-/// How a folder's contents are ordered. Folders always sort before files
-/// regardless of option; this only decides the order within each of those two groups.
 public enum SortOption: String, Hashable, Sendable, CaseIterable {
     case name, size, dateModified, kind
 
@@ -26,8 +24,6 @@ public enum SortOption: String, Hashable, Sendable, CaseIterable {
     }
 }
 
-/// Which way the sort option orders each group. Applies uniformly regardless of option:
-/// e.g. `.size` + `.ascending` is smallest first, `.size` + `.descending` is largest first.
 public enum SortDirection: String, Hashable, Sendable, CaseIterable {
     case ascending, descending
 
