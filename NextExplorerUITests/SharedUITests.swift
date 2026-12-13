@@ -152,7 +152,7 @@
             XCTAssertFalse(expires.label.hasSuffix(L10n.Common.never), "The share carries its new expiry")
 
             XCTAssertTrue(shared.savedToast.waitToVanish(), "The toast leaves")
-            shared.deleteShareButton.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
+            shared.deleteShareButton.tap()
             let confirm = app.buttons[AccessibilityIdentifiers.Alert.confirm].firstMatch
             XCTAssertTrue(confirm.waitToAppear(), "Delete asks first")
             confirm.tap()
