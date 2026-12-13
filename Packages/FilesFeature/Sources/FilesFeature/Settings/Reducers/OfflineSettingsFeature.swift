@@ -41,6 +41,7 @@ public struct OfflineSettingsFeature {
     }
 
     @Dependency(\.offlineFileStore) var offlineFileStore
+    @Dependency(\.mainWindow) var mainWindow
 
     enum CancelID: Hashable { case offlineSize }
 
@@ -108,7 +109,11 @@ public struct OfflineSettingsFeature {
             return .send(.delegate(.cancelOfflineDownload))
 
         case .openDownloadQueueButtonTapped:
-            return .send(.delegate(.openDownloadQueue))
+            let mainWindow = mainWindow
+            return .run { send in
+                await mainWindow.bringForward()
+                await send(.delegate(.openDownloadQueue))
+            }
 
         case .resyncOfflineButtonTapped:
             return .send(.delegate(.resyncOffline))

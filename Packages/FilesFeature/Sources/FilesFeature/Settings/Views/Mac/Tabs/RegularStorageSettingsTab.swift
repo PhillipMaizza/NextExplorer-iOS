@@ -166,12 +166,7 @@ struct RegularStorageSettingsTab: View {
                 RegularOfflineProgress(
                     progress: progress,
                     timeLeft: DownloadProgressText.timeLeft(progress.secondsRemaining(now: .now), locale: locale),
-                    onShowAll: {
-                        #if os(macOS)
-                            MacMainWindow.bringForward()
-                        #endif
-                        store.send(.offline(.openDownloadQueueButtonTapped))
-                    },
+                    onShowAll: { store.send(.offline(.openDownloadQueueButtonTapped)) },
                     onCancel: { store.send(.offline(.cancelOfflineDownloadButtonTapped)) }
                 )
                 .padding(.horizontal, .space16)

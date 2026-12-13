@@ -148,16 +148,4 @@
             )
         }
     }
-
-    #if os(macOS)
-        enum MacMainWindow {
-            @MainActor
-            static func bringForward() {
-                NSApp.windows
-                    .first { $0.isVisible && $0.canBecomeMain && $0 !== NSApp.keyWindow && $0.title != L10n.Menu.about
-                    }?
-                    .makeKeyAndOrderFront(nil)
-            }
-        }
-    #endif
 #endif

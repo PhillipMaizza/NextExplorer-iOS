@@ -73,6 +73,18 @@ struct OfflineSettingsFeatureTests {
     }
 
     @Test
+    func openingTheDownloadQueueRaisesTheMainWindow() async {
+        let raised = LockIsolated(0)
+        let store = makeStore()
+        store.dependencies.mainWindow = MainWindowClient(bringForward: { raised.withValue { $0 += 1 } })
+
+        await store.send(.openDownloadQueueButtonTapped)
+        await store.receive(\.delegate, .openDownloadQueue)
+
+        #expect(raised.value == 1)
+    }
+
+    @Test
     func theConfirmedPickIsHandedToTheEngineAndClosesThePicker() async {
         let picked = [BrowseFixtures.folder(TestFolder.docs)]
         let store = makeStore()
