@@ -112,7 +112,7 @@ NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")
 # Values that already have one home, and the file that is that home.
 SHARED_LITERALS = (
-    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "Support/ByteSize.swift"),
+    (re.compile(r"(?<![\w.])(86_?400|3_?600)(?![\w.])|\b60 \* 60\b"), "TimeInterval.hour or .day", "TimeInterval+Units.swift"),
     (re.compile(r'"[^"]*(\u00b7|\\u\{00B7\})[^"]*"'), "InspectorMetrics.separator", "UI/Regular/InspectorKit.swift"),
     (re.compile(r"\bstatusCode\s*[=!]=\s*\d{3}\b"), "an HTTPStatus case", "HTTPStatus.swift"),
 )

@@ -5,13 +5,6 @@ import Foundation
 import Localization
 import SwiftUI
 
-extension Character {
-    /// A digit `Int` can read. `isNumber` also takes fractions and digits of other scripts.
-    var isASCIIDigit: Bool {
-        isASCII && isNumber
-    }
-}
-
 enum ServerSettingsPreview {
     static let serverURL = SampleServer.filesURL
     static let errorMessage = "The server could not be reached."

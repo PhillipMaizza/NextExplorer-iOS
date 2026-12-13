@@ -5,21 +5,6 @@ import TestUtils
 
 struct FavoriteAppearanceTests {
     @Test
-    func hexStringParsesWithAndWithoutHash() {
-        #expect(Color(hexString: TestValue.accentHex) != nil)
-        #expect(Color(hexString: "009CFF") != nil)
-        #expect(Color(hexString: "  #009cff  ") != nil)
-    }
-
-    @Test
-    func hexStringRejectsMalformedValues() {
-        #expect(Color(hexString: "") == nil)
-        #expect(Color(hexString: "#fff") == nil)
-        #expect(Color(hexString: "not-a-color") == nil)
-        #expect(Color(hexString: "#gggggg") == nil)
-    }
-
-    @Test
     func favoriteColorResolvesPaletteEntriesAndArbitraryHex() {
         #expect(FavoriteColor.resolve(nil) == nil)
         #expect(FavoriteColor.resolve("") == nil)

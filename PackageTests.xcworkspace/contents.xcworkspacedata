@@ -29,6 +29,15 @@
       location = "group:Packages/ClientCertificateFeature">
    </FileRef>
    <FileRef
+      location = "group:Packages/AppKitUtils">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/FoundationUtils">
+   </FileRef>
+   <FileRef
+      location = "group:Packages/SwiftUIUtils">
+   </FileRef>
+   <FileRef
       location = "group:Packages/AuthFeature">
    </FileRef>
    <FileRef
