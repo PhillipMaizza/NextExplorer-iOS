@@ -12,20 +12,20 @@ extension SkeletonColumn {
                 name(minWidth: TrashColumnMetrics.nameColumnMinWidth)
             case .location:
                 Self(
-                    id: "location",
+                    id: .location,
                     title: column.title,
                     minWidth: TrashColumnMetrics.locationColumnMinWidth,
                     isFixed: false,
                     text: { _ in locationText }
                 )
             case .deletedBy:
-                fixed("deletedBy", column.title, TrashColumnMetrics.deletedByColumnWidth) { _ in "MMMMMM" }
+                fixed(.deletedBy, column.title, TrashColumnMetrics.deletedByColumnWidth) { _ in "MMMMMM" }
             case .deletedOn:
-                fixed("deletedOn", column.title, TrashColumnMetrics.dateColumnWidth) {
+                fixed(.deletedOn, column.title, TrashColumnMetrics.dateColumnWidth) {
                     $0.dateModified.formatted(date: .abbreviated, time: .omitted)
                 }
             case .removed:
-                fixed("removed", column.title, TrashColumnMetrics.removedColumnWidth) { _ in "MMMMMMMM" }
+                fixed(.removed, column.title, TrashColumnMetrics.removedColumnWidth) { _ in "MMMMMMMM" }
             case .size:
                 size()
             }

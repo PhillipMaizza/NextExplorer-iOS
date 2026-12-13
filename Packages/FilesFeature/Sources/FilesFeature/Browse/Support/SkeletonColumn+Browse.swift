@@ -11,7 +11,7 @@ extension SkeletonColumn {
                 name(minWidth: BrowseTableMetrics.nameColumnCompactWidth)
             case .date:
                 Self(
-                    id: "date",
+                    id: .date,
                     title: column.title,
                     minWidth: BrowseTableMetrics.dateColumnWidth,
                     isFixed: true,
@@ -21,7 +21,7 @@ extension SkeletonColumn {
                 size()
             case .kind:
                 Self(
-                    id: "kind",
+                    id: .kind,
                     title: column.title,
                     minWidth: BrowseTableMetrics.kindColumnWidth,
                     isFixed: true,

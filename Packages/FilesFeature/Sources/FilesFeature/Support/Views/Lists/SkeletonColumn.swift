@@ -4,7 +4,11 @@ import Localization
 import SwiftUI
 
 struct SkeletonColumn: Identifiable {
-    let id: String
+    enum Kind: Hashable {
+        case name, location, size, date, kind, deletedBy, deletedOn, removed
+    }
+
+    let id: Kind
     let title: String
     let minWidth: CGFloat
     let isFixed: Bool
@@ -13,12 +17,12 @@ struct SkeletonColumn: Identifiable {
     static let locationText = String(repeating: "M", count: 14)
 
     static func name(minWidth: CGFloat) -> Self {
-        Self(id: "name", title: L10n.Sort.name, minWidth: minWidth, isFixed: false, text: nil)
+        Self(id: .name, title: L10n.Sort.name, minWidth: minWidth, isFixed: false, text: nil)
     }
 
     static func location(minWidth: CGFloat) -> Self {
         Self(
-            id: "location",
+            id: .location,
             title: L10n.FileInfo.rowLocation,
             minWidth: minWidth,
             isFixed: false,
@@ -28,7 +32,7 @@ struct SkeletonColumn: Identifiable {
 
     static func size() -> Self {
         Self(
-            id: "size",
+            id: .size,
             title: L10n.Sort.size,
             minWidth: BrowseTableMetrics.sizeColumnWidth,
             isFixed: true,
@@ -58,7 +62,7 @@ struct SkeletonColumn: Identifiable {
     }
 
     static func fixed(
-        _ id: String,
+        _ id: Kind,
         _ title: String,
         _ width: CGFloat,
         text: @escaping @MainActor (FileItem) -> String
