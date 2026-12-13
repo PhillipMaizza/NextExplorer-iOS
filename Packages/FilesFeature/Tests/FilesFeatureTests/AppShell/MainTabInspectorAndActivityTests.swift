@@ -44,7 +44,7 @@ struct MainTabInspectorAndActivityTests {
         ]
     )
     func offlineActivityFollowsThePhase(phase: OfflineDownloadProgress.Phase, isShown: Bool) {
-        var state = state()
+        let state = state()
         state.$offlineProgress.withLock { $0.phase = phase }
 
         #expect(state.showsDownloadActivity == isShown)

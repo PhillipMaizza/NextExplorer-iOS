@@ -89,7 +89,7 @@ public enum DateDisplayFormat: String, CaseIterable, Identifiable, Sendable {
 
     /// The device's own medium date: no format style prints it the same in every language (German and
     /// Japanese differ), so this one keeps a `DateFormatter`, which is safe to share for formatting.
-    private nonisolated(unsafe) static let systemFormatter: DateFormatter = {
+    private static let systemFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.dateStyle = .medium
         formatter.timeStyle = .none

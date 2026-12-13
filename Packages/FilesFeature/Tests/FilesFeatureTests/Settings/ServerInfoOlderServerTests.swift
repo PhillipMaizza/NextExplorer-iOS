@@ -9,7 +9,7 @@ import TestUtils
 @MainActor
 struct ServerInfoOlderServerTests {
     private func state(version: ServerVersion?) -> ServerInfoFeature.State {
-        var state = ServerInfoFeature.State(
+        let state = ServerInfoFeature.State(
             serverURL: SettingsTestSupport.serverURL,
             features: ServerFeatures(serverVersion: version),
             serverUsage: []
