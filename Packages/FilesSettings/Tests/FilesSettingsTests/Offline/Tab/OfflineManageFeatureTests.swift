@@ -64,15 +64,21 @@ struct OfflineManageFeatureTests {
         await store.receive(\.usagesLoaded) { $0.usages = IdentifiedArray(uniqueElements: seeded) }
     }
 
-    @Test
-    func aRunStillGoingLeavesTheSizesAlone() async {
+    @Test(arguments: [
+        OfflineDownloadProgress.Phase.idle,
+        .preparing,
+        .downloading,
+        .waitingForNetwork,
+        .failed(TestFailure.serverDown),
+    ])
+    func aRunThatDidNotCompleteLeavesTheSizesAlone(phase: OfflineDownloadProgress.Phase) async {
         let store = TestStore(initialState: OfflineManageFeature.State()) {
             OfflineManageFeature()
         } withDependencies: {
             $0.offlineFileStore = offlineStore()
         }
 
-        await store.send(.offlineRunPhaseChanged(.downloading))
+        await store.send(.offlineRunPhaseChanged(phase))
     }
 
     @Test
