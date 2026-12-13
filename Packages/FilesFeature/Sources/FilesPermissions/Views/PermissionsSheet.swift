@@ -19,12 +19,17 @@ private enum Constants {
 /// The "Permissions" sheet: `GET /api/permissions/*` to view, `POST /api/permissions/chmod`
 /// and `/chown` to change. A 3×3 read/write/execute grid maps to the octal mode; owner and
 /// group are free text (chown usually needs root, so a failure is shown, not hidden).
-struct PermissionsSheet: View {
+package struct PermissionsSheet: View {
     @Bindable var store: StoreOf<PermissionsFeature>
+
+    package init(store: StoreOf<PermissionsFeature>) {
+        self.store = store
+    }
+
     @Environment(\.dismiss) private var dismiss
     @Environment(\.isRegularLayout) private var isRegularLayout
 
-    var body: some View {
+    package var body: some View {
         if isRegularLayout {
             PermissionsDialog(store: store)
         } else {

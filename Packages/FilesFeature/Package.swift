@@ -37,8 +37,17 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "FilesPermissions",
+            dependencies: [
+                "CoreModels", "FilesClient", "NetworkClient", "DesignSystem", "Localization",
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
+            ],
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
+        .target(
             name: "FilesFeature",
             dependencies: [
+                "FilesPermissions",
                 "AppStorageKeys",
                 "ClientCertificateFeature",
                 "CoreModels",
