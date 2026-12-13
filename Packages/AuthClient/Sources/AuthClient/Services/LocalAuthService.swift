@@ -199,6 +199,10 @@ struct LocalAuthService: Sendable {
             throw AuthClientError.clientCertificateRequired
         } catch NetworkError.clientCertificateRejected {
             throw AuthClientError.clientCertificateRejected
+        } catch let NetworkError.untrustedServerCertificate(certificate) {
+            throw AuthClientError.untrustedServerCertificate(certificate)
+        } catch NetworkError.serverCertificateChanged {
+            throw AuthClientError.serverCertificateChanged
         } catch {
             throw AuthClientError.network(String(describing: error))
         }

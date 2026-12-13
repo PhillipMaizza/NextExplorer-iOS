@@ -69,6 +69,7 @@ public struct LoginFormView: View {
             ClientCertificateSheet(store: certificateStore)
                 .resolvingScreen()
         }
+        .alert($store.scope(state: \.certificate.serverTrust, action: \.certificate.serverTrust))
         .dsSheet(isPresented: $store.presented.isPresenting(.serverInfo)) {
             ServerInfoSheet(onClose: { store.presented = nil })
                 .resolvingScreen()

@@ -243,7 +243,8 @@ public struct LoginFormFeature {
                 state.certificate.prompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
                 return .merge(
                     Self.scheduleRevertToIdle(clock),
-                    lookUpCertificateInUse(state)
+                    lookUpCertificateInUse(state),
+                    Self.offerCertificate(for: error)
                 )
 
             case .revertToIdle:
@@ -339,8 +340,12 @@ public struct LoginFormFeature {
                 guard let origin = Self.origin(scheme: state.scheme, host: state.host) else { return .none }
                 return .send(.certificate(.changeButtonTapped(origin)))
 
-            case .certificate(.delegate(.installed)):
+            case .certificate(.delegate(.installed)), .certificate(.delegate(.serverTrusted)):
                 return .send(.testConnectionButtonTapped)
+
+            case .certificate(.delegate(.serverTrustFailed)):
+                state.errorMessage = L10n.Login.errorKeychain
+                return .none
 
             case .certificate, .secondFactor:
                 return .none

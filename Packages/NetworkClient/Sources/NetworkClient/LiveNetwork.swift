@@ -10,6 +10,7 @@ private enum Constants {
 
 struct LiveNetwork: Sendable {
     let certificates: ClientCertificateChallengeHandler
+    let trustedServers: TrustedServerStore
     let maxInMemoryResponseBytes: Int
     let session: ReplaceableSession
     let lowPrioritySession: ReplaceableSession
@@ -18,6 +19,7 @@ struct LiveNetwork: Sendable {
     init(
         trustEvaluator: ServerTrustEvaluating,
         certificates: ClientCertificateChallengeHandler,
+        trustedServers: TrustedServerStore,
         cookieStorage: HTTPCookieStorage,
         protocolClasses: [AnyClass],
         maxInMemoryResponseBytes: Int
@@ -59,6 +61,7 @@ struct LiveNetwork: Sendable {
         )
         certificates.replaceOnCertificateChange([session, lowPrioritySession, downloadSession])
         self.certificates = certificates
+        self.trustedServers = trustedServers
         self.maxInMemoryResponseBytes = maxInMemoryResponseBytes
     }
 
@@ -104,7 +107,7 @@ struct LiveNetwork: Sendable {
         do {
             (temporaryURL, response) = try await downloadSession.current.download(for: request)
         } catch {
-            throw NetworkError.from(error, url: request.url, certificates: certificates)
+            throw NetworkError.from(error, url: request.url, certificates: certificates, trustedServers: trustedServers)
         }
         return try finishDownload(request, temporaryURL: temporaryURL, response: response)
     }
@@ -121,7 +124,8 @@ struct LiveNetwork: Sendable {
                 error,
                 url: request.url,
                 isMutation: NetworkClient.isMutation(request),
-                certificates: certificates
+                certificates: certificates,
+                trustedServers: trustedServers
             )
         }
         defer { try? FileManager.default.removeItem(at: temporaryURL) }
@@ -166,7 +170,8 @@ struct LiveNetwork: Sendable {
                 error,
                 url: request.url,
                 isMutation: NetworkClient.isMutation(request),
-                certificates: certificates
+                certificates: certificates,
+                trustedServers: trustedServers
             )
         }
         return try (body, accepted(response, body: body, for: request))
@@ -203,7 +208,13 @@ struct LiveNetwork: Sendable {
                 delegate: UploadProgressDelegate(onProgress: onProgress)
             )
         } catch {
-            throw NetworkError.from(error, url: request.url, isMutation: true, certificates: certificates)
+            throw NetworkError.from(
+                error,
+                url: request.url,
+                isMutation: true,
+                certificates: certificates,
+                trustedServers: trustedServers
+            )
         }
         return try (data, accepted(response, body: data, for: request))
     }
@@ -240,7 +251,12 @@ struct LiveNetwork: Sendable {
             .downloadTask(with: request) { temporaryURL, response, error in
                 observationBox.invalidate()
                 if let error {
-                    completion(.failure(NetworkError.from(error, url: request.url, certificates: certificates)))
+                    completion(.failure(NetworkError.from(
+                        error,
+                        url: request.url,
+                        certificates: certificates,
+                        trustedServers: trustedServers
+                    )))
                     return
                 }
                 guard let temporaryURL else {

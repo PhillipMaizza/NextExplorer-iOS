@@ -152,7 +152,10 @@ extension ClientCertificateAssetLoader: URLSessionDataDelegate {
     func urlSession(
         _: URLSession, task _: URLSessionTask, didReceive challenge: URLAuthenticationChallenge
     ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
-        ClientCertificateChallengeHandler.shared.handle(challenge) ?? (.performDefaultHandling, nil)
+        if let answer = ClientCertificateChallengeHandler.shared.handle(challenge) {
+            return answer
+        }
+        return await PinnedServerTrustEvaluator(store: .shared).evaluate(challenge)
     }
 
     func urlSession(

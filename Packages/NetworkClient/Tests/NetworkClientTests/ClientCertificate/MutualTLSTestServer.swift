@@ -59,6 +59,7 @@ final class MutualTLSTestServer: @unchecked Sendable {
         case requireAtHandshake
         /// nginx `ssl_verify_client on`: the handshake completes and the request gets a 400 page.
         case nginxErrorPage
+        case serverOnly
     }
 
     private let listener: NWListener
@@ -90,6 +91,8 @@ final class MutualTLSTestServer: @unchecked Sendable {
                 let secTrust = sec_trust_copy_ref(trust).takeRetainedValue()
                 complete(MutualTLSFixtures.evaluate(secTrust, anchor: anchor))
             }, queue)
+        case .serverOnly:
+            sec_protocol_options_set_peer_authentication_required(options, false)
         case .nginxErrorPage:
             // Network.framework has no optional client authentication, so this asks for a
             // certificate and accepts any, then answers like nginx. The "none sent" page is covered
@@ -148,7 +151,7 @@ final class MutualTLSTestServer: @unchecked Sendable {
                 return
             }
             var response = switch mode {
-            case .requireAtHandshake: okResponse
+            case .requireAtHandshake, .serverOnly: okResponse
             case .nginxErrorPage: nginxResponse(for: connection, anchor: anchor)
             }
             if keepsOpen {

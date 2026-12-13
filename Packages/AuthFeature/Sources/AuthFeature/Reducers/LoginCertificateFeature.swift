@@ -1,6 +1,7 @@
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import Localization
 import NetworkClient
 
 @Reducer
@@ -14,6 +15,7 @@ public struct LoginCertificateFeature {
         public var prompt: LoginFormFeature.CertificatePrompt?
         public var inUse: ClientCertificateSummary?
         @Presents public var sheet: ClientCertificateFeature.State?
+        @Presents public var serverTrust: AlertState<Action.ServerTrust>?
 
         public init(
             prompt: LoginFormFeature.CertificatePrompt? = nil,
@@ -32,10 +34,19 @@ public struct LoginCertificateFeature {
         case lookUpRequested(ClientCertificateOrigin?)
         case inUseLoaded(ClientCertificateSummary?)
         case sheet(PresentationAction<ClientCertificateFeature.Action>)
+        case serverCertificateOffered(PresentedCertificate)
+        case serverTrust(PresentationAction<ServerTrust>)
+        case serverTrustSaved(Bool)
         case delegate(Delegate)
+
+        public enum ServerTrust: Equatable, Sendable {
+            case trustButtonTapped(PresentedCertificate)
+        }
 
         public enum Delegate: Equatable, Sendable {
             case installed
+            case serverTrusted
+            case serverTrustFailed
         }
     }
 
@@ -82,12 +93,37 @@ public struct LoginCertificateFeature {
                 state.inUse = nil
                 return .none
 
-            case .sheet, .delegate:
+            case let .serverCertificateOffered(certificate):
+                state.serverTrust = AlertState {
+                    TextState(L10n.Login.trustCertificateTitle)
+                } actions: {
+                    ButtonState(action: .trustButtonTapped(certificate)) {
+                        TextState(L10n.Login.trustCertificateButton)
+                    }
+                    ButtonState(role: .cancel) {
+                        TextState(L10n.Common.cancel)
+                    }
+                } message: {
+                    TextState(L10n.Login.trustCertificateMessage(certificate.subject, certificate.fingerprint))
+                }
+                return .none
+
+            case let .serverTrust(.presented(.trustButtonTapped(certificate))):
+                return .run { [client = clientCertificateClient] send in
+                    let isSaved = await (try? client.trustServer(certificate)) != nil
+                    await send(.serverTrustSaved(isSaved))
+                }
+
+            case let .serverTrustSaved(isSaved):
+                return .send(.delegate(isSaved ? .serverTrusted : .serverTrustFailed))
+
+            case .serverTrust, .sheet, .delegate:
                 return .none
             }
         }
         .ifLet(\.$sheet, action: \.sheet) {
             ClientCertificateFeature()
         }
+        .ifLet(\.$serverTrust, action: \.serverTrust)
     }
 }
