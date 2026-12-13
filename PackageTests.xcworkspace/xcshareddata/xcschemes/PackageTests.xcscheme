@@ -168,10 +168,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FoundationUtilsTests"
-               BuildableName = "FoundationUtilsTests"
-               BlueprintName = "FoundationUtilsTests"
-               ReferencedContainer = "container:Packages/FoundationUtils">
+               BlueprintIdentifier = "NXTFoundationTests"
+               BuildableName = "NXTFoundationTests"
+               BlueprintName = "NXTFoundationTests"
+               ReferencedContainer = "container:Packages/NXTUtils">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -252,10 +252,10 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SwiftUIUtilsTests"
-               BuildableName = "SwiftUIUtilsTests"
-               BlueprintName = "SwiftUIUtilsTests"
-               ReferencedContainer = "container:Packages/SwiftUIUtils">
+               BlueprintIdentifier = "NXTSwiftUITests"
+               BuildableName = "NXTSwiftUITests"
+               BlueprintName = "NXTSwiftUITests"
+               ReferencedContainer = "container:Packages/NXTUtils">
             </BuildableReference>
          </BuildActionEntry>
          <BuildActionEntry
@@ -536,10 +536,10 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "FoundationUtilsTests"
-               BuildableName = "FoundationUtilsTests"
-               BlueprintName = "FoundationUtilsTests"
-               ReferencedContainer = "container:Packages/FoundationUtils">
+               BlueprintIdentifier = "NXTFoundationTests"
+               BuildableName = "NXTFoundationTests"
+               BlueprintName = "NXTFoundationTests"
+               ReferencedContainer = "container:Packages/NXTUtils">
             </BuildableReference>
          </TestableReference>
          <TestableReference
@@ -596,10 +596,10 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "SwiftUIUtilsTests"
-               BuildableName = "SwiftUIUtilsTests"
-               BlueprintName = "SwiftUIUtilsTests"
-               ReferencedContainer = "container:Packages/SwiftUIUtils">
+               BlueprintIdentifier = "NXTSwiftUITests"
+               BuildableName = "NXTSwiftUITests"
+               BlueprintName = "NXTSwiftUITests"
+               ReferencedContainer = "container:Packages/NXTUtils">
             </BuildableReference>
          </TestableReference>
          <TestableReference

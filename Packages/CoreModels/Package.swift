@@ -8,7 +8,7 @@ let package = Package(
         .library(name: "CoreModels", targets: ["CoreModels"]),
     ],
     dependencies: [
-        .package(path: "../FoundationUtils"),
+        .package(path: "../NXTUtils"),
         .package(path: "../Localization"),
         .package(path: "../SampleData"),
         .package(path: "../TestUtils"),
@@ -16,7 +16,10 @@ let package = Package(
     targets: [
         .target(
             name: "CoreModels",
-            dependencies: ["FoundationUtils", "Localization", "SampleData"],
+            dependencies: [
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                "Localization", "SampleData",
+            ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(

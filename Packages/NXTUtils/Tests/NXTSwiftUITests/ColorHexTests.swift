@@ -1,5 +1,5 @@
+import NXTSwiftUI
 import SwiftUI
-import SwiftUIUtils
 import Testing
 
 struct ColorHexTests {

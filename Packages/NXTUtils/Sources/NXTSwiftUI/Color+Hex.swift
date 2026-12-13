@@ -1,4 +1,4 @@
-import FoundationUtils
+import NXTFoundation
 import SwiftUI
 
 public extension Color {
