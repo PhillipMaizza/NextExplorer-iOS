@@ -279,7 +279,7 @@
  "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+Shares.swift": 17,
  "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+TextDecoding.swift": 29,
  "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+Trash.swift": 9,
- "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+TusUpload.swift": 7,
+ "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+TusUpload.swift": 9,
  "Packages/FilesClient/Sources/FilesClient/Service/Files/FilesService+Versions.swift": 9,
  "Packages/FilesClient/Sources/FilesClient/Service/FilesService.swift": 38,
  "Packages/FilesClient/Sources/FilesClient/Storage/CacheAccountScope.swift": 16,

@@ -1,4 +1,5 @@
 import CoreModels
+import Dependencies
 @testable import FilesClient
 import Foundation
 import NetworkClient
@@ -14,6 +15,14 @@ extension FilesClientTusSupport {
 
     var uploadPath: String {
         "/api/upload/tus/abc123"
+    }
+
+    func makeTusService(clock: RecordingClock) -> FilesService {
+        withDependencies {
+            $0.continuousClock = clock
+        } operation: {
+            FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+        }
     }
 
     func makeTempFile(contents: String) throws -> URL {

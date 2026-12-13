@@ -1,4 +1,5 @@
 import CoreModels
+import Dependencies
 import Foundation
 import NetworkClient
 
@@ -22,6 +23,7 @@ struct FilesService: Sendable {
     let textEditorETags: TextEditorETagStore
     /// The account scope text editor ETags are filed under, read when an operation starts.
     let activeScope: @Sendable () -> String
+    @Dependency(\.continuousClock) var clock
 
     init(
         networkClient: NetworkClient,
@@ -147,6 +149,8 @@ struct FilesService: Sendable {
         case .timedOut: .timedOut
         case .clientCertificateRequired: .clientCertificateRequired
         case .clientCertificateRejected: .clientCertificateRejected
+        case .untrustedServerCertificate: .serverCertificateNotTrusted
+        case .serverCertificateChanged: .serverCertificateChanged
         default: .network(String(describing: error))
         }
     }

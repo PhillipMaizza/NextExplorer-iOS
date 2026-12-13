@@ -30,7 +30,10 @@ let package = Package(
         ),
         .testTarget(
             name: "FilesClientTests",
-            dependencies: ["TestUtils", "FilesClient", "NetworkClient"],
+            dependencies: [
+                "TestUtils", "FilesClient", "NetworkClient",
+                .product(name: "Dependencies", package: "swift-dependencies"),
+            ],
             resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
