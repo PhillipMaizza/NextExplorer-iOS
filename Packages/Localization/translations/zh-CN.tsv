@@ -1559,11 +1559,11 @@ common.saveFailed	无法存储。请重试。
 dialog.keepFiles	保留文件
 dialog.staySignedIn	保持登录
 error.serverCertificateNotTrusted	此服务器的证书不受信任。请退出登录后重新登录以查看。
-error.serverCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。
+error.serverCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内，请不要继续。
 login.errorServerCertificateNotTrusted	此服务器的证书不受信任。
-login.errorServerCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。
-login.trustCertificateTitle	信任此服务器?
-login.trustCertificateMessage	“%1$@”出示了你的设备无法验证的证书。仅当此指纹与你的服务器相符时才继续:\n\n%2$@
+login.errorServerCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内，请不要继续。
+login.trustCertificateTitle	信任此服务器？
+login.trustCertificateMessage	“%1$@”出示了你的设备无法验证的证书。仅当此指纹与你的服务器相符时才继续：\n\n%2$@
 login.trustCertificateButton	信任并继续
 settings.serverNeedsVersion	需要服务器 %@
 settings.serverNeeds	需要 %@

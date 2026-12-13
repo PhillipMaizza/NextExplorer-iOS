@@ -1536,8 +1536,8 @@ login.errorServerCertificateChanged	A kiszolgáló tanúsítványa megváltozott
 login.trustCertificateTitle	Megbízol ebben a kiszolgálóban?
 login.trustCertificateMessage	A(z) „%1$@” olyan tanúsítványt mutat be, amelyet az eszközöd nem tud ellenőrizni. Csak akkor folytasd, ha ez az ujjlenyomat egyezik a kiszolgálóddal:\n\n%2$@
 login.trustCertificateButton	Megbízom és folytatom
-settings.serverNeedsVersion	A(z) %@ kiszolgáló kell hozzá
-settings.serverNeeds	%@ kell hozzá
+settings.serverNeedsVersion	Kiszolgáló %@ vagy újabb kell hozzá
+settings.serverNeeds	%@ vagy újabb kell hozzá
 settings.serverVersionRow	Kiszolgáló verziója
 settings.serverAddressRow	Cím
 settings.serverNotAvailableHeader	Ezen a kiszolgálón nem érhető el

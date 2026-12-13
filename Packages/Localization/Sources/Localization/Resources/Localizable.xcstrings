@@ -94086,13 +94086,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。"
+            "value": "此服务器的证书自你信任后已更改。如果这不在你的预期之内，请不要继续。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。"
+            "value": "此伺服器的憑證自你信任後已變更。如果這不在你的預期之內，請不要繼續。"
           }
         }
       }
@@ -127973,13 +127973,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。"
+            "value": "此服务器的证书自你信任后已更改。如果这不在你的预期之内，请不要继续。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。"
+            "value": "此伺服器的憑證自你信任後已變更。如果這不在你的預期之內，請不要繼續。"
           }
         }
       }
@@ -136584,7 +136584,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%1$@」は、お使いのデバイスで検証できない証明書を提示しています。このフィンガープリントがお使いのサーバーと一致する場合のみ続行してください:\n\n%2$@"
+            "value": "「%1$@」は、お使いのデバイスで検証できない証明書を提示しています。このフィンガープリントがお使いのサーバーと一致する場合のみ続行してください：\n\n%2$@"
           }
         },
         "ko": {
@@ -136668,13 +136668,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%1$@”出示了你的设备无法验证的证书。仅当此指纹与你的服务器相符时才继续:\n\n%2$@"
+            "value": "“%1$@”出示了你的设备无法验证的证书。仅当此指纹与你的服务器相符时才继续：\n\n%2$@"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%1$@」出示了你的裝置無法驗證的憑證。僅當此指紋與你的伺服器相符時才繼續:\n\n%2$@"
+            "value": "「%1$@」出示了你的裝置無法驗證的憑證。僅當此指紋與你的伺服器相符時才繼續：\n\n%2$@"
           }
         }
       }
@@ -136769,7 +136769,7 @@
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "このサーバーを信頼しますか?"
+            "value": "このサーバーを信頼しますか？"
           }
         },
         "ko": {
@@ -136853,13 +136853,13 @@
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "信任此服务器?"
+            "value": "信任此服务器？"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "信任此伺服器?"
+            "value": "信任此伺服器？"
           }
         }
       }
@@ -188181,7 +188181,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ kell hozzá"
+            "value": "%@ vagy újabb kell hozzá"
           }
         },
         "id": {
@@ -188366,7 +188366,7 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A(z) %@ kiszolgáló kell hozzá"
+            "value": "Kiszolgáló %@ vagy újabb kell hozzá"
           }
         },
         "id": {

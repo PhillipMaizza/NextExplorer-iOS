@@ -1559,11 +1559,11 @@ common.saveFailed	無法儲存。請再試一次。
 dialog.keepFiles	保留檔案
 dialog.staySignedIn	保持登入
 error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請登出後重新登入以查看。
-error.serverCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。
+error.serverCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內，請不要繼續。
 login.errorServerCertificateNotTrusted	此伺服器的憑證不受信任。
-login.errorServerCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。
-login.trustCertificateTitle	信任此伺服器?
-login.trustCertificateMessage	「%1$@」出示了你的裝置無法驗證的憑證。僅當此指紋與你的伺服器相符時才繼續:\n\n%2$@
+login.errorServerCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內，請不要繼續。
+login.trustCertificateTitle	信任此伺服器？
+login.trustCertificateMessage	「%1$@」出示了你的裝置無法驗證的憑證。僅當此指紋與你的伺服器相符時才繼續：\n\n%2$@
 login.trustCertificateButton	信任並繼續
 settings.serverNeedsVersion	需要伺服器 %@
 settings.serverNeeds	需要 %@
