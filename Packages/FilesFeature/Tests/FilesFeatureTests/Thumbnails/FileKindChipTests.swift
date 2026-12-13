@@ -1,5 +1,6 @@
 import DesignSystem
 @testable import FilesFeature
+@testable import FilesSupport
 import SwiftUI
 import Testing
 import TestUtils

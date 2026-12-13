@@ -32,6 +32,9 @@
       location = "group:Packages/AuthFeature">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesSupport">
+   </FileRef>
+   <FileRef
       location = "group:Packages/FolderPickerFeature">
    </FileRef>
    <FileRef

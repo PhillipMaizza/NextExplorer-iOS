@@ -1,4 +1,5 @@
 @testable import FilesFeature
+@testable import FilesSupport
 import Foundation
 import Localization
 import Testing

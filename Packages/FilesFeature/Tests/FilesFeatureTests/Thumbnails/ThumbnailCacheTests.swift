@@ -3,6 +3,7 @@ import CryptoKit
 import DesignSystem
 import FilesClient
 @testable import FilesFeature
+@testable import FilesSupport
 import Foundation
 import NetworkClient
 import Testing

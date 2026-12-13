@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 @testable import FilesFeature
+@testable import FilesSupport
 import Foundation
 import Testing
 import TestUtils

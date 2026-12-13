@@ -99,11 +99,6 @@ enum BrowseColumn: Hashable, CaseIterable {
 }
 
 extension View {
-    func measuredTableWidth(_ width: Binding<CGFloat>) -> some View {
-        frame(minWidth: .zero, maxWidth: .infinity)
-            .onGeometryChange(for: CGFloat.self, of: \.size.width) { width.wrappedValue = $0 }
-    }
-
     func openShortcut(isEnabled: Bool, open: @escaping () -> Void) -> some View {
         modifier(OpenShortcut(isEnabled: isEnabled, open: open))
     }

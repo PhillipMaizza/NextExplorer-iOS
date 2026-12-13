@@ -1,4 +1,5 @@
 @testable import FilesFeature
+@testable import FilesSupport
 import Testing
 
 /// Thumbnail writers never run the preview cache's own eviction, so the schedule asks for a trim
