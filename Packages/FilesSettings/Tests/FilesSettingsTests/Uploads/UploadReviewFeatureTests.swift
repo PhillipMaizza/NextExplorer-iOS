@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesSettings
+import FilesSupportTestSupport
 import FolderPickerFeature
 import Foundation
 import Testing

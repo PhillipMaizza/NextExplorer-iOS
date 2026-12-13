@@ -3,10 +3,12 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import FilesFeature
+import FilesSettings
 import Foundation
 import SwiftUI
 import Testing
 import TestUtils
+import TipJarFeature
 
 extension AppSuites {
     @MainActor

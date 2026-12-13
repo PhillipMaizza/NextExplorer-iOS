@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import NetworkClient
+import SampleData
 import SwiftUI
 #if os(iOS)
     import UIKit

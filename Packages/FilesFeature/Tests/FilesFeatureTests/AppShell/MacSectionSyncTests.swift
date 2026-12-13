@@ -1,3 +1,5 @@
+import FilesSettings
+import FilesSupportTestSupport
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture

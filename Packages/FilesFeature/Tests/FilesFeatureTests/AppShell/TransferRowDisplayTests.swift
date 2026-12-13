@@ -1,6 +1,7 @@
 import CoreModels
 import DesignSystem
 @testable import FilesFeature
+import FilesSettings
 import SwiftUI
 import Testing
 import TestUtils

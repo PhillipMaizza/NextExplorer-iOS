@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 
 /// A shared file too big to send as one request through a typical proxy, kept whole in the App
 /// Group until the app uploads it in pieces.

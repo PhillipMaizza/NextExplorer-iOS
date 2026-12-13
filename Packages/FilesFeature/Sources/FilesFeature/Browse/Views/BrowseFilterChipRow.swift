@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
+import SampleData
 import SwiftUI
 
 /// The type chips under the browse header: over search results while searching, over the

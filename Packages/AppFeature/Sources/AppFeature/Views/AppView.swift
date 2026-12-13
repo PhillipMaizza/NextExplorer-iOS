@@ -6,6 +6,7 @@ import DesignSystem
 import FilesFeature
 import Localization
 import SwiftUI
+import TipJarFeature
 
 /// Identity for the authenticated subtree: it remounts when the splash finishes (to relayout nav
 /// bars) and when the active account changes (to play the switch transition).

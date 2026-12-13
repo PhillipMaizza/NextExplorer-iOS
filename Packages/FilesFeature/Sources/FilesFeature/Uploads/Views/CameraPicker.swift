@@ -1,7 +1,11 @@
 #if os(iOS)
+    import FilesSettings
     import SwiftUI
     import UIKit
     import UniformTypeIdentifiers
+
+    #if os(macOS)
+    #endif
 
     /// Thin `UIImagePickerController` wrapper pinned to the camera; SwiftUI has no native camera
     /// capture. Offers both capture modes so the system camera shows its Photo/Video switch;

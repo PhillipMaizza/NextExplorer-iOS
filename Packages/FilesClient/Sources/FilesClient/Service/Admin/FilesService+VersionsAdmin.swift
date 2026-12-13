@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// The administrator's list of every file that has a history, `backend/src/routes/versionsAdmin.js`.
 /// A history is named here by its own id, since the ones worth finding include files that no longer

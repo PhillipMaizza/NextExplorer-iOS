@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Foundation
 
 /// Shared helpers for the folder drill in navigation stack that `BrowseTabFeature` and

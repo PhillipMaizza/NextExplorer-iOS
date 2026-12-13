@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "FilesFeature", targets: ["FilesFeature"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../AppStorageKeys"),
         .package(path: "../ClientCertificateFeature"),
@@ -41,7 +43,13 @@ let package = Package(
         .target(
             name: "FilesPermissions",
             dependencies: [
-                "CoreModels", "FilesClient", "NetworkClient", "DesignSystem", "Localization",
+                "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                "CoreModels",
+                "FilesClient",
+                "NetworkClient",
+                "DesignSystem",
+                "Localization",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)]
@@ -49,6 +57,10 @@ let package = Package(
         .target(
             name: "FilesFeature",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
                 "FilesPermissions",
                 "FilesSettings",
                 "FilesSupport",
@@ -348,10 +360,14 @@ let package = Package(
         .testTarget(
             name: "FilesFeatureTests",
             dependencies: [
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
+                "FilesPermissions",
                 "TestUtils",
                 "FilesFeature",
                 .product(name: "FilesSettings", package: "FilesSettings"),
-                .product(name: "FilesSettingsTestSupport", package: "FilesSettings"),
                 .product(name: "FilesSupport", package: "FilesSupport"),
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 .product(name: "ClientCertificateFeature", package: "ClientCertificateFeature"),

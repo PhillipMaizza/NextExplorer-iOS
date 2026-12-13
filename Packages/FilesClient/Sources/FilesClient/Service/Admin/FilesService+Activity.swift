@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// The activity log routes, `backend/src/routes/activity.js`. Admin only.
 extension FilesService {

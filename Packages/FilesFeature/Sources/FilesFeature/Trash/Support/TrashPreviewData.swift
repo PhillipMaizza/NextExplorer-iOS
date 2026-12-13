@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSettings
 import Foundation
+import NXTFoundation
 
 @MainActor
 enum TrashPreviewData {

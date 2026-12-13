@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 extension DestinationPickerFeature.State {

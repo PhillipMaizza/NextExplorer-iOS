@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "DesignSystem", targets: ["DesignSystem"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
         .package(path: "../TestUtils"),
         .package(path: "../NXTUtils"),
         .package(path: "../AppStorageKeys"),
@@ -18,8 +19,10 @@ let package = Package(
         .target(
             name: "DesignSystem",
             dependencies: [
-                "AppStorageKeys", "Localization", "CoreModels",
-                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                "SampleData",
+                "AppStorageKeys",
+                "Localization",
+                "CoreModels",
                 .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
             ],
             resources: [
@@ -31,7 +34,11 @@ let package = Package(
         ),
         .testTarget(
             name: "DesignSystemTests",
-            dependencies: ["TestUtils", "DesignSystem"],
+            dependencies: [
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                "TestUtils",
+                "DesignSystem",
+            ],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
     ]

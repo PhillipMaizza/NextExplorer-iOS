@@ -2,7 +2,10 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
+import NXTFoundation
+import NXTSwiftUI
 
 @Reducer
 public struct BrowseNewItemFeature {

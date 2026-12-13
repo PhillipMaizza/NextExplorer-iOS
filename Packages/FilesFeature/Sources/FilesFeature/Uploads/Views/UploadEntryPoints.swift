@@ -1,5 +1,7 @@
 import DesignSystem
+import FilesSettings
 import Localization
+import NXTSwiftUI
 import PhotosUI
 import SwiftUI
 #if os(iOS)

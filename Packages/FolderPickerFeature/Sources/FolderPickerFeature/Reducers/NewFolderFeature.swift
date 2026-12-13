@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
+import NXTFoundation
 
 @Reducer
 public struct NewFolderFeature {

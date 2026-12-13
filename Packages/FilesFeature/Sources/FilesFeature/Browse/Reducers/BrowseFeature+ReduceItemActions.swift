@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSettings
 import Foundation
 import Localization
 import SwiftUI

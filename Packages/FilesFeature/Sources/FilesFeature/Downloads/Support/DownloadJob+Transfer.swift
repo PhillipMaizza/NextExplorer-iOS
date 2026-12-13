@@ -1,3 +1,5 @@
+import FilesSettings
+
 extension DownloadQueueFeature.DownloadJob {
     func transferStatus(
         detail: @autoclosure () -> String?,

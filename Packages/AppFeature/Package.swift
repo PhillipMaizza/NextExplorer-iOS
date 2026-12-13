@@ -8,6 +8,10 @@ let package = Package(
         .library(name: "AppFeature", targets: ["AppFeature"]),
     ],
     dependencies: [
+        .package(path: "../TipJarFeature"),
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
+        .package(path: "../FilesSupport"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../AppStorageKeys"),
@@ -27,6 +31,11 @@ let package = Package(
         .target(
             name: "AppFeature",
             dependencies: [
+                "TipJarFeature",
+                "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                "FilesSupport",
+                "FilesSettings",
                 "CoreModels",
                 "AppStorageKeys",
                 "AuthClient",
@@ -45,6 +54,8 @@ let package = Package(
         .testTarget(
             name: "AppFeatureTests",
             dependencies: [
+                "TipJarFeature",
+                "FilesSupport",
                 "TestUtils",
                 "AppFeature",
                 .product(name: "AuthFeature", package: "AuthFeature"),

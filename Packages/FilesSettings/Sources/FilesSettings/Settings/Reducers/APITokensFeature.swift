@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
+import NXTFoundation
 import SwiftUI
 
 /// The signed in account's API tokens, mirroring the web client: a list, a form to make one, the

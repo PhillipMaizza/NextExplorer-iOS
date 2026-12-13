@@ -1,5 +1,6 @@
 import CoreModels
 import Localization
+import NXTFoundation
 
 /// The list of excluded folders the search index and folder size pages edit, which behaves the
 /// same way on both: a draft beside what the server has, an add field, and a Save and Discard.

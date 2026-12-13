@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 
 /// The trash and file versions, for an administrator: whether deleting goes to the trash, how long
 /// it keeps things and how much of a volume it may hold, how earlier versions of files are thinned

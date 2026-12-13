@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// Disk backed cache for thumbnail image bytes, keyed by the thumbnail's own URL. Safe to key
 /// on the URL alone (rather than the source file's `dateModified`/`size`, which aren't

@@ -3,7 +3,9 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSupport
     import Localization
+    import SampleData
     import SwiftUI
 
     /// One page of the gallery, shown the way its kind needs: an image decoded in place, a video or

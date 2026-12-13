@@ -2,6 +2,7 @@ import CoreModels
 import Dependencies
 import FilesClient
 import Foundation
+import NXTFoundation
 import UniformTypeIdentifiers
 
 /// Thumbnails of files shared into the app, made from the local copy when the upload is staged,

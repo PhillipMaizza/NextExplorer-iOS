@@ -1,5 +1,6 @@
 import CoreModels
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Metrics {

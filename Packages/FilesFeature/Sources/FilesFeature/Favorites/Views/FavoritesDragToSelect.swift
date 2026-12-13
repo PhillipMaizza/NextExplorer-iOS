@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 import SwiftUI
 
 struct FavoritesDragToSelect: ViewModifier {

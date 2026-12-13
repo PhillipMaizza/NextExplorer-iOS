@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSettings
 import Foundation
+import NXTFoundation
 
 /// Editing one favorite's name, icon and colour via `PATCH /api/favorites/:id`, mirroring
 /// the web client's `FavoriteEditDialog.vue`. Presented as a sheet from the Favorites tab;

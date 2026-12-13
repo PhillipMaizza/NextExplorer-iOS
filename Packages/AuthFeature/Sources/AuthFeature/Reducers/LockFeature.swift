@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Foundation
+import SampleData
 
 @Reducer
 public struct LockFeature {

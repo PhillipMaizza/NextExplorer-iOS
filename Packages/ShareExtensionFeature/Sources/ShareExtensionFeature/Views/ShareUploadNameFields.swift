@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum Metrics {

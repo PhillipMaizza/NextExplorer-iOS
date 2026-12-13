@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 #if os(iOS)

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesPermissions
 import Foundation
 import Localization
 import Testing

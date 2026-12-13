@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesSettings
+import FilesSupportTestSupport
 import FolderPickerFeature
 import Foundation
 import ShareUploads

@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// The label for a kind of event, in the reader's language. The server names them `share.download`

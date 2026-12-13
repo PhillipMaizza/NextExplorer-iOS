@@ -2,6 +2,9 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesSupport
+    import SampleData
     import SwiftUI
 
     private enum Metrics {

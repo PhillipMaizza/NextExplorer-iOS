@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import FilesClient
 @testable import FilesSettings
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import Testing

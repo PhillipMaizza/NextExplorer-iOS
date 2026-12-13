@@ -2,6 +2,7 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import SampleData
 import SwiftUI
 
 /// A text file's content: rendered as a page for HTML and Markdown when Settings asks for it and

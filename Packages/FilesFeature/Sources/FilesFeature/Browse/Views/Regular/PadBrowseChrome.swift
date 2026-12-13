@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import SwiftUI
 
     struct PadBrowseChrome: ViewModifier {

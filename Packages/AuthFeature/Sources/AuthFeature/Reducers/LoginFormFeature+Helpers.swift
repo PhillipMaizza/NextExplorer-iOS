@@ -6,6 +6,7 @@ import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
+import NXTFoundation
 
 extension LoginFormFeature {
     func lookUpCertificateInUse(_ state: State) -> Effect<Action> {

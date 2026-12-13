@@ -1,7 +1,9 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
+    import FilesSupport
     import Localization
+    import SampleData
     import SwiftUI
 
     struct MacPeekCard<More: View>: View {

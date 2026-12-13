@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import SampleData
 import Testing
 import TestUtils
 

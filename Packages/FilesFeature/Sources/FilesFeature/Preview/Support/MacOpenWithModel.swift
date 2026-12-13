@@ -4,6 +4,7 @@
     import CoreModels
     import FilesClient
     import Localization
+    import NXTFoundation
     import PDFKit
     import SwiftUI
     import UniformTypeIdentifiers

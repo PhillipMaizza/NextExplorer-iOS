@@ -9,6 +9,8 @@ let package = Package(
         .library(name: "FilesSettingsTestSupport", targets: ["FilesSettingsTestSupport"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../AppStorageKeys"),
         .package(path: "../ClientCertificateFeature"),
         .package(path: "../CoreModels"),
@@ -28,6 +30,10 @@ let package = Package(
         .target(
             name: "FilesSettings",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
                 "AppStorageKeys",
                 "ClientCertificateFeature",
                 "CoreModels",
@@ -61,6 +67,8 @@ let package = Package(
         .testTarget(
             name: "FilesSettingsTests",
             dependencies: [
+                "TipJarFeature",
+                "FilesSupport",
                 "FilesSettings",
                 "FilesSettingsTestSupport",
                 "TestUtils",

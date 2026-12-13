@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import Localization
+import NXTFoundation
 
 /// What a support message needs to reproduce a problem: the app, the device and the system. Nothing
 /// about the account or the server.

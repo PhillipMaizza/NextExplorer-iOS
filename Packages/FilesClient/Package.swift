@@ -8,6 +8,8 @@ let package = Package(
         .library(name: "FilesClient", targets: ["FilesClient"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../TestUtils"),
         .package(path: "../CoreModels"),
         .package(path: "../NetworkClient"),
@@ -19,6 +21,8 @@ let package = Package(
         .target(
             name: "FilesClient",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 "CoreModels",
                 "NetworkClient",
                 "Localization",
@@ -31,7 +35,10 @@ let package = Package(
         .testTarget(
             name: "FilesClientTests",
             dependencies: [
-                "TestUtils", "FilesClient", "NetworkClient",
+                "SampleData",
+                "TestUtils",
+                "FilesClient",
+                "NetworkClient",
                 .product(name: "Dependencies", package: "swift-dependencies"),
             ],
             resources: [.copy("Fixtures")],

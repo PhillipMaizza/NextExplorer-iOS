@@ -3,6 +3,8 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 @testable import FilesSettings
+import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import NetworkClient

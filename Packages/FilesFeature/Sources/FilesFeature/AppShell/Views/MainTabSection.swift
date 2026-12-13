@@ -1,5 +1,7 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSettings
+import SampleData
 import SwiftUI
 
 struct MainTabSection: View {

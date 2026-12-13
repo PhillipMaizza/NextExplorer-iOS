@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import NXTFoundation
 import Synchronization
 
 public struct DirectoryCacheStore: Sendable {

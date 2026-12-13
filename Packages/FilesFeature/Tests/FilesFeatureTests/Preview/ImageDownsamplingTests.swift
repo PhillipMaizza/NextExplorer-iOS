@@ -1,9 +1,13 @@
 import CoreGraphics
 import DesignSystem
 @testable import FilesFeature
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 struct ImageDownsamplingTests {
     private enum Constants {

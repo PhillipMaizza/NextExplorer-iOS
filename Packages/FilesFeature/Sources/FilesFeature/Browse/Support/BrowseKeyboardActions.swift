@@ -1,4 +1,5 @@
 #if os(macOS)
+    import FilesSupport
     import SwiftUI
 
     /// What the Edit and File menus can do to the focused file table's selection.

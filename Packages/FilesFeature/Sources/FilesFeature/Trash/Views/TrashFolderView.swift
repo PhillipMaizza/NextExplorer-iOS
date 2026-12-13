@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// Inside a deleted folder: its entries, a way back up, and restore for chosen entries or the

@@ -9,6 +9,8 @@ let package = Package(
         .library(name: "FilesSupportTestSupport", targets: ["FilesSupportTestSupport"]),
     ],
     dependencies: [
+        .package(path: "../SampleData"),
+        .package(path: "../NXTUtils"),
         .package(path: "../AppStorageKeys"),
         .package(path: "../ClientCertificateFeature"),
         .package(path: "../CoreModels"),
@@ -26,6 +28,10 @@ let package = Package(
         .target(
             name: "FilesSupport",
             dependencies: [
+                "SampleData",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
+                .product(name: "NXTFoundation", package: "NXTUtils"),
+                .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
                 "AppStorageKeys",
                 "ClientCertificateFeature",
                 "CoreModels",
@@ -48,7 +54,6 @@ let package = Package(
             name: "FilesSupportTests",
             dependencies: [
                 "FilesSupport",
-                "FilesSupportTestSupport",
                 "TestUtils",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "DependenciesTestSupport", package: "swift-dependencies"),

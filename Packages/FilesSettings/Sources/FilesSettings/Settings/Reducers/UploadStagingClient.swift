@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 import PhotosUI
 import SwiftUI
 

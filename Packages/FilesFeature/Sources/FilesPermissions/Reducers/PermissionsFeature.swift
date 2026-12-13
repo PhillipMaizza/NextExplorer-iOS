@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import NXTFoundation
 
 /// Drives the "Permissions" sheet (`PermissionsSheet`) for one file or folder: view the
 /// POSIX mode / owner / group from `GET /api/permissions/*`, then chmod and chown via

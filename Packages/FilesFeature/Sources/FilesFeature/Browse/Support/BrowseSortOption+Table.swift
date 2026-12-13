@@ -1,5 +1,6 @@
 #if os(macOS)
     import CoreModels
+    import FilesSupport
     import Foundation
 
     extension BrowseFeature.SortOption {

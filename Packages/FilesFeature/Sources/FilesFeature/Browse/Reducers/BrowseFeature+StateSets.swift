@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSettings
 import Foundation
+import NXTFoundation
 
 public extension BrowseFeature.State {
     struct ServerCapabilities: OptionSet, Equatable, Sendable {

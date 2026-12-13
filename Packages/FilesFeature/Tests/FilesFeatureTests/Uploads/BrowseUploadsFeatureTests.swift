@@ -1,6 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+import FilesSettings
+import FilesSupportTestSupport
 import Foundation
 import ShareUploads
 import Testing

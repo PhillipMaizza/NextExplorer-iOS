@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FolderPickerFeature
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// What a restore asks and shows, on the trash list and inside a deleted folder alike: the share

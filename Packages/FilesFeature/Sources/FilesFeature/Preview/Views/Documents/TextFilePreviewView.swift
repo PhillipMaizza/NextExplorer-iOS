@@ -2,6 +2,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Localization
+import SampleData
 import SwiftUI
 
 /// Full screen viewer/editor for plain text and code files: the only "edit docs" scope the

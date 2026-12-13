@@ -8,6 +8,9 @@ import Foundation
 import ShareUploads
 import Testing
 import TestUtils
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 @MainActor
 @Suite(.serialized)

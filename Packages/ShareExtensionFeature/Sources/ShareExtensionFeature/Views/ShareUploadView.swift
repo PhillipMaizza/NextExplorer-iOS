@@ -5,6 +5,7 @@ import Dependencies
 import DesignSystem
 import FolderPickerFeature
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Metrics {

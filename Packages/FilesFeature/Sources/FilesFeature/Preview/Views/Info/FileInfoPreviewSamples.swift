@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 
 struct FolderInfoSample {
     let name: String

@@ -2,6 +2,9 @@ import AVFoundation
 import ComposableArchitecture
 import DesignSystem
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// What a row or cell needs to take part in the preview's zoom morph.

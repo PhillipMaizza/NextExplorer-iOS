@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 
 /// One shared item's name in the share sheet: what it came with and what the user typed. Only the part
 /// before the extension is edited; the extension stays as the item had it.

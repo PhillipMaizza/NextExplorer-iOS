@@ -3,8 +3,12 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
+import NXTFoundation
 import QuickLookThumbnailing
 import ShareUploads
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

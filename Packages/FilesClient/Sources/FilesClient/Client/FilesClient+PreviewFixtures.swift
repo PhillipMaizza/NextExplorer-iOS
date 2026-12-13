@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 
 public extension User {
     static let previewManagedUsers: [User] = [

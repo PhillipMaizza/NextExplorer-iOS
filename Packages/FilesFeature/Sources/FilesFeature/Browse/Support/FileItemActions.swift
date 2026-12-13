@@ -1,4 +1,6 @@
 import CoreModels
+import FilesSettings
+import FilesSupport
 
 struct FileItemActions: Equatable {
     var canDownload = false

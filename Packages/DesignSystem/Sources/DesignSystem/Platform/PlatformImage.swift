@@ -1,4 +1,7 @@
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 #if os(iOS)
     import UIKit
@@ -12,7 +15,6 @@ import SwiftUI
     }
 #elseif os(macOS)
     import AppKit
-    @_exported import NXTAppKit
 
     public typealias PlatformImage = NSImage
 

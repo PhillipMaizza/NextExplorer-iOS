@@ -1,6 +1,9 @@
 import DesignSystem
 import Foundation
 import ShareUploads
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 public enum ImageDownsampling {
     public static func image(from data: Data, maxPixelDimension: CGFloat) -> PlatformImage? {

@@ -2,6 +2,7 @@
     import CoreGraphics
     import DesignSystem
     @testable import FilesFeature
+    import FilesSupport
     import Testing
 
     struct SharedTableColumnsTests {

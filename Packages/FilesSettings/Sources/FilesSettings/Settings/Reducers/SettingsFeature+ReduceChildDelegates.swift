@@ -7,6 +7,7 @@ import Foundation
 import Localization
 import NetworkClient
 import ShareUploads
+import TipJarFeature
 
 extension SettingsFeature {
     func reduceChildDelegates(_ state: inout State, _ action: Action) -> Effect<Action> {

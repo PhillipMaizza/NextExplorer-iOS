@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSettings
 import Localization
+import SampleData
 import SwiftUI
 
 /// The download queue, opened by tapping the progress bar. One row per item with live progress,

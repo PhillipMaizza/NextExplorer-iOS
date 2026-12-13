@@ -2,7 +2,11 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
+import FilesSupport
 import Localization
+import NXTSwiftUI
+import SampleData
 import SwiftUI
 
 /// Routes one preview target `FileItem` to its full screen cover. On iPhone and iPad that is the

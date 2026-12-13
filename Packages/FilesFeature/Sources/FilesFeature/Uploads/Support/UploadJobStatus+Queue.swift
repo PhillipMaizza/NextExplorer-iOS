@@ -1,3 +1,4 @@
+import FilesSettings
 import Foundation
 import Localization
 

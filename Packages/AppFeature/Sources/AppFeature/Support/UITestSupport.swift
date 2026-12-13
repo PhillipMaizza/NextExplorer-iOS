@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSettings
 #if DEBUG
     import AuthClient
     import ComposableArchitecture

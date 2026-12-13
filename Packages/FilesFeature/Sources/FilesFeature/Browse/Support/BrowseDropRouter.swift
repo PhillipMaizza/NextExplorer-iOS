@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSettings
 import Foundation
 
 /// Turns a drop on a folder row, a grid cell or the folder background into the reducer actions

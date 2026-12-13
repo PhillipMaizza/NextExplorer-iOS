@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 
 /// The admin activity log: the switch that fills it, how long a line is kept, and the list of
 /// what was recorded, with filters and paging. Mirrors the web client's `SettingsActivity.vue`.

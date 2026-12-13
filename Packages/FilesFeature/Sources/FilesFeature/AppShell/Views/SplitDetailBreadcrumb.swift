@@ -2,7 +2,9 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import SampleData
 import SwiftUI
 
 /// The folder path along the bottom of the split view detail (iPad, an open iPhone Duo, the Mac

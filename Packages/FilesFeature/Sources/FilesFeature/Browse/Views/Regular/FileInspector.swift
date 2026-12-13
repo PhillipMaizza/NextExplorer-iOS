@@ -3,7 +3,9 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Localization
+import NXTFoundation
 import SwiftUI
 
 /// Get Info on the Mac: a trailing side panel instead of a sheet, so it can stay open

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import NXTFoundation
 
 public extension EditShareFeature.State {
     var id: Share.ID {

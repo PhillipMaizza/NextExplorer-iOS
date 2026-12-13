@@ -1,6 +1,7 @@
 import AVKit
 import CoreModels
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// Full screen video/audio player for `FileItem.isStreamableMedia` files that AVFoundation can

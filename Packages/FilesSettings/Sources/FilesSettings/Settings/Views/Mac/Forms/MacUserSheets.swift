@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import SampleData
 import SwiftUI
 
 /// Create User as a native sheet: email, optional username, password and the admin switch.

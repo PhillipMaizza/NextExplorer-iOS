@@ -3,6 +3,8 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Localization
+import NXTSwiftUI
+import SampleData
 import SwiftUI
 
 private typealias Metrics = UserDetailMetrics

@@ -1,10 +1,12 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesSettings
+import FilesSettingsTestSupport
 import Foundation
 import Localization
 import Testing
 import TestUtils
+import TipJarFeature
 
 @Suite(.isolatedDependencies)
 @MainActor

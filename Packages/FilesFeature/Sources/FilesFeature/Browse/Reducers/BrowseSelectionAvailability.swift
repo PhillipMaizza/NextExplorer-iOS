@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 import Foundation
 
 /// What the selection menu offers, worked out from the screen's state so it can be tested apart from

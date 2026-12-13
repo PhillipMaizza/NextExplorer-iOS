@@ -1,4 +1,6 @@
 import Localization
+import NXTFoundation
+import NXTSwiftUI
 import SwiftUI
 
 /// The favorite colour swatches, mirroring `FavoriteEditDialog.vue`'s `COLOR_PALETTE`. The

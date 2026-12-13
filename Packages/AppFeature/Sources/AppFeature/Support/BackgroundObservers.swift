@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import FilesFeature
+import TipJarFeature
 
 struct BackgroundObservers: Sendable {
     var tipTransactions: @Sendable () async -> Void

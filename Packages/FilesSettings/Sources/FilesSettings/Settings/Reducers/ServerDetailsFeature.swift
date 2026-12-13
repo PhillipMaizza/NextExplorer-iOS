@@ -4,6 +4,7 @@ import DesignSystem
 import FilesClient
 import Foundation
 import Localization
+import NXTFoundation
 
 /// An admin editing the server's branding, app name and logo, via `PATCH /api/settings`
 /// (and `POST /api/settings/upload-logo` for a new image). Mirrors the web client's

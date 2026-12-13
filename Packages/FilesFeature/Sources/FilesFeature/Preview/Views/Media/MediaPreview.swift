@@ -2,6 +2,7 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import SampleData
 import SwiftUI
 
 /// Plays a video or audio file from the right source: a complete pinned copy when "prefer offline

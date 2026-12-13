@@ -2,6 +2,7 @@ import ClientCertificateFeature
 import CoreModels
 import DesignSystem
 import Localization
+import NXTFoundation
 import SwiftUI
 
 /// The Settings row for the client certificate presented to this account's server (mTLS),

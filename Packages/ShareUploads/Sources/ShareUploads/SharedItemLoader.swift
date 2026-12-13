@@ -1,5 +1,6 @@
 import Dependencies
 import Foundation
+import NXTFoundation
 import UniformTypeIdentifiers
 
 /// Reads what another app shared (Photos, Files, Finder) as files, in their original form: the

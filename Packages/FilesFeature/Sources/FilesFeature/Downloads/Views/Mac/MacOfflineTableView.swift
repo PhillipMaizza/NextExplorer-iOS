@@ -3,7 +3,10 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSettings
+    import FilesSupport
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     /// The Offline tab as a Mac table, matching Favorites and Browse: name, location and size

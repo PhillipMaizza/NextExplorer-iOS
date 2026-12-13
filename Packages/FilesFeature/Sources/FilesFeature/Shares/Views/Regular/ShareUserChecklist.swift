@@ -1,6 +1,7 @@
 #if os(iOS)
     import CoreModels
     import DesignSystem
+    import FilesSettings
     import Localization
     import SwiftUI
 

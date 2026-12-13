@@ -1,7 +1,9 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Foundation
 import Localization
+import NXTFoundation
 
 /// The words a trash row shows beside the name, shared by the list, the Mac table and VoiceOver.
 enum TrashRowText {

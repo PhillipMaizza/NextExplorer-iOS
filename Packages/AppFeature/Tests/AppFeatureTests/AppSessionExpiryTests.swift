@@ -5,10 +5,12 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesFeature
+import FilesSettings
 import Foundation
 import Localization
 import Testing
 import TestUtils
+import TipJarFeature
 
 extension AppSuites {
     @MainActor

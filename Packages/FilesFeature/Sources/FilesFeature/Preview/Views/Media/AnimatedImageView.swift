@@ -1,7 +1,11 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import ImageIO
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

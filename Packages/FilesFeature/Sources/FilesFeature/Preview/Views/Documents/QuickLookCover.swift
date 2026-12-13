@@ -4,6 +4,7 @@
     import DesignSystem
     import FilesClient
     import Localization
+    import SampleData
     import SwiftUI
 
     /// A document Quick Look shows (Word, Excel, Keynote and the like), opened full screen from its

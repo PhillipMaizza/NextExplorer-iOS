@@ -2,6 +2,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import NXTFoundation
 
 /// The snippet shown as a search hit's subtitle: the matched line with its own indentation
 /// trimmed off (code lines are indented, which would otherwise push the text far right under a

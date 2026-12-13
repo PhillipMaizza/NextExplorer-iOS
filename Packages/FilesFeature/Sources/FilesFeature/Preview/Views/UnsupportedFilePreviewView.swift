@@ -1,5 +1,6 @@
 import CoreModels
 import Localization
+import SampleData
 import SwiftUI
 
 /// Full screen stand in for a file the app has no viewer for (`FileItem.isUnsupportedForPreview`)

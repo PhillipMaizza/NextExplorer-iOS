@@ -6,6 +6,7 @@ import DesignSystem
 import Foundation
 import Localization
 import NetworkClient
+import NXTFoundation
 
 public extension LoginFormFeature {
     enum URLScheme: String, CaseIterable, Equatable, Hashable, Sendable, Identifiable {

@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// The trash on iPhone and iPad, pushed from the Browse root's Trash row: the Browse rows,

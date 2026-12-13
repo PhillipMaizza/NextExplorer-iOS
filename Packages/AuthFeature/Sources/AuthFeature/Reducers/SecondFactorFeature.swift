@@ -2,6 +2,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import NXTFoundation
 
 @Reducer
 public struct SecondFactorFeature {

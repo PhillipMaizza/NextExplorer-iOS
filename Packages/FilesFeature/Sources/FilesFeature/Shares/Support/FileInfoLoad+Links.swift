@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 import Foundation
 
 extension FileInfoLoad {

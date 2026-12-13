@@ -3,6 +3,8 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesPermissions
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import NetworkClient

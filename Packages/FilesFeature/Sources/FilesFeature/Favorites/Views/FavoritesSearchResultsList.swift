@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import SampleData
 import SwiftUI
 
 /// Favorites' recursive file search results, in place of the favorites list while a term the

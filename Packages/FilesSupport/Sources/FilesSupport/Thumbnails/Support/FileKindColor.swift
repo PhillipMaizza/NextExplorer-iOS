@@ -1,4 +1,5 @@
 import CoreModels
+import NXTSwiftUI
 import SwiftUI
 
 extension FileItem {

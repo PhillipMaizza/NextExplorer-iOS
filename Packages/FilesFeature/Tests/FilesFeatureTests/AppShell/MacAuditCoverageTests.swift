@@ -1,5 +1,6 @@
 import CoreModels
 @testable import FilesSettings
+import FilesSupportTestSupport
 import TestUtils
 #if os(macOS)
     import AppKit

@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 import SwiftUI
 
 /// A search hit as a list row, for Browse and Favorites alike: its name, the matched line under it,

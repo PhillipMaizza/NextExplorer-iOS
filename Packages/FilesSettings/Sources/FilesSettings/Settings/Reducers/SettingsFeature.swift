@@ -4,11 +4,13 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization
 import NetworkClient
 import ShareUploads
+import TipJarFeature
 
 /// Account info, the two `user_settings` preferences that affect anything this app has
 /// built (`showHiddenFiles`, `showThumbnails`, see `UserPreferences`), and sign out.

@@ -1,5 +1,6 @@
 import FilesClient
 @testable import FilesFeature
+import FilesSupport
 import Foundation
 import Testing
 import TestUtils

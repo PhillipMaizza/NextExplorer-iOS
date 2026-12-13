@@ -4,7 +4,12 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import FilesSupport
     import Localization
+    import NXTFoundation
+    import NXTSwiftUI
+    import SampleData
     import SwiftUI
 
     /// Browse's Mac only table: sortable columns on the store's own sort, double click to open, and the

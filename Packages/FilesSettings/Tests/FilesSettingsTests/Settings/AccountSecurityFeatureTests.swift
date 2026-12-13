@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesSettings
+import FilesSupportTestSupport
 import Foundation
 import Testing
 import TestUtils

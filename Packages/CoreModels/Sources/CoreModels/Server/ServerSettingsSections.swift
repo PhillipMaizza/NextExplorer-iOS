@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 /// The `uploads` object of `GET /api/settings` (admin only). Mirrors `sanitizeUploads` in the
 /// backend's `settingsService.js`: chunked uploads and the auto fallback are mutually exclusive.

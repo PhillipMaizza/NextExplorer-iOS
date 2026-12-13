@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 public enum DownloadAccountScope {
     /// `@Shared(.inMemory(...))` key holding the current session's scope identifier.

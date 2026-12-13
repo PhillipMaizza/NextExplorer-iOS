@@ -1,5 +1,6 @@
 import CoreModels
 @testable import FilesFeature
+import FilesSupportTestSupport
 import Foundation
 import Testing
 import TestUtils

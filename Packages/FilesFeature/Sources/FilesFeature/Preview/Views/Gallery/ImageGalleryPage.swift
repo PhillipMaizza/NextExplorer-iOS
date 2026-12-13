@@ -2,9 +2,14 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Localization
 import NetworkClient
+import SampleData
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 
 private enum Constants {
     /// Blur applied to the low quality thumbnail placeholder so its upscaling reads as a soft

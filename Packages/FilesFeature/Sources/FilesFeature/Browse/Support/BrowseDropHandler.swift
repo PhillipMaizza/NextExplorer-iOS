@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesSettings
 import Foundation
 
 /// What a drop on a folder row, a grid cell or the folder background comes to: the reducer actions

@@ -1,9 +1,12 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSettings
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization
+import NXTFoundation
 
 /// The Mac search panel, as the web client's Spotlight: type to search below the folder on
 /// screen, arrow keys move through the hits, Return opens the highlighted one. It owns only the

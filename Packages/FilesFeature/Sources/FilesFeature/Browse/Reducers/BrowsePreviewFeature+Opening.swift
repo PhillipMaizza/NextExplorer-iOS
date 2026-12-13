@@ -1,7 +1,9 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
+import NXTFoundation
 
 extension BrowsePreviewFeature {
     func reduceOpening(_ state: inout State, _ action: Action) -> Effect<Action> {

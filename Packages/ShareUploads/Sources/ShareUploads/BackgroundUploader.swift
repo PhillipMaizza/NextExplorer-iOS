@@ -2,6 +2,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// Uploads files shared from other apps in a background URLSession, so they keep going after the
 /// share sheet closes and while the device sleeps. Each batch is staged in the App Group container

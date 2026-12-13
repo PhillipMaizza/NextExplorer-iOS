@@ -1,4 +1,6 @@
 import CoreModels
+import FilesSettings
+import FilesSupport
 #if os(macOS)
     import AppFeature
     import AppKit

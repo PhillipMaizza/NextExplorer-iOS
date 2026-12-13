@@ -3,8 +3,10 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesSupport
     import FolderPickerFeature
     import Localization
+    import SampleData
     import SwiftUI
 
     private enum Constants {

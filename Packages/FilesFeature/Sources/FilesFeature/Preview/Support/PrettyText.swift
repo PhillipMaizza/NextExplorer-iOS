@@ -1,5 +1,6 @@
 #if os(macOS)
     import Foundation
+    import NXTFoundation
 
     enum PrettyText {
         private enum Format {

@@ -1,3 +1,4 @@
+import FilesSupport
 import SwiftUI
 
 /// What a slide across the Offline tab knows each item by: pinned items and saved files share one

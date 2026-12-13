@@ -1,6 +1,7 @@
 import CoreModels
 import DesignSystem
 import Localization
+import NXTFoundation
 import SwiftUI
 
 /// The name cell while renaming: Return or clicking away commits, Esc cancels. An unchanged

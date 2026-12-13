@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import NXTFoundation
 
 extension UserDetailFeature {
     func reduceTabs(_ state: inout State, _ action: Action) -> Effect<Action> {

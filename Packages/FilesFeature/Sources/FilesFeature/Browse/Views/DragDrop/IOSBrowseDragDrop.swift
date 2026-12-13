@@ -2,6 +2,8 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesSettings
+    import SampleData
     import SwiftUI
 
     /// The rows this window is dragging, recorded when a drag starts, so a folder can tell a drag of

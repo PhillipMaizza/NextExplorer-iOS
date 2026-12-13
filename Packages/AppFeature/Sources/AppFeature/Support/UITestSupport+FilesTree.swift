@@ -4,6 +4,7 @@
     import FilesClient
     import Foundation
     import NetworkClient
+    import NXTFoundation
 
     extension UITestSupport {
         static func installTreeMocks(into client: inout FilesClient, scenario: Scenario) {

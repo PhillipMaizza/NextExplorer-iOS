@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesSettings
+import FilesSettingsTestSupport
 import Foundation
 import Localization
 import Testing

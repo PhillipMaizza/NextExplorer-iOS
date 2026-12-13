@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import Localization
+import SampleData
 import SwiftUI
 
 extension BrowseFeature.State {

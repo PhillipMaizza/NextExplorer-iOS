@@ -4,6 +4,7 @@ import Dependencies
 import Foundation
 import Keychain
 import NetworkClient
+import SampleData
 import Testing
 import TestUtils
 

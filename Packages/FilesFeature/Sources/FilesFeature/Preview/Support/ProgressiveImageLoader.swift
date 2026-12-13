@@ -3,6 +3,9 @@ import DesignSystem
 import Foundation
 @preconcurrency import ImageIO
 import NetworkClient
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

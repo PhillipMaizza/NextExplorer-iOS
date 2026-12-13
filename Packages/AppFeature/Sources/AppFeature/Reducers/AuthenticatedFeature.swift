@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesFeature
+import FilesSettings
 import Foundation
 
 @Reducer

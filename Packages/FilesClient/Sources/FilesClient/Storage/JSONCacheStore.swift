@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import Foundation
+import NXTFoundation
 import Synchronization
 
 /// A cached payload plus the moment it was fetched, so a feature can show a "saved copy · 5m ago"

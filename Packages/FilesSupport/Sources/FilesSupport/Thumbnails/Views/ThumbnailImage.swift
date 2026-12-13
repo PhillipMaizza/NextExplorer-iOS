@@ -2,8 +2,12 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import SampleData
 import ShareUploads
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

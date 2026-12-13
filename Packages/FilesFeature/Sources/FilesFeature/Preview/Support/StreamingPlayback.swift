@@ -1,5 +1,6 @@
 import AVFoundation
 import Dependencies
+import FilesSupport
 import Foundation
 import NetworkClient
 

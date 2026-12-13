@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Localization
+import SampleData
 import SwiftUI
 
 private enum Metrics {

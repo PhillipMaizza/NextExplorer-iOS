@@ -3,6 +3,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesSettings
+import FilesSettingsTestSupport
+import FilesSupport
 import Foundation
 import NetworkClient
 import ShareUploads

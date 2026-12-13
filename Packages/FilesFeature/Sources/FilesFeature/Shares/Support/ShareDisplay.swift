@@ -1,6 +1,8 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import NXTFoundation
 import SwiftUI
 
 enum DirectLinkChoice: Hashable, Identifiable {

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
 import Foundation
+import NXTFoundation
 import Testing
 import TestUtils
 

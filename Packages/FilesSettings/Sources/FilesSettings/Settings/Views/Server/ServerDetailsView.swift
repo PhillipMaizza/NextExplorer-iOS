@@ -1,9 +1,14 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
+import NXTSwiftUI
 import PhotosUI
 import SwiftUI
+#if os(macOS)
+    import NXTAppKit
+#endif
 #if os(iOS)
     import UIKit
 #endif

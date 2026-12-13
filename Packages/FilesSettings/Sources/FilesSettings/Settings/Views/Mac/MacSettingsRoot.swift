@@ -1,7 +1,9 @@
 #if os(macOS)
     import ComposableArchitecture
     import DesignSystem
+    import FilesSupport
     import Localization
+    import NXTSwiftUI
     import SwiftUI
 
     private enum Metrics {

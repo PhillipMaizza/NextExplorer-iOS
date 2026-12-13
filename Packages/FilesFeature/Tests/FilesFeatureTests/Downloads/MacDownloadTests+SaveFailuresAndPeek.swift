@@ -1,4 +1,6 @@
 import CoreModels
+import FilesSupport
+import FilesSupportTestSupport
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels

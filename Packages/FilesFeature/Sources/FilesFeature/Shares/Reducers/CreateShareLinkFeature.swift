@@ -2,8 +2,10 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSettings
 import Foundation
 import Localization
+import NXTFoundation
 
 /// Drives the "Create Share Link" sheet (`CreateShareLinkSheet`): mirrors the web client's
 /// `ShareDialog.vue`. Two screens in one state: the form, then the created link confirmation
