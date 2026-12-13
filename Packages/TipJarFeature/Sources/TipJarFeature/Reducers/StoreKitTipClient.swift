@@ -6,11 +6,11 @@ import StoreKit
 
 /// The three consumable tip products. IDs must match the App Store Connect products and the
 /// bundled `TipJar.storekit` config used on the simulator.
-public enum TipProductID {
-    public static let coffee = "\(AppIdentity.bundleIdentifier).tip.coffee"
-    public static let cake = "\(AppIdentity.bundleIdentifier).tip.cake"
-    public static let generous = "\(AppIdentity.bundleIdentifier).tip.generous"
-    public static let all = [coffee, cake, generous]
+enum TipProductID {
+    static let coffee = "\(AppIdentity.bundleIdentifier).tip.coffee"
+    static let cake = "\(AppIdentity.bundleIdentifier).tip.cake"
+    static let generous = "\(AppIdentity.bundleIdentifier).tip.generous"
+    static let all = [coffee, cake, generous]
     static let featured = cake
 
     /// A face for each tier, kept on the client side so a copy edit in App Store Connect can
@@ -46,19 +46,19 @@ public enum TipPurchaseOutcome: Equatable, Sendable {
     case pending
 }
 
-public enum TipError: Error, Equatable {
+enum TipError: Error, Equatable {
     case productNotFound
     case unverified
 }
 
 @DependencyClient
-public struct StoreKitTipClient: Sendable {
-    public var products: @Sendable () async throws -> [TipProduct]
-    public var purchase: @Sendable (_ id: String) async throws -> TipPurchaseOutcome
+struct StoreKitTipClient: Sendable {
+    var products: @Sendable () async throws -> [TipProduct]
+    var purchase: @Sendable (_ id: String) async throws -> TipPurchaseOutcome
 }
 
 extension StoreKitTipClient: DependencyKey {
-    public static let liveValue = StoreKitTipClient(
+    static let liveValue = StoreKitTipClient(
         products: {
             let storeProducts = try await Product.products(for: TipProductID.all)
             return storeProducts
@@ -85,9 +85,9 @@ extension StoreKitTipClient: DependencyKey {
         }
     )
 
-    public static let testValue = StoreKitTipClient()
+    static let testValue = StoreKitTipClient()
 
-    public static let previewValue = StoreKitTipClient(
+    static let previewValue = StoreKitTipClient(
         products: {
             [
                 TipProduct(id: TipProductID.coffee, displayName: "Coffee", displayPrice: "$0.99"),
@@ -99,7 +99,7 @@ extension StoreKitTipClient: DependencyKey {
     )
 }
 
-public extension DependencyValues {
+extension DependencyValues {
     var storeKitTipClient: StoreKitTipClient {
         get { self[StoreKitTipClient.self] }
         set { self[StoreKitTipClient.self] = newValue }
