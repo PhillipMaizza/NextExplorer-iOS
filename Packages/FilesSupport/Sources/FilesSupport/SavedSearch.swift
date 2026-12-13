@@ -1,10 +1,8 @@
-import ComposableArchitecture
 import CoreModels
-import DesignSystem
 import FilesClient
 import Foundation
 
-extension BrowseFeature {
+public enum SavedSearch {
     /// The most saved folders one search reads, so a deep cache cannot stall it.
     static let savedSearchFoldersLimit = 400
     /// The most saved items one search keeps: each keystroke of a short term matches them all.
@@ -13,7 +11,7 @@ extension BrowseFeature {
     /// What the device holds below `base`: the saved listings, and every pinned item below it even when
     /// the folders above it were never saved or their saved copies were dropped. Reads the disk, so call
     /// it off the main actor. Shared by Browse and Favorites search without a connection.
-    nonisolated static func savedAndKeptItems(
+    public static func savedAndKeptItems(
         under base: String,
         serverURL: URL,
         directoryCacheStore: DirectoryCacheStore,
@@ -36,17 +34,17 @@ extension BrowseFeature {
     }
 
     /// `path` as the server sees it below the search's folder: the whole path from the root.
-    nonisolated static func relativePath(_ path: String, below base: String) -> String {
+    public static func relativePath(_ path: String, below base: String) -> String {
         guard !base.isEmpty, path.hasPrefix(base + "/") else { return path }
         return String(path.dropFirst(base.count + 1))
     }
 
-    nonisolated static func isSearchedFromRoot(_ path: String) -> Bool {
+    public static func isSearchedFromRoot(_ path: String) -> Bool {
         let top = path.split(separator: "/").first.map(String.init)
         return top != PersonalSpace.rootPath && top != PersonalSpace.receivedSharesRootPath
     }
 
-    nonisolated static func searchMatches(
+    public static func searchMatches(
         _ items: [FileItem],
         term: SearchTerm,
         below base: String
@@ -69,7 +67,7 @@ extension BrowseFeature {
     /// most `itemLimit` items, only through folders whose own listing was saved: a folder never opened
     /// is not guessed at. Each folder is read once, however many starts reach it. Stops early when its
     /// task is cancelled.
-    nonisolated static func savedItems(
+    static func savedItems(
         under starts: [String],
         folderLimit: Int,
         itemLimit: Int,
@@ -90,12 +88,12 @@ extension BrowseFeature {
     }
 
     /// Whether `path` is `base` itself or lies below it; the root holds everything.
-    nonisolated static func isPath(_ path: String, below base: String) -> Bool {
+    static func isPath(_ path: String, below base: String) -> Bool {
         base.isEmpty || path == base || path.hasPrefix(base + "/")
     }
 
     /// A pinned file as a listing would show it; `matchingPinnedCopy` fills in its kept size and date.
-    nonisolated static func pinnedFileItem(_ path: String) -> FileItem {
+    static func pinnedFileItem(_ path: String) -> FileItem {
         let name = (path as NSString).lastPathComponent
         return FileItem(
             name: name,
@@ -104,40 +102,5 @@ extension BrowseFeature {
             size: 0,
             kind: (name as NSString).pathExtension.lowercased()
         )
-    }
-}
-
-extension BrowseSearchFeature {
-    /// Reads the listings saved on the device below the search's folder, once, when a search needs
-    /// them: a term too short for the server, or a server that cannot be reached. Saved listings
-    /// are a fallback only: a reachable server's answer, or its real error, always
-    /// wins over them.
-    func loadSavedSearchItemsIfNeeded(_ state: State) -> Effect<Action> {
-        guard state.mayAnswerFromSavedListings, state.searchSavedItems == nil else { return .none }
-        let directoryCacheStore = directoryCacheStore.bound(to: state.cacheScope)
-        let offlineFileStore = offlineFileStore.pinned(to: state.cacheScope)
-        let serverURL = state.serverURL
-        let base = state.searchBasePath
-        return .run { send in
-            let read = Task.detached(priority: .userInitiated) {
-                BrowseFeature.savedAndKeptItems(
-                    under: base,
-                    serverURL: serverURL,
-                    directoryCacheStore: directoryCacheStore,
-                    offlineFileStore: offlineFileStore
-                )
-            }
-            // A search that ends or moves stops the read too, not just its answer.
-            let items = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
-            guard !Task.isCancelled else { return }
-            await send(.searchSavedItemsLoaded(items))
-        }
-        .cancellable(id: state.cancelID(.searchSavedItems), cancelInFlight: true)
-    }
-
-    /// The saved listings arrived: they join the instant matches while those are what is shown.
-    func savedSearchItemsLoaded(_ items: [FileItem], state: inout State) {
-        state.searchSavedItems = Dictionary(items.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        listingChanged(&state)
     }
 }

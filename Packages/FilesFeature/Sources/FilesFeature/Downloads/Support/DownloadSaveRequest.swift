@@ -1,6 +1,7 @@
 import CoreModels
 import FilesClient
 import FilesSettings
+import FilesSupport
 import Foundation
 import NetworkClient
 

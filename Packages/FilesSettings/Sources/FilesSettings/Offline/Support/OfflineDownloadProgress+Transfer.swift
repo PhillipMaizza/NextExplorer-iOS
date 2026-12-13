@@ -1,3 +1,4 @@
+import FilesSupport
 import Localization
 
 public extension OfflineDownloadProgress {

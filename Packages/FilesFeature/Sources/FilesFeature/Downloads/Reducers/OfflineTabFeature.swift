@@ -52,7 +52,7 @@ public struct OfflineTabFeature {
         public var isSortSheetPresented = false
         public var searchQuery = ""
         public var sortOption: SortOption = .name
-        public var sortDirection: BrowseFeature.SortDirection = .ascending
+        public var sortDirection: SortDirection = .ascending
         public var isSelecting = false
         public var selectedDownloadIDs: Set<LocalDownload.ID> = []
         /// Pinned items picked in select mode; they can only be removed from offline, never deleted.
@@ -94,7 +94,7 @@ public struct OfflineTabFeature {
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
         case searchQueryChanged(String)
-        case sortChanged(SortOption, BrowseFeature.SortDirection)
+        case sortChanged(SortOption, SortDirection)
         case sortHeaderButtonTapped(SortOption)
         case selectModeToggled
         case preferenceToggled(UserPreferenceKey, Bool)

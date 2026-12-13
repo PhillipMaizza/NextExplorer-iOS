@@ -1,4 +1,4 @@
-import FilesSettings
+import FilesSupport
 import Foundation
 
 enum UploadedFolder {

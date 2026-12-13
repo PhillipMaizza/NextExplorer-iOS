@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import DesignSystem
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization

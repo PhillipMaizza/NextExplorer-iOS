@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import FilesClient
+import FilesSupport
 import Foundation
 import Localization
 

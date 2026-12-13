@@ -50,7 +50,7 @@ struct OfflineTabListTests {
 
     struct SortCase: Sendable {
         let option: OfflineTabFeature.SortOption
-        let direction: BrowseFeature.SortDirection
+        let direction: SortDirection
         let expected: [String]
     }
 

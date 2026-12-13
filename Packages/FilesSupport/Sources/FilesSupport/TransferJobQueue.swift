@@ -10,16 +10,16 @@ public protocol TransferJobQueue {
     var jobs: IdentifiedArrayOf<Job> { get set }
 }
 
-extension TransferJobQueue {
-    public var isActive: Bool {
+public extension TransferJobQueue {
+    var isActive: Bool {
         jobs.contains { !$0.status.isTerminal }
     }
 
-    public var failedCount: Int {
+    var failedCount: Int {
         jobs.filter(\.status.isFailed).count
     }
 
-    public var isBarVisible: Bool {
+    var isBarVisible: Bool {
         isActive || failedCount > 0
     }
 

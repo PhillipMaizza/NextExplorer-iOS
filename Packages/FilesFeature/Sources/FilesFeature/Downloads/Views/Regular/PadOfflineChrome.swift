@@ -36,7 +36,7 @@
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
                     sort: SortMenu(
                         options: OfflineTabFeature.SortOption.allCases,
-                        directions: BrowseFeature.SortDirection.allCases,
+                        directions: SortDirection.allCases,
                         sortOption: store.sortOption,
                         sortDirection: store.sortDirection,
                         optionTitle: { $0.title },

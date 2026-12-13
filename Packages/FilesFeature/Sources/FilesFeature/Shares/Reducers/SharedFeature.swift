@@ -91,7 +91,7 @@ public struct SharedFeature {
         /// The people row's pick per segment; absent means `.all`.
         public var filters: [Segment: Filter] = [:]
         public var sortOption: SortOption = .dateShared
-        public var sortDirection: BrowseFeature.SortDirection = .descending
+        public var sortDirection: SortDirection = .descending
         /// `userId -> display name`, resolved from `GET /api/users/shareable` so a
         /// user specific share can name its recipients instead of just "Specific users".
         public var userNames: [String: String] = [:]
@@ -214,7 +214,7 @@ public struct SharedFeature {
         case refreshRequested
         case byMeRefreshRequested
         case sortOptionChanged(SortOption)
-        case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortDirectionChanged(SortDirection)
         case sharesResponse(Segment, Result<[Share], FilesClientError>)
         /// A segment's saved list read off the main actor after an offline failure, `nil` when none is stored.
         case offlineSharesResolved(Segment, cached: [Share]?, fetchedAt: Date?, error: FilesClientError)

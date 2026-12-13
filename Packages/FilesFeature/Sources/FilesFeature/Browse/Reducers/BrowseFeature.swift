@@ -5,6 +5,7 @@ import DesignSystem
 import FilesClient
 import FilesPermissions
 import FilesSettings
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import NetworkClient

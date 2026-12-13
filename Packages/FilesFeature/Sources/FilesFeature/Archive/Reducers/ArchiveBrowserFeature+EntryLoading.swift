@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreGraphics
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 import ShareUploads
 

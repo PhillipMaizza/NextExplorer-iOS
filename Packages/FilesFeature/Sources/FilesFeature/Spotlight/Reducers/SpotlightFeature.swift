@@ -226,13 +226,13 @@ public struct SpotlightFeature {
         let term = SearchTerm(state.query)
         return .run { send in
             let matches = await Task.detached(priority: .userInitiated) {
-                let items = BrowseFeature.savedAndKeptItems(
+                let items = SavedSearch.savedAndKeptItems(
                     under: "",
                     serverURL: serverURL,
                     directoryCacheStore: directoryCache,
                     offlineFileStore: offline
                 )
-                let matches = term.ranked(BrowseFeature.searchMatches(items, term: term, below: ""))
+                let matches = term.ranked(SavedSearch.searchMatches(items, term: term, below: ""))
                 return SpotlightFeature.folderFirst(matches, below: base)
             }.value
             await send(.savedMatchesLoaded(matches))

@@ -57,7 +57,7 @@ extension TrashItem {
 
 extension [TrashItem] {
     /// Ordered by `option` in `direction`; items that tie keep a stable order by name.
-    func sorted(by option: TrashSortOption, _ direction: BrowseFeature.SortDirection) -> [TrashItem] {
+    func sorted(by option: TrashSortOption, _ direction: SortDirection) -> [TrashItem] {
         sorted { lhs, rhs in
             let order: ComparisonResult = switch option {
             case .name: .orderedSame

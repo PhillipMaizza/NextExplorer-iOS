@@ -1,41 +1,12 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Foundation
 import Localization
 import NXTFoundation
 import SampleData
 import SwiftUI
-
-public enum ServerSettingsPreview {
-    public static let serverURL = SampleServer.filesURL
-    static let errorMessage = "The server could not be reached."
-    static let excludedPaths = ExcludedPaths(
-        paths: [SampleName.backups, SampleName.tmpCache],
-        environmentPaths: [SampleName.nodeModules]
-    )
-}
-
-public enum ServerSettingsMetrics {
-    static let contentSpacing: CGFloat = .space32
-    static let horizontalPadding: CGFloat = .space16
-    static let rowSpacing: CGFloat = .space8
-    static let tagHorizontalPadding: CGFloat = .space8
-    static let tagVerticalPadding: CGFloat = .space2
-    static let tagFillOpacity: Double = .opacityWash
-
-    /// Between the parts of a one line summary, such as a count and a size.
-    public static func joined(_ parts: [String]) -> String {
-        parts.joined(separator: L10n.ServerSettings.detailSeparator)
-    }
-
-    /// Between the fields of a form card, and the extra gap between a card's toggle and its first field.
-    static let fieldGroupSpacing: CGFloat = .space24
-    static let fieldGroupInset: CGFloat = .space12
-    static let indicatorSize: CGFloat = .iconSmall
-    static let choiceRowVerticalPadding: CGFloat = .space16
-    static let choiceRowSpacing: CGFloat = .space12
-}
 
 /// The scrolling page every admin settings screen shares: a subtitle, the page's own cards, an
 /// optional error, and a spinner over a first load that has nothing to show yet.

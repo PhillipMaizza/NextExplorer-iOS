@@ -1,4 +1,4 @@
-import FilesSettings
+import FilesSupport
 
 extension DownloadQueueFeature.DownloadJob {
     func transferStatus(

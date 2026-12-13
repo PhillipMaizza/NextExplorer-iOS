@@ -250,14 +250,14 @@ public struct FavoriteSearchFeature {
     ) -> (matches: [SearchResultItem], heldItems: Bool) {
         var heldItems = false
         let matches = paths.flatMap { path -> [SearchResultItem] in
-            let items = BrowseFeature.savedAndKeptItems(
+            let items = SavedSearch.savedAndKeptItems(
                 under: path,
                 serverURL: serverURL,
                 directoryCacheStore: directoryCacheStore,
                 offlineFileStore: offlineFileStore
             )
             heldItems = heldItems || !items.isEmpty
-            return BrowseFeature.searchMatches(items, term: term, below: path)
+            return SavedSearch.searchMatches(items, term: term, below: path)
         }
         return (matches, heldItems)
     }

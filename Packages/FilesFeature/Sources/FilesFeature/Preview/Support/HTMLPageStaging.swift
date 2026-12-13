@@ -1,13 +1,5 @@
+import FilesSupport
 import Foundation
-
-enum SafeDestination {
-    static func within(_ baseDirectory: URL, _ relativePath: String) -> URL? {
-        let base = baseDirectory.standardizedFileURL
-        let candidate = base.appendingPathComponent(relativePath).standardizedFileURL
-        guard candidate.path == base.path || candidate.path.hasPrefix(base.path + "/") else { return nil }
-        return candidate
-    }
-}
 
 enum HTMLPageStaging {
     static func writePage(
@@ -62,19 +54,5 @@ enum HTMLPageStaging {
                 || value.hasPrefix("data:") || value.hasPrefix("mailto:")
             return isAbsolute ? nil : value
         }
-    }
-}
-
-enum RelativeAssetPath {
-    static func resolve(_ relativePath: String, relativeTo directory: String) -> (parent: String, name: String)? {
-        let cleanedReference = relativePath.hasPrefix("/") ? String(relativePath.dropFirst()) : relativePath
-        let baseURL = URL(fileURLWithPath: "/" + directory, isDirectory: true)
-        let resolvedPath = URL(fileURLWithPath: cleanedReference, relativeTo: baseURL).standardizedFileURL.path
-        let cleanPath = resolvedPath.hasPrefix("/") ? String(resolvedPath.dropFirst()) : resolvedPath
-        guard !cleanPath.isEmpty else { return nil }
-        let parent = (cleanPath as NSString).deletingLastPathComponent
-        let name = (cleanPath as NSString).lastPathComponent
-        guard !name.isEmpty else { return nil }
-        return (parent, name)
     }
 }

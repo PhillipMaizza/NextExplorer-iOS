@@ -2,6 +2,7 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import SampleData
 import SwiftUI
 

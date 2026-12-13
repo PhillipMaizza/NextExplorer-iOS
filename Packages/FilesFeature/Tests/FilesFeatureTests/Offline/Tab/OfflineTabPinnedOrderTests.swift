@@ -34,7 +34,7 @@ struct OfflineTabPinnedOrderTests {
     private func order(
         query: String = "",
         _ sort: OfflineTabFeature.SortOption,
-        _ direction: BrowseFeature.SortDirection = .ascending
+        _ direction: SortDirection = .ascending
     ) -> [String] {
         var state = OfflineTabFeature.State()
         state.searchQuery = query

@@ -22,7 +22,7 @@ public struct TrashFeature {
         public var selectedIDs: Set<TrashItem.ID> = []
         /// Newest deletions first until the user picks another order; kept for the screen's life.
         public var sortOption: TrashSortOption = .deletedOn
-        public var sortDirection: BrowseFeature.SortDirection = .descending
+        public var sortDirection: SortDirection = .descending
         /// A delete for good or Empty Trash waiting for its confirmation, then running.
         public var confirmation: Confirmation?
         public var confirmPhase: ConfirmPhase = .idle
@@ -66,7 +66,7 @@ public struct TrashFeature {
         case selectionToggled(TrashItem.ID)
         case selectAllButtonTapped
         case selectionSwept(Set<TrashItem.ID>)
-        case sortChanged(TrashSortOption, BrowseFeature.SortDirection)
+        case sortChanged(TrashSortOption, SortDirection)
         case searchQueryChanged(String)
         case restoreButtonTapped([TrashItem])
         case restoreToButtonTapped([TrashItem])

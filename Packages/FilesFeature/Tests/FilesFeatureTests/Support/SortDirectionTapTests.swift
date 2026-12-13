@@ -6,13 +6,13 @@ struct SortDirectionTapTests {
     @Test(
         "The open column flips its direction, a new column starts ascending",
         arguments: [
-            (BrowseFeature.SortDirection.ascending, true, BrowseFeature.SortDirection.descending),
+            (SortDirection.ascending, true, SortDirection.descending),
             (.descending, true, .ascending),
             (.ascending, false, .ascending),
             (.descending, false, .ascending),
         ]
     )
-    func tapping(direction: BrowseFeature.SortDirection, isOpenColumn: Bool, expected: BrowseFeature.SortDirection) {
+    func tapping(direction: SortDirection, isOpenColumn: Bool, expected: SortDirection) {
         #expect(direction.afterTapping(1, current: isOpenColumn ? 1 : 2) == expected)
     }
 }

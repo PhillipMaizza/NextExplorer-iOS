@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import FolderPickerFeature
 import Localization
 import SwiftUI
@@ -83,15 +84,6 @@ struct SearchStatusFooter: View {
 
     static var tooShortMessage: String {
         SearchHint.tooShort
-    }
-}
-
-extension SearchShortfall {
-    var message: String {
-        switch self {
-        case .stoppedEarly: L10n.Browse.searchStoppedEarly
-        case let .firstOnly(count): L10n.Browse.searchFirstOnly(count)
-        }
     }
 }
 

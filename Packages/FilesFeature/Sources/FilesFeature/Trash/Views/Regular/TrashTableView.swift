@@ -205,7 +205,7 @@ struct TrashTableView: View {
                     case \TrashItem.sortExpiresAt: .removed
                     default: .name
                     }
-                    store.send(.sortChanged(option, BrowseFeature.SortDirection(first.order)))
+                    store.send(.sortChanged(option, SortDirection(first.order)))
                 }
             )
         }
