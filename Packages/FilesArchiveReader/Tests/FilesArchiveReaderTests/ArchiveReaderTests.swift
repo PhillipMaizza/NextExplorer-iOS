@@ -1,4 +1,4 @@
-@testable import FilesFeature
+@testable import FilesArchiveReader
 import Foundation
 import Testing
 import TestUtils
@@ -30,7 +30,7 @@ struct ArchiveReaderTests {
     }
 
     private func makeZip(in directory: URL) throws -> URL {
-        let url = directory.appendingPathComponent(FilesFeatureTestValue.bundleName)
+        let url = directory.appendingPathComponent(TestFile.bundleZip)
         let archive = try Archive(url: url, accessMode: .create)
         try archive.addEntry(with: Constants.folderEntry, type: .directory, uncompressedSize: Int64(0)) { (
             _: Int64,
@@ -136,7 +136,7 @@ struct ArchiveReaderTests {
     func aFailedExtractionLeavesNoPartialFile() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let url = directory.appendingPathComponent(FilesFeatureTestValue.bundleName)
+        let url = directory.appendingPathComponent(TestFile.bundleZip)
         let archive = try Archive(url: url, accessMode: .create)
         try archive.addEntry(
             with: Constants.rootEntry,

@@ -6,13 +6,13 @@ import ZIPFoundation
 /// One entry inside a `.zip`/`.rar`, normalized across both underlying libraries' own
 /// `Entry` types: `path` is the entry's full path within the archive (e.g. `"a/b/c.txt"`),
 /// same shape whether it came from `ZIPFoundation` or `Unrar.swift`.
-struct ArchiveEntry: Sendable {
-    let path: String
-    let isDirectory: Bool
-    let size: UInt64
+public struct ArchiveEntry: Sendable {
+    public let path: String
+    public let isDirectory: Bool
+    public let size: UInt64
 }
 
-enum ArchiveReaderError: Error {
+public enum ArchiveReaderError: Error {
     case unsupportedFormat
     case entryNotFound
     case entryTooLarge
@@ -29,7 +29,7 @@ enum ArchiveReaderError: Error {
 /// `cachedRarEntries` is mutable, so every access to the underlying handles goes through
 /// `lock`: `entries()`, `extract(_:to:)` and the `rarEntries()` cache are all serialized by
 /// the type itself rather than by a caller side gating convention.
-final class ArchiveSource: @unchecked Sendable {
+public final class ArchiveSource: @unchecked Sendable {
     let kind: Kind
     private let lock = NSLock()
     private var cachedRarEntries: [Unrar.Entry]?
@@ -141,13 +141,13 @@ final class ArchiveSource: @unchecked Sendable {
 /// Reads a downloaded archive's contents entirely on device: there's no server endpoint for
 /// this (`POST /api/files/zip/extract` only fully unpacks to disk), so this is the only way
 /// to show what's inside without materializing every archive a user taps.
-enum ArchiveReader {
+public enum ArchiveReader {
     /// Hard ceiling on a single extracted entry. A crafted archive (a "zip bomb") can declare a
     /// tiny compressed size yet inflate to hundreds of gigabytes; without a cap the streaming
     /// writer would fill the device before the write ever failed.
     static let maxEntrySize: UInt64 = .init(2 * ByteSize.gibibyte)
 
-    static func open(fileURL: URL, kind: String) throws -> ArchiveSource {
+    public static func open(fileURL: URL, kind: String) throws -> ArchiveSource {
         switch kind.lowercased() {
         case "zip": try ArchiveSource(.zip(ZIPFoundation.Archive(url: fileURL, accessMode: .read)))
         case "rar": try ArchiveSource(.rar(Unrar.Archive(fileURL: fileURL)))
@@ -155,12 +155,12 @@ enum ArchiveReader {
         }
     }
 
-    static func entries(from source: ArchiveSource) throws -> [ArchiveEntry] {
+    public static func entries(from source: ArchiveSource) throws -> [ArchiveEntry] {
         try source.entries()
     }
 
     /// A failed extraction (too large, a full disk, a corrupt entry) leaves no partial file behind.
-    static func extract(_ entryPath: String, from source: ArchiveSource, to destinationURL: URL) throws {
+    public static func extract(_ entryPath: String, from source: ArchiveSource, to destinationURL: URL) throws {
         do {
             try source.extract(entryPath, to: destinationURL)
         } catch {

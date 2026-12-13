@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesArchiveReader
 import FilesClient
 import FilesSupport
 import Foundation

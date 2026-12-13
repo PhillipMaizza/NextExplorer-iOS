@@ -1,6 +1,7 @@
 import CoreModels
 import Dependencies
 import DependenciesMacros
+import FilesArchiveReader
 import Foundation
 
 @DependencyClient

@@ -14,6 +14,7 @@ let package = Package(
         .package(path: "../AppStorageKeys"),
         .package(path: "../ClientCertificateFeature"),
         .package(path: "../CoreModels"),
+        .package(path: "../FilesArchiveReader"),
         .package(path: "../FilesClient"),
         .package(path: "../FilesSettings"),
         .package(path: "../FilesSupport"),
@@ -29,8 +30,6 @@ let package = Package(
         .package(url: "https://github.com/simonbs/TreeSitterLanguages", from: "0.1.10"),
         // Runestone's own tree sitter; the macOS editor drives it directly (Runestone is UIKit only).
         .package(url: "https://github.com/tree-sitter/tree-sitter", .upToNextMinor(from: "0.20.9")),
-        .package(url: "https://github.com/weichsel/ZIPFoundation", from: "0.9.21"),
-        .package(url: "https://github.com/mtgto/Unrar.swift", from: "0.5.4"),
         // libvlc (VideoLAN) as a binary xcframework, for the video/audio containers and codecs
         // AVFoundation can't decode (avi, webm, mkv, wmv, flv, mpg, mpeg; ogg, opus, wma):
         // parity with the web client's player.
@@ -61,6 +60,7 @@ let package = Package(
                 .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 .product(name: "NXTFoundation", package: "NXTUtils"),
                 .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
+                "FilesArchiveReader",
                 "FilesPermissions",
                 "FilesSettings",
                 "FilesSupport",
@@ -74,11 +74,6 @@ let package = Package(
                 "DesignSystem",
                 "Localization",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-                // Client side archive listing (`ArchiveBrowserView`): the server has no
-                // listing only endpoint (`POST /api/files/zip/extract` fully unpacks to disk),
-                // so reading a .zip/.rar's contents happens entirely on device instead.
-                .product(name: "ZIPFoundation", package: "ZIPFoundation"),
-                .product(name: "Unrar", package: "Unrar.swift"),
                 .product(name: "VLCKitSPM", package: "vlckit-spm"),
                 .product(name: "Markdown", package: "swift-markdown"),
                 // Curated to the code/text kinds `FileTypeIcon`'s badge table already covers:
@@ -367,6 +362,7 @@ let package = Package(
                 "FilesPermissions",
                 "TestUtils",
                 "FilesFeature",
+                .product(name: "FilesArchiveReader", package: "FilesArchiveReader"),
                 .product(name: "FilesSettings", package: "FilesSettings"),
                 .product(name: "FilesSupport", package: "FilesSupport"),
                 .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
@@ -379,7 +375,6 @@ let package = Package(
                 .product(name: "ShareUploads", package: "ShareUploads"),
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
                 .product(name: "DependenciesTestSupport", package: "swift-dependencies"),
-                .product(name: "ZIPFoundation", package: "ZIPFoundation"),
             ],
             resources: [.copy("Fixtures")],
             swiftSettings: [.swiftLanguageMode(.v6)]

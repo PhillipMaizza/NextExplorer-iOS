@@ -1,3 +1,4 @@
+import FilesArchiveReader
 import FilesClient
 @testable import FilesFeature
 import Foundation
