@@ -117,6 +117,8 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: server-features
 
     case serverFeaturesArchives = "server-features/archives"
+    case serverFeaturesRelease310 = "server-features/release-3-1-0"
+    case serverFeaturesRelease401 = "server-features/release-4-0-1"
     case serverFeaturesEditorExtensions = "server-features/editor-extensions"
     case serverFeaturesPersonalEnabled = "server-features/personal-enabled"
     case serverFeaturesVolumeUsageEnabledUserVolumesDisabled = "server-features/volume-usage-enabled-user-volumes-disabled"

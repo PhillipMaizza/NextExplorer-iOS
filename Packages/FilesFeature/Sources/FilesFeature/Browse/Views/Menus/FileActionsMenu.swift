@@ -174,6 +174,10 @@ struct FileActionsMenu: View {
                 store.send(.extractHereButtonTapped(item))
             }
         }
+        if let note = actions.extractNeedsServer {
+            MenuAction("\(L10n.Browse.actionExtract) (\(note))", MenuIcon.extract.image) {}
+                .disabled(true)
+        }
         MenuAction(L10n.Browse.actionCompress, MenuIcon.compress.image) {
             store.send(.compressButtonTapped(item))
         }

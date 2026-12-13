@@ -1,0 +1,20 @@
+{
+  "public": { "enabled": false },
+  "onlyoffice": { "enabled": false, "extensions": [] },
+  "collabora": { "enabled": false, "extensions": [] },
+  "editor": { "extensions": [] },
+  "preview": { "enabled": true },
+  "search": { "index": { "enabled": true } },
+  "hiddenFiles": { "enabled": true },
+  "uploads": { "maxChunkSizeBytes": 536870912 },
+  "archives": { "extensions": ["zip", "rar"] },
+  "volumeUsage": { "enabled": true },
+  "trash": { "enabled": true, "retentionDays": 30 },
+  "versions": { "enabled": true },
+  "folderSize": { "mode": "full" },
+  "personal": { "enabled": true },
+  "userVolumes": { "enabled": false },
+  "navigation": { "enabled": true },
+  "terminal": { "enabled": false, "extensions": [] },
+  "version": { "app": "4.0.1", "gitCommit": "", "gitBranch": "", "repoUrl": "" }
+}

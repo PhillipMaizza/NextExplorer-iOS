@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import Localization
 
 @Reducer
 public struct ServerInfoFeature {
@@ -18,6 +19,40 @@ public struct ServerInfoFeature {
 
         var isOfficeEditorAvailable: Bool {
             !(features?.officeExtensions.isEmpty ?? true)
+        }
+
+        var serverAddress: String {
+            serverURL.host(percentEncoded: false) ?? serverURL.absoluteString
+        }
+
+        var serverVersion: ServerVersion? {
+            features?.serverVersion
+        }
+
+        var missingFeatures: [ServerFeatureRequirement] {
+            features?.featuresNeedingNewerServer ?? []
+        }
+
+        var availability: ServerAvailability {
+            ServerAvailability(address: serverAddress, version: serverVersion?.description, missing: missingFeatures)
+        }
+
+        func showsOlderServerDot(on category: SettingsCategory) -> Bool {
+            (category == .serverInfo || category == .server) && !missingFeatures.isEmpty
+        }
+
+        func shortServerNote(for category: SettingsCategory) -> String? {
+            guard let requirement = category.serverRequirement, missingFeatures.contains(requirement) else {
+                return nil
+            }
+            return L10n.Settings.serverNeeds(requirement.neededVersion)
+        }
+
+        func serverNote(for category: SettingsCategory) -> String? {
+            guard let requirement = category.serverRequirement, missingFeatures.contains(requirement) else {
+                return nil
+            }
+            return L10n.Settings.serverNeedsVersion(requirement.neededVersion)
         }
     }
 

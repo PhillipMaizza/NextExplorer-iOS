@@ -26,6 +26,8 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
     public let archiveExtensions: [String]?
     public let isVersionsEnabled: Bool
     public let officeExtensions: [String]
+    /// `version.app`; `nil` when the server does not say or says something that is not a release number.
+    public let serverVersion: ServerVersion?
 
     public init(
         isUserVolumesEnabled: Bool = false,
@@ -40,7 +42,8 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         trash: TrashAvailability? = nil,
         archiveExtensions: [String]? = nil,
         isVersionsEnabled: Bool = false,
-        officeExtensions: [String] = []
+        officeExtensions: [String] = [],
+        serverVersion: ServerVersion? = nil
     ) {
         self.isUserVolumesEnabled = isUserVolumesEnabled
         self.isVolumeUsageEnabled = isVolumeUsageEnabled
@@ -55,6 +58,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         self.archiveExtensions = archiveExtensions
         self.isVersionsEnabled = isVersionsEnabled
         self.officeExtensions = officeExtensions
+        self.serverVersion = serverVersion
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -69,6 +73,7 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         case archives
         case versions
         case onlyoffice
+        case version
     }
 
     private struct FlagSection: Decodable {
@@ -115,6 +120,10 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         }
     }
 
+    private struct VersionSection: Decodable {
+        let app: String?
+    }
+
     private struct FolderSizeSection: Decodable {
         let mode: String?
         let lockedBy: String?
@@ -141,6 +150,8 @@ public struct ServerFeatures: Equatable, Sendable, Decodable {
         archiveExtensions = (try? container.decodeIfPresent(ArchivesSection.self, forKey: .archives))?
             .extensions?.map { $0.lowercased() }
         isVersionsEnabled = (try? container.decodeIfPresent(FlagSection.self, forKey: .versions))?.isEnabled ?? false
+        serverVersion = (try? container.decodeIfPresent(VersionSection.self, forKey: .version))?
+            .app.flatMap { ServerVersion($0) }
         let office = try? container.decodeIfPresent(OfficeSection.self, forKey: .onlyoffice)
         let listedOfficeExtensions = (office?.extensions ?? []).map { $0.lowercased() }
         officeExtensions = office?.isEnabled == true
@@ -181,5 +192,14 @@ public struct TrashAvailability: Equatable, Sendable, Decodable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         isEnabled = try container.value(.enabled, false)
         retentionDays = try container.decodeIfPresent(Int.self, forKey: .retentionDays)
+    }
+}
+
+public extension ServerFeatures {
+    /// Features this server is too old for, so a missing control can say why. Empty when the
+    /// server does not report its version: the app never claims an age it did not read.
+    var featuresNeedingNewerServer: [ServerFeatureRequirement] {
+        guard let serverVersion else { return [] }
+        return ServerFeatureRequirement.allCases.filter { serverVersion < $0.minimumVersion }
     }
 }

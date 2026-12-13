@@ -40,7 +40,7 @@
         var body: some View {
             MacSettingsShell {
                 Section {
-                    ForEach(SettingsCategory.everyone) { sidebarRow($0) }
+                    ForEach(SettingsCategory.visibleToEveryone(isAdmin: store.user.isAdmin)) { sidebarRow($0) }
                 }
                 if store.user.isAdmin {
                     Section(L10n.Settings.sectionAdmin) {
@@ -98,13 +98,21 @@
         }
 
         private func sidebarRow(_ category: SettingsCategory) -> some View {
-            SidebarRow(
+            let info = store.serverInfo
+            return SidebarRow(
                 title: category.title,
                 icon: category.icon,
-                isSelected: category == visibleSelection
-            ) {
-                store.send(.macCategorySelected(category))
-            }
+                isSelected: category == visibleSelection,
+                hasDot: info.showsOlderServerDot(on: category),
+                action: { store.send(.macCategorySelected(category)) },
+                trailing: {
+                    if let note = info.shortServerNote(for: category) {
+                        Text(note).type(.body3(.regular), style: .secondary).lineLimit(1)
+                    }
+                }
+            )
+            .disabled(info.serverNote(for: category) != nil)
+            .help(info.serverNote(for: category) ?? "")
             .macSettingsSidebarRow()
         }
     }

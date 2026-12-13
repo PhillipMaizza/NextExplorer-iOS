@@ -44,7 +44,7 @@
         private var categoryList: some View {
             DSGroupedList {
                 Section {
-                    ForEach(SettingsCategory.everyone) { row($0) }
+                    ForEach(SettingsCategory.visibleToEveryone(isAdmin: store.user.isAdmin)) { row($0) }
                 }
                 .listRowBackground(colorScheme.cardFill)
                 if store.user.isAdmin {
@@ -66,8 +66,21 @@
         }
 
         private func row(_ category: SettingsCategory) -> some View {
-            DSNavigationRow(title: category.title, icon: category.icon) {
+            let note = store.serverInfo.serverNote(for: category)
+            return DSNavigationRow(
+                title: category.title,
+                icon: category.icon,
+                accessory: note.map { .detail($0) } ?? .chevron
+            ) {
                 store.send(.categoryPathChanged([category]))
+            }
+            .disabled(note != nil)
+            .overlay(alignment: .trailing) {
+                if store.serverInfo.showsOlderServerDot(on: category) {
+                    NewFilesDot()
+                        .padding(.trailing, .space40)
+                        .accessibilityHidden(true)
+                }
             }
         }
 

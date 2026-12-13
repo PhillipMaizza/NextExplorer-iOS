@@ -1,0 +1,14 @@
+{
+  "public": { "enabled": false },
+  "onlyoffice": { "enabled": false, "extensions": [] },
+  "collabora": { "enabled": false, "extensions": [] },
+  "editor": { "extensions": [] },
+  "hiddenFiles": { "enabled": true },
+  "volumeUsage": { "enabled": true },
+  "personal": { "enabled": true },
+  "userVolumes": { "enabled": false },
+  "navigation": { "enabled": true },
+  "folderSize": { "mode": "off" },
+  "terminal": { "enabled": false, "extensions": [] },
+  "version": { "app": "3.1.0", "gitCommit": "", "gitBranch": "", "repoUrl": "" }
+}

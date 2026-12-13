@@ -32,6 +32,7 @@ public extension BrowseFeature {
         var inspectorVersions = VersionsFeature.State()
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) public var isAdmin = false
         var archiveExtensions: [String] = []
+        var featuresNeedingNewerServer: [ServerFeatureRequirement] = []
         var officeExtensions: [String] = []
         public var folderSizing: BrowseFolderSizesFeature.State
         public var access: FileAccess?

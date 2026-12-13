@@ -153,7 +153,7 @@
  "Packages/CoreModels/Sources/CoreModels/Server/ActivityLog.swift": 7,
  "Packages/CoreModels/Sources/CoreModels/Server/Branding.swift": 12,
  "Packages/CoreModels/Sources/CoreModels/Server/ServerCapability.swift": 7,
- "Packages/CoreModels/Sources/CoreModels/Server/ServerFeatures.swift": 13,
+ "Packages/CoreModels/Sources/CoreModels/Server/ServerFeatures.swift": 16,
  "Packages/CoreModels/Sources/CoreModels/Server/ServerSettingsSections.swift": 15,
  "Packages/CoreModels/Sources/CoreModels/Server/ServerTimestamp.swift": 4,
  "Packages/CoreModels/Sources/CoreModels/Server/StorageUsage.swift": 9,

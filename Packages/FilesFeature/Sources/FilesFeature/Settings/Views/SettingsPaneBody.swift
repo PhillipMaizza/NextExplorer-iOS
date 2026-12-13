@@ -32,9 +32,11 @@ struct SettingsPaneBody: View {
             } else {
                 Color.clear
             }
+        case .serverInfo:
+            RegularServerInfoPane(availability: store.serverInfo.availability)
         case .server:
             if let detailStore = store.scope(state: \.admin.serverDetails, action: \.admin.serverDetails.presented) {
-                RegularServerSettingsPane(store: detailStore)
+                RegularServerSettingsPane(store: detailStore, availability: store.serverInfo.availability)
             } else {
                 Color.clear
             }

@@ -15,6 +15,7 @@ private enum Metrics {
 /// The address is fixed for the session.
 struct RegularServerSettingsPane: View {
     @Bindable var store: StoreOf<ServerDetailsFeature>
+    let availability: ServerAvailability
     @State private var isChoosingIcon = false
 
     var body: some View {
@@ -60,6 +61,7 @@ struct RegularServerSettingsPane: View {
                 }
                 FormFootnote(L10n.ServerDetails.urlFootnote)
             }
+            RegularServerAvailabilityGroups(availability: availability, showsAddress: false)
             if let error = store.errorMessage {
                 DSNote(error, kind: .error)
             }
@@ -78,7 +80,8 @@ struct RegularServerSettingsPane: View {
         store: Store(initialState: ServerDetailsFeature.State(
             serverURL: SampleServer.cloudURL,
             branding: Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath)
-        )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue }
+        )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue },
+        availability: ServerAvailability(address: "nas.local", version: "3.1.0", missing: [.trash, .fileVersions])
     )
     .previewCanvas(.settingsWindow)
 }

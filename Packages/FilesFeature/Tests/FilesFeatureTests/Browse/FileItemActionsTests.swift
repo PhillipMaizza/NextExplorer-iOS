@@ -71,6 +71,44 @@ struct FileItemActionsTests {
         #expect(state.actions(for: state.items[1]).canDuplicate)
     }
 
+    struct ExtractCase: Sendable {
+        let name: String
+        let isServerTooOld: Bool
+        let serverFormats: [String]
+        let canExtract: Bool
+        let note: String?
+    }
+
+    @Test(
+        "An archive an older server cannot extract says which release can; zip and current servers never do",
+        arguments: [
+            ExtractCase(
+                name: "data.7z",
+                isServerTooOld: true,
+                serverFormats: [],
+                canExtract: false,
+                note: "needs 4.0.0"
+            ),
+            ExtractCase(name: "data.7z", isServerTooOld: false, serverFormats: ["7z"], canExtract: true, note: nil),
+            ExtractCase(name: "data.zip", isServerTooOld: true, serverFormats: [], canExtract: true, note: nil),
+            ExtractCase(name: "notes.txt", isServerTooOld: true, serverFormats: [], canExtract: false, note: nil),
+        ]
+    )
+    func extractOnAnOlderServer(_ testCase: ExtractCase) {
+        var state = screen(access(
+            write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
+        ))
+        let item = BrowseFixtures.file(testCase.name, in: Self.folderPath)
+        state.items = [item]
+        state.featuresNeedingNewerServer = testCase.isServerTooOld ? [.archives] : []
+        state.archiveExtensions = testCase.serverFormats
+
+        let actions = state.actions(for: item)
+
+        #expect(actions.canExtract == testCase.canExtract)
+        #expect(actions.extractNeedsServer == testCase.note)
+    }
+
     @Test("The volumes at the root are only read: the server refuses to copy, move, rename or delete them")
     func rootVolumes() {
         var state = screen(access(

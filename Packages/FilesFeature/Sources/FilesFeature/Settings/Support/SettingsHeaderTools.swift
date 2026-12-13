@@ -87,7 +87,7 @@ extension SettingsFeature.State {
         case .activity: activityTools
         case .users: admin.userManagement == nil ? .none : .createUser
         case .trash: trashTools
-        case .appearance, .files, .folders, .storage, .serverTools, .versions, .about: .none
+        case .appearance, .files, .folders, .storage, .serverInfo, .serverTools, .versions, .about: .none
         }
     }
 
