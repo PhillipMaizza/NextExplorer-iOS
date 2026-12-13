@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Du er allerede logget ind som %@. Skift til den k
 common.saveFailed	Kunne ikke gemme. Prøv igen.
 dialog.keepFiles	Behold filer
 dialog.staySignedIn	Forbliv logget ind
+error.serverCertificateNotTrusted	Denne servers certifikat er ikke betroet. Log ud og log ind igen for at gennemgå det.
+error.serverCertificateChanged	Denne servers certifikat er ændret, siden du betroede det. Fortsæt ikke, hvis du ikke forventede det.
+login.errorServerCertificateNotTrusted	Denne servers certifikat er ikke betroet.
+login.errorServerCertificateChanged	Denne servers certifikat er ændret, siden du betroede det. Fortsæt ikke, hvis du ikke forventede det.
+login.trustCertificateTitle	Betro denne server?
+login.trustCertificateMessage	“%1$@” præsenterer et certifikat, som din enhed ikke kan bekræfte. Fortsæt kun, hvis dette fingeraftryk matcher din server:\n\n%2$@
+login.trustCertificateButton	Betro og fortsæt
+settings.serverNeedsVersion	Kræver server %@
+settings.serverNeeds	kræver %@
+settings.serverVersionRow	Serverversion
+settings.serverAddressRow	Adresse
+settings.serverNotAvailableHeader	Ikke tilgængelig på denne server
+settings.serverNotAvailableFooter	Opdater serveren for at bruge dem. Alt andet virker som før.
+settings.serverFeatureTrash	Papirkurv
+settings.serverFeatureArchives	Udpak
+settings.serverFeatureVersions	Filversioner
+settings.serverFeatureActivity	Aktivitetslog
+settings.serverFeatureFolderSizes	Mappestørrelser
+settings.serverOlderNote	Denne server er ældre, end appen forventer.

@@ -1491,3 +1491,22 @@ login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun i
 common.saveFailed	Tidak dapat menyimpan. Coba lagi.
 dialog.keepFiles	Simpan berkas
 dialog.staySignedIn	Tetap masuk
+error.serverCertificateNotTrusted	Sertifikat server ini tidak tepercaya. Keluar lalu masuk lagi untuk meninjaunya.
+error.serverCertificateChanged	Sertifikat server ini berubah sejak Anda memercayainya. Jika Anda tidak mengharapkannya, jangan lanjutkan.
+login.errorServerCertificateNotTrusted	Sertifikat server ini tidak tepercaya.
+login.errorServerCertificateChanged	Sertifikat server ini berubah sejak Anda memercayainya. Jika Anda tidak mengharapkannya, jangan lanjutkan.
+login.trustCertificateTitle	Percayai Server Ini?
+login.trustCertificateMessage	“%1$@” menyajikan sertifikat yang tidak dapat diverifikasi perangkat Anda. Lanjutkan hanya jika sidik jari ini cocok dengan server Anda:\n\n%2$@
+login.trustCertificateButton	Percayai dan Lanjutkan
+settings.serverNeedsVersion	Perlu server %@
+settings.serverNeeds	perlu %@
+settings.serverVersionRow	Versi server
+settings.serverAddressRow	Alamat
+settings.serverNotAvailableHeader	Tidak tersedia di server ini
+settings.serverNotAvailableFooter	Perbarui server untuk menggunakannya. Semua yang lain berfungsi seperti biasa.
+settings.serverFeatureTrash	Sampah
+settings.serverFeatureArchives	Ekstrak
+settings.serverFeatureVersions	Versi File
+settings.serverFeatureActivity	Log Aktivitas
+settings.serverFeatureFolderSizes	Ukuran Folder
+settings.serverOlderNote	Server ini lebih lama daripada yang diharapkan aplikasi.

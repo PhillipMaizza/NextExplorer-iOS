@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daa
 common.saveFailed	Opslaan is mislukt. Probeer het opnieuw.
 dialog.keepFiles	Bestanden bewaren
 dialog.staySignedIn	Ingelogd blijven
+error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Meld je af en weer aan om het te bekijken.
+error.serverCertificateChanged	Het certificaat van deze server is veranderd sinds je het vertrouwde. Ga niet verder als je dat niet verwachtte.
+login.errorServerCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd.
+login.errorServerCertificateChanged	Het certificaat van deze server is veranderd sinds je het vertrouwde. Ga niet verder als je dat niet verwachtte.
+login.trustCertificateTitle	Deze server vertrouwen?
+login.trustCertificateMessage	“%1$@” toont een certificaat dat je apparaat niet kan controleren. Ga alleen verder als deze vingerafdruk overeenkomt met je server:\n\n%2$@
+login.trustCertificateButton	Vertrouwen en doorgaan
+settings.serverNeedsVersion	Vereist server %@
+settings.serverNeeds	vereist %@
+settings.serverVersionRow	Serverversie
+settings.serverAddressRow	Adres
+settings.serverNotAvailableHeader	Niet beschikbaar op deze server
+settings.serverNotAvailableFooter	Werk de server bij om ze te gebruiken. Al het andere werkt zoals voorheen.
+settings.serverFeatureTrash	Prullenbak
+settings.serverFeatureArchives	Uitpakken
+settings.serverFeatureVersions	Bestandsversies
+settings.serverFeatureActivity	Activiteitenlogboek
+settings.serverFeatureFolderSizes	Mapgroottes
+settings.serverOlderNote	Deze server is ouder dan de app verwacht.

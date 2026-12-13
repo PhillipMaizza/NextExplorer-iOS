@@ -103,7 +103,7 @@ browse.searchEverywhere	Überall suchen
 browse.searchFailed	Suche fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.
 browse.progressExtracting	Wird entpackt…
 browse.archivePasswordTitle	Passwort erforderlich
-browse.archivePasswordMessage	Dieses Archiv ist geschützt. Geben Sie sein Passwort ein, um es zu entpacken.
+browse.archivePasswordMessage	Dieses Archiv ist geschützt. Gib sein Passwort ein, um es zu entpacken.
 browse.archivePasswordPlaceholder	Archiv-Passwort
 browse.archivePasswordInvalid	Falsches Passwort oder das Archiv ist beschädigt.
 browse.progressCompressing	Wird komprimiert…
@@ -697,14 +697,14 @@ login.showPassword	Passwort anzeigen
 login.hidePassword	Passwort verbergen
 browse.breadcrumbHint	Öffnet diesen Ordner
 login.serverInfoAccessibility	Über die Verbindung zu einem Server
-login.serverInfoQuestion	Haben Sie einen Server?
-login.serverInfoIntro	NextExplorer verbindet sich mit Ihrem eigenen Server, den Sie oder jemand, den Sie kennen, betreibt.
+login.serverInfoQuestion	Hast du einen Server?
+login.serverInfoIntro	NextExplorer verbindet sich mit deinem eigenen Server, den du oder jemand, den du kennst, betreibst.
 login.serverInfoNeedAddress	Die Webadresse
 login.serverInfoNeedAddressDetail	Zum Beispiel files.example.com
-login.serverInfoNeedAccount	Ihr Konto
+login.serverInfoNeedAccount	Dein Konto
 login.serverInfoNeedAccountDetail	Benutzername oder E-Mail und Passwort, oder SSO
 login.serverInfoNeedCertificate	Eine Zertifikatsdatei
-login.serverInfoNeedCertificateDetail	Nur wenn man Ihnen sagt, dass der Server eine braucht
+login.serverInfoNeedCertificateDetail	Nur wenn man dir sagt, dass der Server eine braucht
 login.serverInfoTitle	Was ist ein Server?
 login.serverInfoBody	NextExplorer verbindet sich mit deinem eigenen NextExplorer-Server. Ein Administrator betreibt den Server, erstellt Konten und teilt dir seine Webadresse mit. Gib diese Adresse ein, um dich anzumelden.\n\nNoch kein Server? Die Einrichtungsanleitung zeigt dir, wie du einen selbst hostest.
 login.serverInfoGuide	Einrichtungsanleitung öffnen
@@ -1367,7 +1367,7 @@ trash.removedIn#one	Wird in %lld Tag entfernt
 trash.removedIn#other	Wird in %lld Tagen entfernt
 trash.locationPersonal	Persönlicher Ordner
 trash.locationUnknown	Unbekannt
-trash.deletedByYou	Sie
+trash.deletedByYou	Du
 trash.deletedByShareLink	Freigabelink
 trash.deletedByUnknown	Unbekannt
 trash.deletedBy	Gelöscht von %@
@@ -1383,7 +1383,7 @@ trash.confirmDeleteTitle	Endgültig löschen?
 trash.confirmDeleteMessage#one	%lld Objekt wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden.
 trash.confirmDeleteMessage#other	Diese %lld Elemente werden endgültig entfernt. Das kann nicht rückgängig gemacht werden.
 trash.confirmEmptyTitle	Papierkorb leeren?
-trash.confirmEmptyMessage	Alles in Ihrem Papierkorb wird endgültig entfernt. Das kann nicht rückgängig gemacht werden.
+trash.confirmEmptyMessage	Alles in deinem Papierkorb wird endgültig entfernt. Das kann nicht rückgängig gemacht werden.
 trash.restored#one	%lld Element wiederhergestellt
 trash.restored#other	%lld Elemente wiederhergestellt
 trash.renamed	"%1$@" wurde als "%2$@" wiederhergestellt: Der Name war vergeben.
@@ -1397,20 +1397,20 @@ trash.emptied#one	Papierkorb geleert: %lld Element entfernt
 trash.emptied#other	Papierkorb geleert: %lld Elemente entfernt
 trash.leftBehind#one	%lld Element konnte nicht entfernt werden und ist noch da.
 trash.leftBehind#other	%lld Elemente konnten nicht entfernt werden und sind noch da.
-trash.failureForbidden	Sie können an seinem Ort nicht mehr schreiben.
+trash.failureForbidden	Du kannst an seinem Ort nicht mehr schreiben.
 trash.failureBlocked	An der Stelle seines Ordners steht jetzt etwas anderes.
 trash.failureUnavailable	Sein Volume ist nicht verfügbar.
 trash.failureBusy	Es wird bereits bearbeitet.
 trash.failureLost	Sein Inhalt war verschwunden.
 trash.failureNotFound	Es ist nicht mehr im Papierkorb.
-trash.failureDestinationForbidden	Sie dürfen in diesem Ordner nichts anlegen.
+trash.failureDestinationForbidden	Du darfst in diesem Ordner nichts anlegen.
 trash.failureInvalidDestination	Dieser Ordner kann es nicht aufnehmen.
 trash.failureCancelled	Die Wiederherstellung wurde vorher gestoppt.
 trash.failureUnknown	Es konnte nicht bearbeitet werden.
 trash.sharesBadge	Freigegeben
 trash.sharesChooseTitle	Was geschieht mit den Freigabelinks?
-trash.sharesChooseMessage#one	Zu dem, was Sie wiederherstellen, gehörte %lld Freigabelink. Er funktioniert seit dem Löschen nicht mehr.
-trash.sharesChooseMessage#other	Zu dem, was Sie wiederherstellen, gehörten %lld Freigabelinks. Sie funktionieren seit dem Löschen nicht mehr.
+trash.sharesChooseMessage#one	Zu dem, was du wiederherstellst, gehörte %lld Freigabelink. Er funktioniert seit dem Löschen nicht mehr.
+trash.sharesChooseMessage#other	Zu dem, was du wiederherstellst, gehörten %lld Freigabelinks. Sie funktionieren seit dem Löschen nicht mehr.
 trash.sharesChooseElsewhere	Zurückgeholt zeigen sie auf den neuen Ort.
 trash.sharesKeep	Freigabelinks wiederherstellen
 trash.sharesDrop	Freigabelinks löschen
@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Du bist bereits als %@ angemeldet. Wechsle stattd
 common.saveFailed	Speichern fehlgeschlagen. Versuche es erneut.
 dialog.keepFiles	Dateien behalten
 dialog.staySignedIn	Angemeldet bleiben
+error.serverCertificateNotTrusted	Das Zertifikat dieses Servers ist nicht vertrauenswürdig. Melde dich ab und wieder an, um es zu prüfen.
+error.serverCertificateChanged	Das Zertifikat dieses Servers hat sich geändert, seit du ihm vertraut hast. Wenn du das nicht erwartet hast, fahre nicht fort.
+login.errorServerCertificateNotTrusted	Das Zertifikat dieses Servers ist nicht vertrauenswürdig.
+login.errorServerCertificateChanged	Das Zertifikat dieses Servers hat sich geändert, seit du ihm vertraut hast. Wenn du das nicht erwartet hast, fahre nicht fort.
+login.trustCertificateTitle	Diesem Server vertrauen?
+login.trustCertificateMessage	„%1$@“ legt ein Zertifikat vor, das dein Gerät nicht prüfen kann. Fahre nur fort, wenn dieser Fingerabdruck zu deinem Server passt:\n\n%2$@
+login.trustCertificateButton	Vertrauen und fortfahren
+settings.serverNeedsVersion	Benötigt Server %@
+settings.serverNeeds	benötigt %@
+settings.serverVersionRow	Serverversion
+settings.serverAddressRow	Adresse
+settings.serverNotAvailableHeader	Auf diesem Server nicht verfügbar
+settings.serverNotAvailableFooter	Aktualisiere den Server, um sie zu nutzen. Alles andere funktioniert wie bisher.
+settings.serverFeatureTrash	Papierkorb
+settings.serverFeatureArchives	Entpacken
+settings.serverFeatureVersions	Dateiversionen
+settings.serverFeatureActivity	Aktivitätsprotokoll
+settings.serverFeatureFolderSizes	Ordnergrößen
+settings.serverOlderNote	Dieser Server ist älter, als die App erwartet.

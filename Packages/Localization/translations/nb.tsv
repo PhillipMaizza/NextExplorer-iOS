@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Du er allerede logget på som %@. Bytt til den ko
 common.saveFailed	Kunne ikke lagre. Prøv igjen.
 dialog.keepFiles	Behold filer
 dialog.staySignedIn	Forbli pålogget
+error.serverCertificateNotTrusted	Serverens sertifikat er ikke klarert. Logg ut og inn igjen for å gå gjennom det.
+error.serverCertificateChanged	Serverens sertifikat har endret seg siden du klarerte det. Ikke fortsett hvis du ikke ventet det.
+login.errorServerCertificateNotTrusted	Serverens sertifikat er ikke klarert.
+login.errorServerCertificateChanged	Serverens sertifikat har endret seg siden du klarerte det. Ikke fortsett hvis du ikke ventet det.
+login.trustCertificateTitle	Klarere denne serveren?
+login.trustCertificateMessage	«%1$@» viser et sertifikat som enheten din ikke kan bekrefte. Fortsett bare hvis dette fingeravtrykket samsvarer med serveren din:\n\n%2$@
+login.trustCertificateButton	Klarer og fortsett
+settings.serverNeedsVersion	Krever server %@
+settings.serverNeeds	krever %@
+settings.serverVersionRow	Serverversjon
+settings.serverAddressRow	Adresse
+settings.serverNotAvailableHeader	Ikke tilgjengelig på denne serveren
+settings.serverNotAvailableFooter	Oppdater serveren for å bruke dem. Alt annet fungerer som før.
+settings.serverFeatureTrash	Papirkurv
+settings.serverFeatureArchives	Pakk ut
+settings.serverFeatureVersions	Filversjoner
+settings.serverFeatureActivity	Aktivitetslogg
+settings.serverFeatureFolderSizes	Mappestørrelser
+settings.serverOlderNote	Denne serveren er eldre enn appen forventer.

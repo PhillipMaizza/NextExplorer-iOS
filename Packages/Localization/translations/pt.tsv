@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Já tem sessão iniciada como %@. Mude para essa 
 common.saveFailed	Não foi possível guardar. Tente novamente.
 dialog.keepFiles	Manter ficheiros
 dialog.staySignedIn	Manter sessão iniciada
+error.serverCertificateNotTrusted	O certificado deste servidor não é fidedigno. Termine sessão e inicie sessão de novo para o rever.
+error.serverCertificateChanged	O certificado deste servidor mudou desde que confiou nele. Se não esperava isto, não continue.
+login.errorServerCertificateNotTrusted	O certificado deste servidor não é fidedigno.
+login.errorServerCertificateChanged	O certificado deste servidor mudou desde que confiou nele. Se não esperava isto, não continue.
+login.trustCertificateTitle	Confiar neste servidor?
+login.trustCertificateMessage	“%1$@” apresenta um certificado que o seu dispositivo não consegue verificar. Continue apenas se esta impressão digital corresponder ao seu servidor:\n\n%2$@
+login.trustCertificateButton	Confiar e continuar
+settings.serverNeedsVersion	Requer o servidor %@
+settings.serverNeeds	requer %@
+settings.serverVersionRow	Versão do servidor
+settings.serverAddressRow	Endereço
+settings.serverNotAvailableHeader	Indisponível neste servidor
+settings.serverNotAvailableFooter	Atualize o servidor para as usar. Tudo o resto funciona como antes.
+settings.serverFeatureTrash	Reciclagem
+settings.serverFeatureArchives	Extrair
+settings.serverFeatureVersions	Versões dos ficheiros
+settings.serverFeatureActivity	Registo de atividade
+settings.serverFeatureFolderSizes	Tamanhos das pastas
+settings.serverOlderNote	Este servidor é mais antigo do que a app espera.

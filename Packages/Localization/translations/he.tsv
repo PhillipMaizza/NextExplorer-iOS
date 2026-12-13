@@ -1573,3 +1573,22 @@ login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחש�
 common.saveFailed	השמירה נכשלה. נסו שוב.
 dialog.keepFiles	השאר את הקבצים
 dialog.staySignedIn	הישאר מחובר
+error.serverCertificateNotTrusted	האישור של שרת זה אינו מהימן. התנתק והתחבר שוב כדי לבדוק אותו.
+error.serverCertificateChanged	האישור של שרת זה השתנה מאז שבטחת בו. אם לא ציפית לכך, אל תמשיך.
+login.errorServerCertificateNotTrusted	האישור של שרת זה אינו מהימן.
+login.errorServerCertificateChanged	האישור של שרת זה השתנה מאז שבטחת בו. אם לא ציפית לכך, אל תמשיך.
+login.trustCertificateTitle	לסמוך על השרת הזה?
+login.trustCertificateMessage	„%1$@” מציג אישור שהמכשיר שלך אינו יכול לאמת. המשך רק אם טביעת האצבע הזו תואמת לשרת שלך:\n\n%2$@
+login.trustCertificateButton	סמוך והמשך
+settings.serverNeedsVersion	דורש שרת %@
+settings.serverNeeds	דורש %@
+settings.serverVersionRow	גרסת השרת
+settings.serverAddressRow	כתובת
+settings.serverNotAvailableHeader	לא זמין בשרת הזה
+settings.serverNotAvailableFooter	עדכן את השרת כדי להשתמש בהם. כל השאר עובד כרגיל.
+settings.serverFeatureTrash	פח אשפה
+settings.serverFeatureArchives	חילוץ
+settings.serverFeatureVersions	גרסאות קבצים
+settings.serverFeatureActivity	יומן פעילות
+settings.serverFeatureFolderSizes	גדלי תיקיות
+settings.serverOlderNote	השרת הזה ישן מכפי שהאפליקציה מצפה.

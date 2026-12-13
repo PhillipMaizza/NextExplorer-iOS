@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Már be van jelentkezve mint %@. Váltson inkább
 common.saveFailed	Nem sikerült menteni. Próbáld újra.
 dialog.keepFiles	Fájlok megtartása
 dialog.staySignedIn	Maradok bejelentkezve
+error.serverCertificateNotTrusted	A kiszolgáló tanúsítványa nem megbízható. Jelentkezz ki, majd jelentkezz be újra az áttekintéséhez.
+error.serverCertificateChanged	A kiszolgáló tanúsítványa megváltozott azóta, hogy megbíztál benne. Ha nem számítottál rá, ne folytasd.
+login.errorServerCertificateNotTrusted	A kiszolgáló tanúsítványa nem megbízható.
+login.errorServerCertificateChanged	A kiszolgáló tanúsítványa megváltozott azóta, hogy megbíztál benne. Ha nem számítottál rá, ne folytasd.
+login.trustCertificateTitle	Megbízol ebben a kiszolgálóban?
+login.trustCertificateMessage	A(z) „%1$@” olyan tanúsítványt mutat be, amelyet az eszközöd nem tud ellenőrizni. Csak akkor folytasd, ha ez az ujjlenyomat egyezik a kiszolgálóddal:\n\n%2$@
+login.trustCertificateButton	Megbízom és folytatom
+settings.serverNeedsVersion	A(z) %@ kiszolgáló kell hozzá
+settings.serverNeeds	%@ kell hozzá
+settings.serverVersionRow	Kiszolgáló verziója
+settings.serverAddressRow	Cím
+settings.serverNotAvailableHeader	Ezen a kiszolgálón nem érhető el
+settings.serverNotAvailableFooter	Frissítsd a kiszolgálót a használatukhoz. Minden más a régi módon működik.
+settings.serverFeatureTrash	Kuka
+settings.serverFeatureArchives	Kicsomagolás
+settings.serverFeatureVersions	Fájlverziók
+settings.serverFeatureActivity	Tevékenységnapló
+settings.serverFeatureFolderSizes	Mappaméretek
+settings.serverOlderNote	Ez a kiszolgáló régebbi, mint amit az alkalmazás vár.

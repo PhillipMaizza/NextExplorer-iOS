@@ -1491,3 +1491,22 @@ login.errorAccountAlreadyAdded	Bạn đã đăng nhập với tên %@. Hãy chuy
 common.saveFailed	Không thể lưu. Hãy thử lại.
 dialog.keepFiles	Giữ các tệp
 dialog.staySignedIn	Giữ trạng thái đăng nhập
+error.serverCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy. Hãy đăng xuất rồi đăng nhập lại để xem xét.
+error.serverCertificateChanged	Chứng chỉ của máy chủ này đã thay đổi kể từ khi bạn tin cậy nó. Nếu bạn không mong đợi điều này, đừng tiếp tục.
+login.errorServerCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy.
+login.errorServerCertificateChanged	Chứng chỉ của máy chủ này đã thay đổi kể từ khi bạn tin cậy nó. Nếu bạn không mong đợi điều này, đừng tiếp tục.
+login.trustCertificateTitle	Tin cậy máy chủ này?
+login.trustCertificateMessage	“%1$@” trình bày một chứng chỉ mà thiết bị của bạn không thể xác minh. Chỉ tiếp tục nếu dấu vân tay này khớp với máy chủ của bạn:\n\n%2$@
+login.trustCertificateButton	Tin cậy và tiếp tục
+settings.serverNeedsVersion	Cần máy chủ %@
+settings.serverNeeds	cần %@
+settings.serverVersionRow	Phiên bản máy chủ
+settings.serverAddressRow	Địa chỉ
+settings.serverNotAvailableHeader	Không có trên máy chủ này
+settings.serverNotAvailableFooter	Hãy cập nhật máy chủ để dùng chúng. Mọi thứ khác vẫn hoạt động như trước.
+settings.serverFeatureTrash	Thùng rác
+settings.serverFeatureArchives	Giải nén
+settings.serverFeatureVersions	Phiên bản tệp
+settings.serverFeatureActivity	Nhật ký hoạt động
+settings.serverFeatureFolderSizes	Kích thước thư mục
+settings.serverOlderNote	Máy chủ này cũ hơn mức ứng dụng mong đợi.

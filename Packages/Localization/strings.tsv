@@ -714,6 +714,18 @@ settings.rowUserManagement	User Management
 settings.rowChangePassword	Change Password
 settings.rowAddPassword	Add Password
 settings.rowServer	Server
+settings.serverNeedsVersion	Needs server %@
+settings.serverNeeds	needs %@
+settings.serverVersionRow	Server version
+settings.serverAddressRow	Address
+settings.serverOlderNote	This server is older than the app expects.
+settings.serverNotAvailableHeader	Not available on this server
+settings.serverNotAvailableFooter	Update the server to use these. Everything else works as before.
+settings.serverFeatureTrash	Trash
+settings.serverFeatureVersions	File versions
+settings.serverFeatureArchives	Extract
+settings.serverFeatureActivity	Activity log
+settings.serverFeatureFolderSizes	Folder sizes
 settings.storageFootnote	Folders download as a zip, with nothing left behind on the server. Removing downloads or clearing the cache only affects this device; nothing on the server is touched.
 settings.storageFootnoteMac	Clearing the cache only affects this Mac; nothing on the server is touched.
 settings.storageFootnoteDevice	Clearing the cache only affects this device; nothing on the server is touched.
@@ -1003,6 +1015,8 @@ error.server	Server error (%lld).
 error.forbidden	You don't have permission to do that.
 error.clientCertificateRequired	This server needs a client certificate. Add one in Settings.
 error.clientCertificateRejected	The server refused your client certificate.
+error.serverCertificateNotTrusted	This server's certificate is not trusted. Sign out and sign in again to review it.
+error.serverCertificateChanged	This server's certificate changed since you trusted it. If you did not expect that, do not continue.
 
 # ---- lock ----
 lock.title	NextExplorer is locked
@@ -1127,6 +1141,11 @@ login.errorSso	Single sign-on didn't complete. Please try again.
 login.errorNoAuthMethods	This server has no sign-in methods enabled.
 login.errorClientCertificateRequired	This server asks for a client certificate.
 login.errorClientCertificateRejected	The server refused this client certificate.
+login.errorServerCertificateNotTrusted	This server's certificate is not trusted.
+login.errorServerCertificateChanged	This server's certificate changed since you trusted it. If you did not expect that, do not continue.
+login.trustCertificateTitle	Trust This Server?
+login.trustCertificateMessage	“%1$@” presents a certificate your device cannot verify. Only continue if this fingerprint matches your server:\n\n%2$@
+login.trustCertificateButton	Trust and Continue
 login.codeIntroAuthenticator	This account asks for a second step. Enter the 6 digit code from your authenticator app.
 login.codeIntroRecovery	Enter one of your recovery codes. Each one works only once.
 login.codeUseRecovery	Use a recovery code instead

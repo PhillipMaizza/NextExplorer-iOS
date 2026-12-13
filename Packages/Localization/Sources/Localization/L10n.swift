@@ -529,6 +529,8 @@ public enum L10n {
         public static var offline: String { tr("error.offline") }  // "Can't reach the server. Check your connection and try again."
         public static var rateLimited: String { tr("error.rateLimited") }  // "Too many requests. Try again shortly."
         public static func server(_ a0: CVarArg) -> String { tr("error.server", a0) }
+        public static var serverCertificateChanged: String { tr("error.serverCertificateChanged") }
+        public static var serverCertificateNotTrusted: String { tr("error.serverCertificateNotTrusted") }
         public static var sessionExpired: String { tr("error.sessionExpired") }  // "Your session expired. Sign in again."
         public static var timedOut: String { tr("error.timedOut") }
     }
@@ -732,6 +734,8 @@ public enum L10n {
         public static var errorRateLimited: String { tr("login.errorRateLimited") }  // "Too many attempts. Please wait a few minutes and try again."
         public static var errorSecondFactorExpired: String { tr("login.errorSecondFactorExpired") }  // "That sign in expired. Enter your password again."
         public static func errorServer(_ a0: CVarArg) -> String { tr("login.errorServer", a0) }
+        public static var errorServerCertificateChanged: String { tr("login.errorServerCertificateChanged") }
+        public static var errorServerCertificateNotTrusted: String { tr("login.errorServerCertificateNotTrusted") }  // "This server's certificate is not trusted."
         public static var errorSessionExpired: String { tr("login.errorSessionExpired") }  // "Your session expired. Please sign in again."
         public static var errorSso: String { tr("login.errorSso") }  // "Single sign-on didn't complete. Please try again."
         public static var errorUnexpectedResponse: String { tr("login.errorUnexpectedResponse") }  // "Unexpected response from server."
@@ -776,6 +780,9 @@ public enum L10n {
         public static var submit: String { tr("login.submit") }  // "Log In"
         public static var testConnection: String { tr("login.testConnection") }  // "Test connection"
         public static var troubleTitle: String { tr("login.troubleTitle") }  // "Trouble signing in?"
+        public static var trustCertificateButton: String { tr("login.trustCertificateButton") }  // "Trust and Continue"
+        public static func trustCertificateMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("login.trustCertificateMessage", a0, a1) }
+        public static var trustCertificateTitle: String { tr("login.trustCertificateTitle") }  // "Trust This Server?"
         public static func usingClientCertificate(_ a0: CVarArg) -> String { tr("login.usingClientCertificate", a0) }
         public static var welcomeBack: String { tr("login.welcomeBack") }  // "Welcome back!"
     }
@@ -1081,7 +1088,19 @@ public enum L10n {
         public static var sectionServerStorage: String { tr("settings.sectionServerStorage") }  // "Server Storage"
         public static var sectionStorage: String { tr("settings.sectionStorage") }  // "Storage"
         public static var sectionSupport: String { tr("settings.sectionSupport") }  // "Support"
+        public static var serverAddressRow: String { tr("settings.serverAddressRow") }  // "Address"
+        public static var serverFeatureActivity: String { tr("settings.serverFeatureActivity") }  // "Activity log"
+        public static var serverFeatureArchives: String { tr("settings.serverFeatureArchives") }  // "Extract"
+        public static var serverFeatureFolderSizes: String { tr("settings.serverFeatureFolderSizes") }  // "Folder sizes"
+        public static var serverFeatureTrash: String { tr("settings.serverFeatureTrash") }  // "Trash"
+        public static var serverFeatureVersions: String { tr("settings.serverFeatureVersions") }  // "File versions"
+        public static func serverNeeds(_ a0: CVarArg) -> String { tr("settings.serverNeeds", a0) }
+        public static func serverNeedsVersion(_ a0: CVarArg) -> String { tr("settings.serverNeedsVersion", a0) }
+        public static var serverNotAvailableFooter: String { tr("settings.serverNotAvailableFooter") }
+        public static var serverNotAvailableHeader: String { tr("settings.serverNotAvailableHeader") }  // "Not available on this server"
+        public static var serverOlderNote: String { tr("settings.serverOlderNote") }  // "This server is older than the app expects."
         public static func serverStorageUsed(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.serverStorageUsed", a0, a1) }
+        public static var serverVersionRow: String { tr("settings.serverVersionRow") }  // "Server version"
         public static var signOutAlertTitle: String { tr("settings.signOutAlertTitle") }  // "Sign Out?"
         public static var signOutButton: String { tr("settings.signOutButton") }  // "Sign Out"
         public static var signOutMessage: String { tr("settings.signOutMessage") }

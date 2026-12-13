@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Hai già effettuato l’accesso come %@. Passa a 
 common.saveFailed	Impossibile salvare. Riprova.
 dialog.keepFiles	Mantieni i file
 dialog.staySignedIn	Resta connesso
+error.serverCertificateNotTrusted	Il certificato di questo server non è attendibile. Esci e accedi di nuovo per esaminarlo.
+error.serverCertificateChanged	Il certificato di questo server è cambiato da quando lo hai considerato attendibile. Se non te lo aspettavi, non continuare.
+login.errorServerCertificateNotTrusted	Il certificato di questo server non è attendibile.
+login.errorServerCertificateChanged	Il certificato di questo server è cambiato da quando lo hai considerato attendibile. Se non te lo aspettavi, non continuare.
+login.trustCertificateTitle	Considerare attendibile questo server?
+login.trustCertificateMessage	«%1$@» presenta un certificato che il tuo dispositivo non può verificare. Continua solo se questa impronta corrisponde al tuo server:\n\n%2$@
+login.trustCertificateButton	Considera attendibile e continua
+settings.serverNeedsVersion	Richiede il server %@
+settings.serverNeeds	richiede %@
+settings.serverVersionRow	Versione del server
+settings.serverAddressRow	Indirizzo
+settings.serverNotAvailableHeader	Non disponibile su questo server
+settings.serverNotAvailableFooter	Aggiorna il server per usarle. Tutto il resto funziona come prima.
+settings.serverFeatureTrash	Cestino
+settings.serverFeatureArchives	Estrai
+settings.serverFeatureVersions	Versioni dei file
+settings.serverFeatureActivity	Registro attività
+settings.serverFeatureFolderSizes	Dimensioni cartelle
+settings.serverOlderNote	Questo server è più vecchio di quanto l'app si aspetti.

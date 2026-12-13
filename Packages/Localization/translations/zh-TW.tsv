@@ -1558,3 +1558,22 @@ login.errorAccountAlreadyAdded	你已以 %@ 的身分登入。請改為切換至
 common.saveFailed	無法儲存。請再試一次。
 dialog.keepFiles	保留檔案
 dialog.staySignedIn	保持登入
+error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請登出後重新登入以查看。
+error.serverCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。
+login.errorServerCertificateNotTrusted	此伺服器的憑證不受信任。
+login.errorServerCertificateChanged	此伺服器的憑證自你信任後已變更。如果這不在你的預期之內,請不要繼續。
+login.trustCertificateTitle	信任此伺服器?
+login.trustCertificateMessage	「%1$@」出示了你的裝置無法驗證的憑證。僅當此指紋與你的伺服器相符時才繼續:\n\n%2$@
+login.trustCertificateButton	信任並繼續
+settings.serverNeedsVersion	需要伺服器 %@
+settings.serverNeeds	需要 %@
+settings.serverVersionRow	伺服器版本
+settings.serverAddressRow	位址
+settings.serverNotAvailableHeader	此伺服器上無法使用
+settings.serverNotAvailableFooter	請更新伺服器以使用這些功能。其他一切照常。
+settings.serverFeatureTrash	資源回收筒
+settings.serverFeatureArchives	解壓縮
+settings.serverFeatureVersions	檔案版本
+settings.serverFeatureActivity	活動記錄
+settings.serverFeatureFolderSizes	資料夾大小
+settings.serverOlderNote	此伺服器比 App 預期的版本更舊。

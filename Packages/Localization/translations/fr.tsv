@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Vous êtes déjà connecté en tant que %@. Passe
 common.saveFailed	Impossible d’enregistrer. Réessayez.
 dialog.keepFiles	Garder les fichiers
 dialog.staySignedIn	Rester connecté
+error.serverCertificateNotTrusted	Le certificat de ce serveur n'est pas approuvé. Déconnectez-vous puis reconnectez-vous pour l'examiner.
+error.serverCertificateChanged	Le certificat de ce serveur a changé depuis que vous l'avez approuvé. Si vous ne vous y attendiez pas, ne continuez pas.
+login.errorServerCertificateNotTrusted	Le certificat de ce serveur n'est pas approuvé.
+login.errorServerCertificateChanged	Le certificat de ce serveur a changé depuis que vous l'avez approuvé. Si vous ne vous y attendiez pas, ne continuez pas.
+login.trustCertificateTitle	Faire confiance à ce serveur ?
+login.trustCertificateMessage	« %1$@ » présente un certificat que votre appareil ne peut pas vérifier. Ne continuez que si cette empreinte correspond à votre serveur :\n\n%2$@
+login.trustCertificateButton	Approuver et continuer
+settings.serverNeedsVersion	Nécessite le serveur %@
+settings.serverNeeds	nécessite %@
+settings.serverVersionRow	Version du serveur
+settings.serverAddressRow	Adresse
+settings.serverNotAvailableHeader	Indisponible sur ce serveur
+settings.serverNotAvailableFooter	Mettez le serveur à jour pour les utiliser. Tout le reste fonctionne comme avant.
+settings.serverFeatureTrash	Corbeille
+settings.serverFeatureArchives	Extraire
+settings.serverFeatureVersions	Versions de fichiers
+settings.serverFeatureActivity	Journal d’activité
+settings.serverFeatureFolderSizes	Taille des dossiers
+settings.serverOlderNote	Ce serveur est plus ancien que ce que l'app attend.

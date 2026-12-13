@@ -1558,3 +1558,22 @@ login.errorAccountAlreadyAdded	你已以 %@ 的身份登录。请改为切换到
 common.saveFailed	无法存储。请重试。
 dialog.keepFiles	保留文件
 dialog.staySignedIn	保持登录
+error.serverCertificateNotTrusted	此服务器的证书不受信任。请退出登录后重新登录以查看。
+error.serverCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。
+login.errorServerCertificateNotTrusted	此服务器的证书不受信任。
+login.errorServerCertificateChanged	此服务器的证书自你信任后已更改。如果这不在你的预期之内,请不要继续。
+login.trustCertificateTitle	信任此服务器?
+login.trustCertificateMessage	“%1$@”出示了你的设备无法验证的证书。仅当此指纹与你的服务器相符时才继续:\n\n%2$@
+login.trustCertificateButton	信任并继续
+settings.serverNeedsVersion	需要服务器 %@
+settings.serverNeeds	需要 %@
+settings.serverVersionRow	服务器版本
+settings.serverAddressRow	地址
+settings.serverNotAvailableHeader	此服务器上不可用
+settings.serverNotAvailableFooter	请更新服务器以使用这些功能。其他一切照常。
+settings.serverFeatureTrash	回收站
+settings.serverFeatureArchives	解压
+settings.serverFeatureVersions	文件版本
+settings.serverFeatureActivity	活动日志
+settings.serverFeatureFolderSizes	文件夹大小
+settings.serverOlderNote	此服务器比应用预期的版本更旧。

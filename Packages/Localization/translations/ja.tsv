@@ -1558,3 +1558,22 @@ login.errorAccountAlreadyAdded	すでに %@ としてサインインしていま
 common.saveFailed	保存できませんでした。もう一度お試しください。
 dialog.keepFiles	ファイルを残す
 dialog.staySignedIn	サインインしたままにする
+error.serverCertificateNotTrusted	このサーバーの証明書は信頼されていません。確認するには、サインアウトしてからもう一度サインインしてください。
+error.serverCertificateChanged	このサーバーの証明書は、信頼した後に変更されました。心当たりがない場合は、続行しないでください。
+login.errorServerCertificateNotTrusted	このサーバーの証明書は信頼されていません。
+login.errorServerCertificateChanged	このサーバーの証明書は、信頼した後に変更されました。心当たりがない場合は、続行しないでください。
+login.trustCertificateTitle	このサーバーを信頼しますか?
+login.trustCertificateMessage	「%1$@」は、お使いのデバイスで検証できない証明書を提示しています。このフィンガープリントがお使いのサーバーと一致する場合のみ続行してください:\n\n%2$@
+login.trustCertificateButton	信頼して続行
+settings.serverNeedsVersion	サーバー %@ が必要
+settings.serverNeeds	%@ が必要
+settings.serverVersionRow	サーバーのバージョン
+settings.serverAddressRow	アドレス
+settings.serverNotAvailableHeader	このサーバーでは利用できません
+settings.serverNotAvailableFooter	利用するにはサーバーを更新してください。それ以外はこれまでどおり使えます。
+settings.serverFeatureTrash	ゴミ箱
+settings.serverFeatureArchives	展開
+settings.serverFeatureVersions	ファイルのバージョン
+settings.serverFeatureActivity	アクティビティログ
+settings.serverFeatureFolderSizes	フォルダのサイズ
+settings.serverOlderNote	このサーバーは、アプリが想定しているより古いバージョンです。

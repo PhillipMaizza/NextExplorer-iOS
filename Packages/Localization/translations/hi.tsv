@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	आप पहले से %@ के रूप �
 common.saveFailed	सहेजा नहीं जा सका। फिर से कोशिश करें।
 dialog.keepFiles	फ़ाइलें रखें
 dialog.staySignedIn	साइन इन रहें
+error.serverCertificateNotTrusted	इस सर्वर का प्रमाणपत्र भरोसेमंद नहीं है। इसे जाँचने के लिए साइन आउट करें और फिर से साइन इन करें।
+error.serverCertificateChanged	इस सर्वर का प्रमाणपत्र उस समय से बदल गया है जब आपने उस पर भरोसा किया था। यदि आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें।
+login.errorServerCertificateNotTrusted	इस सर्वर का प्रमाणपत्र भरोसेमंद नहीं है।
+login.errorServerCertificateChanged	इस सर्वर का प्रमाणपत्र उस समय से बदल गया है जब आपने उस पर भरोसा किया था। यदि आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें।
+login.trustCertificateTitle	इस सर्वर पर भरोसा करें?
+login.trustCertificateMessage	“%1$@” एक ऐसा प्रमाणपत्र प्रस्तुत करता है जिसे आपका डिवाइस सत्यापित नहीं कर सकता। केवल तभी आगे बढ़ें जब यह फ़िंगरप्रिंट आपके सर्वर से मेल खाता हो:\n\n%2$@
+login.trustCertificateButton	भरोसा करें और जारी रखें
+settings.serverNeedsVersion	सर्वर %@ चाहिए
+settings.serverNeeds	%@ चाहिए
+settings.serverVersionRow	सर्वर संस्करण
+settings.serverAddressRow	पता
+settings.serverNotAvailableHeader	इस सर्वर पर उपलब्ध नहीं
+settings.serverNotAvailableFooter	इन्हें उपयोग करने के लिए सर्वर अपडेट करें। बाकी सब पहले की तरह काम करता है।
+settings.serverFeatureTrash	रीसायकल बिन
+settings.serverFeatureArchives	निकालें
+settings.serverFeatureVersions	फ़ाइल संस्करण
+settings.serverFeatureActivity	गतिविधि लॉग
+settings.serverFeatureFolderSizes	फ़ोल्डर आकार
+settings.serverOlderNote	यह सर्वर ऐप की अपेक्षा से पुराना है।

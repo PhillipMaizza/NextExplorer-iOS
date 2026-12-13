@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Έχετε ήδη συνδεθεί ως %@. Με�
 common.saveFailed	Δεν ήταν δυνατή η αποθήκευση. Δοκιμάστε ξανά.
 dialog.keepFiles	Διατήρηση αρχείων
 dialog.staySignedIn	Παραμονή σε σύνδεση
+error.serverCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Αποσυνδεθείτε και συνδεθείτε ξανά για να το ελέγξετε.
+error.serverCertificateChanged	Το πιστοποιητικό αυτού του διακομιστή άλλαξε από τότε που το εμπιστευτήκατε. Αν δεν το περιμένατε, μην συνεχίσετε.
+login.errorServerCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο.
+login.errorServerCertificateChanged	Το πιστοποιητικό αυτού του διακομιστή άλλαξε από τότε που το εμπιστευτήκατε. Αν δεν το περιμένατε, μην συνεχίσετε.
+login.trustCertificateTitle	Εμπιστοσύνη σε αυτόν τον διακομιστή;
+login.trustCertificateMessage	Ο διακομιστής «%1$@» παρουσιάζει ένα πιστοποιητικό που η συσκευή σας δεν μπορεί να επαληθεύσει. Συνεχίστε μόνο αν αυτό το αποτύπωμα ταιριάζει με τον διακομιστή σας:\n\n%2$@
+login.trustCertificateButton	Εμπιστοσύνη και συνέχεια
+settings.serverNeedsVersion	Απαιτεί διακομιστή %@
+settings.serverNeeds	απαιτεί %@
+settings.serverVersionRow	Έκδοση διακομιστή
+settings.serverAddressRow	Διεύθυνση
+settings.serverNotAvailableHeader	Μη διαθέσιμο σε αυτόν τον διακομιστή
+settings.serverNotAvailableFooter	Ενημερώστε τον διακομιστή για να τα χρησιμοποιήσετε. Όλα τα άλλα λειτουργούν όπως πριν.
+settings.serverFeatureTrash	Κάδος απορριμμάτων
+settings.serverFeatureArchives	Εξαγωγή
+settings.serverFeatureVersions	Εκδόσεις αρχείων
+settings.serverFeatureActivity	Αρχείο καταγραφής δραστηριότητας
+settings.serverFeatureFolderSizes	Μεγέθη φακέλων
+settings.serverOlderNote	Αυτός ο διακομιστής είναι παλαιότερος από όσο αναμένει η εφαρμογή.
