@@ -49,18 +49,33 @@ public struct AdminSettingsFeature {
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceAdmin)
+        accountPanes
+        contentPanes
+        serverPanes
+    }
+
+    private var accountPanes: some ReducerOf<Self> {
+        EmptyReducer()
             .ifLet(\.$userManagement, action: \.userManagement) { UserManagementFeature() }
             .ifLet(\.$serverDetails, action: \.serverDetails) { ServerDetailsFeature() }
+            .ifLet(\.$accessRules, action: \.accessRules) { AccessRulesFeature() }
+            .ifLet(\.$activityLog, action: \.activityLog) { ActivityLogFeature() }
+    }
+
+    private var contentPanes: some ReducerOf<Self> {
+        EmptyReducer()
             .ifLet(\.$thumbnailSettings, action: \.thumbnailSettings) { ThumbnailSettingsFeature() }
             .ifLet(\.$uploadSettings, action: \.uploadSettings) { UploadSettingsFeature() }
             .ifLet(\.$ffmpegSettings, action: \.ffmpegSettings) { FFmpegSettingsFeature() }
+            .ifLet(\.$trashSettings, action: \.trashSettings) { TrashSettingsFeature() }
+    }
+
+    private var serverPanes: some ReducerOf<Self> {
+        EmptyReducer()
             .ifLet(\.$serverTools, action: \.serverTools) { ServerToolsFeature() }
             .ifLet(\.$searchIndexSettings, action: \.searchIndexSettings) { SearchIndexSettingsFeature() }
             .ifLet(\.$folderSizeSettings, action: \.folderSizeSettings) { FolderSizeSettingsFeature() }
-            .ifLet(\.$activityLog, action: \.activityLog) { ActivityLogFeature() }
-            .ifLet(\.$trashSettings, action: \.trashSettings) { TrashSettingsFeature() }
             .ifLet(\.$versionedFiles, action: \.versionedFiles) { VersionedFilesFeature() }
-            .ifLet(\.$accessRules, action: \.accessRules) { AccessRulesFeature() }
     }
 
     func reduceAdmin(_ state: inout State, _ action: Action) -> Effect<Action> {
