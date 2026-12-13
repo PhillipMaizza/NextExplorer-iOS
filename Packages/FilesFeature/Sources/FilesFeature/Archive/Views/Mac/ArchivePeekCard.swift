@@ -5,9 +5,15 @@
     import Localization
     import SwiftUI
 
+    enum ArchivePeekExtract {
+        case hidden
+        case available(([String]?) -> Void)
+        case needsServer(String)
+    }
+
     struct ArchivePeekCard: View {
         let store: StoreOf<ArchiveBrowserFeature>
-        let onExtract: (([String]?) -> Void)?
+        let extract: ArchivePeekExtract
         let onClose: () -> Void
 
         @FocusState private var focusedKey: String?
@@ -60,15 +66,36 @@
                         .lineLimit(1)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                if let onExtract, store.canExtract, store.phase == .loaded {
-                    Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
-                        .buttonStyle(.regularDS(.primary))
-                }
+                extractControl
                 DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
             .padding(.vertical, .space16)
+        }
+
+        @ViewBuilder
+        private var extractControl: some View {
+            if store.phase == .loaded {
+                switch extract {
+                case .hidden:
+                    EmptyView()
+                case let .available(onExtract):
+                    if store.canExtract {
+                        Button(L10n.Browse.actionExtract) { onExtract(store.extractPaths) }
+                            .buttonStyle(.regularDS(.primary))
+                    }
+                case let .needsServer(version):
+                    VStack(alignment: .trailing, spacing: .space4) {
+                        Button(L10n.Browse.actionExtract) {}
+                            .buttonStyle(.regularDS(.primary))
+                            .disabled(true)
+                        Text(L10n.Settings.serverNeedsVersion(version))
+                            .type(.caption(.regular), style: .secondary)
+                    }
+                    .accessibilityElement(children: .combine)
+                }
+            }
         }
 
         @ViewBuilder
@@ -223,7 +250,29 @@
             ) {
                 ArchiveBrowserFeature()
             },
-            onExtract: { _ in },
+            extract: .available { _ in },
+            onClose: {}
+        )
+        .padding(MacPeekMetrics.margin)
+        .frame(width: 960, height: 820)
+        .background(Color.regularChrome)
+    }
+
+    #Preview("Archive card, server too old") {
+        var state = ArchiveBrowserFeature.State(
+            archive: FileItem(
+                name: "logs.rar",
+                path: "Files",
+                dateModified: .distantPast,
+                size: 3_100_000,
+                kind: "rar"
+            ),
+            serverURL: SampleServer.cloudURL
+        )
+        state.phase = .loaded
+        return ArchivePeekCard(
+            store: Store(initialState: state) { EmptyReducer() },
+            extract: .needsServer(ServerFeatureRequirement.archives.neededVersion),
             onClose: {}
         )
         .padding(MacPeekMetrics.margin)
@@ -239,7 +288,7 @@
         state.phase = .failed(L10n.Archive.unreadable)
         return ArchivePeekCard(
             store: Store(initialState: state) { EmptyReducer() },
-            onExtract: { _ in },
+            extract: .hidden,
             onClose: {}
         )
         .padding(MacPeekMetrics.margin)

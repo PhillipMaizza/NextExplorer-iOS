@@ -74,18 +74,26 @@ public enum MenuIcon {
 
 public struct MenuAction: View {
     public let title: String
+    let subtitle: String?
     public let icon: Image
     let action: () -> Void
 
-    public init(_ title: String, _ icon: Image, action: @escaping () -> Void) {
+    public init(_ title: String, subtitle: String? = nil, _ icon: Image, action: @escaping () -> Void) {
         self.title = title
+        self.subtitle = subtitle
         self.icon = icon
         self.action = action
     }
 
     public var body: some View {
         Button(action: action) {
-            Label { Text(title) } icon: { icon }
+            if let subtitle {
+                Text(title)
+                Text(subtitle)
+                icon
+            } else {
+                Label { Text(title) } icon: { icon }
+            }
         }
         .tint(.primaryDS)
     }

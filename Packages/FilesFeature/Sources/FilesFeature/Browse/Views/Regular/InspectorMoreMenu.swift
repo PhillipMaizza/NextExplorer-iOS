@@ -139,8 +139,12 @@ struct InspectorMoreMenu: View {
                 store.send(.extractHereButtonTapped(item))
             }
         }
-        if let note = actions.extractNeedsServer {
-            ActionMenuButton("\(L10n.Browse.actionExtract) (\(note))", icon: MenuIcon.extract.image) {}
+        if let version = actions.extractNeedsServer {
+            ActionMenuButton(
+                L10n.Browse.actionExtract,
+                subtitle: L10n.Settings.serverNeedsVersion(version),
+                icon: MenuIcon.extract.image
+            ) {}
                 .disabled(true)
         }
         if actions.canCompress {

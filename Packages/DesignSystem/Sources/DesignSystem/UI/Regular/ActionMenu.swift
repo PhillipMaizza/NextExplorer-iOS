@@ -69,17 +69,20 @@ extension ContainerValues {
 
 public struct ActionMenuRow: View {
     let title: String
+    var subtitle: String?
     let icon: Image
     var accessory = ActionMenuAccessory.none
     var isDestructive = false
     @State private var isHovered = false
     public init(
         _ title: String,
+        subtitle: String? = nil,
         icon: Image,
         accessory: ActionMenuAccessory = .none,
         isDestructive: Bool = false
     ) {
         self.title = title
+        self.subtitle = subtitle
         self.icon = icon
         self.accessory = accessory
         self.isDestructive = isDestructive
@@ -92,10 +95,18 @@ public struct ActionMenuRow: View {
                 .scaledToFit()
                 .regularSquare(Metrics.rowIconSize)
                 .foregroundStyle(labelColor)
-            Text(title)
-                .type(Self.titleType)
-                .foregroundStyle(labelColor)
-                .lineLimit(1)
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(title)
+                    .type(Self.titleType)
+                    .foregroundStyle(labelColor)
+                    .lineLimit(1)
+                if let subtitle {
+                    Text(subtitle)
+                        .type(.caption(.regular), style: .secondary)
+                        .lineLimit(1)
+                }
+            }
+            .padding(.vertical, subtitle == nil ? .zero : .space4)
             Spacer(minLength: .space12)
             switch accessory {
             case .none:
@@ -128,6 +139,7 @@ public struct ActionMenuRow: View {
 
 public struct ActionMenuButton: View {
     let title: String
+    var subtitle: String?
     let icon: Image
     var accessory = ActionMenuAccessory.none
     var isDestructive = false
@@ -139,12 +151,14 @@ public struct ActionMenuButton: View {
 
     public init(
         _ title: String,
+        subtitle: String? = nil,
         icon: Image,
         accessory: ActionMenuAccessory = .none,
         isDestructive: Bool = false,
         action: @escaping () -> Void
     ) {
         self.title = title
+        self.subtitle = subtitle
         self.icon = icon
         self.accessory = accessory
         self.isDestructive = isDestructive
@@ -153,7 +167,7 @@ public struct ActionMenuButton: View {
 
     public var body: some View {
         Button(action: close) {
-            ActionMenuRow(title, icon: icon, accessory: accessory, isDestructive: isDestructive)
+            ActionMenuRow(title, subtitle: subtitle, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
         .buttonStyle(.plain)
         .containerValue(\.regularActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
@@ -225,7 +239,8 @@ public struct ActionMenuDivider: View {
         ActionMenuDivider()
         ActionMenuButton("Rename", icon: IconKit.rename, accessory: .shortcut("↵")) {}
         ActionMenuButton("Duplicate", icon: IconKit.duplicate, accessory: .shortcut("⌘D")) {}
-        ActionMenuButton("Compress", icon: IconKit.archiveDocument) {}.disabled(true)
+        ActionMenuButton("Extract", subtitle: "Needs a newer server", icon: IconKit.extract) {}.disabled(true)
+        ActionMenuButton("Compress", icon: IconKit.archiveDocument) {}
         ActionMenuDivider()
         ActionMenuButton(
             "Move to Trash",

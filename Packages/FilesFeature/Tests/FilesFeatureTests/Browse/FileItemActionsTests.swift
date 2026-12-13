@@ -76,7 +76,7 @@ struct FileItemActionsTests {
         let isServerTooOld: Bool
         let serverFormats: [String]
         let canExtract: Bool
-        let note: String?
+        let needsServer: String?
     }
 
     @Test(
@@ -87,11 +87,37 @@ struct FileItemActionsTests {
                 isServerTooOld: true,
                 serverFormats: [],
                 canExtract: false,
-                note: "needs 4.0.0"
+                needsServer: ServerFeatureRequirement.archives.minimumVersion.description
             ),
-            ExtractCase(name: "data.7z", isServerTooOld: false, serverFormats: ["7z"], canExtract: true, note: nil),
-            ExtractCase(name: "data.zip", isServerTooOld: true, serverFormats: [], canExtract: true, note: nil),
-            ExtractCase(name: "notes.txt", isServerTooOld: true, serverFormats: [], canExtract: false, note: nil),
+            ExtractCase(
+                name: "data.7z",
+                isServerTooOld: false,
+                serverFormats: ["7z"],
+                canExtract: true,
+                needsServer: nil
+            ),
+            ExtractCase(name: "data.zip", isServerTooOld: true, serverFormats: [], canExtract: true, needsServer: nil),
+            ExtractCase(
+                name: "notes.txt",
+                isServerTooOld: true,
+                serverFormats: [],
+                canExtract: false,
+                needsServer: nil
+            ),
+            ExtractCase(
+                name: "data.rar",
+                isServerTooOld: true,
+                serverFormats: [],
+                canExtract: false,
+                needsServer: ServerFeatureRequirement.archives.minimumVersion.description
+            ),
+            ExtractCase(
+                name: "data.tar.gz",
+                isServerTooOld: true,
+                serverFormats: [],
+                canExtract: false,
+                needsServer: ServerFeatureRequirement.archives.minimumVersion.description
+            ),
         ]
     )
     func extractOnAnOlderServer(_ testCase: ExtractCase) {
@@ -106,7 +132,7 @@ struct FileItemActionsTests {
         let actions = state.actions(for: item)
 
         #expect(actions.canExtract == testCase.canExtract)
-        #expect(actions.extractNeedsServer == testCase.note)
+        #expect(actions.extractNeedsServer == testCase.needsServer)
     }
 
     @Test("The volumes at the root are only read: the server refuses to copy, move, rename or delete them")
