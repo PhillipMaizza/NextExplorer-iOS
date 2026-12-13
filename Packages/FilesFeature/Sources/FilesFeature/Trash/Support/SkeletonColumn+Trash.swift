@@ -1,0 +1,34 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+extension SkeletonColumn {
+    static func trash(width: CGFloat) -> [Self] {
+        let fit = TrashSortOption.fit(width: width)
+        return TrashSortOption.displayOrder.filter { $0 == .name || fit.shows($0) }.map { column in
+            switch column {
+            case .name:
+                name(minWidth: TrashColumnMetrics.nameColumnMinWidth)
+            case .location:
+                Self(
+                    id: "location",
+                    title: column.title,
+                    minWidth: TrashColumnMetrics.locationColumnMinWidth,
+                    isFixed: false,
+                    text: { _ in locationText }
+                )
+            case .deletedBy:
+                fixed("deletedBy", column.title, TrashColumnMetrics.deletedByColumnWidth) { _ in "MMMMMM" }
+            case .deletedOn:
+                fixed("deletedOn", column.title, TrashColumnMetrics.dateColumnWidth) {
+                    $0.dateModified.formatted(date: .abbreviated, time: .omitted)
+                }
+            case .removed:
+                fixed("removed", column.title, TrashColumnMetrics.removedColumnWidth) { _ in "MMMMMMMM" }
+            case .size:
+                size()
+            }
+        }
+    }
+}
