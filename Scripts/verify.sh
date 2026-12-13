@@ -13,17 +13,23 @@ checks() {
   python3 Scripts/check-house-rules.py --base origin/main
 }
 
+# One workspace and one DerivedData per platform, as CI does: a module built through a project
+# instead of the workspace recompiles, and so does one built into a second DerivedData.
+MAC_DERIVED_DATA=/tmp/nextplorer-build-mac
+IOS_DERIVED_DATA=/tmp/nextplorer-build
+
 mac_tests() {
-  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-pkgtests-mac -skipMacroValidation -skipPackagePluginValidation)
+  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO)
   xcodebuild build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
 }
 
 app() {
+  local flags=(-workspace PackageTests.xcworkspace -scheme NextExplorer -skipMacroValidation -skipPackagePluginValidation CLANG_COVERAGE_MAPPING=NO)
   case "$1" in
-    ios) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPHONE" -derivedDataPath /tmp/nextplorer-build -skipMacroValidation -skipPackagePluginValidation ENABLE_DEBUG_DYLIB=NO build ;;
-    ipad) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination "id=$IPAD" -derivedDataPath /tmp/nextplorer-build -skipMacroValidation -skipPackagePluginValidation ENABLE_DEBUG_DYLIB=NO build ;;
-    mac) xcodebuild -project NextExplorer.xcodeproj -scheme NextExplorer -destination 'platform=macOS' -derivedDataPath /tmp/nextplorer-build-mac -skipMacroValidation -skipPackagePluginValidation build ;;
+    ios) xcodebuild "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    ipad) xcodebuild "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
+    mac) xcodebuild "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" build ;;
     *) echo "usage: $0 app ios|ipad|mac" >&2; exit 2 ;;
   esac
 }
