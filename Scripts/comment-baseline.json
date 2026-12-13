@@ -427,7 +427,7 @@
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/PersonalSpace.swift": 3,
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/FileInspector.swift": 9,
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/InlineRenameField.swift": 2,
- "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/SettledFocus.swift": 5,
+ "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/SettledFocus.swift": 4,
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Regular/VersionTextSheet.swift": 1,
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/SearchFilterChips.swift": 3,
  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/SearchResultRow.swift": 5,

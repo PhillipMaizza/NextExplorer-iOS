@@ -148,9 +148,9 @@ struct OfflineWalkResult: Equatable {
 /// `filesDone` counts only successes (for the label); `unitsDone` counts every finished file including
 /// failures (so a failed file still advances the bar rather than stalling it).
 ///
-/// `@unchecked Sendable` lock guarded class rather than an actor so the throttled progress callback
-/// (already rate limited in the network delegate) can record with a cheap synchronous lock rather
-/// than an `await` hop that would mean spawning a task per callback.
+/// A `Mutex` guarded class rather than an actor so the throttled progress callback (already rate
+/// limited in the network delegate) can record synchronously rather than through an `await` hop
+/// that would mean spawning a task per callback.
 final class DownloadProgressCounter: Sendable {
     private struct State {
         var completedUnits = 0
