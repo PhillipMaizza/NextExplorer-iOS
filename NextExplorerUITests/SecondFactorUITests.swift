@@ -38,7 +38,11 @@
             app.menuItems[Self.copyTitle].tap()
 
             login.codeModeButton.tap()
-            login.codeField.press(forDuration: 1)
+            if UITestDevice.isPad {
+                login.codeField.doubleTap()
+            } else {
+                login.codeField.press(forDuration: 1)
+            }
             XCTAssertTrue(app.menuItems[Self.pasteTitle].waitToAppear(), "The code field should offer Paste")
             app.menuItems[Self.pasteTitle].tap()
 
