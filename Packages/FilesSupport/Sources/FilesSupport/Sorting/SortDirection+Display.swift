@@ -1,6 +1,6 @@
 import SwiftUI
 
-extension BrowseFeature.SortDirection {
+public extension SortDirection {
     init(_ order: SortOrder) {
         self = order == .forward ? .ascending : .descending
     }

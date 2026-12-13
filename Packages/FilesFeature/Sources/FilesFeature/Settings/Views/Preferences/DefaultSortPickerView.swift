@@ -4,13 +4,13 @@ import Localization
 import SwiftUI
 
 struct DefaultSortPickerView: View {
-    @AppStorage(AppStorageKeys.defaultSortOption) private var option = BrowseFeature.SortOption.name
-    @AppStorage(AppStorageKeys.defaultSortDirection) private var direction = BrowseFeature.SortDirection.ascending
+    @AppStorage(AppStorageKeys.defaultSortOption) private var option = SortOption.name
+    @AppStorage(AppStorageKeys.defaultSortDirection) private var direction = SortDirection.ascending
 
     var body: some View {
         DSGroupedList {
             Section {
-                ForEach(BrowseFeature.SortOption.allCases, id: \.self) { candidate in
+                ForEach(SortOption.allCases, id: \.self) { candidate in
                     SettingsCheckRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == option) {
                         option = candidate
                     }
@@ -21,7 +21,7 @@ struct DefaultSortPickerView: View {
             .listRowBackground(Color.backgroundSecondary)
 
             Section {
-                ForEach(BrowseFeature.SortDirection.allCases, id: \.self) { candidate in
+                ForEach(SortDirection.allCases, id: \.self) { candidate in
                     SettingsCheckRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == direction) {
                         direction = candidate
                     }

@@ -15,7 +15,7 @@ struct FoldersSettingsSection: View {
     let store: StoreOf<SettingsFeature>
     let filter: SettingsSearchFilter
 
-    @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = BrowseFeature.SortOption.name
+    @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = SortOption.name
 
     var body: some View {
         if filter.matches(L10n.Settings.rowDefaultSort) {

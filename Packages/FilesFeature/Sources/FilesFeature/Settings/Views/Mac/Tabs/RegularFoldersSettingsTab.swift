@@ -7,9 +7,8 @@ import SwiftUI
 struct RegularFoldersSettingsTab: View {
     var launchFolder: RegularLaunchFolderRow?
 
-    @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = BrowseFeature.SortOption.name
-    @AppStorage(AppStorageKeys.defaultSortDirection) private var defaultSortDirection = BrowseFeature
-        .SortDirection.ascending
+    @AppStorage(AppStorageKeys.defaultSortOption) private var defaultSortOption = SortOption.name
+    @AppStorage(AppStorageKeys.defaultSortDirection) private var defaultSortDirection = SortDirection.ascending
 
     var body: some View {
         FormPage {
@@ -21,7 +20,7 @@ struct RegularFoldersSettingsTab: View {
                             valueLabel: defaultSortOption.title,
                             selection: $defaultSortOption
                         ) {
-                            ForEach(BrowseFeature.SortOption.allCases, id: \.self) { option in
+                            ForEach(SortOption.allCases, id: \.self) { option in
                                 Text(option.title).tag(option)
                             }
                         }
@@ -32,7 +31,7 @@ struct RegularFoldersSettingsTab: View {
                             valueLabel: defaultSortDirection.title,
                             selection: $defaultSortDirection
                         ) {
-                            ForEach(BrowseFeature.SortDirection.allCases, id: \.self) { direction in
+                            ForEach(SortDirection.allCases, id: \.self) { direction in
                                 Text(direction.title).tag(direction)
                             }
                         }

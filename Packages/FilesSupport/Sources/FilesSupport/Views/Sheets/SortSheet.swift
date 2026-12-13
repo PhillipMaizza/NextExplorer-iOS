@@ -20,11 +20,16 @@ private enum Constants {
 /// The single toolbar button that opens a screen's `SortSheet`. One look everywhere it
 /// appears (Shared, User Management): a `primaryDS` sort glyph, disabled when there's nothing
 /// to sort. Drop it inside a `ToolbarItem`.
-struct SortToolbarButton: View {
+public struct SortToolbarButton: View {
     var isDisabled: Bool = false
     let action: () -> Void
 
-    var body: some View {
+    public init(isDisabled: Bool = false, action: @escaping () -> Void) {
+        self.isDisabled = isDisabled
+        self.action = action
+    }
+
+    public var body: some View {
         #if os(macOS)
             // The Mac toolbar sizes and styles its own items; a hand sized icon and custom
             // button style made this one stand out from every other toolbar control.
@@ -50,7 +55,7 @@ struct SortToolbarButton: View {
     }
 }
 
-extension ToolbarItemPlacement {
+public extension ToolbarItemPlacement {
     /// Where a screen's sort button sits: leading on a Mac, so the toolbar search field keeps
     /// the trailing edge; trailing on iOS as before.
     static var sortControl: ToolbarItemPlacement {
@@ -64,7 +69,7 @@ extension ToolbarItemPlacement {
 
 /// A toolbar menu with the sort fields and the direction as checkmarked items, used on the
 /// Mac and in the iPad grid toolbar instead of `SortToolbarButton` + `SortSheet`.
-struct SortMenu<Option: Hashable, Direction: Hashable>: View {
+public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
     let options: [Option]
     let directions: [Direction]
     let sortOption: Option
@@ -81,7 +86,31 @@ struct SortMenu<Option: Hashable, Direction: Hashable>: View {
     @State private var selectedOption: Option?
     @State private var selectedDirection: Direction?
 
-    var body: some View {
+    public init(
+        options: [Option],
+        directions: [Direction],
+        sortOption: Option,
+        sortDirection: Direction,
+        optionTitle: @escaping (Option) -> String,
+        directionTitle: @escaping (Direction) -> String,
+        onSelectOption: @escaping (Option) -> Void,
+        onSelectDirection: @escaping (Direction) -> Void,
+        isDisabled: Bool = false,
+        icon: Image = IconKit.sort
+    ) {
+        self.options = options
+        self.directions = directions
+        self.sortOption = sortOption
+        self.sortDirection = sortDirection
+        self.optionTitle = optionTitle
+        self.directionTitle = directionTitle
+        self.onSelectOption = onSelectOption
+        self.onSelectDirection = onSelectDirection
+        self.isDisabled = isDisabled
+        self.icon = icon
+    }
+
+    public var body: some View {
         Menu {
             Picker(L10n.Sort.sheetTitle, selection: $selectedOption) {
                 ForEach(options, id: \.self) { option in
@@ -121,19 +150,15 @@ struct SortMenu<Option: Hashable, Direction: Hashable>: View {
 /// Generic "Sort by" sheet: a field picker and a direction picker as radio lists in a
 /// `DSDynamicHeightSheet`. Shared by Browse, Favorites, Downloads, Shared and User Management,
 /// generalized over whatever option and direction enum each screen sorts by.
-protocol SortChoice: Hashable {
+public protocol SortChoice: Hashable {
     var icon: Image { get }
     var title: String { get }
 }
 
-extension BrowseFeature.SortOption: SortChoice {}
-extension BrowseFeature.SortDirection: SortChoice {}
-extension OfflineTabFeature.SortOption: SortChoice {}
-extension SharedFeature.SortOption: SortChoice {}
-extension UserManagementFeature.SortOption: SortChoice {}
-extension TrashSortOption: SortChoice {}
+extension SortOption: SortChoice {}
+extension SortDirection: SortChoice {}
 
-extension SortSheet where Option: SortChoice, Direction == BrowseFeature.SortDirection {
+public extension SortSheet where Option: SortChoice, Direction == SortDirection {
     init(
         options: [Option],
         sortOption: Option,
@@ -158,7 +183,7 @@ extension SortSheet where Option: SortChoice, Direction == BrowseFeature.SortDir
     }
 }
 
-struct SortSheet<Option: Hashable, Direction: Hashable>: View {
+public struct SortSheet<Option: Hashable, Direction: Hashable>: View {
     let options: [Option]
     let directions: [Direction]
     let sortOption: Option
@@ -171,7 +196,33 @@ struct SortSheet<Option: Hashable, Direction: Hashable>: View {
     let onSelectDirection: (Direction) -> Void
     let onDismiss: () -> Void
 
-    var body: some View {
+    public init(
+        options: [Option],
+        directions: [Direction],
+        sortOption: Option,
+        sortDirection: Direction,
+        optionIcon: @escaping (Option) -> Image,
+        optionTitle: @escaping (Option) -> String,
+        directionIcon: @escaping (Direction) -> Image,
+        directionTitle: @escaping (Direction) -> String,
+        onSelectOption: @escaping (Option) -> Void,
+        onSelectDirection: @escaping (Direction) -> Void,
+        onDismiss: @escaping () -> Void
+    ) {
+        self.options = options
+        self.directions = directions
+        self.sortOption = sortOption
+        self.sortDirection = sortDirection
+        self.optionIcon = optionIcon
+        self.optionTitle = optionTitle
+        self.directionIcon = directionIcon
+        self.directionTitle = directionTitle
+        self.onSelectOption = onSelectOption
+        self.onSelectDirection = onSelectDirection
+        self.onDismiss = onDismiss
+    }
+
+    public var body: some View {
         DSDynamicHeightSheet {
             content
         }
@@ -249,7 +300,7 @@ struct SortSheet<Option: Hashable, Direction: Hashable>: View {
     Color.clear
         .sheet(isPresented: .constant(true)) {
             SortSheet(
-                options: BrowseFeature.SortOption.allCases,
+                options: SortOption.allCases,
                 sortOption: .name,
                 sortDirection: .ascending,
                 onSelectOption: { _ in },

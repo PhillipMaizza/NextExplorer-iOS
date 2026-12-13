@@ -11,7 +11,7 @@ public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
 
     static let sheetOptions: [Self] = [.name, .size, .deletedOn]
 
-    var title: String {
+    public var title: String {
         switch self {
         case .name: L10n.Sort.name
         case .size: L10n.Sort.size
@@ -22,7 +22,7 @@ public enum TrashSortOption: String, Hashable, Sendable, CaseIterable {
         }
     }
 
-    var icon: Image {
+    public var icon: Image {
         switch self {
         case .name, .location, .deletedBy: IconKit.textformat
         case .size: IconKit.size

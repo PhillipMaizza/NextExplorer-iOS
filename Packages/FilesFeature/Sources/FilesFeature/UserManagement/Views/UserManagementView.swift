@@ -43,7 +43,7 @@ struct UserManagementView: View {
                 #if os(macOS)
                     SortMenu(
                         options: UserManagementFeature.SortOption.allCases,
-                        directions: BrowseFeature.SortDirection.allCases,
+                        directions: SortDirection.allCases,
                         sortOption: store.sortOption,
                         sortDirection: store.sortDirection,
                         optionTitle: { $0.title },

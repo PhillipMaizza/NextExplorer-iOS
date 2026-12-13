@@ -106,7 +106,7 @@ public struct UserManagementFeature {
         public var phase: DataPhase = .idle
         public var searchQuery = ""
         public var sortOption: SortOption = .type
-        public var sortDirection: BrowseFeature.SortDirection = .ascending
+        public var sortDirection: SortDirection = .ascending
         public var sortSheet: SortSheetPhase = .hidden
         /// `GET /api/features`, loaded once it has answered. The flag load is best effort and
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
@@ -169,7 +169,7 @@ public struct UserManagementFeature {
         case featuresResponse(ServerFeatures)
         case searchQueryChanged(String)
         case sortOptionChanged(SortOption)
-        case sortDirectionChanged(BrowseFeature.SortDirection)
+        case sortDirectionChanged(SortDirection)
         case sortSheetButtonTapped
         case sortSheetDismissed
 

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesSupport
 import Foundation
 import Localization
 import SwiftUI
@@ -12,7 +13,7 @@ public extension UserManagementFeature {
         case name
         case email
 
-        var title: String {
+        public var title: String {
             switch self {
             case .type: L10n.UserManagement.sortType
             case .name: L10n.UserManagement.sortName
@@ -20,7 +21,7 @@ public extension UserManagementFeature {
             }
         }
 
-        var icon: Image {
+        public var icon: Image {
             switch self {
             case .type: IconKit.shield
             case .name: IconKit.textformat
@@ -34,3 +35,5 @@ public extension UserManagementFeature {
         case shown
     }
 }
+
+extension UserManagementFeature.SortOption: SortChoice {}

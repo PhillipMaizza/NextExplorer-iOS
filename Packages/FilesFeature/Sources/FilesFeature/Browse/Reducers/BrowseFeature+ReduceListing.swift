@@ -94,7 +94,7 @@ extension BrowseFeature {
             state.phase = .loaded
             state.dataSource = .live
             state.isShowingCachePaint = false
-            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(result.items))
+            state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
             state.shareName = result.shareInfo?.name
             let isShareRoot = ReceivedShareSpace.shareRoot(of: state.directoryPath) == state.directoryPath
@@ -161,7 +161,7 @@ extension BrowseFeature {
             state.isShowingCachePaint = false
             if let cached {
                 state.phase = .loaded
-                state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(cached.items))
+                state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(cached.items))
                 state.access = Self.shownAccess(cached.access, isNarrowed: true)
                 state.dataSource = .cached(fetchedAt: cached.fetchedAt)
                 return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
@@ -178,7 +178,7 @@ extension BrowseFeature {
             guard let kept else { return load(&state, fromDevice: false) }
             state.phase = .loaded
             state.isShowingCachePaint = false
-            state.items = IdentifiedArrayOf.firstWins(Self.sortedAlphabetically(kept.items))
+            state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(kept.items))
             state.access = Self.shownAccess(kept.access, isNarrowed: true)
             return .merge(listingChanged(state), offlineAvailabilityEffect(&state))
 
@@ -191,7 +191,7 @@ extension BrowseFeature {
         switch action {
         case let .cachedListingPainted(cached):
             guard state.phase == .loading, state.items.isEmpty else { return .none }
-            state.items = IdentifiedArray(uniqueElements: Self.sortedAlphabetically(cached.items))
+            state.items = IdentifiedArray(uniqueElements: FileItem.sortedAlphabetically(cached.items))
             state.access = Self.shownAccess(cached.access, isNarrowed: state.isKeptOffline)
             state.isShowingCachePaint = true
             return listingChanged(state)
