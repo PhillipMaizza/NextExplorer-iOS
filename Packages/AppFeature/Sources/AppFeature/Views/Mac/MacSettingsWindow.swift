@@ -36,7 +36,7 @@
                     state: \.destination.authenticated,
                     action: \.destination.authenticated
                 ) {
-                    MacSettingsContent(store: session.scope(state: \.mainTab, action: \.mainTab))
+                    MacSettingsContent(store: session.scope(state: \.mainTab.settings, action: \.mainTab.settings))
                         .id(mainStore.state.currentAccountID)
                 }
             case .locked:
