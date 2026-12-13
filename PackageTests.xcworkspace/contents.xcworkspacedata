@@ -5,6 +5,9 @@
       location = "group:Packages/SampleData">
    </FileRef>
    <FileRef
+      location = "group:Packages/TipJarFeature">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TestUtils">
    </FileRef>
    <FileRef

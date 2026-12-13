@@ -742,12 +742,7 @@
  "Packages/FilesSettings/Sources/FilesSettings/Settings/Views/SettingsAdminDestinations.swift": 2,
  "Packages/FilesSettings/Sources/FilesSettings/Settings/Views/SettingsSubpages.swift": 11,
  "Packages/FilesSettings/Sources/FilesSettings/Settings/Views/SettingsView.swift": 24,
- "Packages/FilesSettings/Sources/FilesSettings/TipJar/Reducers/StoreKitTipClient.swift": 7,
- "Packages/FilesSettings/Sources/FilesSettings/TipJar/Reducers/TipJarFeature.swift": 7,
- "Packages/FilesSettings/Sources/FilesSettings/TipJar/Support/TipTransactionObserver.swift": 8,
- "Packages/FilesSettings/Sources/FilesSettings/TipJar/Support/TipTransactionSettler.swift": 7,
  "Packages/FilesSettings/Sources/FilesSettings/TipJar/Views/TipJarPresentation.swift": 4,
- "Packages/FilesSettings/Sources/FilesSettings/TipJar/Views/TipJarSheet.swift": 3,
  "Packages/FilesSettings/Sources/FilesSettings/UserManagement/Reducers/UserManagementFeature.swift": 16,
  "Packages/FilesSettings/Sources/FilesSettings/UserManagement/Support/User+DisplayLabel.swift": 2,
  "Packages/FilesSettings/Sources/FilesSettings/UserManagement/Support/UserSecurityReset+Copy.swift": 6,
@@ -954,5 +949,11 @@
  "Packages/TestUtils/Sources/TestUtils/TestData+Kinds.swift": 1,
  "Packages/TestUtils/Sources/TestUtils/TestData+Network.swift": 4,
  "Packages/TestUtils/Sources/TestUtils/TestData+Search.swift": 12,
- "Packages/TestUtils/Sources/TestUtils/TestData.swift": 4
+ "Packages/TestUtils/Sources/TestUtils/TestData.swift": 4,
+ "Packages/TipJarFeature/Package.swift": 1,
+ "Packages/TipJarFeature/Sources/TipJarFeature/Reducers/StoreKitTipClient.swift": 7,
+ "Packages/TipJarFeature/Sources/TipJarFeature/Reducers/TipJarFeature.swift": 7,
+ "Packages/TipJarFeature/Sources/TipJarFeature/Support/TipTransactionObserver.swift": 8,
+ "Packages/TipJarFeature/Sources/TipJarFeature/Support/TipTransactionSettler.swift": 7,
+ "Packages/TipJarFeature/Sources/TipJarFeature/Views/TipJarSheet.swift": 3
 }

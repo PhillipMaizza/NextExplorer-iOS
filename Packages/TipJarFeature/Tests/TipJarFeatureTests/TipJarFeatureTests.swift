@@ -1,8 +1,8 @@
 import ComposableArchitecture
-@testable import FilesSettings
 import Localization
 import Testing
 import TestUtils
+@testable import TipJarFeature
 
 @Suite(.isolatedDependencies)
 @MainActor

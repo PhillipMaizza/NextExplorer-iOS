@@ -378,6 +378,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TipJarFeatureTests"
+               BuildableName = "TipJarFeatureTests"
+               BlueprintName = "TipJarFeatureTests"
+               ReferencedContainer = "container:Packages/TipJarFeature">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "AppStorageKeysTests"
                BuildableName = "AppStorageKeysTests"
                BlueprintName = "AppStorageKeysTests"
@@ -666,6 +680,16 @@
                BuildableName = "FilesSupportTests"
                BlueprintName = "FilesSupportTests"
                ReferencedContainer = "container:Packages/FilesSupport">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "TipJarFeatureTests"
+               BuildableName = "TipJarFeatureTests"
+               BlueprintName = "TipJarFeatureTests"
+               ReferencedContainer = "container:Packages/TipJarFeature">
             </BuildableReference>
          </TestableReference>
          <TestableReference

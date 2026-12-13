@@ -64,7 +64,7 @@ public struct TipJarPresentation: ViewModifier {
 
     public func body(content: Content) -> some View {
         content
-            .modifier(TipJarSheetHost(store: tipJarStore) { store.send(.tipJar(.dismiss)) })
+            .tipJarSheet(tipJarStore) { store.send(.tipJar(.dismiss)) }
             .dsToast($tipToast)
             .onChange(of: store.tipToast) { _, message in
                 guard let message, shouldShowToast else { return }
@@ -76,20 +76,6 @@ public struct TipJarPresentation: ViewModifier {
                 ownership.promptChanged(isPending: isPending, isOwner: isOwner)
             }
         #endif
-    }
-}
-
-private struct TipJarSheetHost: ViewModifier {
-    let store: Binding<StoreOf<TipJarFeature>?>
-    let onClose: () -> Void
-    @Environment(\.isRegularLayout) private var isRegularLayout
-
-    func body(content: Content) -> some View {
-        if isRegularLayout {
-            content.sheet(item: store) { TipJarDialog(store: $0, onClose: onClose) }
-        } else {
-            content.dsSheet(item: store) { TipJarSheet(store: $0, onClose: onClose) }
-        }
     }
 }
 

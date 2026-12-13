@@ -1,7 +1,7 @@
 import ComposableArchitecture
-@testable import FilesSettings
 import Foundation
 import Testing
+@testable import TipJarFeature
 
 struct TipTransactionSettlerTests {
     private struct VerificationFailure: Error {}
