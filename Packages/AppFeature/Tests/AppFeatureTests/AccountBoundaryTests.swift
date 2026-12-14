@@ -50,7 +50,7 @@ extension AppSuites {
             let store = makeStore(activeState(AppFixtures.serverB, AppFixtures.userB)) {
                 $0.pendingAccountWipes = pending
                 $0.authClient.me = { _ in AppFixtures.userB }
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     Issue.record("the active account must not be signed out for another account's 401")
                     return nil
                 }
@@ -71,7 +71,7 @@ extension AppSuites {
         func unconfirmedExpiryIsIgnored() async {
             let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
                 $0.authClient.me = { _ in throw AuthClientError.network(TestFailure.offline) }
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     Issue.record("an unreachable server does not prove the session is gone")
                     return nil
                 }
@@ -91,7 +91,7 @@ extension AppSuites {
             let pending = PendingAccountWipes.inMemory()
             let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
                 $0.pendingAccountWipes = pending
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     throw AuthClientError.keychain(Fixture.keychainFailure)
                 }
             }
@@ -107,7 +107,7 @@ extension AppSuites {
         @Test("An expiry confirmed for an account that is no longer active is dropped")
         func staleConfirmationIsDropped() async {
             let store = makeStore(activeState(AppFixtures.serverB, AppFixtures.userB)) {
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     Issue.record("the active account must not be signed out")
                     return nil
                 }
@@ -122,7 +122,7 @@ extension AppSuites {
         @Test("A session check answered for an account that was left changes nothing, success or failure")
         func staleValidationResponsesAreDropped() async {
             let store = makeStore(activeState(AppFixtures.serverB, AppFixtures.userB)) {
-                $0.authClient.clearActiveSession = {
+                $0.authClient.removeAccount = { _ in
                     Issue.record("a stale failure must not sign the active account out")
                     return nil
                 }
@@ -156,7 +156,7 @@ extension AppSuites {
             await store.finish()
 
             #expect(
-                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .activeSessionCleared]
+                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .accountRemoved(AppFixtures.accountA)]
                     + WipeRecorder.accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown
             )
         }
@@ -176,7 +176,7 @@ extension AppSuites {
             await store.finish()
 
             #expect(
-                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .activeSessionCleared]
+                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .accountRemoved(AppFixtures.accountA)]
                     + WipeRecorder.accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown
             )
         }
@@ -196,7 +196,7 @@ extension AppSuites {
             await store.finish()
 
             #expect(
-                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .activeSessionCleared]
+                recorder.events.value == [.pendingAdded(AppFixtures.accountA), .accountRemoved(AppFixtures.accountA)]
                     + WipeRecorder.accountWipe(AppFixtures.accountA) + WipeRecorder.fullTeardown
             )
         }

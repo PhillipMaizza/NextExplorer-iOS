@@ -65,8 +65,8 @@ extension AppSuites {
                 try await confirmation.wait()
                 return userB
             }
-            deps.authClient.clearActiveSession = { [recorder, credentialsB] in
-                recorder.record(.activeSessionCleared)
+            deps.authClient.removeAccount = { [recorder, credentialsB] id in
+                recorder.record(.accountRemoved(id))
                 return credentialsB
             }
             deps.authClient.listSessions = { [credentialsB] in
@@ -96,7 +96,8 @@ extension AppSuites {
             ]
             #expect(
                 recorder.events
-                    .value == [.activeSessionCleared] + accountWipeWithoutDirectory + [.thumbnailMemoryCleared]
+                    .value == [.accountRemoved(AppFixtures.accountA)] + accountWipeWithoutDirectory +
+                    [.thumbnailMemoryCleared]
                     + accountWipeWithoutDirectory,
                 "wiped once on expiry and once more by the second pass"
             )

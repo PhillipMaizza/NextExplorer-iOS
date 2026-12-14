@@ -19,8 +19,8 @@ extension AppSuites {
         let recorder = WipeRecorder()
 
         private func installFallThrough(_ deps: inout DependencyValues, confirmation: AsyncGate) {
-            deps.authClient.clearActiveSession = { [recorder, credentialsB] in
-                recorder.record(.activeSessionCleared)
+            deps.authClient.removeAccount = { [recorder, credentialsB] id in
+                recorder.record(.accountRemoved(id))
                 return credentialsB
             }
             deps.authClient.listSessionsOrThrow = { [credentialsB] in [credentialsB] }
@@ -42,7 +42,8 @@ extension AppSuites {
                 .uploadThumbnailsAccountCleared(AppFixtures.accountA),
             ]
             #expect(
-                recorder.events.value == [.activeSessionCleared] + expiredAccountWipe + [.thumbnailMemoryCleared]
+                recorder.events
+                    .value == [.accountRemoved(AppFixtures.accountA)] + expiredAccountWipe + [.thumbnailMemoryCleared]
                     + expiredAccountWipe,
                 "the expired account is wiped on expiry and again by the second pass, the next account's caches stay"
             )

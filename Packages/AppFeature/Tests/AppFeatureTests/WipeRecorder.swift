@@ -34,7 +34,6 @@ final class WipeRecorder: Sendable {
         case uploadThumbnailsAccountCleared(String)
         case uploadDefaultsRetained(Set<String>)
         case shareUploadsKept(Set<String>)
-        case activeSessionCleared
         case accountRemoved(String)
         case pendingAdded(String)
         case pendingRemoved(String)
@@ -104,10 +103,6 @@ final class WipeRecorder: Sendable {
         values.cacheScope.set = { scope in self.scopeCalls.withValue { $0.append(.set(scope)) } }
         values.cacheScope.markWiped = { scope in self.scopeCalls.withValue { $0.append(.markWiped(scope)) } }
         values.cacheScope.markEveryAccountWiped = { self.scopeCalls.withValue { $0.append(.markEveryAccountWiped) } }
-        values.authClient.clearActiveSession = {
-            self.record(.activeSessionCleared)
-            return nil
-        }
         values.authClient.removeAccount = {
             self.record(.accountRemoved($0))
             return nil
