@@ -108,6 +108,7 @@ struct LocalStorageFeatureTests {
             $0.localDownloadStore.list = { scope in
                 listed.withValue { $0.append(scope) }
                 return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+                    .filter { !deleted.value.contains($0.url) }
             }
             $0.localDownloadStore.delete = { url in deleted.withValue { $0.append(url) } }
         }
@@ -123,15 +124,18 @@ struct LocalStorageFeatureTests {
         }
         await store.receive(\.delegate, .allDownloadsRemoved)
 
-        #expect(listed.value == [scope])
+        #expect(listed.value == [scope, scope])
         #expect(deleted.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
     }
 
     @Test
-    func aDownloadThatCannotBeDeletedDoesNotStopTheRest() async {
+    func aDownloadThatCannotBeDeletedStaysListedAndDoesNotStopTheRest() async {
         let attempted = LockIsolated<[URL]>([])
         let store = makeStore(removeAllDownloadsPhase: .confirming) {
-            $0.localDownloadStore.list = { _ in [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)] }
+            $0.localDownloadStore.list = { _ in
+                [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+                    .filter { $0.fileName == "a.pdf" || !attempted.value.contains($0.url) }
+            }
             $0.localDownloadStore.delete = { url in
                 attempted.withValue { $0.append(url) }
                 if url.lastPathComponent == "a.pdf" {
@@ -146,7 +150,7 @@ struct LocalStorageFeatureTests {
         }
         await store.receive(\.removeAllDownloadsResponse) {
             $0.removeAllDownloadsPhase = .idle
-            $0.hasDownloads = false
+            $0.downloadsSize = 10
         }
         await store.receive(\.delegate, .allDownloadsRemoved)
 

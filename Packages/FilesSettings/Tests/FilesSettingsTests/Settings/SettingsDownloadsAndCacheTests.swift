@@ -40,7 +40,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         } withDependencies: {
             $0.localDownloadStore.list = { scope in
                 listedScopes.withValue { $0.append(scope) }
-                return downloads
+                return downloads.filter { !deletedURLs.value.contains($0.url) }
             }
             $0.localDownloadStore.delete = { url in deletedURLs.withValue { $0.append(url) } }
         }
@@ -57,7 +57,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
 
-        #expect(listedScopes.value == [Constants.accountA])
+        #expect(listedScopes.value == [Constants.accountA, Constants.accountA])
         #expect(deletedURLs.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
     }
 
@@ -73,7 +73,9 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         let store = TestStore(initialState: state) {
             SettingsFeature()
         } withDependencies: {
-            $0.localDownloadStore.list = { _ in downloads }
+            $0.localDownloadStore.list = { _ in
+                downloads.filter { $0.fileName == TestFile.aPDF || !attempted.value.contains($0.url) }
+            }
             $0.localDownloadStore.delete = { url in
                 attempted.withValue { $0.append(url) }
                 if url.lastPathComponent == TestFile.aPDF {
@@ -88,7 +90,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         }
         await store.receive(\.storage.removeAllDownloadsResponse) {
             $0.storage.removeAllDownloadsPhase = .idle
-            $0.storage.hasDownloads = false
+            $0.storage.downloadsSize = 10
         }
         await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)

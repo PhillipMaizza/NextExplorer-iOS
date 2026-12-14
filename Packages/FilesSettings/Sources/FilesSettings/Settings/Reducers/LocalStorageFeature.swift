@@ -24,7 +24,7 @@ public struct LocalStorageFeature {
         case removeAllDownloadsButtonTapped
         case removeAllDownloadsCancelled
         case removeAllDownloadsConfirmed
-        case removeAllDownloadsResponse
+        case removeAllDownloadsResponse(remaining: [LocalDownload])
         case hasDownloadsResponse(Bool, epoch: Int)
         case downloadsSizeResponse(Int64, epoch: Int)
         case cacheSizeResponse(Int64, epoch: Int)
@@ -91,7 +91,7 @@ public struct LocalStorageFeature {
             for download in downloads {
                 try? localDownloadStore.delete(download.url)
             }
-            await send(.removeAllDownloadsResponse)
+            await send(.removeAllDownloadsResponse(remaining: (try? localDownloadStore.list(downloadScope)) ?? []))
         }
     }
 
@@ -145,10 +145,10 @@ public struct LocalStorageFeature {
             state.downloadsEpoch += 1
             return removeAllDownloads(scope: state.downloadScope)
 
-        case .removeAllDownloadsResponse:
+        case let .removeAllDownloadsResponse(remaining):
             state.removeAllDownloadsPhase = .idle
-            state.hasDownloads = false
-            state.downloadsSize = 0
+            state.hasDownloads = !remaining.isEmpty
+            state.downloadsSize = remaining.reduce(0) { $0 + $1.size }
             return .send(.delegate(.allDownloadsRemoved))
 
         case .clearCacheButtonTapped:
