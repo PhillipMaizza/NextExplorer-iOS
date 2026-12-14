@@ -3,7 +3,6 @@
     import CoreModels
     import DesignSystem
     import FilesSupport
-    import FilesTransfers
     import Localization
     import SwiftUI
 
@@ -36,16 +35,26 @@
         }
     }
 
-    struct MacUploadsActivity {
+    public struct MacUploadsActivity {
         let progress: Double?
         let failedCount: Int
         let open: () -> Void
+
+        public init(progress: Double?, failedCount: Int, open: @escaping () -> Void) {
+            self.progress = progress
+            self.failedCount = failedCount
+            self.open = open
+        }
     }
 
-    struct MacUploadsActivityButton: View {
+    public struct MacUploadsActivityButton: View {
         let activity: MacUploadsActivity
 
-        var body: some View {
+        public init(activity: MacUploadsActivity) {
+            self.activity = activity
+        }
+
+        public var body: some View {
             Button(action: activity.open) {
                 MacToolbarRingGlyph(
                     glyph: IconKit.upload,
@@ -63,17 +72,28 @@
         }
     }
 
-    struct MacDownloadsActivity {
+    public struct MacDownloadsActivity {
         let progress: Double?
         let hasFailures: Bool
         let failureTitle: String
         let open: () -> Void
+
+        public init(progress: Double?, hasFailures: Bool, failureTitle: String, open: @escaping () -> Void) {
+            self.progress = progress
+            self.hasFailures = hasFailures
+            self.failureTitle = failureTitle
+            self.open = open
+        }
     }
 
-    struct MacDownloadsActivityButton: View {
+    public struct MacDownloadsActivityButton: View {
         let activity: MacDownloadsActivity
 
-        var body: some View {
+        public init(activity: MacDownloadsActivity) {
+            self.activity = activity
+        }
+
+        public var body: some View {
             Button(action: activity.open) {
                 MacToolbarRingGlyph(
                     glyph: IconKit.download,

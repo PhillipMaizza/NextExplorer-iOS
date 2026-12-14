@@ -3,6 +3,7 @@
     import DesignSystem
     import FilesShared
     import FilesSupport
+    import FilesTransfers
     import Localization
     import SwiftUI
 

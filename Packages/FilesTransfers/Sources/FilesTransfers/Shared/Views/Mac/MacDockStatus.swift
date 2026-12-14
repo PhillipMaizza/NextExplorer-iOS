@@ -15,9 +15,14 @@
     /// Upload progress on the Dock icon: a badge with the files still to go and a bar under the
     /// icon, both cleared once the queue drains. The Dock keeps showing it while the app is in
     /// the background, which is exactly when a long upload needs watching.
-    struct MacDockUploadStatus: ViewModifier {
+    public struct MacDockUploadStatus: ViewModifier {
         let remaining: Int
         let progress: Double?
+
+        public init(remaining: Int, progress: Double?) {
+            self.remaining = remaining
+            self.progress = progress
+        }
 
         /// The progress in whole percents: the Dock tile redraws far less often than uploads
         /// report bytes.
@@ -29,7 +34,7 @@
             (progress * Metrics.progressSteps).rounded() / Metrics.progressSteps
         }
 
-        func body(content: Content) -> some View {
+        public func body(content: Content) -> some View {
             content
                 .onChange(of: remaining, initial: true) { _, _ in update() }
                 .onChange(of: steppedProgress) { _, _ in update() }

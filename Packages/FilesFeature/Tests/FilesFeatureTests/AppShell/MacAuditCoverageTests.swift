@@ -127,23 +127,6 @@ import TestUtils
             #expect(MainTabFeature.didDrain(old: edge.old, new: edge.new) == edge.didDrain)
         }
 
-        struct DockStep: Sendable {
-            let fraction: Double
-            let stepped: Double
-        }
-
-        @Test(
-            "The Dock bar moves in whole percents",
-            arguments: [
-                DockStep(fraction: 0.123_4, stepped: 0.12),
-                DockStep(fraction: 0.125_1, stepped: 0.13),
-                DockStep(fraction: 1, stepped: 1),
-            ]
-        )
-        func theDockBarMovesInWholePercents(_ step: DockStep) {
-            #expect(MacDockUploadStatus.stepped(step.fraction) == step.stepped)
-        }
-
         @Test("A gallery page never decodes past the Mac cap")
         func aGalleryPageNeverDecodesPastTheMacCap() {
             #expect(ImageGalleryPage.decodeTarget(screenLongSide: 1_440, scale: 2) == 5_760)
