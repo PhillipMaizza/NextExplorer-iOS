@@ -2,7 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesShared
-import FilesShareLinks
+@testable import FilesShareLinks
 import FilesSupport
 import Foundation
 import Localization
@@ -74,6 +74,52 @@ extension SharedDetailTests {
             $0.dataSources[.byMe] = .live
         }
         await store.receive(\.usersResponse)
+    }
+
+    @Test
+    func aRefusedInlineChangeClosesSoTheNextOneGoesThrough() async {
+        let expiry = MockDate.date.addingTimeInterval(.hour)
+        let share = roadmap("a", expiresAt: expiry)
+        let dates = LockIsolated([MockDate.date, expiry])
+        let store = TestStore(initialState: state([share])) { SharedFeature() } withDependencies: {
+            $0.date = DateGenerator { dates.withValue { $0.count > 1 ? $0.removeFirst() : $0[0] } }
+            $0.filesClient.updateShareLink = { _, _, _ in throw FilesClientError.offline }
+        }
+        var refused = EditShareFeature.State(
+            serverURL: serverURL, share: share, now: MockDate.date, presentation: .popover(.inline)
+        )
+        refused.accessChoice = .canEdit
+
+        await store.send(.accessChoiceChosen(share, .canEdit)) {
+            $0.edit = refused
+        }
+        await store.receive(\.edit.saveButtonTapped) { $0.edit?.fieldError = .pastExpiration }
+        await store.receive(.edit(.presented(.delegate(.saveFailed(L10n.CreateShare.errorPastExpiration))))) {
+            $0.actionErrorMessage = L10n.CreateShare.errorPastExpiration
+        }
+        await store.receive(\.editPopoverDismissed) { $0.edit = nil }
+
+        var next = EditShareFeature.State(
+            serverURL: serverURL, share: share, now: expiry, presentation: .popover(.inline)
+        )
+        next.accessChoice = .canEdit
+
+        await store.send(.accessChoiceChosen(share, .canEdit)) {
+            $0.edit = next
+        }
+        await store.receive(\.edit.saveButtonTapped) {
+            $0.edit?.stage = .saving
+        }
+        await store.receive(\.edit.saveResponse.failure) {
+            $0.edit?.stage = .editing
+            $0.edit?.errorMessage = FilesClientError.offline.userMessage
+        }
+        await store.receive(.edit(.presented(.delegate(.saveFailed(FilesClientError.offline.userMessage))))) {
+            $0.actionErrorMessage = FilesClientError.offline.userMessage
+        }
+        await store.receive(\.editPopoverDismissed) {
+            $0.edit = nil
+        }
     }
 
     @Test

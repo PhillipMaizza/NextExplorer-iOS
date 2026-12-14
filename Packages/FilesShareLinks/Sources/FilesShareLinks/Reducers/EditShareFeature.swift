@@ -247,14 +247,16 @@ public struct EditShareFeature {
                 return leave()
 
             case .saveButtonTapped:
-                guard state.isSaveEnabled else { return .none }
-                if state.isPasswordMissing {
-                    state.fieldError = .passwordRequired
-                    return .none
+                let isInline = state.presentation == .popover(.inline)
+                guard state.isSaveEnabled else {
+                    return isInline && !state.isSaving ? .send(.delegate(.dismissed)) : .none
                 }
-                if state.isExpiryEnabled, state.expiresAt <= date.now {
-                    state.fieldError = .pastExpiration
-                    return .none
+                let rejection: FieldError? = state.isPasswordMissing
+                    ? .passwordRequired
+                    : state.isExpiryEnabled && state.expiresAt <= date.now ? .pastExpiration : nil
+                if let rejection {
+                    state.fieldError = rejection
+                    return isInline ? .send(.delegate(.saveFailed(rejection.message))) : .none
                 }
                 state.stage = .saving
                 state.fieldError = nil

@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesShareLinks
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -23,6 +24,28 @@ struct EditShareInlineTests {
         TestStore(initialState: initial) { EditShareFeature() } withDependencies: {
             $0.date = .constant(MockDate.date)
         }
+    }
+
+    @Test
+    func aPasswordlessInlineSaveThatAsksForAPasswordReportsItAsFailed() async {
+        var initial = state(.popover(.inline))
+        initial.isPasswordEnabled = true
+        let store = store(initial)
+
+        await store.send(.saveButtonTapped) { $0.fieldError = .passwordRequired }
+        await store.receive(.delegate(.saveFailed(L10n.CreateShare.errorPasswordRequired)))
+    }
+
+    @Test
+    func anInlineSaveWithAPastExpiryReportsItAsFailed() async {
+        var initial = state(.popover(.inline))
+        initial.accessChoice = .canEdit
+        initial.expiryPreset = .custom
+        initial.expiresAt = MockDate.date
+        let store = store(initial)
+
+        await store.send(.saveButtonTapped) { $0.fieldError = .pastExpiration }
+        await store.receive(.delegate(.saveFailed(L10n.CreateShare.errorPastExpiration)))
     }
 
     @Test
