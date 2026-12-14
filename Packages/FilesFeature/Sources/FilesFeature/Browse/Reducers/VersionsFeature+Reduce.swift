@@ -95,6 +95,10 @@ extension VersionsFeature {
             state.histories = [:]
             state.featuresServerURL = nil
         }
+        if state.item?.id != item.id {
+            state.dialog = nil
+            state.replacePicker = nil
+        }
         state.item = item
         state.serverURL = serverURL
         state.account = account
