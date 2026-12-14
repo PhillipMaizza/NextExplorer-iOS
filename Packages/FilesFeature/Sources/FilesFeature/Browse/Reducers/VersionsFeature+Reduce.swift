@@ -5,6 +5,8 @@ import Foundation
 import Localization
 
 extension VersionsFeature {
+    enum CancelID { case load }
+
     typealias Operation = @Sendable (FilesClient, URL, String, Send<Action>) async throws -> Void
 
     func reduceVersions(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -21,6 +23,12 @@ extension VersionsFeature {
             guard state.serverURL == serverURL, state.account == account else { return .none }
             state.isServerEnabled = history.isEnabled
             state.histories[fileID] = history
+            state.failedLoads.remove(fileID)
+            return .none
+
+        case let .historyFailed(fileID, serverURL, account):
+            guard state.serverURL == serverURL, state.account == account else { return .none }
+            state.failedLoads.insert(fileID)
             return .none
 
         case let .revealRequested(id):
@@ -93,6 +101,7 @@ extension VersionsFeature {
     ) -> Effect<Action> {
         if state.serverURL != serverURL || state.account != account {
             state.histories = [:]
+            state.failedLoads = []
             state.featuresServerURL = nil
         }
         if state.item?.id != item.id {
@@ -104,8 +113,25 @@ extension VersionsFeature {
         state.account = account
         state.errorMessage = nil
         state.statusMessage = nil
-        guard !item.isDirectory else { return .none }
-        let needsFeatures = state.featuresServerURL != serverURL
+        state.failedLoads.remove(item.id)
+        guard !item.isDirectory else { return .cancel(id: CancelID.load) }
+        return fetchHistory(
+            item: item,
+            serverURL: serverURL,
+            account: account,
+            settle: settle,
+            needsFeatures: state.featuresServerURL != serverURL
+        )
+        .cancellable(id: CancelID.load, cancelInFlight: true)
+    }
+
+    private func fetchHistory(
+        item: FileItem,
+        serverURL: URL,
+        account: String,
+        settle: Duration,
+        needsFeatures: Bool
+    ) -> Effect<Action> {
         let clock = clock
         let filesClient = filesClient
         return .run { send in
@@ -116,10 +142,15 @@ extension VersionsFeature {
             if needsFeatures, let features = try? await filesClient.serverFeatures(serverURL) {
                 await send(.featuresLoaded(serverURL: serverURL, isVersionsEnabled: features.isVersionsEnabled))
             }
-            guard !Task.isCancelled, let loaded = try? await filesClient.fetchVersions(serverURL, item.id) else {
+            guard !Task.isCancelled else { return }
+            do {
+                let loaded = try await filesClient.fetchVersions(serverURL, item.id)
+                await send(.historyLoaded(loaded, fileID: item.id, serverURL: serverURL, account: account))
+            } catch is CancellationError {
                 return
+            } catch {
+                await send(.historyFailed(fileID: item.id, serverURL: serverURL, account: account))
             }
-            await send(.historyLoaded(loaded, fileID: item.id, serverURL: serverURL, account: account))
         }
     }
 

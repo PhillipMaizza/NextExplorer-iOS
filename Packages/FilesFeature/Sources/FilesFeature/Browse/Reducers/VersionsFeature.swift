@@ -12,6 +12,7 @@ public struct VersionsFeature {
     public struct State: Equatable, Sendable {
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
+        var failedLoads: Set<FileItem.ID> = []
         var errorMessage: String?
         var statusMessage: String?
         var revealRequest: FileItem.ID?
@@ -36,7 +37,11 @@ public struct VersionsFeature {
 
         func menuPhase(for item: FileItem) -> VersionsMenuPhase {
             guard !item.isDirectory, isServerEnabled else { return .hidden }
-            guard let history = histories[item.id] else { return item.id == self.item?.id ? .loading : .unloaded }
+            guard let history = histories[item.id]
+            else { return item.id == self.item?.id && !failedLoads.contains(item.id)
+                ? .loading
+                : .unloaded
+            }
             return history.rights.canSee ? .loaded(history) : .hidden
         }
 
@@ -113,6 +118,7 @@ public struct VersionsFeature {
         case loadRequested(item: FileItem, serverURL: URL, account: String, settle: Duration = .zero)
         case featuresLoaded(serverURL: URL, isVersionsEnabled: Bool)
         case historyLoaded(FileVersionHistory, fileID: FileItem.ID, serverURL: URL, account: String)
+        case historyFailed(fileID: FileItem.ID, serverURL: URL, account: String)
         case revealRequested(FileItem.ID)
         case revealHandled
 

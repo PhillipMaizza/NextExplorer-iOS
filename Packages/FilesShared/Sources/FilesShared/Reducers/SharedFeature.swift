@@ -250,6 +250,7 @@ public struct SharedFeature {
     enum CancelID: Hashable {
         case load(Segment)
         case expiryClock
+        case users
     }
 
     static let expiryCheckInterval: Duration = .seconds(30)

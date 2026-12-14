@@ -83,5 +83,6 @@ extension SharedFeature {
                 await send(.usersResponse(users))
             }
         }
+        .cancellable(id: CancelID.users, cancelInFlight: true)
     }
 }
