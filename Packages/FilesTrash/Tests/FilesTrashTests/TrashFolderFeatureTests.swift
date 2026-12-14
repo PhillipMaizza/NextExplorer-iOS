@@ -2,7 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
-@testable import FilesFeature
+@testable import FilesTrash
 import Foundation
 import Localization
 import Testing

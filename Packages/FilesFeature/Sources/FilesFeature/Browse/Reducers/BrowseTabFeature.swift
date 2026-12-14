@@ -4,6 +4,7 @@ import DesignSystem
 import FilesClient
 import FilesSettings
 import FilesSupport
+import FilesTrash
 import Foundation
 import Localization
 

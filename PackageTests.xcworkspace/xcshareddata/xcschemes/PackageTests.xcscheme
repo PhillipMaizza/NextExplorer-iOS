@@ -462,6 +462,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesTrashTests"
+               BuildableName = "FilesTrashTests"
+               BlueprintName = "FilesTrashTests"
+               ReferencedContainer = "container:Packages/FilesTrash">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "AppStorageKeysTests"
                BuildableName = "AppStorageKeysTests"
                BlueprintName = "AppStorageKeysTests"
@@ -810,6 +824,16 @@
                BuildableName = "FilesSpotlightTests"
                BlueprintName = "FilesSpotlightTests"
                ReferencedContainer = "container:Packages/FilesSpotlight">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesTrashTests"
+               BuildableName = "FilesTrashTests"
+               BlueprintName = "FilesTrashTests"
+               ReferencedContainer = "container:Packages/FilesTrash">
             </BuildableReference>
          </TestableReference>
          <TestableReference

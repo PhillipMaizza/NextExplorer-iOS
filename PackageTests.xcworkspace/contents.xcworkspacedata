@@ -20,6 +20,9 @@
       location = "group:Packages/FilesSpotlight">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesTrash">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

@@ -1,10 +1,9 @@
 import CoreModels
 import DesignSystem
-import FilesSupport
 import Localization
 import SwiftUI
 
-struct BrowseTableColumns: Equatable {
+public struct BrowseTableColumns: Equatable {
     private enum Column {
         case date
         case size
@@ -13,7 +12,7 @@ struct BrowseTableColumns: Equatable {
 
     private let fit: TableColumnFit<Column>
 
-    init(width: CGFloat) {
+    public init(width: CGFloat) {
         fit = TableColumnFit(
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
@@ -26,19 +25,19 @@ struct BrowseTableColumns: Equatable {
         )
     }
 
-    var showsDate: Bool {
+    public var showsDate: Bool {
         fit.shows(.date)
     }
 
-    var showsSize: Bool {
+    public var showsSize: Bool {
         fit.shows(.size)
     }
 
-    var showsKind: Bool {
+    public var showsKind: Bool {
         fit.shows(.kind)
     }
 
-    var visible: [BrowseColumn] {
+    public var visible: [BrowseColumn] {
         BrowseColumn.allCases.filter { column in
             switch column {
             case .name: true
@@ -50,26 +49,14 @@ struct BrowseTableColumns: Equatable {
     }
 }
 
-extension FileItem {
-    static var personalSpaceRow: FileItem {
-        FileItem(
-            name: PersonalSpace.rootPath,
-            path: "",
-            dateModified: .distantPast,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
-    }
-}
-
-enum BrowseColumn: Hashable, CaseIterable {
+public enum BrowseColumn: Hashable, CaseIterable {
     case name, date, size, kind
 
-    var title: String {
+    public var title: String {
         sortOption.title
     }
 
-    var sortOption: BrowseFeature.SortOption {
+    public var sortOption: SortOption {
         switch self {
         case .name: .name
         case .date: .dateModified
@@ -78,7 +65,7 @@ enum BrowseColumn: Hashable, CaseIterable {
         }
     }
 
-    init(_ option: BrowseFeature.SortOption) {
+    public init(_ option: SortOption) {
         switch option {
         case .name: self = .name
         case .dateModified: self = .date
@@ -88,7 +75,7 @@ enum BrowseColumn: Hashable, CaseIterable {
     }
 
     #if os(iOS)
-        var regularWidth: RegularTableWidth {
+        public var regularWidth: RegularTableWidth {
             switch self {
             case .name: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
             case .date: .fixed(BrowseTableMetrics.dateColumnWidth)
@@ -99,7 +86,7 @@ enum BrowseColumn: Hashable, CaseIterable {
     #endif
 }
 
-extension View {
+public extension View {
     func openShortcut(isEnabled: Bool, open: @escaping () -> Void) -> some View {
         modifier(OpenShortcut(isEnabled: isEnabled, open: open))
     }

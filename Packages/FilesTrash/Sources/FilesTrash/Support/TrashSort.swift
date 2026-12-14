@@ -76,3 +76,5 @@ extension [TrashItem] {
         lhs < rhs ? .orderedAscending : lhs > rhs ? .orderedDescending : .orderedSame
     }
 }
+
+extension TrashSortOption: SortChoice {}

@@ -1,36 +1,58 @@
 import CoreModels
 import DesignSystem
-import FilesSupport
 import Localization
 import SwiftUI
 
-struct MoreMenuItems: OptionSet {
-    let rawValue: Int
+public struct MoreMenuItems: OptionSet, Sendable {
+    public let rawValue: Int
 
-    static let select = MoreMenuItems(rawValue: 1 << 0)
-    static let sort = MoreMenuItems(rawValue: 1 << 1)
-    static let viewMode = MoreMenuItems(rawValue: 1 << 2)
-    static let clipboard = MoreMenuItems(rawValue: 1 << 3)
+    public init(rawValue: Int) {
+        self.rawValue = rawValue
+    }
+
+    public static let select = MoreMenuItems(rawValue: 1 << 0)
+    public static let sort = MoreMenuItems(rawValue: 1 << 1)
+    public static let viewMode = MoreMenuItems(rawValue: 1 << 2)
+    public static let clipboard = MoreMenuItems(rawValue: 1 << 3)
 }
 
 #if os(iOS)
-    struct SelectSortState {
+    public struct SelectSortState {
         let isSelecting: Bool
         let isAllSelected: Bool
         let menuItems: MoreMenuItems
         var isGridView = false
+
+        public init(isSelecting: Bool, isAllSelected: Bool, menuItems: MoreMenuItems, isGridView: Bool = false) {
+            self.isSelecting = isSelecting
+            self.isAllSelected = isAllSelected
+            self.menuItems = menuItems
+            self.isGridView = isGridView
+        }
     }
 
-    struct SelectSortActions {
+    public struct SelectSortActions {
         let toggleSelectMode: () -> Void
         let toggleSelectAll: () -> Void
         var toggleViewMode: () -> Void = {}
         var trash: (() -> Void)?
+
+        public init(
+            toggleSelectMode: @escaping () -> Void,
+            toggleSelectAll: @escaping () -> Void,
+            toggleViewMode: @escaping () -> Void = {},
+            trash: (() -> Void)? = nil
+        ) {
+            self.toggleSelectMode = toggleSelectMode
+            self.toggleSelectAll = toggleSelectAll
+            self.toggleViewMode = toggleViewMode
+            self.trash = trash
+        }
     }
 
     @MainActor
     @ToolbarContentBuilder
-    func selectSortToolbar(
+    public func selectSortToolbar(
         _ state: SelectSortState,
         actions: SelectSortActions,
         @ViewBuilder extraMenuItems: () -> some View = { EmptyView() },

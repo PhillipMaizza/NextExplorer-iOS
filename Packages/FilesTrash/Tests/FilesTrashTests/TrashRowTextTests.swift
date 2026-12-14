@@ -1,6 +1,6 @@
 import CoreModels
 import DesignSystem
-@testable import FilesFeature
+@testable import FilesTrash
 import Foundation
 import Localization
 import Testing

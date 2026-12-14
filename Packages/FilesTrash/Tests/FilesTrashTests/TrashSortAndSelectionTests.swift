@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import CoreModels
-@testable import FilesFeature
 import FilesSupport
+@testable import FilesTrash
 import Foundation
 import Localization
 import Testing

@@ -3,6 +3,7 @@ import CoreModels
 import FilesSettings
 import FilesSpotlight
 import FilesSupport
+import FilesTrash
 import Foundation
 import Localization
 import NetworkClient

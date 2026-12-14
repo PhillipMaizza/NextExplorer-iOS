@@ -8,11 +8,15 @@ import SwiftUI
 
 /// The trash on iPhone and iPad, pushed from the Browse root's Trash row: the Browse rows,
 /// selection and sort, with how long items stay behind the toolbar's info button.
-struct TrashView: View {
+public struct TrashView: View {
     @Bindable var store: StoreOf<TrashFeature>
     @State private var isSortSheetPresented = false
 
-    var body: some View {
+    public init(store: StoreOf<TrashFeature>) {
+        self.store = store
+    }
+
+    public var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .backgroundGradient()

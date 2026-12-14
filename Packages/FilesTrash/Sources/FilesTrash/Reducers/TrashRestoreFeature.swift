@@ -249,7 +249,7 @@ public struct TrashNotice: Equatable, Sendable {
     }
 }
 
-extension TrashActionResult.Status {
+public extension TrashActionResult.Status {
     /// Why an item could not be restored or deleted, as one sentence.
     var reason: String {
         switch self {

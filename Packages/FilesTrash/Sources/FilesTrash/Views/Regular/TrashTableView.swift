@@ -10,13 +10,17 @@ private typealias Metrics = TrashColumnMetrics
 
 /// The trash as the Mac sidebar's Trash section: a table like Browse's, with the item actions on
 /// right click, double click to look inside a folder or read a text file, and Empty Trash.
-struct TrashTableView: View {
+public struct TrashTableView: View {
     @Bindable var store: StoreOf<TrashFeature>
     @State private var selection: Set<TrashItem.ID> = []
     @FocusState private var isFocused: Bool
     @State private var width = CGFloat.infinity
 
-    var body: some View {
+    public init(store: StoreOf<TrashFeature>) {
+        self.store = store
+    }
+
+    public var body: some View {
         NavigationStack {
             content
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

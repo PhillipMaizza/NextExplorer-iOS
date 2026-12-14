@@ -1,16 +1,19 @@
 import DesignSystem
-import FilesSupport
 import SwiftUI
 
 private enum Metrics {
     static let showDelay: Duration = .milliseconds(400)
 }
 
-struct BrowseDelayedSkeleton<Skeleton: View>: View {
+public struct BrowseDelayedSkeleton<Skeleton: View>: View {
     @ViewBuilder let skeleton: () -> Skeleton
     @State private var isShown = false
 
-    var body: some View {
+    public init(@ViewBuilder skeleton: @escaping () -> Skeleton) {
+        self.skeleton = skeleton
+    }
+
+    public var body: some View {
         ZStack {
             if isShown {
                 skeleton()

@@ -3,21 +3,6 @@ import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
-import SwiftUI
-
-/// One action a Browse item offers without opening its menu: a list row's swipe action, and the
-/// same action as a VoiceOver action on a grid tile, which has no swipe.
-struct BrowseQuickAction: Identifiable {
-    let title: String
-    let icon: Image
-    let tint: Color
-    var isEnabled = true
-    let perform: () -> Void
-
-    var id: String {
-        title
-    }
-}
 
 @MainActor
 extension BrowseQuickAction {
@@ -62,57 +47,5 @@ extension BrowseQuickAction {
             ))
         }
         return actions
-    }
-}
-
-/// The quick actions as buttons: icons tinted for a swipe, or named for VoiceOver.
-struct BrowseQuickActionButtons: View {
-    enum Style {
-        case swipe
-        case accessibility
-    }
-
-    let actions: [BrowseQuickAction]
-    let style: Style
-
-    var body: some View {
-        ForEach(actions) { action in
-            switch style {
-            case .swipe:
-                Button(action: action.perform) { action.icon }
-                    .tint(action.tint)
-                    .disabled(!action.isEnabled)
-                    .accessibilityLabel(action.title)
-            case .accessibility:
-                if action.isEnabled {
-                    Button(action.title, action: action.perform)
-                }
-            }
-        }
-    }
-}
-
-#Preview("Swipe") {
-    List {
-        Text(verbatim: SampleName.notesText)
-            .swipeActions(edge: .trailing) {
-                BrowseQuickActionButtons(
-                    actions: [
-                        BrowseQuickAction(
-                            title: L10n.Common.delete,
-                            icon: IconKit.delete,
-                            tint: .negative,
-                            perform: {}
-                        ),
-                        BrowseQuickAction(
-                            title: L10n.Browse.actionRename,
-                            icon: IconKit.rename,
-                            tint: .positive,
-                            perform: {}
-                        ),
-                    ],
-                    style: .swipe
-                )
-            }
     }
 }
