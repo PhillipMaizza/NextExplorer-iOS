@@ -19,6 +19,17 @@ extension ShareUploadFeatureTests {
         @Test(arguments: [
             (AuthClientError.clientCertificateRequired, ShareUploadFeature.Phase.certificateRequired),
             (AuthClientError.clientCertificateRejected, ShareUploadFeature.Phase.certificateRejected),
+            (
+                AuthClientError.untrustedServerCertificate(PresentedCertificate(
+                    subject: TestHost.example, certificateData: Data(), publicKey: Data(),
+                    origin: ClientCertificateOrigin(host: TestHost.server, port: 8443)
+                )),
+                ShareUploadFeature.Phase.serverRefused(.notTrusted)
+            ),
+            (
+                AuthClientError.serverCertificateChanged,
+                ShareUploadFeature.Phase.serverRefused(.changed)
+            ),
         ])
         func aCertificateProblemStopsBeforeAnythingIsSent(
             error: AuthClientError,

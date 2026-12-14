@@ -63,6 +63,26 @@ extension ShareUploadFeatureTests {
         }
 
         @Test(arguments: [
+            (FilesClientError.serverCertificateNotTrusted, ShareUploadFeature.ServerCertificateProblem.notTrusted),
+            (FilesClientError.serverCertificateChanged, ShareUploadFeature.ServerCertificateProblem.changed),
+        ])
+        func anUntrustedServerStopsBeforeAnythingIsSent(
+            error: FilesClientError,
+            problem: ShareUploadFeature.ServerCertificateProblem
+        ) async {
+            let calls = Calls()
+            let store = store(
+                defaults: UploadDefaults(folderPath: Constants.missingFolder, shouldUploadWithoutAsking: true),
+                calls: calls,
+                browse: { _, _ in throw error }
+            )
+            await startAutomatic(store, folder: Constants.missingFolder)
+            await store.receive(\.defaultFolderChecked) { $0.phase = .serverRefused(problem) }
+            await store.finish()
+            #expect(calls.all.isEmpty)
+        }
+
+        @Test(arguments: [
             FilesClientError.offline,
             FilesClientError.network("down"),
             FilesClientError.timedOut,

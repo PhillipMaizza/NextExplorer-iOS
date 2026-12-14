@@ -37,6 +37,10 @@ extension ShareUploadFeature {
                 check = .certificateRequired
             } catch AuthClientError.clientCertificateRejected {
                 check = .certificateRejected
+            } catch AuthClientError.untrustedServerCertificate {
+                check = .serverRefused(.notTrusted)
+            } catch AuthClientError.serverCertificateChanged {
+                check = .serverRefused(.changed)
             } catch {
                 check = .usable
             }
@@ -58,6 +62,10 @@ extension ShareUploadFeature {
                 check = .unavailable
             } catch FilesClientError.sessionExpired {
                 check = .signedOut
+            } catch FilesClientError.serverCertificateNotTrusted {
+                check = .serverRefused(.notTrusted)
+            } catch FilesClientError.serverCertificateChanged {
+                check = .serverRefused(.changed)
             } catch {
                 if Task.isCancelled {
                     return

@@ -51,7 +51,7 @@ struct ShareUploadStatus: View {
             case .partiallyPrepared:
                 Text(L10n.ShareUpload.readyCount(store.stagedCount)).type(.body2(.semibold))
                 ShareUploadFailureList(failures: store.failures)
-            case .certificateRequired, .certificateRejected:
+            case .certificateRequired, .certificateRejected, .serverRefused:
                 problemNote
             case .checking:
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
@@ -207,6 +207,7 @@ extension ShareUploadFeature.Phase {
         .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared, .started, .signedOut, .locked,
         .sessionUnreadable,
         .nothingToUpload, .failed, .certificateRequired, .certificateRejected,
+        .serverRefused(.changed),
     ]
 }
 

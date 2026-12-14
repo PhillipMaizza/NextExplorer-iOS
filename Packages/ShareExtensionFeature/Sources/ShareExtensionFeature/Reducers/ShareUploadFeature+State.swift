@@ -60,7 +60,7 @@ extension ShareUploadFeature.State {
         case .checking, .ready, .preparing, .handingOff: .upload
         case .partiallyPrepared: .uploadReady
         case .failed: .retry
-        case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected:
+        case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected, .serverRefused:
             canOpenApp ? .openApp : nil
         case .loading, .nothingToUpload, .started: nil
         }
@@ -69,7 +69,7 @@ extension ShareUploadFeature.State {
     var retryControl: ShareUploadFeature.Control? {
         switch phase {
         case .partiallyPrepared: .retryFailed
-        case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected:
+        case .signedOut, .locked, .sessionUnreadable, .certificateRequired, .certificateRejected, .serverRefused:
             canOpenApp ? .retry : nil
         case .loading, .checking, .nothingToUpload, .ready, .preparing, .handingOff, .started, .failed: nil
         }
@@ -129,13 +129,13 @@ extension ShareUploadFeature.Phase {
         switch self {
         case .checking, .ready: true
         case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .preparing, .handingOff,
-             .partiallyPrepared, .started, .failed, .certificateRequired, .certificateRejected: false
+             .partiallyPrepared, .started, .failed, .certificateRequired, .certificateRejected, .serverRefused: false
         }
     }
 
     var allowsAccountChoice: Bool {
         switch self {
-        case .checking, .ready, .signedOut, .locked, .certificateRequired, .certificateRejected: true
+        case .checking, .ready, .signedOut, .locked, .certificateRequired, .certificateRejected, .serverRefused: true
         case .loading, .sessionUnreadable, .nothingToUpload, .preparing, .handingOff, .partiallyPrepared,
              .started, .failed: false
         }
@@ -145,7 +145,7 @@ extension ShareUploadFeature.Phase {
         switch self {
         case .checking, .ready, .preparing, .handingOff, .started, .partiallyPrepared, .failed: true
         case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .certificateRequired,
-             .certificateRejected: false
+             .certificateRejected, .serverRefused: false
         }
     }
 
@@ -153,7 +153,7 @@ extension ShareUploadFeature.Phase {
         switch self {
         case .checking, .preparing, .handingOff: true
         case .loading, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .ready, .partiallyPrepared,
-             .started, .failed, .certificateRequired, .certificateRejected: false
+             .started, .failed, .certificateRequired, .certificateRejected, .serverRefused: false
         }
     }
 }
