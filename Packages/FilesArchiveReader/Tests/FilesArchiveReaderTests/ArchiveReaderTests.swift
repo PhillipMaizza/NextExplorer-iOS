@@ -132,6 +132,18 @@ struct ArchiveReaderTests {
         #expect(!FileManager.default.fileExists(atPath: destination.path))
     }
 
+    @Test
+    func anUnwritableDestinationReportsTheWriteFailureNotAMissingEntry() throws {
+        let directory = try makeDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let destination = directory.appendingPathComponent("absent").appendingPathComponent("out.bin")
+
+        #expect(throws: CocoaError.self) {
+            try ArchiveReader.extract(Constants.nestedEntry, from: source, to: destination)
+        }
+    }
+
     @Test("An entry that fails partway leaves no partial file behind")
     func aFailedExtractionLeavesNoPartialFile() throws {
         let directory = try makeDirectory()
