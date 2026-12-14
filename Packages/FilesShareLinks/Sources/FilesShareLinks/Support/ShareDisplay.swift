@@ -150,7 +150,7 @@ public extension Share {
     }
 
     var receivedPath: String {
-        "\(ReceivedShareSpace.rootPath)/\(shareToken)"
+        "\(PersonalSpace.receivedSharesRootPath)/\(shareToken)"
     }
 
     var receivedFileItem: FileItem? {

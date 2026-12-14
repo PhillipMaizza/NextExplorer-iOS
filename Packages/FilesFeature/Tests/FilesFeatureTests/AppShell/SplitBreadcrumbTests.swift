@@ -57,7 +57,7 @@ struct SplitBreadcrumbTests: MainTabTestSupport {
 
     @Test
     func aReceivedShareAnchorsOnTheShareRootWithItsTitle() {
-        let root = ReceivedShareSpace.rootPath + "/e8B5cREF5E"
+        let root = PersonalSpace.receivedSharesRootPath + "/e8B5cREF5E"
         let state = makeState {
             $0.selectedTab = .shared
             $0.sharedBrowse.path.append(folder(root, title: "OnlyImg"))

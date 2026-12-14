@@ -14,7 +14,7 @@ import SwiftUI
 
 extension BrowseFeature.State {
     var infoSharedLinks: [Share]? {
-        guard let infoItem, ReceivedShareSpace.shareRoot(of: infoItem.id) == nil else { return nil }
+        guard let infoItem, PersonalSpace.receivedShareRoot(of: infoItem.id) == nil else { return nil }
         return FileInfoLoad.links(sharedLinks, at: infoItem.id)
     }
 

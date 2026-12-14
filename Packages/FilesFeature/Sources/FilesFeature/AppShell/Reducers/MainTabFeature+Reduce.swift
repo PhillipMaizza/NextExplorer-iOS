@@ -121,7 +121,7 @@ extension MainTabFeature {
         case let .goToFolderRequested(rawPath):
             state.macPrompt = nil
             guard let path = Self.goToFolderPath(rawPath) else { return .none }
-            guard ReceivedShareSpace.shareRoot(of: path) == nil else {
+            guard PersonalSpace.receivedShareRoot(of: path) == nil else {
                 return Self.open(path, title: (path as NSString).lastPathComponent, in: &state)
             }
             state.selectedTab = .browse

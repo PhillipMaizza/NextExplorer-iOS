@@ -138,7 +138,7 @@ extension BrowseHistoryState {
     /// screen has no parent of its own here, as a favorite's folder in Favorites.
     mutating func goToEnclosingFolder(serverURL: URL, isFirstScreenTop: Bool = false) {
         guard let top = path.last else { return }
-        let parent = ReceivedShareSpace.shareRoot(of: top.directoryPath) == top.directoryPath
+        let parent = PersonalSpace.receivedShareRoot(of: top.directoryPath) == top.directoryPath
             ? ""
             : (top.directoryPath as NSString).deletingLastPathComponent
         let below = path.count > 1 ? path[id: path.ids[path.ids.count - 2]] : nil

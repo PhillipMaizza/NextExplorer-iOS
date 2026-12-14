@@ -98,7 +98,7 @@ extension BrowseFeature {
             state.items = IdentifiedArrayOf.firstWins(FileItem.sortedAlphabetically(result.items))
             state.access = Self.shownAccess(result.access, isNarrowed: state.isKeptOffline)
             state.shareName = result.shareInfo?.name
-            let isShareRoot = ReceivedShareSpace.shareRoot(of: state.directoryPath) == state.directoryPath
+            let isShareRoot = PersonalSpace.receivedShareRoot(of: state.directoryPath) == state.directoryPath
             if isShareRoot, let shareName = state.shareName {
                 state.title = shareName
             }

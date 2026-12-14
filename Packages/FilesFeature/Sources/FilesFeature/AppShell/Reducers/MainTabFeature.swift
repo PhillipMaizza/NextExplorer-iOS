@@ -286,7 +286,7 @@ public struct MainTabFeature {
         #endif
         .onChange(of: \.browse.currentDirectoryPath) { _, path in
             Reduce { state, _ in
-                guard !path.isEmpty, ReceivedShareSpace.shareRoot(of: path) == nil else { return .none }
+                guard !path.isEmpty, PersonalSpace.receivedShareRoot(of: path) == nil else { return .none }
                 state.recentFolders.removeAll { $0 == path }
                 state.recentFolders.insert(path, at: 0)
                 state.recentFolders = Array(state.recentFolders.prefix(Self.recentFoldersLimit))

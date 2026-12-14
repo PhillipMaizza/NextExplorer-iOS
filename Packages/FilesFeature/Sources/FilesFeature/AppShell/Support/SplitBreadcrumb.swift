@@ -52,7 +52,7 @@ extension MainTabFeature.State {
                 path: favorites.stack.path.first?.directoryPath ?? ""
             )
         }
-        if let shareRoot = ReceivedShareSpace.shareRoot(of: directoryPath) {
+        if let shareRoot = PersonalSpace.receivedShareRoot(of: directoryPath) {
             return .receivedShare(title: receivedShareTitle(root: shareRoot), path: shareRoot)
         }
         return .browse

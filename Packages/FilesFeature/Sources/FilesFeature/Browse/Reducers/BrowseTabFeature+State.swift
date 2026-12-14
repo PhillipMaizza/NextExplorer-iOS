@@ -20,12 +20,12 @@ extension BrowseTabFeature.State {
     }
 
     var isInReceivedShare: Bool {
-        path.first.map { ReceivedShareSpace.shareRoot(of: $0.directoryPath) != nil } ?? false
+        path.first.map { PersonalSpace.receivedShareRoot(of: $0.directoryPath) != nil } ?? false
     }
 
     var isAtReceivedShareRoot: Bool {
         guard trash == nil, path.count == 1, let top = path.last else { return false }
-        return ReceivedShareSpace.shareRoot(of: top.directoryPath) == top.directoryPath
+        return PersonalSpace.receivedShareRoot(of: top.directoryPath) == top.directoryPath
     }
 
     var visibleFolder: BrowseFeature.State {

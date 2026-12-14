@@ -87,10 +87,10 @@ struct BrowseInspector<More: View>: ViewModifier {
         if !parent.isEmpty, parent == screen.directoryPath {
             return screen.title
         }
-        if let shareName = screen.shareName, !parent.isEmpty, ReceivedShareSpace.shareRoot(of: parent) == parent {
+        if let shareName = screen.shareName, !parent.isEmpty, PersonalSpace.receivedShareRoot(of: parent) == parent {
             return shareName
         }
-        return ReceivedShareSpace.shareRoot(of: item.id) == item.id ? L10n.Shared.sharedWithMe : nil
+        return PersonalSpace.receivedShareRoot(of: item.id) == item.id ? L10n.Shared.sharedWithMe : nil
     }
 
     private func open(_ item: FileItem, hit: SearchResultItem?) -> (() -> Void)? {
