@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct FavoritesScreen {
     let app: XCUIApplication
     var removeAction: XCUIElement {
@@ -18,6 +19,7 @@ struct FavoritesScreen {
     }
 }
 
+@MainActor
 struct SharedScreen {
     let app: XCUIApplication
     var withMeSegment: XCUIElement {
@@ -123,6 +125,7 @@ struct SharedScreen {
 }
 
 /// The Offline tab: pinned files and folders, plus files an earlier version saved into the app.
+@MainActor
 struct OfflineTabScreen {
     let app: XCUIApplication
     var emptyMessage: XCUIElement {
@@ -166,6 +169,7 @@ struct OfflineTabScreen {
     }
 }
 
+@MainActor
 struct TextPreviewScreen {
     let app: XCUIApplication
     var editButton: XCUIElement {

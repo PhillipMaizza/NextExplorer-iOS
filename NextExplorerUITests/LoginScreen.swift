@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct LoginScreen {
     let app: XCUIApplication
     var hostField: XCUIElement {

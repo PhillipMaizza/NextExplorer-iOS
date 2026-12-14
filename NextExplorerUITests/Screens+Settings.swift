@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct TwoFactorScreen {
     let app: XCUIApplication
 
@@ -64,6 +65,7 @@ struct TwoFactorScreen {
 }
 
 /// The API Tokens screen, reached from the active account's section in Settings.
+@MainActor
 struct APITokensScreen {
     let app: XCUIApplication
 
@@ -137,6 +139,7 @@ struct APITokensScreen {
     }
 }
 
+@MainActor
 struct SettingsScreen {
     let app: XCUIApplication
 
@@ -259,6 +262,7 @@ struct SettingsScreen {
     }
 }
 
+@MainActor
 struct OfflineSelectionScreen {
     let app: XCUIApplication
 
@@ -280,6 +284,7 @@ struct OfflineSelectionScreen {
 }
 
 /// The admin pages under Settings: people, activity, versioned files and access rules.
+@MainActor
 struct AdminScreen {
     let app: XCUIApplication
 

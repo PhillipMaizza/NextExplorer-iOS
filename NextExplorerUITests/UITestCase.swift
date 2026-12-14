@@ -5,6 +5,7 @@ import XCTest
 /// Base class for the critical path UI tests. Launches the app against the fully mocked,
 /// backend free dependency graph wired in `AppFeature.prepareUITestDependencies`, driven
 /// entirely through the launch environment so no network, keychain or disk state is touched.
+@MainActor
 class UITestCase: XCTestCase {
     /// Names the mock backend serves; the browse and search names come from `UITestFixture`,
     /// which the mock app reads too.
@@ -64,20 +65,20 @@ class UITestCase: XCTestCase {
         private var restoreKeyboardLayout: (() -> Void)?
     #endif
 
-    override func setUp() {
-        super.setUp()
+    override func setUp() async throws {
+        try await super.setUp()
         continueAfterFailure = false
         #if os(macOS)
             restoreKeyboardLayout = KeyboardLayout.useUS()
         #endif
     }
 
-    override func tearDown() {
+    override func tearDown() async throws {
         #if os(macOS)
             restoreKeyboardLayout?()
             restoreKeyboardLayout = nil
         #endif
-        super.tearDown()
+        try await super.tearDown()
     }
 
     /// Taps a tab bar tab, waiting until a sentinel element on that tab appears. Tab switching in

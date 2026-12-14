@@ -3,6 +3,7 @@ import XCTest
     import UIKit
 #endif
 
+@MainActor
 enum UITestDevice {
     static var isPad: Bool {
         #if os(iOS)

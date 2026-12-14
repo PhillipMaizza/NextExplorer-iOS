@@ -2,6 +2,7 @@ import CoreModels
 import Localization
 import XCTest
 
+@MainActor
 struct BrowseScreen {
     let app: XCUIApplication
     func folderNavigationBar(_ name: String) -> XCUIElement {
