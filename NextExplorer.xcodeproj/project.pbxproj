@@ -17,6 +17,9 @@
 		E80D89AA7CA1F709EB94847A /* NextExplorerShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6652671DAD57D5569B1A1A32 /* NextExplorerShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		E8624C8AA364FE7379A0F7E8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5FF97BA8CFEFCFE105D4A96F /* Foundation.framework */; };
 		AA57C0DE00000000000001A3 /* FilesSettings in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE00000000000001A2 /* FilesSettings */; };
+		AA57C0DE0000000000000213 /* CoreModels in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000212 /* CoreModels */; };
+		AA57C0DE0000000000000223 /* Localization in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000222 /* Localization */; };
+		AA57C0DE0000000000000233 /* FilesFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000232 /* FilesFeature */; };
 		AA57C0DE00000000000001B3 /* FilesSupport in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE00000000000001B2 /* FilesSupport */; };
 /* End PBXBuildFile section */
 
@@ -111,6 +114,9 @@
 				76A2406B6FE3D8A7E9E0FB17 /* DesignSystem in Frameworks */,
 				AA57C0DE0000000000000003 /* AppStorageKeys in Frameworks */,
 				AA57C0DE00000000000001B3 /* FilesSupport in Frameworks */,
+				AA57C0DE0000000000000233 /* FilesFeature in Frameworks */,
+				AA57C0DE0000000000000223 /* Localization in Frameworks */,
+				AA57C0DE0000000000000213 /* CoreModels in Frameworks */,
 				AA57C0DE00000000000001A3 /* FilesSettings in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -201,6 +207,9 @@
 				EFD970C42E1F1E6EDE43FC98 /* DesignSystem */,
 				AA57C0DE0000000000000002 /* AppStorageKeys */,
 				AA57C0DE00000000000001B2 /* FilesSupport */,
+				AA57C0DE0000000000000232 /* FilesFeature */,
+				AA57C0DE0000000000000222 /* Localization */,
+				AA57C0DE0000000000000212 /* CoreModels */,
 				AA57C0DE00000000000001A2 /* FilesSettings */,
 			);
 			productName = NextExplorer;
@@ -296,6 +305,7 @@
 				AA57C0DE0000000000000001 /* XCLocalSwiftPackageReference "Packages/AppStorageKeys" */,
 				AA57C0DE00000000000001B1 /* XCLocalSwiftPackageReference "Packages/FilesSupport" */,
 				AA57C0DE00000000000001A1 /* XCLocalSwiftPackageReference "Packages/FilesSettings" */,
+				AA57C0DE0000000000000231 /* XCLocalSwiftPackageReference "Packages/FilesFeature" */,
 				AA57C0DE000000000000010D /* XCLocalSwiftPackageReference "Packages/Localization" */,
 				5042917505AB8B1D53CD5298 /* XCLocalSwiftPackageReference "Packages/ShareExtensionFeature" */,
 			);
@@ -690,6 +700,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -711,6 +722,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -853,6 +865,10 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/FilesSupport;
 		};
+		AA57C0DE0000000000000231 /* XCLocalSwiftPackageReference "Packages/FilesFeature" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/FilesFeature;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -900,6 +916,21 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA57C0DE00000000000001B1 /* XCLocalSwiftPackageReference "Packages/FilesSupport" */;
 			productName = FilesSupport;
+		};
+		AA57C0DE0000000000000212 /* CoreModels */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 974951B43C4BA4F4EB913E77 /* XCLocalSwiftPackageReference "Packages/CoreModels" */;
+			productName = CoreModels;
+		};
+		AA57C0DE0000000000000222 /* Localization */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA57C0DE000000000000010D /* XCLocalSwiftPackageReference "Packages/Localization" */;
+			productName = Localization;
+		};
+		AA57C0DE0000000000000232 /* FilesFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AA57C0DE0000000000000231 /* XCLocalSwiftPackageReference "Packages/FilesFeature" */;
+			productName = FilesFeature;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
