@@ -116,6 +116,7 @@ public struct OfflineTabFeature {
         case shownPinnedPathsChanged([String])
         case deselectAllButtonTapped
         case bulkDeleteButtonTapped
+        case deleteSelectionButtonTapped(Set<LocalDownload.ID>)
         case bulkDeleteCancelled
         case bulkDeleteConfirmed
         case bulkDeleteResponse([LocalDownload.ID])

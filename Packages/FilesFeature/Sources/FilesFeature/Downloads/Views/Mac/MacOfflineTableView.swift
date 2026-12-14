@@ -184,11 +184,7 @@
             } else if downloads.count == 1, let download = downloads.first {
                 store.send(.savedFile(.deleteButtonTapped(download)))
             } else if downloads.count > 1 {
-                store.send(.deselectAllButtonTapped)
-                for download in downloads {
-                    store.send(.itemSelectionToggled(download.id))
-                }
-                store.send(.bulkDeleteButtonTapped)
+                store.send(.deleteSelectionButtonTapped(Set(downloads.map(\.id))))
             }
         }
     }
