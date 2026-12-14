@@ -6,7 +6,7 @@ import Foundation
 /// landed in between, or an app kill before that pass, is cleaned up by the pass at the next launch.
 struct PendingAccountWipes: Sendable {
     var accounts: @Sendable () -> [String]
-    var add: @Sendable (_ accountID: String) -> Void
+    let add: @Sendable (_ accountID: String) -> Void
     var remove: @Sendable (_ accountID: String) -> Void
 }
 

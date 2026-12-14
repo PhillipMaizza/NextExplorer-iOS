@@ -4,7 +4,7 @@ import Keychain
 
 public final class ClientIdentityStore: @unchecked Sendable {
     private struct Record: Codable, Equatable {
-        var pkcs12: Data
+        let pkcs12: Data
         var passphrase: String
         var summary: ClientCertificateSummary
     }

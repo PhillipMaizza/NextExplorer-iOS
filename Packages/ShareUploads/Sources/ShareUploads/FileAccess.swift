@@ -5,7 +5,7 @@ import Foundation
 /// an empty or missing body.
 struct FileAccess: Sendable {
     var ubiquityStatus: @Sendable (URL) -> URLUbiquitousItemDownloadingStatus?
-    var startDownload: @Sendable (URL) throws -> Void
+    let startDownload: @Sendable (URL) throws -> Void
 
     static let live = FileAccess(
         ubiquityStatus: { url in

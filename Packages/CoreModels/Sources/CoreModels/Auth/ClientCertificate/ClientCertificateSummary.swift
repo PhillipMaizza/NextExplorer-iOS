@@ -4,7 +4,7 @@ import NXTFoundation
 /// What the app shows about an installed client certificate. Read once at import time so the
 /// UI never has to decode the PKCS#12 file again.
 public struct ClientCertificateSummary: Equatable, Sendable, Codable {
-    public var subject: String
+    public let subject: String
     public var issuer: String?
     public var expiresAt: Date?
 

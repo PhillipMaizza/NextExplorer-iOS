@@ -93,7 +93,7 @@ struct Manifest: Codable, Equatable {
     /// `SessionCredentials.accountID`: signing that account out cancels the batch.
     var accountID: String
     var destination: String
-    var fileNames: [String]
+    let fileNames: [String]
     /// Each file's envelope, by the same index.
     var envelopes: [String]
     /// Each envelope's content type header (it carries the boundary), so a failed file can be sent again.
@@ -217,11 +217,11 @@ struct FailedUpload: Equatable, Sendable {
 }
 
 struct BatchOutcome: Equatable, Sendable {
-    var batchID: String
+    let batchID: String
     var accountID: String
     var host: String
     var destination: String
-    var uploaded: Int
+    let uploaded: Int
     var failures: [FailedUpload]
 
     var failedNames: [String] {

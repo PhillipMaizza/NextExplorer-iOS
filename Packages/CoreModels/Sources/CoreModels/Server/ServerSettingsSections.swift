@@ -118,8 +118,8 @@ public enum FolderSizeMode: String, CaseIterable, Sendable, Codable {
 /// The folders a background feature (folder sizes, the search index) is told to leave alone.
 /// `environmentExcludedPaths` come from the server's environment and cannot be edited here.
 public struct ExcludedPaths: Equatable, Sendable, Decodable {
-    public var paths: [String]
-    public var environmentPaths: [String]
+    public let paths: [String]
+    public let environmentPaths: [String]
 
     public init(paths: [String] = [], environmentPaths: [String] = []) {
         self.paths = paths
@@ -152,7 +152,7 @@ public struct ExcludedPaths: Equatable, Sendable, Decodable {
 
 public struct SearchIndexSettings: Equatable, Sendable, Decodable {
     public var isEnabled: Bool
-    public var excluded: ExcludedPaths
+    public let excluded: ExcludedPaths
 
     public init(isEnabled: Bool = false, excluded: ExcludedPaths = ExcludedPaths()) {
         self.isEnabled = isEnabled
@@ -172,7 +172,7 @@ public struct SearchIndexSettings: Equatable, Sendable, Decodable {
 
 public struct FolderSizeSettings: Equatable, Sendable, Decodable {
     public var mode: FolderSizeMode
-    public var excluded: ExcludedPaths
+    public let excluded: ExcludedPaths
 
     public init(mode: FolderSizeMode = .off, excluded: ExcludedPaths = ExcludedPaths()) {
         self.mode = mode

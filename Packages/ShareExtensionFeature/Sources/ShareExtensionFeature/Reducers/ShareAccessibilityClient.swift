@@ -9,8 +9,8 @@ import Foundation
 /// What the sheet needs from the system's assistive technologies: whether one is driving the
 /// screen (the sheet then stays longer before it closes) and a spoken announcement of the result.
 struct ShareAccessibilityClient: Sendable {
-    var isAssistiveTechnologyRunning: @Sendable () -> Bool
-    var announce: @Sendable (_ message: String) -> Void
+    let isAssistiveTechnologyRunning: @Sendable () -> Bool
+    let announce: @Sendable (_ message: String) -> Void
 }
 
 /// The accessibility flags belong to the main actor, and the reducer may ask from anywhere.

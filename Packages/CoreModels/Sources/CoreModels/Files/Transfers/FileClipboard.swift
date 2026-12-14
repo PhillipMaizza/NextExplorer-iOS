@@ -6,7 +6,7 @@ public struct FileClipboard: Equatable, Sendable {
     public static let sharedKey = "fileClipboard"
 
     public var items: [FileItem]
-    public var operation: TransferOperation
+    public let operation: TransferOperation
 
     public init(items: [FileItem], operation: TransferOperation) {
         self.items = items

@@ -49,7 +49,7 @@ extension LocalThumbnailStore {
     struct Entry: Codable, Equatable {
         var size: Int64
         var startedAt: Date
-        var jpeg: Data
+        let jpeg: Data
 
         /// Whether the file at the seed's path, of `size` modified at `modified`, is the one that
         /// was uploaded, and the seed is still fresh at `now`.

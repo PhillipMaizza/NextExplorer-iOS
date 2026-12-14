@@ -31,7 +31,7 @@ public struct GridCellView: View {
     /// Favorites grid: a favorite's custom icon, weight + colour in place of the folder glyph.
     var customIcon: Image?
     var customIconTint: Color?
-    var isCustomIconFilled: Bool
+    let isCustomIconFilled: Bool
     /// When set, the picture is the source the preview cover's `.zoom` transition grows from and
     /// shrinks back to.
     var matchedSource: PreviewMatchedSource?

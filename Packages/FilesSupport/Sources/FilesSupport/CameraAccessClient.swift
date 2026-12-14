@@ -2,7 +2,7 @@ import AVFoundation
 import ComposableArchitecture
 
 public struct CameraAccessClient: Sendable {
-    public var resolve: @Sendable () async -> Bool
+    public let resolve: @Sendable () async -> Bool
 
     public init(resolve: @escaping @Sendable () async -> Bool) {
         self.resolve = resolve

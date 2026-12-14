@@ -2,7 +2,7 @@
     import AppKit
 
     struct MacResponderChain {
-        var isSheetInFront: @MainActor () -> Bool
+        let isSheetInFront: @MainActor () -> Bool
         var send: @MainActor (Selector) -> Void
 
         static let live = MacResponderChain(

@@ -2,8 +2,8 @@ import SwiftUI
 
 private struct RoundedFieldModifier: ViewModifier {
     var height: CGFloat
-    var isFocused: Bool
-    var isBordered: Bool
+    let isFocused: Bool
+    let isBordered: Bool
     var cornerRadius: CGFloat
 
     private var borderStyle: AnyShapeStyle {

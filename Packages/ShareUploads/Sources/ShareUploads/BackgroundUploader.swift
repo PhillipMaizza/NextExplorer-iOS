@@ -277,11 +277,11 @@ extension BackgroundUploader: URLSessionTaskDelegate {
 /// What a background session is still running: how many tasks, and which files of the batch they carry.
 struct LiveTasks: Equatable, Sendable {
     var count: Int
-    var indexes: Set<Int>
+    let indexes: Set<Int>
 }
 
 struct UploadTaskSpec: Equatable, Sendable {
-    var index: Int
+    let index: Int
     var request: URLRequest
-    var envelopeURL: URL
+    let envelopeURL: URL
 }

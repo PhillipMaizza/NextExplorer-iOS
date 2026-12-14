@@ -21,7 +21,7 @@ struct ThumbnailRequest: Equatable {
 
 struct ThumbnailLoader: Sendable {
     var states: @Sendable (ThumbnailRequest) -> AsyncStream<ThumbState>
-    var loadDocumentPage: @MainActor @Sendable (
+    let loadDocumentPage: @MainActor @Sendable (
         _ entry: DocumentThumbnailStore.Entry, _ key: String, _ item: FileItem, _ serverURL: URL
     ) -> Void
     var serverLogo: @Sendable (_ url: URL) async -> Data?

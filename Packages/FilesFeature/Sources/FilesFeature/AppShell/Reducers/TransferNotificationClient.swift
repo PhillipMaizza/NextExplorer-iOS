@@ -5,8 +5,8 @@
 
     @DependencyClient
     struct TransferNotificationClient {
-        var requestAuthorization: @MainActor @Sendable () -> Void
-        var post: @MainActor @Sendable (_ title: String, _ body: String) -> Void
+        let requestAuthorization: @MainActor @Sendable () -> Void
+        let post: @MainActor @Sendable (_ title: String, _ body: String) -> Void
     }
 
     extension TransferNotificationClient: DependencyKey {

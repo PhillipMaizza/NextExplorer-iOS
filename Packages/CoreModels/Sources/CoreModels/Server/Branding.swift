@@ -7,8 +7,8 @@ import Foundation
 /// The server also stores `showPoweredBy`; this app has no footer for it, so it's neither
 /// decoded nor sent. `PATCH` merges server side, so omitting a key leaves it untouched.
 public struct Branding: Codable, Equatable, Sendable {
-    public var appName: String
-    public var appLogoUrl: String
+    public let appName: String
+    public let appLogoUrl: String
 
     /// The server's own defaults when nothing has been set (`sanitizeBranding`).
     public static let defaultAppName = "Explorer"

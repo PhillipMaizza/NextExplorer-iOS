@@ -66,8 +66,8 @@ public extension DownloadQueueFeature {
     }
 
     struct FinishSummary: Equatable, Sendable {
-        var savedCount: Int
-        var failedCount: Int
+        let savedCount: Int
+        let failedCount: Int
         var lastSavedURL: URL?
         var photosCount = 0
         var exportURLs: [URL] = []

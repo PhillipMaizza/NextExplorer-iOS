@@ -1,5 +1,5 @@
 public struct KeychainConfiguration: Sendable {
-    var service: String
+    let service: String
     var accessGroup: String?
 
     public init(service: String, accessGroup: String? = nil) {

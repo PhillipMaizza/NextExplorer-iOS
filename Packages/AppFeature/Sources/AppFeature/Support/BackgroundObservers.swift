@@ -3,8 +3,8 @@ import FilesFeature
 import TipJarFeature
 
 struct BackgroundObservers: Sendable {
-    var tipTransactions: @Sendable () async -> Void
-    var uploadNotificationTaps: @Sendable () -> AsyncStream<UploadNotificationTaps.Tap>
+    let tipTransactions: @Sendable () async -> Void
+    let uploadNotificationTaps: @Sendable () -> AsyncStream<UploadNotificationTaps.Tap>
     var sceneBecameActive: @Sendable () async -> Void
 }
 

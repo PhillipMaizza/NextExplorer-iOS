@@ -46,7 +46,7 @@ public struct ClientCertificateFeature {
 
     public struct PendingFile: Equatable, Sendable {
         var name: String
-        var data: Data
+        let data: Data
     }
 
     public enum Presentation: Equatable, Sendable {

@@ -30,7 +30,7 @@ struct DocumentThumbnailCache: Sendable {
     /// `key` uniquely identifies the source file + its content signature; `maxPixel` bounds
     /// the render's longest side; `fileURL` is the local document to draw, or `nil` to read only
     /// an earlier render. Returns `nil` when nothing can draw it.
-    var firstPageImage: @Sendable (
+    let firstPageImage: @Sendable (
         _ key: String, _ maxPixel: CGFloat, _ fileURL: URL?
     ) async -> PlatformImage?
 }

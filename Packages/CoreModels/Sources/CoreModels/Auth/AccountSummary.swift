@@ -13,7 +13,7 @@ public struct AccountSummary: Codable, Equatable, Identifiable, Sendable {
     public var email: String?
     var fullName: String?
     public var isAdmin: Bool
-    public var authMode: AuthMode
+    public let authMode: AuthMode
     public var requireSignIn: RequireSignIn?
     public var isLocked: Bool
 

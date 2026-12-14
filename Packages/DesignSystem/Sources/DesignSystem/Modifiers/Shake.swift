@@ -6,9 +6,9 @@ import SwiftUI
 struct DSShakeEffect: GeometryEffect {
     static let defaultShakeCount: CGFloat = 3
 
-    var travelDistance: CGFloat
-    var numberOfShakes: CGFloat
-    var animatableData: CGFloat
+    let travelDistance: CGFloat
+    let numberOfShakes: CGFloat
+    let animatableData: CGFloat
 
     init(
         travelDistance: CGFloat = .size16,

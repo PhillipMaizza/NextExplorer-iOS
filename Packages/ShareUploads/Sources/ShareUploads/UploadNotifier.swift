@@ -8,9 +8,9 @@ struct UploadNotification: Equatable {
     /// The server's host, so uploads to different accounts can be told apart.
     var subtitle: String
     var body: String
-    var batchID: String
+    let batchID: String
     var accountID: String
-    var failedNames: [String]
+    let failedNames: [String]
     /// The folder the files went to, for a tap to open the app there.
     var destination: String
 
@@ -99,10 +99,10 @@ struct NotificationAuthorization: Sendable {
 
 /// The system notification center, reduced to what uploads use, so tests never touch the real one.
 struct NotificationCenterClient: Sendable {
-    var add: @Sendable (UNNotificationRequest) -> Void
+    let add: @Sendable (UNNotificationRequest) -> Void
     /// Removes the delivered and the pending notifications with these identifiers.
     var remove: @Sendable ([String]) -> Void
-    var setCategories: @Sendable (Set<UNNotificationCategory>) -> Void
+    let setCategories: @Sendable (Set<UNNotificationCategory>) -> Void
 
     static let live = NotificationCenterClient(
         add: { UNUserNotificationCenter.current().add($0) },
@@ -115,7 +115,7 @@ struct NotificationCenterClient: Sendable {
 }
 
 struct UploadNotifier: Sendable {
-    var batchFinished: @Sendable (BatchOutcome) -> Void
+    let batchFinished: @Sendable (BatchOutcome) -> Void
 
     static let live = posting(to: .live)
 

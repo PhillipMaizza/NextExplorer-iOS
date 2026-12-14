@@ -31,8 +31,8 @@ public struct CreateShareLinkFeature {
     @ObservableState
     public struct State: Equatable, ShareRecipientsState {
         var serverURL: URL
-        public var itemName: String
-        public var itemPath: String
+        public let itemName: String
+        public let itemPath: String
         let isDirectory: Bool
         var isWritable: Bool
         var shouldCheckWritability: Bool

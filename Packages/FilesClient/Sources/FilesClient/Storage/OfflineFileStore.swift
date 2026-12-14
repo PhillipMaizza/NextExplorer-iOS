@@ -20,7 +20,7 @@ public struct OfflineFileStore: Sendable {
     public var pinnedRootUsages: @Sendable () -> [OfflinePinnedRootUsage]
     /// Takes one path off the device (manifest + its slots): a pin comes off, and a file or folder kept
     /// through a pinned folder is left out of it while the folder stays pinned.
-    public var removeRoot: @Sendable (_ path: String) -> Void
+    public let removeRoot: @Sendable (_ path: String) -> Void
     /// Prune the slots no pinned root covers any more. Never what the server deleted.
     public var reconcile: @Sendable () -> Void
     /// Every account's offline files. Session boundaries only.
@@ -41,7 +41,7 @@ public struct OfflineFileStore: Sendable {
     /// The metadata a pinned file was saved with, so an item opened with none (a search hit) can match it.
     var copyMetadata: @Sendable (_ path: String) -> OfflineCopyMetadata?
     /// Keeps a pinned folder's listing with its files (written by the offline sync).
-    public var saveListing: @Sendable (_ directory: CachedDirectory) -> Void
+    public let saveListing: @Sendable (_ directory: CachedDirectory) -> Void
     /// A pinned folder's kept listing, for browsing it with no network.
     public var listing: @Sendable (_ path: String) -> CachedDirectory?
 

@@ -8,7 +8,7 @@ import Foundation
 enum BrowseDropHandler {
     struct Resolution: Equatable {
         var actions: [BrowseFeature.Action]
-        var discardedFiles: [URL]
+        let discardedFiles: [URL]
     }
 
     struct Target {

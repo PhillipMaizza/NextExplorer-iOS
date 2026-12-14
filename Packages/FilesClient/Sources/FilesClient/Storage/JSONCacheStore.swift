@@ -19,7 +19,7 @@ public struct CachedPayload: Equatable, Sendable {
 public struct JSONCacheStore: Sendable {
     public var read: @Sendable (_ key: String) -> CachedPayload?
     /// The store stamps `fetchedAt` itself (write time), so callers need no clock dependency.
-    public var write: @Sendable (_ key: String, _ data: Data) -> Void
+    public let write: @Sendable (_ key: String, _ data: Data) -> Void
     public var remove: @Sendable (_ key: String) -> Void
     public var clearAll: @Sendable () -> Void
     public var totalSizeBytes: @Sendable () -> Int64

@@ -139,7 +139,7 @@ extension BrowseFeature.State {
             case dismissed
         }
 
-        var pendingText: String
+        let pendingText: String
         var phase = Phase.asking
     }
 

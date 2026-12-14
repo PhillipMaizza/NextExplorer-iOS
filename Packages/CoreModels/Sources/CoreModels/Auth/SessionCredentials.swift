@@ -4,12 +4,12 @@ import Foundation
 /// reinstall the server's session cookie into `HTTPCookieStorage` on relaunch.
 public struct SessionCredentials: Codable, Equatable, Sendable {
     public var serverBaseURL: URL
-    public var authMode: AuthMode
-    var cookieName: String
+    public let authMode: AuthMode
+    let cookieName: String
     public var cookieValue: String
-    public var cookieDomain: String
-    public var cookiePath: String
-    public var isCookieSecure: Bool
+    public let cookieDomain: String
+    public let cookiePath: String
+    public let isCookieSecure: Bool
     /// `nil` when the server issued a session-scoped cookie with no explicit Expires/Max-Age:
     /// liveness is then determined solely by calling `/api/auth/me`, never by local clock math.
     public var expiresAt: Date?

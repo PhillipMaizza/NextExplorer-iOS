@@ -11,7 +11,7 @@ import Foundation
 /// Only the Mac can: the app registers no URL scheme, and an iPhone or iPad share extension has no
 /// other supported way to launch its app, so there the view shows instructions instead.
 struct OpenAppClient: Sendable {
-    var isAvailable: Bool
+    let isAvailable: Bool
     var open: @Sendable () -> Void
 }
 

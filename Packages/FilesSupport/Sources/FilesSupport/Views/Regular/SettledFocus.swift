@@ -5,7 +5,7 @@ import SwiftUI
 private struct SettledFocus: ViewModifier {
     static let settleInterval: TimeInterval = 0.6
 
-    var isFocused: FocusState<Bool>.Binding
+    let isFocused: FocusState<Bool>.Binding
     let isEditing: () -> Bool
     let onGain: () -> Void
     let onLoss: () -> Void

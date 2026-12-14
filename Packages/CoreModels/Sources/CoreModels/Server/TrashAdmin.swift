@@ -9,7 +9,7 @@ public struct TrashSettings: Equatable, Sendable, Codable {
 
     public var isEnabled: Bool
     public var retentionDays: Int
-    public var maxPercent: Int
+    public let maxPercent: Int
     /// A cap per volume in bytes, `nil` for none. The smaller of the share and the cap applies.
     public var maxBytes: Int?
 
@@ -83,11 +83,11 @@ public struct VersionsSettings: Equatable, Sendable, Codable {
     }
 
     public var isEnabled: Bool
-    public var keepAllHours: Int
-    public var hourlyDays: Int
-    public var dailyDays: Int
-    public var maxPerFile: Int
-    public var sessionCheckpointMinutes: Int
+    public let keepAllHours: Int
+    public let hourlyDays: Int
+    public let dailyDays: Int
+    public let maxPerFile: Int
+    public let sessionCheckpointMinutes: Int
 
     public init(
         isEnabled: Bool = true,

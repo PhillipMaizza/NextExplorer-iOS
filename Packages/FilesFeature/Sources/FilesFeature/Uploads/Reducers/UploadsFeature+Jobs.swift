@@ -24,9 +24,9 @@ public extension UploadsFeature {
     }
 
     struct FinishSummary: Equatable, Sendable {
-        var uploadedCount: Int
-        var failedCount: Int
+        let uploadedCount: Int
+        let failedCount: Int
         var lastDestination: String?
-        var changedPaths: Set<String>
+        let changedPaths: Set<String>
     }
 }

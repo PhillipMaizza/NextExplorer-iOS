@@ -61,8 +61,8 @@ struct EventsRegistration: Sendable {
 }
 
 struct EventsEnvironment: Sendable {
-    var schedule: @Sendable (_ delay: TimeInterval, _ work: @escaping @Sendable () -> Void) -> @Sendable () -> Void
-    var deliver: @Sendable (_ work: @escaping @Sendable () -> Void) -> Void
+    let schedule: @Sendable (_ delay: TimeInterval, _ work: @escaping @Sendable () -> Void) -> @Sendable () -> Void
+    let deliver: @Sendable (_ work: @escaping @Sendable () -> Void) -> Void
 
     static let live = EventsEnvironment(
         schedule: { delay, work in
