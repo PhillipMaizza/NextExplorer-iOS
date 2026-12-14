@@ -14,6 +14,9 @@ let package = Package(
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.0"),
         .package(url: "https://github.com/simonbs/Runestone", from: "0.5.2"),
         .package(url: "https://github.com/simonbs/TreeSitterLanguages", from: "0.1.10"),
+        // Runestone's own tree sitter; the macOS editor drives it directly (Runestone is UIKit only).
+        // Releases follow the Swift toolchain (0.9 shipped with Swift 6.4), cut on a release
+        // branch with a proper semver tag.
         .package(url: "https://github.com/tree-sitter/tree-sitter", .upToNextMinor(from: "0.20.9")),
         .package(url: "https://github.com/apple/swift-markdown", from: "0.9.0"),
     ],
@@ -26,6 +29,8 @@ let package = Package(
                 .product(name: "Dependencies", package: "swift-dependencies"),
                 .product(name: "Markdown", package: "swift-markdown"),
                 .product(name: "Runestone", package: "Runestone", condition: .when(platforms: [.iOS])),
+                // Curated to the code/text kinds `FileTypeIcon`'s badge table already covers:
+                // TreeSitterLanguages has 70+, most of which this app never encounters.
                 .product(
                     name: "TreeSitterJSONRunestone",
                     package: "TreeSitterLanguages",

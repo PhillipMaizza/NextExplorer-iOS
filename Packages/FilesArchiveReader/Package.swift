@@ -18,6 +18,8 @@ let package = Package(
             name: "FilesArchiveReader",
             dependencies: [
                 "CoreModels",
+                // On device listing because the server has no listing only endpoint (`POST
+                // /api/files/zip/extract` fully unpacks to disk).
                 .product(name: "ZIPFoundation", package: "ZIPFoundation"),
                 .product(name: "Unrar", package: "Unrar.swift"),
             ],
