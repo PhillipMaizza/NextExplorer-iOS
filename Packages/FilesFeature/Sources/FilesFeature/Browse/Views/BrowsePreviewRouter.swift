@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesPreview
 import FilesSettings
 import FilesSupport
 import Localization
@@ -111,7 +112,8 @@ struct BrowsePreviewRouter: View {
                     serverURL: store.serverURL,
                     preload: GalleryPreload(itemID: item.id, fileURL: store.previewFileURL, text: store.textContent),
                     actions: actions,
-                    store: store,
+                    chrome: store.gallery,
+                    send: { store.send(.preview(.gallery($0))) },
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -161,7 +163,8 @@ struct BrowsePreviewRouter: View {
                     initialItem: item,
                     serverURL: store.serverURL,
                     actions: actions,
-                    store: store,
+                    chrome: store.gallery,
+                    send: { store.send(.preview(.gallery($0))) },
                     onDismiss: { store.send(.previewDismissed) },
                     onCurrentItemChange: onGalleryItemChange
                 )
@@ -246,7 +249,7 @@ struct BrowsePreviewRouter: View {
     state.preview.previewItem = item
     state.preview.textContent = "Hello"
     state.preview.textPhase = .loaded
-    state.preview.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: "Hello, edited")
+    state.preview.textSaveConflict = BrowsePreviewFeature.State.TextSaveConflict(pendingText: "Hello, edited")
     return BrowsePreviewRouter(
         store: Store(initialState: state) { BrowseFeature() },
         item: item,

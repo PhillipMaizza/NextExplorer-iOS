@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+@testable import FilesPreview
 import FilesSupportTestSupport
 import Foundation
 import Testing
@@ -43,7 +44,7 @@ struct BrowseTextEditorTests {
         }
         await store.receive(\.preview.textSaveResponse) {
             $0.preview.savingTexts = [:]
-            $0.preview.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: text)
+            $0.preview.textSaveConflict = BrowsePreviewFeature.State.TextSaveConflict(pendingText: text)
             $0.preview.textSaveError = FilesClientError.changedOnServer.userMessage
         }
     }
@@ -300,7 +301,7 @@ struct BrowseTextEditorTests {
             $0.preview.textSaveError = nil
         }
         await tapSave(store, "mine again") {
-            $0.preview.textSaveConflict = BrowseFeature.State.TextSaveConflict(pendingText: "mine again")
+            $0.preview.textSaveConflict = BrowsePreviewFeature.State.TextSaveConflict(pendingText: "mine again")
         }
         #expect(attempts.value == 1)
     }

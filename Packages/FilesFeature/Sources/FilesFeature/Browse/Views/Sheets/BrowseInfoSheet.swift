@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesPreview
 import SampleData
 import SwiftUI
 

@@ -4,6 +4,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesPermissions
+import FilesPreview
 import FilesSettings
 import FilesSupport
 import FilesTransfers

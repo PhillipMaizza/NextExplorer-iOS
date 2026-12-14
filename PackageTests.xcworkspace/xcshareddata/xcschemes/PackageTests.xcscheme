@@ -504,6 +504,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesPreviewTests"
+               BuildableName = "FilesPreviewTests"
+               BlueprintName = "FilesPreviewTests"
+               ReferencedContainer = "container:Packages/FilesPreview">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FilesArchiveTests"
                BuildableName = "FilesArchiveTests"
                BlueprintName = "FilesArchiveTests"
@@ -896,6 +910,16 @@
                BuildableName = "FilesTransfersTests"
                BlueprintName = "FilesTransfersTests"
                ReferencedContainer = "container:Packages/FilesTransfers">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesPreviewTests"
+               BuildableName = "FilesPreviewTests"
+               BlueprintName = "FilesPreviewTests"
+               ReferencedContainer = "container:Packages/FilesPreview">
             </BuildableReference>
          </TestableReference>
          <TestableReference

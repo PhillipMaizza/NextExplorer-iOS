@@ -29,6 +29,9 @@
       location = "group:Packages/FilesTransfers">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesPreview">
+   </FileRef>
+   <FileRef
       location = "group:Packages/FilesArchive">
    </FileRef>
    <FileRef

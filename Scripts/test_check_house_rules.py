@@ -88,6 +88,11 @@ class AgnosticViewTests(unittest.TestCase):
         found = lines_of(path, "@Dependency(\\.date) var date", content="struct UploadRow: View {\n}\n")
         self.assertTrue(any("reads a dependency" in line for line in found))
 
+    def test_a_view_in_the_files_preview_package_is_found(self):
+        path = "Packages/FilesPreview/Sources/FilesPreview/Views/Info/FileInfoRow.swift"
+        found = lines_of(path, "@Dependency(\\.date) var date", content="struct FileInfoRow: View {\n}\n")
+        self.assertTrue(any("reads a dependency" in line for line in found))
+
     def test_a_view_in_the_files_trash_package_is_found(self):
         path = "Packages/FilesTrash/Sources/FilesTrash/Views/TrashRow.swift"
         found = lines_of(path, "@Dependency(\\.date) var date", content="struct TrashRow: View {\n}\n")

@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesClient
+    import FilesPreview
     import FilesSupport
     import Localization
     import SampleData
@@ -18,8 +19,6 @@
             case wholeFile
             case summary
 
-            static let byteLimit: Int64 = .init(100 * ByteSize.mebibyte)
-
             init(_ item: FileItem, isSavedOffline: Bool) {
                 guard !item.isDirectory else {
                     self = .folder
@@ -27,7 +26,7 @@
                 }
                 let preview = Self.preview(of: item)
                 let isDownloaded = preview.isFetchedWhole || (preview == .media && !item.isNativelyPlayable)
-                let isTooLarge = isDownloaded && !isSavedOffline && item.size > Self.byteLimit
+                let isTooLarge = isDownloaded && !isSavedOffline && item.size > MacPeekMetrics.byteLimit
                 self = isTooLarge ? .summary : preview
             }
 

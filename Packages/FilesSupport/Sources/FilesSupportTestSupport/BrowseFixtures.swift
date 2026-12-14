@@ -27,6 +27,13 @@ public enum BrowseFixtures {
 }
 
 public enum BrowseTestSupport {
+    public static let serverURL: URL = {
+        guard let url = URL(string: TestHost.exampleURLString) else {
+            preconditionFailure("The test server URL literal is valid")
+        }
+        return url
+    }()
+
     public static let fullAccess = FileAccess(
         canRead: true,
         canWrite: true,

@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import FilesArchive
+    import FilesPreview
     import SwiftUI
 
     struct ArchivePeekPresenter: ViewModifier {

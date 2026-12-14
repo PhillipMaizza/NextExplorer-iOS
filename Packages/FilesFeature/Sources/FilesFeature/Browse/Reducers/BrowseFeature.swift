@@ -5,6 +5,7 @@ import DesignSystem
 import FilesArchive
 import FilesClient
 import FilesPermissions
+import FilesPreview
 import FilesSettings
 import FilesSupport
 import FilesTransfers

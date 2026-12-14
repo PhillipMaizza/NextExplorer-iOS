@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesPreview
 import FilesSettings
 import FilesSupport
 import Foundation
@@ -57,21 +58,6 @@ public extension BrowseFeature.State {
 
         static let fileAction = Self(rawValue: 1 << 0)
         static let bulkAction = Self(rawValue: 1 << 1)
-    }
-
-    struct PreviewTraits: OptionSet, Equatable, Sendable {
-        public let rawValue: Int
-
-        public init(rawValue: Int) {
-            self.rawValue = rawValue
-        }
-
-        /// The open file came from a search hit, not this folder's listing: it can live in another
-        /// folder or be hidden here, so its gallery holds it alone.
-        static let outsideListing = Self(rawValue: 1 << 0)
-        /// The gallery handed a text file to the editor (its Edit button): the cover shows the editor
-        /// for `previewItem` until it closes back to the gallery.
-        static let editing = Self(rawValue: 1 << 1)
     }
 
     var isPersonalSpaceEnabled: Bool {
@@ -186,7 +172,7 @@ public extension BrowseFeature.State {
         preview.previewItem
     }
 
-    internal var previewTraits: PreviewTraits {
+    internal var previewTraits: BrowsePreviewFeature.State.PreviewTraits {
         preview.previewTraits
     }
 
@@ -210,7 +196,7 @@ public extension BrowseFeature.State {
         preview.savingTexts
     }
 
-    internal var textSaveConflict: TextSaveConflict? {
+    internal var textSaveConflict: BrowsePreviewFeature.State.TextSaveConflict? {
         preview.textSaveConflict
     }
 

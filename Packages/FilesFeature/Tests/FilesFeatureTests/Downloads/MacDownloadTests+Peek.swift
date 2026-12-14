@@ -15,7 +15,7 @@ import FilesSupportTestSupport
     extension MacDownloadTests {
         @Test("Peek summarizes archives, binaries, large downloads and large libvlc media unless saved offline")
         func peekSummarizesArchivesBinariesAndLargeDownloads() {
-            let tooLarge = MacPeekContent.Kind.byteLimit + 1
+            let tooLarge = MacPeekMetrics.byteLimit + 1
             let archive = BrowseFixtures.file(TestFile.archive, kind: TestKind.archive, size: 10)
             let binary = BrowseFixtures.file("backup.7z", kind: TestKind.sevenZip, size: 10)
             let movie = BrowseFixtures.file(SampleName.clipMP4, kind: TestKind.video, size: tooLarge)

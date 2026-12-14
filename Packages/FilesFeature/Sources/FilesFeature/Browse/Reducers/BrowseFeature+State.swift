@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesPreview
 import FilesSettings
 import FilesShareLinks
 import FilesSupport
@@ -131,16 +132,6 @@ extension BrowseFeature.State {
 
     var isTextSaveConflictPresented: Bool {
         textSaveConflict?.phase == .asking
-    }
-
-    struct TextSaveConflict: Equatable, Sendable {
-        enum Phase: Equatable, Sendable {
-            case asking
-            case dismissed
-        }
-
-        let pendingText: String
-        var phase = Phase.asking
     }
 
     var isLoadingTextContent: Bool {

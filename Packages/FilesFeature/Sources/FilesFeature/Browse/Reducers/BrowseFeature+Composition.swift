@@ -4,6 +4,7 @@ import DesignSystem
 import FilesArchive
 import FilesClient
 import FilesPermissions
+import FilesPreview
 import FilesSupport
 import FolderPickerFeature
 import Foundation

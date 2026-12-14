@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesPreview
 import FilesSupport
 import Localization
 import SampleData

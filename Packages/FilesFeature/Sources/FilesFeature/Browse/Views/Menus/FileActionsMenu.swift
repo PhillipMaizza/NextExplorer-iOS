@@ -9,6 +9,7 @@ import Localization
 import SwiftUI
 #if os(macOS)
     import AppKit
+    import FilesPreview
 #endif
 
 /// The `…` / long press action menu for one file or folder, shared by the Browse list rows and

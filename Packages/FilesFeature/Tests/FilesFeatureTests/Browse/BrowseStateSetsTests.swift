@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+@testable import FilesPreview
 import FilesSupportTestSupport
 import NXTSwiftUI
 import Testing
@@ -20,7 +21,7 @@ struct BrowseStateSetsTests {
         static let allCapabilities: State.ServerCapabilities = [.personalSpace, .trash, .userVolumes, .versions]
         static let allFacts: State.ListingFacts = [.favoritesLoaded, .cachePaint, .keptOffline]
         static let allWork: State.InFlightWork = [.fileAction, .bulkAction]
-        static let allTraits: State.PreviewTraits = [.outsideListing, .editing]
+        static let allTraits: BrowsePreviewFeature.State.PreviewTraits = [.outsideListing, .editing]
     }
 
     private func roundTrip<Members: OptionSet & Sendable>(

@@ -8,15 +8,6 @@ import Synchronization
 import Testing
 import TestUtils
 
-extension BrowseTestSupport {
-    static let serverURL: URL = {
-        guard let url = URL(string: TestHost.exampleURLString) else {
-            preconditionFailure("The test server URL literal is valid")
-        }
-        return url
-    }()
-}
-
 extension DependencyValues {
     /// Every folder answers with an empty read only listing, no favorites exist and the server
     /// reports no features, so a folder load ends after its two responses and starts nothing else.
