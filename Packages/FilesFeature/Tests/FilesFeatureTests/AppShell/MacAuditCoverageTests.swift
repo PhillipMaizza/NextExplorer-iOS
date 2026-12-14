@@ -2,6 +2,7 @@ import CoreModels
 @testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import TestUtils
 #if os(macOS)
     import AppKit

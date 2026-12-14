@@ -5,6 +5,7 @@ import FilesClient
 import FilesSettings
 import FilesShareLinks
 import FilesSupport
+import FilesTransfers
 import Foundation
 import Localization
 

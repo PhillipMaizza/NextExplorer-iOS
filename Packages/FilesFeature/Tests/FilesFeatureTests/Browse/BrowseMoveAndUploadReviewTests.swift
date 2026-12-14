@@ -5,6 +5,7 @@ import FilesClient
 import FilesSettings
 import FilesSupport
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import FolderPickerFeature
 import Foundation
 import Localization

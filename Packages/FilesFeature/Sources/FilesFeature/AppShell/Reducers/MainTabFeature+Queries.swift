@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesSettings
 import FilesShared
+import FilesTransfers
 import Foundation
 import Localization
 import NetworkClient

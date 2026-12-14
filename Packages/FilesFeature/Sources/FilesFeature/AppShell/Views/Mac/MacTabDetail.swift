@@ -5,6 +5,7 @@
     import FilesSettings
     import FilesShared
     import FilesSupport
+    import FilesTransfers
     import SampleData
     import SwiftUI
 

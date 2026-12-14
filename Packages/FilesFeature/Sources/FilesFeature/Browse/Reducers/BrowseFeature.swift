@@ -7,6 +7,7 @@ import FilesClient
 import FilesPermissions
 import FilesSettings
 import FilesSupport
+import FilesTransfers
 import FolderPickerFeature
 import Foundation
 import NetworkClient

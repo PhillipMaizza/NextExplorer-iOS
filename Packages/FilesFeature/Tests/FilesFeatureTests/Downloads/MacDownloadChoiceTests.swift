@@ -1,5 +1,6 @@
 import CoreModels
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import TestUtils
 #if os(macOS)
     import ComposableArchitecture

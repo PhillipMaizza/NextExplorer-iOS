@@ -4,6 +4,7 @@ import FilesSettings
 import FilesShared
 import FilesSpotlight
 import FilesSupport
+import FilesTransfers
 import FilesTrash
 import Foundation
 import Localization

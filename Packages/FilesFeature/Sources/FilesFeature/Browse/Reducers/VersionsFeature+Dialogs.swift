@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import FolderPickerFeature
 import Foundation
 import Localization

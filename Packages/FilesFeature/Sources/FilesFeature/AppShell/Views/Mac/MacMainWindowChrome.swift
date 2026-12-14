@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesSettings
+    import FilesTransfers
     import Localization
     import SampleData
     import SwiftUI

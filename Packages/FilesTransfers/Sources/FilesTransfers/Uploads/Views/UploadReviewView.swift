@@ -1,0 +1,345 @@
+import ComposableArchitecture
+import CoreModels
+import DesignSystem
+import FilesSettings
+import FilesSupport
+import FolderPickerFeature
+import Foundation
+import Localization
+import PhotosUI
+import SampleData
+import SwiftUI
+
+private enum Constants {
+    static let contentSpacing: CGFloat = .space24
+    static let sectionRowSpacing: CGFloat = .space16
+    static let cellVerticalPadding: CGFloat = .space16
+    static let cellHorizontalPadding: CGFloat = .space16
+    static let rowSpacing: CGFloat = .space12
+    static let horizontalPadding: CGFloat = .space24
+    static let verticalPadding: CGFloat = .space24
+    static let enabledOpacity: Double = 1
+    static let disabledOpacity: Double = .opacityDim
+}
+
+public struct UploadReviewView<Preview: View>: View {
+    @Bindable var store: StoreOf<UploadReviewFeature>
+    let preview: ([URL], [String], Int, @escaping () -> Void) -> Preview
+
+    @State private var photosSelection: [PhotosPickerItem] = []
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    public init(
+        store: StoreOf<UploadReviewFeature>,
+        @ViewBuilder preview: @escaping ([URL], [String], Int, @escaping () -> Void) -> Preview
+    ) {
+        self.store = store
+        self.preview = preview
+    }
+
+    private func rowIcon(_ image: Image) -> some View {
+        image
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Color.secondaryDS)
+            .frame(width: .iconSmall, height: .iconSmall)
+    }
+
+    /// "Add more files": opens the same camera / Photos / Files menu the browse `+` uses,
+    /// streaming the new pick into this same sheet. A clear, dashed outline button that sits
+    /// in the bottom bar above Upload (not a list cell, which would clip its border). Disabled
+    /// mid preparation so two picks can't overlap.
+    private var addMoreButton: some View {
+        UploadSourceMenu(
+            label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
+            picker: $store.picker.sending(\.pickerChanged)
+        )
+        .disabled(store.isPreparing)
+        .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
+    }
+
+    /// The whole sheet as one measured stack (header, the destination + size rows, the file
+    /// list, then the two buttons) so `DSDynamicHeightSheet` sizes to exactly this: no
+    /// per piece height guesses.
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
+            DSSheetHeader(
+                icon: IconKit.upload,
+                title: store.title,
+                closeAccessibilityLabel: L10n.Common.close,
+                leading: isRegularLayout && !store.files.isEmpty
+                    ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
+                    : nil,
+                onClose: { store.send(.cancelButtonTapped) }
+            )
+            if store.isServerConnectionInsecure {
+                DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
+            }
+            if store.skippedCount > 0 {
+                DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
+            }
+            pathAndSizeSection
+            if isRegularLayout, !store.hasDestination {
+                DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
+            }
+            filesSection
+        }
+        .padding(.horizontal, Constants.horizontalPadding)
+        .padding(.top, Constants.verticalPadding)
+        .padding(.bottom, Constants.contentSpacing)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Pinned below the scrolling list so Upload is always reachable, however many files.
+    private var footer: some View {
+        DSSheetFooter {
+            VStack(spacing: Constants.rowSpacing) {
+                addMoreButton
+                DSButton(
+                    L10n.Uploads.reviewUploadButton,
+                    icon: IconKit.upload,
+                    style: .primary,
+                    isLoading: store.isPreparing
+                ) {
+                    store.send(.uploadButtonTapped)
+                }
+                .disabled(!store.canUpload)
+            }
+        }
+    }
+
+    private func infoRow(@ViewBuilder content: () -> some View) -> some View {
+        HStack(spacing: Constants.rowSpacing, content: content)
+            .contentShape(Rectangle())
+    }
+
+    private var pathAndSizeSection: some View {
+        VStack(spacing: Constants.sectionRowSpacing) {
+            Button { store.send(.pathButtonTapped) } label: {
+                infoRow {
+                    rowIcon(IconKit.folder)
+                    Text(L10n.Uploads.reviewSectionPath)
+                        .type(.body2(.regular), style: .primaryOnSurface)
+                    Spacer()
+                    Text(
+                        store.hasDestination
+                            ? (store.destination as NSString).lastPathComponent
+                            : L10n.Uploads.reviewChooseFolder
+                    )
+                    .type(.body2(.regular), style: .secondary)
+                    .lineLimit(1)
+                    IconKit.chevronRight
+                        .resizable().scaledToFit()
+                        .foregroundStyle(Color.secondaryDS)
+                        .frame(width: .iconXSmall, height: .iconXSmall)
+                }
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .tint(.primaryDS)
+
+            Divider()
+
+            infoRow {
+                rowIcon(IconKit.size)
+                Text(L10n.Uploads.reviewSectionSize)
+                    .type(.body2(.regular), style: .primaryOnSurface)
+                Spacer()
+                Text(FileSizeFormat.string(store.totalSize))
+                    .type(.body2(.regular), style: .secondary)
+            }
+        }
+        .padding(.vertical, Constants.cellVerticalPadding)
+        .padding(.horizontal, Constants.cellHorizontalPadding)
+        .frame(maxWidth: .infinity)
+        .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
+    }
+
+    private var filesSection: some View {
+        VStack(alignment: .leading, spacing: Constants.rowSpacing) {
+            DSFieldLabel(L10n.Uploads.reviewSectionFiles)
+            ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
+                UploadFileRow(
+                    file: file,
+                    onPreview: { store.send(.previewChanged(file.id)) },
+                    onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }
+                )
+                if index < store.files.count - 1 {
+                    Divider()
+                }
+            }
+            if store.isPreparing {
+                HStack(spacing: Constants.rowSpacing) {
+                    DSSpinner()
+                    Text(L10n.Uploads.reviewPreparing(store.preparingCount))
+                        .type(.body3(.regular), style: .secondary)
+                }
+                .padding(.vertical, .space4)
+            }
+            if store.isShowingStagingFailure {
+                DSNote(L10n.Uploads.stagingFailed, kind: .error)
+            }
+        }
+        .padding(.top, .space8)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    @ViewBuilder
+    private var sheetBody: some View {
+        #if os(macOS)
+            regularSheet
+        #else
+            if isRegularLayout {
+                regularSheet
+            } else {
+                // The sheet fits its content but never exceeds this fraction of the screen: past that
+                // the file list scrolls and `.large` is a drag away.
+                DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
+                    content
+                } footer: {
+                    footer
+                }
+            }
+        #endif
+    }
+
+    private var regularSheet: some View {
+        RegularUploadReviewSheet(
+            store: store,
+            onAddFiles: { store.send(.pickerChanged(.files)) }
+        )
+    }
+
+    private var isPreviewing: Binding<Bool> {
+        Binding(
+            get: { store.previewedFileID != nil },
+            set: {
+                if !$0 {
+                    store.send(.previewChanged(nil))
+                }
+            }
+        )
+    }
+
+    public var body: some View {
+        sheetBody
+            .task {
+                #if os(macOS)
+                    let asksForFolderFirst = true
+                #else
+                    let asksForFolderFirst = isRegularLayout
+                #endif
+                if asksForFolderFirst, !store.hasDestination, store.folderPicker == nil {
+                    store.send(.pathButtonTapped)
+                }
+            }
+            .interactiveDismissDisabled(!store.files.isEmpty || store.isPreparing)
+            .dsAlert(isShown: store.isConfirmingCancel) {
+                DSAlertSheet(
+                    icon: .delete,
+                    title: L10n.Uploads.discardTitle,
+                    message: L10n.Uploads.discardMessage,
+                    confirmTitle: L10n.Uploads.discardConfirm,
+                    dismissTitle: L10n.Dialog.keepFiles,
+                    role: .destructive,
+                    onConfirm: { store.send(.confirmCancelButtonTapped) },
+                    onDismiss: { store.send(.cancelConfirmationDismissed) }
+                )
+            }
+            .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) { pickerStore in
+                DestinationPickerView(store: pickerStore)
+            }
+            .fullScreenCover(isPresented: isPreviewing) {
+                preview(
+                    store.files.map(\.fileURL),
+                    store.files.map(\.fileName),
+                    store.files.firstIndex(where: { $0.id == store.previewedFileID }) ?? 0
+                ) { store.send(.previewChanged(nil)) }
+            }
+            .modifier(UploadPickers(
+                picker: $store.picker.sending(\.pickerChanged),
+                photosSelection: $photosSelection,
+                onDocumentsPicked: { urls in
+                    guard !urls.isEmpty else { return }
+                    store.send(.stage(.documents(urls)))
+                },
+                onPhotosPicked: { items in
+                    guard !items.isEmpty else { return }
+                    store.send(.stage(.photos(items)))
+                    photosSelection = []
+                },
+                onCameraCaptured: { url in
+                    store.send(.stage(.camera(url)))
+                }
+            ))
+    }
+}
+
+private func previewFile(_ name: String, size: Int64) -> PickedFile {
+    PickedFile(fileURL: URL(fileURLWithPath: "/tmp/\(name)"), fileName: name, size: size)
+}
+
+#Preview("Ready") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        UploadReviewView(
+            store: Store(
+                initialState: UploadReviewFeature.State(
+                    serverURL: SampleServer.exampleURL,
+                    files: [
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
+                        previewFile("itinerary.pdf", size: 180_000),
+                        previewFile(SampleName.notesText, size: 1_200),
+                    ],
+                    startingDestination: "Documents/Trips"
+                )
+            ) { UploadReviewFeature() }
+        ) { _, _, _, _ in EmptyView() }
+    }
+}
+
+#Preview("Preparing") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        UploadReviewView(
+            store: Store(
+                initialState: UploadReviewFeature.State(
+                    serverURL: SampleServer.exampleURL,
+                    startingDestination: "",
+                    preparingCount: 3
+                )
+            ) { UploadReviewFeature() }
+        ) { _, _, _, _ in EmptyView() }
+    }
+}
+
+#Preview("All failed") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        UploadReviewView(
+            store: Store(
+                initialState: {
+                    var state = UploadReviewFeature.State(
+                        serverURL: SampleServer.exampleURL,
+                        startingDestination: SampleName.documents
+                    )
+                    state.staging = .failed
+                    return state
+                }()
+            ) { UploadReviewFeature() }
+        ) { _, _, _, _ in EmptyView() }
+    }
+}
+
+#Preview("HTTP server notice") {
+    Color.clear.sheet(isPresented: .constant(true)) {
+        UploadReviewView(
+            store: Store(
+                initialState: UploadReviewFeature.State(
+                    serverURL: URL(string: "http://192.168.1.50:3000")!,
+                    files: [
+                        previewFile(SampleName.beachJPG, size: 2_400_000),
+                        previewFile(SampleName.notesText, size: 1_200),
+                    ],
+                    startingDestination: "Documents/Trips"
+                )
+            ) { UploadReviewFeature() }
+        ) { _, _, _, _ in EmptyView() }
+    }
+}

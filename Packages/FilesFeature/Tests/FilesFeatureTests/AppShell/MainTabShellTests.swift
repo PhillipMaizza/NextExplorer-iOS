@@ -5,6 +5,7 @@ import FilesClient
 @testable import FilesSettings
 import FilesSupport
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import Foundation
 import Localization
 import NetworkClient

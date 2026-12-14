@@ -5,6 +5,7 @@ import FilesClient
 import FilesFeature
 import FilesSettings
 import FilesSupport
+import FilesTransfers
 import ShareUploads
 
 /// Removes one account's data from every cache while other accounts stay signed in (rule #11): the

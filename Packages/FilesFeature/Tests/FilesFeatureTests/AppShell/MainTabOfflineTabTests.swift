@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSettings
 @testable import FilesShared
+@testable import FilesTransfers
 import Foundation
 import Localization
 import Testing

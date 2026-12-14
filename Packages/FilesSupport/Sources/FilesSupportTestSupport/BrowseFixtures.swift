@@ -44,3 +44,11 @@ public enum BrowseTestSupport {
         canDownload: true
     )
 }
+
+public extension FilesClient {
+    func with(_ change: (inout FilesClient) -> Void) -> FilesClient {
+        var copy = self
+        change(&copy)
+        return copy
+    }
+}

@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesSupport
+    import FilesTransfers
     import Localization
     import SampleData
     import SwiftUI
@@ -72,7 +73,7 @@
                         DownloadQueueView(
                             store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
                             close: dismiss,
-                            activity: activity
+                            activity: activity.queueActivity
                         )
                         .transition(transition(.downloads, isActive: activity.isActive, in: proxy))
                     case nil:

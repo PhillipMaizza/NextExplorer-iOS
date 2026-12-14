@@ -45,14 +45,6 @@ extension DependencyValues {
     }
 }
 
-extension FilesClient {
-    func with(_ change: (inout FilesClient) -> Void) -> FilesClient {
-        var copy = self
-        change(&copy)
-        return copy
-    }
-}
-
 /// Holds every caller of one fake endpoint until the test lets that call through, numbered in the
 /// order the calls arrived. Calls that overlap on the same endpoint then answer in an order the
 /// test chooses, and `arrival(_:)` tells the test a call is parked before it relies on its number.

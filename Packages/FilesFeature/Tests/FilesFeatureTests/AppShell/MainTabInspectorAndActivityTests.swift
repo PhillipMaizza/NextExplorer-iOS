@@ -3,6 +3,7 @@ import CoreModels
 @testable import FilesFeature
 import FilesSettings
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import Foundation
 import Testing
 import TestUtils

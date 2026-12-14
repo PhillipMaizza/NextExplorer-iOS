@@ -3,6 +3,7 @@
     import CoreModels
     import DesignSystem
     import FilesSupport
+    import FilesTransfers
     import SwiftUI
 
     struct PadBrowseChrome: ViewModifier {

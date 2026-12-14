@@ -26,6 +26,9 @@
       location = "group:Packages/FilesTrash">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesTransfers">
+   </FileRef>
+   <FileRef
       location = "group:Packages/FilesArchive">
    </FileRef>
    <FileRef

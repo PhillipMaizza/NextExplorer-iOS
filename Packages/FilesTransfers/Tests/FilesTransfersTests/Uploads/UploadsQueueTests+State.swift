@@ -1,0 +1,46 @@
+import ComposableArchitecture
+import CoreModels
+import FilesSupport
+@testable import FilesTransfers
+import Foundation
+import Localization
+import Testing
+import TestUtils
+
+extension UploadsQueueTests {
+    @Test(
+        "Clear and Clear Completed are offered only when a job is finished, and only completed ones count",
+        arguments: [
+            ([TransferJobStatus](), false, false),
+            ([.queued, .running], false, false),
+            ([.failed("x")], true, false),
+            ([.interrupted("x")], true, false),
+            ([.queued, .failed("x"), .completed], true, true),
+        ]
+    )
+    func finishedJobsDecideWhatCanBeCleared(statuses: [TransferJobStatus], clearable: Bool, completed: Bool) {
+        let state = state(statuses.enumerated().map { job("f\($0.offset).txt", $0.offset, $0.element) })
+
+        #expect(state.hasClearableJobs == clearable)
+        #expect(state.hasCompletedJobs == completed)
+    }
+
+    @Test("The bar names the one file in flight, and counts the rest once several are left")
+    func theBarTitleNamesOneFileOrCountsMany() {
+        #expect(state([job("a.txt", 0, .running)]).barTitle == L10n.Uploads.barTitleOne("a.txt"))
+        #expect(state([job("a.txt", 0, .running), job("b.txt", 1, .queued)]).barTitle == L10n.Uploads.barTitleMany(2))
+        #expect(state([job("a.txt", 0, .queued)]).barTitle == L10n.Uploads.barTitleMany(1))
+        #expect(state([job("a.txt", 0, .completed), job("b.txt", 1, .running)]).barTitle
+            == L10n.Uploads.barTitleOne("b.txt"))
+    }
+
+    @Test("Overall progress is the finished files plus the file in flight, over every file")
+    func overallProgressCountsFinishedFilesAndTheFileInFlight() {
+        #expect(state([]).overallProgress == nil)
+
+        var flying = job("b.txt", 1, .running)
+        flying.progress = 0.5
+        let half = state([job("a.txt", 0, .completed), flying, job("c.txt", 2, .queued), job("d.txt", 3, .queued)])
+        #expect(half.overallProgress == 0.375)
+    }
+}
