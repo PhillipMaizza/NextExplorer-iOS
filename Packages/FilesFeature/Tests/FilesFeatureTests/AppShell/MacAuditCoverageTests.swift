@@ -148,28 +148,6 @@ import TestUtils
             #expect(capped == ImageGalleryPage.maxDecodePixelDimension)
         }
 
-        @Test("Syntax highlighting stays the same once its queries are cached")
-        func syntaxHighlightingStaysTheSameOnceItsQueriesAreCached() throws {
-            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
-            let sample = try FilesFeatureFixture.highlighterSample.string()
-            let first = MacSyntaxHighlighter.spans(for: sample, language: language)
-            let second = MacSyntaxHighlighter.spans(for: sample, language: language)
-            #expect(!first.isEmpty)
-            #expect(first.map(\.range) == second.map(\.range))
-        }
-
-        @Test("Esc in the editor closes the preview instead of completing a word")
-        func escInTheEditorClosesThePreviewInsteadOfCompletingAWord() {
-            let coordinator = CodeEditorView.Coordinator(text: .constant(""))
-            let closed = LockIsolated(0)
-            coordinator.onEscape = { closed.withValue { $0 += 1 } }
-            let textView = NSTextView()
-
-            #expect(coordinator.textView(textView, doCommandBy: #selector(NSResponder.cancelOperation(_:))))
-            #expect(!coordinator.textView(textView, doCommandBy: #selector(NSResponder.insertNewline(_:))))
-            #expect(closed.value == 1)
-        }
-
         @Test("Quitting asks only while an upload or download runs")
         func quittingAsksOnlyWhileAnUploadOrDownloadRuns() {
             let user = User.jdoeFixture

@@ -1,11 +1,11 @@
 #if os(macOS)
-    @testable import FilesFeature
+    @testable import FilesTextViewer
     import Foundation
     import Testing
     import TestUtils
 
     struct PrettyTextTests {
-        private func text(_ fixture: FilesFeatureFixture) throws -> String {
+        private func text(_ fixture: FilesTextViewerFixture) throws -> String {
             try fixture.string().trimmingCharacters(in: .newlines)
         }
 
@@ -13,14 +13,18 @@
             "Compact JSON is indented in its own key order, strings and escaped quotes untouched, whatever the kind's case",
             arguments: [
                 (
-                    FilesFeatureFixture.prettyCompact,
-                    FilesFeatureFixture.prettyCompactLaidOut,
+                    FilesTextViewerFixture.prettyCompact,
+                    FilesTextViewerFixture.prettyCompactLaidOut,
                     TestKind.json.uppercased()
                 ),
                 (.prettyEscaped, .prettyEscapedLaidOut, TestKind.json),
             ]
         )
-        func compactJSONIsIndented(compact: FilesFeatureFixture, laidOut: FilesFeatureFixture, kind: String) throws {
+        func compactJSONIsIndented(
+            compact: FilesTextViewerFixture,
+            laidOut: FilesTextViewerFixture,
+            kind: String
+        ) throws {
             #expect(try PrettyText.format(text(compact), kind: kind) == text(laidOut))
         }
 

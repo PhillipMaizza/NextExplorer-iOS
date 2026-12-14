@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import FilesClient
 @testable import FilesFeature
+import FilesTextViewer
 import Foundation
 import Testing
 import TestUtils

@@ -1,4 +1,4 @@
-@testable import FilesFeature
+@testable import FilesTextViewer
 import Testing
 
 struct MarkdownRendererTests {

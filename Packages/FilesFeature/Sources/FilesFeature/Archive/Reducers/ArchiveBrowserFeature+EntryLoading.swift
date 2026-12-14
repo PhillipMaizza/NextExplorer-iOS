@@ -3,6 +3,7 @@ import CoreGraphics
 import CoreModels
 import FilesClient
 import FilesSupport
+import FilesTextViewer
 import Foundation
 import ShareUploads
 

@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesSupport
+import FilesTextViewer
 import SampleData
 import SwiftUI
 

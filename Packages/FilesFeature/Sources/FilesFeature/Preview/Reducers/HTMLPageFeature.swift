@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import FilesTextViewer
 import Foundation
 import WebKit
 

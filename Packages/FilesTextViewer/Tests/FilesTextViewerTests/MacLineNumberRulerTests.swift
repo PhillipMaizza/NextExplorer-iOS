@@ -1,5 +1,5 @@
 #if os(macOS)
-    @testable import FilesFeature
+    @testable import FilesTextViewer
     import Testing
 
     struct MacLineNumberRulerTests {

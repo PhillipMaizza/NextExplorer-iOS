@@ -2,6 +2,7 @@
     import AppStorageKeys
     import CoreModels
     import DesignSystem
+    import FilesTextViewer
     import Localization
     import SwiftUI
 

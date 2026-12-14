@@ -1,4 +1,4 @@
-@testable import FilesFeature
+@testable import FilesTextViewer
 import Foundation
 import Testing
 import TestUtils

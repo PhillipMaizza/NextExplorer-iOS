@@ -1,8 +1,8 @@
 import DesignSystem
 import Markdown
 
-enum MarkdownRenderer {
-    static func html(from markdown: String) -> String {
+public enum MarkdownRenderer {
+    public static func html(from markdown: String) -> String {
         """
         <!DOCTYPE html>
         <html>

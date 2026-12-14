@@ -2,6 +2,7 @@
     import CoreModels
     import DesignSystem
     import FilesSupport
+    import FilesTextViewer
     import Localization
     import SwiftUI
 

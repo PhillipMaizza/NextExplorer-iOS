@@ -1,5 +1,5 @@
 #if os(macOS)
-    @testable import FilesFeature
+    @testable import FilesTextViewer
     import Foundation
     import Testing
     import TestUtils
@@ -29,6 +29,16 @@
             let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
             let huge = String(repeating: "1", count: MacSyntaxHighlighter.maxHighlightedLength + 1)
             #expect(MacSyntaxHighlighter.spans(for: huge, language: language).isEmpty)
+        }
+
+        @Test("Syntax highlighting stays the same once its queries are cached")
+        func syntaxHighlightingStaysTheSameOnceItsQueriesAreCached() throws {
+            let language = try #require(MacSyntaxLanguage.forKind(TestKind.json))
+            let sample = try FilesTextViewerFixture.highlighterSample.string()
+            let first = MacSyntaxHighlighter.spans(for: sample, language: language)
+            let second = MacSyntaxHighlighter.spans(for: sample, language: language)
+            #expect(!first.isEmpty)
+            #expect(first.map(\.range) == second.map(\.range))
         }
     }
 #endif

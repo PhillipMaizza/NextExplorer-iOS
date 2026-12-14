@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesTextViewer
 import FolderPickerFeature
 import Localization
 import NXTSwiftUI

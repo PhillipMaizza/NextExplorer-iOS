@@ -13,7 +13,7 @@
     /// macOS counterpart of the Runestone backed editor: Runestone is UIKit only, so the Mac uses a
     /// monospaced `NSTextView` with the same inputs, colored by `MacSyntaxHighlighter` running the
     /// same tree sitter grammars off the main actor.
-    struct CodeEditorView: NSViewRepresentable {
+    public struct CodeEditorView: NSViewRepresentable {
         let kind: String
         @Binding var text: String
         let isEditable: Bool
@@ -21,7 +21,14 @@
         /// preview's Close (and its save prompt) never heard it.
         var onEscape: (() -> Void)?
 
-        func makeNSView(context: Context) -> NSScrollView {
+        public init(kind: String, text: Binding<String>, isEditable: Bool, onEscape: (() -> Void)? = nil) {
+            self.kind = kind
+            _text = text
+            self.isEditable = isEditable
+            self.onEscape = onEscape
+        }
+
+        public func makeNSView(context: Context) -> NSScrollView {
             let scrollView = NSScrollView()
             scrollView.userInterfaceLayoutDirection = .leftToRight
             scrollView.drawsBackground = false
@@ -61,7 +68,7 @@
             return scrollView
         }
 
-        func updateNSView(_ scrollView: NSScrollView, context: Context) {
+        public func updateNSView(_ scrollView: NSScrollView, context: Context) {
             guard let textView = scrollView.documentView as? NSTextView else { return }
             let becameEditable = isEditable && !textView.isEditable
             textView.isEditable = isEditable
@@ -95,17 +102,17 @@
             storage.addAttributes(attributes, range: NSRange(location: 0, length: storage.length))
         }
 
-        func makeCoordinator() -> Coordinator {
+        public func makeCoordinator() -> Coordinator {
             Coordinator(text: $text)
         }
 
         /// A closed editor stops any pending rehighlight rather than parsing text nobody sees.
-        static func dismantleNSView(_: NSScrollView, coordinator: Coordinator) {
+        public static func dismantleNSView(_: NSScrollView, coordinator: Coordinator) {
             coordinator.cancelHighlighting()
         }
 
         @MainActor
-        final class Coordinator: NSObject, NSTextViewDelegate {
+        public final class Coordinator: NSObject, NSTextViewDelegate {
             private let text: Binding<String>
             var lastReportedText: String
             var onEscape: (() -> Void)?
@@ -128,13 +135,13 @@
                 highlight(after: nil)
             }
 
-            func textView(_: NSTextView, doCommandBy selector: Selector) -> Bool {
+            public func textView(_: NSTextView, doCommandBy selector: Selector) -> Bool {
                 guard selector == #selector(NSResponder.cancelOperation(_:)), let onEscape else { return false }
                 onEscape()
                 return true
             }
 
-            func textDidChange(_ notification: Notification) {
+            public func textDidChange(_ notification: Notification) {
                 guard let textView = notification.object as? NSTextView else { return }
                 lastReportedText = textView.string
                 text.wrappedValue = textView.string

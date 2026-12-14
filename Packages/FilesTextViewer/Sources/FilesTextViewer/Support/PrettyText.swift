@@ -2,7 +2,7 @@
     import Foundation
     import NXTFoundation
 
-    enum PrettyText {
+    public enum PrettyText {
         private enum Format {
             case json
             case xml
@@ -19,7 +19,7 @@
         private static let indent = "  "
         private static let crampedLineGrowth = 2
 
-        static func format(_ text: String, kind: String) -> String? {
+        public static func format(_ text: String, kind: String) -> String? {
             guard let format = Format(kind: kind) else { return nil }
             let formatted = switch format {
             case .json: json(text)

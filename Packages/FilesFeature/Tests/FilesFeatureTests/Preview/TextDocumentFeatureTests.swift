@@ -1,5 +1,6 @@
 import ComposableArchitecture
 @testable import FilesFeature
+import FilesTextViewer
 import Testing
 
 @Suite(.isolatedDependencies)

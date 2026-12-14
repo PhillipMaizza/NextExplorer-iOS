@@ -8,6 +8,9 @@
       location = "group:Packages/FilesArchiveReader">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesTextViewer">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

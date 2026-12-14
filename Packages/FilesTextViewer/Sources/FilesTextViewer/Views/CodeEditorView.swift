@@ -1,4 +1,5 @@
 #if os(iOS)
+    import DesignSystem
     import Runestone
     import SwiftUI
     import TreeSitterBashRunestone
@@ -59,7 +60,7 @@
     /// Wraps Runestone's `TextView` (a `UIScrollView` subclass, not a `UITextView`) to get real
     /// tree sitter syntax highlighting for code/text kinds; plain SwiftUI `TextEditor` has no
     /// concept of syntax highlighting at all.
-    struct CodeEditorView: UIViewRepresentable {
+    public struct CodeEditorView: UIViewRepresentable {
         let kind: String
         @Binding var text: String
         let isEditable: Bool
@@ -68,7 +69,21 @@
         /// A tap while reading (the gallery shows and hides its bars); editing keeps taps for the cursor.
         var onTap: (() -> Void)?
 
-        func makeUIView(context: Context) -> TextView {
+        public init(
+            kind: String,
+            text: Binding<String>,
+            isEditable: Bool,
+            contentInsets: UIEdgeInsets = .zero,
+            onTap: (() -> Void)? = nil
+        ) {
+            self.kind = kind
+            _text = text
+            self.isEditable = isEditable
+            self.contentInsets = contentInsets
+            self.onTap = onTap
+        }
+
+        public func makeUIView(context: Context) -> TextView {
             let view = TextView()
             view.semanticContentAttribute = .forceLeftToRight
             view.contentInsetAdjustmentBehavior = .never
@@ -90,7 +105,7 @@
             return view
         }
 
-        func updateUIView(_ uiView: TextView, context: Context) {
+        public func updateUIView(_ uiView: TextView, context: Context) {
             context.coordinator.onTap = onTap
             uiView.isEditable = isEditable
             if uiView.contentInset != contentInsets {
@@ -106,7 +121,7 @@
             context.coordinator.applyDocument(text: text, kind: kind, to: uiView)
         }
 
-        func makeCoordinator() -> Coordinator {
+        public func makeCoordinator() -> Coordinator {
             Coordinator(text: $text)
         }
 
@@ -125,7 +140,7 @@
         }
 
         @MainActor
-        final class Coordinator: NSObject, TextViewDelegate, UIGestureRecognizerDelegate {
+        public final class Coordinator: NSObject, TextViewDelegate, UIGestureRecognizerDelegate {
             private let text: Binding<String>
             /// The text the editor last held after an apply or a user edit. `updateUIView` compares
             /// against this to tell an external content change (reapply) from its own echoed edit
@@ -147,7 +162,7 @@
             }
 
             /// Runestone's own taps (selection, links) and the host's still run beside this one.
-            nonisolated func gestureRecognizer(
+            public nonisolated func gestureRecognizer(
                 _: UIGestureRecognizer,
                 shouldRecognizeSimultaneouslyWith _: UIGestureRecognizer
             ) -> Bool {
@@ -198,7 +213,7 @@
             /// annotate it `@MainActor`), so a `@MainActor` method can't satisfy it directly:
             /// but UIKit only ever calls delegate methods on the main thread, so hopping in with
             /// `assumeIsolated` is safe and lets us still touch the main actor isolated `text`.
-            nonisolated func textViewDidChange(_ textView: TextView) {
+            public nonisolated func textViewDidChange(_ textView: TextView) {
                 MainActor.assumeIsolated {
                     // Ignore the change callbacks Runestone fires while we apply a document (and any
                     // it emits during a scroll relayout): only a real user edit should flow back into
