@@ -61,6 +61,26 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
         self.chrome = chrome
     }
 
+    init(
+        stage: PlayerChromeStage,
+        url: URL,
+        isVideo: Bool,
+        isAudio: Bool,
+        @ViewBuilder artwork: () -> Artwork,
+        @ViewBuilder chrome: @escaping (AnyView) -> Chrome
+    ) {
+        self.init(
+            url: url,
+            isVideo: isVideo,
+            isAudio: isAudio,
+            cookies: { _ in [] },
+            isStreamBlocked: { _ in false },
+            artwork: artwork,
+            chrome: chrome
+        )
+        _stage = State(initialValue: stage)
+    }
+
     private var playerStack: some View {
         ZStack {
             Color.black.ignoresSafeArea()
