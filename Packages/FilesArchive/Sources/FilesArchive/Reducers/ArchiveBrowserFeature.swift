@@ -102,12 +102,14 @@ public struct ArchiveBrowserFeature {
         case closed
     }
 
-    private enum CancelID: Hashable {
+    enum CancelID: Hashable {
         case source
         case level
         case entry
         case text
+        case thumbnails
         case thumbnail(String)
+        case asset
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -198,6 +200,7 @@ public struct ArchiveBrowserFeature {
                     await send(.thumbnailLoaded(path: entry.path, thumbnail))
                 }
                 .cancellable(id: CancelID.thumbnail(entry.path), cancelInFlight: true)
+                .cancellable(id: CancelID.thumbnails)
 
             case let .thumbnailLoaded(path, thumbnail):
                 state.thumbnails[path] = thumbnail
@@ -234,10 +237,7 @@ public struct ArchiveBrowserFeature {
 
             case .closed:
                 let cancels = Effect<Action>.merge(
-                    .cancel(id: CancelID.source),
-                    .cancel(id: CancelID.level),
-                    .cancel(id: CancelID.entry),
-                    .cancel(id: CancelID.text)
+                    [CancelID.source, .level, .entry, .text, .thumbnails, .asset].map { .cancel(id: $0) }
                 )
                 let scratch = Self.scratchDirectory(for: state.archive)
                 let sessionScratchStore = sessionScratchStore

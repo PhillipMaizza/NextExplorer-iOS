@@ -139,6 +139,25 @@ struct ArchivePreviewLoadingTests {
         #expect(removed.value == [scratch])
     }
 
+    @Test("Closing the browser drops a thumbnail download still running")
+    func closingDropsTheThumbnailInFlight() async {
+        let gate = AsyncGate()
+        let store = TestStore(initialState: state()) {
+            ArchiveBrowserFeature()
+        } withDependencies: {
+            $0.sessionScratchStore.remove = { _ in }
+            $0.filesClient.downloadArchiveEntry = { _, _, _ in
+                try await gate.wait()
+                throw FilesClientError.sessionExpired
+            }
+        }
+
+        await store.send(.thumbnailRequested(entry(TestFile.photo, size: 10)))
+        await store.send(.closed)
+        gate.open()
+        await store.finish()
+    }
+
     private static func eightPixelImage() -> CGImage {
         CGContext(
             data: nil, width: 8, height: 8, bitsPerComponent: 8, bytesPerRow: 0,
