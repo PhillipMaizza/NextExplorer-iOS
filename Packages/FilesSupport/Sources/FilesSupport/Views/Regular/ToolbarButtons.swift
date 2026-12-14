@@ -34,13 +34,13 @@ public extension ButtonStyle where Self == ToolbarCircleButtonStyle {
     }
 }
 
-public extension ToolbarContent {
-    @ToolbarContentBuilder
-    func plainToolbarItem() -> some ToolbarContent {
+public extension View {
+    @ViewBuilder
+    func plainToolbarItem(placement: ToolbarItemPlacement, @ViewBuilder content: () -> some View) -> some View {
         if #available(iOS 26.0, macOS 26.0, *) {
-            sharedBackgroundVisibility(.hidden)
+            toolbar { ToolbarItem(placement: placement, content: content).sharedBackgroundVisibility(.hidden) }
         } else {
-            self
+            toolbar { ToolbarItem(placement: placement, content: content) }
         }
     }
 }
