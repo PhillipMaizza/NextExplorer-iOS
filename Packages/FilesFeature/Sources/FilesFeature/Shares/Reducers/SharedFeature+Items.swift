@@ -35,10 +35,6 @@ public extension SharedFeature {
         }
     }
 
-    typealias Person = SharePerson
-    typealias ExpiryNotice = ShareExpiryNotice
-    typealias ShareBadge = FilesShareLinks.ShareBadge
-
     /// A shared file or folder with every share on it. By me groups shares of the same path;
     /// With me has no path, so each share is its own item.
     struct Item: Equatable, Identifiable, Sendable {
@@ -106,7 +102,7 @@ public extension SharedFeature.State {
         filters[segment] ?? .all
     }
 
-    func expiryNotice(for share: Share) -> SharedFeature.ExpiryNotice? {
+    func expiryNotice(for share: Share) -> ShareExpiryNotice? {
         guard let expiresAt = share.expiresAt else { return nil }
         if expiresAt <= now {
             return .expired
@@ -309,18 +305,18 @@ public extension SharedFeature.State {
         )
     }
 
-    private func badge(for share: Share, segment: SharedFeature.Segment) -> SharedFeature.ShareBadge {
-        let people: [SharedFeature.Person]
+    private func badge(for share: Share, segment: SharedFeature.Segment) -> ShareBadge {
+        let people: [SharePerson]
         let unnamed: Int
         if segment == .withMe {
-            people = [SharedFeature.Person(id: share.ownerId, name: sharedByLabel(for: share))]
+            people = [SharePerson(id: share.ownerId, name: sharedByLabel(for: share))]
             unnamed = 0
         } else {
             let ids = share.sharingType == .users ? share.permittedUserIds ?? [] : []
-            people = ids.compactMap { id in userNames[id].map { SharedFeature.Person(id: id, name: $0) } }
+            people = ids.compactMap { id in userNames[id].map { SharePerson(id: id, name: $0) } }
             unnamed = ids.count - people.count
         }
-        return SharedFeature.ShareBadge(
+        return ShareBadge(
             id: share.id,
             isAnyone: segment == .byMe && share.sharingType == .anyone,
             people: people,

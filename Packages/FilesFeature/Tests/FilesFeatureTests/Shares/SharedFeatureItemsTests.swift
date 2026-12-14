@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+import FilesShareLinks
 import Foundation
 import Localization
 import Testing
@@ -115,7 +116,7 @@ struct SharedFeatureItemsTests {
         let items = state(withMe: [first, second]).items(for: .withMe)
 
         #expect(items.map(\.id) == ["w1", "w2"])
-        #expect(items[0].badges[0].people == [SharedFeature.Person(id: "u1", name: "Anna Moreau")])
+        #expect(items[0].badges[0].people == [SharePerson(id: "u1", name: "Anna Moreau")])
         #expect(items[1].badges[0].people[0].name == state().sharedByLabel(for: second))
         #expect(items.allSatisfy { $0.location == nil })
     }

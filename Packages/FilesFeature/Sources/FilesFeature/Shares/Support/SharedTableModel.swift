@@ -50,7 +50,7 @@ struct SharedTableModel {
         row.child.map(state.isExpired) ?? row.item.isExpired
     }
 
-    func badges(for row: SharedTableRow) -> [SharedFeature.ShareBadge] {
+    func badges(for row: SharedTableRow) -> [ShareBadge] {
         guard let child = row.child else { return row.item.badges }
         return row.item.badges.filter { $0.id == child.id }
     }

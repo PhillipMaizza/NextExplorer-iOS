@@ -165,7 +165,7 @@ public struct FavoritesFeature {
         /// The links the user shares, for the inspector's rows; nil until they load or when they fail.
         var sharedLinks: [Share]?
         /// Bumped when a link is created or changed anywhere, so the inspector reads them again.
-        @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
+        @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
         @Presents var shareLink: CreateShareLinkFeature.State?
 
         public var infoErrorMessage: String? {

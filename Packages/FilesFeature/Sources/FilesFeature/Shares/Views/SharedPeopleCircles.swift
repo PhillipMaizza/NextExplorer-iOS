@@ -19,12 +19,12 @@ private enum Constants {
 /// person as a circle with their name under it, the last name on its own line. A recipient whose
 /// name has not resolved shows as Someone. Past ten, an accent circle shows everyone or folds back.
 struct SharedPeopleCircles: View {
-    let badge: SharedFeature.ShareBadge
+    let badge: ShareBadge
 
     @State private var disclosure = DisclosureState.collapsed
 
     /// Named people first, then one entry per unresolved recipient.
-    private var entries: [SharedFeature.Person?] {
+    private var entries: [SharePerson?] {
         badge.people.map(Optional.some) + Array(repeating: nil, count: badge.unnamedCount)
     }
 
@@ -122,7 +122,7 @@ struct SharedPeopleCircles: View {
 }
 
 @MainActor
-private func peoplePreview(_ badge: SharedFeature.ShareBadge) -> some View {
+private func peoplePreview(_ badge: ShareBadge) -> some View {
     SharedPeopleCircles(badge: badge)
         .padding()
         .background(Color.backgroundSecondary)
@@ -131,15 +131,15 @@ private func peoplePreview(_ badge: SharedFeature.ShareBadge) -> some View {
 }
 
 #Preview("People: anyone") {
-    peoplePreview(SharedFeature.ShareBadge(id: "a", isAnyone: true, people: [], unnamedCount: 0, expiry: nil))
+    peoplePreview(ShareBadge(id: "a", isAnyone: true, people: [], unnamedCount: 0, expiry: nil))
 }
 
 #Preview("People: named and unresolved") {
-    peoplePreview(SharedFeature.ShareBadge(
+    peoplePreview(ShareBadge(
         id: "p",
         isAnyone: false,
         people: Share.previewShareableUsers.prefix(6).map {
-            SharedFeature.Person(id: $0.id, name: $0.displayLabel)
+            SharePerson(id: $0.id, name: $0.displayLabel)
         },
         unnamedCount: 2,
         expiry: nil
@@ -147,10 +147,10 @@ private func peoplePreview(_ badge: SharedFeature.ShareBadge) -> some View {
 }
 
 #Preview("People: dark") {
-    peoplePreview(SharedFeature.ShareBadge(
+    peoplePreview(ShareBadge(
         id: "d",
         isAnyone: false,
-        people: [SharedFeature.Person(id: "u4", name: "Jonas Keller")],
+        people: [SharePerson(id: "u4", name: "Jonas Keller")],
         unnamedCount: 0,
         expiry: nil
     ))
@@ -158,10 +158,10 @@ private func peoplePreview(_ badge: SharedFeature.ShareBadge) -> some View {
 }
 
 #Preview("People: more than ten") {
-    peoplePreview(SharedFeature.ShareBadge(
+    peoplePreview(ShareBadge(
         id: "m",
         isAnyone: false,
-        people: (1 ... 14).map { SharedFeature.Person(id: "u\($0)", name: "Person \($0)") },
+        people: (1 ... 14).map { SharePerson(id: "u\($0)", name: "Person \($0)") },
         unnamedCount: 1,
         expiry: nil
     ))

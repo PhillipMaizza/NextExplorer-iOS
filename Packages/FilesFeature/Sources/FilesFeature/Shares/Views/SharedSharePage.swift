@@ -42,7 +42,7 @@ struct SharedSharePage: View {
         SharedShareFacts(share: share, notice: store.state.expiryNotice(for: share), dateFormat: dateFormat)
     }
 
-    private var badge: SharedFeature.ShareBadge? {
+    private var badge: ShareBadge? {
         item.badges.first { $0.id == share.id }
     }
 

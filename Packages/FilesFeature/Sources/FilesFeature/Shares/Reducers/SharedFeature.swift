@@ -48,10 +48,6 @@ public struct SharedFeature {
         }
     }
 
-    public static let revisionKey = ShareLinksRevision.key
-
-    public typealias EditPopover = ShareEditKind
-
     @ObservableState
     public struct State: Equatable {
         public var serverURL: URL
@@ -95,7 +91,7 @@ public struct SharedFeature {
         /// reads as expired until the view's `TimelineView` sends the first real `now`, which
         /// it does immediately on appear. A non `Date()` default keeps `State()` deterministic.
         public var now: Date = .distantPast
-        @Shared(.inMemory(SharedFeature.revisionKey)) public var externalRevision = 0
+        @Shared(.inMemory(ShareLinksRevision.key)) public var externalRevision = 0
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -221,7 +217,7 @@ public struct SharedFeature {
         case deleteCancelled
         case deleteResponse(Share.ID, Result<Bool, FilesClientError>)
         case editButtonTapped(Share)
-        case editPopoverButtonTapped(Share, EditPopover)
+        case editPopoverButtonTapped(Share, ShareEditKind)
         case editPopoverDismissed
         case accessChoiceChosen(Share, ShareAccessChoice)
         case permissionsChosen(Share, SharePermissions)

@@ -20,7 +20,7 @@ struct ShareDetail: View {
     }
 
     let share: Share
-    let badge: SharedFeature.ShareBadge?
+    let badge: ShareBadge?
     let onToast: (DSToastMessage) -> Void
 
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
@@ -205,7 +205,7 @@ struct ShareDetail: View {
         _ label: String,
         value: String,
         color: Color = Color.accentText,
-        popover: SharedFeature.EditPopover,
+        popover: ShareEditKind,
         @ViewBuilder content: @escaping () -> some View
     ) -> some View {
         Button { store.send(.editPopoverButtonTapped(share, popover)) } label: {
@@ -231,7 +231,7 @@ struct ShareDetail: View {
         return Color.primaryDS
     }
 
-    private func isPresenting(_ popover: SharedFeature.EditPopover, when isShown: Bool = true) -> Binding<Bool> {
+    private func isPresenting(_ popover: ShareEditKind, when isShown: Bool = true) -> Binding<Bool> {
         Binding(
             get: { isShown && store.edit?.presentation == .popover(popover) && store.edit?.share.id == share.id },
             set: { isPresented in

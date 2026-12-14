@@ -45,7 +45,7 @@ extension SharedFeature.FilterOption {
     }
 }
 
-extension SharedFeature.ExpiryNotice {
+extension ShareExpiryNotice {
     var cellText: String {
         switch self {
         case .expired: L10n.Shared.metaExpired

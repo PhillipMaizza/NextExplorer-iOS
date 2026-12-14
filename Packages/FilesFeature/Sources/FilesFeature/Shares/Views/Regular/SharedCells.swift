@@ -64,7 +64,7 @@ struct SharedNameCell: View {
 
 struct SharedExpiryCell: View {
     let expiresAt: Date?
-    let notice: SharedFeature.ExpiryNotice?
+    let notice: ShareExpiryNotice?
     let dateFormat: DateDisplayFormat
 
     @Environment(\.backgroundProminence) private var prominence

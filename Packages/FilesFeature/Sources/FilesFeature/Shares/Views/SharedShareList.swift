@@ -68,8 +68,8 @@ struct SharedShareList: View {
 
 private struct SharedShareListRow: View {
     let share: Share
-    let badge: SharedFeature.ShareBadge?
-    let notice: SharedFeature.ExpiryNotice?
+    let badge: ShareBadge?
+    let notice: ShareExpiryNotice?
     let onCopy: () -> Void
 
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue

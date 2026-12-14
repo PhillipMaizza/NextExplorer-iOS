@@ -5,6 +5,7 @@ import DesignSystem
 import FilesArchive
 import FilesClient
 import FilesPermissions
+import FilesShareLinks
 import FilesSupport
 import FolderPickerFeature
 import Foundation
@@ -82,7 +83,7 @@ public extension BrowseFeature {
         public var trashNotice: MovedToTrashNotice?
         public var downloadSuccessMessage: String?
         var inspector: BrowseInspectorFeature.State
-        @Shared(.inMemory(SharedFeature.revisionKey)) var shareLinksRevision = 0
+        @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
 
         var preview: BrowsePreviewFeature.State
 

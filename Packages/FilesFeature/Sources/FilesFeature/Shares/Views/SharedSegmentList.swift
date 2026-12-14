@@ -142,7 +142,7 @@ struct SharedSegmentList: View {
             name: share.displayName,
             location: share.displayName,
             shares: [share],
-            badges: [SharedFeature.ShareBadge(
+            badges: [ShareBadge(
                 id: share.id,
                 isAnyone: true,
                 people: [],
