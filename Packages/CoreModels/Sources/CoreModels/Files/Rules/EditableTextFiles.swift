@@ -1,7 +1,7 @@
 import Foundation
 
 public enum EditableTextFiles {
-    public static let defaultExtensions: Set<String> = [
+    static let defaultExtensions: Set<String> = [
         "txt", "md", "markdown", "csv", "tsv", "json", "json5", "yml", "yaml", "xml", "log", "ini",
         "cfg", "conf", "env", "properties", "js", "jsx", "mjs", "cjs", "ts", "tsx", "py", "rb", "php",
         "java", "c", "h", "cpp", "hpp", "cs", "go", "rs", "swift", "kt", "scala", "sh", "bash", "zsh",
@@ -10,7 +10,7 @@ public enum EditableTextFiles {
 
     /// The text after the last dot, lowercased: `notes.TXT` is `txt`, `.env` is `env`. `nil` for a
     /// name without one or ending in a dot.
-    public static func fileExtension(of name: String) -> String? {
+    static func fileExtension(of name: String) -> String? {
         guard let dot = name.lastIndex(of: ".") else { return nil }
         let ext = name[name.index(after: dot)...].lowercased()
         return ext.isEmpty ? nil : ext

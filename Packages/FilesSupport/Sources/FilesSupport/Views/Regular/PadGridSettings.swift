@@ -27,7 +27,7 @@
             self.sort = sort
         }
 
-        public let isGrid: Binding<Bool>
+        let isGrid: Binding<Bool>
         let onToggle: (UserPreferenceKey, Bool) -> Void
         var sort: SortControl?
     }

@@ -16,7 +16,7 @@ public struct FileClipboard: Equatable, Sendable {
     /// The parent directories the staged items currently live in. A `move` into any of
     /// these is a no op the server skips, so the paste target check hides the action rather
     /// than round trip for nothing.
-    public var sourceParentPaths: Set<String> {
+    var sourceParentPaths: Set<String> {
         Set(items.map(\.path))
     }
 

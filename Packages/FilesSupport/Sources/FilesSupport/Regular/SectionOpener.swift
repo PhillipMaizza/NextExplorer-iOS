@@ -8,7 +8,7 @@ public final class SectionOpener {
         self.open = open
     }
 
-    public func callAsFunction() {
+    func callAsFunction() {
         open()
     }
 }

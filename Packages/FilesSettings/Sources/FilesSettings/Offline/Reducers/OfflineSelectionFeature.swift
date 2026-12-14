@@ -15,63 +15,63 @@ import Localization
 public struct OfflineSelectionFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
-        public var directoryPath: String
-        public var navigationHistory: [String] = []
+        var serverURL: URL
+        var directoryPath: String
+        var navigationHistory: [String] = []
         public var items: IdentifiedArrayOf<FileItem> = []
-        public var phase: DataPhase = .idle
+        var phase: DataPhase = .idle
         /// Selected roots (files or folders), keyed by `FileItem.id`, across every folder the user
         /// has drilled through.
-        public var selection: [String: FileItem] = [:]
+        var selection: [String: FileItem] = [:]
         /// Folder sizes: the size index for listed folders, then the metadata directory summary once
         /// selected. Files use `item.size`. Never `GET /api/usage`: that reports the whole volume.
-        public var folderSizes: [String: Int64] = [:]
+        var folderSizes: [String: Int64] = [:]
         /// Folders whose size is still being fetched, so the estimate can show "calculating".
-        public var estimatingPaths: Set<String> = []
+        var estimatingPaths: Set<String> = []
         /// Files already downloaded for offline use in the current folder. Shown pre-checked and
         /// dimmed, not selectable, and never re downloaded.
-        public var alreadyOfflineIDs: Set<String> = []
-        public var locations: [FileItem] = []
+        var alreadyOfflineIDs: Set<String> = []
+        var locations: [FileItem] = []
 
-        public init(serverURL: URL, startingAt path: String = "") {
+        init(serverURL: URL, startingAt path: String = "") {
             self.serverURL = serverURL
             directoryPath = path
         }
 
-        public var canNavigateBack: Bool {
+        var canNavigateBack: Bool {
             !navigationHistory.isEmpty
         }
 
-        public var activeLocation: String? {
+        var activeLocation: String? {
             locations.map(\.id).first { $0 == directoryPath || directoryPath.hasPrefix("\($0)/") }
         }
 
-        public var canConfirm: Bool {
+        var canConfirm: Bool {
             !selection.isEmpty
         }
 
-        public var isEstimating: Bool {
+        var isEstimating: Bool {
             !estimatingPaths.isEmpty
         }
 
         /// Total bytes the current selection would download: each selected folder's recursive size
         /// (0 until its size lands) plus each selected file's own size.
-        public var estimatedBytes: Int64 {
+        var estimatedBytes: Int64 {
             selection.values.reduce(Int64(0)) { total, item in
                 item.isDirectory ? total + (folderSizes[item.id] ?? 0) : total + item.size
             }
         }
 
-        public var isOverFreeSpace: Bool {
+        var isOverFreeSpace: Bool {
             @Dependency(\.deviceStorage) var deviceStorage
             return !isEstimating && estimatedBytes > deviceStorage.freeBytes()
         }
 
-        public func isSelected(_ item: FileItem) -> Bool {
+        func isSelected(_ item: FileItem) -> Bool {
             selection[item.id] != nil
         }
 
-        public func isAlreadyOffline(_ item: FileItem) -> Bool {
+        func isAlreadyOffline(_ item: FileItem) -> Bool {
             alreadyOfflineIDs.contains(item.id)
         }
     }
@@ -80,7 +80,7 @@ public struct OfflineSelectionFeature {
     /// thread before the listing reaches the reducer.
     public struct Listing: Equatable, Sendable {
         public let items: [FileItem]
-        public let alreadyOfflineIDs: Set<String>
+        let alreadyOfflineIDs: Set<String>
     }
 
     public enum Action: Equatable, Sendable {
@@ -108,7 +108,7 @@ public struct OfflineSelectionFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     private enum CancelID: Hashable { case load, listedFolderSizes, folderSize(String) }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

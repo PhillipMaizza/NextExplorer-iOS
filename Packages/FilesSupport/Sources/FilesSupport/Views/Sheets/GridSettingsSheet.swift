@@ -24,12 +24,12 @@
     }
 
     /// The toolbar button beside ⋯ that a grid shows: opens `GridSettingsSheet`.
-    public struct GridSettingsButton: View {
-        public init() {}
+    struct GridSettingsButton: View {
+        init() {}
 
         @State private var isPresented = false
 
-        public var body: some View {
+        var body: some View {
             Button {
                 isPresented = true
             } label: {

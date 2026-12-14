@@ -54,7 +54,7 @@ public struct AccountSwitcherFeature {
         }
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceSignOut)

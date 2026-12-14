@@ -3,7 +3,7 @@ import CoreModels
 import Foundation
 import Localization
 
-public extension ShareUploadFeature.State {
+extension ShareUploadFeature.State {
     var startedMessage: String {
         deferredCount > 0 ? L10n.ShareUpload.startedDeferred : L10n.ShareUpload.started
     }

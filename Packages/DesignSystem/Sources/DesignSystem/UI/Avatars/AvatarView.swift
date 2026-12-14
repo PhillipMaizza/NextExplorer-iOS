@@ -22,7 +22,7 @@ public struct AvatarView: View {
     /// A per person fill with white initials, sized to the circle; nil keeps the accent look.
     let tint: Color?
 
-    public init(displayName: String, imageURL: URL? = nil, size: CGFloat, tint: Color? = nil) {
+    init(displayName: String, imageURL: URL? = nil, size: CGFloat, tint: Color? = nil) {
         self.displayName = displayName
         self.imageURL = imageURL
         self.size = size

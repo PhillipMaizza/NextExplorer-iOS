@@ -13,10 +13,10 @@ import Localization
 public struct UploadsFeature {
     @ObservableState
     public struct State: Equatable, Sendable, TransferJobQueue {
-        public var serverURL: URL
+        var serverURL: URL
         public var jobs: IdentifiedArrayOf<UploadJob> = []
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
     }
@@ -63,7 +63,7 @@ public struct UploadsFeature {
         static let minimumElapsedForRate: TimeInterval = 1
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

@@ -26,18 +26,18 @@ public struct ServerDetailsFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         /// Branding as last known from the server: the baseline the form edits against.
-        public var branding: Branding
-        public var nameDraft: String
+        var branding: Branding
+        var nameDraft: String
         /// A picked but unsaved logo, already downscaled and JPEG encoded by the view.
-        public var pendingLogoData: Data?
+        var pendingLogoData: Data?
         public var isSaving = false
-        public var errorMessage: String?
-        public var picker: Picker?
-        @Shared(.inMemory(Branding.sharedKey)) public var sharedBranding = Branding()
+        var errorMessage: String?
+        var picker: Picker?
+        @Shared(.inMemory(Branding.sharedKey)) var sharedBranding = Branding()
 
-        public init(serverURL: URL, branding: Branding) {
+        init(serverURL: URL, branding: Branding) {
             self.serverURL = serverURL
             self.branding = branding
             nameDraft = branding.appName
@@ -94,7 +94,7 @@ public struct ServerDetailsFeature {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

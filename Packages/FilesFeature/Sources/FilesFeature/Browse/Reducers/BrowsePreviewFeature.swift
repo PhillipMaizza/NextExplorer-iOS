@@ -71,7 +71,7 @@ public struct BrowsePreviewFeature {
     @Dependency(\.date) var date
     @Dependency(\.openURL) var openURL
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reducePreview)

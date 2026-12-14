@@ -21,10 +21,10 @@ public struct SkeletonColumn: Identifiable {
     }
 
     public let id: Kind
-    public let title: String
+    let title: String
     let minWidth: CGFloat
     let isFixed: Bool
-    public let text: (@MainActor (FileItem) -> String)?
+    let text: (@MainActor (FileItem) -> String)?
 
     public static let locationText = String(repeating: "M", count: 14)
 
@@ -84,7 +84,7 @@ public struct SkeletonColumn: Identifiable {
 }
 
 public struct ColumnsTableSkeleton: View {
-    public let columns: (CGFloat) -> [SkeletonColumn]
+    let columns: (CGFloat) -> [SkeletonColumn]
     var items = BrowseSkeletonView.placeholderItems
 
     public init(

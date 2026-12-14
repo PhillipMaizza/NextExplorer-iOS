@@ -6,7 +6,7 @@ import NXTFoundation
 /// Group until the app uploads it in pieces.
 public struct DeferredUpload: Equatable, Sendable {
     public let id: String
-    public let accountID: String
+    let accountID: String
     public let fileURL: URL
     public let fileName: String
     public let destination: String
@@ -26,9 +26,9 @@ public struct DeferredUpload: Equatable, Sendable {
 ///
 /// Each file is its own folder (`<id>/payload` plus `<id>/meta.json`) written under a dot name and
 /// renamed when complete, so a reader never sees a half written one.
-public struct DeferredUploads: Sendable {
+struct DeferredUploads: Sendable {
     /// Just under the 100 MB a Cloudflare tunnel accepts, so anything over it goes in pieces.
-    public static let thresholdBytes: Int64 = .init(90 * ByteSize.mebibyte)
+    static let thresholdBytes: Int64 = .init(90 * ByteSize.mebibyte)
 
     private struct Meta: Codable {
         var accountID: String
@@ -75,7 +75,7 @@ public struct DeferredUploads: Sendable {
     }
 
     /// `nil` when this build has no App Group to share through.
-    public static let live: DeferredUploads? = AppGroup.containerURL.map {
+    static let live: DeferredUploads? = AppGroup.containerURL.map {
         DeferredUploads(root: $0.appendingPathComponent(Constants.folderName, isDirectory: true))
     }
 
@@ -101,7 +101,7 @@ public struct DeferredUploads: Sendable {
     /// cut off by a force quit is simply found again at the next launch. Another account's files
     /// stay untouched: they only ever upload as the account that shared them. A folder whose file
     /// is gone (uploaded or cancelled), or a week old, is removed.
-    public func pending(accountID: String, now: Date = Date()) -> [DeferredUpload] {
+    func pending(accountID: String, now: Date = Date()) -> [DeferredUpload] {
         var found: [DeferredUpload] = []
         for folder in folders() {
             guard
@@ -127,7 +127,7 @@ public struct DeferredUploads: Sendable {
 
     /// Signing out: deletes the files of every account not in `accountIDs`, and any half written
     /// folder an hour old (a younger one may still be filling in the extension).
-    public func discard(keepingAccounts accountIDs: Set<String>, now: Date = Date()) {
+    func discard(keepingAccounts accountIDs: Set<String>, now: Date = Date()) {
         for name in FileManager.default.names(in: root) {
             let folder = root.appendingPathComponent(name, isDirectory: true)
             if name.hasPrefix(Constants.partialPrefix) {
@@ -145,7 +145,7 @@ public struct DeferredUploads: Sendable {
         }
     }
 
-    public var isEmpty: Bool {
+    var isEmpty: Bool {
         folders().isEmpty
     }
 

@@ -3,7 +3,7 @@ import Localization
 import NetworkClient
 
 /// Why an upload did not go through, as far as the user can act on it.
-public enum UploadFailureCause: String, Codable, CaseIterable, Sendable {
+enum UploadFailureCause: String, Codable, CaseIterable, Sendable {
     /// 401: the session cookie was refused, so the user has to sign in again.
     case unauthorized
     /// 403: signed in, but not allowed to add files to that folder.
@@ -211,20 +211,20 @@ struct Manifest: Codable, Equatable {
     }
 }
 
-public struct FailedUpload: Equatable, Sendable {
-    public var name: String
-    public var cause: UploadFailureCause
+struct FailedUpload: Equatable, Sendable {
+    var name: String
+    var cause: UploadFailureCause
 }
 
-public struct BatchOutcome: Equatable, Sendable {
-    public var batchID: String
-    public var accountID: String
-    public var host: String
-    public var destination: String
-    public var uploaded: Int
-    public var failures: [FailedUpload]
+struct BatchOutcome: Equatable, Sendable {
+    var batchID: String
+    var accountID: String
+    var host: String
+    var destination: String
+    var uploaded: Int
+    var failures: [FailedUpload]
 
-    public var failedNames: [String] {
+    var failedNames: [String] {
         failures.map(\.name)
     }
 }

@@ -7,7 +7,7 @@ import Foundation
 public struct OfficeEditorFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        public let item: FileItem
+        let item: FileItem
         let serverURL: URL
         var theme: OfficeEditorTheme = .light
         var launch: OfficeLaunch?
@@ -15,7 +15,7 @@ public struct OfficeEditorFeature {
         var saveState: SaveState = .saved
         var isClosing = false
 
-        public init(item: FileItem, serverURL: URL) {
+        init(item: FileItem, serverURL: URL) {
             self.item = item
             self.serverURL = serverURL
         }
@@ -29,7 +29,7 @@ public struct OfficeEditorFeature {
         }
     }
 
-    public enum SaveState: Equatable, Sendable {
+    enum SaveState: Equatable, Sendable {
         case saved
         case saving
     }
@@ -71,7 +71,7 @@ public struct OfficeEditorFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

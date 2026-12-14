@@ -25,13 +25,13 @@ public struct UserManagementFeature {
         case setPassword
     }
 
-    public struct CreateUserState: Equatable, Sendable {
-        public var email = ""
-        public var username = ""
-        public var password = ""
-        public var isAdmin = false
-        public var isSubmitting = false
-        public var errorMessage: String?
+    struct CreateUserState: Equatable, Sendable {
+        var email = ""
+        var username = ""
+        var password = ""
+        var isAdmin = false
+        var isSubmitting = false
+        var errorMessage: String?
         var takenUsernames: Set<String> = []
         var passwordEmails: Set<String> = []
 
@@ -75,13 +75,13 @@ public struct UserManagementFeature {
         }
     }
 
-    public struct PasswordSheetState: Equatable, Sendable {
-        public var userID: String
-        public var userLabel: String
-        public let hasExistingPassword: Bool
-        public var password = ""
-        public var isSubmitting = false
-        public var errorMessage: String?
+    struct PasswordSheetState: Equatable, Sendable {
+        var userID: String
+        var userLabel: String
+        let hasExistingPassword: Bool
+        var password = ""
+        var isSubmitting = false
+        var errorMessage: String?
 
         var passwordError: String? {
             password.isEmpty || CredentialRules.isPasswordLongEnough(password)
@@ -101,39 +101,39 @@ public struct UserManagementFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public let currentUserID: String
+        let serverURL: URL
+        let currentUserID: String
 
-        public var users: IdentifiedArrayOf<User> = []
-        public var phase: DataPhase = .idle
-        public var searchQuery = ""
-        public var sortOption: SortOption = .type
-        public var sortDirection: SortDirection = .ascending
-        public var sortSheet: SortSheetPhase = .hidden
+        var users: IdentifiedArrayOf<User> = []
+        var phase: DataPhase = .idle
+        var searchQuery = ""
+        var sortOption: SortOption = .type
+        var sortDirection: SortDirection = .ascending
+        var sortSheet: SortSheetPhase = .hidden
         /// `GET /api/features`, loaded once it has answered. The flag load is best effort and
         /// shouldn't block the user list, so a failed one is retried once when a detail screen opens.
-        public var isUserVolumesEnabled: Bool?
+        var isUserVolumesEnabled: Bool?
 
         @Presents public var detail: UserDetailFeature.State?
-        public var detailVisibility: DetailVisibility = .shown
-        public var detailUserID: User.ID? {
+        var detailVisibility: DetailVisibility = .shown
+        var detailUserID: User.ID? {
             detailVisibility == .shown ? detail?.user.id : nil
         }
 
-        public var createSheet: CreateUserState?
-        public var passwordSheet: PasswordSheetState?
+        var createSheet: CreateUserState?
+        var passwordSheet: PasswordSheetState?
 
         /// Set by a successful mutation; the view turns it into a toast, then clears it.
         public var toast: String?
 
-        public init(serverURL: URL, currentUserID: String) {
+        init(serverURL: URL, currentUserID: String) {
             self.serverURL = serverURL
             self.currentUserID = currentUserID
         }
 
         /// Substring filter on display name, username and email, then sorted per the sort
         /// sheet. `.type` puts admins first, then by name; the direction flips the whole list.
-        public var displayedUsers: [User] {
+        var displayedUsers: [User] {
             let query = searchQuery.trimmed.lowercased()
             let base = query.isEmpty
                 ? Array(users)
@@ -158,7 +158,7 @@ public struct UserManagementFeature {
             return sortDirection == .ascending ? sorted : sorted.reversed()
         }
 
-        public var isSearchWithoutResults: Bool {
+        var isSearchWithoutResults: Bool {
             !searchQuery.trimmed.isEmpty && !users.isEmpty && displayedUsers.isEmpty
         }
     }
@@ -193,7 +193,7 @@ public struct UserManagementFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

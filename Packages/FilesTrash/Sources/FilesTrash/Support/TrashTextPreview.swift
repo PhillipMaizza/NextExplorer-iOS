@@ -7,9 +7,9 @@ import Foundation
 /// written into the trash. Files the editor would not open are not offered.
 public enum TrashTextPreview {
     public struct Opened: Equatable, Sendable {
-        public let itemID: TrashItem.ID
-        public let path: String
-        public let name: String
+        let itemID: TrashItem.ID
+        let path: String
+        let name: String
     }
 
     public enum State: Equatable, Sendable {
@@ -17,11 +17,11 @@ public enum TrashTextPreview {
         case loading(Opened)
         case loaded(Opened, TrashText)
 
-        public var isPresented: Bool {
+        var isPresented: Bool {
             self != .closed
         }
 
-        public var opened: Opened? {
+        var opened: Opened? {
             switch self {
             case .closed: nil
             case let .loading(opened), let .loaded(opened, _): opened

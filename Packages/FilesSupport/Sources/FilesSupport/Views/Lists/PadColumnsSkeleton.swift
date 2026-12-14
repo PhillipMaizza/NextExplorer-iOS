@@ -3,8 +3,8 @@
     import DesignSystem
     import SwiftUI
 
-    public struct PadColumnsSkeleton: View {
-        public init(columns: @escaping (CGFloat) -> [SkeletonColumn], items: [FileItem]) {
+    struct PadColumnsSkeleton: View {
+        init(columns: @escaping (CGFloat) -> [SkeletonColumn], items: [FileItem]) {
             self.columns = columns
 
             self.items = items
@@ -14,7 +14,7 @@
         let items: [FileItem]
         @State private var width = CGFloat.infinity
 
-        public var body: some View {
+        var body: some View {
             let columns = columns(width)
             RegularTable(
                 items: items,

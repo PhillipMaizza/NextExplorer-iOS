@@ -10,7 +10,7 @@ public struct FileNameText: View {
         self.isDirectory = isDirectory
     }
 
-    public let name: String
+    let name: String
     let isDirectory: Bool
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
     @Environment(\.backgroundProminence) private var prominence

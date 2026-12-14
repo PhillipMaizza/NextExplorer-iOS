@@ -55,7 +55,7 @@ public struct BrowseFolderSizesFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.jsonCacheStore) var jsonCacheStore
 
-    public init() {}
+    init() {}
 
     /// The waits between reads of a size the server is still working on (a copied folder, a rescan):
     /// a bounded backoff on the folders in view, so a large tree is never polled for long.

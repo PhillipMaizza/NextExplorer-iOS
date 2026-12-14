@@ -14,11 +14,11 @@ import Foundation
 @Reducer
 public struct ChangePasswordFeature {
     /// Semantic field errors; the view maps them to `L10n`.
-    public enum NewPasswordError: Equatable, Sendable {
+    enum NewPasswordError: Equatable, Sendable {
         case tooShort(minimum: Int)
     }
 
-    public enum ConfirmPasswordError: Equatable, Sendable {
+    enum ConfirmPasswordError: Equatable, Sendable {
         case mismatch
     }
 
@@ -30,7 +30,7 @@ public struct ChangePasswordFeature {
     /// Where the form is: being filled in, sent, confirmed, or refused with the server's reason.
     /// A refusal stays on screen while the user corrects the fields; a confirmation goes away
     /// as soon as they type again.
-    public enum Phase: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
         case editing
         case submitting
         case succeeded
@@ -39,12 +39,12 @@ public struct ChangePasswordFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public let mode: Mode
-        public var currentPassword = ""
-        public var newPassword = ""
-        public var confirmPassword = ""
-        public var phase: Phase = .editing
+        let serverURL: URL
+        let mode: Mode
+        var currentPassword = ""
+        var newPassword = ""
+        var confirmPassword = ""
+        var phase: Phase = .editing
 
         public init(serverURL: URL, mode: Mode = .change) {
             self.serverURL = serverURL
@@ -103,7 +103,7 @@ public struct ChangePasswordFeature {
 
     private enum CancelID { case submit }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

@@ -5,14 +5,14 @@ private enum Constants {
 }
 
 public struct RegularCheckboxToggleStyle: ToggleStyle {
-    public enum Shape {
+    enum Shape {
         case square
         case round
     }
 
     let shape: Shape
 
-    public init(shape: Shape = .square) {
+    init(shape: Shape = .square) {
         self.shape = shape
     }
 

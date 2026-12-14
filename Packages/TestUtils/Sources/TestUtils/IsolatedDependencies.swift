@@ -13,7 +13,7 @@ public struct IsolatedDependenciesTrait: SuiteTrait, TestTrait, TestScoping {
         true
     }
 
-    public init() {}
+    init() {}
 
     public func provideScope(
         for _: Test,

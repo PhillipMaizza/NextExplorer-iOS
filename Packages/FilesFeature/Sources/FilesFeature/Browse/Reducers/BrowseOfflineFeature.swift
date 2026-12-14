@@ -43,7 +43,7 @@ public struct BrowseOfflineFeature {
 
     @Dependency(\.offlineFileStore) var offlineFileStore
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceOffline)

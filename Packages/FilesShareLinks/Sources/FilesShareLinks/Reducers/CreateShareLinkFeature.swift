@@ -15,7 +15,7 @@ public struct CreateShareLinkFeature {
     /// Days ahead the expiration date defaults to when the user first enables it.
     static let defaultExpiryDays: Double = 7
 
-    public enum Step: Equatable, Sendable {
+    enum Step: Equatable, Sendable {
         case form
         case creating
         case created(CreatedShare)
@@ -30,40 +30,40 @@ public struct CreateShareLinkFeature {
 
     @ObservableState
     public struct State: Equatable, ShareRecipientsState {
-        public var serverURL: URL
+        var serverURL: URL
         public var itemName: String
         public var itemPath: String
-        public let isDirectory: Bool
-        public var isWritable: Bool
+        let isDirectory: Bool
+        var isWritable: Bool
         var shouldCheckWritability: Bool
 
-        public var label: String
-        public var accessChoice: ShareAccessChoice = .canDownload
-        public var permissions = SharePermissions.defaults(for: .anyone)
-        public var target: ShareTarget = .anyone
-        public var isPasswordEnabled = false
-        public var password = ""
-        public var isExpiryEnabled = false
-        public var expiresAt: Date
+        var label: String
+        var accessChoice: ShareAccessChoice = .canDownload
+        var permissions = SharePermissions.defaults(for: .anyone)
+        var target: ShareTarget = .anyone
+        var isPasswordEnabled = false
+        var password = ""
+        var isExpiryEnabled = false
+        var expiresAt: Date
         /// Set once the user changes the expiry toggle or date, so a late arriving
         /// preferences fetch doesn't stomp on their choice.
         var hasTouchedExpiry = false
 
-        public var step: Step = .form
+        var step: Step = .form
         /// What the form says went wrong: a field left inconsistent, the user list failing to
         /// load, or the server refusing the link. Several sources, so it lives beside `step`.
-        public var errorMessage: String?
-        public var directLinkMode: DirectLinkMode = .auto
-        public var copied: CopiedField?
+        var errorMessage: String?
+        var directLinkMode: DirectLinkMode = .auto
+        var copied: CopiedField?
 
         /// Shareable users list, loaded the first time "Specific users" is chosen.
-        public var shareableUsers: IdentifiedArrayOf<User> = []
-        public var selectedUserIDs: Set<User.ID> = []
-        public var usersPhase: DataPhase = .idle
+        var shareableUsers: IdentifiedArrayOf<User> = []
+        var selectedUserIDs: Set<User.ID> = []
+        var usersPhase: DataPhase = .idle
         /// Shared with `SharedFeature`: bumping it makes the Shared tab reload.
         @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
 
-        public var accessMode: ShareAccessMode {
+        var accessMode: ShareAccessMode {
             accessChoice.accessMode
         }
 
@@ -88,15 +88,15 @@ public struct CreateShareLinkFeature {
 
         /// Full logical path of the shared item: parent path plus name, matching the
         /// server's `sourcePath` expectation.
-        public var sourcePath: String {
+        var sourcePath: String {
             itemPath.isEmpty ? itemName : "\(itemPath)/\(itemName)"
         }
 
-        public var isCreating: Bool {
+        var isCreating: Bool {
             step == .creating
         }
 
-        public var createdShare: CreatedShare? {
+        var createdShare: CreatedShare? {
             if case let .created(share) = step {
                 return share
             }
@@ -104,7 +104,7 @@ public struct CreateShareLinkFeature {
         }
 
         /// Only the form makes a link: never a second one while the first is on its way or made.
-        public var isCreateEnabled: Bool {
+        var isCreateEnabled: Bool {
             guard step == .form else { return false }
             if target == .users {
                 return !selectedUserIDs.isEmpty
@@ -112,11 +112,11 @@ public struct CreateShareLinkFeature {
             return true
         }
 
-        public var shareLink: URL? {
+        var shareLink: URL? {
             createdShare.flatMap { URL(string: $0.share.shareLink(serverURL: serverURL)) }
         }
 
-        public var directLink: URL? {
+        var directLink: URL? {
             createdShare.flatMap { URL(string: $0.share.directLink(serverURL: serverURL, mode: directLinkMode)) }
         }
 

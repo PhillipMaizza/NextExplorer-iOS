@@ -11,7 +11,7 @@
         public let undo: (() -> Void)?
         public let paste: () -> Void
         public let delete: (() -> Void)?
-        public let rename: () -> Void
+        let rename: () -> Void
         public let selectAll: () -> Void
         public let getInfo: () -> Void
         public let canPaste: Bool

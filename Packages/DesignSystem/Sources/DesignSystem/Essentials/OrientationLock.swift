@@ -16,7 +16,7 @@
         public private(set) var mask: UIInterfaceOrientationMask = .portrait
 
         /// Whether a hinge has been reported (iPhone Duo).
-        public private(set) var isFoldable = false
+        private(set) var isFoldable = false
 
         private var defaultMask: UIInterfaceOrientationMask {
             isFoldable ? .allButUpsideDown : .portrait
@@ -25,7 +25,7 @@
         private init() {}
 
         /// Call once a hinge is reported. Idempotent.
-        public func markFoldable() {
+        func markFoldable() {
             guard !isFoldable else { return }
             isFoldable = true
             mask = defaultMask
@@ -63,11 +63,11 @@
     public final class OrientationLock {
         public static let shared = OrientationLock()
 
-        public let isFoldable = false
+        let isFoldable = false
 
         private init() {}
 
-        public func markFoldable() {}
+        func markFoldable() {}
 
         public func unlock() {}
 

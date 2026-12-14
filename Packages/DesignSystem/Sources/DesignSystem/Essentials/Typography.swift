@@ -47,7 +47,7 @@ public enum Typography {
         /// and `Font.custom` silently falls back to the system font if Inter isn't registered.
         private static let fontsRegistered: Void = DesignSystemFonts.registerAll()
 
-        public var size: CGFloat {
+        var size: CGFloat {
             switch self {
             case .display: 64
             case .headline1: 48
@@ -67,7 +67,7 @@ public enum Typography {
             }
         }
 
-        public var weight: Font.Weight {
+        var weight: Font.Weight {
             switch self {
             case .display: .bold
             case .headline1: .bold
@@ -89,7 +89,7 @@ public enum Typography {
         /// The tier's weight, bumped one step heavier when the system Bold Text accessibility
         /// setting is on. A system font inherits Bold Text for free; the custom Inter font
         /// does not, so the DS text modifier feeds `legibilityWeight` through here instead.
-        public func weight(boldText: Bool) -> Font.Weight {
+        func weight(boldText: Bool) -> Font.Weight {
             boldText ? Self.bolder(weight) : weight
         }
 
@@ -164,7 +164,7 @@ public enum Typography {
             }
         #endif
 
-        public func font() -> Font {
+        func font() -> Font {
             #if os(macOS)
                 font(scale: 1)
             #else
@@ -220,7 +220,7 @@ public extension View {
     }
 }
 
-public extension EnvironmentValues {
+extension EnvironmentValues {
     #if os(macOS)
         @Entry var usesMacPalette = true
     #else

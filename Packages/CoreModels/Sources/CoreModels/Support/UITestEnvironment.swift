@@ -5,7 +5,7 @@ import Foundation
 public enum UITestEnvironment {
     public static let mockKey = UITestLaunchKey.mock.rawValue
     public static let disableAnimationsKey = UITestLaunchKey.disableAnimations.rawValue
-    public static let on = UITestLaunchKey.on
+    static let on = UITestLaunchKey.on
 
     /// Whether this launch runs under the mocked XCUITest graph.
     public static let isActive: Bool = {

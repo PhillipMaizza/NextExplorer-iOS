@@ -7,7 +7,7 @@ public struct FileVersionHistory: Decodable, Equatable, Sendable {
     /// Whether the server keeps versions at all (`versions.enabled` in its settings).
     public let isEnabled: Bool
     public let versions: [FileVersion]
-    public let totalBytes: Int64
+    let totalBytes: Int64
     public let rights: Rights
 
     private enum CodingKeys: String, CodingKey {
@@ -51,7 +51,7 @@ public struct FileVersionHistory: Decodable, Equatable, Sendable {
 /// `GET /api/versions/:id/text`: a version's content read as text, to look at before deciding
 /// what to do with it. Nothing is written.
 public struct FileVersionText: Decodable, Equatable, Sendable {
-    public let name: String
+    let name: String
     public let size: Int64
     public let modifiedAt: Date
     public let content: String

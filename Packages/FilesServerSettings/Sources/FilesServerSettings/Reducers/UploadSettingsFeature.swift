@@ -10,11 +10,11 @@ import Foundation
 public struct UploadSettingsFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         public var form = SettingsForm(draft: UploadSettings())
-        public var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
+        var maxChunkSizeMiB = UploadSettings.fallbackMaxChunkSizeMiB
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -59,7 +59,7 @@ public struct UploadSettingsFeature {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

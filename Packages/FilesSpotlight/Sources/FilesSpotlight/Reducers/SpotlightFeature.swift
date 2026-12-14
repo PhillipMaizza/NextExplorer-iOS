@@ -14,16 +14,16 @@ import NXTFoundation
 public struct SpotlightFeature {
     @ObservableState
     public struct State: Equatable {
-        public var query = ""
+        var query = ""
         /// `.loading` covers the typing wait and the request, so a search that has not started yet
         /// never reads as "no matches".
-        public var phase: DataPhase = .idle
-        public var results: IdentifiedArrayOf<SearchResultItem> = []
+        var phase: DataPhase = .idle
+        var results: IdentifiedArrayOf<SearchResultItem> = []
         var onDeviceIDs: Set<String> = []
         /// The highlighted hit; `nil` until an arrow key moves there, when Return opens the first.
-        public var activeIndex: Int?
-        public var limit = FilesClient.searchLimitSteps[0]
-        public var shortfall: SearchShortfall?
+        var activeIndex: Int?
+        var limit = FilesClient.searchLimitSteps[0]
+        var shortfall: SearchShortfall?
         let serverURL: URL
         /// The folder on screen in Browse, else the volume root: the search covers everything, and
         /// the hits inside this folder are listed first.

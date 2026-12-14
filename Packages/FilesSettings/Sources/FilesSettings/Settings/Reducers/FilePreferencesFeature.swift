@@ -35,7 +35,7 @@ public struct FilePreferencesFeature {
 
     enum CancelID: Hashable { case preferences }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reducePreferences)

@@ -149,7 +149,7 @@ public struct TrashItem: Decodable, Equatable, Identifiable, Sendable {
 /// `GET /api/trash/items/:id/entries`: what a deleted folder holds at a path inside it.
 public struct TrashFolderListing: Decodable, Equatable, Sendable {
     public let item: TrashItem
-    public let path: String
+    let path: String
     public let entries: [TrashEntry]
 
     public init(item: TrashItem, path: String, entries: [TrashEntry]) {
@@ -253,8 +253,8 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
         /// The folder a restored item went back into, when the server lets this user open it.
         public let path: String?
         public let isRenamed: Bool
-        public let sharesRestored: Int
-        public let sharesDropped: Int
+        let sharesRestored: Int
+        let sharesDropped: Int
 
         public init(
             key: String,
@@ -317,7 +317,7 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
             }
         }
 
-        public var isSuccess: Bool {
+        var isSuccess: Bool {
             self == .restored || self == .purged || self == .forgotten
         }
     }
@@ -326,8 +326,8 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
 /// `POST /api/trash/empty`: how many items went, and how many could not.
 public struct TrashEmptySummary: Decodable, Equatable, Sendable {
     public let purged: Int
-    public let unavailable: Int
-    public let failed: Int
+    let unavailable: Int
+    let failed: Int
 
     public init(purged: Int, unavailable: Int = 0, failed: Int = 0) {
         self.purged = purged

@@ -73,9 +73,9 @@ public enum MenuIcon {
 }
 
 public struct MenuAction: View {
-    public let title: String
+    let title: String
     let subtitle: String?
-    public let icon: Image
+    let icon: Image
     let action: () -> Void
 
     public init(_ title: String, subtitle: String? = nil, _ icon: Image, action: @escaping () -> Void) {

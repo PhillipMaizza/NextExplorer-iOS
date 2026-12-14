@@ -11,10 +11,10 @@ import Foundation
 public struct ThumbnailSettingsFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         public var form = SettingsForm(draft: ThumbnailSettings())
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -47,7 +47,7 @@ public struct ThumbnailSettingsFeature {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

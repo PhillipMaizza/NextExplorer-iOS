@@ -1,13 +1,13 @@
 import FilesClient
 import Foundation
 
-public enum LegacyCacheCleanup {
+enum LegacyCacheCleanup {
     private enum Constants {
         static let didRunKey = "legacyUnscopedCacheCleanupDidRun"
     }
 
     /// Runs the cleanup once per install and never again. Safe to call on every launch.
-    public static func runIfNeeded() {
+    static func runIfNeeded() {
         run(defaults: .standard)
     }
 

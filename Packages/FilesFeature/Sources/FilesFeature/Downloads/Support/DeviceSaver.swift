@@ -11,7 +11,7 @@ public enum DeviceSaveDestination: Equatable, Sendable {
     case files
     case share
 
-    public var shouldKeepStagedCopy: Bool {
+    var shouldKeepStagedCopy: Bool {
         if case .photos = self {
             false
         } else {
@@ -22,7 +22,7 @@ public enum DeviceSaveDestination: Equatable, Sendable {
     private static let photoKinds: Set<String> = ["jpg", "jpeg", "png", "heic", "heif", "gif", "tif", "tiff", "dng"]
     private static let videoKinds: Set<String> = ["mov", "mp4", "m4v"]
 
-    public static func destination(forKind kind: String) -> DeviceSaveDestination {
+    static func destination(forKind kind: String) -> DeviceSaveDestination {
         let kind = kind.lowercased()
         if photoKinds.contains(kind) {
             return .photos(isVideo: false)
@@ -31,7 +31,7 @@ public enum DeviceSaveDestination: Equatable, Sendable {
     }
 }
 
-public enum DeviceSaveError: Error, Equatable, Sendable {
+enum DeviceSaveError: Error, Equatable, Sendable {
     case photosAccessDenied
     case photosSaveFailed
 }
@@ -40,9 +40,9 @@ public enum DeviceSaveError: Error, Equatable, Sendable {
 /// name, adding it to Photos (add only permission), and removing a staged copy nobody exported.
 /// The app keeps nothing once the file has gone to Photos or Files.
 public struct DeviceSaver: Sendable {
-    public var saveToPhotos: @Sendable (_ url: URL, _ isVideo: Bool) async throws -> Void
-    public var stage: @Sendable (_ temporaryURL: URL, _ fileName: String) throws -> URL
-    public var discard: @Sendable (_ urls: [URL]) -> Void
+    var saveToPhotos: @Sendable (_ url: URL, _ isVideo: Bool) async throws -> Void
+    var stage: @Sendable (_ temporaryURL: URL, _ fileName: String) throws -> URL
+    var discard: @Sendable (_ urls: [URL]) -> Void
     /// Everything still staged, for a sign out, an account removal and the next launch after a kill.
     public var discardAll: @Sendable () -> Void
 

@@ -34,12 +34,12 @@ public enum ActivityOutcome: String, CaseIterable, Sendable, Codable {
 public struct ActivityEvent: Equatable, Sendable, Decodable, Identifiable {
     public let id: String
     /// The server's ISO 8601 timestamp, kept as sent because it is also the paging cursor.
-    public let at: String
+    let at: String
     public let action: String
     public let outcome: ActivityOutcome
     public let actor: String?
     public let target: String?
-    public let detail: String?
+    let detail: String?
     public let ip: String?
 
     public init(

@@ -11,7 +11,7 @@ extension BrowseTabFeature.State {
         pendingLaunchFolder != nil && path[id: id]?.directoryPath == pendingLaunchFolder
     }
 
-    public var currentDirectoryPath: String {
+    var currentDirectoryPath: String {
         visibleFolder.directoryPath
     }
 

@@ -14,7 +14,7 @@ public struct UserDetailFeature {
         case securityReset
     }
 
-    public enum Operation: Sendable {
+    enum Operation: Sendable {
         case savingProfile, updatingRoles, resettingSecurity
     }
 
@@ -34,26 +34,26 @@ public struct UserDetailFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public internal(set) var isOwnAccount: Bool
-        public internal(set) var user: User
+        let serverURL: URL
+        internal(set) var isOwnAccount: Bool
+        internal(set) var user: User
         var otherUsers: [User]
-        public var tab: DetailTab = .profile
-        public var errorMessage: String?
+        var tab: DetailTab = .profile
+        var errorMessage: String?
 
-        public var running: Set<Operation> = []
+        var running: Set<Operation> = []
 
-        public var editDisplayName = ""
-        public var editUsername = ""
-        public var editEmail = ""
+        var editDisplayName = ""
+        var editUsername = ""
+        var editEmail = ""
 
-        public var securityResetToConfirm: UserSecurityReset?
-        public var userToDelete: User?
-        public var userToGrantAdmin: User?
+        var securityResetToConfirm: UserSecurityReset?
+        var userToDelete: User?
+        var userToGrantAdmin: User?
 
-        public var volumes: UserVolumesFeature.State
+        var volumes: UserVolumesFeature.State
 
-        public init(
+        init(
             serverURL: URL,
             user: User,
             otherUsers: [User],
@@ -67,15 +67,15 @@ public struct UserDetailFeature {
             seedProfileForm()
         }
 
-        public var isSavingProfile: Bool {
+        var isSavingProfile: Bool {
             running.contains(.savingProfile)
         }
 
-        public var isUpdatingRoles: Bool {
+        var isUpdatingRoles: Bool {
             running.contains(.updatingRoles)
         }
 
-        public var isResettingSecurity: Bool {
+        var isResettingSecurity: Bool {
             running.contains(.resettingSecurity)
         }
 
@@ -89,7 +89,7 @@ public struct UserDetailFeature {
                 || editEmail != (user.email ?? "")
         }
 
-        public var profileEmailError: String? {
+        var profileEmailError: String? {
             if editEmail.trimmed.isEmpty {
                 return L10n.UserManagement.errorEmailRequired
             }
@@ -100,7 +100,7 @@ public struct UserDetailFeature {
                 : nil
         }
 
-        public var profileUsernameError: String? {
+        var profileUsernameError: String? {
             if editUsername.trimmed.isEmpty {
                 return L10n.UserManagement.errorUsernameRequired
             }
@@ -110,7 +110,7 @@ public struct UserDetailFeature {
                 : nil
         }
 
-        public var isProfileSaveEnabled: Bool {
+        var isProfileSaveEnabled: Bool {
             isProfileDirty && !isSavingProfile && profileEmailError == nil && profileUsernameError == nil
         }
 
@@ -162,7 +162,7 @@ public struct UserDetailFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

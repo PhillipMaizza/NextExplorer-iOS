@@ -1,7 +1,7 @@
 #if os(macOS)
     import SwiftUI
 
-    public extension EnvironmentValues {
+    extension EnvironmentValues {
         @Entry var regularMenuShortcut: KeyboardShortcut?
     }
 

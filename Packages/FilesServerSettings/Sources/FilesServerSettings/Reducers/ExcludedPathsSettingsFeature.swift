@@ -22,16 +22,16 @@ public protocol ExcludedPathsSection: SendableMetatype {
 public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
     @ObservableState
     public struct State: Equatable, ExcludedPathsForm {
-        public let serverURL: URL
-        public var loaded: Section.Settings?
+        let serverURL: URL
+        var loaded: Section.Settings?
         public var draftPaths: [String] = []
         public var newPath = ""
-        public var lockedBy: String?
+        var lockedBy: String?
         public var phase: SettingsFormPhase = .idle
         public var errorMessage: String?
-        public var effectiveChoice: Section.Choice?
+        var effectiveChoice: Section.Choice?
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -69,7 +69,7 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     private func save(_ state: inout State, patch: SystemSettingsPatch, replacesPaths: Bool) -> Effect<Action> {
         state.phase = .saving

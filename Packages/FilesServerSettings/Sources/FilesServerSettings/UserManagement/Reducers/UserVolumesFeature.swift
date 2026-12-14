@@ -15,15 +15,15 @@ public struct UserVolumesFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public internal(set) var userID: User.ID
-        public var volumes: IdentifiedArrayOf<UserVolume> = []
-        public var phase: DataPhase = .idle
-        public var volumeToRemove: UserVolume?
-        public var removingVolumeIDs: Set<String> = []
-        public var sheet: VolumeSheetState?
+        let serverURL: URL
+        internal(set) var userID: User.ID
+        var volumes: IdentifiedArrayOf<UserVolume> = []
+        var phase: DataPhase = .idle
+        var volumeToRemove: UserVolume?
+        var removingVolumeIDs: Set<String> = []
+        var sheet: VolumeSheetState?
 
-        public init(serverURL: URL, userID: User.ID) {
+        init(serverURL: URL, userID: User.ID) {
             self.serverURL = serverURL
             self.userID = userID
         }
@@ -57,7 +57,7 @@ public struct UserVolumesFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
@@ -69,17 +69,17 @@ public struct UserVolumesFeature {
     }
 }
 
-public extension UserVolumesFeature {
+extension UserVolumesFeature {
     struct VolumeSheetState: Equatable, Sendable {
-        public var userID: String
-        public var editingVolumeID: String?
-        public var label = ""
-        public var selectedPath = ""
-        public var accessMode: ShareAccessMode = .readwrite
-        public var isSubmitting = false
-        public var errorMessage: String?
-        public var browsePhase: DataPhase = .idle
-        public var listing: AdminDirectoryListing?
+        var userID: String
+        var editingVolumeID: String?
+        var label = ""
+        var selectedPath = ""
+        var accessMode: ShareAccessMode = .readwrite
+        var isSubmitting = false
+        var errorMessage: String?
+        var browsePhase: DataPhase = .idle
+        var listing: AdminDirectoryListing?
         var otherVolumes: [UserVolume] = []
 
         var isEditing: Bool {

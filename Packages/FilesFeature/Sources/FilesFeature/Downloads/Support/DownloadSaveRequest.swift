@@ -20,11 +20,11 @@ public struct DownloadSaveRequest: Equatable, Sendable {
         #endif
     }
 
-    public let item: FileItem
-    public let target: Target
-    public let archiveOf: [FileItem]
+    let item: FileItem
+    let target: Target
+    let archiveOf: [FileItem]
 
-    public init(item: FileItem, target: Target, archiveOf: [FileItem] = []) {
+    init(item: FileItem, target: Target, archiveOf: [FileItem] = []) {
         self.item = item
         self.target = target
         self.archiveOf = archiveOf

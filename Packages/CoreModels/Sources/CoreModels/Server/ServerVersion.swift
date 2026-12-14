@@ -1,9 +1,9 @@
 import Foundation
 
 public struct ServerVersion: Comparable, Hashable, Sendable, CustomStringConvertible {
-    public let major: Int
-    public let minor: Int
-    public let patch: Int
+    let major: Int
+    let minor: Int
+    let patch: Int
 
     public init(_ major: Int, _ minor: Int = 0, _ patch: Int = 0) {
         self.major = major

@@ -14,7 +14,7 @@ public enum SharedItemLoader {
     }
 
     /// The type to ask `provider` for, or `nil` when it carries no file (a link, plain text).
-    public static func preferredType(registered identifiers: [String]) -> UTType? {
+    static func preferredType(registered identifiers: [String]) -> UTType? {
         let types = identifiers.compactMap(UTType.init)
         let media = types.first { $0.conforms(to: .image) || $0.conforms(to: .movie) || $0.conforms(to: .audio) }
         if let media {
@@ -50,7 +50,7 @@ public enum SharedItemLoader {
 
     /// The name to upload under: the file's own name when it has an extension, else the provider's
     /// suggested name with the type's extension (Photos suggests "IMG_0042" for an IMG_0042.HEIC).
-    public static func fileName(fileURL: URL, suggestedName: String?, type: UTType) -> String {
+    static func fileName(fileURL: URL, suggestedName: String?, type: UTType) -> String {
         if !fileURL.pathExtension.isEmpty, !fileURL.deletingPathExtension().lastPathComponent.isEmpty {
             return fileURL.lastPathComponent
         }
@@ -63,7 +63,7 @@ public enum SharedItemLoader {
 
     /// `name` under a `base` the user typed, keeping its extension: the share sheet edits only the part
     /// before it. A `nil` or blank base keeps `name` as it is.
-    public static func renamed(_ name: String, to base: String?) -> String {
+    static func renamed(_ name: String, to base: String?) -> String {
         guard let base = base?.trimmed, !base.isEmpty else { return name }
         let fileExtension = (name as NSString).pathExtension
         return fileExtension.isEmpty ? base : "\(base).\(fileExtension)"

@@ -13,8 +13,8 @@ import NXTFoundation
 public struct PermissionsFeature {
     @ObservableState
     public struct State: Equatable, Identifiable, Sendable {
-        public let serverURL: URL
-        public let item: FileItem
+        let serverURL: URL
+        let item: FileItem
 
         public var permissions: FilePermissions?
         public var phase: DataPhase = .idle
@@ -75,15 +75,15 @@ public struct PermissionsFeature {
         case savingModeThenOwnership
         case savingOwnership
 
-        public var isSavingMode: Bool {
+        var isSavingMode: Bool {
             self == .savingMode || self == .savingModeThenOwnership
         }
 
-        public var isSavingOwnership: Bool {
+        var isSavingOwnership: Bool {
             self == .savingOwnership
         }
 
-        public var isBusy: Bool {
+        var isBusy: Bool {
             self != .idle
         }
     }

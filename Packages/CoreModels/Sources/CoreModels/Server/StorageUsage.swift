@@ -4,10 +4,10 @@ import Foundation
 /// `size` is `du -sb` of the target folder (recursive bytes), `free`/`total` are `df` of the
 /// filesystem it sits on. A denied or failed path comes back all zeros.
 public struct StorageUsage: Codable, Equatable, Sendable {
-    public let path: String
-    public let size: Int64
+    let path: String
+    let size: Int64
     public let free: Int64
-    public let total: Int64
+    let total: Int64
 
     public init(path: String = "", size: Int64 = 0, free: Int64 = 0, total: Int64 = 0) {
         self.path = path

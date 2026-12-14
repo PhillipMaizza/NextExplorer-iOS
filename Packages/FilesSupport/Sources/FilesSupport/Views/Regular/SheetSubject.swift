@@ -14,9 +14,9 @@ public struct SheetSubject: View {
         self.label = label
     }
 
-    public let name: String
+    let name: String
     let isDirectory: Bool
-    public let location: String
+    let location: String
     let label: Binding<String>
 
     public var body: some View {

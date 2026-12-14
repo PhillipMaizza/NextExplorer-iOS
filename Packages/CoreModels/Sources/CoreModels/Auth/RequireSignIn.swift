@@ -16,7 +16,7 @@ public struct RequireSignIn: Codable, Equatable, Sendable {
         case oneMinute
         case fiveMinutes
 
-        public var timeAway: Duration? {
+        var timeAway: Duration? {
             switch self {
             case .appStart: nil
             case .immediately: .zero

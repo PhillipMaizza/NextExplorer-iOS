@@ -50,8 +50,8 @@ public struct BrowseNameCell: View {
         self.onRenameCancel = onRenameCancel
     }
 
-    public let item: FileItem
-    public let title: String
+    let item: FileItem
+    let title: String
     var glyph = IconKit.folderFill
     var serverURL: URL?
     var isRenaming = false

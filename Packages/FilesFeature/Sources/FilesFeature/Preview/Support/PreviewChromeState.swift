@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 
-public struct TextPreviewState: Equatable, Sendable {
+struct TextPreviewState: Equatable, Sendable {
     enum CloseFlow: Equatable, Sendable {
         case idle
         case confirming
@@ -25,7 +25,7 @@ public enum TextPreviewAction: Equatable, Sendable {
     case noticeDismissed
 }
 
-public struct GalleryChrome: Equatable, Sendable {
+struct GalleryChrome: Equatable, Sendable {
     enum Controls: Equatable, Sendable {
         case shown
         case hidden

@@ -14,7 +14,7 @@ public struct InfoButton: View {
         self.lines = lines
     }
 
-    public init(lines: [String]) {
+    init(lines: [String]) {
         self.lines = lines
     }
 

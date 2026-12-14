@@ -50,48 +50,48 @@ public struct SharedFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
+        var serverURL: URL
         /// The account scope the saved lists are filed under, captured when this state was created.
         let cacheScope: String
-        public var segment: Segment = .byMe
-        public var byMe: IdentifiedArrayOf<Share> = []
+        var segment: Segment = .byMe
+        var byMe: IdentifiedArrayOf<Share> = []
         public var withMe: IdentifiedArrayOf<Share> = []
         /// Per segment load lifecycle. Each segment loads once on first view (`.loaded`);
         /// switching back doesn't rehit the server unless the user pulls to refresh or the
         /// last attempt `.failed`.
-        public var phases: [Segment: DataPhase] = [:]
+        var phases: [Segment: DataPhase] = [:]
         /// Per segment: `.cached` while that segment shows an offline copy, `.live` once a fetch
         /// lands. Absent means `.live`.
-        public var dataSources: [Segment: CachedListSource] = [:]
+        var dataSources: [Segment: CachedListSource] = [:]
         /// A failed delete, or a refresh failure over an already populated segment, shown as a
         /// toast rather than the full screen `errorMessage`. Cleared once shown, so the same
         /// failure twice toasts twice.
-        public var actionErrorMessage: String?
+        var actionErrorMessage: String?
         /// A saved edit, confirmed with a toast once and then cleared like `actionErrorMessage`.
-        public var actionSuccessMessage: String?
-        public var deleteConfirmationShare: Share?
-        public var deletingIDs: Set<Share.ID> = []
+        var actionSuccessMessage: String?
+        var deleteConfirmationShare: Share?
+        var deletingIDs: Set<Share.ID> = []
         /// The share being edited and where it shows: a pushed page, a sheet, or a detail popover.
-        @Presents public var edit: EditShareFeature.State?
-        public var customShareID: Share.ID?
-        public var detail: Detail?
-        public var searchQuery = ""
+        @Presents var edit: EditShareFeature.State?
+        var customShareID: Share.ID?
+        var detail: Detail?
+        var searchQuery = ""
         /// The people row's pick per segment; absent means `.all`.
-        public var filters: [Segment: Filter] = [:]
-        public var sortOption: SortOption = .dateShared
-        public var sortDirection: SortDirection = .descending
+        var filters: [Segment: Filter] = [:]
+        var sortOption: SortOption = .dateShared
+        var sortDirection: SortDirection = .descending
         /// `userId -> display name`, resolved from `GET /api/users/shareable` so a
         /// user specific share can name its recipients instead of just "Specific users".
-        public var userNames: [String: String] = [:]
-        public var userEmails: [String: String] = [:]
-        public var shareFiles: [Share.ID: FileItem] = [:]
-        public var requestedShareFileIDs: Set<Share.ID> = []
+        var userNames: [String: String] = [:]
+        var userEmails: [String: String] = [:]
+        var shareFiles: [Share.ID: FileItem] = [:]
+        var requestedShareFileIDs: Set<Share.ID> = []
         /// Ticked on a timer (`expiryTick`) so a link that expires, or whose day countdown
         /// changes, while the tab is open updates on its own. Starts at `.distantPast`, so nothing
         /// reads as expired until the view's `TimelineView` sends the first real `now`, which
         /// it does immediately on appear. A non `Date()` default keeps `State()` deterministic.
-        public var now: Date = .distantPast
-        @Shared(.inMemory(ShareLinksRevision.key)) public var externalRevision = 0
+        var now: Date = .distantPast
+        @Shared(.inMemory(ShareLinksRevision.key)) var externalRevision = 0
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -99,16 +99,16 @@ public struct SharedFeature {
             cacheScope = cacheScopeSource.current()
         }
 
-        public var phase: DataPhase {
+        var phase: DataPhase {
             phase(for: segment)
         }
 
-        public func phase(for segment: Segment) -> DataPhase {
+        func phase(for segment: Segment) -> DataPhase {
             phases[segment] ?? .idle
         }
 
         /// The current segment's first load failure text, if that's still its state.
-        public var errorMessage: String? {
+        var errorMessage: String? {
             phase.errorMessage
         }
 
@@ -116,7 +116,7 @@ public struct SharedFeature {
             share.isExpired(now: now)
         }
 
-        public func shares(for segment: Segment) -> IdentifiedArrayOf<Share> {
+        func shares(for segment: Segment) -> IdentifiedArrayOf<Share> {
             segment == .byMe ? byMe : withMe
         }
 
@@ -124,15 +124,15 @@ public struct SharedFeature {
             ([share.ownerId] + (share.permittedUserIds ?? [])).compactMap { userNames[$0] }
         }
 
-        public var isSearching: Bool {
+        var isSearching: Bool {
             !searchQuery.isEmpty
         }
 
-        public var displayedShares: IdentifiedArrayOf<Share> {
+        var displayedShares: IdentifiedArrayOf<Share> {
             displayedShares(for: segment)
         }
 
-        public func displayedShares(for segment: Segment) -> IdentifiedArrayOf<Share> {
+        func displayedShares(for segment: Segment) -> IdentifiedArrayOf<Share> {
             let term = SearchTerm(searchQuery)
             let base = isSearching
                 ? shares(for: segment).filter { share in
@@ -156,32 +156,32 @@ public struct SharedFeature {
         }
 
         /// No shares in the current segment at all (before search): drives the empty state.
-        public var isCurrentSegmentEmpty: Bool {
+        var isCurrentSegmentEmpty: Bool {
             isEmpty(for: segment)
         }
 
-        public func isEmpty(for segment: Segment) -> Bool {
+        func isEmpty(for segment: Segment) -> Bool {
             shares(for: segment).isEmpty
         }
 
         /// A search that, with the people row's filter, left nothing to show.
-        public func isSearchWithoutResults(for segment: Segment) -> Bool {
+        func isSearchWithoutResults(for segment: Segment) -> Bool {
             isSearching && !shares(for: segment).isEmpty && items(for: segment).isEmpty
         }
 
-        public func noResultsMessage(for segment: Segment) -> String {
+        func noResultsMessage(for segment: Segment) -> String {
             filters[segment] != nil && !displayedShares(for: segment).isEmpty
                 ? L10n.Shared.noSearchMatchesFiltered(searchQuery)
                 : L10n.Shared.noSearchMatches(searchQuery)
         }
 
-        public func emptyMessage(for segment: Segment) -> String {
+        func emptyMessage(for segment: Segment) -> String {
             segment.emptyMessage
         }
 
         /// Owner display name for a "With me" share: the recipient payload only carries
         /// `ownerId`, resolved against the shareable users list.
-        public func sharedByLabel(for share: Share) -> String {
+        func sharedByLabel(for share: Share) -> String {
             userNames[share.ownerId] ?? L10n.Shared.sharedByUnknown
         }
 

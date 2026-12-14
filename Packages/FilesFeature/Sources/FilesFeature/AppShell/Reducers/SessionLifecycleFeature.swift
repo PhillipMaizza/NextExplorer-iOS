@@ -8,11 +8,11 @@ import NetworkClient
 public struct SessionLifecycleFeature {
     @ObservableState
     public struct State: Equatable {
-        public let certificateOrigin: ClientCertificateOrigin?
-        public var lastActiveSync: Date?
+        let certificateOrigin: ClientCertificateOrigin?
+        var lastActiveSync: Date?
         var network = DeviceNetwork.connected
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             certificateOrigin = ClientCertificateOrigin(url: serverURL)
         }
     }
@@ -38,7 +38,7 @@ public struct SessionLifecycleFeature {
 
     static let macActiveSyncInterval: TimeInterval = 30
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

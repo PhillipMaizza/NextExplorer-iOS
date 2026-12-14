@@ -11,22 +11,22 @@ import NXTFoundation
 /// with the disk. Mirrors the web client's `SettingsTrash.vue`.
 @Reducer
 public struct TrashSettingsFeature {
-    public enum Operation: Sendable {
+    enum Operation: Sendable {
         case verifying, maintaining
     }
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public var loadedTrash: TrashSettings?
-        public var loadedVersions: VersionsSettings?
-        public var trashDraft = TrashDraft()
-        public var versionsDraft = VersionsDraft()
+        let serverURL: URL
+        var loadedTrash: TrashSettings?
+        var loadedVersions: VersionsSettings?
+        var trashDraft = TrashDraft()
+        var versionsDraft = VersionsDraft()
         public var phase: SettingsFormPhase = .idle
         public var errorMessage: String?
         public var zones: [TrashZone] = []
-        public var zonesPhase: DataPhase = .idle
-        public var zonesError: String?
+        var zonesPhase: DataPhase = .idle
+        var zonesError: String?
 
         public var latestMaintenanceZone: TrashZone? {
             zones
@@ -35,9 +35,9 @@ public struct TrashSettingsFeature {
                 .0
         }
 
-        public var verification: [TrashVerification]?
-        public var running: Set<Operation> = []
-        public var isVerifying: Bool {
+        var verification: [TrashVerification]?
+        var running: Set<Operation> = []
+        var isVerifying: Bool {
             running.contains(.verifying)
         }
 
@@ -45,7 +45,7 @@ public struct TrashSettingsFeature {
             running.contains(.maintaining)
         }
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -104,7 +104,7 @@ public struct TrashSettingsFeature {
 
     private enum CancelID { case settings, zones, save, verify, maintenance }
 
-    public init() {}
+    init() {}
 
     private func loadZones(_ state: inout State) -> Effect<Action> {
         state.zonesPhase.beginReload()

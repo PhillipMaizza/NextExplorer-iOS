@@ -11,39 +11,39 @@ import NXTFoundation
 public struct ActivityLogFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public var loadedSettings: ActivitySettings?
-        public var draft = Draft()
-        public var settingsStatus = SettingsStatus.ready
-        public var settingsError: String?
+        let serverURL: URL
+        var loadedSettings: ActivitySettings?
+        var draft = Draft()
+        var settingsStatus = SettingsStatus.ready
+        var settingsError: String?
 
         public var events: [ActivityEvent] = []
-        public var actions: [String] = []
-        public var isLogEnabled = false
-        public var nextBefore: String?
-        public var filter = ActivityFilter()
+        var actions: [String] = []
+        var isLogEnabled = false
+        var nextBefore: String?
+        var filter = ActivityFilter()
         /// The filter the list on screen was fetched with. Paging continues from this one, so a
         /// search typed but not submitted never mixes into the next page of the old one.
         public var submittedFilter = ActivityFilter()
         public var phase: DataPhase = .idle
         /// Show more: running, or failed with its message, after the first page landed.
-        public var morePhase: DataPhase = .idle
+        var morePhase: DataPhase = .idle
         /// A refresh or clear that failed over a list already on screen.
-        public var listError: String?
+        var listError: String?
 
         public var clearPhase: ConfirmPhase = .idle
-        public var refreshPhase: RefreshPhase = .idle
+        var refreshPhase: RefreshPhase = .idle
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
-        public struct Draft: Equatable, Sendable {
-            public var isEnabled = false
-            public var retentionText = String(ActivitySettings.defaultRetentionDays)
+        struct Draft: Equatable, Sendable {
+            var isEnabled = false
+            var retentionText = String(ActivitySettings.defaultRetentionDays)
         }
 
-        public enum SettingsStatus: Equatable, Sendable {
+        enum SettingsStatus: Equatable, Sendable {
             case ready
             case unavailable
             case saving
@@ -90,7 +90,7 @@ public struct ActivityLogFeature {
         }
     }
 
-    public enum RefreshPhase: Equatable, Sendable {
+    enum RefreshPhase: Equatable, Sendable {
         case idle
         case running
         case done
@@ -126,7 +126,7 @@ public struct ActivityLogFeature {
         static let refreshConfirmation: Duration = .seconds(1.2)
     }
 
-    public init() {}
+    init() {}
 
     private func loadPage(_ state: inout State, more: Bool) -> Effect<Action> {
         if more {

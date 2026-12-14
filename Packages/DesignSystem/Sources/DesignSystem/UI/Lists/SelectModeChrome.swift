@@ -18,7 +18,7 @@ public final class DSSelectModeExit {
     /// Waits out the circles' step; a test passes one it controls.
     private let waitForIndicators: @MainActor () async -> Void
 
-    public convenience init() {
+    convenience init() {
         self.init(waitForIndicators: { try? await DSMotion.waitForStep(DSMotion.selectModeStepDuration) })
     }
 

@@ -287,7 +287,7 @@ private struct QuickActionsLayout<Content: View>: View {
     }
 #endif
 
-public extension InspectorQuickActions where More == EmptyView {
+extension InspectorQuickActions where More == EmptyView {
     init(actions: [InspectorQuickAction]) {
         self.init(actions: actions) { EmptyView() }
     }

@@ -11,30 +11,30 @@ import NetworkClient
 import ShareUploads
 import SwiftUI
 
-public extension BrowseFeature.State {
-    internal var infoSharedLinks: [Share]? {
+extension BrowseFeature.State {
+    var infoSharedLinks: [Share]? {
         guard let infoItem, ReceivedShareSpace.shareRoot(of: infoItem.id) == nil else { return nil }
         return FileInfoLoad.links(sharedLinks, at: infoItem.id)
     }
 
-    internal var shareSheetNow: Date {
+    var shareSheetNow: Date {
         @Dependency(\.date) var date
         return date.now
     }
 
-    internal var infoSheetPhase: BrowseInfoSheetPhase? {
+    var infoSheetPhase: BrowseInfoSheetPhase? {
         guard let item = infoItem else { return nil }
         return infoMetadata != nil || infoErrorMessage != nil ? .result(item) : .loading(item)
     }
 
     #if os(macOS)
-        internal func keptCopy(of item: FileItem) -> @Sendable () -> URL? {
+        func keptCopy(of item: FileItem) -> @Sendable () -> URL? {
             @Dependency(\.offlineFileStore) var offlineFileStore
             return offlineFileStore.pinned(to: cacheScope).keptCopy(of: item)
         }
     #endif
 
-    internal var selectedOfflineAction: OfflineBulkAction? {
+    var selectedOfflineAction: OfflineBulkAction? {
         OfflineBulkAction.resolve(
             selectedIDs: selectedItems.map(\.id),
             offlineIDs: offlineItemIDs
@@ -50,7 +50,7 @@ public extension BrowseFeature.State {
         elsewherePhase == .loaded && !elsewhereResults.isEmpty
     }
 
-    internal func searchHit(id: String) -> SearchResultItem? {
+    func searchHit(id: String) -> SearchResultItem? {
         searchResults?[id: id]
             ?? elsewhereResults.first { $0.id == id }
             ?? volumeSearch.results.first { $0.id == id }
@@ -68,7 +68,7 @@ public extension BrowseFeature.State {
         search.effectiveSearchScope
     }
 
-    internal var searchBasePath: String {
+    var searchBasePath: String {
         search.searchBasePath
     }
 
@@ -80,7 +80,7 @@ public extension BrowseFeature.State {
         savedSort?.direction ?? defaultSortDirection
     }
 
-    internal var savedSort: (option: SortOption, direction: SortDirection)? {
+    var savedSort: (option: SortOption, direction: SortDirection)? {
         guard let sort = rootSort ?? preferences.folderSort(for: directoryPath),
               let option = SortOption(rawValue: sort.field)
         else { return nil }
@@ -108,7 +108,7 @@ public extension BrowseFeature.State {
         return result
     }
 
-    internal var isInfoFromSearch: Bool {
+    var isInfoFromSearch: Bool {
         guard case .search = infoSource else { return false }
         return true
     }
@@ -117,7 +117,7 @@ public extension BrowseFeature.State {
         infoPhase.errorMessage
     }
 
-    internal var shouldShowDeviceContent: Bool {
+    var shouldShowDeviceContent: Bool {
         isKeptOffline || dataSource != .live
     }
 
@@ -133,7 +133,7 @@ public extension BrowseFeature.State {
         textSaveConflict?.phase == .asking
     }
 
-    internal struct TextSaveConflict: Equatable, Sendable {
+    struct TextSaveConflict: Equatable, Sendable {
         enum Phase: Equatable, Sendable {
             case asking
             case dismissed
@@ -151,7 +151,7 @@ public extension BrowseFeature.State {
         textPhase.errorMessage ?? textSaveError
     }
 
-    internal var textLoad: TextLoadState {
+    var textLoad: TextLoadState {
         if let message = textEditorErrorMessage {
             return .failed(message)
         }
@@ -194,17 +194,17 @@ public extension BrowseFeature.State {
         ))
     }
 
-    internal var visibleItems: [FileItem] {
+    var visibleItems: [FileItem] {
         preferences.shouldShowHiddenFiles ? items.elements : items.elements.filter { !isHiddenFileName($0.name) }
     }
 
-    internal var filteredItems: [FileItem] {
+    var filteredItems: [FileItem] {
         let active = activeFolderCategories
         guard !active.isEmpty else { return visibleItems }
         return visibleItems.filter { active.contains(Self.category(of: $0)) }
     }
 
-    internal var activeFolderCategories: Set<FileCategory> {
+    var activeFolderCategories: Set<FileCategory> {
         guard !selectedFolderCategories.isEmpty else { return [] }
         return selectedFolderCategories.intersection(availableFolderCategories)
     }
@@ -215,11 +215,11 @@ public extension BrowseFeature.State {
         return FileCategory.allCases.filter(present.contains)
     }
 
-    internal static func category(of item: FileItem) -> FileCategory {
+    static func category(of item: FileItem) -> FileCategory {
         FileCategory.of(kind: item.kind, isDirectory: item.isDirectory)
     }
 
-    internal var isAllSelected: Bool {
+    var isAllSelected: Bool {
         hasDisplayedItems && selectedItems.count == displayedItemCount
     }
 
@@ -248,13 +248,13 @@ public extension BrowseFeature.State {
         SearchResultSections(displayedSearchResults.map(Array.init) ?? [], onDeviceIDs: searchOnDeviceIDs)
     }
 
-    internal var displayedVolumeResults: [SearchResultItem] {
+    var displayedVolumeResults: [SearchResultItem] {
         let visible = visibleVolumeResults
         guard !selectedSearchCategories.isEmpty else { return visible }
         return visible.filter { selectedSearchCategories.contains(Self.category(of: $0)) }
     }
 
-    internal var volumeResultSections: SearchResultSections {
+    var volumeResultSections: SearchResultSections {
         SearchResultSections(displayedVolumeResults, onDeviceIDs: searchOnDeviceIDs)
     }
 
@@ -266,7 +266,7 @@ public extension BrowseFeature.State {
         isSearchPending || (isSearching && volumeSearch.phase == .loading)
     }
 
-    internal var visibleVolumeResults: [SearchResultItem] {
+    var visibleVolumeResults: [SearchResultItem] {
         search.visibleVolumeResults(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
@@ -278,11 +278,11 @@ public extension BrowseFeature.State {
         FileCategory.counts(in: visibleSearchResults + visibleVolumeResults)
     }
 
-    internal var visibleSearchResults: [SearchResultItem] {
+    var visibleSearchResults: [SearchResultItem] {
         search.visibleSearchResults(showingHidden: preferences.shouldShowHiddenFiles)
     }
 
-    internal static func category(of result: SearchResultItem) -> FileCategory {
+    static func category(of result: SearchResultItem) -> FileCategory {
         FileCategory.of(kind: (result.name as NSString).pathExtension, isDirectory: result.isDirectory)
     }
 }

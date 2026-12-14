@@ -27,7 +27,7 @@ public final class OfflineDownloadsBrowseHold: Sendable {
         return gate
     }
 
-    public func wait() async throws {
+    func wait() async throws {
         try await current.value.wait()
     }
 }
@@ -39,11 +39,6 @@ public final class OfflineDownloadsBrowseHold: Sendable {
 public struct OfflineDownloadsRun {
     public let store: StoreOf<OfflineDownloadsFeature>
     public let progress: Shared<OfflineDownloadProgress>
-
-    public init(store: StoreOf<OfflineDownloadsFeature>, progress: Shared<OfflineDownloadProgress>) {
-        self.store = store
-        self.progress = progress
-    }
 
     public var phase: OfflineDownloadProgress.Phase {
         progress.wrappedValue.phase

@@ -6,10 +6,10 @@ import Foundation
 /// feature flags (the chunk size ceiling, and which switches an environment variable has locked).
 /// The flags are optional because a failure to read them must not hide the settings themselves.
 public struct ServerSettingsSnapshot: Equatable, Sendable {
-    public var settings: SystemSettings
-    public var features: ServerFeatures?
+    var settings: SystemSettings
+    var features: ServerFeatures?
 
-    public init(settings: SystemSettings, features: ServerFeatures? = nil) {
+    init(settings: SystemSettings, features: ServerFeatures? = nil) {
         self.settings = settings
         self.features = features
     }

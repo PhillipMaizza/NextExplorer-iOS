@@ -76,7 +76,7 @@ public struct BrowseSearchFeature {
     @Dependency(\.directoryCacheStore) var directoryCacheStore
     @Dependency(\.offlineFileStore) var offlineFileStore
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceSearch)

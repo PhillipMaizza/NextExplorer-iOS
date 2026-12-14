@@ -12,17 +12,17 @@ import Localization
 public struct TrashFolderFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
-        public var item: TrashItem
+        var serverURL: URL
+        var item: TrashItem
         /// Where inside the deleted folder the list is, "" for its top.
-        public var path = ""
-        public var phase: DataPhase = .idle
-        public var entries: IdentifiedArrayOf<TrashEntry> = []
-        public var mode = Mode.browsing
-        public var selectedNames: Set<TrashEntry.ID> = []
-        public var restore: TrashRestoreFeature.State
-        public var text: TrashTextPreview.State = .closed
-        public var notice: TrashNotice?
+        var path = ""
+        var phase: DataPhase = .idle
+        var entries: IdentifiedArrayOf<TrashEntry> = []
+        var mode = Mode.browsing
+        var selectedNames: Set<TrashEntry.ID> = []
+        var restore: TrashRestoreFeature.State
+        var text: TrashTextPreview.State = .closed
+        var notice: TrashNotice?
 
         var now: Date {
             @Dependency(\.date.now) var now
@@ -34,14 +34,14 @@ public struct TrashFolderFeature {
             return calendar
         }
 
-        public enum Mode: Equatable, Sendable {
+        enum Mode: Equatable, Sendable {
             case browsing
             case selecting
             /// Restore Whole Folder is running: once it ends the folder is no longer in the trash.
             case restoringWholeFolder
         }
 
-        public var isSelecting: Bool {
+        var isSelecting: Bool {
             mode == .selecting
         }
 
@@ -52,11 +52,11 @@ public struct TrashFolderFeature {
         }
 
         /// The title: the folder's name at its top, else the subfolder shown.
-        public var title: String {
+        var title: String {
             path.split(separator: "/").last.map(String.init) ?? item.name
         }
 
-        public var canGoUp: Bool {
+        var canGoUp: Bool {
             !path.isEmpty
         }
 
@@ -67,12 +67,12 @@ public struct TrashFolderFeature {
             }
         }
 
-        public var openedEntry: TrashEntry? {
+        var openedEntry: TrashEntry? {
             guard let opened = text.opened else { return nil }
             return entries.first { $0.path(in: path) == opened.path }
         }
 
-        public var selectedEntries: [TrashEntry] {
+        var selectedEntries: [TrashEntry] {
             entries.filter { selectedNames.contains($0.id) }
         }
 
@@ -111,7 +111,7 @@ public struct TrashFolderFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.restore, action: \.restore) {

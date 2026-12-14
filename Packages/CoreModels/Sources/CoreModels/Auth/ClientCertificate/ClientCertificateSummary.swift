@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 /// What the app shows about an installed client certificate. Read once at import time so the
 /// UI never has to decode the PKCS#12 file again.
@@ -21,7 +22,7 @@ public struct ClientCertificateSummary: Equatable, Sendable, Codable {
     }
 
     /// Two weeks: enough notice to get a new certificate before the server starts refusing it.
-    public static let expiryWarningWindow: TimeInterval = 14 * 24 * 60 * 60
+    static let expiryWarningWindow: TimeInterval = 14 * .day
 
     public func isExpired(now: Date) -> Bool {
         expiry(now: now) == .expired

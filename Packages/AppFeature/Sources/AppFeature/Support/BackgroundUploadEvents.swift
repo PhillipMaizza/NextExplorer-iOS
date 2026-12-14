@@ -52,7 +52,7 @@ public enum BackgroundUploadEvents {
     /// On a Mac: keeps reconnecting while the app runs, so a batch that finishes in the background
     /// is reported when it ends rather than the next time the app comes forward. Safe to call
     /// again: there is only ever one timer. An iPhone or iPad is woken by the system instead.
-    public static func startPeriodicReconnect() {
+    static func startPeriodicReconnect() {
         #if os(macOS)
             periodicReconnect.start(every: Constants.reconnectInterval, clock: ContinuousClock()) {
                 await reconnectPending()
@@ -72,7 +72,7 @@ public enum BackgroundUploadEvents {
     /// Whenever the app becomes active: a Mac app that was already running, or an iPhone app
     /// resumed from the background, is never told when an extension's batch ended, so it looks
     /// again. Also acts on a share upload the server refused as signed out.
-    public static func sceneDidBecomeActive() async {
+    static func sceneDidBecomeActive() async {
         await reconnectPending()
         @Dependency(\.authClient) var authClient
         @Dependency(\.shareUploads) var shareUploads
@@ -88,7 +88,7 @@ public enum BackgroundUploadEvents {
 
     /// The notification's Retry button: sends the batch's failed files again with the batch
     /// account's current session cookie. When nothing can be sent the user is told so.
-    public static func retry(batchID: String) async {
+    static func retry(batchID: String) async {
         @Dependency(\.authClient) var authClient
         @Dependency(\.shareUploads) var shareUploads
         await retry(

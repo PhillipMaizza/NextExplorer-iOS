@@ -61,7 +61,7 @@ public enum RegularTableMetrics {
 
         public let id: ID
         let title: String
-        public let width: RegularTableWidth
+        let width: RegularTableWidth
         var isSortable = false
     }
 

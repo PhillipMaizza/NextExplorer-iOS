@@ -4,7 +4,7 @@ import Foundation
 import NetworkClient
 
 extension BackgroundUploader {
-    public func handleEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) {
+    func handleEvents(forSession identifier: String, completion: @escaping @Sendable () -> Void) {
         let token = registerEvents(forSession: identifier, completion: completion)
         let directory = directory(of: String(identifier.dropFirst(Self.identifierPrefix.count)))
         liveTasks(of: identifier) { [self] live in

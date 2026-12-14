@@ -10,10 +10,10 @@ import Foundation
 public struct FFmpegSettingsFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         public var form = SettingsForm(draft: FFmpegSettings())
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -66,7 +66,7 @@ public struct FFmpegSettingsFeature {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

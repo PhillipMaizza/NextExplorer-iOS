@@ -13,24 +13,24 @@ import Localization
 public struct TrashFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
+        var serverURL: URL
         public var phase: DataPhase = .idle
         public var items: IdentifiedArrayOf<TrashItem> = []
-        public var isEnabled = true
+        var isEnabled = true
         public var retentionDays: Int?
-        public var isSelecting = false
-        public var selectedIDs: Set<TrashItem.ID> = []
+        var isSelecting = false
+        var selectedIDs: Set<TrashItem.ID> = []
         /// Newest deletions first until the user picks another order; kept for the screen's life.
-        public var sortOption: TrashSortOption = .deletedOn
-        public var sortDirection: SortDirection = .descending
+        var sortOption: TrashSortOption = .deletedOn
+        var sortDirection: SortDirection = .descending
         /// A delete for good or Empty Trash waiting for its confirmation, then running.
-        public var confirmation: Confirmation?
-        public var confirmPhase: ConfirmPhase = .idle
-        public var restore: TrashRestoreFeature.State
+        var confirmation: Confirmation?
+        var confirmPhase: ConfirmPhase = .idle
+        var restore: TrashRestoreFeature.State
         @Presents public var folder: TrashFolderFeature.State?
-        public var text: TrashTextPreview.State = .closed
-        public var notice: TrashNotice?
-        public var searchQuery = ""
+        var text: TrashTextPreview.State = .closed
+        var notice: TrashNotice?
+        var searchQuery = ""
 
         var now: Date {
             @Dependency(\.date.now) var now
@@ -48,7 +48,7 @@ public struct TrashFeature {
         }
     }
 
-    public enum Confirmation: Equatable, Sendable {
+    enum Confirmation: Equatable, Sendable {
         /// `forget`: an administrator dropping the records of items whose volume is gone.
         case purge(ids: [TrashItem.ID], forget: Bool)
         case empty

@@ -38,7 +38,7 @@ public struct Branding: Codable, Equatable, Sendable {
     }
 
     /// `true` once an admin has uploaded a logo, i.e. it's no longer the packaged default.
-    public var hasCustomLogo: Bool {
+    var hasCustomLogo: Bool {
         !appLogoUrl.isEmpty && appLogoUrl != Branding.defaultLogoPath
     }
 

@@ -16,10 +16,10 @@ import Synchronization
 public struct OfflineDownloadsFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
+        var serverURL: URL
         /// The account whose offline files this feature drives, captured when it is created so work
         /// that outlives an account switch keeps using the account that started it.
-        public let scope: String
+        let scope: String
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var progress = OfflineDownloadProgress()
         /// Roots this in flight `startDownload` newly added to the manifest (ones not already pinned).
         /// Kept so an explicit cancel can roll them back: a pin is written up front so an app kill can

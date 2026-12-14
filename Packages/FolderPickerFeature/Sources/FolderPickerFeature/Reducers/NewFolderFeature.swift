@@ -8,18 +8,18 @@ import NXTFoundation
 public struct NewFolderFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        public var name = ""
-        public var phase: DataPhase = .idle
+        var name = ""
+        var phase: DataPhase = .idle
 
-        public var trimmedName: String {
+        var trimmedName: String {
             name.trimmed
         }
 
-        public var problem: String? {
+        var problem: String? {
             FileNameRule.problem(forTrimmed: trimmedName)?.message
         }
 
-        public var canCreate: Bool {
+        var canCreate: Bool {
             FileNameRule.isAcceptable(trimmed: trimmedName) && phase != .loading
         }
     }

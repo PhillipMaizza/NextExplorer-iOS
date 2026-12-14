@@ -1,6 +1,6 @@
 public struct KeychainConfiguration: Sendable {
-    public var service: String
-    public var accessGroup: String?
+    var service: String
+    var accessGroup: String?
 
     public init(service: String, accessGroup: String? = nil) {
         self.service = service

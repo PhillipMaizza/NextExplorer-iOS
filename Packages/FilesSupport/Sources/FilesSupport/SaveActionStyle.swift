@@ -13,7 +13,7 @@ public enum SaveActionStyle {
         #endif
     }
 
-    public static var icon: Image {
+    static var icon: Image {
         IconKit.download
     }
 

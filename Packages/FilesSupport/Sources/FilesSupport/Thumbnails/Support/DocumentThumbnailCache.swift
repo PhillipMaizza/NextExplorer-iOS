@@ -26,21 +26,13 @@ private enum Constants {
     static let quickLookScale: CGFloat = 1
 }
 
-public struct DocumentThumbnailCache: Sendable {
+struct DocumentThumbnailCache: Sendable {
     /// `key` uniquely identifies the source file + its content signature; `maxPixel` bounds
     /// the render's longest side; `fileURL` is the local document to draw, or `nil` to read only
     /// an earlier render. Returns `nil` when nothing can draw it.
-    public var firstPageImage: @Sendable (
+    var firstPageImage: @Sendable (
         _ key: String, _ maxPixel: CGFloat, _ fileURL: URL?
     ) async -> PlatformImage?
-
-    public init(
-        firstPageImage: @escaping @Sendable (
-            _ key: String, _ maxPixel: CGFloat, _ fileURL: URL?
-        ) async -> PlatformImage?
-    ) {
-        self.firstPageImage = firstPageImage
-    }
 }
 
 private actor PDFPageRenderer {
@@ -150,12 +142,12 @@ extension DocumentThumbnailCache {
 }
 
 extension DocumentThumbnailCache: DependencyKey {
-    public static let liveValue = DocumentThumbnailCache.live(renderCacheDirectory: defaultRenderCacheDirectory)
-    public static let testValue = DocumentThumbnailCache { _, _, _ in nil }
-    public static let previewValue = DocumentThumbnailCache { _, _, _ in nil }
+    static let liveValue = DocumentThumbnailCache.live(renderCacheDirectory: defaultRenderCacheDirectory)
+    static let testValue = DocumentThumbnailCache { _, _, _ in nil }
+    static let previewValue = DocumentThumbnailCache { _, _, _ in nil }
 }
 
-public extension DependencyValues {
+extension DependencyValues {
     var documentThumbnailCache: DocumentThumbnailCache {
         get { self[DocumentThumbnailCache.self] }
         set { self[DocumentThumbnailCache.self] = newValue }

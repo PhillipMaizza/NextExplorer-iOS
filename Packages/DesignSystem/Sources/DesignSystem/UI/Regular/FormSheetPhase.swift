@@ -7,11 +7,11 @@ public enum FormSheetPhase: Hashable, Sendable, CaseIterable {
         self = isWorking ? .working : .editing
     }
 
-    public var isWorking: Bool {
+    var isWorking: Bool {
         self == .working
     }
 
-    public var isSuccess: Bool {
+    var isSuccess: Bool {
         self == .succeeded
     }
 }

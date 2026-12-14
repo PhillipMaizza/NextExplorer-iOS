@@ -15,11 +15,11 @@ import NetworkClient
 public struct DownloadQueueFeature {
     @ObservableState
     public struct State: Equatable, Sendable, TransferJobQueue {
-        public var serverURL: URL
+        var serverURL: URL
         public var jobs: IdentifiedArrayOf<DownloadJob> = []
-        @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
     }
@@ -69,7 +69,7 @@ public struct DownloadQueueFeature {
         case transfers
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

@@ -52,7 +52,7 @@ public struct OfficeLaunch: Equatable, Sendable {
         documentServerURL.appending(path: Self.apiScriptPath)
     }
 
-    public static let apiScriptPath = "web-apps/apps/api/documents/api.js"
+    static let apiScriptPath = "web-apps/apps/api/documents/api.js"
     public static let allowedSchemes = Set(Scheme.allCases.map(\.rawValue))
 
     enum Scheme: String, CaseIterable {

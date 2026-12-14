@@ -47,7 +47,7 @@ public struct BrowseInspectorFeature {
         }
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceInspector)

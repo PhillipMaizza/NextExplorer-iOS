@@ -68,7 +68,7 @@ public struct FileMetadata: Codable, Equatable, Sendable {
     public struct ImageMetadata: Codable, Equatable, Sendable {
         public let width: Int?
         public let height: Int?
-        public let orientation: Int?
+        let orientation: Int?
         public let cameraMake: String?
         public let cameraModel: String?
         public let lensModel: String?

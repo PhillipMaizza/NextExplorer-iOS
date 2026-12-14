@@ -35,47 +35,47 @@ public struct OfflineTabFeature {
 
     @ObservableState
     public struct State: Equatable {
-        public var downloads: IdentifiedArrayOf<LocalDownload> = []
+        var downloads: IdentifiedArrayOf<LocalDownload> = []
         /// The load lifecycle: `.idle` → `.loaded` / `.failed` (the initial scan is local and
         /// synchronous, so `.loading` only ever shows during an explicit refresh).
-        public var phase: DataPhase = .idle
+        var phase: DataPhase = .idle
         /// A failed delete, or a refresh failure over an already populated list, surfaced as a
         /// toast rather than the full screen `phase.errorMessage`.
-        public var actionErrorMessage: String?
+        var actionErrorMessage: String?
 
         /// The first load's failure text, if it's still the current state.
-        public var errorMessage: String? {
+        var errorMessage: String? {
             phase.errorMessage
         }
 
         var savedFile = SavedFileActionsFeature.State()
-        public var isSortSheetPresented = false
-        public var searchQuery = ""
-        public var sortOption: SortOption = .name
-        public var sortDirection: SortDirection = .ascending
-        public var isSelecting = false
-        public var selectedDownloadIDs: Set<LocalDownload.ID> = []
+        var isSortSheetPresented = false
+        var searchQuery = ""
+        var sortOption: SortOption = .name
+        var sortDirection: SortDirection = .ascending
+        var isSelecting = false
+        var selectedDownloadIDs: Set<LocalDownload.ID> = []
         /// Pinned items picked in select mode; they can only be removed from offline, never deleted.
-        public var selectedPinnedPaths: Set<String> = []
-        public var tableSelection: Set<String> = []
-        public var offlineRunPhase = OfflineDownloadProgress.Phase.idle
+        var selectedPinnedPaths: Set<String> = []
+        var tableSelection: Set<String> = []
+        var offlineRunPhase = OfflineDownloadProgress.Phase.idle
         var inspectedLocalFile: InspectedLocalFile?
-        public var bulkDeletePhase: ConfirmPhase = .idle
+        var bulkDeletePhase: ConfirmPhase = .idle
         /// Current account's downloads scope, so the tab lists only this account's files.
-        @Shared(.inMemory(DownloadAccountScope.sharedKey)) public var downloadScope = ""
+        @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         /// The Thumbnails setting, so pinned files draw theirs like Browse does.
-        @Shared(.inMemory(UserPreferences.sharedKey)) public var preferences = UserPreferences()
+        @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
 
         /// Where pinned folders open: the tab browses them like Browse does. Nil only in tests and
         /// previews that never open one.
-        public var serverURL: URL?
+        var serverURL: URL?
         var stack: BrowseStackFeature.State
         var previewCover = PreviewCoverFeature.State()
         /// The account the tab belongs to, so a pinned file opens from its own kept copy.
         let cacheScope: String
         let keptCopyLookup: OfflineKeptCopyLookup
 
-        public init(serverURL: URL? = nil) {
+        init(serverURL: URL? = nil) {
             self.serverURL = serverURL
             stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
@@ -144,7 +144,7 @@ public struct OfflineTabFeature {
 
     enum CancelID { case load, inspectedLocalFile }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

@@ -27,18 +27,18 @@ public struct EditShareFeature {
         case permissions(SharePermissions)
     }
 
-    public enum FieldError: Equatable, Sendable {
+    enum FieldError: Equatable, Sendable {
         case pastExpiration
         case passwordRequired
     }
 
     @ObservableState
     public struct State: Equatable, Identifiable, ShareRecipientsState {
-        public let serverURL: URL
+        let serverURL: URL
         public let share: Share
         public let presentation: Presentation
         /// When the page opened: the reference for the days left line and for an expired share.
-        public let openedAt: Date
+        let openedAt: Date
         /// The expiry the page opened on, which differs from the saved one for an expired share.
         let openedExpiryPreset: ExpiryPreset
         let openedExpiresAt: Date
@@ -47,14 +47,14 @@ public struct EditShareFeature {
         public var accessChoice: ShareAccessChoice
         public var permissions: SharePermissions
         public var target: ShareTarget
-        public var expiryPreset: ExpiryPreset
-        public var expiresAt: Date
-        public var isPasswordEnabled: Bool
-        public var newPassword = ""
+        var expiryPreset: ExpiryPreset
+        var expiresAt: Date
+        var isPasswordEnabled: Bool
+        var newPassword = ""
 
-        public var shareableUsers: IdentifiedArrayOf<User> = []
-        public var selectedUserIDs: Set<User.ID> = []
-        public var usersPhase: DataPhase = .idle
+        var shareableUsers: IdentifiedArrayOf<User> = []
+        var selectedUserIDs: Set<User.ID> = []
+        var usersPhase: DataPhase = .idle
 
         public var stage = Stage.editing
 
@@ -68,11 +68,11 @@ public struct EditShareFeature {
             stage == .saving
         }
 
-        public var isConfirmingDiscard: Bool {
+        var isConfirmingDiscard: Bool {
             stage == .confirmingDiscard
         }
 
-        public var fieldError: FieldError?
+        var fieldError: FieldError?
         public var errorMessage: String?
         @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
 

@@ -8,12 +8,12 @@ import Localization
 import NetworkClient
 import ShareUploads
 
-public extension SettingsFeature {
+extension SettingsFeature {
     struct VolumeUsage: Equatable, Identifiable, Sendable {
-        public let volume: Volume
-        public var usage: StorageUsage?
+        let volume: Volume
+        var usage: StorageUsage?
 
-        public var id: String {
+        var id: String {
             volume.path
         }
     }

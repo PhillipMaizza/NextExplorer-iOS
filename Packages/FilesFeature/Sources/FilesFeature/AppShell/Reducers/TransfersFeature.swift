@@ -7,24 +7,24 @@ import Localization
 
 @Reducer
 public struct TransfersFeature {
-    public struct UploadToast: Equatable, Sendable {
-        public var message: String
-        public var openDestination: String?
+    struct UploadToast: Equatable, Sendable {
+        var message: String
+        var openDestination: String?
     }
 
     @ObservableState
     public struct State: Equatable {
-        public var transferSheet: TransferQueue?
+        var transferSheet: TransferQueue?
         var closedTransfers: Set<TransferQueue> = []
-        public var uploadToast: UploadToast?
-        public var downloadToast: String?
-        public var deviceExport = DeviceExportFeature.State()
-        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) public var offlineProgress = OfflineDownloadProgress()
+        var uploadToast: UploadToast?
+        var downloadToast: String?
+        var deviceExport = DeviceExportFeature.State()
+        @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var offlineProgress = OfflineDownloadProgress()
         #if os(macOS)
-            public var lastSavedDownloadURL: URL?
+            var lastSavedDownloadURL: URL?
         #endif
 
-        public init() {}
+        init() {}
     }
 
     public enum Action: Sendable {
@@ -52,7 +52,7 @@ public struct TransfersFeature {
 
     @Dependency(\.finder) var finder
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Scope(state: \.deviceExport, action: \.deviceExport) {

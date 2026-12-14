@@ -29,7 +29,7 @@ public struct PreviewCoverFeature {
         }
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceCover)

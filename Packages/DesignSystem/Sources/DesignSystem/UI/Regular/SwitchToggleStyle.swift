@@ -1,8 +1,6 @@
 import SwiftUI
 
 public struct DSSwitchToggleStyle: ToggleStyle {
-    public init() {}
-
     public func makeBody(configuration: Configuration) -> some View {
         DSSwitch(configuration: configuration)
     }

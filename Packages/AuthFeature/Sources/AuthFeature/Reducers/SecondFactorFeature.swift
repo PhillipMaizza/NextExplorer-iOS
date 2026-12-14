@@ -60,7 +60,7 @@ public struct SecondFactorFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.motionSpeed) var motionSpeed
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

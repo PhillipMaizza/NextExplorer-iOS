@@ -20,7 +20,7 @@ public struct ShareUploadFeature {
         static let assistiveCloseDelay: Duration = .seconds(8)
     }
 
-    public enum Phase: Hashable, Sendable {
+    enum Phase: Hashable, Sendable {
         case loading
         /// Signed in; checking the server answers before anything can be uploaded.
         case checking
@@ -49,25 +49,25 @@ public struct ShareUploadFeature {
 
     @ObservableState
     public struct State: Equatable, Sendable {
-        public var phase: Phase = .loading
-        public var itemCount = 0
-        public var livePhotoCount = 0
+        var phase: Phase = .loading
+        var itemCount = 0
+        var livePhotoCount = 0
         /// How many items the running preparation pass reads (a retry reads only the failures).
-        public var preparingTotal = 0
-        public var progress = PreparationProgress()
-        public var stagedCount = 0
+        var preparingTotal = 0
+        var progress = PreparationProgress()
+        var stagedCount = 0
         /// How many of them are too big to send from here and wait for the app.
-        public var deferredCount = 0
-        public var failures: [ItemFailure] = []
-        public var credentials: SessionCredentials?
-        public var accounts: [SessionCredentials] = []
+        var deferredCount = 0
+        var failures: [ItemFailure] = []
+        var credentials: SessionCredentials?
+        var accounts: [SessionCredentials] = []
         /// `""` until a folder is chosen: the server refuses uploads to the root.
-        public var destination = ""
-        public var entry = Entry.ask
-        public var names: [EditableItemName] = []
+        var destination = ""
+        var entry = Entry.ask
+        var names: [EditableItemName] = []
         /// Read once at creation: whether this platform can launch the app from the share sheet.
-        public var canOpenApp: Bool
-        @Presents public var folderPicker: DestinationPickerFeature.State?
+        var canOpenApp: Bool
+        @Presents var folderPicker: DestinationPickerFeature.State?
 
         public init() {
             @Dependency(\.openApp) var openApp

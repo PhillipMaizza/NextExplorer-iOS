@@ -11,7 +11,7 @@ public struct PreviewMatchedSource {
         self.visibility = visibility
     }
 
-    public let id: AnyHashable
+    let id: AnyHashable
     let namespace: Namespace.ID
     /// When set, the source reports whether it is currently in the view hierarchy, so a cover
     /// that opens late (a slow load) can skip the zoom instead of morphing from a missing view.

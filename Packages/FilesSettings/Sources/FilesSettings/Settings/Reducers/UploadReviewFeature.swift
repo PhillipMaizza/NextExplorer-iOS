@@ -47,7 +47,7 @@ public struct UploadReviewFeature {
 
     @ObservableState
     public struct State: Equatable, Sendable {
-        public var serverURL: URL
+        var serverURL: URL
         public var files: IdentifiedArrayOf<PickedFile>
         /// Files still being copied out of the picker. `files` grows as each lands.
         public var preparingCount: Int
@@ -83,7 +83,7 @@ public struct UploadReviewFeature {
         }
 
         /// Total files the sheet is about, including ones still being prepared.
-        public var totalCount: Int {
+        var totalCount: Int {
             files.count + preparingCount
         }
 

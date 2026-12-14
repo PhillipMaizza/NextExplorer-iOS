@@ -5,13 +5,13 @@ import Foundation
 /// deciding to open the link. The full contents come from browsing the logical path
 /// `share/<token>` once opened.
 public struct ShareInfo: Decodable, Equatable, Sendable {
-    public let shareToken: String
+    let shareToken: String
     public let label: String?
     public let isDirectory: Bool
-    public let hasPassword: Bool
+    let hasPassword: Bool
     public let sharingType: ShareTarget
-    public let expiresAt: Date?
-    public let isExpired: Bool
+    let expiresAt: Date?
+    let isExpired: Bool
 
     public init(
         shareToken: String,

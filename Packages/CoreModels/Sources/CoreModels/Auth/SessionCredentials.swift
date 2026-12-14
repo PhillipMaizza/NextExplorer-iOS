@@ -5,7 +5,7 @@ import Foundation
 public struct SessionCredentials: Codable, Equatable, Sendable {
     public var serverBaseURL: URL
     public var authMode: AuthMode
-    public var cookieName: String
+    var cookieName: String
     public var cookieValue: String
     public var cookieDomain: String
     public var cookiePath: String

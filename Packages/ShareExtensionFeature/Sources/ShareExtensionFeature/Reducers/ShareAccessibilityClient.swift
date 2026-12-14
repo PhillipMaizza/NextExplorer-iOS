@@ -8,17 +8,9 @@ import Foundation
 
 /// What the sheet needs from the system's assistive technologies: whether one is driving the
 /// screen (the sheet then stays longer before it closes) and a spoken announcement of the result.
-public struct ShareAccessibilityClient: Sendable {
-    public var isAssistiveTechnologyRunning: @Sendable () -> Bool
-    public var announce: @Sendable (_ message: String) -> Void
-
-    public init(
-        isAssistiveTechnologyRunning: @escaping @Sendable () -> Bool,
-        announce: @escaping @Sendable (_ message: String) -> Void
-    ) {
-        self.isAssistiveTechnologyRunning = isAssistiveTechnologyRunning
-        self.announce = announce
-    }
+struct ShareAccessibilityClient: Sendable {
+    var isAssistiveTechnologyRunning: @Sendable () -> Bool
+    var announce: @Sendable (_ message: String) -> Void
 }
 
 /// The accessibility flags belong to the main actor, and the reducer may ask from anywhere.
@@ -30,7 +22,7 @@ private func onMain<T: Sendable>(_ work: @MainActor () -> T) -> T {
 }
 
 extension ShareAccessibilityClient: DependencyKey {
-    public static var liveValue: ShareAccessibilityClient {
+    static var liveValue: ShareAccessibilityClient {
         #if os(iOS)
             ShareAccessibilityClient(
                 isAssistiveTechnologyRunning: {
@@ -58,11 +50,11 @@ extension ShareAccessibilityClient: DependencyKey {
         #endif
     }
 
-    public static let testValue = ShareAccessibilityClient(isAssistiveTechnologyRunning: { false }, announce: { _ in })
-    public static let previewValue = testValue
+    static let testValue = ShareAccessibilityClient(isAssistiveTechnologyRunning: { false }, announce: { _ in })
+    static let previewValue = testValue
 }
 
-public extension DependencyValues {
+extension DependencyValues {
     var shareAccessibility: ShareAccessibilityClient {
         get { self[ShareAccessibilityClient.self] }
         set { self[ShareAccessibilityClient.self] = newValue }

@@ -5,7 +5,7 @@ import FilesClient
 import Foundation
 import Localization
 
-public extension TrashFeature.State {
+extension TrashFeature.State {
     var isBusy: Bool {
         confirmPhase.isRunning || restore.isRestoring
     }

@@ -5,7 +5,7 @@ import NetworkClient
 /// `POST /api/upload` for one file, built so any session can send it: the in app upload and the
 /// Share Extension's background session (which streams it from disk after the extension is gone).
 public enum UploadRequest {
-    public enum EnvelopeError: Error, Equatable {
+    enum EnvelopeError: Error, Equatable {
         /// A NUL byte in a field would truncate it on the server.
         case invalidField(String)
     }
@@ -76,7 +76,7 @@ public enum UploadRequest {
     }
 
     /// The stored file the server echoes back, possibly renamed on a collision.
-    public static func decodeResponse(_ data: Data, _ response: HTTPURLResponse) throws -> FileItem {
+    static func decodeResponse(_ data: Data, _ response: HTTPURLResponse) throws -> FileItem {
         try FilesService.validateReportingMessage(data, response)
         let uploaded: [FileItem]
         do {

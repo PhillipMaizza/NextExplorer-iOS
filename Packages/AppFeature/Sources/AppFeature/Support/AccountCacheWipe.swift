@@ -119,8 +119,8 @@ struct AccountCacheWipe: Sendable {
 
 /// Finishes the account wipes an earlier run started and did not complete (the app was killed
 /// before its second pass). Call once at launch.
-public enum PendingAccountWipeRecovery {
-    public static func runAtLaunch() async {
+enum PendingAccountWipeRecovery {
+    static func runAtLaunch() async {
         @Dependency(\.authClient) var authClient
         let wipe = AccountCacheWipe.fromDependencies
         // A kill can leave staged copies behind: nothing is waiting for them at launch.

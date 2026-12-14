@@ -13,7 +13,7 @@ import SwiftUI
 @Reducer
 public struct VersionedFilesFeature {
     /// What the admin asked to delete and has not yet confirmed.
-    public enum Confirmation: Equatable, Sendable {
+    enum Confirmation: Equatable, Sendable {
         case selected(fileID: String, versionIDs: [String])
         case all(fileID: String)
 
@@ -24,34 +24,34 @@ public struct VersionedFilesFeature {
         }
     }
 
-    public enum Operation: Sendable {
+    enum Operation: Sendable {
         case reloading, writing
     }
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public var filter = VersionedFilesFilter()
-        public var page: VersionedFilesPage?
-        public var offset = 0
-        public var phase: DataPhase = .idle
-        public var running: Set<Operation> = []
-        public var isReloading: Bool {
+        let serverURL: URL
+        var filter = VersionedFilesFilter()
+        var page: VersionedFilesPage?
+        var offset = 0
+        var phase: DataPhase = .idle
+        var running: Set<Operation> = []
+        var isReloading: Bool {
             running.contains(.reloading)
         }
 
-        public var listError: String?
+        var listError: String?
 
-        public var expanded: Set<String> = []
-        public var details: [String: VersionedFileDetail] = [:]
-        public var detailErrors: [String: String] = [:]
-        public var selection: [String: Set<String>] = [:]
-        public var confirmation: Confirmation?
-        public var isWorking: Bool {
+        var expanded: Set<String> = []
+        var details: [String: VersionedFileDetail] = [:]
+        var detailErrors: [String: String] = [:]
+        var selection: [String: Set<String>] = [:]
+        var confirmation: Confirmation?
+        var isWorking: Bool {
             running.contains(.writing)
         }
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -93,7 +93,7 @@ public struct VersionedFilesFeature {
 
     private enum CancelID: Hashable { case page, detail(String), delete }
 
-    public init() {}
+    init() {}
 
     private func loadPage(_ state: inout State) -> Effect<Action> {
         if state.phase == .loaded {

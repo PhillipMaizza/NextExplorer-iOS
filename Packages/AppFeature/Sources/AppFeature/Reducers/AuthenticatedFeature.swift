@@ -10,11 +10,11 @@ import Foundation
 public struct AuthenticatedFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
-        public var user: User
+        var serverURL: URL
+        var user: User
         public var mainTab: MainTabFeature.State
 
-        public init(serverURL: URL, user: User, launchFolder: String? = nil) {
+        init(serverURL: URL, user: User, launchFolder: String? = nil) {
             self.serverURL = serverURL
             self.user = user
             mainTab = MainTabFeature.State(serverURL: serverURL, user: user, launchFolder: launchFolder)
@@ -59,7 +59,7 @@ public struct AuthenticatedFeature {
         static let promptDismissDuration: Duration = .seconds(0.4)
     }
 
-    public init() {}
+    init() {}
 
     /// Signs `accountID` out and wipes its caches. It is listed as pending before its session goes,
     /// so a kill in between cannot orphan its files; an unreadable keychain removes nothing.

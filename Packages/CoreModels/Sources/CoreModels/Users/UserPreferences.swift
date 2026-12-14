@@ -67,8 +67,8 @@ public struct UserPreferences: Decodable, Equatable, Sendable {
 
     /// A relative share link lifetime: `value` of `unit` from now.
     public struct ShareExpiration: Decodable, Equatable, Sendable {
-        public let value: Int
-        public let unit: Unit
+        let value: Int
+        let unit: Unit
 
         public enum Unit: String, Decodable, Sendable {
             case days, weeks, months

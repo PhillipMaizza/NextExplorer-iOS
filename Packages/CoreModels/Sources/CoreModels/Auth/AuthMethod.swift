@@ -4,7 +4,7 @@ import Foundation
 /// (`authMethods: [{ method, provider }]`). Verified against
 /// `backend/src/services/users/management.js` `listUsers`.
 public struct AuthMethod: Codable, Equatable, Sendable, Hashable {
-    public let method: String
+    let method: String
     public let provider: String?
 
     public init(method: String, provider: String? = nil) {
@@ -16,7 +16,7 @@ public struct AuthMethod: Codable, Equatable, Sendable, Hashable {
         method == SignInMethod.localPasswordType
     }
 
-    public var isOIDC: Bool {
+    var isOIDC: Bool {
         method == "oidc"
     }
 }

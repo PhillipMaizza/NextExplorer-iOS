@@ -12,7 +12,7 @@ private enum Constants {
 /// One tile of a file grid (Browse, Favorites, Offline, search): a `FolderGridTile` card for a folder,
 /// a `FileGridTile` picture well for a file, with the same information `FileRowView` shows in a list.
 public struct GridCellView: View {
-    public let name: String
+    let name: String
     let isDirectory: Bool
     let isFavorite: Bool
     let itemID: String?
@@ -22,7 +22,7 @@ public struct GridCellView: View {
     let serverURL: URL?
     let shouldShowThumbnails: Bool
     /// A file's size, or a folder's counted size; `nil` shows no size.
-    public let size: Int64?
+    let size: Int64?
     /// Shown under the name in place of the size, such as a favorite's location.
     var subtitle: String?
     /// The full item, when built from one: needed for the on device document first page render,

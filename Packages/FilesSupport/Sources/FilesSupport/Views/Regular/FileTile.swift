@@ -20,10 +20,10 @@ public struct FileTile: View {
         self.glyph = glyph
     }
 
-    public let item: FileItem
+    let item: FileItem
     var serverURL: URL?
     var glyph = IconKit.folderFill
-    public var size: CGFloat = BrowseTableMetrics.tileSize
+    var size: CGFloat = BrowseTableMetrics.tileSize
     var shouldShowPlayBadge = true
 
     private var radius: CGFloat {

@@ -109,7 +109,7 @@ import SwiftUI
     public typealias DSGroupedList<Content: View> = List<Never, Content>
 #endif
 
-public extension EnvironmentValues {
+extension EnvironmentValues {
     @Entry var groupedListRowVerticalPadding: CGFloat?
     @Entry var isGroupedListRowHoverEnabled = false
     @Entry var isGroupedListNativeForm = false

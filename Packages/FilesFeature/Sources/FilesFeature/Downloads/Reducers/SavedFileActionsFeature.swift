@@ -40,7 +40,7 @@ public struct SavedFileActionsFeature {
 
     @Dependency(\.localDownloadStore) var localDownloadStore
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

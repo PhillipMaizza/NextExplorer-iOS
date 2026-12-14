@@ -13,38 +13,38 @@ import Localization
 public struct TrashRestoreFeature {
     @ObservableState
     public struct State: Equatable {
-        public var serverURL: URL
+        var serverURL: URL
         /// A restore waiting for the user to choose what happens to its share links.
-        public var awaitingShareChoice: Request?
+        var awaitingShareChoice: Request?
         /// Restore To: the target waiting for the folder picker's answer.
-        public var awaitingDestination: Request?
-        @Presents public var destinationPicker: DestinationPickerFeature.State?
-        public var phase: Phase = .idle
-        public var notice: TrashNotice?
+        var awaitingDestination: Request?
+        @Presents var destinationPicker: DestinationPickerFeature.State?
+        var phase: Phase = .idle
+        var notice: TrashNotice?
         /// What the last restore brought back, for the toast's Undo to move to the trash again.
-        public var undoable: [FileItem] = []
+        var undoable: [FileItem] = []
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
-        public var isRestoring: Bool {
+        var isRestoring: Bool {
             phase != .idle
         }
     }
 
     /// A restore in place is quick; one into a chosen folder copies, reports how far it is (`nil`
     /// until the server says) and can be stopped.
-    public enum Phase: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
         case idle
         case inPlace
         case toFolder(progress: Double?)
     }
 
-    public struct Request: Equatable, Sendable {
-        public let target: TrashTarget
-        public var destination: String?
-        public let shareCount: Int
+    struct Request: Equatable, Sendable {
+        let target: TrashTarget
+        var destination: String?
+        let shareCount: Int
     }
 
     public enum Action: Equatable, Sendable {
@@ -72,7 +72,7 @@ public struct TrashRestoreFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -235,14 +235,14 @@ public struct TrashRestoreFeature {
 }
 
 /// A result to show once as a toast: `sequence` makes a repeat of the same text show again.
-public struct TrashNotice: Equatable, Sendable {
-    public enum Kind: Equatable, Sendable {
+struct TrashNotice: Equatable, Sendable {
+    enum Kind: Equatable, Sendable {
         case success, undoable, failure
     }
 
-    public let text: String
-    public let kind: Kind
-    public let sequence: Int
+    let text: String
+    let kind: Kind
+    let sequence: Int
 
     static func after(_ previous: TrashNotice?, text: String, kind: Kind) -> TrashNotice {
         TrashNotice(text: text, kind: kind, sequence: (previous?.sequence ?? 0) + 1)

@@ -15,26 +15,26 @@ public struct FavoriteEditFeature {
     }
 
     /// Semantic name field error; the view maps it to `L10n`.
-    public enum NameError: Equatable, Sendable {
+    enum NameError: Equatable, Sendable {
         case empty
     }
 
     @ObservableState
     public struct State: Equatable, Identifiable {
-        public let serverURL: URL
-        public let favorite: Favorite
-        public var nameDraft: String
-        public var iconDraft: String
-        public var iconStyleDraft: IconStyle
-        public var colorDraft: String?
-        public var isSaving = false
-        public var errorMessage: String?
+        let serverURL: URL
+        let favorite: Favorite
+        var nameDraft: String
+        var iconDraft: String
+        var iconStyleDraft: IconStyle
+        var colorDraft: String?
+        var isSaving = false
+        var errorMessage: String?
 
         public var id: Favorite.ID {
             favorite.id
         }
 
-        public init(serverURL: URL, favorite: Favorite) {
+        init(serverURL: URL, favorite: Favorite) {
             self.serverURL = serverURL
             self.favorite = favorite
             // Seeded from the resolved display name (folder name when no label is set) so the
@@ -93,7 +93,7 @@ public struct FavoriteEditFeature {
 
     private enum CancelID { case save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

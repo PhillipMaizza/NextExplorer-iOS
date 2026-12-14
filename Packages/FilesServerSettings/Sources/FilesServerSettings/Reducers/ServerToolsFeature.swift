@@ -9,11 +9,11 @@ import Foundation
 public struct ServerToolsFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public var tools: [ServerCapability] = []
-        public var phase: DataPhase = .idle
+        let serverURL: URL
+        var tools: [ServerCapability] = []
+        var phase: DataPhase = .idle
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
     }
@@ -27,7 +27,7 @@ public struct ServerToolsFeature {
 
     private enum CancelID { case load }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

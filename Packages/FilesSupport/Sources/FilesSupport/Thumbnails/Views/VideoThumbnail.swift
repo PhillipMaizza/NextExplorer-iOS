@@ -29,7 +29,7 @@ public struct VideoThumbnailView: View {
     }
 
     let url: URL
-    public let size: CGFloat
+    let size: CGFloat
 
     private enum FramePhase {
         case loading

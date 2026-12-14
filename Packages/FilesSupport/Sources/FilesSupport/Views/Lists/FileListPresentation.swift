@@ -34,7 +34,7 @@ public enum FileGridMetrics {
         }
     }
 
-    public static func columns(for content: Content, size: ThumbnailSize, isCompact: Bool) -> [GridItem] {
+    static func columns(for content: Content, size: ThumbnailSize, isCompact: Bool) -> [GridItem] {
         switch (content, isCompact) {
         case (.files, true):
             Array(repeating: GridItem(.flexible(), spacing: spacing, alignment: .top), count: size.columnCount)

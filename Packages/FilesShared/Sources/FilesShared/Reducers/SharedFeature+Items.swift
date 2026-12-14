@@ -22,13 +22,13 @@ public extension SharedFeature {
     }
 
     struct FilterOption: Equatable, Identifiable, Sendable {
-        public let filter: Filter
+        let filter: Filter
         /// The person's display name; empty for All and Anyone.
-        public let name: String
-        public let count: Int
+        let name: String
+        let count: Int
         /// A person no share reaches together with the people already picked; tapping them
         /// starts a new pick instead of joining it.
-        public var isDimmed = false
+        var isDimmed = false
 
         public var id: Filter {
             filter
@@ -39,13 +39,13 @@ public extension SharedFeature {
     /// With me has no path, so each share is its own item.
     struct Item: Equatable, Identifiable, Sendable {
         public let id: String
-        public let name: String
-        public let title: String
+        let name: String
+        let title: String
         /// Parent folder path, nil at the root and for With me.
-        public let location: String?
-        public let shares: [Share]
-        public let badges: [ShareBadge]
-        public let isExpired: Bool
+        let location: String?
+        let shares: [Share]
+        let badges: [ShareBadge]
+        let isExpired: Bool
 
         init(
             id: String,
@@ -69,11 +69,11 @@ public extension SharedFeature {
     /// The open detail sheet: which item, and the share pushed over its list when it has several.
     /// Identified by the item alone, so pushing or popping never presents the sheet again.
     struct Detail: Equatable, Identifiable, Sendable {
-        public let segment: Segment
+        let segment: Segment
         public let id: Item.ID
-        public var pushedShareID: Share.ID?
+        var pushedShareID: Share.ID?
 
-        public init(segment: Segment, id: Item.ID, pushedShareID: Share.ID? = nil) {
+        init(segment: Segment, id: Item.ID, pushedShareID: Share.ID? = nil) {
             self.segment = segment
             self.id = id
             self.pushedShareID = pushedShareID
@@ -87,7 +87,7 @@ public extension SharedFeature {
     }
 }
 
-public extension SharedFeature.Item {
+extension SharedFeature.Item {
     var downloadCount: Int {
         shares.reduce(0) { $0 + $1.downloadCount }
     }
@@ -97,7 +97,7 @@ public extension SharedFeature.Item {
     }
 }
 
-public extension SharedFeature.State {
+extension SharedFeature.State {
     func filter(for segment: SharedFeature.Segment) -> SharedFeature.Filter {
         filters[segment] ?? .all
     }

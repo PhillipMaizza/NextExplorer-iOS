@@ -63,7 +63,7 @@ public struct RegularStepperRow<Label: View>: View {
     }
 }
 
-public extension RegularStepperRow where Label == Text {
+extension RegularStepperRow where Label == Text {
     init(_ title: String, value: Int, range: ClosedRange<Int>, onChange: @escaping (Int) -> Void) {
         self.init(title: title, value: value, range: range, onChange: onChange) { Text(title) }
     }

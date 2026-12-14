@@ -7,10 +7,10 @@ import SwiftUI
 /// same action as a VoiceOver action on a grid tile, which has no swipe.
 public struct BrowseQuickAction: Identifiable {
     public let title: String
-    public let icon: Image
-    public let tint: Color
-    public var isEnabled = true
-    public let perform: () -> Void
+    let icon: Image
+    let tint: Color
+    var isEnabled = true
+    let perform: () -> Void
 
     public var id: String {
         title

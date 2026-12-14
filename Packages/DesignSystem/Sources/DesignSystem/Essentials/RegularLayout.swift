@@ -11,7 +11,7 @@ public enum ScreenClass: Equatable, Sendable {
         self != .phone
     }
 
-    public var isPad: Bool {
+    var isPad: Bool {
         self == .padPortrait || self == .padLandscape
     }
 
@@ -19,7 +19,7 @@ public enum ScreenClass: Equatable, Sendable {
         isPad || self == .phoneOpen
     }
 
-    public var isLandscape: Bool {
+    var isLandscape: Bool {
         self == .padLandscape
     }
 

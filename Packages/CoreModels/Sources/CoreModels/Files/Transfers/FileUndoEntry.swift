@@ -8,7 +8,7 @@ public struct FileUndoEntry: Equatable, Sendable {
     /// The undone operations ⇧⌘Z can redo, newest last; any new operation clears it.
     public static let redoSharedKey = "fileRedoStack"
     /// Older entries past this are dropped.
-    public static let limit = 20
+    static let limit = 20
 
     public enum Kind: Equatable, Sendable {
         /// Copies and duplicates: undoing deletes them.

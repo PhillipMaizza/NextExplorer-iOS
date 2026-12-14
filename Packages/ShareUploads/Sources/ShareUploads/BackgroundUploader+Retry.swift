@@ -3,7 +3,7 @@ import FilesClient
 import Foundation
 import NetworkClient
 
-public extension BackgroundUploader {
+extension BackgroundUploader {
     @discardableResult
     func retryFailed(batchID: String, credentials: SessionCredentials) -> Int {
         retryFailed(batchID: batchID, credentials: credentials, causes: nil)
@@ -18,7 +18,7 @@ public extension BackgroundUploader {
         }
     }
 
-    internal func retryFailed(
+    func retryFailed(
         batchID: String,
         credentials: SessionCredentials,
         causes: Set<UploadFailureCause>?
@@ -58,7 +58,7 @@ public extension BackgroundUploader {
         defaults.removeObject(forKey: Self.signInFlagPrefix + accountID)
     }
 
-    internal func flagNeedsSignIn(accountID: String) {
+    func flagNeedsSignIn(accountID: String) {
         defaults.set(true, forKey: Self.signInFlagPrefix + accountID)
     }
 }

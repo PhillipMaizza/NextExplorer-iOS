@@ -65,7 +65,7 @@ private struct TapFlashHighlight: ViewModifier {
     }
 }
 
-public extension EnvironmentValues {
+extension EnvironmentValues {
     @Entry var isTapFlashing = false
 }
 

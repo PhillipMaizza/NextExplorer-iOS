@@ -40,7 +40,7 @@ public struct ItemTile: View {
 
     let kind: String
     let isDirectory: Bool
-    public let size: CGFloat
+    let size: CGFloat
     var folderGlyph = IconKit.folderFill
     @Environment(\.backgroundProminence) private var prominence
 

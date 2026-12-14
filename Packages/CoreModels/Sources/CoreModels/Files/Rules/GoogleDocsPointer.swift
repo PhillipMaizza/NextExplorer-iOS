@@ -7,11 +7,11 @@ import Foundation
 public enum GoogleDocsPointer {
     /// Extensions Drive uses for these stubs. Every one is a small UTF-8 JSON file with a
     /// top level `url`.
-    public static let extensions: Set<String> = [
+    static let extensions: Set<String> = [
         "gdoc", "gsheet", "gslides", "gdraw", "gform", "gtable", "gmap", "gsite", "gjam", "glink",
     ]
 
-    public static func isPointerKind(_ kind: String) -> Bool {
+    static func isPointerKind(_ kind: String) -> Bool {
         extensions.contains(kind.lowercased())
     }
 

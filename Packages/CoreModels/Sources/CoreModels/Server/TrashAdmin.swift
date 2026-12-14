@@ -74,7 +74,7 @@ public struct VersionsSettings: Equatable, Sendable, Codable {
     public static let dailyDaysRange = 1 ... 3650
     public static let maxPerFileRange = 1 ... 1000
     public static let sessionCheckpointMinutesRange = 1 ... 1440
-    public static let hoursPerDay = 24
+    static let hoursPerDay = 24
 
     /// The server keeps the tiers in order: hourly versions cannot end before the day of keeping
     /// everything does, so a shorter hourly span is raised to the days that keeping all covers.
@@ -125,7 +125,7 @@ public struct VersionsSettings: Equatable, Sendable, Codable {
 public struct TrashPass: Equatable, Sendable, Decodable {
     public let at: String?
     public let purged: Int
-    public let error: String?
+    let error: String?
 
     public init(at: String? = nil, purged: Int = 0, error: String? = nil) {
         self.at = at
@@ -151,7 +151,7 @@ public struct TrashEvent: Equatable, Sendable, Decodable, Identifiable {
     /// The server's name for it, words joined by dashes.
     public let kind: String
     public let itemName: String?
-    public let createdAt: String?
+    let createdAt: String?
 
     public init(id: String, kind: String, itemName: String? = nil, createdAt: String? = nil) {
         self.id = id
@@ -197,7 +197,7 @@ public struct TrashZone: Equatable, Sendable, Decodable, Identifiable {
     public let versionCount: Int
     public let versionBytes: Int
     public let budgetBytes: Int?
-    public let freeBytes: Int?
+    let freeBytes: Int?
     public let lastPass: TrashPass?
     public let events: [TrashEvent]
     public var ownerName: String?

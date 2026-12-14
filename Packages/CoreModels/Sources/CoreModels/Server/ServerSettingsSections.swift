@@ -9,13 +9,13 @@ public struct UploadSettings: Equatable, Sendable, Codable {
     public static let fallbackMaxChunkSizeMiB = 512
     public static let defaultChunkSizeMiB = 8
 
-    public enum Chunking: Equatable, Sendable {
+    enum Chunking: Equatable, Sendable {
         case off
         case always
         case autoFallback
     }
 
-    public var chunking: Chunking
+    var chunking: Chunking
     public var chunkSizeBytes: Int
 
     public var isChunkedEnabled: Bool {

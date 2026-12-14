@@ -11,7 +11,7 @@ import Foundation
 @Reducer
 public struct TwoFactorFeature {
     /// Where the screen is. One phase rather than a handful of flags, so it can't be two things.
-    public enum Phase: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
         case loading
         case failed(String)
         case off
@@ -22,32 +22,32 @@ public struct TwoFactorFeature {
         case showingRecoveryCodes([String])
     }
 
-    public enum PasswordAction: Equatable, Sendable {
+    enum PasswordAction: Equatable, Sendable {
         case newRecoveryCodes
         case turnOff
     }
 
-    public struct PasswordPrompt: Equatable, Sendable {
-        public var action: PasswordAction
-        public var password = ""
+    struct PasswordPrompt: Equatable, Sendable {
+        var action: PasswordAction
+        var password = ""
 
-        public init(action: PasswordAction) {
+        init(action: PasswordAction) {
             self.action = action
         }
     }
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
-        public var phase: Phase = .loading
-        public var code = ""
+        let serverURL: URL
+        var phase: Phase = .loading
+        var code = ""
         /// One request in flight at a time: the screen has a single action under way.
-        public var isWorking = false
-        public var errorMessage: String?
-        public var passwordPrompt: PasswordPrompt?
-        public var qrCodePNG: Data?
+        var isWorking = false
+        var errorMessage: String?
+        var passwordPrompt: PasswordPrompt?
+        var qrCodePNG: Data?
 
-        public init(serverURL: URL, phase: Phase = .loading) {
+        init(serverURL: URL, phase: Phase = .loading) {
             self.serverURL = serverURL
             self.phase = phase
         }
@@ -92,7 +92,7 @@ public struct TwoFactorFeature {
         case qrCode
     }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

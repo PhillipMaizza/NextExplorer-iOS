@@ -9,7 +9,7 @@ import Localization
 public struct VersionsFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        public init() {}
+        init() {}
 
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
@@ -165,7 +165,7 @@ public struct VersionsFeature {
 
     static let textCharacterLimit = 200_000
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceVersions)

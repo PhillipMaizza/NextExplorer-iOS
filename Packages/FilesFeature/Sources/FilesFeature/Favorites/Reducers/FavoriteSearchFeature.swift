@@ -8,11 +8,11 @@ import Foundation
 public struct FavoriteSearchFeature {
     @ObservableState
     public struct State: Equatable {
-        public var searchQuery = ""
-        public var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
-        public var searchPhase: DataPhase = .idle
-        public var selectedSearchCategories: Set<FileCategory> = []
-        public var searchOnDeviceIDs: Set<String> = []
+        var searchQuery = ""
+        var fileSearchResults: IdentifiedArrayOf<SearchResultItem>?
+        var searchPhase: DataPhase = .idle
+        var selectedSearchCategories: Set<FileCategory> = []
+        var searchOnDeviceIDs: Set<String> = []
         var favoritePaths: [String]
         let serverURL: URL
         let cacheScope: String
@@ -60,7 +60,7 @@ public struct FavoriteSearchFeature {
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.continuousClock) var clock
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceSearch)

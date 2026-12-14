@@ -3,13 +3,13 @@ import Foundation
 
 public extension TrashSettingsFeature {
     struct TrashDraft: Equatable, Sendable {
-        public var isEnabled: Bool
-        public var retentionText: String
-        public var maxPercentText: String
-        public var maxSizeText: String
+        var isEnabled: Bool
+        var retentionText: String
+        var maxPercentText: String
+        var maxSizeText: String
         private let originalMaxBytes: Int?
 
-        public init(_ settings: TrashSettings = TrashSettings()) {
+        init(_ settings: TrashSettings = TrashSettings()) {
             originalMaxBytes = settings.maxBytes
             isEnabled = settings.isEnabled
             retentionText = String(settings.retentionDays)
@@ -39,14 +39,14 @@ public extension TrashSettingsFeature {
     }
 
     struct VersionsDraft: Equatable, Sendable {
-        public var isEnabled: Bool
-        public var keepAllHoursText: String
-        public var hourlyDaysText: String
-        public var dailyDaysText: String
-        public var maxPerFileText: String
-        public var checkpointMinutesText: String
+        var isEnabled: Bool
+        var keepAllHoursText: String
+        var hourlyDaysText: String
+        var dailyDaysText: String
+        var maxPerFileText: String
+        var checkpointMinutesText: String
 
-        public init(_ settings: VersionsSettings = VersionsSettings()) {
+        init(_ settings: VersionsSettings = VersionsSettings()) {
             isEnabled = settings.isEnabled
             keepAllHoursText = String(settings.keepAllHours)
             hourlyDaysText = String(settings.hourlyDays)
@@ -80,7 +80,7 @@ public extension TrashSettingsFeature {
     }
 
     struct SavedSettings: Equatable, Sendable {
-        public var trash: TrashSettings?
-        public var versions: VersionsSettings?
+        var trash: TrashSettings?
+        var versions: VersionsSettings?
     }
 }

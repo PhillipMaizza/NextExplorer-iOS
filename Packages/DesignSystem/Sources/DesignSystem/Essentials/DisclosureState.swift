@@ -12,7 +12,7 @@ public enum DisclosureState: Hashable {
         self = isExpanded ? .expanded : .collapsed
     }
 
-    public var toggled: Self {
+    var toggled: Self {
         isExpanded ? .collapsed : .expanded
     }
 
@@ -20,7 +20,7 @@ public enum DisclosureState: Hashable {
         self = toggled
     }
 
-    public var accessibilityTraits: AccessibilityTraits {
+    var accessibilityTraits: AccessibilityTraits {
         isExpanded ? .isSelected : []
     }
 }

@@ -45,7 +45,7 @@ public struct OfflineSettingsFeature {
 
     enum CancelID: Hashable { case offlineSize }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceOffline)

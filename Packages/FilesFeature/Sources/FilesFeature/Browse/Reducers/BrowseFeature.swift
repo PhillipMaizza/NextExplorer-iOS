@@ -227,7 +227,7 @@ public struct BrowseFeature {
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)

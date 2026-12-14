@@ -49,7 +49,7 @@ public struct VersionedFile: Equatable, Sendable, Decodable, Identifiable {
     public let relativePath: String
     public let folder: String
     /// The path a browser could open; `nil` outside a plain volume, where there is no address.
-    public let path: String?
+    let path: String?
     public let state: VersionedFileState
     public let versions: Int
     public let bytes: Int
@@ -106,8 +106,8 @@ public struct VersionedFilesPage: Equatable, Sendable, Decodable {
     public let total: Int
     public let totalBytes: Int
     public let totalVersions: Int
-    public let limit: Int
-    public let offset: Int
+    let limit: Int
+    let offset: Int
     public var zones: [VersionedZone]
 
     public init(
@@ -186,7 +186,7 @@ public struct VersionedFilesFilter: Equatable, Sendable {
 /// One history and its versions, from `GET /api/versions/admin/files/:id`.
 public struct VersionedFileDetail: Equatable, Sendable, Decodable {
     public let versions: [FileVersion]
-    public let totalBytes: Int64
+    let totalBytes: Int64
 
     public init(versions: [FileVersion] = [], totalBytes: Int64 = 0) {
         self.versions = versions
@@ -205,7 +205,7 @@ public struct VersionedFileDetail: Equatable, Sendable, Decodable {
 }
 
 public struct VersionsDeletion: Equatable, Sendable, Decodable {
-    public let deleted: Int
+    let deleted: Int
     public let remaining: Int
     /// Versions the server could not delete or could not find. It still answers 200 for these,
     /// with a status per version.

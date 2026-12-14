@@ -30,7 +30,7 @@ public struct TopBarSearch: View {
         self.openSpotlight = openSpotlight
     }
 
-    public let text: Binding<String>?
+    let text: Binding<String>?
     var prompt = L10n.Spotlight.placeholder
     var onDismiss: (() -> Void)?
     let openSpotlight: () -> Void

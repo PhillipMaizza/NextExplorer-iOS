@@ -24,7 +24,7 @@ public enum SharePermissionSwitch: CaseIterable, Hashable {
         }
     }
 
-    public var title: String {
+    var title: String {
         switch self {
         case .download: L10n.Common.download
         case .delete: L10n.CreateShare.permissionDelete
@@ -34,7 +34,7 @@ public enum SharePermissionSwitch: CaseIterable, Hashable {
         }
     }
 
-    public var icon: Image {
+    var icon: Image {
         #if os(macOS)
             switch self {
             case .download: IconKit.download

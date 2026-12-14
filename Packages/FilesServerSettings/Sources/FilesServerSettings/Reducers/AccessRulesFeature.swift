@@ -12,16 +12,16 @@ import Localization
 public struct AccessRulesFeature {
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         /// Last known from the server; the baseline `isDirty` compares against. `nil` until
         /// the first load succeeds.
-        public var loaded: [AccessRule]?
-        public var drafts: IdentifiedArrayOf<AccessRule> = []
+        var loaded: [AccessRule]?
+        var drafts: IdentifiedArrayOf<AccessRule> = []
         public var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
 
-        public init(serverURL: URL) {
+        init(serverURL: URL) {
             self.serverURL = serverURL
         }
 
@@ -70,7 +70,7 @@ public struct AccessRulesFeature {
 
     private enum CancelID { case load, save }
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         BindingReducer()

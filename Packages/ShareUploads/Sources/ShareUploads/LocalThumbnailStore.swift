@@ -16,7 +16,7 @@ import UniformTypeIdentifiers
 /// best effort, and cleared at every session boundary.
 public struct LocalThumbnailStore: Sendable {
     /// Seeds the thumbnail for a file staged for upload to `path` under the account `scope`.
-    public var seed: @Sendable (_ fileURL: URL, _ type: UTType?, _ path: String, _ scope: String, _ startedAt: Date)
+    var seed: @Sendable (_ fileURL: URL, _ type: UTType?, _ path: String, _ scope: String, _ startedAt: Date)
         -> Void
     /// The seeded JPEG for `path` in the current account, if it belongs to a file of `size`
     /// modified at `modified`.
@@ -26,23 +26,6 @@ public struct LocalThumbnailStore: Sendable {
     public var clearAll: @Sendable () -> Void
     public var clearScope: @Sendable (_ scope: String) -> Void
     public var totalSizeBytes: @Sendable () -> Int64
-
-    public init(
-        seed: @escaping @Sendable (_ fileURL: URL, _ type: UTType?, _ path: String, _ scope: String, _ startedAt: Date)
-            -> Void,
-        thumbnail: @escaping @Sendable (_ path: String, _ size: Int64, _ modified: Date) -> Data?,
-        remove: @escaping @Sendable (_ path: String) -> Void,
-        clearAll: @escaping @Sendable () -> Void,
-        clearScope: @escaping @Sendable (_ scope: String) -> Void,
-        totalSizeBytes: @escaping @Sendable () -> Int64
-    ) {
-        self.seed = seed
-        self.thumbnail = thumbnail
-        self.remove = remove
-        self.clearAll = clearAll
-        self.clearScope = clearScope
-        self.totalSizeBytes = totalSizeBytes
-    }
 }
 
 extension LocalThumbnailStore {
@@ -84,7 +67,7 @@ extension LocalThumbnailStore {
     }
 
     /// The server path of `fileName` uploaded into `destination` ("" is the root).
-    public static func path(of fileName: String, in destination: String) -> String {
+    static func path(of fileName: String, in destination: String) -> String {
         let folder = destination.trimmingCharacters(in: CacheLayout.pathTrimCharacters)
         return folder.isEmpty ? fileName : "\(folder)/\(fileName)"
     }
@@ -195,7 +178,7 @@ extension LocalThumbnailStore {
 
     /// A store rooted at `root` (the App Group container in the app and the extension; a temp
     /// directory in tests). `nil` makes every call a no op.
-    public static func onDisk(root: URL?, now: @escaping @Sendable () -> Date) -> LocalThumbnailStore {
+    static func onDisk(root: URL?, now: @escaping @Sendable () -> Date) -> LocalThumbnailStore {
         Storage(root: root, now: now).asStore()
     }
 }

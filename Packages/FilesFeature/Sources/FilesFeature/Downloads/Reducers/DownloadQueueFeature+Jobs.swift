@@ -9,15 +9,15 @@ import NetworkClient
 public extension DownloadQueueFeature {
     struct DownloadJob: Equatable, Sendable, TransferJob {
         public let id: UUID
-        public let item: FileItem
+        let item: FileItem
         public var status: TransferJobStatus
-        public var receivedBytes: Int64 = 0
-        public var expectedBytes: Int64?
+        var receivedBytes: Int64 = 0
+        var expectedBytes: Int64?
         public var startedAt: Date?
-        public var bytesPerSecond: Double?
-        public var saveTarget: DownloadSaveRequest.Target?
-        public var archiveOf: [FileItem] = []
-        public var savedURL: URL?
+        var bytesPerSecond: Double?
+        var saveTarget: DownloadSaveRequest.Target?
+        var archiveOf: [FileItem] = []
+        var savedURL: URL?
 
         public init(
             id: UUID,
@@ -31,19 +31,19 @@ public extension DownloadQueueFeature {
             self.saveTarget = saveTarget
         }
 
-        public var progress: Double? {
+        var progress: Double? {
             if status == .completed {
                 return 1
             }
             return TransferProgress(receivedBytes: receivedBytes, expectedBytes: expectedBytes).fraction
         }
 
-        public var estimatedSecondsRemaining: Double? {
+        var estimatedSecondsRemaining: Double? {
             guard status == .running, let expectedBytes, let bytesPerSecond, bytesPerSecond > 0 else { return nil }
             return max(Double(expectedBytes - receivedBytes), 0) / bytesPerSecond
         }
 
-        public var deviceDestination: DeviceSaveDestination {
+        var deviceDestination: DeviceSaveDestination {
             #if os(iOS)
                 if case let .device(destination)? = saveTarget {
                     return destination
@@ -52,7 +52,7 @@ public extension DownloadQueueFeature {
             return DeviceSaveDestination.destination(forKind: item.kind)
         }
 
-        public var fileName: String {
+        var fileName: String {
             item.isDirectory && !isFolderTreeSave ? "\(item.name).\(Constants.folderArchiveExtension)" : item.name
         }
 
@@ -66,11 +66,11 @@ public extension DownloadQueueFeature {
     }
 
     struct FinishSummary: Equatable, Sendable {
-        public var savedCount: Int
-        public var failedCount: Int
-        public var lastSavedURL: URL?
-        public var photosCount = 0
-        public var exportURLs: [URL] = []
-        public var shareURLs: [URL] = []
+        var savedCount: Int
+        var failedCount: Int
+        var lastSavedURL: URL?
+        var photosCount = 0
+        var exportURLs: [URL] = []
+        var shareURLs: [URL] = []
     }
 }

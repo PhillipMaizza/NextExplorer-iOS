@@ -17,7 +17,7 @@ public extension LoginFormFeature {
             rawValue
         }
 
-        public var displayName: String {
+        var displayName: String {
             rawValue
         }
     }
@@ -55,15 +55,15 @@ public extension LoginFormFeature {
     }
 
     struct CertificatePrompt: Equatable, Sendable {
-        public enum Kind: Equatable, Sendable, CaseIterable {
+        enum Kind: Equatable, Sendable, CaseIterable {
             case missing
             case rejected
         }
 
-        public var origin: ClientCertificateOrigin
-        public var kind: Kind
+        var origin: ClientCertificateOrigin
+        var kind: Kind
 
-        public init(origin: ClientCertificateOrigin, kind: Kind) {
+        init(origin: ClientCertificateOrigin, kind: Kind) {
             self.origin = origin
             self.kind = kind
         }
@@ -147,25 +147,25 @@ public extension LoginFormFeature {
 
     @ObservableState
     struct State: Equatable {
-        public var presented: Presented?
-        public var focusedField: FocusField?
+        var presented: Presented?
+        var focusedField: FocusField?
         var errorReveal = ErrorReveal.hidden
         var logoImageData: Data?
         public var currentPage: Page
-        public var connectionPhase: ConnectionPhase
+        var connectionPhase: ConnectionPhase
         var schemeChoice: SchemeChoice
-        public var host: String
-        public var identifier: String
-        public var password: String
-        public var secondFactor: SecondFactorFeature.State
+        var host: String
+        var identifier: String
+        var password: String
+        var secondFactor: SecondFactorFeature.State
         @ObservationStateIgnored var diagnostics = LoginDiagnostics()
 
-        public var scheme: URLScheme {
+        var scheme: URLScheme {
             get { schemeChoice.scheme }
             set { schemeChoice = schemeChoice.replacing(newValue) }
         }
 
-        public var displayedErrorMessage: String? {
+        var displayedErrorMessage: String? {
             guard case let .shown(message, _) = errorReveal else { return nil }
             return message
         }
@@ -195,7 +195,7 @@ public extension LoginFormFeature {
             submitPhase == .success || secondFactor.phase == .success
         }
 
-        public var showsMissingPortHint: Bool {
+        var showsMissingPortHint: Bool {
             guard scheme == .http else { return false }
             let trimmed = host.trimmed
             guard !trimmed.isEmpty else { return false }
@@ -203,15 +203,15 @@ public extension LoginFormFeature {
             return !hostOnly.contains(":")
         }
 
-        public var passwordReveal: PasswordReveal
-        public var submitPhase: SubmitPhase
-        public var oidcPhase: OIDCPhase
-        public var errorMessage: String?
-        public var invalidFieldsScope: InvalidFieldScope?
-        public var authStatus: AuthStatus?
-        public var branding: Branding?
-        public var certificate: LoginCertificateFeature.State
-        public var browserSession: OIDCBrowserSession = .shared
+        var passwordReveal: PasswordReveal
+        var submitPhase: SubmitPhase
+        var oidcPhase: OIDCPhase
+        var errorMessage: String?
+        var invalidFieldsScope: InvalidFieldScope?
+        var authStatus: AuthStatus?
+        var branding: Branding?
+        var certificate: LoginCertificateFeature.State
+        var browserSession: OIDCBrowserSession = .shared
 
         public init(
             currentPage: Page = .server,

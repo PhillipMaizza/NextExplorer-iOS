@@ -24,7 +24,7 @@ private enum Constants {
 /// key's observed `Entry`, so revisiting a folder finds its thumbnails already done.
 public struct DocumentThumbnailImage<Fallback: View>: View {
     let serverURL: URL
-    public let item: FileItem
+    let item: FileItem
     /// A grid tile's well: the page sits in the shared symbol box.
     var isGridWell = false
     @ViewBuilder let fallback: () -> Fallback

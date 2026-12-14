@@ -5,7 +5,7 @@
 
     private typealias Metrics = ActionMenuMetrics
 
-    public extension EnvironmentValues {
+    extension EnvironmentValues {
         @Entry var macContextMenuDepth: Int?
     }
 
@@ -77,7 +77,7 @@
             }
         }
 
-        public func close() {
+        func close() {
             monitors.forEach(NSEvent.removeMonitor)
             monitors = []
             observers.forEach(NotificationCenter.default.removeObserver)

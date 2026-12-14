@@ -25,11 +25,11 @@ public enum DSMotion {
         .easeInOut(duration: quickFadeDuration)
     }
 
-    public static var press: Animation {
+    static var press: Animation {
         .spring(response: 0.25, dampingFraction: 0.6)
     }
 
-    public static let pressedScale: CGFloat = 0.97
+    static let pressedScale: CGFloat = 0.97
 
     public static let staggerStep: Double = 0.04
 
@@ -70,10 +70,10 @@ public enum DSMotion {
         .smooth(duration: 0.3)
     }
 
-    public static let toastDuration: Double = 0.3
+    static let toastDuration: Double = 0.3
 
     /// A toast sliding in or out.
-    public static var toast: Animation {
+    static var toast: Animation {
         .spring(duration: toastDuration)
     }
 
@@ -108,11 +108,11 @@ public enum DSMotion {
     }
 
     /// One step of the launch flourish; the flourish scales its own steps (`SplashView.timeScale`).
-    public static func splashStep(duration: Double) -> Animation {
+    static func splashStep(duration: Double) -> Animation {
         .easeInOut(duration: duration)
     }
 
-    public static func splashExit(duration: Double) -> Animation {
+    static func splashExit(duration: Double) -> Animation {
         .easeOut(duration: duration)
     }
 
@@ -128,7 +128,7 @@ public enum DSMotion {
         isReduceMotionEnabled ? contentReveal : listDiff
     }
 
-    public static let selectModeStepDuration: Duration = .milliseconds(250)
+    static let selectModeStepDuration: Duration = .milliseconds(250)
 
     public static let skeletonGraceDuration: Duration = .milliseconds(400)
 

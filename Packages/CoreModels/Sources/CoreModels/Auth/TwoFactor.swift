@@ -3,22 +3,22 @@ import Foundation
 /// `GET /api/auth/totp`: whether the signed in account asks for a code at sign in, and how many
 /// recovery codes it has left (`twoFactorStatus` in `backend/src/services/users/twoFactor.js`).
 public struct TwoFactorStatus: Codable, Equatable, Sendable {
-    public enum Phase: Equatable, Sendable {
+    enum Phase: Equatable, Sendable {
         case off
         /// A secret was drawn but never confirmed with a code, so the second factor is still off.
         case pending
         case enabled
     }
 
-    public let phase: Phase
-    public let confirmedAt: String?
+    let phase: Phase
+    let confirmedAt: String?
     public let recoveryCodesLeft: Int
 
     public var isEnabled: Bool {
         phase == .enabled
     }
 
-    public var isPending: Bool {
+    var isPending: Bool {
         phase == .pending
     }
 

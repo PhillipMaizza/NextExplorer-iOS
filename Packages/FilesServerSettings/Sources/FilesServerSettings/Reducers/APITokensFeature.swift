@@ -18,13 +18,13 @@ public struct APITokensFeature {
     }
 
     /// How long a new token lasts. The server takes a number of days or none.
-    public enum Expiry: CaseIterable, Equatable, Sendable {
+    enum Expiry: CaseIterable, Equatable, Sendable {
         case days30
         case days90
         case year
         case never
 
-        public var days: Int? {
+        var days: Int? {
             switch self {
             case .days30: 30
             case .days90: 90
@@ -34,51 +34,39 @@ public struct APITokensFeature {
         }
     }
 
-    public struct CreateForm: Equatable, Sendable {
-        public var name = ""
-        public var scope: APIToken.Scope = .read
-        public var expiry: Expiry = .days90
-        public var password = ""
-
-        public init(name: String = "", scope: APIToken.Scope = .read, expiry: Expiry = .days90, password: String = "") {
-            self.name = name
-            self.scope = scope
-            self.expiry = expiry
-            self.password = password
-        }
+    struct CreateForm: Equatable, Sendable {
+        var name = ""
+        var scope: APIToken.Scope = .read
+        var expiry: Expiry = .days90
+        var password = ""
     }
 
-    public struct Rename: Equatable, Sendable {
-        public let id: String
-        public var name: String
-
-        public init(id: String, name: String) {
-            self.id = id
-            self.name = name
-        }
+    struct Rename: Equatable, Sendable {
+        let id: String
+        var name: String
     }
 
     @ObservableState
     public struct State: Equatable {
-        public let serverURL: URL
+        let serverURL: URL
         /// Whether the account has a password to ask for. The server only checks one when it does.
-        public let isPasswordRequired: Bool
+        let isPasswordRequired: Bool
         public var phase: Phase = .loading
-        public var tokens: [APIToken] = []
+        var tokens: [APIToken] = []
         /// One request in flight at a time: the screen has a single action under way.
         public var isWorking = false
-        public var errorMessage: String?
-        public var createForm: CreateForm?
-        public var issued: IssuedAPIToken?
-        public var rename: Rename?
-        public var tokenPendingRevoke: APIToken?
+        var errorMessage: String?
+        var createForm: CreateForm?
+        var issued: IssuedAPIToken?
+        var rename: Rename?
+        var tokenPendingRevoke: APIToken?
 
         var now: Date {
             @Dependency(\.date.now) var now
             return now
         }
 
-        public init(serverURL: URL, isPasswordRequired: Bool = true, phase: Phase = .loading, tokens: [APIToken] = []) {
+        init(serverURL: URL, isPasswordRequired: Bool = true, phase: Phase = .loading, tokens: [APIToken] = []) {
             self.serverURL = serverURL
             self.isPasswordRequired = isPasswordRequired
             self.phase = phase
@@ -89,7 +77,7 @@ public struct APITokensFeature {
             tokens.count >= APITokenLimits.maxTokensPerAccount
         }
 
-        public var isCreateEnabled: Bool {
+        var isCreateEnabled: Bool {
             guard let form = createForm, !isWorking else { return false }
             return APITokensFeature.fitsLimit(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
         }
@@ -119,7 +107,7 @@ public struct APITokensFeature {
             set { rename?.name = newValue }
         }
 
-        public var isRenameEnabled: Bool {
+        var isRenameEnabled: Bool {
             guard let rename, !isWorking else { return false }
             return APITokensFeature.isValid(name: rename.name)
         }
@@ -152,7 +140,7 @@ public struct APITokensFeature {
         case action
     }
 
-    public init() {}
+    init() {}
 
     static func fitsLimit(name: String) -> Bool {
         name.trimmed.utf16.count <= APITokenLimits.maxNameLength

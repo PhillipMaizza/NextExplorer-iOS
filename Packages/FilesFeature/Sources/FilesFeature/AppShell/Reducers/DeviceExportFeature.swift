@@ -6,10 +6,10 @@ import Localization
 public struct DeviceExportFeature {
     @ObservableState
     public struct State: Equatable {
-        public var pendingExportURLs: [URL] = []
+        var pendingExportURLs: [URL] = []
         var pendingShare: KeptFilesShare?
 
-        public init() {}
+        init() {}
     }
 
     public enum Action: Sendable {
@@ -26,7 +26,7 @@ public struct DeviceExportFeature {
 
     @Dependency(\.deviceSaver) var deviceSaver
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in

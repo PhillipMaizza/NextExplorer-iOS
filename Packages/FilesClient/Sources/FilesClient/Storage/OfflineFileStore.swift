@@ -37,15 +37,15 @@ public struct OfflineFileStore: Sendable {
     public var setLastAutoSyncAt: @Sendable (_ date: Date) -> Void
     /// Size in bytes of the pinned copy for a path, or nil when none is stored. Lets the editor
     /// refuse an offline copy larger than its own cap before reading it.
-    public var localFileSize: @Sendable (_ path: String) -> Int64?
+    var localFileSize: @Sendable (_ path: String) -> Int64?
     /// The metadata a pinned file was saved with, so an item opened with none (a search hit) can match it.
-    public var copyMetadata: @Sendable (_ path: String) -> OfflineCopyMetadata?
+    var copyMetadata: @Sendable (_ path: String) -> OfflineCopyMetadata?
     /// Keeps a pinned folder's listing with its files (written by the offline sync).
     public var saveListing: @Sendable (_ directory: CachedDirectory) -> Void
     /// A pinned folder's kept listing, for browsing it with no network.
     public var listing: @Sendable (_ path: String) -> CachedDirectory?
 
-    public init(
+    init(
         localURL: @escaping @Sendable (FileItem) -> URL?,
         localURLIgnoringStaleness: @escaping @Sendable (FileItem) -> URL?,
         pinnedRoots: @escaping @Sendable () -> [OfflinePinnedRoot],

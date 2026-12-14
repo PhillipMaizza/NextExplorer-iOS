@@ -39,7 +39,7 @@ public struct BrowseNewItemFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    public init() {}
+    init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce(reduceNewItem)

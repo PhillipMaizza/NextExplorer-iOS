@@ -11,7 +11,7 @@ import Foundation
 public struct PickedLogoImage: @unchecked Sendable, Equatable {
     let image: PlatformImage
 
-    public init(_ image: PlatformImage) {
+    init(_ image: PlatformImage) {
         self.image = image
     }
 
