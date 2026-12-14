@@ -2,16 +2,22 @@
 # Formatting is whitespace and ordering only; rules that would restructure SwiftUI view
 # bodies are disabled because several bodies are deliberately shaped for the type checker.
 
---swiftversion 5.9
+--swiftversion 6.0
 
 # Generated or vendored code is never formatted.
 --exclude **/.build,Packages/Localization/Sources/Localization/L10n.swift
 
 # redundantSwiftUIGroup / redundantViewBuilder restructure view hierarchies (can change
 #   @ViewBuilder result-builder semantics and transition identity).
+# preferKeyPath turns `map { $0.label }` into `map(\.label)`, which Swift 6 rejects for main actor isolated
+#   properties (XCUIElement), so it would break compiling code.
 # numberFormatting rewrites numeric literals (noise, and touches test fixtures).
 # noForceUnwrapInTests has no safe autofix, so it only produces lint errors.
---disable redundantSwiftUIGroup,redundantViewBuilder,numberFormatting,noForceUnwrapInTests
+--disable redundantSwiftUIGroup,redundantViewBuilder,numberFormatting,noForceUnwrapInTests,preferKeyPath
+
+# `.filter { }.count` becomes `count(where:)`. The `isEmpty` rule stays off: it also rewrites `count == 0`
+# on types whose `count` is not a collection's (`Counter`, `LiveTasks`), which then do not compile.
+--enable preferCountWhere
 
 --header ignore
 # Lines stay within 120 columns: a call or declaration that would not fit puts each argument or

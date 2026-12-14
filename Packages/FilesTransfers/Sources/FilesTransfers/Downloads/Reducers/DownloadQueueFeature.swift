@@ -209,7 +209,7 @@ private extension DownloadQueueFeature.State {
         #if os(macOS)
             summary.lastSavedURL = lastSavedURL
         #else
-            summary.photosCount = completed.filter { !$0.deviceDestination.shouldKeepStagedCopy }.count
+            summary.photosCount = completed.count(where: { !$0.deviceDestination.shouldKeepStagedCopy })
             summary.exportURLs = completed.compactMap { $0.deviceDestination == .files ? $0.savedURL : nil }
             summary.shareURLs = completed.compactMap { $0.deviceDestination == .share ? $0.savedURL : nil }
         #endif

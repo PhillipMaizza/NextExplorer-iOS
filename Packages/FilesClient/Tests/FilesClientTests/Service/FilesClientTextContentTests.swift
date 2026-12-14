@@ -115,7 +115,7 @@ extension FilesClientLiveTests {
                 statusCode: 200,
                 fixture: .commonSuccessTrue
             )
-            let puts = { StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.put.rawValue }.count }
+            let puts = { StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.put.rawValue }) }
 
             await #expect(throws: FilesClientError.changedOnServer) {
                 try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)

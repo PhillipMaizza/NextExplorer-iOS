@@ -37,7 +37,7 @@ public struct TransferResult: Codable, Equatable, Sendable {
 
     /// Entries the server actually acted on.
     public var movedCount: Int {
-        items.filter { !$0.isSkipped }.count
+        items.count(where: { !$0.isSkipped })
     }
 
     public var skippedCount: Int {
