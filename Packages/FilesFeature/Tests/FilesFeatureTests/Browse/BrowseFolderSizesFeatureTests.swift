@@ -214,6 +214,24 @@ struct BrowseFolderSizesFeatureTests {
         #expect(kept.folderSizeMode == .shallow)
     }
 
+    @Test("Turning the mode off drops a read that is still running")
+    func offDropsTheReadInFlight() async {
+        let gate = AsyncGate()
+        let store = TestStore(initialState: state()) {
+            BrowseFolderSizesFeature()
+        } withDependencies: {
+            $0.jsonCacheStore = .inMemory()
+            $0.filesClient.folderSizes = { _, _ in
+                try await gate.wait()
+                return [docs.id: FolderSize(sizeBytes: 9, isIndexed: true)]
+            }
+        }
+
+        await store.send(.load(attempt: 0, listing))
+        await store.send(.modeAdopted(.off, listing)) { $0.folderSizeMode = .off }
+        gate.open()
+    }
+
     @Test("A missing sizes route turns the mode off and drops every figure and mark")
     func missingRouteClearsEverything() async {
         var initial = state()

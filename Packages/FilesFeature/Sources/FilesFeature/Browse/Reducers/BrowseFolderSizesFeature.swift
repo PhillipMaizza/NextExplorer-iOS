@@ -78,7 +78,7 @@ public struct BrowseFolderSizesFeature {
         let jsonCacheStore = jsonCacheStore
         let serverURL = state.serverURL
         let cacheScope = state.cacheScope
-        return .run { _ in
+        let save: Effect<Action> = .run { _ in
             ListCache.save(
                 jsonCacheStore,
                 BrowseFeature.folderSizeModeCacheNamespace,
@@ -87,6 +87,7 @@ public struct BrowseFolderSizesFeature {
                 value: mode
             )
         }
+        return mode == .off ? .merge(.cancel(id: state.cancelID), save) : save
     }
 
     /// Reads the indexed size of the folders in the listing (the first 500). Sizes only add to the
