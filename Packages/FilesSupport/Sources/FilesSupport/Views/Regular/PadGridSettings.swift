@@ -95,7 +95,7 @@
         }
 
         private func preferenceToggle(_ title: String, _ key: UserPreferenceKey) -> some View {
-            Toggle(title, isOn: Binding(get: { preferences[key] }, set: { onToggle(key, $0) }))
+            DSValueToggle(title, isOn: preferences[key]) { onToggle(key, $0) }
         }
     }
 

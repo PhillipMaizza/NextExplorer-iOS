@@ -32,4 +32,14 @@ struct BrowseClipboardAndShareTargetTests {
         await store.send(.shareTargetChanged(item)) { $0.shareTarget = item }
         await store.send(.shareTargetChanged(nil)) { $0.shareTarget = nil }
     }
+
+    @Test("Closing the rename sheet from its binding clears the item, a non-nil value keeps it")
+    func theRenameSheetBindingOnlyClosesIt() async {
+        var state = BrowseFixtures.loadedState(SampleName.documents, items: [item])
+        state.renameSheetItem = item
+        let store = BrowseFixtures.store(state)
+
+        await store.send(.renameSheetChanged(item))
+        await store.send(.renameSheetChanged(nil)) { $0.renameSheetItem = nil }
+    }
 }

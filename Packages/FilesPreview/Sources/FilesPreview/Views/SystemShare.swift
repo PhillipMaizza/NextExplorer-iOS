@@ -118,7 +118,8 @@ struct IdentifiedURL: Identifiable {
     extension View {
         /// Presents the system share sheet once `model` has the file on disk.
         func systemShareSheet(_ model: SystemShareModel) -> some View {
-            sheet(item: Binding(get: { model.shareURL }, set: { model.shareURL = $0 })) { wrapped in
+            @Bindable var model = model
+            return sheet(item: $model.shareURL) { wrapped in
                 ActivityShareSheet(items: [wrapped.url])
                     .systemSharePresentation()
                     .accessibilityIdentifier(AccessibilityIdentifiers.Share.sheet)

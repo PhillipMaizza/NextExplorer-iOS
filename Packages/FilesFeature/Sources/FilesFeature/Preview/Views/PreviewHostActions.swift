@@ -12,31 +12,8 @@ import SwiftUI
 /// The host `BrowseFeature` sets the state; without these its toolbar buttons did nothing.
 struct PreviewHostActions: ViewModifier {
     @Dependency(\.date) private var date
-    let host: StoreOf<BrowseFeature>
+    @Bindable var host: StoreOf<BrowseFeature>
     let onViewShares: () -> Void
-
-    private var renameTarget: Binding<FileItem?> {
-        Binding(get: { host.renameSheetItem }, set: {
-            if $0 == nil {
-                host.send(.renameCancelled)
-            }
-        })
-    }
-
-    private var shareTarget: Binding<FileItem?> {
-        Binding(get: { host.shareTarget }, set: { host.send(.shareTargetChanged($0)) })
-    }
-
-    private var isConfirmingDelete: Binding<Bool> {
-        Binding(
-            get: { host.deleteConfirmationItem != nil && BrowseDeleteCopy.isReady(host.deleteImpactCheck) },
-            set: { _ in }
-        )
-    }
-
-    private var isShowingKept: Binding<Bool> {
-        Binding(get: { !host.keptDeletes.isEmpty }, set: { _ in })
-    }
 
     private func shareLinkSheet(for item: FileItem) -> some View {
         CreateShareLinkSheet(
@@ -59,7 +36,7 @@ struct PreviewHostActions: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .dsSheet(item: renameTarget) { item in
+            .dsSheet(item: $host.renameSheetItem.sending(\.renameSheetChanged)) { item in
                 NameInputSheet(
                     icon: IconKit.rename,
                     title: L10n.Browse.renameTitle,
@@ -71,7 +48,7 @@ struct PreviewHostActions: ViewModifier {
                     onCancel: { host.send(.renameCancelled) }
                 )
             }
-            .dsAlert(isPresented: isConfirmingDelete) {
+            .dsAlert(isShown: host.deleteConfirmationItem != nil && BrowseDeleteCopy.isReady(host.deleteImpactCheck)) {
                 BrowseDeleteCopy.alert(
                     title: BrowseDeleteCopy.title(confirming: host.deleteConfirmationItem),
                     check: host.deleteImpactCheck,
@@ -80,14 +57,14 @@ struct PreviewHostActions: ViewModifier {
                     onDismiss: { host.send(.delete(.deleteCancelled)) }
                 )
             }
-            .dsAlert(isPresented: isShowingKept) {
+            .dsAlert(isShown: !host.keptDeletes.isEmpty) {
                 BrowseDeleteCopy.keptAlert(
                     host.keptDeletes,
                     onDeletePermanently: { host.send(.keptDeletePermanentlyConfirmed) },
                     onDismiss: { host.send(.delete(.keptDeleteDismissed)) }
                 )
             }
-            .dsSheet(item: shareTarget) { item in shareLinkSheet(for: item) }
+            .dsSheet(item: $host.shareTarget.sending(\.shareTargetChanged)) { item in shareLinkSheet(for: item) }
             .featureToast(error: host.fileActionErrorMessage)
     }
 }

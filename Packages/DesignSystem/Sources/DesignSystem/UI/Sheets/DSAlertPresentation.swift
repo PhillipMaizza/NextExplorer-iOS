@@ -6,7 +6,7 @@ public extension View {
     }
 
     func dsAlert(isShown: Bool, alert: @escaping () -> DSAlertSheet) -> some View {
-        dsAlert(isPresented: Binding(get: { isShown }, set: { _ in }), alert: alert)
+        dsAlert(isPresented: .constant(isShown), alert: alert)
     }
 }
 

@@ -28,6 +28,18 @@ struct BackgroundUploaderReconnectTests {
         #expect(harness.exists(batch.directory), "a reported batch with failures waits for a retry")
     }
 
+    @Test("Two reconnects with no live task submit each unsent file once")
+    func reconnectNeverSubmitsAnIndexTwice() throws {
+        let harness = try Harness()
+        defer { harness.tearDown() }
+        let batch = try harness.makeBatch()
+
+        harness.uploader.reconnect(batchID: batch.id, manifest: batch.manifest, credentials: Harness.credentials)
+        harness.uploader.reconnect(batchID: batch.id, manifest: batch.manifest, credentials: Harness.credentials)
+
+        #expect(harness.starter.started.map { $0.specs.map(\.index) } == [[0, 1]])
+    }
+
     @Test("A fully uploaded batch found at reconnect is reported and removed")
     func reconnectCleansFinishedBatch() throws {
         let harness = try Harness()

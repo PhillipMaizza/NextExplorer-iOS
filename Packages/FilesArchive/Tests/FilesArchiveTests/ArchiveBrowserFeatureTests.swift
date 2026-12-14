@@ -162,6 +162,14 @@ struct ArchiveBrowserFeatureTests {
             .scratchDirectory(for: flat))
     }
 
+    @Test("A thumbnail never lands on the file an archive entry named Thumbnails/x opens to")
+    func thumbnailsStayOutOfOpenedEntries() {
+        let opened = ArchiveBrowserFeature.scratchDirectory(for: archive).appendingPathComponent("Thumbnails/a.png")
+        let thumbnail = ArchiveBrowserFeature.thumbnailDirectory(for: archive).appendingPathComponent("a.png")
+
+        #expect(opened != thumbnail)
+    }
+
     @Test("A file opens from only its own bytes, steps to the next file, and Back returns to the folder")
     func fileOpensStepsAndCloses() async {
         let scratch = ArchiveBrowserFeature.scratchDirectory(for: archive)

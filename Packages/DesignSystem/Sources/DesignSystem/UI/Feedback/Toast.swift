@@ -186,7 +186,7 @@ public extension View {
     }
 
     func dsToast(shown message: DSToastMessage?, extraBottomInset: CGFloat = 0) -> some View {
-        dsToast(Binding(get: { message }, set: { _ in }), extraBottomInset: extraBottomInset)
+        dsToast(.constant(message), extraBottomInset: extraBottomInset)
     }
 }
 

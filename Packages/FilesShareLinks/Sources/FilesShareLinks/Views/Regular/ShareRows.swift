@@ -191,7 +191,7 @@ public struct InspectorPermissionRow: View {
                 .fixedSize()
             Spacer(minLength: .space8)
             if let onChange {
-                Toggle(item.title, isOn: Binding(get: { isOn }, set: onChange))
+                DSValueToggle(item.title, isOn: isOn, onChange: onChange)
                     .labelsHidden()
                     .toggleStyle(.regularSwitch)
             } else {

@@ -44,7 +44,7 @@ extension ArchiveBrowserFeature {
         source: Source
     ) async -> ArchiveThumbnail? {
         guard let destination = SafeDestination.within(
-            scratchDirectory(for: archive).appendingPathComponent(thumbnailFolder, isDirectory: true),
+            thumbnailDirectory(for: archive),
             entry.path
         )
         else { return nil }
@@ -56,6 +56,12 @@ extension ArchiveBrowserFeature {
         } catch {
             return nil
         }
+    }
+
+    static func thumbnailDirectory(for archive: FileItem) -> URL {
+        let scratch = scratchDirectory(for: archive)
+        return scratch.deletingLastPathComponent()
+            .appendingPathComponent(scratch.lastPathComponent + thumbnailFolder, isDirectory: true)
     }
 
     static func text(at fileURL: URL, rendersMarkdown: Bool) -> ArchiveEntryText {

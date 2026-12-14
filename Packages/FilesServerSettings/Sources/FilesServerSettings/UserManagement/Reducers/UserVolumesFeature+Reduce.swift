@@ -54,7 +54,7 @@ extension UserVolumesFeature {
 
         case .volumeSheetDismissed:
             state.sheet = nil
-            return .none
+            return .cancel(id: CancelID.browse)
 
         case let .volumePathSelected(path):
             state.sheet?.selectedPath = path
@@ -70,8 +70,12 @@ extension UserVolumesFeature {
 
     func reduceVolumeBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
+        case .volumeBrowseRetryButtonTapped:
+            return .send(.volumeBrowseRequested(state.sheet?.browsePath))
+
         case let .volumeBrowseRequested(path):
             guard state.sheet?.isEditing == false else { return .none }
+            state.sheet?.browsePath = path
             state.sheet?.browsePhase = .loading
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -83,6 +87,7 @@ extension UserVolumesFeature {
                     await send(.volumeBrowseFailed(message ?? L10n.UserDetail.directoryPickerFailed))
                 }
             }
+            .cancellable(id: CancelID.browse, cancelInFlight: true)
 
         case let .volumeBrowseLoaded(listing):
             state.sheet?.listing = listing

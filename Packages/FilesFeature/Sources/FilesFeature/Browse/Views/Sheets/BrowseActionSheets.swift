@@ -33,7 +33,7 @@ struct BrowseActionSheets: ViewModifier {
             .dsAlert(isPresented: .shown(isDeleteShown)) { deleteSheet }
             .dsAlert(isPresented: .shown(isKeptShown)) { keptSheet }
             .dsSheet(item: renameBinding) { renameSheet($0) }
-            .dsSheet(item: shareBinding) { shareSheet($0) }
+            .dsSheet(item: isFrontmost ? $shareTarget : .constant(nil)) { shareSheet($0) }
             .dsAlert(isPresented: .shown(isTransferConflictShown)) { transferConflictAlert }
         #if os(iOS)
             .dsSheet(item: infoBinding) {
@@ -260,10 +260,6 @@ struct BrowseActionSheets: ViewModifier {
             onConfirm: { store.send(.renameConfirmed($0 + hidden)) },
             onCancel: { store.send(.renameCancelled) }
         )
-    }
-
-    private var shareBinding: Binding<FileItem?> {
-        Binding(get: { isFrontmost ? shareTarget : nil }, set: { shareTarget = $0 })
     }
 
     private func shareSheet(_ item: FileItem) -> some View {

@@ -61,6 +61,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
     let events: EventsEnvironment
     let lock = NSLock()
     var sessions: [String: URLSession] = [:]
+    var resubmitted: [String: Set<Int>] = [:]
     var eventsRegistrations: [String: EventsRegistration] = [:]
 
     init(

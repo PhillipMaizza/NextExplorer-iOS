@@ -16,11 +16,6 @@ private enum Metrics {
 struct RegularVolumeAssignSheet: View {
     @Bindable var store: StoreOf<UserVolumesFeature>
 
-    /// The folder being listed; `nil` is the server's volume root. A `.task(id:)` key, so
-    /// opening folders quickly cancels the listing before the next.
-    @State private var browsePath: String?
-    @State private var browseAttempt = 0
-
     var body: some View {
         let sheet = store.sheet
         let isEditing = sheet?.isEditing ?? false
@@ -60,9 +55,7 @@ struct RegularVolumeAssignSheet: View {
                 }
             }
         }
-        .task(id: BrowseRequest(path: browsePath, attempt: browseAttempt)) {
-            await store.send(.volumeBrowseRequested(browsePath)).finish()
-        }
+        .task { store.send(.volumeBrowseRequested(nil)) }
     }
 
     private var listing: AdminDirectoryListing? {
@@ -71,7 +64,7 @@ struct RegularVolumeAssignSheet: View {
 
     private var browserHeader: some View {
         HStack(spacing: .space8) {
-            Button { browsePath = listing?.parent } label: {
+            Button { store.send(.volumeBrowseRequested(listing?.parent)) } label: {
                 IconKit.back.foregroundStyle(Color.regularChromeSecondary)
             }
             .buttonStyle(.plain)
@@ -115,7 +108,7 @@ struct RegularVolumeAssignSheet: View {
                             browseError,
                             kind: .error,
                             actionTitle: L10n.Common.retry,
-                            action: { browseAttempt += 1 }
+                            action: { store.send(.volumeBrowseRetryButtonTapped) }
                         )
                         .regularListRow(isSelected: false)
                         .regularDialogReveal()
@@ -154,14 +147,12 @@ struct RegularVolumeAssignSheet: View {
             .regularSelectable(
                 isSelected: isSelected,
                 onSelect: { store.send(.volumePathSelected(directory.path)) },
-                open: (L10n.UserDetail.directoryPickerOpen(directory.name), { browsePath = directory.path })
+                open: (
+                    L10n.UserDetail.directoryPickerOpen(directory.name),
+                    { store.send(.volumeBrowseRequested(directory.path)) }
+                )
             )
     }
-}
-
-private struct BrowseRequest: Hashable {
-    let path: String?
-    let attempt: Int
 }
 
 @MainActor
