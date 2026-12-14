@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import Localization
     import XCTest
 
