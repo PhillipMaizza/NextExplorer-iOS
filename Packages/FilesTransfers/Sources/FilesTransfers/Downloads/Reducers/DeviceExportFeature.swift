@@ -44,17 +44,24 @@ public struct DeviceExportFeature {
             case let .exportFinished(didSave):
                 let staged = state.pendingExportURLs
                 state.pendingExportURLs = []
-                deviceSaver.discard(staged)
-                return didSave ? .send(.delegate(.confirmed(L10n.DownloadQueue.savedToDevice))) : .none
+                let confirm: Effect<Action> = didSave
+                    ? .send(.delegate(.confirmed(L10n.DownloadQueue.savedToDevice)))
+                    : .none
+                return .merge(discard(staged), confirm)
 
             case .shareFinished:
-                deviceSaver.discard(state.pendingShare?.urls ?? [])
+                let shared = state.pendingShare?.urls ?? []
                 state.pendingShare = nil
-                return .none
+                return discard(shared)
 
             case .delegate:
                 return .none
             }
         }
+    }
+
+    private func discard(_ urls: [URL]) -> Effect<Action> {
+        let deviceSaver = deviceSaver
+        return .run { _ in deviceSaver.discard(urls) }
     }
 }
