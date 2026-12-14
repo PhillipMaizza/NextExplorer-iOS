@@ -1,5 +1,6 @@
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 
 enum ZoneOwners {

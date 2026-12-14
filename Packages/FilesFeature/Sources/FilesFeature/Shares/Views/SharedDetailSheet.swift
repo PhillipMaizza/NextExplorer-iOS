@@ -1,7 +1,8 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
-import FilesSettings
+import FilesShareLinks
+import FilesSupport
 import Localization
 import SampleData
 import SwiftUI
@@ -113,26 +114,6 @@ private struct SharedPushedPage: View {
         }
     }
 }
-
-extension Share {
-    static func previewCard(
-        isDirectory: Bool = false,
-        target: ShareTarget = .anyone,
-        hasPassword: Bool = false,
-        expiresAt: Date? = nil,
-        sourcePath: String? = "Documents/Bills/Electricity"
-    ) -> Share {
-        Share(
-            id: UUID().uuidString, shareToken: "UrkLIGIHMF", ownerId: "me",
-            sourcePath: sourcePath, sourceName: sourcePath == nil ? "Team Roadmap" : nil,
-            isDirectory: isDirectory, accessMode: .readonly, sharingType: target,
-            hasPassword: hasPassword, expiresAt: expiresAt, label: sourcePath == nil ? "Team Roadmap" : "Electricity",
-            createdAt: Date(), updatedAt: Date()
-        )
-    }
-}
-
-let sharedPreviewServerURL = SampleServer.cloudURL
 
 @MainActor
 func sharedPreviewState(mutate: (inout SharedFeature.State) -> Void = { _ in }) -> SharedFeature.State {

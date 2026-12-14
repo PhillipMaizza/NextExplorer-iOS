@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesShareLinks
 import FilesSupport
 import Foundation
 import Localization
@@ -47,18 +48,9 @@ public struct SharedFeature {
         }
     }
 
-    /// Bumped by `CreateShareLinkFeature` whenever a link is created, so the Shared tab
-    /// reloads without a manual pull to refresh.
-    public static let revisionKey = "shareLinksRevision"
+    public static let revisionKey = ShareLinksRevision.key
 
-    public enum EditPopover: Equatable, Sendable {
-        case limit
-        case expiry
-        case renew
-        case password
-        case label
-        case inline
-    }
+    public typealias EditPopover = ShareEditKind
 
     @ObservableState
     public struct State: Equatable {

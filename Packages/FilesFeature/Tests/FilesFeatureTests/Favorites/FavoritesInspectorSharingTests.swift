@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 @testable import FilesFeature
+import FilesShareLinks
 import Foundation
 import Testing
 import TestUtils

@@ -1,4 +1,5 @@
 import CoreModels
+import FilesShareLinks
 import Foundation
 import NXTFoundation
 
@@ -34,27 +35,9 @@ public extension SharedFeature {
         }
     }
 
-    struct Person: Equatable, Identifiable, Sendable {
-        public let id: String
-        public let name: String
-    }
-
-    /// An expiry worth showing on a row: close enough to warn about, or past.
-    enum ExpiryNotice: Equatable, Sendable {
-        case daysLeft(Int)
-        case expired
-    }
-
-    /// One share on an item row: who it reaches and how close it is to expiring.
-    struct ShareBadge: Equatable, Identifiable, Sendable {
-        public let id: Share.ID
-        public let isAnyone: Bool
-        /// Named recipients (By me) or the sharer (With me).
-        public let people: [Person]
-        /// Recipients whose name has not resolved yet.
-        public let unnamedCount: Int
-        public let expiry: ExpiryNotice?
-    }
+    typealias Person = SharePerson
+    typealias ExpiryNotice = ShareExpiryNotice
+    typealias ShareBadge = FilesShareLinks.ShareBadge
 
     /// A shared file or folder with every share on it. By me groups shares of the same path;
     /// With me has no path, so each share is its own item.

@@ -4,6 +4,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesSettings
+import FilesShareLinks
 import FilesSupport
 import Foundation
 import NetworkClient

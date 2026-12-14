@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesShareLinks
 import FilesSupport
 import Localization
 import NXTSwiftUI

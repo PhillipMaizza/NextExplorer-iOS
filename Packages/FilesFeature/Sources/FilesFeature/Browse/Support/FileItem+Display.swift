@@ -12,16 +12,3 @@ extension FileItem {
         isDirectory ? IconKit.folderFill : IconKit.document
     }
 }
-
-protocol DirectoryFlagged {
-    var isDirectory: Bool { get }
-}
-
-extension DirectoryFlagged {
-    var outlineIcon: Image {
-        isDirectory ? IconKit.folder : IconKit.document
-    }
-}
-
-extension SearchResultItem: DirectoryFlagged {}
-extension Share: DirectoryFlagged {}

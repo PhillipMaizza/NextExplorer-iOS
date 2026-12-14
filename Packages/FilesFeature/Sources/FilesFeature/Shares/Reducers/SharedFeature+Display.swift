@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesShareLinks
 import FilesSupport
 import Localization
 import SwiftUI
@@ -31,20 +32,6 @@ extension SharedFeature.Segment {
         case .byMe: .sharedByMe
         case .withMe: .sharedWithMe
         }
-    }
-}
-
-extension SharedFeature.ExpiryNotice? {
-    var statusStyle: Typography.TextStyle {
-        self == .expired ? .error : .secondary
-    }
-
-    var linkTint: Color {
-        self == .expired ? .negative : .secondaryDS
-    }
-
-    var badgeOpacity: Double {
-        self == .expired ? .opacityDim : 1
     }
 }
 
