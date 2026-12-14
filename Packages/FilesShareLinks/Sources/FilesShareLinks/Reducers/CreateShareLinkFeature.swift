@@ -144,19 +144,12 @@ public struct CreateShareLinkFeature {
             return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
         }
 
-        private static let summaryDateFormatter: DateFormatter = {
-            let formatter = DateFormatter()
-            formatter.dateStyle = .medium
-            formatter.timeStyle = .short
-            return formatter
-        }()
-
         var expiryChipText: String? {
             createdShare?.share.expiryChipText()
         }
 
         var expiryText: String? {
-            createdShare?.share.expiresAt.map(Self.summaryDateFormatter.string(from:))
+            createdShare?.share.expiresAt.map { $0.formatted(date: .abbreviated, time: .shortened) }
         }
     }
 

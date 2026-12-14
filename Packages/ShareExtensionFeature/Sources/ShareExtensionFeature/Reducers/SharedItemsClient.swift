@@ -3,6 +3,7 @@ import Dependencies
 import DependenciesMacros
 import Foundation
 import ShareUploads
+import Synchronization
 import UniformTypeIdentifiers
 
 public enum ItemFailureCause: Hashable, Sendable {
@@ -228,21 +229,17 @@ private final class ProviderBox: @unchecked Sendable {
 }
 
 /// The batch being staged, shared between a preparation pass and the actions that start or drop it.
-final class PendingBatch: @unchecked Sendable {
-    private let lock = NSLock()
-    private var storage: UploadBatch?
+final class PendingBatch: Sendable {
+    private let storage = Mutex<UploadBatch?>(nil)
 
     var batch: UploadBatch? {
-        get { lock.withLock { storage } }
-        set { lock.withLock { storage = newValue } }
+        get { storage.withLock { $0 } }
+        set { storage.withLock { $0 = newValue } }
     }
 
     /// Hands the batch to exactly one caller, so a start and a discard can never both act on it.
     func take() -> UploadBatch? {
-        lock.withLock {
-            defer { storage = nil }
-            return storage
-        }
+        storage.withLock { $0.take() }
     }
 }
 

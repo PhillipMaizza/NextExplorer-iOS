@@ -6,8 +6,8 @@ private struct RoundedFieldModifier: ViewModifier {
     let isBordered: Bool
     var cornerRadius: CGFloat
 
-    private var borderStyle: AnyShapeStyle {
-        isFocused ? AnyShapeStyle(Color.accent) : AnyShapeStyle(Color.borderPrimary)
+    private var borderStyle: Color {
+        isFocused ? Color.accent : Color.borderPrimary
     }
 
     func body(content: Content) -> some View {
