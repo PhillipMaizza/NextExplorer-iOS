@@ -125,7 +125,7 @@ public struct AdminSettingsFeature {
 extension AdminSettingsFeature.State {
     mutating func open(_ pane: AdminSettingsFeature.AdminPane) {
         switch pane {
-        case .server: serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)
+        case .branding: serverDetails = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)
         case .users: userManagement = UserManagementFeature.State(serverURL: serverURL, currentUserID: userID)
         case .thumbnails: thumbnailSettings = ThumbnailSettingsFeature.State(serverURL: serverURL)
         case .accessRules: accessRules = AccessRulesFeature.State(serverURL: serverURL)
@@ -142,7 +142,7 @@ extension AdminSettingsFeature.State {
 
     public func isOpen(_ pane: AdminSettingsFeature.AdminPane) -> Bool {
         switch pane {
-        case .server: serverDetails != nil
+        case .branding: serverDetails != nil
         case .users: userManagement != nil
         case .thumbnails: thumbnailSettings != nil
         case .accessRules: accessRules != nil
@@ -159,7 +159,7 @@ extension AdminSettingsFeature.State {
 
     mutating func close(_ pane: AdminSettingsFeature.AdminPane) {
         switch pane {
-        case .server: serverDetails = nil
+        case .branding: serverDetails = nil
         case .users: userManagement = nil
         case .thumbnails: thumbnailSettings = nil
         case .accessRules: accessRules = nil

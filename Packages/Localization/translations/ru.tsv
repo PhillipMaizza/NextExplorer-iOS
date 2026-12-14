@@ -458,6 +458,7 @@ settings.rowTermsOfUse	Условия использования
 settings.rowUserManagement	Управление пользователями
 settings.rowChangePassword	Изменить пароль
 settings.rowServer	Сервер
+settings.rowBranding	Брендинг
 settings.storageFootnote	Папки загружаются в виде ZIP, на сервере ничего не остаётся. Удаление загрузок или очистка кэша затрагивает только это устройство; на сервере ничего не меняется.
 settings.storageFootnoteMac	Очистка кэша затрагивает только этот Mac; на сервере ничего не меняется.
 settings.removeAllDownloadsTitle	Удалить все загрузки?
@@ -474,7 +475,6 @@ settings.signOutOfAccount	Выйти из %@
 settings.signingOut	Выход…
 settings.dateFormatNavigationTitle	Формат даты
 settings.dateFormatShowTime	Показывать время
-serverDetails.navigationTitle	Сервер
 serverDetails.changeLogo	Изменить значок
 serverDetails.takePhoto	Сделать фото
 serverDetails.chooseFromGallery	Отправить из галереи

@@ -714,6 +714,7 @@ settings.rowUserManagement	User Management
 settings.rowChangePassword	Change Password
 settings.rowAddPassword	Add Password
 settings.rowServer	Server
+settings.rowBranding	Branding
 settings.serverNeedsVersion	Needs server %@
 settings.serverNeeds	needs %@
 settings.serverVersionRow	Server version
@@ -762,7 +763,6 @@ language.systemDefault	System Default
 language.systemDefaultSubtitle	Follow your device language
 
 # ---- server details ----
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Change Icon
 serverDetails.takePhoto	Take Photo
 serverDetails.chooseFromGallery	Upload from Gallery

@@ -89,7 +89,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
     nonisolated static let adminPages = [
         AdminPageCase(
             description: "server details",
-            tap: .admin(.paneOpened(.server)),
+            tap: .admin(.paneOpened(.branding)),
             isOpen: { $0.admin.serverDetails != nil },
             open: { $0.admin.serverDetails = ServerDetailsFeature.State(serverURL: $1, branding: Branding()) }
         ),
@@ -177,7 +177,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
         state.$branding.withLock { $0 = Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath) }
         let store = makeStore(state: state)
 
-        await store.send(.admin(.paneOpened(.server))) {
+        await store.send(.admin(.paneOpened(.branding))) {
             $0.admin.serverDetails = ServerDetailsFeature.State(
                 serverURL: serverURL,
                 branding: Branding(appName: TestFolder.rivendell, appLogoUrl: Branding.defaultLogoPath)

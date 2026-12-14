@@ -633,6 +633,7 @@ settings.rowTermsOfUse	Termos de uso
 settings.rowUserManagement	Gerenciamento de Usuários
 settings.rowChangePassword	Alterar Senha
 settings.rowServer	Servidor
+settings.rowBranding	Identidade visual
 settings.storageFootnote	As pastas são baixadas como ZIP, sem deixar nada no servidor. Remover downloads ou limpar o cache afeta apenas este dispositivo; nada no servidor é alterado.
 settings.storageFootnoteMac	Limpar o cache afeta apenas este Mac; nada no servidor é alterado.
 settings.removeAllDownloadsTitle	Remover todos os downloads?
@@ -661,7 +662,6 @@ settings.dateFormatShowTime	Mostrar hora
 language.navigationTitle	Idioma
 language.systemDefault	Padrão do sistema
 language.systemDefaultSubtitle	Seguir o idioma do dispositivo
-serverDetails.navigationTitle	Servidor
 serverDetails.changeLogo	Alterar ícone
 serverDetails.takePhoto	Tirar foto
 serverDetails.chooseFromGallery	Escolher da galeria

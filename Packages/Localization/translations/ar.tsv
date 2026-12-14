@@ -484,6 +484,7 @@ settings.rowTermsOfUse	شروط الاستخدام
 settings.rowUserManagement	إدارة المستخدمين
 settings.rowChangePassword	تغيير كلمة السر
 settings.rowServer	الخادم
+settings.rowBranding	العلامة التجارية
 settings.storageFootnote	تُنزَّل المجلدات كملف ZIP دون ترك أي شيء على الخادم. إزالة التنزيلات أو مسح ذاكرة التخزين المؤقت يؤثر على هذا الجهاز فقط؛ لا يتأثر أي شيء على الخادم.
 settings.storageFootnoteMac	مسح ذاكرة التخزين المؤقت يؤثر على هذا الـ Mac فقط؛ لا يتأثر أي شيء على الخادم.
 settings.removeAllDownloadsTitle	إزالة جميع التنزيلات؟
@@ -500,7 +501,6 @@ settings.signOutOfAccount	تسجيل الخروج من %@
 settings.signingOut	جارٍ تسجيل الخروج…
 settings.dateFormatNavigationTitle	تنسيق التاريخ
 settings.dateFormatShowTime	إظهار الوقت
-serverDetails.navigationTitle	الخادم
 serverDetails.changeLogo	تغيير الأيقونة
 serverDetails.takePhoto	التقاط صورة
 serverDetails.chooseFromGallery	الرفع من المعرض

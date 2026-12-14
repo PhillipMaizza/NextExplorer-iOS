@@ -46,7 +46,7 @@
         private var categoryList: some View {
             DSGroupedList {
                 Section {
-                    ForEach(SettingsCategory.visibleToEveryone(isAdmin: store.user.isAdmin)) { row($0) }
+                    ForEach(SettingsCategory.visibleToEveryone) { row($0) }
                 }
                 .listRowBackground(colorScheme.cardFill)
                 if store.user.isAdmin {

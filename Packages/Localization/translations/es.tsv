@@ -431,6 +431,7 @@ settings.rowTermsOfUse	Condiciones de uso
 settings.rowUserManagement	Gestión de usuarios
 settings.rowChangePassword	Cambiar contraseña
 settings.rowServer	Servidor
+settings.rowBranding	Personalización
 settings.storageFootnote	Las carpetas se descargan como ZIP sin dejar nada en el servidor. Eliminar descargas o vaciar la caché solo afecta a este dispositivo; no se toca nada en el servidor.
 settings.storageFootnoteMac	Vaciar la caché solo afecta a este Mac; no se toca nada en el servidor.
 settings.removeAllDownloadsTitle	¿Eliminar todas las descargas?
@@ -447,7 +448,6 @@ settings.signOutOfAccount	Cerrar sesión de %@
 settings.signingOut	Cerrando sesión…
 settings.dateFormatNavigationTitle	Formato de fecha
 settings.dateFormatShowTime	Mostrar hora
-serverDetails.navigationTitle	Servidor
 serverDetails.changeLogo	Cambiar icono
 serverDetails.takePhoto	Hacer foto
 serverDetails.chooseFromGallery	Subir desde la galería

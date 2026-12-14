@@ -432,6 +432,7 @@ settings.rowTermsOfUse	Användarvillkor
 settings.rowUserManagement	Användarhantering
 settings.rowChangePassword	Byt lösenord
 settings.rowServer	Server
+settings.rowBranding	Profilering
 settings.storageFootnote	Mappar laddas ned som ZIP utan att något lämnas kvar på servern. Att ta bort nedladdningar eller rensa cachen påverkar bara den här enheten; inget på servern ändras.
 settings.storageFootnoteMac	Att rensa cachen påverkar bara den här Macen; inget på servern ändras.
 settings.removeAllDownloadsTitle	Ta bort alla nedladdningar?
@@ -448,7 +449,6 @@ settings.signOutOfAccount	Logga ut %@
 settings.signingOut	Loggar ut…
 settings.dateFormatNavigationTitle	Datumformat
 settings.dateFormatShowTime	Visa tid
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Byt symbol
 serverDetails.takePhoto	Ta foto
 serverDetails.chooseFromGallery	Ladda upp från galleriet

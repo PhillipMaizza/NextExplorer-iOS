@@ -25,15 +25,13 @@ private enum Metrics {
     static let disabledFieldOpacity: Double = 0.55
 }
 
-/// Admin only editor for the server's app name and logo, pushed from the Settings server row.
+/// Admin only editor for the server's app name and logo, pushed from the Settings Branding row.
 /// Mirrors the web client's `SettingsBranding.vue`. The server address is fixed and read only.
 public struct ServerDetailsView: View {
     @Bindable var store: StoreOf<ServerDetailsFeature>
-    let availability: ServerAvailability
 
-    public init(store: StoreOf<ServerDetailsFeature>, availability: ServerAvailability) {
+    public init(store: StoreOf<ServerDetailsFeature>) {
         self.store = store
-        self.availability = availability
     }
 
     @State private var gallerySelection: PhotosPickerItem?
@@ -47,8 +45,6 @@ public struct ServerDetailsView: View {
                     DSNote(error, kind: .error)
                 }
 
-                ServerAvailabilityCard(availability: availability)
-
                 DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {
                     store.send(.updateButtonTapped)
                 }
@@ -61,7 +57,7 @@ public struct ServerDetailsView: View {
             .padding(.bottom, Metrics.contentSpacing)
         }
         .backgroundGradient()
-        .navigationTitle(L10n.ServerDetails.navigationTitle)
+        .navigationTitle(L10n.Settings.rowBranding)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         #if os(iOS)
@@ -251,14 +247,8 @@ private let previewLogoData: Data = {
     #endif
 }()
 
-private let previewAvailability = ServerAvailability(
-    address: "nas.local",
-    version: "3.1.0",
-    missing: [.trash, .fileVersions]
-)
-
 #Preview("Default logo") {
-    NavigationStack { ServerDetailsView(store: previewStore(), availability: previewAvailability) }
+    NavigationStack { ServerDetailsView(store: previewStore()) }
 }
 
 #Preview("Photo picked: dirty") {
@@ -266,7 +256,7 @@ private let previewAvailability = ServerAvailability(
         ServerDetailsView(store: previewStore {
             $0.nameDraft = SampleName.rivendellCloud
             $0.pendingLogoData = previewLogoData
-        }, availability: previewAvailability)
+        })
     }
 }
 
@@ -275,7 +265,7 @@ private let previewAvailability = ServerAvailability(
         ServerDetailsView(store: previewStore {
             $0.nameDraft = "Imladris"
             $0.isSaving = true
-        }, availability: previewAvailability)
+        })
     }
 }
 
@@ -284,12 +274,12 @@ private let previewAvailability = ServerAvailability(
         ServerDetailsView(store: previewStore {
             $0.nameDraft = "Imladris"
             $0.errorMessage = "Couldn't reach the server. Check your connection and try again."
-        }, availability: previewAvailability)
+        })
     }
 }
 
 #Preview("Empty name") {
     NavigationStack {
-        ServerDetailsView(store: previewStore { $0.nameDraft = "" }, availability: previewAvailability)
+        ServerDetailsView(store: previewStore { $0.nameDraft = "" })
     }
 }

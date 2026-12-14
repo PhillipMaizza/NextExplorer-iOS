@@ -636,6 +636,7 @@ settings.rowUserManagement	ניהול משתמשים
 settings.rowChangePassword	שינוי סיסמה
 settings.rowAddPassword	הוספת סיסמה
 settings.rowServer	שרת
+settings.rowBranding	מיתוג
 settings.storageFootnote	תיקיות מורדות כקובץ ZIP, בלי להשאיר דבר בשרת. הסרת הורדות או ניקוי המטמון משפיעים רק על מכשיר זה; דבר לא משתנה בשרת.
 settings.storageFootnoteMac	ניקוי המטמון משפיע רק על ה-Mac הזה; דבר לא משתנה בשרת.
 settings.removeAllDownloadsTitle	להסיר את כל ההורדות?
@@ -663,7 +664,6 @@ settings.dateFormatShowTime	הצגת שעה
 language.navigationTitle	שפה
 language.systemDefault	ברירת מחדל של המערכת
 language.systemDefaultSubtitle	לפי שפת המכשיר
-serverDetails.navigationTitle	שרת
 serverDetails.changeLogo	שינוי סמל
 serverDetails.takePhoto	צילום תמונה
 serverDetails.chooseFromGallery	העלאה מהגלריה

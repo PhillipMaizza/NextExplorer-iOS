@@ -458,6 +458,7 @@ settings.rowTermsOfUse	Warunki użytkowania
 settings.rowUserManagement	Zarządzanie użytkownikami
 settings.rowChangePassword	Zmień hasło
 settings.rowServer	Serwer
+settings.rowBranding	Branding
 settings.storageFootnote	Foldery są pobierane jako ZIP i nic nie zostaje na serwerze. Usuwanie pobranych plików lub czyszczenie pamięci podręcznej dotyczy tylko tego urządzenia; na serwerze nic się nie zmienia.
 settings.storageFootnoteMac	Czyszczenie pamięci podręcznej dotyczy tylko tego Maca; na serwerze nic się nie zmienia.
 settings.removeAllDownloadsTitle	Usunąć wszystkie pobrane?
@@ -474,7 +475,6 @@ settings.signOutOfAccount	Wyloguj %@
 settings.signingOut	Wylogowywanie…
 settings.dateFormatNavigationTitle	Format daty
 settings.dateFormatShowTime	Pokaż godzinę
-serverDetails.navigationTitle	Serwer
 serverDetails.changeLogo	Zmień ikonę
 serverDetails.takePhoto	Zrób zdjęcie
 serverDetails.chooseFromGallery	Prześlij z galerii

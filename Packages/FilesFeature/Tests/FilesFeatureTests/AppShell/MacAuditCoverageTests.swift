@@ -184,7 +184,7 @@ import TestUtils
             await store.send(.admin(.paneLeft(.users))) {
                 $0.admin.userManagement = nil
             }
-            await store.send(.admin(.paneLeft(.server))) {
+            await store.send(.admin(.paneLeft(.branding))) {
                 $0.admin.serverDetails = nil
             }
             await store.send(.admin(.paneLeft(.thumbnails)))

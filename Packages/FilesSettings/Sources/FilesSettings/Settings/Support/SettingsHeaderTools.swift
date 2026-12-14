@@ -77,7 +77,7 @@ extension SettingsFeature.State {
         switch category {
         case .accounts: .addAccount(servers: accountRows.servers, isDisabled: account.isSigningOut)
         case .apiTokens: newTokenTools
-        case .server: serverDetailsTools
+        case .branding: serverDetailsTools
         case .thumbnails: thumbnailTools
         case .accessRules: accessRuleTools
         case .uploads: uploadTools

@@ -26,7 +26,7 @@ struct AdminSettingsFeatureTests {
 
     private func isOpen(_ state: AdminSettingsFeature.State, _ pane: Pane) -> Bool {
         switch pane {
-        case .server: state.serverDetails != nil
+        case .branding: state.serverDetails != nil
         case .users: state.userManagement != nil
         case .thumbnails: state.thumbnailSettings != nil
         case .accessRules: state.accessRules != nil
@@ -75,7 +75,7 @@ struct AdminSettingsFeatureTests {
             $0.isAdmin = true
             $0.userID = "9"
         }
-        await store.send(.paneOpened(.server)) { $0.open(.server) }
+        await store.send(.paneOpened(.branding)) { $0.open(.branding) }
         await store.send(.userChanged(admin))
     }
 
@@ -83,7 +83,7 @@ struct AdminSettingsFeatureTests {
     func theServerPaneCarriesTheSharedBranding() async {
         let store = makeStore()
 
-        await store.send(.paneOpened(.server)) { $0.open(.server) }
+        await store.send(.paneOpened(.branding)) { $0.open(.branding) }
 
         #expect(store.state.serverDetails?.branding == Branding())
     }
@@ -113,7 +113,7 @@ struct AdminSettingsFeatureTests {
 
     private func dismissAction(_ pane: Pane) -> AdminSettingsFeature.Action {
         switch pane {
-        case .server: .serverDetails(.dismiss)
+        case .branding: .serverDetails(.dismiss)
         case .users: .userManagement(.dismiss)
         case .thumbnails: .thumbnailSettings(.dismiss)
         case .accessRules: .accessRules(.dismiss)

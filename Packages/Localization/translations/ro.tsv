@@ -445,6 +445,7 @@ settings.rowTermsOfUse	Termeni de utilizare
 settings.rowUserManagement	Gestionarea utilizatorilor
 settings.rowChangePassword	Schimbă parola
 settings.rowServer	Server
+settings.rowBranding	Identitate vizuală
 settings.storageFootnote	Dosarele se descarcă ca ZIP, fără să rămână nimic pe server. Ștergerea descărcărilor sau golirea cache-ului afectează doar acest dispozitiv; nimic de pe server nu este modificat.
 settings.storageFootnoteMac	Golirea cache-ului afectează doar acest Mac; nimic de pe server nu este modificat.
 settings.removeAllDownloadsTitle	Elimini toate descărcările?
@@ -461,7 +462,6 @@ settings.signOutOfAccount	Deconectează %@
 settings.signingOut	Se deconectează…
 settings.dateFormatNavigationTitle	Format dată
 settings.dateFormatShowTime	Afișează ora
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Schimbă pictograma
 serverDetails.takePhoto	Fă o fotografie
 serverDetails.chooseFromGallery	Încarcă din galerie

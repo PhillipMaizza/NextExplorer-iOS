@@ -610,6 +610,7 @@ settings.rowUserManagement	Quản lý người dùng
 settings.rowChangePassword	Đổi mật khẩu
 settings.rowAddPassword	Thêm mật khẩu
 settings.rowServer	Máy chủ
+settings.rowBranding	Thương hiệu
 settings.storageFootnote	Thư mục được tải xuống dưới dạng zip, không để lại gì trên máy chủ. Xóa tệp đã tải xuống hoặc bộ nhớ đệm chỉ ảnh hưởng đến thiết bị này; không có gì trên máy chủ bị thay đổi.
 settings.storageFootnoteMac	Xóa bộ nhớ đệm chỉ ảnh hưởng đến Mac này; không có gì trên máy chủ bị thay đổi.
 settings.removeAllDownloadsTitle	Xóa tất cả tệp đã tải xuống?
@@ -637,7 +638,6 @@ settings.dateFormatShowTime	Hiện giờ
 language.navigationTitle	Ngôn ngữ
 language.systemDefault	Mặc định hệ thống
 language.systemDefaultSubtitle	Theo ngôn ngữ thiết bị
-serverDetails.navigationTitle	Máy chủ
 serverDetails.changeLogo	Đổi biểu tượng
 serverDetails.takePhoto	Chụp ảnh
 serverDetails.chooseFromGallery	Tải lên từ Thư viện

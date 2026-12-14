@@ -623,6 +623,7 @@ settings.rowUserManagement	Brugeradministration
 settings.rowChangePassword	Skift adgangskode
 settings.rowAddPassword	Tilføj adgangskode
 settings.rowServer	Server
+settings.rowBranding	Branding
 settings.storageFootnote	Mapper hentes som zip uden at efterlade noget på serveren. Fjernelse af downloads eller rydning af cachen påvirker kun denne enhed; intet på serveren berøres.
 settings.storageFootnoteMac	Rydning af cachen påvirker kun denne Mac; intet på serveren berøres.
 settings.removeAllDownloadsTitle	Fjern alle downloads?
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Vis tid
 language.navigationTitle	Sprog
 language.systemDefault	Systemstandard
 language.systemDefaultSubtitle	Følg enhedens sprog
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Skift symbol
 serverDetails.takePhoto	Tag foto
 serverDetails.chooseFromGallery	Upload fra Galleri

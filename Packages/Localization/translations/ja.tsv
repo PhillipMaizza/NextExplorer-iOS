@@ -419,6 +419,7 @@ settings.rowTermsOfUse	利用規約
 settings.rowUserManagement	ユーザ管理
 settings.rowChangePassword	パスワードを変更
 settings.rowServer	サーバー
+settings.rowBranding	ブランディング
 settings.storageFootnote	フォルダは ZIP としてダウンロードされ、サーバーには何も残りません。ダウンロードの削除やキャッシュの消去はこのデバイスにのみ影響し、サーバー上のものには影響しません。
 settings.storageFootnoteMac	キャッシュの消去はこの Mac にのみ影響し、サーバー上のものには影響しません。
 settings.removeAllDownloadsTitle	すべてのダウンロードを削除しますか？
@@ -435,7 +436,6 @@ settings.signOutOfAccount	%@ からサインアウト
 settings.signingOut	サインアウト中…
 settings.dateFormatNavigationTitle	日付形式
 settings.dateFormatShowTime	時刻を表示
-serverDetails.navigationTitle	サーバー
 serverDetails.changeLogo	アイコンを変更
 serverDetails.takePhoto	写真を撮る
 serverDetails.chooseFromGallery	ギャラリーからアップロード

@@ -610,6 +610,7 @@ settings.rowUserManagement	Manajemen Pengguna
 settings.rowChangePassword	Ubah Kata Sandi
 settings.rowAddPassword	Tambah Kata Sandi
 settings.rowServer	Server
+settings.rowBranding	Pencitraan merek
 settings.storageFootnote	Folder diunduh sebagai zip, tanpa meninggalkan apa pun di server. Menghapus unduhan atau cache hanya memengaruhi perangkat ini; tidak ada yang berubah di server.
 settings.storageFootnoteMac	Menghapus cache hanya memengaruhi Mac ini; tidak ada yang berubah di server.
 settings.removeAllDownloadsTitle	Hapus Semua Unduhan?
@@ -637,7 +638,6 @@ settings.dateFormatShowTime	Tampilkan Waktu
 language.navigationTitle	Bahasa
 language.systemDefault	Default Sistem
 language.systemDefaultSubtitle	Ikuti bahasa perangkat
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Ganti Ikon
 serverDetails.takePhoto	Ambil Foto
 serverDetails.chooseFromGallery	Unggah dari Galeri

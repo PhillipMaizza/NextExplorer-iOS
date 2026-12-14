@@ -40,7 +40,7 @@ public struct ServerInfoFeature {
         }
 
         func showsOlderServerDot(on category: SettingsCategory) -> Bool {
-            (category == .serverInfo || category == .server) && !missingFeatures.isEmpty
+            category == .serverInfo && !missingFeatures.isEmpty
         }
 
         func shortServerNote(for category: SettingsCategory) -> String? {

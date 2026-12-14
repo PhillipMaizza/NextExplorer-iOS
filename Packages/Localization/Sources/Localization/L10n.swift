@@ -992,7 +992,6 @@ public enum L10n {
         public static var nameErrorEmpty: String { tr("serverDetails.nameErrorEmpty") }  // "Server name can't be empty."
         public static var nameLabel: String { tr("serverDetails.nameLabel") }  // "Server Name"
         public static var namePlaceholder: String { tr("serverDetails.namePlaceholder") }  // "Explorer"
-        public static var navigationTitle: String { tr("serverDetails.navigationTitle") }  // "Server"
         public static var takePhoto: String { tr("serverDetails.takePhoto") }  // "Take Photo"
         public static var updateButton: String { tr("serverDetails.updateButton") }  // "Update Server"
         public static var urlFootnote: String { tr("serverDetails.urlFootnote") }
@@ -1055,6 +1054,7 @@ public enum L10n {
         public static var rowAccessRules: String { tr("settings.rowAccessRules") }  // "Folder Access Rules"
         public static var rowAddPassword: String { tr("settings.rowAddPassword") }  // "Add Password"
         public static var rowAppearance: String { tr("settings.rowAppearance") }  // "Appearance"
+        public static var rowBranding: String { tr("settings.rowBranding") }  // "Branding"
         public static var rowChangePassword: String { tr("settings.rowChangePassword") }  // "Change Password"
         public static var rowClearCache: String { tr("settings.rowClearCache") }  // "Clear Cache"
         public static var rowDateFormat: String { tr("settings.rowDateFormat") }  // "Date Format"

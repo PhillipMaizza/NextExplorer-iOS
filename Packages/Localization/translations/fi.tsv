@@ -623,6 +623,7 @@ settings.rowUserManagement	Käyttäjähallinta
 settings.rowChangePassword	Vaihda salasana
 settings.rowAddPassword	Lisää salasana
 settings.rowServer	Palvelin
+settings.rowBranding	Brändäys
 settings.storageFootnote	Kansiot ladataan zip-tiedostoina jättämättä mitään palvelimelle. Latausten poistaminen tai välimuistin tyhjentäminen vaikuttaa vain tähän laitteeseen; palvelimella ei muuteta mitään.
 settings.storageFootnoteMac	Välimuistin tyhjentäminen vaikuttaa vain tähän Maciin; palvelimella ei muuteta mitään.
 settings.removeAllDownloadsTitle	Poistetaanko kaikki lataukset?
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Näytä aika
 language.navigationTitle	Kieli
 language.systemDefault	Järjestelmän oletus
 language.systemDefaultSubtitle	Seuraa laitteen kieltä
-serverDetails.navigationTitle	Palvelin
 serverDetails.changeLogo	Vaihda kuvake
 serverDetails.takePhoto	Ota kuva
 serverDetails.chooseFromGallery	Lähetä Galleriasta

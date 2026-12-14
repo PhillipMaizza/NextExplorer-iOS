@@ -16,7 +16,7 @@ extension SettingsFeature.State {
 
     func hasUnsavedChanges(in pane: AdminSettingsFeature.AdminPane) -> Bool {
         switch pane {
-        case .server: admin.serverDetails?.isDirty == true
+        case .branding: admin.serverDetails?.isDirty == true
         case .thumbnails: admin.thumbnailSettings?.isDirty == true
         case .accessRules: admin.accessRules?.isDirty == true
         case .uploads: admin.uploadSettings?.isDirty == true

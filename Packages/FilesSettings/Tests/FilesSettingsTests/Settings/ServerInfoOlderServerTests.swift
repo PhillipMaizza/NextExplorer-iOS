@@ -63,11 +63,11 @@ struct ServerInfoOlderServerTests {
         #expect(state.shortServerNote(for: testCase.category) == testCase.shortNote)
     }
 
-    @Test("Only a server that is too old gets the dot, and only on the Server pages")
+    @Test("Only a server that is too old gets the dot, and only on the Server page")
     func theDotIsOnTheServerRows() {
         let old = state(version: ServerVersion(3, 1, 0))
         #expect(old.showsOlderServerDot(on: .serverInfo))
-        #expect(old.showsOlderServerDot(on: .server))
+        #expect(!old.showsOlderServerDot(on: .branding))
         #expect(!old.showsOlderServerDot(on: .trash))
 
         #expect(!state(version: ServerVersion(4, 0, 1)).showsOlderServerDot(on: .serverInfo))
@@ -83,9 +83,11 @@ struct ServerInfoOlderServerTests {
         #expect(state.serverAddress == TestHost.server)
     }
 
-    @Test("An account that is not an admin also gets the read only Server page")
-    func theServerPageIsForNonAdmins() {
-        #expect(SettingsCategory.visibleToEveryone(isAdmin: false).contains(.serverInfo))
-        #expect(!SettingsCategory.visibleToEveryone(isAdmin: true).contains(.serverInfo))
+    @Test("The read only Server page is for every account, and Branding is the admins' page")
+    func theServerPageIsForEveryone() {
+        #expect(SettingsCategory.visibleToEveryone.contains(.serverInfo))
+        #expect(!SettingsCategory.visibleToEveryone.contains(.branding))
+        #expect(SettingsCategory.admin.contains(.branding))
+        #expect(!SettingsCategory.admin.contains(.serverInfo))
     }
 }

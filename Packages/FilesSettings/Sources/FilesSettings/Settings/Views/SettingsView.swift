@@ -178,7 +178,7 @@ public struct SettingsView: View {
             state: \.admin.serverDetails,
             action: \.admin.serverDetails
         )) { serverDetailsStore in
-            ServerDetailsView(store: serverDetailsStore, availability: store.serverInfo.availability)
+            ServerDetailsView(store: serverDetailsStore)
         }
     }
 

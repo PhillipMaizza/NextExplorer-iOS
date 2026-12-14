@@ -623,6 +623,7 @@ settings.rowUserManagement	Kullanıcı Yönetimi
 settings.rowChangePassword	Parolayı Değiştir
 settings.rowAddPassword	Parola Ekle
 settings.rowServer	Sunucu
+settings.rowBranding	Markalama
 settings.storageFootnote	Klasörler zip olarak indirilir, sunucuda hiçbir şey bırakılmaz. İndirilenleri kaldırmak veya önbelleği temizlemek yalnızca bu cihazı etkiler; sunucudaki hiçbir şeye dokunulmaz.
 settings.storageFootnoteMac	Önbelleği temizlemek yalnızca bu Mac'i etkiler; sunucudaki hiçbir şeye dokunulmaz.
 settings.removeAllDownloadsTitle	Tüm İndirilenler Kaldırılsın mı?
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Saati Göster
 language.navigationTitle	Dil
 language.systemDefault	Sistem Varsayılanı
 language.systemDefaultSubtitle	Cihaz dilini izle
-serverDetails.navigationTitle	Sunucu
 serverDetails.changeLogo	Simgeyi Değiştir
 serverDetails.takePhoto	Fotoğraf Çek
 serverDetails.chooseFromGallery	Galeriden Yükle

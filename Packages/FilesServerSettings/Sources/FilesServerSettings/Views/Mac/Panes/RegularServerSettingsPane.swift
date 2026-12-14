@@ -13,15 +13,13 @@ private enum Metrics {
     static let nameFieldWidth: CGFloat = 280
 }
 
-/// The Server pane: the server's name and icon, edited in place and saved from the header.
+/// The Branding pane: the server's name and icon, edited in place and saved from the header.
 /// The address is fixed for the session.
 public struct RegularServerSettingsPane: View {
     @Bindable var store: StoreOf<ServerDetailsFeature>
-    let availability: ServerAvailability
 
-    public init(store: StoreOf<ServerDetailsFeature>, availability: ServerAvailability) {
+    public init(store: StoreOf<ServerDetailsFeature>) {
         self.store = store
-        self.availability = availability
     }
 
     @State private var isChoosingIcon = false
@@ -69,7 +67,6 @@ public struct RegularServerSettingsPane: View {
                 }
                 FormFootnote(L10n.ServerDetails.urlFootnote)
             }
-            RegularServerAvailabilityGroups(availability: availability, showsAddress: false)
             if let error = store.errorMessage {
                 DSNote(error, kind: .error)
             }
@@ -83,13 +80,12 @@ public struct RegularServerSettingsPane: View {
     }
 }
 
-#Preview("Server") {
+#Preview("Branding") {
     RegularServerSettingsPane(
         store: Store(initialState: ServerDetailsFeature.State(
             serverURL: SampleServer.cloudURL,
             branding: Branding(appName: SampleName.rivendellCloud, appLogoUrl: Branding.defaultLogoPath)
-        )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue },
-        availability: ServerAvailability(address: "nas.local", version: "3.1.0", missing: [.trash, .fileVersions])
+        )) { ServerDetailsFeature() } withDependencies: { $0.filesClient = .previewValue }
     )
     .previewCanvas(.settingsWindow)
 }

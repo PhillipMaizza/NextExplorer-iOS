@@ -9,7 +9,7 @@ struct RegularServerInfoPane: View {
 
     var body: some View {
         FormPage {
-            RegularServerAvailabilityGroups(availability: availability, showsAddress: true)
+            RegularServerAvailabilityGroups(availability: availability)
         }
     }
 }

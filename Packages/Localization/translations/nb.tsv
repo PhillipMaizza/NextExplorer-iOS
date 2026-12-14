@@ -623,6 +623,7 @@ settings.rowUserManagement	Brukeradministrasjon
 settings.rowChangePassword	Endre passord
 settings.rowAddPassword	Legg til passord
 settings.rowServer	Server
+settings.rowBranding	Profilering
 settings.storageFootnote	Mapper lastes ned som zip, uten at noe blir liggende igjen på serveren. Å fjerne nedlastinger eller tømme hurtigbufferen påvirker bare denne enheten; ingenting på serveren berøres.
 settings.storageFootnoteMac	Å tømme hurtigbufferen påvirker bare denne Macen; ingenting på serveren berøres.
 settings.removeAllDownloadsTitle	Fjerne alle nedlastinger?
@@ -650,7 +651,6 @@ settings.dateFormatShowTime	Vis tid
 language.navigationTitle	Språk
 language.systemDefault	Systemstandard
 language.systemDefaultSubtitle	Følg enhetens språk
-serverDetails.navigationTitle	Server
 serverDetails.changeLogo	Endre symbol
 serverDetails.takePhoto	Ta bilde
 serverDetails.chooseFromGallery	Last opp fra Galleri
