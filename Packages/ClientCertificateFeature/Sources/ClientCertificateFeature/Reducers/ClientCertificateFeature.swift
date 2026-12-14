@@ -196,6 +196,7 @@ public struct ClientCertificateFeature {
                 .cancellable(id: CancelID.readFile, cancelInFlight: true)
 
             case let .fileLoaded(file):
+                guard !state.isImporting else { return .none }
                 guard let file else {
                     state.importPhase = .failed(.unreadable)
                     return .none
