@@ -1,6 +1,5 @@
 import ComposableArchitecture
 import CoreGraphics
-@testable import FilesFeature
 @testable import FilesSupport
 import Foundation
 import ShareUploads

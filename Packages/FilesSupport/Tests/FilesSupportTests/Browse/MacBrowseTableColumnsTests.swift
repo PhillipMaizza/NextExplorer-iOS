@@ -1,8 +1,7 @@
 #if os(macOS)
     import CoreGraphics
     import DesignSystem
-    @testable import FilesFeature
-    import FilesSupport
+    @testable import FilesSupport
     import Testing
 
     struct MacBrowseTableColumnsTests {

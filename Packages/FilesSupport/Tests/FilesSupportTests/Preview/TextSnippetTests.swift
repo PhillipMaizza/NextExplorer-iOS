@@ -1,4 +1,3 @@
-@testable import FilesFeature
 @testable import FilesSupport
 import Foundation
 import Testing

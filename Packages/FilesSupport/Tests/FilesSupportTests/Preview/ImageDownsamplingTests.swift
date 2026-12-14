@@ -1,7 +1,6 @@
 import CoreGraphics
 import DesignSystem
-@testable import FilesFeature
-import FilesSupport
+@testable import FilesSupport
 import Foundation
 import Testing
 import TestUtils

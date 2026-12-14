@@ -1,6 +1,5 @@
 import ComposableArchitecture
 @testable import FilesClient
-@testable import FilesFeature
 @testable import FilesSupport
 import Foundation
 import ShareUploads
