@@ -12,9 +12,9 @@ import TestUtils
 @MainActor
 struct BrowseFolderSortTests {
     private enum Constants {
-        static let newestFirst = FolderSort(field: BrowseFeature.SortOption.dateModified.rawValue, isAscending: false)
-        static let largestFirst = FolderSort(field: BrowseFeature.SortOption.size.rawValue, isAscending: false)
-        static let nameZToA = FolderSort(field: BrowseFeature.SortOption.name.rawValue, isAscending: false)
+        static let newestFirst = FolderSort(field: SortOption.dateModified.rawValue, isAscending: false)
+        static let largestFirst = FolderSort(field: SortOption.size.rawValue, isAscending: false)
+        static let nameZToA = FolderSort(field: SortOption.name.rawValue, isAscending: false)
         static let customColumn = FolderSort(field: "bitrate", isAscending: false)
     }
 
@@ -92,7 +92,7 @@ struct BrowseFolderSortTests {
         await store.send(.sortDirectionChanged(.descending)) {
             $0.$preferences.withLock {
                 $0.folderSorts = [TestPath.documentsWork: FolderSort(
-                    field: BrowseFeature.SortOption.name.rawValue,
+                    field: SortOption.name.rawValue,
                     isAscending: false
                 )]
             }
@@ -107,7 +107,7 @@ struct BrowseFolderSortTests {
         let store = BrowseFixtures.store(BrowseFixtures.state())
 
         await store.send(.sortOptionChanged(.kind)) {
-            $0.rootSort = FolderSort(field: BrowseFeature.SortOption.kind.rawValue, isAscending: true)
+            $0.rootSort = FolderSort(field: SortOption.kind.rawValue, isAscending: true)
         }
 
         #expect(store.state.sortOption == .kind)

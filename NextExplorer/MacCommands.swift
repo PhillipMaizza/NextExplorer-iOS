@@ -220,7 +220,7 @@ import FilesSupport
                     get: { viewOptions?.sortOption ?? .name },
                     set: { viewOptions?.setSortOption($0) }
                 )) {
-                    ForEach(BrowseFeature.SortOption.allCases, id: \.self) { Text($0.menuTitle).tag($0) }
+                    ForEach(SortOption.allCases, id: \.self) { Text($0.menuTitle).tag($0) }
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()
@@ -228,7 +228,7 @@ import FilesSupport
                     get: { viewOptions?.sortDirection ?? .ascending },
                     set: { viewOptions?.setSortDirection($0) }
                 )) {
-                    ForEach(BrowseFeature.SortDirection.allCases, id: \.self) { Text($0.menuTitle).tag($0) }
+                    ForEach(SortDirection.allCases, id: \.self) { Text($0.menuTitle).tag($0) }
                 }
                 .pickerStyle(.inline)
                 .labelsHidden()

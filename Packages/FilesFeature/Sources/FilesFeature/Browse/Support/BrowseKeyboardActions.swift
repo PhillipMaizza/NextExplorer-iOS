@@ -25,19 +25,19 @@
 
     /// The visible Browse screen's sort, for the View menu's Sort By.
     public struct BrowseViewOptions {
-        public let sortOption: BrowseFeature.SortOption
-        public let sortDirection: BrowseFeature.SortDirection
-        public let setSortOption: (BrowseFeature.SortOption) -> Void
-        public let setSortDirection: (BrowseFeature.SortDirection) -> Void
+        public let sortOption: SortOption
+        public let sortDirection: SortDirection
+        public let setSortOption: (SortOption) -> Void
+        public let setSortDirection: (SortDirection) -> Void
     }
 
-    public extension BrowseFeature.SortOption {
+    public extension SortOption {
         var menuTitle: String {
             title
         }
     }
 
-    public extension BrowseFeature.SortDirection {
+    public extension SortDirection {
         var menuTitle: String {
             title
         }

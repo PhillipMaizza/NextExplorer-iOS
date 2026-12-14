@@ -343,7 +343,7 @@ struct BrowseListSheets: ViewModifier {
 
     private var sortSheet: some View {
         SortSheet(
-            options: BrowseFeature.SortOption.allCases,
+            options: SortOption.allCases,
             sortOption: store.sortOption,
             sortDirection: store.sortDirection,
             onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },

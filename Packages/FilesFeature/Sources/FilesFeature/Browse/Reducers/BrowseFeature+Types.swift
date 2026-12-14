@@ -66,9 +66,6 @@ public extension BrowseFeature {
         }
     }
 
-    typealias SortOption = FilesSupport.SortOption
-    typealias SortDirection = FilesSupport.SortDirection
-
     struct FavoriteToggleResult: Equatable, Sendable {
         public let path: String
         public let isFavorite: Bool

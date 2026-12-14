@@ -62,8 +62,8 @@ struct CacheScopeCaptureTests {
     func aFolderSortSavedAfterAnAccountSwitchNeverReachesTheNextAccount() async {
         let box = LockIsolated(TestAccountID.alice)
         let answer = AsyncGate()
-        let sort = FolderSort(field: BrowseFeature.SortOption.size.rawValue, isAscending: false)
-        let echoed = FolderSort(field: BrowseFeature.SortOption.name.rawValue, isAscending: true)
+        let sort = FolderSort(field: SortOption.size.rawValue, isAscending: false)
+        let echoed = FolderSort(field: SortOption.name.rawValue, isAscending: true)
         let state = withDependencies { $0.cacheScope = scopeSource(box) } operation: {
             BrowseFeature.State(serverURL: Fixture.server, directoryPath: TestFolder.docs, title: TestFolder.docs)
         }

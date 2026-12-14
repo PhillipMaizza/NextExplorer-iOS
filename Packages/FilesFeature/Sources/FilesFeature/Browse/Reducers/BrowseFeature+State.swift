@@ -72,17 +72,17 @@ public extension BrowseFeature.State {
         search.searchBasePath
     }
 
-    var sortOption: BrowseFeature.SortOption {
+    var sortOption: SortOption {
         savedSort?.option ?? defaultSortOption
     }
 
-    var sortDirection: BrowseFeature.SortDirection {
+    var sortDirection: SortDirection {
         savedSort?.direction ?? defaultSortDirection
     }
 
-    internal var savedSort: (option: BrowseFeature.SortOption, direction: BrowseFeature.SortDirection)? {
+    internal var savedSort: (option: SortOption, direction: SortDirection)? {
         guard let sort = rootSort ?? preferences.folderSort(for: directoryPath),
-              let option = BrowseFeature.SortOption(rawValue: sort.field)
+              let option = SortOption(rawValue: sort.field)
         else { return nil }
         return (option, sort.isAscending ? .ascending : .descending)
     }
