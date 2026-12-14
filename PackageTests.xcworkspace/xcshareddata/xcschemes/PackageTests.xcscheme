@@ -864,6 +864,16 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesServerSettingsTests"
+               BuildableName = "FilesServerSettingsTests"
+               BlueprintName = "FilesServerSettingsTests"
+               ReferencedContainer = "container:Packages/FilesServerSettings">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "AppStorageKeysTests"
                BuildableName = "AppStorageKeysTests"
                BlueprintName = "AppStorageKeysTests"

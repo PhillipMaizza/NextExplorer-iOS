@@ -2,6 +2,7 @@ import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+@testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSettingsTestSupport
 import Foundation
@@ -14,7 +15,7 @@ import TestUtils
 struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     struct MethodsCase: Sendable {
         let result: Result<[SignInMethod], FilesClientError>
-        let expected: SettingsFeature.PasswordStatus
+        let expected: AccountSecurityFeature.PasswordStatus
     }
 
     @Test(arguments: [
@@ -35,7 +36,7 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
 
     struct StatusCase: Sendable {
         let result: Result<AuthStatus, FilesClientError>
-        let expected: SettingsFeature.LocalSignInStatus
+        let expected: AccountSecurityFeature.LocalSignInStatus
     }
 
     @Test(arguments: [
@@ -51,8 +52,8 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     }
 
     struct RowsCase: Sendable {
-        let signIn: SettingsFeature.LocalSignInStatus
-        let password: SettingsFeature.PasswordStatus
+        let signIn: AccountSecurityFeature.LocalSignInStatus
+        let password: AccountSecurityFeature.PasswordStatus
         let showsPassword: Bool
         let showsTwoFactor: Bool
     }
@@ -107,12 +108,12 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     }
 
     @Test(arguments: [
-        (SettingsFeature.PasswordStatus.present, ChangePasswordFeature.Mode.change),
+        (AccountSecurityFeature.PasswordStatus.present, ChangePasswordFeature.Mode.change),
         (.absent, .add),
         (.unknown, .change),
     ])
     func theChangePasswordScreenOpensInTheModeTheAccountNeeds(
-        status: SettingsFeature.PasswordStatus,
+        status: AccountSecurityFeature.PasswordStatus,
         mode: ChangePasswordFeature.Mode
     ) async {
         var state = makeState()
@@ -125,12 +126,12 @@ struct SettingsPasswordRowTests: SettingsFeatureTestSupport {
     }
 
     @Test(arguments: [
-        (SettingsFeature.PasswordStatus.present, true),
+        (AccountSecurityFeature.PasswordStatus.present, true),
         (.absent, false),
         (.unknown, true),
     ])
     func aSingleSignOnAccountIsNotAskedForAPasswordToMakeAToken(
-        status: SettingsFeature.PasswordStatus,
+        status: AccountSecurityFeature.PasswordStatus,
         isPasswordRequired: Bool
     ) async {
         var state = makeState()

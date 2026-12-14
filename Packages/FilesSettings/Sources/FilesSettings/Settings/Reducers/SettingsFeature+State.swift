@@ -3,6 +3,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesServerSettings
 import Foundation
 import Localization
 import NetworkClient
@@ -10,10 +11,10 @@ import ShareUploads
 
 extension SettingsFeature.State {
     var hasUnsavedAdminChanges: Bool {
-        SettingsFeature.AdminPane.allCases.contains(where: hasUnsavedChanges(in:))
+        AdminSettingsFeature.AdminPane.allCases.contains(where: hasUnsavedChanges(in:))
     }
 
-    func hasUnsavedChanges(in pane: SettingsFeature.AdminPane) -> Bool {
+    func hasUnsavedChanges(in pane: AdminSettingsFeature.AdminPane) -> Bool {
         switch pane {
         case .server: admin.serverDetails?.isDirty == true
         case .thumbnails: admin.thumbnailSettings?.isDirty == true

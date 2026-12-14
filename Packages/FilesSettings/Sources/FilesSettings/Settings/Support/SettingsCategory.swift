@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesServerSettings
 import Localization
 import SwiftUI
 
@@ -29,7 +30,7 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         rawValue
     }
 
-    var adminPane: SettingsFeature.AdminPane? {
+    var adminPane: AdminSettingsFeature.AdminPane? {
         switch self {
         case .server: .server
         case .users: .users

@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesServerSettings
 import FilesSupport
 import Localization
 import SwiftUI
@@ -241,7 +242,7 @@ private extension SettingsServerAdminSection {
     func gatedRow(
         _ category: SettingsCategory,
         icon: Image,
-        pane: SettingsFeature.AdminPane
+        pane: AdminSettingsFeature.AdminPane
     ) -> some View {
         let note = store.serverInfo.serverNote(for: category)
         return DSNavigationRow(

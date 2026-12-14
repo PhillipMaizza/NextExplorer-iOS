@@ -26,6 +26,9 @@
       location = "group:Packages/FilesArchive">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesServerSettings">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

@@ -1,4 +1,5 @@
 import CoreModels
+@testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSupportTestSupport
 import TestUtils

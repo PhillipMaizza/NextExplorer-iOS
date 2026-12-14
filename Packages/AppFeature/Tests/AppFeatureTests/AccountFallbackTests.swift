@@ -3,6 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 @testable import FilesFeature
+@testable import FilesServerSettings
 @testable import FilesSettings
 import Foundation
 import Localization

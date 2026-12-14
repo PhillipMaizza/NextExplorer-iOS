@@ -2,6 +2,7 @@ import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+@testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSettingsTestSupport
 import Foundation
