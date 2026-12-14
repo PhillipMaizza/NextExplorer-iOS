@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FilesSupport
 import Foundation
+import NXTFoundation
 
 extension BrowseSearchFeature {
     /// Reads the listings saved on the device below the search's folder, once, when a search needs
@@ -25,7 +26,7 @@ extension BrowseSearchFeature {
                 )
             }
             // A search that ends or moves stops the read too, not just its answer.
-            let items = await withTaskCancellationHandler { await read.value } onCancel: { read.cancel() }
+            let items = await read.valueForwardingCancellation
             guard !Task.isCancelled else { return }
             await send(.searchSavedItemsLoaded(items))
         }
