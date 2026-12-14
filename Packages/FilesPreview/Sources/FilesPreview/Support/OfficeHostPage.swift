@@ -37,7 +37,8 @@ enum OfficeHostPage {
         <script>
         (function () {
           var post = function (message) { window.webkit.messageHandlers.\(messageHandler).postMessage(message); };
-          var config = JSON.parse(atob("\(config)"));
+          var bytes = Uint8Array.from(atob("\(config)"), function (c) { return c.charCodeAt(0); });
+          var config = JSON.parse(new TextDecoder().decode(bytes));
           config.events = {
             onDocumentReady: function () { post({ \(Field.event): "\(EventName.ready.rawValue)" }); },
             onDocumentStateChange: function (e) { post({ \(Field.event): "\(EventName.state.rawValue)", \(Field.modified): !!(e && e.data) }); },
