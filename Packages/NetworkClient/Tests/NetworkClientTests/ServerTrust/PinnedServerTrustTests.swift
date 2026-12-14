@@ -111,6 +111,21 @@ struct PinnedServerTrustTests {
         #expect(decision(store, SelfSignedCertificates.first) == .performDefaultHandling)
     }
 
+    @Test("Servers trusted at the same time are all forgotten at sign out")
+    func concurrentTrustsKeepTheIndexWhole() throws {
+        let store = makeStore()
+        let origins = (1 ... 200).map { ClientCertificateOrigin(host: TestHost.server, port: $0) }
+
+        DispatchQueue.concurrentPerform(iterations: origins.count) { index in
+            try? store.trust(PresentedCertificate(
+                subject: TestHost.server, certificateData: Data(), publicKey: Data(), origin: origins[index]
+            ))
+        }
+        try store.forget(except: [])
+
+        #expect(origins.filter { store.hasPin(for: $0) }.isEmpty)
+    }
+
     @Test(
         "A real handshake with a server the system does not trust: refused, offered, then reachable once trusted",
         .localTLSOnly

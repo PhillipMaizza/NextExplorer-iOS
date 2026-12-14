@@ -21,6 +21,7 @@ public final class TrustedServerStore: Sendable {
 
     private let keychain: KeychainClient
     private let now: @Sendable () -> Date
+    private let pins = Mutex(())
     private let failures = Mutex<[ClientCertificateOrigin: (Failure, Date)]>([:])
 
     init(keychain: KeychainClient, now: @escaping @Sendable () -> Date = { Date() }) {
@@ -40,21 +41,25 @@ public final class TrustedServerStore: Sendable {
 
     func trust(_ certificate: PresentedCertificate) throws {
         let origin = certificate.origin
-        var index = try loadIndex()
-        index.insert(origin)
-        try keychain.save(Self.indexKey, JSONEncoder().encode(index))
-        try keychain.save(key(origin), certificate.publicKeyHash)
+        try pins.withLock { _ in
+            var index = try loadIndex()
+            index.insert(origin)
+            try keychain.save(Self.indexKey, JSONEncoder().encode(index))
+            try keychain.save(key(origin), certificate.publicKeyHash)
+        }
         failures.withLock { $0[origin] = nil }
     }
 
     /// Every trusted server except `keep`, for a sign out that leaves none behind (an empty set
     /// forgets them all).
     func forget(except keep: Set<ClientCertificateOrigin>) throws {
-        let index = try loadIndex()
-        for origin in index.subtracting(keep) {
-            try keychain.delete(key(origin))
+        try pins.withLock { _ in
+            let index = try loadIndex()
+            for origin in index.subtracting(keep) {
+                try keychain.delete(key(origin))
+            }
+            try keychain.save(Self.indexKey, JSONEncoder().encode(index.intersection(keep)))
         }
-        try keychain.save(Self.indexKey, JSONEncoder().encode(index.intersection(keep)))
     }
 
     func record(_ failure: Failure) {
