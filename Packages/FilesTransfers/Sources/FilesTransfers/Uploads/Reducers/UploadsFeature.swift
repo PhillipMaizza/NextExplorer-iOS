@@ -72,13 +72,16 @@ public struct UploadsFeature {
                 // A file already in the queue is not added twice: the app asks for the Share Extension's
                 // kept files each time it comes forward.
                 let pending = requested.filter { state.jobs[id: $0.id] == nil }
+                let failed = state.jobs.filter(\.status.isFailed)
                 guard state.enqueue(pending.map { item in
                     UploadJob(
                         id: item.id, fileURL: item.fileURL, fileName: item.fileName,
                         destination: item.destination, progress: 0, status: .queued, size: item.size
                     )
                 }) else { return .none }
-                return .send(.startNextIfIdle)
+                let scratch = FileManager.default.temporaryDirectory.path
+                let dropped = failed.filter { state.jobs[id: $0.id] == nil && $0.fileURL.path.hasPrefix(scratch) }
+                return .merge(discard(dropped.map(\.fileURL)), .send(.startNextIfIdle))
 
             case .appResumed:
                 // Sweep any temp files a cancelled or crashed staging run left behind.

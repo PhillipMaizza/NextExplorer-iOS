@@ -44,6 +44,11 @@ struct TransferJobQueueTests {
             #expect(result1)
             #expect(idle.jobs.map(\.status) == [.queued])
 
+            var interrupted = fixture.queue([.interrupted("x"), .completed])
+            let result4 = interrupted.enqueue([fixture.job(9, .queued)])
+            #expect(result4)
+            #expect(interrupted.jobs.map(\.status) == [.interrupted("x"), .queued])
+
             var busy = fixture.queue([.completed, .running])
             let result2 = busy.enqueue([fixture.job(9, .queued)])
             #expect(result2)
