@@ -13,9 +13,15 @@ struct HTMLPageFeature: Reducer {
         }
     }
 
+    enum Phase: Equatable {
+        case staging
+        case staged(Staged)
+        case failed
+    }
+
     @ObservableState
     struct State: Equatable {
-        var staged: Staged?
+        var phase = Phase.staging
     }
 
     struct Request {
@@ -28,6 +34,7 @@ struct HTMLPageFeature: Reducer {
     enum Action {
         case stageRequested(Request)
         case staged(Staged)
+        case stagingFailed
     }
 
     @Dependency(\.htmlStaging) var htmlStaging
@@ -35,16 +42,26 @@ struct HTMLPageFeature: Reducer {
     func reduce(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .stageRequested(request):
+            state.phase = .staging
             return .run { send in
                 guard let mainFileURL = await htmlStaging.stage(request.cacheKey, request.html, request.resolveAsset),
-                      let rules = await LocalOnlyContentRules.compiled(),
-                      !Task.isCancelled
-                else { return }
+                      let rules = await LocalOnlyContentRules.compiled()
+                else {
+                    if !Task.isCancelled {
+                        await send(.stagingFailed)
+                    }
+                    return
+                }
+                guard !Task.isCancelled else { return }
                 await send(.staged(Staged(fileURL: mainFileURL, contentRules: rules)))
             }
 
         case let .staged(staged):
-            state.staged = staged
+            state.phase = .staged(staged)
+            return .none
+
+        case .stagingFailed:
+            state.phase = .failed
             return .none
         }
     }

@@ -29,8 +29,19 @@ struct HTMLPageFeatureTests {
             }
         }
         await store.send(.stageRequested(.init(cacheKey: cacheKey, html: Constants.page) { _ in nil }))
-        await store.receive(\.staged) { $0.staged = .init(fileURL: fileURL, contentRules: rules) }
+        await store.receive(\.staged) { $0.phase = .staged(.init(fileURL: fileURL, contentRules: rules)) }
         #expect(staged.value == [cacheKey, Constants.page])
+    }
+
+    @Test
+    func aPageThatCannotBeStagedShowsAFailure() async {
+        let store = TestStore(initialState: HTMLPageFeature.State()) {
+            HTMLPageFeature()
+        } withDependencies: {
+            $0.htmlStaging.stage = { _, _, _ in nil }
+        }
+        await store.send(.stageRequested(.init(cacheKey: TestID.name(), html: Constants.page) { _ in nil }))
+        await store.receive(\.stagingFailed) { $0.phase = .failed }
     }
 
     @Test
@@ -50,6 +61,6 @@ struct HTMLPageFeatureTests {
         let task = await store.send(.stageRequested(request))
         await task.cancel()
         await store.finish()
-        #expect(store.state.staged == nil)
+        #expect(store.state.phase == .staging)
     }
 }
