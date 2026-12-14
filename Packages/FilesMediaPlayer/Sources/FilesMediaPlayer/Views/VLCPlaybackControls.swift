@@ -14,7 +14,7 @@ extension VLCPlaybackControls where Artwork == EmptyView {
 }
 
 struct VLCPlaybackControls<Artwork: View>: View {
-    @ObservedObject var controller: VLCPlaybackController
+    @Bindable var controller: VLCPlaybackController
     @ViewBuilder var artwork: Artwork
 
     var body: some View {
@@ -114,7 +114,7 @@ private extension View {
 /// committed continuously; `setScrubbing` freezes incoming time updates so the thumb doesn't fight
 /// the finger.
 private struct VLCScrubBar: View {
-    @ObservedObject var controller: VLCPlaybackController
+    let controller: VLCPlaybackController
 
     private let trackHeight: CGFloat = 3
     private let thumbSize: CGFloat = .size12
@@ -182,7 +182,7 @@ private struct VLCScrubBar: View {
 
 /// Audio and subtitle choices for the open media, shown only when it has more than one of either.
 private struct VLCTrackMenu: View {
-    @ObservedObject var controller: VLCPlaybackController
+    let controller: VLCPlaybackController
 
     var body: some View {
         if controller.hasTrackChoices {
