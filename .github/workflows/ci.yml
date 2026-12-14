@@ -208,7 +208,9 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO
+            -enableCodeCoverage NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # Runs after the package tests, on the same DerivedData, destination and workspace, so it
       # reuses every module they compiled and only builds the app target.
@@ -222,7 +224,9 @@ jobs:
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
             CLANG_COVERAGE_MAPPING=NO \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # Only main saves: GitHub scopes a pull request's cache to that pull request, so a save
       # there helps nobody else, and main's copy is what every pull request restores.
@@ -232,6 +236,13 @@ jobs:
         with:
           path: ${{ env.SPM_CHECKOUTS }}
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
+
+      # Each save carries the last one's entries forward, and the repository's cache space is shared.
+      - name: Cap the compilation cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
+          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
 
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -307,14 +318,17 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO
+            -enableCodeCoverage NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       # The same target also ships as a native macOS app; build it so a change can't quietly
       # break the Mac side (every Mac difference sits behind #if os(macOS)). Release, as the Mac
       # App Store archive is: code that only compiles in Debug (a DEBUG gated helper used by a
       # #Preview, which Release still compiles) once broke only the release build.
-      # Release has its own build folders, so it never shares objects with the Debug package tests;
-      # strict pins keep it on the shipped dependency versions.
+      # Its own DerivedData: a project build in the workspace's folder made the cached package
+      # modules recompile. One architecture and no dSYM, since nothing here is shipped. Strict pins
+      # keep it on the shipped dependency versions.
       - name: Build macOS app (Release)
         run: |
           xcodebuild build \
@@ -322,10 +336,22 @@ jobs:
             -scheme NextExplorer \
             -configuration Release \
             -destination 'generic/platform=macOS' \
-            -derivedDataPath "${DERIVED_DATA}" \
+            -derivedDataPath "${RUNNER_TEMP}/DerivedData-release" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            CODE_SIGNING_ALLOWED=NO
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64 \
+            ONLY_ACTIVE_ARCH=YES \
+            DEBUG_INFORMATION_FORMAT=dwarf \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
+
+      # Each save carries the last one's entries forward, and the repository's cache space is shared.
+      - name: Cap the compilation cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          CACHE="${DERIVED_DATA}/CompilationCache.noindex"
+          if [ -d "${CACHE}" ] && [ "$(du -sk "${CACHE}" | cut -f1)" -gt $((3 * 1024 * 1024)) ]; then rm -rf "${CACHE}"; fi
 
       - name: Save DerivedData
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'

@@ -18,14 +18,24 @@ checks() {
 MAC_DERIVED_DATA=/tmp/nextplorer-build-mac
 IOS_DERIVED_DATA=/tmp/nextplorer-build
 
+CACHE_PATH="$HOME/Library/Caches/nextplorer-compilation"
+CACHE_LIMIT_KB=$((15 * 1024 * 1024))
+CACHE=(COMPILATION_CACHE_ENABLE_CACHING=YES COMPILATION_CACHE_CAS_PATH="$CACHE_PATH")
+
+# Xcode never shrinks a cache at a custom path.
+trim_cache() {
+  [ -d "$CACHE_PATH" ] || return 0
+  if [ "$(du -sk "$CACHE_PATH" | cut -f1)" -gt "$CACHE_LIMIT_KB" ]; then rm -rf "$CACHE_PATH"; fi
+}
+
 mac_tests() {
-  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO)
+  local flags=(-workspace PackageTests.xcworkspace -scheme PackageTests -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" -skipMacroValidation -skipPackagePluginValidation -enableCodeCoverage NO "${CACHE[@]}")
   xcodebuild build-for-testing "${flags[@]}"
   xcodebuild test-without-building "${flags[@]}"
 }
 
 app() {
-  local flags=(-workspace PackageTests.xcworkspace -scheme NextExplorer -skipMacroValidation -skipPackagePluginValidation CLANG_COVERAGE_MAPPING=NO)
+  local flags=(-workspace PackageTests.xcworkspace -scheme NextExplorer -skipMacroValidation -skipPackagePluginValidation CLANG_COVERAGE_MAPPING=NO "${CACHE[@]}")
   case "$1" in
     ios) xcodebuild "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
     ipad) xcodebuild "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
@@ -38,8 +48,10 @@ app() {
 release() {
   xcodebuild build -project NextExplorer.xcodeproj -scheme NextExplorer -configuration Release \
     -destination 'generic/platform=macOS' -derivedDataPath /tmp/nextplorer-build-release \
-    -skipMacroValidation -skipPackagePluginValidation -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO
+    -skipMacroValidation -skipPackagePluginValidation -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO "${CACHE[@]}"
 }
+
+trim_cache
 
 case "${1:-}" in
   checks) checks ;;

@@ -81,7 +81,9 @@ jobs:
             -derivedDataPath "${DERIVED_DATA}" \
             -clonedSourcePackagesDirPath "${SPM_CHECKOUTS}" \
             -onlyUsePackageVersionsFromResolvedFile \
-            -enableCodeCoverage NO
+            -enableCodeCoverage NO \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
           # Only what the app's .xctestrun runs (it refers to them relative to itself), not the
           # debug symbols and package test bundles that make the folder about a gigabyte. The
           # cached folder also holds the PackageTests .xctestrun, so the name is matched exactly.
@@ -281,7 +283,9 @@ jobs:
             -enableCodeCoverage NO \
             -parallel-testing-enabled NO \
             CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= \
-            CODE_SIGN_ENTITLEMENTS=
+            CODE_SIGN_ENTITLEMENTS= \
+            COMPILATION_CACHE_ENABLE_CACHING=YES \
+            COMPILATION_CACHE_CAS_PATH="${DERIVED_DATA}/CompilationCache.noindex"
 
       - name: Upload test results
         if: always()
