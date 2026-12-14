@@ -6,7 +6,11 @@ struct UploadFolderRouting {
     typealias State = AppFeature.State
     typealias Action = AppFeature.Action
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .uploadNotificationButtonTapped(tap):
             state.pendingUploadFolder = AppFeature.PendingUploadFolder(tap: tap)

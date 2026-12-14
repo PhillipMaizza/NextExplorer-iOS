@@ -253,9 +253,9 @@ private struct PopupLabel: View {
 public struct DSValueToggle: View {
     private let title: String
     private let isOn: Bool
-    private let onChange: (Bool) -> Void
+    private let onChange: @MainActor (Bool) -> Void
 
-    public init(_ title: String, isOn: Bool, onChange: @escaping (Bool) -> Void) {
+    public init(_ title: String, isOn: Bool, onChange: @escaping @MainActor (Bool) -> Void) {
         self.title = title
         self.isOn = isOn
         self.onChange = onChange

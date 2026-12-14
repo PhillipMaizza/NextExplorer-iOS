@@ -35,8 +35,8 @@ public struct UserDetailFeature {
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
-        internal(set) var isOwnAccount: Bool
-        internal(set) var user: User
+        var isOwnAccount: Bool
+        var user: User
         var otherUsers: [User]
         var tab: DetailTab = .profile
         var errorMessage: String?

@@ -91,7 +91,11 @@ struct GalleryImageFeature {
     @Dependency(\.connectivity) private var connectivity
     @Dependency(\.imageStream) private var imageStream
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .loadRequested(load):
             if let phaseOverride = load.phaseOverride {

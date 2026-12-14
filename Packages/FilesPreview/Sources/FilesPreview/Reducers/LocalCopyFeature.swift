@@ -44,7 +44,11 @@ struct LocalCopyFeature {
 
     @Dependency(\.filesClient) private var filesClient
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .downloadRequested(item, serverURL):
             guard state.failureMessage == nil else { return .none }

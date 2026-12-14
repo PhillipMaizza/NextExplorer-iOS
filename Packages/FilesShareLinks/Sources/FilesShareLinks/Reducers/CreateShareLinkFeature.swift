@@ -353,3 +353,9 @@ public struct CreateShareLinkFeature {
         }
     }
 }
+
+extension CreateShareLinkFeature.State: Identifiable {
+    public var id: String {
+        "\(itemPath)/\(itemName)"
+    }
+}

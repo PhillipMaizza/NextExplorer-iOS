@@ -24,7 +24,11 @@ struct MediaSourcesFeature {
 
     @Dependency(\.offlineFileStore) private var offlineFileStore
 
-    func reduce(into state: inout State, action: Action) -> Effect<Action> {
+    var body: some Reducer<State, Action> {
+        Reduce(update)
+    }
+
+    private func update(into state: inout State, action: Action) -> Effect<Action> {
         switch action {
         case let .lookupRequested(lookup):
             let store = offlineFileStore

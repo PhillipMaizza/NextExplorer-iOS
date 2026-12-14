@@ -142,12 +142,6 @@ extension FavoritesFeature.State {
     }
 }
 
-extension CreateShareLinkFeature.State: Identifiable {
-    public var id: String {
-        "\(itemPath)/\(itemName)"
-    }
-}
-
 extension Favorite {
     func fileItem(modified: Date) -> FileItem {
         let parts = path.split(separator: "/").map(String.init)

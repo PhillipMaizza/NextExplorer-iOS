@@ -97,6 +97,7 @@ struct SharedPeopleStack: View {
     }
 }
 
+@MainActor
 private func badgesPreview(expiry: ShareExpiryNotice?) -> some View {
     SharedAudienceBadgeRow(badges: [
         ShareBadge(id: "a", isAnyone: true, people: [], unnamedCount: 0, expiry: expiry),

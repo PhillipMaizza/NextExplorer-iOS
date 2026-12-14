@@ -16,6 +16,7 @@ public extension Binding where Value == Bool {
     }
 }
 
+@MainActor
 public extension Binding {
     static func presented<Item>(
         _ item: Item?,
