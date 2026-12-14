@@ -217,4 +217,62 @@ struct AccountSwitcherFeatureTests {
 
         await store.send(.switchDiscardPrompted("other")) { $0.accountPendingSwitch = "other" }
     }
+
+    @Test("The account card opens, moves between the switcher and add account, and closes")
+    func accountCardNavigation() async {
+        let store = makeStore()
+
+        await store.send(.accountCardOpened) { $0.card = .switcher }
+        await store.send(.accountCardAddAccountTapped) { $0.card = .addAccount }
+        await store.send(.accountCardBackTapped) { $0.card = .switcher }
+        await store.send(.accountCardClosed) { $0.card = .hidden }
+    }
+
+    @Test("Dismissing the sheet itself hides a shown card but leaves a picked one for the dismiss handler")
+    func accountCardSheetDismissed() async {
+        let store = makeStore()
+
+        await store.send(.accountCardSheetDismissed)
+        await store.send(.accountCardOpened) { $0.card = .switcher }
+        await store.send(.accountCardSheetDismissed) { $0.card = .hidden }
+        await store.send(.accountCardPicked(.signOut)) { $0.card = .picked(.signOut) }
+        await store.send(.accountCardSheetDismissed)
+    }
+
+    @Test("A pick runs once the sheet has finished dismissing", arguments: [
+        AccountCardPhase.Pick.account("other"),
+        .server(SettingsTestSupport.serverURL),
+        .remove(AccountSummary(
+            id: "other",
+            username: "other",
+            serverURL: SettingsTestSupport.serverURL,
+            isActive: false
+        )),
+        .signOut,
+    ])
+    func accountCardPickRunsAfterDismiss(pick: AccountCardPhase.Pick) async {
+        let store = makeStore()
+
+        await store.send(.accountCardPicked(pick)) { $0.card = .picked(pick) }
+        await store.send(.accountCardSheetDidDismiss) { $0.card = .hidden }
+        switch pick {
+        case let .account(id):
+            await store.receive(.switchAccountButtonTapped(id))
+            await store.receive(\.delegate, .switchRequested(id))
+        case let .server(serverURL):
+            await store.receive(.addAccountButtonTapped(on: serverURL))
+            await store.receive(\.delegate, .addAccountRequested(on: serverURL))
+        case let .remove(account):
+            await store.receive(.removeAccountButtonTapped(account)) { $0.accountPendingRemoval = account }
+        case .signOut:
+            await store.receive(.signOutButtonTapped) { $0.accountChange = .confirmingSignOut }
+        }
+    }
+
+    @Test("Finishing a dismiss with nothing picked does nothing")
+    func accountCardDidDismissWithoutPick() async {
+        let store = makeStore()
+
+        await store.send(.accountCardSheetDidDismiss)
+    }
 }

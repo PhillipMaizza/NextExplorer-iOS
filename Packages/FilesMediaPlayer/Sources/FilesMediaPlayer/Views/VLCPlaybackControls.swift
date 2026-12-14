@@ -1,5 +1,6 @@
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum VLCPlaybackConstants {
@@ -51,7 +52,14 @@ struct VLCPlaybackControls<Artwork: View>: View {
                     .type(.caption(.regular))
                     .monospacedDigit()
 
-                VLCTrackMenu(controller: controller)
+                VLCTrackMenu(
+                    audioTracks: controller.audioTracks,
+                    subtitleTracks: controller.subtitleTracks,
+                    selectedAudioID: controller.selectedAudioID,
+                    selectedSubtitleID: controller.selectedSubtitleID,
+                    onSelectAudio: controller.selectAudio,
+                    onSelectSubtitle: controller.selectSubtitle
+                )
 
                 PlaybackSpeedMenu(speed: $controller.speed)
                     .frame(minWidth: .size44, minHeight: .size44)
@@ -182,19 +190,24 @@ private struct VLCScrubBar: View {
 
 /// Audio and subtitle choices for the open media, shown only when it has more than one of either.
 private struct VLCTrackMenu: View {
-    let controller: VLCPlaybackController
+    let audioTracks: [VLCTrackChoice]
+    let subtitleTracks: [VLCTrackChoice]
+    let selectedAudioID: Int32
+    let selectedSubtitleID: Int32
+    let onSelectAudio: @MainActor (Int32) -> Void
+    let onSelectSubtitle: @MainActor (Int32) -> Void
 
     var body: some View {
-        if controller.hasTrackChoices {
+        if VLCPlaybackController.hasChoices(audio: audioTracks, subtitles: subtitleTracks) {
             Menu {
-                if controller.audioTracks.count > 1 {
+                if audioTracks.count > 1 {
                     Picker(L10n.Media.audioTrack, selection: audioBinding) {
-                        ForEach(controller.audioTracks) { Text($0.name).tag($0.id) }
+                        ForEach(audioTracks) { Text($0.name).tag($0.id) }
                     }
                 }
-                if controller.subtitleTracks.contains(where: { $0.id >= 0 }) {
+                if subtitleTracks.contains(where: { $0.id >= 0 }) {
                     Picker(L10n.Media.subtitles, selection: subtitleBinding) {
-                        ForEach(controller.subtitleTracks) { Text($0.name).tag($0.id) }
+                        ForEach(subtitleTracks) { Text($0.name).tag($0.id) }
                     }
                 }
             } label: {
@@ -207,10 +220,10 @@ private struct VLCTrackMenu: View {
     }
 
     private var audioBinding: Binding<Int32> {
-        Binding(get: { controller.selectedAudioID }, set: { controller.selectAudio($0) })
+        .forwarding(selectedAudioID, to: onSelectAudio)
     }
 
     private var subtitleBinding: Binding<Int32> {
-        Binding(get: { controller.selectedSubtitleID }, set: { controller.selectSubtitle($0) })
+        .forwarding(selectedSubtitleID, to: onSelectSubtitle)
     }
 }

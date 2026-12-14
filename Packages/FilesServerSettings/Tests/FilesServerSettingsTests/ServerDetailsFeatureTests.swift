@@ -6,6 +6,8 @@ import FilesClient
 import FilesSupport
 import Foundation
 import Localization
+import PhotosUI
+import SwiftUI
 import Testing
 import TestUtils
 
@@ -185,6 +187,38 @@ struct ServerDetailsFeatureTests {
         await store.send(.logoPickFailed) {
             $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
         }
+    }
+
+    @Test
+    func aGalleryPickLoadsItsBytesAndClearsTheSelection() async {
+        let item = PhotosPickerItem(itemIdentifier: "photo")
+        let bytes = Data("bytes".utf8)
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() } withDependencies: {
+            $0.galleryPhoto.load = { picked in picked == item ? bytes : nil }
+        }
+
+        await store.send(.binding(.set(\.galleryItem, item)))
+        await store.receive(\.logoBytesChosen, bytes)
+        await store.receive(\.logoPickFailed) {
+            $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
+        }
+    }
+
+    @Test
+    func aGalleryPickThatCannotBeLoadedFailsTheLogoPick() async {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+
+        await store.send(.binding(.set(\.galleryItem, PhotosPickerItem(itemIdentifier: "photo"))))
+        await store.receive(\.logoPickFailed) {
+            $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
+        }
+    }
+
+    @Test
+    func clearingTheGallerySelectionLoadsNothing() async {
+        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
+
+        await store.send(.binding(.set(\.galleryItem, nil)))
     }
 
     @Test

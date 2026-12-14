@@ -20,7 +20,7 @@
         let onPreferenceToggle: (UserPreferenceKey, Bool) -> Void
         let onBulkOffline: () -> Void
         let onBulkRemove: () -> Void
-        @Binding var isGrid: Bool
+        let isGrid: Bool
 
         func body(content: Content) -> some View {
             content.modifier(PadSelectChrome(
@@ -31,7 +31,7 @@
                 onToggle: onToggleSelectMode,
                 onSelectAll: { isAllSelected ? onDeselectAll() : onSelectAll() },
                 grid: PadGridControls(
-                    isGrid: $isGrid,
+                    isGrid: isGrid,
                     onToggle: onPreferenceToggle
                 )
             ) {
@@ -50,7 +50,7 @@
     }
 
     extension StoreOf<FavoritesFeature> {
-        func padChrome(isGrid: Binding<Bool>) -> PadFavoritesChrome {
+        func padChrome(isGrid: Bool) -> PadFavoritesChrome {
             PadFavoritesChrome(
                 isSelecting: state.isSelecting,
                 isAllSelected: state.isAllSelected,

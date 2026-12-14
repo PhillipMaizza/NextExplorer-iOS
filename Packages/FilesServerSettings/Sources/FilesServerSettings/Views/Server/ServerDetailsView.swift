@@ -34,8 +34,6 @@ public struct ServerDetailsView: View {
         self.store = store
     }
 
-    @State private var gallerySelection: PhotosPickerItem?
-
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
@@ -71,12 +69,7 @@ public struct ServerDetailsView: View {
                 .ignoresSafeArea()
             }
         #endif
-            .photosPicker(isPresented: isShowing(.gallery), selection: $gallerySelection, matching: .images)
-            .onChange(of: gallerySelection) { _, item in
-                guard let item else { return }
-                gallerySelection = nil
-                Task { await loadGalleryImage(item) }
-            }
+            .photosPicker(isPresented: isShowing(.gallery), selection: $store.galleryItem, matching: .images)
             .dsAlert(isPresented: isShowing(.cameraDenied)) {
                 DSAlertSheet(
                     icon: .camera,
@@ -182,15 +175,6 @@ public struct ServerDetailsView: View {
 
     private func isShowing(_ shown: ServerDetailsFeature.Picker) -> Binding<Bool> {
         .shown(store.picker == shown, onDismiss: { store.send(.pickerDismissed(shown)) })
-    }
-
-    private func loadGalleryImage(_ item: PhotosPickerItem) async {
-        guard let picked = try? await item.loadTransferable(type: Data.self) else {
-            store.send(.logoPickFailed)
-            return
-        }
-        guard !Task.isCancelled else { return }
-        store.send(.logoBytesChosen(picked))
     }
 }
 

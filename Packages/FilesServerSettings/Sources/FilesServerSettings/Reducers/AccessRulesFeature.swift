@@ -30,6 +30,14 @@ public struct AccessRulesFeature {
             set { drafts[id: id]?.isRecursive = newValue }
         }
 
+        subscript(pathOf id: AccessRule.ID) -> String {
+            get { drafts[id: id]?.path ?? "" }
+            set {
+                drafts[id: id]?.path = newValue
+                errorMessage = nil
+            }
+        }
+
         subscript(permissionOf id: AccessRule.ID) -> AccessRule.Permission {
             get { drafts[id: id]?.permission ?? .readWrite }
             set { drafts[id: id]?.permission = newValue }
@@ -55,7 +63,6 @@ public struct AccessRulesFeature {
         case settingsResponse(Result<SystemSettings, FilesClientError>)
         case addRuleButtonTapped
         case removeRule(id: AccessRule.ID)
-        case pathChanged(id: AccessRule.ID, String)
         case saveButtonTapped
         case saveResponse(Result<[AccessRule], FilesClientError>)
         case delegate(Delegate)
@@ -130,11 +137,6 @@ public struct AccessRulesFeature {
 
             case let .removeRule(id):
                 state.drafts.remove(id: id)
-                state.errorMessage = nil
-                return .none
-
-            case let .pathChanged(id, value):
-                state.drafts[id: id]?.path = value
                 state.errorMessage = nil
                 return .none
 

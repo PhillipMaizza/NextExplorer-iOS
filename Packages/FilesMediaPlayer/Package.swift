@@ -10,6 +10,7 @@ let package = Package(
     dependencies: [
         .package(path: "../DesignSystem"),
         .package(path: "../Localization"),
+        .package(path: "../NXTUtils"),
         // libvlc (VideoLAN) as a binary xcframework, for the video/audio containers and codecs
         // AVFoundation can't decode (avi, webm, mkv, wmv, flv, mpg, mpeg; ogg, opus, wma):
         // parity with the web client's player.
@@ -21,6 +22,7 @@ let package = Package(
             dependencies: [
                 "DesignSystem",
                 "Localization",
+                .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 .product(name: "VLCKitSPM", package: "vlckit-spm"),
             ],
             swiftSettings: [.swiftLanguageMode(.v6)],

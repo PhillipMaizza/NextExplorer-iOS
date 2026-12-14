@@ -70,6 +70,7 @@ let package = Package(
         .testTarget(
             name: "FilesSettingsTests",
             dependencies: [
+                "DesignSystem",
                 "TipJarFeature",
                 "FilesSupport",
                 "FilesServerSettings",

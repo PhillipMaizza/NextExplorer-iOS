@@ -119,7 +119,8 @@ struct AccessRulesFeatureTests {
             $0.drafts = [AccessRule(id: id, path: "", isRecursive: true, permission: .readOnly)]
         }
         #expect(store.state.isDirty)
-        await store.send(.pathChanged(id: id, TestFolder.reports)) { $0.drafts[id: id]?.path = TestFolder.reports }
+        await store
+            .send(.binding(.set(\.[pathOf: id], TestFolder.reports))) { $0.drafts[id: id]?.path = TestFolder.reports }
         await store.send(.binding(.set(\.[isRecursiveOf: id], false))) { $0.drafts[id: id]?.isRecursive = false }
         await store.send(.binding(.set(\.[permissionOf: id], .hidden))) { $0.drafts[id: id]?.permission = .hidden }
         await store.send(.removeRule(id: id)) { $0.drafts = [] }
@@ -145,7 +146,7 @@ struct AccessRulesFeatureTests {
         state.errorMessage = TestValue.outdated
         let store = makeStore(state)
 
-        await store.send(.pathChanged(id: "1", TestFolder.docs2)) {
+        await store.send(.binding(.set(\.[pathOf: "1"], TestFolder.docs2))) {
             $0.drafts[id: "1"]?.path = TestFolder.docs2
             $0.errorMessage = nil
         }

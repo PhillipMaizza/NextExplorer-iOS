@@ -141,7 +141,7 @@ extension UserManagementFeature {
 
         case let .deleted(id):
             state.users.remove(id: id)
-            state.toast = L10n.UserManagement.toastUserRemoved
+            state.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, after: state.toast)
             guard let open = state.detail?.user else { return .none }
             if open.id == id {
                 state.detail = nil
@@ -150,7 +150,7 @@ extension UserManagementFeature {
             return .send(.detail(.presented(.listAnswered(open, otherUsers: state.otherUsers(than: open.id)))))
 
         case let .toast(message):
-            state.toast = message
+            state.toast = DSToastNotice(message, after: state.toast)
             return .none
 
         case let .setPasswordRequested(user):

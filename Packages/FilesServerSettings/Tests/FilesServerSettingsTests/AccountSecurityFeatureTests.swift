@@ -247,8 +247,14 @@ struct AccountSecurityFeatureTests {
         let store = makeStore(state: state)
         let quick = RequireSignIn(lockAfter: .immediately, shouldKeepOfflineFiles: false)
 
-        for policy in [RequireSignIn(), quick, nil] {
-            await store.send(.requireSignInChanged(policy)) {
+        let steps: [(AccountSecurityFeature.Action, RequireSignIn?)] = [
+            (.requireSignInToggled(true), RequireSignIn()),
+            (.lockAfterChanged(.immediately), RequireSignIn(lockAfter: .immediately)),
+            (.shouldKeepOfflineFilesChanged(false), quick),
+            (.requireSignInToggled(false), nil),
+        ]
+        for (action, policy) in steps {
+            await store.send(action) {
                 $0.$accounts.withLock { $0[0].requireSignIn = policy }
             }
             await store.receive(\.delegate, .requireSignInChanged(accountID: "account", policy))
@@ -256,10 +262,18 @@ struct AccountSecurityFeatureTests {
     }
 
     @Test
+    func changingTheLockOrOfflineKeepWhileRequireSignInIsOffDoesNothing() async {
+        let store = makeStore()
+
+        await store.send(.lockAfterChanged(.immediately))
+        await store.send(.shouldKeepOfflineFilesChanged(false))
+    }
+
+    @Test
     func requireSignInForAnAccountNotInTheListStillReportsUp() async {
         let store = makeStore()
 
-        await store.send(.requireSignInChanged(nil))
+        await store.send(.requireSignInToggled(false))
         await store.receive(\.delegate, .requireSignInChanged(accountID: "account", nil))
     }
 

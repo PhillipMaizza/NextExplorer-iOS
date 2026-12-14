@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import Foundation
 import Localization
 
@@ -10,7 +11,7 @@ public struct AdminSettingsFeature {
         var serverURL: URL
         var isAdmin: Bool
         var userID: String
-        public var savedToast: String?
+        public var savedToast: DSToastNotice?
         @Presents public var userManagement: UserManagementFeature.State?
         @Presents public var serverDetails: ServerDetailsFeature.State?
         @Presents public var thumbnailSettings: ThumbnailSettingsFeature.State?
@@ -35,7 +36,7 @@ public struct AdminSettingsFeature {
     public enum Action: Equatable, Sendable {
         case paneOpened(AdminSettingsFeature.AdminPane)
         case paneLeft(AdminSettingsFeature.AdminPane)
-        case savedToastShown
+        case savedToastDismissed
         case userChanged(User)
         case userManagement(PresentationAction<UserManagementFeature.Action>)
         case serverDetails(PresentationAction<ServerDetailsFeature.Action>)
@@ -103,10 +104,10 @@ public struct AdminSettingsFeature {
              .folderSizeSettings(.presented(.delegate(.saved))),
              .activityLog(.presented(.saveSettingsResponse(.success))),
              .trashSettings(.presented(.saveResponse(.success))):
-            state.savedToast = L10n.Settings.changesSaved
+            state.savedToast = DSToastNotice(L10n.Settings.changesSaved, after: state.savedToast)
             return .none
 
-        case .savedToastShown:
+        case .savedToastDismissed:
             state.savedToast = nil
             return .none
 

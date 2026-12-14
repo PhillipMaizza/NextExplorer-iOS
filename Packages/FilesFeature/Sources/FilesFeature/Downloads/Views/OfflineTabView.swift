@@ -118,11 +118,7 @@ struct OfflineTabView: FileListModeView {
                     store: store,
                     offlineStore: offlineStore,
                     pinnedPaths: displayedPinned.map(\.root.path),
-                    isGrid: .isGrid(
-                        $viewModeRaw,
-                        grid: FileListViewMode.grid.rawValue,
-                        list: FileListViewMode.list.rawValue
-                    )
+                    isGrid: viewModeRaw == FileListViewMode.grid.rawValue
                 ))
                 .toolbar {
                     if !isRegularLayout {

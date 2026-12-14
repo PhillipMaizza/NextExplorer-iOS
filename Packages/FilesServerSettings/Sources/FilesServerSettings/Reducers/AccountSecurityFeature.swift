@@ -35,6 +35,10 @@ public struct AccountSecurityFeature {
             self.clientCertificateStatus = clientCertificateStatus
         }
 
+        var requireSignIn: RequireSignIn? {
+            accounts.first { $0.id == accountID }?.requireSignIn
+        }
+
         public var shouldShowPasswordRow: Bool {
             localSignInStatus == .enabled || localSignInStatus == .unconfirmed
         }
@@ -65,7 +69,9 @@ public struct AccountSecurityFeature {
         case twoFactor(PresentationAction<TwoFactorFeature.Action>)
         case apiTokensButtonTapped
         case apiTokens(PresentationAction<APITokensFeature.Action>)
-        case requireSignInChanged(RequireSignIn?)
+        case requireSignInToggled(Bool)
+        case lockAfterChanged(RequireSignIn.LockAfter)
+        case shouldKeepOfflineFilesChanged(Bool)
         case clientCertificateButtonTapped
         case clientCertificateStatusLoaded(ClientCertificateSummary?)
         case clientCertificate(PresentationAction<ClientCertificateFeature.Action>)
@@ -128,6 +134,15 @@ public struct AccountSecurityFeature {
         }
     }
 
+    private func setRequireSignIn(_ state: inout State, _ requireSignIn: RequireSignIn?) -> Effect<Action> {
+        let accountID = state.accountID
+        state.$accounts.withLock { accounts in
+            guard let index = accounts.firstIndex(where: { $0.id == accountID }) else { return }
+            accounts[index].requireSignIn = requireSignIn
+        }
+        return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
+    }
+
     func reduceSecurity(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .appeared:
@@ -163,13 +178,18 @@ public struct AccountSecurityFeature {
             )
             return .none
 
-        case let .requireSignInChanged(requireSignIn):
-            let accountID = state.accountID
-            state.$accounts.withLock { accounts in
-                guard let index = accounts.firstIndex(where: { $0.id == accountID }) else { return }
-                accounts[index].requireSignIn = requireSignIn
-            }
-            return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
+        case let .requireSignInToggled(isOn):
+            return setRequireSignIn(&state, isOn ? RequireSignIn() : nil)
+
+        case let .lockAfterChanged(lockAfter):
+            guard var updated = state.requireSignIn else { return .none }
+            updated.lockAfter = lockAfter
+            return setRequireSignIn(&state, updated)
+
+        case let .shouldKeepOfflineFilesChanged(shouldKeep):
+            guard var updated = state.requireSignIn else { return .none }
+            updated.shouldKeepOfflineFiles = shouldKeep
+            return setRequireSignIn(&state, updated)
 
         default:
             return reduceSignInStatus(&state, action)
@@ -228,7 +248,7 @@ public struct AccountSecurityFeature {
         case .changePassword, .twoFactor, .apiTokens, .clientCertificate, .delegate,
              .signInStatusRequested, .appeared, .statusReloadRequested, .authMethodsResponse, .authStatusResponse,
              .changePasswordButtonTapped, .twoFactorButtonTapped, .apiTokensButtonTapped,
-             .requireSignInChanged:
+             .requireSignInToggled, .lockAfterChanged, .shouldKeepOfflineFilesChanged:
             return .none
         }
     }

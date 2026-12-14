@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesTransfers
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 /// What the bar shows for the running bulk delete, copy or move.
@@ -44,29 +45,23 @@ struct BrowseRunningOperation {
 /// The running bulk delete, copy or move, shown the way downloads are: a floating pill above the tab bar
 /// on iOS, a toast card on the Mac, each with Cancel.
 struct BrowseOperationProgress: ViewModifier {
-    /// An operation shorter than this never shows the bar, so a quick one does not flash it.
-    private static let showDelay: Duration = .milliseconds(700)
-
     let store: StoreOf<BrowseFeature>
     /// What the floating pill clears at the bottom (the tab bar, a path bar).
     let bottomInset: CGFloat
     /// Only the frontmost surface shows it, the list or the preview cover over it.
     let isEnabled: Bool
-    @State private var reveal = Reveal.hidden
-    @Environment(\.isRegularLayout) private var isRegularLayout
-
-    private enum Reveal {
-        case hidden
-        case shown
-        case closed
+    @State private var reveal = Store(initialState: BrowseOperationRevealFeature.State()) {
+        BrowseOperationRevealFeature()
     }
+
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private var running: BrowseRunningOperation? {
         BrowseRunningOperation(store.state)
     }
 
     private var visibleRun: BrowseRunningOperation? {
-        isEnabled && reveal == .shown ? running : nil
+        isEnabled && reveal.phase == .shown ? running : nil
     }
 
     private func toastMessage(_ run: BrowseRunningOperation) -> DSToastMessage {
@@ -83,27 +78,12 @@ struct BrowseOperationProgress: ViewModifier {
     }
 
     private var toastBinding: Binding<DSToastMessage?> {
-        Binding(
-            get: { visibleRun.map(toastMessage) },
-            set: {
-                if $0 == nil {
-                    reveal = .closed
-                }
-            }
-        )
+        .presented(visibleRun.map(toastMessage), onDismiss: { reveal.send(.toastDismissed) })
     }
 
     func body(content: Content) -> some View {
         placed(content)
-            .task(id: running != nil) {
-                guard running != nil else {
-                    reveal = .hidden
-                    return
-                }
-                try? await Task.sleep(for: Self.showDelay)
-                guard !Task.isCancelled, running != nil else { return }
-                reveal = .shown
-            }
+            .onChange(of: running != nil, initial: true) { _, isRunning in reveal.send(.runningChanged(isRunning)) }
     }
 
     @ViewBuilder

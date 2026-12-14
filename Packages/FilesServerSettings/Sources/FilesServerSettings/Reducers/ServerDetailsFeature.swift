@@ -5,6 +5,8 @@ import FilesClient
 import Foundation
 import Localization
 import NXTFoundation
+import PhotosUI
+import SwiftUI
 
 /// An admin editing the server's branding, app name and logo, via `PATCH /api/settings`
 /// (and `POST /api/settings/upload-logo` for a new image). Mirrors the web client's
@@ -35,6 +37,7 @@ public struct ServerDetailsFeature {
         public var isSaving = false
         var errorMessage: String?
         var picker: Picker?
+        var galleryItem: PhotosPickerItem?
         @Shared(.inMemory(Branding.sharedKey)) var sharedBranding = Branding()
 
         init(serverURL: URL, branding: Branding) {
@@ -66,7 +69,8 @@ public struct ServerDetailsFeature {
         }
     }
 
-    public enum Action: Equatable, Sendable {
+    public enum Action: BindableAction, Equatable, Sendable {
+        case binding(BindingAction<State>)
         case cameraButtonTapped
         case cameraAccessResolved(isGranted: Bool)
         case galleryButtonTapped
@@ -87,6 +91,7 @@ public struct ServerDetailsFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.cameraAccess) var cameraAccess
     @Dependency(\.pickedFile) var pickedFile
+    @Dependency(\.galleryPhoto) var galleryPhoto
 
     private static func logoResult(_ image: PlatformImage?) -> Action {
         image.flatMap(prepareLogo).map(Action.logoPicked) ?? .logoPickFailed
@@ -97,6 +102,7 @@ public struct ServerDetailsFeature {
     init() {}
 
     public var body: some ReducerOf<Self> {
+        BindingReducer()
         Reduce { state, action in
             switch action {
             case .cameraButtonTapped:
@@ -155,6 +161,22 @@ public struct ServerDetailsFeature {
                     let data = await pickedFile.read(url, nil)
                     await send(Self.logoResult(data.flatMap(PlatformImage.init(data:))))
                 }
+
+            case .binding(\.galleryItem):
+                guard let item = state.galleryItem else { return .none }
+                state.galleryItem = nil
+                let galleryPhoto = galleryPhoto
+                return .run { send in
+                    guard let picked = await galleryPhoto.load(item) else {
+                        await send(.logoPickFailed)
+                        return
+                    }
+                    guard !Task.isCancelled else { return }
+                    await send(.logoBytesChosen(picked))
+                }
+
+            case .binding:
+                return .none
 
             case let .logoBytesChosen(bytes):
                 return .run(priority: .userInitiated) { send in

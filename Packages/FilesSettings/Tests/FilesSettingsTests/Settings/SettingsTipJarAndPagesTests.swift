@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 @testable import FilesSettings
 import FilesSettingsTestSupport
 import Foundation
@@ -26,9 +27,9 @@ struct SettingsTipJarAndPagesTests: SettingsFeatureTestSupport {
         await store.send(.tipJarButtonTapped) { $0.tipJar = TipJarFeature.State() }
         await store.send(.tipJar(.presented(.delegate(.tipped)))) {
             $0.tipJar = nil
-            $0.tipToast = L10n.TipJar.toastThanks
+            $0.tipToast = DSToastNotice(L10n.TipJar.toastThanks, serial: 1)
         }
-        await store.send(.tipToastShown) { $0.tipToast = nil }
+        await store.send(.tipToastDismissed) { $0.tipToast = nil }
     }
 
     @Test("Thanking a tip made elsewhere closes the jar and shows the toast too")
@@ -39,7 +40,18 @@ struct SettingsTipJarAndPagesTests: SettingsFeatureTestSupport {
 
         await store.send(.tipThanked) {
             $0.tipJar = nil
-            $0.tipToast = L10n.TipJar.toastThanks
+            $0.tipToast = DSToastNotice(L10n.TipJar.toastThanks, serial: 1)
+        }
+    }
+
+    @Test("A second thanks while the first toast is still up is a new toast")
+    func aSecondThanksGetsANewSerial() async {
+        var state = makeState()
+        state.tipToast = DSToastNotice(L10n.TipJar.toastThanks, serial: 1)
+        let store = TestStore(initialState: state) { SettingsFeature() }
+
+        await store.send(.tipThanked) {
+            $0.tipToast = DSToastNotice(L10n.TipJar.toastThanks, serial: 2)
         }
     }
 

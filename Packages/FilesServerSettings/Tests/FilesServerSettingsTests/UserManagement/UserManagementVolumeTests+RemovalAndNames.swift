@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -35,8 +36,7 @@ extension UserManagementVolumeTests {
             $0.detail?.volumes.removingVolumeIDs = []
             $0.detail?.volumes.volumes.remove(id: TestETag.first)
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeRemoved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeRemoved, serial: 1)
         #expect(calls.value == [.removeVolume(userID: "2", volumeID: TestETag.first)])
     }
 
@@ -163,8 +163,7 @@ extension UserManagementVolumeTests {
             $0.detail?.volumes.sheet = nil
             $0.detail?.volumes.volumes[id: TestETag.first] = saved
         }
-        await store.receive(\.detail.presented.volumes.delegate.toast)
-        await store.receive(\.detail.presented.delegate.toast) { $0.toast = L10n.UserManagement.toastVolumeSaved }
+        await receiveVolumeToast(store, L10n.UserManagement.toastVolumeSaved, serial: 1)
         let update = Call.updateVolume(userID: "2", volumeID: TestETag.first, label: TestValue.renamed, mode: .readonly)
         #expect(calls.value == [update])
     }

@@ -66,9 +66,7 @@ public struct SettingsFeature {
         var storage = LocalStorageFeature.State()
         var serverInfo: ServerInfoFeature.State
         var filePreferences: FilePreferencesFeature.State
-        /// One shot signal: set when a tip completes so the view can raise the thank you toast,
-        /// cleared by `tipToastShown`.
-        var tipToast: String?
+        var tipToast: DSToastNotice?
         /// Server branding, fetched on appear and shared with `ServerDetailsFeature` so an
         /// admin's edit there is reflected in the server row the moment it saves.
         @Shared(.inMemory(Branding.sharedKey)) public var branding = Branding()
@@ -139,7 +137,7 @@ public struct SettingsFeature {
         case userChanged(User)
         case tipJar(PresentationAction<TipJarFeature.Action>)
         case uploadDefaults(UploadDefaultsFeature.Action)
-        case tipToastShown
+        case tipToastDismissed
         case serverInfo(ServerInfoFeature.Action)
         case preferences(FilePreferencesFeature.Action)
         case storage(LocalStorageFeature.Action)

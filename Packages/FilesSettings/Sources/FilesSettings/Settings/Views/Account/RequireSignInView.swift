@@ -5,7 +5,7 @@ import Localization
 import SwiftUI
 
 struct RequireSignInView: View {
-    let store: StoreOf<SettingsFeature>
+    @Bindable var store: StoreOf<SettingsFeature>
 
     private var requireSignIn: RequireSignIn? {
         store.requireSignIn
@@ -14,8 +14,12 @@ struct RequireSignInView: View {
     var body: some View {
         DSGroupedList {
             Section {
-                DSToggleRow(title: L10n.RequireSignIn.toggle, icon: IconKit.key, isOn: store.isRequiringSignIn)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInToggle)
+                DSToggleRow(
+                    title: L10n.RequireSignIn.toggle,
+                    icon: IconKit.key,
+                    isOn: $store.isRequiringSignIn.sending(\.security.requireSignInToggled)
+                )
+                .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInToggle)
             } footer: {
                 Text(L10n.RequireSignIn.footer)
                     .type(.body3(.regular), style: .tertiary)
@@ -26,7 +30,7 @@ struct RequireSignInView: View {
                 Section {
                     ForEach(RequireSignIn.LockAfter.allCases, id: \.self) { lockAfter in
                         SettingsCheckRow(title: lockAfter.title, isSelected: lockAfter == requireSignIn.lockAfter) {
-                            store.requireSignIn(\.lockAfter).wrappedValue = lockAfter
+                            store.send(.security(.lockAfterChanged(lockAfter)))
                         }
                     }
                 } header: {
@@ -38,7 +42,7 @@ struct RequireSignInView: View {
                     DSToggleRow(
                         title: L10n.RequireSignIn.keepOfflineFiles,
                         icon: IconKit.availableOffline,
-                        isOn: store.requireSignIn(\.shouldKeepOfflineFiles)
+                        isOn: $store.shouldKeepOfflineFiles.sending(\.security.shouldKeepOfflineFilesChanged)
                     )
                 } footer: {
                     Text(L10n.RequireSignIn.keepOfflineFilesFooter)

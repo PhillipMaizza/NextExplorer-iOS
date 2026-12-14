@@ -9,24 +9,6 @@ private enum Metrics {
     static let rowHeight: CGFloat = 60
 }
 
-enum AccountCardPhase: Equatable {
-    case hidden
-    case switcher
-    case addAccount
-    case picked(Pick)
-
-    enum Pick: Equatable {
-        case account(AccountSummary.ID)
-        case server(URL?)
-        case remove(AccountSummary)
-        case signOut
-    }
-
-    var isShown: Bool {
-        self == .switcher || self == .addAccount
-    }
-}
-
 struct SwitchAccountCard: View {
     let accounts: [AccountSummary]
     let activeName: String

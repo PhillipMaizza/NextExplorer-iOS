@@ -79,11 +79,14 @@ public struct TrashSettingsView: View {
                 isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.fieldGroupSpacing) {
-                versionField(L10n.TrashSettings.keepAllHours, \.keepAllHoursText, .keepAllHours)
-                versionField(L10n.TrashSettings.hourlyDays, \.hourlyDaysText, .hourlyDays)
-                versionField(L10n.TrashSettings.dailyDays, \.dailyDaysText, .dailyDays)
-                versionField(L10n.TrashSettings.maxPerFile, \.maxPerFileText, .maxPerFile)
-                versionField(L10n.TrashSettings.checkpointMinutes, \.checkpointMinutesText, .checkpointMinutes)
+                SettingsNumberField(title: L10n.TrashSettings.keepAllHours, text: $store.versionsDraft.keepAllHoursText)
+                SettingsNumberField(title: L10n.TrashSettings.hourlyDays, text: $store.versionsDraft.hourlyDaysText)
+                SettingsNumberField(title: L10n.TrashSettings.dailyDays, text: $store.versionsDraft.dailyDaysText)
+                SettingsNumberField(title: L10n.TrashSettings.maxPerFile, text: $store.versionsDraft.maxPerFileText)
+                SettingsNumberField(
+                    title: L10n.TrashSettings.checkpointMinutes,
+                    text: $store.versionsDraft.checkpointMinutesText
+                )
             }
             .padding(.top, ServerSettingsMetrics.fieldGroupInset)
             Text(L10n.TrashSettings.tiersHelp).type(.body3(.regular), style: .tertiary)
@@ -93,20 +96,6 @@ public struct TrashSettingsView: View {
             Text(L10n.TrashSettings.versionsEnvironmentNote).type(.body3(.regular), style: .tertiary)
             Text(L10n.TrashSettings.sharedSpace).type(.body3(.regular), style: .tertiary)
         }
-    }
-
-    private func versionField(
-        _ title: String,
-        _ keyPath: KeyPath<TrashSettingsFeature.VersionsDraft, String>,
-        _ field: TrashSettingsFeature.VersionField
-    ) -> some View {
-        SettingsNumberField(
-            title: title,
-            text: Binding(
-                get: { store.versionsDraft[keyPath: keyPath] },
-                set: { store.send(.versionFieldChanged(field, $0)) }
-            )
-        )
     }
 
     private var saveRow: some View {

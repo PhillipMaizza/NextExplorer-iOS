@@ -6,7 +6,7 @@ import Localization
 import SwiftUI
 
 struct RegularSecuritySection: View {
-    let store: StoreOf<SettingsFeature>
+    @Bindable var store: StoreOf<SettingsFeature>
 
     private var requireSignIn: RequireSignIn? {
         store.requireSignIn
@@ -40,7 +40,7 @@ struct RegularSecuritySection: View {
             RegularSwitchRow(
                 L10n.RequireSignIn.toggle,
                 help: L10n.RequireSignIn.footer,
-                isOn: store.isRequiringSignIn
+                isOn: $store.isRequiringSignIn.sending(\.security.requireSignInToggled)
             )
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInToggle)
             if let requireSignIn {
@@ -48,7 +48,7 @@ struct RegularSecuritySection: View {
                     DSPopup(
                         L10n.RequireSignIn.sectionLock,
                         valueLabel: requireSignIn.lockAfter.title,
-                        selection: store.requireSignIn(\.lockAfter)
+                        selection: $store.lockAfter.sending(\.security.lockAfterChanged)
                     ) {
                         ForEach(RequireSignIn.LockAfter.allCases, id: \.self) { option in
                             Text(option.title).tag(option)
@@ -58,7 +58,7 @@ struct RegularSecuritySection: View {
                 RegularSwitchRow(
                     L10n.RequireSignIn.keepOfflineFiles,
                     help: L10n.RequireSignIn.keepOfflineFilesFooter,
-                    isOn: store.requireSignIn(\.shouldKeepOfflineFiles)
+                    isOn: $store.shouldKeepOfflineFiles.sending(\.security.shouldKeepOfflineFilesChanged)
                 )
             }
         }

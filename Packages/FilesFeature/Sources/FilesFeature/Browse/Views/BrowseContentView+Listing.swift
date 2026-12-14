@@ -126,7 +126,7 @@ extension BrowseContentView {
                 store: store,
                 shareTarget: shareTarget,
                 uploads: uploadPicker,
-                isGrid: .isGrid($viewModeRaw, grid: BrowseViewMode.grid.rawValue, list: BrowseViewMode.list.rawValue)
+                isGrid: viewModeRaw == BrowseViewMode.grid.rawValue
             ))
             .toolbar {
                 BrowseCompactToolbar(

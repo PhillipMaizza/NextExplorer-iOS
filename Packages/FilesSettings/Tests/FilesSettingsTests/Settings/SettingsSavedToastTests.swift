@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 @testable import FilesServerSettings
 @testable import FilesSettings
 import FilesSettingsTestSupport
@@ -46,9 +47,9 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         let store = makeStore(state: state)
 
         await store.send(pane.saved) {
-            $0.admin.savedToast = L10n.Settings.changesSaved
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
         }
-        await store.send(.admin(.savedToastShown)) { $0.admin.savedToast = nil }
+        await store.send(.admin(.savedToastDismissed)) { $0.admin.savedToast = nil }
     }
 
     @Test("Saving the trash settings confirms it once")
@@ -65,7 +66,7 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         await store.send(.admin(.trashSettings(.presented(.saveResponse(.success(
             TrashSettingsFeature.SavedSettings(trash: nil, versions: nil)
         )))))) {
-            $0.admin.savedToast = L10n.Settings.changesSaved
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.admin.trashSettings?.phase = .loaded
             $0.admin.trashSettings?.zonesPhase = .loading
         }
@@ -87,7 +88,7 @@ struct SettingsSavedToastTests: SettingsFeatureTestSupport {
         await store.send(.admin(.activityLog(.presented(.saveSettingsResponse(.success(
             ActivitySettings(isEnabled: true, retentionDays: 30)
         )))))) {
-            $0.admin.savedToast = L10n.Settings.changesSaved
+            $0.admin.savedToast = DSToastNotice(L10n.Settings.changesSaved, serial: 1)
             $0.admin.activityLog?.loadedSettings = ActivitySettings(isEnabled: true, retentionDays: 30)
             $0.admin.activityLog?.draft.isEnabled = true
             $0.admin.activityLog?.draft.retentionText = "30"

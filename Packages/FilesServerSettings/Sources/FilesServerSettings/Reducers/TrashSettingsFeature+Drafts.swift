@@ -55,6 +55,14 @@ public extension TrashSettingsFeature {
             checkpointMinutesText = String(settings.sessionCheckpointMinutes)
         }
 
+        mutating func keepDigitsOnly() {
+            keepAllHoursText = keepAllHoursText.filter(\.isASCIIDigit)
+            hourlyDaysText = hourlyDaysText.filter(\.isASCIIDigit)
+            dailyDaysText = dailyDaysText.filter(\.isASCIIDigit)
+            maxPerFileText = maxPerFileText.filter(\.isASCIIDigit)
+            checkpointMinutesText = checkpointMinutesText.filter(\.isASCIIDigit)
+        }
+
         var parsed: VersionsSettings? {
             guard let keepAll = Int(keepAllHoursText), VersionsSettings.keepAllHoursRange.contains(keepAll),
                   let hourly = Int(hourlyDaysText), VersionsSettings.hourlyDaysRange.contains(hourly),

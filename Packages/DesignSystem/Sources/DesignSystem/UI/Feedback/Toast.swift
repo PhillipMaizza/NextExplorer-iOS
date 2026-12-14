@@ -46,6 +46,20 @@ final class DSToastPresenter {
     }
 }
 
+public struct DSToastNotice: Equatable, Sendable {
+    public let text: String
+    public let serial: Int
+
+    public init(_ text: String, serial: Int) {
+        self.text = text
+        self.serial = serial
+    }
+
+    public init(_ text: String, after previous: DSToastNotice?) {
+        self.init(text, serial: (previous?.serial ?? 0) + 1)
+    }
+}
+
 private struct DSToastModifier: ViewModifier {
     @Binding var message: DSToastMessage?
     /// Extra clearance above the base inset: for screens that reserve their own chrome
@@ -183,6 +197,24 @@ public extension View {
     /// plain overlay wouldn't otherwise know to clear.
     func dsToast(_ message: Binding<DSToastMessage?>, extraBottomInset: CGFloat = 0) -> some View {
         modifier(DSToastModifier(message: message, extraBottomInset: extraBottomInset))
+    }
+
+    func dsToast(
+        _ notice: DSToastNotice?,
+        onDismiss: @escaping () -> Void,
+        extraBottomInset: CGFloat = 0
+    ) -> some View {
+        dsToast(
+            Binding(
+                get: { notice.map { DSToastMessage.success($0.text, id: "\($0.text)#\($0.serial)") } },
+                set: {
+                    if $0 == nil {
+                        onDismiss()
+                    }
+                }
+            ),
+            extraBottomInset: extraBottomInset
+        )
     }
 
     func dsToast(shown message: DSToastMessage?, extraBottomInset: CGFloat = 0) -> some View {

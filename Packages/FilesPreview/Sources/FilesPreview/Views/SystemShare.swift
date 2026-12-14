@@ -2,6 +2,7 @@ import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 #if os(iOS)
     import UIKit
@@ -126,8 +127,11 @@ struct IdentifiedURL: Identifiable {
             }
         }
 
-        public func keptFilesShareSheet(_ share: KeptFilesShare?, onDismiss: @escaping () -> Void) -> some View {
-            sheet(item: Binding(get: { share }, set: {
+        public func keptFilesShareSheet(
+            _ share: KeptFilesShare?,
+            onDismiss: @escaping @MainActor () -> Void
+        ) -> some View {
+            sheet(item: .forwarding(share, to: {
                 if $0 == nil {
                     onDismiss()
                 }

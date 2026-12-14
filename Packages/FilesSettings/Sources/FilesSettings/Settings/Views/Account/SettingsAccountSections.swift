@@ -4,6 +4,7 @@ import DesignSystem
 import FilesServerSettings
 import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum Constants {
@@ -18,23 +19,17 @@ private enum Constants {
 struct SettingsAccountsSection: View {
     let store: StoreOf<SettingsFeature>
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
-    @State private var card = AccountCardPhase.hidden
 
     var body: some View {
         if !isSplitViewDetail {
             Section {
-                AccountHeroRow(account: store.activeAccount) { card = .switcher }
+                AccountHeroRow(account: store.activeAccount) { store.send(.account(.accountCardOpened)) }
                     .disabled(store.account.isSigningOut)
                     .dsSheet(
-                        isPresented: Binding(
-                            get: { card.isShown },
-                            set: { isShown in
-                                if !isShown, card.isShown {
-                                    card = .hidden
-                                }
-                            }
-                        ),
-                        onDismiss: finishPick
+                        isPresented: .shown(store.account.card.isShown) {
+                            store.send(.account(.accountCardSheetDismissed))
+                        },
+                        onDismiss: { store.send(.account(.accountCardSheetDidDismiss)) }
                     ) {
                         cardContent
                     }
@@ -50,23 +45,12 @@ struct SettingsAccountsSection: View {
             accounts: store.accountRows,
             activeName: store.activeAccount.displayName,
             isSigningOut: store.account.isSigningOut,
-            isAddingAccount: card == .addAccount,
-            onClose: { card = .hidden },
-            pick: { card = .picked($0) },
-            onAddAccount: { card = .addAccount },
-            onBack: { card = .switcher }
+            isAddingAccount: store.account.card == .addAccount,
+            onClose: { store.send(.account(.accountCardClosed)) },
+            pick: { store.send(.account(.accountCardPicked($0))) },
+            onAddAccount: { store.send(.account(.accountCardAddAccountTapped)) },
+            onBack: { store.send(.account(.accountCardBackTapped)) }
         )
-    }
-
-    private func finishPick() {
-        guard case let .picked(pick) = card else { return }
-        card = .hidden
-        switch pick {
-        case let .account(id): store.send(.account(.switchAccountButtonTapped(id)))
-        case let .server(serverURL): store.send(.account(.addAccountButtonTapped(on: serverURL)))
-        case let .remove(account): store.send(.account(.removeAccountButtonTapped(account)))
-        case .signOut: store.send(.account(.signOutButtonTapped))
-        }
     }
 }
 

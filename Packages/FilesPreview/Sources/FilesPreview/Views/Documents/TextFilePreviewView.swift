@@ -2,6 +2,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Localization
+import NXTSwiftUI
 import SampleData
 import SwiftUI
 
@@ -40,10 +41,6 @@ public struct TextFilePreviewView: View {
         self.canEdit = canEdit
     }
 
-    private enum Constants {
-        static let savedToastID = "text-preview-saved"
-    }
-
     let item: FileItem
     let serverURL: URL
     let fileName: String
@@ -59,12 +56,6 @@ public struct TextFilePreviewView: View {
     var shouldStartEditing = false
     var canEdit = true
 
-    /// The edit buffer, `nil` until the user first types. While `nil`, the editor reads `content`
-    /// directly, so a freshly mounted `CodeEditorView` gets the full document on its very first
-    /// `makeUIView` instead of an empty string that a lagged `draft` copy would swap in one render
-    /// later. That empty then swap is what left Runestone's document half built and blank when the
-    /// content arrived after the editor mounted (a slow "Everywhere" search hit this every time).
-    @State private var draft: String?
     @State private var mode = TextEditMode.reading
 
     private var errorMessage: String? {
@@ -84,28 +75,15 @@ public struct TextFilePreviewView: View {
     }
 
     private var isConfirmingClose: Binding<Bool> {
-        Binding(get: { state.closeFlow == .confirming }, set: { isShown in
-            if !isShown, state.closeFlow == .confirming {
-                send(.closeCancelled)
-            }
-        })
+        .shown(state.closeFlow == .confirming, onDismiss: { send(.closeAlertDismissed) })
     }
 
-    private var savedToast: Binding<DSToastMessage?> {
-        Binding(
-            get: {
-                #if os(iOS)
-                    state.notice == .saved ? .success(L10n.TextPreview.saved, id: Constants.savedToastID) : nil
-                #else
-                    nil
-                #endif
-            },
-            set: {
-                if $0 == nil {
-                    send(.noticeDismissed)
-                }
-            }
-        )
+    private var savedNotice: DSToastNotice? {
+        #if os(iOS)
+            state.notice == .saved ? DSToastNotice(L10n.TextPreview.saved, serial: 0) : nil
+        #else
+            nil
+        #endif
     }
 
     @Environment(\.openURL) private var openURL
@@ -114,12 +92,15 @@ public struct TextFilePreviewView: View {
         mode == .editing
     }
 
+    /// While no draft exists the editor reads `content` directly, so a freshly mounted `CodeEditorView`
+    /// gets the full document on its first `makeUIView`; an empty string swapped in a render later left
+    /// Runestone's document half built and blank when content arrived after the editor mounted.
     private var currentText: String {
-        draft ?? content ?? ""
+        state.draft ?? content ?? ""
     }
 
     private var hasUnsavedChanges: Bool {
-        isEditing && draft != nil && draft != content
+        isEditing && state.draft != nil && state.draft != content
     }
 
     /// Close asks first when there are edits, like any document editor, instead of dropping them.
@@ -131,10 +112,8 @@ public struct TextFilePreviewView: View {
         }
     }
 
-    /// Editor binding: reads `currentText` (so the first render already has the full document),
-    /// writes land in `draft`.
     private var editorText: Binding<String> {
-        Binding(get: { currentText }, set: { draft = $0 })
+        .forwarding(currentText, to: { send(.draftEdited($0)) })
     }
 
     private var isHTML: Bool {
@@ -143,7 +122,7 @@ public struct TextFilePreviewView: View {
 
     public var body: some View {
         chrome
-            .dsToast(savedToast)
+            .dsToast(savedNotice, onDismiss: { send(.noticeDismissed) })
             .dsAlert(isPresented: isConfirmingClose) {
                 DSAlertSheet(
                     icon: .rename,
@@ -156,9 +135,6 @@ public struct TextFilePreviewView: View {
                     onDismiss: { send(.closeCancelled) }
                 )
             }
-            // A new document (first load, or the reload after a save) discards any stale edit buffer so
-            // the editor follows the authoritative `content` again.
-            .onChange(of: content) { _, _ in draft = nil }
             .onAppear {
                 if shouldStartEditing, canEdit {
                     mode = .editing

@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import Foundation
@@ -39,7 +40,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = merged }
         await store.receive(\.detail.presented.delegate.toast) {
-            $0.toast = L10n.UserManagement.toastProfileUpdated
+            $0.toast = DSToastNotice(L10n.UserManagement.toastProfileUpdated, serial: 1)
         }
         #expect(calls.value == [.updateUser(
             id: "2",
@@ -160,7 +161,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = promoted }
         await store.receive(\.detail.presented.delegate.toast) {
-            $0.toast = L10n.UserManagement.toastAdminGranted
+            $0.toast = DSToastNotice(L10n.UserManagement.toastAdminGranted, serial: 1)
         }
         #expect(calls.value == [.updateUser(id: "2", request: UpdateUserRequest(roles: [TestRole.admin]))])
     }
@@ -187,7 +188,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.delegate.updated) { $0.users[id: "2"] = promoted }
         await store.receive(\.detail.presented.delegate.toast) {
-            $0.toast = L10n.UserManagement.toastAdminGranted
+            $0.toast = DSToastNotice(L10n.UserManagement.toastAdminGranted, serial: 1)
         }
         #expect(calls.value == [.updateUser(
             id: "2",
@@ -253,7 +254,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "2")
             $0.detail = nil
-            $0.toast = L10n.UserManagement.toastUserRemoved
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
         }
         #expect(calls.value == [.deleteUser(id: "2")])
     }
@@ -268,7 +269,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.deleteUserResponse)
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "3")
-            $0.toast = L10n.UserManagement.toastUserRemoved
+            $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
         }
         await store.receive(\.detail.presented.listAnswered) { $0.detail?.otherUsers = [] }
         #expect(store.state.detailUserID == "2")
