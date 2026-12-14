@@ -1,5 +1,5 @@
 import CoreModels
-@testable import FilesFeature
+@testable import FilesSpotlight
 import FilesSupport
 import FolderPickerFeature
 import Localization

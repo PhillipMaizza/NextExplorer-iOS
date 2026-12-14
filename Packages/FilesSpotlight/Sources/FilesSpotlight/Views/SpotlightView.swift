@@ -26,7 +26,7 @@
 
     /// The Mac search panel: a frosted card floating over a dimmed window, like Spotlight. Only
     /// shows state and emits intent; the search itself is `SpotlightFeature`.
-    struct SpotlightView: View {
+    public struct SpotlightView: View {
         @Bindable var store: StoreOf<SpotlightFeature>
         @FocusState private var isFieldFocused: Bool
         /// Where the pointer was at the last arrow key press.
@@ -34,7 +34,11 @@
         @State private var resultsHeight: CGFloat = .zero
         @Environment(\.colorScheme) private var colorScheme
 
-        var body: some View {
+        public init(store: StoreOf<SpotlightFeature>) {
+            self.store = store
+        }
+
+        public var body: some View {
             ZStack(alignment: .top) {
                 Color.black.opacity(colorScheme == .dark ? Constants.scrimDarkOpacity : Constants.scrimLightOpacity)
                     .ignoresSafeArea()

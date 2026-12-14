@@ -17,6 +17,9 @@
       location = "group:Packages/FilesShareLinks">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesSpotlight">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

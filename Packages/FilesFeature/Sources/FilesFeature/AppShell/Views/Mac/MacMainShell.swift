@@ -4,6 +4,7 @@
     import CoreModels
     import DesignSystem
     import FilesSettings
+    import FilesSpotlight
     import FilesSupport
     import SampleData
     import SwiftUI

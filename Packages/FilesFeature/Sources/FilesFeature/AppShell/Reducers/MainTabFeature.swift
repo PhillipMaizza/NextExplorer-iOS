@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesSettings
+import FilesSpotlight
 import FilesSupport
 import Foundation
 import Localization

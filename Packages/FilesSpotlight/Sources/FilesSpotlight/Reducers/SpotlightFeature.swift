@@ -1,7 +1,6 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-import FilesSettings
 import FilesSupport
 import FolderPickerFeature
 import Foundation
