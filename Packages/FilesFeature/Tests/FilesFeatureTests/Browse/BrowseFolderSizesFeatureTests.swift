@@ -164,6 +164,8 @@ struct BrowseFolderSizesFeatureTests {
         }
 
         await store.send(.load(attempt: 0, listing))
+        await store.receive(.folderSizesFailed)
+        #expect(store.state.folderSizes == [docs.id: 5])
     }
 
     @Test("A loaded listing forgets the refused rescans and reads the sizes again")

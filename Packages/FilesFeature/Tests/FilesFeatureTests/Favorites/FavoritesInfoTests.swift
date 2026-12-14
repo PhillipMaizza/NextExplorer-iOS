@@ -117,6 +117,25 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         await store.receive(\.infoUsageResponse)
     }
 
+    @Test("Removing the favorite the inspector shows, in bulk, closes the inspector")
+    func bulkRemoveClosesTheInspectorOfARemovedFavorite() async {
+        var initial = state(selecting: ["1"])
+        initial.infoItem = documents
+        initial.infoPhase = .loaded
+        initial.isSelecting = true
+        let store = store(initial) { metadata(of: $0) }
+
+        let remaining = makeFavorite(id: "2", path: SampleName.photos, position: 1)
+        await store.send(.bulkRemoveResponse(removedPaths: [SampleName.documents], attempted: 1)) {
+            $0.favorites = [remaining]
+            $0.isSelecting = false
+            $0.selectedFavoriteIDs = []
+            $0.infoItem = nil
+            $0.infoPhase = .idle
+        }
+        await receiveSearchPaths(store, [remaining])
+    }
+
     @Test("The open inspector follows a new single selection and ignores a multiple one")
     func theOpenInspectorFollowsTheSelection() async {
         var initial = state(selecting: ["1"])

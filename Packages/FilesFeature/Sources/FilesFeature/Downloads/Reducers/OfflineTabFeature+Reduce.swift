@@ -41,6 +41,7 @@ extension OfflineTabFeature {
 
         case let .searchQueryChanged(query):
             state.searchQuery = query
+            state.selectedDownloadIDs.formIntersection(state.displayedDownloads.map(\.id))
             return .none
 
         case let .sortChanged(option, direction):

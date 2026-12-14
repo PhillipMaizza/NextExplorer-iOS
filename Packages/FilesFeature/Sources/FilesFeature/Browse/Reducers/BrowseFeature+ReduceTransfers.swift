@@ -51,8 +51,9 @@ extension BrowseFeature {
         switch action {
         case let .itemsDroppedOnFolder(ids, folder):
             guard folder.isDirectory, state.access?.canDelete ?? false else { return .none }
+            let dropped = Set(ids)
             let items = state.items.filter { item in
-                ids.contains(item.id) && item.id != folder.id && !folder.id.hasPrefix(item.id + "/")
+                dropped.contains(item.id) && item.id != folder.id && !folder.id.hasPrefix(item.id + "/")
             }
             return runTransfer(state, TransferRetry(
                 items: Array(items), destination: folder.id, operation: .move, shouldClearClipboard: false

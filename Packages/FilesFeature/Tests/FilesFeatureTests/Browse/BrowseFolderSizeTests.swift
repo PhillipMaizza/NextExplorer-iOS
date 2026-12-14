@@ -125,6 +125,22 @@ struct BrowseFolderSizeTests {
         }
     }
 
+    @Test("A failed sizes request after a rescan stops the refreshing spinner")
+    func failedSizesRequestEndsRefreshing() async {
+        var state = loadedState()
+        state.folderSizing.refreshingFolderSizeIDs = [docs.id]
+        let store = BrowseFixtures.store(state) {
+            $0.filesClient.folderSizes = { _, _ in throw FilesClientError.server(statusCode: 500) }
+        }
+
+        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
+        await store.receive(\.folderSizes.delegate.listingWanted)
+        await store.receive(\.folderSizes.load)
+        await store.receive(\.folderSizes.folderSizesFailed) {
+            $0.folderSizing.refreshingFolderSizeIDs = []
+        }
+    }
+
     @Test("A refused rescan does not stop the read of another folder's rescan")
     func refusedRescanKeepsTheOthersPolling() async {
         let other = BrowseFixtures.folder(TestFolder.capitalOther)

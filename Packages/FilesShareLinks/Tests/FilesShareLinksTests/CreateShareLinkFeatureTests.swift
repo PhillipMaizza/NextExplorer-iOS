@@ -168,6 +168,30 @@ struct CreateShareLinkFeatureTests {
         }
     }
 
+    @Test("A password switched on and left blank before choosing specific users does not stop the share")
+    func aBlankPasswordIsIgnoredForSpecificUsers() async {
+        let jamie = User.jamieFixture
+        let created = makeCreated(target: .users)
+        var state = makeState()
+        state.target = .users
+        state.usersPhase = .loaded
+        state.shareableUsers = [jamie]
+        state.selectedUserIDs = [jamie.id]
+        state.isPasswordEnabled = true
+        let store = TestStore(initialState: state) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.date = .constant(now)
+            $0.filesClient.createShareLink = { _, _ in created }
+        }
+
+        await store.send(.createButtonTapped) { $0.step = .creating }
+        await store.receive(\.createResponse.success) {
+            $0.step = .created(created)
+            $0.$shareLinksRevision.withLock { $0 += 1 }
+        }
+    }
+
     @Test
     func aServerFailureSurfacesAReadableMessage() async {
         let store = TestStore(initialState: makeState()) {

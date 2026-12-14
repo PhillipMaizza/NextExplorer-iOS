@@ -308,7 +308,7 @@ public struct CreateShareLinkFeature {
                 guard state.isCreateEnabled else { return .none }
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
-                if state.isPasswordEnabled, state.password.isEmpty {
+                if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
                     state.errorMessage = L10n.CreateShare.errorPasswordRequired
                     return .none
                 }
