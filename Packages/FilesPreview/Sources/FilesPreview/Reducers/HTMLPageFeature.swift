@@ -3,7 +3,8 @@ import FilesTextViewer
 import Foundation
 import WebKit
 
-struct HTMLPageFeature: Reducer {
+@Reducer
+struct HTMLPageFeature {
     struct Staged: Equatable {
         let fileURL: URL
         let contentRules: WKContentRuleList

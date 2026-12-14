@@ -9,8 +9,9 @@ import ShareUploads
 
 @Reducer
 public struct BrowseUploadsFeature {
+    @ObservableState
     public struct State: Equatable, Sendable {
-        @PresentationState public var uploadReview: UploadReviewFeature.State?
+        @Presents public var uploadReview: UploadReviewFeature.State?
         let serverURL: URL
         let directoryPath: String
     }

@@ -1,7 +1,8 @@
 import ComposableArchitecture
 import Foundation
 
-struct UploadFolderRouting: Reducer {
+@Reducer
+struct UploadFolderRouting {
     typealias State = AppFeature.State
     typealias Action = AppFeature.Action
 

@@ -17,8 +17,5 @@ public struct PreviewOfflineAction: Sendable {
 
 public extension EnvironmentValues {
     @Entry var previewOffline: PreviewOfflineAction?
-}
-
-public extension EnvironmentValues {
-    @Entry var canExportPreview: Bool = true
+    @Entry var canExportPreview = true
 }

@@ -14,15 +14,8 @@
         let rows = LockIsolated<[FileItem]>([])
     }
 
-    private struct ActiveDragKey: EnvironmentKey {
-        static let defaultValue: IOSActiveDrag? = nil
-    }
-
     extension EnvironmentValues {
-        var iosActiveDrag: IOSActiveDrag? {
-            get { self[ActiveDragKey.self] }
-            set { self[ActiveDragKey.self] = newValue }
-        }
+        @Entry var iosActiveDrag: IOSActiveDrag?
     }
 
     /// Lets a row or cell be dragged: onto a folder in the app to move it (the whole selection

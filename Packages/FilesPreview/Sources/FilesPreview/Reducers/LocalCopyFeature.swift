@@ -4,7 +4,8 @@ import FilesClient
 import Foundation
 import Localization
 
-struct LocalCopyFeature: Reducer {
+@Reducer
+struct LocalCopyFeature {
     enum Phase: Equatable {
         case downloading
         case failed(String)

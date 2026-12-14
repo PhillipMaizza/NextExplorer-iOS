@@ -3,7 +3,8 @@ import CoreModels
 import FilesClient
 import Foundation
 
-struct MediaSourcesFeature: Reducer {
+@Reducer
+struct MediaSourcesFeature {
     @ObservableState
     struct State: Equatable {
         var sources: MediaSources?

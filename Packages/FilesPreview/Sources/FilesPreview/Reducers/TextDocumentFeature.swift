@@ -2,7 +2,8 @@ import ComposableArchitecture
 import FilesTextViewer
 import Foundation
 
-struct TextDocumentFeature: Reducer {
+@Reducer
+struct TextDocumentFeature {
     struct PrettyVersion: Equatable {
         let source: String
         let text: String
