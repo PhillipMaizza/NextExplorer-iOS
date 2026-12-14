@@ -21,6 +21,7 @@ public struct LocalThumbnailStore: Sendable {
     /// The seeded JPEG for `path` in the current account, if it belongs to a file of `size`
     /// modified at `modified`.
     public var thumbnail: @Sendable (_ path: String, _ size: Int64, _ modified: Date) -> Data?
+    var discardSeed: @Sendable (_ path: String, _ scope: String) -> Void
     /// Drops the seed once the server's own thumbnail is in.
     public var remove: @Sendable (_ path: String) -> Void
     public var clearAll: @Sendable () -> Void
@@ -168,6 +169,7 @@ extension LocalThumbnailStore {
                     self.seed(Entry(size: size, startedAt: startedAt, jpeg: jpeg), scope: scope, path: path)
                 },
                 thumbnail: { self.thumbnail(scope: CacheAccountScope.current, path: $0, size: $1, modified: $2) },
+                discardSeed: { self.remove(scope: $1, path: $0) },
                 remove: { self.remove(scope: CacheAccountScope.current, path: $0) },
                 clearAll: { self.clearAll() },
                 clearScope: { self.clear(scope: $0) },
@@ -190,7 +192,7 @@ extension LocalThumbnailStore: DependencyKey {
 
     public static var testValue: LocalThumbnailStore {
         LocalThumbnailStore(
-            seed: { _, _, _, _, _ in }, thumbnail: { _, _, _ in nil }, remove: { _ in },
+            seed: { _, _, _, _, _ in }, thumbnail: { _, _, _ in nil }, discardSeed: { _, _ in }, remove: { _ in },
             clearAll: {}, clearScope: { _ in }, totalSizeBytes: { 0 }
         )
     }

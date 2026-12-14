@@ -184,6 +184,14 @@ public struct UploadBatch: Sendable {
         }
     }
 
+    func discardSeeds() {
+        for file in staged where file.request != nil {
+            thumbnailStore.discardSeed(
+                LocalThumbnailStore.path(of: file.fileName, in: destination), credentials.accountID
+            )
+        }
+    }
+
     private func stageDeferred(_ fileURL: URL, fileName: String, in store: DeferredUploads) throws -> StagedFile {
         do {
             let folder = try store.stage(
