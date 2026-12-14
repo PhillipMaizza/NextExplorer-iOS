@@ -153,6 +153,15 @@ struct ArchiveBrowserFeatureTests {
         #expect(!store.state.canExtract)
     }
 
+    @Test("Archives whose ids differ only by a slash or an underscore never share a scratch folder")
+    func scratchFoldersDoNotCollide() {
+        let nested = archive.changing(name: "b.zip", path: "a")
+        let flat = archive.changing(name: "a_b.zip", path: "")
+
+        #expect(ArchiveBrowserFeature.scratchDirectory(for: nested) != ArchiveBrowserFeature
+            .scratchDirectory(for: flat))
+    }
+
     @Test("A file opens from only its own bytes, steps to the next file, and Back returns to the folder")
     func fileOpensStepsAndCloses() async {
         let scratch = ArchiveBrowserFeature.scratchDirectory(for: archive)
