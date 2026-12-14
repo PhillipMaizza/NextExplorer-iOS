@@ -48,6 +48,7 @@ struct LiveAuth: Sendable {
         let email = signedIn.user.email
         let displayName = signedIn.user.displayName
         let sessionCookies = signedIn.sessionCookies
+        try Task.checkCancellation()
         try await onCookieQueue {
             cookieStore.adopt(sessionCookies, serverURL: serverURL)
             guard let credentials = cookieStore.capture(
