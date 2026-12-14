@@ -8,8 +8,6 @@ public struct DeviceExportFeature {
     public struct State: Equatable {
         var pendingExportURLs: [URL] = []
         var pendingShare: KeptFilesShare?
-
-        init() {}
     }
 
     public enum Action: Sendable {

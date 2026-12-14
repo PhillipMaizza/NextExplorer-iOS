@@ -29,8 +29,6 @@ public struct PreviewCoverFeature {
         }
     }
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceCover)
             .ifLet(\.$host, action: \.host) {

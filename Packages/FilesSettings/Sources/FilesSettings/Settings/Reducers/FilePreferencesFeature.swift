@@ -35,8 +35,6 @@ public struct FilePreferencesFeature {
 
     enum CancelID: Hashable { case preferences }
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reducePreferences)
             .ifLet(\.$launchFolderPicker, action: \.launchFolderPicker) {

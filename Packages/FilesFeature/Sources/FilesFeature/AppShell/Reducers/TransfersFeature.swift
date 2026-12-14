@@ -23,8 +23,6 @@ public struct TransfersFeature {
         #if os(macOS)
             var lastSavedDownloadURL: URL?
         #endif
-
-        init() {}
     }
 
     public enum Action: Sendable {

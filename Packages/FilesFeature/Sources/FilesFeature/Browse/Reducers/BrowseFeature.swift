@@ -227,8 +227,6 @@ public struct BrowseFeature {
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         mirroringToasts(of: browsing)
             .onChange(of: \.offlineHitOutsideListing) { _, id in

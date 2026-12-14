@@ -40,8 +40,6 @@ public struct BrowseStackFeature {
         }
     }
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceStack)
             .forEach(\.path, action: \.path) {

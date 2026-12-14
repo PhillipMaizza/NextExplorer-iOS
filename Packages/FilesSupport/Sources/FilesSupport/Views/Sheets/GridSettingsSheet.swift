@@ -25,8 +25,6 @@
 
     /// The toolbar button beside ⋯ that a grid shows: opens `GridSettingsSheet`.
     struct GridSettingsButton: View {
-        init() {}
-
         @State private var isPresented = false
 
         var body: some View {

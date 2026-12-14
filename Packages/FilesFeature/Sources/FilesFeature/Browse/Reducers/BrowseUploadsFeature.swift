@@ -39,8 +39,6 @@ public struct BrowseUploadsFeature {
     @Dependency(\.uploadStaging) var uploadStaging
     @Dependency(\.uploadDefaults) var uploadDefaults
 
-    init() {}
-
     static var shouldUploadDirectlyIntoFolder: Bool {
         !Device.isPhone
     }

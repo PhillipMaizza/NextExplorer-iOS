@@ -12,8 +12,6 @@ public final class KeychainMigrationGate: @unchecked Sendable {
     private let condition = NSCondition()
     private var isMigrating = false
 
-    init() {}
-
     public func begin() {
         condition.withLock { isMigrating = true }
     }

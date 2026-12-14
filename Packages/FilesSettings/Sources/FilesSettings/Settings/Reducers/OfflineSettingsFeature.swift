@@ -45,8 +45,6 @@ public struct OfflineSettingsFeature {
 
     enum CancelID: Hashable { case offlineSize }
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceOffline)
             .ifLet(\.$offlineSelection, action: \.offlineSelection) {

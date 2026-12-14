@@ -67,8 +67,6 @@ public final class DocumentThumbnailStore {
     private var order: [String] = []
     private var tasks: [String: Task<Void, Never>] = [:]
 
-    init() {}
-
     /// Whether `item` gets a drawn first page: a PDF, or a document Quick Look can draw, within its
     /// kind's size cap. One rule for every list row and grid tile.
     public nonisolated static func isEligible(_ item: FileItem) -> Bool {

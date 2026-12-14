@@ -42,8 +42,6 @@ public struct BrowseTransferFeature {
 
     @Dependency(\.filesClient) var filesClient
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceTransfer)
             .ifLet(\.$destinationPicker, action: \.destinationPicker) {

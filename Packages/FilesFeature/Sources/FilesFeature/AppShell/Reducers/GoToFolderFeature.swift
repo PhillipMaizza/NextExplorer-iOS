@@ -7,8 +7,6 @@ public struct GoToFolderFeature {
     public struct State: Equatable {
         var path = ""
 
-        init() {}
-
         var isGoEnabled: Bool {
             !path.trimmingCharacters(in: .whitespaces).isEmpty
         }

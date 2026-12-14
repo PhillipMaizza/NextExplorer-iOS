@@ -53,8 +53,6 @@ public struct BrowseDeleteFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.continuousClock) var clock
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceDelete)
     }

@@ -70,8 +70,6 @@ public struct ServerInfoFeature {
 
     enum CancelID: Hashable { case serverUsage, volumeUsage }
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceServerInfo)
     }

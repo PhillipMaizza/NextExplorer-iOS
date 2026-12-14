@@ -46,8 +46,6 @@ public struct LocalStorageFeature {
     @Dependency(\.localThumbnailStore) var localThumbnailStore
     @Dependency(\.cacheScope) var cacheScope
 
-    init() {}
-
     public var body: some ReducerOf<Self> {
         Reduce(reduceLocalStorage)
     }

@@ -9,8 +9,6 @@ import Localization
 public struct VersionsFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        init() {}
-
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
         var errorMessage: String?
