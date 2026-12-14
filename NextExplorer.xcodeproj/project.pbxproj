@@ -14,13 +14,13 @@
 		AA57C0DE0000000000000003 /* AppStorageKeys in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000002 /* AppStorageKeys */; };
 		AA57C0DE000000000000010C /* CoreModels in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE000000000000010B /* CoreModels */; };
 		AA57C0DE000000000000010F /* Localization in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE000000000000010E /* Localization */; };
-		E80D89AA7CA1F709EB94847A /* NextExplorerShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6652671DAD57D5569B1A1A32 /* NextExplorerShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		E8624C8AA364FE7379A0F7E8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5FF97BA8CFEFCFE105D4A96F /* Foundation.framework */; };
 		AA57C0DE00000000000001A3 /* FilesSettings in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE00000000000001A2 /* FilesSettings */; };
+		AA57C0DE00000000000001B3 /* FilesSupport in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE00000000000001B2 /* FilesSupport */; };
 		AA57C0DE0000000000000213 /* CoreModels in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000212 /* CoreModels */; };
 		AA57C0DE0000000000000223 /* Localization in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000222 /* Localization */; };
 		AA57C0DE0000000000000233 /* FilesFeature in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE0000000000000232 /* FilesFeature */; };
-		AA57C0DE00000000000001B3 /* FilesSupport in Frameworks */ = {isa = PBXBuildFile; productRef = AA57C0DE00000000000001B2 /* FilesSupport */; };
+		E80D89AA7CA1F709EB94847A /* NextExplorerShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6652671DAD57D5569B1A1A32 /* NextExplorerShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E8624C8AA364FE7379A0F7E8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5FF97BA8CFEFCFE105D4A96F /* Foundation.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -273,8 +273,8 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2640;
-				LastUpgradeCheck = 2640;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					292E4697303C3E8F003CDCA4 = {
 						CreatedOnToolsVersion = 26.4;
@@ -436,6 +436,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -530,6 +531,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -587,6 +589,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -602,13 +605,14 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = NextExplorer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -649,13 +653,14 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_FILE_ACCESS_DOWNLOADS_FOLDER = readwrite;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_OUTGOING_NETWORK_CONNECTIONS = YES;
-				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_RESOURCE_ACCESS_PRINTING = YES;
 				ENABLE_USER_SELECTED_FILES = readwrite;
 				INFOPLIST_FILE = NextExplorer/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -691,6 +696,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -700,8 +706,8 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = NextExplorer;
@@ -713,6 +719,7 @@
 			buildSettings = {
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
@@ -722,8 +729,8 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = NextExplorer;
@@ -739,6 +746,7 @@
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = M6Z6ZM2HY8;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -897,16 +905,6 @@
 			package = AA57C0DE000000000000010D /* XCLocalSwiftPackageReference "Packages/Localization" */;
 			productName = Localization;
 		};
-		EFD970C42E1F1E6EDE43FC98 /* DesignSystem */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 35246AB1105AFACBA9A20B9E /* XCLocalSwiftPackageReference "Packages/DesignSystem" */;
-			productName = DesignSystem;
-		};
-		F63A0536B54B5F10147AD6AF /* DesignSystem */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 35246AB1105AFACBA9A20B9E /* XCLocalSwiftPackageReference "Packages/DesignSystem" */;
-			productName = DesignSystem;
-		};
 		AA57C0DE00000000000001A2 /* FilesSettings */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = AA57C0DE00000000000001A1 /* XCLocalSwiftPackageReference "Packages/FilesSettings" */;
@@ -931,6 +929,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = AA57C0DE0000000000000231 /* XCLocalSwiftPackageReference "Packages/FilesFeature" */;
 			productName = FilesFeature;
+		};
+		EFD970C42E1F1E6EDE43FC98 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 35246AB1105AFACBA9A20B9E /* XCLocalSwiftPackageReference "Packages/DesignSystem" */;
+			productName = DesignSystem;
+		};
+		F63A0536B54B5F10147AD6AF /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 35246AB1105AFACBA9A20B9E /* XCLocalSwiftPackageReference "Packages/DesignSystem" */;
+			productName = DesignSystem;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
