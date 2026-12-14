@@ -74,7 +74,12 @@ enum OfflineCache {
     }
 
     private static func fileName(forPath path: String) -> String {
-        SafeFileName.component((path as NSString).lastPathComponent)
+        dataFileName((path as NSString).lastPathComponent)
+    }
+
+    static func dataFileName(_ name: String) -> String {
+        let safe = SafeFileName.component(name)
+        return [metaSidecarName, pathSidecarName].contains(safe) ? "_" + safe : safe
     }
 
     static func metaValue(dateModified: Date, size: Int64) -> String {

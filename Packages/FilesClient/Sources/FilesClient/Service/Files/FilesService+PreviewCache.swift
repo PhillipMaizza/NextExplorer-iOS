@@ -31,7 +31,7 @@ extension FilesService {
     /// as e.g. `.nef` and fails.
     private func previewCacheSlot(for item: FileItem, scope: String) -> CacheSlot {
         let directory = Self.previewCacheDirectory(for: item, namespace: Self.previewCacheNamespace, scope: scope)
-        let safeName = SafeFileName.component(item.name)
+        let safeName = OfflineCache.dataFileName(item.name)
         let fileName = item.isRawImage ? "\(safeName).\(Self.rawPreviewFileExtension)" : safeName
         return CacheSlot(
             directory: directory,
@@ -114,7 +114,7 @@ extension FilesService {
         let directory = Self.previewCacheDirectory(for: item, namespace: Self.rawDownloadCacheNamespace, scope: scope)
         let slot = CacheSlot(
             directory: directory,
-            fileURL: directory.appendingPathComponent(SafeFileName.component(item.name)),
+            fileURL: directory.appendingPathComponent(OfflineCache.dataFileName(item.name)),
             metaURL: directory.appendingPathComponent(OfflineCache.metaSidecarName)
         )
 
