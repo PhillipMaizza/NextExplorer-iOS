@@ -20,7 +20,7 @@ final class URLSessionAuthDelegate: NSObject, URLSessionDelegate, URLSessionTask
         _: URLSession,
         didReceive challenge: URLAuthenticationChallenge
     ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
-        await respond(to: challenge)
+        await certificates.answer(challenge, trust: trustEvaluator)
     }
 
     func urlSession(
@@ -28,7 +28,7 @@ final class URLSessionAuthDelegate: NSObject, URLSessionDelegate, URLSessionTask
         task _: URLSessionTask,
         didReceive challenge: URLAuthenticationChallenge
     ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
-        await respond(to: challenge)
+        await certificates.answer(challenge, trust: trustEvaluator)
     }
 
     /// A request that carries one account's cookie by hand (`httpShouldHandleCookies` off) never
@@ -45,14 +45,5 @@ final class URLSessionAuthDelegate: NSObject, URLSessionDelegate, URLSessionTask
               original.value(forHTTPHeaderField: HTTPHeaderField.cookie) != nil
         else { return request }
         return nil
-    }
-
-    private func respond(to challenge: URLAuthenticationChallenge) async
-        -> (URLSession.AuthChallengeDisposition, URLCredential?)
-    {
-        if let answer = certificates.handle(challenge) {
-            return answer
-        }
-        return await trustEvaluator.evaluate(challenge)
     }
 }
