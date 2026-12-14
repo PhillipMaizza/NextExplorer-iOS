@@ -1,4 +1,5 @@
 import CoreModels
+import FilesMediaPlayer
 import SwiftUI
 
 struct MediaPreviewChrome<Content: View>: View {

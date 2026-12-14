@@ -48,7 +48,7 @@
                 if item.isNativelyPlayable {
                     StreamingPreviewView(item: item, url: fileURL, serverURL: serverURL, onDismiss: onDismiss)
                 } else {
-                    VLCPlayerView(item: item, url: fileURL, serverURL: serverURL, onDismiss: onDismiss)
+                    VLCPreviewView(item: item, url: fileURL, serverURL: serverURL, onDismiss: onDismiss)
                 }
             } else {
                 ArchiveTextEntryPreviewView(

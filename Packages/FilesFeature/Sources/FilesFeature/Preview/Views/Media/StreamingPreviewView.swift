@@ -1,40 +1,18 @@
-import AVKit
 import CoreModels
 import DesignSystem
+import FilesMediaPlayer
 import FilesSupport
 import SwiftUI
 
-/// Full screen video/audio player for `FileItem.isStreamableMedia` files that AVFoundation can
-/// decode. Plays directly from a URL (`FilesClient.previewURL`, the same Range seekable
-/// `GET /api/preview` the web client scrubs, or a local file for a pinned/offline copy) rather than
-/// downloading the whole file first.
-///
-/// Buffering and failure are driven off real `AVPlayer` state (`status`, `timeControlStatus`), not a
-/// single "has it started" flag, so the spinner tracks actual stalls and a codec AVFoundation can't
-/// decode reports back through `onPlaybackFailed` for the host to fall back to libvlc.
 struct StreamingPreviewView: View {
-    let item: FileItem
-    let url: URL
-    let serverURL: URL
-    let onDismiss: () -> Void
-    /// Called once if AVFoundation fails to load/decode this URL, so `VideoPlayerHost` can swap in
-    /// `VLCPlayerView` for the same file. `nil` when there is no fallback (the error is shown here).
+    private let item: FileItem
+    private let serverURL: URL
+    private let onDismiss: () -> Void
     private let onPlaybackFailed: (() -> Void)?
     private let actions: PreviewItemActions
-    /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
-    /// the video.
     private let isEmbedded: Bool
 
-    private enum Stage {
-        case preparing
-        case started
-        case failed
-    }
-
     @State private var playback: StreamingPlayback
-    @State private var stage = Stage.preparing
-    @State private var timeControlStatus: AVPlayer.TimeControlStatus = .paused
-    @State private var speed = PlaybackSpeed.normal
 
     init(
         item: FileItem,
@@ -46,7 +24,6 @@ struct StreamingPreviewView: View {
         isEmbedded: Bool = false
     ) {
         self.item = item
-        self.url = url
         self.serverURL = serverURL
         self.onDismiss = onDismiss
         self.onPlaybackFailed = onPlaybackFailed
@@ -59,93 +36,15 @@ struct StreamingPreviewView: View {
         ))
     }
 
-    /// The spinner shows while the player is waiting to fill its buffer, and before the first frame
-    /// while the asset is still loading, but never once playback is actually under way.
-    private var isBuffering: Bool {
-        guard stage != .started else { return timeControlStatus == .waitingToPlayAtSpecifiedRate }
-        return true
-    }
-
     var body: some View {
-        chrome
-            .onReceive(playback.player.publisher(for: \.rate)) { rate in
-                if rate != 0, stage == .preparing {
-                    stage = .started
-                }
-            }
-            .onReceive(playback.player.publisher(for: \.defaultRate)) { rate in
-                if let chosen = PlaybackSpeed(rawValue: rate), chosen != speed {
-                    speed = chosen
-                }
-            }
-            .onChange(of: speed) { _, speed in
-                playback.player.defaultRate = speed.rawValue
-                if playback.player.rate != 0 {
-                    playback.player.rate = speed.rawValue
-                }
-            }
-            .onReceive(playback.player.publisher(for: \.timeControlStatus)) { status in
-                timeControlStatus = status
-            }
-            .onReceive(playback.player.publisher(for: \.status)) { status in
-                if status == .failed {
-                    reportFailureOnce()
-                }
-            }
-            .onReceive(NotificationCenter.default.publisher(for: .AVPlayerItemFailedToPlayToEndTime)) { _ in
-                reportFailureOnce()
-            }
-            .onAppear {
-                // Only video gets free rotation; an audio only stream stays locked to portrait.
-                if item.isVideo, !isEmbedded {
-                    OrientationLock.shared.unlock()
-                }
-                // `setCategory` can block; AVFoundation warns against calling it synchronously on the
-                // main thread while a session may already be active. `play()` stays on the main actor
-                // for `VideoPlayer` to observe it.
-                #if os(iOS)
-                    Task.detached(priority: .userInitiated) {
-                        try? AVAudioSession.sharedInstance().setCategory(.playback)
-                    }
-                #endif
-                playback.player.play()
-            }
-            .onDisappear {
-                if item.isVideo, !isEmbedded {
-                    OrientationLock.shared.lock()
-                }
-                playback.player.pause()
-                playback.tearDown()
-                #if os(iOS)
-                    Task.detached(priority: .userInitiated) {
-                        try? AVAudioSession.sharedInstance().setCategory(.ambient)
-                    }
-                #endif
-            }
-    }
-
-    private var chrome: some View {
-        MediaPreviewChrome(
-            item: item,
-            serverURL: serverURL,
-            isEmbedded: isEmbedded,
-            playbackSpeed: hasSystemSpeedButton ? nil : $speed,
-            onDismiss: onDismiss,
-            actions: actions
+        StreamingPlayerView(
+            player: playback.player,
+            isVideo: item.isVideo,
+            onPlaybackFailed: onPlaybackFailed,
+            onTearDown: { playback.tearDown() },
+            isEmbedded: isEmbedded
         ) {
-            playerStack
-        }
-    }
-
-    private var playerStack: some View {
-        ZStack {
-            VideoPlayer(player: playback.player)
-                .ignoresSafeArea()
-
-            // A poster frame before playback starts, matching the web client's `<video poster>`,
-            // rather than a blank black rectangle. Keyed on "has playback ever started", not "is
-            // playing now": the latter would bring the poster back over a paused frame.
-            if item.isVideo, item.supportsThumbnail, stage != .started {
+            if item.isVideo, item.supportsThumbnail {
                 ThumbnailImage(
                     serverURL: serverURL,
                     path: item.id,
@@ -158,29 +57,17 @@ struct StreamingPreviewView: View {
                 .ignoresSafeArea()
                 .allowsHitTesting(false)
             }
-
-            if isBuffering {
-                DSSpinner()
-                    .tint(Color.white)
-                    .allowsHitTesting(false)
+        } chrome: { player, speed in
+            MediaPreviewChrome(
+                item: item,
+                serverURL: serverURL,
+                isEmbedded: isEmbedded,
+                playbackSpeed: speed,
+                onDismiss: onDismiss,
+                actions: actions
+            ) {
+                player
             }
         }
-        .ignoresSafeArea()
-    }
-
-    /// Report a decode/load failure exactly once, so the host swaps to the libvlc player. Guarded so
-    /// the several failure signals (status, failed to end notification) don't fire it repeatedly.
-    private var hasSystemSpeedButton: Bool {
-        if #available(iOS 27, macOS 27, *) {
-            return true
-        }
-        return false
-    }
-
-    private func reportFailureOnce() {
-        guard stage != .failed, let onPlaybackFailed else { return }
-        stage = .failed
-        playback.player.pause()
-        onPlaybackFailed()
     }
 }

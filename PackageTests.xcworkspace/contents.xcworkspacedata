@@ -11,6 +11,9 @@
       location = "group:Packages/FilesTextViewer">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesMediaPlayer">
+   </FileRef>
+   <FileRef
       location = "group:Packages/TipJarFeature">
    </FileRef>
    <FileRef

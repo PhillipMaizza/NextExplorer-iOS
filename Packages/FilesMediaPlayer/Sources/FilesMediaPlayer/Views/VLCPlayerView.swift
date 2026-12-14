@@ -1,8 +1,5 @@
-import CoreModels
 import DesignSystem
-import FilesSupport
 import Localization
-import NetworkClient
 import SwiftUI
 import VLCKitSPM
 #if os(iOS)
@@ -21,15 +18,18 @@ import VLCKitSPM
 // is passed explicitly as an `:http-cookie` option or the stream 401s. Archive entries pass a
 // local file URL, which needs no cookie.
 
-struct VLCPlayerView: View {
-    let item: FileItem
-    let url: URL
-    let serverURL: URL
-    let onDismiss: () -> Void
-    private let actions: PreviewItemActions
+public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
+    private let url: URL
+    private let isVideo: Bool
+    private let isAudio: Bool
+    private let cookies: (URL) -> [HTTPCookie]
+    private let isStreamBlocked: (URL) -> Bool
+    private let onDownload: (() -> Void)?
     /// Inside the gallery: the gallery draws the bars and owns rotation, so the player shows only
     /// the video and its playback controls.
     private let isEmbedded: Bool
+    private let artwork: Artwork
+    private let chrome: (AnyView) -> Chrome
 
     @StateObject private var controller = VLCPlaybackController()
     #if os(macOS)
@@ -37,36 +37,28 @@ struct VLCPlayerView: View {
         /// reaches it, while the arrow keys still bubble up to the router.
         @FocusState private var isKeyboardFocused: Bool
     #endif
-    @State private var stage: PlayerChromeStage
+    @State private var stage = PlayerChromeStage.controlsShown
 
-    init(
-        item: FileItem,
+    public init(
         url: URL,
-        serverURL: URL,
-        onDismiss: @escaping () -> Void,
-        actions: PreviewItemActions = PreviewItemActions(),
+        isVideo: Bool,
+        isAudio: Bool,
+        cookies: @escaping (URL) -> [HTTPCookie],
+        isStreamBlocked: @escaping (URL) -> Bool,
+        onDownload: (() -> Void)? = nil,
         isEmbedded: Bool = false,
-        stage: PlayerChromeStage = .controlsShown
+        @ViewBuilder artwork: () -> Artwork,
+        @ViewBuilder chrome: @escaping (AnyView) -> Chrome
     ) {
-        _stage = State(initialValue: stage)
-        self.item = item
         self.url = url
-        self.serverURL = serverURL
-        self.onDismiss = onDismiss
-        self.actions = actions
+        self.isVideo = isVideo
+        self.isAudio = isAudio
+        self.cookies = cookies
+        self.isStreamBlocked = isStreamBlocked
+        self.onDownload = onDownload
         self.isEmbedded = isEmbedded
-    }
-
-    private var chrome: some View {
-        MediaPreviewChrome(
-            item: item,
-            serverURL: serverURL,
-            isEmbedded: isEmbedded,
-            onDismiss: onDismiss,
-            actions: actions
-        ) {
-            playerStack
-        }
+        self.artwork = artwork()
+        self.chrome = chrome
     }
 
     private var playerStack: some View {
@@ -98,7 +90,7 @@ struct VLCPlayerView: View {
                     .foregroundStyle(.white)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, .space24)
-                    if stage.isBlockedByClientCertificate, let onDownload = actions.download {
+                    if stage.isBlockedByClientCertificate, let onDownload {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()
                     }
@@ -117,7 +109,7 @@ struct VLCPlayerView: View {
 
     private var hasAudioTile: Bool {
         #if os(macOS)
-            item.isAudio
+            isAudio
         #else
             false
         #endif
@@ -125,15 +117,13 @@ struct VLCPlayerView: View {
 
     @ViewBuilder
     private var audioTile: some View {
-        #if os(macOS)
-            if hasAudioTile {
-                FileTile(item: item, serverURL: serverURL, size: .size64)
-            }
-        #endif
+        if hasAudioTile {
+            artwork
+        }
     }
 
-    var body: some View {
-        chrome
+    public var body: some View {
+        chrome(AnyView(playerStack))
             // Every play start shows the controls, and they stay until a tap hides them.
             .onChange(of: controller.isPlaying) { _, _ in
                 stage.playbackChanged()
@@ -148,18 +138,18 @@ struct VLCPlayerView: View {
             }
         #endif
             .onAppear {
-                if item.isVideo, !isEmbedded {
+                if isVideo, !isEmbedded {
                     OrientationLock.shared.unlock()
                 }
                 // Checked once here, not in init: SwiftUI rebuilds the struct on every parent update.
                 let isBlocked = stage.isBlockedByClientCertificate
-                    || controller.isBlockedByClientCertificate(url)
+                    || isStreamBlocked(url)
                 stage.streamChecked(isBlocked: isBlocked)
                 guard !isBlocked else { return }
-                controller.start(url: url)
+                controller.start(url: url, cookies: cookies)
             }
             .onDisappear {
-                if item.isVideo, !isEmbedded {
+                if isVideo, !isEmbedded {
                     OrientationLock.shared.lock()
                 }
                 controller.stop()

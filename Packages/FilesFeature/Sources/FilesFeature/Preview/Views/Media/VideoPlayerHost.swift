@@ -59,7 +59,7 @@ struct VideoPlayerHost: View {
             if shouldUseVLCFallback, !currentURL.isFileURL, Platform.isMac {
                 macLocalCopy
             } else if shouldUseVLCFallback {
-                VLCPlayerView(
+                VLCPreviewView(
                     item: item,
                     url: currentURL,
                     serverURL: serverURL,

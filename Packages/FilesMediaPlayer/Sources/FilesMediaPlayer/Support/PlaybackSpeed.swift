@@ -1,13 +1,13 @@
 import Localization
 
-enum PlaybackSpeed: Float, CaseIterable, Identifiable {
+public enum PlaybackSpeed: Float, CaseIterable, Identifiable {
     case half = 0.5
     case normal = 1
     case quarterFaster = 1.25
     case halfFaster = 1.5
     case double = 2
 
-    var id: Float {
+    public var id: Float {
         rawValue
     }
 

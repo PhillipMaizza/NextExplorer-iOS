@@ -1,5 +1,4 @@
 import Combine
-import Dependencies
 import Foundation
 import VLCKitSPM
 
@@ -48,12 +47,6 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
     /// fight the drag.
     private var isScrubbing = false
 
-    @Dependency(\.clientCertificateClient) private var certificates
-
-    func isBlockedByClientCertificate(_ url: URL) -> Bool {
-        !url.isFileURL && certificates.hasCertificate(url)
-    }
-
     override init() {
         super.init()
         player.delegate = self
@@ -61,7 +54,7 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
 
     /// Point the player at the media and start playback. Remote URLs get the session cookie and a
     /// network cache so seeking/buffering behaves; local files (archive entries) need neither.
-    func start(url: URL) {
+    func start(url: URL, cookies: (URL) -> [HTTPCookie]) {
         let media = VLCMedia(url: url)
         if !url.isFileURL {
             // A deeper network cache smooths playback and seeking on large remote streams, where
@@ -71,9 +64,8 @@ final class VLCPlaybackController: NSObject, ObservableObject, VLCMediaPlayerDel
             // libvlc has no http cookie option; its http access reads only the per media
             // cookie jar, which must be populated before play(). Feed each session cookie as a
             // Set-Cookie value scoped to the request host.
-            let cookies = HTTPCookieStorage.appSession.cookies(for: url) ?? []
             if let host = url.host {
-                for cookie in cookies {
+                for cookie in cookies(url) {
                     media.storeCookie("\(cookie.name)=\(cookie.value)", forHost: host, path: cookie.path)
                 }
             }

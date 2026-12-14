@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesClient
+import FilesMediaPlayer
 import FilesSettings
 import FilesSupport
 import Localization

@@ -420,6 +420,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesMediaPlayerTests"
+               BuildableName = "FilesMediaPlayerTests"
+               BlueprintName = "FilesMediaPlayerTests"
+               ReferencedContainer = "container:Packages/FilesMediaPlayer">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "AppStorageKeysTests"
                BuildableName = "AppStorageKeysTests"
                BlueprintName = "AppStorageKeysTests"
@@ -738,6 +752,16 @@
                BuildableName = "FilesTextViewerTests"
                BlueprintName = "FilesTextViewerTests"
                ReferencedContainer = "container:Packages/FilesTextViewer">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesMediaPlayerTests"
+               BuildableName = "FilesMediaPlayerTests"
+               BlueprintName = "FilesMediaPlayerTests"
+               ReferencedContainer = "container:Packages/FilesMediaPlayer">
             </BuildableReference>
          </TestableReference>
          <TestableReference

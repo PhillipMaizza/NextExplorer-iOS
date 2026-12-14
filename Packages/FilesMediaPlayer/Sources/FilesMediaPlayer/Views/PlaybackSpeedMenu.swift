@@ -2,11 +2,16 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-struct PlaybackSpeedMenu<Label: View>: View {
-    @Binding var speed: PlaybackSpeed
-    @ViewBuilder var label: (PlaybackSpeed) -> Label
+public struct PlaybackSpeedMenu<Label: View>: View {
+    @Binding private var speed: PlaybackSpeed
+    @ViewBuilder private var label: (PlaybackSpeed) -> Label
 
-    var body: some View {
+    public init(speed: Binding<PlaybackSpeed>, @ViewBuilder label: @escaping (PlaybackSpeed) -> Label) {
+        _speed = speed
+        self.label = label
+    }
+
+    public var body: some View {
         Menu {
             Section(L10n.Media.playbackSpeed) {
                 Picker(L10n.Media.playbackSpeed, selection: $speed) {
@@ -28,16 +33,20 @@ struct PlaybackSpeedMenu<Label: View>: View {
     }
 }
 
-extension PlaybackSpeedMenu where Label == PlaybackSpeedGlyph {
+public extension PlaybackSpeedMenu where Label == PlaybackSpeedGlyph {
     init(speed: Binding<PlaybackSpeed>) {
         self.init(speed: speed) { PlaybackSpeedGlyph(speed: $0) }
     }
 }
 
-struct PlaybackSpeedGlyph: View {
-    let speed: PlaybackSpeed
+public struct PlaybackSpeedGlyph: View {
+    private let speed: PlaybackSpeed
 
-    var body: some View {
+    public init(speed: PlaybackSpeed) {
+        self.speed = speed
+    }
+
+    public var body: some View {
         if speed == .normal {
             IconKit.speed
         } else {

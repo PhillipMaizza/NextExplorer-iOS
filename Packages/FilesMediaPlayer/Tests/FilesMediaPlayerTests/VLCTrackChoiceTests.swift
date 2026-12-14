@@ -1,4 +1,4 @@
-@testable import FilesFeature
+@testable import FilesMediaPlayer
 import Foundation
 import Testing
 

@@ -16,6 +16,7 @@ let package = Package(
         .package(path: "../CoreModels"),
         .package(path: "../FilesArchiveReader"),
         .package(path: "../FilesClient"),
+        .package(path: "../FilesMediaPlayer"),
         .package(path: "../FilesSettings"),
         .package(path: "../FilesSupport"),
         .package(path: "../FilesTextViewer"),
@@ -28,10 +29,6 @@ let package = Package(
         // Direct pin so the test target can reach `DependenciesTestSupport` (the `.dependencies`
         // test trait): it ships in swift-dependencies, which TCA already pulls in transitively.
         .package(url: "https://github.com/pointfreeco/swift-dependencies", from: "1.9.0"),
-        // libvlc (VideoLAN) as a binary xcframework, for the video/audio containers and codecs
-        // AVFoundation can't decode (avi, webm, mkv, wmv, flv, mpg, mpeg; ogg, opus, wma):
-        // parity with the web client's player.
-        .package(url: "https://github.com/tylerjonesio/vlckit-spm", exact: "3.6.0"),
     ],
     targets: [
         .target(
@@ -56,6 +53,7 @@ let package = Package(
                 .product(name: "NXTFoundation", package: "NXTUtils"),
                 .product(name: "NXTAppKit", package: "NXTUtils", condition: .when(platforms: [.macOS])),
                 "FilesArchiveReader",
+                "FilesMediaPlayer",
                 "FilesPermissions",
                 "FilesSettings",
                 "FilesSupport",
@@ -70,13 +68,8 @@ let package = Package(
                 "DesignSystem",
                 "Localization",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),
-                .product(name: "VLCKitSPM", package: "vlckit-spm"),
             ],
-            swiftSettings: [.swiftLanguageMode(.v6)],
-            // SwiftUI's VideoPlayer wraps AVKit's player view, but on macOS 27 its overlay no
-            // longer loads AVKit itself and nothing links it automatically: opening a video
-            // crashed unless something else had loaded AVKit first.
-            linkerSettings: [.linkedFramework("AVKit")]
+            swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         .testTarget(
             name: "FilesFeatureTests",
@@ -89,6 +82,7 @@ let package = Package(
                 "TestUtils",
                 "FilesFeature",
                 .product(name: "FilesArchiveReader", package: "FilesArchiveReader"),
+                .product(name: "FilesMediaPlayer", package: "FilesMediaPlayer"),
                 .product(name: "FilesSettings", package: "FilesSettings"),
                 .product(name: "FilesSupport", package: "FilesSupport"),
                 .product(name: "FilesTextViewer", package: "FilesTextViewer"),
