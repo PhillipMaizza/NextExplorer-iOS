@@ -98,7 +98,7 @@ extension AppSuites {
         func tipJarRequestRoutesBySession() async {
             let windowsBroughtForward = LockIsolated(0)
             let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
-                $0.appWindows.bringMainWindowForward = { windowsBroughtForward.withValue { $0 += 1 } }
+                $0.mainWindow.activateAndBringForward = { windowsBroughtForward.withValue { $0 += 1 } }
             }
 
             await store.send(.tipJarRequested)

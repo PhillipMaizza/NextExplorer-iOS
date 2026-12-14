@@ -9,7 +9,7 @@ import TestUtils
 /// The per item Available Offline toggle: pin, unpin, and what a folder's pin covers below it.
 @Suite(.isolatedDependencies)
 @MainActor
-struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
+struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
     private enum Constants {
         static let other = TestFolder.capitalOther
         static let nested = "Nested"
@@ -185,56 +185,6 @@ struct BrowseOfflineToggleTests: OfflineDownloadsTestSupport {
         await store.receive(\.offline.offlineAvailabilityComputed)
         #expect(store.state.offline.offlineItemIDs.isEmpty)
         #expect(store.state.offline.offlinePinnedItemIDs.isEmpty)
-    }
-
-    @Test
-    func unpinningDropsTheRootFromTheManifest() async {
-        let offline = pinnedStore([TestPath.docsTrips, TestFolder.docs])
-        let store = makeStore(
-            freshState(),
-            hold: BrowseHold(),
-            offline: offline,
-            browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
-        )
-
-        await store.send(.unpinButtonTapped(path: TestPath.docsTrips))
-        await store.receive(\.unpinFinished)
-        await store.receive(\.delegate.runChanged)
-        #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
-    }
-
-    @Test
-    func unpinningAPathThatIsNotPinnedChangesNothing() async {
-        let offline = pinnedStore([TestFolder.docs])
-        let store = makeStore(
-            freshState(),
-            hold: BrowseHold(),
-            offline: offline,
-            browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
-        )
-
-        await store.send(.unpinButtonTapped(path: TestPath.docsTrips))
-        await store.receive(\.unpinFinished)
-        await store.receive(\.delegate.runChanged)
-        #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
-    }
-
-    @Test("Taking off a file inside a pinned folder leaves it out of the folder, which stays pinned")
-    func unpinningAPathInsideAPinnedFolderExcludesIt() async {
-        let offline = pinnedStore([TestPath.docsTrips])
-        let store = makeStore(
-            freshState(),
-            hold: BrowseHold(),
-            offline: offline,
-            browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
-        )
-
-        await store.send(.unpinButtonTapped(path: tripsPhoto.id))
-        await store.receive(\.unpinFinished)
-        await store.receive(\.delegate.runChanged)
-        #expect(offline.pinnedRoots() == [
-            OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true, excludedPaths: [tripsPhoto.id]),
-        ])
     }
 
     @Test

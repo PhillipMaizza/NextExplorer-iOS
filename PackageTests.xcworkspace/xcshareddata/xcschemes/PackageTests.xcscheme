@@ -350,6 +350,34 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSettingsTests"
+               BuildableName = "FilesSettingsTests"
+               BlueprintName = "FilesSettingsTests"
+               ReferencedContainer = "container:Packages/FilesSettings">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSupportTests"
+               BuildableName = "FilesSupportTests"
+               BlueprintName = "FilesSupportTests"
+               ReferencedContainer = "container:Packages/FilesSupport">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "AppStorageKeysTests"
                BuildableName = "AppStorageKeysTests"
                BlueprintName = "AppStorageKeysTests"
@@ -618,6 +646,26 @@
                BuildableName = "FilesFeatureTests"
                BlueprintName = "FilesFeatureTests"
                ReferencedContainer = "container:Packages/FilesFeature">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSettingsTests"
+               BuildableName = "FilesSettingsTests"
+               BlueprintName = "FilesSettingsTests"
+               ReferencedContainer = "container:Packages/FilesSettings">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSupportTests"
+               BuildableName = "FilesSupportTests"
+               BlueprintName = "FilesSupportTests"
+               ReferencedContainer = "container:Packages/FilesSupport">
             </BuildableReference>
          </TestableReference>
          <TestableReference

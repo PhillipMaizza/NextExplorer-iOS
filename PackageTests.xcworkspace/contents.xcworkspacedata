@@ -41,6 +41,9 @@
       location = "group:Packages/AuthFeature">
    </FileRef>
    <FileRef
+      location = "group:Packages/FilesSettings">
+   </FileRef>
+   <FileRef
       location = "group:Packages/FilesSupport">
    </FileRef>
    <FileRef

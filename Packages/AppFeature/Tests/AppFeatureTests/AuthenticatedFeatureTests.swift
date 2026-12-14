@@ -5,6 +5,7 @@ import CoreModels
 import Dependencies
 import FilesClient
 @testable import FilesFeature
+@testable import FilesSettings
 import Foundation
 import Testing
 import TestUtils

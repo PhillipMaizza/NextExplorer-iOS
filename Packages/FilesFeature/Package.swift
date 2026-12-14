@@ -13,6 +13,7 @@ let package = Package(
         .package(path: "../ClientCertificateFeature"),
         .package(path: "../CoreModels"),
         .package(path: "../FilesClient"),
+        .package(path: "../FilesSettings"),
         .package(path: "../FilesSupport"),
         .package(path: "../FolderPickerFeature"),
         .package(path: "../ShareUploads"),
@@ -49,6 +50,7 @@ let package = Package(
             name: "FilesFeature",
             dependencies: [
                 "FilesPermissions",
+                "FilesSettings",
                 "FilesSupport",
                 "AppStorageKeys",
                 "ClientCertificateFeature",
@@ -348,7 +350,10 @@ let package = Package(
             dependencies: [
                 "TestUtils",
                 "FilesFeature",
+                .product(name: "FilesSettings", package: "FilesSettings"),
+                .product(name: "FilesSettingsTestSupport", package: "FilesSettings"),
                 .product(name: "FilesSupport", package: "FilesSupport"),
+                .product(name: "FilesSupportTestSupport", package: "FilesSupport"),
                 .product(name: "ClientCertificateFeature", package: "ClientCertificateFeature"),
                 .product(name: "DesignSystem", package: "DesignSystem"),
                 .product(name: "Localization", package: "Localization"),

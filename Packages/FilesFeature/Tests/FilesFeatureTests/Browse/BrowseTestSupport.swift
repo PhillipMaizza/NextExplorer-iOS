@@ -7,30 +7,13 @@ import Synchronization
 import Testing
 import TestUtils
 
-enum BrowseTestSupport {
+extension BrowseTestSupport {
     static let serverURL: URL = {
         guard let url = URL(string: TestHost.exampleURLString) else {
             preconditionFailure("The test server URL literal is valid")
         }
         return url
     }()
-
-    static let fullAccess = FileAccess(
-        canRead: true,
-        canWrite: true,
-        canUpload: true,
-        canDelete: true,
-        canShare: true,
-        canDownload: true
-    )
-    static let readOnlyAccess = FileAccess(
-        canRead: true,
-        canWrite: false,
-        canUpload: false,
-        canDelete: false,
-        canShare: false,
-        canDownload: true
-    )
 }
 
 extension DependencyValues {

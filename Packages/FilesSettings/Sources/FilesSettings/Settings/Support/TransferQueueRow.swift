@@ -1,0 +1,34 @@
+import Foundation
+
+public struct TransferQueueRow: Identifiable {
+    public enum Status: Equatable, Sendable {
+        case waiting
+        case running(progress: Double?, detail: String?)
+        case done(String)
+        case failed(String)
+    }
+
+    public let id: UUID
+    public let name: String
+    public let status: Status
+    public var subtitle: String?
+
+    public init(id: UUID, name: String, status: Status, subtitle: String? = nil) {
+        self.id = id
+        self.name = name
+        self.status = status
+        self.subtitle = subtitle
+    }
+}
+
+public struct TransferQueueSummary {
+    public let done: String
+    public let failure: String?
+    public let timeLeft: String?
+
+    public init(done: String, failure: String?, timeLeft: String?) {
+        self.done = done
+        self.failure = failure
+        self.timeLeft = timeLeft
+    }
+}

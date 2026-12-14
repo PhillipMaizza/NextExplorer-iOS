@@ -1,0 +1,178 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+@testable import FilesSettings
+import Foundation
+import Localization
+import NetworkClient
+import Testing
+import TestUtils
+
+@Suite(.isolatedDependencies)
+@MainActor
+struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
+    private func accounts() -> (a: String, b: String) {
+        let id = TestID.name()
+        return ("\(TestHost.serverURLString)|alice-\(id)", "\(TestHost.serverURLString)|bob-\(id)")
+    }
+
+    /// A store whose every call records the scope it ran under.
+    private func recordingStore(
+        seen: LockIsolated<Set<String>>, base: OfflineFileStore
+    ) -> OfflineFileStore {
+        let mark: @Sendable () -> Void = { seen.withValue { _ = $0.insert(CacheAccountScope.current) } }
+        var store = base
+        store.pinnedRoots = { mark(); return base.pinnedRoots() }
+        store.setPinnedRoots = { roots in mark(); base.setPinnedRoots(roots) }
+        store.reconcile = { mark(); base.reconcile() }
+        store.localURL = { item in mark(); return base.localURL(item) }
+        store.setInterrupted = { value in mark(); base.setInterrupted(value) }
+        store.wasInterrupted = { mark(); return base.wasInterrupted() }
+        store.lastAutoSyncAt = { mark(); return base.lastAutoSyncAt() }
+        store.setLastAutoSyncAt = { date in mark(); base.setLastAutoSyncAt(date) }
+        return store
+    }
+
+    private func scopedState(_ box: LockIsolated<String>) -> State {
+        withDependencies {
+            $0.cacheScope.current = { box.value }
+        } operation: {
+            State(serverURL: serverURL)
+        }
+    }
+
+    private func scopedRun(box: LockIsolated<String>, seen: LockIsolated<Set<String>>, base: OfflineFileStore) -> Run {
+        makeRun(
+            scopedState(box),
+            offline: recordingStore(seen: seen, base: base),
+            browse: { [self] path in
+                seen.withValue { _ = $0.insert(CacheAccountScope.current) }
+                return listing([file(TestFile.aText, path: "A")], path: path)
+            },
+            download: { _ in
+                seen.withValue { _ = $0.insert(CacheAccountScope.current) }
+                return URL(fileURLWithPath: TestPath.tmpAText)
+            },
+            configure: { $0.cacheScope.current = { box.value } }
+        )
+    }
+
+    @Test
+    func aSyncStartedForOneAccountKeepsUsingItAfterTheActiveAccountChanges() async {
+        let (accountA, accountB) = accounts()
+        let box = LockIsolated(accountA)
+        let seen = LockIsolated<Set<String>>([])
+        let run = scopedRun(box: box, seen: seen, base: pinnedStore(["A"]))
+        box.setValue(accountB)
+
+        await run.store.send(.resyncButtonTapped).finish()
+
+        #expect(run.phase == .completed)
+        #expect(seen.value == [accountA])
+    }
+
+    @Test
+    func aDownloadStartedForOneAccountKeepsUsingItAfterTheActiveAccountChanges() async {
+        let (accountA, accountB) = accounts()
+        let box = LockIsolated(accountA)
+        let seen = LockIsolated<Set<String>>([])
+        let run = scopedRun(box: box, seen: seen, base: .inMemory())
+        box.setValue(accountB)
+
+        await run.store.send(.startDownload([folder("A")])).finish()
+
+        #expect(run.phase == .completed)
+        #expect(seen.value == [accountA])
+    }
+
+    private struct HangingSync {
+        let run: Run
+        let started: AsyncStream<Void>
+        let gate: AsyncGate
+        let wasCancelled: LockIsolated<Bool>
+    }
+
+    private func hangingSync(scope: String) -> HangingSync {
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let gate = AsyncGate()
+        let wasCancelled = LockIsolated(false)
+        let run = makeRun(
+            freshState(scope: scope),
+            offline: pinnedStore(["A"]),
+            browse: { _ in throw FilesClientError.offline },
+            configure: {
+                $0.filesClient.browse = { [self] _, path in
+                    startedContinuation.yield()
+                    do {
+                        try await gate.wait()
+                    } catch {
+                        wasCancelled.setValue(true)
+                        throw error
+                    }
+                    return listing([], path: path)
+                }
+            }
+        )
+        return HangingSync(run: run, started: started, gate: gate, wasCancelled: wasCancelled)
+    }
+
+    @Test
+    func leavingAnAccountCancelsItsRunningSyncAndClearsItsProgress() async {
+        let (accountA, _) = accounts()
+        let hanging = hangingSync(scope: accountA)
+
+        let task = hanging.run.store.send(.resyncButtonTapped)
+        var started = hanging.started.makeAsyncIterator()
+        _ = await started.next()
+        #expect(hanging.run.phase == .preparing)
+
+        await hanging.run.store.send(.accountDeactivated(scope: accountA)).finish()
+        await task.finish()
+
+        #expect(hanging.wasCancelled.value)
+        #expect(hanging.run.phase == .idle)
+    }
+
+    @Test
+    func leavingAnotherAccountLeavesThisAccountsSyncRunning() async {
+        let (accountA, accountB) = accounts()
+        let hanging = hangingSync(scope: accountB)
+
+        let task = hanging.run.store.send(.resyncButtonTapped)
+        var started = hanging.started.makeAsyncIterator()
+        _ = await started.next()
+        // The shared progress row is cleared whichever account is left, but this sync is not cancelled.
+        await hanging.run.store.send(.accountDeactivated(scope: accountA)).finish()
+        #expect(hanging.run.phase == .idle)
+
+        hanging.gate.open()
+        await task.finish()
+
+        #expect(!hanging.wasCancelled.value)
+        #expect(hanging.run.phase == .completed)
+    }
+
+    @Test
+    func aSyncStartingOnceBackOnlineClearsTheWaitingNote() async {
+        let state = freshState()
+        state.$progress.withLock { $0.phase = .waitingForNetwork }
+        let store = makeStore(state, hold: BrowseHold(), browse: { [self] path in listing([], path: path) })
+
+        await store.send(.autoSync(force: true)) { $0.$progress.withLock { $0.phase = .idle } }
+    }
+
+    @Test
+    func theWaitingNoteIsNotAnActiveRunSoPinsStayVisible() async {
+        let store = makeStore(
+            hold: BrowseHold(),
+            offline: pinnedStore(["A"]),
+            browse: { [self] path in listing([], path: path) },
+            configure: { $0.connectivity = ConnectivityClient(isOnline: { false }, events: { AsyncStream { _ in } }) }
+        )
+
+        await store.send(.resyncButtonTapped) { $0.$progress.withLock { $0.phase = .waitingForNetwork } }
+
+        #expect(!store.state.progress.isActive)
+        #expect(store.state.progress.fractionComplete == 0)
+    }
+}
