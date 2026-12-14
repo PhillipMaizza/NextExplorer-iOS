@@ -150,8 +150,7 @@ public struct ShareUploadFeature {
                 }
                 state.phase = .checking
                 // This extension's own cookie jar only: the app's active account stays as it is.
-                authClient.useSession(credentials)
-                return .merge(.cancel(id: CancelID.folder), checkConnection(credentials))
+                return .merge(.cancel(id: CancelID.folder), checkConnection(credentials, adoptingSession: true))
 
             case let .sessionLoaded(credentials, defaults):
                 guard let credentials else {

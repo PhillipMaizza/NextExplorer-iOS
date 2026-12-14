@@ -24,9 +24,12 @@ extension ShareUploadFeature {
         }
     }
 
-    func checkConnection(_ credentials: SessionCredentials) -> Effect<Action> {
+    func checkConnection(_ credentials: SessionCredentials, adoptingSession: Bool = false) -> Effect<Action> {
         let authClient = authClient
         return .run { send in
+            if adoptingSession {
+                authClient.useSession(credentials)
+            }
             let check: ConnectionCheck
             do {
                 _ = try await authClient.me(credentials.serverBaseURL)
