@@ -34,9 +34,17 @@ app() {
   esac
 }
 
+# The Release build CI runs: code that only compiles in Debug breaks here and nowhere else.
+release() {
+  xcodebuild build -project NextExplorer.xcodeproj -scheme NextExplorer -configuration Release \
+    -destination 'generic/platform=macOS' -derivedDataPath /tmp/nextplorer-build-release \
+    -skipMacroValidation -skipPackagePluginValidation -onlyUsePackageVersionsFromResolvedFile CODE_SIGNING_ALLOWED=NO
+}
+
 case "${1:-}" in
   checks) checks ;;
   mac-tests) mac_tests ;;
   app) app "${2:-}" ;;
-  *) echo "usage: $0 checks|mac-tests|app ios|ipad|mac" >&2; exit 2 ;;
+  release) release ;;
+  *) echo "usage: $0 checks|mac-tests|app ios|ipad|mac|release" >&2; exit 2 ;;
 esac
