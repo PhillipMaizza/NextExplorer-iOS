@@ -115,7 +115,7 @@ class UITestCase: XCTestCase {
     /// is not re-resolved mid tap (an element coordinate can come back infinite under load).
     func tapCenter(
         of element: XCUIElement,
-        in app: XCUIApplication = XCUIApplication(),
+        in app: XCUIApplication? = nil,
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
@@ -131,7 +131,7 @@ class UITestCase: XCTestCase {
             XCTFail("\(element) has no on screen frame to tap", file: file, line: line)
             return
         }
-        app.coordinate(withNormalizedOffset: .zero)
+        (app ?? XCUIApplication()).coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: frame.midX, dy: frame.midY))
             .tap()
     }
