@@ -322,7 +322,7 @@
     }
 
     private extension LockIsolated where Value == [User] {
-        func replace(_ id: String, orThrow notFound: Error, _ change: @Sendable (User) -> User) throws -> User {
+        func replace(_ id: String, orThrow notFound: any Error, _ change: @Sendable (User) -> User) throws -> User {
             try withValue { list in
                 guard let index = list.firstIndex(where: { $0.id == id }) else { throw notFound }
                 list[index] = change(list[index])

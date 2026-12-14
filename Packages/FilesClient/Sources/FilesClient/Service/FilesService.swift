@@ -143,7 +143,7 @@ struct FilesService: Sendable {
     /// Maps a raw error from the transport layer to a `FilesClientError`, preserving the
     /// `.offline` classification `NetworkClient` already made so callers can fall back to a
     /// cached copy instead of showing a generic network failure.
-    static func mapTransportError(_ error: Error) -> FilesClientError {
+    static func mapTransportError(_ error: any Error) -> FilesClientError {
         switch error as? NetworkError {
         case .offline: .offline
         case .timedOut: .timedOut

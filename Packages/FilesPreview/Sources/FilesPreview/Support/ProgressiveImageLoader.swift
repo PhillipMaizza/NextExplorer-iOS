@@ -106,7 +106,7 @@ enum ProgressiveImageLoader {
             await ClientCertificateChallengeHandler.shared.answer(challenge)
         }
 
-        func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError error: Error?) {
+        func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError error: (any Error)?) {
             if error != nil || hasFailed {
                 continuation.finish()
                 return

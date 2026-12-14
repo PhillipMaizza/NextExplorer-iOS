@@ -6,7 +6,7 @@ import Foundation
 /// bytes down once and both get the result: instead of two transfers racing on the
 /// `moveItem` into the shared slot, where the loser throws a spurious error.
 actor PreviewDownloadCoordinator {
-    private var inFlight: [String: Task<URL, Error>] = [:]
+    private var inFlight: [String: Task<URL, any Error>] = [:]
     private let onJoin: (@Sendable () -> Void)?
 
     /// `onJoin` fires when a call attaches to a transfer already in flight, so tests can wait for the

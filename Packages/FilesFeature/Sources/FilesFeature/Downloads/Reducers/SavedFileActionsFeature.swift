@@ -131,7 +131,7 @@ public struct SavedFileActionsFeature {
         }
     }
 
-    static func localStoreError(_ error: Error) -> FilesClientError {
+    static func localStoreError(_ error: any Error) -> FilesClientError {
         if let filesError = error as? FilesClientError {
             return filesError
         }

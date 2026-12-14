@@ -30,7 +30,7 @@ extension NetworkError {
     /// a handshake the server ended over the client certificate becomes one of the certificate
     /// cases, and everything else keeps its description as `.transport`.
     static func from(
-        _ error: Error,
+        _ error: any Error,
         url: URL? = nil,
         isMutation: Bool = false,
         certificates: ClientCertificateChallengeHandler? = nil,

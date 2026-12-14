@@ -211,7 +211,7 @@ extension ClientCertificateAssetLoader: URLSessionDataDelegate {
         pending[dataTask.taskIdentifier] = entry
     }
 
-    public func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+    public func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         guard let entry = pending.removeValue(forKey: task.taskIdentifier) else { return }
         if let error {
             if (error as? URLError)?.code != .cancelled {
