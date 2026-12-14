@@ -1,8 +1,8 @@
 import ComposableArchitecture
 import CoreGraphics
 import CoreModels
+@testable import FilesArchive
 import FilesClient
-@testable import FilesFeature
 import Foundation
 import ImageIO
 import Testing
@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct ArchivePreviewLoadingTests {
     private let archive = FileItem(
-        name: FilesFeatureTestValue.bundleName,
+        name: TestFile.bundleZip,
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 0,

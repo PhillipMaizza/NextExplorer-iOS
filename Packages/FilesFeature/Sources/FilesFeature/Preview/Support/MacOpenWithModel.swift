@@ -3,6 +3,7 @@
     import ComposableArchitecture
     import CoreModels
     import FilesClient
+    import FilesSupport
     import Localization
     import NXTFoundation
     import PDFKit

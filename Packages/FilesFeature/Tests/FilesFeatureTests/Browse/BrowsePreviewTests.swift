@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+@testable import FilesArchive
 import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport

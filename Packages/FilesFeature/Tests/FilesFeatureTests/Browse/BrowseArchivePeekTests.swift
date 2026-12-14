@@ -3,6 +3,7 @@ import FilesSupportTestSupport
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
+    @testable import FilesArchive
     import FilesClient
     @testable import FilesFeature
     import Foundation

@@ -18,12 +18,24 @@ private enum Constants {
 /// A file shown by what it is rather than its content, for a file with no viewer: its icon, name,
 /// type and size centered, then an optional note and button. The unsupported file screen and the
 /// gallery's archive page use it.
-struct FileSummaryView<Action: View>: View {
+public struct FileSummaryView<Action: View>: View {
     let item: FileItem
     var message: String?
     /// When set, an audio file shows its cover art (when its tags carry one) in place of the icon.
     var artworkServerURL: URL?
     @ViewBuilder var action: () -> Action
+
+    public init(
+        item: FileItem,
+        message: String? = nil,
+        artworkServerURL: URL? = nil,
+        @ViewBuilder action: @escaping () -> Action
+    ) {
+        self.item = item
+        self.message = message
+        self.artworkServerURL = artworkServerURL
+        self.action = action
+    }
 
     @ViewBuilder
     private var icon: some View {
@@ -46,7 +58,7 @@ struct FileSummaryView<Action: View>: View {
         }
     }
 
-    var body: some View {
+    public var body: some View {
         VStack(spacing: Constants.contentSpacing) {
             Spacer()
 
@@ -78,14 +90,14 @@ struct FileSummaryView<Action: View>: View {
     }
 }
 
-extension FileItem {
+public extension FileItem {
     /// The file's type as a preview names it: its extension in capitals, or "File" without one.
     var previewTypeText: String {
         kind.isEmpty ? L10n.UnsupportedPreview.genericType : kind.uppercased()
     }
 }
 
-extension FileSummaryView where Action == EmptyView {
+public extension FileSummaryView where Action == EmptyView {
     init(item: FileItem, message: String?) {
         self.init(item: item, message: message) { EmptyView() }
     }

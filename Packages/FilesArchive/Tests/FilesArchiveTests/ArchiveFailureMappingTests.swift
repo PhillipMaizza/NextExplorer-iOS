@@ -1,6 +1,6 @@
+@testable import FilesArchive
 import FilesArchiveReader
 import FilesClient
-@testable import FilesFeature
 import Foundation
 import Localization
 import Testing

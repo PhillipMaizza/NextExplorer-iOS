@@ -1,4 +1,5 @@
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// Full screen preview for a staged file, opened from its row thumbnail. Goes through

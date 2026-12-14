@@ -4,7 +4,6 @@
     import DesignSystem
     import FilesClient
     import FilesSupport
-    import FolderPickerFeature
     import Localization
     import SampleData
     import SwiftUI
@@ -22,8 +21,19 @@
         }
     }
 
-    struct ArchiveBrowserView: View {
+    public struct ArchiveEntryContent {
+        public let item: FileItem
+        public let fileURL: URL
+        public let serverURL: URL
+        public let text: ArchiveEntryText
+        public let loadText: (Bool) async -> Void
+        public let resolveAsset: @MainActor (String) async -> URL?
+        public let onDismiss: () -> Void
+    }
+
+    public struct ArchiveBrowserView<EntryPreview: View>: View {
         let onDismiss: () -> Void
+        @ViewBuilder let entryPreview: (ArchiveEntryContent) -> EntryPreview
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
@@ -36,12 +46,23 @@
             store.serverURL
         }
 
-        init(store: StoreOf<ArchiveBrowserFeature>, onDismiss: @escaping () -> Void) {
+        init(
+            store: StoreOf<ArchiveBrowserFeature>,
+            onDismiss: @escaping () -> Void,
+            @ViewBuilder entryPreview: @escaping (ArchiveEntryContent) -> EntryPreview
+        ) {
             self.onDismiss = onDismiss
+            self.entryPreview = entryPreview
             _store = State(initialValue: store)
         }
 
-        init(item: FileItem, serverURL: URL, localFileURL: URL? = nil, onDismiss: @escaping () -> Void) {
+        public init(
+            item: FileItem,
+            serverURL: URL,
+            localFileURL: URL? = nil,
+            onDismiss: @escaping () -> Void,
+            @ViewBuilder entryPreview: @escaping (ArchiveEntryContent) -> EntryPreview
+        ) {
             self.init(
                 store: Store(
                     initialState: ArchiveBrowserFeature.State(
@@ -50,7 +71,8 @@
                         localFileURL: localFileURL
                     )
                 ) { ArchiveBrowserFeature() },
-                onDismiss: onDismiss
+                onDismiss: onDismiss,
+                entryPreview: entryPreview
             )
         }
 
@@ -69,7 +91,7 @@
             )
         }
 
-        var body: some View {
+        public var body: some View {
             NavigationStack {
                 content
                     .backgroundGradient()
@@ -79,7 +101,7 @@
             }
             .dsToast($toastMessage)
             .fullScreenCover(item: openedPreview) { preview in
-                ArchiveEntryPreviewView(
+                entryPreview(ArchiveEntryContent(
                     item: preview.item,
                     fileURL: preview.fileURL,
                     serverURL: serverURL,
@@ -92,7 +114,7 @@
                         return store.entry?.assets[relativePath]
                     },
                     onDismiss: { store.send(.backButtonTapped) }
-                )
+                ))
             }
             .onChange(of: entryFailure) { _, failure in
                 guard let failure else { return }
@@ -175,6 +197,6 @@
             item: FileItem(name: "bundle.zip", path: "", dateModified: Date(), size: 0, kind: "zip"),
             serverURL: SampleServer.url,
             onDismiss: {}
-        )
+        ) { _ in EmptyView() }
     }
 #endif

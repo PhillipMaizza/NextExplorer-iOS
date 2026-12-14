@@ -2,24 +2,36 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
-    import FilesSettings
     import FilesSupport
     import Localization
     import SampleData
     import SwiftUI
 
-    enum ArchivePeekExtract {
+    public enum ArchivePeekExtract {
         case hidden
         case available(([String]?) -> Void)
         case needsServer(String)
     }
 
-    struct ArchivePeekCard: View {
+    public struct ArchivePeekCard<OpenWith: View>: View {
         let store: StoreOf<ArchiveBrowserFeature>
         let extract: ArchivePeekExtract
+        @ViewBuilder let openWith: (ArchiveBrowserFeature.Source) -> OpenWith
         let onClose: () -> Void
 
         @FocusState private var focusedKey: String?
+
+        public init(
+            store: StoreOf<ArchiveBrowserFeature>,
+            extract: ArchivePeekExtract,
+            @ViewBuilder openWith: @escaping (ArchiveBrowserFeature.Source) -> OpenWith,
+            onClose: @escaping () -> Void
+        ) {
+            self.store = store
+            self.extract = extract
+            self.openWith = openWith
+            self.onClose = onClose
+        }
 
         private var focusKey: String {
             store.entry?.path ?? store.path.joined(separator: "/")
@@ -29,7 +41,7 @@
             store.entry.flatMap { opened in store.files.first { $0.path == opened.path } }
         }
 
-        var body: some View {
+        public var body: some View {
             VStack(spacing: .zero) {
                 header
                 content
@@ -114,6 +126,7 @@
                     files: store.files,
                     text: entry.text,
                     loadText: { await store.send(.textRequested(rendersMarkdown: false)).finish() },
+                    openWith: openWith,
                     onStep: { store.send(.stepped($0)) },
                     onPick: { store.send(.fileOpened($0)) }
                 )
@@ -136,16 +149,8 @@
 
         private func unreadable(_ message: String) -> some View {
             FileSummaryView(item: store.archive, message: message) {
-                MacOpenWithSplitButton(source: openSource)
+                openWith(store.source)
                     .fixedSize()
-            }
-        }
-
-        private var openSource: SystemShareSource {
-            switch store.source {
-            case .server: .remote(store.archive, serverURL: store.serverURL)
-            case let .local(url): .local(url)
-            case .unresolved: .unavailable
             }
         }
 
@@ -254,6 +259,7 @@
                 ArchiveBrowserFeature()
             },
             extract: .available { _ in },
+            openWith: { _ in EmptyView() },
             onClose: {}
         )
         .padding(MacPeekMetrics.margin)
@@ -275,7 +281,8 @@
         state.phase = .loaded
         return ArchivePeekCard(
             store: Store(initialState: state) { EmptyReducer() },
-            extract: .needsServer(ServerFeatureRequirement.archives.neededVersion),
+            extract: .needsServer(ServerFeatureRequirement.archives.minimumVersion.description),
+            openWith: { _ in EmptyView() },
             onClose: {}
         )
         .padding(MacPeekMetrics.margin)
@@ -292,6 +299,7 @@
         return ArchivePeekCard(
             store: Store(initialState: state) { EmptyReducer() },
             extract: .hidden,
+            openWith: { _ in EmptyView() },
             onClose: {}
         )
         .padding(MacPeekMetrics.margin)

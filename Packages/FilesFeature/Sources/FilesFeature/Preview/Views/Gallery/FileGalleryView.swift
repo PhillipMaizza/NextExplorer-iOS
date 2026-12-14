@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesArchive
 import FilesSupport
 import NXTSwiftUI
 import SampleData
@@ -209,7 +210,7 @@ struct FileGalleryView: View {
                             item: opened,
                             serverURL: serverURL,
                             onDismiss: { store.send(.preview(.gallery(.itemOpened(nil)))) }
-                        )
+                        ) { ArchiveEntryPreviewView($0) }
                     } else {
                         QuickLookCover(
                             item: opened,

@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import SwiftUI
 
 /// Full screen container for non streamable files (images, PDFs, documents, ...): shows a

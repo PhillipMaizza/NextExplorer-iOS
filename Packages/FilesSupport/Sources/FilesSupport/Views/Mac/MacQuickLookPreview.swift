@@ -6,23 +6,23 @@
 
     /// macOS counterpart of the `QLPreviewController` wrapper. `QLPreviewView` renders one item
     /// at a time, so paging between several URLs is driven here with the arrow keys.
-    struct QuickLookPreview: View {
+    public struct QuickLookPreview: View {
         let urls: [URL]
         var onIndexChange: (@MainActor (Int) -> Void)?
 
         @State private var index: Int
 
-        init(urls: [URL], initialIndex: Int = 0, onIndexChange: (@MainActor (Int) -> Void)? = nil) {
+        public init(urls: [URL], initialIndex: Int = 0, onIndexChange: (@MainActor (Int) -> Void)? = nil) {
             self.urls = urls
             self.onIndexChange = onIndexChange
             _index = State(initialValue: urls.indices.contains(initialIndex) ? initialIndex : 0)
         }
 
-        init(url: URL) {
+        public init(url: URL) {
             self.init(urls: [url])
         }
 
-        var body: some View {
+        public var body: some View {
             let url = urls.indices.contains(index) ? urls[index] : nil
             Group {
                 if let url, UTType(filenameExtension: url.pathExtension)?.conforms(to: .svg) == true {

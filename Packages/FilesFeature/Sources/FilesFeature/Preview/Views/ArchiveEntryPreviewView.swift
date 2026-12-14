@@ -2,6 +2,7 @@
     import AppStorageKeys
     import CoreModels
     import DesignSystem
+    import FilesArchive
     import FilesTextViewer
     import Localization
     import SwiftUI
@@ -31,7 +32,9 @@
             } else if item.isBrowsableArchive {
                 // A nested .zip/.rar: browse the already-extracted local file in place, rather than
                 // falling through to the text viewer and showing its raw bytes.
-                ArchiveBrowserView(item: item, serverURL: serverURL, localFileURL: fileURL, onDismiss: onDismiss)
+                ArchiveBrowserView(item: item, serverURL: serverURL, localFileURL: fileURL, onDismiss: onDismiss) {
+                    ArchiveEntryPreviewView($0)
+                }
             } else if item.isImage || item.isRawImage, !item.isSVG {
                 ArchiveImagePreviewView(
                     fileName: item.name,
@@ -59,6 +62,20 @@
                     onDismiss: onDismiss
                 )
             }
+        }
+    }
+
+    extension ArchiveEntryPreviewView {
+        init(_ content: ArchiveEntryContent) {
+            self.init(
+                item: content.item,
+                fileURL: content.fileURL,
+                serverURL: content.serverURL,
+                text: content.text,
+                loadText: content.loadText,
+                resolveAsset: content.resolveAsset,
+                onDismiss: content.onDismiss
+            )
         }
     }
 

@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import CoreModels
+@testable import FilesArchive
 import FilesClient
-@testable import FilesFeature
 import Foundation
 import Localization
 import NetworkClient
@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct ArchiveBrowserFeatureTests {
     private let archive = FileItem(
-        name: FilesFeatureTestValue.bundleName,
+        name: TestFile.bundleZip,
         path: TestFolder.files,
         dateModified: MockDate.date,
         size: 0,
@@ -88,7 +88,7 @@ struct ArchiveBrowserFeatureTests {
 
     @Test("A server too old to browse archives downloads the archive and reads it on the Mac")
     func olderServerReadsLocally() async {
-        let downloaded = URL(fileURLWithPath: "/tmp/\(FilesFeatureTestValue.bundleName)")
+        let downloaded = URL(fileURLWithPath: "/tmp/\(TestFile.bundleZip)")
         let store = store {
             $0.filesClient.serverFeatures = { _ in ServerFeatures() }
             $0.filesClient.downloadRawFile = { _, _ in downloaded }
@@ -215,6 +215,29 @@ struct ArchiveBrowserFeatureTests {
         await store.receive(\.levelResponse) { $0.phase = .failed(L10n.Archive.passwordProtected) }
     }
 
+    @Test("Retry after a listing fails lists the archive again")
+    func retryListsAgain() async {
+        let hasFailed = LockIsolated(false)
+        let store = store {
+            $0.filesClient.listArchive = { [root] _, _, inside in
+                guard hasFailed.value else {
+                    hasFailed.setValue(true)
+                    throw FilesClientError.server(statusCode: HTTPStatus.conflict.rawValue)
+                }
+                return ArchiveListing(inside: inside, entries: root)
+            }
+        }
+
+        await store.send(.task) { $0.phase = .loading }
+        await store.receive(\.sourceResolved.success) { $0.source = .server }
+        await store.receive(\.levelResponse) { $0.phase = .failed(L10n.Archive.passwordProtected) }
+        await store.send(.retryButtonTapped) { $0.phase = .loading }
+        await store.receive(\.levelResponse) {
+            $0.levels[""] = root
+            $0.phase = .loaded
+        }
+    }
+
     @Test("Extract takes the whole archive at the top, the folder inside it, or the open file")
     func extractPathsFollowWhereYouAre() {
         var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
@@ -230,6 +253,6 @@ struct ArchiveBrowserFeatureTests {
         var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
         state.path = [SampleName.photos]
         state.entry = .init(path: inPhotos.path, phase: .loading)
-        #expect(state.crumbs == [FilesFeatureTestValue.bundleName, SampleName.photos, TestFile.aPhoto])
+        #expect(state.crumbs == [TestFile.bundleZip, SampleName.photos, TestFile.aPhoto])
     }
 }

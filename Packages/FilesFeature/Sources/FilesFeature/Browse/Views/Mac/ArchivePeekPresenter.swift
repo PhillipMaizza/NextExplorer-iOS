@@ -1,6 +1,7 @@
 #if os(macOS)
     import ComposableArchitecture
     import CoreModels
+    import FilesArchive
     import SwiftUI
 
     struct ArchivePeekPresenter: ViewModifier {
@@ -43,8 +44,21 @@
             } else {
                 .hidden
             }
-            let card = ArchivePeekCard(store: child, extract: extract, onClose: dismiss)
+            let card = ArchivePeekCard(store: child, extract: extract, openWith: { source in
+                MacOpenWithSplitButton(source: shareSource(source, of: child))
+            }, onClose: dismiss)
             host?.show(card, owner: owner, onClose: dismiss)
+        }
+
+        private func shareSource(
+            _ source: ArchiveBrowserFeature.Source,
+            of child: StoreOf<ArchiveBrowserFeature>
+        ) -> SystemShareSource {
+            switch source {
+            case .server: .remote(child.archive, serverURL: child.serverURL)
+            case let .local(url): .local(url)
+            case .unresolved: .unavailable
+            }
         }
     }
 #endif

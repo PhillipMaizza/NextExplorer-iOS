@@ -1,5 +1,5 @@
 [
-  "Packages/FilesFeature/Sources/FilesFeature/Archive/Views/Mac/ArchivePeekCard.swift",
+  "Packages/FilesArchive/Sources/FilesArchive/Views/Mac/ArchivePeekCard.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/BrowseFilterChipRow.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/BrowseItemRows.swift",
   "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/BrowseSearchHeaderExtras.swift",

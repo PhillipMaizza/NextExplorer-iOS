@@ -6,12 +6,13 @@
     import Localization
     import SwiftUI
 
-    struct ArchivePeekStage: View {
+    struct ArchivePeekStage<OpenWith: View>: View {
         let file: ArchiveListingEntry
         let phase: ArchiveBrowserFeature.OpenedEntry.Phase
         let files: [ArchiveListingEntry]
         var text = ArchiveEntryText.loading
         var loadText: () async -> Void = {}
+        @ViewBuilder let openWith: (ArchiveBrowserFeature.Source) -> OpenWith
         let onStep: (Int) -> Void
         let onPick: (ArchiveListingEntry) -> Void
 
@@ -45,7 +46,13 @@
             case let .failed(message):
                 FileSummaryView(item: file.fileItem, message: message)
             case let .loaded(url):
-                ArchiveEntryBody(item: file.fileItem, fileURL: url, text: text, loadText: loadText)
+                ArchiveEntryBody(
+                    item: file.fileItem,
+                    fileURL: url,
+                    text: text,
+                    loadText: loadText,
+                    openWith: openWith
+                )
             }
         }
 
@@ -81,11 +88,12 @@
         }
     }
 
-    struct ArchiveEntryBody: View {
+    struct ArchiveEntryBody<OpenWith: View>: View {
         let item: FileItem
         let fileURL: URL
         let text: ArchiveEntryText
         let loadText: () async -> Void
+        @ViewBuilder let openWith: (ArchiveBrowserFeature.Source) -> OpenWith
 
         private var isText: Bool {
             PreviewKind(item) == .text && item.size <= PreviewKind.maxTextBytes
@@ -102,7 +110,7 @@
         var body: some View {
             if item.isUnsupportedForPreview || item.isArchive {
                 FileSummaryView(item: item, message: nil) {
-                    MacOpenWithSplitButton(source: .local(fileURL))
+                    openWith(.local(fileURL))
                         .fixedSize()
                 }
             } else if isText {
@@ -127,8 +135,15 @@
 
     #Preview("Loading") {
         let file = ArchiveListingEntry(path: "cover.jpg", name: "cover.jpg", isDirectory: false, size: 820_000)
-        ArchivePeekStage(file: file, phase: .loading, files: [file], onStep: { _ in }, onPick: { _ in })
-            .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
+        ArchivePeekStage(
+            file: file,
+            phase: .loading,
+            files: [file],
+            openWith: { _ in EmptyView() },
+            onStep: { _ in },
+            onPick: { _ in }
+        )
+        .frame(width: MacPeekMetrics.previewWidth, height: MacPeekMetrics.previewHeight)
     }
 
     #Preview("Failed") {
@@ -138,6 +153,7 @@
             file: file,
             phase: .failed(L10n.Archive.entryEncrypted),
             files: [file, other],
+            openWith: { _ in EmptyView() },
             onStep: { _ in },
             onPick: { _ in }
         )
@@ -150,6 +166,7 @@
             file: file,
             phase: .loaded(URL(fileURLWithPath: "/System/Library/CoreServices/SystemVersion.plist")),
             files: [file],
+            openWith: { _ in EmptyView() },
             onStep: { _ in },
             onPick: { _ in }
         )

@@ -11,16 +11,16 @@ import NetworkClient
 public struct ArchiveBrowserFeature {
     @ObservableState
     public struct State: Equatable, Sendable {
-        let archive: FileItem
-        let serverURL: URL
-        var source: Source
+        public let archive: FileItem
+        public let serverURL: URL
+        public var source: Source
         var path: [String] = []
         var levels: [String: [ArchiveListingEntry]] = [:]
         var phase: DataPhase = .idle
         var entry: OpenedEntry?
         var thumbnails: [String: ArchiveThumbnail] = [:]
 
-        init(archive: FileItem, serverURL: URL, localFileURL: URL? = nil) {
+        public init(archive: FileItem, serverURL: URL, localFileURL: URL? = nil) {
             self.archive = archive
             self.serverURL = serverURL
             source = localFileURL.map(Source.local) ?? .unresolved
@@ -113,6 +113,8 @@ public struct ArchiveBrowserFeature {
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.archiveReader) var archiveReader
     @Dependency(\.sessionScratchStore) var sessionScratchStore
+
+    public init() {}
 
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
@@ -248,7 +250,7 @@ public struct ArchiveBrowserFeature {
         }
     }
 
-    static func release<A>(_ source: Source) -> Effect<A> {
+    public static func release<A>(_ source: Source) -> Effect<A> {
         @Dependency(\.archiveReader) var archiveReader
         guard case let .local(url) = source else { return .none }
         return .run { _ in await archiveReader.release(url) }

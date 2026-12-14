@@ -2,6 +2,7 @@ import AppStorageKeys
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesArchive
 import FilesClient
 import FilesPermissions
 import FilesSettings
