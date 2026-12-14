@@ -20,7 +20,7 @@
         }
 
         private func contextMenuOffers(_ title: String, in app: XCUIApplication) -> Bool {
-            contextMenuItems(title, in: app).matching(NSPredicate(format: "enabled == true")).count > 0
+            contextMenuItems(title, in: app).matching(NSPredicate(format: "enabled == true")).firstMatch.exists
         }
 
         // MARK: Browse
