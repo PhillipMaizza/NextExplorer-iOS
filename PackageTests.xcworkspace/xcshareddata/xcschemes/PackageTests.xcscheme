@@ -448,6 +448,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSharedTests"
+               BuildableName = "FilesSharedTests"
+               BlueprintName = "FilesSharedTests"
+               ReferencedContainer = "container:Packages/FilesShared">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "FilesSpotlightTests"
                BuildableName = "FilesSpotlightTests"
                BlueprintName = "FilesSpotlightTests"
@@ -828,6 +842,16 @@
                BuildableName = "FilesShareLinksTests"
                BlueprintName = "FilesShareLinksTests"
                ReferencedContainer = "container:Packages/FilesShareLinks">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "FilesSharedTests"
+               BuildableName = "FilesSharedTests"
+               BlueprintName = "FilesSharedTests"
+               ReferencedContainer = "container:Packages/FilesShared">
             </BuildableReference>
          </TestableReference>
          <TestableReference

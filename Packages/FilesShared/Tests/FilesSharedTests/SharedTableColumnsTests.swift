@@ -1,7 +1,7 @@
 #if os(macOS)
     import CoreGraphics
     import DesignSystem
-    @testable import FilesFeature
+    @testable import FilesShared
     import FilesSupport
     import Testing
 

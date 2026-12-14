@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesSettings
+import FilesShared
 import Foundation
 import Localization
 import NetworkClient

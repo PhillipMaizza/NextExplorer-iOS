@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesSettings
+import FilesShared
 import FilesSpotlight
 import FilesSupport
 import FilesTrash

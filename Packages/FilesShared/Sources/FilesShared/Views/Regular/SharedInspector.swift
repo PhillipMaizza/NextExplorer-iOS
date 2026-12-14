@@ -19,6 +19,7 @@ struct SharedInspector: View {
     var selectedShareID: Share.ID?
     var onSelectShare: (Share.ID) -> Void = { _ in }
     var onOpen: (Share) -> Void = { _ in }
+    let filePreview: SharedFilePreview
     let onToast: (DSToastMessage) -> Void
 
     private var previewItem: FileItem? {
@@ -111,9 +112,9 @@ struct SharedInspector: View {
 
     private var header: some View {
         Group {
-            if let previewItem, let kind = InspectorPreview.Kind(previewItem) {
+            if let previewItem, let preview = filePreview(previewItem, store.serverURL) {
                 VStack(alignment: .leading, spacing: .space16) {
-                    InspectorPreview(item: previewItem, kind: kind, serverURL: store.serverURL)
+                    preview
                         .frame(maxWidth: .infinity)
                         .frame(height: InspectorMetrics.pictureHeight)
                         .background(Color.regularRow)
@@ -229,6 +230,7 @@ private func inspectorPreview(
                 segment: segment,
                 item: item,
                 selectedShareID: shareID,
+                filePreview: { _, _ in nil },
                 onToast: { _ in }
             )
             .frame(width: InspectorMetrics.width)

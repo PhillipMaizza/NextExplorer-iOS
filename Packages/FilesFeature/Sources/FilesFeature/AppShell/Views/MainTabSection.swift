@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesSettings
+import FilesShared
 import FilesTrash
 import SampleData
 import SwiftUI
@@ -16,7 +17,7 @@ struct MainTabSection: View {
         case .favorites:
             FavoritesView(store: store.scope(state: \.favorites, action: \.favorites))
         case .shared:
-            SharedView(
+            SharedTabView(
                 store: store.scope(state: \.shared, action: \.shared),
                 folders: store.scope(state: \.sharedBrowse, action: \.sharedBrowse)
             )

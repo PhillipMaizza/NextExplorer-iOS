@@ -1,7 +1,7 @@
 import FilesClient
 import Foundation
 
-extension JSONCacheStore {
+public extension JSONCacheStore {
     /// A cache that holds one saved entry, stamped with `fetchedAt` the way a real store stamps the
     /// write time, so a test can assert the offline "saved copy" date without reading the clock.
     static func seeded(_ value: some Encodable, forKey key: String, fetchedAt: Date) throws -> JSONCacheStore {

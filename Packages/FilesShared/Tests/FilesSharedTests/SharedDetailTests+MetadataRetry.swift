@@ -1,7 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-@testable import FilesFeature
+@testable import FilesShared
 import FilesShareLinks
 import Foundation
 import Testing

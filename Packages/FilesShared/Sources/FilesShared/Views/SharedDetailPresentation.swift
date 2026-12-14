@@ -8,6 +8,7 @@
         @Bindable var store: StoreOf<SharedFeature>
         @Binding var toast: DSToastMessage?
         var isRootVisible = true
+        let filePreview: SharedFilePreview
         @Environment(\.isRegularLayout) private var isRegularLayout
 
         private var detailBinding: Binding<SharedFeature.Detail?> {
@@ -38,6 +39,7 @@
                                 selectedShareID: detail.pushedShareID,
                                 onSelectShare: { store.send(.detailShareSelected($0)) },
                                 onOpen: { store.send(.openButtonTapped($0)) },
+                                filePreview: filePreview,
                                 onToast: { toast = $0 }
                             )
                         }

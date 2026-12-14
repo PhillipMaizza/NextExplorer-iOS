@@ -1,9 +1,10 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
-@testable import FilesFeature
+@testable import FilesShared
 import FilesShareLinks
 @testable import FilesSupport
+import FilesSupportTestSupport
 import Foundation
 import Localization
 import Testing
@@ -20,7 +21,7 @@ struct SharedFeatureTests {
             shareToken: "tok\(id)",
             ownerId: byMe ? "me" : TestValue.other,
             sourcePath: byMe ? "Documents/Report.pdf" : nil,
-            sourceName: byMe ? nil : FilesFeatureTestValue.reportName,
+            sourceName: byMe ? nil : TestFile.capitalReportPDF,
             isDirectory: false,
             accessMode: .readonly,
             sharingType: .anyone,

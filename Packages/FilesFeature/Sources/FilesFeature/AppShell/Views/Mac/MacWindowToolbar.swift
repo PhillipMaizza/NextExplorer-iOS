@@ -1,6 +1,7 @@
 #if os(macOS)
     import CoreModels
     import DesignSystem
+    import FilesShared
     import FilesSupport
     import Localization
     import SwiftUI
@@ -98,8 +99,6 @@
 
     extension FocusedValues {
         @Entry var uploadToVisibleFolder: UploadToVisibleFolderAction?
-        /// Shared's By me or With me, published while Shared is on show.
-        @Entry var sharedSegment: Binding<SharedFeature.Segment>?
     }
 
     #Preview("Upload, Refresh and Search") {

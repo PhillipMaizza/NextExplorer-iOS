@@ -14,12 +14,36 @@ private enum Constants {
     static let segmentedControlBottomPadding: CGFloat = .space12
 }
 
-struct SharedView: View {
+#if os(macOS)
+    public extension FocusedValues {
+        /// Shared's By me or With me, published while Shared is on show.
+        @Entry var sharedSegment: Binding<SharedFeature.Segment>?
+    }
+#endif
+
+public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
     @Bindable var store: StoreOf<SharedFeature>
-    var folders: StoreOf<BrowseTabFeature>?
+    private let isFolderRootVisible: Bool
+    private let folderStack: FolderStack
+    private let filePreview: SharedFilePreview
+    private let peek: @MainActor (SharedPeekRequest) -> Peek
     @State private var toastMessage: DSToastMessage?
     @State private var isSortSheetPresented = false
     @Environment(\.isRegularLayout) private var isRegularLayout
+
+    public init(
+        store: StoreOf<SharedFeature>,
+        isFolderRootVisible: Bool,
+        folderStack: FolderStack,
+        filePreview: @escaping SharedFilePreview,
+        peek: @escaping @MainActor (SharedPeekRequest) -> Peek
+    ) {
+        self.store = store
+        self.isFolderRootVisible = isFolderRootVisible
+        self.folderStack = folderStack
+        self.filePreview = filePreview
+        self.peek = peek
+    }
 
     /// Drives both the segmented control and the paged `TabView`. A tap on the control and a
     /// swipe between pages land on the same reducer action; `withAnimation` gives the tap the
@@ -38,13 +62,16 @@ struct SharedView: View {
         )
     }
 
-    var body: some View {
-        stack
+    public var body: some View {
+        page
+            .paneContentInset()
+            .modifier(folderStack)
         #if os(iOS)
             .modifier(SharedDetailPresentation(
                 store: store,
                 toast: $toastMessage,
-                isRootVisible: folders?.path.isEmpty ?? true
+                isRootVisible: isFolderRootVisible,
+                filePreview: filePreview
             ))
         #endif
             .tint(Color.accent)
@@ -65,19 +92,12 @@ struct SharedView: View {
         }
     }
 
-    @ViewBuilder
-    private var stack: some View {
-        if let folders {
-            SharedFolderStack(store: folders) { page.paneContentInset() }
-        } else {
-            NavigationStack { page.paneContentInset() }
-        }
-    }
-
     private var page: some View {
         VStack(spacing: 0) {
             #if os(macOS)
-                MacSharedContent(store: store, onToast: { toastMessage = $0 }) { paneHeader }
+                MacSharedContent(store: store, filePreview: filePreview, peek: peek, onToast: { toastMessage = $0 }) {
+                    paneHeader
+                }
             #else
                 if isRegularLayout {
                     paneHeader
@@ -176,22 +196,9 @@ struct SharedView: View {
     }
 }
 
-private struct SharedFolderStack<Root: View>: View {
-    @Bindable var store: StoreOf<BrowseTabFeature>
-    @ViewBuilder let root: () -> Root
-
-    var body: some View {
-        NavigationStack(path: $store.scope(state: \.path, action: \.path)) {
-            root()
-        } destination: { screen in
-            BrowseContentView(store: screen)
-                .hidesSystemBackOnMac()
-        }
-        .platformAccentTint()
-        .instantPushOnMac(depth: store.path.count)
-        #if os(iOS)
-            .modifier(PadFolderInspector(screen: store.pushedFolder))
-        #endif
+private struct PreviewFolderStack: ViewModifier {
+    func body(content: Content) -> some View {
+        NavigationStack { content }
     }
 }
 
@@ -206,9 +213,15 @@ private func sharedPreview(
     mutateState(&state)
     var client = FilesClient.previewValue
     configureClient(&client)
-    return SharedView(store: Store(initialState: state) { SharedFeature() } withDependencies: {
-        $0.filesClient = client
-    })
+    return SharedView(
+        store: Store(initialState: state) { SharedFeature() } withDependencies: {
+            $0.filesClient = client
+        },
+        isFolderRootVisible: true,
+        folderStack: PreviewFolderStack(),
+        filePreview: { _, _ in nil },
+        peek: { _ in EmptyModifier() }
+    )
 }
 
 #Preview("By me: content") {

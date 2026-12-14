@@ -10,8 +10,10 @@ import FilesShareLinks
     /// The Mac Shared screen under the toolbar: the people strip, the outline table and the
     /// inspector beside the selected item. The inspector follows the selection: selecting one row
     /// shows it, deselecting (empty space, ⌘ click or Escape) hides it.
-    struct MacSharedContent<Header: View>: View {
+    struct MacSharedContent<Header: View, Peek: ViewModifier>: View {
         let store: StoreOf<SharedFeature>
+        let filePreview: SharedFilePreview
+        let peek: @MainActor (SharedPeekRequest) -> Peek
         let onToast: (DSToastMessage) -> Void
         @ViewBuilder let header: () -> Header
 
@@ -47,6 +49,7 @@ import FilesShareLinks
                     selection: $selection,
                     isPeeking: $isPeeking,
                     onOpen: open,
+                    peek: peek,
                     onToast: onToast
                 )
                 .id(segment)
@@ -60,6 +63,7 @@ import FilesShareLinks
                         selectedShareID: selectedShareID,
                         onSelectShare: { selection = [.share($0, item: item.id)] },
                         onOpen: open,
+                        filePreview: filePreview,
                         onToast: onToast
                     )
                 }
@@ -105,7 +109,12 @@ import FilesShareLinks
         mutate: (inout SharedFeature.State) -> Void = { _ in }
     ) -> some View {
         sharedPanePreview(segment, mutate: mutate) { store in
-            MacSharedContent(store: store, onToast: { _ in }) {
+            MacSharedContent(
+                store: store,
+                filePreview: { _, _ in nil },
+                peek: { _ in EmptyModifier() },
+                onToast: { _ in }
+            ) {
                 PaneHeader(title: L10n.Shared.navigationTitle, inset: PaneInset.sectionHeader)
             }
         }

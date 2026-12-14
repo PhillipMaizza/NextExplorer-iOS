@@ -14,12 +14,13 @@ import FilesShareLinks
     /// One Shared segment as a Mac outline table grouped by item: an item with several shares opens
     /// to a row per share. Every column sorts, items and their shares alike. Right click and Delete
     /// act on one share you own; With me stays read only, as on iOS and the web.
-    struct MacSharedTable: View {
+    struct MacSharedTable<Peek: ViewModifier>: View {
         let store: StoreOf<SharedFeature>
         let segment: SharedFeature.Segment
         @Binding var selection: Set<SharedTableRow.ID>
         @Binding var isPeeking: Bool
         let onOpen: (Share) -> Void
+        let peek: @MainActor (SharedPeekRequest) -> Peek
         let onToast: (DSToastMessage) -> Void
 
         /// Sorted here by the columns: By me by name, With me newest received first.
@@ -35,6 +36,7 @@ import FilesShareLinks
             selection: Binding<Set<SharedTableRow.ID>>,
             isPeeking: Binding<Bool>,
             onOpen: @escaping (Share) -> Void,
+            peek: @escaping @MainActor (SharedPeekRequest) -> Peek,
             onToast: @escaping (DSToastMessage) -> Void
         ) {
             self.store = store
@@ -42,6 +44,7 @@ import FilesShareLinks
             _selection = selection
             _isPeeking = isPeeking
             self.onOpen = onOpen
+            self.peek = peek
             self.onToast = onToast
             _sortOrder = State(initialValue: SharedTableColumns.Column.defaultSortOrder(isByMe: segment == .byMe))
         }
@@ -86,23 +89,18 @@ import FilesShareLinks
                 .onChange(of: Self.allIDs(of: rows)) { _, ids in
                     selection.formIntersection(ids)
                 }
-                .modifier(MacItemPeek(
+                .modifier(peek(SharedPeekRequest(
                     item: selection.count == 1 ? peekItem(for: selection.first, in: rows) : nil,
                     items: rows.compactMap { peekItem(for: $0.id, in: rows) },
                     isPeeking: $isPeeking,
                     serverURL: store.serverURL,
-                    shouldShowThumbnails: true,
-                    showsHiddenFiles: false,
-                    size: { $0.isDirectory || $0.size == .zero ? nil : $0.size },
+                    isListFocused: $isFocused,
                     onSelect: { item in
                         guard let row = rows.first(where: { peekItem(for: $0.id, in: rows)?.id == item.id })
                         else { return }
                         selection = [row.id]
-                    },
-                    showsMore: false,
-                    isListFocused: $isFocused,
-                    more: { _ in EmptyView() }
-                ))
+                    }
+                )))
                 .sharedListStates(store: store, model: model, segment: segment)
         }
 
@@ -240,6 +238,7 @@ import FilesShareLinks
                 selection: .constant([]),
                 isPeeking: .constant(false),
                 onOpen: { _ in },
+                peek: { _ in EmptyModifier() },
                 onToast: { _ in }
             )
         }

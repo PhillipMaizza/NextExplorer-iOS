@@ -66,3 +66,5 @@ extension SharedFeature.State {
         deletingIDs.contains(share.id)
     }
 }
+
+extension SharedFeature.SortOption: SortChoice {}

@@ -1,6 +1,6 @@
 import ComposableArchitecture
 import CoreModels
-@testable import FilesFeature
+@testable import FilesShared
 import Foundation
 import Testing
 import TestUtils
