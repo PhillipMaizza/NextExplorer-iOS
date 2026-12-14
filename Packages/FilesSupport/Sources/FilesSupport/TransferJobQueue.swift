@@ -28,7 +28,7 @@ public extension TransferJobQueue {
     }
 
     var completedCount: Int {
-        jobs.count(where: { $0.status == .completed })
+        jobs.count { $0.status == .completed }
     }
 
     var hasClearableJobs: Bool {
@@ -40,7 +40,7 @@ public extension TransferJobQueue {
     }
 
     var remainingCount: Int {
-        jobs.count(where: { !$0.status.isTerminal })
+        jobs.count { !$0.status.isTerminal }
     }
 
     var hasLandedWhileActive: Bool {

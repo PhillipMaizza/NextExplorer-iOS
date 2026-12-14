@@ -135,13 +135,17 @@ extension FilesService {
 
     static func previewCacheSizeBytes(scope: String, in cachesDirectory: URL? = nil) -> Int64 {
         let keys: [URLResourceKey] = [.fileSizeKey, .isRegularFileKey]
-        return previewCacheEntries(scope: scope, in: cachesDirectory).reduce(0) { total, entry in
+        var total: Int64 = 0
+        for entry in previewCacheEntries(scope: scope, in: cachesDirectory) {
             let nested = FileManager.default.enumerator(at: entry, includingPropertiesForKeys: keys)?
                 .compactMap { $0 as? URL } ?? []
-            return ([entry] + nested).reduce(total) { sum, url in
+            for url in [entry] + nested {
                 let values = try? url.resourceValues(forKeys: Set(keys))
-                return values?.isRegularFile == true ? sum + Int64(values?.fileSize ?? 0) : sum
+                if values?.isRegularFile == true {
+                    total += Int64(values?.fileSize ?? 0)
+                }
             }
         }
+        return total
     }
 }

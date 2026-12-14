@@ -33,7 +33,7 @@ extension FilesClientLiveTests {
                 #"W/"v2""#,
             ])
             #expect(checks.first?.url?.query == "path=Docs/n.txt")
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.put.rawValue }) == 2)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 2)
             resetStubs()
         }
 
@@ -59,7 +59,7 @@ extension FilesClientLiveTests {
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
             try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.put.rawValue }) == 1)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
 
@@ -81,7 +81,7 @@ extension FilesClientLiveTests {
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
             try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.put.rawValue }) == 1)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
 
@@ -130,7 +130,7 @@ extension FilesClientLiveTests {
             try await makeClient().saveTextContent(serverURL, TestPath.docsNew, FilesClientTestValue.localEdit)
 
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.put.rawValue }) == 1)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
 
@@ -169,7 +169,7 @@ extension FilesClientLiveTests {
             try await client.saveTextContent(serverURL, TestPath.docsNote, "one")
             try await client.saveTextContent(serverURL, TestPath.docsNote, "two")
 
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.head.rawValue }) == 1)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.head.rawValue } == 1)
             resetStubs()
         }
 

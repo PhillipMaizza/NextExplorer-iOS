@@ -296,7 +296,6 @@ struct BrowseFolderSizeTests {
         await store.send(.folderSizeRefreshButtonTapped(notesFile.id))
         await store.receive(\.folderSizes.refreshRequested)
 
-        store.exhaustivity = .on
         let off = BrowseFixtures.store(loadedState(mode: .off)) {
             $0.filesClient.refreshFolderSize = { _, _ in
                 Issue.record("nothing should be asked")

@@ -20,7 +20,7 @@ public extension UploadsFeature.State {
     var estimatedSecondsRemaining: Double? {
         guard let current = currentJob, let fileSeconds = current.estimatedSecondsRemaining,
               let rate = current.fractionPerSecond else { return nil }
-        let queued = jobs.count(where: { $0.status == .queued })
+        let queued = jobs.count { $0.status == .queued }
         return fileSeconds + Double(queued) / rate
     }
 }

@@ -243,7 +243,7 @@ extension FilesClientLiveTests {
                     )
                 ) { _ in }
             }
-            #expect(StubURLProtocol.requests.count(where: { $0.httpMethod == HTTPMethod.patch.rawValue }) == 4)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.patch.rawValue } == 4)
             #expect(clock.sleeps == [.milliseconds(500), .seconds(1), .seconds(2)])
 
             StubURLProtocol.requests = []

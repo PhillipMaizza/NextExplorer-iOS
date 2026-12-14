@@ -230,6 +230,6 @@ public struct VersionsDeletion: Equatable, Sendable, Decodable {
         deleted = try container.value(.deleted, 0)
         remaining = try container.value(.remaining, 0)
         let items: [Item] = try container.value(.items, [])
-        failed = items.count(where: { $0.status == "failed" || $0.status == "not-found" })
+        failed = items.count { $0.status == "failed" || $0.status == "not-found" }
     }
 }
