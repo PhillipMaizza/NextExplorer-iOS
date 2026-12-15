@@ -1592,3 +1592,4 @@ settings.serverFeatureVersions	גרסאות קבצים
 settings.serverFeatureActivity	יומן פעילות
 settings.serverFeatureFolderSizes	גדלי תיקיות
 settings.serverOlderNote	השרת הזה ישן מכפי שהאפליקציה מצפה.
+excludedPaths.newPath	הוספת נתיב חדש

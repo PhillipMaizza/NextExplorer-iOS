@@ -1577,3 +1577,4 @@ settings.serverFeatureVersions	檔案版本
 settings.serverFeatureActivity	活動記錄
 settings.serverFeatureFolderSizes	資料夾大小
 settings.serverOlderNote	此伺服器比 App 預期的版本更舊。
+excludedPaths.newPath	新增路徑

@@ -189,6 +189,7 @@ package struct PermissionsSheet: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             }
+            .environment(\.hasOuterFieldLabel, true)
 
             VStack(alignment: .leading, spacing: .space4) {
                 DSFieldLabel(L10n.Permissions.fieldGroup, uppercased: false)
@@ -200,6 +201,7 @@ package struct PermissionsSheet: View {
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.applyOwnershipButtonTapped) }
             }
+            .environment(\.hasOuterFieldLabel, true)
 
             if let error = store.ownershipError {
                 DSNote(error, kind: .error)

@@ -1617,3 +1617,4 @@ settings.serverFeatureVersions	फ़ाइल संस्करण
 settings.serverFeatureActivity	गतिविधि लॉग
 settings.serverFeatureFolderSizes	फ़ोल्डर आकार
 settings.serverOlderNote	यह सर्वर ऐप की अपेक्षा से पुराना है।
+excludedPaths.newPath	नया पथ जोड़ें

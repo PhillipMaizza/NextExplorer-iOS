@@ -1617,3 +1617,4 @@ settings.serverFeatureVersions	Dateiversionen
 settings.serverFeatureActivity	Aktivitätsprotokoll
 settings.serverFeatureFolderSizes	Ordnergrößen
 settings.serverOlderNote	Dieser Server ist älter, als die App erwartet.
+excludedPaths.newPath	Neuen Pfad hinzufügen

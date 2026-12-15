@@ -1548,3 +1548,4 @@ settings.serverFeatureVersions	Filversjoner
 settings.serverFeatureActivity	Aktivitetslogg
 settings.serverFeatureFolderSizes	Mappestørrelser
 settings.serverOlderNote	Denne serveren er eldre enn appen forventer.
+excludedPaths.newPath	Legg til en ny sti

@@ -292,6 +292,7 @@ public struct CreateShareLinkSheet: View {
             DSFieldLabel(title, uppercased: false)
             content()
         }
+        .environment(\.hasOuterFieldLabel, true)
     }
 
     private func copyRow(value: String, field: CopiedField) -> some View {

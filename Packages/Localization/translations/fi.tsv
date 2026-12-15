@@ -1548,3 +1548,4 @@ settings.serverFeatureVersions	Tiedostoversiot
 settings.serverFeatureActivity	Toimintaloki
 settings.serverFeatureFolderSizes	Kansioiden koot
 settings.serverOlderNote	Tämä palvelin on vanhempi kuin sovellus odottaa.
+excludedPaths.newPath	Lisää uusi polku

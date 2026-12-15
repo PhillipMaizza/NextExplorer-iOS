@@ -75,7 +75,7 @@ public struct DSFieldSection<Content: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             DSFieldLabel(title)
-            content
+            content.environment(\.hasOuterFieldLabel, true)
             if let error {
                 DSNote(error, kind: .error)
             }
@@ -90,24 +90,33 @@ public struct DSFieldSection<Content: View>: View {
 /// site through the environment; pass `focused:` for a focus binding, which has to reach the
 /// field directly.
 public struct DSTextField: View {
+    private enum Metrics {
+        static let floatingScale: CGFloat = 0.7
+        static let floatingOffset: CGFloat = 11
+    }
+
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
+    private let icon: Image?
     private let isInvalid: Bool
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
+    @Environment(\.hasOuterFieldLabel) private var hasOuterLabel
 
     public init(
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
+        icon: Image? = nil,
         isInvalid: Bool = false,
         focused focus: FocusState<Bool>.Binding? = nil
     ) {
         self.title = title
         _text = text
         self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
+        self.icon = icon
         self.isInvalid = isInvalid
         self.focus = focus
     }
@@ -116,24 +125,52 @@ public struct DSTextField: View {
         self.init(title, text: text, prompt: Text(prompt), isInvalid: isInvalid)
     }
 
+    private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
+
+    private var shouldFloatLabel: Bool { fieldSize == .touch && Device.isPhone && !hasOuterLabel }
+
+    private var isLabelFloating: Bool { isFocused || !text.isEmpty }
+
     public var body: some View {
-        field
-            .textFieldStyle(.plain)
-            .labelsHidden()
-            .type(.body2(.regular))
-            .foregroundStyle(Color.primaryDS)
-            .padding(.horizontal, .space12)
-            .regularFieldChrome(isFocused: focus?.wrappedValue ?? isOwnFocused, isInvalid: isInvalid, size: fieldSize)
+        HStack(spacing: .space8) {
+            if let icon, Device.isPhone, fieldSize == .touch {
+                icon.iconFrame(.iconSmall).foregroundStyle(Color.secondaryDS)
+            }
+            ZStack(alignment: .leading) {
+                if shouldFloatLabel {
+                    Text(title)
+                        .type(.body2(isLabelFloating ? .semibold : .regular), style: .secondary)
+                        .scaleEffect(isLabelFloating ? Metrics.floatingScale : 1, anchor: .leading)
+                        .offset(y: isLabelFloating ? -Metrics.floatingOffset : 0)
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                field
+                    .padding(.top, shouldFloatLabel && isLabelFloating ? Metrics.floatingOffset : 0)
+            }
+            .animation(DSMotion.quickFade, value: isLabelFloating)
+        }
+        .textFieldStyle(.plain)
+        .labelsHidden()
+        .type(.body2(.regular))
+        .foregroundStyle(Color.primaryDS)
+        .padding(.horizontal, .space12)
+        .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
     }
 
     @ViewBuilder
     private var field: some View {
+        let shownPrompt = shouldFloatLabel ? (isLabelFloating ? prompt ?? Text("") : Text("")) : prompt
         if let focus {
-            TextField(title, text: $text, prompt: prompt).focused(focus)
+            TextField(title, text: $text, prompt: shownPrompt).focused(focus)
         } else {
-            TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
+            TextField(title, text: $text, prompt: shownPrompt).focused($isOwnFocused)
         }
     }
+}
+
+public extension EnvironmentValues {
+    @Entry var hasOuterFieldLabel = false
 }
 
 #Preview("DSTextField / DSSecureField") {

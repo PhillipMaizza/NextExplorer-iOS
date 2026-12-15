@@ -1631,3 +1631,4 @@ settings.serverFeatureVersions	Verze souborů
 settings.serverFeatureActivity	Protokol aktivity
 settings.serverFeatureFolderSizes	Velikosti složek
 settings.serverOlderNote	Tento server je starší, než aplikace očekává.
+excludedPaths.newPath	Přidat novou cestu

@@ -1612,3 +1612,4 @@ settings.serverFeatureVersions	Versões de arquivos
 settings.serverFeatureActivity	Registro de atividades
 settings.serverFeatureFolderSizes	Tamanho das pastas
 settings.serverOlderNote	Este servidor é mais antigo do que o app espera.
+excludedPaths.newPath	Adicionar um novo caminho

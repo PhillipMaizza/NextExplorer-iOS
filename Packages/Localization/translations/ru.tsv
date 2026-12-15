@@ -1697,3 +1697,4 @@ settings.serverFeatureVersions	Версии файлов
 settings.serverFeatureActivity	Журнал действий
 settings.serverFeatureFolderSizes	Размеры папок
 settings.serverOlderNote	Этот сервер старше, чем ожидает приложение.
+excludedPaths.newPath	Добавить новый путь

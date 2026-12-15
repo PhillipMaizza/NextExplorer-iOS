@@ -1510,3 +1510,4 @@ settings.serverFeatureVersions	Phiên bản tệp
 settings.serverFeatureActivity	Nhật ký hoạt động
 settings.serverFeatureFolderSizes	Kích thước thư mục
 settings.serverOlderNote	Máy chủ này cũ hơn mức ứng dụng mong đợi.
+excludedPaths.newPath	Thêm đường dẫn mới

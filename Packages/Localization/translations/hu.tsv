@@ -1548,3 +1548,4 @@ settings.serverFeatureVersions	Fájlverziók
 settings.serverFeatureActivity	Tevékenységnapló
 settings.serverFeatureFolderSizes	Mappaméretek
 settings.serverOlderNote	Ez a kiszolgáló régebbi, mint amit az alkalmazás vár.
+excludedPaths.newPath	Új útvonal hozzáadása

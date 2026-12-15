@@ -534,6 +534,9 @@ public enum L10n {
         public static var sessionExpired: String { tr("error.sessionExpired") }  // "Your session expired. Sign in again."
         public static var timedOut: String { tr("error.timedOut") }
     }
+    public enum ExcludedPaths {
+        public static var newPath: String { tr("excludedPaths.newPath") }  // "Add a new path"
+    }
     public enum Favorites {
         public static var accessibilityBadge: String { tr("favorites.accessibilityBadge") }  // "Favorite"
         public static var actionEdit: String { tr("favorites.actionEdit") }  // "Edit"

@@ -5,6 +5,13 @@ private enum Constants {
     static let focusHaloWidth: CGFloat = 3
     static let focusHaloOpacity: Double = 0.32
     static let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+    static var phoneShape: RoundedRectangle {
+        if #available(iOS 26.0, *) {
+            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+        } else {
+            shape
+        }
+    }
 }
 
 public enum FieldSize: Sendable {
@@ -52,13 +59,15 @@ extension EnvironmentValues {
 
 public extension View {
     func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
+        let isPhoneField = size == .touch && Device.isPhone
+        let shape = isPhoneField ? Constants.phoneShape : Constants.shape
         let ring = isInvalid ? Color.negative : Color.accentText
         return tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
             .regularMinHeight(points: size.height?.points ?? .zero)
-            .background(Constants.shape.fill(Color.regularField))
+            .background(shape.fill(isPhoneField ? Color.backgroundPrimary : Color.regularField))
             .background(
-                Constants.shape
+                shape
                     .stroke(
                         (isInvalid ? Color.negative : Color.accent).opacity(Constants.focusHaloOpacity),
                         lineWidth: Constants.focusHaloWidth
@@ -66,7 +75,7 @@ public extension View {
                     .opacity(isFocused && !isInvalid ? 1 : 0)
             )
             .overlay(
-                Constants.shape.strokeBorder(
+                shape.strokeBorder(
                     isInvalid || isFocused ? ring : .regularLine,
                     lineWidth: .borderWidthHairline
                 )

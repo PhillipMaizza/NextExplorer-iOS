@@ -1548,3 +1548,4 @@ settings.serverFeatureVersions	Εκδόσεις αρχείων
 settings.serverFeatureActivity	Αρχείο καταγραφής δραστηριότητας
 settings.serverFeatureFolderSizes	Μεγέθη φακέλων
 settings.serverOlderNote	Αυτός ο διακομιστής είναι παλαιότερος από όσο αναμένει η εφαρμογή.
+excludedPaths.newPath	Προσθήκη νέας διαδρομής

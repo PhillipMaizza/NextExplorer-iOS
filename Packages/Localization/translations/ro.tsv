@@ -1657,3 +1657,4 @@ settings.serverFeatureVersions	Versiuni de fișiere
 settings.serverFeatureActivity	Jurnal de activitate
 settings.serverFeatureFolderSizes	Dimensiunea dosarelor
 settings.serverOlderNote	Acest server este mai vechi decât se așteaptă aplicația.
+excludedPaths.newPath	Adaugă o cale nouă

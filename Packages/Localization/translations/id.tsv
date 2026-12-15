@@ -1510,3 +1510,4 @@ settings.serverFeatureVersions	Versi File
 settings.serverFeatureActivity	Log Aktivitas
 settings.serverFeatureFolderSizes	Ukuran Folder
 settings.serverOlderNote	Server ini lebih lama daripada yang diharapkan aplikasi.
+excludedPaths.newPath	Tambahkan jalur baru

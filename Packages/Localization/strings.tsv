@@ -497,6 +497,7 @@ folderSizeSettings.additional	Additional Exclusions
 folderSizeSettings.none	No paths configured
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Add
+excludedPaths.newPath	Add a new path
 folderSizeSettings.unavailable	Folder size settings are only available to administrators.
 folderSizeSettings.saveButton	Save Changes
 folderSizeSettings.discardButton	Discard

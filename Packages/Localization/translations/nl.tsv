@@ -1617,3 +1617,4 @@ settings.serverFeatureVersions	Bestandsversies
 settings.serverFeatureActivity	Activiteitenlogboek
 settings.serverFeatureFolderSizes	Mapgroottes
 settings.serverOlderNote	Deze server is ouder dan de app verwacht.
+excludedPaths.newPath	Een nieuw pad toevoegen

@@ -1548,3 +1548,4 @@ settings.serverFeatureVersions	Dosya Sürümleri
 settings.serverFeatureActivity	Etkinlik Günlüğü
 settings.serverFeatureFolderSizes	Klasör Boyutları
 settings.serverOlderNote	Bu sunucu, uygulamanın beklediğinden eski.
+excludedPaths.newPath	Yeni yol ekle

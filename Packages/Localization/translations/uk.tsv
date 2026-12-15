@@ -1632,3 +1632,4 @@ settings.serverFeatureVersions	Версії файлів
 settings.serverFeatureActivity	Журнал дій
 settings.serverFeatureFolderSizes	Розміри папок
 settings.serverOlderNote	Цей сервер старший, ніж очікує застосунок.
+excludedPaths.newPath	Додати новий шлях
