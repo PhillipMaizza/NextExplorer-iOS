@@ -61,7 +61,6 @@ struct SharedSegmentList: View {
                     }
                 }
             }
-            .clipped()
     }
 
     private func list(showsRail: Bool) -> some View {

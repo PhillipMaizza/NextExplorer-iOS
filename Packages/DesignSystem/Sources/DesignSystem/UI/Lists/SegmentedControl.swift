@@ -65,6 +65,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
         }
         .padding(Constants.inset)
         .background(Capsule().fill(Color.regularSegment))
+        .overlay(Capsule().stroke(Color.secondaryDS.opacity(.opacityFaint), lineWidth: .borderWidthHairline))
         .fixedSize(horizontal: !isFullWidth, vertical: true)
         .regularDisabledDim()
         .accessibilityElement(children: .contain)

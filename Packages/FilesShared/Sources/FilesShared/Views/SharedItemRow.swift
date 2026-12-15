@@ -60,7 +60,7 @@ struct SharedItemRow: View {
                             .type(.caption(.semibold), style: .warning)
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, minHeight: Constants.iconSize, alignment: .leading)
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
