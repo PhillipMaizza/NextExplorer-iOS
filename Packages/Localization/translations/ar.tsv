@@ -1778,3 +1778,4 @@ settings.serverFeatureActivity	سجل النشاط
 settings.serverFeatureFolderSizes	أحجام المجلدات
 settings.serverOlderNote	هذا الخادم أقدم مما يتوقعه التطبيق.
 excludedPaths.newPath	إضافة مسار جديد
+common.defaultValue	الافتراضي: %@

@@ -322,6 +322,7 @@ public enum L10n {
         public static var copy: String { tr("common.copy") }  // "Copy"
         public static var create: String { tr("common.create") }  // "Create"
         public static var decrease: String { tr("common.decrease") }  // "Decrease"
+        public static func defaultValue(_ a0: CVarArg) -> String { tr("common.defaultValue", a0) }
         public static var delete: String { tr("common.delete") }  // "Delete"
         public static var deselect: String { tr("common.deselect") }  // "Deselect"
         public static var done: String { tr("common.done") }  // "Done"

@@ -98,7 +98,6 @@ public struct DSTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
-    private let icon: Image?
     private let isInvalid: Bool
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
@@ -109,14 +108,12 @@ public struct DSTextField: View {
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
-        icon: Image? = nil,
         isInvalid: Bool = false,
         focused focus: FocusState<Bool>.Binding? = nil
     ) {
         self.title = title
         _text = text
         self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
-        self.icon = icon
         self.isInvalid = isInvalid
         self.focus = focus
     }
@@ -132,24 +129,19 @@ public struct DSTextField: View {
     private var isLabelFloating: Bool { isFocused || !text.isEmpty }
 
     public var body: some View {
-        HStack(spacing: .space8) {
-            if let icon, Device.isPhone, fieldSize == .touch {
-                icon.iconFrame(.iconSmall).foregroundStyle(Color.secondaryDS)
+        ZStack(alignment: .leading) {
+            if shouldFloatLabel {
+                Text(title)
+                    .type(.body2(isLabelFloating ? .semibold : .regular), style: .secondary)
+                    .scaleEffect(isLabelFloating ? Metrics.floatingScale : 1, anchor: .leading)
+                    .offset(y: isLabelFloating ? -Metrics.floatingOffset : 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
-            ZStack(alignment: .leading) {
-                if shouldFloatLabel {
-                    Text(title)
-                        .type(.body2(isLabelFloating ? .semibold : .regular), style: .secondary)
-                        .scaleEffect(isLabelFloating ? Metrics.floatingScale : 1, anchor: .leading)
-                        .offset(y: isLabelFloating ? -Metrics.floatingOffset : 0)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
-                field
-                    .padding(.top, shouldFloatLabel && isLabelFloating ? Metrics.floatingOffset : 0)
-            }
-            .animation(DSMotion.quickFade, value: isLabelFloating)
+            field
+                .padding(.top, shouldFloatLabel && isLabelFloating ? Metrics.floatingOffset : 0)
         }
+        .animation(DSMotion.quickFade, value: isLabelFloating)
         .textFieldStyle(.plain)
         .labelsHidden()
         .type(.body2(.regular))

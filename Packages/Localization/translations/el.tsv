@@ -1549,3 +1549,4 @@ settings.serverFeatureActivity	Αρχείο καταγραφής δραστηρ�
 settings.serverFeatureFolderSizes	Μεγέθη φακέλων
 settings.serverOlderNote	Αυτός ο διακομιστής είναι παλαιότερος από όσο αναμένει η εφαρμογή.
 excludedPaths.newPath	Προσθήκη νέας διαδρομής
+common.defaultValue	Προεπιλογή: %@

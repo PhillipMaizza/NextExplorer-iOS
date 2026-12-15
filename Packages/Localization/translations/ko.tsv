@@ -1578,3 +1578,4 @@ settings.serverFeatureActivity	활동 로그
 settings.serverFeatureFolderSizes	폴더 크기
 settings.serverOlderNote	이 서버는 앱이 기대하는 것보다 오래된 버전입니다.
 excludedPaths.newPath	새 경로 추가
+common.defaultValue	기본값: %@

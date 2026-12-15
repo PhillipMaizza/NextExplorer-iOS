@@ -25,6 +25,7 @@ common.sort	Sort
 common.select	Select
 common.deselect	Deselect
 common.search	Search
+common.defaultValue	Default: %@
 common.password	Password
 common.never	Never
 common.selectedCount	%lld Selected

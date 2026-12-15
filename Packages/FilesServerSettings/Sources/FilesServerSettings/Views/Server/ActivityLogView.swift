@@ -81,6 +81,8 @@ public struct ActivityLogView: View {
                 )
                 .keyboardType(.numberPad)
                 .environment(\.hasOuterFieldLabel, true)
+                Text(L10n.Common.defaultValue(String(ActivitySettings.defaultRetentionDays)))
+                    .type(.body3(.regular), style: .tertiary)
                 if !store.isRetentionValid {
                     DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }

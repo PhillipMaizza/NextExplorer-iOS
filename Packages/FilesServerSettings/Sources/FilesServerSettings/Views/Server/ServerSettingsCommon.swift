@@ -315,18 +315,26 @@ struct SettingsNumberField: View {
     let title: String
     var help: String?
     var placeholder: String?
+    var defaultValue: Int?
     @Binding var text: String
     var keyboard: UIKeyboardType = .numberPad
 
     var body: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
             DSFieldLabel(title)
-            DSTextField(title, text: $text, prompt: placeholder.map { Text($0) })
-                .keyboardType(keyboard)
-                .autocorrectionDisabled()
-                .environment(\.hasOuterFieldLabel, true)
+            DSTextField(
+                title,
+                text: $text,
+                prompt: (defaultValue.map { String($0) } ?? placeholder).map { Text($0) }
+            )
+            .keyboardType(keyboard)
+            .autocorrectionDisabled()
+            .environment(\.hasOuterFieldLabel, true)
             if let help {
                 Text(help).type(.body3(.regular), style: .tertiary)
+            }
+            if let defaultValue {
+                Text(L10n.Common.defaultValue(String(defaultValue))).type(.body3(.regular), style: .tertiary)
             }
         }
     }

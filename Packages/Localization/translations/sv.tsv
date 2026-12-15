@@ -1618,3 +1618,4 @@ settings.serverFeatureActivity	Aktivitetslogg
 settings.serverFeatureFolderSizes	Mappstorlekar
 settings.serverOlderNote	Den här servern är äldre än appen förväntar sig.
 excludedPaths.newPath	Lägg till en ny sökväg
+common.defaultValue	Standard: %@

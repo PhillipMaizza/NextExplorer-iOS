@@ -1549,3 +1549,4 @@ settings.serverFeatureActivity	Aktivitetslog
 settings.serverFeatureFolderSizes	Mappestørrelser
 settings.serverOlderNote	Denne server er ældre, end appen forventer.
 excludedPaths.newPath	Tilføj en ny sti
+common.defaultValue	Standard: %@

@@ -1511,3 +1511,4 @@ settings.serverFeatureActivity	บันทึกกิจกรรม
 settings.serverFeatureFolderSizes	ขนาดโฟลเดอร์
 settings.serverOlderNote	เซิร์ฟเวอร์นี้เก่ากว่าที่แอปคาดไว้
 excludedPaths.newPath	เพิ่มเส้นทางใหม่
+common.defaultValue	ค่าเริ่มต้น: %@

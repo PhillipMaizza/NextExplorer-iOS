@@ -1698,3 +1698,4 @@ settings.serverFeatureActivity	Dziennik aktywności
 settings.serverFeatureFolderSizes	Rozmiary folderów
 settings.serverOlderNote	Ten serwer jest starszy, niż oczekuje aplikacja.
 excludedPaths.newPath	Dodaj nową ścieżkę
+common.defaultValue	Domyślnie: %@

@@ -1578,3 +1578,4 @@ settings.serverFeatureActivity	活动日志
 settings.serverFeatureFolderSizes	文件夹大小
 settings.serverOlderNote	此服务器比应用预期的版本更旧。
 excludedPaths.newPath	添加新路径
+common.defaultValue	默认值：%@

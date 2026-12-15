@@ -1578,3 +1578,4 @@ settings.serverFeatureActivity	アクティビティログ
 settings.serverFeatureFolderSizes	フォルダのサイズ
 settings.serverOlderNote	このサーバーは、アプリが想定しているより古いバージョンです。
 excludedPaths.newPath	新しいパスを追加
+common.defaultValue	デフォルト: %@
