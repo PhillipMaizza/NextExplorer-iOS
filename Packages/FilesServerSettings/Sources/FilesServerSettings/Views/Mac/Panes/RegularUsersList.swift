@@ -10,6 +10,7 @@ private enum Metrics {
     static let avatarSize: CGFloat = .size32
     static let rowHeight: CGFloat = .size56
     static let separatorInset: CGFloat = .space12 + .size32 + .space12
+    static let emailMinimumScale: CGFloat = 0.7
 }
 
 #if os(iOS)
@@ -137,6 +138,7 @@ private struct RegularUserListRow: View {
     let isSelected: Bool
     let onSelect: () -> Void
     @State private var isHovered = false
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         Button(action: onSelect) {
@@ -147,12 +149,20 @@ private struct RegularUserListRow: View {
                         .type(.body2(.semibold))
                     Text(user.email ?? "")
                         .type(.body3(.regular), style: .secondary)
+                        .minimumScaleFactor(Metrics.emailMinimumScale)
                         .truncationMode(.middle)
                 }
                 .lineLimit(1)
                 Spacer(minLength: .space8)
                 if user.isAdmin {
-                    DSChip.admin(size: .regular)
+                    if isRegularLayout {
+                        DSChip.admin(size: .regular)
+                    } else {
+                        IconKit.shield
+                            .iconFrame(.iconXSmall)
+                            .foregroundStyle(Color.accentText)
+                            .accessibilityLabel(L10n.UserManagement.badgeAdmin)
+                    }
                 }
                 #if os(iOS)
                     IconKit.chevronRight

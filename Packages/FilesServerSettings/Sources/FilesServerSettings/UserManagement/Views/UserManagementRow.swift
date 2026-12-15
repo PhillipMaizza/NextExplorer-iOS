@@ -9,9 +9,7 @@ private enum Metrics {
     static let rowSpacing: CGFloat = .space12
     static let authIconSize: CGFloat = .iconXSmall
     static let authIconChipSize: CGFloat = .size24
-    static let tagHorizontalPadding: CGFloat = .space8
-    static let tagVerticalPadding: CGFloat = .space2
-    static let tagBorderWidth: CGFloat = 1
+    static let emailMinimumScale: CGFloat = 0.7
 }
 
 /// One row in the admin user list: avatar, name (+ admin pill), email, and the sign in method
@@ -33,7 +31,8 @@ struct UserRow: View {
                     }
                 }
                 if let email = user.email {
-                    Text(email).type(.body3(.regular), style: .secondary).lineLimit(1).truncationMode(.middle)
+                    Text(email).type(.body3(.regular), style: .secondary).lineLimit(1)
+                        .minimumScaleFactor(Metrics.emailMinimumScale).truncationMode(.middle)
                 }
             }
 
@@ -51,17 +50,13 @@ struct UserRow: View {
     }
 }
 
-/// The accent outlined "ADMIN" pill, matching the one on the Settings profile card.
+/// The accent shield the Settings account row uses for an administrator.
 struct AdminTag: View {
     var body: some View {
-        Text(L10n.UserManagement.badgeAdmin.uppercased())
-            .type(.caption(.semibold), style: .link)
-            .padding(.horizontal, Metrics.tagHorizontalPadding)
-            .padding(.vertical, Metrics.tagVerticalPadding)
-            .overlay(
-                RoundedRectangle(cornerRadius: .radiusSmall)
-                    .strokeBorder(Color.accent, lineWidth: Metrics.tagBorderWidth)
-            )
+        IconKit.shield
+            .iconFrame(.iconXSmall)
+            .foregroundStyle(Color.accentText)
+            .accessibilityLabel(L10n.UserManagement.badgeAdmin)
     }
 }
 
