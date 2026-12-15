@@ -30,6 +30,10 @@ public struct DSAlertSheet: View {
             self == .destructive ? .negative : .accent
         }
 
+        var titleTint: Color {
+            self == .destructive ? .negative : .primaryDS
+        }
+
         var confirmStyle: DSButtonStyle {
             self == .destructive ? .failure : .primary
         }
@@ -141,7 +145,7 @@ public struct DSAlertSheet: View {
         VStack(alignment: .leading, spacing: .space16) {
             Text(title)
                 .type(.headline3)
-                .foregroundColor(role.headerTint)
+                .foregroundColor(role.titleTint)
                 .lineLimit(Constants.titleLineLimit)
 
             if let message {

@@ -19,6 +19,7 @@ public struct DSNavigationRow: View {
         case chevron
         /// A trailing secondary string (a size, a current value) and no chevron.
         case detail(String)
+        case linkDetail(String)
         case none
     }
 
@@ -89,25 +90,35 @@ public struct DSNavigationRow: View {
         .contentShape(Rectangle())
     }
 
+    private var chevron: some View {
+        IconKit.chevronRight
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Color.tertiaryDS)
+            .frame(width: .iconXSmall, height: .iconXSmall)
+    }
+
+    /// A numeric text transition so a changing value (a cache/offline size after a clear)
+    /// rolls over instead of snapping.
+    private func detailText(_ text: String, trait: Typography.Trait, style: Typography.TextStyle) -> some View {
+        Text(text)
+            .type(.body2(trait), style: style)
+            .lineLimit(1)
+            .minimumScaleFactor(Constants.detailMinScale)
+            .truncationMode(.tail)
+            .contentTransition(.numericText())
+            .animation(DSMotion.quickFade, value: text)
+    }
+
     @ViewBuilder
     private var accessoryView: some View {
         switch accessory {
         case .chevron:
-            IconKit.chevronRight
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.tertiaryDS)
-                .frame(width: .iconXSmall, height: .iconXSmall)
+            chevron
         case let .detail(text):
-            // A numeric text transition so a changing value (a cache/offline size after a clear)
-            // rolls over instead of snapping.
-            Text(text)
-                .type(.body2(.regular), style: .secondary)
-                .lineLimit(1)
-                .minimumScaleFactor(Constants.detailMinScale)
-                .truncationMode(.tail)
-                .contentTransition(.numericText())
-                .animation(DSMotion.quickFade, value: text)
+            detailText(text, trait: .regular, style: .secondary)
+        case let .linkDetail(text):
+            detailText(text, trait: .semibold, style: .link)
         case .none:
             EmptyView()
         }

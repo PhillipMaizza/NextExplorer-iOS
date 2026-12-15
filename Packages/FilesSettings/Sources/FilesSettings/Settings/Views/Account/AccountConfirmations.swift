@@ -32,7 +32,7 @@ public struct AccountConfirmations: ViewModifier {
 
     private var isPromptPending: Bool {
         store.account.isConfirmingSignOut || store.account.accountPendingRemoval != nil || store.account
-            .accountPendingSwitch != nil
+            .accountPendingSwitch != nil || store.account.accountPendingSwitchConfirmation != nil
             || store.security.changePassword != nil || store.security.twoFactor != nil
     }
 
@@ -94,6 +94,20 @@ public struct AccountConfirmations: ViewModifier {
         )
     }
 
+    private var switchAccountSheet: DSAlertSheet {
+        let account = store.account.accountPendingSwitchConfirmation
+        return DSAlertSheet(
+            icon: .signOut,
+            title: L10n.Settings.switchAccountTitle,
+            message: L10n.Settings.switchAccountMessage(account?.displayName ?? "", account?.serverHost ?? ""),
+            confirmTitle: L10n.Settings.switchAccountButton,
+            dismissTitle: L10n.Common.cancel,
+            role: .standard,
+            onConfirm: { store.send(.account(.switchAccountConfirmed)) },
+            onDismiss: { store.send(.account(.switchAccountCancelled)) }
+        )
+    }
+
     private var discardSwitchSheet: DSAlertSheet {
         DSAlertSheet(
             icon: .warning,
@@ -128,6 +142,9 @@ public struct AccountConfirmations: ViewModifier {
             }
             .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.accountPendingRemoval != nil)) {
                 removeAccountSheet
+            }
+            .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.accountPendingSwitchConfirmation != nil)) {
+                switchAccountSheet
             }
             .dsAlert(isPresented: .shown(shouldShowPrompts && store.account.accountPendingSwitch != nil)) {
                 discardSwitchSheet

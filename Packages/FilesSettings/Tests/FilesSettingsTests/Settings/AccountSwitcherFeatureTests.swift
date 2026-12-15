@@ -218,59 +218,83 @@ struct AccountSwitcherFeatureTests {
         await store.send(.switchDiscardPrompted("other")) { $0.accountPendingSwitch = "other" }
     }
 
-    @Test("The account card opens, moves between the switcher and add account, and closes")
-    func accountCardNavigation() async {
+    @Test("The Accounts cell opens and closes, and Add Account shows the card and leaves the cell open")
+    func accountsDisclosureAndAddAccount() async {
         let store = makeStore()
 
-        await store.send(.accountCardOpened) { $0.card = .switcher }
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .expanded }
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .collapsed }
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .expanded }
         await store.send(.accountCardAddAccountTapped) { $0.card = .addAccount }
-        await store.send(.accountCardBackTapped) { $0.card = .switcher }
         await store.send(.accountCardClosed) { $0.card = .hidden }
     }
 
-    @Test("Dismissing the sheet itself hides a shown card but leaves a picked one for the dismiss handler")
+    @Test("Switch asks first, and confirming closes the cell and switches")
+    func switchAccountConfirmed() async {
+        let store = makeStore()
+
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .expanded }
+        await store.send(.switchAccountRequested(other)) { $0.accountPendingSwitchConfirmation = other }
+        await store.send(.switchAccountConfirmed) {
+            $0.accountPendingSwitchConfirmation = nil
+            $0.disclosure = .collapsed
+        }
+        await store.receive(.switchAccountButtonTapped(other.id))
+        await store.receive(\.delegate, .switchRequested(other.id))
+    }
+
+    @Test("An account removed while the switch prompt is open is not switched to")
+    func switchAccountConfirmedAfterRemoval() async {
+        let store = makeStore()
+
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .expanded }
+        await store.send(.switchAccountRequested(other)) { $0.accountPendingSwitchConfirmation = other }
+        store.state.$accounts.withLock { [active] in $0 = [active] }
+        await store.send(.switchAccountConfirmed) { $0.accountPendingSwitchConfirmation = nil }
+    }
+
+    @Test("Cancelling the switch prompt leaves the cell open and the account alone")
+    func switchAccountCancelled() async {
+        let store = makeStore()
+
+        await store.send(.accountsDisclosureToggled) { $0.disclosure = .expanded }
+        await store.send(.switchAccountRequested(other)) { $0.accountPendingSwitchConfirmation = other }
+        await store.send(.switchAccountCancelled) { $0.accountPendingSwitchConfirmation = nil }
+    }
+
+    @Test("Confirming with nothing asked does nothing")
+    func switchAccountConfirmedWithoutRequest() async {
+        let store = makeStore()
+
+        await store.send(.switchAccountConfirmed)
+    }
+
+    @Test("Dismissing the sheet itself hides a shown card but leaves a chosen server for the dismiss handler")
     func accountCardSheetDismissed() async {
         let store = makeStore()
 
         await store.send(.accountCardSheetDismissed)
-        await store.send(.accountCardOpened) { $0.card = .switcher }
+        await store.send(.accountCardAddAccountTapped) { $0.card = .addAccount }
         await store.send(.accountCardSheetDismissed) { $0.card = .hidden }
-        await store.send(.accountCardPicked(.signOut)) { $0.card = .picked(.signOut) }
+        await store.send(.accountCardServerChosen(nil)) { $0.card = .chosen(nil) }
         await store.send(.accountCardSheetDismissed)
     }
 
-    @Test("A pick runs once the sheet has finished dismissing", arguments: [
-        AccountCardPhase.Pick.account("other"),
-        .server(SettingsTestSupport.serverURL),
-        .remove(AccountSummary(
-            id: "other",
-            username: "other",
-            serverURL: SettingsTestSupport.serverURL,
-            isActive: false
-        )),
-        .signOut,
+    @Test("A chosen server starts the add flow once the sheet has finished dismissing", arguments: [
+        nil,
+        SettingsTestSupport.serverURL,
     ])
-    func accountCardPickRunsAfterDismiss(pick: AccountCardPhase.Pick) async {
+    func accountCardServerRunsAfterDismiss(serverURL: URL?) async {
         let store = makeStore()
 
-        await store.send(.accountCardPicked(pick)) { $0.card = .picked(pick) }
+        await store.send(.accountCardServerChosen(serverURL)) { $0.card = .chosen(serverURL) }
         await store.send(.accountCardSheetDidDismiss) { $0.card = .hidden }
-        switch pick {
-        case let .account(id):
-            await store.receive(.switchAccountButtonTapped(id))
-            await store.receive(\.delegate, .switchRequested(id))
-        case let .server(serverURL):
-            await store.receive(.addAccountButtonTapped(on: serverURL))
-            await store.receive(\.delegate, .addAccountRequested(on: serverURL))
-        case let .remove(account):
-            await store.receive(.removeAccountButtonTapped(account)) { $0.accountPendingRemoval = account }
-        case .signOut:
-            await store.receive(.signOutButtonTapped) { $0.accountChange = .confirmingSignOut }
-        }
+        await store.receive(.addAccountButtonTapped(on: serverURL))
+        await store.receive(\.delegate, .addAccountRequested(on: serverURL))
     }
 
-    @Test("Finishing a dismiss with nothing picked does nothing")
-    func accountCardDidDismissWithoutPick() async {
+    @Test("Finishing a dismiss with nothing chosen does nothing")
+    func accountCardDidDismissWithoutChoice() async {
         let store = makeStore()
 
         await store.send(.accountCardSheetDidDismiss)

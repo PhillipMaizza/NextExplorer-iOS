@@ -249,17 +249,24 @@ import FilesSettings
             )
         }
 
+        private static let accountNames = ["phillip", "maria", "alex", "sam"]
+
         static func authClient(_ auth: Auth, expiry: LockIsolated<Bool> = LockIsolated(false)) -> AuthClient {
             var client = AuthClient.previewValue
             // A stateful account set so the multiserver switcher behaves for real in UI tests:
             // adding a server appends a row, switching/removing update the active account.
-            let seed = auth == .loggedOut ? [] : [credentials()]
+            let count = ProcessInfo.processInfo.environment[UITestLaunchKey.accountCount.rawValue]
+                .flatMap(Int.init) ?? 1
+            let seed = auth == .loggedOut
+                ? []
+                : Self.accountNames.prefix(max(1, count)).map { credentials(username: $0) }
             let sessions = LockIsolated(StoredSessions(sessions: seed, activeID: seed.first?.accountID))
             client.me = { _ in
                 if expiry.value {
                     throw AuthClientError.sessionExpired
                 }
-                return user
+                guard let name = sessions.value.active?.username, name != user.username else { return user }
+                return User(id: name, username: name, email: nil, roles: [])
             }
             installLoginMocks(into: &client, sessions: sessions)
             client.fetchStatus = { _ in AuthStatus(localEnabled: true, oidcEnabled: true) }

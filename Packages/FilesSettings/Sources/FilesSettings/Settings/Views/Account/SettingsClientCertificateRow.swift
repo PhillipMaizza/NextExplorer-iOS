@@ -16,7 +16,7 @@ struct SettingsClientCertificateRow: View {
         DSNavigationRow(
             title: L10n.Settings.clientCertificate,
             icon: IconKit.accessRules,
-            accessory: .detail(detail),
+            accessory: .linkDetail(detail),
             action: onTap
         )
         .disabled(isDisabled)

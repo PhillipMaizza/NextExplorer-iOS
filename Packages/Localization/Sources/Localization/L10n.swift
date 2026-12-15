@@ -1024,6 +1024,7 @@ public enum L10n {
         public static var adminGroupMonitoring: String { tr("settings.adminGroupMonitoring") }  // "Monitoring"
         public static func appVersion(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.appVersion", a0, a1) }
         public static var badgeActive: String { tr("settings.badgeActive") }  // "Active"
+        public static var brandingNameAndLogo: String { tr("settings.brandingNameAndLogo") }  // "Name and Logo"
         public static var changesSaved: String { tr("settings.changesSaved") }  // "Changes saved"
         public static var clearCacheConfirm: String { tr("settings.clearCacheConfirm") }  // "Clear"
         public static var clearCacheMessage: String { tr("settings.clearCacheMessage") }
@@ -1047,7 +1048,9 @@ public enum L10n {
         public static var launchFolderFooterMac: String { tr("settings.launchFolderFooterMac") }
         public static var launchFolderFooterTouch: String { tr("settings.launchFolderFooterTouch") }
         public static var launchFolderTopLevel: String { tr("settings.launchFolderTopLevel") }  // "Top Level"
+        public static func moreAccountsBadge(_ a0: CVarArg) -> String { tr("settings.moreAccountsBadge", a0) }
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
+        public static func otherAccounts(_ a0: CVarArg) -> String { tr("settings.otherAccounts", a0) }
         public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove All"
         public static var removeAllDownloadsMessage: String { tr("settings.removeAllDownloadsMessage") }
         public static var removeAllDownloadsTitle: String { tr("settings.removeAllDownloadsTitle") }  // "Remove All Downloads?"
@@ -1094,6 +1097,7 @@ public enum L10n {
         public static var serverFeatureFolderSizes: String { tr("settings.serverFeatureFolderSizes") }  // "Folder sizes"
         public static var serverFeatureTrash: String { tr("settings.serverFeatureTrash") }  // "Trash"
         public static var serverFeatureVersions: String { tr("settings.serverFeatureVersions") }  // "File versions"
+        public static var serverFeaturesHeader: String { tr("settings.serverFeaturesHeader") }  // "Features"
         public static func serverNeeds(_ a0: CVarArg) -> String { tr("settings.serverNeeds", a0) }
         public static func serverNeedsVersion(_ a0: CVarArg) -> String { tr("settings.serverNeedsVersion", a0) }
         public static var serverNotAvailableFooter: String { tr("settings.serverNotAvailableFooter") }
@@ -1110,6 +1114,8 @@ public enum L10n {
         public static var storageFootnoteDevice: String { tr("settings.storageFootnoteDevice") }
         public static var storageFootnoteMac: String { tr("settings.storageFootnoteMac") }
         public static var switchAccountButton: String { tr("settings.switchAccountButton") }  // "Switch"
+        public static func switchAccountMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("settings.switchAccountMessage", a0, a1) }
+        public static var switchAccountTitle: String { tr("settings.switchAccountTitle") }  // "Switch Account?"
         public static var toggleHaptics: String { tr("settings.toggleHaptics") }  // "Haptics"
         public static var toggleKeepClipboard: String { tr("settings.toggleKeepClipboard") }  // "Keep Items After Paste"
         public static var toggleKeepClipboardSubtitle: String { tr("settings.toggleKeepClipboardSubtitle") }

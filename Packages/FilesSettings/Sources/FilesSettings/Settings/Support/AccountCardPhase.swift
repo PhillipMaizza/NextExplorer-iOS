@@ -3,18 +3,24 @@ import Foundation
 
 public enum AccountCardPhase: Equatable, Sendable {
     case hidden
-    case switcher
     case addAccount
-    case picked(Pick)
-
-    public enum Pick: Equatable, Sendable {
-        case account(AccountSummary.ID)
-        case server(URL?)
-        case remove(AccountSummary)
-        case signOut
-    }
+    case chosen(URL?)
 
     var isShown: Bool {
-        self == .switcher || self == .addAccount
+        self == .addAccount
     }
+}
+
+public enum AccountsDisclosure: Equatable, Sendable {
+    case collapsed
+    case expanded
+
+    var toggled: Self {
+        self == .collapsed ? .expanded : .collapsed
+    }
+}
+
+enum AccountBadge: Equatable {
+    case account(AccountSummary)
+    case others(Int)
 }

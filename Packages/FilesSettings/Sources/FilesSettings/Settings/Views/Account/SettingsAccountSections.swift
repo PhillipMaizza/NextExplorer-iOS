@@ -7,50 +7,59 @@ import Localization
 import NXTSwiftUI
 import SwiftUI
 
-private enum Constants {
-    static let avatarSize: CGFloat = .size48
-    static let profileRowSpacing: CGFloat = .space12
-    static let chipHorizontalPadding: CGFloat = .space16
-    static let chipVerticalPadding: CGFloat = .space8
-}
-
 // MARK: Account
 
 struct SettingsAccountsSection: View {
     let store: StoreOf<SettingsFeature>
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
 
+    private var isExpanded: Bool {
+        store.account.disclosure == .expanded
+    }
+
+    private func toggleDisclosure() {
+        store.send(.account(.accountsDisclosureToggled), animation: DSMotion.listDiff)
+    }
+
     var body: some View {
         if !isSplitViewDetail {
             Section {
-                AccountHeroRow(account: store.activeAccount) { store.send(.account(.accountCardOpened)) }
-                    .disabled(store.account.isSigningOut)
-                    .dsSheet(
-                        isPresented: .shown(store.account.card.isShown) {
-                            store.send(.account(.accountCardSheetDismissed))
-                        },
-                        onDismiss: { store.send(.account(.accountCardSheetDidDismiss)) }
-                    ) {
-                        cardContent
+                AccountHeroRow(
+                    account: store.activeAccount,
+                    badge: store.accountBadge,
+                    disclosure: store.account.disclosure,
+                    onToggle: toggleDisclosure,
+                    onServer: { store.send(.pagesChanged(store.pages + [.serverInfo])) },
+                    showsOlderServerDot: store.serverInfo.showsOlderServerDot(on: .serverInfo)
+                )
+                .disabled(store.account.isSigningOut)
+                .dsSheet(
+                    isPresented: .shown(store.account.card.isShown) {
+                        store.send(.account(.accountCardSheetDismissed))
+                    },
+                    onDismiss: { store.send(.account(.accountCardSheetDidDismiss)) }
+                ) {
+                    AddAccountSheet(
+                        accounts: store.accountRows,
+                        onClose: { store.send(.account(.accountCardClosed)) },
+                        choose: { store.send(.account(.accountCardServerChosen($0))) }
+                    )
+                }
+                if isExpanded {
+                    ForEach(store.otherAccounts) { account in
+                        OtherAccountRow(account: account) {
+                            store.send(.account(.switchAccountRequested(account)))
+                        } onRemove: {
+                            store.send(.account(.removeAccountButtonTapped(account)))
+                        }
                     }
+                    AddAccountRow { store.send(.account(.accountCardAddAccountTapped)) }
+                }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionAccounts)
             }
             .listRowBackground(Color.backgroundSecondary)
         }
-    }
-
-    private var cardContent: some View {
-        SwitchAccountCard(
-            accounts: store.accountRows,
-            activeName: store.activeAccount.displayName,
-            isSigningOut: store.account.isSigningOut,
-            isAddingAccount: store.account.card == .addAccount,
-            onClose: { store.send(.account(.accountCardClosed)) },
-            pick: { store.send(.account(.accountCardPicked($0))) },
-            onAddAccount: { store.send(.account(.accountCardAddAccountTapped)) },
-            onBack: { store.send(.account(.accountCardBackTapped)) }
-        )
     }
 }
 
@@ -79,28 +88,6 @@ struct SettingsSignOutSection: View {
     }
 }
 
-private struct AccountHeroRow: View {
-    let account: AccountSummary
-    let onSwitch: () -> Void
-
-    var body: some View {
-        HStack(spacing: Constants.profileRowSpacing) {
-            AccountIdentity(account: account, avatarSize: Constants.avatarSize, nameWeight: .bold)
-                .accessibilityElement(children: .combine)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Settings.activeAccount)
-                .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
-                .accessibilityValue(account.adminBadgeValue)
-            Spacer(minLength: .zero)
-            Button(L10n.Settings.switchAccountButton, action: onSwitch)
-                .type(.body3(.semibold), style: .primaryOnSurface)
-                .padding(.horizontal, Constants.chipHorizontalPadding)
-                .padding(.vertical, Constants.chipVerticalPadding)
-                .background(Color.regularRow, in: Capsule())
-                .buttonStyle(.plain)
-        }
-    }
-}
-
 public extension SettingsFeature.State {
     /// Every account to list. Falls back to one synthesized from the signed in user + server when
     /// the shared account list hasn't been populated yet (a fresh mount before the switcher
@@ -115,6 +102,18 @@ public extension SettingsFeature.State {
             current.email = user.email ?? account.email
             current.isAdmin = user.isAdmin
             return current
+        }
+    }
+
+    var otherAccounts: [AccountSummary] {
+        accountRows.filter { !$0.isActive }
+    }
+
+    internal var accountBadge: AccountBadge? {
+        switch otherAccounts.count {
+        case 0: nil
+        case 1: otherAccounts.first.map(AccountBadge.account)
+        default: .others(otherAccounts.count)
         }
     }
 
@@ -135,39 +134,6 @@ public extension SettingsFeature.State {
 }
 
 // MARK: Server
-
-/// The bound server, in its own section below the accounts (no header). The host is shown on the
-/// account row, so it isn't repeated here. Everyone gets the read only Server page; admins also get
-/// Branding. Hidden while searching.
-struct SettingsProfileSection: View {
-    let store: StoreOf<SettingsFeature>
-
-    var body: some View {
-        Section {
-            DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
-                store.send(.pagesChanged(store.pages + [.serverInfo]))
-            }
-            .overlay(alignment: .trailing) {
-                if store.serverInfo.showsOlderServerDot(on: .serverInfo) {
-                    NewFilesDot()
-                        .padding(.trailing, .space32)
-                        .accessibilityHidden(true)
-                }
-            }
-            if store.user.isAdmin {
-                DSNavigationRow(title: SettingsCategory.branding.title, icon: SettingsCategory.branding.icon) {
-                    store.send(.admin(.paneOpened(.branding)))
-                }
-                .disabled(store.account.isSigningOut)
-            }
-            SettingsClientCertificateRow(
-                detail: store.security.clientCertificateDetail,
-                isDisabled: store.account.isSigningOut
-            ) { store.send(.security(.clientCertificateButtonTapped)) }
-        }
-        .listRowBackground(Color.backgroundSecondary)
-    }
-}
 
 // MARK: Server admin
 
@@ -261,8 +227,34 @@ struct SettingsServerInfoSection: View {
                     accessory: .detail(version.description)
                 )
             }
+            if store.user.isAdmin {
+                DSNavigationRow(title: L10n.Settings.brandingNameAndLogo, icon: SettingsCategory.branding.icon) {
+                    store.send(.admin(.paneOpened(.branding)))
+                }
+                .disabled(store.account.isSigningOut)
+            }
+            SettingsClientCertificateRow(
+                detail: store.security.clientCertificateDetail,
+                isDisabled: store.account.isSigningOut
+            ) { store.send(.security(.clientCertificateButtonTapped)) }
+        } header: {
+            AdminGroupHeader(title: L10n.Settings.rowServer)
         }
         .listRowBackground(Color.backgroundSecondary)
+        if !info.reportedFeatures.isEmpty {
+            Section {
+                ForEach(info.reportedFeatures) { feature in
+                    DSNavigationRow(
+                        title: feature.kind.title,
+                        icon: feature.kind.icon,
+                        accessory: .detail(feature.isOn ? L10n.Common.on : L10n.Common.off)
+                    )
+                }
+            } header: {
+                AdminGroupHeader(title: L10n.Settings.serverFeaturesHeader)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
         if !info.missingFeatures.isEmpty {
             Section {
                 ForEach(info.missingFeatures, id: \.self) { requirement in
@@ -318,8 +310,6 @@ struct SettingsServerStorageSection: View {
                     }
                     .padding(.vertical, .space4)
                 }
-            } header: {
-                SettingsSectionHeader(L10n.Settings.sectionServerStorage)
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -337,17 +327,41 @@ extension StorageUsage {
 }
 
 @MainActor
-private func previewAccountSections(@ViewBuilder _ section: (StoreOf<SettingsFeature>) -> some View) -> some View {
-    let store = StoreOf<SettingsFeature>(initialState: .preview) { EmptyReducer() }
+private func previewAccountSections(
+    _ state: SettingsFeature.State = .preview,
+    @ViewBuilder _ section: (StoreOf<SettingsFeature>) -> some View
+) -> some View {
+    let store = StoreOf<SettingsFeature>(initialState: state) { EmptyReducer() }
     return DSGroupedList { section(store) }
 }
 
-#Preview("Accounts") {
-    previewAccountSections { SettingsAccountsSection(store: $0) }
+#Preview("One account") {
+    previewAccountSections(.previewAccounts(count: 1)) { SettingsAccountsSection(store: $0) }
 }
 
-#Preview("Profile") {
-    previewAccountSections { SettingsProfileSection(store: $0) }
+#Preview("One account, open") {
+    previewAccountSections(.previewAccounts(count: 1, isExpanded: true)) { SettingsAccountsSection(store: $0) }
+}
+
+#Preview("Two accounts") {
+    previewAccountSections(.previewAccounts(count: 2)) { SettingsAccountsSection(store: $0) }
+}
+
+#Preview("Two accounts, open") {
+    previewAccountSections(.previewAccounts(count: 2, isExpanded: true)) { SettingsAccountsSection(store: $0) }
+}
+
+#Preview("Three accounts") {
+    previewAccountSections(.previewAccounts(count: 3)) { SettingsAccountsSection(store: $0) }
+}
+
+#Preview("Three accounts, open, dark") {
+    previewAccountSections(.previewAccounts(count: 3, isExpanded: true)) { SettingsAccountsSection(store: $0) }
+        .preferredColorScheme(.dark)
+}
+
+#Preview("Server") {
+    previewAccountSections { SettingsServerInfoSection(store: $0) }
 }
 
 #Preview("Server admin") {

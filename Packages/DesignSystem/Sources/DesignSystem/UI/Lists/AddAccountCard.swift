@@ -92,6 +92,7 @@ public struct AddAccountChoiceCard: View {
                 DSChevron()
             }
             .padding(.horizontal, .space16)
+            .padding(.vertical, .space16)
             .frame(minHeight: Metrics.rowHeight)
             .contentShape(Rectangle())
         }

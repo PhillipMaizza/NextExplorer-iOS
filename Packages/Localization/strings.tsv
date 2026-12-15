@@ -715,6 +715,8 @@ settings.rowChangePassword	Change Password
 settings.rowAddPassword	Add Password
 settings.rowServer	Server
 settings.rowBranding	Branding
+settings.brandingNameAndLogo	Name and Logo
+settings.serverFeaturesHeader	Features
 settings.serverNeedsVersion	Needs server %@
 settings.serverNeeds	needs %@
 settings.serverVersionRow	Server version
@@ -741,6 +743,11 @@ settings.signOutAlertTitle	Sign Out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
 settings.signOutButton	Sign Out
 settings.switchAccountButton	Switch
+settings.otherAccounts#one	%lld other account
+settings.otherAccounts#other	%lld other accounts
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Switch Account?
+settings.switchAccountMessage	Switch to %1$@ on %2$@?
 settings.signOutOfAccount	Sign Out of %@
 settings.signingOut	Signing Out…
 settings.sectionAccounts	Accounts

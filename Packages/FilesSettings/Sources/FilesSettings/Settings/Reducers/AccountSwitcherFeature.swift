@@ -10,7 +10,9 @@ public struct AccountSwitcherFeature {
         public var accountPanel = SettingsFeature.State.AccountPanel.closed
         var accountPendingRemoval: AccountSummary?
         var accountPendingSwitch: String?
+        var accountPendingSwitchConfirmation: AccountSummary?
         var card = AccountCardPhase.hidden
+        var disclosure = AccountsDisclosure.collapsed
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
 
         var isSigningOut: Bool {
@@ -44,11 +46,13 @@ public struct AccountSwitcherFeature {
         case changeResolved
         case lastAccountLeft
         case switchDiscardPrompted(String)
-        case accountCardOpened
+        case accountsDisclosureToggled
+        case switchAccountRequested(AccountSummary)
+        case switchAccountConfirmed
+        case switchAccountCancelled
         case accountCardClosed
         case accountCardAddAccountTapped
-        case accountCardBackTapped
-        case accountCardPicked(AccountCardPhase.Pick)
+        case accountCardServerChosen(URL?)
         case accountCardSheetDismissed
         case accountCardSheetDidDismiss
         case delegate(Delegate)
@@ -163,8 +167,9 @@ public struct AccountSwitcherFeature {
             state.accountPendingSwitch = id
             return .none
 
-        case .accountCardOpened, .accountCardClosed, .accountCardAddAccountTapped, .accountCardBackTapped,
-             .accountCardPicked, .accountCardSheetDismissed, .accountCardSheetDidDismiss:
+        case .accountsDisclosureToggled, .switchAccountRequested, .switchAccountConfirmed, .switchAccountCancelled,
+             .accountCardClosed, .accountCardAddAccountTapped,
+             .accountCardServerChosen, .accountCardSheetDismissed, .accountCardSheetDidDismiss:
             return reduceAccountCard(&state, action)
 
         case .accountPanelChanged, .signOutButtonTapped, .cancelSignOutButtonTapped, .confirmSignOutButtonTapped,
@@ -177,9 +182,24 @@ public struct AccountSwitcherFeature {
 
     func reduceAccountCard(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .accountCardOpened, .accountCardBackTapped:
-            state.card = .switcher
+        case .accountsDisclosureToggled:
+            state.disclosure = state.disclosure.toggled
             return .none
+
+        case let .switchAccountRequested(account):
+            state.accountPendingSwitchConfirmation = account
+            return .none
+
+        case .switchAccountCancelled:
+            state.accountPendingSwitchConfirmation = nil
+            return .none
+
+        case .switchAccountConfirmed:
+            guard let account = state.accountPendingSwitchConfirmation else { return .none }
+            state.accountPendingSwitchConfirmation = nil
+            guard state.accounts.contains(where: { $0.id == account.id }) else { return .none }
+            state.disclosure = .collapsed
+            return .send(.switchAccountButtonTapped(account.id))
 
         case .accountCardClosed:
             state.card = .hidden
@@ -189,8 +209,8 @@ public struct AccountSwitcherFeature {
             state.card = .addAccount
             return .none
 
-        case let .accountCardPicked(pick):
-            state.card = .picked(pick)
+        case let .accountCardServerChosen(serverURL):
+            state.card = .chosen(serverURL)
             return .none
 
         case .accountCardSheetDismissed:
@@ -200,14 +220,9 @@ public struct AccountSwitcherFeature {
             return .none
 
         case .accountCardSheetDidDismiss:
-            guard case let .picked(pick) = state.card else { return .none }
+            guard case let .chosen(serverURL) = state.card else { return .none }
             state.card = .hidden
-            switch pick {
-            case let .account(id): return .send(.switchAccountButtonTapped(id))
-            case let .server(serverURL): return .send(.addAccountButtonTapped(on: serverURL))
-            case let .remove(account): return .send(.removeAccountButtonTapped(account))
-            case .signOut: return .send(.signOutButtonTapped)
-            }
+            return .send(.addAccountButtonTapped(on: serverURL))
 
         default:
             return .none

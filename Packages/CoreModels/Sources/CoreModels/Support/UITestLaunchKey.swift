@@ -16,6 +16,7 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     case failure = "UITEST_FAILURE"
     /// A comma list of `UITestArea`s whose routes answer with nothing in them.
     case emptyAreas = "UITEST_EMPTY"
+    case accountCount = "UITEST_ACCOUNTS"
 
     public static let on = "1"
     /// The `orientation` value that rotates the window.
