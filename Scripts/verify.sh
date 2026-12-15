@@ -3,8 +3,8 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
-IPHONE=27C72F4C-1B08-41C5-A210-25B924004124
-IPAD=26A95D81-0FA8-4A30-A562-12B58DBF0538
+IPHONE=DECFF30E-9F6B-44AF-BB97-6DE4D18C9876
+IPAD=8DB6C168-1E89-4A07-8602-5C2C971425C9
 
 checks() {
   swiftformat . --lint
