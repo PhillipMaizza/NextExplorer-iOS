@@ -40,15 +40,28 @@ public struct DSFieldContainer<Content: View>: View {
 /// section headers; pass `uppercased: false` for a form whose labels would otherwise shout.
 public struct DSFieldLabel: View {
     private let text: String
+    private let hint: String?
     private let isUppercased: Bool
     @Environment(\.isGroupedListNativeForm) private var isNativeForm
 
-    public init(_ text: String, uppercased: Bool = true) {
+    public init(_ text: String, hint: String? = nil, uppercased: Bool = true) {
         self.text = text
+        self.hint = hint
         isUppercased = uppercased
     }
 
     public var body: some View {
+        HStack(spacing: 0) {
+            label
+            if let hint {
+                Text(verbatim: InspectorMetrics.separator).type(.body3(.regular), style: .tertiary)
+                Text(verbatim: hint).type(.body3(.regular), style: .tertiary)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var label: some View {
         if isNativeForm {
             // A native grouped form's header: the app's type, in sentence case.
             Text(text)
@@ -90,11 +103,6 @@ public struct DSFieldSection<Content: View>: View {
 /// site through the environment; pass `focused:` for a focus binding, which has to reach the
 /// field directly.
 public struct DSTextField: View {
-    private enum Metrics {
-        static let floatingScale: CGFloat = 0.7
-        static let floatingOffset: CGFloat = 11
-    }
-
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
@@ -124,39 +132,53 @@ public struct DSTextField: View {
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
 
-    private var shouldFloatLabel: Bool { fieldSize == .touch && Device.isPhone && !hasOuterLabel }
-
-    private var isLabelFloating: Bool { isFocused || !text.isEmpty }
+    private var isPhoneField: Bool { fieldSize == .touch && Device.isPhone }
 
     public var body: some View {
-        ZStack(alignment: .leading) {
-            if shouldFloatLabel {
-                Text(title)
-                    .type(.body2(isLabelFloating ? .semibold : .regular), style: .secondary)
-                    .scaleEffect(isLabelFloating ? Metrics.floatingScale : 1, anchor: .leading)
-                    .offset(y: isLabelFloating ? -Metrics.floatingOffset : 0)
-                    .allowsHitTesting(false)
+        if isPhoneField {
+            VStack(alignment: .leading, spacing: .space4) {
+                if hasOuterLabel {
+                    hint
+                } else {
+                    HStack(spacing: 0) {
+                        Text(title).type(.body3(.semibold), style: .secondary)
+                        if prompt != nil {
+                            Text(verbatim: InspectorMetrics.separator).type(.body3(.regular), style: .tertiary)
+                            hint
+                        }
+                    }
                     .accessibilityHidden(true)
+                }
+                box(prompt: nil)
             }
-            field
-                .padding(.top, shouldFloatLabel && isLabelFloating ? Metrics.floatingOffset : 0)
+        } else {
+            box(prompt: prompt)
         }
-        .animation(DSMotion.quickFade, value: isLabelFloating)
-        .textFieldStyle(.plain)
-        .labelsHidden()
-        .type(.body2(.regular))
-        .foregroundStyle(Color.primaryDS)
-        .padding(.horizontal, .space12)
-        .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
     }
 
     @ViewBuilder
-    private var field: some View {
-        let shownPrompt = shouldFloatLabel ? (isLabelFloating ? prompt ?? Text("") : Text("")) : prompt
+    private var hint: some View {
+        if let prompt {
+            prompt.type(.body3(.regular), style: .tertiary)
+        }
+    }
+
+    private func box(prompt: Text?) -> some View {
+        field(prompt: prompt)
+            .textFieldStyle(.plain)
+            .labelsHidden()
+            .type(.body2(.regular))
+            .foregroundStyle(Color.primaryDS)
+            .padding(.horizontal, .space12)
+            .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
+    }
+
+    @ViewBuilder
+    private func field(prompt: Text?) -> some View {
         if let focus {
-            TextField(title, text: $text, prompt: shownPrompt).focused(focus)
+            TextField(title, text: $text, prompt: prompt).focused(focus)
         } else {
-            TextField(title, text: $text, prompt: shownPrompt).focused($isOwnFocused)
+            TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
         }
     }
 }

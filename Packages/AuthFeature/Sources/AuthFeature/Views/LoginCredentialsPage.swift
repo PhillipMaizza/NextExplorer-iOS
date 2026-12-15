@@ -79,7 +79,9 @@ struct LoginCredentialsPage: View {
             }
             if isLocalEnabled {
                 if locked == nil {
-                    labeled(L10n.Login.identifierField) { identifierField }
+                    labeled(L10n.Login.identifierField, hint: screen == .phone ? Constants.identifierPrompt : nil) {
+                        identifierField
+                    }
                 }
                 labeled(L10n.Login.passwordField) { passwordField }
                 errorNote
@@ -188,9 +190,9 @@ struct LoginCredentialsPage: View {
         }
     }
 
-    private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
+    private func labeled(_ label: String, hint: String? = nil, @ViewBuilder field: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(label, uppercased: false)
+            DSFieldLabel(label, hint: hint, uppercased: false)
                 .accessibilityHidden(true)
             field()
         }
@@ -225,7 +227,9 @@ struct LoginCredentialsPage: View {
                 text: $store.identifier,
                 // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
                 // renders an inferred email as a blue link, ignoring the prompt's own color).
-                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
+                prompt: screen == .phone
+                    ? nil
+                    : Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
             ) {
                 EmptyView()
             }
@@ -259,7 +263,9 @@ struct LoginCredentialsPage: View {
                 ZStack(alignment: .leading) {
                     SecureField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                        prompt: screen == .phone
+                            ? nil
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
                     }
@@ -276,7 +282,9 @@ struct LoginCredentialsPage: View {
 
                     TextField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                        prompt: screen == .phone
+                            ? nil
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
                     ) {
                         EmptyView()
                     }
