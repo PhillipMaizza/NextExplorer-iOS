@@ -39,7 +39,7 @@ app() {
   case "$1" in
     ios) xcodebuild "${flags[@]}" -destination "id=$IPHONE" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
     ipad) xcodebuild "${flags[@]}" -destination "id=$IPAD" -derivedDataPath "$IOS_DERIVED_DATA" ENABLE_DEBUG_DYLIB=NO build ;;
-    mac) xcodebuild "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" build ;;
+    mac) xcodebuild "${flags[@]}" -destination 'platform=macOS' -derivedDataPath "$MAC_DERIVED_DATA" CODE_SIGNING_ALLOWED=NO build ;;
     *) echo "usage: $0 app ios|ipad|mac" >&2; exit 2 ;;
   esac
 }
