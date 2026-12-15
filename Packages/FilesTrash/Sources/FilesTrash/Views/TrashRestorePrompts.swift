@@ -84,9 +84,7 @@ struct TrashTextSheet: View {
                 .navigationBarTitleDisplayMode(.inline)
             #endif
                 .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(L10n.Common.close, action: onClose)
-                    }
+                    DismissToolbarItem(L10n.Common.close, action: onClose)
                 }
         }
     }
