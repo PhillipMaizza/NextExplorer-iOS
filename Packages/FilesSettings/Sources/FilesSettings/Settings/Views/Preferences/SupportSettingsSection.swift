@@ -70,7 +70,7 @@ struct SupportSettingsSection: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: .iconSmall, height: .iconSmall)
+                    .frame(width: .size20, height: .size20)
             }
         }
         .buttonStyle(.plain)

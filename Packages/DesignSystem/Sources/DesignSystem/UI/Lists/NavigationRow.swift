@@ -77,13 +77,13 @@ public struct DSNavigationRow: View {
             if isLoading {
                 DSSpinner()
                     .tint(role.iconColor)
-                    .frame(width: .iconSmall, height: .iconSmall)
+                    .frame(width: .size20, height: .size20)
             } else {
                 icon
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(role.iconColor)
-                    .frame(width: .iconSmall, height: .iconSmall)
+                    .frame(width: .size20, height: .size20)
             }
         }
         .fullRowHitArea()

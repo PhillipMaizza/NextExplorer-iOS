@@ -103,7 +103,8 @@ struct OfflineManageRow: View {
                 customIcon: favorite.map { FavoriteIcon.symbol(for: $0.icon) },
                 customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                 isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                matchedSource: matchedSource
+                matchedSource: matchedSource,
+                isAvailableOffline: true
             )
         } trailingSwipe: {
             if !isSelecting {

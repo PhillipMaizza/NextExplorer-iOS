@@ -4,7 +4,7 @@ import SwiftUI
 
 private enum Constants {
     static let rowSpacing: CGFloat = .space2
-    static let iconSize: CGFloat = .iconSmall
+    static let iconSize: CGFloat = .size20
     static let checkmarkSize: CGFloat = .iconSmall
 }
 

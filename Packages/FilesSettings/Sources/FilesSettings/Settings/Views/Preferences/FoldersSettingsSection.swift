@@ -7,7 +7,7 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
+    static let iconSize: CGFloat = .size20
     static let chevronSize: CGFloat = .iconXSmall
     static let textSpacing: CGFloat = .space2
 }

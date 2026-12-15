@@ -212,7 +212,7 @@ public struct FileRowView: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.tertiaryDS)
-                    .frame(width: .iconSmall, height: .iconSmall)
+                    .frame(width: .iconXSmall, height: .iconXSmall)
                     .symbolEffect(.bounce, value: isAvailableOffline)
                     .transition(.scale.combined(with: .opacity))
                     .accessibilityLabel(L10n.Offline.badgeAvailable)

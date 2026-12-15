@@ -14,7 +14,7 @@ enum UserDetailMetrics {
     static let cardPadding: CGFloat = .space16
     static let cardCornerRadius: CGFloat = .radiusCard
     static let horizontalPadding: CGFloat = .space16
-    static let rowIconSize: CGFloat = .iconSmall
+    static let rowIconSize: CGFloat = .size20
     static let lockedInfoIconSize: CGFloat = .iconXSmall
     static let volumeSheetSpacing: CGFloat = .space24
     static let badgeHorizontalPadding: CGFloat = .space8

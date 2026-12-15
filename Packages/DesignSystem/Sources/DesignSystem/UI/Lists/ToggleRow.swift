@@ -32,7 +32,7 @@ public struct DSToggleRow: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: .iconSmall, height: .iconSmall)
+                    .frame(width: .size20, height: .size20)
             }
             #if os(macOS)
             // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a

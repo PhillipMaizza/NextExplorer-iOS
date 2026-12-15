@@ -90,16 +90,16 @@ public struct MoreMenuItems: OptionSet, Sendable {
     @ToolbarContentBuilder
     private func leadingTools(_ state: SelectSortState, actions: SelectSortActions) -> some ToolbarContent {
         if let trash = actions.trash {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarLeading) {
                 Button(action: trash) {
-                    IconKit.delete
+                    IconKit.delete.foregroundStyle(Color.negative)
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabelWithTooltip(L10n.Trash.title)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Browse.trashButton)
             }
             if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                ToolbarSpacer(.fixed, placement: .topBarLeading)
             }
         }
         if state.isGridView, state.menuItems.contains(.viewMode) {

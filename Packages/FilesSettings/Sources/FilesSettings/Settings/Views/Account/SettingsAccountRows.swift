@@ -41,7 +41,7 @@ struct AccountHeroRow: View {
                     .frame(width: Constants.gearSize, height: Constants.gearSize)
                     .background {
                         Circle()
-                            .fill(Color.backgroundSecondary)
+                            .fill(Color.regularButtonRaised)
                             .overlay(Circle().strokeBorder(
                                 Color.secondaryDS.opacity(.opacityTint),
                                 lineWidth: .borderWidthHairline
