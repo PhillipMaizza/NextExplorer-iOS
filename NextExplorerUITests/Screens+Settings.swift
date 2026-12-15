@@ -165,6 +165,7 @@ struct SettingsScreen {
                 [
                     AccessibilityIdentifiers.Settings.page(.general),
                     AccessibilityIdentifiers.Settings.activeAccount,
+                    AccessibilityIdentifiers.Settings.accountsDisclosure,
                     AccessibilityIdentifiers.Settings.categoryList,
                 ]
             ))
@@ -193,12 +194,12 @@ struct SettingsScreen {
         app.buttons[L10n.Settings.sectionAccounts].exists
     }
 
-    /// Brings the account list on screen: the sidebar's account popover on iPad, the Switch card
-    /// from the account row in Settings on iPhone.
+    /// Brings the account list on screen: the sidebar's account popover on iPad, the open Accounts
+    /// cell in Settings on iPhone.
     func openAccounts() {
         let opener = keepsAccountsInSidebar
             ? app.buttons[L10n.Settings.sectionAccounts].firstMatch
-            : app.buttons[L10n.Settings.switchAccountButton].firstMatch
+            : app.buttons[AccessibilityIdentifiers.Settings.accountsDisclosure].firstMatch
         opener.tap()
         _ = addAccountRow.waitToAppear()
     }
