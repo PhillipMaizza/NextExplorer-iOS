@@ -30,9 +30,7 @@ public struct ProtectedCacheDirectory: Sendable {
         let root: URL
         if let base {
             root = base
-        } else if let appSupport = try? fileManager.url(
-            for: .applicationSupportDirectory, in: .userDomainMask, appropriateFor: nil, create: true
-        ) {
+        } else if let appSupport = StorageRoot.applicationSupport() {
             root = appSupport
         } else {
             return nil
