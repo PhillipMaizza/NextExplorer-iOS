@@ -175,8 +175,8 @@ extension OfflineTabFeature {
             return .none
 
         case let .pinnedItemButtonTapped(root):
-            guard root.isDirectory else { return .send(.pinnedFileButtonTapped(path: root.path)) }
-            return .send(.openFolderButtonTapped(path: root.path))
+            let path = root.path
+            return .send(root.isDirectory ? .openFolderButtonTapped(path: path) : .pinnedFileButtonTapped(path: path))
 
         default:
             return reduceOpenFolderTappedAndPinnedFileTapped(&state, action)

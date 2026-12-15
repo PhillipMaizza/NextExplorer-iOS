@@ -52,9 +52,7 @@ extension AppSuites {
                 }
             }
 
-            await store.send(.incomingFiles([scan])) {
-                $0.$sharedFileInbox.withLock { $0 = [] }
-            }
+            await store.send(.incomingFiles([scan])) { $0.$sharedFileInbox.withLock { $0 = [] } }
             await store.receive(\.destination.authenticated.mainTab.sharedFilesReceived)
             await store.receive(\.destination.authenticated.mainTab.browse.receiveSharedFiles)
             await store.receive(\.destination.authenticated.mainTab.browse.root.uploads.receiveSharedFiles)
