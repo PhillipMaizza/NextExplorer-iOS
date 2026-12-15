@@ -80,7 +80,10 @@ struct SharedFeatureTests {
 
         await store.send(.onAppear) { $0.phases[.byMe] = .loading }
         // The saved copy paints first, then the failed fetch resolves to it under the offline banner.
-        await store.receive(\.cachedSharesPainted) { $0.byMe = [share] }
+        await store.receive(\.cachedSharesPainted) {
+            $0.byMe = [share]
+            $0.phases[.byMe] = .loaded
+        }
         fetchGate.open()
         await store.receive(\.sharesResponse)
         await store.receive(\.offlineSharesResolved) {

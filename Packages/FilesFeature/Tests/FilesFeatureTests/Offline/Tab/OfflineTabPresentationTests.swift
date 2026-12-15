@@ -94,6 +94,7 @@ struct OfflineTabPresentationTests {
         await store.send(.offlineRunPhaseChanged(.downloading))
         await store.send(.offlineRunPhaseChanged(.completed))
         await store.receive(\.usagesLoaded) {
+            $0.phase = .loaded
             $0.usages = [OfflinePinnedRootUsage(root: docs, sizeBytes: 0)]
         }
     }

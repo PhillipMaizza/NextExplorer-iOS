@@ -34,6 +34,7 @@ struct OfflineManageFeatureTests {
 
         await store.send(.onAppear)
         await store.receive(\.usagesLoaded) {
+            $0.phase = .loaded
             $0.usages = [
                 OfflinePinnedRootUsage(
                     root: OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true),
@@ -61,7 +62,10 @@ struct OfflineManageFeatureTests {
         }
 
         await store.send(.offlineRunPhaseChanged(.completed))
-        await store.receive(\.usagesLoaded) { $0.usages = IdentifiedArray(uniqueElements: seeded) }
+        await store.receive(\.usagesLoaded) {
+            $0.phase = .loaded
+            $0.usages = IdentifiedArray(uniqueElements: seeded)
+        }
     }
 
     @Test(arguments: [
@@ -90,7 +94,7 @@ struct OfflineManageFeatureTests {
         }
 
         await store.send(.onAppear)
-        await store.receive(\.usagesLoaded)
+        await store.receive(\.usagesLoaded) { $0.phase = .loaded }
         #expect(store.state.isEmpty)
         #expect(store.state.totalBytes == 0)
     }

@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import FilesClient
 import Foundation
 
@@ -10,6 +11,7 @@ public struct OfflineManageFeature {
     @ObservableState
     public struct State: Equatable {
         public var usages: IdentifiedArrayOf<OfflinePinnedRootUsage> = []
+        public var phase: DataPhase = .idle
         public var removal: OfflineRemovalRequest?
 
         public init() {}
@@ -69,6 +71,7 @@ public struct OfflineManageFeature {
 
             case let .usagesLoaded(usages):
                 state.usages = IdentifiedArray(uniqueElements: usages)
+                state.phase = .loaded
                 return .none
 
             case let .removeButtonTapped(path):

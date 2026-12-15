@@ -82,7 +82,7 @@ extension MainTabFeature {
              .sharedBrowse(.delegate(.openDownloadsButtonTapped)),
              .favorites(.delegate(.openDownloadsButtonTapped)):
             state.selectedTab = .downloads
-            return .send(.downloads(.refreshButtonTapped))
+            return .merge(.send(.offlineManage(.onAppear)), .send(.downloads(.refreshButtonTapped)))
 
         case .browse(.delegate(.openTrashButtonTapped)),
              .sharedBrowse(.delegate(.openTrashButtonTapped)),

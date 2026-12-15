@@ -54,7 +54,7 @@ struct OfflineTabView: FileListModeView {
     var listPhase: ListPhase {
         .derive(
             hasError: store.errorMessage != nil,
-            hasLoaded: store.phase.hasLoaded,
+            hasLoaded: store.phase.hasLoaded && offlineStore.phase.hasLoaded,
             isEmpty: store.downloads.isEmpty && offlineStore.isEmpty,
             hasNoResults: !store.searchQuery.isEmpty && store.displayedDownloads.isEmpty && displayedPinned.isEmpty
         )

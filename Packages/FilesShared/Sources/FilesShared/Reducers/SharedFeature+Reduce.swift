@@ -156,6 +156,7 @@ extension SharedFeature {
             } else {
                 state.withMe = identified
             }
+            state.phases[segment] = .loaded
             state.sharesChanged()
             return .none
 
