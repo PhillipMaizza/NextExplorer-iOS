@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	Tamanhos das pastas
 settings.serverOlderNote	Este servidor é mais antigo do que a app espera.
 excludedPaths.newPath	Adicionar um novo caminho
 common.defaultValue	Predefinição: %@
+settings.otherAccounts#one	%lld outra conta
+settings.otherAccounts#other	%lld outras contas

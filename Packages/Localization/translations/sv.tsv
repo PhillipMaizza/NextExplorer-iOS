@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	Mappstorlekar
 settings.serverOlderNote	Den här servern är äldre än appen förväntar sig.
 excludedPaths.newPath	Lägg till en ny sökväg
 common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld annat konto
+settings.otherAccounts#other	%lld andra konton

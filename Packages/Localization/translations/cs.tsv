@@ -1633,3 +1633,7 @@ settings.serverFeatureFolderSizes	Velikosti složek
 settings.serverOlderNote	Tento server je starší, než aplikace očekává.
 excludedPaths.newPath	Přidat novou cestu
 common.defaultValue	Výchozí: %@
+settings.otherAccounts#one	%lld další účet
+settings.otherAccounts#few	%lld další účty
+settings.otherAccounts#many	%lld dalšího účtu
+settings.otherAccounts#other	%lld dalších účtů

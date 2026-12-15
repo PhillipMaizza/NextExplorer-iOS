@@ -1579,3 +1579,4 @@ settings.serverFeatureFolderSizes	資料夾大小
 settings.serverOlderNote	此伺服器比 App 預期的版本更舊。
 excludedPaths.newPath	新增路徑
 common.defaultValue	預設值：%@
+settings.otherAccounts#other	另外 %lld 個帳號

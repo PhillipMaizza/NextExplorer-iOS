@@ -1699,3 +1699,7 @@ settings.serverFeatureFolderSizes	Размеры папок
 settings.serverOlderNote	Этот сервер старше, чем ожидает приложение.
 excludedPaths.newPath	Добавить новый путь
 common.defaultValue	По умолчанию: %@
+settings.otherAccounts#one	%lld другой аккаунт
+settings.otherAccounts#few	%lld других аккаунта
+settings.otherAccounts#many	%lld других аккаунтов
+settings.otherAccounts#other	%lld другого аккаунта

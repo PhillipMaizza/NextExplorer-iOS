@@ -1699,3 +1699,7 @@ settings.serverFeatureFolderSizes	Rozmiary folderów
 settings.serverOlderNote	Ten serwer jest starszy, niż oczekuje aplikacja.
 excludedPaths.newPath	Dodaj nową ścieżkę
 common.defaultValue	Domyślnie: %@
+settings.otherAccounts#one	%lld inne konto
+settings.otherAccounts#few	%lld inne konta
+settings.otherAccounts#many	%lld innych kont
+settings.otherAccounts#other	%lld innego konta

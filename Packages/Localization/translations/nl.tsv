@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	Mapgroottes
 settings.serverOlderNote	Deze server is ouder dan de app verwacht.
 excludedPaths.newPath	Een nieuw pad toevoegen
 common.defaultValue	Standaard: %@
+settings.otherAccounts#one	%lld ander account
+settings.otherAccounts#other	%lld andere accounts

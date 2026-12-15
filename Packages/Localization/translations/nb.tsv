@@ -1550,3 +1550,5 @@ settings.serverFeatureFolderSizes	Mappestørrelser
 settings.serverOlderNote	Denne serveren er eldre enn appen forventer.
 excludedPaths.newPath	Legg til en ny sti
 common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld annen konto
+settings.otherAccounts#other	%lld andre kontoer

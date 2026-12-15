@@ -1512,3 +1512,4 @@ settings.serverFeatureFolderSizes	Ukuran Folder
 settings.serverOlderNote	Server ini lebih lama daripada yang diharapkan aplikasi.
 excludedPaths.newPath	Tambahkan jalur baru
 common.defaultValue	Bawaan: %@
+settings.otherAccounts#other	%lld akun lain

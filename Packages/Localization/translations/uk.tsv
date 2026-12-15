@@ -1634,3 +1634,7 @@ settings.serverFeatureFolderSizes	Розміри папок
 settings.serverOlderNote	Цей сервер старший, ніж очікує застосунок.
 excludedPaths.newPath	Додати новий шлях
 common.defaultValue	Типово: %@
+settings.otherAccounts#one	%lld інший обліковий запис
+settings.otherAccounts#few	%lld інші облікові записи
+settings.otherAccounts#many	%lld інших облікових записів
+settings.otherAccounts#other	%lld іншого облікового запису

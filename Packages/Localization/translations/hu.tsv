@@ -1550,3 +1550,5 @@ settings.serverFeatureFolderSizes	Mappaméretek
 settings.serverOlderNote	Ez a kiszolgáló régebbi, mint amit az alkalmazás vár.
 excludedPaths.newPath	Új útvonal hozzáadása
 common.defaultValue	Alapértelmezett: %@
+settings.otherAccounts#one	%lld másik fiók
+settings.otherAccounts#other	%lld másik fiók

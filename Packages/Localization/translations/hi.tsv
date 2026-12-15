@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	फ़ोल्डर आकार
 settings.serverOlderNote	यह सर्वर ऐप की अपेक्षा से पुराना है।
 excludedPaths.newPath	नया पथ जोड़ें
 common.defaultValue	डिफ़ॉल्ट: %@
+settings.otherAccounts#one	%lld अन्य खाता
+settings.otherAccounts#other	%lld अन्य खाते

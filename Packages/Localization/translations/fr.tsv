@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	Taille des dossiers
 settings.serverOlderNote	Ce serveur est plus ancien que ce que l'app attend.
 excludedPaths.newPath	Ajouter un nouveau chemin
 common.defaultValue	Par défaut : %@
+settings.otherAccounts#one	%lld autre compte
+settings.otherAccounts#other	%lld autres comptes

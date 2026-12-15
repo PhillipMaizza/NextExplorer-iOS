@@ -1550,3 +1550,5 @@ settings.serverFeatureFolderSizes	Kansioiden koot
 settings.serverOlderNote	Tämä palvelin on vanhempi kuin sovellus odottaa.
 excludedPaths.newPath	Lisää uusi polku
 common.defaultValue	Oletus: %@
+settings.otherAccounts#one	%lld toinen tili
+settings.otherAccounts#other	%lld muuta tiliä

@@ -1594,3 +1594,6 @@ settings.serverFeatureFolderSizes	גדלי תיקיות
 settings.serverOlderNote	השרת הזה ישן מכפי שהאפליקציה מצפה.
 excludedPaths.newPath	הוספת נתיב חדש
 common.defaultValue	ברירת מחדל: %@
+settings.otherAccounts#one	%lld חשבון נוסף
+settings.otherAccounts#two	%lld חשבונות נוספים
+settings.otherAccounts#other	%lld חשבונות נוספים

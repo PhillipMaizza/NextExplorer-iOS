@@ -1619,3 +1619,5 @@ settings.serverFeatureFolderSizes	Ordnergrößen
 settings.serverOlderNote	Dieser Server ist älter, als die App erwartet.
 excludedPaths.newPath	Neuen Pfad hinzufügen
 common.defaultValue	Standard: %@
+settings.otherAccounts#one	%lld weiteres Konto
+settings.otherAccounts#other	%lld weitere Konten

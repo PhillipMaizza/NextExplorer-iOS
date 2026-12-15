@@ -180363,16 +180363,40 @@
         "ar": {
           "variations": {
             "plural": {
+              "zero": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حساب آخر"
+                }
+              },
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld حساب آخر"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حسابان آخران"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حسابات أخرى"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld حسابًا آخر"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld حساب آخر"
                 }
               }
             }
@@ -180384,13 +180408,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld další účet"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld další účty"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld dalšího účtu"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld dalších účtů"
                 }
               }
             }
@@ -180402,13 +180438,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld anden konto"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld andre konti"
                 }
               }
             }
@@ -180420,13 +180456,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld weiteres Konto"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld weitere Konten"
                 }
               }
             }
@@ -180438,13 +180474,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld άλλος λογαριασμός"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld άλλοι λογαριασμοί"
                 }
               }
             }
@@ -180456,13 +180492,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld otra cuenta"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld otras cuentas"
                 }
               }
             }
@@ -180474,13 +180510,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld toinen tili"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld muuta tiliä"
                 }
               }
             }
@@ -180492,13 +180528,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld autre compte"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld autres comptes"
                 }
               }
             }
@@ -180510,13 +180546,19 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld חשבון נוסף"
+                }
+              },
+              "two": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld חשבונות נוספים"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld חשבונות נוספים"
                 }
               }
             }
@@ -180528,13 +180570,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld अन्य खाता"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld अन्य खाते"
                 }
               }
             }
@@ -180546,13 +180588,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld másik fiók"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld másik fiók"
                 }
               }
             }
@@ -180561,16 +180603,10 @@
         "id": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld akun lain"
                 }
               }
             }
@@ -180582,13 +180618,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld altro account"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld altri account"
                 }
               }
             }
@@ -180597,16 +180633,10 @@
         "ja": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "他の%lld件のアカウント"
                 }
               }
             }
@@ -180615,16 +180645,10 @@
         "ko": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "다른 계정 %lld개"
                 }
               }
             }
@@ -180636,13 +180660,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld annen konto"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld andre kontoer"
                 }
               }
             }
@@ -180654,13 +180678,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld ander account"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld andere accounts"
                 }
               }
             }
@@ -180672,13 +180696,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld inne konto"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld inne konta"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld innych kont"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld innego konta"
                 }
               }
             }
@@ -180690,13 +180726,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld outra conta"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld outras contas"
                 }
               }
             }
@@ -180708,13 +180744,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld outra conta"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld outras contas"
                 }
               }
             }
@@ -180726,13 +180762,19 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld alt cont"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld alte conturi"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld de alte conturi"
                 }
               }
             }
@@ -180744,13 +180786,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld другой аккаунт"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld других аккаунта"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld других аккаунтов"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld другого аккаунта"
                 }
               }
             }
@@ -180762,13 +180816,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld annat konto"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld andra konton"
                 }
               }
             }
@@ -180777,16 +180831,10 @@
         "th": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "อีก %lld บัญชี"
                 }
               }
             }
@@ -180798,13 +180846,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld diğer hesap"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld diğer hesap"
                 }
               }
             }
@@ -180816,13 +180864,25 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other account"
+                  "value": "%lld інший обліковий запис"
+                }
+              },
+              "few": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld інші облікові записи"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld інших облікових записів"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld іншого облікового запису"
                 }
               }
             }
@@ -180831,16 +180891,10 @@
         "vi": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "%lld tài khoản khác"
                 }
               }
             }
@@ -180849,16 +180903,10 @@
         "zh-CN": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "另外 %lld 个账户"
                 }
               }
             }
@@ -180867,16 +180915,10 @@
         "zh-TW": {
           "variations": {
             "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld other account"
-                }
-              },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "%lld other accounts"
+                  "value": "另外 %lld 個帳號"
                 }
               }
             }

@@ -1659,3 +1659,6 @@ settings.serverFeatureFolderSizes	Dimensiunea dosarelor
 settings.serverOlderNote	Acest server este mai vechi decât se așteaptă aplicația.
 excludedPaths.newPath	Adaugă o cale nouă
 common.defaultValue	Implicit: %@
+settings.otherAccounts#one	%lld alt cont
+settings.otherAccounts#few	%lld alte conturi
+settings.otherAccounts#other	%lld de alte conturi

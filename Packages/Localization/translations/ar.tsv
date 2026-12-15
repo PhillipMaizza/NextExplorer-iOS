@@ -1779,3 +1779,9 @@ settings.serverFeatureFolderSizes	أحجام المجلدات
 settings.serverOlderNote	هذا الخادم أقدم مما يتوقعه التطبيق.
 excludedPaths.newPath	إضافة مسار جديد
 common.defaultValue	الافتراضي: %@
+settings.otherAccounts#zero	%lld حساب آخر
+settings.otherAccounts#one	%lld حساب آخر
+settings.otherAccounts#two	%lld حسابان آخران
+settings.otherAccounts#few	%lld حسابات أخرى
+settings.otherAccounts#many	%lld حسابًا آخر
+settings.otherAccounts#other	%lld حساب آخر

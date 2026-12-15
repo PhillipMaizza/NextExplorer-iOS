@@ -1579,3 +1579,4 @@ settings.serverFeatureFolderSizes	フォルダのサイズ
 settings.serverOlderNote	このサーバーは、アプリが想定しているより古いバージョンです。
 excludedPaths.newPath	新しいパスを追加
 common.defaultValue	デフォルト: %@
+settings.otherAccounts#other	他の%lld件のアカウント
