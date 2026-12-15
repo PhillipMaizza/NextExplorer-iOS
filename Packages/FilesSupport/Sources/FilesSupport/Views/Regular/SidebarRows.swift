@@ -15,8 +15,6 @@ private enum Constants {
         static let brandTop: CGFloat = PaneBarMetrics.top + PaneBarMetrics.midline - brandHeight / 2
     #endif
     static let rowRadius: CGFloat = .radiusControl
-    static let selectionShadowRadius: CGFloat = 1
-    static let selectionShadowOffset: CGFloat = 1
     static let railRadius: CGFloat = .radiusMedium
     static let railDotInset: CGFloat = 9
 }
@@ -307,13 +305,7 @@ public extension View {
         )
         return background {
             if isSelected {
-                shape
-                    .fill(Color.regularSelection)
-                    .shadow(
-                        color: .regularCardShadow,
-                        radius: Constants.selectionShadowRadius,
-                        y: Constants.selectionShadowOffset
-                    )
+                shape.fill(Color.regularSelection)
             } else if isHovered {
                 shape.fill(Color.regularChromeHover)
             }

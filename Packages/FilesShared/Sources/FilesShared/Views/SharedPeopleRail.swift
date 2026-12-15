@@ -132,7 +132,7 @@ private struct SharedRailButton: View {
 
     private var countBadge: some View {
         Text(verbatim: "\(option.count)")
-            .type(.caption(.bold))
+            .type(.badge)
             .foregroundStyle(Color.primaryInverted)
             .padding(.horizontal, .space4)
             .frame(minWidth: Constants.badgeHeight, minHeight: Constants.badgeHeight)

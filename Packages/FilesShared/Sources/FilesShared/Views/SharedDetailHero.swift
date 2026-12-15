@@ -36,6 +36,8 @@ struct SharedDetailHero: View {
             Text(title)
                 .type(.headline4, style: .primaryOnSurface)
                 .multilineTextAlignment(.center)
+                .lineLimit(3)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.top, .space4)
             Text(subtitle)
                 .type(.body3(.regular), style: .secondary)
