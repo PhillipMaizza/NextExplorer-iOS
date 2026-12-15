@@ -1,38 +1,15 @@
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let spacing: CGFloat = .space16
-    static let iconSize: CGFloat = .superIcon
-    /// A slow, subtle breathing pulse on the icon so an empty/error screen feels alive rather than
-    /// static. Disabled under Reduce Motion.
-    static let pulseScale: CGFloat = 1.05
-    static let pulseDuration: Double = 2.4
-}
+public struct GuideNote: Equatable, Sendable {
+    public let kind: DSNote.Kind
+    public let title: String
+    public let text: String
 
-private enum EntrancePhase {
-    case entering
-    case settled
-
-    var iconScale: CGFloat {
-        switch self {
-        case .entering: 1
-        case .settled: Constants.pulseScale
-        }
-    }
-
-    var contentOpacity: Double {
-        switch self {
-        case .entering: 0
-        case .settled: 1
-        }
-    }
-
-    var contentOffset: CGFloat {
-        switch self {
-        case .entering: .space8
-        case .settled: 0
-        }
+    public init(kind: DSNote.Kind, title: String, text: String) {
+        self.kind = kind
+        self.title = title
+        self.text = text
     }
 }
 
@@ -43,50 +20,30 @@ private enum EntrancePhase {
 public struct EmptyStateView: View {
     let icon: Image
     let message: String
+    var note: GuideNote?
     var retry: (() -> Void)?
 
-    public init(icon: Image, message: String, retry: (() -> Void)? = nil) {
+    public init(icon: Image, message: String, note: GuideNote? = nil, retry: (() -> Void)? = nil) {
         self.icon = icon
         self.message = message
+        self.note = note
         self.retry = retry
     }
 
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var phase = EntrancePhase.entering
-
-    #if os(iOS)
-        @Environment(\.isRegularLayout) private var isRegularLayout
-    #endif
-
     public var body: some View {
-        #if os(macOS)
-            guide
-        #else
-            if isRegularLayout {
-                guide
-            } else {
-                phoneBody
-            }
-        #endif
-    }
-
-    private var contentPhase: EntrancePhase {
-        reduceMotion ? .settled : phase
-    }
-
-    private var guide: some View {
         let parts = Self.headlineAndDetail(message)
-        return EmptyGuide(title: parts.headline) {
+        EmptyGuide(title: parts.headline) {
             EmptyGuideTile(icon: icon, tone: retry == nil ? .accent : .negative)
         } detail: {
             if let detail = parts.detail {
-                Text(detail)
-                    .type(.body1(.regular), style: .secondary)
+                GuideBody(detail)
+            }
+            if let note {
+                DSNote(note.text, kind: note.kind, title: note.title)
             }
             if let retry {
-                Button(L10n.Common.retry, action: retry)
-                    .buttonStyle(.regularDS(.primary))
-                    .padding(.top, .space16)
+                GuideButton(L10n.Common.retry, action: retry)
+                    .padding(.top, .space4)
             }
         }
     }
@@ -96,43 +53,19 @@ public struct EmptyStateView: View {
         let detail = message[end.upperBound...].trimmingCharacters(in: .whitespaces)
         return (String(message[..<end.lowerBound]) + ".", detail.isEmpty ? nil : detail)
     }
-
-    private var phoneBody: some View {
-        VStack(spacing: Constants.spacing) {
-            icon
-                .resizable()
-                .scaledToFit()
-                .foregroundColor(.secondaryDS)
-                .frame(width: Constants.iconSize, height: Constants.iconSize)
-                .animation(
-                    reduceMotion
-                        ? nil
-                        : DSMotion.pulse(duration: Constants.pulseDuration)
-                ) {
-                    $0.scaleEffect(phase.iconScale)
-                }
-            Text(message).type(.body1(.regular), style: .secondary)
-            if let retry {
-                RetryLinkButton(action: retry)
-            }
-        }
-        .padding(.horizontal, .space16)
-        .multilineTextAlignment(.center)
-        // Gentle fade + rise on first appear, then start the breathing loop. Scoped animations
-        // (not value based) so the view's first layout is never animated along with them.
-        .animation(DSMotion.appear) {
-            $0
-                .opacity(contentPhase.contentOpacity)
-                .offset(y: contentPhase.contentOffset)
-        }
-        .onAppear {
-            phase = .settled
-        }
-    }
 }
 
 #Preview("Error") {
     EmptyStateView(icon: IconKit.warning, message: "Couldn't reach the server.", retry: {})
+}
+
+#Preview("Error with a cause") {
+    EmptyStateView(
+        icon: IconKit.warning,
+        message: "Couldn't reach the server.",
+        note: GuideNote(kind: .error, title: "No answer", text: "nextexplorer.example.com didn't respond."),
+        retry: {}
+    )
 }
 
 #Preview("No items") {

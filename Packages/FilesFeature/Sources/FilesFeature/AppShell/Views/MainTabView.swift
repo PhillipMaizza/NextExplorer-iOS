@@ -43,9 +43,13 @@ public struct MainTabView: View {
     /// narrow multitasking) keeps the bottom tab bar. Gated on size class, never device idiom.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var layoutSize = CGSize.zero
+    @State private var browseOpener: SectionOpener
+    @State private var offlineOpener: SectionOpener
 
     public init(store: StoreOf<MainTabFeature>) {
         self.store = store
+        _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
+        _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
     }
 
     public var body: some View {
@@ -246,6 +250,9 @@ public struct MainTabView: View {
         }
         .tint(Color.accent)
         .environment(\.deviceNetwork, store.session.network)
+        .environment(\.showBrowse, browseOpener)
+        .environment(\.showOffline, offlineOpener)
+        .environment(\.serverHost, store.browse.root.serverURL.host())
         // The tab bar caches its item views; without a fresh identity when the preference flips,
         // toggling labels off leaves the old titled items on screen. Rebuild on the toggle.
         // `visitedTabs` (MainTabView @State) and the store bound selection both survive it.

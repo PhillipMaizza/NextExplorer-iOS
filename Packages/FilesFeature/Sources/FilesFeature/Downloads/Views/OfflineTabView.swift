@@ -79,7 +79,7 @@ struct OfflineTabView: FileListModeView {
             // sees) visibly slides from that transient small frame to the real one.
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay {
-                if isTable {
+                if isTable || !isRegularLayout {
                     stateOverlay
                 }
             }
@@ -93,6 +93,7 @@ struct OfflineTabView: FileListModeView {
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )
+                .animation(nil, value: listPhase)
             }
             .modifier(
                 OfflineInspectorPane(
@@ -107,7 +108,7 @@ struct OfflineTabView: FileListModeView {
             // empty/error message is an overlay fed the list's pull to refresh drag so it
             // rubber bands with it. One animation crossfades the whole state change.
             .overlay {
-                if !isTable {
+                if !isTable, isRegularLayout {
                     stateOverlay
                 }
             }

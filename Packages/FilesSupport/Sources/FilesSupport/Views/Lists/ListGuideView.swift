@@ -15,6 +15,7 @@
 
         let guide: ListGuide
         @Environment(\.isRegularLayout) private var isRegularLayout
+        @Environment(\.showBrowse) private var showBrowse
         @State private var isLandscape = false
 
         private var isWide: Bool {
@@ -82,11 +83,17 @@
             ForEach(Array(guide.bullets.enumerated()), id: \.offset) { _, bullet in
                 EmptyGuideBullet(icon: bullet.icon, text: bullet.text)
             }
+            if !isRegularLayout, let touchAction = guide.touchAction {
+                GuideMenuSlice(lit: touchAction)
+                if let showBrowse {
+                    GuideButton(L10n.EmptyGuide.goToBrowse) { showBrowse() }
+                        .padding(.top, .space16)
+                }
+            }
         }
 
         private func message(_ text: String) -> some View {
-            Text(text)
-                .type(.body1(.regular), style: .secondary)
+            GuideBody(text)
         }
     }
 

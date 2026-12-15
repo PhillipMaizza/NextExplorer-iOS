@@ -113,7 +113,7 @@ struct FavoritesView: FileListModeView {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .overlay {
-            if isTable {
+            if isTable || !isRegularLayout {
                 stateOverlay
             }
         }
@@ -162,7 +162,7 @@ struct FavoritesView: FileListModeView {
         // empty/error message is an overlay fed the list's pull to refresh drag so it
         // rubber bands with it. One animation cross fades the whole state change.
         .overlay {
-            if !isTable {
+            if !isTable, isRegularLayout {
                 stateOverlay
             }
         }

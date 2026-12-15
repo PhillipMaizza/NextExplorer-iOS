@@ -1,7 +1,12 @@
 import SwiftUI
 
+public extension EnvironmentValues {
+    @Entry var guideTileSize: CGFloat?
+}
+
 private enum Metrics {
     static let phoneTextWidth: CGFloat = 400
+    static let cardTileSize: CGFloat = .size44
     static let tileIconRatio: CGFloat = 0.4375
     static let bulletIconBaselineDrop: CGFloat = 5
 }
@@ -45,13 +50,12 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
                 .padding(.bottom, .size96)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                VStack(alignment: .leading, spacing: .space24) {
-                    art()
-                    text
+                GuideCard {
+                    VStack(alignment: .leading, spacing: .space16) {
+                        art()
+                        textBlock(alignment: .leading, titleType: .headline3)
+                    }
                 }
-                .frame(maxWidth: Metrics.phoneTextWidth, alignment: .leading)
-                .padding(.horizontal, .space32)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         #endif
     }
@@ -69,10 +73,10 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
         textBlock(alignment: .leading)
     }
 
-    private func textBlock(alignment: HorizontalAlignment) -> some View {
+    private func textBlock(alignment: HorizontalAlignment, titleType: Typography.TextType = .headline2) -> some View {
         VStack(alignment: alignment, spacing: .space12) {
             Text(title)
-                .type(.headline2)
+                .type(titleType)
                 .foregroundStyle(Color.primaryDS)
             detail()
         }
@@ -106,6 +110,7 @@ public struct EmptyGuideTile: View {
     private let icon: Image
     private let size: CGFloat
     private let tone: Tone
+    @Environment(\.guideTileSize) private var cardSize
 
     public init(icon: Image, size: CGFloat = .size96, tone: Tone = .accent) {
         self.icon = icon
@@ -114,6 +119,7 @@ public struct EmptyGuideTile: View {
     }
 
     public var body: some View {
+        let size = cardSize ?? size
         icon
             .resizable()
             .scaledToFit()
@@ -209,3 +215,100 @@ private extension View {
         .preferredColorScheme(.dark)
     }
 #endif
+
+public struct GuideButton: View {
+    public enum Role: Sendable {
+        case primary
+        case secondary
+        case tertiary
+    }
+
+    private let title: String
+    private let role: Role
+    private let action: () -> Void
+
+    public init(_ title: String, role: Role = .primary, action: @escaping () -> Void) {
+        self.title = title
+        self.role = role
+        self.action = action
+    }
+
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
+    public var body: some View {
+        #if os(iOS)
+            if isRegularLayout {
+                regular
+            } else {
+                DSButton(title, style: phoneStyle, size: .medium, action: action)
+            }
+        #else
+            regular
+        #endif
+    }
+
+    private var regular: some View {
+        Button(title, action: action)
+            .buttonStyle(.regularDS(role == .primary ? .primary : .secondary))
+    }
+
+    private var phoneStyle: DSButtonStyle {
+        switch role {
+        case .primary: .primary
+        case .secondary: .secondary
+        case .tertiary: .tertiary
+        }
+    }
+}
+
+public struct GuideCard<Content: View>: View {
+    private let content: () -> Content
+
+    public init(@ViewBuilder content: @escaping () -> Content) {
+        self.content = content
+    }
+
+    public var body: some View {
+        ScrollView {
+            content()
+                .environment(\.guideTileSize, Metrics.cardTileSize)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.space24)
+                .background(
+                    Color.backgroundSecondary,
+                    in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+                )
+                .padding(.space16)
+        }
+    }
+}
+
+public struct GuideBody: View {
+    private let text: String
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
+    public init(_ text: String) {
+        self.text = text
+    }
+
+    public var body: some View {
+        Text(text)
+            .type(textType, style: .secondary)
+    }
+
+    private var textType: Typography.TextType {
+        #if os(iOS)
+            if isRegularLayout {
+                .body1(.regular)
+            } else {
+                .body2(.regular)
+            }
+        #else
+            .body1(.regular)
+        #endif
+    }
+}
