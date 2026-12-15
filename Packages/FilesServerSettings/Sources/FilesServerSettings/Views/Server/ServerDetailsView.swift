@@ -43,10 +43,14 @@ public struct ServerDetailsView: View {
                     DSNote(error, kind: .error)
                 }
 
-                DSButton(L10n.ServerDetails.updateButton, style: .primary, isLoading: store.isSaving) {
+                DSSaveButton(
+                    L10n.ServerDetails.updateButton,
+                    isSaving: store.isSaving,
+                    isDirty: store.isDirty,
+                    isEnabled: store.isSaveEnabled
+                ) {
                     store.send(.updateButtonTapped)
                 }
-                .disabled(!store.isSaveEnabled)
                 .padding(.top, .space4)
                 .formActionAlignment()
             }

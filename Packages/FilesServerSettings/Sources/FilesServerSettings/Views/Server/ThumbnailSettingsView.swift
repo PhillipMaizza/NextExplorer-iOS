@@ -36,10 +36,14 @@ public struct ThumbnailSettingsView: View {
                         DSNote(error, kind: .error)
                     }
 
-                    DSButton(L10n.ThumbnailSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
+                    DSSaveButton(
+                        L10n.ThumbnailSettings.saveButton,
+                        isSaving: store.form.isSaving,
+                        isDirty: store.isDirty,
+                        isEnabled: store.isSaveEnabled
+                    ) {
                         store.send(.saveButtonTapped)
                     }
-                    .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)
                     .formActionAlignment()
                 }

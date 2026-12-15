@@ -44,10 +44,14 @@ public struct AccessRulesView: View {
                         DSNote(error, kind: .error)
                     }
 
-                    DSButton(L10n.AccessRules.saveButton, style: .primary, isLoading: store.isSaving) {
+                    DSSaveButton(
+                        L10n.AccessRules.saveButton,
+                        isSaving: store.isSaving,
+                        isDirty: store.isDirty,
+                        isEnabled: store.isSaveEnabled
+                    ) {
                         store.send(.saveButtonTapped)
                     }
-                    .disabled(!store.isSaveEnabled)
                     .padding(.top, .space4)
                     .formActionAlignment()
                 }

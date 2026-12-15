@@ -100,10 +100,14 @@ public struct TrashSettingsView: View {
 
     private var saveRow: some View {
         VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-            DSButton(L10n.TrashSettings.saveButton, style: .primary, isLoading: store.isSaving) {
+            DSSaveButton(
+                L10n.TrashSettings.saveButton,
+                isSaving: store.isSaving,
+                isDirty: store.isDirty,
+                isEnabled: store.isSaveEnabled
+            ) {
                 store.send(.saveButtonTapped)
             }
-            .disabled(!store.isSaveEnabled)
             if store.isDirty {
                 DSButton(L10n.TrashSettings.discardButton, style: .secondary) {
                     store.send(.discardButtonTapped)

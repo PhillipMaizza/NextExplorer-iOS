@@ -52,10 +52,14 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                DSButton(L10n.UserDetail.profileSave, style: .primary, isLoading: store.isSavingProfile) {
+                DSSaveButton(
+                    L10n.UserDetail.profileSave,
+                    isSaving: store.isSavingProfile,
+                    isDirty: store.isProfileDirty,
+                    isEnabled: store.isProfileSaveEnabled
+                ) {
                     store.send(.saveProfileButtonTapped)
                 }
-                .disabled(!store.isProfileSaveEnabled)
                 .padding(.top, .space4)
                 .formActionAlignment()
             }

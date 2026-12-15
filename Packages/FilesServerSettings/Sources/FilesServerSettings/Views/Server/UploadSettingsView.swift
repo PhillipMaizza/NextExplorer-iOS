@@ -63,10 +63,14 @@ public struct UploadSettingsView: View {
                 )
             }
 
-            DSButton(L10n.UploadSettings.saveButton, style: .primary, isLoading: store.form.isSaving) {
+            DSSaveButton(
+                L10n.UploadSettings.saveButton,
+                isSaving: store.form.isSaving,
+                isDirty: store.isDirty,
+                isEnabled: store.isSaveEnabled
+            ) {
                 store.send(.saveButtonTapped)
             }
-            .disabled(!store.isSaveEnabled)
             .padding(.top, .space4)
             .formActionAlignment()
         }

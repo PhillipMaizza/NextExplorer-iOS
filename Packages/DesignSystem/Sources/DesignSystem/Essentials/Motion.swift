@@ -12,9 +12,9 @@ public enum DSMotion {
         .easeInOut(duration: 0.3)
     }
 
-    /// Row insert / remove / reorder inside a settled list.
+    /// Row insert / remove / reorder inside a settled list, with no bounce.
     public static var listDiff: Animation {
-        .spring(response: 0.3, dampingFraction: 0.8)
+        .smooth(duration: 0.35)
     }
 
     public static let quickFadeDuration: Double = 0.15
