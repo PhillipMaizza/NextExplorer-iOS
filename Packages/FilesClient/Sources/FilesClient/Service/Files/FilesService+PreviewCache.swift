@@ -301,9 +301,7 @@ extension FilesService {
     /// `.completeUnlessOpen` keeps them encrypted at rest while still allowing an in flight
     /// preview/download that opened the file before the device locked to finish.
     private static func applyCacheProtection(to url: URL) {
-        try? FileManager.default.setAttributes(
-            [.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: url.path
-        )
+        FileProtection.apply(to: url)
     }
 
     private static func cacheMetaValue(for item: FileItem) -> String {

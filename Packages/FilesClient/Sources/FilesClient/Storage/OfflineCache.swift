@@ -56,9 +56,7 @@ enum OfflineCache {
         var values = URLResourceValues()
         values.isExcludedFromBackup = true
         try? mutable.setResourceValues(values)
-        try? FileManager.default.setAttributes(
-            [.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: directory.path
-        )
+        FileProtection.apply(to: directory)
         return directory
     }
 

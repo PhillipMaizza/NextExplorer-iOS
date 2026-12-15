@@ -46,7 +46,7 @@ public struct ProtectedCacheDirectory: Sendable {
         var resourceValues = URLResourceValues()
         resourceValues.isExcludedFromBackup = true
         try? url.setResourceValues(resourceValues)
-        try? fileManager.setAttributes([.protectionKey: FileProtectionType.completeUnlessOpen], ofItemAtPath: url.path)
+        FileProtection.apply(to: url)
         self.url = url
         self.fileExtension = fileExtension
     }
