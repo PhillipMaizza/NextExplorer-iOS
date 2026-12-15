@@ -57,12 +57,16 @@ public struct AppFeature {
         /// Every signed-in account, for the Settings switcher. Rebuilt after any account change.
         @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         var splashPhase = SplashPhase.covering
+        @Shared(.appStorage(AppStorageKeys.hasSeenSplash)) var hasSeenSplash = false
         var leftAt: Date?
         var expiredAccountNames: [String] = []
         var returnAccountID: String?
 
         public init(destination: Destination.State = .loading) {
             self.destination = destination
+            if hasSeenSplash {
+                splashPhase = .gone
+            }
         }
 
         mutating func clearAccountSharedState() {
@@ -202,6 +206,7 @@ public struct AppFeature {
 
             case .splashFinished:
                 state.splashPhase = .gone
+                state.$hasSeenSplash.withLock { $0 = true }
                 return .none
 
             case let .sessionRestoreResponse(credentials, recordedScope):
