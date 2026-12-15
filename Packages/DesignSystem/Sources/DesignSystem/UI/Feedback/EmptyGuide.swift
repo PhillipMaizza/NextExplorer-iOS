@@ -279,7 +279,7 @@ public struct GuideCard<Content: View>: View {
 
     public var body: some View {
         ScrollView {
-            GuideCardSurface(padding: .space24, content: content)
+            GuideCardSurface(padding: .space16, content: content)
                 .padding(.space16)
         }
     }
