@@ -81,7 +81,11 @@
                 message(text)
             }
             ForEach(Array(guide.bullets.enumerated()), id: \.offset) { _, bullet in
-                EmptyGuideBullet(icon: bullet.icon, text: bullet.text)
+                if let icon = bullet.icon {
+                    EmptyGuideBullet(icon: icon, text: bullet.text)
+                } else {
+                    message(bullet.text)
+                }
             }
             if !isRegularLayout, let touchAction = guide.touchAction {
                 GuideMenuSlice(lit: touchAction)

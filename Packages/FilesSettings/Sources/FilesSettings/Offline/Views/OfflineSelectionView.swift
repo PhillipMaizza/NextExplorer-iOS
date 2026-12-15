@@ -65,6 +65,16 @@ struct OfflineSelectionView: View {
         .accessibilityLabel(label)
     }
 
+    private var emptyGuide: some View {
+        #if os(iOS)
+            ListGuideView(guide: .offline)
+                .environment(\.showBrowse, nil)
+        #else
+            EmptyStateView(icon: IconKit.folder, message: L10n.Offline.selectionEmpty)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #endif
+    }
+
     @ViewBuilder
     private var content: some View {
         if store.phase == .loading, store.items.isEmpty {
@@ -73,8 +83,7 @@ struct OfflineSelectionView: View {
             EmptyStateView(icon: IconKit.warning, message: errorMessage) { store.send(.retryButtonTapped) }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if store.items.isEmpty {
-            EmptyStateView(icon: IconKit.folder, message: L10n.Offline.selectionEmpty)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            emptyGuide
         } else {
             DSGroupedList {
                 ForEach(store.items) { item in

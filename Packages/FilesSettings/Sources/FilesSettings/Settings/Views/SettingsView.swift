@@ -304,7 +304,7 @@ public struct SettingsView: View {
                 clearCacheSheet
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
-            .dsToast(store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
+            .dsToast(Device.isPhone ? nil : store.admin.savedToast) { store.send(.admin(.savedToastDismissed)) }
             .modifier(FolderPickerSheets(store: store))
             .sheet(item: $store.scope(
                 state: \.offline.offlineSelection,
