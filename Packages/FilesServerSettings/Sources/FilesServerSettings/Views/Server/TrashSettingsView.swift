@@ -44,11 +44,13 @@ public struct TrashSettingsView: View {
                 SettingsNumberField(
                     title: L10n.TrashSettings.retention,
                     help: L10n.TrashSettings.retentionHelp,
+                    placeholder: String(TrashSettings().retentionDays),
                     text: $store.trashDraft.retentionText.sending(\.retentionChanged)
                 )
                 SettingsNumberField(
                     title: L10n.TrashSettings.maxPercent,
                     help: L10n.TrashSettings.maxPercentHelp,
+                    placeholder: String(TrashSettings().maxPercent),
                     text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
                 )
                 SettingsNumberField(
@@ -79,12 +81,29 @@ public struct TrashSettingsView: View {
                 isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.fieldGroupSpacing) {
-                SettingsNumberField(title: L10n.TrashSettings.keepAllHours, text: $store.versionsDraft.keepAllHoursText)
-                SettingsNumberField(title: L10n.TrashSettings.hourlyDays, text: $store.versionsDraft.hourlyDaysText)
-                SettingsNumberField(title: L10n.TrashSettings.dailyDays, text: $store.versionsDraft.dailyDaysText)
-                SettingsNumberField(title: L10n.TrashSettings.maxPerFile, text: $store.versionsDraft.maxPerFileText)
+                SettingsNumberField(
+                    title: L10n.TrashSettings.keepAllHours,
+                    placeholder: String(VersionsSettings().keepAllHours),
+                    text: $store.versionsDraft.keepAllHoursText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.hourlyDays,
+                    placeholder: String(VersionsSettings().hourlyDays),
+                    text: $store.versionsDraft.hourlyDaysText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.dailyDays,
+                    placeholder: String(VersionsSettings().dailyDays),
+                    text: $store.versionsDraft.dailyDaysText
+                )
+                SettingsNumberField(
+                    title: L10n.TrashSettings.maxPerFile,
+                    placeholder: String(VersionsSettings().maxPerFile),
+                    text: $store.versionsDraft.maxPerFileText
+                )
                 SettingsNumberField(
                     title: L10n.TrashSettings.checkpointMinutes,
+                    placeholder: String(VersionsSettings().sessionCheckpointMinutes),
                     text: $store.versionsDraft.checkpointMinutesText
                 )
             }

@@ -67,6 +67,7 @@ public struct FFmpegSettingsView: View {
                 .keyboardType(.URL)
                 .onSubmit { store.send(.saveButtonTapped) }
         }
+        .environment(\.hasOuterFieldLabel, true)
     }
 }
 

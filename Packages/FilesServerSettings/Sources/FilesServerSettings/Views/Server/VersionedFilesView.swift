@@ -55,11 +55,15 @@ public struct VersionedFilesView: View {
     @ViewBuilder
     private var filtersCard: some View {
         Card {
-            DSTextField(L10n.VersionedFiles.searchPlaceholder, text: $store.filter.query.sending(\.queryChanged))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .onSubmit { store.send(.searchSubmitted) }
+            DSTextField(
+                L10n.Common.search,
+                text: $store.filter.query.sending(\.queryChanged),
+                prompt: Text(L10n.VersionedFiles.searchPlaceholder)
+            )
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+            .submitLabel(.search)
+            .onSubmit { store.send(.searchSubmitted) }
         }
         if let zones = store.page?.zones, !zones.isEmpty {
             Card(L10n.VersionedFiles.zone) {

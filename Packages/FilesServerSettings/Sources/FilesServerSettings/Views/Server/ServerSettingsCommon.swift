@@ -30,9 +30,6 @@ struct ServerSettingsPage<Content: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                Text(subtitle)
-                    .type(.body3(.regular), style: .secondary)
-
                 if isUnavailable {
                     DSNote(unavailableMessage, kind: .error)
                 } else if let failureMessage {
@@ -54,6 +51,11 @@ struct ServerSettingsPage<Content: View>: View {
         .backgroundGradient()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: title, message: subtitle)
+            }
+        }
         .overlay {
             if isLoadingFirstTime {
                 DSSpinner()
@@ -286,7 +288,7 @@ struct ExcludedPathsEditor: View {
                     onSelect: onToggle
                 )
                 VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                    DSTextField(placeholder, text: $newPath)
+                    DSTextField(L10n.ExcludedPaths.newPath, text: $newPath, prompt: Text(placeholder))
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                         .submitLabel(.done)
@@ -322,6 +324,7 @@ struct SettingsNumberField: View {
             DSTextField(title, text: $text, prompt: placeholder.map { Text($0) })
                 .keyboardType(keyboard)
                 .autocorrectionDisabled()
+                .environment(\.hasOuterFieldLabel, true)
             if let help {
                 Text(help).type(.body3(.regular), style: .tertiary)
             }

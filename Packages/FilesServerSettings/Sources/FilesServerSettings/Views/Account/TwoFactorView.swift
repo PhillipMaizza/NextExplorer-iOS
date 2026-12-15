@@ -12,7 +12,7 @@ private enum Metrics {
     static let qrSize: CGFloat = 200
     static let qrPadding: CGFloat = .space12
     static let qrCornerRadius: CGFloat = .radiusCard
-    static let rowIconSize: CGFloat = .iconSmall
+    static let rowIconSize: CGFloat = .size20
     static let codeColumns = 2
 }
 
@@ -60,12 +60,15 @@ public struct TwoFactorView: View {
 
     private var offSection: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            intro(L10n.TwoFactor.offTitle, L10n.TwoFactor.offIntro)
-            errorCard
-            DSButton(L10n.TwoFactor.turnOnButton, style: .primary, isLoading: store.isWorking) {
-                store.send(.turnOnButtonTapped)
+            EmptyGuide(title: L10n.TwoFactor.offTitle, isEmbedded: true) {
+                EmptyGuideTile(icon: IconKit.shield)
+            } detail: {
+                GuideBody(L10n.TwoFactor.offIntro)
+                GuideButton(L10n.TwoFactor.turnOnButton) { store.send(.turnOnButtonTapped) }
+                    .disabled(store.isWorking)
+                    .padding(.top, .space4)
             }
-            .formActionAlignment()
+            errorCard
         }
     }
 
@@ -90,7 +93,7 @@ public struct TwoFactorView: View {
 
     private func enrollingSection(_ setup: TwoFactorSetup) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            Text(L10n.TwoFactor.enrollIntro).type(.body3(.regular), style: .secondary)
+            DSNote(L10n.TwoFactor.enrollIntro, kind: .info)
             QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 .frame(maxWidth: .infinity)
             LabeledField(L10n.TwoFactor.keyLabel, uppercased: false) {

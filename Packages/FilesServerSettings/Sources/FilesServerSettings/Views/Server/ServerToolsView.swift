@@ -65,15 +65,11 @@ public struct ServerToolsView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                Text(L10n.ServerTools.subtitle)
-                    .type(.body3(.regular), style: .secondary)
                 if let message = store.phase.errorMessage {
                     DSNote(message, kind: .error)
                     DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary) { store.send(.onAppear) }
                         .formActionAlignment()
-                } else if store.phase == .loading {
-                    DSSpinner()
-                } else {
+                } else if store.phase == .loaded {
                     Card {
                         VStack(alignment: .leading, spacing: .space16) {
                             ForEach(store.tools) { tool in
@@ -89,6 +85,16 @@ public struct ServerToolsView: View {
         .backgroundGradient()
         .navigationTitle(L10n.ServerTools.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
+            }
+        }
+        .overlay {
+            if store.phase == .loading {
+                DSSpinner()
+            }
+        }
         .onAppear { store.send(.onAppear) }
     }
 }

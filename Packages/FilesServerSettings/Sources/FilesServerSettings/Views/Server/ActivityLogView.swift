@@ -74,8 +74,13 @@ public struct ActivityLogView: View {
             )
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
                 DSFieldLabel(L10n.ActivityLog.retention)
-                DSTextField(L10n.ActivityLog.retention, text: $store.draft.retentionText.sending(\.retentionChanged))
-                    .keyboardType(.numberPad)
+                DSTextField(
+                    L10n.ActivityLog.retention,
+                    text: $store.draft.retentionText.sending(\.retentionChanged),
+                    prompt: Text(String(ActivitySettings.defaultRetentionDays))
+                )
+                .keyboardType(.numberPad)
+                .environment(\.hasOuterFieldLabel, true)
                 if !store.isRetentionValid {
                     DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }
@@ -113,8 +118,9 @@ public struct ActivityLogView: View {
         }
         Card {
             DSTextField(
-                L10n.ActivityLog.searchPlaceholder,
-                text: $store.filter.query.sending(\.queryChanged)
+                L10n.Common.search,
+                text: $store.filter.query.sending(\.queryChanged),
+                prompt: Text(L10n.ActivityLog.searchPlaceholder)
             )
             .textInputAutocapitalization(.never)
             .autocorrectionDisabled()

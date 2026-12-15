@@ -14,17 +14,20 @@ private enum Metrics {
 public struct EmptyGuide<Art: View, Detail: View>: View {
     private let title: String
     private let isWide: Bool
+    private let isEmbedded: Bool
     private let art: () -> Art
     private let detail: () -> Detail
 
     public init(
         title: String,
         isWide: Bool = false,
+        isEmbedded: Bool = false,
         @ViewBuilder art: @escaping () -> Art,
         @ViewBuilder detail: @escaping () -> Detail
     ) {
         self.title = title
         self.isWide = isWide
+        self.isEmbedded = isEmbedded
         self.art = art
         self.detail = detail
     }
@@ -37,7 +40,9 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
         #if os(macOS)
             wide
         #elseif os(iOS)
-            if isWide {
+            if isEmbedded {
+                GuideCardSurface(padding: .space16) { cardContent }
+            } else if isWide {
                 wide
             } else if isRegularLayout {
                 VStack(spacing: .space24) {
@@ -50,14 +55,16 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
                 .padding(.bottom, .size96)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                GuideCard {
-                    VStack(alignment: .leading, spacing: .space16) {
-                        art()
-                        textBlock(alignment: .leading, titleType: .headline3)
-                    }
-                }
+                GuideCard { cardContent }
             }
         #endif
+    }
+
+    private var cardContent: some View {
+        VStack(alignment: .leading, spacing: .space16) {
+            art()
+            textBlock(alignment: .leading, titleType: .headline3)
+        }
     }
 
     private var wide: some View {
@@ -272,16 +279,25 @@ public struct GuideCard<Content: View>: View {
 
     public var body: some View {
         ScrollView {
-            content()
-                .environment(\.guideTileSize, Metrics.cardTileSize)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.space24)
-                .background(
-                    Color.backgroundSecondary,
-                    in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                )
+            GuideCardSurface(padding: .space24, content: content)
                 .padding(.space16)
         }
+    }
+}
+
+struct GuideCardSurface<Content: View>: View {
+    let padding: CGFloat
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        content()
+            .environment(\.guideTileSize, Metrics.cardTileSize)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(padding)
+            .background(
+                Color.backgroundSecondary,
+                in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+            )
     }
 }
 

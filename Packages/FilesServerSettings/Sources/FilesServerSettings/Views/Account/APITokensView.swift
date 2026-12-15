@@ -7,8 +7,8 @@ import SwiftUI
 
 enum APITokensMetrics {
     static let sectionSpacing: CGFloat = .space16
+    static let rowIconSize: CGFloat = .size20
     static let horizontalPadding: CGFloat = .space16
-    static let rowIconSize: CGFloat = .iconSmall
     static let sheetMinWidth: CGFloat = 420
     static let sheetMinHeight: CGFloat = 460
 }
@@ -61,6 +61,13 @@ public struct APITokensView: View {
         .backgroundGradient()
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if !store.tokens.isEmpty {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+                }
+            }
+        }
         .task { store.send(.task) }
         .apiTokensPresentations(store)
     }
@@ -69,26 +76,18 @@ public struct APITokensView: View {
 
     @ViewBuilder
     private var loadedContent: some View {
-        Card {
-            HStack(alignment: .top, spacing: .space8) {
-                IconKit.key
-                    .resizable().scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                    .padding(.top, .space2)
-                Text(L10n.ApiTokens.intro).type(.body3(.regular), style: .secondary)
-            }
-        }
         if let message = store.errorMessage, store.createForm == nil {
             DSNote(message, kind: .error)
         }
         if store.tokens.isEmpty {
-            VStack(spacing: .space4) {
-                Text(L10n.ApiTokens.emptyTitle).type(.body2(.semibold), style: .primaryOnSurface)
-                Text(L10n.ApiTokens.emptyMessage).type(.body3(.regular), style: .secondary)
+            EmptyGuide(title: L10n.ApiTokens.emptyTitle, isEmbedded: true) {
+                EmptyGuideTile(icon: IconKit.key)
+            } detail: {
+                GuideBody(L10n.ApiTokens.emptyMessage)
+                DSNote(L10n.ApiTokens.intro, kind: .info)
+                GuideButton(L10n.ApiTokens.newButton) { store.send(.newTokenButtonTapped) }
+                    .padding(.top, .space4)
             }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, .space16)
         } else {
             ForEach(store.tokens) { token in
                 APITokenRow(token: token, now: store.now) {
@@ -102,11 +101,13 @@ public struct APITokensView: View {
             Text(L10n.ApiTokens.limitReached(APITokenLimits.maxTokensPerAccount))
                 .type(.body3(.regular), style: .secondary)
         }
-        DSButton(L10n.ApiTokens.newButton, style: .primary) {
-            store.send(.newTokenButtonTapped)
+        if !store.tokens.isEmpty {
+            DSButton(L10n.ApiTokens.newButton, style: .primary) {
+                store.send(.newTokenButtonTapped)
+            }
+            .disabled(store.hasReachedLimit || store.isWorking)
+            .formActionAlignment()
         }
-        .disabled(store.hasReachedLimit || store.isWorking)
-        .formActionAlignment()
     }
 }
 
