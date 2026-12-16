@@ -4,7 +4,8 @@
 Code says what it does; a decision that needs words goes in docs/adr, and a shortcut gets fixed.
 Comments already in the tree are counted per file in Scripts/comment-baseline.json; a
 file may lose comment lines but never gain them, and a file missing from the baseline may have none.
-MARK, swiftlint and swiftformat directives are not counted, nor the generated L10n.swift.
+MARK, swiftlint and swiftformat directives are not counted, nor the generated L10n.swift,
+nor the reason trailing an NSLock or DispatchQueue.main.async.
 
   python3 Scripts/check-comments.py                    fail when a file has more than its baseline
   python3 Scripts/check-comments.py --update-baseline  write the current counts (refused if the total rose;
@@ -106,10 +107,19 @@ def swift_files():
     ]
 
 
+REASONED = ("NSLock", "DispatchQueue.main.async")
+
+
+def counted(source):
+    """Comment lines the ratchet holds. The reason asked for beside an NSLock or a main queue hop is free."""
+    lines = source.split("\n")
+    return [n for n, column in scan(source).items() if column is None or not any(name in lines[n - 1][:column] for name in REASONED)]
+
+
 def counts():
     result = {}
     for path in swift_files():
-        number = len(scan((ROOT / path).read_text(encoding="utf-8")))
+        number = len(counted((ROOT / path).read_text(encoding="utf-8")))
         if number:
             result[path] = number
     return result

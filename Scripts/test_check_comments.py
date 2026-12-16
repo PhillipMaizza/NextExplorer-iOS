@@ -28,6 +28,12 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(check.scan("// MARK: - A\n// swiftlint:disable x\n// swiftformat:disable y"), {})
 
 
+    def test_the_reason_beside_a_lock_or_main_queue_hop_is_not_counted(self):
+        source = "let lock = NSLock() // wraps UserDefaults\n// NSLock\nlet x = 1 // b"
+        self.assertEqual(check.counted(source), [2, 3])
+        self.assertEqual(check.counted("DispatchQueue.main.async { } // after layout"), [])
+
+
 class DeleteTests(unittest.TestCase):
     def test_a_block_goes_with_its_lines_and_a_trailing_comment_is_cut(self):
         source = "// one\n// two\nlet x = 1 // tail\n// kept\nlet y = 2"
