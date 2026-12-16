@@ -10,6 +10,7 @@ private enum Constants {
     static let tileRadius: CGFloat = .radiusSmall
     static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
+    static let nameLineLimit = 2
 }
 
 public struct FileRowView: View {
@@ -177,7 +178,7 @@ public struct FileRowView: View {
                 HStack(spacing: .space4) {
                     Text(displayName)
                         .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
-                        .lineLimit(shouldWrapText ? nil : 1)
+                        .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
                     nameBadges
                 }
                 if let subtitle {
