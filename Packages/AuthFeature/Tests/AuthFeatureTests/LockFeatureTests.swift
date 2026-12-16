@@ -152,6 +152,22 @@ struct LockFeatureTests {
         await store.receive(\.delegate.signedIn)
     }
 
+    @Test("The hand-off is ready only once the sheet is gone and a sign in waits")
+    func handoffReadiness() {
+        var state = lockState(.local)
+        #expect(!state.isSignInHandoffReady)
+
+        state.signIn = LoginFormFeature.State(host: TestHost.nextExplorer)
+        state.pendingSignIn = LockFeature.SignedIn(user: user, serverURL: serverURL)
+        #expect(!state.isSignInHandoffReady)
+
+        state.signIn = nil
+        #expect(state.isSignInHandoffReady)
+
+        state.pendingSignIn = nil
+        #expect(!state.isSignInHandoffReady)
+    }
+
     @Test("Sign in inside the lock screen hands the user up at once, so its flood runs into the app")
     func inlineSignInHandsUpAtOnce() async {
         var state = lockState(.local)

@@ -32,8 +32,8 @@ struct MacLockView<Actions: View>: View {
             }
         }
         .task(id: store.account.id) { store.send(.inlineSignInStarted) }
-        .onChange(of: store.signIn == nil) { _, isClosed in
-            if isClosed {
+        .onChange(of: store.isSignInHandoffReady) { _, isReady in
+            if isReady {
                 store.send(.signInSheetDismissed)
             }
         }
