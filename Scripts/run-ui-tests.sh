@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
-SIM_NAME="${SIM_NAME:-iPhone 17 Pro (QA 27.2)}"
+SIM_NAME="${SIM_NAME:-iPhone 18 Pro}"
 RESULTS="$(mktemp -d)"
 
 # Local walkthroughs in NextExplorerUITests/QA are untracked screenshot tools, not checks.

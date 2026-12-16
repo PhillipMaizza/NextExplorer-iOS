@@ -4,7 +4,7 @@ cd "$(git rev-parse --show-toplevel)"
 export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
 IPHONE=DECFF30E-9F6B-44AF-BB97-6DE4D18C9876
-IPAD=8DB6C168-1E89-4A07-8602-5C2C971425C9
+IPAD=7BEFD299-1384-434B-8430-9CC12172DEBE
 
 checks() {
   swiftformat . --lint
