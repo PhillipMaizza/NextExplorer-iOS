@@ -14,6 +14,11 @@ public struct FavoriteEditFeature {
         case outline, solid
     }
 
+    public enum Page: Equatable, Sendable {
+        case form
+        case iconPicker
+    }
+
     /// Semantic name field error; the view maps it to `L10n`.
     enum NameError: Equatable, Sendable {
         case empty
@@ -29,6 +34,7 @@ public struct FavoriteEditFeature {
         var colorDraft: String?
         var isSaving = false
         var errorMessage: String?
+        var page = Page.form
 
         public var id: Favorite.ID {
             favorite.id
@@ -80,6 +86,8 @@ public struct FavoriteEditFeature {
         case iconSelected(String)
         case iconStyleSelected(IconStyle)
         case colorSelected(String?)
+        case iconPickerOpened
+        case iconPickerClosed
         case saveButtonTapped
         case saveResponse(Result<Favorite, FilesClientError>)
         case delegate(Delegate)
@@ -106,6 +114,15 @@ public struct FavoriteEditFeature {
             case let .iconSelected(icon):
                 state.iconDraft = icon
                 state.errorMessage = nil
+                state.page = .form
+                return .none
+
+            case .iconPickerOpened:
+                state.page = .iconPicker
+                return .none
+
+            case .iconPickerClosed:
+                state.page = .form
                 return .none
 
             case let .iconStyleSelected(style):

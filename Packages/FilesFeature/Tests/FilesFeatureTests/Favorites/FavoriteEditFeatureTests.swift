@@ -53,6 +53,29 @@ struct FavoriteEditFeatureTests {
     }
 
     @Test
+    func theIconPickerOpensAndBackReturnsToTheForm() async {
+        let store = TestStore(
+            initialState: FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite())
+        ) { FavoriteEditFeature() }
+
+        await store.send(.iconPickerOpened) { $0.page = .iconPicker }
+        await store.send(.iconPickerClosed) { $0.page = .form }
+    }
+
+    @Test
+    func pickingAnIconReturnsToTheFormButChangingTheStyleStays() async {
+        var initial = FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite())
+        initial.page = .iconPicker
+        let store = TestStore(initialState: initial) { FavoriteEditFeature() }
+
+        await store.send(.iconStyleSelected(.solid)) { $0.iconStyleDraft = .solid }
+        await store.send(.iconSelected("BriefcaseIcon")) {
+            $0.iconDraft = "BriefcaseIcon"
+            $0.page = .form
+        }
+    }
+
+    @Test
     func togglingOnlyTheIconWeightIsADirtyChange() async {
         let store = TestStore(
             initialState: FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite(icon: "outline:StarIcon"))
