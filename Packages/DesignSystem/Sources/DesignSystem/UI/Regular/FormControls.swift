@@ -25,7 +25,7 @@ public enum FieldSize: Sendable {
         case .regular: .medium
         case .compact: .small
         case .flexible: nil
-        case .touch: .xLarge
+        case .touch: Device.isPhone ? .xxLarge : .xLarge
         }
     }
 
@@ -65,7 +65,7 @@ public extension View {
         return tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
             .regularMinHeight(points: size.height?.points ?? .zero)
-            .background(shape.fill(isPhoneField ? Color.backgroundPrimary : Color.regularField))
+            .background(shape.fill(isPhoneField ? Color.backgroundSecondary : Color.regularField))
             .background(
                 shape
                     .stroke(
@@ -76,7 +76,7 @@ public extension View {
             )
             .overlay(
                 shape.strokeBorder(
-                    isInvalid || isFocused ? ring : .regularLine,
+                    isInvalid || isFocused ? ring : (isPhoneField ? Color.borderPrimary : .regularLine),
                     lineWidth: .borderWidthHairline
                 )
             )

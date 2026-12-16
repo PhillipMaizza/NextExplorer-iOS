@@ -139,7 +139,7 @@ struct NameInputSheet: View {
     }
 
     private var phoneBody: some View {
-        DSDynamicHeightSheet {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(icon: icon, title: title, closeAccessibilityLabel: L10n.Common.close, onClose: onCancel)
                 VStack(alignment: .leading, spacing: .space8) {

@@ -20,18 +20,14 @@ private enum Constants {
 /// locks. `closeAccessibilityLabel` / `dismissTitle` default to English; localized call sites
 /// pass their own `L10n` strings so DesignSystem stays free of an app copy dependency.
 public struct DSAlertSheet: View {
-    /// Standard prompts tint the header accent and confirm in `.primary`; `.destructive`
-    /// tints the header icon + title `.negative` and confirms in `.failure`.
+    /// Standard prompts tile the header icon in the accent and confirm in `.primary`;
+    /// `.destructive` tiles it in `.negative` and confirms in `.failure`. The title stays primary.
     public enum Role {
         case standard
         case destructive
 
-        var headerTint: Color {
+        var headerTone: EmptyGuideTile.Tone {
             self == .destructive ? .negative : .accent
-        }
-
-        var titleTint: Color {
-            self == .destructive ? .negative : .primaryDS
         }
 
         var confirmStyle: DSButtonStyle {
@@ -98,11 +94,11 @@ public struct DSAlertSheet: View {
     }
 
     public var body: some View {
-        DSDynamicHeightSheet {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(alignment: .leading, spacing: .space16) {
                 DSSheetHeader(
                     icon: icon.image,
-                    tint: role.headerTint,
+                    tone: role.headerTone,
                     closeAccessibilityLabel: closeAccessibilityLabel,
                     onClose: onDismiss
                 )
@@ -142,10 +138,10 @@ public struct DSAlertSheet: View {
 
     /// The title and message read as one, first, the way VoiceOver opens a system alert.
     private var prompt: some View {
-        VStack(alignment: .leading, spacing: .space16) {
+        VStack(alignment: .leading, spacing: .space8) {
             Text(title)
                 .type(.headline3)
-                .foregroundColor(role.titleTint)
+                .foregroundStyle(Color.primaryDS)
                 .lineLimit(Constants.titleLineLimit)
 
             if let message {

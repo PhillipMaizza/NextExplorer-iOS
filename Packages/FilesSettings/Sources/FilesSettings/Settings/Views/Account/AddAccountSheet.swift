@@ -10,7 +10,7 @@ struct AddAccountSheet: View {
     let choose: (URL?) -> Void
 
     var body: some View {
-        DSDynamicHeightSheet {
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(spacing: .space16) {
                 DSSheetHeader(
                     icon: IconKit.plus,

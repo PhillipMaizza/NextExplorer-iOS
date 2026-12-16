@@ -114,6 +114,8 @@ public struct EmptyGuideTile: View {
         }
     }
 
+    public static let cardSize: CGFloat = Metrics.cardTileSize
+
     private let icon: Image
     private let size: CGFloat
     private let tone: Tone
@@ -144,6 +146,11 @@ public struct EmptyGuideTile: View {
 public struct EmptyGuideBullet: View {
     private let icon: Image
     private let text: String
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #else
+        private let isRegularLayout = true
+    #endif
 
     public init(icon: Image, text: String) {
         self.icon = icon
@@ -161,7 +168,7 @@ public struct EmptyGuideBullet: View {
                 }
                 .accessibilityHidden(true)
             Text(text)
-                .type(.body1(.regular), style: .secondary)
+                .type(guideBodyType(isRegularLayout: isRegularLayout), style: .secondary)
         }
     }
 }
@@ -318,13 +325,21 @@ public struct GuideBody: View {
 
     private var textType: Typography.TextType {
         #if os(iOS)
-            if isRegularLayout {
-                .body1(.regular)
-            } else {
-                .body2(.regular)
-            }
+            guideBodyType(isRegularLayout: isRegularLayout)
         #else
-            .body1(.regular)
+            guideBodyType(isRegularLayout: true)
         #endif
     }
+}
+
+private func guideBodyType(isRegularLayout: Bool) -> Typography.TextType {
+    #if os(iOS)
+        if isRegularLayout {
+            .body1(.regular)
+        } else {
+            .body2(.regular)
+        }
+    #else
+        .body1(.regular)
+    #endif
 }

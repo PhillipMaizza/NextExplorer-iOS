@@ -35,6 +35,7 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
 
     private let maxHeightFraction: CGFloat?
     private let dragIndicator: Visibility?
+    private let isResizable: Bool
     private let content: Content
     private let footer: Footer
     @State private var contentHeight: CGFloat = 0
@@ -48,11 +49,13 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
     public init(
         maxHeightFraction: CGFloat? = nil,
         dragIndicator: Visibility? = nil,
+        isResizable: Bool = true,
         @ViewBuilder content: () -> Content,
         @ViewBuilder footer: () -> Footer
     ) {
         self.maxHeightFraction = maxHeightFraction
         self.dragIndicator = dragIndicator
+        self.isResizable = isResizable
         self.content = content()
         self.footer = footer()
     }
@@ -88,9 +91,13 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
         return visibleContent + footerHeight
     }
 
+    private var hasLargeDetent: Bool {
+        maxHeightFraction != nil && isResizable
+    }
+
     private var detents: Set<PresentationDetent> {
         guard resolvedHeight > 0 else { return [.medium] }
-        return maxHeightFraction == nil ? [.height(resolvedHeight)] : [.height(resolvedHeight), .large]
+        return hasLargeDetent ? [.height(resolvedHeight), .large] : [.height(resolvedHeight)]
     }
 
     /// A bare `GeometryReader` in the bottom `safeAreaInset` reports the whole inset region
@@ -155,7 +162,7 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
             .background(Color.backgroundPrimary)
         #endif
             .presentationDetents(detents)
-            .presentationDragIndicator(dragIndicator ?? (maxHeightFraction == nil ? .hidden : .visible))
+            .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))
     }
 
     /// Fixed mode locks `contentHeight` on the first non zero reading and ignores every later
@@ -174,10 +181,16 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
 }
 
 public extension DSDynamicHeightSheet where Footer == EmptyView {
-    init(maxHeightFraction: CGFloat? = nil, dragIndicator: Visibility? = nil, @ViewBuilder content: () -> Content) {
+    init(
+        maxHeightFraction: CGFloat? = nil,
+        dragIndicator: Visibility? = nil,
+        isResizable: Bool = true,
+        @ViewBuilder content: () -> Content
+    ) {
         self.init(
             maxHeightFraction: maxHeightFraction,
             dragIndicator: dragIndicator,
+            isResizable: isResizable,
             content: content,
             footer: { EmptyView() }
         )

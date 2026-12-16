@@ -5,8 +5,8 @@ private enum Constants {
 }
 
 /// The header every presented card sheet shares, modeled on the upload review sheet: a
-/// leading accent tinted icon and a trailing circular close button on one row, with an
-/// optional `.headline3` title underneath in the primary text color; only the icon takes `tint`.
+/// leading icon in the empty state's rounded tile and a trailing circular close button on one row, with an
+/// optional `.headline3` title and `message` underneath in the primary text color; only the tile takes `tone`.
 ///
 /// Place it as the first child of the sheet's content stack; the stack's own spacing then
 /// separates the header from the first field.
@@ -16,7 +16,8 @@ private enum Constants {
 public struct DSSheetHeader: View {
     private let icon: Image
     private let title: String?
-    private let tint: Color
+    private let message: String?
+    private let tone: EmptyGuideTile.Tone
     private let closeAccessibilityLabel: String
     private let onClose: () -> Void
     private let back: Back?
@@ -35,7 +36,8 @@ public struct DSSheetHeader: View {
     public init(
         icon: Image,
         title: String? = nil,
-        tint: Color = .accent,
+        message: String? = nil,
+        tone: EmptyGuideTile.Tone = .accent,
         closeAccessibilityLabel: String = "Close",
         back: Back? = nil,
         leading: AnyView? = nil,
@@ -45,7 +47,8 @@ public struct DSSheetHeader: View {
         self.leading = leading
         self.icon = icon
         self.title = title
-        self.tint = tint
+        self.message = message
+        self.tone = tone
         self.closeAccessibilityLabel = closeAccessibilityLabel
         self.onClose = onClose
     }
@@ -62,11 +65,7 @@ public struct DSSheetHeader: View {
                 } else if let leading {
                     leading
                 } else {
-                    icon
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(tint)
-                        .frame(width: .iconMedium, height: .iconMedium)
+                    EmptyGuideTile(icon: icon, size: EmptyGuideTile.cardSize, tone: tone)
                 }
 
                 Spacer(minLength: .space8)
@@ -75,10 +74,17 @@ public struct DSSheetHeader: View {
             }
 
             if let title {
-                Text(title)
-                    .type(.headline3)
-                    .foregroundStyle(Color.primaryDS)
-                    .lineLimit(Constants.titleLineLimit)
+                VStack(alignment: .leading, spacing: .space8) {
+                    Text(title)
+                        .type(.headline3)
+                        .foregroundStyle(Color.primaryDS)
+                        .lineLimit(Constants.titleLineLimit)
+                    if let message {
+                        Text(message)
+                            .type(.body2(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
             }
         }
     }

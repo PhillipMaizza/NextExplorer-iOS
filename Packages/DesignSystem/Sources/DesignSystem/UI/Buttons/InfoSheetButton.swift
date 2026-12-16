@@ -22,7 +22,7 @@ public struct InfoSheetButton: View {
                     DSSheetHeader(
                         icon: IconKit.info,
                         title: title,
-                        tint: .primaryDS,
+                        tone: .neutral,
                         closeAccessibilityLabel: L10n.Common.close
                     ) {
                         isPresented = false

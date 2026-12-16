@@ -126,7 +126,7 @@
                     DSSheetHeader(
                         icon: IconKit.person,
                         title: L10n.Settings.sectionAccounts,
-                        tint: .primaryDS,
+                        tone: .neutral,
                         closeAccessibilityLabel: L10n.Common.close
                     ) {
                         store.send(.accountListDismissed)
