@@ -292,6 +292,7 @@ shared.linkExpires	链接到期
 shared.tomorrow	明天
 shared.inSevenDays	7 天后
 shared.inThirtyDays	30 天后
+shared.inSixtyDays	60 天后
 shared.endsOn	%@ 结束
 shared.deleteTitle	删除共享链接？
 shared.deleteMessage	链接会立即停止工作。文件或文件夹本身不受影响。
@@ -317,7 +318,6 @@ createShare.fieldExpires	到期
 createShare.submit	创建共享链接
 createShare.loadingUsers	正在加载用户…
 createShare.noOtherUsers	没有其他可共享的用户。
-createShare.sharingPrefix	正在共享：
 createShare.createdBanner	共享链接创建成功！
 createShare.viewInShared	在“共享”中查看
 createShare.directLinkMode	直接链接模式
@@ -628,7 +628,8 @@ login.passwordField	密码
 login.submit	登录
 login.plaintextWarning	此连接未加密。您的密码和会话以明文形式通过本地网络发送。
 error.sessionExpired	您的会话已过期。请重新登录。
-error.accountsSignedOut	已退出 %@。请通过添加账户重新登录。
+error.accountsSignedOut	已退出 %@。
+error.accountsSignedOutHint	请通过添加账户重新登录。
 error.rateLimited	请求过多。请稍后重试。
 error.network	无法连接到服务器。
 error.offline	无法连接服务器。请检查网络连接后重试。
@@ -936,6 +937,7 @@ shareUpload.folderLabel	文件夹
 shareUpload.folderChoose	选择文件夹
 shareUpload.upload	上传
 shareUpload.preparing	正在准备第 %lld 个，共 %lld 个…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	正在后台上传。完成后你会收到通知。
 shareUpload.signedOut	请先登录 NextExplorer，然后再次共享。
 shareUpload.nothingToUpload	这里没有 NextExplorer 可以上传的内容。
@@ -965,7 +967,6 @@ shareUpload.sessionUnreadable	NextExplorer 无法读取此设备上的登录信�
 shareUpload.keepOpen	准备完成前请保持此窗口打开。
 shareUpload.checking	正在检查与 %@ 的连接…
 shareUpload.openApp	打开 NextExplorer
-shareUpload.openAppInstructions	请从主屏幕打开 NextExplorer,然后再次分享。
 shareUpload.certificateRequired	此服务器需要客户端证书。请打开 NextExplorer,在“设置”中添加一个,然后再次分享。
 shareUpload.certificateRejected	服务器拒绝了你的客户端证书。请打开 NextExplorer,在“设置”中替换它,然后再次分享。
 shareUpload.defaultFolderUnavailable	你的默认文件夹已不可用。请选择其他文件夹。

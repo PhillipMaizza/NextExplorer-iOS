@@ -168,6 +168,10 @@ public struct AppFeature {
             let effect = Scope(state: \State.destination, action: \Action.Cases.destination) {
                 Destination.body
             }
+            .ignoringLateActions { state, action in
+                guard case let .destination(child) = action else { return false }
+                return !state.destination.accepts(child)
+            }
             ._reduce(into: &state, action: action)
             guard let accountID else { return effect }
             return effect.cancellable(id: AccountWork(accountID: accountID))
@@ -382,3 +386,13 @@ public struct AppFeature {
 }
 
 extension AppFeature.Destination.State: Equatable {}
+
+extension AppFeature.Destination.State {
+    func accepts(_ action: AppFeature.Destination.Action) -> Bool {
+        switch action {
+        case .unauthenticated: self.is(\.unauthenticated)
+        case .authenticated: self.is(\.authenticated)
+        case .locked: self.is(\.locked)
+        }
+    }
+}

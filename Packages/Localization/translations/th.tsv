@@ -298,6 +298,7 @@ shared.linkExpires	ลิงก์หมดอายุ
 shared.tomorrow	พรุ่งนี้
 shared.inSevenDays	ใน 7 วัน
 shared.inThirtyDays	ใน 30 วัน
+shared.inSixtyDays	ใน 60 วัน
 shared.endsOn	สิ้นสุด %@
 shared.deleteTitle	ลบลิงก์แชร์หรือไม่
 shared.deleteMessage	ลิงก์จะหยุดทำงานทันที ตัวไฟล์หรือโฟลเดอร์จะไม่ได้รับผลกระทบ
@@ -322,7 +323,6 @@ createShare.fieldExpires	หมดอายุ
 createShare.submit	สร้างลิงก์แชร์
 createShare.loadingUsers	กำลังโหลดผู้ใช้…
 createShare.noOtherUsers	ไม่มีผู้ใช้อื่นให้แชร์ด้วย
-createShare.sharingPrefix	กำลังแชร์:
 createShare.createdBanner	สร้างลิงก์แชร์สำเร็จแล้ว
 createShare.viewInShared	ดูในที่แชร์
 createShare.directLinkMode	โหมดลิงก์โดยตรง
@@ -828,7 +828,8 @@ login.hidePassword	ซ่อนรหัสผ่าน
 login.submit	เข้าสู่ระบบ
 login.plaintextWarning	การเชื่อมต่อนี้ไม่ได้เข้ารหัส รหัสผ่านและเซสชันของคุณจะถูกส่งเป็นข้อความธรรมดาผ่านเครือข่ายภายใน
 error.sessionExpired	เซสชันของคุณหมดอายุ เข้าสู่ระบบอีกครั้ง
-error.accountsSignedOut	ออกจากระบบ %@ แล้ว ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
+error.accountsSignedOut	ออกจากระบบ %@ แล้ว
+error.accountsSignedOutHint	ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
 error.rateLimited	คำขอมากเกินไป ลองอีกครั้งในอีกสักครู่
 error.network	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
 error.offline	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
@@ -1165,6 +1166,7 @@ shareUpload.folderLabel	โฟลเดอร์
 shareUpload.folderChoose	เลือกโฟลเดอร์
 shareUpload.upload	อัปโหลด
 shareUpload.preparing	กำลังเตรียม %lld จาก %lld…
+shareUpload.preparingCount	%lld จาก %lld
 shareUpload.started	กำลังอัปโหลดในเบื้องหลัง คุณจะได้รับการแจ้งเตือนเมื่อเสร็จสิ้น
 shareUpload.signedOut	เข้าสู่ระบบ NextExplorer ก่อน แล้วแชร์อีกครั้ง
 shareUpload.nothingToUpload	ไม่มีสิ่งใดที่ NextExplorer อัปโหลดได้ที่นี่
@@ -1194,7 +1196,6 @@ shareUpload.sessionUnreadable	NextExplorer ไม่สามารถอ่า�
 shareUpload.keepOpen	เปิดหน้านี้ไว้จนกว่าการเตรียมจะเสร็จสิ้น
 shareUpload.checking	กำลังตรวจสอบการเชื่อมต่อกับ %@…
 shareUpload.openApp	เปิด NextExplorer
-shareUpload.openAppInstructions	เปิด NextExplorer จากหน้าจอโฮม แล้วแชร์อีกครั้ง
 shareUpload.certificateRequired	เซิร์ฟเวอร์นี้ต้องใช้ใบรับรองไคลเอนต์ เปิด NextExplorer แล้วเพิ่มหนึ่งใบในการตั้งค่า จากนั้นแชร์อีกครั้ง
 shareUpload.certificateRejected	เซิร์ฟเวอร์ปฏิเสธใบรับรองไคลเอนต์ของคุณ เปิด NextExplorer แล้วแทนที่ในการตั้งค่า จากนั้นแชร์อีกครั้ง
 shareUpload.defaultFolderUnavailable	โฟลเดอร์เริ่มต้นของคุณไม่พร้อมใช้งานอีกต่อไป เลือกโฟลเดอร์อื่น

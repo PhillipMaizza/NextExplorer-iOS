@@ -11,6 +11,7 @@ private enum Metrics {
     #else
         static let width: CGFloat = 350
     #endif
+    static let shortcutColumns = Array(repeating: GridItem(.flexible(), spacing: .space8), count: 2)
     static let offOpacity: Double = .opacityHalf
     static let endsDate = Date.FormatStyle.dateTime.weekday(.abbreviated).month(.abbreviated).day().year()
     #if os(iOS)
@@ -24,12 +25,14 @@ private enum ExpiryShortcut: Int, CaseIterable {
     case tomorrow = 1
     case week = 7
     case month = 30
+    case twoMonths = 60
 
     var title: String {
         switch self {
         case .tomorrow: L10n.Shared.tomorrow
         case .week: L10n.Shared.inSevenDays
         case .month: L10n.Shared.inThirtyDays
+        case .twoMonths: L10n.Shared.inSixtyDays
         }
     }
 }
@@ -101,10 +104,11 @@ public struct ShareExpiryPopover: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             .toggleStyle(.regularSwitch)
-            HStack(spacing: .space8) {
+            LazyVGrid(columns: Metrics.shortcutColumns, spacing: .space8) {
                 ForEach(ExpiryShortcut.allCases, id: \.self) { shortcut in
                     Button(shortcut.title) { store.send(.expiryDaysButtonTapped(shortcut.rawValue)) }
                         .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                        .frame(maxWidth: .infinity)
                 }
             }
             MonthCalendar(selection: $store.expiresAt.sending(\.expiresAtChanged), minimum: earliestDay)

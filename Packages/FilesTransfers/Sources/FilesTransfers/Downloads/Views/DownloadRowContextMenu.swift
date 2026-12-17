@@ -33,9 +33,7 @@ public struct DownloadRowContextMenu: View {
         }
         .tint(.primaryDS)
         Divider()
-        Button(role: .destructive, action: onDelete) {
-            Label { Text(L10n.Common.delete) } icon: { MenuIcon.delete.image }
-        }
+        RemovableMenuButton(title: L10n.Common.delete, icon: MenuIcon.delete.image, isRemoval: true, action: onDelete)
     }
 }
 

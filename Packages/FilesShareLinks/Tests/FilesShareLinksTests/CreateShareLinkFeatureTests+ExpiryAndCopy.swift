@@ -143,11 +143,11 @@ extension CreateShareLinkFeatureTests {
     @Test
     func theSummaryShowsAnExpiryOnlyWhenTheCreatedLinkHasOne() {
         var state = makeState()
-        #expect(state.expiryText == nil)
+        #expect(state.expiryDetailText == nil)
         state.step = .created(makeCreated())
-        #expect(state.expiryText == nil)
+        #expect(state.expiryDetailText == nil)
         state.step = .created(makeCreated(expiresAt: now))
-        #expect(state.expiryText?.contains("2023") == true)
+        #expect(state.expiryDetailText != nil)
         #expect(state.shareLinkText == "\(TestHost.serverURLString)/share/TOK123")
     }
 

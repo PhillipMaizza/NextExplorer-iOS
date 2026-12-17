@@ -66,4 +66,12 @@ public extension ColorScheme {
     var cardFill: Color {
         self == .light ? .regularChromeButton : .backgroundSecondary
     }
+
+    var gridTileFill: Color {
+        #if os(macOS)
+            cardFill
+        #else
+            self == .light ? .backgroundSecondary : Color.textPrimary.opacity(.opacityFaint)
+        #endif
+    }
 }

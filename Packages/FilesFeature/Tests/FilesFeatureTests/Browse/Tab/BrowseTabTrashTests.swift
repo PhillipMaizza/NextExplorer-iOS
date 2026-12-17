@@ -47,4 +47,11 @@ struct BrowseTabTrashTests {
         }
         await store.receive(\.directoryOpenRequested)
     }
+
+    @Test("A closed trash's last view action reaches no screen")
+    func lateActionAfterClosing() async {
+        let store = TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL)) { BrowseTabFeature() }
+
+        await store.send(.trash(.presented(.task)))
+    }
 }

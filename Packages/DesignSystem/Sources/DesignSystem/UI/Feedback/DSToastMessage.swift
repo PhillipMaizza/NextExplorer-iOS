@@ -17,6 +17,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     let actionTitle: String?
     let action: (() -> Void)?
     let transfer: Transfer?
+    let presentation: Presentation
 
     enum Kind {
         case warning, success, failure, progress, transfer
@@ -24,6 +25,43 @@ public struct DSToastMessage: Equatable, Identifiable {
 
     var isPersistent: Bool {
         kind == .progress || kind == .transfer
+    }
+
+    enum Presentation {
+        case standard, notice
+    }
+
+    public enum NoticeStyle {
+        case success, warning, failure
+
+        var kind: Kind {
+            switch self {
+            case .success: .success
+            case .warning: .warning
+            case .failure: .failure
+            }
+        }
+
+        var icon: Image {
+            switch self {
+            case .success: IconKit.checkmarkCircleFill
+            case .warning: DSNote.Kind.warning.icon
+            case .failure: IconKit.errorFill
+            }
+        }
+
+        var tint: Color {
+            switch self {
+            case .success: .positiveText
+            case .warning: DSNote.Kind.warning.tint
+            case .failure: .negativeText
+            }
+        }
+    }
+
+    var sharedCardText: String {
+        guard presentation == .notice, let detail else { return text }
+        return text + "\n" + detail
     }
 
     var isSuccess: Bool {
@@ -109,10 +147,32 @@ public struct DSToastMessage: Equatable, Identifiable {
         )
     }
 
+    public static func notice(
+        _ title: String,
+        reason: String?,
+        style: NoticeStyle,
+        actionTitle: String? = nil,
+        id: String = UUID().uuidString,
+        action: (() -> Void)? = nil
+    ) -> DSToastMessage {
+        DSToastMessage(
+            style.kind,
+            id: id,
+            icon: style.icon,
+            text: title,
+            detail: reason,
+            tint: style.tint,
+            actionTitle: actionTitle,
+            action: action,
+            presentation: .notice
+        )
+    }
+
     /// A brief, auto dismissing failure toast (warning icon in `.negativeText`) with an
     /// optional trailing action: e.g. "Retry" on a copy/move that didn't go through.
     public static func failure(
         _ text: String,
+        detail: String? = nil,
         actionTitle: String? = nil,
         id: String = UUID().uuidString,
         action: (() -> Void)? = nil
@@ -122,6 +182,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: IconKit.errorFill,
             text: text,
+            detail: detail,
             tint: .negativeText,
             actionTitle: actionTitle,
             action: action
@@ -161,7 +222,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         tint: Color,
         actionTitle: String? = nil,
         action: (() -> Void)? = nil,
-        transfer: Transfer? = nil
+        transfer: Transfer? = nil,
+        presentation: Presentation = .standard
     ) {
         self.kind = kind
         self.id = id
@@ -172,6 +234,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         self.actionTitle = actionTitle
         self.action = action
         self.transfer = transfer
+        self.presentation = presentation
     }
 
     private static let progressIDPrefix = "progress:"
@@ -179,6 +242,7 @@ public struct DSToastMessage: Equatable, Identifiable {
 
     public static func == (lhs: DSToastMessage, rhs: DSToastMessage) -> Bool {
         lhs.id == rhs.id && lhs.text == rhs.text && lhs.detail == rhs.detail
+            && lhs.presentation == rhs.presentation
             && lhs.transfer?.fraction == rhs.transfer?.fraction
             && lhs.transfer?.fileName == rhs.transfer?.fileName
             && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft

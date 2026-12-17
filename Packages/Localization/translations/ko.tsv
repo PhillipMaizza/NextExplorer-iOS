@@ -292,6 +292,7 @@ shared.linkExpires	링크 만료
 shared.tomorrow	내일
 shared.inSevenDays	7일 후
 shared.inThirtyDays	30일 후
+shared.inSixtyDays	60일 후
 shared.endsOn	%@ 종료
 shared.deleteTitle	공유 링크를 삭제할까요?
 shared.deleteMessage	링크가 즉시 작동을 멈춥니다. 파일이나 폴더 자체는 영향을 받지 않습니다.
@@ -317,7 +318,6 @@ createShare.fieldExpires	만료
 createShare.submit	공유 링크 만들기
 createShare.loadingUsers	사용자 불러오는 중…
 createShare.noOtherUsers	공유할 다른 사용자가 없습니다.
-createShare.sharingPrefix	공유 중:
 createShare.createdBanner	공유 링크가 성공적으로 생성되었습니다!
 createShare.viewInShared	공유됨에서 보기
 createShare.directLinkMode	직접 링크 모드
@@ -628,7 +628,8 @@ login.passwordField	비밀번호
 login.submit	로그인
 login.plaintextWarning	이 연결은 암호화되지 않았습니다. 비밀번호와 세션이 로컬 네트워크를 통해 평문으로 전송됩니다.
 error.sessionExpired	세션이 만료되었습니다. 다시 로그인하세요.
-error.accountsSignedOut	%@에서 로그아웃되었습니다. 계정 추가로 다시 로그인하세요.
+error.accountsSignedOut	%@에서 로그아웃되었습니다.
+error.accountsSignedOutHint	계정 추가로 다시 로그인하세요.
 error.rateLimited	요청이 너무 많습니다. 잠시 후 다시 시도하세요.
 error.network	서버에 연결할 수 없습니다.
 error.offline	서버에 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.
@@ -936,6 +937,7 @@ shareUpload.folderLabel	폴더
 shareUpload.folderChoose	폴더 선택
 shareUpload.upload	업로드
 shareUpload.preparing	%lld/%lld 준비 중…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	백그라운드에서 업로드 중입니다. 완료되면 알림을 보내 드립니다.
 shareUpload.signedOut	먼저 NextExplorer에 로그인한 다음 다시 공유하세요.
 shareUpload.nothingToUpload	NextExplorer가 업로드할 수 있는 항목이 없습니다.
@@ -965,7 +967,6 @@ shareUpload.sessionUnreadable	이 기기에서 NextExplorer 로그인 정보를 
 shareUpload.keepOpen	준비가 끝날 때까지 이 화면을 열어 두세요.
 shareUpload.checking	%@ 연결 확인 중…
 shareUpload.openApp	NextExplorer 열기
-shareUpload.openAppInstructions	홈 화면에서 NextExplorer를 연 다음 다시 공유하세요.
 shareUpload.certificateRequired	이 서버에는 클라이언트 인증서가 필요합니다. NextExplorer를 열어 설정에서 추가한 다음 다시 공유하세요.
 shareUpload.certificateRejected	서버가 클라이언트 인증서를 거부했습니다. NextExplorer를 열어 설정에서 교체한 다음 다시 공유하세요.
 shareUpload.defaultFolderUnavailable	기본 폴더를 더 이상 사용할 수 없습니다. 다른 폴더를 선택하세요.

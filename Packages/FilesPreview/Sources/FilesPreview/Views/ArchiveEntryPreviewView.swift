@@ -21,6 +21,7 @@
         let serverURL: URL
         let text: ArchiveEntryText
         let loadText: (Bool) async -> Void
+        let retryText: (Bool) -> Void
         let resolveAsset: @MainActor (String) async -> URL?
         let onDismiss: () -> Void
 
@@ -58,6 +59,7 @@
                     item: item,
                     text: text,
                     loadText: loadText,
+                    retryText: retryText,
                     resolveAsset: resolveAsset,
                     onDismiss: onDismiss
                 )
@@ -73,6 +75,7 @@
                 serverURL: content.serverURL,
                 text: content.text,
                 loadText: content.loadText,
+                retryText: content.retryText,
                 resolveAsset: content.resolveAsset,
                 onDismiss: content.onDismiss
             )
@@ -148,9 +151,11 @@
         let item: FileItem
         let text: ArchiveEntryText
         let loadText: (Bool) async -> Void
+        let retryText: (Bool) -> Void
         let resolveAsset: @MainActor (String) async -> URL?
         let onDismiss: () -> Void
 
+        @Environment(\.screen) private var screen
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
         @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
 
@@ -182,6 +187,19 @@
         @ViewBuilder
         private var body_: some View {
             switch text {
+            case .failed where screen == .phone:
+                GuideCard {
+                    VStack(alignment: .leading, spacing: .space16) {
+                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        Text(L10n.Archive.openFailed).type(.headline3, style: .primaryOnSurface)
+                        Text(item.name).type(.body2(.regular), style: .secondary)
+                        HStack(spacing: .space8) {
+                            GuideButton(L10n.Common.retry) { retryText(isMarkdown) }
+                            GuideButton(L10n.Common.close, role: .tertiary, action: onDismiss)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
             case .failed:
                 VStack(spacing: .space16) {
                     IconKit.warning
@@ -221,6 +239,7 @@
             serverURL: URL(fileURLWithPath: "/"),
             text: .loaded(text: "Meeting notes", markdownHTML: ""),
             loadText: { _ in },
+            retryText: { _ in },
             resolveAsset: { _ in nil },
             onDismiss: {}
         )
@@ -233,6 +252,7 @@
             serverURL: URL(fileURLWithPath: "/"),
             text: .failed,
             loadText: { _ in },
+            retryText: { _ in },
             resolveAsset: { _ in nil },
             onDismiss: {}
         )

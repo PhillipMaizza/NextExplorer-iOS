@@ -120,6 +120,8 @@ public struct StreamingPlayerView<Poster: View, Chrome: View>: View {
         ZStack {
             VideoPlayer(player: player)
                 .ignoresSafeArea()
+                .opacity(stage == .started ? 1 : 0)
+                .allowsHitTesting(stage == .started)
 
             // A poster frame before playback starts, matching the web client's `<video poster>`,
             // rather than a blank black rectangle. Keyed on "has playback ever started", not "is

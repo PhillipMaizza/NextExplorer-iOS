@@ -67,10 +67,8 @@ public struct OfflinePinnedGridCells: View {
                 )
             } contextMenu: {
                 if !isSelecting {
-                    Button(role: .destructive) {
+                    RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true) {
                         onRemove(usage.root.path)
-                    } label: {
-                        Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
                     }
                 }
             }

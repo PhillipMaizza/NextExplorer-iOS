@@ -1,5 +1,6 @@
 import DesignSystem
 import Localization
+import NXTFoundation
 
 extension ShareUploadFeature.Phase {
     var cancelTitle: String {
@@ -18,6 +19,10 @@ extension ShareUploadFeature.Phase {
         case let .serverRefused(problem): problem.message
         case .loading, .checking, .ready, .preparing, .handingOff, .partiallyPrepared, .started: nil
         }
+    }
+
+    var problemNoteText: String? {
+        problemMessage?.sentencePerLine
     }
 }
 

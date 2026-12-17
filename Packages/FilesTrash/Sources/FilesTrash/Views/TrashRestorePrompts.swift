@@ -30,9 +30,16 @@ struct TrashRestorePrompts: ViewModifier {
     private func show(_ notice: TrashNotice?) {
         guard let notice else { return }
         switch notice.kind {
-        case .failure: toast = .failure(notice.text)
-        case .undoable: toast = .success(notice.text, actionTitle: L10n.Menu.undo) { store.send(.undoButtonTapped) }
-        case .success: toast = .success(notice.text)
+        case .failure: toast = .notice(notice.title, reason: notice.reason, style: .failure)
+        case .undoable:
+            toast = .notice(
+                notice.title,
+                reason: notice.reason,
+                style: .success,
+                actionTitle: L10n.Menu.undo
+            ) { store.send(.undoButtonTapped) }
+        case .success: toast = .notice(notice.title, reason: notice.reason, style: .success)
+        case .partial: toast = .notice(notice.title, reason: notice.reason, style: .warning)
         }
     }
 

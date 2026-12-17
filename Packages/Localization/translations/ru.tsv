@@ -331,6 +331,7 @@ shared.linkExpires	Срок действия ссылки
 shared.tomorrow	Завтра
 shared.inSevenDays	Через 7 дней
 shared.inThirtyDays	Через 30 дней
+shared.inSixtyDays	Через 60 дней
 shared.endsOn	Заканчивается %@
 shared.deleteTitle	Удалить ссылку доступа?
 shared.deleteMessage	Ссылка сразу перестанет работать. Сам файл или папка не затрагиваются.
@@ -356,7 +357,6 @@ createShare.fieldExpires	Истекает
 createShare.submit	Создать ссылку доступа
 createShare.loadingUsers	Загрузка пользователей…
 createShare.noOtherUsers	Нет других пользователей для предоставления доступа.
-createShare.sharingPrefix	Доступ:
 createShare.createdBanner	Ссылка доступа успешно создана!
 createShare.viewInShared	Показать в Общих
 createShare.directLinkMode	Режим прямой ссылки
@@ -667,7 +667,8 @@ login.passwordField	Пароль
 login.submit	Войти
 login.plaintextWarning	Это соединение не зашифровано. Ваш пароль и сессия передаются в открытом виде по локальной сети.
 error.sessionExpired	Ваша сессия истекла. Войдите снова.
-error.accountsSignedOut	Выполнен выход из %@. Войдите снова через «Добавить аккаунт».
+error.accountsSignedOut	Выполнен выход из %@.
+error.accountsSignedOutHint	Войдите снова через «Добавить аккаунт».
 error.rateLimited	Слишком много запросов. Повторите попытку позже.
 error.network	Не удалось связаться с сервером.
 error.offline	Не удаётся связаться с сервером. Проверьте подключение и повторите попытку.
@@ -978,6 +979,7 @@ shareUpload.folderLabel	Папка
 shareUpload.folderChoose	Выбрать папку
 shareUpload.upload	Загрузить
 shareUpload.preparing	Подготовка %lld из %lld…
+shareUpload.preparingCount	%lld из %lld
 shareUpload.started	Загрузка в фоне. Вы получите уведомление, когда всё будет готово.
 shareUpload.signedOut	Сначала войдите в NextExplorer, затем поделитесь снова.
 shareUpload.nothingToUpload	Здесь нет ничего, что NextExplorer может загрузить.
@@ -1025,7 +1027,6 @@ shareUpload.sessionUnreadable	NextExplorer не смог прочитать ва
 shareUpload.keepOpen	Не закрывайте это окно, пока подготовка не завершится.
 shareUpload.checking	Проверка соединения с %@…
 shareUpload.openApp	Открыть NextExplorer
-shareUpload.openAppInstructions	Откройте NextExplorer с экрана «Домой», затем поделитесь снова.
 shareUpload.certificateRequired	Этому серверу нужен клиентский сертификат. Откройте NextExplorer, добавьте его в настройках, затем поделитесь снова.
 shareUpload.certificateRejected	Сервер отклонил ваш клиентский сертификат. Откройте NextExplorer, замените его в настройках, затем поделитесь снова.
 shareUpload.defaultFolderUnavailable	Папка по умолчанию больше недоступна. Выберите другую папку.

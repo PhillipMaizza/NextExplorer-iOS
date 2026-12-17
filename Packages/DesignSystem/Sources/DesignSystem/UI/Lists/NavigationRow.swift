@@ -137,7 +137,7 @@ extension DSNavigationRow.Role {
     }
 
     var titleTrait: Typography.Trait {
-        self == .standard ? .regular : .semibold
+        self == .standard || self == .accentIcon ? .regular : .semibold
     }
 
     var iconColor: Color {

@@ -337,6 +337,7 @@ shared.linkExpires	Platnost odkazu
 shared.tomorrow	Zítra
 shared.inSevenDays	Za 7 dní
 shared.inThirtyDays	Za 30 dní
+shared.inSixtyDays	Za 60 dní
 shared.endsOn	Končí %@
 shared.deleteTitle	Smazat odkaz ke sdílení?
 shared.deleteMessage	Odkaz okamžitě přestane fungovat. Samotného souboru ani složky se to netýká.
@@ -361,7 +362,6 @@ createShare.fieldExpires	Vyprší
 createShare.submit	Vytvořit odkaz ke sdílení
 createShare.loadingUsers	Načítání uživatelů…
 createShare.noOtherUsers	Nejsou další uživatelé, se kterými lze sdílet.
-createShare.sharingPrefix	Sdílení:
 createShare.createdBanner	Odkaz ke sdílení byl úspěšně vytvořen!
 createShare.viewInShared	Zobrazit ve Sdílených
 createShare.directLinkMode	Režim přímého odkazu
@@ -867,7 +867,8 @@ login.hidePassword	Skrýt heslo
 login.submit	Přihlásit se
 login.plaintextWarning	Toto připojení není šifrované. Vaše heslo a relace se přenášejí v čitelné podobě přes místní síť.
 error.sessionExpired	Platnost vaší relace vypršela. Přihlaste se znovu.
-error.accountsSignedOut	Odhlášeno z účtu %@. Znovu se přihlaste přes Přidat účet.
+error.accountsSignedOut	Odhlášeno z účtu %@.
+error.accountsSignedOutHint	Znovu se přihlaste přes Přidat účet.
 error.rateLimited	Příliš mnoho požadavků. Zkuste to za chvíli znovu.
 error.network	Server není dostupný.
 error.offline	Server není dostupný. Zkontrolujte připojení a zkuste to znovu.
@@ -1206,6 +1207,7 @@ shareUpload.folderLabel	Složka
 shareUpload.folderChoose	Vyberte složku
 shareUpload.upload	Nahrát
 shareUpload.preparing	Příprava %lld z %lld…
+shareUpload.preparingCount	%lld z %lld
 shareUpload.started	Nahrává se na pozadí. Až bude hotovo, dostanete oznámení.
 shareUpload.signedOut	Nejprve se přihlaste do NextExploreru a pak sdílejte znovu.
 shareUpload.nothingToUpload	Není tu nic, co by NextExplorer mohl nahrát.
@@ -1253,7 +1255,6 @@ shareUpload.sessionUnreadable	NextExplorer nedokázal přečíst vaše přihlá�
 shareUpload.keepOpen	Nechte to otevřené, dokud se příprava nedokončí.
 shareUpload.checking	Kontrola připojení k %@…
 shareUpload.openApp	Otevřít NextExplorer
-shareUpload.openAppInstructions	Otevřete NextExplorer z plochy a pak sdílejte znovu.
 shareUpload.certificateRequired	Tento server vyžaduje klientský certifikát. Otevřete NextExplorer, přidejte ho v Nastavení a pak sdílejte znovu.
 shareUpload.certificateRejected	Server odmítl váš klientský certifikát. Otevřete NextExplorer, nahraďte ho v Nastavení a pak sdílejte znovu.
 shareUpload.defaultFolderUnavailable	Vaše výchozí složka už není k dispozici. Vyberte jinou složku.

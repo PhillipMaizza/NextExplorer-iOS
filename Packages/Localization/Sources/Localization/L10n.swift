@@ -381,7 +381,6 @@ public enum L10n {
         public static var sectionLabel: String { tr("createShare.sectionLabel") }  // "Label"
         public static var sectionShareLink: String { tr("createShare.sectionShareLink") }  // "Share Link"
         public static var sectionWhoCanAccess: String { tr("createShare.sectionWhoCanAccess") }  // "Who can access"
-        public static var sharingPrefix: String { tr("createShare.sharingPrefix") }  // "Sharing:"
         public static var submit: String { tr("createShare.submit") }  // "Create Share Link"
         public static var summaryAccess: String { tr("createShare.summaryAccess") }  // "Access"
         public static var summaryExpires: String { tr("createShare.summaryExpires") }  // "Expires"
@@ -523,6 +522,7 @@ public enum L10n {
     }
     public enum Error {
         public static func accountsSignedOut(_ a0: CVarArg) -> String { tr("error.accountsSignedOut", a0) }
+        public static var accountsSignedOutHint: String { tr("error.accountsSignedOutHint") }  // "Sign in again with Add Account."
         public static var changedOnServer: String { tr("error.changedOnServer") }  // "This file was changed on the server after you opened it."
         public static var clientCertificateRejected: String { tr("error.clientCertificateRejected") }  // "The server refused your client certificate."
         public static var clientCertificateRequired: String { tr("error.clientCertificateRequired") }  // "This server needs a client certificate. Add one in Settings."
@@ -1188,8 +1188,8 @@ public enum L10n {
         public static func notificationMoreNames(_ a0: CVarArg) -> String { tr("shareUpload.notificationMoreNames", a0) }
         public static var notificationRetry: String { tr("shareUpload.notificationRetry") }  // "Retry"
         public static var openApp: String { tr("shareUpload.openApp") }  // "Open NextExplorer"
-        public static var openAppInstructions: String { tr("shareUpload.openAppInstructions") }  // "Open NextExplorer from your Home Screen, then share again."
         public static func preparing(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("shareUpload.preparing", a0, a1) }
+        public static func preparingCount(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("shareUpload.preparingCount", a0, a1) }
         public static func readyCount(_ a0: CVarArg) -> String { tr("shareUpload.readyCount", a0) }
         public static var retryFailed: String { tr("shareUpload.retryFailed") }  // "Retry Failed Files"
         public static var retryFailedBody: String { tr("shareUpload.retryFailedBody") }  // "Open NextExplorer and share the files again."
@@ -1241,6 +1241,7 @@ public enum L10n {
         public static var folderLinkOpensAs: String { tr("shared.folderLinkOpensAs") }  // "Folder link opens as"
         public static func fromSharer(_ a0: CVarArg) -> String { tr("shared.fromSharer", a0) }
         public static var inSevenDays: String { tr("shared.inSevenDays") }  // "In 7 days"
+        public static var inSixtyDays: String { tr("shared.inSixtyDays") }  // "In 60 days"
         public static var inThirtyDays: String { tr("shared.inThirtyDays") }  // "In 30 days"
         public static func itemCount(_ a0: CVarArg) -> String { tr("shared.itemCount", a0) }
         public static var limit: String { tr("shared.limit") }  // "Limit"

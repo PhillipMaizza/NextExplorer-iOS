@@ -216,6 +216,7 @@ public struct ListingFailedGuide: View {
                     GuideButton(L10n.EmptyGuide.openOffline, role: .tertiary) { showOffline() }
                 }
             }
+            .padding(.top, .space8)
         } else {
             regularButtons
         }

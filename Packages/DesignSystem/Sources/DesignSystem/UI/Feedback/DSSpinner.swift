@@ -7,6 +7,7 @@ private enum Constants {
     static let rotationDuration: Double = 0.85
     static let fullRotation: Double = 360
 
+    static let tinyLineWidth: CGFloat = 1.5
     static let smallLineWidth: CGFloat = 2
     static let largeLineWidth: CGFloat = 3.5
 }
@@ -20,6 +21,7 @@ private enum Constants {
 /// across the app.
 public struct DSSpinner: View {
     public enum Size {
+        case tiny
         case small
         case regular
         case large
@@ -71,6 +73,7 @@ public struct DSSpinner: View {
 extension DSSpinner.Size {
     var diameter: CGFloat {
         switch self {
+        case .tiny: .iconXSmall
         case .small: .iconSmall
         case .regular: .size20
         case .large: .iconLarge
@@ -79,6 +82,7 @@ extension DSSpinner.Size {
 
     var lineWidth: CGFloat {
         switch self {
+        case .tiny: Constants.tinyLineWidth
         case .small: Constants.smallLineWidth
         case .regular: .borderWidthStrong
         case .large: Constants.largeLineWidth
@@ -88,6 +92,7 @@ extension DSSpinner.Size {
 
 #Preview("Sizes") {
     HStack(spacing: .space24) {
+        DSSpinner(size: .tiny)
         DSSpinner(size: .small)
         DSSpinner(size: .regular)
         DSSpinner(size: .large)

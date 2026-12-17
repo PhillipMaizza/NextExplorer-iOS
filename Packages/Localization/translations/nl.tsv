@@ -305,6 +305,7 @@ shared.linkExpires	Link verloopt
 shared.tomorrow	Morgen
 shared.inSevenDays	Over 7 dagen
 shared.inThirtyDays	Over 30 dagen
+shared.inSixtyDays	Over 60 dagen
 shared.endsOn	Eindigt op %@
 shared.deleteTitle	Deellink verwijderen?
 shared.deleteMessage	De link werkt onmiddellijk niet meer. Het bestand of de map zelf blijft ongemoeid.
@@ -330,7 +331,6 @@ createShare.fieldExpires	Verloopt
 createShare.submit	Deellink maken
 createShare.loadingUsers	Gebruikers laden…
 createShare.noOtherUsers	Geen andere gebruikers om mee te delen.
-createShare.sharingPrefix	Delen:
 createShare.createdBanner	Deellink succesvol aangemaakt!
 createShare.viewInShared	Bekijk in Gedeeld
 createShare.directLinkMode	Directe-linkmodus
@@ -641,7 +641,8 @@ login.passwordField	Wachtwoord
 login.submit	Inloggen
 login.plaintextWarning	Deze verbinding is niet versleuteld. Je wachtwoord en sessie worden onversleuteld over het lokale netwerk verzonden.
 error.sessionExpired	Je sessie is verlopen. Meld je opnieuw aan.
-error.accountsSignedOut	Afgemeld bij %@. Meld je opnieuw aan met Account toevoegen.
+error.accountsSignedOut	Afgemeld bij %@.
+error.accountsSignedOutHint	Meld je opnieuw aan met Account toevoegen.
 error.rateLimited	Te veel verzoeken. Probeer het zo dadelijk opnieuw.
 error.network	Kan de server niet bereiken.
 error.offline	Kan de server niet bereiken. Controleer je verbinding en probeer het opnieuw.
@@ -950,6 +951,7 @@ shareUpload.folderLabel	Map
 shareUpload.folderChoose	Kies een map
 shareUpload.upload	Upload
 shareUpload.preparing	%lld van %lld voorbereiden…
+shareUpload.preparingCount	%lld van %lld
 shareUpload.started	Uploaden op de achtergrond. Je krijgt een melding als het klaar is.
 shareUpload.signedOut	Log eerst in bij NextExplorer en deel dan opnieuw.
 shareUpload.nothingToUpload	Er is hier niets dat NextExplorer kan uploaden.
@@ -985,7 +987,6 @@ shareUpload.sessionUnreadable	NextExplorer kon je aanmelding op dit apparaat nie
 shareUpload.keepOpen	Houd dit open tot het voorbereiden klaar is.
 shareUpload.checking	Verbinding met %@ controleren…
 shareUpload.openApp	Open NextExplorer
-shareUpload.openAppInstructions	Open NextExplorer vanaf je beginscherm en deel daarna opnieuw.
 shareUpload.certificateRequired	Deze server heeft een clientcertificaat nodig. Open NextExplorer, voeg er een toe in Instellingen en deel daarna opnieuw.
 shareUpload.certificateRejected	De server heeft je clientcertificaat geweigerd. Open NextExplorer, vervang het in Instellingen en deel daarna opnieuw.
 shareUpload.defaultFolderUnavailable	Je standaardmap is niet meer beschikbaar. Kies een andere map.

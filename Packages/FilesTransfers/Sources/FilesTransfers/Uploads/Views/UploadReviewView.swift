@@ -50,12 +50,12 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
     }
 
     /// "Add more files": opens the same camera / Photos / Files menu the browse `+` uses,
-    /// streaming the new pick into this same sheet. A clear, dashed outline button that sits
+    /// streaming the new pick into this same sheet. An outlined DS button that sits
     /// in the bottom bar above Upload (not a list cell, which would clip its border). Disabled
     /// mid preparation so two picks can't overlap.
     private var addMoreButton: some View {
         UploadSourceMenu(
-            label: { UploadDashedLabel(title: L10n.Uploads.reviewAddMore) },
+            label: { DSButtonLabel(L10n.Uploads.reviewAddMore, icon: IconKit.plus, style: .outline) },
             picker: $store.picker.sending(\.pickerChanged)
         )
         .disabled(store.isPreparing)

@@ -74,6 +74,19 @@ struct ArchivePreviewLoadingTests {
         await store.receive(\.textResponse) { $0.entry?.text = .loaded(text: "# Title", markdownHTML: "") }
     }
 
+    @Test("Try Again on a failed text entry reads it again")
+    func retryingAFailedTextEntryReadsItAgain() async throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        defer { try? FileManager.default.removeItem(at: file) }
+        try Data("# Title".utf8).write(to: file)
+        var state = state()
+        state.entry = .init(path: SampleName.notesText, phase: .loaded(file), text: .failed)
+        let store = TestStore(initialState: state) { ArchiveBrowserFeature() }
+
+        await store.send(.textRetryButtonTapped(rendersMarkdown: false)) { $0.entry?.text = .loading }
+        await store.receive(\.textResponse) { $0.entry?.text = .loaded(text: "# Title", markdownHTML: "") }
+    }
+
     @Test
     func markdownIsRenderedOnlyWhenAsked() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())

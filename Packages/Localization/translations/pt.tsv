@@ -305,6 +305,7 @@ shared.linkExpires	Expiração da ligação
 shared.tomorrow	Amanhã
 shared.inSevenDays	Daqui a 7 dias
 shared.inThirtyDays	Daqui a 30 dias
+shared.inSixtyDays	Daqui a 60 dias
 shared.endsOn	Termina a %@
 shared.deleteTitle	Eliminar a ligação de partilha?
 shared.deleteMessage	A ligação deixa de funcionar de imediato. O ficheiro ou pasta em si não é afetado.
@@ -330,7 +331,6 @@ createShare.fieldExpires	Expira
 createShare.submit	Criar ligação de partilha
 createShare.loadingUsers	A carregar utilizadores…
 createShare.noOtherUsers	Não há outros utilizadores com quem partilhar.
-createShare.sharingPrefix	A partilhar:
 createShare.createdBanner	Ligação de partilha criada com sucesso!
 createShare.viewInShared	Ver em Partilhados
 createShare.directLinkMode	Modo de ligação direta
@@ -640,7 +640,8 @@ login.passwordField	Palavra-passe
 login.submit	Iniciar sessão
 login.plaintextWarning	Esta ligação não está cifrada. A sua palavra-passe e sessão são enviadas em texto simples pela rede local.
 error.sessionExpired	A sua sessão expirou. Inicie sessão novamente.
-error.accountsSignedOut	Sessão terminada em %@. Inicie sessão novamente com Adicionar conta.
+error.accountsSignedOut	Sessão terminada em %@.
+error.accountsSignedOutHint	Inicie sessão novamente com Adicionar conta.
 error.rateLimited	Demasiados pedidos. Tente novamente em breve.
 error.network	Não foi possível contactar o servidor.
 error.offline	Não é possível contactar o servidor. Verifique a ligação e tente novamente.
@@ -950,6 +951,7 @@ shareUpload.folderLabel	Pasta
 shareUpload.folderChoose	Escolher uma pasta
 shareUpload.upload	Enviar
 shareUpload.preparing	A preparar %lld de %lld…
+shareUpload.preparingCount	%lld de %lld
 shareUpload.started	A enviar em segundo plano. Receberá uma notificação quando terminar.
 shareUpload.signedOut	Inicie sessão no NextExplorer primeiro e partilhe novamente.
 shareUpload.nothingToUpload	Não há nada aqui que o NextExplorer possa enviar.
@@ -985,7 +987,6 @@ shareUpload.sessionUnreadable	O NextExplorer não conseguiu ler o seu início de
 shareUpload.keepOpen	Mantenha isto aberto até a preparação terminar.
 shareUpload.checking	A verificar a ligação a %@…
 shareUpload.openApp	Abrir o NextExplorer
-shareUpload.openAppInstructions	Abra o NextExplorer a partir do ecrã principal e partilhe novamente.
 shareUpload.certificateRequired	Este servidor precisa de um certificado de cliente. Abra o NextExplorer, adicione um nos Ajustes e partilhe novamente.
 shareUpload.certificateRejected	O servidor recusou o seu certificado de cliente. Abra o NextExplorer, substitua-o nos Ajustes e partilhe novamente.
 shareUpload.defaultFolderUnavailable	A sua pasta predefinida já não está disponível. Escolha outra pasta.

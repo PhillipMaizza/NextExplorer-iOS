@@ -62,7 +62,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
 
     private var cardContent: some View {
         VStack(alignment: .leading, spacing: .space16) {
-            art()
+            art().padding(.top, .space8)
             textBlock(alignment: .leading, titleType: .headline3)
         }
     }

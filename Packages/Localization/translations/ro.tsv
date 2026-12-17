@@ -318,6 +318,7 @@ shared.linkExpires	Expirarea linkului
 shared.tomorrow	Mâine
 shared.inSevenDays	În 7 zile
 shared.inThirtyDays	În 30 de zile
+shared.inSixtyDays	În 60 de zile
 shared.endsOn	Se încheie pe %@
 shared.deleteTitle	Ștergi linkul de partajare?
 shared.deleteMessage	Linkul încetează să funcționeze imediat. Fișierul sau dosarul în sine nu este afectat.
@@ -343,7 +344,6 @@ createShare.fieldExpires	Expiră
 createShare.submit	Creează link de partajare
 createShare.loadingUsers	Se încarcă utilizatorii…
 createShare.noOtherUsers	Niciun alt utilizator cu care să partajezi.
-createShare.sharingPrefix	Se partajează:
 createShare.createdBanner	Link de partajare creat cu succes!
 createShare.viewInShared	Vezi în Partajate
 createShare.directLinkMode	Mod link direct
@@ -654,7 +654,8 @@ login.passwordField	Parolă
 login.submit	Conectează-te
 login.plaintextWarning	Această conexiune nu este criptată. Parola și sesiunea ta sunt trimise în clar prin rețeaua locală.
 error.sessionExpired	Sesiunea ta a expirat. Conectează-te din nou.
-error.accountsSignedOut	Deconectat de la %@. Conectează-te din nou cu Adaugă cont.
+error.accountsSignedOut	Deconectat de la %@.
+error.accountsSignedOutHint	Conectează-te din nou cu Adaugă cont.
 error.rateLimited	Prea multe cereri. Încearcă din nou în scurt timp.
 error.network	Nu s-a putut contacta serverul.
 error.offline	Serverul nu poate fi accesat. Verifică conexiunea și încearcă din nou.
@@ -964,6 +965,7 @@ shareUpload.folderLabel	Dosar
 shareUpload.folderChoose	Alege un dosar
 shareUpload.upload	Încarcă
 shareUpload.preparing	Se pregătește %lld din %lld…
+shareUpload.preparingCount	%lld din %lld
 shareUpload.started	Se încarcă în fundal. Vei primi o notificare când se termină.
 shareUpload.signedOut	Conectează-te mai întâi în NextExplorer, apoi partajează din nou.
 shareUpload.nothingToUpload	Nu există nimic aici pe care NextExplorer să-l poată încărca.
@@ -1005,7 +1007,6 @@ shareUpload.sessionUnreadable	NextExplorer nu a putut citi autentificarea ta pe 
 shareUpload.keepOpen	Ține această fereastră deschisă până se termină pregătirea.
 shareUpload.checking	Se verifică conexiunea la %@…
 shareUpload.openApp	Deschide NextExplorer
-shareUpload.openAppInstructions	Deschide NextExplorer din ecranul principal, apoi distribuie din nou.
 shareUpload.certificateRequired	Acest server necesită un certificat de client. Deschide NextExplorer, adaugă unul în Setări, apoi distribuie din nou.
 shareUpload.certificateRejected	Serverul a refuzat certificatul tău de client. Deschide NextExplorer, înlocuiește-l în Setări, apoi distribuie din nou.
 shareUpload.defaultFolderUnavailable	Folderul tău implicit nu mai este disponibil. Alege alt folder.

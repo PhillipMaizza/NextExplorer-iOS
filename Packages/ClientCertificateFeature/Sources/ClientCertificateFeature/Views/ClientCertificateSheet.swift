@@ -9,7 +9,8 @@ import UniformTypeIdentifiers
 private enum Metrics {
     static let contentSpacing: CGFloat = .space24
     static let horizontalPadding: CGFloat = .space24
-    static let verticalPadding: CGFloat = .space24
+    static let topPadding: CGFloat = .space24
+    static let bottomPadding: CGFloat = .space48
     static let footerSpacing: CGFloat = .space12
     static let passwordPlaceholder = "••••••"
 }
@@ -135,7 +136,8 @@ public struct ClientCertificateSheet: View {
             }
         }
         .padding(.horizontal, Metrics.horizontalPadding)
-        .padding(.vertical, Metrics.verticalPadding)
+        .padding(.top, Metrics.topPadding)
+        .padding(.bottom, Metrics.bottomPadding)
     }
 
     @ViewBuilder

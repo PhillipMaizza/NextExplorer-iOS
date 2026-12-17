@@ -31,6 +31,16 @@ struct SharedDetailHero: View {
             )
             .frame(width: Constants.iconSize, height: Constants.iconSize)
             .dimmedWhenExpired(isExpired)
+            .overlay(alignment: .bottomTrailing) {
+                if isExpired {
+                    IconKit.warning
+                        .iconFrame(.iconSmall)
+                        .foregroundStyle(Color.negative)
+                        .padding(.space4)
+                        .background(Circle().fill(Color.backgroundPrimary))
+                        .offset(x: .space8, y: .space8)
+                }
+            }
             .accessibilityHidden(true)
 
             Text(title)

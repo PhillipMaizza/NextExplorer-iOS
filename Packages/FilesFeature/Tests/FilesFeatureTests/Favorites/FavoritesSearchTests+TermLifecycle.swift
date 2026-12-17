@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FolderPickerFeature
 import Foundation
 import Localization
 import Testing
@@ -117,8 +118,10 @@ extension FavoritesSearchTests {
         state.search.searchQuery = Constants.unmatchedShortTerm
 
         #expect(state.hasNoMatchingFavorites)
+        #expect(state.noResultsMessage.hasSuffix(" \(SearchHint.tooShort)"))
         state.search.searchQuery = Constants.term
         #expect(!state.hasNoMatchingFavorites)
+        #expect(state.noResultsMessage == L10n.EmptyState.noSearchMatches(Constants.term))
         #expect(state.isSearching)
     }
 

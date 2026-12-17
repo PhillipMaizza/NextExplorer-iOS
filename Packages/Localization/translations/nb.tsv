@@ -311,6 +311,7 @@ shared.linkExpires	Lenken utløper
 shared.tomorrow	I morgen
 shared.inSevenDays	Om 7 dager
 shared.inThirtyDays	Om 30 dager
+shared.inSixtyDays	Om 60 dager
 shared.endsOn	Slutter %@
 shared.deleteTitle	Slette delingslenken?
 shared.deleteMessage	Lenken slutter å virke umiddelbart. Selve filen eller mappen berøres ikke.
@@ -335,7 +336,6 @@ createShare.fieldExpires	Utløper
 createShare.submit	Opprett delingslenke
 createShare.loadingUsers	Laster inn brukere…
 createShare.noOtherUsers	Ingen andre brukere å dele med.
-createShare.sharingPrefix	Deler:
 createShare.createdBanner	Delingslenken ble opprettet!
 createShare.viewInShared	Vis i Delt
 createShare.directLinkMode	Direkte lenkemodus
@@ -841,7 +841,8 @@ login.hidePassword	Skjul passord
 login.submit	Logg inn
 login.plaintextWarning	Denne tilkoblingen er ikke kryptert. Passordet og økten din sendes i klartekst over det lokale nettverket.
 error.sessionExpired	Økten din har utløpt. Logg inn igjen.
-error.accountsSignedOut	Logget ut av %@. Logg inn igjen med Legg til konto.
+error.accountsSignedOut	Logget ut av %@.
+error.accountsSignedOutHint	Logg inn igjen med Legg til konto.
 error.rateLimited	For mange forespørsler. Prøv igjen om litt.
 error.network	Fikk ikke kontakt med serveren.
 error.offline	Får ikke kontakt med serveren. Sjekk tilkoblingen og prøv igjen.
@@ -1179,6 +1180,7 @@ shareUpload.folderLabel	Mappe
 shareUpload.folderChoose	Velg en mappe
 shareUpload.upload	Last opp
 shareUpload.preparing	Klargjør %lld av %lld…
+shareUpload.preparingCount	%lld av %lld
 shareUpload.started	Laster opp i bakgrunnen. Du får et varsel når det er ferdig.
 shareUpload.signedOut	Logg først inn i NextExplorer, og del deretter på nytt.
 shareUpload.nothingToUpload	Det er ingenting her NextExplorer kan laste opp.
@@ -1214,7 +1216,6 @@ shareUpload.sessionUnreadable	NextExplorer kunne ikke lese innloggingen din på 
 shareUpload.keepOpen	Hold denne åpen til klargjøringen er ferdig.
 shareUpload.checking	Sjekker tilkoblingen til %@…
 shareUpload.openApp	Åpne NextExplorer
-shareUpload.openAppInstructions	Åpne NextExplorer fra Hjem-skjermen, og del deretter på nytt.
 shareUpload.certificateRequired	Denne serveren krever et klientsertifikat. Åpne NextExplorer og legg til ett i Innstillinger, og del deretter på nytt.
 shareUpload.certificateRejected	Serveren avviste klientsertifikatet ditt. Åpne NextExplorer og bytt det ut i Innstillinger, og del deretter på nytt.
 shareUpload.defaultFolderUnavailable	Standardmappen din er ikke lenger tilgjengelig. Velg en annen mappe.

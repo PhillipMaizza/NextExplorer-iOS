@@ -1,6 +1,7 @@
 import CoreModels
 @testable import FilesShareLinks
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -97,5 +98,22 @@ struct ShareLinkDisplayTests {
         #expect(nested.itemLocation == "Company/Policies")
         #expect(atRoot.itemName == "Handbook.pdf")
         #expect(atRoot.itemLocation.isEmpty)
+    }
+
+    @Test
+    func theExpiryTileNeedsADetailLineOnlyWhenTheLinkExpires() {
+        let open = share()
+        #expect(open.expiryDetailText(now: MockDate.date) == nil)
+        #expect(open.expiryDateText == L10n.Common.never)
+
+        let expiring = Share(
+            id: "s2", shareToken: Constants.token, ownerId: "u1", sourcePath: nil, isDirectory: false,
+            accessMode: .readonly, sharingType: .anyone, hasPassword: false,
+            permissions: SharePermissions(canDownload: true),
+            expiresAt: MockDate.date.addingTimeInterval(604_800),
+            createdAt: MockDate.date, updatedAt: MockDate.date
+        )
+        #expect(expiring.expiryDetailText(now: MockDate.date)?.contains(", ") == true)
+        #expect(expiring.expiryDateText != L10n.Common.never)
     }
 }

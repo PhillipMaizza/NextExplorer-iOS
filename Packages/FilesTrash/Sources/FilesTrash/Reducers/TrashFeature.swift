@@ -131,7 +131,8 @@ public struct TrashFeature {
                         state.restore.undoable = finished.undoable
                         state.restore.notice = TrashNotice.after(
                             state.restore.notice,
-                            text: notice.text,
+                            title: notice.title,
+                            reason: notice.reason,
                             kind: notice.kind
                         )
                     }
@@ -148,7 +149,7 @@ public struct TrashFeature {
                     state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.loadFailed)
                 } else {
                     state.phase = .loaded
-                    state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
+                    state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
                 }
                 return .none
 
@@ -178,7 +179,7 @@ public struct TrashFeature {
 
             case let .textResponse(result):
                 if let error = state.text.receive(result) {
-                    state.notice = .after(state.notice, text: error.userMessage, kind: .failure)
+                    state.notice = .after(state.notice, title: error.userMessage, kind: .failure)
                 }
                 return .none
 
@@ -319,17 +320,16 @@ public struct TrashFeature {
                 lines.append(L10n.Trash.deletedPermanently(result.succeeded.count))
             }
             if let failure = result.failed.first {
-                lines.append(L10n.Trash.notDeleted(result.failed.count) + " " + failure.status.reason)
+                lines.append(L10n.Trash.notDeleted(result.failed.count))
+                lines.append(failure.status.reason)
             }
             return .after(
                 previous,
-                text: lines.joined(separator: "\n"),
-                kind: result.succeeded.isEmpty
-                    ? .failure
-                    : .success
+                lines: lines,
+                kind: result.succeeded.isEmpty ? .failure : (result.failed.isEmpty ? .success : .partial)
             )
         case let .failure(error):
-            return .after(previous, text: error.userMessage, kind: .failure)
+            return .after(previous, title: error.userMessage, kind: .failure)
         }
     }
 
@@ -345,11 +345,11 @@ public struct TrashFeature {
             }
             return .after(
                 previous,
-                text: lines.joined(separator: "\n"),
-                kind: summary.leftBehind > 0 && summary.purged == 0 ? .failure : .success
+                lines: lines,
+                kind: summary.leftBehind == 0 ? .success : (summary.purged == 0 ? .failure : .partial)
             )
         case let .failure(error):
-            return .after(previous, text: error.userMessage, kind: .failure)
+            return .after(previous, title: error.userMessage, kind: .failure)
         }
     }
 }

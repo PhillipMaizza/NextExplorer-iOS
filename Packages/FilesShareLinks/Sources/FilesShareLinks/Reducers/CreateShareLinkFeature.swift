@@ -148,8 +148,8 @@ public struct CreateShareLinkFeature {
             createdShare?.share.expiryChipText()
         }
 
-        var expiryText: String? {
-            createdShare?.share.expiresAt.map { $0.formatted(date: .abbreviated, time: .shortened) }
+        var expiryDetailText: String? {
+            createdShare?.share.expiryDetailText()
         }
     }
 

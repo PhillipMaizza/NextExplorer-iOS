@@ -27,6 +27,7 @@
         public let serverURL: URL
         public let text: ArchiveEntryText
         public let loadText: (Bool) async -> Void
+        public let retryText: (Bool) -> Void
         public let resolveAsset: @MainActor (String) async -> URL?
         public let onDismiss: () -> Void
     }
@@ -109,6 +110,7 @@
                     loadText: { rendersMarkdown in
                         await store.send(.textRequested(rendersMarkdown: rendersMarkdown)).finish()
                     },
+                    retryText: { store.send(.textRetryButtonTapped(rendersMarkdown: $0)) },
                     resolveAsset: { relativePath in
                         await store.send(.assetRequested(relativePath)).finish()
                         return store.entry?.assets[relativePath]
@@ -164,9 +166,7 @@
                 EmptyGuide(title: L10n.Archive.emptyArchive) {
                     EmptyGuideTile(icon: IconKit.archiveDocument)
                 } detail: {
-                    Button(L10n.Common.close) { onDismiss() }
-                        .buttonStyle(.regularDS(.secondary))
-                        .padding(.top, .space8)
+                    EmptyView()
                 }
             } else {
                 ScrollView {

@@ -126,7 +126,7 @@ public struct TrashRestoreFeature {
                 state.undoable = Self.restoredItems(in: result)
                 state.notice = TrashNotice.after(
                     state.notice,
-                    text: Self.summary(of: result),
+                    lines: Self.summary(of: result),
                     kind: result.succeeded.isEmpty ? .failure : (state.undoable.isEmpty ? .success : .undoable)
                 )
                 return .send(.delegate(.finished))
@@ -148,19 +148,19 @@ public struct TrashRestoreFeature {
                 let moved = outcome.trashedCount
                 state.notice = TrashNotice.after(
                     state.notice,
-                    text: moved > 0 ? L10n.Trash.movedToTrash(moved) : L10n.Trash.failureUnknown,
+                    title: moved > 0 ? L10n.Trash.movedToTrash(moved) : L10n.Trash.failureUnknown,
                     kind: moved == 0 ? .failure : .success
                 )
                 return .send(.delegate(.finished))
 
             case let .undoResponse(.failure(error)):
-                state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
+                state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
                 return .send(.delegate(.finished))
 
             case let .response(.failure(error)):
                 state.phase = .idle
                 state.undoable = []
-                state.notice = TrashNotice.after(state.notice, text: error.userMessage, kind: .failure)
+                state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
                 return .send(.delegate(.finished))
 
             case .delegate:
@@ -212,8 +212,8 @@ public struct TrashRestoreFeature {
         }
     }
 
-    /// Counts, renamed items, share links and failures, one line each.
-    static func summary(of result: TrashActionResult) -> String {
+    /// Counts, renamed items, share links and failures, one line each: the first is the title.
+    static func summary(of result: TrashActionResult) -> [String] {
         var lines: [String] = []
         if !result.succeeded.isEmpty {
             lines.append(L10n.Trash.restored(result.succeeded.count))
@@ -228,24 +228,31 @@ public struct TrashRestoreFeature {
             lines.append(L10n.Trash.sharesDropped(result.sharesDropped))
         }
         if let failure = result.failed.first {
-            lines.append(L10n.Trash.notRestored(result.failed.count) + " " + failure.status.reason)
+            lines.append(L10n.Trash.notRestored(result.failed.count))
+            lines.append(failure.status.reason)
         }
-        return lines.joined(separator: "\n")
+        return lines
     }
 }
 
-/// A result to show once as a toast: `sequence` makes a repeat of the same text show again.
+/// A result to show once as a toast: `sequence` makes a repeat of the same title show again.
 struct TrashNotice: Equatable, Sendable {
     enum Kind: Equatable, Sendable {
-        case success, undoable, failure
+        case success, undoable, partial, failure
     }
 
-    let text: String
+    let title: String
+    let reason: String?
     let kind: Kind
     let sequence: Int
 
-    static func after(_ previous: TrashNotice?, text: String, kind: Kind) -> TrashNotice {
-        TrashNotice(text: text, kind: kind, sequence: (previous?.sequence ?? 0) + 1)
+    static func after(_ previous: TrashNotice?, title: String, reason: String? = nil, kind: Kind) -> TrashNotice {
+        TrashNotice(title: title, reason: reason, kind: kind, sequence: (previous?.sequence ?? 0) + 1)
+    }
+
+    static func after(_ previous: TrashNotice?, lines: [String], kind: Kind) -> TrashNotice {
+        let reason = lines.dropFirst().joined(separator: "\n")
+        return after(previous, title: lines.first ?? "", reason: reason.isEmpty ? nil : reason, kind: kind)
     }
 }
 

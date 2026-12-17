@@ -36,7 +36,7 @@
                 )
             ) {
                 if let offlineAction {
-                    PadSelectionBarItem(offlineAction.title, offlineAction.icon, role: offlineAction.role) {
+                    PadSelectionBarItem(offlineAction.title, offlineAction.icon) {
                         onBulkOffline()
                     }
                 }

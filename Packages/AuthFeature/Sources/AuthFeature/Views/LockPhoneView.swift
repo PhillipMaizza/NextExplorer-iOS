@@ -20,7 +20,7 @@
         @ViewBuilder let signOut: () -> SignOut
 
         var body: some View {
-            LoginBandPage {
+            LoginBandPage(surface: .backgroundPrimary) {
                 header
             } content: {
                 ScrollView {
@@ -93,7 +93,7 @@
 
         private var accountsCard: some View {
             let others = store.otherSwitchableAccounts
-            return LockPhoneCard {
+            return LockPhoneCard(fill: .backgroundSecondary) {
                 if others.count > 1 {
                     LockPhoneStackRow(accounts: Array(others.prefix(Constants.stackedAccounts))) {
                         store.send(.accountListButtonTapped)
@@ -166,11 +166,12 @@
     }
 
     private struct LockPhoneCard<Rows: View>: View {
+        var fill = Color.regularRow
         @ViewBuilder let rows: () -> Rows
 
         var body: some View {
             VStack(spacing: .zero, content: rows)
-                .regularOutlinedRows(radius: .radiusMedium)
+                .regularOutlinedRows(radius: .radiusMedium, fill: fill)
         }
     }
 
@@ -240,7 +241,7 @@
                         ForEach(accounts) { account in
                             AvatarView.person(account.displayName, size: Constants.stackAvatarSize)
                                 .padding(.space2)
-                                .background(Circle().fill(Color.regularRow))
+                                .background(Circle().fill(Color.backgroundPrimary))
                         }
                     }
                 } trailing: {

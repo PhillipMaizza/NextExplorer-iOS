@@ -311,6 +311,7 @@ shared.linkExpires	Linket udløber
 shared.tomorrow	I morgen
 shared.inSevenDays	Om 7 dage
 shared.inThirtyDays	Om 30 dage
+shared.inSixtyDays	Om 60 dage
 shared.endsOn	Slutter %@
 shared.deleteTitle	Slet delingslink?
 shared.deleteMessage	Linket holder straks op med at virke. Selve filen eller mappen berøres ikke.
@@ -335,7 +336,6 @@ createShare.fieldExpires	Udløber
 createShare.submit	Opret delingslink
 createShare.loadingUsers	Indlæser brugere…
 createShare.noOtherUsers	Ingen andre brugere at dele med.
-createShare.sharingPrefix	Deler:
 createShare.createdBanner	Delingslinket blev oprettet!
 createShare.viewInShared	Vis i Delt
 createShare.directLinkMode	Direkte linktilstand
@@ -841,7 +841,8 @@ login.hidePassword	Skjul adgangskode
 login.submit	Log ind
 login.plaintextWarning	Denne forbindelse er ikke krypteret. Din adgangskode og session sendes i klartekst over det lokale netværk.
 error.sessionExpired	Din session er udløbet. Log ind igen.
-error.accountsSignedOut	Logget ud af %@. Log ind igen med Tilføj konto.
+error.accountsSignedOut	Logget ud af %@.
+error.accountsSignedOutHint	Log ind igen med Tilføj konto.
 error.rateLimited	For mange forespørgsler. Prøv igen om lidt.
 error.network	Serveren kunne ikke nås.
 error.offline	Serveren kan ikke nås. Tjek din forbindelse, og prøv igen.
@@ -1179,6 +1180,7 @@ shareUpload.folderLabel	Mappe
 shareUpload.folderChoose	Vælg en mappe
 shareUpload.upload	Upload
 shareUpload.preparing	Forbereder %lld af %lld…
+shareUpload.preparingCount	%lld af %lld
 shareUpload.started	Uploader i baggrunden. Du får en notifikation, når det er færdigt.
 shareUpload.signedOut	Log først ind i NextExplorer, og del derefter igen.
 shareUpload.nothingToUpload	Der er intet her, som NextExplorer kan uploade.
@@ -1214,7 +1216,6 @@ shareUpload.sessionUnreadable	NextExplorer kunne ikke læse dit login på denne 
 shareUpload.keepOpen	Hold denne åben, indtil forberedelsen er færdig.
 shareUpload.checking	Tjekker forbindelsen til %@…
 shareUpload.openApp	Åbn NextExplorer
-shareUpload.openAppInstructions	Åbn NextExplorer fra din hjemmeskærm, og del derefter igen.
 shareUpload.certificateRequired	Denne server kræver et klientcertifikat. Åbn NextExplorer, og tilføj et i Indstillinger, og del derefter igen.
 shareUpload.certificateRejected	Serveren afviste dit klientcertifikat. Åbn NextExplorer, og erstat det i Indstillinger, og del derefter igen.
 shareUpload.defaultFolderUnavailable	Din standardmappe er ikke længere tilgængelig. Vælg en anden mappe.

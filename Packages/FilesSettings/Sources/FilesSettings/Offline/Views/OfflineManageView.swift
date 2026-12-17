@@ -112,7 +112,7 @@ struct OfflineManageRow: View {
             }
         } contextMenu: {
             if !isSelecting {
-                removeButton
+                RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true, action: onRemove)
             }
         }
     }

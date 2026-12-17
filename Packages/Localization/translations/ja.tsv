@@ -292,6 +292,7 @@ shared.linkExpires	リンクの有効期限
 shared.tomorrow	明日
 shared.inSevenDays	7日後
 shared.inThirtyDays	30日後
+shared.inSixtyDays	60日後
 shared.endsOn	%@に終了
 shared.deleteTitle	共有リンクを削除しますか？
 shared.deleteMessage	リンクはすぐに機能しなくなります。ファイルやフォルダ自体には影響しません。
@@ -317,7 +318,6 @@ createShare.fieldExpires	有効期限
 createShare.submit	共有リンクを作成
 createShare.loadingUsers	ユーザを読み込み中…
 createShare.noOtherUsers	共有できる他のユーザはいません。
-createShare.sharingPrefix	共有中:
 createShare.createdBanner	共有リンクを作成しました！
 createShare.viewInShared	「共有」で表示
 createShare.directLinkMode	直接リンクモード
@@ -628,7 +628,8 @@ login.passwordField	パスワード
 login.submit	ログイン
 login.plaintextWarning	この接続は暗号化されていません。パスワードとセッションはローカルネットワーク上を平文で送信されます。
 error.sessionExpired	セッションの有効期限が切れました。再度サインインしてください。
-error.accountsSignedOut	%@ からサインアウトしました。アカウントを追加から再度サインインしてください。
+error.accountsSignedOut	%@ からサインアウトしました。
+error.accountsSignedOutHint	アカウントを追加から再度サインインしてください。
 error.rateLimited	リクエストが多すぎます。しばらくしてから再試行してください。
 error.network	サーバーに接続できませんでした。
 error.offline	サーバに接続できません。接続を確認して再試行してください。
@@ -936,6 +937,7 @@ shareUpload.folderLabel	フォルダ
 shareUpload.folderChoose	フォルダを選択
 shareUpload.upload	アップロード
 shareUpload.preparing	%lld/%lld を準備中…
+shareUpload.preparingCount	%lld/%lld
 shareUpload.started	バックグラウンドでアップロードしています。完了すると通知が届きます。
 shareUpload.signedOut	先にNextExplorerにサインインしてから、もう一度共有してください。
 shareUpload.nothingToUpload	NextExplorerでアップロードできるものがありません。
@@ -965,7 +967,6 @@ shareUpload.sessionUnreadable	このデバイスでNextExplorerのサインイ�
 shareUpload.keepOpen	準備が終わるまでこの画面を開いたままにしてください。
 shareUpload.checking	%@への接続を確認しています…
 shareUpload.openApp	NextExplorerを開く
-shareUpload.openAppInstructions	ホーム画面からNextExplorerを開き、もう一度共有してください。
 shareUpload.certificateRequired	このサーバーにはクライアント証明書が必要です。NextExplorerを開き、設定で追加してから、もう一度共有してください。
 shareUpload.certificateRejected	サーバーがクライアント証明書を拒否しました。NextExplorerを開き、設定で置き換えてから、もう一度共有してください。
 shareUpload.defaultFolderUnavailable	デフォルトのフォルダは利用できなくなりました。別のフォルダを選んでください。

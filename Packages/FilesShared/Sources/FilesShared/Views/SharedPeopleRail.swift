@@ -111,6 +111,7 @@ private struct SharedRailButton: View {
         case .anyone:
             glyph(IconKit.web, tint: Color.secondaryDS)
                 .frame(width: innerSize, height: innerSize)
+                .background(Circle().fill(isCompact ? Color.clear : Color.backgroundSecondary))
                 .overlay {
                     Circle().strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
                 }

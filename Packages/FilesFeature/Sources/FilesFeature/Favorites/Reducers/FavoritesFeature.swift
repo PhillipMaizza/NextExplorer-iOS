@@ -6,6 +6,7 @@ import FilesSettings
 import FilesShareLinks
 import FilesSupport
 import FilesTransfers
+import FolderPickerFeature
 import Foundation
 import Localization
 
@@ -129,6 +130,11 @@ public struct FavoritesFeature {
 
         var hasNoMatchingFavorites: Bool {
             isSearchTermTooShort && displayedFavorites.isEmpty
+        }
+
+        var noResultsMessage: String {
+            let headline = L10n.EmptyState.noSearchMatches(search.searchQuery)
+            return hasNoMatchingFavorites ? "\(headline) \(SearchHint.tooShort)" : headline
         }
 
         /// File search results with hidden entries dropped unless the preference is on.

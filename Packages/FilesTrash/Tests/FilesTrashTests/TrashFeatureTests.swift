@@ -86,7 +86,12 @@ struct TrashFeatureTests {
 
         await store.send(.refreshPulled)
         await store.receive(\.loadResponse.failure) {
-            $0.notice = TrashNotice(text: FilesClientError.sessionExpired.userMessage, kind: .failure, sequence: 1)
+            $0.notice = TrashNotice(
+                title: FilesClientError.sessionExpired.userMessage,
+                reason: nil,
+                kind: .failure,
+                sequence: 1
+            )
         }
     }
 
@@ -167,7 +172,7 @@ struct TrashFeatureTests {
         await store.receive(\.restore.restore) { $0.restore.phase = .inPlace }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
-            $0.restore.notice = TrashNotice(text: L10n.Trash.restored(1), kind: .success, sequence: 1)
+            $0.restore.notice = TrashNotice(title: L10n.Trash.restored(1), reason: nil, kind: .success, sequence: 1)
         }
         await store.receive(.restore(.delegate(.finished)))
         await store.receive(.delegate(.restored))
@@ -205,8 +210,8 @@ struct TrashFeatureTests {
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
             $0.restore.notice = TrashNotice(
-                text: [
-                    L10n.Trash.restored(1),
+                title: L10n.Trash.restored(1),
+                reason: [
                     L10n.Trash.renamed(SampleName.reportPDF, "report (1).pdf"),
                     L10n.Trash.sharesRestored(2),
                 ]
@@ -260,7 +265,8 @@ struct TrashFeatureTests {
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
             $0.restore.notice = TrashNotice(
-                text: L10n.Trash.notRestored(1) + " " + L10n.Trash.failureDestinationForbidden,
+                title: L10n.Trash.notRestored(1),
+                reason: L10n.Trash.failureDestinationForbidden,
                 kind: .failure,
                 sequence: 1
             )

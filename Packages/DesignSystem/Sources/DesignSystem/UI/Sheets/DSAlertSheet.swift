@@ -89,10 +89,6 @@ public struct DSAlertSheet: View {
         self.onDismiss = onDismiss
     }
 
-    private var hasNeutralAction: Bool {
-        neutralTitle != nil && onNeutral != nil
-    }
-
     public var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
             VStack(alignment: .leading, spacing: .space16) {
@@ -122,13 +118,9 @@ public struct DSAlertSheet: View {
                         DSButton(neutralTitle, style: role.neutralStyle, action: onNeutral)
                             .disabled(isConfirmLoading)
                     }
-                    DSButton(
-                        dismissTitle,
-                        style: role.dismissStyle(hasNeutralAction: hasNeutralAction),
-                        action: onDismiss
-                    )
-                    .keyboardShortcut(.cancelAction)
-                    .disabled(isConfirmLoading)
+                    DSButton(dismissTitle, style: .ghost, action: onDismiss)
+                        .keyboardShortcut(.cancelAction)
+                        .disabled(isConfirmLoading)
                 }
             }
         }

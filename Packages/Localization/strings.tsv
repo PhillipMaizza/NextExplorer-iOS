@@ -312,6 +312,7 @@ shared.linkExpires	Link Expires
 shared.tomorrow	Tomorrow
 shared.inSevenDays	In 7 days
 shared.inThirtyDays	In 30 days
+shared.inSixtyDays	In 60 days
 shared.endsOn	Ends %@
 shared.deleteTitle	Delete Share Link?
 shared.deleteMessage	The link stops working immediately. The file or folder itself isn't touched.
@@ -386,7 +387,6 @@ createShare.fieldExpires	Expires
 createShare.submit	Create Share Link
 createShare.loadingUsers	Loading users…
 createShare.noOtherUsers	No other users to share with.
-createShare.sharingPrefix	Sharing:
 createShare.createdBanner	Share link created successfully!
 createShare.viewInShared	View in Shared
 createShare.directLinkMode	Direct link mode
@@ -1017,7 +1017,8 @@ login.plaintextWarning	This connection isn't encrypted. Your password and sessio
 
 # ---- errors (FilesClientError.userMessage) ----
 error.sessionExpired	Your session expired. Sign in again.
-error.accountsSignedOut	Signed out of %@. Sign in again with Add Account.
+error.accountsSignedOut	Signed out of %@.
+error.accountsSignedOutHint	Sign in again with Add Account.
 error.rateLimited	Too many requests. Try again shortly.
 error.network	Couldn't reach the server.
 error.offline	Can't reach the server. Check your connection and try again.
@@ -1438,6 +1439,7 @@ shareUpload.folderLabel	Folder
 shareUpload.folderChoose	Choose a Folder
 shareUpload.upload	Upload
 shareUpload.preparing	Preparing %lld of %lld…
+shareUpload.preparingCount	%lld of %lld
 shareUpload.started	Uploading in the background. You'll get a notification when it's done.
 shareUpload.signedOut	Sign in to NextExplorer first, then share again.
 shareUpload.locked	NextExplorer is locked. Open it and sign in again, then share again.
@@ -1484,7 +1486,6 @@ shareUpload.sessionUnreadable	NextExplorer couldn't read your sign in on this de
 shareUpload.keepOpen	Keep this open until preparing finishes.
 shareUpload.checking	Checking connection to %@…
 shareUpload.openApp	Open NextExplorer
-shareUpload.openAppInstructions	Open NextExplorer from your Home Screen, then share again.
 shareUpload.certificateRequired	This server needs a client certificate. Open NextExplorer and add one in Settings, then share again.
 shareUpload.certificateRejected	The server refused your client certificate. Open NextExplorer and replace it in Settings, then share again.
 shareUpload.defaultFolderUnavailable	Your default folder is no longer available. Choose another folder.

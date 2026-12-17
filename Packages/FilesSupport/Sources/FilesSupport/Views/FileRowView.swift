@@ -11,6 +11,8 @@ private enum Constants {
     static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
     static let nameLineLimit = 2
+    static let badgeSpacing: CGFloat = .size6
+    static let offlineBadgeOpacity: Double = 0.75
 }
 
 public struct FileRowView: View {
@@ -175,7 +177,7 @@ public struct FileRowView: View {
                 .previewMatchedSource(matchedSource)
 
             VStack(alignment: .leading, spacing: .space2) {
-                HStack(spacing: .space4) {
+                HStack(spacing: Constants.badgeSpacing) {
                     Text(displayName)
                         .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
                         .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
@@ -242,6 +244,7 @@ public struct FileRowView: View {
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.tertiaryDS)
+                .opacity(Constants.offlineBadgeOpacity)
                 .frame(width: .iconXSmall, height: .iconXSmall)
                 .symbolEffect(.bounce, value: isAvailableOffline)
                 .transition(.scale.combined(with: .opacity))

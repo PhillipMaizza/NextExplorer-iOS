@@ -15,9 +15,6 @@ private enum Constants {
     static let verticalPadding: CGFloat = .space24
     static let cardCornerRadius: CGFloat = .radiusCard
     static let cardPadding: CGFloat = .space12
-    static let fieldHeight: CGFloat = .size48
-    static let fieldHorizontalPadding: CGFloat = .space12
-    static let copyButtonWidth: CGFloat = .size48
     static let copyIconSize: CGFloat = .iconSmall
     /// Password / expiration fields fade in and out under their toggle. Opacity only: a
     /// height interpolating transition (`.move`/`.scale`) makes the capped `DSDynamicHeightSheet`
@@ -101,6 +98,7 @@ public struct CreateShareLinkSheet: View {
                 }
             }
         }
+        .background(.regularMaterial)
     }
 
     // MARK: Form
@@ -111,7 +109,7 @@ public struct CreateShareLinkSheet: View {
                 DSNote(errorMessage, kind: .error)
             }
 
-            sourceCard
+            section(L10n.FileInfo.sectionSharing) { sourceCard }
 
             section(L10n.CreateShare.sectionLabel) {
                 DSTextField(
@@ -189,7 +187,6 @@ public struct CreateShareLinkSheet: View {
 
     private var sourceCard: some View {
         VStack(alignment: .leading, spacing: .space2) {
-            Text(L10n.CreateShare.sharingPrefix).type(.body3(.regular), style: .secondary)
             Text(store.itemName).type(.body2(.bold), style: .primaryOnSurface).lineLimit(1)
             Text(PersonalSpace.trail(store.sourcePath)).type(.caption(.regular), style: .tertiary).lineLimit(1)
                 .truncationMode(.middle)
@@ -221,7 +218,7 @@ public struct CreateShareLinkSheet: View {
                 )
 
                 section(L10n.CreateShare.sectionShareLink) {
-                    copyRow(value: store.shareLinkText, field: .shareLink)
+                    linkField(value: store.shareLinkText, field: .shareLink)
                 }
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
@@ -245,27 +242,34 @@ public struct CreateShareLinkSheet: View {
                         .pickerStyle(.menu)
                         .tint(Color.secondaryDS)
                     }
-                    copyRow(value: store.directLinkText, field: .directLink)
+                    linkField(value: store.directLinkText, field: .directLink)
                 }
 
-                summaryRows(for: created)
-            }
-        }
-    }
+                HStack(alignment: .top, spacing: .space12) {
+                    ShareFactTile(
+                        icon: IconKit.calendar,
+                        label: L10n.CreateShare.summaryExpires,
+                        value: created.share.expiryDateText,
+                        detail: store.expiryDetailText
+                    )
+                    ShareFactTile(
+                        icon: IconKit.lock,
+                        label: L10n.CreateShare.summaryAccess,
+                        value: created.share.accessChoice.title,
+                        detail: created.share.accessChoice.hint(isDirectory: created.share.isDirectory)
+                    )
+                }
 
-    private func summaryRows(for created: CreatedShare) -> some View {
-        VStack(alignment: .leading, spacing: .space12) {
-            summaryRow(IconKit.lock, L10n.CreateShare.summaryAccess, created.share.accessChoice.title)
-            summaryRow(
-                created.share.audienceIcon,
-                L10n.CreateShare.summarySharedWith,
-                created.share.sharingType.audienceTitle(people: store.recipientNames)
-            )
-            if created.share.hasPassword {
-                summaryRow(IconKit.lock, L10n.Common.password, L10n.CreateShare.summaryPasswordProtected)
-            }
-            if let expiryText = store.expiryText {
-                summaryRow(IconKit.calendar, L10n.CreateShare.summaryExpires, expiryText)
+                ShareRecipientList(
+                    title: L10n.CreateShare.summarySharedWith,
+                    audienceTitle: created.share.sharingType.audienceTitle(people: store.recipientNames),
+                    audienceIcon: created.share.audienceIcon,
+                    recipients: store.recipients
+                )
+
+                if created.share.hasPassword {
+                    summaryRow(IconKit.lock, L10n.Common.password, L10n.CreateShare.summaryPasswordProtected)
+                }
             }
         }
     }
@@ -295,31 +299,9 @@ public struct CreateShareLinkSheet: View {
         .environment(\.hasOuterFieldLabel, true)
     }
 
-    private func copyRow(value: String, field: CopiedField) -> some View {
-        HStack(spacing: .space8) {
-            Text(value)
-                .type(.body3(.regular), style: .secondary)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, Constants.fieldHorizontalPadding)
-                .frame(height: Constants.fieldHeight)
-                .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary))
-
-            Button { store.send(.copyButtonTapped(field), animation: DSMotion.quickFade) } label: {
-                (store.copied == field ? IconKit.checkmark : IconKit.copy)
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(.white)
-                    .frame(width: Constants.copyIconSize, height: Constants.copyIconSize)
-                    .frame(width: Constants.copyButtonWidth, height: Constants.fieldHeight)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusControl)
-                            .fill(store.copied == field ? Color.positive : Color.accent)
-                    )
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(store.copied == field ? L10n.Common.copied : L10n.Common.copy)
+    private func linkField(value: String, field: CopiedField) -> some View {
+        CreatedLinkField(value: value, isCopied: store.copied == field) {
+            store.send(.copyButtonTapped(field), animation: DSMotion.quickFade)
         }
     }
 }

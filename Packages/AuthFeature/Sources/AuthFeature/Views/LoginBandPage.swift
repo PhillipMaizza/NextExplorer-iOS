@@ -7,6 +7,7 @@
     }
 
     struct LoginBandPage<Header: View, Content: View>: View {
+        var surface = Color.regularCard
         @ViewBuilder let header: () -> Header
         @ViewBuilder let content: () -> Content
 
@@ -27,7 +28,7 @@
                     }
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 content()
-                    .background(Color.regularCard)
+                    .background(surface)
                     .mask {
                         UnevenRoundedRectangle(
                             topLeadingRadius: .radiusLarge,
@@ -37,7 +38,7 @@
                         .ignoresSafeArea(edges: .bottom)
                     }
             }
-            .background(Color.regularCard.ignoresSafeArea())
+            .background(surface.ignoresSafeArea())
         }
     }
 

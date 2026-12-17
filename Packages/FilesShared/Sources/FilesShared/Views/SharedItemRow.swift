@@ -42,7 +42,9 @@ struct SharedItemRow: View {
                     HStack(alignment: .top, spacing: .space8) {
                         Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
-                            .lineLimit(2)
+                            .lineLimit(3)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .layoutPriority(1)
                             .dimmedWhenExpired(item.isExpired)
                         Spacer(minLength: .space4)
                         if isByMe {

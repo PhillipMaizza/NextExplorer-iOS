@@ -38,12 +38,7 @@ struct ShareUploadStatus: View {
             switch store.phase {
             case .loading:
                 DSSpinner().frame(maxWidth: .infinity)
-            case .signedOut, .locked:
-                problemNote
-                if store.showsOpenAppInstructions {
-                    Text(L10n.ShareUpload.openAppInstructions).type(.body3(.regular), style: .secondary)
-                }
-            case .sessionUnreadable, .nothingToUpload:
+            case .signedOut, .locked, .sessionUnreadable, .nothingToUpload:
                 problemNote
             case .failed:
                 problemNote
@@ -57,7 +52,7 @@ struct ShareUploadStatus: View {
                 Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
                 HStack(spacing: Constants.progressSpacing) {
-                    DSSpinner(size: .small).accessibilityHidden(true)
+                    DSSpinner(size: .tiny).accessibilityHidden(true)
                     Text(L10n.ShareUpload.checking(store.serverName)).type(.body3(.regular), style: .secondary)
                 }
             case .ready:
@@ -70,17 +65,17 @@ struct ShareUploadStatus: View {
                 VStack(alignment: .leading, spacing: Constants.progressSpacing) {
                     ProgressView(value: store.preparationFraction)
                         .tint(Color.accent)
-                    Text(L10n.ShareUpload.preparing(store.preparingStep, store.preparingTotal))
-                        .type(.body2(.regular), style: .secondary)
-                    Text(L10n.ShareUpload.keepOpen).type(.body3(.regular), style: .secondary)
+                    HStack {
+                        Text(L10n.Offline.preparing)
+                        Spacer()
+                        Text(L10n.ShareUpload.preparingCount(store.preparingStep, store.preparingTotal))
+                    }
+                    .type(.body3(.regular), style: .secondary)
+                    DSNote(L10n.ShareUpload.keepOpen, kind: .info)
                 }
                 .accessibilityElement(children: .combine)
             case .started:
-                Label {
-                    Text(store.startedMessage).type(.body2(.regular))
-                } icon: {
-                    IconKit.checkmark.foregroundStyle(Color.positiveText)
-                }
+                DSNote(store.startedMessage, kind: .info, icon: IconKit.checkmarkCircleFill)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -90,7 +85,7 @@ struct ShareUploadStatus: View {
 private extension ShareUploadStatus {
     @ViewBuilder
     var problemNote: some View {
-        if let message = store.phase.problemMessage {
+        if let message = store.phase.problemNoteText {
             DSNote(message, kind: .error)
         }
     }
