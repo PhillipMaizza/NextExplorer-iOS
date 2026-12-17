@@ -39,14 +39,19 @@ struct ServerSettingsPage<Content: View>: View {
                 } else {
                     content
                         .disabled(isBusy)
-
-                    if let errorMessage {
-                        DSNote(errorMessage, kind: .error)
-                    }
                 }
             }
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
             .padding(.vertical, ServerSettingsMetrics.contentSpacing)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !isUnavailable, failureMessage == nil, let errorMessage {
+                DSNote(errorMessage, kind: .error)
+                    .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                    .padding(.vertical, .space8)
+                    .frame(maxWidth: .infinity)
+                    .background(Color.backgroundPrimary)
+            }
         }
         .backgroundGradient()
         .navigationTitle(title)

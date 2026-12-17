@@ -129,8 +129,33 @@ extension SharedFeature.State {
             displayedShares(for: segment).filter { Self.matches($0, filter: filter, segment: segment) },
             segment: segment
         )
-        let items = groups.map { key, shares in item(id: key, shares: shares, segment: segment) }
+        let items = groups
+            .map { key, shares in item(id: key, shares: shares, segment: segment) }
+            .sorted(by: precedes)
         return items.filter { !$0.isExpired } + items.filter(\.isExpired)
+    }
+
+    private func precedes(_ lhs: SharedFeature.Item, _ rhs: SharedFeature.Item) -> Bool {
+        let order: ComparisonResult = switch sortOption {
+        case .name:
+            lhs.title.localizedCaseInsensitiveCompare(rhs.title)
+        case .dateShared:
+            newestShareDate(of: lhs).compare(newestShareDate(of: rhs))
+        case .expiration:
+            expiryDate(of: lhs).compare(expiryDate(of: rhs))
+        }
+        guard order != .orderedSame else {
+            return lhs.title.localizedCaseInsensitiveCompare(rhs.title) == .orderedAscending
+        }
+        return (order == .orderedAscending) == (sortDirection == .ascending)
+    }
+
+    private func newestShareDate(of item: SharedFeature.Item) -> Date {
+        item.shares.map(\.createdAt).max() ?? .distantPast
+    }
+
+    private func expiryDate(of item: SharedFeature.Item) -> Date {
+        nearestExpiringShare(in: item)?.expiresAt ?? .distantFuture
     }
 
     func itemSections(
