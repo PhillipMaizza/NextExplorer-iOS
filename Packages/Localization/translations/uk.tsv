@@ -90,6 +90,8 @@ browse.actionDelete	Видалити
 browse.actionDuplicate	Дублювати
 browse.renameTitle	Перейменувати
 browse.renameNamePlaceholder	Ім’я
+browse.renameLabel	Нове ім’я
+browse.newFileLabel	Назва файлу
 browse.actionNewFolder	Створити папку
 browse.newFolderTitle	Нова папка
 browse.newFolderPlaceholder	Назва папки
@@ -221,9 +223,10 @@ uploads.destinationTitle	Вивантажити до
 uploads.destinationConfirm	Вивантажити сюди
 uploads.reviewTitleOne	Вивантажити 1 файл
 uploads.reviewTitleMany	Вивантажити файли (%lld)
-uploads.reviewSectionFiles	Файли
+uploads.reviewSameName	Те саме ім’я
+uploads.reviewSameNameNote	Деякі файли мають однакові імена. Перейменуйте один із них або видаліть.
 uploads.reviewSectionPath	Шлях
-uploads.reviewSectionSize	Загальний розмір
+uploads.reviewTotal	Разом %@
 uploads.reviewChooseFolder	Виберіть папку
 uploads.reviewUploadButton	Вивантажити
 uploads.reviewPreparing	Підготовка: %lld…
@@ -1353,7 +1356,6 @@ trash.movedToTrash#one	Переміщено в кошик: %lld
 trash.movedToTrash#few	Переміщено в кошик: %lld
 trash.movedToTrash#many	Переміщено в кошик: %lld
 trash.movedToTrash#other	Переміщено в кошик: %lld
-trash.openTrash	Відкрити кошик
 trash.replaceKept	«%@» не вдалося перемістити в кошик, тому нічого не замінено.
 trash.subtitle#one	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
 trash.subtitle#few	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.

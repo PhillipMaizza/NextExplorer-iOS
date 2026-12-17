@@ -26,7 +26,7 @@ public enum DSSheetHeight {
 ///
 /// Either way there are no per piece pixel estimates: the rendered content (and footer) is
 /// the source of truth, so it stays correct under Dynamic Type and long labels.
-public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
+public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: View {
     /// Ignore capped mode measurement changes smaller than this: subpoint relayout churn
     /// (an icon mid `.contentTransition`) shouldn't repropose a detent.
     private static var changeThreshold: CGFloat {
@@ -37,8 +37,10 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
     private let dragIndicator: Visibility?
     private let isResizable: Bool
     private let content: Content
+    private let header: Header
     private let footer: Footer
     @State private var contentHeight: CGFloat = 0
+    @State private var headerHeight: CGFloat = 0
     @State private var footerHeight: CGFloat = 0
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
@@ -51,12 +53,14 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
         dragIndicator: Visibility? = nil,
         isResizable: Bool = true,
         @ViewBuilder content: () -> Content,
+        @ViewBuilder header: () -> Header,
         @ViewBuilder footer: () -> Footer
     ) {
         self.maxHeightFraction = maxHeightFraction
         self.dragIndicator = dragIndicator
         self.isResizable = isResizable
         self.content = content()
+        self.header = header()
         self.footer = footer()
     }
 
@@ -76,9 +80,9 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
     }
 
     /// How tall the scrolling content may be before it has to scroll: the cap less the
-    /// always visible footer.
+    /// always visible header and footer.
     private var contentAllowance: CGFloat? {
-        capHeight.map { max(0, $0 - footerHeight) }
+        capHeight.map { max(0, $0 - headerHeight - footerHeight) }
     }
 
     private var isOverflowing: Bool {
@@ -88,7 +92,7 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
 
     private var resolvedHeight: CGFloat {
         let visibleContent = contentAllowance.map { min(contentHeight, $0) } ?? contentHeight
-        return visibleContent + footerHeight
+        return visibleContent + headerHeight + footerHeight
     }
 
     private var hasLargeDetent: Bool {
@@ -107,15 +111,13 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
         Footer.self != EmptyView.self
     }
 
+    private var hasHeader: Bool {
+        Header.self != EmptyView.self
+    }
+
     private var measuredContent: some View {
         ScrollView {
-            content.background(
-                GeometryReader { proxy in
-                    Color.clear
-                        .onAppear { updateContentHeight(proxy.size.height) }
-                        .onChange(of: proxy.size.height) { _, newValue in updateContentHeight(newValue) }
-                }
-            )
+            content.measuredHeight(updateContentHeight)
         }
         #if os(macOS)
         // A Mac sheet can't outgrow its window, so its content always scrolls when the
@@ -135,20 +137,25 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
         #endif
     }
 
+    @ViewBuilder
+    private var footedContent: some View {
+        if hasFooter {
+            measuredContent.safeAreaInset(edge: .bottom, spacing: 0) {
+                footer.measuredHeight { footerHeight = $0 }
+            }
+        } else {
+            measuredContent
+        }
+    }
+
     public var body: some View {
         Group {
-            if hasFooter {
-                measuredContent.safeAreaInset(edge: .bottom, spacing: 0) {
-                    footer.background(
-                        GeometryReader { proxy in
-                            Color.clear
-                                .onAppear { footerHeight = proxy.size.height }
-                                .onChange(of: proxy.size.height) { _, newValue in footerHeight = newValue }
-                        }
-                    )
+            if hasHeader {
+                footedContent.safeAreaInset(edge: .top, spacing: 0) {
+                    header.measuredHeight { headerHeight = $0 }
                 }
             } else {
-                measuredContent
+                footedContent
             }
         }
         // A system sheet sizes itself from the detents; a `dsSheet` card has no detents, so it
@@ -180,7 +187,26 @@ public struct DSDynamicHeightSheet<Content: View, Footer: View>: View {
     }
 }
 
-public extension DSDynamicHeightSheet where Footer == EmptyView {
+public extension DSDynamicHeightSheet where Header == EmptyView {
+    init(
+        maxHeightFraction: CGFloat? = nil,
+        dragIndicator: Visibility? = nil,
+        isResizable: Bool = true,
+        @ViewBuilder content: () -> Content,
+        @ViewBuilder footer: () -> Footer
+    ) {
+        self.init(
+            maxHeightFraction: maxHeightFraction,
+            dragIndicator: dragIndicator,
+            isResizable: isResizable,
+            content: content,
+            header: { EmptyView() },
+            footer: footer
+        )
+    }
+}
+
+public extension DSDynamicHeightSheet where Header == EmptyView, Footer == EmptyView {
     init(
         maxHeightFraction: CGFloat? = nil,
         dragIndicator: Visibility? = nil,
@@ -192,6 +218,7 @@ public extension DSDynamicHeightSheet where Footer == EmptyView {
             dragIndicator: dragIndicator,
             isResizable: isResizable,
             content: content,
+            header: { EmptyView() },
             footer: { EmptyView() }
         )
     }
@@ -205,5 +232,17 @@ public extension DSDynamicHeightSheet where Footer == EmptyView {
         } footer: {
             Text(verbatim: "Footer").padding(.space24)
         }
+    }
+}
+
+private extension View {
+    func measuredHeight(_ report: @escaping (CGFloat) -> Void) -> some View {
+        background(
+            GeometryReader { proxy in
+                Color.clear
+                    .onAppear { report(proxy.size.height) }
+                    .onChange(of: proxy.size.height) { _, newValue in report(newValue) }
+            }
+        )
     }
 }

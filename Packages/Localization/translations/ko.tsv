@@ -87,6 +87,7 @@ browse.actionDelete	삭제
 browse.actionDuplicate	복제
 browse.renameTitle	이름 변경
 browse.renameNamePlaceholder	이름
+browse.renameLabel	새 이름
 browse.actionNewFolder	폴더 만들기
 browse.newFolderTitle	새 폴더
 browse.newFolderPlaceholder	폴더 이름
@@ -195,9 +196,10 @@ uploads.destinationTitle	업로드할 위치
 uploads.destinationConfirm	여기에 업로드
 uploads.reviewTitleOne	파일 1개 업로드
 uploads.reviewTitleMany	파일 %lld개 업로드
-uploads.reviewSectionFiles	파일
+uploads.reviewSameName	이름 중복
+uploads.reviewSameNameNote	이름이 같은 파일이 있습니다. 하나의 이름을 바꾸거나 제거하세요.
 uploads.reviewSectionPath	경로
-uploads.reviewSectionSize	전체 크기
+uploads.reviewTotal	합계 %@
 uploads.reviewChooseFolder	폴더 선택
 uploads.reviewUploadButton	업로드
 uploads.reviewPreparing	%lld개 준비 중…
@@ -926,6 +928,7 @@ browse.actionNewFile	파일 생성
 browse.newFileTitle	새 파일
 browse.newFileTypeHint	.txt, .md, .js처럼 편집기에서 열 수 있는 파일 형식을 사용하세요.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	파일 이름
 shareUpload.title	NextExplorer에 업로드
 shareUpload.itemCount	업로드할 파일: %lld
 shareUpload.accountLabel	계정
@@ -1331,7 +1334,6 @@ trash.keptTitle	휴지통으로 이동할 수 없음
 trash.keptTooLarge	“%1$@”의 크기는 %2$@로, 볼륨 휴지통이 보관할 수 있는 %3$@보다 큽니다.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	항목 %lld개를 휴지통으로 이동함
-trash.openTrash	휴지통 열기
 trash.replaceKept	“%@”을(를) 휴지통으로 옮길 수 없어 아무것도 대체하지 않았습니다.
 trash.subtitle#other	항목은 삭제 후 %lld일이 지나면 영구 삭제됩니다.
 trash.emptyState	휴지통이 비어 있습니다.

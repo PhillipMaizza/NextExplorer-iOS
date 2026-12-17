@@ -140,13 +140,11 @@ struct FavoriteEditSheet: View {
         action: @escaping () -> Void
     ) -> some View {
         Button(action: action) {
-            RoundedRectangle(cornerRadius: .radiusSmall)
+            // Selection is an inset `primaryDS` border: one colour that reads against every fill in both appearances.
+            Circle()
                 .fill(fill)
-                // Selection is an inset `primaryInverted` border on the swatch itself: one
-                // colour that reads against every fill in both appearances, matching the icon
-                // grid's selected cell. Idle swatches keep the faint hairline.
                 .overlay(
-                    RoundedRectangle(cornerRadius: .radiusSmall)
+                    Circle()
                         .strokeBorder(
                             isSelected ? Color.primaryDS : Color.borderPrimary.opacity(.opacityDim),
                             lineWidth: isSelected ? Metrics.selectionLineWidth : Metrics.swatchIdleBorderWidth

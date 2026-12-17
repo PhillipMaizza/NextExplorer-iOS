@@ -3,11 +3,12 @@
     import CoreModels
     import Dependencies
     import DesignSystem
+    import FilesSupport
     import Localization
     import SwiftUI
 
     private enum Metrics {
-        static let shownVersions = 2
+        static let fullOpacityVersions = 1
         static let rowSpacing: CGFloat = .space12
     }
 
@@ -27,21 +28,39 @@
                         if history.versions.isEmpty {
                             Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
                         } else {
-                            ForEach(
-                                Array(history.versions.prefix(Metrics.shownVersions + 1).enumerated()),
-                                id: \.element.id
-                            ) { index, version in
+                            let earlier = Array(history.versions.prefix(Metrics.fullOpacityVersions + 1))
+                            VersionTimelineEntry(
+                                isCurrent: true,
+                                isLast: false,
+                                line: .borderPrimary,
+                                surface: .backgroundSecondary
+                            ) {
                                 VersionRow(
-                                    title: version.label ?? VersionFormat.date(version.modifiedAt),
-                                    subtitle: version.rowSubtitle,
-                                    badge: version.keptBadge
+                                    title: VersionFormat.date(item.dateModified),
+                                    subtitle: FileSizeFormat.string(item.size),
+                                    badge: L10n.FileInfo.versionCurrent
                                 )
-                                .opacity(index < Metrics.shownVersions ? 1 : .opacityHalf)
+                            }
+                            ForEach(Array(earlier.enumerated()), id: \.element.id) { index, version in
+                                VersionTimelineEntry(
+                                    isCurrent: false,
+                                    isLast: index == earlier.count - 1,
+                                    line: .borderPrimary,
+                                    surface: .backgroundSecondary
+                                ) {
+                                    VersionRow(
+                                        title: version.label ?? VersionFormat.date(version.modifiedAt),
+                                        subtitle: version.rowSubtitle,
+                                        badge: version.keptBadge
+                                    )
+                                }
+                                .opacity(index < Metrics.fullOpacityVersions ? 1 : .opacityHalf)
                             }
                             Button(L10n.Browse.actionShowAllVersions, action: onShowAll)
                                 .type(.body3(.semibold), style: .link)
                         }
                     }
+                    .dsCard()
                     .transition(.opacity)
                 }
             }

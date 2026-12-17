@@ -196,7 +196,7 @@ struct LicensesView: View {
     }
 }
 
-private struct LicenseDetailView: View {
+struct LicenseDetailView: View {
     let license: OpenSourceLicense
 
     var body: some View {

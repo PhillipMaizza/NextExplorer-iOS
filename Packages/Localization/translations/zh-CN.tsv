@@ -87,6 +87,7 @@ browse.actionDelete	删除
 browse.actionDuplicate	创建副本
 browse.renameTitle	重命名
 browse.renameNamePlaceholder	名称
+browse.renameLabel	新名称
 browse.actionNewFolder	新建文件夹
 browse.newFolderTitle	新建文件夹
 browse.newFolderPlaceholder	文件夹名称
@@ -195,9 +196,10 @@ uploads.destinationTitle	上传到
 uploads.destinationConfirm	上传到此处
 uploads.reviewTitleOne	上传 1 个文件
 uploads.reviewTitleMany	上传 %lld 个文件
-uploads.reviewSectionFiles	文件
+uploads.reviewSameName	名称相同
+uploads.reviewSameNameNote	有些文件名称相同。请重命名其中一个，或将其移除。
 uploads.reviewSectionPath	路径
-uploads.reviewSectionSize	总大小
+uploads.reviewTotal	总计 %@
 uploads.reviewChooseFolder	选择一个文件夹
 uploads.reviewUploadButton	上传
 uploads.reviewPreparing	正在准备 %lld 项…
@@ -926,6 +928,7 @@ browse.actionNewFile	创建文件
 browse.newFileTitle	新建文件
 browse.newFileTypeHint	请使用编辑器可以打开的文件类型，例如 .txt、.md 或 .js。
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	文件名
 shareUpload.title	上传到 NextExplorer
 shareUpload.itemCount	要上传的文件：%lld
 shareUpload.accountLabel	账户
@@ -1331,7 +1334,6 @@ trash.keptTitle	无法移至回收站
 trash.keptTooLarge	“%1$@”大小为 %2$@，超过其卷回收站可容纳的 %3$@。
 trash.keptReason	“%1$@”：%2$@
 trash.movedToTrash#other	已将 %lld 个项目移到回收站
-trash.openTrash	打开回收站
 trash.replaceKept	“%@”无法移到回收站，因此未替换任何内容。
 trash.subtitle#other	项目在删除 %lld 天后将被永久删除。
 trash.emptyState	回收站为空。

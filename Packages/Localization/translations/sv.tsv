@@ -87,6 +87,7 @@ browse.actionDelete	Radera
 browse.actionDuplicate	Duplicera
 browse.renameTitle	Byt namn
 browse.renameNamePlaceholder	Namn
+browse.renameLabel	Nytt namn
 browse.actionNewFolder	Skapa mapp
 browse.newFolderTitle	Ny mapp
 browse.newFolderPlaceholder	Mappnamn
@@ -202,9 +203,10 @@ uploads.destinationTitle	Ladda upp till
 uploads.destinationConfirm	Ladda upp här
 uploads.reviewTitleOne	Ladda upp 1 fil
 uploads.reviewTitleMany	Ladda upp %lld filer
-uploads.reviewSectionFiles	Filer
+uploads.reviewSameName	Samma namn
+uploads.reviewSameNameNote	Vissa filer har samma namn. Byt namn på en av dem eller ta bort den.
 uploads.reviewSectionPath	Sökväg
-uploads.reviewSectionSize	Total storlek
+uploads.reviewTotal	Totalt %@
 uploads.reviewChooseFolder	Välj en mapp
 uploads.reviewUploadButton	Ladda upp
 uploads.reviewPreparing	Förbereder %lld…
@@ -940,6 +942,7 @@ browse.actionNewFile	Skapa fil
 browse.newFileTitle	Ny fil
 browse.newFileTypeHint	Använd en filtyp som redigeraren kan öppna, till exempel .txt, .md eller .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Filnamn
 shareUpload.title	Ladda upp till NextExplorer
 shareUpload.itemCount	Filer att ladda upp: %lld
 shareUpload.accountLabel	Konto
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	”%1$@” är %2$@, mer än de %3$@ som volymens papperskorg
 trash.keptReason	”%1$@”: %2$@
 trash.movedToTrash#one	%lld objekt flyttat till papperskorgen
 trash.movedToTrash#other	%lld objekt flyttade till papperskorgen
-trash.openTrash	Öppna papperskorgen
 trash.replaceKept	”%@” kunde inte flyttas till papperskorgen, så inget ersattes.
 trash.subtitle#one	Objekt tas bort permanent %lld dag efter att de raderats.
 trash.subtitle#other	Objekt tas bort permanent %lld dagar efter att de raderats.

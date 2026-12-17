@@ -90,6 +90,8 @@ browse.actionDelete	מחיקה
 browse.actionDuplicate	שכפול
 browse.renameTitle	שינוי שם
 browse.renameNamePlaceholder	שם
+browse.renameLabel	שם חדש
+browse.newFileLabel	שם הקובץ
 browse.actionNewFolder	יצירת תיקייה
 browse.newFolderTitle	תיקייה חדשה
 browse.newFolderPlaceholder	שם התיקייה
@@ -214,9 +216,10 @@ uploads.destinationTitle	העלאה אל
 uploads.destinationConfirm	העלאה לכאן
 uploads.reviewTitleOne	העלאת קובץ אחד
 uploads.reviewTitleMany	העלאת %lld קבצים
-uploads.reviewSectionFiles	קבצים
+uploads.reviewSameName	אותו שם
+uploads.reviewSameNameNote	לכמה קבצים יש אותו שם. שנו שם לאחד מהם או הסירו אותו.
 uploads.reviewSectionPath	נתיב
-uploads.reviewSectionSize	גודל כולל
+uploads.reviewTotal	סה״כ %@
 uploads.reviewChooseFolder	בחירת תיקייה
 uploads.reviewUploadButton	העלאה
 uploads.reviewPreparing	מכין %lld…
@@ -1329,7 +1332,6 @@ trash.keptReason	‏„%1$@”: %2$@
 trash.movedToTrash#one	פריטים שהועברו לפח: %lld
 trash.movedToTrash#two	פריטים שהועברו לפח: %lld
 trash.movedToTrash#other	פריטים שהועברו לפח: %lld
-trash.openTrash	פתיחת הפח
 trash.replaceKept	‏„%@” לא יכול היה לעבור לפח, לכן שום דבר לא הוחלף.
 trash.subtitle#one	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
 trash.subtitle#two	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.

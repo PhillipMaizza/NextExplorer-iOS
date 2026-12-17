@@ -87,6 +87,7 @@ browse.actionDelete	Verwijderen
 browse.actionDuplicate	Dupliceren
 browse.renameTitle	Naam wijzigen
 browse.renameNamePlaceholder	Naam
+browse.renameLabel	Nieuwe naam
 browse.actionNewFolder	Map maken
 browse.newFolderTitle	Nieuwe map
 browse.newFolderPlaceholder	Mapnaam
@@ -202,9 +203,10 @@ uploads.destinationTitle	Uploaden naar
 uploads.destinationConfirm	Hierheen uploaden
 uploads.reviewTitleOne	1 bestand uploaden
 uploads.reviewTitleMany	%lld bestanden uploaden
-uploads.reviewSectionFiles	Bestanden
+uploads.reviewSameName	Zelfde naam
+uploads.reviewSameNameNote	Sommige bestanden hebben dezelfde naam. Hernoem er een of verwijder het.
 uploads.reviewSectionPath	Pad
-uploads.reviewSectionSize	Totale grootte
+uploads.reviewTotal	Totaal %@
 uploads.reviewChooseFolder	Kies een map
 uploads.reviewUploadButton	Uploaden
 uploads.reviewPreparing	%lld voorbereiden…
@@ -940,6 +942,7 @@ browse.actionNewFile	Bestand maken
 browse.newFileTitle	Nieuw bestand
 browse.newFileTypeHint	Gebruik een bestandstype dat de editor kan openen, zoals .txt, .md of .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Bestandsnaam
 shareUpload.title	Uploaden naar NextExplorer
 shareUpload.itemCount	Te uploaden bestanden: %lld
 shareUpload.accountLabel	Account
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	‘%1$@’ is %2$@, meer dan de %3$@ die de prullenbak van zi
 trash.keptReason	‘%1$@’: %2$@
 trash.movedToTrash#one	%lld onderdeel naar de prullenbak verplaatst
 trash.movedToTrash#other	%lld onderdelen naar de prullenbak verplaatst
-trash.openTrash	Prullenbak openen
 trash.replaceKept	‘%@’ kon niet naar de prullenbak, dus er is niets vervangen.
 trash.subtitle#one	Items worden %lld dag na het verwijderen definitief gewist.
 trash.subtitle#other	Items worden %lld dagen na het verwijderen definitief gewist.

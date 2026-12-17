@@ -95,7 +95,26 @@ struct BrowseContentView: View {
         browsingContent
             .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomSafeInset = $0 }
             .dsSheet(item: $store.scope(state: \.uploads.uploadReview, action: \.uploads.uploadReview)) { reviewStore in
-                UploadReviewView(store: reviewStore, preview: PickedFilePreview.init)
+                UploadReviewView(store: reviewStore, preview: PickedFilePreview.init) { file, onConfirm, onCancel in
+                    NameInputSheet(
+                        icon: IconKit.rename,
+                        title: L10n.Browse.renameTitle,
+                        label: L10n.Browse.renameLabel,
+                        placeholder: L10n.Browse.renameNamePlaceholder,
+                        confirmTitle: L10n.Common.save,
+                        initialName: file.fileName,
+                        isBusy: false,
+                        additionalRule: { [files = reviewStore.files] name in
+                            FileNameValidation.takenMessage(
+                                name,
+                                in: files.map(\.pickerItem),
+                                except: file.pickerItem.id
+                            )
+                        },
+                        onConfirm: onConfirm,
+                        onCancel: onCancel
+                    )
+                }
             }
             .dsSheet(item: $store.scope(state: \.permissions, action: \.permissions)) { permissionsStore in
                 PermissionsSheet(store: permissionsStore)

@@ -9,7 +9,6 @@ enum LoginSchemeMenuPlacement {
 
 struct LoginServerAddressField<HostField: View>: View {
     @Binding var scheme: LoginFormFeature.URLScheme
-    var hint: String?
     var showInfo: (() -> Void)?
     var menuPlacement = LoginSchemeMenuPlacement.belowField
     @Binding var isSchemeMenuOpen: Bool
@@ -55,7 +54,7 @@ struct LoginServerAddressField<HostField: View>: View {
 
     @ViewBuilder
     private var fieldLabel: some View {
-        let label = DSFieldLabel(L10n.Login.serverAddressLabel, hint: hint, uppercased: false)
+        let label = DSFieldLabel(L10n.Login.serverAddressLabel, uppercased: false)
         if let showInfo {
             Button(action: showInfo) {
                 HStack(spacing: .space4) {

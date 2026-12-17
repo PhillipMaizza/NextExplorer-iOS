@@ -87,6 +87,7 @@ browse.actionDelete	Șterge
 browse.actionDuplicate	Duplică
 browse.renameTitle	Redenumește
 browse.renameNamePlaceholder	Nume
+browse.renameLabel	Nume nou
 browse.actionNewFolder	Creează dosar
 browse.newFolderTitle	Dosar nou
 browse.newFolderPlaceholder	Numele dosarului
@@ -209,9 +210,10 @@ uploads.destinationTitle	Încarcă în
 uploads.destinationConfirm	Încarcă aici
 uploads.reviewTitleOne	Încarcă 1 fișier
 uploads.reviewTitleMany	Încarcă %lld fișiere
-uploads.reviewSectionFiles	Fișiere
+uploads.reviewSameName	Același nume
+uploads.reviewSameNameNote	Unele fișiere au același nume. Redenumește unul sau elimină-l.
 uploads.reviewSectionPath	Cale
-uploads.reviewSectionSize	Dimensiune totală
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Alege un dosar
 uploads.reviewUploadButton	Încarcă
 uploads.reviewPreparing	Se pregătește %lld…
@@ -954,6 +956,7 @@ browse.actionNewFile	Creează fișier
 browse.newFileTitle	Fișier nou
 browse.newFileTypeHint	Folosește un tip de fișier pe care editorul îl poate deschide, cum ar fi .txt, .md sau .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nume fișier
 shareUpload.title	Încarcă în NextExplorer
 shareUpload.itemCount	Fișiere de încărcat: %lld
 shareUpload.accountLabel	Cont
@@ -1379,7 +1382,6 @@ trash.keptReason	„%1$@”: %2$@
 trash.movedToTrash#one	Elemente mutate în coșul de gunoi: %lld
 trash.movedToTrash#few	Elemente mutate în coșul de gunoi: %lld
 trash.movedToTrash#other	Elemente mutate în coșul de gunoi: %lld
-trash.openTrash	Deschide coșul de gunoi
 trash.replaceKept	„%@” nu a putut ajunge în coșul de gunoi, așa că nu s-a înlocuit nimic.
 trash.subtitle#one	Elementele sunt șterse definitiv la %lld zi după ștergere.
 trash.subtitle#few	Elementele sunt șterse definitiv la %lld zile după ștergere.

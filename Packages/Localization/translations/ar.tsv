@@ -87,6 +87,7 @@ browse.actionDelete	حذف
 browse.actionDuplicate	تكرار
 browse.renameTitle	إعادة تسمية
 browse.renameNamePlaceholder	الاسم
+browse.renameLabel	اسم جديد
 browse.actionNewFolder	إنشاء مجلد
 browse.newFolderTitle	مجلد جديد
 browse.newFolderPlaceholder	اسم المجلد
@@ -230,9 +231,10 @@ uploads.destinationTitle	الرفع إلى
 uploads.destinationConfirm	الرفع إلى هنا
 uploads.reviewTitleOne	رفع ملف واحد
 uploads.reviewTitleMany	رفع %lld ملف
-uploads.reviewSectionFiles	الملفات
+uploads.reviewSameName	الاسم نفسه
+uploads.reviewSameNameNote	بعض الملفات تحمل الاسم نفسه. أعد تسمية أحدها أو احذفه.
 uploads.reviewSectionPath	المسار
-uploads.reviewSectionSize	الحجم الإجمالي
+uploads.reviewTotal	الإجمالي %@
 uploads.reviewChooseFolder	اختر مجلدًا
 uploads.reviewUploadButton	رفع
 uploads.reviewPreparing	جارٍ تحضير %lld…
@@ -996,6 +998,7 @@ browse.actionNewFile	إنشاء ملف
 browse.newFileTitle	ملف جديد
 browse.newFileTypeHint	استخدم نوع ملف يمكن للمحرر فتحه، مثل .txt أو .md أو .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	اسم الملف
 shareUpload.title	الرفع إلى NextExplorer
 shareUpload.itemCount	الملفات المراد رفعها: %lld
 shareUpload.accountLabel	الحساب
@@ -1451,7 +1454,6 @@ trash.movedToTrash#two	عناصر نُقلت إلى سلة المحذوفات: %
 trash.movedToTrash#few	عناصر نُقلت إلى سلة المحذوفات: %lld
 trash.movedToTrash#many	عناصر نُقلت إلى سلة المحذوفات: %lld
 trash.movedToTrash#other	عناصر نُقلت إلى سلة المحذوفات: %lld
-trash.openTrash	فتح سلة المحذوفات
 trash.replaceKept	تعذّر نقل «%@» إلى سلة المحذوفات، لذا لم يُستبدل شيء.
 trash.subtitle#zero	تُحذف العناصر نهائيًا بعد حذفها بعدد من الأيام: %lld.
 trash.subtitle#one	تُحذف العناصر نهائيًا بعد حذفها بعدد من الأيام: %lld.

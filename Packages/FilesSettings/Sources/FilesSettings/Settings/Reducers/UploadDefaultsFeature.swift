@@ -60,13 +60,11 @@ public struct UploadDefaultsFeature {
                 return .none
 
             case let .folderPicker(.presented(.delegate(.confirmed(destination)))):
-                state.folderPicker = nil
                 state.defaults.folderPath = destination
-                return save(state)
+                return .merge(.send(.folderPicker(.dismiss)), save(state))
 
             case .folderPicker(.presented(.delegate(.cancelled))):
-                state.folderPicker = nil
-                return .none
+                return .send(.folderPicker(.dismiss))
 
             case .folderPicker:
                 return .none

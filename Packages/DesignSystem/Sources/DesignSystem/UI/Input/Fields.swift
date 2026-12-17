@@ -40,24 +40,17 @@ public struct DSFieldContainer<Content: View>: View {
 /// section headers; pass `uppercased: false` for a form whose labels would otherwise shout.
 public struct DSFieldLabel: View {
     private let text: String
-    private let hint: String?
     private let isUppercased: Bool
     @Environment(\.isGroupedListNativeForm) private var isNativeForm
 
-    public init(_ text: String, hint: String? = nil, uppercased: Bool = true) {
+    public init(_ text: String, uppercased: Bool = true) {
         self.text = text
-        self.hint = hint
         isUppercased = uppercased
     }
 
     public var body: some View {
-        HStack(spacing: 0) {
-            label
-            if let hint {
-                Text(verbatim: InspectorMetrics.separator).type(.body3(.regular), style: .tertiary)
-                Text(verbatim: hint).type(.body3(.regular), style: .tertiary)
-            }
-        }
+        label
+            .padding(.leading, Device.isPhone ? .space4 : .zero)
     }
 
     @ViewBuilder
@@ -86,7 +79,7 @@ public struct DSFieldSection<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .space8) {
+        VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
             DSFieldLabel(title)
             content.environment(\.hasOuterFieldLabel, true)
             if let error {
@@ -136,30 +129,16 @@ public struct DSTextField: View {
 
     public var body: some View {
         if isPhoneField {
-            VStack(alignment: .leading, spacing: .space4) {
-                if hasOuterLabel {
-                    hint
-                } else {
-                    HStack(spacing: 0) {
-                        Text(title).type(.body3(.semibold), style: .secondary)
-                        if prompt != nil {
-                            Text(verbatim: InspectorMetrics.separator).type(.body3(.regular), style: .tertiary)
-                            hint
-                        }
-                    }
-                    .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: .space8) {
+                if !hasOuterLabel {
+                    Text(title).type(.body3(.semibold), style: .secondary)
+                        .padding(.leading, .space4)
+                        .accessibilityHidden(true)
                 }
-                box(prompt: nil)
+                box(prompt: prompt)
             }
         } else {
             box(prompt: prompt)
-        }
-    }
-
-    @ViewBuilder
-    private var hint: some View {
-        if let prompt {
-            prompt.type(.body3(.regular), style: .tertiary)
         }
     }
 

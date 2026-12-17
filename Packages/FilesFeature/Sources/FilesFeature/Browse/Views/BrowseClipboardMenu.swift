@@ -1,4 +1,5 @@
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -10,13 +11,9 @@ struct BrowseClipboardMenu: View {
 
     var body: some View {
         Section {
-            Button(action: onPaste) {
-                Label { Text(pasteTitle) } icon: { IconKit.paste }
-            }
-            .disabled(!canPaste)
-            Button(action: onClear) {
-                Label { Text(L10n.Browse.actionClearClipboard) } icon: { IconKit.close }
-            }
+            MenuAction(pasteTitle, IconKit.paste, action: onPaste)
+                .disabled(!canPaste)
+            MenuAction(L10n.Browse.actionClearClipboard, IconKit.close, action: onClear)
         }
     }
 }

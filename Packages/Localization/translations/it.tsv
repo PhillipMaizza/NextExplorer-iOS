@@ -87,6 +87,7 @@ browse.actionDelete	Elimina
 browse.actionDuplicate	Duplica
 browse.renameTitle	Rinomina
 browse.renameNamePlaceholder	Nome
+browse.renameLabel	Nuovo nome
 browse.actionNewFolder	Crea cartella
 browse.newFolderTitle	Nuova cartella
 browse.newFolderPlaceholder	Nome della cartella
@@ -202,9 +203,10 @@ uploads.destinationTitle	Carica in
 uploads.destinationConfirm	Carica qui
 uploads.reviewTitleOne	Carica 1 file
 uploads.reviewTitleMany	Carica %lld file
-uploads.reviewSectionFiles	File
+uploads.reviewSameName	Stesso nome
+uploads.reviewSameNameNote	Alcuni file hanno lo stesso nome. Rinominane uno o rimuovilo.
 uploads.reviewSectionPath	Percorso
-uploads.reviewSectionSize	Dimensione totale
+uploads.reviewTotal	Totale %@
 uploads.reviewChooseFolder	Scegli una cartella
 uploads.reviewUploadButton	Carica
 uploads.reviewPreparing	Preparazione di %lld…
@@ -940,6 +942,7 @@ browse.actionNewFile	Crea file
 browse.newFileTitle	Nuovo file
 browse.newFileTypeHint	Usa un tipo di file che l’editor può aprire, come .txt, .md o .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nome file
 shareUpload.title	Carica su NextExplorer
 shareUpload.itemCount	File da caricare: %lld
 shareUpload.accountLabel	Account
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	“%1$@” occupa %2$@, più dei %3$@ che il cestino del suo 
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld elemento spostato nel cestino
 trash.movedToTrash#other	%lld elementi spostati nel cestino
-trash.openTrash	Apri cestino
 trash.replaceKept	“%@” non è potuto andare nel cestino, quindi non è stato sostituito nulla.
 trash.subtitle#one	Gli elementi vengono eliminati definitivamente %lld giorno dopo la cancellazione.
 trash.subtitle#other	Gli elementi vengono eliminati definitivamente %lld giorni dopo la cancellazione.

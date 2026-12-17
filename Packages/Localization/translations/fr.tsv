@@ -87,6 +87,7 @@ browse.actionDelete	Supprimer
 browse.actionDuplicate	Dupliquer
 browse.renameTitle	Renommer
 browse.renameNamePlaceholder	Nom
+browse.renameLabel	Nouveau nom
 browse.actionNewFolder	Créer un dossier
 browse.newFolderTitle	Nouveau dossier
 browse.newFolderPlaceholder	Nom du dossier
@@ -202,9 +203,10 @@ uploads.destinationTitle	Envoyer vers
 uploads.destinationConfirm	Envoyer ici
 uploads.reviewTitleOne	Envoyer 1 fichier
 uploads.reviewTitleMany	Envoyer %lld fichiers
-uploads.reviewSectionFiles	Fichiers
+uploads.reviewSameName	Même nom
+uploads.reviewSameNameNote	Certains fichiers portent le même nom. Renommez-en un ou retirez-le.
 uploads.reviewSectionPath	Chemin
-uploads.reviewSectionSize	Taille totale
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Choisir un dossier
 uploads.reviewUploadButton	Envoyer
 uploads.reviewPreparing	Préparation de %lld…
@@ -940,6 +942,7 @@ browse.actionNewFile	Créer un fichier
 browse.newFileTitle	Nouveau fichier
 browse.newFileTypeHint	Utilisez un type de fichier que l’éditeur peut ouvrir, comme .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nom du fichier
 shareUpload.title	Envoyer vers NextExplorer
 shareUpload.itemCount	Fichiers à envoyer : %lld
 shareUpload.accountLabel	Compte
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	« %1$@ » fait %2$@, plus que les %3$@ que peut contenir la 
 trash.keptReason	« %1$@ » : %2$@
 trash.movedToTrash#one	%lld élément placé dans la corbeille
 trash.movedToTrash#other	%lld éléments placés dans la corbeille
-trash.openTrash	Ouvrir la corbeille
 trash.replaceKept	« %@ » n’a pas pu aller dans la corbeille, rien n’a donc été remplacé.
 trash.subtitle#one	Les éléments sont supprimés définitivement %lld jour après leur suppression.
 trash.subtitle#other	Les éléments sont supprimés définitivement %lld jours après leur suppression.

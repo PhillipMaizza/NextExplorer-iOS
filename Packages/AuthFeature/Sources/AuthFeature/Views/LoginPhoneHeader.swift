@@ -88,10 +88,11 @@
 
         private var serverRow: some View {
             HStack(spacing: .space12) {
-                if !isAddingToKnownServer {
+                if isAddingToKnownServer {
+                    closeButton
+                } else {
                     backButton
                 }
-                closeButton
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(branding?.appName ?? host)
                         .type(.body1(.semibold), style: .custom(.onAccent))

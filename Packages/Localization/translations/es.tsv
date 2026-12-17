@@ -87,6 +87,7 @@ browse.actionDelete	Eliminar
 browse.actionDuplicate	Duplicar
 browse.renameTitle	Renombrar
 browse.renameNamePlaceholder	Nombre
+browse.renameLabel	Nombre nuevo
 browse.actionNewFolder	Crear carpeta
 browse.newFolderTitle	Nueva carpeta
 browse.newFolderPlaceholder	Nombre de la carpeta
@@ -202,9 +203,10 @@ uploads.destinationTitle	Subir a
 uploads.destinationConfirm	Subir aquí
 uploads.reviewTitleOne	Subir 1 archivo
 uploads.reviewTitleMany	Subir %lld archivos
-uploads.reviewSectionFiles	Archivos
+uploads.reviewSameName	Mismo nombre
+uploads.reviewSameNameNote	Algunos archivos tienen el mismo nombre. Cambia el nombre de uno o quítalo.
 uploads.reviewSectionPath	Ruta
-uploads.reviewSectionSize	Tamaño total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Elige una carpeta
 uploads.reviewUploadButton	Subir
 uploads.reviewPreparing	Preparando %lld…
@@ -940,6 +942,7 @@ browse.actionNewFile	Crear archivo
 browse.newFileTitle	Nuevo archivo
 browse.newFileTypeHint	Usa un tipo de archivo que el editor pueda abrir, como .txt, .md o .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nombre del archivo
 shareUpload.title	Subir a NextExplorer
 shareUpload.itemCount	Archivos para subir: %lld
 shareUpload.accountLabel	Cuenta
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	“%1$@” ocupa %2$@, más que los %3$@ que admite la papele
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld elemento movido a la papelera
 trash.movedToTrash#other	%lld elementos movidos a la papelera
-trash.openTrash	Abrir papelera
 trash.replaceKept	“%@” no pudo ir a la papelera, así que no se reemplazó nada.
 trash.subtitle#one	Los elementos se eliminan definitivamente %lld día después de borrarlos.
 trash.subtitle#other	Los elementos se eliminan definitivamente %lld días después de borrarlos.

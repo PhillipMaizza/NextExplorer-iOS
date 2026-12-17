@@ -87,6 +87,7 @@ browse.actionDelete	Löschen
 browse.actionDuplicate	Duplizieren
 browse.renameTitle	Umbenennen
 browse.renameNamePlaceholder	Name
+browse.renameLabel	Neuer Name
 browse.actionNewFolder	Ordner erstellen
 browse.newFolderTitle	Neuer Ordner
 browse.newFolderPlaceholder	Ordnername
@@ -202,9 +203,10 @@ uploads.destinationTitle	Hochladen nach
 uploads.destinationConfirm	Hierher hochladen
 uploads.reviewTitleOne	1 Datei hochladen
 uploads.reviewTitleMany	%lld Dateien hochladen
-uploads.reviewSectionFiles	Dateien
+uploads.reviewSameName	Gleicher Name
+uploads.reviewSameNameNote	Einige Dateien haben denselben Namen. Benenne eine um oder entferne sie.
 uploads.reviewSectionPath	Pfad
-uploads.reviewSectionSize	Gesamtgröße
+uploads.reviewTotal	Gesamt %@
 uploads.reviewChooseFolder	Ordner auswählen
 uploads.reviewUploadButton	Hochladen
 uploads.reviewPreparing	%lld wird vorbereitet…
@@ -940,6 +942,7 @@ browse.actionNewFile	Datei erstellen
 browse.newFileTitle	Neue Datei
 browse.newFileTypeHint	Verwende einen Dateityp, den der Editor öffnen kann, etwa .txt, .md oder .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Dateiname
 shareUpload.title	In NextExplorer hochladen
 shareUpload.itemCount	Hochzuladende Dateien: %lld
 shareUpload.accountLabel	Konto
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	„%1$@“ ist %2$@ groß, mehr als die %3$@, die der Papierk
 trash.keptReason	„%1$@“: %2$@
 trash.movedToTrash#one	%lld Objekt in den Papierkorb verschoben
 trash.movedToTrash#other	%lld Objekte in den Papierkorb verschoben
-trash.openTrash	Papierkorb öffnen
 trash.replaceKept	„%@“ konnte nicht in den Papierkorb, daher wurde nichts ersetzt.
 trash.subtitle#one	Elemente werden %lld Tag nach dem Löschen endgültig entfernt.
 trash.subtitle#other	Elemente werden %lld Tage nach dem Löschen endgültig entfernt.

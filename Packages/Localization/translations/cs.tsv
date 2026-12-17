@@ -90,6 +90,8 @@ browse.actionDelete	Smazat
 browse.actionDuplicate	Duplikovat
 browse.renameTitle	Přejmenovat
 browse.renameNamePlaceholder	Název
+browse.renameLabel	Nový název
+browse.newFileLabel	Název souboru
 browse.actionNewFolder	Vytvořit složku
 browse.newFolderTitle	Nová složka
 browse.newFolderPlaceholder	Název složky
@@ -221,9 +223,10 @@ uploads.destinationTitle	Nahrát do
 uploads.destinationConfirm	Nahrát sem
 uploads.reviewTitleOne	Nahrát 1 soubor
 uploads.reviewTitleMany	Nahrát soubory (%lld)
-uploads.reviewSectionFiles	Soubory
+uploads.reviewSameName	Stejný název
+uploads.reviewSameNameNote	Některé soubory mají stejný název. Přejmenujte jeden nebo ho odeberte.
 uploads.reviewSectionPath	Cesta
-uploads.reviewSectionSize	Celková velikost
+uploads.reviewTotal	Celkem %@
 uploads.reviewChooseFolder	Vyberte složku
 uploads.reviewUploadButton	Nahrát
 uploads.reviewPreparing	Příprava: %lld…
@@ -1352,7 +1355,6 @@ trash.movedToTrash#one	Přesunuto do koše: %lld
 trash.movedToTrash#few	Přesunuto do koše: %lld
 trash.movedToTrash#many	Přesunuto do koše: %lld
 trash.movedToTrash#other	Přesunuto do koše: %lld
-trash.openTrash	Otevřít koš
 trash.replaceKept	„%@“ nešlo přesunout do koše, proto se nic nenahradilo.
 trash.subtitle#one	Položky se trvale odstraní po uplynutí dní od smazání: %lld.
 trash.subtitle#few	Položky se trvale odstraní po uplynutí dní od smazání: %lld.

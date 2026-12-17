@@ -215,6 +215,7 @@ struct BrowseEmptyFolderActions: View {
                             title: action.title,
                             icon: action.icon,
                             accessory: .none,
+                            role: .accentIcon,
                             action: action.perform
                         )
                         .disabled(!action.isEnabled)

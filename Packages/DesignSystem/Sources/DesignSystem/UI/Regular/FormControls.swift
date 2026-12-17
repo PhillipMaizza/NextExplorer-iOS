@@ -22,10 +22,10 @@ public enum FieldSize: Sendable {
 
     var height: ControlHeight? {
         switch self {
-        case .regular: .medium
+        case .regular: .large
         case .compact: .small
         case .flexible: nil
-        case .touch: Device.isPhone ? .xxLarge : .xLarge
+        case .touch: .xxLarge
         }
     }
 

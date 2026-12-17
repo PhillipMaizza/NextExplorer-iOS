@@ -87,6 +87,7 @@ browse.actionDelete	हटाएं
 browse.actionDuplicate	डुप्लिकेट करें
 browse.renameTitle	नाम बदलें
 browse.renameNamePlaceholder	नाम
+browse.renameLabel	नया नाम
 browse.actionNewFolder	फ़ोल्डर बनाएं
 browse.newFolderTitle	नया फ़ोल्डर
 browse.newFolderPlaceholder	फ़ोल्डर का नाम
@@ -202,9 +203,10 @@ uploads.destinationTitle	यहां अपलोड करें
 uploads.destinationConfirm	यहां अपलोड करें
 uploads.reviewTitleOne	1 फ़ाइल अपलोड करें
 uploads.reviewTitleMany	%lld फ़ाइलें अपलोड करें
-uploads.reviewSectionFiles	फ़ाइलें
+uploads.reviewSameName	वही नाम
+uploads.reviewSameNameNote	कुछ फ़ाइलों का नाम एक जैसा है। एक का नाम बदलें या उसे हटाएँ।
 uploads.reviewSectionPath	पथ
-uploads.reviewSectionSize	कुल आकार
+uploads.reviewTotal	कुल %@
 uploads.reviewChooseFolder	एक फ़ोल्डर चुनें
 uploads.reviewUploadButton	अपलोड करें
 uploads.reviewPreparing	%lld तैयार हो रहा है…
@@ -940,6 +942,7 @@ browse.actionNewFile	फ़ाइल बनाएँ
 browse.newFileTitle	नई फ़ाइल
 browse.newFileTypeHint	ऐसा फ़ाइल प्रकार इस्तेमाल करें जिसे एडिटर खोल सके, जैसे .txt, .md या .js।
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	फ़ाइल का नाम
 shareUpload.title	NextExplorer पर अपलोड करें
 shareUpload.itemCount	अपलोड करने के लिए फ़ाइलें: %lld
 shareUpload.accountLabel	खाता
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	“%1$@” %2$@ का है, जो इसके वॉल�
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld आइटम रीसायकल बिन में भेजा गया
 trash.movedToTrash#other	%lld आइटम रीसायकल बिन में भेजे गए
-trash.openTrash	रीसायकल बिन खोलें
 trash.replaceKept	“%@” रीसायकल बिन में नहीं जा सका, इसलिए कुछ भी बदला नहीं गया।
 trash.subtitle#one	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।
 trash.subtitle#other	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।

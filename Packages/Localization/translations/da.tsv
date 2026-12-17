@@ -90,6 +90,8 @@ browse.actionDelete	Slet
 browse.actionDuplicate	Dupliker
 browse.renameTitle	Omdøb
 browse.renameNamePlaceholder	Navn
+browse.renameLabel	Nyt navn
+browse.newFileLabel	Filnavn
 browse.actionNewFolder	Opret mappe
 browse.newFolderTitle	Ny mappe
 browse.newFolderPlaceholder	Mappenavn
@@ -207,9 +209,10 @@ uploads.destinationTitle	Upload til
 uploads.destinationConfirm	Upload her
 uploads.reviewTitleOne	Upload 1 fil
 uploads.reviewTitleMany	Upload %lld filer
-uploads.reviewSectionFiles	Filer
+uploads.reviewSameName	Samme navn
+uploads.reviewSameNameNote	Nogle filer har samme navn. Omdøb eller fjern en af dem.
 uploads.reviewSectionPath	Sti
-uploads.reviewSectionSize	Samlet størrelse
+uploads.reviewTotal	I alt %@
 uploads.reviewChooseFolder	Vælg en mappe
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Forbereder %lld…
@@ -1305,7 +1308,6 @@ trash.keptTooLarge	“%1$@” fylder %2$@, mere end de %3$@ enhedens papirkurv k
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld emne flyttet til papirkurven
 trash.movedToTrash#other	%lld emner flyttet til papirkurven
-trash.openTrash	Åbn papirkurv
 trash.replaceKept	“%@” kunne ikke komme i papirkurven, så intet blev erstattet.
 trash.subtitle#one	Emner slettes permanent %lld dag efter, de blev slettet.
 trash.subtitle#other	Emner slettes permanent %lld dage efter, de blev slettet.

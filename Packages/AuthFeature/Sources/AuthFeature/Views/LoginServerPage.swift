@@ -94,7 +94,6 @@ struct LoginServerPage: View {
     private func addressField(showInfo: (() -> Void)? = nil) -> some View {
         LoginServerAddressField(
             scheme: $store.scheme,
-            hint: screen == .phone ? store.scheme.hostPlaceholder : nil,
             showInfo: showInfo,
             menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
             isSchemeMenuOpen: isSchemeMenuOpen,
@@ -102,7 +101,7 @@ struct LoginServerPage: View {
             isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
             shakeTrigger: shakeTrigger
         ) {
-            hostTextField(isLabelled: true)
+            hostTextField()
         }
     }
 
@@ -207,7 +206,7 @@ struct LoginServerPage: View {
                 isFullWidth: true,
                 label: \.displayName
             )
-            hostTextField(isLabelled: false)
+            hostTextField()
                 .regularLargeField(isFocused: isHostFocused)
                 .shake(trigger: shakeTrigger)
             message
@@ -237,12 +236,10 @@ struct LoginServerPage: View {
         #endif
     }
 
-    private func hostTextField(isLabelled: Bool) -> some View {
+    private func hostTextField() -> some View {
         TextField(
             text: $store.host,
-            prompt: isLabelled && screen == .phone
-                ? nil
-                : Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)
+            prompt: Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)
         ) {
             EmptyView()
         }

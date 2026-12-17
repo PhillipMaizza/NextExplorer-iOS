@@ -65,6 +65,13 @@ public struct UploadReviewFeature {
         public var isConfirmingCancel = false
         public var picker: Picker?
         public var previewedFileID: PickedFile.ID?
+        var renamingFileID: PickedFile.ID?
+
+        public var renamingFile: PickedFile? {
+            get { renamingFileID.flatMap { files[id: $0] } }
+            set { renamingFileID = newValue?.id }
+        }
+
         @Presents public var folderPicker: DestinationPickerFeature.State?
 
         public init(serverURL: URL, files: [PickedFile] = [], startingDestination: String, preparingCount: Int = 0) {
@@ -89,6 +96,11 @@ public struct UploadReviewFeature {
 
         public var totalSize: Int64 {
             files.reduce(0) { $0 + $1.size }
+        }
+
+        public var duplicateFileIDs: Set<PickedFile.ID> {
+            let counts = Dictionary(grouping: files, by: \.fileName).filter { $0.value.count > 1 }
+            return Set(counts.values.flatMap { $0.map(\.id) })
         }
 
         public var canUpload: Bool {
@@ -123,6 +135,8 @@ public struct UploadReviewFeature {
         case pathButtonTapped
         case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case removeFileButtonTapped(id: PickedFile.ID)
+        case renameChanged(PickedFile?)
+        case renameConfirmed(String)
         case uploadButtonTapped
         case cancelButtonTapped
         case confirmCancelButtonTapped
@@ -214,12 +228,10 @@ public struct UploadReviewFeature {
 
             case let .folderPicker(.presented(.delegate(.confirmed(destination)))):
                 state.destination = destination
-                state.folderPicker = nil
-                return .none
+                return .send(.folderPicker(.dismiss))
 
             case .folderPicker(.presented(.delegate(.cancelled))):
-                state.folderPicker = nil
-                return .none
+                return .send(.folderPicker(.dismiss))
 
             case .folderPicker:
                 return .none
@@ -235,6 +247,20 @@ public struct UploadReviewFeature {
                     return .merge(discardEffect, .send(.delegate(.cancelled)))
                 }
                 return discardEffect
+
+            case let .renameChanged(file):
+                state.renamingFile = file
+                return .none
+
+            case let .renameConfirmed(name):
+                let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+                if let id = state.renamingFileID, !trimmed.isEmpty,
+                   !state.files.contains(where: { $0.id != id && $0.fileName == trimmed })
+                {
+                    state.files[id: id]?.fileName = trimmed
+                }
+                state.renamingFileID = nil
+                return .none
 
             case .uploadButtonTapped:
                 guard state.canUpload else { return .none }

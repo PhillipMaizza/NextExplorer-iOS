@@ -34,6 +34,7 @@
                         signOut()
                     }
                     .padding(.space24)
+                    .containerRelativeFrame(.vertical, alignment: .center)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .safeAreaInset(edge: .bottom, spacing: .zero) {

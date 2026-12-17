@@ -90,6 +90,8 @@ browse.actionDelete	Xóa
 browse.actionDuplicate	Nhân bản
 browse.renameTitle	Đổi tên
 browse.renameNamePlaceholder	Tên
+browse.renameLabel	Tên mới
+browse.newFileLabel	Tên tệp
 browse.actionNewFolder	Tạo thư mục
 browse.newFolderTitle	Thư mục mới
 browse.newFolderPlaceholder	Tên thư mục
@@ -200,9 +202,10 @@ uploads.destinationTitle	Tải lên vào
 uploads.destinationConfirm	Tải lên đây
 uploads.reviewTitleOne	Tải lên 1 tệp
 uploads.reviewTitleMany	Tải lên %lld tệp
-uploads.reviewSectionFiles	Tệp
+uploads.reviewSameName	Trùng tên
+uploads.reviewSameNameNote	Một số tệp trùng tên. Hãy đổi tên một tệp hoặc xóa đi.
 uploads.reviewSectionPath	Đường dẫn
-uploads.reviewSectionSize	Tổng kích thước
+uploads.reviewTotal	Tổng %@
 uploads.reviewChooseFolder	Chọn một thư mục
 uploads.reviewUploadButton	Tải lên
 uploads.reviewPreparing	Đang chuẩn bị %lld…
@@ -1281,7 +1284,6 @@ trash.keptTitle	Không thể chuyển vào thùng rác
 trash.keptTooLarge	“%1$@” có dung lượng %2$@, lớn hơn %3$@ mà thùng rác của ổ chứa có thể giữ.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	Đã chuyển %lld mục vào thùng rác
-trash.openTrash	Mở thùng rác
 trash.replaceKept	“%@” không thể vào thùng rác nên không có gì bị thay thế.
 trash.subtitle#other	Các mục bị xóa vĩnh viễn %lld ngày sau khi bị xóa.
 trash.emptyState	Thùng rác trống.

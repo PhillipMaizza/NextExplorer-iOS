@@ -90,6 +90,8 @@ browse.actionDelete	Törlés
 browse.actionDuplicate	Duplikálás
 browse.renameTitle	Átnevezés
 browse.renameNamePlaceholder	Név
+browse.renameLabel	Új név
+browse.newFileLabel	Fájlnév
 browse.actionNewFolder	Mappa létrehozása
 browse.newFolderTitle	Új mappa
 browse.newFolderPlaceholder	Mappa neve
@@ -207,9 +209,10 @@ uploads.destinationTitle	Feltöltés ide
 uploads.destinationConfirm	Feltöltés ide
 uploads.reviewTitleOne	1 fájl feltöltése
 uploads.reviewTitleMany	%lld fájl feltöltése
-uploads.reviewSectionFiles	Fájlok
+uploads.reviewSameName	Azonos név
+uploads.reviewSameNameNote	Néhány fájlnak azonos a neve. Nevezz át egyet, vagy távolítsd el.
 uploads.reviewSectionPath	Elérési út
-uploads.reviewSectionSize	Teljes méret
+uploads.reviewTotal	Összesen %@
 uploads.reviewChooseFolder	Válasszon mappát
 uploads.reviewUploadButton	Feltöltés
 uploads.reviewPreparing	Előkészítés: %lld…
@@ -1305,7 +1308,6 @@ trash.keptTooLarge	„%1$@” mérete %2$@, több mint a kötet kukájába fér�
 trash.keptReason	„%1$@”: %2$@
 trash.movedToTrash#one	%lld elem a kukába került
 trash.movedToTrash#other	%lld elem a kukába került
-trash.openTrash	Kuka megnyitása
 trash.replaceKept	„%@” nem kerülhetett a kukába, ezért semmi sem lett lecserélve.
 trash.subtitle#one	Az elemek a törlés után %lld nappal véglegesen törlődnek.
 trash.subtitle#other	Az elemek a törlés után %lld nappal véglegesen törlődnek.

@@ -87,6 +87,7 @@ browse.actionDelete	Удалить
 browse.actionDuplicate	Дублировать
 browse.renameTitle	Переименовать
 browse.renameNamePlaceholder	Имя
+browse.renameLabel	Новое имя
 browse.actionNewFolder	Создать папку
 browse.newFolderTitle	Новая папка
 browse.newFolderPlaceholder	Имя папки
@@ -216,9 +217,10 @@ uploads.destinationTitle	Отправить в
 uploads.destinationConfirm	Отправить сюда
 uploads.reviewTitleOne	Отправить 1 файл
 uploads.reviewTitleMany	Отправить файлов: %lld
-uploads.reviewSectionFiles	Файлы
+uploads.reviewSameName	То же имя
+uploads.reviewSameNameNote	У некоторых файлов одинаковые имена. Переименуйте один из них или удалите.
 uploads.reviewSectionPath	Путь
-uploads.reviewSectionSize	Общий размер
+uploads.reviewTotal	Итого %@
 uploads.reviewChooseFolder	Выберите папку
 uploads.reviewUploadButton	Отправить
 uploads.reviewPreparing	Подготовка %lld…
@@ -968,6 +970,7 @@ browse.actionNewFile	Создать файл
 browse.newFileTitle	Новый файл
 browse.newFileTypeHint	Используйте тип файла, который открывает редактор, например .txt, .md или .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Имя файла
 shareUpload.title	Загрузить в NextExplorer
 shareUpload.itemCount	Файлов к загрузке: %lld
 shareUpload.accountLabel	Аккаунт
@@ -1403,7 +1406,6 @@ trash.movedToTrash#one	Перемещено в корзину: %lld
 trash.movedToTrash#few	Перемещено в корзину: %lld
 trash.movedToTrash#many	Перемещено в корзину: %lld
 trash.movedToTrash#other	Перемещено в корзину: %lld
-trash.openTrash	Открыть корзину
 trash.replaceKept	«%@» не удалось переместить в корзину, поэтому ничего не заменено.
 trash.subtitle#one	Элементы удаляются навсегда через %lld день после удаления.
 trash.subtitle#few	Элементы удаляются навсегда через %lld дня после удаления.

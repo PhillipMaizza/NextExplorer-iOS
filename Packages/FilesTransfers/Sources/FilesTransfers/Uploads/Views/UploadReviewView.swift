@@ -12,7 +12,8 @@ import SwiftUI
 
 private enum Constants {
     static let contentSpacing: CGFloat = .space24
-    static let sectionRowSpacing: CGFloat = .space16
+    static let noteSpacing: CGFloat = .space8
+    static let listSpacing: CGFloat = .space16
     static let cellVerticalPadding: CGFloat = .space16
     static let cellHorizontalPadding: CGFloat = .space16
     static let rowSpacing: CGFloat = .space12
@@ -22,19 +23,22 @@ private enum Constants {
     static let disabledOpacity: Double = .opacityDim
 }
 
-public struct UploadReviewView<Preview: View>: View {
+public struct UploadReviewView<Preview: View, Rename: View>: View {
     @Bindable var store: StoreOf<UploadReviewFeature>
     let preview: ([URL], [String], Int, @escaping () -> Void) -> Preview
+    let rename: (PickedFile, @escaping (String) -> Void, @escaping () -> Void) -> Rename
 
     @State private var photosSelection: [PhotosPickerItem] = []
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(
         store: StoreOf<UploadReviewFeature>,
-        @ViewBuilder preview: @escaping ([URL], [String], Int, @escaping () -> Void) -> Preview
+        @ViewBuilder preview: @escaping ([URL], [String], Int, @escaping () -> Void) -> Preview,
+        @ViewBuilder rename: @escaping (PickedFile, @escaping (String) -> Void, @escaping () -> Void) -> Rename
     ) {
         self.store = store
         self.preview = preview
+        self.rename = rename
     }
 
     private func rowIcon(_ image: Image) -> some View {
@@ -58,34 +62,42 @@ public struct UploadReviewView<Preview: View>: View {
         .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
     }
 
-    /// The whole sheet as one measured stack (header, the destination + size rows, the file
-    /// list, then the two buttons) so `DSDynamicHeightSheet` sizes to exactly this: no
-    /// per piece height guesses.
-    private var content: some View {
+    /// What stays put while the file list scrolls: the title with the total size, the destination
+    /// and the same name note.
+    private var pinnedHeader: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             DSSheetHeader(
                 icon: IconKit.upload,
                 title: store.title,
+                message: L10n.Uploads.reviewTotal(FileSizeFormat.string(store.totalSize)),
                 closeAccessibilityLabel: L10n.Common.close,
-                leading: isRegularLayout && !store.files.isEmpty
-                    ? AnyView(PickerItemStack(items: store.files.map(\.pickerItem)))
-                    : nil,
                 onClose: { store.send(.cancelButtonTapped) }
             )
+            VStack(alignment: .leading, spacing: Constants.noteSpacing) {
+                pathRow
+                if !store.duplicateFileIDs.isEmpty {
+                    DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning)
+                }
+            }
+        }
+        .padding(.horizontal, Constants.horizontalPadding)
+        .padding(.top, Constants.verticalPadding)
+        .padding(.bottom, Constants.listSpacing)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// The file list and its notes: the scrolling part of the sheet.
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if store.isServerConnectionInsecure {
                 DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
             }
             if store.skippedCount > 0 {
                 DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
             }
-            pathAndSizeSection
-            if isRegularLayout, !store.hasDestination {
-                DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
-            }
             filesSection
         }
         .padding(.horizontal, Constants.horizontalPadding)
-        .padding(.top, Constants.verticalPadding)
         .padding(.bottom, Constants.contentSpacing)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -94,6 +106,9 @@ public struct UploadReviewView<Preview: View>: View {
     private var footer: some View {
         DSSheetFooter {
             VStack(spacing: Constants.rowSpacing) {
+                Text(L10n.Browse.fileCount(store.files.count))
+                    .type(.body3(.regular), style: .secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 addMoreButton
                 DSButton(
                     L10n.Uploads.reviewUploadButton,
@@ -113,41 +128,28 @@ public struct UploadReviewView<Preview: View>: View {
             .contentShape(Rectangle())
     }
 
-    private var pathAndSizeSection: some View {
-        VStack(spacing: Constants.sectionRowSpacing) {
-            Button { store.send(.pathButtonTapped) } label: {
-                infoRow {
-                    rowIcon(IconKit.folder)
-                    Text(L10n.Uploads.reviewSectionPath)
-                        .type(.body2(.regular), style: .primaryOnSurface)
-                    Spacer()
-                    Text(
-                        store.hasDestination
-                            ? (store.destination as NSString).lastPathComponent
-                            : L10n.Uploads.reviewChooseFolder
-                    )
-                    .type(.body2(.regular), style: .secondary)
-                    .lineLimit(1)
-                    IconKit.chevronRight
-                        .resizable().scaledToFit()
-                        .foregroundStyle(Color.secondaryDS)
-                        .frame(width: .iconXSmall, height: .iconXSmall)
-                }
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .tint(.primaryDS)
-
-            Divider()
-
+    private var pathRow: some View {
+        Button { store.send(.pathButtonTapped) } label: {
             infoRow {
-                rowIcon(IconKit.size)
-                Text(L10n.Uploads.reviewSectionSize)
+                rowIcon(IconKit.folder)
+                Text(L10n.Uploads.reviewSectionPath)
                     .type(.body2(.regular), style: .primaryOnSurface)
                 Spacer()
-                Text(FileSizeFormat.string(store.totalSize))
-                    .type(.body2(.regular), style: .secondary)
+                Text(
+                    store.hasDestination
+                        ? (store.destination as NSString).lastPathComponent
+                        : L10n.Uploads.reviewChooseFolder
+                )
+                .type(.body2(.regular), style: .secondary)
+                .lineLimit(1)
+                IconKit.chevronRight
+                    .resizable().scaledToFit()
+                    .foregroundStyle(Color.secondaryDS)
+                    .frame(width: .iconXSmall, height: .iconXSmall)
             }
         }
+        .buttonStyle(DSPressableButtonStyle())
+        .tint(.primaryDS)
         .padding(.vertical, Constants.cellVerticalPadding)
         .padding(.horizontal, Constants.cellHorizontalPadding)
         .frame(maxWidth: .infinity)
@@ -156,11 +158,12 @@ public struct UploadReviewView<Preview: View>: View {
 
     private var filesSection: some View {
         VStack(alignment: .leading, spacing: Constants.rowSpacing) {
-            DSFieldLabel(L10n.Uploads.reviewSectionFiles)
             ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
                 UploadFileRow(
                     file: file,
+                    isDuplicate: store.duplicateFileIDs.contains(file.id),
                     onPreview: { store.send(.previewChanged(file.id)) },
+                    onRename: { store.send(.renameChanged(file)) },
                     onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }
                 )
                 if index < store.files.count - 1 {
@@ -179,7 +182,6 @@ public struct UploadReviewView<Preview: View>: View {
                 DSNote(L10n.Uploads.stagingFailed, kind: .error)
             }
         }
-        .padding(.top, .space8)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -195,6 +197,8 @@ public struct UploadReviewView<Preview: View>: View {
                 // the file list scrolls and `.large` is a drag away.
                 DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
                     content
+                } header: {
+                    pinnedHeader
                 } footer: {
                     footer
                 }
@@ -245,6 +249,13 @@ public struct UploadReviewView<Preview: View>: View {
                     onDismiss: { store.send(.cancelConfirmationDismissed) }
                 )
             }
+            .dsSheet(item: $store.renamingFile.sending(\.renameChanged)) { file in
+                rename(
+                    file,
+                    { store.send(.renameConfirmed($0)) },
+                    { store.send(.renameChanged(nil)) }
+                )
+            }
             .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) { pickerStore in
                 DestinationPickerView(store: pickerStore)
             }
@@ -292,7 +303,11 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                     startingDestination: "Documents/Trips"
                 )
             ) { UploadReviewFeature() }
-        ) { _, _, _, _ in EmptyView() }
+        ) { _, _, _, _ in
+            EmptyView()
+        } rename: { _, _, _ in
+            EmptyView()
+        }
     }
 }
 
@@ -306,7 +321,11 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                     preparingCount: 3
                 )
             ) { UploadReviewFeature() }
-        ) { _, _, _, _ in EmptyView() }
+        ) { _, _, _, _ in
+            EmptyView()
+        } rename: { _, _, _ in
+            EmptyView()
+        }
     }
 }
 
@@ -323,7 +342,11 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                     return state
                 }()
             ) { UploadReviewFeature() }
-        ) { _, _, _, _ in EmptyView() }
+        ) { _, _, _, _ in
+            EmptyView()
+        } rename: { _, _, _ in
+            EmptyView()
+        }
     }
 }
 
@@ -340,6 +363,10 @@ private func previewFile(_ name: String, size: Int64) -> PickedFile {
                     startingDestination: "Documents/Trips"
                 )
             ) { UploadReviewFeature() }
-        ) { _, _, _, _ in EmptyView() }
+        ) { _, _, _, _ in
+            EmptyView()
+        } rename: { _, _, _ in
+            EmptyView()
+        }
     }
 }

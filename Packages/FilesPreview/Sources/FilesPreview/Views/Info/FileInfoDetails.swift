@@ -8,6 +8,7 @@ import SwiftUI
 private enum Constants {
     static let cardSpacing: CGFloat = .space12
     static let cardPadding: CGFloat = .space16
+    static let firstColumnShare: CGFloat = 0.4
     static let cardVerticalPadding: CGFloat = .space16
     static let rowVerticalPadding: CGFloat = .space8
     static let rowMinimumGap: CGFloat = .space32
@@ -42,10 +43,25 @@ struct FileInfoDetails: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Constants.cardSpacing) {
-            if showsFacts {
+            switch layout {
+            case .facts:
                 facts
                 card { row(L10n.FileInfo.rowLocation, metadata.path) }
-            } else {
+            case .phone:
+                card {
+                    stackedPair(
+                        (L10n.FileInfo.rowKind, kindTitle(for: metadata)),
+                        (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    )
+                    Divider()
+                    stackedPair(
+                        (L10n.FileInfo.rowDateModified, formatted(metadata.dateModified)),
+                        (L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+                    )
+                    Divider()
+                    stackedValue(L10n.FileInfo.rowLocation, metadata.path)
+                }
+            case .rows:
                 card {
                     row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
                     row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
@@ -119,12 +135,39 @@ struct FileInfoDetails: View {
         }
     }
 
-    private var showsFacts: Bool {
+    private enum Layout { case facts, phone, rows }
+
+    private var layout: Layout {
         #if os(iOS)
-            screen.isRegular && !shouldStackValues
+            if shouldStackValues { return .rows }
+            return screen.isRegular ? .facts : .phone
         #else
-            false
+            return .rows
         #endif
+    }
+
+    private func stackedPair(_ first: (String, String), _ second: (String, String)) -> some View {
+        InfoColumnsLayout(firstShare: Constants.firstColumnShare, spacing: Constants.cardPadding) {
+            stackedValue(first.0, first.1)
+            Divider()
+            stackedValue(second.0, second.1)
+        }
+    }
+
+    private func stackedValue(
+        _ label: String,
+        _ value: String,
+        labelTrait: Typography.Trait = .regular
+    ) -> some View {
+        VStack(alignment: .leading, spacing: .space2) {
+            Text(label)
+                .type(.body3(labelTrait), style: .secondary)
+            Text(value)
+                .type(.body2(.regular), style: .primaryOnSurface)
+                .textSelection(.enabled)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, Constants.rowVerticalPadding / 2)
     }
 
     private func formatted(_ date: Date) -> String {
@@ -184,15 +227,7 @@ struct FileInfoDetails: View {
     @ViewBuilder
     private func row(_ label: String, _ value: String) -> some View {
         if shouldStackValues {
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(label)
-                    .type(.body3(.semibold), style: .secondary)
-                Text(value)
-                    .type(.body2(.regular), style: .primaryOnSurface)
-                    .textSelection(.enabled)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, Constants.rowVerticalPadding / 2)
+            stackedValue(label, value, labelTrait: .semibold)
         } else {
             sideBySideRow(label, value)
         }

@@ -39349,6 +39349,191 @@
         }
       }
     },
+    "browse.newFileLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File name"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم الملف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Název souboru"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filnavn"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiname"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Όνομα αρχείου"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre del archivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiedoston nimi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du fichier"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם הקובץ"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "फ़ाइल का नाम"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fájlnév"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama file"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome file"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ファイル名"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "파일 이름"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filnavn"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestandsnaam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nazwa pliku"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome do ficheiro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nome do arquivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nume fișier"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Имя файла"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filnamn"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชื่อไฟล์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya adı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Назва файлу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên tệp"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "文件名"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檔案名稱"
+          }
+        }
+      }
+    },
     "browse.newFilePlaceholder": {
       "extractionState": "manual",
       "localizations": {
@@ -41935,6 +42120,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在移動…"
+          }
+        }
+      }
+    },
+    "browse.renameLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New name"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسم جديد"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nový název"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nyt navn"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Name"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Νέο όνομα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre nuevo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uusi nimi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau nom"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שם חדש"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नया नाम"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Új név"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nama baru"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuovo nome"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しい名前"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새 이름"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nytt navn"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nieuwe naam"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nowa nazwa"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo nome"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Novo nome"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nume nou"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Новое имя"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nytt namn"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ชื่อใหม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni ad"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нове ім’я"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tên mới"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新名称"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新名稱"
           }
         }
       }
@@ -249408,191 +249778,6 @@
         }
       }
     },
-    "trash.openTrash": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Trash"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فتح سلة المحذوفات"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otevřít koš"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Åbn papirkurv"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Papierkorb öffnen"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Άνοιγμα κάδου"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir papelera"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avaa roskakori"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir la corbeille"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "פתיחת הפח"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "रीसायकल बिन खोलें"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kuka megnyitása"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buka Sampah"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apri cestino"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ゴミ箱を開く"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "휴지통 열기"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Åpne papirkurven"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prullenbak openen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otwórz kosz"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir a reciclagem"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abrir lixeira"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deschide coșul de gunoi"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Открыть корзину"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Öppna papperskorgen"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิดถังขยะ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çöp Kutusunu Aç"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Відкрити кошик"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mở thùng rác"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开回收站"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打開資源回收筒"
-          }
-        }
-      }
-    },
     "trash.reasonDisabled": {
       "extractionState": "manual",
       "localizations": {
@@ -282932,187 +283117,372 @@
         }
       }
     },
-    "uploads.reviewSectionFiles": {
+    "uploads.reviewSameName": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files"
+            "value": "Same name"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "الملفات"
+            "value": "الاسم نفسه"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Soubory"
+            "value": "Stejný název"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer"
+            "value": "Samme navn"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dateien"
+            "value": "Gleicher Name"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αρχεία"
+            "value": "Ίδιο όνομα"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Archivos"
+            "value": "Mismo nombre"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tiedostot"
+            "value": "Sama nimi"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fichiers"
+            "value": "Même nom"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "קבצים"
+            "value": "אותו שם"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फ़ाइलें"
+            "value": "वही नाम"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fájlok"
+            "value": "Azonos név"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "File"
+            "value": "Nama sama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "File"
+            "value": "Stesso nome"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "ファイル"
+            "value": "同じ名前"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "파일"
+            "value": "이름 중복"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer"
+            "value": "Samme navn"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bestanden"
+            "value": "Zelfde naam"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pliki"
+            "value": "Ta sama nazwa"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ficheiros"
+            "value": "Mesmo nome"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "arquivos"
+            "value": "Mesmo nome"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fișiere"
+            "value": "Același nume"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файлы"
+            "value": "То же имя"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Filer"
+            "value": "Samma namn"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ไฟล์"
+            "value": "ชื่อซ้ำ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosyalar"
+            "value": "Aynı ad"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Файли"
+            "value": "Те саме ім’я"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tệp"
+            "value": "Trùng tên"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "文件"
+            "value": "名称相同"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "檔案"
+            "value": "名稱相同"
+          }
+        }
+      }
+    },
+    "uploads.reviewSameNameNote": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some files share a name. Rename or remove one."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بعض الملفات تحمل الاسم نفسه. أعد تسمية أحدها أو احذفه."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Některé soubory mají stejný název. Přejmenujte jeden nebo ho odeberte."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nogle filer har samme navn. Omdøb eller fjern en af dem."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Dateien haben denselben Namen. Benenne eine um oder entferne sie."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ορισμένα αρχεία έχουν το ίδιο όνομα. Μετονομάστε ή αφαιρέστε ένα."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos archivos tienen el mismo nombre. Cambia el nombre de uno o quítalo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joillakin tiedostoilla on sama nimi. Nimeä yksi uudelleen tai poista se."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Certains fichiers portent le même nom. Renommez-en un ou retirez-le."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לכמה קבצים יש אותו שם. שנו שם לאחד מהם או הסירו אותו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुछ फ़ाइलों का नाम एक जैसा है। एक का नाम बदलें या उसे हटाएँ।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Néhány fájlnak azonos a neve. Nevezz át egyet, vagy távolítsd el."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beberapa berkas memiliki nama yang sama. Ganti nama salah satunya atau hapus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcuni file hanno lo stesso nome. Rinominane uno o rimuovilo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じ名前のファイルがあります。名前を変更するか、どちらかを削除してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름이 같은 파일이 있습니다. 하나의 이름을 바꾸거나 제거하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noen filer har samme navn. Gi en av dem nytt navn eller fjern den."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommige bestanden hebben dezelfde naam. Hernoem er een of verwijder het."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niektóre pliki mają tę samą nazwę. Zmień nazwę jednego lub go usuń."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguns ficheiros têm o mesmo nome. Mude o nome de um ou remova-o."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alguns arquivos têm o mesmo nome. Renomeie um deles ou remova-o."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unele fișiere au același nume. Redenumește unul sau elimină-l."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У некоторых файлов одинаковые имена. Переименуйте один из них или удалите."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vissa filer har samma namn. Byt namn på en av dem eller ta bort den."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บางไฟล์มีชื่อซ้ำกัน เปลี่ยนชื่อไฟล์หนึ่งหรือลบออก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı dosyaların adı aynı. Birinin adını değiştirin veya kaldırın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Деякі файли мають однакові імена. Перейменуйте один із них або видаліть."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một số tệp trùng tên. Hãy đổi tên một tệp hoặc xóa đi."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有些文件名称相同。请重命名其中一个，或将其移除。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有些檔案名稱相同。請重新命名其中一個，或將其移除。"
           }
         }
       }
@@ -283298,191 +283668,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "路徑"
-          }
-        }
-      }
-    },
-    "uploads.reviewSectionSize": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total size"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الحجم الإجمالي"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Celková velikost"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Samlet størrelse"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gesamtgröße"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Συνολικό μέγεθος"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamaño total"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kokonaiskoko"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Taille totale"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "גודל כולל"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "कुल आकार"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Teljes méret"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ukuran total"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimensione totale"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "合計サイズ"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "전체 크기"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total størrelse"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Totale grootte"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Całkowity rozmiar"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamanho total"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamanho total"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimensiune totală"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Общий размер"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Total storlek"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ขนาดรวม"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Toplam boyut"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загальний розмір"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tổng kích thước"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "总大小"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "總大小"
           }
         }
       }
@@ -283869,31 +284054,31 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "الإجمالي %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Celkem %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "I alt %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Gesamt %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Σύνολο %@"
           }
         },
         "es": {
@@ -283905,7 +284090,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Yhteensä %@"
           }
         },
         "fr": {
@@ -283917,19 +284102,19 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "סה״כ %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "कुल %@"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Összesen %@"
           }
         },
         "id": {
@@ -283941,37 +284126,37 @@
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Totale %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "合計 %@"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "합계 %@"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Totalt %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Totaal %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Razem %@"
           }
         },
         "pt": {
@@ -283995,49 +284180,49 @@
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Итого %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Totalt %@"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "รวม %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Toplam %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Разом %@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "Tổng %@"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "总计 %@"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total %@"
+            "value": "總計 %@"
           }
         }
       }

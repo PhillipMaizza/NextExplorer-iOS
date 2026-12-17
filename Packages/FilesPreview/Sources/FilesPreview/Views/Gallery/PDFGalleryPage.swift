@@ -9,7 +9,7 @@
         static let pillDuration: Duration = .seconds(1.5)
     }
 
-    private struct PDFLockedView: View {
+    struct PDFLockedView: View {
         let isRejected: Bool
         let onSubmit: (String) -> Void
         @State private var password = ""

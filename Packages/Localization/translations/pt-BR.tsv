@@ -91,6 +91,7 @@ browse.actionDelete	Excluir
 browse.actionDuplicate	Duplicar
 browse.renameTitle	Renomear
 browse.renameNamePlaceholder	Nome
+browse.renameLabel	Novo nome
 browse.actionNewFolder	Criar pasta
 browse.newFolderTitle	Nova Pasta
 browse.newFolderPlaceholder	Nome da pasta
@@ -98,6 +99,7 @@ browse.newFolderConfirm	Criar
 browse.actionNewFile	Criar arquivo
 browse.newFileTitle	Novo Arquivo
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nome do arquivo
 browse.newFileTypeHint	Use um tipo de arquivo que o editor consiga abrir, como .txt, .md ou .js.
 browse.deleteConfirmTitle	Excluir?
 browse.deleteConfirmOne	Excluir “%@”?
@@ -212,9 +214,10 @@ uploads.destinationTitle	Enviar para
 uploads.destinationConfirm	Enviar para aqui
 uploads.reviewTitleOne	Enviar 1 arquivo
 uploads.reviewTitleMany	Enviar %lld arquivos
-uploads.reviewSectionFiles	arquivos
+uploads.reviewSameName	Mesmo nome
+uploads.reviewSameNameNote	Alguns arquivos têm o mesmo nome. Renomeie um deles ou remova-o.
 uploads.reviewSectionPath	Caminho
-uploads.reviewSectionSize	Tamanho total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Escolher uma pasta
 uploads.reviewUploadButton	Enviar
 uploads.reviewPreparing	Preparando %lld…
@@ -1350,7 +1353,6 @@ trash.keptTooLarge	“%1$@” tem %2$@, mais do que os %3$@ que a lixeira do vol
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item movido para a lixeira
 trash.movedToTrash#other	%lld itens movidos para a lixeira
-trash.openTrash	Abrir lixeira
 trash.replaceKept	“%@” não pôde ir para a lixeira, então nada foi substituído.
 trash.subtitle#one	Os itens são excluídos permanentemente %lld dia após serem apagados.
 trash.subtitle#other	Os itens são excluídos permanentemente %lld dias após serem apagados.

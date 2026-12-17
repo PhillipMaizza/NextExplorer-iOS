@@ -87,6 +87,7 @@ browse.actionDelete	削除
 browse.actionDuplicate	複製
 browse.renameTitle	名称変更
 browse.renameNamePlaceholder	名前
+browse.renameLabel	新しい名前
 browse.actionNewFolder	フォルダを作成
 browse.newFolderTitle	新規フォルダ
 browse.newFolderPlaceholder	フォルダ名
@@ -195,9 +196,10 @@ uploads.destinationTitle	アップロード先
 uploads.destinationConfirm	ここにアップロード
 uploads.reviewTitleOne	1 個のファイルをアップロード
 uploads.reviewTitleMany	%lld 個のファイルをアップロード
-uploads.reviewSectionFiles	ファイル
+uploads.reviewSameName	同じ名前
+uploads.reviewSameNameNote	同じ名前のファイルがあります。名前を変更するか、どちらかを削除してください。
 uploads.reviewSectionPath	パス
-uploads.reviewSectionSize	合計サイズ
+uploads.reviewTotal	合計 %@
 uploads.reviewChooseFolder	フォルダを選択
 uploads.reviewUploadButton	アップロード
 uploads.reviewPreparing	%lld 件を準備中…
@@ -926,6 +928,7 @@ browse.actionNewFile	ファイルを作成
 browse.newFileTitle	新規ファイル
 browse.newFileTypeHint	.txt、.md、.js など、エディタで開けるファイル形式を使用してください。
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	ファイル名
 shareUpload.title	NextExplorerにアップロード
 shareUpload.itemCount	アップロードするファイル：%lld
 shareUpload.accountLabel	アカウント
@@ -1331,7 +1334,6 @@ trash.keptTitle	ゴミ箱に移動できませんでした
 trash.keptTooLarge	「%1$@」は %2$@ で、ボリュームのゴミ箱に入る %3$@ を超えています。
 trash.keptReason	「%1$@」：%2$@
 trash.movedToTrash#other	%lld 項目をゴミ箱に移動しました
-trash.openTrash	ゴミ箱を開く
 trash.replaceKept	「%@」をゴミ箱に移動できなかったため、何も置き換えていません。
 trash.subtitle#other	項目は削除から %lld 日後に完全に削除されます。
 trash.emptyState	ゴミ箱は空です。

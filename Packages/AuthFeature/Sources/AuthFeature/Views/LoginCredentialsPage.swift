@@ -79,7 +79,7 @@ struct LoginCredentialsPage: View {
             }
             if isLocalEnabled {
                 if locked == nil {
-                    labeled(L10n.Login.identifierField, hint: screen == .phone ? Constants.identifierPrompt : nil) {
+                    labeled(L10n.Login.identifierField) {
                         identifierField
                     }
                 }
@@ -99,16 +99,18 @@ struct LoginCredentialsPage: View {
                 if !isSSOOnly {
                     LoginOrDivider()
                 }
-                LoginSSOButton(
-                    phase: store.oidcPhase,
-                    isSSOOnly: isSSOOnly && screen.isRegular,
-                    buttonRect: $ssoButtonRect,
-                    action: { submit(.singleSignOn) }
-                )
-                if store.certificate.inUse != nil {
-                    Text(L10n.Login.ssoClientCertificateNote)
-                        .type(.body3(.regular), style: .secondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                VStack(alignment: .leading, spacing: .space8) {
+                    LoginSSOButton(
+                        phase: store.oidcPhase,
+                        isSSOOnly: isSSOOnly && screen.isRegular,
+                        buttonRect: $ssoButtonRect,
+                        action: { submit(.singleSignOn) }
+                    )
+                    if store.certificate.inUse != nil {
+                        Text(L10n.Login.ssoClientCertificateNote)
+                            .type(.body3(.regular), style: .secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
             #if os(iOS)
@@ -190,9 +192,9 @@ struct LoginCredentialsPage: View {
         }
     }
 
-    private func labeled(_ label: String, hint: String? = nil, @ViewBuilder field: () -> some View) -> some View {
+    private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(label, hint: hint, uppercased: false)
+            DSFieldLabel(label, uppercased: false)
                 .accessibilityHidden(true)
             field()
         }
@@ -227,9 +229,7 @@ struct LoginCredentialsPage: View {
                 text: $store.identifier,
                 // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
                 // renders an inferred email as a blue link, ignoring the prompt's own color).
-                prompt: screen == .phone
-                    ? nil
-                    : Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
+                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
             ) {
                 EmptyView()
             }

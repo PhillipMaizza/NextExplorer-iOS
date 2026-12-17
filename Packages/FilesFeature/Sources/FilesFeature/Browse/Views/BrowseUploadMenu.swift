@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import FilesTransfers
 import Localization
 import SwiftUI
@@ -16,14 +17,10 @@ struct BrowseUploadMenu: View {
             leadingActions: {
                 if !store.directoryPath.isEmpty {
                     if store.canCreateFolderHere {
-                        Button { store.send(.newFolderButtonTapped) } label: {
-                            Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
-                        }
+                        MenuAction(L10n.Browse.actionNewFolder, IconKit.folder) { store.send(.newFolderButtonTapped) }
                     }
                     if store.canCreateFileHere {
-                        Button { store.send(.newFileButtonTapped) } label: {
-                            Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
-                        }
+                        MenuAction(L10n.Browse.actionNewFile, IconKit.newFile) { store.send(.newFileButtonTapped) }
                     }
                 }
             },

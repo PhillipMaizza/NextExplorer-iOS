@@ -11,15 +11,11 @@ struct TrashItemMenu: View {
 
     var body: some View {
         if item.isAvailable {
-            Button { store.send(.restoreButtonTapped([item])) } label: {
-                Label { Text(L10n.Trash.restore) } icon: { MenuIcon.restore.image }
-            }
-            Button { store.send(.restoreToButtonTapped([item])) } label: {
-                Label { Text(L10n.Trash.restoreTo) } icon: { MenuIcon.restoreTo.image }
-            }
+            MenuAction(L10n.Trash.restore, MenuIcon.restore.image) { store.send(.restoreButtonTapped([item])) }
+            MenuAction(L10n.Trash.restoreTo, MenuIcon.restoreTo.image) { store.send(.restoreToButtonTapped([item])) }
             if item.openPath != nil {
-                Button { store.send(.openLocationButtonTapped(item)) } label: {
-                    Label { Text(L10n.Trash.openLocation) } icon: { MenuIcon.openLocation.image }
+                MenuAction(L10n.Trash.openLocation, MenuIcon.openLocation.image) {
+                    store.send(.openLocationButtonTapped(item))
                 }
             }
             Divider()

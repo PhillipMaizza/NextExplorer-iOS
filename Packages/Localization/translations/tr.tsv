@@ -90,6 +90,8 @@ browse.actionDelete	Sil
 browse.actionDuplicate	Çoğalt
 browse.renameTitle	Yeniden Adlandır
 browse.renameNamePlaceholder	Ad
+browse.renameLabel	Yeni ad
+browse.newFileLabel	Dosya adı
 browse.actionNewFolder	Klasör Oluştur
 browse.newFolderTitle	Yeni Klasör
 browse.newFolderPlaceholder	Klasör adı
@@ -207,9 +209,10 @@ uploads.destinationTitle	Şuraya yükle
 uploads.destinationConfirm	Buraya yükle
 uploads.reviewTitleOne	1 dosya yükle
 uploads.reviewTitleMany	%lld dosya yükle
-uploads.reviewSectionFiles	Dosyalar
+uploads.reviewSameName	Aynı ad
+uploads.reviewSameNameNote	Bazı dosyaların adı aynı. Birinin adını değiştirin veya kaldırın.
 uploads.reviewSectionPath	Yol
-uploads.reviewSectionSize	Toplam boyut
+uploads.reviewTotal	Toplam %@
 uploads.reviewChooseFolder	Bir klasör seçin
 uploads.reviewUploadButton	Yükle
 uploads.reviewPreparing	%lld hazırlanıyor…
@@ -1305,7 +1308,6 @@ trash.keptTooLarge	“%1$@” %2$@ boyutunda; biriminin çöp kutusunun alabilec
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld öğe çöp kutusuna taşındı
 trash.movedToTrash#other	%lld öğe çöp kutusuna taşındı
-trash.openTrash	Çöp Kutusunu Aç
 trash.replaceKept	“%@” çöp kutusuna gidemedi, bu yüzden hiçbir şey değiştirilmedi.
 trash.subtitle#one	Öğeler silindikten %lld gün sonra kalıcı olarak kaldırılır.
 trash.subtitle#other	Öğeler silindikten %lld gün sonra kalıcı olarak kaldırılır.

@@ -90,6 +90,8 @@ browse.actionDelete	Διαγραφή
 browse.actionDuplicate	Δημιουργία διπλότυπου
 browse.renameTitle	Μετονομασία
 browse.renameNamePlaceholder	Όνομα
+browse.renameLabel	Νέο όνομα
+browse.newFileLabel	Όνομα αρχείου
 browse.actionNewFolder	Δημιουργία φακέλου
 browse.newFolderTitle	Νέος φάκελος
 browse.newFolderPlaceholder	Όνομα φακέλου
@@ -207,9 +209,10 @@ uploads.destinationTitle	Μεταφόρτωση σε
 uploads.destinationConfirm	Μεταφόρτωση εδώ
 uploads.reviewTitleOne	Μεταφόρτωση 1 αρχείου
 uploads.reviewTitleMany	Μεταφόρτωση %lld αρχείων
-uploads.reviewSectionFiles	Αρχεία
+uploads.reviewSameName	Ίδιο όνομα
+uploads.reviewSameNameNote	Ορισμένα αρχεία έχουν το ίδιο όνομα. Μετονομάστε ή αφαιρέστε ένα.
 uploads.reviewSectionPath	Διαδρομή
-uploads.reviewSectionSize	Συνολικό μέγεθος
+uploads.reviewTotal	Σύνολο %@
 uploads.reviewChooseFolder	Επιλέξτε φάκελο
 uploads.reviewUploadButton	Μεταφόρτωση
 uploads.reviewPreparing	Προετοιμασία %lld…
@@ -1305,7 +1308,6 @@ trash.keptTooLarge	Το «%1$@» είναι %2$@, περισσότερο από 
 trash.keptReason	«%1$@»: %2$@
 trash.movedToTrash#one	%lld στοιχείο μεταφέρθηκε στον κάδο
 trash.movedToTrash#other	%lld στοιχεία μεταφέρθηκαν στον κάδο
-trash.openTrash	Άνοιγμα κάδου
 trash.replaceKept	Το «%@» δεν μπόρεσε να πάει στον κάδο, οπότε δεν αντικαταστάθηκε τίποτα.
 trash.subtitle#one	Τα στοιχεία διαγράφονται οριστικά %lld ημέρα μετά τη διαγραφή τους.
 trash.subtitle#other	Τα στοιχεία διαγράφονται οριστικά %lld ημέρες μετά τη διαγραφή τους.

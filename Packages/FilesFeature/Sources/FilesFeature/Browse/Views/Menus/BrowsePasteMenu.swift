@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -12,16 +13,12 @@ struct BrowsePasteMenu: View {
     let onClear: () -> Void
 
     var body: some View {
-        Button(action: onPaste) {
-            Label { Text(L10n.Browse.actionPasteHere) } icon: { IconKit.paste }
-        }
-        .disabled(!canPaste)
+        MenuAction(L10n.Browse.actionPasteHere, IconKit.paste, action: onPaste)
+            .disabled(!canPaste)
         #if os(macOS)
             .regularMenuShortcut(BrowseShortcut.paste)
         #endif
-        Button(action: onClear) {
-            Label { Text(L10n.Browse.actionClearClipboard) } icon: { IconKit.close }
-        }
+        MenuAction(L10n.Browse.actionClearClipboard, IconKit.close, action: onClear)
     }
 }
 

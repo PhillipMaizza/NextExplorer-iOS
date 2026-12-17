@@ -24,7 +24,8 @@ enum NameInputRule {
 struct NameInputSheet: View {
     let icon: Image
     let title: String
-    let placeholder: String
+    let label: String
+    let placeholder: String?
     let confirmTitle: String
     let isBusy: Bool
     /// A rule on top of the file name rules, such as "an extension the editor opens" for a new
@@ -44,7 +45,8 @@ struct NameInputSheet: View {
     init(
         icon: Image,
         title: String,
-        placeholder: String,
+        label: String,
+        placeholder: String? = nil,
         confirmTitle: String,
         initialName: String = "",
         isBusy: Bool,
@@ -57,6 +59,7 @@ struct NameInputSheet: View {
     ) {
         self.icon = icon
         self.title = title
+        self.label = label
         self.placeholder = placeholder
         self.confirmTitle = confirmTitle
         self.isBusy = isBusy
@@ -116,11 +119,12 @@ struct NameInputSheet: View {
             onCancel: onCancel,
             onConfirm: submit
         ) {
+            let fieldText = placeholder ?? label
             FormSheetRow(L10n.Browse.renameNamePlaceholder) {
                 DSTextField(
-                    placeholder,
+                    fieldText,
                     text: nameBinding,
-                    prompt: placeholder,
+                    prompt: fieldText,
                     isInvalid: validationError != nil
                 )
                 .focused($isFieldFocused)
@@ -143,11 +147,16 @@ struct NameInputSheet: View {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(icon: icon, title: title, closeAccessibilityLabel: L10n.Common.close, onClose: onCancel)
                 VStack(alignment: .leading, spacing: .space8) {
-                    DSTextField(placeholder, text: nameBinding, focused: $isFieldFocused)
-                        .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.done)
-                        .onSubmit(submit)
+                    DSTextField(
+                        label,
+                        text: nameBinding,
+                        prompt: placeholder.map { Text($0) },
+                        focused: $isFieldFocused
+                    )
+                    .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
+                    .autocorrectionDisabled()
+                    .submitLabel(.done)
+                    .onSubmit(submit)
                     if let validationError {
                         DSNote(validationError, kind: .error)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -175,7 +184,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.folder,
             title: "New folder",
-            placeholder: "Folder name",
+            label: "Folder name",
             confirmTitle: "Create",
             isBusy: false,
             onConfirm: { _ in },
@@ -189,6 +198,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.newFile,
             title: "New File",
+            label: "File name",
             placeholder: SampleName.notesText,
             confirmTitle: "Create",
             initialName: "photo.jpg",
@@ -209,7 +219,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.rename,
             title: "Rename",
-            placeholder: "Name",
+            label: "Name",
             confirmTitle: "Save",
             initialName: SampleName.vacationJPG,
             isBusy: false,
@@ -224,7 +234,7 @@ struct NameInputSheet: View {
         NameInputSheet(
             icon: IconKit.folder,
             title: "New folder",
-            placeholder: "Folder name",
+            label: "Folder name",
             confirmTitle: "Create",
             initialName: "Reports/2026",
             isBusy: false,

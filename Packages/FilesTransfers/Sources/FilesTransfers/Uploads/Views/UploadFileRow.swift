@@ -9,11 +9,14 @@ import SwiftUI
 /// preview), name + size, and a remove button.
 struct UploadFileRow: View {
     let file: PickedFile
+    let isDuplicate: Bool
     let onPreview: () -> Void
+    let onRename: () -> Void
     let onRemove: () -> Void
 
     private enum Metrics {
-        static let thumbnailSize: CGFloat = .iconLarge
+        static let rowHeight: CGFloat = .size56
+        static let thumbnailSize: CGFloat = .size40
         static let rowSpacing: CGFloat = .space12
         static let rowTextSpacing: CGFloat = .space2
     }
@@ -30,13 +33,22 @@ struct UploadFileRow: View {
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Text(FileSizeFormat.string(file.size))
-                    .type(.body3(.regular), style: .secondary)
+                HStack(spacing: .space8) {
+                    Text(FileSizeFormat.string(file.size))
+                        .type(.body3(.regular), style: .secondary)
+                    if isDuplicate {
+                        DSChip(text: L10n.Uploads.reviewSameName, tone: .amber, size: .small)
+                    }
+                }
             }
             Spacer(minLength: Metrics.rowSpacing)
             DSIconButton(IconKit.close, label: L10n.Common.remove, size: .mini, tint: .secondaryDS, action: onRemove)
         }
-        .padding(.vertical, .space4)
+        .frame(minHeight: Metrics.rowHeight)
+        .contextMenu {
+            MenuAction(L10n.Browse.actionRename, IconKit.rename, action: onRename)
+            Button(role: .destructive, action: onRemove) { Label { Text(L10n.Common.remove) } icon: { IconKit.delete } }
+        }
     }
 
     @ViewBuilder
@@ -71,7 +83,9 @@ struct UploadFileRow: View {
             fileName: "holiday.jpg",
             size: 2_400_000
         ),
+        isDuplicate: false,
         onPreview: {},
+        onRename: {},
         onRemove: {}
     )
     .padding()

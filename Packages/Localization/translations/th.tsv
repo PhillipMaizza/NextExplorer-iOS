@@ -90,6 +90,8 @@ browse.actionDelete	ลบ
 browse.actionDuplicate	ทำสำเนา
 browse.renameTitle	เปลี่ยนชื่อ
 browse.renameNamePlaceholder	ชื่อ
+browse.renameLabel	ชื่อใหม่
+browse.newFileLabel	ชื่อไฟล์
 browse.actionNewFolder	สร้างโฟลเดอร์
 browse.newFolderTitle	โฟลเดอร์ใหม่
 browse.newFolderPlaceholder	ชื่อโฟลเดอร์
@@ -200,9 +202,10 @@ uploads.destinationTitle	อัปโหลดไปที่
 uploads.destinationConfirm	อัปโหลดที่นี่
 uploads.reviewTitleOne	อัปโหลด 1 ไฟล์
 uploads.reviewTitleMany	อัปโหลด %lld ไฟล์
-uploads.reviewSectionFiles	ไฟล์
+uploads.reviewSameName	ชื่อซ้ำ
+uploads.reviewSameNameNote	บางไฟล์มีชื่อซ้ำกัน เปลี่ยนชื่อไฟล์หนึ่งหรือลบออก
 uploads.reviewSectionPath	พาธ
-uploads.reviewSectionSize	ขนาดรวม
+uploads.reviewTotal	รวม %@
 uploads.reviewChooseFolder	เลือกโฟลเดอร์
 uploads.reviewUploadButton	อัปโหลด
 uploads.reviewPreparing	กำลังเตรียม %lld…
@@ -1281,7 +1284,6 @@ trash.keptTitle	ย้ายไปที่ถังขยะไม่ได้
 trash.keptTooLarge	“%1$@” มีขนาด %2$@ เกิน %3$@ ที่ถังขยะของวอลุ่มรองรับได้
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	ย้าย %lld รายการไปที่ถังขยะแล้ว
-trash.openTrash	เปิดถังขยะ
 trash.replaceKept	“%@” ไปถังขยะไม่ได้ จึงไม่ได้แทนที่สิ่งใด
 trash.subtitle#other	รายการจะถูกลบถาวรหลังจากลบไปแล้ว %lld วัน
 trash.emptyState	ถังขยะว่างเปล่า

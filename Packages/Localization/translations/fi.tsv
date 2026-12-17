@@ -90,6 +90,8 @@ browse.actionDelete	Poista
 browse.actionDuplicate	Kahdenna
 browse.renameTitle	Nimeä uudelleen
 browse.renameNamePlaceholder	Nimi
+browse.renameLabel	Uusi nimi
+browse.newFileLabel	Tiedoston nimi
 browse.actionNewFolder	Luo kansio
 browse.newFolderTitle	Uusi kansio
 browse.newFolderPlaceholder	Kansion nimi
@@ -207,9 +209,10 @@ uploads.destinationTitle	Lähetä kohteeseen
 uploads.destinationConfirm	Lähetä tänne
 uploads.reviewTitleOne	Lähetä 1 tiedosto
 uploads.reviewTitleMany	Lähetä %lld tiedostoa
-uploads.reviewSectionFiles	Tiedostot
+uploads.reviewSameName	Sama nimi
+uploads.reviewSameNameNote	Joillakin tiedostoilla on sama nimi. Nimeä yksi uudelleen tai poista se.
 uploads.reviewSectionPath	Polku
-uploads.reviewSectionSize	Kokonaiskoko
+uploads.reviewTotal	Yhteensä %@
 uploads.reviewChooseFolder	Valitse kansio
 uploads.reviewUploadButton	Lähetä
 uploads.reviewPreparing	Valmistellaan %lld…
@@ -1305,7 +1308,6 @@ trash.keptTooLarge	”%1$@” on %2$@, enemmän kuin taltion roskakoriin mahtuva
 trash.keptReason	”%1$@”: %2$@
 trash.movedToTrash#one	%lld kohde siirretty roskakoriin
 trash.movedToTrash#other	%lld kohdetta siirretty roskakoriin
-trash.openTrash	Avaa roskakori
 trash.replaceKept	”%@” ei voinut siirtyä roskakoriin, joten mitään ei korvattu.
 trash.subtitle#one	Kohteet poistetaan pysyvästi %lld päivä poistamisen jälkeen.
 trash.subtitle#other	Kohteet poistetaan pysyvästi %lld päivää poistamisen jälkeen.

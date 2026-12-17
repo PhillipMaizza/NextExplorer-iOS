@@ -87,6 +87,7 @@ browse.actionDelete	Eliminar
 browse.actionDuplicate	Duplicar
 browse.renameTitle	Mudar o nome
 browse.renameNamePlaceholder	Nome
+browse.renameLabel	Novo nome
 browse.actionNewFolder	Criar pasta
 browse.newFolderTitle	Nova pasta
 browse.newFolderPlaceholder	Nome da pasta
@@ -202,9 +203,10 @@ uploads.destinationTitle	Enviar para
 uploads.destinationConfirm	Enviar para aqui
 uploads.reviewTitleOne	Enviar 1 ficheiro
 uploads.reviewTitleMany	Enviar %lld ficheiros
-uploads.reviewSectionFiles	Ficheiros
+uploads.reviewSameName	Mesmo nome
+uploads.reviewSameNameNote	Alguns ficheiros têm o mesmo nome. Mude o nome de um ou remova-o.
 uploads.reviewSectionPath	Caminho
-uploads.reviewSectionSize	Tamanho total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Escolha uma pasta
 uploads.reviewUploadButton	Enviar
 uploads.reviewPreparing	A preparar %lld…
@@ -940,6 +942,7 @@ browse.actionNewFile	Criar ficheiro
 browse.newFileTitle	Novo ficheiro
 browse.newFileTypeHint	Use um tipo de ficheiro que o editor consiga abrir, como .txt, .md ou .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nome do ficheiro
 shareUpload.title	Enviar para o NextExplorer
 shareUpload.itemCount	Ficheiros a enviar: %lld
 shareUpload.accountLabel	Conta
@@ -1355,7 +1358,6 @@ trash.keptTooLarge	“%1$@” tem %2$@, mais do que os %3$@ que a reciclagem do 
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item movido para a reciclagem
 trash.movedToTrash#other	%lld itens movidos para a reciclagem
-trash.openTrash	Abrir a reciclagem
 trash.replaceKept	“%@” não pôde ir para a reciclagem, por isso nada foi substituído.
 trash.subtitle#one	Os itens são eliminados definitivamente %lld dia depois de serem apagados.
 trash.subtitle#other	Os itens são eliminados definitivamente %lld dias depois de serem apagados.

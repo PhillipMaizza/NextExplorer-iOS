@@ -87,6 +87,7 @@ browse.actionDelete	Usuń
 browse.actionDuplicate	Duplikuj
 browse.renameTitle	Zmień nazwę
 browse.renameNamePlaceholder	Nazwa
+browse.renameLabel	Nowa nazwa
 browse.actionNewFolder	Utwórz folder
 browse.newFolderTitle	Nowy folder
 browse.newFolderPlaceholder	Nazwa folderu
@@ -216,9 +217,10 @@ uploads.destinationTitle	Prześlij do
 uploads.destinationConfirm	Prześlij tutaj
 uploads.reviewTitleOne	Prześlij 1 plik
 uploads.reviewTitleMany	Prześlij %lld plików
-uploads.reviewSectionFiles	Pliki
+uploads.reviewSameName	Ta sama nazwa
+uploads.reviewSameNameNote	Niektóre pliki mają tę samą nazwę. Zmień nazwę jednego lub go usuń.
 uploads.reviewSectionPath	Ścieżka
-uploads.reviewSectionSize	Całkowity rozmiar
+uploads.reviewTotal	Razem %@
 uploads.reviewChooseFolder	Wybierz folder
 uploads.reviewUploadButton	Prześlij
 uploads.reviewPreparing	Przygotowywanie %lld…
@@ -968,6 +970,7 @@ browse.actionNewFile	Utwórz plik
 browse.newFileTitle	Nowy plik
 browse.newFileTypeHint	Użyj typu pliku, który edytor potrafi otworzyć, np. .txt, .md lub .js.
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	Nazwa pliku
 shareUpload.title	Prześlij do NextExplorer
 shareUpload.itemCount	Pliki do przesłania: %lld
 shareUpload.accountLabel	Konto
@@ -1403,7 +1406,6 @@ trash.movedToTrash#one	Przeniesione do kosza: %lld
 trash.movedToTrash#few	Przeniesione do kosza: %lld
 trash.movedToTrash#many	Przeniesione do kosza: %lld
 trash.movedToTrash#other	Przeniesione do kosza: %lld
-trash.openTrash	Otwórz kosz
 trash.replaceKept	„%@” nie mógł trafić do kosza, więc nic nie zostało zastąpione.
 trash.subtitle#one	Elementy są trwale usuwane %lld dzień po usunięciu.
 trash.subtitle#few	Elementy są trwale usuwane %lld dni po usunięciu.

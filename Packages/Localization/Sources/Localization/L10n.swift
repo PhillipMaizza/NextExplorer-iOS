@@ -220,6 +220,7 @@ public enum L10n {
         public static var nameErrorReserved: String { tr("browse.nameErrorReserved") }  // "That name isn't allowed."
         public static var nameErrorSeparators: String { tr("browse.nameErrorSeparators") }  // "A name can't contain / or \."
         public static var navigationTitle: String { tr("browse.navigationTitle") }  // "Browse"
+        public static var newFileLabel: String { tr("browse.newFileLabel") }  // "File name"
         public static var newFilePlaceholder: String { tr("browse.newFilePlaceholder") }  // "notes.txt"
         public static var newFileTitle: String { tr("browse.newFileTitle") }  // "New File"
         public static var newFileTypeHint: String { tr("browse.newFileTypeHint") }
@@ -234,6 +235,7 @@ public enum L10n {
         public static var progressDeleting: String { tr("browse.progressDeleting") }  // "Deleting…"
         public static var progressExtracting: String { tr("browse.progressExtracting") }  // "Extracting…"
         public static var progressMoving: String { tr("browse.progressMoving") }  // "Moving…"
+        public static var renameLabel: String { tr("browse.renameLabel") }  // "New name"
         public static var renameNamePlaceholder: String { tr("browse.renameNamePlaceholder") }  // "Name"
         public static var renameTitle: String { tr("browse.renameTitle") }  // "Rename"
         public static var scopeEverywhere: String { tr("browse.scopeEverywhere") }  // "Everywhere"
@@ -1397,7 +1399,6 @@ public enum L10n {
         public static func notDeleted(_ a0: CVarArg) -> String { tr("trash.notDeleted", a0) }
         public static func notRestored(_ a0: CVarArg) -> String { tr("trash.notRestored", a0) }
         public static var openLocation: String { tr("trash.openLocation") }  // "Open Original Location"
-        public static var openTrash: String { tr("trash.openTrash") }  // "Open Trash"
         public static var reasonDisabled: String { tr("trash.reasonDisabled") }  // "The trash is switched off."
         public static var reasonNoZone: String { tr("trash.reasonNoZone") }  // "It is not in a place that has a trash."
         public static var reasonOtherDevice: String { tr("trash.reasonOtherDevice") }  // "It is on another disk than its volume's trash."
@@ -1573,9 +1574,9 @@ public enum L10n {
         public static var reviewPickFolderHint: String { tr("uploads.reviewPickFolderHint") }  // "Pick a folder to upload these files into."
         public static func reviewPreparing(_ a0: CVarArg) -> String { tr("uploads.reviewPreparing", a0) }
         public static func reviewPreviewFile(_ a0: CVarArg) -> String { tr("uploads.reviewPreviewFile", a0) }
-        public static var reviewSectionFiles: String { tr("uploads.reviewSectionFiles") }  // "Files"
+        public static var reviewSameName: String { tr("uploads.reviewSameName") }  // "Same name"
+        public static var reviewSameNameNote: String { tr("uploads.reviewSameNameNote") }  // "Some files share a name. Rename or remove one."
         public static var reviewSectionPath: String { tr("uploads.reviewSectionPath") }  // "Path"
-        public static var reviewSectionSize: String { tr("uploads.reviewSectionSize") }  // "Total size"
         public static func reviewTitleMany(_ a0: CVarArg) -> String { tr("uploads.reviewTitleMany", a0) }
         public static var reviewTitleOne: String { tr("uploads.reviewTitleOne") }  // "Upload 1 file"
         public static func reviewTotal(_ a0: CVarArg) -> String { tr("uploads.reviewTotal", a0) }

@@ -27,6 +27,7 @@ public struct DSNavigationRow: View {
         case standard
         /// Accent tinted title and icon: a soft destructive action (clear cache, ...).
         case accent
+        case accentIcon
         case destructive
     }
 
@@ -130,6 +131,7 @@ extension DSNavigationRow.Role {
         switch self {
         case .standard: .primaryOnSurface
         case .accent: .link
+        case .accentIcon: .primaryOnSurface
         case .destructive: .error
         }
     }
@@ -141,7 +143,7 @@ extension DSNavigationRow.Role {
     var iconColor: Color {
         switch self {
         case .standard: .secondaryDS
-        case .accent: .accentText
+        case .accent, .accentIcon: .accentText
         case .destructive: .negativeText
         }
     }

@@ -118,6 +118,7 @@ browse.actionDelete	Delete
 browse.actionDuplicate	Duplicate
 browse.renameTitle	Rename
 browse.renameNamePlaceholder	Name
+browse.renameLabel	New name
 browse.actionNewFolder	Create Folder
 browse.newFolderTitle	New Folder
 browse.newFolderPlaceholder	Folder name
@@ -125,6 +126,7 @@ browse.newFolderConfirm	Create
 browse.actionNewFile	Create File
 browse.newFileTitle	New File
 browse.newFilePlaceholder	notes.txt
+browse.newFileLabel	File name
 browse.newFileTypeHint	Use a file type the editor can open, such as .txt, .md or .js.
 browse.deleteConfirmTitle	Delete?
 browse.deleteConfirmOne	Delete “%@”?
@@ -250,9 +252,9 @@ uploads.reviewPickFolderHint	Pick a folder to upload these files into.
 uploads.destinationRootNotice	Files can't be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
 uploads.reviewTitleMany	Upload %lld files
-uploads.reviewSectionFiles	Files
+uploads.reviewSameName	Same name
+uploads.reviewSameNameNote	Some files share a name. Rename or remove one.
 uploads.reviewSectionPath	Path
-uploads.reviewSectionSize	Total size
 uploads.reviewChooseFolder	Choose a folder
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Preparing %lld…
@@ -1559,7 +1561,6 @@ trash.keptTooLarge	“%1$@” is %2$@, more than the %3$@ its volume's trash can
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item moved to the trash
 trash.movedToTrash#other	%lld items moved to the trash
-trash.openTrash	Open Trash
 trash.replaceKept	“%@” could not go to the trash, so nothing was replaced.
 trash.subtitle#one	Items are removed for good %lld day after they were deleted.
 trash.subtitle#other	Items are removed for good %lld days after they were deleted.

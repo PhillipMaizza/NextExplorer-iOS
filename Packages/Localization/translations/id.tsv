@@ -90,6 +90,8 @@ browse.actionDelete	Hapus
 browse.actionDuplicate	Duplikat
 browse.renameTitle	Ganti Nama
 browse.renameNamePlaceholder	Nama
+browse.renameLabel	Nama baru
+browse.newFileLabel	Nama file
 browse.actionNewFolder	Buat Folder
 browse.newFolderTitle	Folder Baru
 browse.newFolderPlaceholder	Nama folder
@@ -200,9 +202,10 @@ uploads.destinationTitle	Unggah ke
 uploads.destinationConfirm	Unggah di sini
 uploads.reviewTitleOne	Unggah 1 file
 uploads.reviewTitleMany	Unggah %lld file
-uploads.reviewSectionFiles	File
+uploads.reviewSameName	Nama sama
+uploads.reviewSameNameNote	Beberapa berkas memiliki nama yang sama. Ganti nama salah satunya atau hapus.
 uploads.reviewSectionPath	Jalur
-uploads.reviewSectionSize	Ukuran total
+uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Pilih folder
 uploads.reviewUploadButton	Unggah
 uploads.reviewPreparing	Menyiapkan %lld…
@@ -1281,7 +1284,6 @@ trash.keptTitle	Tidak Bisa Dipindahkan ke Sampah
 trash.keptTooLarge	“%1$@” berukuran %2$@, lebih dari %3$@ yang dapat ditampung sampah volumenya.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#other	%lld item dipindahkan ke sampah
-trash.openTrash	Buka Sampah
 trash.replaceKept	“%@” tidak bisa masuk ke sampah, jadi tidak ada yang diganti.
 trash.subtitle#other	Item dihapus permanen %lld hari setelah dihapus.
 trash.emptyState	Sampah kosong.
