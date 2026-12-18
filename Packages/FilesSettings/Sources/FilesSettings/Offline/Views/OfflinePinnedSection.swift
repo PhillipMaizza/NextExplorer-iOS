@@ -6,8 +6,12 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+private enum Constants {
+    static let listHeaderInset: CGFloat = .space16
+}
+
 /// The Offline tab's block of pinned items: one row per pinned file or folder with its size and a
-/// swipe to remove. Live progress is the pill above the tab bar.
+/// swipe to remove. Live progress is the toolbar ring.
 public struct OfflinePinnedSection: View {
     /// What to list, already filtered and ordered by the tab.
     let usages: [OfflinePinnedRootUsage]
@@ -49,10 +53,6 @@ public struct OfflinePinnedSection: View {
 
     public var body: some View {
         Section {
-            if phase == .waitingForNetwork {
-                Text(L10n.Offline.waitingForNetwork)
-                    .type(.body3(.regular), style: .secondary)
-            }
             ForEach(Array(usages.enumerated()), id: \.element.id) { index, usage in
                 OfflineManageRow(
                     usage: usage,
@@ -69,6 +69,12 @@ public struct OfflinePinnedSection: View {
                 ) {
                     onRemove(usage.root.path)
                 }
+            }
+        } header: {
+            if phase == .waitingForNetwork {
+                DSNote(L10n.Offline.waitingForNetwork, kind: .info)
+                    .textCase(nil)
+                    .padding(.horizontal, -Constants.listHeaderInset)
             }
         }
     }

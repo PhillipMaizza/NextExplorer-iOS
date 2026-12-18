@@ -259,7 +259,7 @@ shared.metaDownloads	ดาวน์โหลด
 shared.metaReceived	ได้รับเมื่อ
 shared.expiredFooter	ลิงก์นี้หยุดทำงานเมื่อ %@ ตั้งวันที่ใหม่เพื่อให้กลับมาใช้ได้
 shared.controlsShare	%@ ควบคุมการแชร์นี้
-shared.listFooter	แตะการแชร์เพื่อดูรายละเอียดทั้งหมด ปุ่มลิงก์จะคัดลอกโดยไม่เปิด
+shared.listFooter	แตะการแชร์เพื่อดูรายละเอียดทั้งหมด\nปุ่มลิงก์จะคัดลอกโดยไม่เปิด
 shared.publicLink	ลิงก์สาธารณะ
 shared.people	ผู้คน
 shared.canEdit	แก้ไขได้
@@ -386,12 +386,13 @@ uploadSettings.unavailable	การตั้งค่าการอัปโ�
 uploadSettings.saveButton	บันทึกการเปลี่ยนแปลง
 ffmpegSettings.subtitle	เลือกไฟล์ที่เรียกใช้งานของ FFmpeg และ FFprobe ที่ใช้สำหรับตัวอย่างและข้อมูลเมทาของสื่อ
 ffmpegSettings.containerPathHelp	ป้อนพาธสัมบูรณ์ที่มองเห็นได้ภายในคอนเทนเนอร์ของแอป หากต้องการใช้ไฟล์ไบนารีของโฮสต์ ให้เมานต์เข้าไปในคอนเทนเนอร์ก่อน
-ffmpegSettings.ffmpegPath	พาธไฟล์ที่เรียกใช้งานของ FFmpeg
-ffmpegSettings.ffprobePath	พาธไฟล์ที่เรียกใช้งานของ FFprobe
+ffmpegSettings.ffmpegPath	เส้นทางไฟล์ปฏิบัติการ
+ffmpegSettings.ffprobePath	เส้นทางไฟล์ปฏิบัติการ
 ffmpegSettings.invalid	พาธทั้งสองต้องเป็นพาธสัมบูรณ์ในคอนเทนเนอร์ที่ขึ้นต้นด้วย /
 ffmpegSettings.defaultHelp	เว้นพาธว่างไว้เพื่อใช้ FFMPEG_PATH หรือ FFPROBE_PATH จากสภาพแวดล้อม แล้วจึงใช้ไฟล์ที่มาพร้อมแอป การเปลี่ยนแปลงมีผลทันที
 ffmpegSettings.unavailable	การตั้งค่า FFmpeg ใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 ffmpegSettings.saveButton	บันทึกการเปลี่ยนแปลง
+ffmpegSettings.detected	ตรวจพบ %@
 searchIndexSettings.navigationTitle	ดัชนีการค้นหา
 searchIndexSettings.subtitle	ยกเว้นพาธจากการสร้างดัชนีเนื้อหา
 searchIndexSettings.running	รักษาดัชนีการค้นหา
@@ -680,7 +681,6 @@ permissions.sectionMode	โหมด
 permissions.numericLabel	ตัวเลข
 permissions.applyToEnclosed	ใช้กับรายการที่อยู่ข้างใน
 permissions.applyPermissions	ใช้สิทธิ์
-permissions.sectionOwnership	ความเป็นเจ้าของ
 permissions.fieldOwner	เจ้าของ
 permissions.fieldGroup	กลุ่ม
 permissions.ownershipNote	การเปลี่ยนความเป็นเจ้าของมักต้องใช้สิทธิ์ root หรือผู้ดูแลระบบบนเซิร์ฟเวอร์
@@ -884,6 +884,7 @@ apiTokens.newButton	โทเคนใหม่
 apiTokens.limitReached	คุณถึงขีดจำกัด %lld โทเคนแล้ว เพิกถอนหนึ่งโทเคนเพื่อสร้างโทเคนอื่น
 apiTokens.scopeRead	อ่านอย่างเดียว
 apiTokens.scopeWrite	อ่านและเขียน
+apiTokens.scopeWriteWarning	โทเค็นอ่านและเขียนสามารถสร้าง เปลี่ยนแปลง และลบไฟล์ด้วยสิทธิ์ของคุณ โปรดเก็บเป็นความลับ
 apiTokens.created	สร้างเมื่อ %@
 apiTokens.lastUsed	ใช้ล่าสุด %@
 apiTokens.lastUsedFrom	ใช้ล่าสุด %1$@ จาก %2$@
@@ -899,6 +900,8 @@ apiTokens.fieldName	ชื่อ
 apiTokens.namePlaceholder	เช่น สคริปต์สำรองข้อมูล
 apiTokens.fieldAccess	การเข้าถึง
 apiTokens.fieldExpiry	หมดอายุ
+apiTokens.fieldLastUsed	ใช้ล่าสุด
+apiTokens.fieldCreated	สร้างเมื่อ
 apiTokens.expiry30	ใน 30 วัน
 apiTokens.expiry90	ใน 90 วัน
 apiTokens.expiryYear	ใน 1 ปี
@@ -1359,6 +1362,8 @@ login.schemeHttpDetail	ไม่เข้ารหัส เฉพาะเค�
 login.schemeAccessibility	ประเภทการเชื่อมต่อ
 login.continueButton	ดำเนินการต่อ
 apiTokens.badgeExpired	หมดอายุแล้ว
+apiTokens.badgeExpiresSoon	ใกล้หมดอายุ
+apiTokens.badgeActive	ใช้งานอยู่
 common.decrease	ลด
 common.increase	เพิ่ม
 common.moreInfo	ข้อมูลเพิ่มเติม
@@ -1492,6 +1497,9 @@ macSettings.anotherServer	เซิร์ฟเวอร์อื่น
 macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์
 login.errorAccountAlreadyAdded	คุณลงชื่อเข้าใช้เป็น %@ อยู่แล้ว สลับไปที่บัญชีนั้นแทน
 common.saveFailed	บันทึกไม่ได้ ลองอีกครั้ง
+common.saveFailedTitle	บันทึกไม่ได้
+common.loadFailedTitle	โหลดไม่สำเร็จ
+common.unavailableTitle	ไม่ได้รับอนุญาต
 dialog.keepFiles	เก็บไฟล์ไว้
 dialog.staySignedIn	คงการลงชื่อเข้าใช้
 error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ออกจากระบบแล้วลงชื่อเข้าใช้อีกครั้งเพื่อตรวจสอบ
@@ -1516,3 +1524,10 @@ settings.serverOlderNote	เซิร์ฟเวอร์นี้เก่า�
 excludedPaths.newPath	เพิ่มเส้นทางใหม่
 common.defaultValue	ค่าเริ่มต้น: %@
 settings.otherAccounts#other	อีก %lld บัญชี
+browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
+browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์
+transfers.title	การโอนไฟล์
+transfers.downloads	ดาวน์โหลด
+transfers.retryAllFailed	ลองใหม่ทั้งหมดที่ล้มเหลว
+textPreview.saveFailedTitle	บันทึกไม่ได้
+textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่

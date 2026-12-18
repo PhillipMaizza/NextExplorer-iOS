@@ -26,19 +26,28 @@ private typealias Metrics = UserDetailMetrics
 /// A section: an optional uppercase header over a rounded `backgroundSecondary` box. The
 /// header sits outside the box so the tabs read as a list of labelled sections rather than
 /// nested titled cards. Pass no title for a plain card (an intro blurb, a single note).
-struct Card<Content: View>: View {
+struct Card<Accessory: View, Content: View>: View {
     let title: String?
+    let accessory: Accessory
     @ViewBuilder let content: Content
 
-    init(_ title: String? = nil, @ViewBuilder content: () -> Content) {
+    init(
+        _ title: String? = nil,
+        @ViewBuilder accessory: () -> Accessory = { EmptyView() },
+        @ViewBuilder content: () -> Content
+    ) {
         self.title = title
+        self.accessory = accessory()
         self.content = content()
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.cardTitleSpacing) {
             if let title {
-                DSFieldLabel(title)
+                HStack {
+                    DSFieldLabel(title)
+                    accessory
+                }
             }
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
                 content

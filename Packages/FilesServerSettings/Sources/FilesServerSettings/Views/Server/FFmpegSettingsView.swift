@@ -18,49 +18,72 @@ public struct FFmpegSettingsView: View {
     public var body: some View {
         ServerSettingsPage(
             title: L10n.FfmpegSettings.navigationTitle,
-            subtitle: L10n.FfmpegSettings.subtitle,
+            subtitle: [
+                L10n.FfmpegSettings.subtitle,
+                L10n.FfmpegSettings.containerPathHelp,
+                L10n.FfmpegSettings.defaultHelp,
+            ]
+            .joined(separator: "\n\n"),
             unavailableMessage: L10n.FfmpegSettings.unavailable,
             form: store.form,
+            showsErrorInInfo: true,
+            onRetry: { store.send(.saveButtonTapped) },
             onAppear: { store.send(.onAppear) }
         ) {
-            Card {
-                Text(L10n.FfmpegSettings.containerPathHelp)
-                    .type(.body3(.regular), style: .secondary)
-                VStack(alignment: .leading, spacing: .space24) {
-                    pathField(
-                        title: L10n.FfmpegSettings.ffmpegPath,
-                        placeholder: L10n.FfmpegSettings.ffmpegPlaceholder,
-                        text: $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
-                    )
-                    pathField(
-                        title: L10n.FfmpegSettings.ffprobePath,
-                        placeholder: L10n.FfmpegSettings.ffprobePlaceholder,
-                        text: $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
-                    )
-                }
-                if !store.isValid {
-                    DSNote(L10n.FfmpegSettings.invalid, kind: .error)
-                }
-                Text(L10n.FfmpegSettings.defaultHelp)
-                    .type(.body3(.regular), style: .tertiary)
+            section(
+                title: L10n.FfmpegSettings.navigationTitle,
+                version: store.detectedFFmpegVersion,
+                field: pathField(
+                    title: L10n.FfmpegSettings.ffmpegPath,
+                    placeholder: L10n.FfmpegSettings.ffmpegPlaceholder,
+                    text: $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
+                )
+            )
+            section(
+                title: L10n.FfmpegSettings.ffprobeTitle,
+                version: store.detectedFFprobeVersion,
+                field: pathField(
+                    title: L10n.FfmpegSettings.ffprobePath,
+                    placeholder: L10n.FfmpegSettings.ffprobePlaceholder,
+                    text: $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
+                )
+            )
+            if !store.isValid {
+                DSNote(L10n.FfmpegSettings.invalid, kind: .error)
             }
+        }
+        .safeAreaInset(edge: .bottom, spacing: .zero) {
+            if store.form.showsForm {
+                DSSaveButton(
+                    L10n.FfmpegSettings.saveButton,
+                    isSaving: store.form.isSaving,
+                    isDirty: store.isDirty,
+                    isEnabled: store.isSaveEnabled
+                ) {
+                    store.send(.saveButtonTapped)
+                }
+                .formActionAlignment()
+                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                .padding(.vertical, .space8)
+                .frame(maxWidth: .infinity)
+                .background(Color.backgroundPrimary)
+            }
+        }
+    }
 
-            DSSaveButton(
-                L10n.FfmpegSettings.saveButton,
-                isSaving: store.form.isSaving,
-                isDirty: store.isDirty,
-                isEnabled: store.isSaveEnabled
-            ) {
-                store.send(.saveButtonTapped)
+    private func section(title: String, version: String?, field: some View) -> some View {
+        Card(title) {
+            if let version {
+                DSChip(text: L10n.FfmpegSettings.detected(version), tone: .green)
             }
-            .padding(.top, .space4)
-            .formActionAlignment()
+        } content: {
+            field
         }
     }
 
     private func pathField(title: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            DSFieldLabel(title)
+            DSFieldLabel(title, uppercased: false)
             DSTextField(title, text: text, prompt: Text(placeholder))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

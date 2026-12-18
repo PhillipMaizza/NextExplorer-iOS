@@ -18,6 +18,7 @@
 
         var body: some View {
             content
+                .background(Color.backgroundPrimary)
                 .navigationTitle(L10n.FileInfo.sectionVersions)
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(VersionsDialogs(store: store))
@@ -50,11 +51,13 @@
                         subtitle: FileSizeFormat.string(item.size),
                         badge: L10n.FileInfo.versionCurrent
                     )
+                    .listRowBackground(Color.backgroundSecondary)
                 } header: {
                     DSFieldLabel(item.name)
                 } footer: {
                     if let message = store.errorMessage {
                         DSNote(message, kind: .error)
+                            .padding(.horizontal, -.space16)
                     } else if let message = store.statusMessage {
                         Text(message).type(.body3(.regular), style: .secondary)
                     } else if history.versions.isEmpty {
@@ -65,6 +68,7 @@
                     Section {
                         ForEach(group.versions) { version in
                             row(version, rights: history.rights)
+                                .listRowBackground(Color.backgroundSecondary)
                         }
                     } header: {
                         DSFieldLabel(group.day.formatted(date: .complete, time: .omitted))
@@ -72,6 +76,7 @@
                 }
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
             .refreshable { await load() }
         }
 
@@ -87,9 +92,9 @@
                         VersionActions(store: store, rights: rights, version: version)
                     } label: {
                         IconKit.moreOptions
-                            .foregroundStyle(Color.secondaryDS)
+                            .foregroundStyle(Color.primaryDS)
                             .frame(width: .size44, height: .size44)
-                            .contentShape(Rectangle())
+                            .background(Color.backgroundPrimary, in: Circle())
                     }
                     .accessibilityLabel(L10n.FileInfo.versionActions)
                 }

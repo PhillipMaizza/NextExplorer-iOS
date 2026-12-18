@@ -20,9 +20,18 @@ public struct RemovableMenuButton: View {
 
     public var body: some View {
         Button(role: isRemoval ? .destructive : nil, action: action) {
-            Label { titleText } icon: { icon }
+            Label { titleText } icon: { iconView }
         }
         .tint(isRemoval ? Color.red : Color.primaryDS)
+    }
+
+    @ViewBuilder
+    private var iconView: some View {
+        if isRemoval {
+            icon.foregroundStyle(Color.red)
+        } else {
+            icon
+        }
     }
 
     @ViewBuilder

@@ -29,7 +29,7 @@ struct RequireSignInView: View {
             if let requireSignIn {
                 Section {
                     ForEach(RequireSignIn.LockAfter.allCases, id: \.self) { lockAfter in
-                        SettingsCheckRow(title: lockAfter.title, isSelected: lockAfter == requireSignIn.lockAfter) {
+                        SettingsRadioRow(title: lockAfter.title, isSelected: lockAfter == requireSignIn.lockAfter) {
                             store.send(.security(.lockAfterChanged(lockAfter)))
                         }
                     }

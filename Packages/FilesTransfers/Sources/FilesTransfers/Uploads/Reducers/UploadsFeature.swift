@@ -105,7 +105,7 @@ public struct UploadsFeature {
                         switch job.status {
                         case let .interrupted(message):
                             state.jobs[id: job.id]?.status = .failed(message)
-                        case .failed:
+                        case .failed, .blocked:
                             break
                         case .queued, .running, .completed:
                             state.jobs[id: job.id]?.status = .failed(L10n.Uploads.failedGeneric)

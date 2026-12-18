@@ -135,6 +135,16 @@ struct FavoritesView: FileListModeView {
                     SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshButtonTapped) }
                         .transition(.opacity)
                 }
+                #if os(iOS)
+                    if !isRegularLayout, store.isSearching, !store.availableSearchCategories.isEmpty {
+                        SearchFilterChips(
+                            availableCategories: store.availableSearchCategories,
+                            selectedCategories: store.search.selectedSearchCategories,
+                            onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
+                            onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
+                        )
+                    }
+                #endif
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
@@ -169,6 +179,7 @@ struct FavoritesView: FileListModeView {
         .animation(DSMotion.contentReveal, value: listPhase)
         .featureToast(error: store.actionErrorMessage)
         .prefersToolbarItemsInVerticalBar()
+        .transferRingToolbar()
         #if os(iOS)
             .toolbar {
                 if !isPadTable {

@@ -4,7 +4,7 @@ import SwiftUI
 /// in `DSDynamicHeightSheet`'s `footer:` closure, wrapped with the one standard padding.
 ///
 /// On iOS the strip sits straight on the sheet's frosted surface (a second surface would read as a
-/// darker band), and the system's scroll edge effect keeps it legible over scrolling content. On a
+/// darker band); the sheet ends its scrolling content above the strip. On a
 /// Mac an opaque `backgroundPrimary` fill does that; either way there is deliberately no `Divider()`.
 public struct DSSheetFooter<Content: View>: View {
     private let content: Content

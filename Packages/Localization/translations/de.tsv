@@ -263,7 +263,7 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Erhalten
 shared.expiredFooter	Dieser Link funktioniert seit %@ nicht mehr. Lege ein neues Datum fest, um ihn wieder zu aktivieren.
 shared.controlsShare	%@ verwaltet diese Freigabe.
-shared.listFooter	Tippe auf eine Freigabe, um alles darüber zu sehen. Die Linktaste kopiert, ohne zu öffnen.
+shared.listFooter	Tippe auf eine Freigabe, um alles darüber zu sehen.\nDie Linktaste kopiert, ohne zu öffnen.
 shared.publicLink	Öffentlicher Link
 shared.people	Personen
 shared.canEdit	kann bearbeiten
@@ -491,7 +491,6 @@ permissions.sectionMode	Modus
 permissions.numericLabel	Numerisch
 permissions.applyToEnclosed	Auf enthaltene Objekte anwenden
 permissions.applyPermissions	Berechtigungen anwenden
-permissions.sectionOwnership	Eigentum
 permissions.fieldOwner	Eigentümer
 permissions.fieldGroup	Gruppe
 permissions.ownershipNote	Das Ändern des Eigentums erfordert auf dem Server meist Root- oder Administratorrechte.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Änderungen speichern
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	FFmpeg- und FFprobe-Programme für Medienvorschauen und Metadaten auswählen.
 ffmpegSettings.containerPathHelp	Gib absolute Pfade an, die im Anwendungscontainer sichtbar sind. Um Programme des Hosts zu verwenden, binde sie zuerst in den Container ein.
-ffmpegSettings.ffmpegPath	Pfad zum FFmpeg-Programm
-ffmpegSettings.ffprobePath	Pfad zum FFprobe-Programm
+ffmpegSettings.ffmpegPath	Pfad zur ausführbaren Datei
+ffmpegSettings.ffprobePath	Pfad zur ausführbaren Datei
 ffmpegSettings.invalid	Beide Pfade müssen absolute Container-Pfade sein und mit / beginnen.
 ffmpegSettings.defaultHelp	Lass einen Pfad leer, um FFMPEG_PATH oder FFPROBE_PATH aus der Umgebung zu verwenden, danach das mitgelieferte Programm. Änderungen gelten sofort.
 ffmpegSettings.unavailable	FFmpeg-Einstellungen sind nur für Administratoren verfügbar.
 ffmpegSettings.saveButton	Änderungen speichern
+ffmpegSettings.detected	Erkannt: %@
 searchIndexSettings.navigationTitle	Suchindex
 searchIndexSettings.subtitle	Pfade von der Inhaltsindizierung ausschließen.
 searchIndexSettings.running	Suchindex führen
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Nie
 apiTokens.expiryYear	In 1 Jahr
 apiTokens.fieldAccess	Zugriff
 apiTokens.fieldExpiry	Läuft ab
+apiTokens.fieldLastUsed	Zuletzt verwendet
+apiTokens.fieldCreated	Erstellt
 apiTokens.fieldName	Name
 apiTokens.fieldPassword	Dein Passwort
 apiTokens.formTitle	Neuer API-Token
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Alles, was „%@“ verwendet, funktioniert sofort nicht
 apiTokens.revokeTitle	Token widerrufen?
 apiTokens.scopeRead	Nur Lesen
 apiTokens.scopeWrite	Lesen und Schreiben
+apiTokens.scopeWriteWarning	Ein Token mit Lese- und Schreibzugriff kann mit deinem Zugriff Dateien erstellen, ändern und löschen. Halte ihn geheim.
 changePassword.addIntro	Dieses Konto meldet sich per Single Sign-on an und hat noch kein Passwort. Lege eines an, um dich auch mit deiner E-Mail-Adresse oder deinem Benutzernamen anzumelden.
 changePassword.addNavigationTitle	Passwort hinzufügen
 changePassword.addSubmitButton	Passwort hinzufügen
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Unverschlüsselt, nur lokale Netzwerke
 login.schemeAccessibility	Verbindungsart
 login.continueButton	Weiter
 apiTokens.badgeExpired	Abgelaufen
+apiTokens.badgeExpiresSoon	Läuft bald ab
+apiTokens.badgeActive	Aktiv
 common.decrease	Verringern
 common.increase	Erhöhen
 common.moreInfo	Weitere Infos
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	Anderer Server
 macSettings.anotherServerDetail	Serveradresse eingeben
 login.errorAccountAlreadyAdded	Du bist bereits als %@ angemeldet. Wechsle stattdessen zu diesem Account.
 common.saveFailed	Speichern fehlgeschlagen. Versuche es erneut.
+common.saveFailedTitle	Speichern fehlgeschlagen
+common.loadFailedTitle	Laden fehlgeschlagen
+common.unavailableTitle	Zugriff verweigert
 dialog.keepFiles	Dateien behalten
 dialog.staySignedIn	Angemeldet bleiben
 error.serverCertificateNotTrusted	Das Zertifikat dieses Servers ist nicht vertrauenswürdig. Melde dich ab und wieder an, um es zu prüfen.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Neuen Pfad hinzufügen
 common.defaultValue	Standard: %@
 settings.otherAccounts#one	%lld weiteres Konto
 settings.otherAccounts#other	%lld weitere Konten
+browse.searchEverywhereTitle	Nicht hier?
+browse.searchEverywhereSubtitle	In allen Ordnern nach „%@“ suchen
+transfers.title	Übertragungen
+transfers.downloads	Downloads
+transfers.retryAllFailed	Alle fehlgeschlagenen wiederholen
+textPreview.saveFailedTitle	Sichern fehlgeschlagen
+textPreview.saveFailedMessage	Deine Änderungen sind noch da.

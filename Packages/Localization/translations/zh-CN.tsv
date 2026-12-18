@@ -253,7 +253,7 @@ shared.metaDownloads	下载次数
 shared.metaReceived	接收于
 shared.expiredFooter	此链接已于%@失效。设置新日期即可恢复。
 shared.controlsShare	此共享由%@管理。
-shared.listFooter	轻点共享查看全部详情。链接按钮会直接拷贝而不打开。
+shared.listFooter	轻点共享查看全部详情。\n链接按钮会直接拷贝而不打开。
 shared.publicLink	公开链接
 shared.people	用户
 shared.canEdit	可编辑
@@ -478,7 +478,6 @@ permissions.sectionMode	模式
 permissions.numericLabel	数字
 permissions.applyToEnclosed	应用于所含项目
 permissions.applyPermissions	应用权限
-permissions.sectionOwnership	所有权
 permissions.fieldOwner	所有者
 permissions.fieldGroup	组
 permissions.ownershipNote	更改所有权通常需要服务器上的 root 或管理员权限。
@@ -1009,12 +1008,13 @@ uploadSettings.saveButton	保存更改
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	选择用于媒体预览和元数据的 FFmpeg 与 FFprobe 可执行文件。
 ffmpegSettings.containerPathHelp	请填写在应用容器内可见的绝对路径。若要使用主机上的程序，请先将其挂载到容器中。
-ffmpegSettings.ffmpegPath	FFmpeg 可执行文件路径
-ffmpegSettings.ffprobePath	FFprobe 可执行文件路径
+ffmpegSettings.ffmpegPath	可执行文件路径
+ffmpegSettings.ffprobePath	可执行文件路径
 ffmpegSettings.invalid	两个路径都必须是以 / 开头的容器绝对路径。
 ffmpegSettings.defaultHelp	留空则先使用环境中的 FFMPEG_PATH 或 FFPROBE_PATH，再使用内置的可执行文件。更改立即生效。
 ffmpegSettings.unavailable	FFmpeg 设置仅管理员可用。
 ffmpegSettings.saveButton	保存更改
+ffmpegSettings.detected	已检测到 %@
 searchIndexSettings.navigationTitle	搜索索引
 searchIndexSettings.subtitle	将路径排除在内容索引之外。
 searchIndexSettings.running	维护搜索索引
@@ -1207,6 +1207,8 @@ apiTokens.expiryNever	永不
 apiTokens.expiryYear	1 年后
 apiTokens.fieldAccess	访问权限
 apiTokens.fieldExpiry	到期
+apiTokens.fieldLastUsed	上次使用
+apiTokens.fieldCreated	创建时间
 apiTokens.fieldName	名称
 apiTokens.fieldPassword	您的密码
 apiTokens.formTitle	新建 API 令牌
@@ -1234,6 +1236,7 @@ apiTokens.revokeMessage	所有使用“%@”的内容将立即停止工作。此
 apiTokens.revokeTitle	撤销令牌？
 apiTokens.scopeRead	只读
 apiTokens.scopeWrite	读取和写入
+apiTokens.scopeWriteWarning	读写令牌可以用你的权限创建、更改和删除文件。请妥善保密。
 changePassword.addIntro	此账户使用单点登录，尚未设置密码。添加密码后，您还可以使用电子邮件地址或用户名登录。
 changePassword.addNavigationTitle	添加密码
 changePassword.addSubmitButton	添加密码
@@ -1426,6 +1429,8 @@ login.schemeHttpDetail	未加密，仅限本地网络
 login.schemeAccessibility	连接类型
 login.continueButton	继续
 apiTokens.badgeExpired	已过期
+apiTokens.badgeExpiresSoon	即将过期
+apiTokens.badgeActive	有效
 common.decrease	减少
 common.increase	增加
 common.moreInfo	更多信息
@@ -1559,6 +1564,9 @@ macSettings.anotherServer	其他服务器
 macSettings.anotherServerDetail	输入服务器地址
 login.errorAccountAlreadyAdded	你已以 %@ 的身份登录。请改为切换到该账户。
 common.saveFailed	无法存储。请重试。
+common.saveFailedTitle	无法保存
+common.loadFailedTitle	无法加载
+common.unavailableTitle	权限被拒绝
 dialog.keepFiles	保留文件
 dialog.staySignedIn	保持登录
 error.serverCertificateNotTrusted	此服务器的证书不受信任。请退出登录后重新登录以查看。
@@ -1583,3 +1591,10 @@ settings.serverOlderNote	此服务器比应用预期的版本更旧。
 excludedPaths.newPath	添加新路径
 common.defaultValue	默认值：%@
 settings.otherAccounts#other	另外 %lld 个账户
+browse.searchEverywhereTitle	这里没有?
+browse.searchEverywhereSubtitle	在所有文件夹中搜索“%@”
+transfers.title	传输
+transfers.downloads	下载
+transfers.retryAllFailed	全部重试失败项
+textPreview.saveFailedTitle	无法保存
+textPreview.saveFailedMessage	你的更改仍在这里。

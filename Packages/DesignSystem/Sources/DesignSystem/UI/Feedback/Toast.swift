@@ -1,17 +1,6 @@
 import CoreModels
 import SwiftUI
 
-private enum Constants {
-    static let borderOpacity: Double = 0.25
-    // How much of the surface color sits over the frosted glass: enough to keep the text legible,
-    // little enough to let the glass through. Solid on the Mac, whose windows are already frosted.
-    #if os(macOS)
-        static let tintOpacity: Double = 1
-    #else
-        static let tintOpacity: Double = 0.78
-    #endif
-}
-
 /// One toast on screen at a time, app wide. Every `dsToast` registers its message here; the
 /// newest shows, and a new one waits for the current one to animate out first. A message still
 /// set underneath (e.g. a persistent progress toast) comes back once the newer one clears.
@@ -140,77 +129,13 @@ private struct DSToastOverlay: View {
             }
     }
 
-    @ViewBuilder
     private func toastBody(_ message: DSToastMessage) -> some View {
-        switch message.presentation {
-        case .standard: DSToastCapsule(message) { run(message) }
-        case .notice: DSNoticeCard(message, onAction: { run(message) }, onClose: { self.message = nil })
-        }
+        DSNoticeCard(message, onAction: { run(message) }, onClose: { self.message = nil })
     }
 
     private func run(_ message: DSToastMessage) {
         self.message = nil
         message.action?()
-    }
-}
-
-struct DSToastCapsule: View {
-    let message: DSToastMessage
-    let onAction: () -> Void
-    @Environment(\.colorScheme) private var colorScheme
-
-    init(_ message: DSToastMessage, onAction: @escaping () -> Void = {}) {
-        self.message = message
-        self.onAction = onAction
-    }
-
-    var body: some View {
-        HStack(spacing: .space8) {
-            if let icon = message.icon {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .iconSmall, height: .iconSmall)
-                    .foregroundStyle(message.tint)
-            } else {
-                DSSpinner()
-            }
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(message.text)
-                    .type(.body2(.semibold))
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                if let detail = message.detail {
-                    Text(detail).type(.body3(.regular), style: .secondary)
-                }
-            }
-            if let actionTitle = message.actionTitle, message.action != nil {
-                // The toast has done its job once its button is used: it goes, then the action runs.
-                Button(actionTitle) { onAction() }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .type(.body3(.bold))
-                    .foregroundStyle(Color.accentText)
-                    .textCase(.uppercase)
-                    .padding(.horizontal, .space12)
-                    .padding(.vertical, .space4)
-                    .background(Capsule().fill(Color.accent.opacity(.opacityFaint)))
-            }
-        }
-        .foregroundStyle(Color.primaryDS)
-        .padding(.horizontal, .space16)
-        .padding(.vertical, .space12)
-        .background {
-            DSFrostedTint(Capsule(), tint: .backgroundSecondary, tintOpacity: Constants.tintOpacity)
-                .overlay {
-                    Capsule().stroke(
-                        Color.borderPrimary.opacity(
-                            colorScheme == .dark ? .opacityFaint : Constants.borderOpacity
-                        ),
-                        lineWidth: .borderWidthHairline
-                    )
-                }
-                .compositingGroup()
-                .elevation(.level4)
-        }
     }
 }
 

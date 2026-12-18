@@ -1,6 +1,6 @@
 import Foundation
 
-public enum SettingsFormPhase: Equatable {
+public enum SettingsFormPhase: Equatable, Sendable {
     case idle
     case loading
     case loaded

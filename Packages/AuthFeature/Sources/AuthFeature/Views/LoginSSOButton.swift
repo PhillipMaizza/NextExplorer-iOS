@@ -33,7 +33,7 @@ struct LoginSSOButton: View {
                     }
                     .foregroundStyle(labelColor)
                 case .authenticating:
-                    DSSpinner(color: labelColor)
+                    DSSpinner(color: isSSOOnly ? .onAccent : .accent)
                 case .success:
                     IconKit.checkmark
                         .resizable()

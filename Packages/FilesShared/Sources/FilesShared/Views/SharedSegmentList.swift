@@ -99,6 +99,7 @@ struct SharedSegmentList: View {
                 guide: segment.guide,
                 onRetry: { store.send(.refreshRequested) }
             )
+            .padding(.top, showsRail ? railHeight : 0)
             .animation(DSMotion.contentReveal, value: listPhase)
         }
     }

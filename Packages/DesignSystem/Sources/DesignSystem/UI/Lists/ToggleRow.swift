@@ -8,22 +8,25 @@ import SwiftUI
 public struct DSToggleRow: View {
     private let title: String
     private let subtitle: String?
-    private let icon: Image
+    private let icon: Image?
     @Binding private var isOn: Bool
 
-    public init(title: String, subtitle: String? = nil, icon: Image, isOn: Binding<Bool>) {
+    public init(title: String, subtitle: String? = nil, icon: Image? = nil, isOn: Binding<Bool>) {
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
         _isOn = isOn
     }
 
+    @ViewBuilder
     private var glyph: some View {
-        icon
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(Color.secondaryDS)
-            .frame(width: .size20, height: .size20)
+        if let icon {
+            icon
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(Color.secondaryDS)
+                .frame(width: .size20, height: .size20)
+        }
     }
 
     private var texts: some View {
@@ -37,7 +40,9 @@ public struct DSToggleRow: View {
 
     @ViewBuilder
     private var label: some View {
-        if subtitle == nil {
+        if icon == nil {
+            texts
+        } else if subtitle == nil {
             Label { texts } icon: { glyph }
         } else {
             HStack(alignment: .top, spacing: .space12) {

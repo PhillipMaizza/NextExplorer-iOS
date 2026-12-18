@@ -38,6 +38,12 @@ public struct DSSaveButton: View {
     }
 
     public var body: some View {
+        if isDirty || phase != .idle {
+            button
+        }
+    }
+
+    private var button: some View {
         DSAnimatedButton(phase: phase, isCollapsed: phase != .idle, action: action) {
             ZStack {
                 switch phase {

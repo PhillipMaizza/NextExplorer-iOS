@@ -52,15 +52,7 @@ struct SharedItemRow: View {
                         }
                     }
                     locationText
-                    if !isByMe, let sharer = item.badges.first?.people.first {
-                        AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
-                            .dimmedWhenExpired(item.isExpired)
-                            .accessibilityLabel(sharer.name)
-                    }
-                    if let daysLeft {
-                        Text(L10n.Shared.daysLeft(daysLeft))
-                            .type(.caption(.semibold), style: .warning)
-                    }
+                    sharerAndExpiry
                 }
                 .frame(maxWidth: .infinity, minHeight: Constants.iconSize, alignment: .leading)
             }
@@ -76,6 +68,28 @@ struct SharedItemRow: View {
         .buttonStyle(DSPressableButtonStyle())
         .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
         .disabled(isDeleting)
+    }
+
+    private var sharerAndExpiry: some View {
+        HStack(spacing: .space8) {
+            if !isByMe, let sharer = item.badges.first?.people.first {
+                AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
+                    .dimmedWhenExpired(item.isExpired)
+                    .accessibilityHidden(true)
+                Text(sharer.name)
+                    .type(.body3(.regular), style: .secondary)
+                    .lineLimit(1)
+                    .dimmedWhenExpired(item.isExpired)
+                if daysLeft != nil {
+                    Text(verbatim: "\u{2022}")
+                        .type(.body3(.regular), style: .secondary)
+                }
+            }
+            if let daysLeft {
+                Text(L10n.Shared.daysLeft(daysLeft))
+                    .type(.caption(.semibold), style: .warning)
+            }
+        }
     }
 
     @ViewBuilder

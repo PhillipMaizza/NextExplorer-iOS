@@ -65,6 +65,7 @@
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, Constants.verticalPadding)
             }
+            .background(Color.backgroundPrimary.ignoresSafeArea())
         }
     }
 

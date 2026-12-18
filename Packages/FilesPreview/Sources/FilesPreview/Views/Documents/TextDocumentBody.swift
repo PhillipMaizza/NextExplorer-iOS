@@ -76,7 +76,7 @@ struct TextDocumentBody: View {
                     text: $text,
                     isEditable: isEditing,
                     contentInsets: UIEdgeInsets(
-                        top: contentInsets.top + .space8,
+                        top: contentInsets.top + .space16,
                         left: 0,
                         bottom: contentInsets.bottom,
                         right: 0

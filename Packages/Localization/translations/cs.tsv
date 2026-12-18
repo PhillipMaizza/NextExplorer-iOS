@@ -289,7 +289,7 @@ shared.metaDownloads	Stažení
 shared.metaReceived	Přijato
 shared.expiredFooter	Tento odkaz přestal fungovat %@. Nastavte nové datum a obnovte ho.
 shared.controlsShare	%@ spravuje toto sdílení.
-shared.listFooter	Klepnutím na sdílení zobrazíte vše o něm. Tlačítko odkazu kopíruje bez otevření.
+shared.listFooter	Klepnutím na sdílení zobrazíte vše o něm.\nTlačítko odkazu kopíruje bez otevření.
 shared.publicLink	Veřejný odkaz
 shared.people	Lidé
 shared.canEdit	může upravovat
@@ -425,12 +425,13 @@ uploadSettings.unavailable	Nastavení nahrávání je dostupné pouze správcům
 uploadSettings.saveButton	Uložit změny
 ffmpegSettings.subtitle	Vyberte spustitelné soubory FFmpeg a FFprobe používané pro náhledy médií a metadata.
 ffmpegSettings.containerPathHelp	Zadejte absolutní cesty viditelné uvnitř kontejneru aplikace. Chcete-li použít binárky hostitele, nejprve je připojte do kontejneru.
-ffmpegSettings.ffmpegPath	Cesta ke spustitelnému souboru FFmpeg
-ffmpegSettings.ffprobePath	Cesta ke spustitelnému souboru FFprobe
+ffmpegSettings.ffmpegPath	Cesta ke spustitelnému souboru
+ffmpegSettings.ffprobePath	Cesta ke spustitelnému souboru
 ffmpegSettings.invalid	Obě cesty musí být absolutní cesty v kontejneru začínající znakem /.
 ffmpegSettings.defaultHelp	Nechte cestu prázdnou, aby se použila proměnná FFMPEG_PATH nebo FFPROBE_PATH z prostředí a poté přibalený spustitelný soubor. Změny se projeví okamžitě.
 ffmpegSettings.unavailable	Nastavení FFmpeg je dostupné pouze správcům.
 ffmpegSettings.saveButton	Uložit změny
+ffmpegSettings.detected	Zjištěno %@
 searchIndexSettings.navigationTitle	Vyhledávací index
 searchIndexSettings.subtitle	Vyloučit cesty z indexování obsahu.
 searchIndexSettings.running	Udržovat vyhledávací index
@@ -719,7 +720,6 @@ permissions.sectionMode	Režim
 permissions.numericLabel	Číselný
 permissions.applyToEnclosed	Použít na obsažené položky
 permissions.applyPermissions	Použít oprávnění
-permissions.sectionOwnership	Vlastnictví
 permissions.fieldOwner	Vlastník
 permissions.fieldGroup	Skupina
 permissions.ownershipNote	Změna vlastnictví obvykle vyžaduje na serveru práva roota nebo správce.
@@ -923,6 +923,7 @@ apiTokens.newButton	Nový token
 apiTokens.limitReached	Dosáhli jste limitu tokenů: %lld. Odvolejte jeden, abyste mohli vytvořit další.
 apiTokens.scopeRead	Pouze pro čtení
 apiTokens.scopeWrite	Čtení a zápis
+apiTokens.scopeWriteWarning	Token pro čtení a zápis může s vaším přístupem vytvářet, měnit a mazat soubory. Udržujte ho v tajnosti.
 apiTokens.created	Vytvořeno: %@
 apiTokens.lastUsed	Naposledy použito: %@
 apiTokens.lastUsedFrom	Naposledy použito: %1$@ z %2$@
@@ -938,6 +939,8 @@ apiTokens.fieldName	Název
 apiTokens.namePlaceholder	Například záložní skript
 apiTokens.fieldAccess	Přístup
 apiTokens.fieldExpiry	Vyprší
+apiTokens.fieldLastUsed	Naposledy použito
+apiTokens.fieldCreated	Vytvořeno
 apiTokens.expiry30	Za 30 dní
 apiTokens.expiry90	Za 90 dní
 apiTokens.expiryYear	Za 1 rok
@@ -1474,6 +1477,8 @@ login.schemeHttpDetail	Nešifrované, jen pro místní sítě
 login.schemeAccessibility	Typ připojení
 login.continueButton	Pokračovat
 apiTokens.badgeExpired	Vypršelo
+apiTokens.badgeExpiresSoon	Brzy vyprší
+apiTokens.badgeActive	Aktivní
 common.decrease	Snížit
 common.increase	Zvýšit
 common.moreInfo	Další informace
@@ -1613,6 +1618,9 @@ macSettings.anotherServer	Jiný server
 macSettings.anotherServerDetail	Zadejte adresu serveru
 login.errorAccountAlreadyAdded	Už jste přihlášeni jako %@. Přepněte raději na tento účet.
 common.saveFailed	Nepodařilo se uložit. Zkuste to znovu.
+common.saveFailedTitle	Nelze uložit
+common.loadFailedTitle	Nepodařilo se načíst
+common.unavailableTitle	Přístup odepřen
 dialog.keepFiles	Ponechat soubory
 dialog.staySignedIn	Zůstat přihlášen
 error.serverCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný. Odhlaste se a přihlaste se znovu, abyste ho zkontrolovali.
@@ -1640,3 +1648,10 @@ settings.otherAccounts#one	%lld další účet
 settings.otherAccounts#few	%lld další účty
 settings.otherAccounts#many	%lld dalšího účtu
 settings.otherAccounts#other	%lld dalších účtů
+browse.searchEverywhereTitle	Není to tady?
+browse.searchEverywhereSubtitle	Hledat „%@“ ve všech složkách
+transfers.title	Přenosy
+transfers.downloads	Stahování
+transfers.retryAllFailed	Opakovat všechny neúspěšné
+textPreview.saveFailedTitle	Nelze uložit
+textPreview.saveFailedMessage	Vaše změny tu stále jsou.

@@ -192,7 +192,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                 .accessibilityHidden(true)
                 .overlay {
                     if isSearchPending {
-                        DSSpinner(size: .small)
+                        DSSpinner(size: .tiny)
                     }
                 }
             TextField(

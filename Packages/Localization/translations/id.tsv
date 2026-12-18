@@ -259,7 +259,7 @@ shared.metaDownloads	Unduhan
 shared.metaReceived	Diterima
 shared.expiredFooter	Tautan ini berhenti berfungsi pada %@. Atur tanggal baru untuk mengaktifkannya lagi.
 shared.controlsShare	%@ mengelola berbagi ini.
-shared.listFooter	Ketuk berbagi untuk melihat semua detailnya. Tombol tautan menyalin tanpa membuka.
+shared.listFooter	Ketuk berbagi untuk melihat semua detailnya.\nTombol tautan menyalin tanpa membuka.
 shared.publicLink	Tautan publik
 shared.people	Orang
 shared.canEdit	dapat mengedit
@@ -386,12 +386,13 @@ uploadSettings.unavailable	Pengaturan unggahan hanya tersedia untuk administrato
 uploadSettings.saveButton	Simpan Perubahan
 ffmpegSettings.subtitle	Pilih file eksekusi FFmpeg dan FFprobe yang digunakan untuk pratinjau dan metadata media.
 ffmpegSettings.containerPathHelp	Masukkan jalur absolut yang terlihat di dalam kontainer aplikasi. Untuk menggunakan biner host, pasang (bind-mount) ke kontainer terlebih dahulu.
-ffmpegSettings.ffmpegPath	Jalur file eksekusi FFmpeg
-ffmpegSettings.ffprobePath	Jalur file eksekusi FFprobe
+ffmpegSettings.ffmpegPath	Jalur file eksekusi
+ffmpegSettings.ffprobePath	Jalur file eksekusi
 ffmpegSettings.invalid	Kedua jalur harus berupa jalur absolut kontainer yang diawali dengan /.
 ffmpegSettings.defaultHelp	Biarkan jalur kosong untuk memakai FFMPEG_PATH atau FFPROBE_PATH dari lingkungan, lalu file eksekusi bawaan. Perubahan langsung berlaku.
 ffmpegSettings.unavailable	Pengaturan FFmpeg hanya tersedia untuk administrator.
 ffmpegSettings.saveButton	Simpan Perubahan
+ffmpegSettings.detected	Terdeteksi %@
 searchIndexSettings.navigationTitle	Indeks Pencarian
 searchIndexSettings.subtitle	Kecualikan jalur dari pengindeksan konten.
 searchIndexSettings.running	Pertahankan indeks pencarian
@@ -680,7 +681,6 @@ permissions.sectionMode	Mode
 permissions.numericLabel	Numerik
 permissions.applyToEnclosed	Terapkan ke item di dalamnya
 permissions.applyPermissions	Terapkan Izin
-permissions.sectionOwnership	Kepemilikan
 permissions.fieldOwner	Pemilik
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Mengubah kepemilikan biasanya memerlukan hak akses root atau admin di server.
@@ -884,6 +884,7 @@ apiTokens.newButton	Token Baru
 apiTokens.limitReached	Anda telah mencapai batas %lld token. Cabut satu untuk membuat yang lain.
 apiTokens.scopeRead	Hanya baca
 apiTokens.scopeWrite	Baca dan tulis
+apiTokens.scopeWriteWarning	Token baca dan tulis dapat membuat, mengubah, dan menghapus file dengan akses Anda. Jaga kerahasiaannya.
 apiTokens.created	Dibuat %@
 apiTokens.lastUsed	Terakhir dipakai %@
 apiTokens.lastUsedFrom	Terakhir dipakai %1$@ dari %2$@
@@ -899,6 +900,8 @@ apiTokens.fieldName	Nama
 apiTokens.namePlaceholder	Misalnya, skrip pencadangan
 apiTokens.fieldAccess	Akses
 apiTokens.fieldExpiry	Kedaluwarsa
+apiTokens.fieldLastUsed	Terakhir digunakan
+apiTokens.fieldCreated	Dibuat
 apiTokens.expiry30	Dalam 30 hari
 apiTokens.expiry90	Dalam 90 hari
 apiTokens.expiryYear	Dalam 1 tahun
@@ -1359,6 +1362,8 @@ login.schemeHttpDetail	Tidak terenkripsi, hanya jaringan lokal
 login.schemeAccessibility	Jenis koneksi
 login.continueButton	Lanjutkan
 apiTokens.badgeExpired	Sudah kedaluwarsa
+apiTokens.badgeExpiresSoon	Segera kedaluwarsa
+apiTokens.badgeActive	Aktif
 common.decrease	Kurangi
 common.increase	Tambah
 common.moreInfo	Info Lainnya
@@ -1492,6 +1497,9 @@ macSettings.anotherServer	Server Lain
 macSettings.anotherServerDetail	Masukkan alamat server
 login.errorAccountAlreadyAdded	Anda sudah masuk sebagai %@. Beralihlah ke akun itu.
 common.saveFailed	Tidak dapat menyimpan. Coba lagi.
+common.saveFailedTitle	Tidak dapat menyimpan
+common.loadFailedTitle	Tidak dapat memuat
+common.unavailableTitle	Izin ditolak
 dialog.keepFiles	Simpan berkas
 dialog.staySignedIn	Tetap masuk
 error.serverCertificateNotTrusted	Sertifikat server ini tidak tepercaya. Keluar lalu masuk lagi untuk meninjaunya.
@@ -1516,3 +1524,10 @@ settings.serverOlderNote	Server ini lebih lama daripada yang diharapkan aplikasi
 excludedPaths.newPath	Tambahkan jalur baru
 common.defaultValue	Bawaan: %@
 settings.otherAccounts#other	%lld akun lain
+browse.searchEverywhereTitle	Tidak ada di sini?
+browse.searchEverywhereSubtitle	Cari “%@” di semua folder
+transfers.title	Transfer
+transfers.downloads	Unduhan
+transfers.retryAllFailed	Coba lagi semua yang gagal
+textPreview.saveFailedTitle	Tidak dapat menyimpan
+textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.

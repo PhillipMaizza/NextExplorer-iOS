@@ -20,23 +20,73 @@ struct ServerSettingsPage<Content: View>: View {
     var failureMessage: String?
     /// A failure that leaves the loaded page usable, such as a save that was refused.
     let errorMessage: String?
+    var errorTitle = L10n.Common.saveFailedTitle
+    var showsErrorInInfo = false
     let isLoadingFirstTime: Bool
     /// A save is under way. The form is held still so what the admin typed is not overwritten by
     /// the server's answer.
     var isBusy = false
+    var onRetry: (() -> Void)?
+    var onRefresh: (() -> Void)?
+    var isRefreshing = false
     let onAppear: () -> Void
     @ViewBuilder let content: Content
 
     var body: some View {
+        FirstLoadGate(isLoading: isLoadingFirstTime) {
+            scrollingContent
+        }
+        .backgroundGradient()
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if let onRefresh {
+                    Button(action: onRefresh) {
+                        IconKit.retry.foregroundStyle(Color.primaryDS)
+                    }
+                    .disabled(isRefreshing)
+                    .accessibilityLabel(L10n.VersionedFiles.refresh)
+                }
+                InfoSheetButton(
+                    title: title,
+                    message: showsErrorInInfo
+                        ? [subtitle, errorMessage].compactMap { $0 }.joined(separator: "\n\n")
+                        : subtitle
+                )
+            }
+        }
+        .onAppear(perform: onAppear)
+    }
+
+    private var scrollingContent: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 if isUnavailable {
-                    DSNote(unavailableMessage, kind: .error)
+                    EmptyGuide(title: L10n.Common.unavailableTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.handRaised, tone: .negative)
+                    } detail: {
+                        GuideBody(unavailableMessage)
+                    }
                 } else if let failureMessage {
-                    DSNote(failureMessage, kind: .error)
-                    DSButton(L10n.Common.retry, icon: IconKit.retry, style: .secondary, action: onAppear)
-                        .formActionAlignment()
+                    EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                    } detail: {
+                        GuideBody(failureMessage)
+                        GuideButton(L10n.Common.retry, action: onAppear)
+                            .padding(.top, .space4)
+                    }
                 } else {
+                    if let errorMessage, !showsErrorInInfo {
+                        DSNote(
+                            errorMessage,
+                            kind: .error,
+                            title: errorTitle,
+                            actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+                            actionStyle: .link,
+                            action: { onRetry?() }
+                        )
+                    }
                     content
                         .disabled(isBusy)
                 }
@@ -44,29 +94,6 @@ struct ServerSettingsPage<Content: View>: View {
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
             .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
-        .safeAreaInset(edge: .bottom) {
-            if !isUnavailable, failureMessage == nil, let errorMessage {
-                DSNote(errorMessage, kind: .error)
-                    .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-                    .padding(.vertical, .space8)
-                    .frame(maxWidth: .infinity)
-                    .background(Color.backgroundPrimary)
-            }
-        }
-        .backgroundGradient()
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                InfoSheetButton(title: title, message: subtitle)
-            }
-        }
-        .overlay {
-            if isLoadingFirstTime {
-                DSSpinner()
-            }
-        }
-        .onAppear(perform: onAppear)
     }
 }
 
@@ -250,71 +277,6 @@ struct ChoiceRowList<Item: Hashable>: View {
     }
 }
 
-/// The list of folders a background feature skips: the ones the server's environment fixed, the
-/// ones an admin added (each a checked row, unchecked to remove it), and a field to add another. Shared by the search
-/// index and
-/// the folder size pages, as the web client shares one component for both.
-struct ExcludedPathsEditor: View {
-    let environmentTitle: String
-    let additionalTitle: String
-    let emptyTitle: String
-    let placeholder: String
-    let addTitle: String
-    let environmentPaths: [String]
-    let displayedPaths: [String]
-    let checkedPaths: [String]
-    @Binding var newPath: String
-    let isEnabled: Bool
-    let onAdd: () -> Void
-    let onToggle: (String) -> Void
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-            if !environmentPaths.isEmpty {
-                Card(environmentTitle) {
-                    ForEach(environmentPaths, id: \.self) { path in
-                        pathLabel(path)
-                    }
-                }
-            }
-
-            Card(additionalTitle) {
-                if displayedPaths.isEmpty {
-                    Text(emptyTitle)
-                        .type(.body3(.regular), style: .tertiary)
-                }
-                ChoiceRowList(
-                    items: displayedPaths,
-                    title: { $0 },
-                    isMonospaced: true,
-                    isSelected: { checkedPaths.contains($0) },
-                    indicator: .check,
-                    edges: .top,
-                    onSelect: onToggle
-                )
-                VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                    DSTextField(L10n.ExcludedPaths.newPath, text: $newPath, prompt: Text(placeholder))
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.done)
-                        .onSubmit(onAdd)
-                    DSButton(addTitle, style: .secondary, action: onAdd)
-                        .disabled(newPath.trimmed.isEmpty)
-                        .formActionAlignment()
-                }
-            }
-        }
-        .settingsDimmed(!isEnabled)
-        .disabled(!isEnabled)
-    }
-
-    private func pathLabel(_ path: String) -> some View {
-        Text(path)
-            .type(.body3(.regular), style: .primaryOnSurface)
-            .monospaced()
-    }
-}
-
 /// A labelled number field with its help line, for the admin forms that take a count or a size.
 struct SettingsNumberField: View {
     let title: String
@@ -369,4 +331,18 @@ struct SettingsNumberField: View {
         RefusedTag()
     }
     .padding()
+}
+
+struct FirstLoadGate<Content: View>: View {
+    let isLoading: Bool
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        if isLoading {
+            DSSpinner()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            content
+        }
+    }
 }

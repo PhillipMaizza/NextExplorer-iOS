@@ -85,7 +85,7 @@ public struct TransferProgressBar: View {
         }
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.vertical, Constants.verticalPadding)
-        .dsGlass(isInteractive: true, in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
+        .dsRaisedSurface(tint: .accent, in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
         .contentShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
         .onTapGesture(perform: onTap)
         .accessibilityElement(children: .ignore)
@@ -97,47 +97,24 @@ public struct TransferProgressBar: View {
     }
 }
 
-/// Same pill, shown once the queue drains with failures still in it: a warning, the count,
-/// and a Retry action. `onDismiss` clears the failed jobs.
+/// The failure of a finished run as a notice card with a Retry link; `onDismiss` clears it.
 public struct TransferFailedBar: View {
     let label: String
     let onRetry: () -> Void
     let onDismiss: () -> Void
-    let onTap: () -> Void
 
-    public init(
-        label: String,
-        onRetry: @escaping () -> Void,
-        onDismiss: @escaping () -> Void,
-        onTap: @escaping () -> Void
-    ) {
+    public init(label: String, onRetry: @escaping () -> Void, onDismiss: @escaping () -> Void) {
         self.label = label
         self.onRetry = onRetry
         self.onDismiss = onDismiss
-        self.onTap = onTap
     }
 
     public var body: some View {
-        HStack(spacing: Constants.contentSpacing) {
-            DSNote(label, kind: .error, surface: .plain)
-            Spacer(minLength: Constants.contentSpacing)
-            Button(action: onRetry) {
-                Text(L10n.Common.retry)
-                    .type(.body3(.semibold), style: .link)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onDismiss)
-        }
-        .padding(.horizontal, Constants.horizontalPadding)
-        .padding(.vertical, Constants.verticalPadding)
-        .dsGlass(isInteractive: true, in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
-        .contentShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
-        .onTapGesture(perform: onTap)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityAction(.default, onTap)
-        .accessibilityAction(named: Text(L10n.Common.retry), onRetry)
+        DSNoticeCard(
+            .notice(label, reason: nil, style: .failure, actionTitle: L10n.Common.retry, action: onRetry),
+            onAction: onRetry,
+            onClose: onDismiss
+        )
         .accessibilityAction(named: Text(L10n.Common.close), onDismiss)
     }
 }
@@ -202,6 +179,6 @@ struct IndeterminateProgressBar: View {
 }
 
 #Preview("Failed") {
-    TransferFailedBar(label: "3 downloads failed", onRetry: {}, onDismiss: {}, onTap: {})
+    TransferFailedBar(label: "3 downloads failed", onRetry: {}, onDismiss: {})
         .padding()
 }

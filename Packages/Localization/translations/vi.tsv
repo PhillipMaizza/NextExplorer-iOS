@@ -259,7 +259,7 @@ shared.metaDownloads	Lượt tải
 shared.metaReceived	Đã nhận
 shared.expiredFooter	Liên kết này ngừng hoạt động vào %@. Đặt ngày mới để dùng lại.
 shared.controlsShare	%@ quản lý lượt chia sẻ này.
-shared.listFooter	Chạm vào một lượt chia sẻ để xem mọi thông tin. Nút liên kết sao chép mà không mở.
+shared.listFooter	Chạm vào một lượt chia sẻ để xem mọi thông tin.\nNút liên kết sao chép mà không mở.
 shared.publicLink	Liên kết công khai
 shared.people	Mọi người
 shared.canEdit	có thể sửa
@@ -386,12 +386,13 @@ uploadSettings.unavailable	Cài đặt tải lên chỉ dành cho quản trị v
 uploadSettings.saveButton	Lưu thay đổi
 ffmpegSettings.subtitle	Chọn các tệp thực thi FFmpeg và FFprobe dùng cho bản xem trước và siêu dữ liệu phương tiện.
 ffmpegSettings.containerPathHelp	Nhập đường dẫn tuyệt đối nhìn thấy bên trong container của ứng dụng. Để dùng tệp nhị phân của máy chủ, hãy bind-mount chúng vào container trước.
-ffmpegSettings.ffmpegPath	Đường dẫn tệp thực thi FFmpeg
-ffmpegSettings.ffprobePath	Đường dẫn tệp thực thi FFprobe
+ffmpegSettings.ffmpegPath	Đường dẫn tệp thực thi
+ffmpegSettings.ffprobePath	Đường dẫn tệp thực thi
 ffmpegSettings.invalid	Cả hai đường dẫn phải là đường dẫn tuyệt đối trong container, bắt đầu bằng /.
 ffmpegSettings.defaultHelp	Để trống đường dẫn để dùng FFMPEG_PATH hoặc FFPROBE_PATH từ môi trường, sau đó đến tệp thực thi đi kèm. Thay đổi có hiệu lực ngay.
 ffmpegSettings.unavailable	Cài đặt FFmpeg chỉ dành cho quản trị viên.
 ffmpegSettings.saveButton	Lưu thay đổi
+ffmpegSettings.detected	Đã phát hiện %@
 searchIndexSettings.navigationTitle	Chỉ mục tìm kiếm
 searchIndexSettings.subtitle	Loại trừ các đường dẫn khỏi việc lập chỉ mục nội dung.
 searchIndexSettings.running	Duy trì chỉ mục tìm kiếm
@@ -680,7 +681,6 @@ permissions.sectionMode	Chế độ
 permissions.numericLabel	Dạng số
 permissions.applyToEnclosed	Áp dụng cho các mục bên trong
 permissions.applyPermissions	Áp dụng quyền
-permissions.sectionOwnership	Quyền sở hữu
 permissions.fieldOwner	Chủ sở hữu
 permissions.fieldGroup	Nhóm
 permissions.ownershipNote	Đổi quyền sở hữu thường cần quyền root hoặc quản trị trên máy chủ.
@@ -884,6 +884,7 @@ apiTokens.newButton	Token mới
 apiTokens.limitReached	Bạn đã đạt giới hạn %lld token. Hãy thu hồi một token để tạo token khác.
 apiTokens.scopeRead	Chỉ đọc
 apiTokens.scopeWrite	Đọc và ghi
+apiTokens.scopeWriteWarning	Token đọc và ghi có thể tạo, thay đổi và xóa tệp bằng quyền truy cập của bạn. Hãy giữ bí mật.
 apiTokens.created	Đã tạo %@
 apiTokens.lastUsed	Dùng lần cuối %@
 apiTokens.lastUsedFrom	Dùng lần cuối %1$@ từ %2$@
@@ -899,6 +900,8 @@ apiTokens.fieldName	Tên
 apiTokens.namePlaceholder	Ví dụ: tập lệnh sao lưu
 apiTokens.fieldAccess	Quyền truy cập
 apiTokens.fieldExpiry	Hết hạn
+apiTokens.fieldLastUsed	Dùng lần cuối
+apiTokens.fieldCreated	Đã tạo
 apiTokens.expiry30	Sau 30 ngày
 apiTokens.expiry90	Sau 90 ngày
 apiTokens.expiryYear	Sau 1 năm
@@ -1359,6 +1362,8 @@ login.schemeHttpDetail	Không mã hóa, chỉ mạng cục bộ
 login.schemeAccessibility	Loại kết nối
 login.continueButton	Tiếp tục
 apiTokens.badgeExpired	Đã hết hạn
+apiTokens.badgeExpiresSoon	Sắp hết hạn
+apiTokens.badgeActive	Đang hoạt động
 common.decrease	Giảm
 common.increase	Tăng
 common.moreInfo	Thêm thông tin
@@ -1492,6 +1497,9 @@ macSettings.anotherServer	Máy chủ khác
 macSettings.anotherServerDetail	Nhập địa chỉ máy chủ
 login.errorAccountAlreadyAdded	Bạn đã đăng nhập với tên %@. Hãy chuyển sang tài khoản đó.
 common.saveFailed	Không thể lưu. Hãy thử lại.
+common.saveFailedTitle	Không thể lưu
+common.loadFailedTitle	Không thể tải
+common.unavailableTitle	Quyền bị từ chối
 dialog.keepFiles	Giữ các tệp
 dialog.staySignedIn	Giữ trạng thái đăng nhập
 error.serverCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy. Hãy đăng xuất rồi đăng nhập lại để xem xét.
@@ -1516,3 +1524,10 @@ settings.serverOlderNote	Máy chủ này cũ hơn mức ứng dụng mong đợi
 excludedPaths.newPath	Thêm đường dẫn mới
 common.defaultValue	Mặc định: %@
 settings.otherAccounts#other	%lld tài khoản khác
+browse.searchEverywhereTitle	Không có ở đây?
+browse.searchEverywhereSubtitle	Tìm “%@” trong mọi thư mục
+transfers.title	Truyền tệp
+transfers.downloads	Tải xuống
+transfers.retryAllFailed	Thử lại tất cả mục lỗi
+textPreview.saveFailedTitle	Không thể lưu
+textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.

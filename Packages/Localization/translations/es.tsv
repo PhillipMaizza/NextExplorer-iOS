@@ -263,7 +263,7 @@ shared.metaDownloads	Descargas
 shared.metaReceived	Recibido
 shared.expiredFooter	Este enlace dejó de funcionar el %@. Elige una nueva fecha para recuperarlo.
 shared.controlsShare	%@ controla este enlace compartido.
-shared.listFooter	Toca un enlace compartido para ver todo sobre él. El botón de enlace copia sin abrir.
+shared.listFooter	Toca un enlace compartido para ver todo sobre él.\nEl botón de enlace copia sin abrir.
 shared.publicLink	Enlace público
 shared.people	Personas
 shared.canEdit	puede editar
@@ -490,7 +490,6 @@ permissions.sectionMode	Modo
 permissions.numericLabel	Numérico
 permissions.applyToEnclosed	Aplicar a los elementos incluidos
 permissions.applyPermissions	Aplicar permisos
-permissions.sectionOwnership	Propiedad
 permissions.fieldOwner	Propietario
 permissions.fieldGroup	Grupo
 permissions.ownershipNote	Cambiar la propiedad suele requerir privilegios de root o de administrador en el servidor.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Guardar cambios
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Elija los ejecutables de FFmpeg y FFprobe usados para las miniaturas y los metadatos de los medios.
 ffmpegSettings.containerPathHelp	Indique rutas absolutas visibles dentro del contenedor de la aplicación. Para usar los binarios del anfitrión, móntelos antes en el contenedor.
-ffmpegSettings.ffmpegPath	Ruta del ejecutable FFmpeg
-ffmpegSettings.ffprobePath	Ruta del ejecutable FFprobe
+ffmpegSettings.ffmpegPath	Ruta del ejecutable
+ffmpegSettings.ffprobePath	Ruta del ejecutable
 ffmpegSettings.invalid	Ambas rutas deben ser rutas absolutas del contenedor y empezar por /.
 ffmpegSettings.defaultHelp	Deje una ruta vacía para usar FFMPEG_PATH o FFPROBE_PATH del entorno y después el ejecutable incluido. Los cambios se aplican de inmediato.
 ffmpegSettings.unavailable	Los ajustes de FFmpeg solo están disponibles para administradores.
 ffmpegSettings.saveButton	Guardar cambios
+ffmpegSettings.detected	Detectado %@
 searchIndexSettings.navigationTitle	Índice de búsqueda
 searchIndexSettings.subtitle	Excluir rutas de la indexación de contenido.
 searchIndexSettings.running	Mantener un índice de búsqueda
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Nunca
 apiTokens.expiryYear	En 1 año
 apiTokens.fieldAccess	Acceso
 apiTokens.fieldExpiry	Caduca
+apiTokens.fieldLastUsed	Último uso
+apiTokens.fieldCreated	Creado
 apiTokens.fieldName	Nombre
 apiTokens.fieldPassword	Tu contraseña
 apiTokens.formTitle	Nuevo token de API
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Todo lo que use “%@” dejará de funcionar de inmedia
 apiTokens.revokeTitle	¿Revocar el token?
 apiTokens.scopeRead	Solo lectura
 apiTokens.scopeWrite	Lectura y escritura
+apiTokens.scopeWriteWarning	Un token de lectura y escritura puede crear, cambiar y eliminar archivos con tu acceso. Mantenlo en secreto.
 changePassword.addIntro	Esta cuenta inicia sesión con inicio de sesión único y aún no tiene contraseña. Añade una para iniciar sesión también con tu correo electrónico o nombre de usuario.
 changePassword.addNavigationTitle	Añadir contraseña
 changePassword.addSubmitButton	Añadir contraseña
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Sin cifrar, solo redes locales
 login.schemeAccessibility	Tipo de conexión
 login.continueButton	Continuar
 apiTokens.badgeExpired	Caducado
+apiTokens.badgeExpiresSoon	Caduca pronto
+apiTokens.badgeActive	Activo
 common.decrease	Reducir
 common.increase	Aumentar
 common.moreInfo	Más información
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	Otro servidor
 macSettings.anotherServerDetail	Introduce la dirección de un servidor
 login.errorAccountAlreadyAdded	Ya has iniciado sesión como %@. Cambia a esa cuenta.
 common.saveFailed	No se pudo guardar. Inténtalo de nuevo.
+common.saveFailedTitle	No se pudo guardar
+common.loadFailedTitle	No se pudo cargar
+common.unavailableTitle	Permiso denegado
 dialog.keepFiles	Conservar archivos
 dialog.staySignedIn	Mantener sesión iniciada
 error.serverCertificateNotTrusted	El certificado de este servidor no es de confianza. Cierra sesión e inicia sesión de nuevo para revisarlo.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Añadir una ruta nueva
 common.defaultValue	Predeterminado: %@
 settings.otherAccounts#one	%lld otra cuenta
 settings.otherAccounts#other	%lld otras cuentas
+browse.searchEverywhereTitle	¿No está aquí?
+browse.searchEverywhereSubtitle	Buscar «%@» en todas las carpetas
+transfers.title	Transferencias
+transfers.downloads	Descargas
+transfers.retryAllFailed	Reintentar todas las fallidas
+textPreview.saveFailedTitle	No se pudo guardar
+textPreview.saveFailedMessage	Tus cambios siguen aquí.

@@ -32,6 +32,7 @@ public struct TrashSettingsView: View {
 
     // MARK: Trash
 
+    @ViewBuilder
     private var trashCard: some View {
         Card(L10n.TrashSettings.trashHeader) {
             DSToggleRow(
@@ -40,33 +41,36 @@ public struct TrashSettingsView: View {
                 icon: IconKit.delete,
                 isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
             )
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.fieldGroupSpacing) {
-                SettingsNumberField(
-                    title: L10n.TrashSettings.retention,
-                    help: L10n.TrashSettings.retentionHelp,
-                    defaultValue: TrashSettings().retentionDays,
-                    text: $store.trashDraft.retentionText.sending(\.retentionChanged)
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.maxPercent,
-                    help: L10n.TrashSettings.maxPercentHelp,
-                    defaultValue: TrashSettings().maxPercent,
-                    text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
-                )
-                SettingsNumberField(
-                    title: L10n.TrashSettings.maxSize,
-                    help: L10n.TrashSettings.maxSizeHelp,
-                    placeholder: L10n.TrashSettings.maxSizeNone,
-                    text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
-                    keyboard: .decimalPad
-                )
-            }
-            .padding(.top, ServerSettingsMetrics.fieldGroupInset)
-            if store.isTrashInvalid {
-                DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
-            }
-            Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
         }
+        Card {
+            SettingsNumberField(
+                title: L10n.TrashSettings.retention,
+                help: L10n.TrashSettings.retentionHelp,
+                defaultValue: TrashSettings().retentionDays,
+                text: $store.trashDraft.retentionText.sending(\.retentionChanged)
+            )
+        }
+        Card {
+            SettingsNumberField(
+                title: L10n.TrashSettings.maxPercent,
+                help: L10n.TrashSettings.maxPercentHelp,
+                defaultValue: TrashSettings().maxPercent,
+                text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
+            )
+        }
+        Card {
+            SettingsNumberField(
+                title: L10n.TrashSettings.maxSize,
+                help: L10n.TrashSettings.maxSizeHelp,
+                placeholder: L10n.TrashSettings.maxSizeNone,
+                text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
+                keyboard: .decimalPad
+            )
+        }
+        if store.isTrashInvalid {
+            DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
+        }
+        Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
     }
 
     // MARK: Versions

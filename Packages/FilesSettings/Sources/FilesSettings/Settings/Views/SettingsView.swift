@@ -158,6 +158,7 @@ public struct SettingsView: View {
             // Title lives in the pinned header (see `PinnedTitleSearchHeader`).
             .navigationTitle("")
             .navigationBarTitleDisplayMode(.inline)
+            .transferRingToolbar()
         #else
             // The Settings window names itself; it has no pinned header.
             .navigationTitle(L10n.Settings.navigationTitle)

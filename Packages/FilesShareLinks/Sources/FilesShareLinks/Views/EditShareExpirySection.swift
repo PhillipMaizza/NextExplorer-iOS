@@ -12,7 +12,6 @@
         static let presetHeight: CGFloat = .size44
         static let chipHorizontalPadding: CGFloat = .space12
         static let chipVerticalPadding: CGFloat = .space8
-        static let compactColumns = 2
     }
 
     /// Expiry as one choice: Never or a preset span, Custom for any other date. The calendar stays
@@ -21,7 +20,6 @@
         @Bindable var store: StoreOf<EditShareFeature>
         @Binding var calendar: DisclosureState
 
-        @Environment(\.screen) private var screen
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
         private static let timeStyle = Date.FormatStyle(date: .omitted, time: .shortened)
@@ -54,28 +52,14 @@
             }
         }
 
-        /// Two by two on iPhone so every language has room; one row where the sheet is wide.
+        /// One scrolling row of chips so every language keeps its full label.
         private var presets: some View {
-            presetGrid(
-                columns: screen.isRegular
-                    ? EditShareFeature.ExpiryPreset.allCases.count
-                    : Constants.compactColumns
-            )
-        }
-
-        private func presetGrid(columns: Int) -> some View {
-            Grid(horizontalSpacing: Constants.presetSpacing, verticalSpacing: Constants.presetSpacing) {
-                let all = EditShareFeature.ExpiryPreset.allCases
-                let rows = stride(from: 0, to: all.count, by: columns).map { Array(all[$0 ..< min(
-                    $0 + columns,
-                    all.count
-                )]) }
-                ForEach(rows.indices, id: \.self) { index in
-                    GridRow {
-                        ForEach(rows[index], id: \.self) { preset($0) }
-                    }
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Constants.presetSpacing) {
+                    ForEach(EditShareFeature.ExpiryPreset.allCases, id: \.self) { preset($0) }
                 }
             }
+            .scrollClipDisabled()
         }
 
         private func preset(_ preset: EditShareFeature.ExpiryPreset) -> some View {
@@ -90,8 +74,8 @@
                     .type(.body2(.semibold), style: isSelected ? .custom(Color.primaryInverted) : .primaryOnSurface)
                     .lineLimit(1)
                     .fixedSize()
-                    .padding(.horizontal, .space8)
-                    .frame(maxWidth: .infinity, minHeight: Constants.presetHeight)
+                    .padding(.horizontal, .space16)
+                    .frame(minHeight: Constants.presetHeight)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                             .fill(isSelected ? Color.accent : Color.backgroundPrimary)

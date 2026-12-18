@@ -20,6 +20,7 @@ public struct TextFilePreviewView: View {
         load: TextLoadState,
         onSave: @escaping (String) -> Void,
         onRetry: @escaping () -> Void,
+        onDownload: (() -> Void)? = nil,
         onDismiss: @escaping () -> Void,
         state: TextPreviewState,
         send: @escaping (TextPreviewAction) -> Void,
@@ -34,6 +35,7 @@ public struct TextFilePreviewView: View {
         self.load = load
         self.onSave = onSave
         self.onRetry = onRetry
+        self.onDownload = onDownload
         self.onDismiss = onDismiss
         self.state = state
         self.send = send
@@ -49,6 +51,7 @@ public struct TextFilePreviewView: View {
     let load: TextLoadState
     let onSave: (String) -> Void
     let onRetry: () -> Void
+    let onDownload: (() -> Void)?
     let onDismiss: () -> Void
     let state: TextPreviewState
     let send: (TextPreviewAction) -> Void
@@ -60,6 +63,14 @@ public struct TextFilePreviewView: View {
 
     private var errorMessage: String? {
         if case let .failed(message) = load {
+            message
+        } else {
+            nil
+        }
+    }
+
+    private var saveFailureMessage: String? {
+        if case let .saveFailed(message) = load {
             message
         } else {
             nil
@@ -141,7 +152,7 @@ public struct TextFilePreviewView: View {
                 }
             }
             .onChange(of: isSaving) { wasSaving, nowSaving in
-                guard wasSaving, !nowSaving, errorMessage == nil else { return }
+                guard wasSaving, !nowSaving, errorMessage == nil, saveFailureMessage == nil else { return }
                 mode = .reading
             }
     }
@@ -164,10 +175,20 @@ public struct TextFilePreviewView: View {
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationBarBackgroundHidden()
                     .toolbar {
-                        ToolbarItem(placement: .topBarTrailing) { editToggleButton }
+                        if saveFailureMessage != nil, let onDownload {
+                            ToolbarItem(placement: .topBarTrailing) {
+                                Menu {
+                                    Button(L10n.Common.download, action: onDownload)
+                                } label: {
+                                    IconKit.moreOptions.foregroundStyle(Color.primaryDS)
+                                }
+                                .accessibilityLabel(L10n.Common.more)
+                            }
+                        }
                         if isHTML {
                             ToolbarItem(placement: .topBarTrailing) { openInBrowserButton }
                         }
+                        ToolbarItem(placement: .topBarTrailing) { editToggleButton }
                         ToolbarItem(placement: .topBarLeading) {
                             Button { requestClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
                                 .accessibilityLabel(L10n.Common.close)
@@ -243,15 +264,29 @@ public struct TextFilePreviewView: View {
             DSSpinner()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            TextDocumentBody(
-                item: item,
-                serverURL: serverURL,
-                kind: kind,
-                content: content,
-                text: editorText,
-                isEditing: isEditing,
-                onEscape: requestClose
-            )
+            VStack(spacing: .space8) {
+                if let saveFailureMessage {
+                    DSNote(
+                        L10n.TextPreview.saveFailedMessage,
+                        kind: .error,
+                        title: L10n.TextPreview.saveFailedTitle,
+                        actionTitle: L10n.Common.retry,
+                        actionStyle: .link,
+                        action: { onSave(currentText) }
+                    )
+                    .padding(.horizontal, .space16)
+                    .accessibilityHint(saveFailureMessage)
+                }
+                TextDocumentBody(
+                    item: item,
+                    serverURL: serverURL,
+                    kind: kind,
+                    content: content,
+                    text: editorText,
+                    isEditing: isEditing,
+                    onEscape: requestClose
+                )
+            }
         }
     }
 }
@@ -304,6 +339,23 @@ public struct TextFilePreviewView: View {
     )
 }
 
+#Preview("Save failed") {
+    TextFilePreviewView(
+        item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
+        serverURL: SampleServer.url,
+        fileName: SampleName.notesText,
+        kind: "txt",
+        content: "Draft text",
+        load: .saveFailed(L10n.Common.saveFailed),
+        onSave: { _ in },
+        onRetry: {},
+        onDownload: {},
+        onDismiss: {},
+        state: TextPreviewState(),
+        send: { _ in }
+    )
+}
+
 #Preview("Error") {
     TextFilePreviewView(
         item: FileItem(name: SampleName.notesText, path: "", dateModified: Date(), size: 0, kind: "txt"),
@@ -324,5 +376,6 @@ public enum TextLoadState: Equatable {
     case idle
     case loading
     case saving
+    case saveFailed(String)
     case failed(String)
 }

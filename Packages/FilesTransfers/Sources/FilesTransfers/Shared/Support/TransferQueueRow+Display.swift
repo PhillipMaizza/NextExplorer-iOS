@@ -46,6 +46,13 @@ extension TransferQueueRow.Status {
         }
     }
 
+    var isPending: Bool {
+        switch self {
+        case .waiting, .running: true
+        case .done, .failed, .blocked: false
+        }
+    }
+
     var nameTint: Color {
         isWaiting ? Color.secondaryDS : Color.primaryDS
     }
@@ -58,6 +65,7 @@ extension TransferQueueRow.Status {
                 label: L10n.Common.done
             )
         case .failed: TransferStatusBadge(icon: IconKit.errorFill, tint: Color.negativeText, label: nil)
+        case .blocked: TransferStatusBadge(icon: IconKit.errorFill, tint: Color.accentText, label: nil)
         case .waiting, .running: nil
         }
     }
@@ -66,7 +74,7 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: [.cancel]
         case .done: [.clear]
-        case .failed: [.retry, .clear]
+        case .failed, .blocked: [.retry, .clear]
         }
     }
 
@@ -74,7 +82,7 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: .cancel
         case .done: nil
-        case .failed: .retry
+        case .failed, .blocked: .retry
         }
     }
 
@@ -82,7 +90,7 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: IconKit.closeCircle
         case .done: IconKit.checkmarkCircleFill
-        case .failed: IconKit.retry
+        case .failed, .blocked: IconKit.retry
         }
     }
 
@@ -90,14 +98,14 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: Color.secondaryDS
         case .done: Color.positive
-        case .failed: Color.accent
+        case .failed, .blocked: Color.accent
         }
     }
 
     var captionText: String? {
         switch self {
         case .waiting: L10n.Uploads.statusWaiting
-        case let .done(text), let .failed(text): text
+        case let .done(text), let .failed(text), let .blocked(text): text
         case .running: nil
         }
     }

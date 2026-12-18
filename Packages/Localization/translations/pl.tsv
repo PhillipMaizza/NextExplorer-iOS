@@ -283,7 +283,7 @@ shared.metaDownloads	Pobrania
 shared.metaReceived	Otrzymano
 shared.expiredFooter	Ten link przestał działać %@. Ustaw nową datę, aby go przywrócić.
 shared.controlsShare	%@ zarządza tym udostępnieniem.
-shared.listFooter	Stuknij udostępnienie, aby zobaczyć wszystko. Przycisk linku kopiuje bez otwierania.
+shared.listFooter	Stuknij udostępnienie, aby zobaczyć wszystko.\nPrzycisk linku kopiuje bez otwierania.
 shared.publicLink	Link publiczny
 shared.people	Osoby
 shared.canEdit	może edytować
@@ -517,7 +517,6 @@ permissions.sectionMode	Tryb
 permissions.numericLabel	Numeryczny
 permissions.applyToEnclosed	Zastosuj do zawartych elementów
 permissions.applyPermissions	Zastosuj uprawnienia
-permissions.sectionOwnership	Własność
 permissions.fieldOwner	Właściciel
 permissions.fieldGroup	Grupa
 permissions.ownershipNote	Zmiana własności zwykle wymaga uprawnień roota lub administratora na serwerze.
@@ -1069,12 +1068,13 @@ uploadSettings.saveButton	Zapisz zmiany
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Wybierz pliki wykonywalne FFmpeg i FFprobe używane do miniatur i metadanych multimediów.
 ffmpegSettings.containerPathHelp	Podaj ścieżki bezwzględne widoczne wewnątrz kontenera aplikacji. Aby użyć plików z hosta, najpierw zamontuj je w kontenerze.
-ffmpegSettings.ffmpegPath	Ścieżka do pliku wykonywalnego FFmpeg
-ffmpegSettings.ffprobePath	Ścieżka do pliku wykonywalnego FFprobe
+ffmpegSettings.ffmpegPath	Ścieżka pliku wykonywalnego
+ffmpegSettings.ffprobePath	Ścieżka pliku wykonywalnego
 ffmpegSettings.invalid	Obie ścieżki muszą być bezwzględnymi ścieżkami kontenera i zaczynać się od /.
 ffmpegSettings.defaultHelp	Pozostaw ścieżkę pustą, aby użyć FFMPEG_PATH lub FFPROBE_PATH ze środowiska, a następnie dołączonego pliku wykonywalnego. Zmiany działają natychmiast.
 ffmpegSettings.unavailable	Ustawienia FFmpeg są dostępne tylko dla administratorów.
 ffmpegSettings.saveButton	Zapisz zmiany
+ffmpegSettings.detected	Wykryto %@
 searchIndexSettings.navigationTitle	Indeks wyszukiwania
 searchIndexSettings.subtitle	Wyklucz ścieżki z indeksowania treści.
 searchIndexSettings.running	Prowadź indeks wyszukiwania
@@ -1267,6 +1267,8 @@ apiTokens.expiryNever	Nigdy
 apiTokens.expiryYear	Za rok
 apiTokens.fieldAccess	Dostęp
 apiTokens.fieldExpiry	Wygasa
+apiTokens.fieldLastUsed	Ostatnio użyty
+apiTokens.fieldCreated	Utworzono
 apiTokens.fieldName	Nazwa
 apiTokens.fieldPassword	Twoje hasło
 apiTokens.formTitle	Nowy token API
@@ -1294,6 +1296,7 @@ apiTokens.revokeMessage	Wszystko, co używa „%@”, natychmiast przestanie dzi
 apiTokens.revokeTitle	Unieważnić token?
 apiTokens.scopeRead	Tylko odczyt
 apiTokens.scopeWrite	Odczyt i zapis
+apiTokens.scopeWriteWarning	Token do odczytu i zapisu może tworzyć, zmieniać i usuwać pliki z Twoimi uprawnieniami. Zachowaj go w tajemnicy.
 changePassword.addIntro	To konto loguje się przez jednokrotne logowanie (SSO) i nie ma jeszcze hasła. Dodaj je, aby móc logować się także adresem e-mail lub nazwą użytkownika.
 changePassword.addNavigationTitle	Dodaj hasło
 changePassword.addSubmitButton	Dodaj hasło
@@ -1540,6 +1543,8 @@ login.schemeHttpDetail	Nieszyfrowane, tylko sieci lokalne
 login.schemeAccessibility	Typ połączenia
 login.continueButton	Dalej
 apiTokens.badgeExpired	Wygasł
+apiTokens.badgeExpiresSoon	Wkrótce wygaśnie
+apiTokens.badgeActive	Aktywny
 common.decrease	Zmniejsz
 common.increase	Zwiększ
 common.moreInfo	Więcej informacji
@@ -1679,6 +1684,9 @@ macSettings.anotherServer	Inny serwer
 macSettings.anotherServerDetail	Wpisz adres serwera
 login.errorAccountAlreadyAdded	Jesteś już zalogowany jako %@. Przełącz się na to konto.
 common.saveFailed	Nie udało się zapisać. Spróbuj ponownie.
+common.saveFailedTitle	Nie udało się zapisać
+common.loadFailedTitle	Nie udało się załadować
+common.unavailableTitle	Odmowa dostępu
 dialog.keepFiles	Zachowaj pliki
 dialog.staySignedIn	Pozostań zalogowany
 error.serverCertificateNotTrusted	Certyfikat tego serwera nie jest zaufany. Wyloguj się i zaloguj ponownie, aby go sprawdzić.
@@ -1706,3 +1714,10 @@ settings.otherAccounts#one	%lld inne konto
 settings.otherAccounts#few	%lld inne konta
 settings.otherAccounts#many	%lld innych kont
 settings.otherAccounts#other	%lld innego konta
+browse.searchEverywhereTitle	Nie tutaj?
+browse.searchEverywhereSubtitle	Szukaj „%@” we wszystkich folderach
+transfers.title	Transfery
+transfers.downloads	Pobieranie
+transfers.retryAllFailed	Ponów wszystkie nieudane
+textPreview.saveFailedTitle	Nie można zapisać
+textPreview.saveFailedMessage	Twoje zmiany nadal tu są.

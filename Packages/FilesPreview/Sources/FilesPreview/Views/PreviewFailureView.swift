@@ -105,8 +105,7 @@ public struct PreviewDownload: Equatable {
                     .multilineTextAlignment(.center)
                     HStack(spacing: .space8) {
                         if let onRetry {
-                            Button(L10n.Common.retry, action: onRetry)
-                                .buttonStyle(.regularDS(.primary))
+                            RetryLinkButton(action: onRetry)
                         }
                         if let onDownload {
                             Button(L10n.Browse.actionDownload, action: onDownload.perform)

@@ -21,7 +21,7 @@ public enum DSSheetHeight {
 ///   after presentation (browse sort).
 /// * **Capped** (`maxHeightFraction` set): tracks every content size change so the sheet grows
 ///   as its content does, up to `maxHeightFraction` of the screen; past that `content`
-///   scrolls under a pinned `footer` and `.large` becomes reachable. For sheets whose content
+///   scrolls above a pinned `footer` and `.large` becomes reachable. For sheets whose content
 ///   changes while open (the upload review list).
 ///
 /// Either way there are no per piece pixel estimates: the rendered content (and footer) is
@@ -42,6 +42,8 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @State private var contentHeight: CGFloat = 0
     @State private var headerHeight: CGFloat = 0
     @State private var footerHeight: CGFloat = 0
+    @State private var bottomInset: CGFloat = 0
+    @State private var viewportHeight: CGFloat = 0
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
     /// so SwiftUI's own keyboard inset can scroll the field back into view.
@@ -82,7 +84,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     /// How tall the scrolling content may be before it has to scroll: the cap less the
     /// always visible header and footer.
     private var contentAllowance: CGFloat? {
-        capHeight.map { max(0, $0 - headerHeight - footerHeight) }
+        capHeight.map { max(0, $0 - headerHeight - footerHeight - bottomInset) }
     }
 
     private var isOverflowing: Bool {
@@ -90,9 +92,13 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         return contentHeight > contentAllowance
     }
 
+    private var isScrollable: Bool {
+        isOverflowing || (viewportHeight > 0 && contentHeight > viewportHeight + Self.changeThreshold)
+    }
+
     private var resolvedHeight: CGFloat {
         let visibleContent = contentAllowance.map { min(contentHeight, $0) } ?? contentHeight
-        return visibleContent + headerHeight + footerHeight
+        return visibleContent + headerHeight + footerHeight + bottomInset
     }
 
     private var hasLargeDetent: Bool {
@@ -124,7 +130,8 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         // window is shorter than it.
         .scrollDisabled(false)
         #else
-        .scrollDisabled(!isOverflowing && !isKeyboardVisible)
+        .scrollDisabled(!isScrollable && !isKeyboardVisible)
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { viewportHeight = $0 }
         #endif
         #if os(iOS)
         .scrollDismissesKeyboard(.interactively)
@@ -140,7 +147,8 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @ViewBuilder
     private var footedContent: some View {
         if hasFooter {
-            measuredContent.safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                measuredContent
                 footer.measuredHeight { footerHeight = $0 }
             }
         } else {
@@ -161,6 +169,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         // A system sheet sizes itself from the detents; a `dsSheet` card has no detents, so it
         // caps its own height (the scroll view would otherwise fill the screen).
         .frame(maxHeight: isCardSheet ? resolvedHeight : nil)
+        .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomInset = $0 }
         #if os(iOS)
             // Down under the home indicator too, or the bottom edge shows a lighter band.
             .background(DSSheetSurface().ignoresSafeArea())

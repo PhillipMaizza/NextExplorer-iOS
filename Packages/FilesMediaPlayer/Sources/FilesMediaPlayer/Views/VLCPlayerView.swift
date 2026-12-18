@@ -98,23 +98,19 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
 
             if controller.status == .failed || stage.isBlockedByClientCertificate {
                 VStack(spacing: .space12) {
-                    IconKit.warning
-                        .iconFrame(.size44)
-                        .foregroundStyle(.white)
-                    Text(
+                    DSNote(
                         stage.isBlockedByClientCertificate
                             ? L10n.Media.clientCertificateUnsupported
-                            : L10n.Archive.openFailed
+                            : L10n.Archive.openFailed,
+                        kind: .error
                     )
-                    .type(.body2(.regular))
-                    .foregroundStyle(.white)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, .space24)
                     if stage.isBlockedByClientCertificate, let onDownload {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()
                     }
                 }
+                .padding(.horizontal, .space16)
+                .environment(\.colorScheme, .dark)
             } else {
                 VLCPlaybackControls(controller: controller) { audioTile }
                     .opacity(stage.areControlsVisible || hasAudioTile ? 1 : 0)

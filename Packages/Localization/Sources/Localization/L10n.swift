@@ -72,7 +72,9 @@ public enum L10n {
         public static var unavailable: String { tr("activityLog.unavailable") }  // "The activity log is only available to administrators."
     }
     public enum ApiTokens {
+        public static var badgeActive: String { tr("apiTokens.badgeActive") }  // "Active"
         public static var badgeExpired: String { tr("apiTokens.badgeExpired") }  // "Expired"
+        public static var badgeExpiresSoon: String { tr("apiTokens.badgeExpiresSoon") }  // "Expires soon"
         public static var copiedToken: String { tr("apiTokens.copiedToken") }  // "Copied"
         public static var copyToken: String { tr("apiTokens.copyToken") }  // "Copy Token"
         public static var createSubmit: String { tr("apiTokens.createSubmit") }  // "Create Token"
@@ -86,7 +88,9 @@ public enum L10n {
         public static var expiryNever: String { tr("apiTokens.expiryNever") }  // "Never"
         public static var expiryYear: String { tr("apiTokens.expiryYear") }  // "In 1 year"
         public static var fieldAccess: String { tr("apiTokens.fieldAccess") }  // "Access"
+        public static var fieldCreated: String { tr("apiTokens.fieldCreated") }  // "Created"
         public static var fieldExpiry: String { tr("apiTokens.fieldExpiry") }  // "Expires"
+        public static var fieldLastUsed: String { tr("apiTokens.fieldLastUsed") }  // "Last used"
         public static var fieldName: String { tr("apiTokens.fieldName") }  // "Name"
         public static var fieldPassword: String { tr("apiTokens.fieldPassword") }  // "Your password"
         public static var formTitle: String { tr("apiTokens.formTitle") }  // "New API Token"
@@ -114,6 +118,7 @@ public enum L10n {
         public static var revokeTitle: String { tr("apiTokens.revokeTitle") }  // "Revoke Token?"
         public static var scopeRead: String { tr("apiTokens.scopeRead") }  // "Read only"
         public static var scopeWrite: String { tr("apiTokens.scopeWrite") }  // "Read and write"
+        public static var scopeWriteWarning: String { tr("apiTokens.scopeWriteWarning") }
     }
     public enum Appearance {
         public static var dark: String { tr("appearance.dark") }  // "Dark"
@@ -241,6 +246,8 @@ public enum L10n {
         public static var scopeEverywhere: String { tr("browse.scopeEverywhere") }  // "Everywhere"
         public static var scopeThisFolder: String { tr("browse.scopeThisFolder") }  // "This Folder"
         public static var searchEverywhere: String { tr("browse.searchEverywhere") }  // "Search everywhere"
+        public static func searchEverywhereSubtitle(_ a0: CVarArg) -> String { tr("browse.searchEverywhereSubtitle", a0) }
+        public static var searchEverywhereTitle: String { tr("browse.searchEverywhereTitle") }  // "Not here?"
         public static var searchFailed: String { tr("browse.searchFailed") }  // "Couldn't search. Check your connection and try again."
         public static func searchFirstOnly(_ a0: CVarArg) -> String { tr("browse.searchFirstOnly", a0) }
         public static var searchInspectorTip: String { tr("browse.searchInspectorTip") }  // "Select a result to see where it is and how it matched."
@@ -331,6 +338,7 @@ public enum L10n {
         public static var download: String { tr("common.download") }  // "Download"
         public static var edit: String { tr("common.edit") }  // "Edit"
         public static var increase: String { tr("common.increase") }  // "Increase"
+        public static var loadFailedTitle: String { tr("common.loadFailedTitle") }  // "Couldn't load"
         public static var loading: String { tr("common.loading") }  // "Loading…"
         public static var minimize: String { tr("common.minimize") }  // "Minimize"
         public static var more: String { tr("common.more") }  // "More"
@@ -347,11 +355,13 @@ public enum L10n {
         public static var retryFailed: String { tr("common.retryFailed") }  // "Retry Failed"
         public static var save: String { tr("common.save") }  // "Save"
         public static var saveFailed: String { tr("common.saveFailed") }  // "Couldn't save. Try again."
+        public static var saveFailedTitle: String { tr("common.saveFailedTitle") }  // "Couldn't save"
         public static var search: String { tr("common.search") }  // "Search"
         public static var select: String { tr("common.select") }  // "Select"
         public static func selectedCount(_ a0: CVarArg) -> String { tr("common.selectedCount", a0) }
         public static var share: String { tr("common.share") }  // "Share"
         public static var sort: String { tr("common.sort") }  // "Sort"
+        public static var unavailableTitle: String { tr("common.unavailableTitle") }  // "Permission denied"
     }
     public enum CreateShare {
         public static var accessCanDownload: String { tr("createShare.accessCanDownload") }  // "Can download"
@@ -571,10 +581,12 @@ public enum L10n {
     public enum FfmpegSettings {
         public static var containerPathHelp: String { tr("ffmpegSettings.containerPathHelp") }
         public static var defaultHelp: String { tr("ffmpegSettings.defaultHelp") }
-        public static var ffmpegPath: String { tr("ffmpegSettings.ffmpegPath") }  // "FFmpeg Executable Path"
+        public static func detected(_ a0: CVarArg) -> String { tr("ffmpegSettings.detected", a0) }
+        public static var ffmpegPath: String { tr("ffmpegSettings.ffmpegPath") }  // "Executable path"
         public static var ffmpegPlaceholder: String { tr("ffmpegSettings.ffmpegPlaceholder") }  // "/usr/local/bin/ffmpeg"
-        public static var ffprobePath: String { tr("ffmpegSettings.ffprobePath") }  // "FFprobe Executable Path"
+        public static var ffprobePath: String { tr("ffmpegSettings.ffprobePath") }  // "Executable path"
         public static var ffprobePlaceholder: String { tr("ffmpegSettings.ffprobePlaceholder") }  // "/usr/local/bin/ffprobe"
+        public static var ffprobeTitle: String { tr("ffmpegSettings.ffprobeTitle") }  // "FFprobe"
         public static var invalid: String { tr("ffmpegSettings.invalid") }
         public static var navigationTitle: String { tr("ffmpegSettings.navigationTitle") }  // "FFmpeg"
         public static var saveButton: String { tr("ffmpegSettings.saveButton") }  // "Save Changes"
@@ -930,7 +942,6 @@ public enum L10n {
         public static var scopeOthers: String { tr("permissions.scopeOthers") }  // "Others"
         public static var scopeOwner: String { tr("permissions.scopeOwner") }  // "Owner"
         public static var sectionMode: String { tr("permissions.sectionMode") }  // "Mode"
-        public static var sectionOwnership: String { tr("permissions.sectionOwnership") }  // "Ownership"
         public static var title: String { tr("permissions.title") }  // "Permissions"
         public static func titleFor(_ a0: CVarArg) -> String { tr("permissions.titleFor", a0) }
     }
@@ -1317,6 +1328,8 @@ public enum L10n {
         public static func conflictTitle(_ a0: CVarArg) -> String { tr("textPreview.conflictTitle", a0) }
         public static var dontSave: String { tr("textPreview.dontSave") }  // "Don't Save"
         public static var loadFailed: String { tr("textPreview.loadFailed") }
+        public static var saveFailedMessage: String { tr("textPreview.saveFailedMessage") }  // "Your changes are still here."
+        public static var saveFailedTitle: String { tr("textPreview.saveFailedTitle") }  // "Couldn't save"
         public static var saved: String { tr("textPreview.saved") }  // "Saved"
         public static var unsavedMessage: String { tr("textPreview.unsavedMessage") }  // "Your changes are lost if you don't save them."
         public static func unsavedTitle(_ a0: CVarArg) -> String { tr("textPreview.unsavedTitle", a0) }
@@ -1351,6 +1364,11 @@ public enum L10n {
         public static var pending: String { tr("tipJar.pending") }  // "Waiting for approval. You'll be charged once it's approved."
         public static var title: String { tr("tipJar.title") }  // "Buy me a coffee"
         public static var toastThanks: String { tr("tipJar.toastThanks") }  // "Thank you for supporting the project! 🙏"
+    }
+    public enum Transfers {
+        public static var downloads: String { tr("transfers.downloads") }  // "Downloads"
+        public static var retryAllFailed: String { tr("transfers.retryAllFailed") }  // "Retry all failed"
+        public static var title: String { tr("transfers.title") }  // "Transfers"
     }
     public enum Trash {
         public static var columnDeletedBy: String { tr("trash.columnDeletedBy") }  // "Deleted By"

@@ -263,7 +263,7 @@ shared.metaDownloads	Téléchargements
 shared.metaReceived	Reçu
 shared.expiredFooter	Ce lien ne fonctionne plus depuis le %@. Choisissez une nouvelle date pour le réactiver.
 shared.controlsShare	%@ gère ce partage.
-shared.listFooter	Touchez un partage pour tout voir. Le bouton de lien copie sans ouvrir.
+shared.listFooter	Touchez un partage pour tout voir.\nLe bouton de lien copie sans ouvrir.
 shared.publicLink	Lien public
 shared.people	Personnes
 shared.canEdit	peut modifier
@@ -491,7 +491,6 @@ permissions.sectionMode	Mode
 permissions.numericLabel	Numérique
 permissions.applyToEnclosed	Appliquer aux éléments contenus
 permissions.applyPermissions	Appliquer les autorisations
-permissions.sectionOwnership	Propriété
 permissions.fieldOwner	Propriétaire
 permissions.fieldGroup	Groupe
 permissions.ownershipNote	Changer la propriété nécessite généralement des privilèges root ou administrateur sur le serveur.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Enregistrer les modifications
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Choisissez les exécutables FFmpeg et FFprobe utilisés pour les aperçus et les métadonnées des médias.
 ffmpegSettings.containerPathHelp	Indiquez des chemins absolus visibles à l'intérieur du conteneur de l'application. Pour utiliser les binaires de l'hôte, montez-les d'abord dans le conteneur.
-ffmpegSettings.ffmpegPath	Chemin de l'exécutable FFmpeg
-ffmpegSettings.ffprobePath	Chemin de l'exécutable FFprobe
+ffmpegSettings.ffmpegPath	Chemin de l’exécutable
+ffmpegSettings.ffprobePath	Chemin de l’exécutable
 ffmpegSettings.invalid	Les deux chemins doivent être des chemins absolus du conteneur, commençant par /.
 ffmpegSettings.defaultHelp	Laissez un chemin vide pour utiliser FFMPEG_PATH ou FFPROBE_PATH de l'environnement, puis l'exécutable fourni. Les changements s'appliquent immédiatement.
 ffmpegSettings.unavailable	Les réglages FFmpeg sont réservés aux administrateurs.
 ffmpegSettings.saveButton	Enregistrer les modifications
+ffmpegSettings.detected	Détecté : %@
 searchIndexSettings.navigationTitle	Index de recherche
 searchIndexSettings.subtitle	Exclure des chemins de l'indexation du contenu.
 searchIndexSettings.running	Tenir un index de recherche
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Jamais
 apiTokens.expiryYear	Dans 1 an
 apiTokens.fieldAccess	Accès
 apiTokens.fieldExpiry	Expire
+apiTokens.fieldLastUsed	Dernière utilisation
+apiTokens.fieldCreated	Créé
 apiTokens.fieldName	Nom
 apiTokens.fieldPassword	Votre mot de passe
 apiTokens.formTitle	Nouveau jeton d'API
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Tout ce qui utilise « %@ » cessera de fonctionner im
 apiTokens.revokeTitle	Révoquer le jeton ?
 apiTokens.scopeRead	Lecture seule
 apiTokens.scopeWrite	Lecture et écriture
+apiTokens.scopeWriteWarning	Un jeton en lecture et écriture peut créer, modifier et supprimer des fichiers avec votre accès. Gardez-le secret.
 changePassword.addIntro	Ce compte se connecte avec l'authentification unique et n'a pas encore de mot de passe. Ajoutez-en un pour vous connecter aussi avec votre adresse e-mail ou votre nom d'utilisateur.
 changePassword.addNavigationTitle	Ajouter un mot de passe
 changePassword.addSubmitButton	Ajouter un mot de passe
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Non chiffré, réseaux locaux uniquement
 login.schemeAccessibility	Type de connexion
 login.continueButton	Continuer
 apiTokens.badgeExpired	Expiré
+apiTokens.badgeExpiresSoon	Expire bientôt
+apiTokens.badgeActive	Actif
 common.decrease	Diminuer
 common.increase	Augmenter
 common.moreInfo	Plus d’infos
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	Autre serveur
 macSettings.anotherServerDetail	Saisissez l’adresse d’un serveur
 login.errorAccountAlreadyAdded	Vous êtes déjà connecté en tant que %@. Passez plutôt à ce compte.
 common.saveFailed	Impossible d’enregistrer. Réessayez.
+common.saveFailedTitle	Enregistrement impossible
+common.loadFailedTitle	Chargement impossible
+common.unavailableTitle	Autorisation refusée
 dialog.keepFiles	Garder les fichiers
 dialog.staySignedIn	Rester connecté
 error.serverCertificateNotTrusted	Le certificat de ce serveur n'est pas approuvé. Déconnectez-vous puis reconnectez-vous pour l'examiner.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Ajouter un nouveau chemin
 common.defaultValue	Par défaut : %@
 settings.otherAccounts#one	%lld autre compte
 settings.otherAccounts#other	%lld autres comptes
+browse.searchEverywhereTitle	Pas ici ?
+browse.searchEverywhereSubtitle	Rechercher « %@ » dans tous les dossiers
+transfers.title	Transferts
+transfers.downloads	Téléchargements
+transfers.retryAllFailed	Réessayer tous les échecs
+textPreview.saveFailedTitle	Enregistrement impossible
+textPreview.saveFailedMessage	Vos modifications sont toujours là.

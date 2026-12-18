@@ -338,7 +338,7 @@ shared.metaDownloads	التنزيلات
 shared.metaReceived	تم الاستلام
 shared.expiredFooter	توقف هذا الرابط عن العمل في %@. عيّن تاريخًا جديدًا لإعادته.
 shared.controlsShare	يتحكم %@ في هذه المشاركة.
-shared.listFooter	اضغط على مشاركة لرؤية كل تفاصيلها. زر الرابط ينسخ دون فتح.
+shared.listFooter	اضغط على مشاركة لرؤية كل تفاصيلها.\nزر الرابط ينسخ دون فتح.
 shared.publicLink	رابط عام
 shared.people	أشخاص
 shared.canEdit	يمكنه التعديل
@@ -543,7 +543,6 @@ permissions.sectionMode	الوضع
 permissions.numericLabel	رقمي
 permissions.applyToEnclosed	تطبيق على العناصر المضمّنة
 permissions.applyPermissions	تطبيق الأذونات
-permissions.sectionOwnership	الملكية
 permissions.fieldOwner	المالك
 permissions.fieldGroup	المجموعة
 permissions.ownershipNote	عادةً ما يتطلب تغيير الملكية صلاحيات الجذر أو المسؤول على الخادم.
@@ -1109,12 +1108,13 @@ uploadSettings.saveButton	حفظ التغييرات
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	اختر الملفين التنفيذيين FFmpeg وFFprobe المستخدمين لمعاينة الوسائط وبياناتها الوصفية.
 ffmpegSettings.containerPathHelp	أدخل مسارات مطلقة ظاهرة داخل حاوية التطبيق. لاستخدام ملفات تنفيذية من المضيف، اربطها بالحاوية أولًا.
-ffmpegSettings.ffmpegPath	مسار الملف التنفيذي FFmpeg
-ffmpegSettings.ffprobePath	مسار الملف التنفيذي FFprobe
+ffmpegSettings.ffmpegPath	مسار الملف التنفيذي
+ffmpegSettings.ffprobePath	مسار الملف التنفيذي
 ffmpegSettings.invalid	يجب أن يكون المساران مسارين مطلقين داخل الحاوية يبدآن بـ /.
 ffmpegSettings.defaultHelp	اترك المسار فارغًا لاستخدام FFMPEG_PATH أو FFPROBE_PATH من البيئة، ثم الملف التنفيذي المضمّن. تُطبَّق التغييرات فورًا.
 ffmpegSettings.unavailable	إعدادات FFmpeg متاحة للمشرفين فقط.
 ffmpegSettings.saveButton	حفظ التغييرات
+ffmpegSettings.detected	تم الكشف عن %@
 searchIndexSettings.navigationTitle	فهرس البحث
 searchIndexSettings.subtitle	استبعد مسارات من فهرسة المحتوى.
 searchIndexSettings.running	صيانة فهرس بحث
@@ -1307,6 +1307,8 @@ apiTokens.expiryNever	أبدًا
 apiTokens.expiryYear	بعد سنة واحدة
 apiTokens.fieldAccess	الوصول
 apiTokens.fieldExpiry	تنتهي الصلاحية
+apiTokens.fieldLastUsed	آخر استخدام
+apiTokens.fieldCreated	تاريخ الإنشاء
 apiTokens.fieldName	الاسم
 apiTokens.fieldPassword	كلمة السر الخاصة بك
 apiTokens.formTitle	رمز API جديد
@@ -1334,6 +1336,7 @@ apiTokens.revokeMessage	سيتوقف كل ما يستخدم ‏«%@» عن ال�
 apiTokens.revokeTitle	إبطال الرمز؟
 apiTokens.scopeRead	قراءة فقط
 apiTokens.scopeWrite	قراءة وكتابة
+apiTokens.scopeWriteWarning	يمكن لرمز القراءة والكتابة إنشاء الملفات وتغييرها وحذفها بصلاحياتك. أبقِه سرياً.
 changePassword.addIntro	يسجّل هذا الحساب الدخول عبر تسجيل الدخول الموحّد وليس له كلمة سر بعد. أضف واحدة لتسجيل الدخول أيضًا باستخدام بريدك الإلكتروني أو اسم المستخدم.
 changePassword.addNavigationTitle	إضافة كلمة سر
 changePassword.addSubmitButton	إضافة كلمة سر
@@ -1616,6 +1619,8 @@ login.schemeHttpDetail	غير مشفّر، للشبكات المحلية فقط
 login.schemeAccessibility	نوع الاتصال
 login.continueButton	متابعة
 apiTokens.badgeExpired	انتهت صلاحيته
+apiTokens.badgeExpiresSoon	ينتهي قريبًا
+apiTokens.badgeActive	نشط
 common.decrease	تقليل
 common.increase	زيادة
 common.moreInfo	مزيد من المعلومات
@@ -1759,6 +1764,9 @@ macSettings.anotherServer	خادم آخر
 macSettings.anotherServerDetail	أدخل عنوان خادم
 login.errorAccountAlreadyAdded	أنت مسجّل الدخول بالفعل باسم %@. انتقل إلى ذلك الحساب بدلًا من ذلك.
 common.saveFailed	تعذّر الحفظ. حاول مرة أخرى.
+common.saveFailedTitle	تعذّر الحفظ
+common.loadFailedTitle	تعذر التحميل
+common.unavailableTitle	تم رفض الإذن
 dialog.keepFiles	احتفظ بالملفات
 dialog.staySignedIn	ابقَ مسجّلاً الدخول
 error.serverCertificateNotTrusted	شهادة هذا الخادم غير موثوقة. سجّل الخروج ثم سجّل الدخول مرة أخرى لمراجعتها.
@@ -1788,3 +1796,10 @@ settings.otherAccounts#two	%lld حسابان آخران
 settings.otherAccounts#few	%lld حسابات أخرى
 settings.otherAccounts#many	%lld حسابًا آخر
 settings.otherAccounts#other	%lld حساب آخر
+browse.searchEverywhereTitle	ليس هنا؟
+browse.searchEverywhereSubtitle	ابحث في كل المجلدات عن «%@»
+transfers.title	عمليات النقل
+transfers.downloads	التنزيلات
+transfers.retryAllFailed	إعادة محاولة كل ما فشل
+textPreview.saveFailedTitle	تعذر الحفظ
+textPreview.saveFailedMessage	تغييراتك ما زالت هنا.

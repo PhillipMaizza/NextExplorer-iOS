@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import NXTFoundation
 import SampleData
 import SwiftUI
 
@@ -33,6 +34,34 @@ enum APITokenDates {
         guard let iso, let date = parse(iso) else { return false }
         return date <= now
     }
+
+    static let expiresSoonWindow: TimeInterval = 7 * .day
+
+    enum Status: Equatable {
+        case active, expiresSoon, expired
+
+        var title: String {
+            switch self {
+            case .active: L10n.ApiTokens.badgeActive
+            case .expiresSoon: L10n.ApiTokens.badgeExpiresSoon
+            case .expired: L10n.ApiTokens.badgeExpired
+            }
+        }
+
+        var tone: DSChip.Tone {
+            switch self {
+            case .active: .green
+            case .expiresSoon: .amber
+            case .expired: .red
+            }
+        }
+    }
+
+    static func status(_ iso: String?, now: Date) -> Status {
+        guard let iso, let date = parse(iso) else { return .active }
+        if date <= now { return .expired }
+        return date.timeIntervalSince(now) <= expiresSoonWindow ? .expiresSoon : .active
+    }
 }
 
 public struct APITokensView: View {
@@ -49,8 +78,13 @@ public struct APITokensView: View {
                 case .loading:
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
-                    DSNote(message, kind: .error)
-                    RetryLinkButton { store.send(.retryButtonTapped) }
+                    EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                    } detail: {
+                        GuideBody(message)
+                        GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
+                            .padding(.top, .space4)
+                    }
                 case .loaded:
                     loadedContent
                 }
@@ -63,8 +97,13 @@ public struct APITokensView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !store.tokens.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
                     InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+                    Button { store.send(.newTokenButtonTapped) } label: {
+                        IconKit.plus.foregroundStyle(Color.primaryDS)
+                    }
+                    .disabled(store.hasReachedLimit || store.isWorking)
+                    .accessibilityLabel(L10n.ApiTokens.newButton)
                 }
             }
         }
@@ -101,13 +140,6 @@ public struct APITokensView: View {
             Text(L10n.ApiTokens.limitReached(APITokenLimits.maxTokensPerAccount))
                 .type(.body3(.regular), style: .secondary)
         }
-        if !store.tokens.isEmpty {
-            DSButton(L10n.ApiTokens.newButton, style: .primary) {
-                store.send(.newTokenButtonTapped)
-            }
-            .disabled(store.hasReachedLimit || store.isWorking)
-            .formActionAlignment()
-        }
     }
 }
 
@@ -119,35 +151,50 @@ private struct APITokenRow: View {
 
     var body: some View {
         Card {
-            HStack(alignment: .top, spacing: .space8) {
+            HStack(alignment: .center, spacing: .space12) {
+                IconKit.key
+                    .resizable()
+                    .scaledToFit()
+                    .regularSquare(.iconSmall)
+                    .foregroundStyle(Color.accent)
+                    .frame(width: .size36, height: .size36)
+                    .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent.opacity(0.12)))
+                    .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: .space4) {
                     Text(token.name).type(.body2(.semibold), style: .primaryOnSurface)
-                    Text(token.scope.title).type(.body3(.regular), style: .secondary)
-                    ForEach(detailLines, id: \.self) { line in
-                        Text(line).type(.body3(.regular), style: .secondary)
-                    }
+                    let status = token.status(now: now)
+                    DSChip(text: status.title, tone: status.tone, size: .small)
                 }
                 Spacer(minLength: 0)
-                expiryText
                 Menu {
                     Button(L10n.ApiTokens.renameAction, action: onRename)
                     Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
                 } label: {
-                    IconKit.moreOptions.accessibilityLabel(L10n.ApiTokens.menuAccessibilityLabel(token.name))
+                    IconKit.moreOptions.foregroundStyle(Color.primaryDS)
+                        .frame(width: .size44, height: .size44)
+                        .background(Color.backgroundPrimary, in: Circle())
+                        .accessibilityLabel(L10n.ApiTokens.menuAccessibilityLabel(token.name))
+                }
+            }
+            Grid(alignment: .leading, horizontalSpacing: .space16, verticalSpacing: .space12) {
+                GridRow {
+                    detailCell(L10n.ApiTokens.fieldAccess, token.scope.title)
+                    detailCell(L10n.ApiTokens.fieldExpiry, token.expiresValue)
+                }
+                GridRow {
+                    detailCell(L10n.ApiTokens.fieldCreated, token.createdValue)
+                    detailCell(L10n.ApiTokens.fieldLastUsed, token.lastUsedValue)
                 }
             }
         }
     }
 
-    private var expiryText: some View {
-        Text(token.expiryLine(now: now))
-            .type(.body3(.regular), style: .link)
-            .foregroundStyle(token.isExpired(now: now) ? Color.negativeText : Color.accentText)
-            .multilineTextAlignment(.trailing)
-    }
-
-    private var detailLines: [String] {
-        [token.createdLine, token.usageLine].compactMap(\.self)
+    private func detailCell(_ title: String, _ value: String) -> some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(title).type(.body3(.regular), style: .secondary)
+            Text(value).type(.body2(.regular), style: .primaryOnSurface)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 

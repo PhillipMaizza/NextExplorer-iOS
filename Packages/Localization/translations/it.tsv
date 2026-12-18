@@ -263,7 +263,7 @@ shared.metaDownloads	Download
 shared.metaReceived	Ricevuto
 shared.expiredFooter	Questo link ha smesso di funzionare il %@. Imposta una nuova data per riattivarlo.
 shared.controlsShare	%@ gestisce questa condivisione.
-shared.listFooter	Tocca una condivisione per vedere tutto. Il pulsante link copia senza aprire.
+shared.listFooter	Tocca una condivisione per vedere tutto.\nIl pulsante link copia senza aprire.
 shared.publicLink	Link pubblico
 shared.people	Persone
 shared.canEdit	può modificare
@@ -490,7 +490,6 @@ permissions.sectionMode	Modalità
 permissions.numericLabel	Numerico
 permissions.applyToEnclosed	Applica agli elementi contenuti
 permissions.applyPermissions	Applica autorizzazioni
-permissions.sectionOwnership	Proprietà
 permissions.fieldOwner	Proprietario
 permissions.fieldGroup	Gruppo
 permissions.ownershipNote	Cambiare la proprietà di solito richiede privilegi di root o di amministratore sul server.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Salva modifiche
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Scegliere gli eseguibili FFmpeg e FFprobe usati per le anteprime e i metadati dei media.
 ffmpegSettings.containerPathHelp	Indicare percorsi assoluti visibili all'interno del container dell'applicazione. Per usare i binari dell'host, montarli prima nel container.
-ffmpegSettings.ffmpegPath	Percorso dell'eseguibile FFmpeg
-ffmpegSettings.ffprobePath	Percorso dell'eseguibile FFprobe
+ffmpegSettings.ffmpegPath	Percorso dell’eseguibile
+ffmpegSettings.ffprobePath	Percorso dell’eseguibile
 ffmpegSettings.invalid	Entrambi i percorsi devono essere percorsi assoluti del container e iniziare con /.
 ffmpegSettings.defaultHelp	Lasciare un percorso vuoto per usare FFMPEG_PATH o FFPROBE_PATH dall'ambiente e poi l'eseguibile incluso. Le modifiche hanno effetto immediato.
 ffmpegSettings.unavailable	Le impostazioni di FFmpeg sono disponibili solo per gli amministratori.
 ffmpegSettings.saveButton	Salva modifiche
+ffmpegSettings.detected	Rilevato %@
 searchIndexSettings.navigationTitle	Indice di ricerca
 searchIndexSettings.subtitle	Escludere percorsi dall'indicizzazione dei contenuti.
 searchIndexSettings.running	Mantieni un indice di ricerca
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Mai
 apiTokens.expiryYear	Tra 1 anno
 apiTokens.fieldAccess	Accesso
 apiTokens.fieldExpiry	Scade
+apiTokens.fieldLastUsed	Ultimo utilizzo
+apiTokens.fieldCreated	Creato
 apiTokens.fieldName	Nome
 apiTokens.fieldPassword	La tua password
 apiTokens.formTitle	Nuovo token API
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Tutto ciò che usa “%@” smetterà di funzionare subi
 apiTokens.revokeTitle	Revocare il token?
 apiTokens.scopeRead	Sola lettura
 apiTokens.scopeWrite	Lettura e scrittura
+apiTokens.scopeWriteWarning	Un token di lettura e scrittura può creare, modificare ed eliminare file con il tuo accesso. Tienilo segreto.
 changePassword.addIntro	Questo account accede con il single sign-on e non ha ancora una password. Aggiungine una per accedere anche con il tuo indirizzo email o nome utente.
 changePassword.addNavigationTitle	Aggiungi password
 changePassword.addSubmitButton	Aggiungi password
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Non cifrato, solo reti locali
 login.schemeAccessibility	Tipo di connessione
 login.continueButton	Continua
 apiTokens.badgeExpired	Scaduto
+apiTokens.badgeExpiresSoon	In scadenza
+apiTokens.badgeActive	Attivo
 common.decrease	Diminuisci
 common.increase	Aumenta
 common.moreInfo	Altre informazioni
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	Un altro server
 macSettings.anotherServerDetail	Inserisci l’indirizzo di un server
 login.errorAccountAlreadyAdded	Hai già effettuato l’accesso come %@. Passa a quell’account.
 common.saveFailed	Impossibile salvare. Riprova.
+common.saveFailedTitle	Impossibile salvare
+common.loadFailedTitle	Impossibile caricare
+common.unavailableTitle	Permesso negato
 dialog.keepFiles	Mantieni i file
 dialog.staySignedIn	Resta connesso
 error.serverCertificateNotTrusted	Il certificato di questo server non è attendibile. Esci e accedi di nuovo per esaminarlo.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Aggiungi un nuovo percorso
 common.defaultValue	Predefinito: %@
 settings.otherAccounts#one	%lld altro account
 settings.otherAccounts#other	%lld altri account
+browse.searchEverywhereTitle	Non è qui?
+browse.searchEverywhereSubtitle	Cerca “%@” in tutte le cartelle
+transfers.title	Trasferimenti
+transfers.downloads	Download
+transfers.retryAllFailed	Riprova tutti i falliti
+textPreview.saveFailedTitle	Impossibile salvare
+textPreview.saveFailedMessage	Le tue modifiche sono ancora qui.

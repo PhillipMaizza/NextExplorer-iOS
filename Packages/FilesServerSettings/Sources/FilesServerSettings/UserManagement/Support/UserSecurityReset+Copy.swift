@@ -118,7 +118,7 @@ func securityResetAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
         title: reset?.confirmTitle ?? "",
         message: reset.flatMap { $0.confirmMessage(for: store.user.displayLabel) },
         confirmTitle: reset?.actionTitle ?? "",
-        role: .destructive,
+        role: .standard,
         onConfirm: { store.send(.securityResetConfirmed) },
         onDismiss: { store.send(.securityResetCancelled) }
     )

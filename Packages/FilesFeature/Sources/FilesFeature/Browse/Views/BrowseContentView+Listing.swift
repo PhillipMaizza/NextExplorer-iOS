@@ -128,6 +128,7 @@ extension BrowseContentView {
                 uploads: uploadPicker,
                 isGrid: viewModeRaw == BrowseViewMode.grid.rawValue
             ))
+            .transferRingToolbar()
             .toolbar {
                 BrowseCompactToolbar(
                     store: store,

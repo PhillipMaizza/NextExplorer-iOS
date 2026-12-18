@@ -15,7 +15,7 @@ public extension DownloadQueueFeature.State {
         return L10n.DownloadQueue.barTitleMany(remainingCount)
     }
 
-    internal var overallProgress: Double? {
+    var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
         return (Double(completedCount) + (currentJob?.progress ?? .zero)) / Double(jobs.count)
     }
@@ -38,6 +38,19 @@ extension DownloadQueueFeature.State {
                 subtitle: DownloadProgressText.size(of: job, locale: locale)
             )
         }
+    }
+
+    func queueLine(locale: Locale) -> String? {
+        let sizes = jobs.map { job -> (received: Int64, total: Int64) in
+            let total = job.expectedBytes ?? (job.item.isDirectory ? 0 : job.item.size)
+            return (job.status == .completed ? total : job.receivedBytes, total)
+        }
+        return DownloadProgressText.queueLine(
+            received: sizes.reduce(0) { $0 + $1.received },
+            total: sizes.reduce(0) { $0 + $1.total },
+            secondsLeft: currentJob?.estimatedSecondsRemaining,
+            locale: locale
+        )
     }
 
     func queueSummary(locale: Locale) -> TransferQueueSummary {

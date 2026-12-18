@@ -178,3 +178,12 @@ public extension UploadSourceMenu where LeadingActions == EmptyView {
         )
     }
 }
+
+#Preview("Upload menu") {
+    UploadSourceMenu(
+        label: { DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload, style: .primary, size: .large) },
+        leadingActions: { EmptyView() },
+        picker: .constant(nil)
+    )
+    .padding(.space16)
+}

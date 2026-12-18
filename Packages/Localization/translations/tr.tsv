@@ -269,7 +269,7 @@ shared.metaDownloads	İndirmeler
 shared.metaReceived	Alındı
 shared.expiredFooter	Bu bağlantı %@ tarihinde çalışmayı bıraktı. Geri getirmek için yeni bir tarih belirleyin.
 shared.controlsShare	Bu paylaşımı %@ yönetiyor.
-shared.listFooter	Her şeyi görmek için bir paylaşıma dokunun. Bağlantı düğmesi açmadan kopyalar.
+shared.listFooter	Her şeyi görmek için bir paylaşıma dokunun.\nBağlantı düğmesi açmadan kopyalar.
 shared.publicLink	Herkese açık bağlantı
 shared.people	Kişiler
 shared.canEdit	düzenleyebilir
@@ -399,12 +399,13 @@ uploadSettings.unavailable	Yükleme ayarları yalnızca yöneticiler tarafından
 uploadSettings.saveButton	Değişiklikleri Kaydet
 ffmpegSettings.subtitle	Ortam önizlemeleri ve meta veriler için kullanılan FFmpeg ve FFprobe çalıştırılabilir dosyalarını seçin.
 ffmpegSettings.containerPathHelp	Uygulama kapsayıcısının içinde görünen mutlak yolları girin. Ana makinedeki ikili dosyaları kullanmak için önce bunları kapsayıcıya bağlayın.
-ffmpegSettings.ffmpegPath	FFmpeg çalıştırılabilir dosya yolu
-ffmpegSettings.ffprobePath	FFprobe çalıştırılabilir dosya yolu
+ffmpegSettings.ffmpegPath	Çalıştırılabilir dosya yolu
+ffmpegSettings.ffprobePath	Çalıştırılabilir dosya yolu
 ffmpegSettings.invalid	Her iki yol da / ile başlayan mutlak kapsayıcı yolları olmalıdır.
 ffmpegSettings.defaultHelp	Ortamdaki FFMPEG_PATH veya FFPROBE_PATH'i, ardından paketlenmiş çalıştırılabilir dosyayı kullanmak için yolu boş bırakın. Değişiklikler hemen uygulanır.
 ffmpegSettings.unavailable	FFmpeg ayarları yalnızca yöneticiler tarafından kullanılabilir.
 ffmpegSettings.saveButton	Değişiklikleri Kaydet
+ffmpegSettings.detected	Algılandı: %@
 searchIndexSettings.navigationTitle	Arama Dizini
 searchIndexSettings.subtitle	Yolları içerik dizinlemesinin dışında tutun.
 searchIndexSettings.running	Arama dizini tut
@@ -693,7 +694,6 @@ permissions.sectionMode	Mod
 permissions.numericLabel	Sayısal
 permissions.applyToEnclosed	İçindeki öğelere uygula
 permissions.applyPermissions	İzinleri Uygula
-permissions.sectionOwnership	Sahiplik
 permissions.fieldOwner	Sahip
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Sahipliği değiştirmek genellikle sunucuda root veya yönetici ayrıcalıkları gerektirir.
@@ -897,6 +897,7 @@ apiTokens.newButton	Yeni Belirteç
 apiTokens.limitReached	%lld belirteç sınırına ulaştınız. Başka birini oluşturmak için bir tanesini geçersiz kılın.
 apiTokens.scopeRead	Salt okunur
 apiTokens.scopeWrite	Okuma ve yazma
+apiTokens.scopeWriteWarning	Okuma ve yazma belirteci, erişiminizle dosya oluşturabilir, değiştirebilir ve silebilir. Gizli tutun.
 apiTokens.created	Oluşturulma: %@
 apiTokens.lastUsed	Son kullanım: %@
 apiTokens.lastUsedFrom	Son kullanım: %1$@, %2$@ adresinden
@@ -912,6 +913,8 @@ apiTokens.fieldName	Ad
 apiTokens.namePlaceholder	Örneğin yedekleme betiği
 apiTokens.fieldAccess	Erişim
 apiTokens.fieldExpiry	Son kullanma
+apiTokens.fieldLastUsed	Son kullanım
+apiTokens.fieldCreated	Oluşturuldu
 apiTokens.expiry30	30 gün sonra
 apiTokens.expiry90	90 gün sonra
 apiTokens.expiryYear	1 yıl sonra
@@ -1395,6 +1398,8 @@ login.schemeHttpDetail	Şifresiz, yalnızca yerel ağlar
 login.schemeAccessibility	Bağlantı türü
 login.continueButton	Devam
 apiTokens.badgeExpired	Süresi doldu
+apiTokens.badgeExpiresSoon	Yakında sona erecek
+apiTokens.badgeActive	Etkin
 common.decrease	Azalt
 common.increase	Artır
 common.moreInfo	Daha Fazla Bilgi
@@ -1530,6 +1535,9 @@ macSettings.anotherServer	Başka Sunucu
 macSettings.anotherServerDetail	Sunucu adresi girin
 login.errorAccountAlreadyAdded	Zaten %@ olarak oturum açtınız. Bunun yerine o hesaba geçin.
 common.saveFailed	Kaydedilemedi. Tekrar dene.
+common.saveFailedTitle	Kaydedilemedi
+common.loadFailedTitle	Yüklenemedi
+common.unavailableTitle	İzin reddedildi
 dialog.keepFiles	Dosyaları koru
 dialog.staySignedIn	Oturumu açık tut
 error.serverCertificateNotTrusted	Bu sunucunun sertifikası güvenilir değil. İncelemek için oturumu kapatıp yeniden açın.
@@ -1555,3 +1563,10 @@ excludedPaths.newPath	Yeni yol ekle
 common.defaultValue	Varsayılan: %@
 settings.otherAccounts#one	%lld diğer hesap
 settings.otherAccounts#other	%lld diğer hesap
+browse.searchEverywhereTitle	Burada yok mu?
+browse.searchEverywhereSubtitle	Tüm klasörlerde “%@” ara
+transfers.title	Aktarımlar
+transfers.downloads	İndirmeler
+transfers.retryAllFailed	Başarısız olanların tümünü yeniden dene
+textPreview.saveFailedTitle	Kaydedilemedi
+textPreview.saveFailedMessage	Değişiklikleriniz hâlâ burada.

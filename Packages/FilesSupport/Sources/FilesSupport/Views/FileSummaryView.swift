@@ -20,6 +20,8 @@ private enum Constants {
 public struct FileSummaryView<Action: View>: View {
     let item: FileItem
     var message: String?
+    var messageKind: DSNote.Kind
+    var messageAction: (title: String, run: () -> Void)?
     /// When set, an audio file shows its cover art (when its tags carry one) in place of the icon.
     var artworkServerURL: URL?
     @ViewBuilder var action: () -> Action
@@ -27,11 +29,15 @@ public struct FileSummaryView<Action: View>: View {
     public init(
         item: FileItem,
         message: String? = nil,
+        messageKind: DSNote.Kind = .error,
+        messageAction: (title: String, run: () -> Void)? = nil,
         artworkServerURL: URL? = nil,
         @ViewBuilder action: @escaping () -> Action
     ) {
         self.item = item
         self.message = message
+        self.messageKind = messageKind
+        self.messageAction = messageAction
         self.artworkServerURL = artworkServerURL
         self.action = action
     }
@@ -75,7 +81,15 @@ public struct FileSummaryView<Action: View>: View {
             }
 
             if let message {
-                DSNote(message, kind: .error, surface: .text, alignment: .center)
+                DSNote(
+                    message,
+                    kind: messageKind,
+                    surface: messageKind == .info ? .tinted : .text,
+                    alignment: messageKind == .info ? .leading : .center,
+                    actionTitle: messageAction?.title,
+                    actionStyle: .link,
+                    action: messageAction?.run ?? {}
+                )
             }
 
             action()
@@ -97,8 +111,13 @@ public extension FileItem {
 }
 
 public extension FileSummaryView where Action == EmptyView {
-    init(item: FileItem, message: String?) {
-        self.init(item: item, message: message) { EmptyView() }
+    init(
+        item: FileItem,
+        message: String?,
+        messageKind: DSNote.Kind = .error,
+        messageAction: (title: String, run: () -> Void)? = nil
+    ) {
+        self.init(item: item, message: message, messageKind: messageKind, messageAction: messageAction) { EmptyView() }
     }
 }
 

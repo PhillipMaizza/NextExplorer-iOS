@@ -269,7 +269,7 @@ shared.metaDownloads	Lataukset
 shared.metaReceived	Vastaanotettu
 shared.expiredFooter	Tämä linkki lakkasi toimimasta %@. Aseta uusi päivä ottaaksesi sen taas käyttöön.
 shared.controlsShare	%@ hallitsee tätä jakoa.
-shared.listFooter	Napauta jakoa nähdäksesi kaiken siitä. Linkkipainike kopioi avaamatta.
+shared.listFooter	Napauta jakoa nähdäksesi kaiken siitä.\nLinkkipainike kopioi avaamatta.
 shared.publicLink	Julkinen linkki
 shared.people	Ihmiset
 shared.canEdit	voi muokata
@@ -399,12 +399,13 @@ uploadSettings.unavailable	Lähetysasetukset ovat vain ylläpitäjien käytettä
 uploadSettings.saveButton	Tallenna muutokset
 ffmpegSettings.subtitle	Valitse FFmpeg- ja FFprobe-ohjelmat, joita käytetään median esikatseluihin ja metatietoihin.
 ffmpegSettings.containerPathHelp	Anna absoluuttiset polut, jotka näkyvät sovelluksen säiliön sisällä. Jos haluat käyttää isännän ohjelmia, liitä ne ensin säiliöön.
-ffmpegSettings.ffmpegPath	FFmpeg-ohjelman polku
-ffmpegSettings.ffprobePath	FFprobe-ohjelman polku
+ffmpegSettings.ffmpegPath	Suoritettavan tiedoston polku
+ffmpegSettings.ffprobePath	Suoritettavan tiedoston polku
 ffmpegSettings.invalid	Molempien polkujen on oltava absoluuttisia säiliön polkuja, jotka alkavat merkillä /.
 ffmpegSettings.defaultHelp	Jätä polku tyhjäksi, jos haluat käyttää ympäristön muuttujaa FFMPEG_PATH tai FFPROBE_PATH ja sen jälkeen mukana tulevaa ohjelmaa. Muutokset tulevat voimaan heti.
 ffmpegSettings.unavailable	FFmpeg-asetukset ovat vain ylläpitäjien käytettävissä.
 ffmpegSettings.saveButton	Tallenna muutokset
+ffmpegSettings.detected	Havaittu %@
 searchIndexSettings.navigationTitle	Hakuindeksi
 searchIndexSettings.subtitle	Rajaa polkuja pois sisällön indeksoinnista.
 searchIndexSettings.running	Ylläpidä hakuindeksiä
@@ -693,7 +694,6 @@ permissions.sectionMode	Tila
 permissions.numericLabel	Numeerinen
 permissions.applyToEnclosed	Käytä sisällä oleviin kohteisiin
 permissions.applyPermissions	Aseta käyttöoikeudet
-permissions.sectionOwnership	Omistajuus
 permissions.fieldOwner	Omistaja
 permissions.fieldGroup	Ryhmä
 permissions.ownershipNote	Omistajuuden muuttaminen vaatii yleensä root- tai ylläpitäjän oikeudet palvelimella.
@@ -897,6 +897,7 @@ apiTokens.newButton	Uusi tunnus
 apiTokens.limitReached	Olet saavuttanut %lld tunnuksen rajan. Peru yksi luodaksesi toisen.
 apiTokens.scopeRead	Vain luku
 apiTokens.scopeWrite	Luku ja kirjoitus
+apiTokens.scopeWriteWarning	Luku- ja kirjoitustunniste voi luoda, muuttaa ja poistaa tiedostoja käyttöoikeuksillasi. Pidä se salassa.
 apiTokens.created	Luotu %@
 apiTokens.lastUsed	Viimeksi käytetty %@
 apiTokens.lastUsedFrom	Viimeksi käytetty %1$@, osoitteesta %2$@
@@ -912,6 +913,8 @@ apiTokens.fieldName	Nimi
 apiTokens.namePlaceholder	Esimerkiksi varmuuskopiointikomentosarja
 apiTokens.fieldAccess	Käyttöoikeus
 apiTokens.fieldExpiry	Vanhenee
+apiTokens.fieldLastUsed	Viimeksi käytetty
+apiTokens.fieldCreated	Luotu
 apiTokens.expiry30	30 päivän kuluttua
 apiTokens.expiry90	90 päivän kuluttua
 apiTokens.expiryYear	1 vuoden kuluttua
@@ -1395,6 +1398,8 @@ login.schemeHttpDetail	Salaamaton, vain paikallisverkot
 login.schemeAccessibility	Yhteyden tyyppi
 login.continueButton	Jatka
 apiTokens.badgeExpired	Vanhentunut
+apiTokens.badgeExpiresSoon	Vanhenee pian
+apiTokens.badgeActive	Aktiivinen
 common.decrease	Vähennä
 common.increase	Lisää
 common.moreInfo	Lisätietoja
@@ -1530,6 +1535,9 @@ macSettings.anotherServer	Muu palvelin
 macSettings.anotherServerDetail	Anna palvelimen osoite
 login.errorAccountAlreadyAdded	Olet jo kirjautunut tilillä %@. Vaihda siihen tiliin.
 common.saveFailed	Tallennus epäonnistui. Yritä uudelleen.
+common.saveFailedTitle	Tallennus epäonnistui
+common.loadFailedTitle	Lataus epäonnistui
+common.unavailableTitle	Käyttö estetty
 dialog.keepFiles	Säilytä tiedostot
 dialog.staySignedIn	Pysy kirjautuneena
 error.serverCertificateNotTrusted	Tämän palvelimen varmenteeseen ei luoteta. Kirjaudu ulos ja uudelleen sisään tarkistaaksesi sen.
@@ -1555,3 +1563,10 @@ excludedPaths.newPath	Lisää uusi polku
 common.defaultValue	Oletus: %@
 settings.otherAccounts#one	%lld toinen tili
 settings.otherAccounts#other	%lld muuta tiliä
+browse.searchEverywhereTitle	Ei täällä?
+browse.searchEverywhereSubtitle	Hae “%@” kaikista kansioista
+transfers.title	Siirrot
+transfers.downloads	Lataukset
+transfers.retryAllFailed	Yritä kaikkia epäonnistuneita uudelleen
+textPreview.saveFailedTitle	Tallennus epäonnistui
+textPreview.saveFailedMessage	Muutoksesi ovat yhä tallessa tässä.

@@ -25,10 +25,13 @@ public struct VersionedFilesView: View {
             title: L10n.VersionedFiles.navigationTitle,
             subtitle: L10n.VersionedFiles.subtitle,
             unavailableMessage: L10n.VersionedFiles.unavailable,
-            isUnavailable: false,
+            isUnavailable: store.isNoAccess,
             failureMessage: store.phase.errorMessage,
             errorMessage: store.listError,
+            errorTitle: L10n.Common.loadFailedTitle,
             isLoadingFirstTime: store.phase == .loading && store.page == nil,
+            onRefresh: { store.send(.refreshButtonTapped) },
+            isRefreshing: store.isReloading,
             onAppear: { store.send(.onAppear) }
         ) {
             summary
@@ -54,17 +57,15 @@ public struct VersionedFilesView: View {
 
     @ViewBuilder
     private var filtersCard: some View {
-        Card {
-            DSTextField(
-                L10n.Common.search,
-                text: $store.filter.query.sending(\.queryChanged),
-                prompt: Text(L10n.VersionedFiles.searchPlaceholder)
-            )
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .submitLabel(.search)
-            .onSubmit { store.send(.searchSubmitted) }
-        }
+        DSTextField(
+            L10n.Common.search,
+            text: $store.filter.query.sending(\.queryChanged),
+            prompt: Text(L10n.VersionedFiles.searchPlaceholder)
+        )
+        .textInputAutocapitalization(.never)
+        .autocorrectionDisabled()
+        .submitLabel(.search)
+        .onSubmit { store.send(.searchSubmitted) }
         if let zones = store.page?.zones, !zones.isEmpty {
             Card(L10n.VersionedFiles.zone) {
                 ChoiceMenuRow(
@@ -79,10 +80,6 @@ public struct VersionedFilesView: View {
                 }
             }
         }
-        DSButton(L10n.VersionedFiles.refresh, icon: IconKit.retry, style: .secondary, isLoading: store.isReloading) {
-            store.send(.refreshButtonTapped)
-        }
-        .formActionAlignment()
         Card(L10n.VersionedFiles.stateHeader) {
             ChoiceRowList(
                 items: [VersionedFileState?.none] + VersionedFileState.allCases.map { Optional($0) },

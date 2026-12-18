@@ -88,11 +88,7 @@
 
         private var serverRow: some View {
             HStack(spacing: .space12) {
-                if isAddingToKnownServer {
-                    closeButton
-                } else {
-                    backButton
-                }
+                leadingButton
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(branding?.appName ?? host)
                         .type(.body1(.semibold), style: .custom(.onAccent))
@@ -116,10 +112,15 @@
             }
         }
 
-        private var backButton: some View {
-            bandButton(IconKit.back, label: L10n.Common.back, action: onBack)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
-                .keyboardShortcut(.cancelAction)
+        private var leadingButton: some View {
+            let closes = onClose != nil && isAddingToKnownServer && page == .credentials
+            return bandButton(
+                closes ? IconKit.close : IconKit.back,
+                label: closes ? L10n.Common.close : L10n.Common.back,
+                action: closes ? (onClose ?? onBack) : onBack
+            )
+            .accessibilityIdentifier(closes ? "" : AccessibilityIdentifiers.Login.backButton)
+            .keyboardShortcut(.cancelAction)
         }
 
         private func bandButton(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {

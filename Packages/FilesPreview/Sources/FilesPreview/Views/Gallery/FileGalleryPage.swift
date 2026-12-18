@@ -24,6 +24,7 @@
         var barInsets = EdgeInsets()
         let onPlay: () -> Void
         let onOpen: () -> Void
+        var onDownload: (() -> Void)?
         /// Shows or hides the bars, for pages whose own view takes the tap.
         var onToggleBars: () -> Void = {}
 
@@ -58,8 +59,13 @@
                 }
                 .ignoresSafeArea()
             case .unsupported:
-                FileSummaryView(item: item, message: L10n.UnsupportedPreview.cannotOpen)
-                    .ignoresSafeArea()
+                FileSummaryView(
+                    item: item,
+                    message: L10n.UnsupportedPreview.cannotOpen,
+                    messageKind: .info,
+                    messageAction: onDownload.map { (L10n.Common.download, $0) }
+                )
+                .ignoresSafeArea()
             }
         }
 

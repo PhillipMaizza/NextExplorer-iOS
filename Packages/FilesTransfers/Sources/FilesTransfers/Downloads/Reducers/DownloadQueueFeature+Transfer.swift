@@ -171,7 +171,7 @@ extension DownloadQueueFeature {
             do {
                 try await deviceSaver.saveToPhotos(staged, isVideo)
             } catch DeviceSaveError.photosAccessDenied {
-                throw FilesClientError.serverMessage(statusCode: 0, message: L10n.DownloadQueue.photosAccessDenied)
+                throw FilesClientError.forbidden(message: L10n.DownloadQueue.photosAccessDenied)
             } catch is CancellationError {
                 throw CancellationError()
             } catch {

@@ -54,6 +54,7 @@ public struct MainTabView: View {
 
     public var body: some View {
         shell
+            .environment(\.transferRing, transferRing)
             .resolvingScreen()
             .environment(\.layoutSize, layoutSize)
             .onGeometryChange(for: CGSize.self) { $0.size } action: { layoutSize = $0 }
@@ -81,11 +82,7 @@ public struct MainTabView: View {
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .animation(DSMotion.stateFade, value: store.uploads.isBarVisible)
-            .animation(DSMotion.stateFade, value: store.uploads.isActive)
-            .animation(DSMotion.stateFade, value: store.downloadQueue.isBarVisible)
-            .animation(DSMotion.stateFade, value: store.downloadQueue.isActive)
-            .animation(DSMotion.stateFade, value: offlinePhase.shouldShowOfflineBar)
+            .animation(DSMotion.stateFade, value: offlinePhase.isFailure)
             .onOfflinePhaseChange(isInitial: true) { offlinePhase = $0 }
             .animation(DSMotion.stateFade, value: breadcrumbClearance)
             .onChange(of: shouldShowTransferBars) { _, visible in
@@ -99,22 +96,17 @@ public struct MainTabView: View {
                 )
             }
         #else
-            .sheet(item: Binding(
-                get: { store.transfers.transferSheet },
-                set: { store.send(.transfers(.transferSheetPresented($0))) }
-            )) { queue in
-                switch queue {
-                case .uploads:
-                    UploadsView(
-                        store: store.scope(state: \.uploads, action: \.uploads),
-                        close: { store.send(.transfers(.transferSheetPresented(nil))) }
-                    )
-                case .downloads:
-                    DownloadQueueView(
-                        store: store.scope(state: \.downloadQueue, action: \.downloadQueue),
-                        close: { store.send(.transfers(.transferSheetPresented(nil))) }
-                    )
-                }
+            .sheet(isPresented: Binding(
+                get: { store.transfers.transferSheet != nil },
+                set: { if !$0 { store.send(.transfers(.transferSheetPresented(nil))) } }
+            )) {
+                TransfersSheet(
+                    uploads: store.scope(state: \.uploads, action: \.uploads),
+                    downloads: store.scope(state: \.downloadQueue, action: \.downloadQueue),
+                    selected: store.transfers.transferSheet ?? store.transferSheetEntry,
+                    onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
+                    close: { store.send(.transfers(.transferSheetPresented(nil))) }
+                )
             }
         #endif
         #if os(iOS)
@@ -171,14 +163,22 @@ public struct MainTabView: View {
         $uploadBarHeight.withLock { $0 = height }
     }
 
-    /// The floating transfer bars; the Mac shows a toolbar activity button instead.
+    /// Only the offline sync failure floats; progress is the toolbar ring.
     private var shouldShowTransferBars: Bool {
         #if os(macOS)
             false
         #else
-            horizontalSizeClass != .regular
-                && (store.uploads.isBarVisible || store.downloadQueue.isBarVisible || offlinePhase.shouldShowOfflineBar)
+            horizontalSizeClass != .regular && offlinePhase.isFailure
         #endif
+    }
+
+    private var transferRing: TransferRing? {
+        guard horizontalSizeClass != .regular, store.isTransferRingVisible else { return nil }
+        return TransferRing(
+            progress: store.transferRingProgress,
+            hasFailures: store.hasTransferFailures,
+            open: { store.send(.transfers(.transferSheetPresented(store.transferSheetEntry))) }
+        )
     }
 
     @ViewBuilder

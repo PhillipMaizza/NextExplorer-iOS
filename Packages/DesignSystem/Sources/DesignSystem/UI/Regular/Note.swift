@@ -19,12 +19,18 @@ public struct DSNote: View {
         case error
         case warning
         case info
+        case success
     }
 
     public enum Surface: Sendable {
         case tinted
         case plain
         case text
+    }
+
+    public enum ActionStyle: Sendable {
+        case button
+        case link
     }
 
     public enum Alignment: Sendable {
@@ -42,6 +48,7 @@ public struct DSNote: View {
     private let alignment: Alignment
     private let title: String?
     private let icon: Image?
+    private let actionStyle: ActionStyle
     @Environment(\.screen) private var screen
     private let action: (title: String, run: () -> Void)?
 
@@ -53,8 +60,10 @@ public struct DSNote: View {
         title: String? = nil,
         icon: Image? = nil,
         actionTitle: String? = nil,
+        actionStyle: ActionStyle = .button,
         action: @escaping () -> Void = {}
     ) {
+        self.actionStyle = actionStyle
         self.text = text
         self.kind = kind
         self.surface = surface
@@ -90,10 +99,10 @@ public struct DSNote: View {
     }
 
     private func isCentred(_ placement: ActionPlacement) -> Bool {
-        if title == nil, action == nil || placement == .trailing {
+        if placement == .trailing {
             return true
         }
-        return screen.usesPadDesign && placement == .trailing
+        return title == nil && action == nil
     }
 
     private func content(placement: ActionPlacement) -> some View {
@@ -120,11 +129,11 @@ public struct DSNote: View {
                     if screen.usesPadDesign {
                         HStack(spacing: .zero) {
                             Spacer(minLength: .zero)
-                            actionButton(action)
+                            actionButton(action).fixedSize()
                         }
                         .padding(.top, .space12)
                     } else {
-                        actionButton(action)
+                        actionButton(action).fixedSize()
                             .padding(.top, .space4)
                     }
                 }
@@ -132,7 +141,7 @@ public struct DSNote: View {
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
             if let action, placement == .trailing {
                 Spacer(minLength: .space8)
-                actionButton(action)
+                actionButton(action).fixedSize()
             }
         }
         .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
@@ -145,10 +154,18 @@ public struct DSNote: View {
         }
     }
 
+    @ViewBuilder
     private func actionButton(_ action: (title: String, run: () -> Void)) -> some View {
-        Button(action.title, action: action.run)
-            .buttonStyle(.regularDS(.primary, size: .small))
-            .fixedSize()
+        switch actionStyle {
+        case .button:
+            Button(action.title, action: action.run)
+                .buttonStyle(.regularDS(.primary, size: .small))
+        case .link:
+            Button(action: action.run) {
+                Text(action.title).type(.body3(.semibold), style: .link)
+            }
+            .buttonStyle(DSPressableButtonStyle())
+        }
     }
 }
 
@@ -158,6 +175,7 @@ extension DSNote.Kind {
         case .error: IconKit.errorFill
         case .warning: IconKit.warningFill
         case .info: IconKit.infoFill
+        case .success: IconKit.checkmarkCircleFill
         }
     }
 
@@ -165,6 +183,7 @@ extension DSNote.Kind {
         switch self {
         case .error: .negativeText
         case .warning, .info: tint
+        case .success: .positiveText
         }
     }
 
@@ -173,6 +192,7 @@ extension DSNote.Kind {
         case .error: .negative
         case .warning: .attention
         case .info: .regularTagBlue
+        case .success: .positive
         }
     }
 }

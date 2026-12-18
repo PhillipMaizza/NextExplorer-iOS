@@ -170,7 +170,7 @@ struct LoginDiagnosticsSheet: View {
                             Text(L10n.Common.share)
                                 .frame(maxWidth: .infinity, minHeight: .size48)
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.regularDS(.ghost))
                     }
                 }
             }

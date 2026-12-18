@@ -38,4 +38,22 @@ struct APITokenDatesTests {
         #expect(!APITokenDates.isExpired(nil, now: .distantFuture))
         #expect(!APITokenDates.isExpired("soon", now: .distantFuture))
     }
+
+    @Test(arguments: [
+        (-1.0, APITokenDates.Status.expired),
+        (0.0, .expired),
+        (1.0, .expiresSoon),
+        (7 * 86400.0, .expiresSoon),
+        (7 * 86400.0 + 1, .active),
+    ])
+    func aTokenExpiresSoonInItsLastSevenDays(offset: TimeInterval, expected: APITokenDates.Status) {
+        let expiry = ISO8601DateFormatter().date(from: "2026-11-10T07:00:00Z") ?? .distantPast
+        #expect(APITokenDates.status(TestValue.timestampNov10, now: expiry.addingTimeInterval(-offset)) == expected)
+    }
+
+    @Test
+    func aTokenWithoutAReadableExpiryIsActive() {
+        #expect(APITokenDates.status(nil, now: .distantFuture) == .active)
+        #expect(APITokenDates.status("soon", now: .distantFuture) == .active)
+    }
 }

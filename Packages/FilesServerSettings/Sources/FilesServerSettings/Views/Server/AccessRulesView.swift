@@ -19,45 +19,55 @@ public struct AccessRulesView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                if store.isUnavailable {
-                    DSNote(L10n.AccessRules.unavailable, kind: .error)
-                } else {
-                    if store.drafts.isEmpty {
-                        emptyState
-                    } else {
-                        ForEach(store.drafts) { rule in
-                            ruleCard(rule)
+        FirstLoadGate(isLoading: store.isLoadingFirstTime) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                    if store.isUnavailable {
+                        DSNote(L10n.AccessRules.unavailable, kind: .error)
+                    } else if let message = store.phase.errorMessage, store.drafts.isEmpty {
+                        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                            EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        } detail: {
+                            GuideBody(message)
+                            GuideButton(L10n.Common.retry) { store.send(.onAppear) }
+                                .padding(.top, .space4)
                         }
-                    }
-
-                    if !store.drafts.isEmpty {
-                        DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
-                            store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                    } else if !store.isLoadingFirstTime {
+                        if store.drafts.isEmpty {
+                            emptyState
+                        } else {
+                            ForEach(store.drafts) { rule in
+                                ruleCard(rule)
+                            }
                         }
-                    }
 
-                    if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
-
-                    if store.isDirty {
-                        DSSaveButton(
-                            L10n.AccessRules.saveButton,
-                            isSaving: store.isSaving,
-                            isDirty: store.isDirty,
-                            isEnabled: store.isSaveEnabled
-                        ) {
-                            store.send(.saveButtonTapped)
+                        if !store.drafts.isEmpty {
+                            DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
+                                store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                            }
                         }
-                        .padding(.top, .space4)
-                        .formActionAlignment()
+
+                        if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {
+                            DSNote(error, kind: .error)
+                        }
+
+                        if store.isDirty {
+                            DSSaveButton(
+                                L10n.AccessRules.saveButton,
+                                isSaving: store.isSaving,
+                                isDirty: store.isDirty,
+                                isEnabled: store.isSaveEnabled
+                            ) {
+                                store.send(.saveButtonTapped)
+                            }
+                            .padding(.top, .space4)
+                            .formActionAlignment()
+                        }
                     }
                 }
+                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
-            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
         .backgroundGradient()
         .navigationTitle(L10n.AccessRules.navigationTitle)
@@ -68,11 +78,6 @@ public struct AccessRulesView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
                 }
-            }
-        }
-        .overlay {
-            if store.isLoadingFirstTime {
-                DSSpinner()
             }
         }
         .onAppear { store.send(.onAppear) }
@@ -112,13 +117,8 @@ public struct AccessRulesView: View {
             Button(role: .destructive) {
                 store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
             } label: {
-                HStack(spacing: .space4) {
-                    IconKit.delete
-                        .resizable().scaledToFit()
-                        .frame(width: .iconXSmall, height: .iconXSmall)
-                    Text(L10n.AccessRules.remove).type(.body2(.semibold))
-                }
-                .foregroundStyle(Color.negative)
+                Text(L10n.AccessRules.remove).type(.body2(.semibold))
+                    .foregroundStyle(Color.negative)
             }
             .buttonStyle(DSPressableButtonStyle())
         }
@@ -128,18 +128,19 @@ public struct AccessRulesView: View {
         VStack(alignment: .leading, spacing: Metrics.ruleSpacing) {
             pathField(rule)
 
-            DSToggleRow(
-                title: L10n.AccessRules.recursive,
-                icon: IconKit.folder,
-                isOn: $store[isRecursiveOf: rule.id]
-            )
-
-            ChoiceRowList(
-                items: AccessRule.Permission.allCases,
-                title: \.title,
-                isSelected: { store.state[permissionOf: rule.id] == $0 },
-                onSelect: { $store[permissionOf: rule.id].wrappedValue = $0 }
-            )
+            VStack(alignment: .leading, spacing: .space8) {
+                DSToggleRow(
+                    title: L10n.AccessRules.recursive,
+                    isOn: $store[isRecursiveOf: rule.id]
+                )
+                Divider()
+                ChoiceRowList(
+                    items: AccessRule.Permission.allCases,
+                    title: \.title,
+                    isSelected: { store.state[permissionOf: rule.id] == $0 },
+                    onSelect: { $store[permissionOf: rule.id].wrappedValue = $0 }
+                )
+            }
 
             removeButton(rule)
         }

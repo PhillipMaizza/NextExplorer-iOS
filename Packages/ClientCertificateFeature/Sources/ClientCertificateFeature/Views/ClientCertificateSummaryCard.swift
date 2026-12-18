@@ -51,9 +51,7 @@ public struct ClientCertificateExpiryWarning: View {
 
     public var body: some View {
         if let summary, let text = Self.text(for: summary, now: now) {
-            Text(text)
-                .type(.body3(.regular), style: summary.expiry(now: now) == .expired ? .error : .warning)
-                .fixedSize(horizontal: false, vertical: true)
+            DSNote(text, kind: summary.expiry(now: now) == .expired ? .error : .warning)
         }
     }
 
@@ -82,10 +80,6 @@ extension ClientCertificateFeature.Failure {
         case .unreadable: L10n.ClientCertificate.errorUnreadable
         case .removal: L10n.ClientCertificate.errorRemove
         }
-    }
-
-    var passwordFieldError: String? {
-        self == .wrongPassword ? message : nil
     }
 }
 

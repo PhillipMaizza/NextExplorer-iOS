@@ -147,7 +147,7 @@ public struct ListingFailedGuide: View {
     private func column(isCard: Bool) -> some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
-            VStack(alignment: .leading, spacing: Metrics.spacing) {
+            VStack(alignment: .leading, spacing: .space8) {
                 Text(variant.title)
                     .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
                 Text(variant.body)
@@ -162,6 +162,7 @@ public struct ListingFailedGuide: View {
                     details
                 }
                 buttons(isCard: true)
+                    .padding(.top, .space24)
             } else {
                 buttons(isCard: false)
                     .padding(.top, .space4)

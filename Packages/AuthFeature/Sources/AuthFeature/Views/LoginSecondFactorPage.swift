@@ -133,6 +133,8 @@ struct LoginSecondFactorPage: View {
                 intro
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
+            } else if presentation.isLock {
+                DSNote(secondFactor.codeMode.intro, kind: .info)
             }
         #else
             serverHeading

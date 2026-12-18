@@ -265,16 +265,9 @@ extension DestinationPickerFeature.State {
         let message: String
 
         var body: some View {
-            Label {
-                Text(message).type(.body3(.regular), style: .secondary)
-            } icon: {
-                IconKit.info.iconFrame(.iconSmall).foregroundStyle(Color.secondaryDS)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, .space16)
-            .padding(.vertical, .space12)
-            .background(Color.backgroundPrimary)
-            .accessibilityElement(children: .combine)
+            DSNote(message, kind: .info)
+                .padding(.horizontal, .space16)
+                .padding(.vertical, .space8)
         }
     }
 

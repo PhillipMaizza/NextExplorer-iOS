@@ -72,14 +72,6 @@ private extension ServerCapability.Status {
         case .notUsed: .tertiaryText
         }
     }
-
-    var tone: DSChip.Tone {
-        switch self {
-        case .installed: .green
-        case .missing: .red
-        case .notUsed: .gray
-        }
-    }
 }
 
 #if os(macOS)

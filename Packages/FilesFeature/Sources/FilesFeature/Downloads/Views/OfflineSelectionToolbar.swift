@@ -21,8 +21,6 @@ struct OfflineSelectionToolbar: ToolbarContent {
         ToolbarItem(placement: .bottomBar) {
             SelectionToolbarButton(
                 icon: OfflineBulkAction.remove.icon,
-                role: .destructive,
-                tint: .negative,
                 accessibilityLabel: OfflineBulkAction.remove.title,
                 isDisabled: selectedPinnedPaths.isEmpty
             ) {
@@ -34,6 +32,7 @@ struct OfflineSelectionToolbar: ToolbarContent {
             ShareLink(items: selectedDownloadURLs) {
                 IconKit.share
             }
+            .foregroundStyle(Color.primaryDS)
             .accessibilityLabel(L10n.Common.share)
             .disabled(selectedDownloadURLs.isEmpty)
         }

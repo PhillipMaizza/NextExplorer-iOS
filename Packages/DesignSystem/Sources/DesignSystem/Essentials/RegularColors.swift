@@ -71,7 +71,7 @@ public extension ColorScheme {
         #if os(macOS)
             cardFill
         #else
-            self == .light ? .backgroundSecondary : Color.primaryDS.opacity(.opacityFaint)
+            self == .light ? .backgroundSecondary : Color.primaryDS.opacity(.opacitySelection)
         #endif
     }
 }

@@ -116,6 +116,7 @@ struct BrowseSearchFooter: View {
             onSearchEverywhere: Self.canOfferWiderSearch(store, isRegular: isRegular)
                 ? { store.send(.search(.searchScopeChanged(.everywhere))) }
                 : nil,
+            searchQuery: store.searchQuery,
             onRetry: Self.failure(store, isRegular: isRegular) == nil
                 ? nil
                 : { store.send(.search(.searchRetryButtonTapped)) }

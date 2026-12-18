@@ -253,7 +253,7 @@ shared.metaDownloads	下載次數
 shared.metaReceived	接收於
 shared.expiredFooter	此連結已於%@失效。設定新日期即可恢復。
 shared.controlsShare	此共享由%@管理。
-shared.listFooter	點一下共享即可查看所有詳細資訊。連結按鈕會直接拷貝而不開啟。
+shared.listFooter	點一下共享即可查看所有詳細資訊。\n連結按鈕會直接拷貝而不開啟。
 shared.publicLink	公開連結
 shared.people	使用者
 shared.canEdit	可編輯
@@ -478,7 +478,6 @@ permissions.sectionMode	模式
 permissions.numericLabel	數字
 permissions.applyToEnclosed	套用至所含項目
 permissions.applyPermissions	套用權限
-permissions.sectionOwnership	擁有權
 permissions.fieldOwner	擁有者
 permissions.fieldGroup	群組
 permissions.ownershipNote	更改擁有權通常需要伺服器上的 root 或管理員權限。
@@ -1009,12 +1008,13 @@ uploadSettings.saveButton	儲存變更
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	選擇用於媒體預覽與中介資料的 FFmpeg 與 FFprobe 執行檔。
 ffmpegSettings.containerPathHelp	請填寫在應用程式容器內可見的絕對路徑。若要使用主機上的程式，請先將其掛載到容器中。
-ffmpegSettings.ffmpegPath	FFmpeg 執行檔路徑
-ffmpegSettings.ffprobePath	FFprobe 執行檔路徑
+ffmpegSettings.ffmpegPath	可執行檔路徑
+ffmpegSettings.ffprobePath	可執行檔路徑
 ffmpegSettings.invalid	兩個路徑都必須是以 / 開頭的容器絕對路徑。
 ffmpegSettings.defaultHelp	留空則先使用環境中的 FFMPEG_PATH 或 FFPROBE_PATH，再使用內建的執行檔。變更立即生效。
 ffmpegSettings.unavailable	FFmpeg 設定僅限管理員使用。
 ffmpegSettings.saveButton	儲存變更
+ffmpegSettings.detected	偵測到 %@
 searchIndexSettings.navigationTitle	搜尋索引
 searchIndexSettings.subtitle	將路徑排除在內容索引之外。
 searchIndexSettings.running	維護搜尋索引
@@ -1207,6 +1207,8 @@ apiTokens.expiryNever	永不
 apiTokens.expiryYear	1 年後
 apiTokens.fieldAccess	取用權限
 apiTokens.fieldExpiry	到期
+apiTokens.fieldLastUsed	上次使用
+apiTokens.fieldCreated	建立時間
 apiTokens.fieldName	名稱
 apiTokens.fieldPassword	您的密碼
 apiTokens.formTitle	新增 API 權杖
@@ -1234,6 +1236,7 @@ apiTokens.revokeMessage	所有使用「%@」的項目將立即停止運作。此
 apiTokens.revokeTitle	撤銷權杖？
 apiTokens.scopeRead	唯讀
 apiTokens.scopeWrite	讀取和寫入
+apiTokens.scopeWriteWarning	讀寫權杖可以用你的權限建立、變更和刪除檔案。請妥善保密。
 changePassword.addIntro	此帳號使用單一登入，尚未設定密碼。新增密碼後，您也可以使用電子郵件地址或使用者名稱登入。
 changePassword.addNavigationTitle	新增密碼
 changePassword.addSubmitButton	新增密碼
@@ -1426,6 +1429,8 @@ login.schemeHttpDetail	未加密，僅限本機網路
 login.schemeAccessibility	連線類型
 login.continueButton	繼續
 apiTokens.badgeExpired	已過期
+apiTokens.badgeExpiresSoon	即將到期
+apiTokens.badgeActive	有效
 common.decrease	減少
 common.increase	增加
 common.moreInfo	更多資訊
@@ -1559,6 +1564,9 @@ macSettings.anotherServer	其他伺服器
 macSettings.anotherServerDetail	輸入伺服器位址
 login.errorAccountAlreadyAdded	你已以 %@ 的身分登入。請改為切換至該帳號。
 common.saveFailed	無法儲存。請再試一次。
+common.saveFailedTitle	無法儲存
+common.loadFailedTitle	無法載入
+common.unavailableTitle	權限遭拒
 dialog.keepFiles	保留檔案
 dialog.staySignedIn	保持登入
 error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請登出後重新登入以查看。
@@ -1583,3 +1591,10 @@ settings.serverOlderNote	此伺服器比 App 預期的版本更舊。
 excludedPaths.newPath	新增路徑
 common.defaultValue	預設值：%@
 settings.otherAccounts#other	另外 %lld 個帳號
+browse.searchEverywhereTitle	這裡沒有?
+browse.searchEverywhereSubtitle	在所有資料夾中搜尋「%@」
+transfers.title	傳輸
+transfers.downloads	下載
+transfers.retryAllFailed	全部重試失敗項目
+textPreview.saveFailedTitle	無法儲存
+textPreview.saveFailedMessage	你的變更仍在這裡。

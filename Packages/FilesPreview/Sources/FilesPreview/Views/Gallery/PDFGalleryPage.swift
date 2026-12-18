@@ -18,7 +18,7 @@
             EmptyGuide(title: L10n.Gallery.passwordProtected) {
                 EmptyGuideTile(icon: IconKit.lock)
             } detail: {
-                VStack(alignment: .leading, spacing: .space8) {
+                VStack(alignment: .leading, spacing: .space16) {
                     DSSecureField(
                         L10n.Gallery.passwordPlaceholder,
                         text: $password,

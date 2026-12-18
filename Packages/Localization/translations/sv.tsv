@@ -263,7 +263,7 @@ shared.metaDownloads	Hämtningar
 shared.metaReceived	Mottagen
 shared.expiredFooter	Länken slutade fungera %@. Ange ett nytt datum för att få tillbaka den.
 shared.controlsShare	%@ styr den här delningen.
-shared.listFooter	Tryck på en delning för att se allt om den. Länkknappen kopierar utan att öppna.
+shared.listFooter	Tryck på en delning för att se allt om den.\nLänkknappen kopierar utan att öppna.
 shared.publicLink	Offentlig länk
 shared.people	Personer
 shared.canEdit	kan redigera
@@ -491,7 +491,6 @@ permissions.sectionMode	Läge
 permissions.numericLabel	Numeriskt
 permissions.applyToEnclosed	Tillämpa på inneslutna objekt
 permissions.applyPermissions	Tillämpa behörigheter
-permissions.sectionOwnership	Ägarskap
 permissions.fieldOwner	Ägare
 permissions.fieldGroup	Grupp
 permissions.ownershipNote	Att ändra ägarskap kräver oftast root- eller administratörsbehörighet på servern.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Spara ändringar
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Välj de FFmpeg- och FFprobe-program som används för förhandsvisningar och metadata.
 ffmpegSettings.containerPathHelp	Ange absoluta sökvägar som syns inuti programmets container. Montera värdens program i containern först om du vill använda dem.
-ffmpegSettings.ffmpegPath	Sökväg till FFmpeg-programmet
-ffmpegSettings.ffprobePath	Sökväg till FFprobe-programmet
+ffmpegSettings.ffmpegPath	Sökväg till körbar fil
+ffmpegSettings.ffprobePath	Sökväg till körbar fil
 ffmpegSettings.invalid	Båda sökvägarna måste vara absoluta sökvägar i containern och börja med /.
 ffmpegSettings.defaultHelp	Lämna en sökväg tom för att använda FFMPEG_PATH eller FFPROBE_PATH från miljön och därefter det medföljande programmet. Ändringar gäller direkt.
 ffmpegSettings.unavailable	FFmpeg-inställningar är bara tillgängliga för administratörer.
 ffmpegSettings.saveButton	Spara ändringar
+ffmpegSettings.detected	Hittad %@
 searchIndexSettings.navigationTitle	Sökindex
 searchIndexSettings.subtitle	Uteslut sökvägar från innehållsindexering.
 searchIndexSettings.running	Håll ett sökindex
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Aldrig
 apiTokens.expiryYear	Om 1 år
 apiTokens.fieldAccess	Åtkomst
 apiTokens.fieldExpiry	Går ut
+apiTokens.fieldLastUsed	Senast använd
+apiTokens.fieldCreated	Skapad
 apiTokens.fieldName	Namn
 apiTokens.fieldPassword	Ditt lösenord
 apiTokens.formTitle	Ny API-token
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Allt som använder ”%@” slutar fungera direkt. Det g
 apiTokens.revokeTitle	Återkalla token?
 apiTokens.scopeRead	Endast läsning
 apiTokens.scopeWrite	Läsa och skriva
+apiTokens.scopeWriteWarning	En token med läs- och skrivbehörighet kan skapa, ändra och ta bort filer med din åtkomst. Håll den hemlig.
 changePassword.addIntro	Det här kontot loggar in med enkel inloggning och har inget lösenord ännu. Lägg till ett för att också logga in med din e-postadress eller ditt användarnamn.
 changePassword.addNavigationTitle	Lägg till lösenord
 changePassword.addSubmitButton	Lägg till lösenord
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Okrypterad, bara lokala nätverk
 login.schemeAccessibility	Anslutningstyp
 login.continueButton	Fortsätt
 apiTokens.badgeExpired	Har upphört
+apiTokens.badgeExpiresSoon	Går snart ut
+apiTokens.badgeActive	Aktiv
 common.decrease	Minska
 common.increase	Öka
 common.moreInfo	Mer information
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	En annan server
 macSettings.anotherServerDetail	Ange en serveradress
 login.errorAccountAlreadyAdded	Du är redan inloggad som %@. Byt till det kontot i stället.
 common.saveFailed	Det gick inte att spara. Försök igen.
+common.saveFailedTitle	Kunde inte spara
+common.loadFailedTitle	Det gick inte att läsa in
+common.unavailableTitle	Åtkomst nekad
 dialog.keepFiles	Behåll filer
 dialog.staySignedIn	Förbli inloggad
 error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Logga ut och in igen för att granska det.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Lägg till en ny sökväg
 common.defaultValue	Standard: %@
 settings.otherAccounts#one	%lld annat konto
 settings.otherAccounts#other	%lld andra konton
+browse.searchEverywhereTitle	Inte här?
+browse.searchEverywhereSubtitle	Sök efter “%@” i alla mappar
+transfers.title	Överföringar
+transfers.downloads	Nedladdningar
+transfers.retryAllFailed	Försök igen med alla misslyckade
+textPreview.saveFailedTitle	Det gick inte att spara
+textPreview.saveFailedMessage	Dina ändringar finns kvar.

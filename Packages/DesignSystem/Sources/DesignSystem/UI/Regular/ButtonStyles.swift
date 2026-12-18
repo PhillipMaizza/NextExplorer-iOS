@@ -77,12 +77,13 @@ extension DSButtonStyle {
         case .outline: Self.destructive(isDestructive, else: tone.outlineColor ?? .regularChromeText)
         case .secondary, .ghost: Self.destructive(isDestructive, else: .regularChromeText)
         case .tertiary: Self.destructive(isDestructive, else: .accentText)
+        case .accentOutline: .accentText
         case .destructiveOutline, .destructiveText: .negativeText
         }
     }
 
     func regularBorder(isDestructive: Bool, tone: ButtonTone, isOnRaisedSurface: Bool = false) -> Color {
-        if self == .destructiveOutline {
+        if self == .destructiveOutline || self == .accentOutline {
             return borderColor
         }
         #if os(iOS)

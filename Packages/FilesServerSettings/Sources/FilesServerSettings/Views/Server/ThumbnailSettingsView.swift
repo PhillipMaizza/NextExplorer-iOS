@@ -22,31 +22,33 @@ public struct ThumbnailSettingsView: View {
     }
 
     public var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                if store.form.isUnavailable {
-                    DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
-                } else {
-                    formCard
+        FirstLoadGate(isLoading: store.form.isLoadingFirstTime) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                    if store.form.isUnavailable {
+                        DSNote(L10n.ThumbnailSettings.unavailable, kind: .error)
+                    } else if !store.form.isLoadingFirstTime {
+                        formCard
 
-                    if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
+                        if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
+                            DSNote(error, kind: .error)
+                        }
 
-                    DSSaveButton(
-                        L10n.ThumbnailSettings.saveButton,
-                        isSaving: store.form.isSaving,
-                        isDirty: store.isDirty,
-                        isEnabled: store.isSaveEnabled
-                    ) {
-                        store.send(.saveButtonTapped)
+                        DSSaveButton(
+                            L10n.ThumbnailSettings.saveButton,
+                            isSaving: store.form.isSaving,
+                            isDirty: store.isDirty,
+                            isEnabled: store.isSaveEnabled
+                        ) {
+                            store.send(.saveButtonTapped)
+                        }
+                        .padding(.top, .space4)
+                        .formActionAlignment()
                     }
-                    .padding(.top, .space4)
-                    .formActionAlignment()
                 }
+                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
-            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
         .backgroundGradient()
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
@@ -54,11 +56,6 @@ public struct ThumbnailSettingsView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 InfoSheetButton(title: L10n.ThumbnailSettings.navigationTitle, message: L10n.ThumbnailSettings.subtitle)
-            }
-        }
-        .overlay {
-            if store.form.isLoadingFirstTime {
-                DSSpinner()
             }
         }
         .onAppear { store.send(.onAppear) }

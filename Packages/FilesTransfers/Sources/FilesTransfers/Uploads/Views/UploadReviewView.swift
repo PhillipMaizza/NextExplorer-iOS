@@ -69,7 +69,6 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             DSSheetHeader(
                 icon: IconKit.upload,
                 title: store.title,
-                message: L10n.Uploads.reviewTotal(FileSizeFormat.string(store.totalSize)),
                 closeAccessibilityLabel: L10n.Common.close,
                 onClose: { store.send(.cancelButtonTapped) }
             )
@@ -106,9 +105,11 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
     private var footer: some View {
         DSSheetFooter {
             VStack(spacing: Constants.rowSpacing) {
-                Text(L10n.Browse.fileCount(store.files.count))
-                    .type(.body3(.regular), style: .secondary)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                HStack {
+                    Text(L10n.Browse.fileCount(store.files.count)).type(.body3(.regular), style: .secondary)
+                    Spacer()
+                    Text(FileSizeFormat.string(store.totalSize)).type(.body3(.regular), style: .secondary)
+                }
                 addMoreButton
                 DSButton(
                     L10n.Uploads.reviewUploadButton,

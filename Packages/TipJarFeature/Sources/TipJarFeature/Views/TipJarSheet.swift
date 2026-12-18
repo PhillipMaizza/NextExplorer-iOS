@@ -52,6 +52,7 @@ struct TipJarSheet: View {
         } footer: {
             EmptyView()
         }
+        .background(Color.backgroundPrimary.ignoresSafeArea())
         .task { store.send(.task) }
     }
 

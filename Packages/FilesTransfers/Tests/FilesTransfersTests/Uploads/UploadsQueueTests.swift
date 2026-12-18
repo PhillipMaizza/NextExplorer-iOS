@@ -255,4 +255,24 @@ struct UploadsQueueTests: UploadsTestSupport {
         #expect(queue.isActive == testCase.isActive)
         #expect(queue.isBarVisible == testCase.isBarVisible)
     }
+
+    @Test
+    func queueLineCountsFinishedFilesAndTheOneInFlight() {
+        let locale = Locale(identifier: "en_US")
+        var done = job(TestFile.aText, 0, .completed)
+        done.size = 1_000_000
+        var inFlight = job(TestFile.bText, 1, .running)
+        inFlight.size = 1_000_000
+        inFlight.progress = 0.5
+
+        #expect(state([done]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
+            DownloadProgressText.bytes(1_000_000, locale: locale),
+            DownloadProgressText.bytes(1_000_000, locale: locale)
+        ))
+        #expect(state([done, inFlight]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
+            DownloadProgressText.bytes(1_500_000, locale: locale),
+            DownloadProgressText.bytes(2_000_000, locale: locale)
+        ))
+        #expect(state([job(TestFile.cText, 2, .queued)]).queueLine(locale: locale) == nil)
+    }
 }

@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesSettings
 import FilesShared
+import FilesSupport
 import FilesTransfers
 import Foundation
 import Localization
@@ -9,12 +10,31 @@ import NetworkClient
 import ShareUploads
 
 extension MainTabFeature.State {
-    var isOfflineBarVisible: Bool {
-        offlineProgress.phase.shouldShowOfflineBar
+    var isOfflineFailureVisible: Bool {
+        if case .failed = offlineProgress.phase { true } else { false }
     }
 }
 
 extension MainTabFeature.State {
+    var isTransferRingVisible: Bool {
+        uploads.isBarVisible || downloadQueue.isBarVisible || offlineProgress.isActive
+    }
+
+    var hasTransferFailures: Bool {
+        uploads.failedCount + downloadQueue.failedCount > 0
+    }
+
+    var transferRingProgress: Double? {
+        if uploads.isActive { return uploads.overallProgress }
+        return offlineProgress.isActive && !downloadQueue.isActive
+            ? offlineProgress.barProgress
+            : downloadQueue.overallProgress
+    }
+
+    var transferSheetEntry: TransferQueue {
+        if uploads.isActive || (!downloadQueue.isActive && uploads.failedCount > 0) { .uploads } else { .downloads }
+    }
+
     var showsDownloadActivity: Bool {
         if downloadQueue.isBarVisible {
             return true
@@ -27,6 +47,10 @@ extension MainTabFeature.State {
 }
 
 extension OfflineDownloadProgress.Phase {
+    var isFailure: Bool {
+        if case .failed = self { true } else { false }
+    }
+
     var shouldShowOfflineBar: Bool {
         switch self {
         case .preparing, .downloading, .failed: true

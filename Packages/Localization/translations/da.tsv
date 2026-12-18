@@ -269,7 +269,7 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Modtaget
 shared.expiredFooter	Dette link holdt op med at virke %@. Vælg en ny dato for at få det tilbage.
 shared.controlsShare	%@ styrer denne deling.
-shared.listFooter	Tryk på en deling for at se alt om den. Linkknappen kopierer uden at åbne.
+shared.listFooter	Tryk på en deling for at se alt om den.\nLinkknappen kopierer uden at åbne.
 shared.publicLink	Offentligt link
 shared.people	Personer
 shared.canEdit	kan redigere
@@ -399,12 +399,13 @@ uploadSettings.unavailable	Indstillinger for upload er kun tilgængelige for adm
 uploadSettings.saveButton	Gem ændringer
 ffmpegSettings.subtitle	Vælg de programfiler til FFmpeg og FFprobe, der bruges til forhåndsvisninger og metadata for medier.
 ffmpegSettings.containerPathHelp	Angiv absolutte stier, der er synlige i programmets container. For at bruge værtens programfiler skal du først montere dem i containeren.
-ffmpegSettings.ffmpegPath	Sti til FFmpeg-programfilen
-ffmpegSettings.ffprobePath	Sti til FFprobe-programfilen
+ffmpegSettings.ffmpegPath	Sti til programfil
+ffmpegSettings.ffprobePath	Sti til programfil
 ffmpegSettings.invalid	Begge stier skal være absolutte containerstier, der begynder med /.
 ffmpegSettings.defaultHelp	Lad en sti stå tom for at bruge FFMPEG_PATH eller FFPROBE_PATH fra miljøet og derefter den medfølgende programfil. Ændringer træder i kraft med det samme.
 ffmpegSettings.unavailable	Indstillinger for FFmpeg er kun tilgængelige for administratorer.
 ffmpegSettings.saveButton	Gem ændringer
+ffmpegSettings.detected	Fundet %@
 searchIndexSettings.navigationTitle	Søgeindeks
 searchIndexSettings.subtitle	Udeluk stier fra indeksering af indhold.
 searchIndexSettings.running	Vedligehold et søgeindeks
@@ -693,7 +694,6 @@ permissions.sectionMode	Tilstand
 permissions.numericLabel	Numerisk
 permissions.applyToEnclosed	Anvend på indeholdte emner
 permissions.applyPermissions	Anvend tilladelser
-permissions.sectionOwnership	Ejerskab
 permissions.fieldOwner	Ejer
 permissions.fieldGroup	Gruppe
 permissions.ownershipNote	Ændring af ejerskab kræver normalt root- eller administratorrettigheder på serveren.
@@ -897,6 +897,7 @@ apiTokens.newButton	Nyt token
 apiTokens.limitReached	Du har nået grænsen på %lld tokens. Tilbagekald ét for at oprette et andet.
 apiTokens.scopeRead	Skrivebeskyttet
 apiTokens.scopeWrite	Læse og skrive
+apiTokens.scopeWriteWarning	Et token med læse- og skriveadgang kan oprette, ændre og slette filer med din adgang. Hold det hemmeligt.
 apiTokens.created	Oprettet %@
 apiTokens.lastUsed	Sidst brugt %@
 apiTokens.lastUsedFrom	Sidst brugt %1$@ fra %2$@
@@ -912,6 +913,8 @@ apiTokens.fieldName	Navn
 apiTokens.namePlaceholder	For eksempel backupscript
 apiTokens.fieldAccess	Adgang
 apiTokens.fieldExpiry	Udløber
+apiTokens.fieldLastUsed	Sidst brugt
+apiTokens.fieldCreated	Oprettet
 apiTokens.expiry30	Om 30 dage
 apiTokens.expiry90	Om 90 dage
 apiTokens.expiryYear	Om 1 år
@@ -1395,6 +1398,8 @@ login.schemeHttpDetail	Ikke krypteret, kun lokale netværk
 login.schemeAccessibility	Forbindelsestype
 login.continueButton	Fortsæt
 apiTokens.badgeExpired	Udløbet
+apiTokens.badgeExpiresSoon	Udløber snart
+apiTokens.badgeActive	Aktiv
 common.decrease	Formindsk
 common.increase	Forøg
 common.moreInfo	Flere oplysninger
@@ -1530,6 +1535,9 @@ macSettings.anotherServer	En anden server
 macSettings.anotherServerDetail	Indtast en serveradresse
 login.errorAccountAlreadyAdded	Du er allerede logget ind som %@. Skift til den konto i stedet.
 common.saveFailed	Kunne ikke gemme. Prøv igen.
+common.saveFailedTitle	Kunne ikke gemme
+common.loadFailedTitle	Kunne ikke indlæse
+common.unavailableTitle	Adgang nægtet
 dialog.keepFiles	Behold filer
 dialog.staySignedIn	Forbliv logget ind
 error.serverCertificateNotTrusted	Denne servers certifikat er ikke betroet. Log ud og log ind igen for at gennemgå det.
@@ -1555,3 +1563,10 @@ excludedPaths.newPath	Tilføj en ny sti
 common.defaultValue	Standard: %@
 settings.otherAccounts#one	%lld anden konto
 settings.otherAccounts#other	%lld andre konti
+browse.searchEverywhereTitle	Ikke her?
+browse.searchEverywhereSubtitle	Søg i alle mapper efter “%@”
+transfers.title	Overførsler
+transfers.downloads	Downloads
+transfers.retryAllFailed	Prøv alle mislykkede igen
+textPreview.saveFailedTitle	Kunne ikke gemme
+textPreview.saveFailedMessage	Dine ændringer er der stadig.

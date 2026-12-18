@@ -53,6 +53,7 @@ public struct DSAlertSheet: View {
     let confirmTitle: String
     let dismissTitle: String
     let neutralTitle: String?
+    let neutralStyle: DSButtonStyle?
     let role: Role
     let isConfirmLoading: Bool
     private let closeAccessibilityLabel: String
@@ -68,6 +69,7 @@ public struct DSAlertSheet: View {
         confirmTitle: String,
         dismissTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
+        neutralStyle: DSButtonStyle? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
         closeAccessibilityLabel: String = L10n.Common.close,
@@ -81,6 +83,7 @@ public struct DSAlertSheet: View {
         self.confirmTitle = confirmTitle
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
+        self.neutralStyle = neutralStyle
         self.role = role
         self.isConfirmLoading = isConfirmLoading
         self.closeAccessibilityLabel = closeAccessibilityLabel
@@ -115,7 +118,7 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: role.neutralStyle, action: onNeutral)
+                        DSButton(neutralTitle, style: neutralStyle ?? role.neutralStyle, action: onNeutral)
                             .disabled(isConfirmLoading)
                     }
                     DSButton(dismissTitle, style: .ghost, action: onDismiss)

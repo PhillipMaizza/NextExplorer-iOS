@@ -64,6 +64,7 @@ public struct ActivityLogView: View {
         .activityLogClearAlert(store)
     }
 
+    @ViewBuilder
     private var settingsCard: some View {
         Card {
             DSToggleRow(
@@ -72,8 +73,9 @@ public struct ActivityLogView: View {
                 icon: IconKit.time,
                 isOn: $store.draft.isEnabled.sending(\.enabledChanged)
             )
+        }
+        Card(L10n.ActivityLog.retention) {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-                DSFieldLabel(L10n.ActivityLog.retention)
                 DSTextField(
                     L10n.ActivityLog.retention,
                     text: $store.draft.retentionText.sending(\.retentionChanged),
@@ -87,11 +89,14 @@ public struct ActivityLogView: View {
                     DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }
             }
-            .padding(.top, ServerSettingsMetrics.fieldGroupInset)
-            DSButton(L10n.ActivityLog.saveButton, style: .primary, isLoading: store.isSavingSettings) {
+            DSSaveButton(
+                L10n.ActivityLog.saveButton,
+                isSaving: store.isSavingSettings,
+                isDirty: store.isSettingsDirty,
+                isEnabled: store.isSaveSettingsEnabled
+            ) {
                 store.send(.saveSettingsButtonTapped)
             }
-            .disabled(!store.isSaveSettingsEnabled)
             .formActionAlignment()
         }
     }

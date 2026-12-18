@@ -263,7 +263,7 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Ontvangen
 shared.expiredFooter	Deze link werkt niet meer sinds %@. Stel een nieuwe datum in om hem terug te brengen.
 shared.controlsShare	%@ beheert deze deellink.
-shared.listFooter	Tik op een deellink voor alle details. De linkknop kopieert zonder te openen.
+shared.listFooter	Tik op een deellink voor alle details.\nDe linkknop kopieert zonder te openen.
 shared.publicLink	Openbare link
 shared.people	Personen
 shared.canEdit	kan bewerken
@@ -491,7 +491,6 @@ permissions.sectionMode	Modus
 permissions.numericLabel	Numeriek
 permissions.applyToEnclosed	Toepassen op ingesloten items
 permissions.applyPermissions	Rechten toepassen
-permissions.sectionOwnership	Eigendom
 permissions.fieldOwner	Eigenaar
 permissions.fieldGroup	Groep
 permissions.ownershipNote	Eigendom wijzigen vereist meestal root- of beheerdersrechten op de server.
@@ -1029,12 +1028,13 @@ uploadSettings.saveButton	Wijzigingen bewaren
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Kies de FFmpeg- en FFprobe-programma's voor mediavoorbeelden en metagegevens.
 ffmpegSettings.containerPathHelp	Geef absolute paden op die binnen de container van de toepassing zichtbaar zijn. Koppel programma's van de host eerst in de container om ze te gebruiken.
-ffmpegSettings.ffmpegPath	Pad naar het FFmpeg-programma
-ffmpegSettings.ffprobePath	Pad naar het FFprobe-programma
+ffmpegSettings.ffmpegPath	Pad naar uitvoerbaar bestand
+ffmpegSettings.ffprobePath	Pad naar uitvoerbaar bestand
 ffmpegSettings.invalid	Beide paden moeten absolute containerpaden zijn en met / beginnen.
 ffmpegSettings.defaultHelp	Laat een pad leeg om FFMPEG_PATH of FFPROBE_PATH uit de omgeving te gebruiken en daarna het meegeleverde programma. Wijzigingen zijn direct actief.
 ffmpegSettings.unavailable	FFmpeg-instellingen zijn alleen beschikbaar voor beheerders.
 ffmpegSettings.saveButton	Wijzigingen bewaren
+ffmpegSettings.detected	Gedetecteerd %@
 searchIndexSettings.navigationTitle	Zoekindex
 searchIndexSettings.subtitle	Paden uitsluiten van het indexeren van inhoud.
 searchIndexSettings.running	Een zoekindex bijhouden
@@ -1227,6 +1227,8 @@ apiTokens.expiryNever	Nooit
 apiTokens.expiryYear	Over 1 jaar
 apiTokens.fieldAccess	Toegang
 apiTokens.fieldExpiry	Verloopt
+apiTokens.fieldLastUsed	Laatst gebruikt
+apiTokens.fieldCreated	Aangemaakt
 apiTokens.fieldName	Naam
 apiTokens.fieldPassword	Je wachtwoord
 apiTokens.formTitle	Nieuw API-token
@@ -1254,6 +1256,7 @@ apiTokens.revokeMessage	Alles wat “%@” gebruikt, werkt meteen niet meer. Dit
 apiTokens.revokeTitle	Token intrekken?
 apiTokens.scopeRead	Alleen lezen
 apiTokens.scopeWrite	Lezen en schrijven
+apiTokens.scopeWriteWarning	Een token met lees- en schrijftoegang kan met jouw toegang bestanden maken, wijzigen en verwijderen. Houd hem geheim.
 changePassword.addIntro	Dit account logt in met single sign-on en heeft nog geen wachtwoord. Voeg er een toe om ook in te loggen met je e-mailadres of gebruikersnaam.
 changePassword.addNavigationTitle	Wachtwoord toevoegen
 changePassword.addSubmitButton	Wachtwoord toevoegen
@@ -1464,6 +1467,8 @@ login.schemeHttpDetail	Niet versleuteld, alleen lokale netwerken
 login.schemeAccessibility	Verbindingstype
 login.continueButton	Ga door
 apiTokens.badgeExpired	Verlopen
+apiTokens.badgeExpiresSoon	Verloopt binnenkort
+apiTokens.badgeActive	Actief
 common.decrease	Verlagen
 common.increase	Verhogen
 common.moreInfo	Meer info
@@ -1599,6 +1604,9 @@ macSettings.anotherServer	Andere server
 macSettings.anotherServerDetail	Voer een serveradres in
 login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daarvan over naar dat account.
 common.saveFailed	Opslaan is mislukt. Probeer het opnieuw.
+common.saveFailedTitle	Opslaan mislukt
+common.loadFailedTitle	Laden mislukt
+common.unavailableTitle	Toegang geweigerd
 dialog.keepFiles	Bestanden bewaren
 dialog.staySignedIn	Ingelogd blijven
 error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Meld je af en weer aan om het te bekijken.
@@ -1624,3 +1632,10 @@ excludedPaths.newPath	Een nieuw pad toevoegen
 common.defaultValue	Standaard: %@
 settings.otherAccounts#one	%lld ander account
 settings.otherAccounts#other	%lld andere accounts
+browse.searchEverywhereTitle	Niet hier?
+browse.searchEverywhereSubtitle	Zoek “%@” in alle mappen
+transfers.title	Overdrachten
+transfers.downloads	Downloads
+transfers.retryAllFailed	Alle mislukte opnieuw proberen
+textPreview.saveFailedTitle	Kan niet bewaren
+textPreview.saveFailedMessage	Je wijzigingen staan er nog.

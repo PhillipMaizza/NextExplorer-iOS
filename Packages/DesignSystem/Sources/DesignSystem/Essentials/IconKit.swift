@@ -17,6 +17,7 @@ public enum IconKit {
     // (Arabic), so a back control points the correct way. `.left` is absolute and never flips.
     public static let back = Image(systemName: "chevron.backward")
     public static let envelope = Image(systemName: "envelope")
+    public static let handRaised = Image(systemName: "hand.raised")
     public static let lock = Image("lock", bundle: .module).renderingMode(.template)
     public static let lockOpen = Image("lockOpen", bundle: .module).renderingMode(.template)
     public static let eye = Image("eye", bundle: .module).renderingMode(.template)

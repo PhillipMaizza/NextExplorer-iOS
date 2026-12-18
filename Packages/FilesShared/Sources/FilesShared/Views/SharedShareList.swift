@@ -54,8 +54,11 @@ struct SharedShareList: View {
                 }
             } header: {
                 DSFieldLabel(L10n.Shared.shareCount(item.shares.count))
-            } footer: {
-                Text(L10n.Shared.listFooter).type(.body3(.regular), style: .secondary)
+            }
+
+            Section {
+                DSNote(L10n.Shared.listFooter, kind: .info)
+                    .clearRow()
             }
         }
         .sharedSheetList()

@@ -206,7 +206,8 @@ struct BrowseEmptyFolderActions: View {
                 .type(.headline3)
                 .foregroundStyle(Color.primaryDS)
             if store.canUploadHere {
-                uploadMenu { EmptyFolderUploadLabel() }
+                uploadMenu { DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload, style: .primary, size: .large)
+                }
             }
             if !createActions.isEmpty {
                 VStack(spacing: .zero) {

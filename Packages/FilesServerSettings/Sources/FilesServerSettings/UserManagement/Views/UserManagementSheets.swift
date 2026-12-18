@@ -63,6 +63,7 @@ struct CreateUserSheet: View {
                         icon: IconKit.shield,
                         isOn: $store.isNewUserAdmin
                     )
+                    .dsCard()
                 }
             }
             .padding(.horizontal, Metrics.sheetHorizontalPadding)

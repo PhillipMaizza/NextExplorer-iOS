@@ -269,7 +269,7 @@ shared.metaDownloads	Λήψεις
 shared.metaReceived	Ελήφθη
 shared.expiredFooter	Αυτός ο σύνδεσμος σταμάτησε να λειτουργεί στις %@. Ορίστε νέα ημερομηνία για να τον επαναφέρετε.
 shared.controlsShare	Ο χρήστης %@ ελέγχει αυτή την κοινοποίηση.
-shared.listFooter	Πατήστε μια κοινοποίηση για όλες τις λεπτομέρειες. Το κουμπί συνδέσμου αντιγράφει χωρίς άνοιγμα.
+shared.listFooter	Πατήστε μια κοινοποίηση για όλες τις λεπτομέρειες.\nΤο κουμπί συνδέσμου αντιγράφει χωρίς άνοιγμα.
 shared.publicLink	Δημόσιος σύνδεσμος
 shared.people	Άτομα
 shared.canEdit	μπορεί να επεξεργαστεί
@@ -399,12 +399,13 @@ uploadSettings.unavailable	Οι ρυθμίσεις μεταφόρτωσης εί
 uploadSettings.saveButton	Αποθήκευση αλλαγών
 ffmpegSettings.subtitle	Επιλέξτε τα εκτελέσιμα FFmpeg και FFprobe που χρησιμοποιούνται για προεπισκοπήσεις και μεταδεδομένα πολυμέσων.
 ffmpegSettings.containerPathHelp	Εισαγάγετε απόλυτες διαδρομές ορατές μέσα στο κοντέινερ της εφαρμογής. Για να χρησιμοποιήσετε εκτελέσιμα του κεντρικού υπολογιστή, προσαρτήστε τα πρώτα στο κοντέινερ.
-ffmpegSettings.ffmpegPath	Διαδρομή εκτελέσιμου FFmpeg
-ffmpegSettings.ffprobePath	Διαδρομή εκτελέσιμου FFprobe
+ffmpegSettings.ffmpegPath	Διαδρομή εκτελέσιμου
+ffmpegSettings.ffprobePath	Διαδρομή εκτελέσιμου
 ffmpegSettings.invalid	Και οι δύο διαδρομές πρέπει να είναι απόλυτες διαδρομές κοντέινερ που ξεκινούν με /.
 ffmpegSettings.defaultHelp	Αφήστε μια διαδρομή κενή για να χρησιμοποιηθεί το FFMPEG_PATH ή το FFPROBE_PATH από το περιβάλλον και μετά το ενσωματωμένο εκτελέσιμο. Οι αλλαγές ισχύουν άμεσα.
 ffmpegSettings.unavailable	Οι ρυθμίσεις FFmpeg είναι διαθέσιμες μόνο στους διαχειριστές.
 ffmpegSettings.saveButton	Αποθήκευση αλλαγών
+ffmpegSettings.detected	Εντοπίστηκε %@
 searchIndexSettings.navigationTitle	Ευρετήριο αναζήτησης
 searchIndexSettings.subtitle	Εξαίρεση διαδρομών από την ευρετηρίαση περιεχομένου.
 searchIndexSettings.running	Διατήρηση ευρετηρίου αναζήτησης
@@ -693,7 +694,6 @@ permissions.sectionMode	Λειτουργία
 permissions.numericLabel	Αριθμητικό
 permissions.applyToEnclosed	Εφαρμογή στα περιεχόμενα στοιχεία
 permissions.applyPermissions	Εφαρμογή δικαιωμάτων
-permissions.sectionOwnership	Ιδιοκτησία
 permissions.fieldOwner	Ιδιοκτήτης
 permissions.fieldGroup	Ομάδα
 permissions.ownershipNote	Η αλλαγή ιδιοκτησίας απαιτεί συνήθως δικαιώματα root ή διαχειριστή στον διακομιστή.
@@ -897,6 +897,7 @@ apiTokens.newButton	Νέο διακριτικό
 apiTokens.limitReached	Έχετε φτάσει το όριο των %lld διακριτικών. Ανακαλέστε ένα για να δημιουργήσετε άλλο.
 apiTokens.scopeRead	Μόνο ανάγνωση
 apiTokens.scopeWrite	Ανάγνωση και εγγραφή
+apiTokens.scopeWriteWarning	Ένα διακριτικό ανάγνωσης και εγγραφής μπορεί να δημιουργεί, να αλλάζει και να διαγράφει αρχεία με την πρόσβασή σας. Κρατήστε το μυστικό.
 apiTokens.created	Δημιουργήθηκε %@
 apiTokens.lastUsed	Τελευταία χρήση %@
 apiTokens.lastUsedFrom	Τελευταία χρήση %1$@ από %2$@
@@ -912,6 +913,8 @@ apiTokens.fieldName	Όνομα
 apiTokens.namePlaceholder	Για παράδειγμα, σενάριο δημιουργίας αντιγράφων ασφαλείας
 apiTokens.fieldAccess	Πρόσβαση
 apiTokens.fieldExpiry	Λήγει
+apiTokens.fieldLastUsed	Τελευταία χρήση
+apiTokens.fieldCreated	Δημιουργήθηκε
 apiTokens.expiry30	Σε 30 ημέρες
 apiTokens.expiry90	Σε 90 ημέρες
 apiTokens.expiryYear	Σε 1 έτος
@@ -1395,6 +1398,8 @@ login.schemeHttpDetail	Μη κρυπτογραφημένο, μόνο τοπικ�
 login.schemeAccessibility	Τύπος σύνδεσης
 login.continueButton	Συνέχεια
 apiTokens.badgeExpired	Έληξε
+apiTokens.badgeExpiresSoon	Λήγει σύντομα
+apiTokens.badgeActive	Ενεργό
 common.decrease	Μείωση
 common.increase	Αύξηση
 common.moreInfo	Περισσότερες πληροφορίες
@@ -1530,6 +1535,9 @@ macSettings.anotherServer	Άλλος διακομιστής
 macSettings.anotherServerDetail	Εισαγάγετε διεύθυνση διακομιστή
 login.errorAccountAlreadyAdded	Έχετε ήδη συνδεθεί ως %@. Μεταβείτε σε αυτόν τον λογαριασμό.
 common.saveFailed	Δεν ήταν δυνατή η αποθήκευση. Δοκιμάστε ξανά.
+common.saveFailedTitle	Αδυναμία αποθήκευσης
+common.loadFailedTitle	Αδυναμία φόρτωσης
+common.unavailableTitle	Άρνηση άδειας
 dialog.keepFiles	Διατήρηση αρχείων
 dialog.staySignedIn	Παραμονή σε σύνδεση
 error.serverCertificateNotTrusted	Το πιστοποιητικό αυτού του διακομιστή δεν είναι αξιόπιστο. Αποσυνδεθείτε και συνδεθείτε ξανά για να το ελέγξετε.
@@ -1555,3 +1563,10 @@ excludedPaths.newPath	Προσθήκη νέας διαδρομής
 common.defaultValue	Προεπιλογή: %@
 settings.otherAccounts#one	%lld άλλος λογαριασμός
 settings.otherAccounts#other	%lld άλλοι λογαριασμοί
+browse.searchEverywhereTitle	Δεν είναι εδώ;
+browse.searchEverywhereSubtitle	Αναζήτηση του «%@» σε όλους τους φακέλους
+transfers.title	Μεταφορές
+transfers.downloads	Λήψεις
+transfers.retryAllFailed	Επανάληψη όλων των αποτυχημένων
+textPreview.saveFailedTitle	Δεν ήταν δυνατή η αποθήκευση
+textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.

@@ -2,18 +2,19 @@ import CoreModels
 import Localization
 import SwiftUI
 
-struct DSNoticeCard: View {
+public struct DSNoticeCard: View {
+    @Environment(\.colorScheme) private var colorScheme
     let message: DSToastMessage
     let onAction: () -> Void
     let onClose: () -> Void
 
-    init(_ message: DSToastMessage, onAction: @escaping () -> Void, onClose: @escaping () -> Void) {
+    public init(_ message: DSToastMessage, onAction: @escaping () -> Void, onClose: @escaping () -> Void) {
         self.message = message
         self.onAction = onAction
         self.onClose = onClose
     }
 
-    var body: some View {
+    public var body: some View {
         HStack(spacing: .space12) {
             if let icon = message.icon {
                 Circle()
@@ -27,6 +28,8 @@ struct DSNoticeCard: View {
                             .foregroundStyle(message.tint)
                     }
                     .accessibilityHidden(true)
+            } else {
+                DSSpinner(size: .small)
             }
             VStack(alignment: .leading, spacing: .space2) {
                 Text(message.text)
@@ -38,6 +41,13 @@ struct DSNoticeCard: View {
                         .type(.body3(.regular))
                         .foregroundStyle(Color.secondaryDS)
                 }
+                if let actionTitle = message.actionTitle, message.action != nil {
+                    Button(actionTitle, action: onAction)
+                        .buttonStyle(DSPressableButtonStyle())
+                        .type(.body2(.semibold))
+                        .foregroundStyle(Color.accentText)
+                        .padding(.top, .space4)
+                }
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -46,24 +56,18 @@ struct DSNoticeCard: View {
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
         .background {
-            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                .fill(Color.regularRaisedSurface)
-                .elevation(.level4)
+            let shape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+            shape.fill(Color.regularRaisedSurface)
+                .overlay(shape.fill(message.tint.opacity(.opacityFaint)))
+                .overlay(shape.strokeBorder(message.tint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
+                .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
         }
         .accessibilityElement(children: .contain)
     }
 
-    @ViewBuilder
     private var trailingControl: some View {
-        if let actionTitle = message.actionTitle, message.action != nil {
-            Button(actionTitle, action: onAction)
-                .buttonStyle(DSPressableButtonStyle())
-                .type(.body2(.semibold))
-                .foregroundStyle(Color.accentText)
-        } else {
-            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
-        }
+        DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
+            .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
     }
 }
 
