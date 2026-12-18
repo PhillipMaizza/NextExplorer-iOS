@@ -8,6 +8,7 @@
         static let iconSize: CGFloat = .iconLarge
         static let lockSize: CGFloat = .iconMedium
         static let tileAspect: CGFloat = 1
+        static let captionInset: CGFloat = .space4
     }
 
     struct ArchiveTile: View {
@@ -17,14 +18,14 @@
         var isOpening = false
 
         var body: some View {
-            VStack(spacing: .space8) {
+            VStack(alignment: .leading, spacing: .space8) {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                     .fill(Color.backgroundSecondary)
                     .aspectRatio(Metrics.tileAspect, contentMode: .fit)
                     .overlay { artwork }
                     .clipShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
                     .task(id: entry.path) { await loadThumbnail() }
-                VStack(spacing: .space2) {
+                VStack(alignment: .leading, spacing: .space2) {
                     Text(entry.name)
                         .type(.body3(.semibold), style: .primaryOnSurface)
                         .lineLimit(1)
@@ -35,6 +36,8 @@
                             .lineLimit(1)
                     }
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, Metrics.captionInset)
             }
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)

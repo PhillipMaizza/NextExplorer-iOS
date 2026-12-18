@@ -88,6 +88,7 @@
             view.semanticContentAttribute = .forceLeftToRight
             view.contentInsetAdjustmentBehavior = .never
             Self.apply(contentInsets, to: view)
+            view.textContainerInset.right = .space16
             let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.tapped))
             tap.cancelsTouchesInView = false
             tap.delegate = context.coordinator

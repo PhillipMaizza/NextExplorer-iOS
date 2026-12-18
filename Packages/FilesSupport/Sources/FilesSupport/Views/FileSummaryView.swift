@@ -63,6 +63,10 @@ public struct FileSummaryView<Action: View>: View {
         }
     }
 
+    private var isNoteCard: Bool {
+        messageKind == .info || messageAction != nil
+    }
+
     public var body: some View {
         VStack(spacing: Constants.contentSpacing) {
             Spacer()
@@ -84,8 +88,8 @@ public struct FileSummaryView<Action: View>: View {
                 DSNote(
                     message,
                     kind: messageKind,
-                    surface: messageKind == .info ? .tinted : .text,
-                    alignment: messageKind == .info ? .leading : .center,
+                    surface: isNoteCard ? .tinted : .text,
+                    alignment: isNoteCard ? .leading : .center,
                     actionTitle: messageAction?.title,
                     actionStyle: .link,
                     action: messageAction?.run ?? {}
