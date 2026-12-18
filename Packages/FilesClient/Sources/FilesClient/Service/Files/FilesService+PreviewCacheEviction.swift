@@ -129,7 +129,7 @@ extension FilesService {
         evictionLock.lock()
         defer { evictionLock.unlock() }
         for entry in previewCacheEntries(scope: scope, in: cachesDirectory) {
-            try? FileManager.default.removeItem(at: entry)
+            entry.removeQuietly()
         }
     }
 

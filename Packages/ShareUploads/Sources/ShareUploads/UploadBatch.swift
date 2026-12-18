@@ -105,7 +105,7 @@ public struct UploadBatch: Sendable {
 
         /// Takes the envelope back out, for a file whose staging was cancelled after it was written.
         func removeEnvelope() {
-            try? FileManager.default.removeItem(at: envelopeURL)
+            envelopeURL.removeQuietly()
         }
 
         var contentType: String {
@@ -179,7 +179,7 @@ public struct UploadBatch: Sendable {
             )
             return StagedFile(fileName: fileName, envelopeURL: envelopeURL, request: request)
         } catch {
-            try? FileManager.default.removeItem(at: envelopeURL)
+            envelopeURL.removeQuietly()
             throw ShareUploadError.isOutOfSpace(error) ? ShareUploadError.insufficientSpace : error
         }
     }

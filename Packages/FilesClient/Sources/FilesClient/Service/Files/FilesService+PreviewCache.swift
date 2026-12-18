@@ -250,7 +250,7 @@ extension FilesService {
         do {
             try Self.validate(response)
         } catch {
-            try? FileManager.default.removeItem(at: downloadedURL)
+            downloadedURL.removeQuietly()
             throw error
         }
         return downloadedURL
@@ -285,7 +285,7 @@ extension FilesService {
 
             do {
                 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-                try? FileManager.default.removeItem(at: fileURL)
+                fileURL.removeQuietly()
                 try FileManager.default.moveItem(at: downloadedURL, to: fileURL)
                 try Self.cacheMetaValue(for: item).write(to: metaURL, atomically: true, encoding: .utf8)
                 Self.applyCacheProtection(to: fileURL)

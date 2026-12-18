@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import NXTFoundation
 
 extension OfflineCache {
     private static func flagURL(_ name: String, create: Bool, scope: String) -> URL? {
@@ -21,7 +22,7 @@ extension OfflineCache {
             try? Data().write(to: url)
             FileProtection.apply(to: url)
         } else {
-            try? FileManager.default.removeItem(at: url)
+            url.removeQuietly()
         }
     }
 

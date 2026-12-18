@@ -2,6 +2,7 @@ import CoreModels
 import FilesClient
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 extension BackgroundUploader {
     func pendingBatchIDs() -> [String] {
@@ -16,7 +17,7 @@ extension BackgroundUploader {
         for name in FileManager.default.names(in: root) where name.hasPrefix(Constants.removingPrefix) {
             let url = root.appendingPathComponent(name, isDirectory: true)
             if Self.isStale(url, now: now()) {
-                try? FileManager.default.removeItem(at: url)
+                url.removeQuietly()
             }
         }
     }
@@ -60,7 +61,7 @@ extension BackgroundUploader {
             let directory = directory(of: id)
             guard let manifest = Manifest.load(from: directory) else {
                 if Self.isStale(directory, now: now()) {
-                    try? FileManager.default.removeItem(at: directory)
+                    directory.removeQuietly()
                 }
                 continue
             }
@@ -76,7 +77,7 @@ extension BackgroundUploader {
             case .wait:
                 continue
             case .expire:
-                try? FileManager.default.removeItem(at: directory)
+                directory.removeQuietly()
                 notifications.remove([id])
             case .finish:
                 finishBatch(id: id, manifest: manifest)
@@ -174,7 +175,7 @@ extension BackgroundUploader {
             } else if !Self.isStale(directory, now: now()) {
                 continue
             }
-            try? FileManager.default.removeItem(at: directory)
+            directory.removeQuietly()
             cancelled.append(id)
             let identifier = Self.identifierPrefix + id
             session(for: identifier).invalidateAndCancel()

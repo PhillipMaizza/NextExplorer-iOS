@@ -134,7 +134,7 @@ enum OfflineCache {
             // A new slot without its files could never be listed, sized or removed; an earlier copy
             // stays, so a failed refresh never costs the file already kept.
             if !hadCopy {
-                try? FileManager.default.removeItem(at: slot.directory)
+                slot.directory.removeQuietly()
             }
             throw error
         }
@@ -202,7 +202,7 @@ enum OfflineCache {
     static func removeAll() {
         OfflineManifestState.shared.remove(scope: nil) {
             guard let rootURL = root(), FileManager.default.fileExists(atPath: rootURL.path) else { return }
-            try? FileManager.default.removeItem(at: rootURL)
+            rootURL.removeQuietly()
         }
     }
 
@@ -212,7 +212,7 @@ enum OfflineCache {
         OfflineManifestState.shared.remove(scope: scope) {
             guard let directory = scopeDirectory(create: false, scope: scope),
                   FileManager.default.fileExists(atPath: directory.path) else { return }
-            try? FileManager.default.removeItem(at: directory)
+            directory.removeQuietly()
         }
     }
 
@@ -278,7 +278,7 @@ enum OfflineCache {
                 from: $0
             ) }
             guard let directory, roots.keeps(directory.path) else {
-                try? FileManager.default.removeItem(at: file)
+                file.removeQuietly()
                 continue
             }
         }
@@ -298,7 +298,7 @@ enum OfflineCache {
 
     private static func removeSlot(forPath path: String) {
         guard let directory = slotDirectory(forPath: path, create: false) else { return }
-        try? FileManager.default.removeItem(at: directory)
+        directory.removeQuietly()
     }
 
     /// Takes one path off the device: unpins it, or leaves it out of the pinned folder keeping it,

@@ -105,7 +105,7 @@ public struct ProtectedCacheDirectory: Sendable {
     public func removeAll() {
         let contents = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil)) ?? []
         for item in contents {
-            try? FileManager.default.removeItem(at: item)
+            item.removeQuietly()
         }
         usage.totals = nil
     }
@@ -113,7 +113,7 @@ public struct ProtectedCacheDirectory: Sendable {
     /// Removes the entries whose file name starts with `prefix` (one account's scope).
     public func removeEntries(withPrefix prefix: String) {
         for entry in entriesByAge() where entry.url.lastPathComponent.hasPrefix(prefix) {
-            try? FileManager.default.removeItem(at: entry.url)
+            entry.url.removeQuietly()
         }
         usage.totals = nil
     }

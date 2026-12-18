@@ -3,6 +3,7 @@ import Dependencies
 import DependenciesMacros
 import FilesArchiveReader
 import Foundation
+import NXTFoundation
 
 @DependencyClient
 struct ArchiveReaderClient: Sendable {
@@ -71,7 +72,7 @@ private actor ArchiveSourceCache {
             at: destination.deletingLastPathComponent(),
             withIntermediateDirectories: true
         )
-        try? FileManager.default.removeItem(at: destination)
+        destination.removeQuietly()
         try ArchiveReader.extract(entryPath, from: source, to: destination)
     }
 
