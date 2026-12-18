@@ -119,8 +119,7 @@ import TestUtils
 
         @Test("The archive is asked for by its items and their folder, and lands where chosen")
         func theArchiveLandsWhereChosen() async throws {
-            let folderURL = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-            try FileManager.default.createDirectory(at: folderURL, withIntermediateDirectories: true)
+            let folderURL = try temporaryFolder()
             let target = folderURL.appendingPathComponent("\(TestFolder.docs).zip")
             let asked = LockIsolated<([String], String)?>(nil)
             let client = FilesClient().with {
