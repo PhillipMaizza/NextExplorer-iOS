@@ -1,4 +1,5 @@
 import Foundation
+import NXTFoundation
 
 /// The disk hygiene every cache store shares: a folder excluded from backup and encrypted at rest
 /// (`.completeUnlessOpen`, inherited by the files written into it), whose entries are evicted
@@ -74,7 +75,7 @@ public struct ProtectedCacheDirectory: Sendable {
     /// Writes one entry atomically, then evicts only when the running totals cross a cap: the
     /// folder is listed on the first write and when it is full, not on every write.
     public func write(_ data: Data, to fileURL: URL, maxEntries: Int, maxTotalBytes: Int64) throws {
-        let previousSize = (try? fileURL.resourceValues(forKeys: [.fileSizeKey]))?.fileSize.map(Int64.init)
+        let previousSize = fileURL.fileByteCount
         try data.write(to: fileURL, options: .atomic)
         guard let totals = usage.totals else {
             evict(maxEntries: maxEntries, maxTotalBytes: maxTotalBytes)

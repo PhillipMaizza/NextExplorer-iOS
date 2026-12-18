@@ -66,7 +66,7 @@ public enum UploadStagingLocation {
         let temp = directory.appendingPathComponent("\(UUID().uuidString)-\(source.lastPathComponent)")
         try? FileManager.default.removeItem(at: temp)
         guard (try? FileManager.default.copyItem(at: source, to: temp)) != nil else { return nil }
-        let size = Int64((try? temp.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+        let size = temp.fileByteCount ?? 0
         return PickedFile(fileURL: temp, fileName: name, size: size)
     }
 }
@@ -181,7 +181,7 @@ extension UploadStagingClient: DependencyKey {
             }
         },
         stageCameraCapture: { url in
-            let size = Int64((try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0)
+            let size = url.fileByteCount ?? 0
             return PickedFile(fileURL: url, fileName: url.lastPathComponent, size: size)
         },
         discard: { urls in

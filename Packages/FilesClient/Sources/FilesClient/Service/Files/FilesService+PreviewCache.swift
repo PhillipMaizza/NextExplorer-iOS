@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 extension FilesService {
     private struct CacheSlot {
@@ -201,7 +202,7 @@ extension FilesService {
             } catch {
                 throw FilesClientError.decoding(error.localizedDescription)
             }
-            let size = (try? copy.resourceValues(forKeys: [.fileSizeKey]).fileSize).map(Int64.init) ?? 0
+            let size = copy.fileByteCount ?? 0
             onProgress(TransferProgress(receivedBytes: size, expectedBytes: size))
             return copy
         }

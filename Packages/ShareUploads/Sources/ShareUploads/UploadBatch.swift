@@ -3,6 +3,7 @@ import FilesClient
 import Foundation
 import Localization
 import NetworkClient
+import NXTFoundation
 import Synchronization
 import UniformTypeIdentifiers
 
@@ -55,8 +56,7 @@ enum DiskSpace {
     }
 
     static func size(of fileURL: URL) -> Int64 {
-        let values = try? fileURL.resourceValues(forKeys: [.fileSizeKey])
-        return values?.fileSize.map(Int64.init) ?? 0
+        fileURL.fileByteCount ?? 0
     }
 }
 

@@ -1,6 +1,7 @@
 import Dependencies
 import DependenciesMacros
 import Foundation
+import NXTFoundation
 
 @DependencyClient
 public struct PickedFileClient: Sendable {
@@ -16,7 +17,7 @@ extension PickedFileClient: DependencyKey {
             }
         }
         if let maxBytes {
-            guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize, size <= maxBytes else {
+            guard let size = url.fileByteCount, size <= Int64(maxBytes) else {
                 return nil
             }
         }

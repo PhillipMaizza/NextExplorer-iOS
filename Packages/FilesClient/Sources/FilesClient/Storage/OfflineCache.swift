@@ -237,7 +237,7 @@ enum OfflineCache {
             )) ?? []
             let size = contents
                 .filter { $0.lastPathComponent != metaSidecarName && $0.lastPathComponent != pathSidecarName }
-                .reduce(Int64(0)) { $0 + Int64((try? $1.resourceValues(forKeys: [.fileSizeKey]))?.fileSize ?? 0) }
+                .reduce(Int64(0)) { $0 + ($1.fileByteCount ?? 0) }
             entries.append((path, size))
         }
         return entries
@@ -329,9 +329,9 @@ enum OfflineCache {
     /// Size of the pinned copy for `path` regardless of freshness, or nil when none is stored.
     static func localFileSize(forPath path: String) -> Int64? {
         guard let url = localURL(forPath: path),
-              let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
+              let size = url.fileByteCount
         else { return nil }
-        return Int64(size)
+        return size
     }
 
     /// Prunes the slots no pinned root covers any more (orphans of an unpinned root). A pinned file
