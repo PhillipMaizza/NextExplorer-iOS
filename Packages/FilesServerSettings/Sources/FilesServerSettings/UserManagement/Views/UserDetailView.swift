@@ -51,6 +51,16 @@ struct UserDetailView: View {
         .backgroundGradient()
         .navigationTitle(store.user.displayLabel)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if store.tab == .volumes {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(
+                        title: L10n.UserDetail.sectionAssignedVolumes,
+                        message: L10n.UserDetail.volumesFootnote
+                    )
+                }
+            }
+        }
         .dsSheet(isPresented: volumeSheetPresented) {
             VolumeAssignSheet(store: store.scope(state: \.volumes, action: \.volumes))
         }

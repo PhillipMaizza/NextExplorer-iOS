@@ -197,6 +197,7 @@ downloads.errorMissing	Fant ikke filen lenger.
 downloads.errorGeneric	Kunne ikke fullføre handlingen.
 unsupportedPreview.genericType	Fil
 unsupportedPreview.cannotOpen	Denne appen kan ikke åpne denne filtypen.
+unsupportedPreview.downloadInstead	Last ned i stedet
 unsupportedPreview.noPreview	Ingen forhåndsvisning av %@-filer
 uploads.navigationTitle	Opplastinger
 uploads.menuTitle	Last opp

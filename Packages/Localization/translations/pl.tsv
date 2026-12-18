@@ -206,6 +206,7 @@ downloads.errorMissing	Nie można już odnaleźć tego pliku.
 downloads.errorGeneric	Nie można ukończyć tej operacji.
 unsupportedPreview.genericType	Plik
 unsupportedPreview.cannotOpen	Ta aplikacja nie może otworzyć tego typu pliku.
+unsupportedPreview.downloadInstead	Pobierz zamiast tego
 uploads.navigationTitle	Przesyłanie
 uploads.menuTitle	Prześlij
 uploads.actionUploadFromFiles	Prześlij z Plików

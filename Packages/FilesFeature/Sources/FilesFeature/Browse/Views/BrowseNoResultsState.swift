@@ -7,9 +7,31 @@ import SwiftUI
 /// What a search with no matches shows: a message and, when it helps, a way to search everywhere.
 struct BrowseNoResultsState: View {
     let store: StoreOf<BrowseFeature>
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        guide
+        if isRegularLayout {
+            guide
+        } else {
+            ScrollView {
+                phoneGuide
+                    .padding(.horizontal, .space16)
+            }
+        }
+    }
+
+    private var phoneGuide: some View {
+        EmptyGuide(title: L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery), isEmbedded: true) {
+            EmptyGuideTile(icon: IconKit.search, tone: .accent)
+        } detail: {
+            GuideBody(tip)
+            if canSearchEverywhere {
+                GuideButton(L10n.Browse.searchEverywhere) {
+                    store.send(.search(.searchScopeChanged(.everywhere)))
+                }
+                .padding(.top, .space4)
+            }
+        }
     }
 
     private var canSearchEverywhere: Bool {

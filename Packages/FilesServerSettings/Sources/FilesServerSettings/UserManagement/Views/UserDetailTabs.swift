@@ -251,8 +251,6 @@ struct VolumesTabView: View {
                 }
                 .padding(.top, .space4)
             }
-
-            DSNote(L10n.UserDetail.volumesFootnote, kind: .info)
         }
     }
 

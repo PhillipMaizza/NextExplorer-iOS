@@ -185,6 +185,7 @@ downloads.errorMissing	そのファイルは見つからなくなりました。
 downloads.errorGeneric	その操作を完了できませんでした。
 unsupportedPreview.genericType	ファイル
 unsupportedPreview.cannotOpen	このAppはこの種類のファイルを開けません。
+unsupportedPreview.downloadInstead	代わりにダウンロード
 uploads.navigationTitle	アップロード
 uploads.menuTitle	アップロード
 uploads.actionUploadFromFiles	「ファイル」からアップロード

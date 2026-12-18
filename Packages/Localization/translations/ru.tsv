@@ -206,6 +206,7 @@ downloads.errorMissing	Этот файл больше не найден.
 downloads.errorGeneric	Не удалось выполнить это действие.
 unsupportedPreview.genericType	Файл
 unsupportedPreview.cannotOpen	Это приложение не может открыть файл такого типа.
+unsupportedPreview.downloadInstead	Скачать вместо этого
 uploads.navigationTitle	Отправки
 uploads.menuTitle	Отправить
 uploads.actionUploadFromFiles	Отправить из «Файлов»

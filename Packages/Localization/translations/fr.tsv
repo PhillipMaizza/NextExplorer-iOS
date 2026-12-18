@@ -192,6 +192,7 @@ downloads.errorMissing	Ce fichier est introuvable.
 downloads.errorGeneric	Impossible d'effectuer cette action.
 unsupportedPreview.genericType	Fichier
 unsupportedPreview.cannotOpen	Cette app ne peut pas ouvrir ce type de fichier.
+unsupportedPreview.downloadInstead	Télécharger à la place
 uploads.navigationTitle	Envois
 uploads.menuTitle	Envoyer
 uploads.actionUploadFromFiles	Envoyer depuis Fichiers

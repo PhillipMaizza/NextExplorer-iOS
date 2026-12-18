@@ -53,11 +53,6 @@
                     ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
                         .padding(.horizontal, .space16)
                     content
-                    if let summary {
-                        Text(summary)
-                            .type(.body3(.regular), style: .secondary)
-                            .monospacedDigit()
-                    }
                 }
                 .safeAreaInset(edge: .bottom) { bulkButtons }
                 .navigationTitle(L10n.Transfers.title)
@@ -107,10 +102,20 @@
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             } else {
-                DSGroupedList(rows) { row($0) }
-                    .listStyle(.insetGrouped)
-                    .scrollContentBackground(.hidden)
-                    .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                DSGroupedList {
+                    Section {
+                        ForEach(rows) { row($0) }
+                    } footer: {
+                        if let summary {
+                            Text(summary)
+                                .type(.body3(.regular), style: .secondary)
+                                .monospacedDigit()
+                        }
+                    }
+                }
+                .listStyle(.insetGrouped)
+                .scrollContentBackground(.hidden)
+                .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
             }
         }
 

@@ -192,6 +192,7 @@ downloads.errorMissing	Filen kunde inte längre hittas.
 downloads.errorGeneric	Det gick inte att slutföra åtgärden.
 unsupportedPreview.genericType	Fil
 unsupportedPreview.cannotOpen	Den här appen kan inte öppna den här filtypen.
+unsupportedPreview.downloadInstead	Ladda ner i stället
 uploads.navigationTitle	Uppladdningar
 uploads.menuTitle	Ladda upp
 uploads.actionUploadFromFiles	Ladda upp från Filer

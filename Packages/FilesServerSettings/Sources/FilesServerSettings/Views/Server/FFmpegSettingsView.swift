@@ -26,7 +26,6 @@ public struct FFmpegSettingsView: View {
             .joined(separator: "\n\n"),
             unavailableMessage: L10n.FfmpegSettings.unavailable,
             form: store.form,
-            showsErrorInInfo: true,
             onRetry: { store.send(.saveButtonTapped) },
             onAppear: { store.send(.onAppear) }
         ) {

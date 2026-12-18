@@ -1543,6 +1543,7 @@ public enum L10n {
     }
     public enum UnsupportedPreview {
         public static var cannotOpen: String { tr("unsupportedPreview.cannotOpen") }  // "This app can't open this type of file."
+        public static var downloadInstead: String { tr("unsupportedPreview.downloadInstead") }  // "Download it instead"
         public static var genericType: String { tr("unsupportedPreview.genericType") }  // "File"
         public static func noPreview(_ a0: CVarArg) -> String { tr("unsupportedPreview.noPreview", a0) }
     }

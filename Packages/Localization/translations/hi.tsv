@@ -192,6 +192,7 @@ downloads.errorMissing	वह फ़ाइल अब नहीं मिल स�
 downloads.errorGeneric	वह क्रिया पूरी नहीं कर सके।
 unsupportedPreview.genericType	फ़ाइल
 unsupportedPreview.cannotOpen	यह ऐप इस प्रकार की फ़ाइल नहीं खोल सकता।
+unsupportedPreview.downloadInstead	इसके बजाय डाउनलोड करें
 uploads.navigationTitle	अपलोड
 uploads.menuTitle	अपलोड करें
 uploads.actionUploadFromFiles	फ़ाइल्स से अपलोड करें

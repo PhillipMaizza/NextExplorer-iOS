@@ -185,6 +185,7 @@ downloads.errorMissing	해당 파일을 더 이상 찾을 수 없습니다.
 downloads.errorGeneric	해당 작업을 완료할 수 없습니다.
 unsupportedPreview.genericType	파일
 unsupportedPreview.cannotOpen	이 앱은 이 형식의 파일을 열 수 없습니다.
+unsupportedPreview.downloadInstead	대신 다운로드
 uploads.navigationTitle	업로드
 uploads.menuTitle	업로드
 uploads.actionUploadFromFiles	파일 앱에서 업로드

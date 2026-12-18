@@ -239,6 +239,7 @@ downloads.errorGeneric	Couldn't complete that action.
 # ---- unsupported file preview ----
 unsupportedPreview.genericType	File
 unsupportedPreview.cannotOpen	This app can't open this type of file.
+unsupportedPreview.downloadInstead	Download it instead
 unsupportedPreview.noPreview	No preview for %@ files
 
 # ---- uploads ----

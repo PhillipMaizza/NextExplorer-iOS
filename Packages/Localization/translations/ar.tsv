@@ -220,6 +220,7 @@ downloads.errorMissing	لم يعد من الممكن العثور على هذا 
 downloads.errorGeneric	تعذّر إكمال هذا الإجراء.
 unsupportedPreview.genericType	ملف
 unsupportedPreview.cannotOpen	لا يمكن لهذا التطبيق فتح هذا النوع من الملفات.
+unsupportedPreview.downloadInstead	نزّله بدلاً من ذلك
 uploads.navigationTitle	الرفع
 uploads.menuTitle	رفع
 uploads.actionUploadFromFiles	الرفع من الملفات

@@ -199,6 +199,7 @@ downloads.errorMissing	Acest fișier nu a mai putut fi găsit.
 downloads.errorGeneric	Nu s-a putut finaliza acea acțiune.
 unsupportedPreview.genericType	Fișier
 unsupportedPreview.cannotOpen	Această aplicație nu poate deschide acest tip de fișier.
+unsupportedPreview.downloadInstead	Descarcă în schimb
 uploads.navigationTitle	Încărcări
 uploads.menuTitle	Încarcă
 uploads.actionUploadFromFiles	Încarcă din Fișiere

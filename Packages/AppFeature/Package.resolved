@@ -1,5 +1,5 @@
 {
-  "originHash" : "8056afb42d7deb3acbaaea412332406baffdc7498515cec88f00a7912fa3574f",
+  "originHash" : "097063ec860f2a80d4ea8e25b4ce43b250d28b0268cfc7b8a2c95d772c867621",
   "pins" : [
     {
       "identity" : "combine-schedulers",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-case-paths",
       "state" : {
-        "revision" : "cb4cba6a8a46a86db0d37dbe09935ead6b24c91a",
-        "version" : "1.10.0"
+        "revision" : "62b28ae0c444549f8a9ea398fbe3d809937737e8",
+        "version" : "1.11.1"
       }
     },
     {
@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-composable-architecture",
       "state" : {
-        "revision" : "377da4061db10d26337a71bb279c506bb951f50f",
-        "version" : "1.26.2"
+        "revision" : "be32229361c456bf5a4edf51b2a9f2eefaf8e998",
+        "version" : "1.27.0"
       }
     },
     {
@@ -177,8 +177,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/mtgto/Unrar.swift",
       "state" : {
-        "revision" : "7216007a38ac122dbdeae26cfdaf7f10775c868f",
-        "version" : "0.5.4"
+        "revision" : "865beff5175b6e44b7a8b8c278e0cdca8491e3bb",
+        "version" : "0.5.5"
       }
     },
     {

@@ -192,6 +192,7 @@ downloads.errorMissing	Já não foi possível encontrar esse ficheiro.
 downloads.errorGeneric	Não foi possível concluir essa ação.
 unsupportedPreview.genericType	Ficheiro
 unsupportedPreview.cannotOpen	Esta aplicação não consegue abrir este tipo de ficheiro.
+unsupportedPreview.downloadInstead	Transferir em vez disso
 uploads.navigationTitle	Envios
 uploads.menuTitle	Enviar
 uploads.actionUploadFromFiles	Enviar a partir de Ficheiros

@@ -42,25 +42,28 @@ public struct TrashSettingsView: View {
                 isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
             )
         }
-        Card {
+        Card(L10n.TrashSettings.retention) {
             SettingsNumberField(
                 title: L10n.TrashSettings.retention,
+                showsTitle: false,
                 help: L10n.TrashSettings.retentionHelp,
                 defaultValue: TrashSettings().retentionDays,
                 text: $store.trashDraft.retentionText.sending(\.retentionChanged)
             )
         }
-        Card {
+        Card(L10n.TrashSettings.maxPercent) {
             SettingsNumberField(
                 title: L10n.TrashSettings.maxPercent,
+                showsTitle: false,
                 help: L10n.TrashSettings.maxPercentHelp,
                 defaultValue: TrashSettings().maxPercent,
                 text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
             )
         }
-        Card {
+        Card(L10n.TrashSettings.maxSize) {
             SettingsNumberField(
                 title: L10n.TrashSettings.maxSize,
+                showsTitle: false,
                 help: L10n.TrashSettings.maxSizeHelp,
                 placeholder: L10n.TrashSettings.maxSizeNone,
                 text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),

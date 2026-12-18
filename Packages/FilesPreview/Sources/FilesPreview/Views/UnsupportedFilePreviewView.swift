@@ -60,8 +60,8 @@ public struct UnsupportedFilePreviewView: View {
             FileSummaryView(
                 item: item,
                 message: L10n.UnsupportedPreview.cannotOpen,
-                messageKind: .info,
-                messageAction: onDownload.map { (L10n.Common.download, $0) }
+                messageKind: .error,
+                messageAction: onDownload.map { (L10n.UnsupportedPreview.downloadInstead, $0) }
             )
         #endif
     }

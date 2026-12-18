@@ -280,6 +280,7 @@ struct ChoiceRowList<Item: Hashable>: View {
 /// A labelled number field with its help line, for the admin forms that take a count or a size.
 struct SettingsNumberField: View {
     let title: String
+    var showsTitle = true
     var help: String?
     var placeholder: String?
     var defaultValue: Int?
@@ -288,7 +289,9 @@ struct SettingsNumberField: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            DSFieldLabel(title)
+            if showsTitle {
+                DSFieldLabel(title)
+            }
             DSTextField(
                 title,
                 text: $text,

@@ -192,6 +192,7 @@ downloads.errorMissing	Impossibile trovare più quel file.
 downloads.errorGeneric	Impossibile completare l'azione.
 unsupportedPreview.genericType	File
 unsupportedPreview.cannotOpen	Questa app non può aprire questo tipo di file.
+unsupportedPreview.downloadInstead	Scarica invece
 uploads.navigationTitle	Caricamenti
 uploads.menuTitle	Carica
 uploads.actionUploadFromFiles	Carica da File

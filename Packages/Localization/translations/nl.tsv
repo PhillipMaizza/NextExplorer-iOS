@@ -192,6 +192,7 @@ downloads.errorMissing	Dat bestand kon niet meer worden gevonden.
 downloads.errorGeneric	Kan die actie niet voltooien.
 unsupportedPreview.genericType	Bestand
 unsupportedPreview.cannotOpen	Deze app kan dit bestandstype niet openen.
+unsupportedPreview.downloadInstead	Download in plaats daarvan
 uploads.navigationTitle	Uploads
 uploads.menuTitle	Uploaden
 uploads.actionUploadFromFiles	Uploaden vanuit Bestanden

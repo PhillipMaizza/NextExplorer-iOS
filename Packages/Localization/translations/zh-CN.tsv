@@ -185,6 +185,7 @@ downloads.errorMissing	无法再找到该文件。
 downloads.errorGeneric	无法完成该操作。
 unsupportedPreview.genericType	文件
 unsupportedPreview.cannotOpen	此应用无法打开此类型的文件。
+unsupportedPreview.downloadInstead	改为下载
 uploads.navigationTitle	上传
 uploads.menuTitle	上传
 uploads.actionUploadFromFiles	从“文件”上传
