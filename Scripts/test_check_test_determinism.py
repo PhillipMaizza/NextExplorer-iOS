@@ -39,7 +39,7 @@ class CountTests(unittest.TestCase):
         self.assertEqual(check.count_in("let d = try Fixture.data(FilesClientFixture.userAdmin, bundle: .module)\n"), {})
 
     def test_a_file_over_the_line_limit_counts_the_excess(self):
-        self.assertEqual(check.count_in("\n" * 650), {"lines over 600": 51})
+        self.assertEqual(check.count_in("\n" * 650), {"lines over 600": 50})
         self.assertEqual(check.count_in("\n" * 599), {})
 
     def test_real_clocks_are_found_but_test_clocks_are_not(self):
