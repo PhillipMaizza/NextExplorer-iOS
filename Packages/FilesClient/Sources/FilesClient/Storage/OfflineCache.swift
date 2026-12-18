@@ -41,17 +41,7 @@ enum OfflineCache {
         guard let rootURL = root() else { return nil }
         let directory = rootURL.appendingPathComponent(scope.sha256Hex(), isDirectory: true)
         guard create else { return directory }
-        do {
-            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        } catch {
-            return nil
-        }
-        var mutable = directory
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        try? mutable.setResourceValues(values)
-        FileProtection.apply(to: directory)
-        return directory
+        return FileProtection.createHardenedDirectory(at: directory) ? directory : nil
     }
 
     private static func slotDirectory(

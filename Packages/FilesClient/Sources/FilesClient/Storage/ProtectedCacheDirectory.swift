@@ -36,16 +36,8 @@ public struct ProtectedCacheDirectory: Sendable {
         } else {
             return nil
         }
-        var url = root.appendingPathComponent(name, isDirectory: true)
-        do {
-            try fileManager.createDirectory(at: url, withIntermediateDirectories: true)
-        } catch {
-            return nil
-        }
-        var resourceValues = URLResourceValues()
-        resourceValues.isExcludedFromBackup = true
-        try? url.setResourceValues(resourceValues)
-        FileProtection.apply(to: url)
+        let url = root.appendingPathComponent(name, isDirectory: true)
+        guard FileProtection.createHardenedDirectory(at: url, fileManager: fileManager) else { return nil }
         self.url = url
         self.fileExtension = fileExtension
     }
