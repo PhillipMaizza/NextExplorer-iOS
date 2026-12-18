@@ -1,11 +1,11 @@
 import ComposableArchitecture
-import CryptoKit
 import DesignSystem
 import FilesClient
 @testable import FilesFeature
 @testable import FilesSupport
 import Foundation
 import NetworkClient
+import NXTFoundation
 import Testing
 import TestUtils
 
@@ -41,7 +41,7 @@ struct ThumbnailCacheTests {
 
         // Same digest scheme `ThumbnailCache.liveValue` uses internally, so this pre-seeds
         // the exact cache slot `data(_:)` will look for.
-        let key = CacheAccountScope.scopedFileName(sha256Hex(of: url.absoluteString))
+        let key = CacheAccountScope.scopedFileName(url.absoluteString.sha256Hex())
         let fileURL = directory.appendingPathComponent(key)
         let expectedBytes = Data("fake-thumbnail-bytes".utf8)
         try expectedBytes.write(to: fileURL)
@@ -84,7 +84,7 @@ struct ThumbnailCacheTests {
         return cachesDirectory
             .appendingPathComponent("PreviewCache", isDirectory: true)
             .appendingPathComponent("thumbnail-urls", isDirectory: true)
-            .appendingPathComponent(CacheAccountScope.scopedFileName(sha256Hex(of: path)))
+            .appendingPathComponent(CacheAccountScope.scopedFileName(path.sha256Hex()))
     }
 
     @Test
@@ -190,9 +190,4 @@ struct ThumbnailCacheTests {
         #expect(!ThumbnailMisses.contains(key))
         #expect(TextSnippetCache.shared.object(forKey: key as NSString) == nil)
     }
-}
-
-private func sha256Hex(of string: String) -> String {
-    let digest = SHA256.hash(data: Data(string.utf8))
-    return digest.map { String(format: "%02x", $0) }.joined()
 }
