@@ -40,9 +40,11 @@ public struct DSSecureField: View {
             }
             .textFieldStyle(.plain)
             .labelsHidden()
-            .accessibilityLabel(title)
-            .type(textType)
-            .focused($isFocused)
+            #if os(iOS)
+                .accessibilityLabel(title)
+            #endif
+                .type(textType)
+                .focused($isFocused)
             Button {
                 reveal.toggle()
                 isFocused = true
