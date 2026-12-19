@@ -85,10 +85,10 @@
             XCTAssertTrue(browse.deleteConfirmButton.waitToAppear())
             browse.deleteConfirmButton.tap()
 
-            // The pill shows after a short delay and exposes Cancel only as its trailing button.
+            // The card shows after a short delay.
             let pill = browse.deleteProgressPill
             XCTAssertTrue(pill.waitToAppear(), "A running delete should show its progress bar")
-            cancelProgress(pill, in: browse)
+            browse.progressCancelButton.tap()
 
             XCTAssertTrue(pill.waitToVanish(), "Cancel should remove the progress bar")
             XCTAssertTrue(browse.item(Fixture.file).exists, "A cancelled delete keeps the rows")
@@ -106,7 +106,7 @@
 
             let pill = browse.copyProgressPill
             XCTAssertTrue(pill.waitToAppear(), "A running copy should show its progress bar")
-            cancelProgress(pill, in: browse)
+            browse.progressCancelButton.tap()
 
             XCTAssertTrue(pill.waitToVanish(), "Cancel should remove the progress bar")
         }

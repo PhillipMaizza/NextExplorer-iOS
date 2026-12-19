@@ -135,7 +135,7 @@ struct BrowseScreen {
     }
 
     private func progressPill(_ title: String) -> XCUIElement {
-        UITestDevice.isPad ? app.staticTexts.labeled(title) : app.labeledButton(title)
+        app.staticTexts.labeled(title)
     }
 
     var progressCancelButton: XCUIElement {

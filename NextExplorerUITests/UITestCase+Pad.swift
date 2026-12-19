@@ -25,14 +25,6 @@ enum UITestDevice {
             browse.newFolderMenuItem.tap()
         }
 
-        func cancelProgress(_ pill: XCUIElement, in browse: BrowseScreen) {
-            if UITestDevice.isPad {
-                browse.progressCancelButton.tap()
-            } else {
-                pill.coordinate(withNormalizedOffset: CGVector(dx: 0.94, dy: 0.5)).tap()
-            }
-        }
-
         func beginSelecting(in browse: BrowseScreen, file: StaticString = #filePath, line: UInt = #line) {
             if !UITestDevice.isPad {
                 openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem, file: file, line: line)
