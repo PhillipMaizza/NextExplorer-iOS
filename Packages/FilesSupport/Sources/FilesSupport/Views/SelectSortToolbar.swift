@@ -14,6 +14,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
     public static let sort = MoreMenuItems(rawValue: 1 << 1)
     public static let viewMode = MoreMenuItems(rawValue: 1 << 2)
     public static let clipboard = MoreMenuItems(rawValue: 1 << 3)
+    public static let launchFolder = MoreMenuItems(rawValue: 1 << 4)
 }
 
 #if os(iOS)
