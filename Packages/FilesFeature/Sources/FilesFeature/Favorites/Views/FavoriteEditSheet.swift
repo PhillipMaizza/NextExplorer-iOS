@@ -244,7 +244,7 @@ func favoriteEditPreview(
 
 #Preview("Save error") {
     favoriteEditPreview {
-        $0.errorMessage = "Couldn't reach the server. Check your connection and try again."
+        $0.phase = .failed("Couldn't reach the server. Check your connection and try again.")
     }
 }
 

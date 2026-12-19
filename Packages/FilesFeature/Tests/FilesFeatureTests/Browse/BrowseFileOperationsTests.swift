@@ -145,12 +145,12 @@ struct BrowseFileOperationsTests {
         await store.send(.newFolderConfirmed("  Reports  "))
         await store.receive(\.newItem.createFolder) {
             $0.isPerformingFileAction = true
-            $0.newItem.isCreating = true
+            $0.newItem.phase = .loading
         }
         gate.open()
         await store.receive(\.newItem.newFolderResponse.success) {
             $0.isPerformingFileAction = false
-            $0.newItem.isCreating = false
+            $0.newItem.phase = .idle
             $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
         }
@@ -175,11 +175,11 @@ struct BrowseFileOperationsTests {
         await store.send(.newFolderConfirmed(TestFolder.reports))
         await store.receive(\.newItem.createFolder) {
             $0.isPerformingFileAction = true
-            $0.newItem.isCreating = true
+            $0.newItem.phase = .loading
         }
         await store.receive(\.newItem.newFolderResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.newItem.isCreating = false
+            $0.newItem.phase = .idle
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
@@ -305,11 +305,11 @@ struct BrowseFileOperationsTests {
         await store.send(.newFileConfirmed("notes.md"))
         await store.receive(\.newItem.createFile) {
             $0.isPerformingFileAction = true
-            $0.newItem.isCreating = true
+            $0.newItem.phase = .loading
         }
         await store.receive(\.newItem.newFileResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.newItem.isCreating = false
+            $0.newItem.phase = .idle
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage

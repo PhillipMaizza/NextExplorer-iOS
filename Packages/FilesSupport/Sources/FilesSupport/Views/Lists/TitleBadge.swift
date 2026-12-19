@@ -1,0 +1,41 @@
+import DesignSystem
+import SwiftUI
+
+public struct TitleBadge {
+    let icon: Image
+    let label: String
+    let onTap: () -> Void
+
+    public init(icon: Image, label: String, onTap: @escaping () -> Void) {
+        self.icon = icon
+        self.label = label
+        self.onTap = onTap
+    }
+}
+
+struct TitleBadgeButton: View {
+    let badge: TitleBadge
+
+    var body: some View {
+        Button(action: badge.onTap) {
+            badge.icon
+                .resizable()
+                .scaledToFit()
+                .frame(width: .iconMedium, height: .iconMedium)
+                .foregroundStyle(Color.accent)
+                .padding(.space12)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(-.space12)
+        .accessibilityLabel(badge.label)
+    }
+}
+
+#Preview("Title badge") {
+    HStack(spacing: .space4) {
+        Text(verbatim: "Documents").type(.headline2, style: .primaryOnSurface)
+        TitleBadgeButton(badge: TitleBadge(icon: IconKit.homeFill, label: "Home Folder", onTap: {}))
+    }
+    .padding()
+}

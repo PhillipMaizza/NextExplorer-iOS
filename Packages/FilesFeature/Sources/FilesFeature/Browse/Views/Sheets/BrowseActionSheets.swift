@@ -19,7 +19,7 @@ struct BrowseActionSheets: ViewModifier {
     @Binding var shareTarget: FileItem?
     /// From the folder picker appearing until its sheet has fully closed.
     @Binding var isDestinationPickerOnScreen: Bool
-    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
     @Environment(\.isRegularLayout) private var isRegularLayout
     private var isFrontmost: Bool {
         (store.previewItem != nil) == isInPreview
@@ -241,8 +241,11 @@ struct BrowseActionSheets: ViewModifier {
         let hidden = hiddenFileExtension(
             item.name,
             isDirectory: item.isDirectory,
-            showExtension: shouldShowFilenameExtensions
+            showExtension: shouldShowExtensionWhenRenaming
         )
+        func fullName(_ typed: String) -> String {
+            renamedFileName(typed: typed, hiddenExtension: hidden)
+        }
         return NameInputSheet(
             icon: IconKit.rename,
             title: L10n.Browse.renameTitle,
@@ -252,13 +255,13 @@ struct BrowseActionSheets: ViewModifier {
             initialName: displayFileName(
                 item.name,
                 isDirectory: item.isDirectory,
-                showExtension: shouldShowFilenameExtensions
+                showExtension: shouldShowExtensionWhenRenaming
             ),
             isBusy: store.isPerformingFileAction,
             additionalRule: { [items = store.items] name in
-                FileNameValidation.takenMessage(name + hidden, in: items, except: item.id)
+                FileNameValidation.takenMessage(fullName(name), in: items, except: item.id)
             },
-            onConfirm: { store.send(.renameConfirmed($0 + hidden)) },
+            onConfirm: { store.send(.renameConfirmed(fullName($0))) },
             onCancel: { store.send(.renameCancelled) }
         )
     }

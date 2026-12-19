@@ -139,6 +139,7 @@ struct DisplaySettingsSection: View {
     @AppStorage(AppStorageKeys.appearanceMode) private var appearance = AppearanceMode.system
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
     @AppStorage(AppStorageKeys.showTabLabels) private var shouldShowTabLabels = false
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
 
@@ -155,6 +156,7 @@ struct DisplaySettingsSection: View {
             L10n.Settings.toggleShowThumbnails,
             L10n.Settings.rowThumbnailSize,
             L10n.Settings.toggleShowExtensions,
+            L10n.Settings.toggleShowExtensionWhenRenaming,
             L10n.Settings.toggleShowTabLabels,
         ]) {
             Section {
@@ -208,6 +210,13 @@ struct DisplaySettingsSection: View {
                         title: L10n.Settings.toggleShowExtensions,
                         icon: IconKit.tag,
                         isOn: $shouldShowFilenameExtensions
+                    )
+                }
+                if filter.matches(L10n.Settings.toggleShowExtensionWhenRenaming) {
+                    DSToggleRow(
+                        title: L10n.Settings.toggleShowExtensionWhenRenaming,
+                        icon: IconKit.rename,
+                        isOn: $shouldShowExtensionWhenRenaming
                     )
                 }
                 // Tab labels only exist on the bottom tab bar (compact). iPad uses the sidebar,

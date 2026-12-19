@@ -64,6 +64,7 @@ public struct BrowseNameCell: View {
     var onRenameCancel: () -> Void = {}
 
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
 
     public var body: some View {
         HStack(spacing: .space8) {
@@ -79,7 +80,7 @@ public struct BrowseNameCell: View {
                     InlineRenameField(
                         originalName: item.name,
                         isDirectory: item.isDirectory,
-                        showsExtension: shouldShowFilenameExtensions,
+                        showsExtension: shouldShowExtensionWhenRenaming,
                         onCommit: onRenameCommit,
                         onCancel: onRenameCancel
                     )

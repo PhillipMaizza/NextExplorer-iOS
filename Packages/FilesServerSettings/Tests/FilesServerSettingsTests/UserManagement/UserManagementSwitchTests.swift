@@ -58,7 +58,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
         let sheet = store.state.detail?.volumes.sheet
         await store.send(.userButtonTapped("3"))
@@ -94,7 +94,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
             $0.detail?.volumes.sheet?.label = "media"
         }
         await store.send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-            $0.detail?.volumes.sheet?.isSubmitting = true
+            $0.detail?.volumes.sheet?.phase = .loading
         }
         let sheet = store.state.detail?.volumes.sheet
         await store.send(.userButtonTapped("3"))
@@ -251,7 +251,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {

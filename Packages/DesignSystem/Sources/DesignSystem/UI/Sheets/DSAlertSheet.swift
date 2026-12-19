@@ -56,6 +56,7 @@ public struct DSAlertSheet: View {
     let neutralStyle: DSButtonStyle?
     let role: Role
     let isConfirmLoading: Bool
+    let isDismissedByTappingOutside: Bool
     private let closeAccessibilityLabel: String
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
@@ -72,6 +73,7 @@ public struct DSAlertSheet: View {
         neutralStyle: DSButtonStyle? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
+        isDismissedByTappingOutside: Bool = false,
         closeAccessibilityLabel: String = L10n.Common.close,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
@@ -86,6 +88,7 @@ public struct DSAlertSheet: View {
         self.neutralStyle = neutralStyle
         self.role = role
         self.isConfirmLoading = isConfirmLoading
+        self.isDismissedByTappingOutside = isDismissedByTappingOutside
         self.closeAccessibilityLabel = closeAccessibilityLabel
         self.onConfirm = onConfirm
         self.onNeutral = onNeutral
@@ -109,7 +112,8 @@ public struct DSAlertSheet: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, .space24)
-            .padding(.vertical, .space24)
+            .padding(.top, .space24)
+            .padding(.bottom, .space8)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {
@@ -127,7 +131,7 @@ public struct DSAlertSheet: View {
                 }
             }
         }
-        .interactiveDismissDisabled()
+        .interactiveDismissDisabled(!isDismissedByTappingOutside)
         .task { isPromptFocused = true }
     }
 

@@ -22,7 +22,11 @@ public struct OfflinePinnedRootUsage: Equatable, Sendable, Identifiable {
 
 /// A folder or file the user pinned for offline use, as recorded in the manifest. `isDirectory` lets
 /// a re-sync know whether to walk it (`browse`) or download it directly, without a network probe.
-public struct OfflinePinnedRoot: Codable, Equatable, Sendable {
+public struct OfflinePinnedRoot: Codable, Equatable, Sendable, Identifiable {
+    public var id: String {
+        path
+    }
+
     public let path: String
     public let isDirectory: Bool
     /// Files and folders inside a pinned folder the user took off the device on their own: the

@@ -25,6 +25,7 @@ public struct OfflinePinnedSection: View {
     /// The tab's preview zoom, so a kept file grows from its row when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
+    var onRename: ((OfflinePinnedRoot) -> Void)?
     var onRemove: (String) -> Void = { _ in }
 
     public init(
@@ -37,6 +38,7 @@ public struct OfflinePinnedSection: View {
         selectedPaths: Set<String> = [],
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
+        onRename: ((OfflinePinnedRoot) -> Void)? = nil,
         onRemove: @escaping (String) -> Void = { _ in }
     ) {
         self.usages = usages
@@ -48,6 +50,7 @@ public struct OfflinePinnedSection: View {
         self.selectedPaths = selectedPaths
         self.zoom = zoom
         self.onOpen = onOpen
+        self.onRename = onRename
         self.onRemove = onRemove
     }
 
@@ -65,7 +68,8 @@ public struct OfflinePinnedSection: View {
                     shouldShowThumbnails: shouldShowThumbnails,
                     isSelecting: isSelecting,
                     isSelected: selectedPaths.contains(usage.root.path),
-                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
+                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
+                    onRename: onRename.map { rename in { rename(usage.root) } }
                 ) {
                     onRemove(usage.root.path)
                 }

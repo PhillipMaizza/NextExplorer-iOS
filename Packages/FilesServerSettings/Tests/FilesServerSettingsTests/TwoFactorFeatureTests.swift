@@ -114,9 +114,9 @@ struct TwoFactorFeatureTests {
     func turningOnShowsTheSecretAndAsksForACode() async {
         let store = makeStore(phase: .off, beginSetup: { [setup] in setup })
 
-        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
+        await store.send(.turnOnButtonTapped) { $0.work = .loading }
         await store.receive(\.setupResponse.success) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.phase = .enrolling(setup)
         }
         await store.receive(\.qrCodeRendered) { $0.qrCodePNG = TwoFactorFeature.qrCodePNG(for: setup.uri) }
@@ -141,9 +141,9 @@ struct TwoFactorFeatureTests {
             throw FilesClientError.serverMessage(statusCode: 403, message: "Sign in with your password to set this up")
         })
 
-        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
+        await store.send(.turnOnButtonTapped) { $0.work = .loading }
         await store.receive(\.setupResponse.failure) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.errorMessage = "Sign in with your password to set this up"
         }
         #expect(store.state.phase == .off)
@@ -159,7 +159,7 @@ struct TwoFactorFeatureTests {
 
     @Test
     func turnOnIsIgnoredWhileWorking() async {
-        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.isWorking = true })
+        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.work = .loading })
 
         await store.send(.turnOnButtonTapped)
         #expect(setupCalls.value == 0)
@@ -203,9 +203,9 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.work = .loading }
         await store.receive(\.confirmResponse.success) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.code = ""
             $0.phase = .showingRecoveryCodes(codes)
         }
@@ -217,9 +217,9 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
 
         await store.send(.codeChanged("1234567890")) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.work = .loading }
         await store.receive(\.confirmResponse.success) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.code = ""
             $0.phase = .showingRecoveryCodes(codes)
         }
@@ -232,9 +232,9 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { throw failure })
 
         await store.send(.codeChanged("111111")) { $0.code = "111111" }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.work = .loading }
         await store.receive(\.confirmResponse.failure) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.code = ""
             $0.errorMessage = "Invalid code"
         }
@@ -246,9 +246,9 @@ struct TwoFactorFeatureTests {
         let store = makeStore(phase: .enrolling(setup), confirm: { throw FilesClientError.rateLimited })
 
         await store.send(.codeChanged("111111")) { $0.code = "111111" }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.work = .loading }
         await store.receive(\.confirmResponse.failure) {
-            $0.isWorking = false
+            $0.work = .idle
             $0.errorMessage = L10n.Error.rateLimited
         }
         #expect(store.state.code == "111111")
@@ -256,7 +256,7 @@ struct TwoFactorFeatureTests {
 
     @Test
     func aCodeTypedWhileAConfirmationIsInFlightIsNotSentTwice() async {
-        let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes }, initial: { $0.isWorking = true })
+        let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes }, initial: { $0.work = .loading })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
         await store.send(.confirmButtonTapped)
@@ -294,11 +294,11 @@ struct TwoFactorFeatureTests {
         })
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmButtonTapped) { $0.work = .loading }
         await store.send(.cancelSetupButtonTapped) {
             $0.phase = .off
             $0.code = ""
-            $0.isWorking = false
+            $0.work = .idle
         }
         await store.finish()
         #expect(confirmCalls.value == [TestAccount.totpCode])

@@ -13,9 +13,13 @@ public struct BrowseNewItemFeature {
     public struct State: Equatable, Sendable, BrowseScreenScoped {
         var nameSheet: BrowseFeature.State.NameSheet?
         var newFileServerExtensions: [String] = []
-        var isCreating = false
+        var phase = DataPhase.idle
         let serverURL: URL
         let directoryPath: String
+
+        var isCreating: Bool {
+            phase == .loading
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -62,12 +66,12 @@ public struct BrowseNewItemFeature {
             return confirmNewFolder(&state, name: name)
 
         case let .newFolderResponse(.success(folder)):
-            state.isCreating = false
+            state.phase = .idle
             state.nameSheet[presenting: .newFolder] = false
             return .send(.delegate(.created(folder, opensEditor: false)))
 
         case let .newFolderResponse(.failure(error)), let .newFileResponse(.failure(error)):
-            state.isCreating = false
+            state.phase = .idle
             return .send(.delegate(.failed(error)))
 
         case .newFileSheetRequested, .newFileCancelled, .createFile, .newFileExtensionsLoaded, .newFileResponse,
@@ -103,7 +107,7 @@ public struct BrowseNewItemFeature {
             return state.claim(for: action).isEmpty ? .none : confirmNewFile(&state, name: name)
 
         case let .newFileResponse(.success(file)):
-            state.isCreating = false
+            state.phase = .idle
             state.nameSheet[presenting: .newFile] = false
             return .send(.delegate(.created(file, opensEditor: true)))
 
@@ -116,7 +120,7 @@ public struct BrowseNewItemFeature {
 
     private func confirmNewFolder(_ state: inout State, name: String) -> Effect<Action> {
         let trimmedName = name.trimmed
-        state.isCreating = true
+        state.phase = .loading
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient
@@ -129,7 +133,7 @@ public struct BrowseNewItemFeature {
 
     private func confirmNewFile(_ state: inout State, name: String) -> Effect<Action> {
         let trimmedName = name.trimmed
-        state.isCreating = true
+        state.phase = .loading
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient

@@ -42,7 +42,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
         await store.receive(\.detail.presented.volumes.volumeResponse.success) {
             $0.detail?.volumes.sheet = nil
@@ -100,7 +100,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             userID: "2",
             label: testCase.label,
             selectedPath: testCase.path,
-            isSubmitting: testCase.isSubmitting
+            phase: testCase.isSubmitting ? .loading : .idle
         )
         let store = makeStore(state, addVolume: { [media] in media })
 
@@ -133,11 +133,10 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
         await store.receive(\.detail.presented.volumes.volumeResponse.failure) {
-            $0.detail?.volumes.sheet?.isSubmitting = false
-            $0.detail?.volumes.sheet?.errorMessage = "This path is already assigned to this user"
+            $0.detail?.volumes.sheet?.phase = .failed("This path is already assigned to this user")
         }
         #expect(store.state.detail?.volumes.volumes.isEmpty == true)
     }
@@ -227,7 +226,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
         }
         await store
             .send(.detail(.presented(.volumes(.volumeSubmitButtonTapped)))) {
-                $0.detail?.volumes.sheet?.isSubmitting = true
+                $0.detail?.volumes.sheet?.phase = .loading
             }
 
         await store

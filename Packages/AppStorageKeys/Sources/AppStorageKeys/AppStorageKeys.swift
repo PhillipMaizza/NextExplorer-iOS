@@ -23,6 +23,7 @@ public enum AppStorageKeys {
 
     public static let hapticsEnabled = "hapticsEnabled"
     public static let showFilenameExtensions = "showFilenameExtensions"
+    public static let showExtensionWhenRenaming = "showExtensionWhenRenaming"
     /// Whether the tab bar shows a text title under each icon. On by default.
     public static let showTabLabels = "showTabLabels"
     public static let keepClipboardAfterCopy = "keepClipboardAfterCopy"
@@ -52,7 +53,7 @@ public enum AppStorageKeys {
     static let sessionScopedKeys: [String] = [
         browseViewMode, favoritesViewMode, downloadsViewMode,
         defaultSortOption, defaultSortDirection,
-        thumbnailSize, showFilenameExtensions, showTabLabels,
+        thumbnailSize, showFilenameExtensions, showExtensionWhenRenaming, showTabLabels,
         renderHTMLPages, renderMarkdownPages, openOfficeInEditor,
         keepClipboardAfterCopy, preferOfflineMedia,
         dateDisplayFormat, includeTimeInDates,

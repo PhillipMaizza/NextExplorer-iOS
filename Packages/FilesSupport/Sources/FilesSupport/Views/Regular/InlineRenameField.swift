@@ -89,7 +89,7 @@ public struct InlineRenameField: View {
         guard !isFinished else { return }
         isFinished = true
         let trimmed = name.trimmed
-        let newName = trimmed + hiddenExtension
+        let newName = renamedFileName(typed: trimmed, hiddenExtension: hiddenExtension)
         if commit, newName != originalName, !trimmed.isEmpty {
             onCommit(newName)
         } else {

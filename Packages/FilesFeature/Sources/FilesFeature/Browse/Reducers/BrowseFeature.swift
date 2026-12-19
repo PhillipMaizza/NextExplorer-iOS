@@ -60,6 +60,10 @@ public struct BrowseFeature {
         case deleteButtonTapped(FileItem)
         case favoriteToggleButtonTapped(FileItem)
         case launchFolderToggled(FileItem)
+        case launchFolderChangeConfirmed
+        case launchFolderChangeCancelled
+        case launchFolderBadgeTapped
+        case launchFolderInfoDismissed
         case favoriteToggleResponse(Result<FavoriteToggleResult, FilesClientError>)
         case renameCancelled
         case renameSheetChanged(FileItem?)

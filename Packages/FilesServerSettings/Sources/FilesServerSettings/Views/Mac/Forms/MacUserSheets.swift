@@ -199,7 +199,7 @@ private func userSheetsState() -> UserManagementFeature.State {
     var state = userSheetsState()
     var sheet = UserManagementFeature.CreateUserState()
     sheet.email = "jane@example.com"
-    sheet.errorMessage = "A user with this email already exists."
+    sheet.phase = .failed("A user with this email already exists.")
     state.createSheet = sheet
     return RegularCreateUserSheet(store: Store(initialState: state) { UserManagementFeature() })
 }

@@ -161,7 +161,7 @@ private func volumeSheetPreview(editing volumeID: String? = nil, error: String? 
     var sheet = UserVolumesFeature.VolumeSheetState(userID: "u2", editingVolumeID: volumeID)
     sheet.label = volumeID == nil ? "" : "Media"
     sheet.selectedPath = volumeID == nil ? "" : "/mnt/media"
-    sheet.errorMessage = error
+    sheet.phase = error.map { .failed($0) } ?? .idle
     state.volumes.sheet = sheet
     return RegularVolumeAssignSheet(store: Store(initialState: state.volumes) { UserVolumesFeature() })
         .dependency(\.filesClient, .previewValue)

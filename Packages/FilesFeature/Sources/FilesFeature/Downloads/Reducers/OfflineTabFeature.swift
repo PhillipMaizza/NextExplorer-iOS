@@ -50,6 +50,7 @@ public struct OfflineTabFeature {
         }
 
         var savedFile = SavedFileActionsFeature.State()
+        var pinnedRename: PinnedRenameFeature.State
         var isSortSheetPresented = false
         var searchQuery = ""
         var sortOption: SortOption = .name
@@ -78,6 +79,7 @@ public struct OfflineTabFeature {
 
         init(serverURL: URL? = nil) {
             self.serverURL = serverURL
+            pinnedRename = PinnedRenameFeature.State(serverURL: serverURL)
             stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
@@ -94,6 +96,7 @@ public struct OfflineTabFeature {
         case allDownloadsRemoved
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
+        case pinnedRename(PinnedRenameFeature.Action)
         case searchQueryChanged(String)
         case sortChanged(SortOption, SortDirection)
         case sortHeaderButtonTapped(SortOption)
@@ -151,6 +154,7 @@ public struct OfflineTabFeature {
     public var body: some ReducerOf<Self> {
         BindingReducer()
         Scope(state: \.savedFile, action: \.savedFile) { SavedFileActionsFeature() }
+        Scope(state: \.pinnedRename, action: \.pinnedRename) { PinnedRenameFeature() }
         Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
         Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)

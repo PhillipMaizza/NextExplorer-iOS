@@ -47,6 +47,7 @@ extension OfflineTabView {
                         selectedPaths: store.selectedPinnedPaths,
                         zoom: zoom,
                         onOpen: pinnedTapped,
+                        onRename: renamePinned,
                         onRemove: removePinned
                     )
                 }
@@ -98,8 +99,13 @@ extension OfflineTabView {
             selectedPaths: store.selectedPinnedPaths,
             zoom: zoom,
             onOpen: pinnedTapped,
+            onRename: renamePinned,
             onRemove: removePinned
         )
+    }
+
+    func renamePinned(_ root: OfflinePinnedRoot) {
+        store.send(.pinnedRename(.renameButtonTapped(root)))
     }
 
     func removePinned(path: String) {

@@ -146,7 +146,7 @@ extension BrowseClipboardTests {
         switch holder {
         case .delete: state.delete.inFlight = [.fileAction]
         case .extraction: state.archive.inFlight = [.fileAction]
-        case .create: state.newItem.isCreating = true
+        case .create: state.newItem.phase = .loading
         }
         let gate = AsyncGate()
         let store = BrowseFixtures.store(state) {
@@ -199,7 +199,7 @@ extension BrowseClipboardTests {
             await store.receive(\.archive.delegate.failed, assert: shown)
         case .create:
             await store.send(.newItem(.newFolderResponse(.failure(error)))) {
-                $0.newItem.isCreating = false
+                $0.newItem.phase = .idle
                 $0.isPerformingFileAction = false
             }
             await store.receive(\.newItem.delegate.failed, assert: shown)

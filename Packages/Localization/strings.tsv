@@ -706,6 +706,7 @@ settings.toggleOpenInOnlyOfficeFooter	When off, documents, spreadsheets and pres
 settings.toggleHaptics	Haptics
 settings.toggleShowThumbnails	Show Thumbnails
 settings.toggleShowExtensions	Show Filename Extensions
+settings.toggleShowExtensionWhenRenaming	Show Extension When Renaming
 settings.toggleShowTabLabels	Show Tab Labels
 settings.toggleKeepClipboard	Keep Items After Paste
 settings.toggleKeepClipboardSubtitle	Copied items stay ready to paste into another folder. Moved items always clear.
@@ -1745,6 +1746,12 @@ browse.actionOpenAtLaunch	Open at Launch
 browse.actionStopOpeningAtLaunch	Stop Opening at Launch
 browse.launchFolderSet	%@ opens at launch
 browse.launchFolderMissing	%@ is gone, so the nearest folder above it opened.
+browse.launchFolderInfoTitle	Home Folder
+browse.launchFolderInfoMessage	This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder.
+browse.launchFolderChangeTitle	Change the home folder?
+browse.launchFolderChangeMessage	The home folder is set to %@. It will be set to %@.
+browse.launchFolderChangeConfirm	Change Home Folder
+browse.launchFolderChangeKeep	Keep the Old One
 settings.rowOpensAtLaunch	Opens at Launch
 settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear

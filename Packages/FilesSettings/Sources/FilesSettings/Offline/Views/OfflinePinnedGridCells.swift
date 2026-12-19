@@ -18,6 +18,7 @@ public struct OfflinePinnedGridCells: View {
     /// The tab's preview zoom, so a kept file grows from its tile when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
+    var onRename: ((OfflinePinnedRoot) -> Void)?
     var onRemove: (String) -> Void = { _ in }
 
     public init(
@@ -29,6 +30,7 @@ public struct OfflinePinnedGridCells: View {
         selectedPaths: Set<String> = [],
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
+        onRename: ((OfflinePinnedRoot) -> Void)? = nil,
         onRemove: @escaping (String) -> Void = { _ in }
     ) {
         self.usages = usages
@@ -39,6 +41,7 @@ public struct OfflinePinnedGridCells: View {
         self.selectedPaths = selectedPaths
         self.zoom = zoom
         self.onOpen = onOpen
+        self.onRename = onRename
         self.onRemove = onRemove
     }
 
@@ -67,6 +70,11 @@ public struct OfflinePinnedGridCells: View {
                 )
             } contextMenu: {
                 if !isSelecting {
+                    if let onRename {
+                        RemovableMenuButton(title: L10n.Browse.actionRename, icon: IconKit.rename, isRemoval: false) {
+                            onRename(usage.root)
+                        }
+                    }
                     RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true) {
                         onRemove(usage.root.path)
                     }

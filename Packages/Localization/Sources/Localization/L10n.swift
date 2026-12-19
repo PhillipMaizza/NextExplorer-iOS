@@ -217,6 +217,12 @@ public enum L10n {
         public static var downloadToShareSheet: String { tr("browse.downloadToShareSheet") }  // "Share"
         public static func fileCount(_ a0: CVarArg) -> String { tr("browse.fileCount", a0) }
         public static func folderCount(_ a0: CVarArg) -> String { tr("browse.folderCount", a0) }
+        public static var launchFolderChangeConfirm: String { tr("browse.launchFolderChangeConfirm") }  // "Change Home Folder"
+        public static var launchFolderChangeKeep: String { tr("browse.launchFolderChangeKeep") }  // "Keep the Old One"
+        public static func launchFolderChangeMessage(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("browse.launchFolderChangeMessage", a0, a1) }
+        public static var launchFolderChangeTitle: String { tr("browse.launchFolderChangeTitle") }  // "Change the home folder?"
+        public static var launchFolderInfoMessage: String { tr("browse.launchFolderInfoMessage") }
+        public static var launchFolderInfoTitle: String { tr("browse.launchFolderInfoTitle") }  // "Home Folder"
         public static func launchFolderMissing(_ a0: CVarArg) -> String { tr("browse.launchFolderMissing", a0) }
         public static func launchFolderSet(_ a0: CVarArg) -> String { tr("browse.launchFolderSet", a0) }
         public static var locations: String { tr("browse.locations") }  // "Locations"
@@ -1140,6 +1146,7 @@ public enum L10n {
         public static var toggleOpenInOnlyOfficeFooter: String { tr("settings.toggleOpenInOnlyOfficeFooter") }
         public static var toggleRenderHTML: String { tr("settings.toggleRenderHTML") }  // "Render HTML Pages"
         public static var toggleRenderMarkdown: String { tr("settings.toggleRenderMarkdown") }  // "Render Markdown Files"
+        public static var toggleShowExtensionWhenRenaming: String { tr("settings.toggleShowExtensionWhenRenaming") }  // "Show Extension When Renaming"
         public static var toggleShowExtensions: String { tr("settings.toggleShowExtensions") }  // "Show Filename Extensions"
         public static var toggleShowHiddenFiles: String { tr("settings.toggleShowHiddenFiles") }  // "Show Hidden Files"
         public static var toggleShowTabLabels: String { tr("settings.toggleShowTabLabels") }  // "Show Tab Labels"

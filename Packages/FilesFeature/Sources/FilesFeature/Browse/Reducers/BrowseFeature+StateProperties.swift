@@ -71,6 +71,7 @@ public extension BrowseFeature {
         var arrivalChecksLeft = 0
         var clipboardStagedMessage: String?
         var launchFolderNotice: String?
+        var launchFolderPrompt: LaunchFolderPrompt?
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         var renameSheetItem: FileItem?
         var newItem: BrowseNewItemFeature.State

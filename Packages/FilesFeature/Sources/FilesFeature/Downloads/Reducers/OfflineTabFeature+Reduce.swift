@@ -78,6 +78,19 @@ extension OfflineTabFeature {
         case .savedFile:
             return .none
 
+        case let .pinnedRename(.delegate(.renamed(from, renamed))):
+            return .merge(
+                .send(.delegate(.offlineUnpinRequested(path: from))),
+                .send(.delegate(.offlinePinRequested([renamed])))
+            )
+
+        case let .pinnedRename(.delegate(.failed(message))):
+            state.actionErrorMessage = message
+            return .none
+
+        case .pinnedRename:
+            return .none
+
         default:
             return reduceSelectModeToggledAndTableSelectionChanged(&state, action)
         }

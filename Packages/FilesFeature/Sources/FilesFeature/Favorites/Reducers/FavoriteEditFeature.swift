@@ -32,8 +32,7 @@ public struct FavoriteEditFeature {
         var iconDraft: String
         var iconStyleDraft: IconStyle
         var colorDraft: String?
-        var isSaving = false
-        var errorMessage: String?
+        var phase = DataPhase.idle
         var page = Page.form
 
         public var id: Favorite.ID {
@@ -79,6 +78,20 @@ public struct FavoriteEditFeature {
         var isSaveEnabled: Bool {
             isDirty && nameError == nil && !isSaving
         }
+
+        var isSaving: Bool {
+            phase == .loading
+        }
+
+        var errorMessage: String? {
+            phase.errorMessage
+        }
+
+        mutating func clearError() {
+            if errorMessage != nil {
+                phase = .idle
+            }
+        }
     }
 
     public enum Action: Equatable, Sendable {
@@ -108,12 +121,12 @@ public struct FavoriteEditFeature {
             switch action {
             case let .nameChanged(value):
                 state.nameDraft = value
-                state.errorMessage = nil
+                state.clearError()
                 return .none
 
             case let .iconSelected(icon):
                 state.iconDraft = icon
-                state.errorMessage = nil
+                state.clearError()
                 state.page = .form
                 return .none
 
@@ -127,18 +140,17 @@ public struct FavoriteEditFeature {
 
             case let .iconStyleSelected(style):
                 state.iconStyleDraft = style
-                state.errorMessage = nil
+                state.clearError()
                 return .none
 
             case let .colorSelected(color):
                 state.colorDraft = color
-                state.errorMessage = nil
+                state.clearError()
                 return .none
 
             case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.isSaving = true
-                state.errorMessage = nil
+                state.phase = .loading
                 let serverURL = state.serverURL
                 let id = state.favorite.id
                 let label = state.trimmedName == state.favorite.folderName ? nil : state.trimmedName
@@ -153,12 +165,11 @@ public struct FavoriteEditFeature {
                 .cancellable(id: CancelID.save, cancelInFlight: true)
 
             case let .saveResponse(.success(favorite)):
-                state.isSaving = false
+                state.phase = .idle
                 return .send(.delegate(.updated(favorite)))
 
             case let .saveResponse(.failure(error)):
-                state.isSaving = false
-                state.errorMessage = error.userMessage
+                state.phase = .failed(error.userMessage)
                 return .none
 
             case .delegate:

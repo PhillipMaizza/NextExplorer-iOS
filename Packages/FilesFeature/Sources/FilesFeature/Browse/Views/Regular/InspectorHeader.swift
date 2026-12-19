@@ -26,7 +26,7 @@ struct InspectorHeader: View {
     var title: String?
     var rename: InspectorRename?
 
-    @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @AppStorage(AppStorageKeys.showExtensionWhenRenaming) private var shouldShowExtensionWhenRenaming = false
 
     private var previewKind: InspectorPreview.Kind? {
         shouldShowThumbnails ? InspectorPreview.Kind(item) : nil
@@ -89,7 +89,7 @@ struct InspectorHeader: View {
                 InlineRenameField(
                     originalName: item.name,
                     isDirectory: item.isDirectory,
-                    showsExtension: shouldShowFilenameExtensions,
+                    showsExtension: shouldShowExtensionWhenRenaming,
                     placement: .inspectorTitle,
                     onCommit: rename.onCommit,
                     onCancel: rename.onCancel

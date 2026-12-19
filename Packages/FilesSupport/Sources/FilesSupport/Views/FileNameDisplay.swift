@@ -9,6 +9,11 @@ public func displayFileName(_ name: String, isDirectory: Bool, showExtension: Bo
     return (name as NSString).deletingPathExtension
 }
 
+public func renamedFileName(typed: String, hiddenExtension: String) -> String {
+    guard !hiddenExtension.isEmpty, !typed.lowercased().hasSuffix(hiddenExtension.lowercased()) else { return typed }
+    return typed + hiddenExtension
+}
+
 public func hiddenFileExtension(_ name: String, isDirectory: Bool, showExtension: Bool) -> String {
     let ext = (name as NSString).pathExtension
     guard !isDirectory, !showExtension, !ext.isEmpty else { return "" }

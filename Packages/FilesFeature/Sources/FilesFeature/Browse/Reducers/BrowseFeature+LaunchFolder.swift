@@ -8,9 +8,24 @@ extension BrowseFeature {
     func reduceLaunchFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .launchFolderToggled(item):
-            let path = state.launchFolder == item.id ? nil : item.id
-            state.launchFolderNotice = path.map { L10n.Browse.launchFolderSet(LaunchFolder.name(of: $0)) }
-            return LaunchFolder.save(path, to: state.$launchFolder, accountID: state.cacheScope, client: launchFolders)
+            if let current = state.launchFolder, current != item.id {
+                state.launchFolderPrompt = .change(LaunchFolderChange(old: current, new: item.id))
+                return .none
+            }
+            return setLaunchFolder(&state, to: state.launchFolder == item.id ? nil : item.id)
+
+        case .launchFolderChangeConfirmed:
+            guard case let .change(change) = state.launchFolderPrompt else { return .none }
+            state.launchFolderPrompt = nil
+            return setLaunchFolder(&state, to: change.new)
+
+        case .launchFolderChangeCancelled, .launchFolderInfoDismissed:
+            state.launchFolderPrompt = nil
+            return .none
+
+        case .launchFolderBadgeTapped:
+            state.launchFolderPrompt = .info
+            return .none
 
         case let .renameResponse(.success(result)) where result.renamed.isDirectory:
             return followLaunchFolder(&state, moves: [(result.originalID, result.renamed.id)])
@@ -41,6 +56,11 @@ extension BrowseFeature {
         case .created, .madeNew, .trashed:
             []
         }
+    }
+
+    private func setLaunchFolder(_ state: inout State, to path: String?) -> Effect<Action> {
+        state.launchFolderNotice = path.map { L10n.Browse.launchFolderSet(LaunchFolder.name(of: $0)) }
+        return LaunchFolder.save(path, to: state.$launchFolder, accountID: state.cacheScope, client: launchFolders)
     }
 
     private func followLaunchFolder(_ state: inout State, moves: [(from: String, to: String)]) -> Effect<Action> {

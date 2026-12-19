@@ -35,7 +35,7 @@ extension BrowseClipboardTests {
                 item: landed, reason: nil, size: nil, budgetBytes: nil
             )]
         case .extraction: break
-        case .create: state.newItem.isCreating = true
+        case .create: state.newItem.phase = .loading
         }
         if restart == .delete || restart == .keptDelete {
             state.delete.inFlight = [.fileAction]
@@ -123,7 +123,7 @@ extension BrowseClipboardTests {
             await store.receive(\.archive.delegate.failed, assert: shown)
         case .create:
             await store.receive(\.newItem.newFolderResponse.failure) {
-                $0.newItem.isCreating = false
+                $0.newItem.phase = .idle
                 $0.isPerformingFileAction = false
             }
             await store.receive(\.newItem.delegate.failed, assert: shown)
@@ -155,7 +155,7 @@ extension BrowseClipboardTests {
         state.isPerformingFileAction = true
         switch bystander {
         case .delete: state.delete.inFlight = [.fileAction]
-        case .create: state.newItem.isCreating = true
+        case .create: state.newItem.phase = .loading
         }
         let gate = AsyncGate()
         let store = BrowseFixtures.store(state) {

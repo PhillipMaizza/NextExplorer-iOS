@@ -114,7 +114,14 @@ extension BrowseContentView {
                 searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
                 shouldFadeIntoContent: viewMode != .table,
                 isSearchPending: store.isSearchPending,
-                inspector: store.inspectorToggle
+                inspector: store.inspectorToggle,
+                titleBadge: store.isLaunchFolderOpen
+                    ? TitleBadge(
+                        icon: IconKit.homeFill,
+                        label: L10n.Browse.launchFolderInfoTitle,
+                        onTap: { store.send(.launchFolderBadgeTapped) }
+                    )
+                    : nil
             ) {
                 BrowseSearchHeaderExtras(store: store)
             }
