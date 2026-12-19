@@ -22,7 +22,7 @@
             XCTAssertTrue(browse.item(Fixture.widerSearchHit).waitToAppear(), "The root searches from the top")
             XCTAssertFalse(app.buttons[L10n.Browse.scopeEverywhere].exists, "There is no scope choice to make")
             XCTAssertFalse(app.buttons[L10n.Browse.scopeThisFolder].exists, "There is no scope choice to make")
-            XCTAssertFalse(app.buttons[L10n.Browse.searchEverywhere].exists, "The root cannot be widened")
+            XCTAssertFalse(app.widenSearchButton.exists, "The root cannot be widened")
 
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
             XCTAssertTrue(browse.item(Fixture.imageSearchHit).waitToAppear())
@@ -65,7 +65,7 @@
                 return
             }
 
-            let widen = app.buttons[L10n.Browse.searchEverywhere].firstMatch
+            let widen = app.widenSearchButton
             XCTAssertTrue(widen.waitToAppear(), "A folder search offers to search everywhere")
             widen.tap()
             XCTAssertTrue(browse.item(Fixture.widerSearchHit).waitToAppear(), "Widening searches from the root")

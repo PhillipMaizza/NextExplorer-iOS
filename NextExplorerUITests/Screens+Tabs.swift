@@ -62,7 +62,11 @@ struct SharedScreen {
     }
 
     var closeSheetButton: XCUIElement {
-        app.buttons[L10n.Common.close].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label == %@ AND identifier != %@",
+            L10n.Common.close,
+            AccessibilityIdentifiers.Toast.close
+        )).firstMatch
     }
 
     /// A pushed share page offers Back; Close sits on the sheet's first page.
@@ -129,7 +133,7 @@ struct SharedScreen {
 struct OfflineTabScreen {
     let app: XCUIApplication
     var emptyMessage: XCUIElement {
-        app.staticTexts[L10n.EmptyGuide.offlineTitleDevice]
+        app.guideTitle(L10n.EmptyGuide.offlineTitleDevice)
     }
 
     var savedEarlierHeader: XCUIElement {

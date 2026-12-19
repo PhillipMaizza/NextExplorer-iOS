@@ -13,6 +13,14 @@ extension XCUIApplication {
     func labeledButton(_ label: String) -> XCUIElement {
         buttons.labeled(label)
     }
+
+    func guideTitle(_ title: String) -> XCUIElement {
+        descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+    }
+
+    var widenSearchButton: XCUIElement {
+        buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Browse.searchEverywhereTitle)).firstMatch
+    }
 }
 
 /// Text based matches, so a test never spells out an `NSPredicate` for the common cases. The

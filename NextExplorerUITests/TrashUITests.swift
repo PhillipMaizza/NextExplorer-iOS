@@ -98,7 +98,7 @@
             } else {
                 app.labeledButton(L10n.Trash.emptyTrash).tap()
             }
-            XCTAssertTrue(app.staticTexts[L10n.EmptyGuide.trashTitle].waitToAppear(), "The trash should be empty")
+            XCTAssertTrue(app.guideTitle(L10n.EmptyGuide.trashTitle).waitToAppear(), "The trash should be empty")
 
             if UITestDevice.isPad {
                 selectTab(TabBar(app: app).browse, until: browse.item(Fixture.folder))

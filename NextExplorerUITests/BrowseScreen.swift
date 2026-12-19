@@ -41,7 +41,7 @@ struct BrowseScreen {
     }
 
     var noVolumesMessage: XCUIElement {
-        app.staticTexts[L10n.EmptyGuide.browseRootNoVolumesTitle]
+        app.guideTitle(L10n.EmptyGuide.browseRootNoVolumesTitle)
     }
 
     var retryButton: XCUIElement {

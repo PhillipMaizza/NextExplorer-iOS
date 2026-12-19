@@ -98,7 +98,10 @@ struct APITokensScreen {
     }
 
     var copyButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.copyToken].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label IN %@",
+            [L10n.ApiTokens.copyToken, L10n.Common.copy]
+        )).firstMatch
     }
 
     var issuedDoneButton: XCUIElement {
@@ -123,7 +126,7 @@ struct APITokensScreen {
 
     var renameField: XCUIElement {
         let alertField = app.alerts.textFields.firstMatch
-        return alertField.exists ? alertField : nameField
+        return alertField.exists ? alertField : app.textFields[L10n.ApiTokens.fieldName].firstMatch
     }
 
     var renameSaveButton: XCUIElement {
@@ -207,8 +210,14 @@ struct SettingsScreen {
     func revealSignOut() {
         if keepsAccountsInSidebar {
             openAccounts()
+            return
+        }
+        for _ in 0 ..< Self.maxScrolls where !signOutButton.isHittable {
+            app.swipeUp()
         }
     }
+
+    private static let maxScrolls = 6
 
     /// Brings the security rows on screen: the Accounts category on iPad; iPhone lists them in Settings.
     func openSecurity() {
