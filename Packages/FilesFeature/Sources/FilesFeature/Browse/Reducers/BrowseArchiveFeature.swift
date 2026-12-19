@@ -9,6 +9,7 @@ public struct BrowseArchiveFeature {
     public struct State: Equatable, Sendable {
         var archivePasswordPrompt: BrowseFeature.ArchivePasswordPrompt?
         var fileActionProgressMessage: String?
+        var closedProgressMessage: String?
         var inFlight: BrowseFeature.State.InFlightWork = []
         var serverURL: URL
     }
@@ -26,6 +27,7 @@ public struct BrowseArchiveFeature {
         case archivePasswordSubmitted(String, canExtract: Bool, screenWork: BrowseFeature.State.InFlightWork)
         case archivePasswordCancelled(screenWork: BrowseFeature.State.InFlightWork)
         case compressResponse(Result<FileItem, FilesClientError>)
+        case progressCardCloseButtonTapped
         case delegate(Delegate)
 
         @CasePathable
@@ -106,6 +108,7 @@ public struct BrowseArchiveFeature {
     private func finish(_ state: inout State) {
         state.inFlight.remove(.fileAction)
         state.fileActionProgressMessage = nil
+        state.closedProgressMessage = nil
     }
 
     func reduceArchive(_ state: inout State, _ action: Action) -> Effect<Action> {
@@ -120,7 +123,7 @@ public struct BrowseArchiveFeature {
             compress(&state, items: items, claim: state.claim(for: action))
 
         case .archivePasswordRequired, .archivePasswordSubmitted, .archivePasswordCancelled, .extractResponse,
-             .compressResponse, .delegate:
+             .compressResponse, .progressCardCloseButtonTapped, .delegate:
             reduceOutcome(&state, action)
         }
     }
@@ -165,6 +168,10 @@ public struct BrowseArchiveFeature {
             finish(&state)
             return .send(.delegate(.failed(error)))
 
+        case .progressCardCloseButtonTapped:
+            state.closedProgressMessage = state.fileActionProgressMessage
+            return .none
+
         case .extractRequested, .compressRequested, .delegate:
             return .none
         }
@@ -180,7 +187,8 @@ extension BrowseArchiveFeature.State {
             archivePasswordPrompt == nil || password.isEmpty || !canExtract || screenWork.contains(.fileAction)
                 ? []
                 : .fileAction
-        case .archivePasswordRequired, .archivePasswordCancelled, .extractResponse, .compressResponse, .delegate:
+        case .archivePasswordRequired, .archivePasswordCancelled, .extractResponse, .compressResponse,
+             .progressCardCloseButtonTapped, .delegate:
             []
         }
     }

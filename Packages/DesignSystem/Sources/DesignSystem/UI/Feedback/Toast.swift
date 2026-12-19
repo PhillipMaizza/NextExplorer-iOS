@@ -76,12 +76,18 @@ private struct DSToastModifier: ViewModifier {
     }
 }
 
+private struct DismissTimer: Hashable {
+    let id: String
+    let isHeld: Bool
+}
+
 /// A `View`, not modifier code, so the body reliably tracks `DSToastPresenter`.
 private struct DSToastOverlay: View {
     @Binding var message: DSToastMessage?
     let extraBottomInset: CGFloat
 
     @State private var owner = UUID()
+    @State private var isHeld = false
     private let presenter = DSToastPresenter.shared
 
     /// The message, only while it is the one on screen.
@@ -103,6 +109,7 @@ private struct DSToastOverlay: View {
         .onAppear { presenter.set(message, owner: owner) }
         .onChange(of: message) { _, newValue in presenter.set(newValue, owner: owner) }
         .onDisappear { presenter.set(nil, owner: owner) }
+        .onChange(of: visibleMessage?.id) { isHeld = false }
         // Persistent progress toasts (e.g. "Extracting\u{2026}") aren't outcomes: only the
         // auto dismissing failure and success styles buzz, each with its own notification kind.
         .hapticFeedback(.error, trigger: visibleMessage?.id) { _, newValue in
@@ -122,11 +129,19 @@ private struct DSToastOverlay: View {
             .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
             .task(id: message.id) {
                 AccessibilityNotification.Announcement(message.text).post()
-                guard !message.isPersistent, !(UITestEnvironment.isActive && message.action != nil) else { return }
-                try? await Task.sleep(for: DSToastMessage.autoDismissDelay)
+            }
+            .task(id: DismissTimer(id: message.id, isHeld: isHeld)) {
+                guard let delay = message.dismissDelay, !isHeld,
+                      !(UITestEnvironment.isActive && message.action != nil) else { return }
+                try? await Task.sleep(for: delay)
                 guard !Task.isCancelled else { return }
                 self.message = nil
             }
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { _ in isHeld = true }
+                    .onEnded { _ in isHeld = false }
+            )
     }
 
     private func toastBody(_ message: DSToastMessage) -> some View {

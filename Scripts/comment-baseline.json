@@ -841,7 +841,7 @@
  "Packages/FilesTransfers/Sources/FilesTransfers/Downloads/Views/DownloadRowContextMenu.swift": 2,
  "Packages/FilesTransfers/Sources/FilesTransfers/Shared/Views/Mac/MacDockStatus.swift": 10,
  "Packages/FilesTransfers/Sources/FilesTransfers/Shared/Views/Mac/MacTransferActivity.swift": 1,
- "Packages/FilesTransfers/Sources/FilesTransfers/Shared/Views/TransferProgressBar.swift": 15,
+ "Packages/FilesTransfers/Sources/FilesTransfers/Shared/Views/TransferBars.swift": 14,
  "Packages/FilesTransfers/Sources/FilesTransfers/Uploads/Reducers/UploadsFeature.swift": 29,
  "Packages/FilesTransfers/Sources/FilesTransfers/Uploads/Support/SharedFileInbox.swift": 4,
  "Packages/FilesTransfers/Sources/FilesTransfers/Uploads/Views/CameraPicker.swift": 9,

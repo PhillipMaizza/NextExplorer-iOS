@@ -33,14 +33,11 @@ struct BrowseToasts: ViewModifier {
         )
     }
 
-    /// Read only from the store's perspective: `fileActionProgressMessage` clears itself once
-    /// the extract or compress effect resolves, so there is nothing for the view to write back:
-    /// the toast has no auto dismiss timer to fire early either (`DSToastMessage.progress`
-    /// sets `isPersistent`), so the setter is genuinely never called in practice.
+    /// The extract or compress card: the X only hides it, the work keeps running until its effect resolves.
     private var progressBinding: Binding<DSToastMessage?> {
-        Binding(
-            get: { isFrontmost ? store.fileActionProgressMessage.map(DSToastMessage.progress) : nil },
-            set: { _ in }
+        .presented(
+            isFrontmost ? store.shownFileActionProgressMessage.map(DSToastMessage.progress) : nil,
+            onDismiss: { store.send(.archive(.progressCardCloseButtonTapped)) }
         )
     }
 

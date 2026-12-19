@@ -15,48 +15,32 @@ public struct DSNoticeCard: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space12) {
-            if let icon = message.icon {
-                Circle()
-                    .fill(message.tint.opacity(.opacityFaint))
-                    .frame(width: .size40, height: .size40)
-                    .overlay {
-                        icon
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: .iconSmall, height: .iconSmall)
-                            .foregroundStyle(message.tint)
-                    }
-                    .accessibilityHidden(true)
-            } else {
-                DSSpinner(size: .small)
-            }
-            VStack(alignment: .leading, spacing: .space2) {
+        HStack(alignment: .top, spacing: .space12) {
+            halo
+            VStack(alignment: .leading, spacing: .space4) {
                 Text(message.text)
                     .type(.body2(.semibold))
                     .foregroundStyle(Color.primaryDS)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                if let detail = message.detail {
+                if let transfer = message.transfer {
+                    transferProgress(transfer)
+                } else if let detail = message.detail {
                     Text(detail)
                         .type(.body3(.regular))
                         .foregroundStyle(Color.secondaryDS)
                 }
-                if let actionTitle = message.actionTitle, message.action != nil {
-                    Button(actionTitle, action: onAction)
-                        .buttonStyle(DSPressableButtonStyle())
-                        .type(.body2(.semibold))
-                        .foregroundStyle(Color.accentText)
-                        .padding(.top, .space4)
-                }
+                actionButton
             }
             .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            trailingControl
+            .frame(maxWidth: .infinity, minHeight: .size40, alignment: .leading)
+            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
+                .frame(height: .size40)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
         .background {
-            let shape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+            let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             shape.fill(Color.regularRaisedSurface)
                 .overlay(shape.fill(message.tint.opacity(.opacityFaint)))
                 .overlay(shape.strokeBorder(message.tint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
@@ -65,9 +49,62 @@ public struct DSNoticeCard: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var trailingControl: some View {
-        DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
-            .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
+    private var halo: some View {
+        Circle()
+            .fill(message.tint.opacity(.opacityFaint))
+            .frame(width: .size40, height: .size40)
+            .overlay {
+                if let icon = message.icon {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .iconSmall, height: .iconSmall)
+                        .foregroundStyle(message.tint)
+                } else {
+                    DSSpinner(size: .small)
+                }
+            }
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
+        Group {
+            if let fraction = transfer.fraction {
+                ProgressView(value: fraction)
+            } else {
+                ProgressView()
+            }
+        }
+        .progressViewStyle(.linear)
+        .tint(Color.positive)
+        .padding(.vertical, .space4)
+        if let fraction = transfer.fraction {
+            Text(fraction.formatted(.percent.precision(.fractionLength(0))))
+                .type(.caption(.regular))
+                .foregroundStyle(Color.secondaryDS)
+                .monospacedDigit()
+        }
+    }
+
+    @ViewBuilder
+    private var actionButton: some View {
+        if let transfer = message.transfer {
+            actionLabel(transfer.cancelTitle, action: transfer.cancel)
+        } else if let actionTitle = message.actionTitle, message.action != nil {
+            actionLabel(actionTitle, action: onAction)
+        }
+    }
+
+    private func actionLabel(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(title, action: action)
+            .buttonStyle(DSPressableButtonStyle())
+            .type(.body2(.semibold))
+            .foregroundStyle(Color.accentText)
+            .padding(.vertical, .space12)
+            .contentShape(Rectangle())
+            .padding(.vertical, -.space12)
+            .padding(.top, .space4)
     }
 }
 

@@ -40,13 +40,26 @@ struct BrowseRunningOperation {
         self.progress = progress
         self.cancelAction = cancelAction
     }
+
+    func toastMessage(cancel: @escaping () -> Void) -> DSToastMessage {
+        .transfer(
+            title,
+            id: title,
+            icon: icon,
+            transfer: .init(
+                .init(fraction: progress, fileName: nil, timeLeft: nil),
+                cancelTitle: L10n.Common.cancel,
+                cancel: cancel
+            )
+        )
+    }
 }
 
-/// The running bulk delete, copy or move, shown the way downloads are: a floating pill above the tab bar
+/// The running bulk delete, copy or move, shown the way downloads are: a floating card above the tab bar
 /// on iOS, a toast card on the Mac, each with Cancel.
 struct BrowseOperationProgress: ViewModifier {
     let store: StoreOf<BrowseFeature>
-    /// What the floating pill clears at the bottom (the tab bar, a path bar).
+    /// What the floating card clears at the bottom (the tab bar, a path bar).
     let bottomInset: CGFloat
     /// Only the frontmost surface shows it, the list or the preview cover over it.
     let isEnabled: Bool
@@ -64,21 +77,11 @@ struct BrowseOperationProgress: ViewModifier {
         isEnabled && reveal.phase == .shown ? running : nil
     }
 
-    private func toastMessage(_ run: BrowseRunningOperation) -> DSToastMessage {
-        .transfer(
-            run.title,
-            id: run.title,
-            icon: run.icon,
-            transfer: .init(
-                .init(fraction: run.progress, fileName: nil, timeLeft: nil),
-                cancelTitle: L10n.Common.cancel,
-                cancel: { store.send(run.cancelAction) }
-            )
-        )
-    }
-
     private var toastBinding: Binding<DSToastMessage?> {
-        .presented(visibleRun.map(toastMessage), onDismiss: { reveal.send(.toastDismissed) })
+        .presented(
+            visibleRun.map { run in run.toastMessage { store.send(run.cancelAction) } },
+            onDismiss: { reveal.send(.toastDismissed) }
+        )
     }
 
     func body(content: Content) -> some View {
@@ -92,7 +95,7 @@ struct BrowseOperationProgress: ViewModifier {
             if isRegularLayout {
                 content.dsToast(toastBinding, extraBottomInset: bottomInset)
             } else {
-                pillPlaced(content)
+                cardPlaced(content)
             }
         #elseif os(macOS)
             content.dsToast(toastBinding, extraBottomInset: bottomInset)
@@ -100,14 +103,18 @@ struct BrowseOperationProgress: ViewModifier {
     }
 
     #if os(iOS)
-        private func pillPlaced(_ content: Content) -> some View {
+        private func cardPlaced(_ content: Content) -> some View {
             content
                 .overlay(alignment: .bottom) {
                     if let run = visibleRun {
-                        BrowseOperationPill(run: run) { store.send(run.cancelAction) }
-                            .padding(.horizontal, .space16)
-                            .padding(.bottom, bottomInset + .space8)
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                        DSNoticeCard(
+                            run.toastMessage { store.send(run.cancelAction) },
+                            onAction: {},
+                            onClose: { reveal.send(.toastDismissed) }
+                        )
+                        .padding(.horizontal, .space16)
+                        .padding(.bottom, bottomInset + .space16)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
                     }
                 }
                 .animation(DSMotion.stateFade, value: visibleRun != nil)
@@ -116,35 +123,18 @@ struct BrowseOperationProgress: ViewModifier {
 }
 
 #if os(iOS)
-    struct BrowseOperationPill: View {
-        let run: BrowseRunningOperation
-        let onCancel: () -> Void
-
-        var body: some View {
-            TransferProgressBar(
-                icon: run.icon,
-                title: run.title,
-                progress: run.progress,
-                detail: run.progress.formatted(.percent.precision(.fractionLength(0))),
-                cancelLabel: L10n.Common.cancel,
-                onTap: {},
-                onCancelAll: onCancel
-            )
-        }
-    }
-
-    #Preview("Delete pill, running") {
-        BrowseOperationPill(run: .previewDelete(0.4)) {}
+    #Preview("Delete, running") {
+        DSNoticeCard(BrowseRunningOperation.previewDelete(0.4).toastMessage {}, onAction: {}, onClose: {})
             .padding()
     }
 
-    #Preview("Copy pill, starting") {
-        BrowseOperationPill(run: .previewCopy(0)) {}
+    #Preview("Copy, starting") {
+        DSNoticeCard(BrowseRunningOperation.previewCopy(0).toastMessage {}, onAction: {}, onClose: {})
             .padding()
     }
 
-    #Preview("Move pill, running") {
-        BrowseOperationPill(run: .previewMove(0.7)) {}
+    #Preview("Move, running") {
+        DSNoticeCard(BrowseRunningOperation.previewMove(0.7).toastMessage {}, onAction: {}, onClose: {})
             .padding()
     }
 #endif

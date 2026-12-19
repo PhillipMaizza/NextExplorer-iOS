@@ -25,6 +25,26 @@ struct BrowseArchiveFeatureTests {
         BrowseArchiveFeature.State(archivePasswordPrompt: prompt, serverURL: BrowseTestSupport.serverURL)
     }
 
+    @Test("Closing the progress card hides it while the work keeps running, and the end of the work forgets it")
+    func closingTheProgressCardOnlyHidesIt() async {
+        var initial = state(prompt: nil)
+        initial.inFlight = .fileAction
+        initial.fileActionProgressMessage = "Extracting…"
+        let store = TestStore(initialState: initial) {
+            BrowseArchiveFeature()
+        }
+
+        await store.send(.progressCardCloseButtonTapped) {
+            $0.closedProgressMessage = "Extracting…"
+        }
+        await store.send(.archivePasswordRequired(Constants.prompt)) {
+            $0.inFlight = []
+            $0.fileActionProgressMessage = nil
+            $0.closedProgressMessage = nil
+            $0.archivePasswordPrompt = Constants.prompt
+        }
+    }
+
     @Test("Asking again for the same archive counts a wrong password, another archive starts over")
     func passwordPromptCountsWrongAttempts() async {
         var wrongOnce = Constants.prompt

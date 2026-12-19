@@ -27,6 +27,17 @@ public struct DSToastMessage: Equatable, Identifiable {
         kind == .progress || kind == .transfer
     }
 
+    var dismissDelay: Duration? {
+        switch kind {
+        case .progress, .transfer, .failure: nil
+        case .success, .warning: hasAction ? Self.actionDelay : Self.confirmationDelay
+        }
+    }
+
+    private var hasAction: Bool {
+        actionTitle != nil && action != nil
+    }
+
     enum Presentation {
         case standard, notice
     }
@@ -239,6 +250,8 @@ public struct DSToastMessage: Equatable, Identifiable {
 
     private static let progressIDPrefix = "progress:"
     static let autoDismissDelay: Duration = .seconds(4.5)
+    static let confirmationDelay: Duration = .seconds(4)
+    static let actionDelay: Duration = .seconds(10)
 
     public static func == (lhs: DSToastMessage, rhs: DSToastMessage) -> Bool {
         lhs.id == rhs.id && lhs.text == rhs.text && lhs.detail == rhs.detail

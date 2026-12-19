@@ -10,7 +10,7 @@
     @Suite(.isolatedDependencies)
     struct VersionsDownloadReadyTests {
         @Test("A downloaded version is handed to the share sheet, and finishing the share clears it and its folder")
-        func aDownloadedVersionOpensTheShareSheet() async {
+        func aDownloadedVersionOpensTheShareSheet() async throws {
             let folder = try temporaryFolder()
             let url = folder.appendingPathComponent(TestFile.aText)
             FileManager.default.createFile(atPath: url.path, contents: Data())
