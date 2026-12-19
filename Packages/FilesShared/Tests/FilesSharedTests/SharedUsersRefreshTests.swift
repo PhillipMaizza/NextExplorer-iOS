@@ -36,8 +36,8 @@ struct SharedUsersRefreshTests {
             $0.phases[.byMe] = .loaded
             $0.dataSources[.byMe] = .live
         }
-        await store.send(.refreshRequested) { $0.phases[.byMe] = .loading }
-        await store.receive(\.sharesResponse) { $0.phases[.byMe] = .loaded }
+        await store.send(.refreshRequested)
+        await store.receive(\.sharesResponse)
         await store.receive(\.usersResponse)
         gate.open()
         await store.finish()

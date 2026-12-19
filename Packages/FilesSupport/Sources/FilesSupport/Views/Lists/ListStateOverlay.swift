@@ -74,6 +74,7 @@ public struct ListStateOverlay: View {
         self.onRetry = onRetry
     }
 
+    @Environment(\.isRegularLayout) private var isRegularLayout
     let phase: ListPhase
     let loadPhase: DataPhase
     let emptyIcon: Image
@@ -113,7 +114,11 @@ public struct ListStateOverlay: View {
             #if os(macOS)
                 Color.clear.macEmptyGuide(phase == .empty ? guide : nil)
             #else
-                ListGuideView(guide: guide)
+                if isRegularLayout {
+                    ListGuideView(guide: guide)
+                } else {
+                    ScrollOrCentreGuide { ListGuideView(guide: guide) }
+                }
             #endif
         } else {
             EmptyStateView(icon: emptyIcon, message: emptyMessage)
