@@ -1571,3 +1571,11 @@ transfers.downloads	İndirmeler
 transfers.retryAllFailed	Başarısız olanların tümünü yeniden dene
 textPreview.saveFailedTitle	Kaydedilemedi
 textPreview.saveFailedMessage	Değişiklikleriniz hâlâ burada.
+browse.launchFolderChangeTitle	Ana klasör değiştirilsin mi?
+browse.launchFolderChangeMessage	Ana klasör %@. %@ olarak ayarlanacak.
+browse.launchFolderChangeConfirm	Ana Klasörü Değiştir
+browse.launchFolderChangeKeep	Eskisini Koru
+browse.launchFolderInfoTitle	Ana Klasör
+browse.launchFolderInfoMessage	Bu klasör uygulamayı açtığınızda açılır. Değiştirmek için başka bir klasörün Daha Fazla menüsünden Açılışta Aç seçeneğini seçin.
+settings.toggleShowExtensionWhenRenaming	Yeniden adlandırırken uzantıyı göster
+settings.toggleShowExtensionWhenRenamingInfo	Yeniden adlandırma alanları .pdf gibi dosya uzantısını gizler ve kaydederken geri ekler; böylece yeniden adlandırma dosyanın türünü yanlışlıkla değiştirmez. Uzantıyı görmek ve düzenlemek için açın.

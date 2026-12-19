@@ -1640,3 +1640,11 @@ transfers.downloads	Downloads
 transfers.retryAllFailed	Alle fehlgeschlagenen wiederholen
 textPreview.saveFailedTitle	Sichern fehlgeschlagen
 textPreview.saveFailedMessage	Deine Änderungen sind noch da.
+browse.launchFolderChangeTitle	Startordner ändern?
+browse.launchFolderChangeMessage	Der Startordner ist %@. Er wird auf %@ gesetzt.
+browse.launchFolderChangeConfirm	Startordner ändern
+browse.launchFolderChangeKeep	Alten behalten
+browse.launchFolderInfoTitle	Startordner
+browse.launchFolderInfoMessage	Dieser Ordner wird beim Start der App geöffnet. Zum Ändern wähle im Mehr Menü eines anderen Ordners Beim Start öffnen.
+settings.toggleShowExtensionWhenRenaming	Endung beim Umbenennen anzeigen
+settings.toggleShowExtensionWhenRenamingInfo	Felder zum Umbenennen blenden die Dateiendung, etwa .pdf, aus und setzen sie beim Sichern wieder an, damit eine Umbenennung nicht versehentlich den Dateityp ändert. Aktiviere dies, um die Endung zu sehen und zu bearbeiten.

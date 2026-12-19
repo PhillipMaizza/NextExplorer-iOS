@@ -1804,3 +1804,11 @@ transfers.downloads	التنزيلات
 transfers.retryAllFailed	إعادة محاولة كل ما فشل
 textPreview.saveFailedTitle	تعذر الحفظ
 textPreview.saveFailedMessage	تغييراتك ما زالت هنا.
+browse.launchFolderChangeTitle	تغيير المجلد الرئيسي؟
+browse.launchFolderChangeMessage	المجلد الرئيسي هو %@. سيتم تعيينه إلى %@.
+browse.launchFolderChangeConfirm	تغيير المجلد الرئيسي
+browse.launchFolderChangeKeep	الإبقاء على القديم
+browse.launchFolderInfoTitle	المجلد الرئيسي
+browse.launchFolderInfoMessage	يُفتح هذا المجلد عند تشغيل التطبيق. لتغييره، اختر «فتح عند التشغيل» من قائمة المزيد لمجلد آخر.
+settings.toggleShowExtensionWhenRenaming	إظهار الامتداد عند إعادة التسمية
+settings.toggleShowExtensionWhenRenamingInfo	تخفي حقول إعادة التسمية امتداد الملف مثل .pdf وتعيده عند الحفظ، فلا تغيّر إعادة التسمية نوع الملف بالخطأ. فعّل هذا الخيار لرؤية الامتداد وتعديله.

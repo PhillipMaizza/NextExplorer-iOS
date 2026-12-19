@@ -1571,3 +1571,11 @@ transfers.downloads	Lataukset
 transfers.retryAllFailed	Yritä kaikkia epäonnistuneita uudelleen
 textPreview.saveFailedTitle	Tallennus epäonnistui
 textPreview.saveFailedMessage	Muutoksesi ovat yhä tallessa tässä.
+browse.launchFolderChangeTitle	Vaihdetaanko kotikansio?
+browse.launchFolderChangeMessage	Kotikansio on %@. Uudeksi kotikansioksi tulee %@.
+browse.launchFolderChangeConfirm	Vaihda kotikansio
+browse.launchFolderChangeKeep	Pidä vanha
+browse.launchFolderInfoTitle	Kotikansio
+browse.launchFolderInfoMessage	Tämä kansio avautuu, kun käynnistät sovelluksen. Voit vaihtaa sen valitsemalla toisen kansion Lisää-valikosta Avaa käynnistyksessä.
+settings.toggleShowExtensionWhenRenaming	Näytä tiedostopääte uudelleennimettäessä
+settings.toggleShowExtensionWhenRenamingInfo	Uudelleennimeämiskentät piilottavat tiedostopäätteen, kuten .pdf, ja palauttavat sen tallennettaessa, jotta nimen vaihto ei vahingossa muuta tiedoston tyyppiä. Ota käyttöön nähdäksesi ja muokataksesi päätettä.

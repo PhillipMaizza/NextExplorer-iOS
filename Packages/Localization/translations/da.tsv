@@ -1571,3 +1571,11 @@ transfers.downloads	Downloads
 transfers.retryAllFailed	Prøv alle mislykkede igen
 textPreview.saveFailedTitle	Kunne ikke gemme
 textPreview.saveFailedMessage	Dine ændringer er der stadig.
+browse.launchFolderChangeTitle	Skift hjemmemappen?
+browse.launchFolderChangeMessage	Hjemmemappen er %@. Den bliver sat til %@.
+browse.launchFolderChangeConfirm	Skift hjemmemappe
+browse.launchFolderChangeKeep	Behold den gamle
+browse.launchFolderInfoTitle	Hjemmemappe
+browse.launchFolderInfoMessage	Denne mappe åbnes, når du starter appen. Du ændrer den ved at vælge Åbn ved start i menuen Mere for en anden mappe.
+settings.toggleShowExtensionWhenRenaming	Vis filendelse ved omdøbning
+settings.toggleShowExtensionWhenRenamingInfo	Felter til omdøbning skjuler filendelsen, f.eks. .pdf, og sætter den på igen ved gem, så et nyt navn ikke ved en fejl ændrer filens type. Slå til for at se og redigere endelsen.

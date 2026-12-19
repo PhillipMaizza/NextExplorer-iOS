@@ -1640,3 +1640,11 @@ transfers.downloads	Download
 transfers.retryAllFailed	Riprova tutti i falliti
 textPreview.saveFailedTitle	Impossibile salvare
 textPreview.saveFailedMessage	Le tue modifiche sono ancora qui.
+browse.launchFolderChangeTitle	Cambiare la cartella iniziale?
+browse.launchFolderChangeMessage	La cartella iniziale è %@. Diventerà %@.
+browse.launchFolderChangeConfirm	Cambia cartella iniziale
+browse.launchFolderChangeKeep	Mantieni la vecchia
+browse.launchFolderInfoTitle	Cartella iniziale
+browse.launchFolderInfoMessage	Questa cartella si apre all’avvio dell’app. Per cambiarla, scegli Apri all’avvio nel menu Altro di un’altra cartella.
+settings.toggleShowExtensionWhenRenaming	Mostra estensione durante la rinomina
+settings.toggleShowExtensionWhenRenamingInfo	I campi di rinomina nascondono l’estensione del file, ad esempio .pdf, e la rimettono al salvataggio, così una rinomina non cambia per errore il tipo del file. Attiva per vedere e modificare l’estensione.

@@ -1532,3 +1532,11 @@ transfers.downloads	ดาวน์โหลด
 transfers.retryAllFailed	ลองใหม่ทั้งหมดที่ล้มเหลว
 textPreview.saveFailedTitle	บันทึกไม่ได้
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
+browse.launchFolderChangeTitle	เปลี่ยนโฟลเดอร์หลักไหม
+browse.launchFolderChangeMessage	โฟลเดอร์หลักคือ %@ และจะถูกตั้งเป็น %@
+browse.launchFolderChangeConfirm	เปลี่ยนโฟลเดอร์หลัก
+browse.launchFolderChangeKeep	เก็บอันเดิมไว้
+browse.launchFolderInfoTitle	โฟลเดอร์หลัก
+browse.launchFolderInfoMessage	โฟลเดอร์นี้จะเปิดเมื่อคุณเปิดแอป หากต้องการเปลี่ยน ให้เลือกเปิดเมื่อเริ่มต้นในเมนูเพิ่มเติมของโฟลเดอร์อื่น
+settings.toggleShowExtensionWhenRenaming	แสดงนามสกุลเมื่อเปลี่ยนชื่อ
+settings.toggleShowExtensionWhenRenamingInfo	ช่องเปลี่ยนชื่อจะซ่อนนามสกุลไฟล์ เช่น .pdf และใส่กลับให้เมื่อบันทึก เพื่อไม่ให้การเปลี่ยนชื่อทำให้ชนิดของไฟล์เปลี่ยนโดยไม่ตั้งใจ เปิดตัวเลือกนี้เพื่อดูและแก้ไขนามสกุล

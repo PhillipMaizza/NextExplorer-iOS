@@ -707,6 +707,7 @@ settings.toggleHaptics	Haptics
 settings.toggleShowThumbnails	Show Thumbnails
 settings.toggleShowExtensions	Show Filename Extensions
 settings.toggleShowExtensionWhenRenaming	Show Extension When Renaming
+settings.toggleShowExtensionWhenRenamingInfo	Rename fields hide the file extension, such as .pdf, and put it back when you save, so a rename can't change a file's type by accident. Turn this on to see and edit the extension.
 settings.toggleShowTabLabels	Show Tab Labels
 settings.toggleKeepClipboard	Keep Items After Paste
 settings.toggleKeepClipboardSubtitle	Copied items stay ready to paste into another folder. Moved items always clear.

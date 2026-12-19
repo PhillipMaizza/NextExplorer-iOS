@@ -1599,3 +1599,11 @@ transfers.downloads	ダウンロード
 transfers.retryAllFailed	失敗した項目をすべて再試行
 textPreview.saveFailedTitle	保存できませんでした
 textPreview.saveFailedMessage	変更内容はまだここに残っています。
+browse.launchFolderChangeTitle	ホームフォルダを変更しますか？
+browse.launchFolderChangeMessage	ホームフォルダは %@ です。%@ に変更されます。
+browse.launchFolderChangeConfirm	ホームフォルダを変更
+browse.launchFolderChangeKeep	今のままにする
+browse.launchFolderInfoTitle	ホームフォルダ
+browse.launchFolderInfoMessage	このフォルダはアプリの起動時に開きます。変更するには、別のフォルダの「その他」メニューで「起動時に開く」を選びます。
+settings.toggleShowExtensionWhenRenaming	名前変更時に拡張子を表示
+settings.toggleShowExtensionWhenRenamingInfo	名前の変更欄では .pdf などのファイル拡張子を隠し、保存時に元に戻すため、名前の変更でファイルの種類が誤って変わることはありません。拡張子を表示して編集するにはオンにします。

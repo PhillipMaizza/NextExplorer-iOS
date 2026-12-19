@@ -19,7 +19,11 @@ struct RegularFilesSettingsTab: View {
         FormPage {
             FormGroup(L10n.Settings.groupFileLists) {
                 RegularSwitchRow(L10n.Settings.toggleShowExtensions, isOn: $shouldShowFilenameExtensions)
-                RegularSwitchRow(L10n.Settings.toggleShowExtensionWhenRenaming, isOn: $shouldShowExtensionWhenRenaming)
+                RegularSwitchRow(
+                    L10n.Settings.toggleShowExtensionWhenRenaming,
+                    help: L10n.Settings.toggleShowExtensionWhenRenamingInfo,
+                    isOn: $shouldShowExtensionWhenRenaming
+                )
                 if let showHiddenFiles {
                     RegularSwitchRow(L10n.Settings.toggleShowHiddenFiles, isOn: showHiddenFiles)
                 }

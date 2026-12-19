@@ -1722,3 +1722,11 @@ transfers.downloads	Загрузки
 transfers.retryAllFailed	Повторить все неудачные
 textPreview.saveFailedTitle	Не удалось сохранить
 textPreview.saveFailedMessage	Ваши изменения всё ещё здесь.
+browse.launchFolderChangeTitle	Изменить домашнюю папку?
+browse.launchFolderChangeMessage	Домашняя папка: %@. Будет установлена: %@.
+browse.launchFolderChangeConfirm	Изменить домашнюю папку
+browse.launchFolderChangeKeep	Оставить прежнюю
+browse.launchFolderInfoTitle	Домашняя папка
+browse.launchFolderInfoMessage	Эта папка открывается при запуске приложения. Чтобы изменить её, выберите «Открывать при запуске» в меню «Ещё» другой папки.
+settings.toggleShowExtensionWhenRenaming	Показывать расширение при переименовании
+settings.toggleShowExtensionWhenRenamingInfo	Поля переименования скрывают расширение файла, например .pdf, и возвращают его при сохранении, чтобы переименование случайно не изменило тип файла. Включите, чтобы видеть и редактировать расширение.

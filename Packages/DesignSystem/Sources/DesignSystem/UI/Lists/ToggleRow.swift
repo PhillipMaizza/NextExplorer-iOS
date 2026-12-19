@@ -9,12 +9,14 @@ public struct DSToggleRow: View {
     private let title: String
     private let subtitle: String?
     private let icon: Image?
+    private let info: String?
     @Binding private var isOn: Bool
 
-    public init(title: String, subtitle: String? = nil, icon: Image? = nil, isOn: Binding<Bool>) {
+    public init(title: String, subtitle: String? = nil, icon: Image? = nil, info: String? = nil, isOn: Binding<Bool>) {
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
+        self.info = info
         _isOn = isOn
     }
 
@@ -29,9 +31,21 @@ public struct DSToggleRow: View {
         }
     }
 
+    private var titleLine: some View {
+        HStack(spacing: .space8) {
+            Text(title).type(.body2(.regular), style: .primaryOnSurface)
+            #if os(iOS)
+                if let info {
+                    InfoSheetButton(title: title, message: info)
+                        .buttonStyle(.plain)
+                }
+            #endif
+        }
+    }
+
     private var texts: some View {
         VStack(alignment: .leading, spacing: .space2) {
-            Text(title).type(.body2(.regular), style: .primaryOnSurface)
+            titleLine
             if let subtitle {
                 Text(subtitle).type(.body3(.regular), style: .secondary)
             }

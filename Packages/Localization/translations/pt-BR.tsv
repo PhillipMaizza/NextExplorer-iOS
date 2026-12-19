@@ -1635,3 +1635,11 @@ transfers.downloads	Downloads
 transfers.retryAllFailed	Tentar novamente todas as falhas
 textPreview.saveFailedTitle	Não foi possível salvar
 textPreview.saveFailedMessage	Suas alterações ainda estão aqui.
+browse.launchFolderChangeTitle	Alterar a pasta inicial?
+browse.launchFolderChangeMessage	A pasta inicial é %@. Ela passará a ser %@.
+browse.launchFolderChangeConfirm	Alterar pasta inicial
+browse.launchFolderChangeKeep	Manter a antiga
+browse.launchFolderInfoTitle	Pasta inicial
+browse.launchFolderInfoMessage	Esta pasta abre ao iniciar o app. Para alterá-la, escolha Abrir ao iniciar no menu Mais de outra pasta.
+settings.toggleShowExtensionWhenRenaming	Mostrar extensão ao renomear
+settings.toggleShowExtensionWhenRenamingInfo	Os campos de renomear escondem a extensão do arquivo, como .pdf, e a repõem ao salvar, para que renomear não mude o tipo do arquivo por engano. Ative para ver e editar a extensão.

@@ -1532,3 +1532,11 @@ transfers.downloads	Tải xuống
 transfers.retryAllFailed	Thử lại tất cả mục lỗi
 textPreview.saveFailedTitle	Không thể lưu
 textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.
+browse.launchFolderChangeTitle	Đổi thư mục chính?
+browse.launchFolderChangeMessage	Thư mục chính là %@. Sẽ được đặt thành %@.
+browse.launchFolderChangeConfirm	Đổi thư mục chính
+browse.launchFolderChangeKeep	Giữ thư mục cũ
+browse.launchFolderInfoTitle	Thư mục chính
+browse.launchFolderInfoMessage	Thư mục này mở khi bạn khởi chạy ứng dụng. Để đổi, hãy chọn Mở khi khởi chạy trong menu Thêm của thư mục khác.
+settings.toggleShowExtensionWhenRenaming	Hiện phần mở rộng khi đổi tên
+settings.toggleShowExtensionWhenRenamingInfo	Ô đổi tên ẩn phần mở rộng của tệp, chẳng hạn .pdf, và thêm lại khi lưu, nên việc đổi tên không vô tình làm thay đổi loại tệp. Bật để xem và sửa phần mở rộng.

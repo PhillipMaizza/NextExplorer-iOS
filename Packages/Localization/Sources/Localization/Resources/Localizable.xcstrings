@@ -38806,175 +38806,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "تغيير المجلد الرئيسي"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Změnit domovskou složku"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Skift hjemmemappe"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Startordner ändern"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Αλλαγή αρχικού φακέλου"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Cambiar carpeta de inicio"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Vaihda kotikansio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Changer le dossier d’accueil"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "שנה תיקיית בית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "होम फ़ोल्डर बदलें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Kezdőmappa módosítása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Ganti Folder Beranda"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Cambia cartella iniziale"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "ホームフォルダを変更"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "홈 폴더 변경"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Endre hjemmemappe"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Thuismap wijzigen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Zmień folder startowy"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Alterar pasta inicial"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Alterar pasta inicial"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Schimbă dosarul de pornire"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Изменить домашнюю папку"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Byt hemmapp"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "เปลี่ยนโฟลเดอร์หลัก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Ana Klasörü Değiştir"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Змінити домашню папку"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "Đổi thư mục chính"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "更改主文件夹"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Home Folder"
+            "value": "變更主資料夾"
           }
         }
       }
@@ -38991,175 +38991,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "الإبقاء على القديم"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Ponechat původní"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Behold den gamle"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Alten behalten"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Διατήρηση του παλιού"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Mantener la anterior"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Pidä vanha"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Garder l’ancien"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "השאר את הישנה"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "पुराना रखें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "A régi megtartása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Pertahankan yang Lama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Mantieni la vecchia"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "今のままにする"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "기존 유지"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Behold den gamle"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Oude behouden"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Zostaw stary"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Manter a antiga"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Manter a antiga"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Păstrează-l pe cel vechi"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Оставить прежнюю"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Behåll den gamla"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "เก็บอันเดิมไว้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Eskisini Koru"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Залишити попередню"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "Giữ thư mục cũ"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "保留原来的"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep the Old One"
+            "value": "保留原本的"
           }
         }
       }
@@ -39176,175 +39176,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "المجلد الرئيسي هو %@. سيتم تعيينه إلى %@."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Domovská složka je %@. Bude nastavena na %@."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Hjemmemappen er %@. Den bliver sat til %@."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Der Startordner ist %@. Er wird auf %@ gesetzt."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Ο αρχικός φάκελος είναι ο %@. Θα οριστεί ο %@."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "La carpeta de inicio es %@. Pasará a ser %@."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Kotikansio on %@. Uudeksi kotikansioksi tulee %@."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Le dossier d’accueil est %@. Il deviendra %@."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "תיקיית הבית היא %@. היא תוגדר ל־%@."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "होम फ़ोल्डर %@ है। इसे %@ पर सेट किया जाएगा।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "A kezdőmappa: %@. Az új kezdőmappa: %@."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Folder beranda adalah %@. Akan diubah menjadi %@."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "La cartella iniziale è %@. Diventerà %@."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "ホームフォルダは %@ です。%@ に変更されます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "홈 폴더는 %@입니다. %@(으)로 설정됩니다."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Hjemmemappen er %@. Den settes til %@."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "De thuismap is %@. Deze wordt %@."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Folderem startowym jest %@. Zostanie ustawiony %@."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "A pasta inicial é %@. Passará a ser %@."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "A pasta inicial é %@. Ela passará a ser %@."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Dosarul de pornire este %@. Va deveni %@."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Домашняя папка: %@. Будет установлена: %@."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Hemmappen är %@. Den ställs in på %@."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "โฟลเดอร์หลักคือ %@ และจะถูกตั้งเป็น %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Ana klasör %@. %@ olarak ayarlanacak."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Домашня папка: %@. Буде встановлено: %@."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "Thư mục chính là %@. Sẽ được đặt thành %@."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "主文件夹是 %@，将更改为 %@。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "The home folder is set to %@. It will be set to %@."
+            "value": "主資料夾是 %@，將變更為 %@。"
           }
         }
       }
@@ -39361,175 +39361,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "تغيير المجلد الرئيسي؟"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Změnit domovskou složku?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Skift hjemmemappen?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Startordner ändern?"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Αλλαγή αρχικού φακέλου;"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "¿Cambiar la carpeta de inicio?"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Vaihdetaanko kotikansio?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Changer le dossier d’accueil ?"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "לשנות את תיקיית הבית?"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "होम फ़ोल्डर बदलें?"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Megváltoztatja a kezdőmappát?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Ganti folder beranda?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Cambiare la cartella iniziale?"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "ホームフォルダを変更しますか？"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "홈 폴더를 변경할까요?"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Endre hjemmemappen?"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Thuismap wijzigen?"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Zmienić folder startowy?"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Alterar a pasta inicial?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Alterar a pasta inicial?"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Schimbi dosarul de pornire?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Изменить домашнюю папку?"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Byta hemmapp?"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "เปลี่ยนโฟลเดอร์หลักไหม"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Ana klasör değiştirilsin mi?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Змінити домашню папку?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "Đổi thư mục chính?"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "要更改主文件夹吗？"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change the home folder?"
+            "value": "要變更主資料夾嗎？"
           }
         }
       }
@@ -39546,175 +39546,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "يُفتح هذا المجلد عند تشغيل التطبيق. لتغييره، اختر «فتح عند التشغيل» من قائمة المزيد لمجلد آخر."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Tato složka se otevře při spuštění aplikace. Změníte ji volbou Otevřít při spuštění v nabídce Více u jiné složky."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Denne mappe åbnes, når du starter appen. Du ændrer den ved at vælge Åbn ved start i menuen Mere for en anden mappe."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Dieser Ordner wird beim Start der App geöffnet. Zum Ändern wähle im Mehr Menü eines anderen Ordners Beim Start öffnen."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Αυτός ο φάκελος ανοίγει όταν ξεκινά η εφαρμογή. Για να τον αλλάξετε, επιλέξτε Άνοιγμα κατά την εκκίνηση στο μενού Περισσότερα ενός άλλου φακέλου."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Esta carpeta se abre al iniciar la app. Para cambiarla, elige Abrir al iniciar en el menú Más de otra carpeta."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Tämä kansio avautuu, kun käynnistät sovelluksen. Voit vaihtaa sen valitsemalla toisen kansion Lisää-valikosta Avaa käynnistyksessä."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Ce dossier s’ouvre au lancement de l’app. Pour le changer, choisissez Ouvrir au lancement dans le menu Plus d’un autre dossier."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "תיקייה זו נפתחת עם הפעלת האפליקציה. כדי לשנות, בחרו פתח בהפעלה בתפריט עוד של תיקייה אחרת."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "ऐप शुरू होने पर यह फ़ोल्डर खुलता है। इसे बदलने के लिए किसी दूसरे फ़ोल्डर के अधिक मेनू में शुरू होने पर खोलें चुनें।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Ez a mappa az alkalmazás indításakor nyílik meg. Módosításhoz válassza egy másik mappa Továbbiak menüjében az Megnyitás indításkor lehetőséget."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Folder ini terbuka saat Anda membuka aplikasi. Untuk mengubahnya, pilih Buka saat Peluncuran di menu Lainnya folder lain."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Questa cartella si apre all’avvio dell’app. Per cambiarla, scegli Apri all’avvio nel menu Altro di un’altra cartella."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "このフォルダはアプリの起動時に開きます。変更するには、別のフォルダの「その他」メニューで「起動時に開く」を選びます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "이 폴더는 앱을 실행할 때 열립니다. 변경하려면 다른 폴더의 더보기 메뉴에서 실행 시 열기를 선택하세요."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Denne mappen åpnes når du starter appen. Du endrer den ved å velge Åpne ved start i Mer-menyen til en annen mappe."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Deze map opent bij het starten van de app. Kies Open bij starten in het Meer menu van een andere map om dit te wijzigen."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Ten folder otwiera się po uruchomieniu aplikacji. Aby go zmienić, wybierz Otwórz przy uruchomieniu w menu Więcej innego folderu."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Esta pasta abre ao iniciar a app. Para a alterar, escolha Abrir ao iniciar no menu Mais de outra pasta."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Esta pasta abre ao iniciar o app. Para alterá-la, escolha Abrir ao iniciar no menu Mais de outra pasta."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Acest dosar se deschide la pornirea aplicației. Pentru a-l schimba, alege Deschide la pornire din meniul Mai multe al altui dosar."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Эта папка открывается при запуске приложения. Чтобы изменить её, выберите «Открывать при запуске» в меню «Ещё» другой папки."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Den här mappen öppnas när du startar appen. Ändra genom att välja Öppna vid start i Mer menyn för en annan mapp."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "โฟลเดอร์นี้จะเปิดเมื่อคุณเปิดแอป หากต้องการเปลี่ยน ให้เลือกเปิดเมื่อเริ่มต้นในเมนูเพิ่มเติมของโฟลเดอร์อื่น"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Bu klasör uygulamayı açtığınızda açılır. Değiştirmek için başka bir klasörün Daha Fazla menüsünden Açılışta Aç seçeneğini seçin."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Ця папка відкривається під час запуску застосунку. Щоб змінити її, виберіть «Відкривати під час запуску» в меню «Ще» іншої папки."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "Thư mục này mở khi bạn khởi chạy ứng dụng. Để đổi, hãy chọn Mở khi khởi chạy trong menu Thêm của thư mục khác."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "此文件夹会在启动 App 时打开。要更改它，请在其他文件夹的“更多”菜单中选择“启动时打开”。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder."
+            "value": "此資料夾會在啟動 App 時開啟。若要變更，請在其他資料夾的「更多」選單中選擇「啟動時開啟」。"
           }
         }
       }
@@ -39731,175 +39731,175 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "المجلد الرئيسي"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Domovská složka"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Hjemmemappe"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Startordner"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Αρχικός φάκελος"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Carpeta de inicio"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Kotikansio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Dossier d’accueil"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "תיקיית בית"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "होम फ़ोल्डर"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Kezdőmappa"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Folder Beranda"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Cartella iniziale"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "ホームフォルダ"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "홈 폴더"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Hjemmemappe"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Thuismap"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Folder startowy"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Pasta inicial"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Pasta inicial"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Dosar de pornire"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Домашняя папка"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Hemmapp"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "โฟลเดอร์หลัก"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Ana Klasör"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Домашня папка"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Thư mục chính"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "主文件夹"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "主資料夾"
           }
         }
       }
@@ -197773,175 +197773,360 @@
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "إظهار الامتداد عند إعادة التسمية"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Zobrazit příponu při přejmenování"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Vis filendelse ved omdøbning"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Endung beim Umbenennen anzeigen"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Εμφάνιση επέκτασης κατά τη μετονομασία"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Mostrar extensión al renombrar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Näytä tiedostopääte uudelleennimettäessä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Afficher l’extension lors du renommage"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "הצג סיומת בעת שינוי שם"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "नाम बदलते समय एक्सटेंशन दिखाएँ"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Kiterjesztés megjelenítése átnevezéskor"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Tampilkan ekstensi saat mengganti nama"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Mostra estensione durante la rinomina"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "名前変更時に拡張子を表示"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "이름 변경 시 확장자 표시"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Vis filendelse ved navnendring"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Extensie tonen bij hernoemen"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Pokaż rozszerzenie przy zmianie nazwy"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Mostrar extensão ao mudar o nome"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Mostrar extensão ao renomear"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Afișează extensia la redenumire"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Показывать расширение при переименовании"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Visa filändelse vid namnbyte"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "แสดงนามสกุลเมื่อเปลี่ยนชื่อ"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Yeniden adlandırırken uzantıyı göster"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Показувати розширення під час перейменування"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Hiện phần mở rộng khi đổi tên"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "重命名时显示扩展名"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "重新命名時顯示副檔名"
+          }
+        }
+      }
+    },
+    "settings.toggleShowExtensionWhenRenamingInfo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename fields hide the file extension, such as .pdf, and put it back when you save, so a rename can't change a file's type by accident. Turn this on to see and edit the extension."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تخفي حقول إعادة التسمية امتداد الملف مثل .pdf وتعيده عند الحفظ، فلا تغيّر إعادة التسمية نوع الملف بالخطأ. فعّل هذا الخيار لرؤية الامتداد وتعديله."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pole pro přejmenování skrývají příponu souboru, například .pdf, a při uložení ji vrátí, takže přejmenování omylem nezmění typ souboru. Zapněte, chcete-li příponu vidět a upravovat."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felter til omdøbning skjuler filendelsen, f.eks. .pdf, og sætter den på igen ved gem, så et nyt navn ikke ved en fejl ændrer filens type. Slå til for at se og redigere endelsen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Felder zum Umbenennen blenden die Dateiendung, etwa .pdf, aus und setzen sie beim Sichern wieder an, damit eine Umbenennung nicht versehentlich den Dateityp ändert. Aktiviere dies, um die Endung zu sehen und zu bearbeiten."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τα πεδία μετονομασίας κρύβουν την επέκταση αρχείου, όπως .pdf, και την επαναφέρουν κατά την αποθήκευση, ώστε η μετονομασία να μην αλλάζει κατά λάθος τον τύπο του αρχείου. Ενεργοποιήστε το για να βλέπετε και να επεξεργάζεστε την επέκταση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los campos de renombrar ocultan la extensión del archivo, como .pdf, y la restauran al guardar, para que renombrar no cambie por error el tipo del archivo. Actívalo para ver y editar la extensión."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uudelleennimeämiskentät piilottavat tiedostopäätteen, kuten .pdf, ja palauttavat sen tallennettaessa, jotta nimen vaihto ei vahingossa muuta tiedoston tyyppiä. Ota käyttöön nähdäksesi ja muokataksesi päätettä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les champs de renommage masquent l’extension du fichier, comme .pdf, et la remettent à l’enregistrement, pour qu’un renommage ne change pas le type du fichier par erreur. Activez cette option pour voir et modifier l’extension."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שדות שינוי השם מסתירים את סיומת הקובץ, כמו .pdf, ומחזירים אותה בשמירה, כך ששינוי שם לא ישנה בטעות את סוג הקובץ. הפעילו כדי לראות ולערוך את הסיומת."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "नाम बदलने वाले फ़ील्ड फ़ाइल का एक्सटेंशन, जैसे .pdf, छिपा देते हैं और सहेजते समय वापस जोड़ देते हैं, ताकि नाम बदलने से फ़ाइल का प्रकार गलती से न बदले। एक्सटेंशन देखने और बदलने के लिए इसे चालू करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az átnevezési mezők elrejtik a fájlkiterjesztést, például a .pdf-et, és mentéskor visszateszik, így az átnevezés nem módosítja véletlenül a fájl típusát. Kapcsolja be a kiterjesztés megjelenítéséhez és szerkesztéséhez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kolom ganti nama menyembunyikan ekstensi file, seperti .pdf, dan mengembalikannya saat menyimpan, sehingga mengganti nama tidak mengubah jenis file secara tidak sengaja. Aktifkan untuk melihat dan mengedit ekstensi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I campi di rinomina nascondono l’estensione del file, ad esempio .pdf, e la rimettono al salvataggio, così una rinomina non cambia per errore il tipo del file. Attiva per vedere e modificare l’estensione."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名前の変更欄では .pdf などのファイル拡張子を隠し、保存時に元に戻すため、名前の変更でファイルの種類が誤って変わることはありません。拡張子を表示して編集するにはオンにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이름 변경 입력란은 .pdf 같은 파일 확장자를 숨기고 저장할 때 다시 붙여, 이름을 바꾸다가 파일 형식이 실수로 바뀌지 않게 합니다. 확장자를 보고 편집하려면 켜세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feltene for navnendring skjuler filendelsen, for eksempel .pdf, og setter den på igjen ved lagring, slik at et nytt navn ikke endrer filtypen ved en feil. Slå på for å se og redigere endelsen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Velden voor hernoemen verbergen de bestandsextensie, zoals .pdf, en zetten die bij het bewaren terug, zodat hernoemen niet per ongeluk het type van het bestand wijzigt. Zet dit aan om de extensie te zien en te bewerken."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pola zmiany nazwy ukrywają rozszerzenie pliku, na przykład .pdf, i przywracają je przy zapisie, dzięki czemu zmiana nazwy nie zmieni przypadkiem typu pliku. Włącz, aby widzieć i edytować rozszerzenie."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os campos de mudar o nome escondem a extensão do ficheiro, como .pdf, e repõem-na ao guardar, para que mudar o nome não altere por engano o tipo do ficheiro. Ative para ver e editar a extensão."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Os campos de renomear escondem a extensão do arquivo, como .pdf, e a repõem ao salvar, para que renomear não mude o tipo do arquivo por engano. Ative para ver e editar a extensão."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Câmpurile de redenumire ascund extensia fișierului, cum ar fi .pdf, și o pun la loc la salvare, astfel încât redenumirea să nu schimbe din greșeală tipul fișierului. Activează pentru a vedea și edita extensia."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поля переименования скрывают расширение файла, например .pdf, и возвращают его при сохранении, чтобы переименование случайно не изменило тип файла. Включите, чтобы видеть и редактировать расширение."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fälten för namnbyte döljer filändelsen, till exempel .pdf, och sätter tillbaka den vid sparning, så att ett namnbyte inte av misstag ändrar filtypen. Slå på för att se och redigera ändelsen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ช่องเปลี่ยนชื่อจะซ่อนนามสกุลไฟล์ เช่น .pdf และใส่กลับให้เมื่อบันทึก เพื่อไม่ให้การเปลี่ยนชื่อทำให้ชนิดของไฟล์เปลี่ยนโดยไม่ตั้งใจ เปิดตัวเลือกนี้เพื่อดูและแก้ไขนามสกุล"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden adlandırma alanları .pdf gibi dosya uzantısını gizler ve kaydederken geri ekler; böylece yeniden adlandırma dosyanın türünü yanlışlıkla değiştirmez. Uzantıyı görmek ve düzenlemek için açın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поля перейменування приховують розширення файлу, наприклад .pdf, і повертають його під час збереження, щоб перейменування випадково не змінило тип файлу. Увімкніть, щоб бачити й редагувати розширення."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ô đổi tên ẩn phần mở rộng của tệp, chẳng hạn .pdf, và thêm lại khi lưu, nên việc đổi tên không vô tình làm thay đổi loại tệp. Bật để xem và sửa phần mở rộng."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名输入框会隐藏 .pdf 等文件扩展名，并在保存时补回，避免重命名时意外更改文件类型。打开后可查看并编辑扩展名。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新命名欄位會隱藏 .pdf 等副檔名，並在儲存時補回，避免重新命名時意外更改檔案類型。開啟後即可檢視並編輯副檔名。"
           }
         }
       }

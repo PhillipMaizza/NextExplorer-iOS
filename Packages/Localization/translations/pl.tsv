@@ -1722,3 +1722,11 @@ transfers.downloads	Pobieranie
 transfers.retryAllFailed	Ponów wszystkie nieudane
 textPreview.saveFailedTitle	Nie można zapisać
 textPreview.saveFailedMessage	Twoje zmiany nadal tu są.
+browse.launchFolderChangeTitle	Zmienić folder startowy?
+browse.launchFolderChangeMessage	Folderem startowym jest %@. Zostanie ustawiony %@.
+browse.launchFolderChangeConfirm	Zmień folder startowy
+browse.launchFolderChangeKeep	Zostaw stary
+browse.launchFolderInfoTitle	Folder startowy
+browse.launchFolderInfoMessage	Ten folder otwiera się po uruchomieniu aplikacji. Aby go zmienić, wybierz Otwórz przy uruchomieniu w menu Więcej innego folderu.
+settings.toggleShowExtensionWhenRenaming	Pokaż rozszerzenie przy zmianie nazwy
+settings.toggleShowExtensionWhenRenamingInfo	Pola zmiany nazwy ukrywają rozszerzenie pliku, na przykład .pdf, i przywracają je przy zapisie, dzięki czemu zmiana nazwy nie zmieni przypadkiem typu pliku. Włącz, aby widzieć i edytować rozszerzenie.

@@ -1571,3 +1571,11 @@ transfers.downloads	Letöltések
 transfers.retryAllFailed	Az összes sikertelen újrapróbálása
 textPreview.saveFailedTitle	Nem sikerült menteni
 textPreview.saveFailedMessage	A módosításaid még itt vannak.
+browse.launchFolderChangeTitle	Megváltoztatja a kezdőmappát?
+browse.launchFolderChangeMessage	A kezdőmappa: %@. Az új kezdőmappa: %@.
+browse.launchFolderChangeConfirm	Kezdőmappa módosítása
+browse.launchFolderChangeKeep	A régi megtartása
+browse.launchFolderInfoTitle	Kezdőmappa
+browse.launchFolderInfoMessage	Ez a mappa az alkalmazás indításakor nyílik meg. Módosításhoz válassza egy másik mappa Továbbiak menüjében az Megnyitás indításkor lehetőséget.
+settings.toggleShowExtensionWhenRenaming	Kiterjesztés megjelenítése átnevezéskor
+settings.toggleShowExtensionWhenRenamingInfo	Az átnevezési mezők elrejtik a fájlkiterjesztést, például a .pdf-et, és mentéskor visszateszik, így az átnevezés nem módosítja véletlenül a fájl típusát. Kapcsolja be a kiterjesztés megjelenítéséhez és szerkesztéséhez.

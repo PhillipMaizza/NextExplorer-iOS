@@ -1640,3 +1640,11 @@ transfers.downloads	डाउनलोड
 transfers.retryAllFailed	सभी विफल दोबारा आज़माएँ
 textPreview.saveFailedTitle	सहेजा नहीं जा सका
 textPreview.saveFailedMessage	आपके बदलाव अभी भी यहीं हैं।
+browse.launchFolderChangeTitle	होम फ़ोल्डर बदलें?
+browse.launchFolderChangeMessage	होम फ़ोल्डर %@ है। इसे %@ पर सेट किया जाएगा।
+browse.launchFolderChangeConfirm	होम फ़ोल्डर बदलें
+browse.launchFolderChangeKeep	पुराना रखें
+browse.launchFolderInfoTitle	होम फ़ोल्डर
+browse.launchFolderInfoMessage	ऐप शुरू होने पर यह फ़ोल्डर खुलता है। इसे बदलने के लिए किसी दूसरे फ़ोल्डर के अधिक मेनू में शुरू होने पर खोलें चुनें।
+settings.toggleShowExtensionWhenRenaming	नाम बदलते समय एक्सटेंशन दिखाएँ
+settings.toggleShowExtensionWhenRenamingInfo	नाम बदलने वाले फ़ील्ड फ़ाइल का एक्सटेंशन, जैसे .pdf, छिपा देते हैं और सहेजते समय वापस जोड़ देते हैं, ताकि नाम बदलने से फ़ाइल का प्रकार गलती से न बदले। एक्सटेंशन देखने और बदलने के लिए इसे चालू करें।

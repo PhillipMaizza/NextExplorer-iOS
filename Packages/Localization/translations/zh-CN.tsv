@@ -1599,3 +1599,11 @@ transfers.downloads	下载
 transfers.retryAllFailed	全部重试失败项
 textPreview.saveFailedTitle	无法保存
 textPreview.saveFailedMessage	你的更改仍在这里。
+browse.launchFolderChangeTitle	要更改主文件夹吗？
+browse.launchFolderChangeMessage	主文件夹是 %@，将更改为 %@。
+browse.launchFolderChangeConfirm	更改主文件夹
+browse.launchFolderChangeKeep	保留原来的
+browse.launchFolderInfoTitle	主文件夹
+browse.launchFolderInfoMessage	此文件夹会在启动 App 时打开。要更改它，请在其他文件夹的“更多”菜单中选择“启动时打开”。
+settings.toggleShowExtensionWhenRenaming	重命名时显示扩展名
+settings.toggleShowExtensionWhenRenamingInfo	重命名输入框会隐藏 .pdf 等文件扩展名，并在保存时补回，避免重命名时意外更改文件类型。打开后可查看并编辑扩展名。

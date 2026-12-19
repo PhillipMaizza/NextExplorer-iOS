@@ -1599,3 +1599,11 @@ transfers.downloads	下載
 transfers.retryAllFailed	全部重試失敗項目
 textPreview.saveFailedTitle	無法儲存
 textPreview.saveFailedMessage	你的變更仍在這裡。
+browse.launchFolderChangeTitle	要變更主資料夾嗎？
+browse.launchFolderChangeMessage	主資料夾是 %@，將變更為 %@。
+browse.launchFolderChangeConfirm	變更主資料夾
+browse.launchFolderChangeKeep	保留原本的
+browse.launchFolderInfoTitle	主資料夾
+browse.launchFolderInfoMessage	此資料夾會在啟動 App 時開啟。若要變更，請在其他資料夾的「更多」選單中選擇「啟動時開啟」。
+settings.toggleShowExtensionWhenRenaming	重新命名時顯示副檔名
+settings.toggleShowExtensionWhenRenamingInfo	重新命名欄位會隱藏 .pdf 等副檔名，並在儲存時補回，避免重新命名時意外更改檔案類型。開啟後即可檢視並編輯副檔名。

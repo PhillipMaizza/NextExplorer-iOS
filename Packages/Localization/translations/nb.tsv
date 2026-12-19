@@ -1571,3 +1571,11 @@ transfers.downloads	Nedlastinger
 transfers.retryAllFailed	Prøv alle mislykkede på nytt
 textPreview.saveFailedTitle	Kunne ikke lagre
 textPreview.saveFailedMessage	Endringene dine er fortsatt her.
+browse.launchFolderChangeTitle	Endre hjemmemappen?
+browse.launchFolderChangeMessage	Hjemmemappen er %@. Den settes til %@.
+browse.launchFolderChangeConfirm	Endre hjemmemappe
+browse.launchFolderChangeKeep	Behold den gamle
+browse.launchFolderInfoTitle	Hjemmemappe
+browse.launchFolderInfoMessage	Denne mappen åpnes når du starter appen. Du endrer den ved å velge Åpne ved start i Mer-menyen til en annen mappe.
+settings.toggleShowExtensionWhenRenaming	Vis filendelse ved navnendring
+settings.toggleShowExtensionWhenRenamingInfo	Feltene for navnendring skjuler filendelsen, for eksempel .pdf, og setter den på igjen ved lagring, slik at et nytt navn ikke endrer filtypen ved en feil. Slå på for å se og redigere endelsen.

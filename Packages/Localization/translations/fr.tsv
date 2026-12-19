@@ -1640,3 +1640,11 @@ transfers.downloads	Téléchargements
 transfers.retryAllFailed	Réessayer tous les échecs
 textPreview.saveFailedTitle	Enregistrement impossible
 textPreview.saveFailedMessage	Vos modifications sont toujours là.
+browse.launchFolderChangeTitle	Changer le dossier d’accueil ?
+browse.launchFolderChangeMessage	Le dossier d’accueil est %@. Il deviendra %@.
+browse.launchFolderChangeConfirm	Changer le dossier d’accueil
+browse.launchFolderChangeKeep	Garder l’ancien
+browse.launchFolderInfoTitle	Dossier d’accueil
+browse.launchFolderInfoMessage	Ce dossier s’ouvre au lancement de l’app. Pour le changer, choisissez Ouvrir au lancement dans le menu Plus d’un autre dossier.
+settings.toggleShowExtensionWhenRenaming	Afficher l’extension lors du renommage
+settings.toggleShowExtensionWhenRenamingInfo	Les champs de renommage masquent l’extension du fichier, comme .pdf, et la remettent à l’enregistrement, pour qu’un renommage ne change pas le type du fichier par erreur. Activez cette option pour voir et modifier l’extension.

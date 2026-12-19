@@ -1147,6 +1147,7 @@ public enum L10n {
         public static var toggleRenderHTML: String { tr("settings.toggleRenderHTML") }  // "Render HTML Pages"
         public static var toggleRenderMarkdown: String { tr("settings.toggleRenderMarkdown") }  // "Render Markdown Files"
         public static var toggleShowExtensionWhenRenaming: String { tr("settings.toggleShowExtensionWhenRenaming") }  // "Show Extension When Renaming"
+        public static var toggleShowExtensionWhenRenamingInfo: String { tr("settings.toggleShowExtensionWhenRenamingInfo") }
         public static var toggleShowExtensions: String { tr("settings.toggleShowExtensions") }  // "Show Filename Extensions"
         public static var toggleShowHiddenFiles: String { tr("settings.toggleShowHiddenFiles") }  // "Show Hidden Files"
         public static var toggleShowTabLabels: String { tr("settings.toggleShowTabLabels") }  // "Show Tab Labels"

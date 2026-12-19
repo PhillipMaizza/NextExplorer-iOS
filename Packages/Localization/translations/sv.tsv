@@ -1640,3 +1640,11 @@ transfers.downloads	Nedladdningar
 transfers.retryAllFailed	Försök igen med alla misslyckade
 textPreview.saveFailedTitle	Det gick inte att spara
 textPreview.saveFailedMessage	Dina ändringar finns kvar.
+browse.launchFolderChangeTitle	Byta hemmapp?
+browse.launchFolderChangeMessage	Hemmappen är %@. Den ställs in på %@.
+browse.launchFolderChangeConfirm	Byt hemmapp
+browse.launchFolderChangeKeep	Behåll den gamla
+browse.launchFolderInfoTitle	Hemmapp
+browse.launchFolderInfoMessage	Den här mappen öppnas när du startar appen. Ändra genom att välja Öppna vid start i Mer menyn för en annan mapp.
+settings.toggleShowExtensionWhenRenaming	Visa filändelse vid namnbyte
+settings.toggleShowExtensionWhenRenamingInfo	Fälten för namnbyte döljer filändelsen, till exempel .pdf, och sätter tillbaka den vid sparning, så att ett namnbyte inte av misstag ändrar filtypen. Slå på för att se och redigera ändelsen.

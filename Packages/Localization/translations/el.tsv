@@ -1571,3 +1571,11 @@ transfers.downloads	Λήψεις
 transfers.retryAllFailed	Επανάληψη όλων των αποτυχημένων
 textPreview.saveFailedTitle	Δεν ήταν δυνατή η αποθήκευση
 textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.
+browse.launchFolderChangeTitle	Αλλαγή αρχικού φακέλου;
+browse.launchFolderChangeMessage	Ο αρχικός φάκελος είναι ο %@. Θα οριστεί ο %@.
+browse.launchFolderChangeConfirm	Αλλαγή αρχικού φακέλου
+browse.launchFolderChangeKeep	Διατήρηση του παλιού
+browse.launchFolderInfoTitle	Αρχικός φάκελος
+browse.launchFolderInfoMessage	Αυτός ο φάκελος ανοίγει όταν ξεκινά η εφαρμογή. Για να τον αλλάξετε, επιλέξτε Άνοιγμα κατά την εκκίνηση στο μενού Περισσότερα ενός άλλου φακέλου.
+settings.toggleShowExtensionWhenRenaming	Εμφάνιση επέκτασης κατά τη μετονομασία
+settings.toggleShowExtensionWhenRenamingInfo	Τα πεδία μετονομασίας κρύβουν την επέκταση αρχείου, όπως .pdf, και την επαναφέρουν κατά την αποθήκευση, ώστε η μετονομασία να μην αλλάζει κατά λάθος τον τύπο του αρχείου. Ενεργοποιήστε το για να βλέπετε και να επεξεργάζεστε την επέκταση.

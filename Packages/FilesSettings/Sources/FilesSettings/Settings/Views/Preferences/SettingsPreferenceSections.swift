@@ -216,6 +216,7 @@ struct DisplaySettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowExtensionWhenRenaming,
                         icon: IconKit.rename,
+                        info: L10n.Settings.toggleShowExtensionWhenRenamingInfo,
                         isOn: $shouldShowExtensionWhenRenaming
                     )
                 }

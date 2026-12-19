@@ -1616,3 +1616,11 @@ transfers.downloads	הורדות
 transfers.retryAllFailed	נסה שוב את כל הכושלות
 textPreview.saveFailedTitle	השמירה נכשלה
 textPreview.saveFailedMessage	השינויים שלך עדיין כאן.
+browse.launchFolderChangeTitle	לשנות את תיקיית הבית?
+browse.launchFolderChangeMessage	תיקיית הבית היא %@. היא תוגדר ל־%@.
+browse.launchFolderChangeConfirm	שנה תיקיית בית
+browse.launchFolderChangeKeep	השאר את הישנה
+browse.launchFolderInfoTitle	תיקיית בית
+browse.launchFolderInfoMessage	תיקייה זו נפתחת עם הפעלת האפליקציה. כדי לשנות, בחרו פתח בהפעלה בתפריט עוד של תיקייה אחרת.
+settings.toggleShowExtensionWhenRenaming	הצג סיומת בעת שינוי שם
+settings.toggleShowExtensionWhenRenamingInfo	שדות שינוי השם מסתירים את סיומת הקובץ, כמו .pdf, ומחזירים אותה בשמירה, כך ששינוי שם לא ישנה בטעות את סוג הקובץ. הפעילו כדי לראות ולערוך את הסיומת.

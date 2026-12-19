@@ -1532,3 +1532,11 @@ transfers.downloads	Unduhan
 transfers.retryAllFailed	Coba lagi semua yang gagal
 textPreview.saveFailedTitle	Tidak dapat menyimpan
 textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.
+browse.launchFolderChangeTitle	Ganti folder beranda?
+browse.launchFolderChangeMessage	Folder beranda adalah %@. Akan diubah menjadi %@.
+browse.launchFolderChangeConfirm	Ganti Folder Beranda
+browse.launchFolderChangeKeep	Pertahankan yang Lama
+browse.launchFolderInfoTitle	Folder Beranda
+browse.launchFolderInfoMessage	Folder ini terbuka saat Anda membuka aplikasi. Untuk mengubahnya, pilih Buka saat Peluncuran di menu Lainnya folder lain.
+settings.toggleShowExtensionWhenRenaming	Tampilkan ekstensi saat mengganti nama
+settings.toggleShowExtensionWhenRenamingInfo	Kolom ganti nama menyembunyikan ekstensi file, seperti .pdf, dan mengembalikannya saat menyimpan, sehingga mengganti nama tidak mengubah jenis file secara tidak sengaja. Aktifkan untuk melihat dan mengedit ekstensi.

@@ -1656,3 +1656,11 @@ transfers.downloads	Stahování
 transfers.retryAllFailed	Opakovat všechny neúspěšné
 textPreview.saveFailedTitle	Nelze uložit
 textPreview.saveFailedMessage	Vaše změny tu stále jsou.
+browse.launchFolderChangeTitle	Změnit domovskou složku?
+browse.launchFolderChangeMessage	Domovská složka je %@. Bude nastavena na %@.
+browse.launchFolderChangeConfirm	Změnit domovskou složku
+browse.launchFolderChangeKeep	Ponechat původní
+browse.launchFolderInfoTitle	Domovská složka
+browse.launchFolderInfoMessage	Tato složka se otevře při spuštění aplikace. Změníte ji volbou Otevřít při spuštění v nabídce Více u jiné složky.
+settings.toggleShowExtensionWhenRenaming	Zobrazit příponu při přejmenování
+settings.toggleShowExtensionWhenRenamingInfo	Pole pro přejmenování skrývají příponu souboru, například .pdf, a při uložení ji vrátí, takže přejmenování omylem nezmění typ souboru. Zapněte, chcete-li příponu vidět a upravovat.

@@ -1640,3 +1640,11 @@ transfers.downloads	Downloads
 transfers.retryAllFailed	Alle mislukte opnieuw proberen
 textPreview.saveFailedTitle	Kan niet bewaren
 textPreview.saveFailedMessage	Je wijzigingen staan er nog.
+browse.launchFolderChangeTitle	Thuismap wijzigen?
+browse.launchFolderChangeMessage	De thuismap is %@. Deze wordt %@.
+browse.launchFolderChangeConfirm	Thuismap wijzigen
+browse.launchFolderChangeKeep	Oude behouden
+browse.launchFolderInfoTitle	Thuismap
+browse.launchFolderInfoMessage	Deze map opent bij het starten van de app. Kies Open bij starten in het Meer menu van een andere map om dit te wijzigen.
+settings.toggleShowExtensionWhenRenaming	Extensie tonen bij hernoemen
+settings.toggleShowExtensionWhenRenamingInfo	Velden voor hernoemen verbergen de bestandsextensie, zoals .pdf, en zetten die bij het bewaren terug, zodat hernoemen niet per ongeluk het type van het bestand wijzigt. Zet dit aan om de extensie te zien en te bewerken.

@@ -1681,3 +1681,11 @@ transfers.downloads	Descărcări
 transfers.retryAllFailed	Reîncearcă toate cele eșuate
 textPreview.saveFailedTitle	Nu s-a putut salva
 textPreview.saveFailedMessage	Modificările tale sunt încă aici.
+browse.launchFolderChangeTitle	Schimbi dosarul de pornire?
+browse.launchFolderChangeMessage	Dosarul de pornire este %@. Va deveni %@.
+browse.launchFolderChangeConfirm	Schimbă dosarul de pornire
+browse.launchFolderChangeKeep	Păstrează-l pe cel vechi
+browse.launchFolderInfoTitle	Dosar de pornire
+browse.launchFolderInfoMessage	Acest dosar se deschide la pornirea aplicației. Pentru a-l schimba, alege Deschide la pornire din meniul Mai multe al altui dosar.
+settings.toggleShowExtensionWhenRenaming	Afișează extensia la redenumire
+settings.toggleShowExtensionWhenRenamingInfo	Câmpurile de redenumire ascund extensia fișierului, cum ar fi .pdf, și o pun la loc la salvare, astfel încât redenumirea să nu schimbe din greșeală tipul fișierului. Activează pentru a vedea și edita extensia.

@@ -1640,3 +1640,11 @@ transfers.downloads	Descargas
 transfers.retryAllFailed	Reintentar todas las fallidas
 textPreview.saveFailedTitle	No se pudo guardar
 textPreview.saveFailedMessage	Tus cambios siguen aquí.
+browse.launchFolderChangeTitle	¿Cambiar la carpeta de inicio?
+browse.launchFolderChangeMessage	La carpeta de inicio es %@. Pasará a ser %@.
+browse.launchFolderChangeConfirm	Cambiar carpeta de inicio
+browse.launchFolderChangeKeep	Mantener la anterior
+browse.launchFolderInfoTitle	Carpeta de inicio
+browse.launchFolderInfoMessage	Esta carpeta se abre al iniciar la app. Para cambiarla, elige Abrir al iniciar en el menú Más de otra carpeta.
+settings.toggleShowExtensionWhenRenaming	Mostrar extensión al renombrar
+settings.toggleShowExtensionWhenRenamingInfo	Los campos de renombrar ocultan la extensión del archivo, como .pdf, y la restauran al guardar, para que renombrar no cambie por error el tipo del archivo. Actívalo para ver y editar la extensión.

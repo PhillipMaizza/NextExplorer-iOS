@@ -1657,3 +1657,11 @@ transfers.downloads	Завантаження
 transfers.retryAllFailed	Повторити всі невдалі
 textPreview.saveFailedTitle	Не вдалося зберегти
 textPreview.saveFailedMessage	Ваші зміни все ще тут.
+browse.launchFolderChangeTitle	Змінити домашню папку?
+browse.launchFolderChangeMessage	Домашня папка: %@. Буде встановлено: %@.
+browse.launchFolderChangeConfirm	Змінити домашню папку
+browse.launchFolderChangeKeep	Залишити попередню
+browse.launchFolderInfoTitle	Домашня папка
+browse.launchFolderInfoMessage	Ця папка відкривається під час запуску застосунку. Щоб змінити її, виберіть «Відкривати під час запуску» в меню «Ще» іншої папки.
+settings.toggleShowExtensionWhenRenaming	Показувати розширення під час перейменування
+settings.toggleShowExtensionWhenRenamingInfo	Поля перейменування приховують розширення файлу, наприклад .pdf, і повертають його під час збереження, щоб перейменування випадково не змінило тип файлу. Увімкніть, щоб бачити й редагувати розширення.
