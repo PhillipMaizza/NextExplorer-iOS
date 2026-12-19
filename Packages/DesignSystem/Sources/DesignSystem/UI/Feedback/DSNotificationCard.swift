@@ -115,6 +115,7 @@
                     if let transfer = message.transfer {
                         Button(transfer.cancelTitle, action: transfer.cancel)
                             .buttonStyle(.regularDS(.outline, size: .small))
+                            .accessibilityIdentifier(AccessibilityIdentifiers.Toast.cancel)
                     }
                     Spacer(minLength: .zero)
                     if let transfer = runningTransfer, isPercentInActions(transfer) {

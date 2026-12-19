@@ -69,16 +69,10 @@ public struct DSNoticeCard: View {
 
     @ViewBuilder
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
-        Group {
-            if let fraction = transfer.fraction {
-                ProgressView(value: fraction)
-            } else {
-                ProgressView()
-            }
-        }
-        .progressViewStyle(.linear)
-        .tint(Color.positive)
-        .padding(.vertical, .space4)
+        ProgressView(value: transfer.fraction)
+            .progressViewStyle(.linear)
+            .tint(Color.positive)
+            .padding(.vertical, .space4)
         if let fraction = transfer.fraction {
             Text(fraction.formatted(.percent.precision(.fractionLength(0))))
                 .type(.caption(.regular))
@@ -91,6 +85,7 @@ public struct DSNoticeCard: View {
     private var actionButton: some View {
         if let transfer = message.transfer {
             actionLabel(transfer.cancelTitle, action: transfer.cancel)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.cancel)
         } else if let actionTitle = message.actionTitle, message.action != nil {
             actionLabel(actionTitle, action: onAction)
         }
