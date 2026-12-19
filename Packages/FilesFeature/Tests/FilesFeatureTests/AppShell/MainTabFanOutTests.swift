@@ -200,11 +200,11 @@ struct MainTabFanOutTests: MainTabTestSupport {
         await store.receive(\.downloads.refreshButtonTapped) {
             $0.downloads.phase = .loading
         }
+        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
         await store.receive(\.downloads.downloadsResponse.success) {
             $0.downloads.phase = .loaded
             $0.downloads.downloads = [Self.download]
         }
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
     }
 
     @Test(
