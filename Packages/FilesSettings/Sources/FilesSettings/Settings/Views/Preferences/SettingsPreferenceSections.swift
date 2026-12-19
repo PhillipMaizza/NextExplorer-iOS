@@ -216,7 +216,7 @@ struct DisplaySettingsSection: View {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowExtensionWhenRenaming,
                         icon: IconKit.rename,
-                        info: L10n.Settings.toggleShowExtensionWhenRenamingInfo,
+                        onInfo: { store.send(.renameExtensionInfoButtonTapped) },
                         isOn: $shouldShowExtensionWhenRenaming
                     )
                 }
@@ -233,6 +233,17 @@ struct DisplaySettingsSection: View {
                 SettingsSectionHeader(L10n.Settings.sectionDisplay)
             }
             .listRowBackground(Color.backgroundSecondary)
+            .dsSheet(isPresented: .shown(
+                store.prompt == .renameExtensionInfo,
+                onDismiss: { store.send(.promptDismissed(.renameExtensionInfo)) }
+            )) {
+                DSInfoSheet(
+                    title: L10n.Settings.toggleShowExtensionWhenRenaming,
+                    message: L10n.Settings.toggleShowExtensionWhenRenamingInfo
+                ) {
+                    store.send(.promptDismissed(.renameExtensionInfo))
+                }
+            }
         }
     }
 }

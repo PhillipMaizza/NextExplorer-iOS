@@ -59,6 +59,10 @@ extension SettingsFeature {
             state.pages = pages
             return .none
 
+        case .renameExtensionInfoButtonTapped:
+            state.prompt = .renameExtensionInfo
+            return .none
+
         default:
             return reduceTipJar(&state, action)
         }

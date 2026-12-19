@@ -9,14 +9,20 @@ public struct DSToggleRow: View {
     private let title: String
     private let subtitle: String?
     private let icon: Image?
-    private let info: String?
+    private let onInfo: (() -> Void)?
     @Binding private var isOn: Bool
 
-    public init(title: String, subtitle: String? = nil, icon: Image? = nil, info: String? = nil, isOn: Binding<Bool>) {
+    public init(
+        title: String,
+        subtitle: String? = nil,
+        icon: Image? = nil,
+        onInfo: (() -> Void)? = nil,
+        isOn: Binding<Bool>
+    ) {
         self.title = title
         self.subtitle = subtitle
         self.icon = icon
-        self.info = info
+        self.onInfo = onInfo
         _isOn = isOn
     }
 
@@ -35,8 +41,8 @@ public struct DSToggleRow: View {
         HStack(spacing: .space8) {
             Text(title).type(.body2(.regular), style: .primaryOnSurface)
             #if os(iOS)
-                if let info {
-                    InfoSheetButton(title: title, message: info)
+                if let onInfo {
+                    DSInfoButton(action: onInfo)
                         .buttonStyle(.plain)
                 }
             #endif
