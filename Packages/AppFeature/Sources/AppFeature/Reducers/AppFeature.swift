@@ -23,6 +23,15 @@ public struct AppFeature {
         case unauthenticated(LoginFormFeature)
         case authenticated(AuthenticatedFeature)
         case locked(LockFeature)
+
+        @CasePathable
+        @dynamicMemberLookup
+        public enum CaseScope: ComposableArchitecture._CaseScopeProtocol {
+            case loading
+            case unauthenticated(StoreOf<LoginFormFeature>)
+            case authenticated(StoreOf<AuthenticatedFeature>)
+            case locked(StoreOf<LockFeature>)
+        }
     }
 
     @ObservableState
@@ -386,13 +395,3 @@ public struct AppFeature {
 }
 
 extension AppFeature.Destination.State: Equatable {}
-
-extension AppFeature.Destination.State {
-    func accepts(_ action: AppFeature.Destination.Action) -> Bool {
-        switch action {
-        case .unauthenticated: self.is(\.unauthenticated)
-        case .authenticated: self.is(\.authenticated)
-        case .locked: self.is(\.locked)
-        }
-    }
-}

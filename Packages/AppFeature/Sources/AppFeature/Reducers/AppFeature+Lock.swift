@@ -200,3 +200,13 @@ extension AppFeature {
         )
     }
 }
+
+extension AppFeature.Destination.State {
+    func accepts(_ action: AppFeature.Destination.Action) -> Bool {
+        switch action {
+        case .unauthenticated: self.is(\.unauthenticated)
+        case .authenticated: self.is(\.authenticated)
+        case .locked: self.is(\.locked)
+        }
+    }
+}

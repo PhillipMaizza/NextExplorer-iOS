@@ -18,6 +18,13 @@ public struct MainTabFeature {
     public enum MacPrompt {
         case goToFolder(GoToFolderFeature)
         case spotlight(SpotlightFeature)
+
+        @CasePathable
+        @dynamicMemberLookup
+        public enum CaseScope: ComposableArchitecture._CaseScopeProtocol {
+            case goToFolder(StoreOf<GoToFolderFeature>)
+            case spotlight(StoreOf<SpotlightFeature>)
+        }
     }
 
     public enum Tab: Equatable, Hashable, Sendable {
