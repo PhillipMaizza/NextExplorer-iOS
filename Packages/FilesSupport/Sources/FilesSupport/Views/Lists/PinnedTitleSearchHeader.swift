@@ -143,7 +143,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: .space12) {
-            HStack(spacing: .space4) {
+            HStack(alignment: .lastTextBaseline, spacing: .space8) {
                 Text(shownTitle)
                     .type(.headline2, style: .primaryOnSurface)
                     .contentTransition(.numericText())

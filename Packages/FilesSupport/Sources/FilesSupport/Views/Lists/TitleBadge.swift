@@ -21,7 +21,7 @@ struct TitleBadgeButton: View {
             badge.icon
                 .resizable()
                 .scaledToFit()
-                .frame(width: .iconMedium, height: .iconMedium)
+                .frame(width: .iconSmall, height: .iconSmall)
                 .foregroundStyle(Color.accent)
                 .padding(.space12)
                 .contentShape(Rectangle())
