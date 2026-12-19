@@ -63,11 +63,10 @@ struct BrowseOperationProgress: ViewModifier {
     let bottomInset: CGFloat
     /// Only the frontmost surface shows it, the list or the preview cover over it.
     let isEnabled: Bool
+    var placement = DSToastPlacement.screen
     @State private var reveal = Store(initialState: BrowseOperationRevealFeature.State()) {
         BrowseOperationRevealFeature()
     }
-
-    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private var running: BrowseRunningOperation? {
         BrowseRunningOperation(store.state)
@@ -89,37 +88,9 @@ struct BrowseOperationProgress: ViewModifier {
             .onChange(of: running != nil, initial: true) { _, isRunning in reveal.send(.runningChanged(isRunning)) }
     }
 
-    @ViewBuilder
     private func placed(_ content: Content) -> some View {
-        #if os(iOS)
-            if isRegularLayout {
-                content.dsToast(toastBinding, extraBottomInset: bottomInset)
-            } else {
-                cardPlaced(content)
-            }
-        #elseif os(macOS)
-            content.dsToast(toastBinding, extraBottomInset: bottomInset)
-        #endif
+        content.dsToast(toastBinding, extraBottomInset: bottomInset, placement: placement)
     }
-
-    #if os(iOS)
-        private func cardPlaced(_ content: Content) -> some View {
-            content
-                .overlay(alignment: .bottom) {
-                    if let run = visibleRun {
-                        DSNoticeCard(
-                            run.toastMessage { store.send(run.cancelAction) },
-                            onAction: {},
-                            onClose: { reveal.send(.toastDismissed) }
-                        )
-                        .padding(.horizontal, .space16)
-                        .padding(.bottom, bottomInset + .space16)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                    }
-                }
-                .animation(DSMotion.stateFade, value: visibleRun != nil)
-        }
-    #endif
 }
 
 #if os(iOS)

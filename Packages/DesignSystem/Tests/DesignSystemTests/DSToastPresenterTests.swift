@@ -27,6 +27,84 @@ struct DSToastPresenterTests {
         #expect(!changed.value)
     }
 
+    @Test("a screen pushed over the one that raised the toast takes over drawing it, and gives it back on pop")
+    func topmostScreenDrawsTheToast() {
+        let presenter = DSToastPresenter()
+        let list = TestID.uuid()
+        let pushed = TestID.uuid()
+        let toast = DSToastMessage.success("Opens at launch")
+
+        presenter.didAppear(list)
+        presenter.set(toast, owner: list)
+        #expect(presenter.topOwner == list)
+        #expect(presenter.visibleMessage == toast)
+
+        presenter.didAppear(pushed)
+        presenter.didDisappear(list)
+        #expect(presenter.topOwner == pushed)
+        #expect(presenter.visibleMessage == toast)
+
+        presenter.didDisappear(pushed)
+        presenter.didAppear(list)
+        #expect(presenter.topOwner == list)
+        #expect(presenter.visibleMessage == toast)
+    }
+
+    @Test("a toast that asks for the host is drawn there only while a host is mounted, so it stays put across pushes")
+    func hostDrawsItsToastsOnly() {
+        let presenter = DSToastPresenter()
+        let list = TestID.uuid()
+        let pushed = TestID.uuid()
+        presenter.didAppear(list)
+        presenter.set(.success("Opens at launch"), owner: list, placement: .host, inset: 40)
+        #expect(!presenter.isDrawnByHost)
+
+        presenter.hostAppeared()
+        #expect(presenter.isDrawnByHost)
+        #expect(presenter.visibleInset == 40)
+
+        presenter.didAppear(pushed)
+        presenter.didDisappear(list)
+        #expect(presenter.isDrawnByHost)
+
+        presenter.hostDisappeared()
+        #expect(!presenter.isDrawnByHost)
+    }
+
+    @Test("a toast that stays on its screen is never drawn by the host")
+    func screenToastsStayOnTheirScreen() {
+        let presenter = DSToastPresenter()
+        let owner = TestID.uuid()
+        presenter.hostAppeared()
+        presenter.set(.success("Copied"), owner: owner, placement: .screen)
+        #expect(!presenter.isDrawnByHost)
+    }
+
+    @Test("a screen that is gone takes its toast with it")
+    func forgettingAScreenClearsItsToast() {
+        let presenter = DSToastPresenter()
+        let owner = TestID.uuid()
+        presenter.didAppear(owner)
+        presenter.set(.success("Copied"), owner: owner)
+
+        presenter.forget(owner)
+
+        #expect(presenter.visibleMessage == nil)
+        #expect(presenter.topOwner == nil)
+    }
+
+    @Test("dismissing from the top screen clears the message of the screen that raised it")
+    func dismissReachesTheRaisingScreen() {
+        let presenter = DSToastPresenter()
+        let owner = TestID.uuid()
+        let dismissed = ChangeFlag()
+        presenter.set(.success("Copied"), owner: owner, dismiss: { dismissed.value = true })
+
+        presenter.dismissVisible()
+
+        #expect(dismissed.value)
+    }
+
     @Test("a new toast waits for the current one to leave")
     func newToastWaitsForCurrent() async {
         let presenter = DSToastPresenter()

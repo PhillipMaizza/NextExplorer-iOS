@@ -11,15 +11,24 @@ struct BrowseToasts: ViewModifier {
     let isInPreview: Bool
     let extraBottomInset: CGFloat
 
+    private var placement: DSToastPlacement {
+        isInPreview ? .screen : .host
+    }
+
     private var isFrontmost: Bool {
         (store.previewItem != nil) == isInPreview
     }
 
     func body(content: Content) -> some View {
         content
-            .dsToast(messageBinding, extraBottomInset: extraBottomInset)
-            .dsToast(progressBinding, extraBottomInset: extraBottomInset)
-            .modifier(BrowseOperationProgress(store: store, bottomInset: extraBottomInset, isEnabled: isFrontmost))
+            .dsToast(messageBinding, extraBottomInset: extraBottomInset, placement: placement)
+            .dsToast(progressBinding, extraBottomInset: extraBottomInset, placement: placement)
+            .modifier(BrowseOperationProgress(
+                store: store,
+                bottomInset: extraBottomInset,
+                isEnabled: isFrontmost,
+                placement: placement
+            ))
     }
 
     private var messageBinding: Binding<DSToastMessage?> {
