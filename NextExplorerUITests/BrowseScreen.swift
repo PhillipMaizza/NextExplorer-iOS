@@ -139,7 +139,7 @@ struct BrowseScreen {
     }
 
     var progressCancelButton: XCUIElement {
-        app.labeledButton(L10n.Common.cancel)
+        app.buttons[AccessibilityIdentifiers.Toast.cancel]
     }
 
     var availableOfflineAction: XCUIElement {
