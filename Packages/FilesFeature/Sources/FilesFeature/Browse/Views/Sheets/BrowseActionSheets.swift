@@ -238,30 +238,23 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     private func renameSheet(_ item: FileItem) -> some View {
-        let hidden = hiddenFileExtension(
-            item.name,
+        let naming = RenameNaming(
+            name: item.name,
             isDirectory: item.isDirectory,
-            showExtension: shouldShowExtensionWhenRenaming
+            showsExtension: shouldShowExtensionWhenRenaming
         )
-        func fullName(_ typed: String) -> String {
-            renamedFileName(typed: typed, hiddenExtension: hidden)
-        }
         return NameInputSheet(
             icon: IconKit.rename,
             title: L10n.Browse.renameTitle,
             label: L10n.Browse.renameLabel,
             placeholder: L10n.Browse.renameNamePlaceholder,
             confirmTitle: L10n.Common.save,
-            initialName: displayFileName(
-                item.name,
-                isDirectory: item.isDirectory,
-                showExtension: shouldShowExtensionWhenRenaming
-            ),
+            initialName: naming.initialName,
             isBusy: store.isPerformingFileAction,
             additionalRule: { [items = store.items] name in
-                FileNameValidation.takenMessage(fullName(name), in: items, except: item.id)
+                FileNameValidation.takenMessage(naming.saved(name), in: items, except: item.id)
             },
-            onConfirm: { store.send(.renameConfirmed(fullName($0))) },
+            onConfirm: { store.send(.renameConfirmed(naming.saved($0))) },
             onCancel: { store.send(.renameCancelled) }
         )
     }

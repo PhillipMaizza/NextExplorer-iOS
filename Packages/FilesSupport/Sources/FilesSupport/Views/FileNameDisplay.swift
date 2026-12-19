@@ -9,6 +9,20 @@ public func displayFileName(_ name: String, isDirectory: Bool, showExtension: Bo
     return (name as NSString).deletingPathExtension
 }
 
+public struct RenameNaming: Equatable, Sendable {
+    public let initialName: String
+    private let hiddenExtension: String
+
+    public init(name: String, isDirectory: Bool, showsExtension: Bool) {
+        initialName = displayFileName(name, isDirectory: isDirectory, showExtension: showsExtension)
+        hiddenExtension = hiddenFileExtension(name, isDirectory: isDirectory, showExtension: showsExtension)
+    }
+
+    public func saved(_ typed: String) -> String {
+        renamedFileName(typed: typed, hiddenExtension: hiddenExtension)
+    }
+}
+
 public func renamedFileName(typed: String, hiddenExtension: String) -> String {
     guard !hiddenExtension.isEmpty, !typed.lowercased().hasSuffix(hiddenExtension.lowercased()) else { return typed }
     return typed + hiddenExtension

@@ -45,4 +45,22 @@ struct FileNameDisplayTests {
     func hiddenExtensionOfAName(_ name: String, _ expected: String) {
         #expect(hiddenFileExtension(name, isDirectory: false, showExtension: false) == expected)
     }
+
+    @Test("The rename field shows the name without its extension and saves it back with the extension", arguments: [
+        (SampleName.reportPDF, false, false, TestValue.report, "summary.pdf"),
+        (SampleName.reportPDF, false, true, SampleName.reportPDF, "summary"),
+        ("Projects.v2", true, false, "Projects.v2", "summary"),
+        (".env", false, false, ".env", "summary"),
+    ])
+    func renameNaming(
+        _ name: String,
+        _ isDirectory: Bool,
+        _ showsExtension: Bool,
+        _ shown: String,
+        _ saved: String
+    ) {
+        let naming = RenameNaming(name: name, isDirectory: isDirectory, showsExtension: showsExtension)
+        #expect(naming.initialName == shown)
+        #expect(naming.saved("summary") == saved)
+    }
 }

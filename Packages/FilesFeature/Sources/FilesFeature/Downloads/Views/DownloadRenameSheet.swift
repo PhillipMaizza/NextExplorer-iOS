@@ -16,10 +16,10 @@ private struct DownloadRenameSheet: ViewModifier {
         @Bindable var saved = store.scope(state: \.savedFile, action: \.savedFile)
         return content
             .dsSheet(item: $saved.renameItem) { item in
-                let hidden = hiddenFileExtension(
-                    item.fileName,
+                let naming = RenameNaming(
+                    name: item.fileName,
                     isDirectory: false,
-                    showExtension: shouldShowExtensionWhenRenaming
+                    showsExtension: shouldShowExtensionWhenRenaming
                 )
                 return NameInputSheet(
                     icon: IconKit.rename,
@@ -27,13 +27,9 @@ private struct DownloadRenameSheet: ViewModifier {
                     label: L10n.Browse.renameLabel,
                     placeholder: L10n.Browse.renameNamePlaceholder,
                     confirmTitle: L10n.Common.save,
-                    initialName: displayFileName(
-                        item.fileName,
-                        isDirectory: false,
-                        showExtension: shouldShowExtensionWhenRenaming
-                    ),
+                    initialName: naming.initialName,
                     isBusy: false,
-                    onConfirm: { saved.send(.renameConfirmed(renamedFileName(typed: $0, hiddenExtension: hidden))) },
+                    onConfirm: { saved.send(.renameConfirmed(naming.saved($0))) },
                     onCancel: { saved.send(.renameCancelled) }
                 )
             }
@@ -49,10 +45,10 @@ private struct PinnedRenameSheet: ViewModifier {
         return content
             .dsSheet(item: $rename.target) { root in
                 let name = (root.path as NSString).lastPathComponent
-                let hidden = hiddenFileExtension(
-                    name,
+                let naming = RenameNaming(
+                    name: name,
                     isDirectory: root.isDirectory,
-                    showExtension: shouldShowExtensionWhenRenaming
+                    showsExtension: shouldShowExtensionWhenRenaming
                 )
                 return NameInputSheet(
                     icon: IconKit.rename,
@@ -60,13 +56,9 @@ private struct PinnedRenameSheet: ViewModifier {
                     label: L10n.Browse.renameLabel,
                     placeholder: L10n.Browse.renameNamePlaceholder,
                     confirmTitle: L10n.Common.save,
-                    initialName: displayFileName(
-                        name,
-                        isDirectory: root.isDirectory,
-                        showExtension: shouldShowExtensionWhenRenaming
-                    ),
+                    initialName: naming.initialName,
                     isBusy: rename.phase == .loading,
-                    onConfirm: { rename.send(.renameConfirmed(renamedFileName(typed: $0, hiddenExtension: hidden))) },
+                    onConfirm: { rename.send(.renameConfirmed(naming.saved($0))) },
                     onCancel: { rename.send(.renameCancelled) }
                 )
             }
