@@ -170,8 +170,9 @@ public struct TwoFactorView: View {
             DSNote(prompt.action.message, kind: prompt.action.noteKind)
             LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
                 DSSecureField(
-                    Metrics.passwordPlaceholder,
-                    text: $store.promptPassword
+                    L10n.TwoFactor.passwordField,
+                    text: $store.promptPassword,
+                    prompt: Text(verbatim: Metrics.passwordPlaceholder)
                 )
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }

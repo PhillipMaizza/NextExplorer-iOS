@@ -40,6 +40,7 @@ public struct DSSecureField: View {
             }
             .textFieldStyle(.plain)
             .labelsHidden()
+            .accessibilityLabel(title)
             .type(textType)
             .focused($isFocused)
             Button {

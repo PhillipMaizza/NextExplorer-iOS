@@ -146,6 +146,7 @@ public struct DSTextField: View {
         field(prompt: prompt)
             .textFieldStyle(.plain)
             .labelsHidden()
+            .accessibilityLabel(title)
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
