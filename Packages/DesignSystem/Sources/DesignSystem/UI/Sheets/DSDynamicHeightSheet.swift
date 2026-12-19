@@ -98,7 +98,15 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
 
     private var resolvedHeight: CGFloat {
         let visibleContent = contentAllowance.map { min(contentHeight, $0) } ?? contentHeight
-        return visibleContent + headerHeight + footerHeight + bottomInset
+        return visibleContent + headerHeight + footerHeight + detentInset
+    }
+
+    private var detentInset: CGFloat {
+        if #available(iOS 26, macOS 26, *) {
+            0
+        } else {
+            bottomInset
+        }
     }
 
     private var hasLargeDetent: Bool {
