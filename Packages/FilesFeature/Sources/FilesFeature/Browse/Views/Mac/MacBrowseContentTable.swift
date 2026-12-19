@@ -85,6 +85,10 @@
                 onOpen: { store.send(.searchResultButtonTapped(result)) },
                 onInfo: { store.send(.searchResultInspected(result)) },
                 onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
+                launchFolder: LaunchFolderOption(
+                    isLaunchFolder: store.launchFolder == result.id,
+                    onToggle: { store.send(.launchFolderToggled(result.actionItem)) }
+                ),
                 fileActions: { fileActions(result.actionItem) }
             )
         }

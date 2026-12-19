@@ -145,7 +145,6 @@ struct BrowseContentView: View {
                 shareTarget: shareTarget,
                 isDestinationPickerOnScreen: $isDestinationPickerOnScreen
             ))
-            .modifier(LaunchFolderAlerts(store: store, isFrontmost: store.previewItem == nil))
             .modifier(BrowseToasts(
                 store: store,
                 isInPreview: false,

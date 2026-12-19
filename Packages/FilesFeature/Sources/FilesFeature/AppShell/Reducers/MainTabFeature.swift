@@ -66,7 +66,7 @@ public struct MainTabFeature {
         var signedOutNotice: String?
         public var saveFailedNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
-        var launchFolderNotice: String?
+        var launchFolderChoice = LaunchFolderFeature.State()
         @Shared(.inMemory(AccountRole.isAdminSharedKey)) var isAdmin = false
 
         public init(serverURL: URL, user: User, launchFolder: String? = nil) {
@@ -163,6 +163,7 @@ public struct MainTabFeature {
         case downloadQueue(DownloadQueueFeature.Action)
         case offline(OfflineDownloadsFeature.Action)
         case offlineManage(OfflineManageFeature.Action)
+        case launchFolderChoice(LaunchFolderFeature.Action)
         case transfers(TransfersFeature.Action)
         case titleBarDoubleClicked
         case accountsSignedOut([String])
@@ -184,7 +185,6 @@ public struct MainTabFeature {
     }
 
     @Dependency(\.shareUploads) var shareUploads
-    @Dependency(\.launchFolders) var launchFolders
     @Dependency(\.uuid) var uuid
     #if os(macOS)
         @Dependency(\.transferNotifications) var transferNotifications
@@ -258,6 +258,9 @@ public struct MainTabFeature {
             }
             Scope(state: \.offlineManage, action: \.offlineManage) {
                 OfflineManageFeature()
+            }
+            Scope(state: \.launchFolderChoice, action: \.launchFolderChoice) {
+                LaunchFolderFeature()
             }
             Reduce(reduceMainTab)
             Reduce(reduceOfflineAndDeviceSave)

@@ -19,6 +19,7 @@ public struct OfflinePinnedGridCells: View {
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
     var onRename: ((OfflinePinnedRoot) -> Void)?
+    var launchFolder: (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil }
     var onRemove: (String) -> Void = { _ in }
 
     public init(
@@ -31,6 +32,7 @@ public struct OfflinePinnedGridCells: View {
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
         onRename: ((OfflinePinnedRoot) -> Void)? = nil,
+        launchFolder: @escaping (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil },
         onRemove: @escaping (String) -> Void = { _ in }
     ) {
         self.usages = usages
@@ -42,6 +44,7 @@ public struct OfflinePinnedGridCells: View {
         self.zoom = zoom
         self.onOpen = onOpen
         self.onRename = onRename
+        self.launchFolder = launchFolder
         self.onRemove = onRemove
     }
 
@@ -74,6 +77,14 @@ public struct OfflinePinnedGridCells: View {
                         RemovableMenuButton(title: L10n.Browse.actionRename, icon: IconKit.rename, isRemoval: false) {
                             onRename(usage.root)
                         }
+                    }
+                    if let launchFolder = launchFolder(usage.root) {
+                        RemovableMenuButton(
+                            title: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).title,
+                            icon: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).icon,
+                            isRemoval: false,
+                            action: launchFolder.onToggle
+                        )
                     }
                     RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true) {
                         onRemove(usage.root.path)

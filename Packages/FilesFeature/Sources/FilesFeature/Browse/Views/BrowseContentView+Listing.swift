@@ -40,7 +40,13 @@ extension BrowseContentView {
                                 shareNames: store.receivedShareNames,
                                 onOpen: { store.send(.searchResultButtonTapped($0)) },
                                 onInspect: { store.send(.searchResultInspected($0)) },
-                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) }
+                                onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) },
+                                launchFolder: { result in
+                                    LaunchFolderOption(
+                                        isLaunchFolder: store.launchFolder == result.id,
+                                        onToggle: { store.send(.launchFolderToggled(result.actionItem)) }
+                                    )
+                                }
                             ) {
                                 if BrowseSearchFooter.isShown(store, isRegular: true) {
                                     BrowseSearchFooter(store: store, isRegular: true)

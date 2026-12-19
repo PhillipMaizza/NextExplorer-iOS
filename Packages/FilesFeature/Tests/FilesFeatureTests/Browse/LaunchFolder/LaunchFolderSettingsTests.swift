@@ -99,9 +99,12 @@ struct LaunchFolderSettingsTests {
 
         await store.send(.browse(.delegate(.launchFolderMissing))) {
             $0.$launchFolder.withLock { $0 = nil }
-            $0.launchFolderNotice = L10n.Browse.launchFolderMissing(SampleName.photos)
+        }
+        await store.receive(\.launchFolderChoice.missingReported) {
+            $0.launchFolderChoice.notice = .missing(TestPath.mediaPhotos)
         }
         await store.send(.browse(.delegate(.launchFolderMissing)))
+        await store.receive(\.launchFolderChoice.missingReported)
         #expect(launchFolders.load(accountID) == nil)
     }
 }

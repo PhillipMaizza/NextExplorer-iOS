@@ -135,7 +135,15 @@ public struct MainTabView: View {
         #endif
         .modifier(MainTabToasts(store: store, extraBottomInset: Constants.toastTabBarClearance))
         .dsToastHost(clearance: Constants.toastTabBarClearance)
-        .featureToast(error: store.launchFolderNotice, extraBottomInset: Constants.toastTabBarClearance)
+        .featureToast(
+            error: store.launchFolderChoice.errorMessage,
+            success: store.launchFolderChoice.successMessage,
+            extraBottomInset: Constants.toastTabBarClearance
+        )
+        .modifier(LaunchFolderAlerts(store: store.scope(
+            state: \.launchFolderChoice,
+            action: \.launchFolderChoice
+        )))
         .featureToast(
             error: store.settings.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
             extraBottomInset: Constants.toastTabBarClearance

@@ -72,7 +72,11 @@
                 SearchResultMenu(
                     result: result,
                     onOpen: { store.send(.searchResultButtonTapped(result)) },
-                    onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) }
+                    onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
+                    launchFolder: LaunchFolderOption(
+                        isLaunchFolder: store.launchFolder == result.id,
+                        onToggle: { store.send(.launchFolderToggleButtonTapped(path: result.id)) }
+                    )
                 )
             } swipeActions: { _ in
                 EmptyView()

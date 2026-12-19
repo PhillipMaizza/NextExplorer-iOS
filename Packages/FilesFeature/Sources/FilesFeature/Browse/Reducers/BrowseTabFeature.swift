@@ -89,6 +89,8 @@ public struct BrowseTabFeature {
             /// Mac: the trash lives in the sidebar, outside this tab.
             case openTrashButtonTapped
             case launchFolderMissing
+            case launchFolderToggleRequested(path: String)
+            case launchFolderInfoRequested
         }
     }
 
@@ -181,6 +183,14 @@ public struct BrowseTabFeature {
                 BrowseNavigation.push(to: path, title: title, serverURL: state.root.serverURL, stack: &state.path)
                 state.reveal(.select(itemID))
                 return .none
+
+            case let .root(.delegate(.launchFolderToggleRequested(path))),
+                 let .path(.element(id: _, action: .delegate(.launchFolderToggleRequested(path)))):
+                return .send(.delegate(.launchFolderToggleRequested(path: path)))
+
+            case .root(.delegate(.launchFolderInfoRequested)),
+                 .path(.element(id: _, action: .delegate(.launchFolderInfoRequested))):
+                return .send(.delegate(.launchFolderInfoRequested))
 
             case .root(.delegate(.favoritesChanged)):
                 return .send(.delegate(.favoritesChanged))

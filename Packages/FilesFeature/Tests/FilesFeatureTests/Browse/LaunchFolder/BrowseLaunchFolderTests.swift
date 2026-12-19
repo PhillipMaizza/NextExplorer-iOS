@@ -42,112 +42,40 @@ struct BrowseLaunchFolderTests {
         }
     }
 
-    @Test("Open at Launch picks the folder for this account; choosing it again stops it")
-    func toggles() async {
-        let store = makeStore()
-
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
-        #expect(launchFolders.load(Constants.account) == folder.id)
-
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = nil }
-            $0.launchFolderNotice = nil
-        }
-        #expect(launchFolders.load(Constants.account) == nil)
-    }
-
     private var otherFolder: FileItem {
         FileItem(name: SampleName.media, path: "", dateModified: MockDate.date, size: 0, kind: FileItem.directoryKind)
     }
 
-    @Test("Picking a new launch folder while one is set asks first, and the old one stays until confirmed")
-    func asksBeforeReplacing() async {
+    @Test("Picking a folder as the home folder is handed up, where every folder menu shares one answer")
+    func handsTheToggleUp() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
-
-        await store.send(.launchFolderToggled(otherFolder)) {
-            $0.launchFolderPrompt = .change(LaunchFolderChange(old: folder.id, new: otherFolder.id))
-        }
-        #expect(launchFolders.load(Constants.account) == folder.id)
-
-        await store.send(.launchFolderChangeConfirmed) {
-            $0.launchFolderPrompt = nil
-            $0.$launchFolder.withLock { $0 = otherFolder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.media)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.media)))
-        }
-        #expect(launchFolders.load(Constants.account) == otherFolder.id)
+        await store.send(.launchFolderToggled(folder))
+        await store.receive(.delegate(.launchFolderToggleRequested(path: folder.id)))
     }
 
-    @Test("Leaving the old launch folder keeps it and closes the question")
-    func leavesTheOldOne() async {
+    @Test("The home mark in the title asks for its explanation")
+    func asksForTheHomeMarkExplanation() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
-        await store.send(.launchFolderToggled(otherFolder)) {
-            $0.launchFolderPrompt = .change(LaunchFolderChange(old: folder.id, new: otherFolder.id))
-        }
-
-        await store.send(.launchFolderChangeCancelled) { $0.launchFolderPrompt = nil }
-        #expect(launchFolders.load(Constants.account) == folder.id)
-    }
-
-    @Test("The home mark in the title opens its explanation, and closing it hides it again")
-    func explainsTheHomeMark() async {
-        let store = makeStore()
-        await store.send(.launchFolderBadgeTapped) { $0.launchFolderPrompt = .info }
-        await store.send(.launchFolderInfoDismissed) { $0.launchFolderPrompt = nil }
+        await store.send(.launchFolderBadgeTapped)
+        await store.receive(.delegate(.launchFolderInfoRequested))
     }
 
     @Test("Only the folder that is the home folder shows the mark")
-    func marksOnlyTheHomeFolder() async {
+    func marksOnlyTheHomeFolder() {
         let store = makeStore()
         #expect(!store.state.isLaunchFolderOpen)
 
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
+        store.state.$launchFolder.withLock { $0 = folder.id }
         #expect(!store.state.isLaunchFolderOpen)
 
-        await store.send(.launchFolderToggled(otherFolder)) {
-            $0.launchFolderPrompt = .change(LaunchFolderChange(old: folder.id, new: otherFolder.id))
-        }
-        await store.send(.launchFolderChangeConfirmed) {
-            $0.launchFolderPrompt = nil
-            $0.$launchFolder.withLock { $0 = otherFolder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.media)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.media)))
-        }
+        store.state.$launchFolder.withLock { $0 = otherFolder.id }
         #expect(store.state.isLaunchFolderOpen)
-    }
-
-    @Test("Confirming with nothing asked does nothing")
-    func confirmingNothingDoesNothing() async {
-        let store = makeStore()
-        await store.send(.launchFolderChangeConfirmed)
     }
 
     @Test("Renaming the launch folder keeps it as the launch folder")
     func followsARename() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
+        store.state.$launchFolder.withLock { $0 = folder.id }
         let renamed = BrowseFixtures.folder(Constants.renamedPhotos, in: SampleName.media)
 
         await store.send(.renameResponse(.success(BrowseFeature.RenameResult(
@@ -186,11 +114,7 @@ struct BrowseLaunchFolderTests {
     @Test("Moving a folder above the launch folder carries it along")
     func followsAMove() async {
         let store = makeStore()
-        await store.send(.launchFolderToggled(folder)) {
-            $0.$launchFolder.withLock { $0 = folder.id }
-            $0.launchFolderNotice = L10n.Browse.launchFolderSet(SampleName.photos)
-            $0.toast.raise(.success(L10n.Browse.launchFolderSet(SampleName.photos)))
-        }
+        store.state.$launchFolder.withLock { $0 = folder.id }
         let outcome = BrowseFeature.TransferOutcome(
             result: TransferResult(
                 destination: TestFolder.archive,

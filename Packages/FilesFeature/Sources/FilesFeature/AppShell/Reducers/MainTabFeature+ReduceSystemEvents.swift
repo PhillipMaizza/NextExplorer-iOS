@@ -116,15 +116,20 @@ extension MainTabFeature {
              let .browse(.delegate(.openOutsideShare(path, title))):
             return Self.open(path, title: title, in: &state)
 
+        case .browse(.delegate(.launchFolderInfoRequested)),
+             .sharedBrowse(.delegate(.launchFolderInfoRequested)),
+             .favorites(.delegate(.launchFolderInfoRequested)),
+             .downloads(.delegate(.launchFolderInfoRequested)):
+            return .send(.launchFolderChoice(.infoRequested))
+
         case .browse(.delegate(.launchFolderMissing)):
-            guard let missing = state.launchFolder else { return .none }
-            state.launchFolderNotice = L10n.Browse.launchFolderMissing(LaunchFolder.name(of: missing))
-            return LaunchFolder.save(
-                nil,
-                to: state.$launchFolder,
-                accountID: state.browse.root.cacheScope,
-                client: launchFolders
-            )
+            return .send(.launchFolderChoice(.missingReported))
+
+        case let .browse(.delegate(.launchFolderToggleRequested(path))),
+             let .sharedBrowse(.delegate(.launchFolderToggleRequested(path))),
+             let .favorites(.delegate(.launchFolderToggleRequested(path))),
+             let .downloads(.delegate(.launchFolderToggleRequested(path))):
+            return .send(.launchFolderChoice(.toggleRequested(path: path)))
 
         case .browse(.delegate(.goToSharedTab)),
              .sharedBrowse(.delegate(.goToSharedTab)),

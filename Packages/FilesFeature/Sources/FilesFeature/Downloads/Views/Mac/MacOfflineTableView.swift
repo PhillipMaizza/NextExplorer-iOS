@@ -91,7 +91,16 @@
                         MacLocalFileMenuItems(
                             perform: MacLocalFileAction.performer(resolving: store.keptCopyLookup.keptCopy(of: root))
                         )
+                        Button { store.send(.pinnedRename(.renameButtonTapped(root))) } label: {
+                            Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }
+                        }
                     }
+                }
+                if selected.count == 1, let root = selected.first?.pinned?.root, root.isDirectory {
+                    LaunchFolderMenuButton(
+                        toggle: LaunchFolderToggle(isLaunchFolder: store.launchFolder == root.path),
+                        onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(root)) }
+                    )
                 }
                 Button(role: .destructive) { remove(ids) } label: {
                     Label { Text(L10n.Common.remove) } icon: { MenuIcon.delete.image }

@@ -11,6 +11,12 @@ extension FavoritesFeature {
         case .stack(.delegate(.browse(.favoritesChanged))):
             return .send(.delegate(.favoritesChanged))
 
+        case let .stack(.delegate(.browse(.launchFolderToggleRequested(path)))):
+            return .send(.delegate(.launchFolderToggleRequested(path: path)))
+
+        case .stack(.delegate(.browse(.launchFolderInfoRequested))):
+            return .send(.delegate(.launchFolderInfoRequested))
+
         case .stack(.delegate(.browse(.openDownloadsButtonTapped))):
             return .send(.delegate(.openDownloadsButtonTapped))
 

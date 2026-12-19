@@ -67,6 +67,7 @@ public struct OfflineTabFeature {
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
         /// The Thumbnails setting, so pinned files draw theirs like Browse does.
         @Shared(.inMemory(UserPreferences.sharedKey)) var preferences = UserPreferences()
+        @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
 
         /// Where pinned folders open: the tab browses them like Browse does. Nil only in tests and
         /// previews that never open one.
@@ -124,6 +125,7 @@ public struct OfflineTabFeature {
         case bulkDeleteConfirmed
         case bulkDeleteResponse([LocalDownload.ID])
         case pinnedItemButtonTapped(OfflinePinnedRoot)
+        case pinnedLaunchFolderToggleButtonTapped(OfflinePinnedRoot)
         case openFolderButtonTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileButtonTapped(path: String)
@@ -139,6 +141,8 @@ public struct OfflineTabFeature {
             case downloadRequested([FileItem])
             case saveRequested([DownloadSaveRequest])
             case favoritesChanged
+            case launchFolderToggleRequested(path: String)
+            case launchFolderInfoRequested
             case goToSharedTab
         }
     }

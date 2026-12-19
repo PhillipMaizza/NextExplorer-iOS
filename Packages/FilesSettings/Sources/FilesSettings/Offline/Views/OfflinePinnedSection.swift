@@ -26,6 +26,7 @@ public struct OfflinePinnedSection: View {
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
     var onRename: ((OfflinePinnedRoot) -> Void)?
+    var launchFolder: (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil }
     var onRemove: (String) -> Void = { _ in }
 
     public init(
@@ -39,6 +40,7 @@ public struct OfflinePinnedSection: View {
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
         onRename: ((OfflinePinnedRoot) -> Void)? = nil,
+        launchFolder: @escaping (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil },
         onRemove: @escaping (String) -> Void = { _ in }
     ) {
         self.usages = usages
@@ -51,6 +53,7 @@ public struct OfflinePinnedSection: View {
         self.zoom = zoom
         self.onOpen = onOpen
         self.onRename = onRename
+        self.launchFolder = launchFolder
         self.onRemove = onRemove
     }
 
@@ -69,7 +72,8 @@ public struct OfflinePinnedSection: View {
                     isSelecting: isSelecting,
                     isSelected: selectedPaths.contains(usage.root.path),
                     matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
-                    onRename: onRename.map { rename in { rename(usage.root) } }
+                    onRename: onRename.map { rename in { rename(usage.root) } },
+                    launchFolder: launchFolder(usage.root)
                 ) {
                     onRemove(usage.root.path)
                 }

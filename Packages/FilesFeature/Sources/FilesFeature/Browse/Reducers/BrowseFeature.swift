@@ -60,10 +60,7 @@ public struct BrowseFeature {
         case deleteButtonTapped(FileItem)
         case favoriteToggleButtonTapped(FileItem)
         case launchFolderToggled(FileItem)
-        case launchFolderChangeConfirmed
-        case launchFolderChangeCancelled
         case launchFolderBadgeTapped
-        case launchFolderInfoDismissed
         case favoriteToggleResponse(Result<FavoriteToggleResult, FilesClientError>)
         case renameCancelled
         case renameSheetChanged(FileItem?)
@@ -179,6 +176,8 @@ public struct BrowseFeature {
             case openPath(path: String, title: String)
             case revealInFolder(path: String, title: String, itemID: FileItem.ID)
             case favoritesChanged
+            case launchFolderToggleRequested(path: String)
+            case launchFolderInfoRequested
             /// Files the user picked from the `+` menu, each already carrying its destination
             /// folder: bubbled up to `MainTabFeature`'s app wide upload queue.
             case uploadRequested([PendingUpload])

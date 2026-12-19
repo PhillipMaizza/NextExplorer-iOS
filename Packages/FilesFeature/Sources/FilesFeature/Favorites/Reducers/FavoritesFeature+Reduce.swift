@@ -85,6 +85,9 @@ extension FavoritesFeature {
             state.offlineFavoriteIDs.insert(favorite.id)
             return .send(.delegate(.offlinePinRequested([favorite.folderItem])))
 
+        case let .launchFolderToggleButtonTapped(path):
+            return .send(.delegate(.launchFolderToggleRequested(path: path)))
+
         default:
             return reduceFavoritesResponse(&state, action)
         }
