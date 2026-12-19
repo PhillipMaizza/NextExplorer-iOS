@@ -52,9 +52,9 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in created }
         }
 
-        await store.send(.createFile("query.sql", screenWork: [])) { $0.phase = .loading }
+        await store.send(.createFile("query.sql", screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFileResponse.success) {
-            $0.phase = .idle
+            $0.isCreating = false
             $0.nameSheet = nil
         }
         await store.receive(\.delegate.created)
@@ -63,7 +63,7 @@ struct BrowseNewItemFeatureTests {
     @Test("A second create while one runs is ignored")
     func oneCreateAtATime() async {
         var initial = state(sheet: .newFolder)
-        initial.phase = .loading
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
         await store.send(.createFolder("Reports", screenWork: .fileAction))
@@ -82,10 +82,10 @@ struct BrowseNewItemFeatureTests {
     @Test("A failed create frees the work slot, keeps the sheet and reports the error")
     func failureKeepsTheSheet() async {
         var initial = state(sheet: .newFolder)
-        initial.phase = .loading
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.newFolderResponse(.failure(Constants.failure))) { $0.phase = .idle }
+        await store.send(.newFolderResponse(.failure(Constants.failure))) { $0.isCreating = false }
         await store.receive(.delegate(.failed(Constants.failure)))
     }
 
@@ -151,9 +151,9 @@ struct BrowseNewItemFeatureTests {
             }
         }
 
-        await store.send(.createFolder("  Reports  ", screenWork: [])) { $0.phase = .loading }
+        await store.send(.createFolder("  Reports  ", screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFolderResponse.success) {
-            $0.phase = .idle
+            $0.isCreating = false
             $0.nameSheet = nil
         }
         await store.receive(\.delegate.created)
@@ -168,8 +168,8 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in throw Constants.failure }
         }
 
-        await store.send(.createFile("notes.md", screenWork: [])) { $0.phase = .loading }
-        await store.receive(\.newFileResponse.failure) { $0.phase = .idle }
+        await store.send(.createFile("notes.md", screenWork: [])) { $0.isCreating = true }
+        await store.receive(\.newFileResponse.failure) { $0.isCreating = false }
         await store.receive(\.delegate.failed)
     }
 
@@ -195,7 +195,7 @@ struct BrowseNewItemFeatureTests {
     @Test("A second file create while one runs is ignored, and the delegate does nothing by itself")
     func oneFileCreateAtATime() async {
         var initial = state(sheet: .newFile)
-        initial.phase = .loading
+        initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
         await store.send(.createFile("notes.md", screenWork: .fileAction))

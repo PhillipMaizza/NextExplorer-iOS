@@ -114,7 +114,6 @@ INDEPENDENT_FLAGS = {
     ("TrashFeature.swift", "State"): "a server setting and the select mode",
     ("OfflineTabFeature.swift", "State"): "the sort sheet and the select mode",
     ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
-    ("UserManagementFeature.swift", "CreateUserState"): "a form field and its submission",
 }
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
 ITEM_REBUILD = re.compile(r"\bsupportsThumbnail:\s*\w+\.supportsThumbnail\b")

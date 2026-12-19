@@ -29,12 +29,12 @@ struct BrowseCreatedFileTests {
         await store.send(.newFileConfirmed("  notes.txt  "))
         await store.receive(\.newItem.createFile) {
             $0.isPerformingFileAction = true
-            $0.newItem.phase = .loading
+            $0.newItem.isCreating = true
         }
         gate.open()
         await store.receive(\.newItem.newFileResponse.success) {
             $0.isPerformingFileAction = false
-            $0.newItem.phase = .idle
+            $0.newItem.isCreating = false
             $0.newItem.nameSheet = nil
             $0.$undoStack.withLock { $0.record(FileUndoEntry(.madeNew(created))) }
         }

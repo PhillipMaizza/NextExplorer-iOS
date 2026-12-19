@@ -42,7 +42,7 @@ public struct TwoFactorFeature {
         var phase: Phase = .loading
         var code = ""
         /// One request in flight at a time: the screen has a single action under way.
-        var work = DataPhase.idle
+        var isWorking = false
         var errorMessage: String?
         var passwordPrompt: PasswordPrompt?
         var qrCodePNG: Data?
@@ -55,10 +55,6 @@ public struct TwoFactorFeature {
         var promptPassword: String {
             get { passwordPrompt?.password ?? "" }
             set { passwordPrompt?.password = newValue }
-        }
-
-        var isWorking: Bool {
-            work == .loading
         }
 
         var isPasswordPromptConfirmEnabled: Bool {
@@ -120,7 +116,7 @@ public struct TwoFactorFeature {
 
             case .turnOnButtonTapped:
                 guard state.phase == .off, !state.isWorking else { return .none }
-                state.work = .loading
+                state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
                 let filesClient = filesClient
@@ -130,7 +126,7 @@ public struct TwoFactorFeature {
                 .cancellable(id: CancelID.action, cancelInFlight: true)
 
             case let .setupResponse(.success(setup)):
-                state.work = .idle
+                state.isWorking = false
                 state.code = ""
                 state.phase = .enrolling(setup)
                 state.qrCodePNG = nil
@@ -142,7 +138,7 @@ public struct TwoFactorFeature {
                 return .none
 
             case let .setupResponse(.failure(error)):
-                state.work = .idle
+                state.isWorking = false
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -162,7 +158,7 @@ public struct TwoFactorFeature {
                 else {
                     return .none
                 }
-                state.work = .loading
+                state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
                 let code = state.code
@@ -176,13 +172,13 @@ public struct TwoFactorFeature {
                 .cancellable(id: CancelID.action, cancelInFlight: true)
 
             case let .confirmResponse(.success(codes)):
-                state.work = .idle
+                state.isWorking = false
                 state.code = ""
                 state.phase = .showingRecoveryCodes(codes)
                 return .none
 
             case let .confirmResponse(.failure(error)):
-                state.work = .idle
+                state.isWorking = false
                 state.errorMessage = error.userMessage
                 // Six boxes of a wrong code would have to be erased one by one. A refusal clears
                 // them; a dropped connection keeps what was typed.
@@ -196,7 +192,7 @@ public struct TwoFactorFeature {
                 state.qrCodePNG = nil
                 state.code = ""
                 state.errorMessage = nil
-                state.work = .idle
+                state.isWorking = false
                 return .cancel(id: CancelID.action)
 
             case .recoveryCodesDoneButtonTapped:
@@ -219,12 +215,12 @@ public struct TwoFactorFeature {
             case .passwordPromptCancelled:
                 state.passwordPrompt = nil
                 state.errorMessage = nil
-                state.work = .idle
+                state.isWorking = false
                 return .cancel(id: CancelID.action)
 
             case .passwordPromptConfirmed:
                 guard let prompt = state.passwordPrompt, state.isPasswordPromptConfirmEnabled else { return .none }
-                state.work = .loading
+                state.isWorking = true
                 state.errorMessage = nil
                 let serverURL = state.serverURL
                 let password = prompt.password
@@ -249,24 +245,24 @@ public struct TwoFactorFeature {
                 }
 
             case let .recoveryCodesResponse(.success(codes)):
-                state.work = .idle
+                state.isWorking = false
                 state.passwordPrompt = nil
                 state.phase = .showingRecoveryCodes(codes)
                 return .none
 
             case let .recoveryCodesResponse(.failure(error)):
-                state.work = .idle
+                state.isWorking = false
                 state.errorMessage = error.userMessage
                 return .none
 
             case .disableResponse(.success):
-                state.work = .idle
+                state.isWorking = false
                 state.passwordPrompt = nil
                 state.phase = .off
                 return .none
 
             case let .disableResponse(.failure(error)):
-                state.work = .idle
+                state.isWorking = false
                 state.errorMessage = error.userMessage
                 return .none
             }

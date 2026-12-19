@@ -37,9 +37,9 @@ extension TwoFactorFeatureTests {
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
             }
-        await store.send(.passwordPromptConfirmed) { $0.work = .loading }
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.recoveryCodesResponse.success) {
-            $0.work = .idle
+            $0.isWorking = false
             $0.passwordPrompt = nil
             $0.phase = .showingRecoveryCodes(codes)
         }
@@ -57,9 +57,9 @@ extension TwoFactorFeatureTests {
             .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
             }
-        await store.send(.passwordPromptConfirmed) { $0.work = .loading }
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.recoveryCodesResponse.failure) {
-            $0.work = .idle
+            $0.isWorking = false
             $0.errorMessage = TestFailure.incorrectPassword
         }
         #expect(store.state.passwordPrompt?.password == TestAccount.rejectedPassword)
@@ -75,9 +75,9 @@ extension TwoFactorFeatureTests {
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
             }
-        await store.send(.passwordPromptConfirmed) { $0.work = .loading }
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.disableResponse.success) {
-            $0.work = .idle
+            $0.isWorking = false
             $0.passwordPrompt = nil
             $0.phase = .off
         }
@@ -95,9 +95,9 @@ extension TwoFactorFeatureTests {
             .send(.binding(.set(\.promptPassword, TestAccount.rejectedPassword))) {
                 $0.passwordPrompt?.password = TestAccount.rejectedPassword
             }
-        await store.send(.passwordPromptConfirmed) { $0.work = .loading }
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.receive(\.disableResponse.failure) {
-            $0.work = .idle
+            $0.isWorking = false
             $0.errorMessage = TestFailure.incorrectPassword
         }
         #expect(store.state.phase == .on(recoveryCodesLeft: 4))
@@ -126,10 +126,10 @@ extension TwoFactorFeatureTests {
             .send(.binding(.set(\.promptPassword, TestAccount.password))) {
                 $0.passwordPrompt?.password = TestAccount.password
             }
-        await store.send(.passwordPromptConfirmed) { $0.work = .loading }
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
         await store.send(.passwordPromptCancelled) {
             $0.passwordPrompt = nil
-            $0.work = .idle
+            $0.isWorking = false
         }
         await store.finish()
         #expect(store.state.phase == .on(recoveryCodesLeft: 4))
@@ -145,7 +145,7 @@ extension TwoFactorFeatureTests {
 
     @Test
     func thePromptCannotBeOpenedWhileWorking() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), initial: { $0.work = .loading })
+        let store = makeStore(phase: .on(recoveryCodesLeft: 1), initial: { $0.isWorking = true })
 
         await store.send(.turnOffButtonTapped)
         await store.send(.newRecoveryCodesButtonTapped)
