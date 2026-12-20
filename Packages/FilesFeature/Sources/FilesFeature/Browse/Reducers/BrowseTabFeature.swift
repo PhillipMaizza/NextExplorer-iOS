@@ -72,6 +72,7 @@ public struct BrowseTabFeature {
         case receiveSharedFiles([URL])
         /// Opens the trash: pushed over the root on iPhone and iPad, the sidebar's Trash on the Mac.
         case openTrash
+        case trashPushed
         case trash(PresentationAction<TrashFeature.Action>)
         case delegate(Delegate)
 
@@ -98,7 +99,11 @@ public struct BrowseTabFeature {
     @Dependency(\.filesClient) var filesClient
 
     private enum CancelID {
-        case goToPath
+        case goToPath, pushTrash
+    }
+
+    private enum Constants {
+        static let trashPushDelay: Duration = .milliseconds(350)
     }
 
     init() {}
@@ -240,10 +245,21 @@ public struct BrowseTabFeature {
                     return .send(.delegate(.openTrashButtonTapped))
                 #else
                     state.forwardStack = []
+                    guard !state.path.isEmpty else {
+                        state.trash = TrashFeature.State(serverURL: state.root.serverURL)
+                        return .none
+                    }
                     state.path.removeAll()
-                    state.trash = TrashFeature.State(serverURL: state.root.serverURL)
-                    return .none
+                    return .run { [clock] send in
+                        try await clock.sleep(for: Constants.trashPushDelay)
+                        await send(.trashPushed)
+                    }
+                    .cancellable(id: CancelID.pushTrash, cancelInFlight: true)
                 #endif
+
+            case .trashPushed:
+                state.trash = TrashFeature.State(serverURL: state.root.serverURL)
+                return .none
 
             case let .trash(.presented(.delegate(.openPath(path, title)))):
                 state.trash = nil
