@@ -20,6 +20,7 @@ final class DSToastPresenter {
     @ObservationIgnored private var requests: [Request] = []
     @ObservationIgnored private var appeared: [UUID] = []
     @ObservationIgnored private(set) var swapTask: Task<Void, Never>?
+    @ObservationIgnored private var dismissTask: Task<Void, Never>?
 
     enum Host {
         case absent, mounted
@@ -75,7 +76,9 @@ final class DSToastPresenter {
     }
 
     func dismissVisible() {
-        requests.last?.dismiss()
+        guard let request = requests.last else { return }
+        request.dismiss()
+        set(nil, owner: request.owner)
     }
 
     func hostAppeared() {
@@ -96,6 +99,7 @@ final class DSToastPresenter {
 
     func hold(_ isHeld: Bool) {
         touch = isHeld ? .held : .free
+        restartDismissTimer()
     }
 
     func didAppear(_ owner: UUID) {
@@ -122,6 +126,19 @@ final class DSToastPresenter {
         visiblePlacement = request?.placement ?? .screen
         visibleInset = request?.inset ?? 0
         touch = .free
+        restartDismissTimer()
+    }
+
+    private func restartDismissTimer() {
+        dismissTask?.cancel()
+        dismissTask = nil
+        guard let message = visibleMessage, let delay = message.dismissDelay, !isHeld,
+              !(UITestEnvironment.isActive && message.action != nil) else { return }
+        dismissTask = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled, let self else { return }
+            dismissVisible()
+        }
     }
 }
 
@@ -183,11 +200,6 @@ private struct DSToastModifier: ViewModifier {
     }
 }
 
-private struct DismissTimer: Hashable {
-    let id: String?
-    let isHeld: Bool
-}
-
 private struct DSToastOverlay: View {
     @Binding var message: DSToastMessage?
     let extraBottomInset: CGFloat
@@ -221,14 +233,6 @@ private struct DSToastOverlay: View {
         .onChange(of: message) { _, newValue in register(newValue) }
         .onChange(of: extraBottomInset) { register(message) }
         .onDisappear { presenter.didDisappear(owner.id) }
-        .task(id: DismissTimer(id: presenter.visibleID, isHeld: presenter.isHeld)) {
-            guard presenter.visibleOwner == owner.id, let message = presenter.visibleMessage,
-                  let delay = message.dismissDelay, !presenter.isHeld,
-                  !(UITestEnvironment.isActive && message.action != nil) else { return }
-            try? await Task.sleep(for: delay)
-            guard !Task.isCancelled else { return }
-            presenter.dismissVisible()
-        }
         .task(id: presenter.visibleID) {
             guard isDrawingHere, let message = presenter.visibleMessage else { return }
             AccessibilityNotification.Announcement(message.text).post()

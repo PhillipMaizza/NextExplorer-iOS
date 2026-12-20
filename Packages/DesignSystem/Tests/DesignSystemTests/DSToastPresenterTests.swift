@@ -71,6 +71,18 @@ struct DSToastPresenterTests {
         #expect(!presenter.isDrawnByHost)
     }
 
+    @Test("dismissing a toast removes it even when the screen that raised it can no longer clear its own state")
+    func dismissRemovesAnOrphanedToast() {
+        let presenter = DSToastPresenter()
+        let raiser = TestID.uuid()
+        presenter.didAppear(raiser)
+        presenter.set(.success("Saved"), owner: raiser)
+        #expect(presenter.visibleMessage != nil)
+
+        presenter.dismissVisible()
+        #expect(presenter.visibleMessage == nil)
+    }
+
     @Test("a toast that stays on its screen is never drawn by the host")
     func screenToastsStayOnTheirScreen() {
         let presenter = DSToastPresenter()

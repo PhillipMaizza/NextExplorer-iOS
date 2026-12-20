@@ -221,9 +221,12 @@ extension MainTabFeature {
         case let .downloadQueue(.delegate(.queueFinished(summary))):
             return .send(.transfers(.downloadsFinished(summary)))
 
+        case .downloads(.downloadsResponse):
+            return .send(.offlineManage(.onAppear))
+
         case .transfers(.delegate(.showDownloads)):
             state.selectedTab = .downloads
-            return .merge(.send(.offlineManage(.onAppear)), .send(.downloads(.refreshButtonTapped)))
+            return .send(.downloads(.refreshButtonTapped))
 
         case .uploads(.delegate(.queueEmptied)):
             return .send(.transfers(.queueEmptied(.uploads)))
