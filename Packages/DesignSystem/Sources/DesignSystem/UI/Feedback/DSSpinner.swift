@@ -103,7 +103,7 @@ extension DSSpinner.Size {
 #Preview("On accent") {
     ZStack {
         Color.accent
-        DSSpinner(color: .white)
+        DSSpinner(color: Color.onAccent)
     }
     .frame(width: 120, height: 120)
 }

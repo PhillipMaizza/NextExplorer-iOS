@@ -37,6 +37,23 @@
         }
 
         private final class FlatHeaderView: NSTableHeaderView {
+            override func viewDidMoveToWindow() {
+                super.viewDidMoveToWindow()
+                paintCard()
+            }
+
+            override func viewDidChangeEffectiveAppearance() {
+                super.viewDidChangeEffectiveAppearance()
+                paintCard()
+            }
+
+            private func paintCard() {
+                wantsLayer = true
+                effectiveAppearance.performAsCurrentDrawingAppearance {
+                    layer?.backgroundColor = NSColor(Color.regularCard).cgColor
+                }
+            }
+
             private func drawArrow(ascending: Bool, in frame: NSRect) {
                 let symbol = ascending ? "chevron.up" : "chevron.down"
                 let configuration = NSImage.SymbolConfiguration(pointSize: Metrics.arrowSize, weight: .semibold)

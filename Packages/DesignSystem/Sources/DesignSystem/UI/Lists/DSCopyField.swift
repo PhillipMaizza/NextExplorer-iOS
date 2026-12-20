@@ -4,6 +4,7 @@ import SwiftUI
 private enum Metrics {
     static let fieldHeight: CGFloat = .size48
     static let iconSize: CGFloat = .iconSmall
+    static let checkmarkSize: CGFloat = .iconXSmall
     static let copyHitSize: CGFloat = .size36
     static let padding: CGFloat = .space12
 }
@@ -19,6 +20,8 @@ public struct DSCopyField: View {
         self.onCopy = onCopy
     }
 
+    private var iconSide: CGFloat { isCopied ? Metrics.checkmarkSize : Metrics.iconSize }
+
     public var body: some View {
         HStack(spacing: .space8) {
             Text(value)
@@ -30,8 +33,9 @@ public struct DSCopyField: View {
                 (isCopied ? IconKit.checkmark : IconKit.copy)
                     .resizable()
                     .scaledToFit()
+                    .fontWeight(isCopied ? .heavy : .regular)
                     .foregroundStyle(isCopied ? Color.positive : Color.accent)
-                    .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                    .frame(width: iconSide, height: iconSide)
                     .frame(width: Metrics.copyHitSize, height: Metrics.copyHitSize)
                     .contentShape(Rectangle())
             }

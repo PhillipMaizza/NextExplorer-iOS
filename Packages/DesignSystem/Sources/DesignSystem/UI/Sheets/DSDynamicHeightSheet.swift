@@ -180,8 +180,8 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomInset = $0 }
         #if os(iOS)
             // Down under the home indicator too, or the bottom edge shows a lighter band.
-            .background(DSSheetSurface().ignoresSafeArea())
-            .presentationBackground(.clear)
+            .background(Color.backgroundPrimary.ignoresSafeArea())
+            .presentationBackground(Color.backgroundPrimary)
         #elseif os(macOS)
             .background(Color.backgroundPrimary)
         #endif

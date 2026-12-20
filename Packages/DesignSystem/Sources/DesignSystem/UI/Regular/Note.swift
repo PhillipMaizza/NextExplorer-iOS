@@ -112,7 +112,7 @@ public struct DSNote: View {
         ) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
-                    .iconFrame(.iconSmall)
+                    .iconFrame(surface == .plain ? .iconXSmall : .iconSmall)
                     .foregroundStyle(kind.tint)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
                     .accessibilityHidden(true)

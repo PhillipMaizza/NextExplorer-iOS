@@ -31,6 +31,7 @@ struct ClientCertificateMacForm: View {
                 : nil,
             onDestructive: { store.send(.removeButtonTapped) },
             width: Metrics.width,
+            layout: .platformDefault,
             onCancel: { store.send(.closeButtonTapped) },
             onConfirm: confirmAction
         ) {

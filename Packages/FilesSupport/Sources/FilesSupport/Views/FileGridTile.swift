@@ -36,6 +36,7 @@ struct FileGridTile<Picture: View>: View {
     @ViewBuilder let picture: () -> Picture
     @Environment(\.gridTileSelection) private var selection
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
 
     private var isRoomy: Bool {
@@ -67,7 +68,7 @@ struct FileGridTile<Picture: View>: View {
     private var well: some View {
         let shape = RoundedRectangle(cornerRadius: Constants.wellRadius, style: .continuous)
         return Rectangle()
-            .fill(colorScheme.gridTileFill)
+            .fill(colorScheme.gridTileFill(isRegular: isRegularLayout))
             .aspectRatio(isRoomy ? Constants.roomyRatio : Constants.squareRatio, contentMode: .fit)
             .overlay {
                 picture()
@@ -86,7 +87,11 @@ struct FileGridTile<Picture: View>: View {
                 HStack(spacing: Constants.overlayInset) {
                     if selection != .off {
                         DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
-                            .background(Circle().fill(Color.backgroundPrimary))
+                            .background(Circle().fill(
+                                isRegularLayout
+                                    ? colorScheme.gridTileFill(isRegular: true)
+                                    : Color.backgroundPrimary
+                            ))
                     }
                 }
                 .padding(Constants.overlayInset)

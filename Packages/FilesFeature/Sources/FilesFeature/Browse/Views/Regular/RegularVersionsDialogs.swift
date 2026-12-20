@@ -47,6 +47,7 @@ struct RegularVersionsDialogs: ViewModifier {
             },
             onCancel: { store.send(.dialogDismissed(.restore)) }
         )
+        .quietDismiss()
     }
 
     private var renameSheet: some View {

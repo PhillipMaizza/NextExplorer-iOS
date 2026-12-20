@@ -41,7 +41,11 @@
                     }
                 }
                 if canRemove {
-                    PadSelectionBarItem(L10n.Favorites.actionRemoveFromFavorites, IconKit.unfavorite) {
+                    PadSelectionBarItem(
+                        L10n.Favorites.actionRemoveFromFavorites,
+                        IconKit.unfavorite,
+                        role: .destructive
+                    ) {
                         onBulkRemove()
                     }
                 }

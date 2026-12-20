@@ -125,7 +125,7 @@ public struct DSTextField: View {
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
 
-    private var isPhoneField: Bool { fieldSize == .touch && Device.isPhone }
+    private var isPhoneField: Bool { fieldSize == .touch }
 
     public var body: some View {
         if isPhoneField {

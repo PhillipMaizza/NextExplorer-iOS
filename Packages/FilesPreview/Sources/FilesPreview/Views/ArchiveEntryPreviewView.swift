@@ -201,14 +201,10 @@
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             case .failed:
-                VStack(spacing: .space16) {
-                    IconKit.warning
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(Color.negative)
-                        .frame(width: .iconMedium, height: .iconMedium)
-                    Text(L10n.Archive.openFailed).type(.body1(.regular), style: .secondary)
+                EmptyStateView(icon: IconKit.warning, message: L10n.Archive.openFailed, isEmbedded: true) {
+                    retryText(isMarkdown)
                 }
+                .padding(.horizontal, .space16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .loaded(content, renderedMarkdownHTML):
                 if item.isHTML, shouldRenderHTMLPages {
@@ -217,6 +213,7 @@
                     HTMLRenderedView(cacheKey: item.id, html: renderedMarkdownHTML, resolveAsset: resolveAsset)
                 } else {
                     CodeEditorView(kind: item.kind, text: .constant(content), isEditable: false)
+                        .padding(.top, .space16)
                 }
             case .loading:
                 DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -39,6 +39,7 @@ struct FolderGridTile<Icon: View>: View {
     @ViewBuilder let icon: () -> Icon
     @Environment(\.gridTileSelection) private var selection
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @AppStorage(AppStorageKeys.thumbnailSize) private var thumbnailSizeRaw = ThumbnailSize.medium.rawValue
 
     private var size: ThumbnailSize {
@@ -80,7 +81,7 @@ struct FolderGridTile<Icon: View>: View {
         }
         .padding(size.isDense ? Constants.densePadding : Constants.padding)
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(colorScheme.gridTileFill, in: shape)
+        .background(colorScheme.gridTileFill(isRegular: isRegularLayout), in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
                 if isLaunchFolder {

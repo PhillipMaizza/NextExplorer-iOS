@@ -54,7 +54,7 @@ struct RegularAPITokenCreateSheet: View {
                         L10n.ApiTokens.fieldPassword,
                         text: $store.createPassword
                     )
-                    ControlNote(L10n.ApiTokens.passwordHint)
+                    DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                 }
             }
         }

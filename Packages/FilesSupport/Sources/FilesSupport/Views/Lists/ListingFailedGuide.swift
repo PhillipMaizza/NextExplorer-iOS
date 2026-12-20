@@ -166,7 +166,13 @@ public struct ListingFailedGuide: View {
             } else {
                 buttons(isCard: false)
                     .padding(.top, .space4)
-                details
+                #if os(iOS)
+                    if message.firstMatch(of: Self.statusCodePattern) != nil {
+                        details
+                    }
+                #else
+                    details
+                #endif
             }
         }
         .fixedSize(horizontal: false, vertical: true)

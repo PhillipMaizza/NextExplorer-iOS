@@ -43,7 +43,8 @@ struct RegularUploadReviewSheet: View {
             filesBox
         } below: {
             if store.isServerConnectionInsecure {
-                hint(L10n.Uploads.reviewInsecureNetworkNotice)
+                DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning, surface: .plain)
+                    .regularDialogReveal()
             }
             if store.skippedCount > 0 {
                 DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning, surface: .plain)
@@ -149,12 +150,6 @@ struct RegularUploadReviewSheet: View {
         .padding(.vertical, Metrics.rowPadding)
         .frame(minHeight: Metrics.rowHeight)
         .regularListRow(isSelected: false)
-    }
-
-    private func hint(_ text: String) -> some View {
-        Text(text)
-            .type(.body3(.regular), style: .secondary)
-            .fixedSize(horizontal: false, vertical: true)
     }
 }
 

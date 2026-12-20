@@ -45,11 +45,11 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
             } else if isWide {
                 wide
             } else if isRegularLayout {
-                VStack(spacing: .space24) {
+                VStack(alignment: .leading, spacing: .space24) {
                     art()
-                    textBlock(alignment: .center).frame(maxWidth: .infinity)
+                    textBlock(alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .multilineTextAlignment(.center)
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: Metrics.phoneTextWidth)
                 .padding(.horizontal, .space32)
                 .padding(.bottom, .size96)
@@ -295,6 +295,8 @@ public struct GuideCard<Content: View>: View {
 struct GuideCardSurface<Content: View>: View {
     let padding: CGFloat
     @ViewBuilder let content: () -> Content
+    @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
         content()
@@ -302,7 +304,7 @@ struct GuideCardSurface<Content: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(padding)
             .background(
-                Color.backgroundSecondary,
+                colorScheme.surfaceFill(isRegular: isRegularLayout),
                 in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
             )
     }

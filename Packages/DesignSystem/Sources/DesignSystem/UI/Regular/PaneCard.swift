@@ -8,7 +8,7 @@ public extension View {
 }
 
 private enum Metrics {
-    static let crumbGlyph: CGFloat = 10
+    static let crumbGlyph: CGFloat = .space8
     #if os(macOS)
         static var titleType: Typography.TextType {
             .display

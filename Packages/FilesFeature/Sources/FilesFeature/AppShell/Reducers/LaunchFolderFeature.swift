@@ -2,6 +2,7 @@ import ComposableArchitecture
 import FilesSupport
 import Foundation
 import Localization
+import ShareUploads
 
 struct LaunchFolderChange: Equatable {
     let old: String

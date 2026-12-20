@@ -136,7 +136,7 @@ struct FavoritesView: FileListModeView {
                         .transition(.opacity)
                 }
                 #if os(iOS)
-                    if !isRegularLayout, store.isSearching, !store.availableSearchCategories.isEmpty {
+                    if store.isSearching, !store.availableSearchCategories.isEmpty {
                         SearchFilterChips(
                             availableCategories: store.availableSearchCategories,
                             selectedCategories: store.search.selectedSearchCategories,

@@ -84,13 +84,19 @@ public struct CopyBox: View {
                 .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)
-            Button(isCopied ? copiedTitle : copyTitle) {
+            Button {
                 if isSecret {
                     PlatformPasteboard.copySecret(value)
                 } else {
                     PlatformPasteboard.copy(value)
                 }
                 withAnimation(DSMotion.listDiff) { isCopied = true }
+            } label: {
+                (isCopied ? IconKit.checkmark : IconKit.copy)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: .size16, height: .size16)
+                    .accessibilityLabel(isCopied ? copiedTitle : copyTitle)
             }
             .buttonStyle(.regularDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
             .fixedSize()
