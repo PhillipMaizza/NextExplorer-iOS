@@ -1,4 +1,5 @@
 import AppStorageKeys
+import CoreModels
 import FilesClient
 import Foundation
 import Keychain
@@ -18,6 +19,8 @@ public enum LaunchMigrations {
             legacyMac: { KeychainClient.migrateLegacyMacItemsIfNeeded() },
             finish: { KeychainMigrationGate.shared.finish() }
         )
+
+        static let skipped = Steps(begin: {}, sharedGroup: {}, legacyMac: {}, finish: {})
     }
 
     /// Moves keychain items an older release stored where the Share Extension can't see them (and,
@@ -26,7 +29,7 @@ public enum LaunchMigrations {
     /// session read never sees a half moved keychain.
     public static func start() {
         AppStorageKeys.migrateAppearance()
-        _ = start(steps: .live)
+        _ = start(steps: UITestEnvironment.isActive ? .skipped : .live)
         Task.detached(priority: .utility) {
             LegacyCacheCleanup.runIfNeeded()
             LegacyWindowFrameCleanup.run()

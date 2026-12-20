@@ -7,6 +7,7 @@ import FilesSupport
     import DesignSystem
     import FilesClient
     import Foundation
+    import Keychain
     import SwiftUI
     #if os(iOS)
         import UIKit
@@ -55,6 +56,7 @@ import FilesSupport
         }
 
         static func installStores(_ environment: [String: String], into dependencies: inout DependencyValues) {
+            dependencies.keychainClient = .inMemory()
             dependencies.directoryCacheStore = .inMemory()
             dependencies.jsonCacheStore = .inMemory()
             dependencies.previewCacheStore = .testValue
