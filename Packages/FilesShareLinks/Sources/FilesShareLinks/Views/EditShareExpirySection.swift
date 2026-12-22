@@ -8,8 +8,6 @@
     import SwiftUI
 
     private enum Constants {
-        static let presetSpacing: CGFloat = .space8
-        static let presetHeight: CGFloat = .size44
         static let chipHorizontalPadding: CGFloat = .space12
         static let chipVerticalPadding: CGFloat = .space8
     }
@@ -30,7 +28,13 @@
 
         var body: some View {
             Section {
-                presets.alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+                ExpiryPresetChips(selected: store.expiryPreset) { preset in
+                    store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
+                    if preset == .custom {
+                        withAnimation(DSMotion.stateFade) { calendar = .expanded }
+                    }
+                }
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     dateRow
                     if calendar.isExpanded {
@@ -50,41 +54,6 @@
             } footer: {
                 footer
             }
-        }
-
-        /// One scrolling row of chips so every language keeps its full label.
-        private var presets: some View {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: Constants.presetSpacing) {
-                    ForEach(EditShareFeature.ExpiryPreset.allCases, id: \.self) { preset($0) }
-                }
-            }
-            .scrollClipDisabled()
-        }
-
-        private func preset(_ preset: EditShareFeature.ExpiryPreset) -> some View {
-            let isSelected = store.expiryPreset == preset
-            return Button {
-                store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
-                if preset == .custom {
-                    withAnimation(DSMotion.stateFade) { calendar = .expanded }
-                }
-            } label: {
-                Text(preset.title)
-                    .type(.body2(.semibold), style: isSelected ? .custom(Color.primaryInverted) : .primaryOnSurface)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .padding(.horizontal, .space16)
-                    .frame(minHeight: Constants.presetHeight)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                            .fill(isSelected ? Color.accent : Color.backgroundPrimary)
-                    )
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
-            .hapticFeedback(.selection, trigger: isSelected)
         }
 
         private var dateRow: some View {

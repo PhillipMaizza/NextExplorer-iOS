@@ -20,7 +20,7 @@ struct DateFormatPickerView: View {
 
             Section {
                 ForEach(DateDisplayFormat.allCases) { format in
-                    SettingsCheckRow(
+                    SettingsRadioRow(
                         title: format.title,
                         subtitle: format.example(includeTime: shouldIncludeTime),
                         isSelected: format == selection

@@ -97,7 +97,7 @@ public struct AccountConfirmations: ViewModifier {
     private var switchAccountSheet: DSAlertSheet {
         let account = store.account.accountPendingSwitchConfirmation
         return DSAlertSheet(
-            icon: .signOut,
+            icon: .switchAccount,
             title: L10n.Settings.switchAccountTitle,
             message: L10n.Settings.switchAccountMessage(account?.displayName ?? "", account?.serverHost ?? ""),
             confirmTitle: L10n.Settings.switchAccountButton,

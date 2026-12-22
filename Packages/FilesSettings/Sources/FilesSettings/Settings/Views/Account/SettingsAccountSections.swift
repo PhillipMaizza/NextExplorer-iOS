@@ -235,6 +235,7 @@ struct SettingsServerInfoSection: View {
                 .disabled(store.account.isSigningOut)
             }
             SettingsClientCertificateRow(
+                name: store.security.clientCertificateName,
                 detail: store.security.clientCertificateDetail,
                 isDisabled: store.account.isSigningOut
             ) { store.send(.security(.clientCertificateButtonTapped)) }
@@ -321,8 +322,8 @@ struct SettingsServerStorageSection: View {
 extension StorageUsage {
     var usedCaption: String {
         L10n.Settings.serverStorageUsed(
-            FileSizeFormat.string(used),
-            FileSizeFormat.string(capacity)
+            FileSizeFormat.rounded(used),
+            FileSizeFormat.rounded(capacity)
         )
     }
 }

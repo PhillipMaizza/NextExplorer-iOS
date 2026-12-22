@@ -21,6 +21,21 @@ struct OpenSourceLicense: Identifiable {
 }
 
 extension OpenSourceLicense {
+    var reflowedText: String {
+        text.components(separatedBy: "\n\n").map(Self.joiningLines).joined(separator: "\n\n")
+    }
+
+    private static func joiningLines(of paragraph: String) -> String {
+        paragraph.split(separator: "\n")
+            .filter { !$0.allSatisfy { $0 == "-" } }
+            .reduce(into: "") { joined, line in
+                let isHeading = !line.contains(where: \.isLowercase)
+                joined += joined.isEmpty ? line : joined.last == "\n" ? line : " " + line
+                if isHeading { joined += "\n" }
+            }
+            .trimmingCharacters(in: .newlines)
+    }
+
     /// The MIT body text is identical verbatim across every MIT licensed dependency below
     /// (confirmed against each project's own `LICENSE` file): only the copyright line
     /// differs, so it's kept as one shared constant rather than duplicated five times.
@@ -204,7 +219,7 @@ struct LicenseDetailView: View {
             VStack(alignment: .leading, spacing: Constants.detailSpacing) {
                 Text(license.name).type(.headline3, style: .primaryOnSurface)
                 Text(license.licenseName).type(.body2(.regular), style: .secondary)
-                Text(license.text)
+                Text(license.reflowedText)
                     .type(.body3(.regular), style: .secondary)
                     .textSelection(.enabled)
                     .padding(.top, Constants.detailSpacing)

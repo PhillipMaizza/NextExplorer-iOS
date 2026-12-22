@@ -36,12 +36,39 @@ extension CreateShareLinkFeatureTests {
         }
 
         await store.send(.expiryEnabledChanged(false)) {
-            $0.isExpiryEnabled = false
             $0.hasTouchedExpiry = true
         }
         await store.send(.onAppear)
         await store.receive(\.preferencesResponse)
         #expect(!store.state.isExpiryEnabled)
+    }
+
+    @Test
+    func aPresetSetsItsDateAndCustomKeepsIt() async throws {
+        let calendar = Calendar(identifier: .gregorian)
+        let tomorrow = try #require(calendar.date(byAdding: .day, value: 1, to: now))
+        let store = TestStore(initialState: makeState()) {
+            CreateShareLinkFeature()
+        } withDependencies: {
+            $0.date = .constant(now)
+            $0.calendar = calendar
+        }
+
+        await store.send(.expiryPresetButtonTapped(.day)) {
+            $0.expiryPreset = .day
+            $0.expiresAt = tomorrow
+            $0.hasTouchedExpiry = true
+        }
+        let picked = tomorrow.addingTimeInterval(.day)
+        await store.send(.expiresAtChanged(picked)) {
+            $0.expiresAt = picked
+            $0.expiryPreset = .custom
+        }
+        await store.send(.expiryPresetButtonTapped(.custom))
+        #expect(store.state.isExpiryEnabled)
+        await store.send(.expiryPresetButtonTapped(.never)) { $0.expiryPreset = .never }
+        #expect(!store.state.isExpiryEnabled)
+        await store.send(.expiryEnabledChanged(true)) { $0.expiryPreset = .custom }
     }
 
     @Test

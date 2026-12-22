@@ -59,6 +59,7 @@
             .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden(store.isLeavingGuarded)
             .toolbar { toolbar }
+            .safeAreaInset(edge: .bottom, spacing: .zero) { saveBar }
             .navigationDestination(isPresented: $isShowingPeople) {
                 EditSharePeoplePage(store: store)
             }
@@ -77,6 +78,21 @@
             }
         }
 
+        private var saveBar: some View {
+            DSSheetFooter {
+                DSButtonPair {
+                    Button(L10n.EditShare.save) { store.send(.saveButtonTapped) }
+                        .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
+                        .disabled(!store.isSaveEnabled)
+                        .accessibilityIdentifier(AccessibilityIdentifiers.Shared.saveEdit)
+                } other: {
+                    Button(L10n.Common.cancel) { store.send(.cancelButtonTapped) }
+                        .buttonStyle(.ds(.ghost, width: .full))
+                }
+            }
+            .dsBottomBarBackground()
+        }
+
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
             if store.isLeavingGuarded {
@@ -88,20 +104,6 @@
                     .disabled(store.isSaving)
                     .accessibilityLabel(L10n.Common.back)
                 }
-            }
-            ToolbarItem(placement: .confirmationAction) {
-                Button { store.send(.saveButtonTapped) } label: {
-                    if store.isSaving {
-                        DSSpinner()
-                    } else {
-                        IconKit.checkmark.foregroundStyle(Color.primaryInverted)
-                    }
-                }
-                .buttonStyle(.borderedProminent)
-                .tint(Color.accent)
-                .disabled(!store.isSaveEnabled)
-                .accessibilityLabel(L10n.EditShare.save)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Shared.saveEdit)
             }
         }
 

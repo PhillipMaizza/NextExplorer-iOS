@@ -7,7 +7,7 @@ import SampleData
 import SwiftUI
 
 private enum Constants {
-    static let rowIconSize: CGFloat = .iconMedium
+    static let rowIconSize: CGFloat = .size32
     static let chevronSize: CGFloat = .iconSmall
     static let selectionSize: CGFloat = .iconMedium
 }
@@ -50,6 +50,7 @@ struct OfflineSelectionView: View {
                     }
                     selectionFooter
                 }
+                .dsBottomBarBackground()
             }
             .task { store.send(.onAppear) }
     }
@@ -100,6 +101,8 @@ struct OfflineSelectionView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Color.backgroundPrimary)
         }
     }
 
@@ -168,11 +171,7 @@ private struct OfflineSelectionRow: View {
 
     private var rowContent: some View {
         HStack(spacing: .space12) {
-            (item.isDirectory ? IconKit.folder : IconKit.document)
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(item.isDirectory ? Color.accent : Color.secondaryDS)
-                .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+            FileTile(item: item, size: Constants.rowIconSize)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(item.name)
                     .type(.body2(.regular), style: .primaryOnSurface)

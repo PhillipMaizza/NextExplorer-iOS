@@ -25,12 +25,12 @@
 
         var body: some Commands {
             CommandGroup(replacing: .newItem) {
-                Button(L10n.Browse.actionNewFolder) { send(.newFolderRequested) }
+                Button(L10n.Menu.newFolder) { send(.newFolderRequested) }
                     .keyboardShortcut(BrowseShortcut.newFolder)
                     .disabled(createAvailability?.canCreateFolder == false)
                     // Reading the language here rebuilds every menu in a newly chosen one.
                     .id(appLanguage)
-                Button(L10n.Browse.actionNewFile) { send(.newFileRequested) }
+                Button(L10n.Menu.newFile) { send(.newFileRequested) }
                     .keyboardShortcut(BrowseShortcut.newFile)
                     .disabled(createAvailability?.canCreateFile == false)
             }
@@ -54,7 +54,7 @@
                     perform(.delete, textAction: #selector(UIResponderStandardEditActions.delete))
                 }
                 .keyboardShortcut(.delete)
-                Button(L10n.Select.selectAll) {
+                Button(L10n.Menu.selectAll) {
                     perform(.selectAll, textAction: #selector(UIResponderStandardEditActions.selectAll))
                 }
                 .keyboardShortcut("a")

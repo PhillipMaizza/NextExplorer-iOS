@@ -4,63 +4,71 @@ import FilesShareLinks
 import Localization
 import SwiftUI
 
-private enum Constants {
-    static let iconSize: CGFloat = .size64
-    static let folderGlyphSize: CGFloat = .superIcon
-}
-
-/// The top of the item sheet: the item's icon, a title and one line under it, centered. Sits in
+/// The top of the item sheet: the item's icon, a title and one line under it. Sits in
 /// its own clear list row so it scrolls with the facts below.
 struct SharedDetailHero: View {
     let share: Share
     let iconName: String
     let title: String
-    let subtitle: String
+    let subtitle: String?
     let serverURL: URL
     let isByMe: Bool
     let isExpired: Bool
 
+    var onClose: (() -> Void)?
+
     var body: some View {
-        VStack(spacing: .space4) {
-            SharedItemIcon(
-                share: share,
-                name: iconName,
-                serverURL: serverURL,
-                isByMe: isByMe,
-                folderGlyphSize: Constants.folderGlyphSize
+        if let onClose {
+            DSSheetHeader(
+                icon: IconKit.folder,
+                title: title,
+                titleLineLimit: nil,
+                message: subtitle,
+                closeAccessibilityLabel: L10n.Common.close,
+                leading: AnyView(tile),
+                onClose: onClose
             )
-            .frame(width: Constants.iconSize, height: Constants.iconSize)
-            .dimmedWhenExpired(isExpired)
-            .overlay(alignment: .bottomTrailing) {
-                if isExpired {
-                    IconKit.error
-                        .iconFrame(.iconSmall)
-                        .foregroundStyle(Color.negative)
-                        .padding(.space4)
-                        .background(Circle().fill(Color.backgroundPrimary))
-                        .offset(x: .space8, y: .space8)
+        } else {
+            VStack(alignment: .leading, spacing: .space8) {
+                tile.padding(.bottom, .space8)
+                Text(title)
+                    .type(.headline3, style: .primaryOnSurface)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let subtitle {
+                    Text(subtitle).type(.body2(.regular), style: .secondary)
                 }
             }
-            .accessibilityHidden(true)
-
-            Text(title)
-                .type(.headline4, style: .primaryOnSurface)
-                .multilineTextAlignment(.center)
-                .lineLimit(3)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, .space4)
-            Text(subtitle)
-                .type(.body3(.regular), style: .secondary)
-                .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
         }
-        .frame(maxWidth: .infinity)
-        .accessibilityElement(children: .combine)
     }
 
-    /// `Work/Roadmap` as `/Work/Roadmap`: the item's full path as the server stores it.
+    private var tile: some View {
+        Group {
+            if share.isDirectory {
+                FolderTile(size: EmptyGuideTile.cardSize)
+            } else {
+                SharedItemIcon(share: share, name: iconName, serverURL: serverURL, isByMe: isByMe)
+                    .frame(width: EmptyGuideTile.cardSize, height: EmptyGuideTile.cardSize)
+            }
+        }
+        .dimmedWhenExpired(isExpired)
+        .overlay(alignment: .bottomTrailing) {
+            if isExpired {
+                IconKit.error
+                    .iconFrame(.iconSmall)
+                    .foregroundStyle(Color.negative)
+                    .padding(.space4)
+                    .background(Circle().fill(Color.backgroundPrimary))
+                    .offset(x: .space8, y: .space8)
+            }
+        }
+        .accessibilityHidden(true)
+    }
+
     static func fullPath(of share: Share) -> String? {
         guard let path = share.trimmedSourcePath, !path.isEmpty else { return nil }
-        return "/" + path
+        return path
     }
 
     /// The full path and every share's downloads together, for an item with several shares.
@@ -76,7 +84,7 @@ struct SharedDetailHero: View {
         share: .previewCard(isDirectory: true),
         iconName: "Team Roadmap",
         title: "Team Roadmap",
-        subtitle: "/Work/Team Roadmap",
+        subtitle: "Work/Team Roadmap",
         serverURL: URL(fileURLWithPath: "/"),
         isByMe: true,
         isExpired: false

@@ -43,9 +43,6 @@ struct SharedDetailSheet: View {
                     }
                 }
             }
-            .toolbar {
-                DismissToolbarItem(L10n.Common.close) { store.send(.detailDismissed) }
-            }
             .navigationDestination(for: Share.ID.self) { id in
                 SharedPushedPage(
                     store: store,

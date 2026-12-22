@@ -13,6 +13,7 @@ private enum Metrics {
     static let bottomPadding: CGFloat = .space48
     static let footerSpacing: CGFloat = .space12
     static let passwordPlaceholder = "••••••"
+    static let passwordFieldID = "password"
 }
 
 /// Installs, replaces or removes the client certificate for one server. A native form sheet on
@@ -70,7 +71,11 @@ public struct ClientCertificateSheet: View {
 
     private var phoneBody: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, dragIndicator: .hidden) {
-            phoneForm
+            ScrollViewReader { proxy in
+                phoneForm
+                    .onChange(of: store.failure) { showPasswordField(proxy) }
+                    .onChange(of: store.pendingFile?.name) { showPasswordField(proxy) }
+            }
         } footer: {
             DSSheetFooter {
                 VStack(spacing: Metrics.footerSpacing) {
@@ -78,6 +83,11 @@ public struct ClientCertificateSheet: View {
                 }
             }
         }
+    }
+
+    private func showPasswordField(_ proxy: ScrollViewProxy) {
+        guard store.pendingFile != nil else { return }
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID, anchor: .center) }
     }
 
     private var phoneForm: some View {
@@ -93,7 +103,7 @@ public struct ClientCertificateSheet: View {
                 .type(.body3(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 
-            if let failure = store.failure {
+            if let failure = store.failure, failure != .wrongPassword {
                 DSNote(failure.message, kind: .error)
             }
 
@@ -125,11 +135,13 @@ public struct ClientCertificateSheet: View {
                     DSSecureField(
                         L10n.ClientCertificate.passwordLabel,
                         text: $store.passphrase.sending(\.passphraseChanged),
-                        prompt: Text(verbatim: Metrics.passwordPlaceholder)
+                        prompt: Text(verbatim: Metrics.passwordPlaceholder),
+                        error: store.failure == .wrongPassword ? store.failure?.message : nil
                     )
                     .submitLabel(.done)
                     .onSubmit { store.send(.installButtonTapped) }
                 }
+                .id(Metrics.passwordFieldID)
             }
         }
         .padding(.horizontal, Metrics.horizontalPadding)

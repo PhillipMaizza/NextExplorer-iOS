@@ -29,10 +29,8 @@ struct FoldersSettingsSection: View {
                         icon: IconKit.sort
                     )
                 }
-            } header: {
-                FoldersSectionHeader(title: L10n.Settings.rowDefaultSort)
             } footer: {
-                Text(L10n.Settings.defaultSortFooter)
+                Text(L10n.Settings.defaultSortFooter).type(.body3(.regular), style: .secondary)
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -56,6 +54,7 @@ struct FoldersSettingsSection: View {
                 FoldersSectionHeader(title: L10n.Settings.rowOpensAtLaunch)
             } footer: {
                 Text(L10n.Settings.launchFolderFooter(store.user.username))
+                    .type(.body3(.regular), style: .secondary)
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -81,11 +80,11 @@ struct LaunchFolderRow: View {
                 IconKit.home
                     .resizable()
                     .scaledToFit()
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.secondaryDS)
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(path.map(LaunchFolder.name(of:)) ?? L10n.Settings.launchFolderTopLevel)
-                        .type(.body2(.semibold), style: .primaryOnSurface)
+                        .type(.body2(.regular), style: .primaryOnSurface)
                         .lineLimit(1)
                     if let path {
                         Text(LaunchFolder.foldedCrumbs(of: path))

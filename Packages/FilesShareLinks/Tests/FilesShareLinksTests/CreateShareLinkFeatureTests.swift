@@ -71,7 +71,7 @@ struct CreateShareLinkFeatureTests {
     @Test
     func aPastExpirationDateIsRejectedBeforeAnyRequest() async {
         var state = makeState()
-        state.isExpiryEnabled = true
+        state.expiryPreset = .custom
         state.expiresAt = now.addingTimeInterval(-3600)
 
         let store = TestStore(initialState: state) {
@@ -291,7 +291,7 @@ struct CreateShareLinkFeatureTests {
 
         await store.send(.onAppear)
         await store.receive(\.preferencesResponse) {
-            $0.isExpiryEnabled = true
+            $0.expiryPreset = .custom
             $0.expiresAt = now.addingTimeInterval(14 * 86_400)
         }
     }

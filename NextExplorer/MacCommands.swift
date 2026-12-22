@@ -69,10 +69,10 @@ import FilesSupport
                 RateAppButton()
             }
             CommandGroup(replacing: .newItem) {
-                Button(L10n.Browse.actionNewFolder) { sendUnlessSheet(.newFolderRequested) }
+                Button(L10n.Menu.newFolder) { sendUnlessSheet(.newFolderRequested) }
                     .keyboardShortcut(BrowseShortcut.newFolder)
                     .disabled(!menu.isNewFolderEnabled)
-                Button(L10n.Browse.actionNewFile) { sendUnlessSheet(.newFileRequested) }
+                Button(L10n.Menu.newFile) { sendUnlessSheet(.newFileRequested) }
                     .keyboardShortcut(BrowseShortcut.newFile)
                     .disabled(!menu.isNewFileEnabled)
                 Divider()
@@ -88,7 +88,7 @@ import FilesSupport
                 Button(L10n.Browse.open) { fileActions?.open?() }
                     .keyboardShortcut("o")
                     .disabled(!menu.isOpenEnabled)
-                Button(L10n.Browse.actionGetInfo) {
+                Button(L10n.Menu.getInfo) {
                     if let fileActions {
                         fileActions.getInfo()
                     } else {
@@ -131,7 +131,7 @@ import FilesSupport
                 Button(L10n.Common.delete) { perform(fileActions?.delete, fallback: #selector(NSText.delete(_:))) }
                     .keyboardShortcut(.delete)
                     .disabled(!menu.isDeleteEnabled)
-                Button(L10n.Select.selectAll) { perform(
+                Button(L10n.Menu.selectAll) { perform(
                     fileActions?.selectAll,
                     fallback: #selector(NSText.selectAll(_:))
                 ) }

@@ -68,7 +68,7 @@ public struct LockView: View {
                 Button {
                     store.send(.ssoButtonTapped)
                 } label: {
-                    DSButtonLabel(L10n.Login.ssoButton, icon: IconKit.person)
+                    DSButtonLabel(L10n.Login.ssoButton, icon: IconKit.singleSignOn)
                 }
                 .buttonStyle(.ds(
                     .primary,

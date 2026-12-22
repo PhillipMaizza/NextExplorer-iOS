@@ -43,7 +43,7 @@ public struct CreateShareLinkFeature {
         var target: ShareTarget = .anyone
         var isPasswordEnabled = false
         var password = ""
-        var isExpiryEnabled = false
+        var expiryPreset = EditShareFeature.ExpiryPreset.never
         var expiresAt: Date
         /// Set once the user changes the expiry toggle or date, so a late arriving
         /// preferences fetch doesn't stomp on their choice.
@@ -141,6 +141,11 @@ public struct CreateShareLinkFeature {
             refusedSubmits += 1
         }
 
+        mutating func expiryTouched() {
+            hasTouchedExpiry = true
+            clearErrors()
+        }
+
         mutating func clearErrors() {
             errorMessage = nil
             fieldError = nil
@@ -153,6 +158,10 @@ public struct CreateShareLinkFeature {
         var recipientNames: String {
             let names = recipients.map(\.displayLabel)
             return names.isEmpty ? L10n.CreateShare.summarySpecificPeople : names.joined(separator: ", ")
+        }
+
+        var isExpiryEnabled: Bool {
+            expiryPreset != .never
         }
 
         var expiryChipText: String? {
@@ -175,6 +184,7 @@ public struct CreateShareLinkFeature {
         case passwordEnabledChanged(Bool)
         case passwordChanged(String)
         case expiryEnabledChanged(Bool)
+        case expiryPresetButtonTapped(EditShareFeature.ExpiryPreset)
         case expiresAtChanged(Date)
         case directLinkModeChanged(DirectLinkMode)
         case userToggled(User.ID)
@@ -210,15 +220,11 @@ public struct CreateShareLinkFeature {
                     if let preferences = try? await filesClient.fetchPreferences(serverURL) {
                         await send(.preferencesResponse(preferences))
                     }
-                    guard shouldCheckWritability else { return }
-                    if isDirectory {
-                        guard let listing = try? await filesClient.browse(serverURL, source) else { return }
-                        await send(.writabilityResponse(listing.access.canWrite))
-                    } else {
-                        guard let listing = try? await filesClient.browse(serverURL, folder) else { return }
-                        let item = listing.items.first { $0.name == name }
-                        await send(.writabilityResponse(listing.access.canWrite && item?.readOnly == nil))
-                    }
+                    guard shouldCheckWritability,
+                          let listing = try? await filesClient.browse(serverURL, isDirectory ? source : folder)
+                    else { return }
+                    let isReadOnly = !isDirectory && listing.items.first { $0.name == name }?.readOnly != nil
+                    await send(.writabilityResponse(listing.access.canWrite && !isReadOnly))
                 }
 
             case let .writabilityResponse(isWritable):
@@ -240,7 +246,7 @@ public struct CreateShareLinkFeature {
                       let expiration = preferences.defaultShareExpiration,
                       let expiresAt = expiration.expirationDate(from: date.now, calendar: calendar)
                 else { return .none }
-                state.isExpiryEnabled = true
+                state.expiryPreset = .custom
                 state.expiresAt = expiresAt
                 return .none
 
@@ -284,15 +290,20 @@ public struct CreateShareLinkFeature {
                 return .none
 
             case let .expiryEnabledChanged(isEnabled):
-                state.isExpiryEnabled = isEnabled
-                state.hasTouchedExpiry = true
-                state.clearErrors()
+                state.expiryPreset = isEnabled ? .custom : .never
+                state.expiryTouched()
+                return .none
+
+            case let .expiryPresetButtonTapped(preset):
+                state.expiryPreset = preset
+                state.expiresAt = preset.date(after: date.now, calendar: calendar) ?? state.expiresAt
+                state.expiryTouched()
                 return .none
 
             case let .expiresAtChanged(date):
                 state.expiresAt = date
-                state.hasTouchedExpiry = true
-                state.clearErrors()
+                if state.isExpiryEnabled { state.expiryPreset = .custom }
+                state.expiryTouched()
                 return .none
 
             case let .directLinkModeChanged(mode):

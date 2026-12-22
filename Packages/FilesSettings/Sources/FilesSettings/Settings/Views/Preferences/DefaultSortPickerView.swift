@@ -12,7 +12,7 @@ struct DefaultSortPickerView: View {
         DSGroupedList {
             Section {
                 ForEach(SortOption.allCases, id: \.self) { candidate in
-                    SettingsCheckRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == option) {
+                    SettingsRadioRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == option) {
                         option = candidate
                     }
                 }
@@ -23,7 +23,7 @@ struct DefaultSortPickerView: View {
 
             Section {
                 ForEach(SortDirection.allCases, id: \.self) { candidate in
-                    SettingsCheckRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == direction) {
+                    SettingsRadioRow(title: candidate.title, icon: candidate.icon, isSelected: candidate == direction) {
                         direction = candidate
                     }
                 }

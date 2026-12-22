@@ -100,7 +100,7 @@ struct OfflineSettingsSection: View {
                 SettingsSectionHeader(L10n.Offline.sectionTitle)
             } footer: {
                 if !filter.isActive {
-                    VStack(alignment: .leading, spacing: .space2) {
+                    VStack(alignment: .leading, spacing: .space8) {
                         Text(footerText)
                         Text(L10n.Offline.tunnelSpeedNote)
                     }

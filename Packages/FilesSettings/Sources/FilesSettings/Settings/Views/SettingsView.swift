@@ -33,6 +33,7 @@ public struct SettingsView: View {
 
     @Environment(\.isSplitViewDetail) private var isSplitViewDetail
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.transferRing) private var transferRing
 
     /// Top padding for the pinned title, so it lines up with the other tabs. Those carry a
     /// toolbar button that reserves nav bar height; Settings has none, so it pads to match.
@@ -40,7 +41,7 @@ public struct SettingsView: View {
     /// measured against the Downloads tab title. On iPad (the split view detail) there's no such
     /// reserved nav bar, so the padding is just dead space above the title.
     private var titleTopPadding: CGFloat {
-        if isSplitViewDetail {
+        if isSplitViewDetail || transferRing != nil {
             return 0
         }
         if #available(iOS 26.0, macOS 26.0, *) {
@@ -95,6 +96,7 @@ public struct SettingsView: View {
             .dsToast(store.admin.userManagement?.toast) {
                 store.send(.admin(.userManagement(.presented(.toastDismissed))))
             }
+            .dsToast(store.security.passwordToast) { store.send(.security(.passwordToastDismissed)) }
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
             .featureToast(error: store.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)

@@ -17,14 +17,6 @@ struct SettingsPromptTests: SettingsFeatureTestSupport {
     }
 
     @Test
-    func theRenameExtensionInfoOpensFromItsIconAndClosesOnDismiss() async {
-        let store = makeStore(state: makeState(user: admin))
-
-        await store.send(.renameExtensionInfoButtonTapped) { $0.prompt = .renameExtensionInfo }
-        await store.send(.promptDismissed(.renameExtensionInfo)) { $0.prompt = nil }
-    }
-
-    @Test
     func theDiscardPromptIsRequestedAndDismissed() async {
         let store = makeStore(state: makeState(user: admin))
 

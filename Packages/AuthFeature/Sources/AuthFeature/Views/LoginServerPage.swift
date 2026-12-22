@@ -27,6 +27,7 @@ struct LoginServerPage: View {
 
     @FocusState private var isHostFocused: Bool
     @Environment(\.screen) private var screen
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
@@ -239,7 +240,8 @@ struct LoginServerPage: View {
     private func hostTextField() -> some View {
         TextField(
             text: $store.host,
-            prompt: Text(store.scheme.hostPlaceholder).foregroundStyle(Color.tertiaryText)
+            prompt: Text(store.scheme.hostPlaceholder(isShort: dynamicTypeSize.isAccessibilitySize))
+                .foregroundStyle(Color.tertiaryText)
         ) {
             EmptyView()
         }

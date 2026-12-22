@@ -48,7 +48,6 @@
                 .submitLabel(.done)
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionLabel)
-                    .padding(.leading, -.space4)
             }
         }
 
@@ -67,7 +66,6 @@
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess)
-                    .padding(.leading, -.space4)
             }
         }
 
@@ -117,11 +115,10 @@
 
         private var expirySection: some View {
             Section {
-                DSToggleRow(
-                    title: L10n.CreateShare.toggleSetExpiration,
-                    icon: IconKit.calendar,
-                    isOn: $store.isExpiryEnabled.sending(\.expiryEnabledChanged)
-                )
+                ExpiryPresetChips(selected: store.expiryPreset) {
+                    store.send(.expiryPresetButtonTapped($0), animation: DSMotion.stateFade)
+                }
+                .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     DatePicker(
                         L10n.CreateShare.fieldExpires,

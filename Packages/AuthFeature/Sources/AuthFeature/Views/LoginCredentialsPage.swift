@@ -99,7 +99,7 @@ struct LoginCredentialsPage: View {
                 VStack(alignment: .leading, spacing: .space8) {
                     LoginSSOButton(
                         phase: store.oidcPhase,
-                        isSSOOnly: isSSOOnly && screen.isRegular,
+                        isSSOOnly: isSSOOnly,
                         buttonRect: $ssoButtonRect,
                         action: { submit(.singleSignOn) }
                     )

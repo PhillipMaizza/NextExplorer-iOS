@@ -9,9 +9,9 @@ struct SettingsValueLabel: View {
 
     var body: some View {
         Label {
-            HStack {
+            DSTitleValueStack {
                 Text(title).type(.body2(.regular), style: .primaryOnSurface)
-                Spacer()
+            } value: {
                 Text(value).type(.body2(.regular), style: .secondary)
             }
         } icon: {

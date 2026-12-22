@@ -176,7 +176,7 @@ struct LoginSecondFactorPage: View {
                 .frame(maxWidth: .infinity)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
         #else
-            LoginLinkButton(title: secondFactor.codeMode.switchTitle, style: .secondary) {
+            LoginLinkButton(title: secondFactor.codeMode.switchTitle, style: .custom(.accentText)) {
                 store.send(.secondFactor(.toggleCodeModeButtonTapped))
             }
             .frame(maxWidth: .infinity)

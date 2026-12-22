@@ -103,8 +103,7 @@
         }
     }
 
-    /// The pick mark of both layouts: a hollow ring crossfading into a filled accent circle with
-    /// its check knocked out, which pops as it lands.
+    /// The pick mark of both layouts: a hollow ring crossfading into a filled dot, which pops as it lands.
     private struct EditShareCheck: View {
         let isSelected: Bool
 
@@ -114,9 +113,9 @@
                     .resizable()
                     .foregroundStyle(Color.secondaryDS)
                     .opacity(isSelected ? 0 : 1)
-                IconKit.checkmarkCircleFill
+                IconKit.radioSelected
                     .resizable()
-                    .accentCheckmark()
+                    .foregroundStyle(Color.accent)
                     .opacity(isSelected ? 1 : 0)
                     .symbolEffect(.bounce, value: isSelected)
             }

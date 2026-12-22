@@ -67,7 +67,7 @@ public struct CreateShareLinkSheet: View {
     private var sheetHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: store.createdShare != nil ? L10n.CreateShare.titleCreated : L10n.CreateShare.title,
+            title: store.createdShare == nil ? L10n.CreateShare.title : nil,
             closeAccessibilityLabel: L10n.Common.close,
             onClose: { dismiss() }
         )
@@ -134,12 +134,11 @@ public struct CreateShareLinkSheet: View {
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     HStack(spacing: .space8) {
-                        Text(
+                        DSFieldLabel(
                             created.share.isDirectory
                                 ? L10n.CreateShare.directFolderLink
                                 : L10n.CreateShare.directFileLink
                         )
-                        .type(.body2(.semibold), style: .primaryOnSurface)
                         Spacer()
                         Picker(
                             L10n.CreateShare.directLinkMode,
