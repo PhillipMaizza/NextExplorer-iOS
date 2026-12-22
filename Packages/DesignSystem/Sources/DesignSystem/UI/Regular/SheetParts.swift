@@ -169,7 +169,7 @@ public extension ToggleOption where Detail == EmptyView {
     .previewCanvasWidth(.sheet)
 }
 
-#Preview("Copy box") {
+#Preview("Copy field") {
     VStack(spacing: .space16) {
         CopyField("https://cloud.example.com/share/toks5") {}
         CopyField("https://cloud.example.com/share/k29fa", isCopied: true) {}
@@ -179,7 +179,7 @@ public extension ToggleOption where Detail == EmptyView {
     .previewCanvasWidth(.sheet)
 }
 
-#Preview("Copy box in a sheet") {
+#Preview("Copy field in a sheet") {
     CopyField("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d") {}
         .padding(.space24)
         .regularSheetSurface()

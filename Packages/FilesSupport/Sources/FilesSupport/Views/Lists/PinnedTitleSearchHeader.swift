@@ -205,7 +205,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                 }
             TextField(
                 text: $searchText,
-                prompt: Text(prompt).foregroundColor(Color.secondaryDS)
+                prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
             ) { EmptyView() }
                 .focused($isFocused)
                 .type(.body1(.regular))

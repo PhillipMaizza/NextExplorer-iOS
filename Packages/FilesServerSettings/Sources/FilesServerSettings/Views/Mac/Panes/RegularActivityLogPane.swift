@@ -102,6 +102,7 @@ public struct RegularActivityLogPane: View {
             Spacer(minLength: .zero)
             RegularRefreshButton(phase: store.refreshPhase) { store.send(.refreshButtonTapped) }
         }
+        .popupsMatchFields()
         .disabled(!store.isLogEnabled && store.events.isEmpty)
     }
 

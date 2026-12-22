@@ -13,6 +13,7 @@ public struct DSSecureField: View {
     @State private var reveal = PasswordReveal.hidden
     @FocusState private var isFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
+    @Environment(\.hasOuterFieldLabel) private var hasOuterLabel
 
     public init(
         _ title: String,
@@ -32,10 +33,10 @@ public struct DSSecureField: View {
         HStack(spacing: .space8) {
             Group {
                 if reveal.isRevealed {
-                    TextField(title, text: $text, prompt: prompt)
+                    TextField(title, text: $text, prompt: hint)
                         .autocorrectionDisabled()
                 } else {
-                    SecureField(title, text: $text, prompt: prompt)
+                    SecureField(title, text: $text, prompt: hint)
                 }
             }
             .textFieldStyle(.plain)
@@ -43,8 +44,11 @@ public struct DSSecureField: View {
             #if os(iOS)
                 .accessibilityLabel(title)
             #endif
-                .type(textType)
-                .focused($isFocused)
+            #if os(iOS)
+            .accessibilityLabel(title)
+            #endif
+            .type(textType)
+            .focused($isFocused)
             Button {
                 reveal.toggle()
                 isFocused = true
@@ -65,6 +69,10 @@ public struct DSSecureField: View {
         .regularFieldChrome(isFocused: isFocused, isInvalid: error != nil, size: fieldSize)
         .regularAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
         .fieldErrorBelow(error)
+    }
+
+    private var hint: Text {
+        .fieldHint(prompt, title: title, isLabelled: hasOuterLabel)
     }
 
     private var revealLabel: String {

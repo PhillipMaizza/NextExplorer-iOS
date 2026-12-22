@@ -239,7 +239,7 @@ struct LoginServerPage: View {
     private func hostTextField() -> some View {
         TextField(
             text: $store.host,
-            prompt: Text(store.scheme.hostPlaceholder).foregroundColor(Color.secondaryText)
+            prompt: Text(store.scheme.hostPlaceholder).foregroundStyle(Color.tertiaryText)
         ) {
             EmptyView()
         }

@@ -66,9 +66,7 @@ public struct AvatarView: View {
                 if let tintKey {
                     AvatarLabel(text: initials, size: size, color: Color.categoricalText(for: tintKey))
                 } else {
-                    Text(initials)
-                        .type(.body1(.bold))
-                        .foregroundStyle(Color.onAccent)
+                    AvatarLabel(text: initials, size: size, color: .onAccent)
                 }
             }
     }

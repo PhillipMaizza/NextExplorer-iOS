@@ -41,9 +41,32 @@ struct ColorContrastTests {
     func colouredLabelsOnButtonFill() {
         for surface in [Color.regularCard, .backgroundPrimary] {
             let fill = composited(.buttonFill, over: surface, in: .light)
-            for label in [Color.buttonNegativeText, .buttonAccentText] {
+            for label in [Color.negativeLabel, .accentLabel] {
                 #expect(contrast(label, on: fill, in: .light) >= Self.textMinimum)
             }
+        }
+    }
+
+    @Test("status words stay readable on their tint", arguments: [ColorScheme.light, .dark])
+    func statusWordsOnTheirTint(scheme: ColorScheme) {
+        for surface in [Color.regularCard, .backgroundPrimary, .backgroundSecondary] {
+            for tone in [DSChip.Tone.green, .red, .gray, .amber] {
+                let fill = composited(tone.fill, over: surface, in: scheme)
+                #expect(contrast(tone.text, on: fill, in: scheme) >= Self.textMinimum, "\(tone)")
+            }
+        }
+    }
+
+    @Test("hints stay readable on every surface", arguments: [ColorScheme.light, .dark])
+    func hintOnEverySurface(scheme: ColorScheme) {
+        for surface in [
+            Color.regularField,
+            .regularCard,
+            .backgroundPrimary,
+            .backgroundSecondary,
+            .regularRaisedSurface,
+        ] {
+            #expect(contrast(.tertiaryText, on: surface, in: scheme) >= Self.textMinimum)
         }
     }
 

@@ -69,7 +69,7 @@ private struct RegularCheckbox: View {
             }
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .regularDisabledDim()
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }

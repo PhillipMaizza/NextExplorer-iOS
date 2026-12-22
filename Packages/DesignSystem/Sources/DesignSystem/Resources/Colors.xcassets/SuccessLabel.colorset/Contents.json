@@ -5,60 +5,50 @@
         "color-space" : "srgb",
         "components" : {
           "alpha" : "1.000",
-          "blue" : "0x1C",
-          "green" : "0x2E",
-          "red" : "0xA9"
+          "blue" : "0x47",
+          "green" : "0x6C",
+          "red" : "0x2D"
         }
       },
       "idiom" : "universal"
     },
     {
-      "color" : {
-        "color-space" : "srgb",
-        "components" : {
-          "alpha" : "1.000",
-          "blue" : "0x12",
-          "green" : "0x20",
-          "red" : "0x86"
-        }
-      },
-      "idiom" : "universal",
       "appearances" : [
         {
           "appearance" : "contrast",
           "value" : "high"
         }
-      ]
-    },
-    {
+      ],
       "color" : {
         "color-space" : "srgb",
         "components" : {
           "alpha" : "1.000",
-          "blue" : "0x84",
-          "green" : "0x95",
-          "red" : "0xFF"
+          "blue" : "0x2A",
+          "green" : "0x50",
+          "red" : "0x17"
         }
       },
-      "idiom" : "universal",
+      "idiom" : "universal"
+    },
+    {
       "appearances" : [
         {
           "appearance" : "luminosity",
           "value" : "dark"
         }
-      ]
-    },
-    {
+      ],
       "color" : {
         "color-space" : "srgb",
         "components" : {
           "alpha" : "1.000",
-          "blue" : "0xAF",
-          "green" : "0xBB",
-          "red" : "0xFF"
+          "blue" : "0x82",
+          "green" : "0xB4",
+          "red" : "0x5B"
         }
       },
-      "idiom" : "universal",
+      "idiom" : "universal"
+    },
+    {
       "appearances" : [
         {
           "appearance" : "luminosity",
@@ -68,7 +58,17 @@
           "appearance" : "contrast",
           "value" : "high"
         }
-      ]
+      ],
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0xB5",
+          "green" : "0xEA",
+          "red" : "0xA3"
+        }
+      },
+      "idiom" : "universal"
     }
   ],
   "info" : {

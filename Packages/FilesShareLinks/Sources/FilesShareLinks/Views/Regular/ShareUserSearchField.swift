@@ -22,7 +22,7 @@ struct ShareUserSearchField: View {
             TextField(
                 L10n.CreateShare.addPeople,
                 text: $query,
-                prompt: Text(L10n.Common.search).foregroundStyle(Color.regularChromeSecondary)
+                prompt: Text(L10n.Common.search).foregroundStyle(Color.tertiaryText)
             )
             .textFieldStyle(.plain)
             .labelsHidden()

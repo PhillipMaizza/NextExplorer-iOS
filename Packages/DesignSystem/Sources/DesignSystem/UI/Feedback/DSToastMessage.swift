@@ -119,9 +119,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
-    /// A brief, auto dismissing warning style toast.
-    public init(icon: Image, text: String, id: String = UUID().uuidString) {
-        self.init(.warning, id: id, icon: icon, text: text, tint: .negativeText)
+    public static func briefFailure(_ text: String, id: String = UUID().uuidString) -> DSToastMessage {
+        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed

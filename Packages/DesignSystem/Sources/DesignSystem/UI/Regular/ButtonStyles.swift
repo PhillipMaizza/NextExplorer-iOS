@@ -46,7 +46,7 @@ public enum ButtonTone: CaseIterable, Sendable {
     var labelColor: Color {
         switch self {
         case .neutral: .regularChromeText
-        case .accent: .buttonAccentText
+        case .accent: .accentLabel
         }
     }
 }
@@ -56,7 +56,7 @@ extension DSButtonStyle {
         switch self {
         case .primary: .onAccent
         case .success, .failure: .white
-        case .secondary: isDestructive ? .buttonNegativeText : tone.labelColor
+        case .secondary: isDestructive ? .negativeLabel : tone.labelColor
         case .ghost: Self.destructive(isDestructive, else: .regularChromeText)
         case .tertiary: Self.destructive(isDestructive, else: .accentText)
         case .destructiveText: .negativeText

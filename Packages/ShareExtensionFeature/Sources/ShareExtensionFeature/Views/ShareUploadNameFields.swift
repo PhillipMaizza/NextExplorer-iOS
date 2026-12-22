@@ -59,10 +59,14 @@ private struct ShareUploadNameField: View {
 
     private var field: some View {
         #if os(macOS)
-            TextField(L10n.ShareUpload.nameLabel, text: text, prompt: Text(name.original.base))
-                .textFieldStyle(.roundedBorder)
-                .autocorrectionDisabled()
-                .accessibilityHint(L10n.ShareUpload.nameHint)
+            TextField(
+                L10n.ShareUpload.nameLabel,
+                text: text,
+                prompt: Text(name.original.base).foregroundStyle(Color.tertiaryText)
+            )
+            .textFieldStyle(.roundedBorder)
+            .autocorrectionDisabled()
+            .accessibilityHint(L10n.ShareUpload.nameHint)
         #else
             DSTextField(L10n.ShareUpload.nameLabel, text: text, prompt: Text(name.original.base))
                 .textInputAutocapitalization(.never)

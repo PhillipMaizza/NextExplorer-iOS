@@ -358,9 +358,10 @@ public extension View {
 }
 
 #Preview("Warning") {
-    @Previewable @State var message: DSToastMessage? = DSToastMessage(
-        icon: IconKit.errorFill,
-        text: "Unsupported file type"
+    @Previewable @State var message: DSToastMessage? = .notice(
+        "You're signed out",
+        reason: "Add the account again to open its files.",
+        style: .warning
     )
 
     Color.backgroundPrimary

@@ -55,6 +55,7 @@ struct RegularAPITokenCreateSheet: View {
                 ) {
                     ForEach(APITokensFeature.Expiry.allCases, id: \.self) { Text($0.title).tag($0) }
                 }
+                .popupsMatchFields()
             }
             if store.isPasswordRequired {
                 FormSheetRow(L10n.Common.password) {

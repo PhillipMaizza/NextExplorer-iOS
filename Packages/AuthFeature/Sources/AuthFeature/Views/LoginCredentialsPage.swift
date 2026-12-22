@@ -226,7 +226,7 @@ struct LoginCredentialsPage: View {
                 text: $store.identifier,
                 // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
                 // renders an inferred email as a blue link, ignoring the prompt's own color).
-                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.secondaryText)
+                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.tertiaryText)
             ) {
                 EmptyView()
             }
@@ -262,7 +262,7 @@ struct LoginCredentialsPage: View {
                         text: $store.password,
                         prompt: screen == .phone
                             ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }
@@ -281,7 +281,7 @@ struct LoginCredentialsPage: View {
                         text: $store.password,
                         prompt: screen == .phone
                             ? nil
-                            : Text(Constants.maskedPasswordPlaceholder).foregroundColor(Color.secondaryText)
+                            : Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
                     ) {
                         EmptyView()
                     }

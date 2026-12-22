@@ -93,6 +93,7 @@ public struct RegularVersionedFilesPane: View {
                 }
             }
         }
+        .popupsMatchFields()
         .disabled(store.isFilterDisabled)
     }
 

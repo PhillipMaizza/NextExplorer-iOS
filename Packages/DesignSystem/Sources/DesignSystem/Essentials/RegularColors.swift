@@ -41,12 +41,6 @@ public extension View {
 }
 
 public extension Color {
-    static let regularTagGreen = Color("RegularTagGreen", bundle: .module)
-    static let regularTagGreenFill = Color("RegularTagGreenFill", bundle: .module)
-    static let regularTagRed = Color("RegularTagRed", bundle: .module)
-    static let regularTagRedFill = Color("RegularTagRedFill", bundle: .module)
-    static let regularTagAmber = Color("RegularTagAmber", bundle: .module)
-    static let regularTagAmberFill = Color("RegularTagAmberFill", bundle: .module)
     static let regularTagGray = Color("RegularTagGray", bundle: .module)
     static let regularTagGrayFill = Color("RegularTagGrayFill", bundle: .module)
     static let regularButtonRaised = Color("RegularButtonRaised", bundle: .module)

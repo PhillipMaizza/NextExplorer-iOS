@@ -63,7 +63,7 @@ public struct MonthCalendar: View {
                 .frame(width: .size24, height: .size24)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .regularDisabledDim()
     }
 

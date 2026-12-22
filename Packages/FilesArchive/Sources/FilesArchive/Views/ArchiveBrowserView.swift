@@ -120,7 +120,7 @@
             }
             .onChange(of: entryFailure) { _, failure in
                 guard let failure else { return }
-                toastMessage = DSToastMessage(icon: IconKit.errorFill, text: failure)
+                toastMessage = .briefFailure(failure)
                 store.send(.backButtonTapped)
             }
             .task { store.send(.task) }

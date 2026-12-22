@@ -35,7 +35,7 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
         case .primary: .black
         case .success, .failure: .white
         case .secondary: .primaryDS
-        case .ghost: .secondaryDS
+        case .ghost: .primaryDS
         case .tertiary: .accentText
         case .destructiveText: .negativeText
         }
@@ -135,7 +135,7 @@ public struct DSButtonLabel: View {
     public var body: some View {
         HStack(spacing: .space8) {
             if isLoading {
-                DSSpinner(size: .small, color: style == .ghost ? .accentText : style.foregroundColor)
+                DSSpinner(size: .small, color: style.foregroundColor)
             } else {
                 if let icon {
                     icon.iconFrame(.iconSmall)

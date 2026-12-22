@@ -90,7 +90,6 @@ public struct DSTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
-    private var isPromptTitle = false
     private let error: String?
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
@@ -106,14 +105,13 @@ public struct DSTextField: View {
     ) {
         self.title = title
         _text = text
-        self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
+        self.prompt = prompt
         self.error = error
         self.focus = focus
     }
 
     public init(_ title: String, text: Binding<String>, prompt: String, error: String? = nil) {
-        self.init(title, text: text, prompt: Text(prompt), error: error)
-        isPromptTitle = prompt == title
+        self.init(title, text: text, prompt: prompt == title ? nil : Text(prompt), error: error)
     }
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
@@ -128,14 +126,14 @@ public struct DSTextField: View {
                         .padding(.leading, .space4)
                         .accessibilityHidden(true)
                 }
-                box(prompt: isPromptTitle ? nil : prompt)
+                box(prompt: .fieldHint(prompt, title: title, isLabelled: true))
             }
         } else {
-            box(prompt: hasOuterLabel && isPromptTitle ? nil : prompt)
+            box(prompt: .fieldHint(prompt, title: title, isLabelled: hasOuterLabel))
         }
     }
 
-    private func box(prompt: Text?) -> some View {
+    private func box(prompt: Text) -> some View {
         field(prompt: prompt)
             .textFieldStyle(.plain)
             .labelsHidden()
@@ -150,12 +148,18 @@ public struct DSTextField: View {
     }
 
     @ViewBuilder
-    private func field(prompt: Text?) -> some View {
+    private func field(prompt: Text) -> some View {
         if let focus {
             TextField(title, text: $text, prompt: prompt).focused(focus)
         } else {
             TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
         }
+    }
+}
+
+extension Text {
+    static func fieldHint(_ hint: Text?, title: String, isLabelled: Bool) -> Text {
+        (hint ?? Text(isLabelled ? "" : title)).foregroundStyle(Color.tertiaryText)
     }
 }
 

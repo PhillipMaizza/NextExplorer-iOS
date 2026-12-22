@@ -202,7 +202,7 @@ struct LoginSecondFactorPage: View {
             DSFieldContainer(label: L10n.Login.codeField, isFocused: isCodeFocused) {
                 TextField(
                     text: Bindable(secondFactor).code,
-                    prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.secondaryText)
+                    prompt: Text(verbatim: Constants.recoveryCodePlaceholder).foregroundStyle(Color.tertiaryText)
                 ) {
                     EmptyView()
                 }

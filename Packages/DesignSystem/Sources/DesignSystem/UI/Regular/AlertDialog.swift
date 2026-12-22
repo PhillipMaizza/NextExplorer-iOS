@@ -62,9 +62,13 @@ public struct AlertDialog<Accessory: View>: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: .size24, height: .size24)
-                .foregroundStyle(isDestructive ? Color.regularTagRed : Color.accent)
+                .foregroundStyle(isDestructive ? Color.negative : Color.accent)
                 .frame(width: .size56, height: .size56)
-                .background(isDestructive ? Color.regularTagRedFill : Color.accent.opacity(.opacityTint))
+                .background(
+                    isDestructive
+                        ? Color.negative.opacity(.opacityFaint)
+                        : Color.accent.opacity(.opacityTint)
+                )
                 .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                 .padding(.bottom, .space4)
                 .accessibilityHidden(true)

@@ -112,7 +112,7 @@
                     }
                     if message.transfer == nil, let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(.regularDS(.primary, size: .small))
+                            .buttonStyle(.regularDS(.secondary, size: .small))
                     }
                     Spacer(minLength: .zero)
                     if message.transfer != nil, let actionTitle = message.actionTitle, message.action != nil {
@@ -177,7 +177,11 @@
     }
 
     #Preview("Warning") {
-        DSNotificationCardPreview(message: DSToastMessage(icon: IconKit.errorFill, text: "Unsupported file type"))
+        DSNotificationCardPreview(message: .notice(
+            "You're signed out",
+            reason: "Add the account again to open its files.",
+            style: .warning
+        ))
     }
 
     #Preview("Progress") {

@@ -33,7 +33,7 @@
                 TextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
-                    prompt: Text(verbatim: store.itemName)
+                    prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
                 .type(.body2(.regular), style: .primaryOnSurface)
                 .autocorrectionDisabled()
@@ -93,7 +93,7 @@
                     SecureField(
                         L10n.Common.password,
                         text: $store.password.sending(\.passwordChanged),
-                        prompt: Text(L10n.Common.password)
+                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText)
                     )
                     .type(.body2(.regular), style: .primaryOnSurface)
                     .textContentType(.newPassword)

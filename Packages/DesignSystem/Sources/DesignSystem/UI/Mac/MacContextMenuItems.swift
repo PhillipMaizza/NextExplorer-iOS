@@ -131,7 +131,7 @@
                     }
                 }
             }
-            .buttonStyle(.plain)
+            .buttonStyle(DSPressableButtonStyle())
         }
 
         private func activate() {

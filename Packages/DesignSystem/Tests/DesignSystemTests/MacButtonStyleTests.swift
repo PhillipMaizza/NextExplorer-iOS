@@ -8,7 +8,7 @@
         @Test("a destructive role turns a neutral button's label red, never a filled one's")
         func destructiveRoleColoursOnlyNeutralLabels() {
             #expect(DSButtonStyle.secondary
-                .regularForeground(isDestructive: true, tone: .neutral) == .buttonNegativeText)
+                .regularForeground(isDestructive: true, tone: .neutral) == .negativeLabel)
             #expect(DSButtonStyle.secondary
                 .regularForeground(isDestructive: false, tone: .neutral) == .regularChromeText)
             #expect(DSButtonStyle.primary.regularForeground(isDestructive: true, tone: .neutral) == .onAccent)
@@ -18,9 +18,9 @@
         @Test("a secondary button takes its tone's colour, and a destructive role overrides it")
         func secondaryToneColoursTheLabel() {
             #expect(DSButtonStyle.secondary
-                .regularForeground(isDestructive: false, tone: .accent) == .buttonAccentText)
+                .regularForeground(isDestructive: false, tone: .accent) == .accentLabel)
             #expect(DSButtonStyle.secondary
-                .regularForeground(isDestructive: true, tone: .accent) == .buttonNegativeText)
+                .regularForeground(isDestructive: true, tone: .accent) == .negativeLabel)
         }
     }
 #endif

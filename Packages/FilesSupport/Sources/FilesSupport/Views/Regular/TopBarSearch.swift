@@ -81,7 +81,7 @@ public struct TopBarSearch: View {
                     text.wrappedValue = $0
                 }
             ),
-            prompt: Text(prompt)
+            prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
                 .foregroundStyle(Color.regularChromeSecondary)
         )
         .textFieldStyle(.plain)

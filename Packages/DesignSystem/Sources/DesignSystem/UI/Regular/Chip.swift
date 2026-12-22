@@ -52,19 +52,19 @@ public struct DSChip: View {
 
         var text: Color {
             switch self {
-            case .green: .regularTagGreen
-            case .red: .regularTagRed
+            case .green: .positiveLabel
+            case .red: .negativeLabel
             case .gray: .regularTagGray
-            case .amber: .regularTagAmber
+            case .amber: .accentLabel
             }
         }
 
         var fill: Color {
             switch self {
-            case .green: .regularTagGreenFill
-            case .red: .regularTagRedFill
+            case .green: .positiveLabel.opacity(.opacityFaint)
+            case .red: .negativeLabel.opacity(.opacityFaint)
             case .gray: .regularTagGrayFill
-            case .amber: .regularTagAmberFill
+            case .amber: .accentLabel.opacity(.opacityFaint)
             }
         }
     }

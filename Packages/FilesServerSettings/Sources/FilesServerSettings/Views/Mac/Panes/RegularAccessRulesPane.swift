@@ -122,6 +122,7 @@ public struct RegularAccessRulesPane: View {
                 }
             }
             .frame(width: Metrics.permissionWidth)
+            .popupsMatchFields()
             Toggle(L10n.AccessRules.recursive, isOn: $store[isRecursiveOf: rule.id])
                 .toggleStyle(.regularCheckbox)
                 .fixedSize()
