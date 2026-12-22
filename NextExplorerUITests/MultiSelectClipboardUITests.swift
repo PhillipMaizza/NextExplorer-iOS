@@ -51,12 +51,12 @@
             beginSelecting(in: browse)
 
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
-            XCTAssertFalse(browse.selectionActionsMenu.exists, "With nothing selected the bar offers nothing")
+            XCTAssertFalse(browse.bulkDeleteButton.exists, "With nothing selected the bar offers nothing")
             browse.row(Fixture.file).tap()
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             browse.row(Fixture.nextFile).tap()
 
-            openSelectionActions(in: browse, until: browse.bulkDeleteButton)
+            XCTAssertTrue(browse.bulkDeleteButton.waitToAppear())
             XCTAssertTrue(
                 browse.offlineSelectionButton.isEnabled(within: UITestTimeout.standard),
                 "A selection enables Available Offline"
@@ -80,7 +80,7 @@
             browse.row(Fixture.file).tap()
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             browse.row(Fixture.nextFile).tap()
-            openSelectionActions(in: browse, until: browse.bulkDeleteButton)
+            XCTAssertTrue(browse.bulkDeleteButton.waitToAppear())
             browse.bulkDeleteButton.tap()
             XCTAssertTrue(browse.deleteConfirmButton.waitToAppear())
             browse.deleteConfirmButton.tap()

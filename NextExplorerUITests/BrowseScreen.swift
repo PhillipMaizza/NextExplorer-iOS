@@ -158,10 +158,6 @@ struct BrowseScreen {
         app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
-    var selectionActionsMenu: XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@", L10n.Common.more)).element(boundBy: 0)
-    }
-
     var offlineSelectionButton: XCUIElement {
         app.buttons[L10n.Browse.actionAvailableOffline].firstMatch
     }

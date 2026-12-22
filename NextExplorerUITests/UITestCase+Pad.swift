@@ -32,18 +32,5 @@ enum UITestDevice {
             XCTAssertTrue(browse.selectMenuItem.waitToAppear(file: file, line: line))
             browse.selectMenuItem.tap()
         }
-
-        func openSelectionActions(
-            in browse: BrowseScreen,
-            until sentinel: XCUIElement,
-            file: StaticString = #filePath,
-            line: UInt = #line
-        ) {
-            if UITestDevice.isPad {
-                XCTAssertTrue(sentinel.waitToAppear(file: file, line: line))
-            } else {
-                openMenu({ browse.selectionActionsMenu.tap() }, until: sentinel, file: file, line: line)
-            }
-        }
     }
 #endif
