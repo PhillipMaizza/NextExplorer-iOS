@@ -107,8 +107,8 @@ public struct TwoFactorView: View {
             DSNote(L10n.TwoFactor.enrollIntro, kind: .info)
             QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
                 .frame(maxWidth: .infinity)
-            LabeledField(L10n.TwoFactor.keyLabel, uppercased: false) {
-                DSCopyField(value: setup.secret, isCopied: false) { PlatformPasteboard.copySecret(setup.secret) }
+            LabeledField(L10n.TwoFactor.keyLabel) {
+                CopyField(setup.secret) { PlatformPasteboard.copySecret(setup.secret) }
             }
             DSCodeBoxes(
                 code: $store.code.sending(\.codeChanged),
@@ -168,7 +168,7 @@ public struct TwoFactorView: View {
     private func passwordPrompt(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSNote(prompt.action.message, kind: prompt.action.noteKind)
-            LabeledField(L10n.TwoFactor.passwordField, uppercased: false) {
+            LabeledField(L10n.TwoFactor.passwordField) {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
                     text: $store.promptPassword,

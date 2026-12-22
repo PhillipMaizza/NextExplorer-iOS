@@ -95,17 +95,13 @@ extension APIToken {
 private struct APITokenIssuedSheet: View {
     let issued: IssuedAPIToken
     let onDone: () -> Void
-    @State private var isCopied = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                     Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
-                    DSCopyField(value: issued.secret, isCopied: isCopied) {
-                        PlatformPasteboard.copySecret(issued.secret)
-                        isCopied = true
-                    }
+                    CopyField(issued.secret) { PlatformPasteboard.copySecret(issued.secret) }
                     DSButton(L10n.ApiTokens.issuedDone, style: .primary, action: onDone)
                         .formActionAlignment()
                 }

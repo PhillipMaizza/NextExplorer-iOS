@@ -132,7 +132,7 @@ public struct ServerDetailsView: View {
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Metrics.fieldSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             content()
         }
         .frame(maxWidth: .infinity, alignment: .leading)

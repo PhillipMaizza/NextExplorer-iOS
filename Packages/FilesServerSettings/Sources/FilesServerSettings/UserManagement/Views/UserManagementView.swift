@@ -136,18 +136,16 @@ public struct UserManagementView: View {
 /// row shared by the user management sheets and the detail Profile tab.
 struct LabeledField<Content: View>: View {
     let title: String
-    var isUppercased = true
     @ViewBuilder let content: Content
 
-    init(_ title: String, uppercased: Bool = true, @ViewBuilder content: () -> Content) {
+    init(_ title: String, @ViewBuilder content: () -> Content) {
         self.title = title
-        isUppercased = uppercased
         self.content = content()
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(title, uppercased: isUppercased)
+            DSFieldLabel(title)
             content
         }
         .environment(\.hasOuterFieldLabel, true)

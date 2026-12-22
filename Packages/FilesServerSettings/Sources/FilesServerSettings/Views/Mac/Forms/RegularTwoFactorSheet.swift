@@ -126,17 +126,36 @@ public struct RegularTwoFactorSheet: View {
             ) { store.send(.confirmButtonTapped) }
         case let .showingRecoveryCodes(codes):
             let text = codes.joined(separator: "\n")
-            HStack(spacing: .space8) {
-                Spacer()
-                Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
-                    .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
-                ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
-                    .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
-                Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneButtonTapped) }
-                    .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
-                    .keyboardShortcut(.defaultAction)
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: .space8) {
+                    copyAndShareButtons(text)
+                    recoveryDoneButton()
+                }
+                .frame(maxWidth: .infinity, alignment: .trailing)
+                VStack(spacing: .space8) {
+                    HStack(spacing: .space8) { copyAndShareButtons(text, maxWidth: .infinity) }
+                    recoveryDoneButton(maxWidth: .infinity)
+                }
             }
         }
+    }
+
+    @ViewBuilder
+    private func copyAndShareButtons(_ text: String, maxWidth: CGFloat? = nil) -> some View {
+        Button { PlatformPasteboard.copySecret(text) } label: {
+            Text(L10n.TwoFactor.copyCodesButton).frame(maxWidth: maxWidth)
+        }
+        .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+        ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton).frame(maxWidth: maxWidth) }
+            .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+    }
+
+    private func recoveryDoneButton(maxWidth: CGFloat? = nil) -> some View {
+        Button { store.send(.recoveryCodesDoneButtonTapped) } label: {
+            Text(L10n.TwoFactor.recoveryDoneButton).frame(maxWidth: maxWidth)
+        }
+        .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
+        .keyboardShortcut(.defaultAction)
     }
 
     private func statusBox(_ status: TwoFactorFeature.Phase.Status) -> some View {

@@ -36,16 +36,13 @@ public struct DSFieldContainer<Content: View>: View {
 }
 
 /// The label above a form field or section, small, semibold, `secondaryDS`, so every
-/// labelled field and section across the app reads the same. Uppercased by default for
-/// section headers; pass `uppercased: false` for a form whose labels would otherwise shout.
+/// labelled field and section across the app reads the same.
 public struct DSFieldLabel: View {
     private let text: String
-    private let isUppercased: Bool
     @Environment(\.isGroupedListNativeForm) private var isNativeForm
 
-    public init(_ text: String, uppercased: Bool = true) {
+    public init(_ text: String) {
         self.text = text
-        isUppercased = uppercased
     }
 
     public var body: some View {
@@ -62,7 +59,6 @@ public struct DSFieldLabel: View {
         } else {
             Text(text)
                 .type(.body3(.semibold), style: .secondary)
-                .textCase(isUppercased ? .uppercase : nil)
         }
     }
 }
@@ -176,21 +172,17 @@ public extension EnvironmentValues {
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space16) {
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Folder name")
+                DSFieldSection("Folder name") {
                     DSTextField("Folder name", text: $name)
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Label")
+                DSFieldSection("Label") {
                     DSTextField("Label", text: $filled)
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Search")
+                DSFieldSection("Search") {
                     DSTextField("Search", text: $name, focused: $isFocused)
                         .task { isFocused = true }
                 }
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSFieldLabel("Password")
+                DSFieldSection("Password") {
                     DSSecureField("Password", text: $secret)
                 }
             }

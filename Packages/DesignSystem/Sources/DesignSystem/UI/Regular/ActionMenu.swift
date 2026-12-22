@@ -61,6 +61,7 @@ public struct ActionMenuRow: View {
     let icon: Image
     var accessory = ActionMenuAccessory.none
     var isDestructive = false
+    @Environment(\.isEnabled) private var isEnabled
     @State private var isHovered = false
     public init(
         _ title: String,
@@ -83,13 +84,13 @@ public struct ActionMenuRow: View {
                 .scaledToFit()
                 .regularSquare(Metrics.rowIconSize)
                 .foregroundStyle(labelColor)
-                .regularDisabledDim()
+                .opacity(isEnabled ? 1 : .opacityMuted)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(title)
                     .type(Self.titleType)
                     .foregroundStyle(labelColor)
                     .lineLimit(1)
-                    .regularDisabledDim()
+                    .opacity(isEnabled ? 1 : .opacityMuted)
                 if let subtitle {
                     Text(subtitle)
                         .type(.caption(.regular), style: .secondary)
@@ -104,14 +105,14 @@ public struct ActionMenuRow: View {
             case let .shortcut(keys):
                 Text(keys)
                     .type(.body3(.regular), style: .secondary)
-                    .regularDisabledDim()
+                    .opacity(isEnabled ? 1 : .opacityMuted)
             case .submenu:
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
                     .regularSquare(Metrics.chevronSize)
                     .foregroundStyle(Color.regularChromeSecondary)
-                    .regularDisabledDim()
+                    .opacity(isEnabled ? 1 : .opacityMuted)
             }
         }
         .regularContextMenuRow(isHighlighted: isHovered)
@@ -161,7 +162,7 @@ public struct ActionMenuButton: View {
         Button(action: close) {
             ActionMenuRow(title, subtitle: subtitle, icon: icon, accessory: accessory, isDestructive: isDestructive)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .containerValue(\.regularActionMenuItem, ActionMenuItem(title: title, icon: icon, action: action))
     }
 

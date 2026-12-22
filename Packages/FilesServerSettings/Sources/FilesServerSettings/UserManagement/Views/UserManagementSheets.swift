@@ -29,7 +29,7 @@ struct CreateUserSheet: View {
                     if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
                     }
-                    LabeledField(L10n.UserManagement.createEmailField, uppercased: false) {
+                    LabeledField(L10n.UserManagement.createEmailField) {
                         DSTextField(
                             L10n.UserManagement.createEmailPlaceholder,
                             text: $store.createEmail,
@@ -39,7 +39,7 @@ struct CreateUserSheet: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(L10n.UserManagement.createUsernameField, uppercased: false) {
+                    LabeledField(L10n.UserManagement.createUsernameField) {
                         DSTextField(
                             L10n.UserManagement.createUsernamePlaceholder,
                             text: $store.createUsername,
@@ -48,7 +48,7 @@ struct CreateUserSheet: View {
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(L10n.Common.password, uppercased: false) {
+                    LabeledField(L10n.Common.password) {
                         DSSecureField(
                             L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.createPassword,
@@ -109,7 +109,7 @@ struct SetPasswordSheet: View {
                     )
                     .type(.body3(.regular), style: .secondary)
 
-                    LabeledField(L10n.UserManagement.setPasswordNewField, uppercased: false) {
+                    LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
                             L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
                             text: $store.newPassword,

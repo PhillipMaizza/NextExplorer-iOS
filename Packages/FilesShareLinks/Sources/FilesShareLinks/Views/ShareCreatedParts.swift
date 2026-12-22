@@ -47,7 +47,7 @@ struct ShareRecipientList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             VStack(spacing: .space12) {
                 if recipients.isEmpty {
                     row(name: audienceTitle) {
@@ -81,7 +81,7 @@ struct ShareRecipientList: View {
 
 #Preview("Created parts") {
     VStack(spacing: .space12) {
-        DSCopyField(value: "https://files.example.com/share/abc123", isCopied: false, onCopy: {})
+        CopyField("https://files.example.com/share/abc123") {}
         HStack(spacing: .space12) {
             ShareFactTile(icon: IconKit.calendar, label: "Expires", value: "24 Dec 2026", detail: "18:01, in 7 days")
             ShareFactTile(icon: IconKit.lock, label: "Access", value: "Can download", detail: "Open and download.")

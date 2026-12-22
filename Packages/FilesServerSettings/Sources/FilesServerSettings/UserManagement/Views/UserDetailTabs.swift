@@ -17,7 +17,7 @@ struct ProfileTabView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionGeneralInfo) {
-                LabeledField(L10n.UserDetail.profileDisplayNameField, uppercased: false) {
+                LabeledField(L10n.UserDetail.profileDisplayNameField) {
                     DSTextField(
                         L10n.UserDetail.profileDisplayNamePlaceholder,
                         text: $store.editDisplayName
@@ -25,7 +25,7 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(L10n.UserDetail.profileUsernameField, uppercased: false) {
+                LabeledField(L10n.UserDetail.profileUsernameField) {
                     DSTextField(
                         L10n.UserDetail.profileUsernamePlaceholder,
                         text: $store.editUsername,
@@ -35,7 +35,7 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(L10n.UserDetail.profileEmailField, uppercased: false) {
+                LabeledField(L10n.UserDetail.profileEmailField) {
                     DSTextField(
                         L10n.UserDetail.profileEmailPlaceholder,
                         text: $store.editEmail,

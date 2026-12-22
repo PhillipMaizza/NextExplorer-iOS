@@ -4,14 +4,7 @@ private enum Constants {
     static let calendarWidth: CGFloat = 280
     static let focusHaloWidth: CGFloat = 3
     static let focusHaloOpacity: Double = 0.32
-    static let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-    static var phoneShape: RoundedRectangle {
-        if #available(iOS 26.0, *) {
-            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-        } else {
-            shape
-        }
-    }
+    static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
 }
 
 public enum FieldSize: Sendable {
@@ -27,6 +20,15 @@ public enum FieldSize: Sendable {
         case .flexible: nil
         case .touch: .xxLarge
         }
+    }
+
+    var shape: RoundedRectangle {
+        let radius: CGFloat = switch self {
+        case .regular, .flexible: .radiusControl
+        case .compact: .radiusSmall
+        case .touch: if #available(iOS 26.0, *) { .radiusMedium } else { .radiusControl }
+        }
+        return RoundedRectangle(cornerRadius: radius, style: .continuous)
     }
 
     var verticalPadding: CGFloat {
@@ -115,7 +117,7 @@ extension View {
         VStack(alignment: .leading, spacing: .space8) {
             alignmentGuide(VerticalAlignment.center) { $0[VerticalAlignment.center] }
             if let error {
-                DSNote(error, kind: .error, surface: .text)
+                DSNote(error, kind: .error)
                     .contentTransition(.opacity)
                     .regularDialogReveal()
             }
@@ -126,7 +128,7 @@ extension View {
 
 public extension View {
     func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
-        let shape = size == .touch ? Constants.phoneShape : Constants.shape
+        let shape = size.shape
         return invalidFieldMark(isShown: isInvalid, trailing: .space12)
             .tint(Color.accent)
             .padding(.vertical, size.verticalPadding)

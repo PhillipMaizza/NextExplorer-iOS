@@ -2,9 +2,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let boxHeight: CGFloat = 42
-    static let compactBoxIconSize: CGFloat = 14
-    static let copiedHold: Duration = .milliseconds(1500)
     static let optionMinHeight: CGFloat = 46
     static let optionIcon: CGFloat = ActionMenuMetrics.iconSize
 }
@@ -31,85 +28,6 @@ public struct DialogField<Content: View>: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-}
-
-public struct CopyBox: View {
-    let value: String
-    var icon: Image?
-    @Environment(\.regularInsetFill) private var fill
-    @State private var isCopied = false
-    var isProminent = false
-    var isMonospaced = false
-    var copyTitle = L10n.Common.copy
-    var copiedTitle = L10n.Common.copied
-    var isSecret = false
-
-    public init(
-        _ value: String,
-        icon: Image? = nil,
-        isProminent: Bool = false,
-        isMonospaced: Bool = false,
-        copyTitle: String = L10n.Common.copy,
-        copiedTitle: String = L10n.Common.copied,
-        isSecret: Bool = false
-    ) {
-        self.value = value
-        self.icon = icon
-        self.isProminent = isProminent
-        self.isMonospaced = isMonospaced
-        self.copyTitle = copyTitle
-        self.copiedTitle = copiedTitle
-        self.isSecret = isSecret
-    }
-
-    public var body: some View {
-        HStack(spacing: .space8) {
-            if let icon {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .frame(
-                        width: isProminent ? .size16 : Metrics.compactBoxIconSize,
-                        height: isProminent ? .size16 : Metrics.compactBoxIconSize
-                    )
-                    .foregroundStyle(Color.secondaryText)
-                    .accessibilityHidden(true)
-            }
-            Text(value)
-                .type(isProminent ? .body1(.regular) : .body2(.regular))
-                .monospaced(isMonospaced)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .textSelection(.enabled)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .environment(\.layoutDirection, .leftToRight)
-            Button {
-                if isSecret {
-                    PlatformPasteboard.copySecret(value)
-                } else {
-                    PlatformPasteboard.copy(value)
-                }
-                withAnimation(DSMotion.listDiff) { isCopied = true }
-            } label: {
-                (isCopied ? IconKit.checkmark : IconKit.copy)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .size16, height: .size16)
-                    .accessibilityLabel(isCopied ? copiedTitle : copyTitle)
-            }
-            .buttonStyle(.regularDS(isCopied ? .success : (isProminent ? .secondary : .primary), size: .small))
-            .fixedSize()
-        }
-        .padding(.leading, isProminent ? .space16 : .space12)
-        .padding(.trailing, .space8)
-        .regularMinHeight(points: isProminent ? .size48 : Metrics.boxHeight)
-        .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(fill))
-        .onChange(of: value) { isCopied = false }
-        .task(id: isCopied) {
-            guard isCopied, await (try? DSMotion.waitForStep(Metrics.copiedHold)) != nil else { return }
-            withAnimation(DSMotion.listDiff) { isCopied = false }
-        }
     }
 }
 
@@ -141,32 +59,49 @@ public struct ToggleOption<Detail: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: .zero) {
-            HStack(spacing: .space12) {
-                if let icon {
-                    HStack(spacing: .space8) {
-                        iconView(icon)
-                        titleBlock
-                    }
-                } else {
-                    titleBlock
+        Group {
+            if isDetailTrailing, isOn.wrappedValue {
+                ViewThatFits(in: .horizontal) {
+                    row(hasTrailingDetail: true)
+                    rowWithDetailBelow
                 }
-                if isDetailTrailing, isOn.wrappedValue {
-                    detail()
-                        .fixedSize()
-                }
-                Toggle(title, isOn: isOn)
-                    .labelsHidden()
-                    .toggleStyle(.regularSwitch)
-            }
-            .regularMinHeight(points: Metrics.optionMinHeight)
-            if !isDetailTrailing, isOn.wrappedValue {
-                detail()
-                    .padding(.bottom, .space12)
+            } else if isOn.wrappedValue {
+                rowWithDetailBelow
+            } else {
+                row(hasTrailingDetail: false)
             }
         }
         .padding(.horizontal, .space16)
         .clipped()
+    }
+
+    private var rowWithDetailBelow: some View {
+        VStack(alignment: .leading, spacing: .zero) {
+            row(hasTrailingDetail: false)
+            detail()
+                .padding(.bottom, .space12)
+        }
+    }
+
+    private func row(hasTrailingDetail: Bool) -> some View {
+        HStack(spacing: .space12) {
+            if let icon {
+                HStack(spacing: .space8) {
+                    iconView(icon)
+                    titleBlock
+                }
+            } else {
+                titleBlock
+            }
+            if hasTrailingDetail {
+                detail()
+                    .fixedSize()
+            }
+            Toggle(title, isOn: isOn)
+                .labelsHidden()
+                .toggleStyle(.regularSwitch)
+        }
+        .regularMinHeight(points: Metrics.optionMinHeight)
     }
 
     private func iconView(_ icon: Image) -> some View {
@@ -236,16 +171,16 @@ public extension ToggleOption where Detail == EmptyView {
 
 #Preview("Copy box") {
     VStack(spacing: .space16) {
-        CopyBox("https://cloud.example.com/share/toks5", icon: IconKit.link, isProminent: true)
-        CopyBox("https://cloud.example.com/share/k29fa", icon: IconKit.link)
-        CopyBox("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d", isMonospaced: true)
+        CopyField("https://cloud.example.com/share/toks5") {}
+        CopyField("https://cloud.example.com/share/k29fa", isCopied: true) {}
+        CopyField("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d") {}
     }
     .padding(.space24)
     .previewCanvasWidth(.sheet)
 }
 
 #Preview("Copy box in a sheet") {
-    CopyBox("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d", isProminent: true, isMonospaced: true)
+    CopyField("nxt_3f9a0c1e7b2d4a8f9c0e1d2b3a4f5e6d") {}
         .padding(.space24)
         .regularSheetSurface()
         .previewCanvasWidth(.sheet)

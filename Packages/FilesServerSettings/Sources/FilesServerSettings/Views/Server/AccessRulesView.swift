@@ -98,7 +98,7 @@ public struct AccessRulesView: View {
 
     private func pathField(_ rule: AccessRule) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(L10n.AccessRules.pathLabel, uppercased: false)
+            DSFieldLabel(L10n.AccessRules.pathLabel)
             DSTextField(
                 L10n.AccessRules.pathLabel,
                 text: $store[pathOf: rule.id],

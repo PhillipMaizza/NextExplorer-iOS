@@ -178,7 +178,7 @@ package struct PermissionsSheet: View {
     private var ownershipSection: some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
             VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.Permissions.fieldOwner, uppercased: false)
+                DSFieldLabel(L10n.Permissions.fieldOwner)
                 DSTextField(
                     L10n.Permissions.fieldOwner,
                     text: $store.ownerDraft.sending(\.ownerDraftChanged)
@@ -189,7 +189,7 @@ package struct PermissionsSheet: View {
             .environment(\.hasOuterFieldLabel, true)
 
             VStack(alignment: .leading, spacing: .space4) {
-                DSFieldLabel(L10n.Permissions.fieldGroup, uppercased: false)
+                DSFieldLabel(L10n.Permissions.fieldGroup)
                 DSTextField(
                     L10n.Permissions.fieldGroup,
                     text: $store.groupDraft.sending(\.groupDraftChanged)

@@ -78,22 +78,38 @@ public struct DSNote: View {
         self.action = actionTitle.map { ($0, action) }
     }
 
-    public var body: some View {
-        content
-            .frame(maxWidth: alignment == .center ? Constants.centeredMaxWidth : nil)
-            .padding(surface == .tinted ? .space12 : .zero)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(surface == .tinted ? kind.tint.opacity(.opacityTint) : .clear)
-            )
-            .accessibilityElement(children: action == nil ? .combine : .contain)
+    private enum ActionPlacement {
+        case trailing
+        case below
     }
 
-    private var isCentred: Bool { title == nil && action == nil }
+    public var body: some View {
+        Group {
+            if action == nil {
+                content(placement: .below)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    content(placement: .trailing)
+                    content(placement: .below)
+                }
+            }
+        }
+        .frame(maxWidth: alignment == .center ? Constants.centeredMaxWidth : nil)
+        .padding(surface == .tinted ? .space12 : .zero)
+        .background(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .fill(surface == .tinted ? kind.tint.opacity(.opacityTint) : .clear)
+        )
+        .accessibilityElement(children: action == nil ? .combine : .contain)
+    }
 
-    private var content: some View {
+    private func isCentred(_ placement: ActionPlacement) -> Bool {
+        placement == .trailing || (title == nil && action == nil)
+    }
+
+    private func content(placement: ActionPlacement) -> some View {
         HStack(
-            alignment: isCentred ? .center : .firstTextBaseline,
+            alignment: isCentred(placement) ? .center : .firstTextBaseline,
             spacing: .space8
         ) {
             if alignment == .leading, surface != .text {
@@ -110,13 +126,17 @@ public struct DSNote: View {
                 Text(text)
                     .type(.body3(.regular), style: textStyle)
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let action {
+                    .fixedSize(horizontal: placement == .trailing, vertical: true)
+                if let action, placement == .below {
                     actionButton(action).fixedSize()
                         .padding(.top, screen.usesPadDesign ? .space12 : .space4)
                 }
             }
-            .frame(maxWidth: alignment == .center ? nil : .infinity, alignment: .leading)
+            .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
+            if let action, placement == .trailing {
+                Spacer(minLength: .space8)
+                actionButton(action).fixedSize()
+            }
         }
         .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
     }

@@ -37,7 +37,7 @@ public struct ChangePasswordView: View {
                 }
 
                 if store.mode == .change {
-                    LabeledField(L10n.ChangePassword.fieldCurrentPassword, uppercased: false) {
+                    LabeledField(L10n.ChangePassword.fieldCurrentPassword) {
                         DSSecureField(
                             L10n.ChangePassword.fieldCurrentPassword,
                             text: $store.currentPassword.sending(\.currentPasswordChanged),
@@ -48,7 +48,7 @@ public struct ChangePasswordView: View {
                 }
 
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                    LabeledField(L10n.ChangePassword.fieldNewPasswordLabel, uppercased: false) {
+                    LabeledField(L10n.ChangePassword.fieldNewPasswordLabel) {
                         DSSecureField(
                             L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength),
                             text: $store.newPassword.sending(\.newPasswordChanged),
@@ -56,7 +56,7 @@ public struct ChangePasswordView: View {
                         )
                         .textContentType(.newPassword)
                     }
-                    LabeledField(L10n.ChangePassword.fieldConfirmPasswordLabel, uppercased: false) {
+                    LabeledField(L10n.ChangePassword.fieldConfirmPasswordLabel) {
                         DSSecureField(
                             L10n.ChangePassword.fieldConfirmPassword,
                             text: $store.confirmPassword.sending(\.confirmPasswordChanged),

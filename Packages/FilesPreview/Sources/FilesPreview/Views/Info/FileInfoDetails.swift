@@ -86,7 +86,7 @@ struct FileInfoDetails: View {
 
             if let usage, usage.isMeaningful {
                 card {
-                    DSFieldLabel(L10n.FileInfo.sectionServerDisk, uppercased: false)
+                    DSFieldLabel(L10n.FileInfo.sectionServerDisk)
                     DSUsageBar(fraction: usage.fraction)
                         .padding(.vertical, .space4)
                     Text(L10n.FileInfo.diskFreeOf(

@@ -191,7 +191,7 @@ struct LoginCredentialsPage: View {
 
     private func labeled(_ label: String, @ViewBuilder field: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(label, uppercased: false)
+            DSFieldLabel(label)
                 .accessibilityHidden(true)
             field()
         }

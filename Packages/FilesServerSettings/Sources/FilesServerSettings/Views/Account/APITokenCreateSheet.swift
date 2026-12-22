@@ -21,7 +21,7 @@ struct APITokenCreateSheet: View {
                     if !store.isPasswordRequired {
                         noPasswordWarning
                     }
-                    LabeledField(L10n.ApiTokens.fieldName, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldName) {
                         DSTextField(
                             L10n.ApiTokens.fieldName,
                             text: $store.createName,
@@ -31,13 +31,13 @@ struct APITokenCreateSheet: View {
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
                         .onSubmit { store.send(.createSubmitted) }
                     }
-                    LabeledField(L10n.ApiTokens.fieldAccess, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldAccess) {
                         DSSegmentedControl(options: APIToken.Scope.allCases, selection: $store.createScope) { $0.title }
                     }
                     if store.createScope == .write {
                         DSNote(L10n.ApiTokens.scopeWriteWarning, kind: .warning)
                     }
-                    LabeledField(L10n.ApiTokens.fieldExpiry, uppercased: false) {
+                    LabeledField(L10n.ApiTokens.fieldExpiry) {
                         ChoiceRowList(
                             items: APITokensFeature.Expiry.allCases,
                             title: \.title,
@@ -47,7 +47,7 @@ struct APITokenCreateSheet: View {
                         .dsCard()
                     }
                     if store.isPasswordRequired {
-                        LabeledField(L10n.ApiTokens.fieldPassword, uppercased: false) {
+                        LabeledField(L10n.ApiTokens.fieldPassword) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
                                 text: $store.createPassword,

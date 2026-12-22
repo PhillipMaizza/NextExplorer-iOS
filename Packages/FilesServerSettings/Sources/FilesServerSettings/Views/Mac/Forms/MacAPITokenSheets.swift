@@ -107,14 +107,11 @@ struct RegularAPITokenIssuedSheet: View {
             onCancel: {},
             onConfirm: onDone
         ) {
-            CopyBox(
+            CopyField(
                 issued.secret,
-                isProminent: true,
-                isMonospaced: true,
-                copyTitle: L10n.ApiTokens.copyToken,
-                copiedTitle: L10n.ApiTokens.copiedToken,
-                isSecret: true
-            )
+                copyLabel: L10n.ApiTokens.copyToken,
+                copiedLabel: L10n.ApiTokens.copiedToken
+            ) { PlatformPasteboard.copySecret(issued.secret) }
         }
         .interactiveDismissDisabled()
     }

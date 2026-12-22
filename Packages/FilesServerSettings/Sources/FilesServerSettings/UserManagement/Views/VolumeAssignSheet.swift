@@ -35,14 +35,14 @@ struct VolumeAssignSheet: View {
                         DSNote(error, kind: .error)
                     }
 
-                    LabeledField(L10n.UserDetail.volumeSheetLabelField, uppercased: false) {
+                    LabeledField(L10n.UserDetail.volumeSheetLabelField) {
                         DSTextField(L10n.UserDetail.volumeSheetLabelPlaceholder, text: $store.volumeLabel)
                             .autocorrectionDisabled()
                             .onSubmit { store.send(.volumeSubmitButtonTapped) }
                     }
 
                     VStack(alignment: .leading, spacing: .space4) {
-                        DSFieldLabel(L10n.UserDetail.volumeSheetAccessMode, uppercased: false)
+                        DSFieldLabel(L10n.UserDetail.volumeSheetAccessMode)
                         DSSegmentedControl(
                             options: ShareAccessMode.allCases,
                             selection: $store.volumeAccessMode,
@@ -51,7 +51,7 @@ struct VolumeAssignSheet: View {
                     }
 
                     VStack(alignment: .leading, spacing: .space4) {
-                        DSFieldLabel(L10n.UserDetail.volumeSheetDirectory, uppercased: false)
+                        DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
                         if sheet.isEditing {
                             Text(sheet.selectedPath)
                                 .type(.body2(.regular))

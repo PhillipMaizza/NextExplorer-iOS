@@ -130,7 +130,7 @@ struct ShareDirectLinkRow: View {
                     )
                 }
                 ZStack {
-                    CopyBox(link.absoluteString, icon: share.outlineIcon)
+                    CopyField(link.absoluteString) { PlatformPasteboard.copy(link.absoluteString) }
                         .id(link)
                         .transition(.opacity)
                 }

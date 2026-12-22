@@ -82,7 +82,7 @@ public struct FFmpegSettingsView: View {
 
     private func pathField(title: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             DSTextField(title, text: text, prompt: Text(placeholder))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()

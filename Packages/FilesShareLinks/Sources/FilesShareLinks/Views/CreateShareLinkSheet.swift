@@ -197,14 +197,14 @@ public struct CreateShareLinkSheet: View {
 
     private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-            DSFieldLabel(title, uppercased: false)
+            DSFieldLabel(title)
             content()
         }
         .environment(\.hasOuterFieldLabel, true)
     }
 
     private func linkField(value: String, field: CopiedField) -> some View {
-        DSCopyField(value: value, isCopied: store.copied == field) {
+        CopyField(value, isCopied: store.copied == field) {
             store.send(.copyButtonTapped(field), animation: DSMotion.quickFade)
         }
     }
