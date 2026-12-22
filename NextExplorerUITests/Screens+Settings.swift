@@ -105,7 +105,10 @@ struct APITokensScreen {
     }
 
     var issuedDoneButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.issuedDone].firstMatch
+        app.buttons.matching(NSPredicate(
+            format: "label IN %@",
+            [L10n.ApiTokens.issuedDone, L10n.Common.done]
+        )).firstMatch
     }
 
     func token(named name: String) -> XCUIElement {

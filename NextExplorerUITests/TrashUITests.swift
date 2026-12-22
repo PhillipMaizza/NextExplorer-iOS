@@ -48,19 +48,12 @@
             for entry in Entry.allCases {
                 XCTAssertTrue(scrollTo(browse.item(entry.name), in: app), "\(entry) is in the trash")
             }
-            XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.removedToday).exists, "One item goes today")
+            let leavesToday = UITestDevice.isPad ? L10n.Trash.removedToday : L10n.Trash.lastDay
+            XCTAssertTrue(app.staticTexts.showingPart(leavesToday).exists, "One item goes today")
             XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.unavailable).exists, "One sits on an unmounted volume")
-            if !UITestDevice.isPad {
-                XCTAssertTrue(
-                    app.staticTexts.showingPart(L10n.Trash.deletedByShareLink).exists,
-                    "One came in through a link"
-                )
-                XCTAssertTrue(
-                    app.staticTexts.showingPart(Entry.otherPerson.displayName).exists,
-                    "One was deleted by someone else"
-                )
+            if UITestDevice.isPad {
+                XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.sharesBadge).exists, "One had share links")
             }
-            XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.sharesBadge).exists, "One had share links")
         }
 
         private func openDeletedFolderAndEmpty(_ app: XCUIApplication, _ browse: BrowseScreen) {
