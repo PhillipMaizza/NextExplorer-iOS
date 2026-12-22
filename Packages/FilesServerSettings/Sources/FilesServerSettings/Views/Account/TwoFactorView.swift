@@ -34,7 +34,7 @@ public struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    DSSpinner().frame(maxWidth: .infinity)
+                    PageSpinner()
                 case let .failed(message):
                     EmptyGuide(title: L10n.TwoFactor.navigationTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
@@ -83,8 +83,9 @@ public struct TwoFactorView: View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSNote(
                 L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                kind: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .warning : .success,
-                title: L10n.TwoFactor.onTitle
+                kind: .success,
+                title: L10n.TwoFactor.onTitle,
+                messageStyle: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .custom(.attention) : nil
             )
             errorCard
             if let prompt = store.passwordPrompt {
@@ -131,7 +132,7 @@ public struct TwoFactorView: View {
             Button(L10n.Common.cancel) {
                 store.send(.cancelSetupButtonTapped)
             }
-            .buttonStyle(.ds(.tertiary, width: .full))
+            .buttonStyle(.ds(.ghost, width: .full))
             .formActionAlignment()
         }
     }
@@ -191,7 +192,7 @@ public struct TwoFactorView: View {
             Button(L10n.Common.cancel) {
                 store.send(.passwordPromptCancelled)
             }
-            .buttonStyle(.ds(.tertiary, width: .full))
+            .buttonStyle(.ds(.ghost, width: .full))
             .formActionAlignment()
         }
     }

@@ -86,6 +86,7 @@ public struct ServerDetailsFeature {
         case logoPicked(Data)
         case logoPickFailed
         case updateButtonTapped
+        case discardButtonTapped
         case saveResponse(Result<Branding, FilesClientError>)
     }
 
@@ -194,6 +195,12 @@ public struct ServerDetailsFeature {
 
             case .logoPickFailed:
                 state.errorMessage = L10n.ServerDetails.logoErrorTooLarge
+                return .none
+
+            case .discardButtonTapped:
+                state.nameDraft = state.branding.appName
+                state.pendingLogoData = nil
+                state.errorMessage = nil
                 return .none
 
             case .updateButtonTapped:

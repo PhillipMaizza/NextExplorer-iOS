@@ -229,4 +229,67 @@ struct AccessRulesFeatureTests {
         await store.send(.settingsResponse(.success(SystemSettings(accessRules: [rule("a", "/x")]))))
         await store.send(.settingsResponse(.failure(.offline)))
     }
+
+    @Test("Saving in the sheet sends all rules with the edited one and closes it")
+    func savingInTheSheetSendsEveryRule() async {
+        let first = rule("1", TestFolder.docs), second = rule("2", TestFolder.work)
+        var edited = second
+        edited.permission = .hidden
+        let sent = LockIsolated<[[AccessRule]]>([])
+        let store = makeStore(loadedState([first, second]), update: { rules in
+            sent.withValue { $0.append(rules) }
+            return rules
+        })
+
+        await store.send(.ruleTapped("missing"))
+        await store.send(.ruleTapped(second.id)) { $0.editor = .init(editing: second) }
+        await store.send(.editor(.presented(.permissionSelected(.hidden)))) { $0.editor?.rule.permission = .hidden }
+        await store.send(.editor(.presented(.saveButtonTapped))) { $0.editor?.phase = .saving }
+        await store.receive(.editor(.presented(.delegate(.save(edited))))) { $0.phase = .saving }
+        await store.receive(\.saveResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = [first, edited]
+            $0.drafts = [first, edited]
+            $0.editor = nil
+        }
+        await store.receive(.delegate(.saved))
+        #expect(sent.value == [[first, edited]])
+    }
+
+    @Test("A rule removed in the sheet stays in the list when the server refuses")
+    func aRefusedRemovalKeepsTheRule() async {
+        let only = rule("1", TestFolder.docs)
+        let store = makeStore(loadedState([only]), update: { [adminOnly] _ in throw adminOnly })
+
+        await store.send(.ruleTapped(only.id)) { $0.editor = .init(editing: only) }
+        await store.send(.editor(.presented(.removeButtonTapped))) { $0.editor?.phase = .confirmingRemoval }
+        await store.send(.editor(.presented(.removeConfirmed))) { $0.editor?.phase = .saving }
+        await store.receive(.editor(.presented(.delegate(.remove(only.id))))) { $0.phase = .saving }
+        await store.receive(\.saveResponse.failure) { $0.phase = .loaded }
+        await store.receive(.editor(.presented(.saveFailed(adminOnly.userMessage)))) {
+            $0.editor?.phase = .failed(adminOnly.userMessage)
+        }
+        #expect(store.state.drafts == [only])
+        await store.send(.editor(.dismiss)) { $0.editor = nil }
+    }
+
+    @Test("Add rule opens an empty sheet, and none opens while a save runs")
+    func addingOpensAnEmptySheet() async {
+        let store = makeStore(loadedState())
+        await store.send(.newRuleButtonTapped) { $0.editor = .init(newRuleID: UUID(0).uuidString) }
+
+        var saving = loadedState([rule("1", TestFolder.docs)])
+        saving.phase = .saving
+        let busy = makeStore(saving)
+        await busy.send(.newRuleButtonTapped)
+        await busy.send(.ruleTapped("1"))
+    }
+
+    @Test("No rule can be added before the server's rules are known: saving would replace them all")
+    func addingWaitsForTheFirstLoad() async {
+        var state = loadedState()
+        state.loaded = nil
+        let store = makeStore(state)
+        await store.send(.newRuleButtonTapped)
+    }
 }

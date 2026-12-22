@@ -34,8 +34,8 @@ public struct VersionedFilesView: View {
             isRefreshing: store.isReloading,
             onAppear: { store.send(.onAppear) }
         ) {
+            searchField
             summary
-            filtersCard
             filesList
             pager
         }
@@ -47,25 +47,27 @@ public struct VersionedFilesView: View {
     @ViewBuilder
     private var summary: some View {
         if let page = store.page {
-            DSNote(L10n.VersionedFiles.summary(
+            Text(L10n.VersionedFiles.summary(
                 page.total,
                 page.totalVersions,
                 ServerSettingsFormat.bytes(page.totalBytes)
-            ), kind: .warning)
+            ))
+            .type(.body3(.regular), style: .secondary)
         }
     }
 
-    @ViewBuilder
-    private var filtersCard: some View {
-        DSTextField(
-            L10n.Common.search,
-            text: $store.filter.query.sending(\.queryChanged),
-            prompt: Text(L10n.VersionedFiles.searchPlaceholder)
+    private var searchField: some View {
+        FilterSearchField(
+            prompt: L10n.VersionedFiles.searchPlaceholder,
+            query: $store.filter.query.sending(\.queryChanged),
+            isNarrowed: store.filter.isNarrowed,
+            onSubmit: { store.send(.searchSubmitted) },
+            filters: { filterCards }
         )
-        .textInputAutocapitalization(.never)
-        .autocorrectionDisabled()
-        .submitLabel(.search)
-        .onSubmit { store.send(.searchSubmitted) }
+    }
+
+    @ViewBuilder
+    private var filterCards: some View {
         if let zones = store.page?.zones, !zones.isEmpty {
             Card(L10n.VersionedFiles.zone) {
                 ChoiceMenuRow(

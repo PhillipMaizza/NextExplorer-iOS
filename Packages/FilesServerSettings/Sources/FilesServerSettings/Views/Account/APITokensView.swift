@@ -76,7 +76,7 @@ public struct APITokensView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    DSSpinner().frame(maxWidth: .infinity)
+                    PageSpinner()
                 case let .failed(message):
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
@@ -128,12 +128,8 @@ public struct APITokensView: View {
                     .padding(.top, .space4)
             }
         } else {
-            ForEach(store.tokens) { token in
-                APITokenRow(token: token, now: store.now) {
-                    store.send(.renameButtonTapped(token))
-                } onRevoke: {
-                    store.send(.revokeButtonTapped(token))
-                }
+            DividedCardList(items: store.tokens, dividerInset: APITokenRow.textInset) { token in
+                APITokenRow(token: token, now: store.now) { store.send(.tokenTapped(token)) }
             }
         }
         if store.hasReachedLimit {
@@ -144,14 +140,15 @@ public struct APITokensView: View {
 }
 
 private struct APITokenRow: View {
+    static let textInset: CGFloat = .size36 + .space12
+
     let token: APIToken
     let now: Date
-    let onRename: () -> Void
-    let onRevoke: () -> Void
+    let onTap: () -> Void
 
     var body: some View {
-        Card {
-            HStack(alignment: .center, spacing: .space12) {
+        Button(action: onTap) {
+            HStack(spacing: .space12) {
                 IconKit.key
                     .resizable()
                     .scaledToFit()
@@ -160,41 +157,27 @@ private struct APITokenRow: View {
                     .frame(width: .size36, height: .size36)
                     .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent.opacity(0.12)))
                     .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: .space4) {
-                    Text(token.name).type(.body2(.semibold), style: .primaryOnSurface)
-                    let status = token.status(now: now)
-                    DSChip(text: status.title, tone: status.tone, size: .small)
+                VStack(alignment: .leading, spacing: .space2) {
+                    HStack(spacing: .space8) {
+                        Text(token.name).type(.body2(.semibold), style: .primaryOnSurface)
+                        let status = token.status(now: now)
+                        if status != .active {
+                            DSChip(text: status.title, tone: status.tone, size: .small)
+                        }
+                    }
+                    Text(L10n.Shared.statusStep(token.scope.title, token.expiryLine(now: now))).type(
+                        .body3(.regular),
+                        style: .secondary
+                    )
                 }
-                Spacer(minLength: 0)
-                Menu {
-                    Button(L10n.ApiTokens.renameAction, action: onRename)
-                    Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
-                } label: {
-                    IconKit.moreOptions.foregroundStyle(Color.primaryDS)
-                        .frame(width: .size44, height: .size44)
-                        .background(Color.backgroundPrimary, in: Circle())
-                        .accessibilityLabel(L10n.ApiTokens.menuAccessibilityLabel(token.name))
-                }
+                Spacer(minLength: .zero)
+                DSChevron()
             }
-            Grid(alignment: .leading, horizontalSpacing: .space16, verticalSpacing: .space12) {
-                GridRow {
-                    detailCell(L10n.ApiTokens.fieldAccess, token.scope.title)
-                    detailCell(L10n.ApiTokens.fieldExpiry, token.expiresValue)
-                }
-                GridRow {
-                    detailCell(L10n.ApiTokens.fieldCreated, token.createdValue)
-                    detailCell(L10n.ApiTokens.fieldLastUsed, token.lastUsedValue)
-                }
-            }
+            .padding(.vertical, .space12)
+            .contentShape(Rectangle())
         }
-    }
-
-    private func detailCell(_ title: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: .space4) {
-            Text(title).type(.body3(.regular), style: .secondary)
-            Text(value).type(.body2(.regular), style: .primaryOnSurface)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityElement(children: .combine)
     }
 }
 

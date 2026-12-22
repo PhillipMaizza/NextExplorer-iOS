@@ -82,7 +82,9 @@ public struct ServerToolsView: View {
         FirstLoadGate(isLoading: store.phase == .loading) {
             ScrollView {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                    if let message = store.phase.errorMessage {
+                    if store.isUnavailable {
+                        AdminOnlyGuide(message: L10n.ServerTools.unavailable)
+                    } else if let message = store.phase.errorMessage {
                         EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                             EmptyGuideTile(icon: IconKit.error, tone: .negative)
                         } detail: {

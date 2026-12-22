@@ -111,6 +111,20 @@ struct APITokensFeatureTests {
     }
 
     @Test
+    func tappingATokenOpensItsSheetAndRevokingItCloses() async {
+        let store = makeStore(tokens: [backup, nightly])
+
+        await store.send(.tokenTapped(nightly)) { $0.openTokenID = nightly.id }
+        #expect(store.state.openToken == nightly)
+        await store.send(.tokenClosed) { $0.openTokenID = nil }
+        await store.send(.tokenTapped(nightly)) { $0.openTokenID = nightly.id }
+        await store.send(.revokeResponse(.success(nightly.id))) {
+            $0.tokens = [backup]
+            $0.openTokenID = nil
+        }
+    }
+
+    @Test
     func anAccountWithNoTokensLoadsAnEmptyList() async {
         let store = makeStore(phase: .loading, tokens: [], list: { [] })
 

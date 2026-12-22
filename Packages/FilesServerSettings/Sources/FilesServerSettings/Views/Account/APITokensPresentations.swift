@@ -22,6 +22,29 @@ struct APITokensPresentations: ViewModifier {
             })) { issued in
                 APITokenIssuedSheet(issued: issued) { store.send(.issuedDismissed) }
             }
+            .dsSheet(item: .forwarding(store.openToken, to: {
+                if $0 == nil {
+                    store.send(.tokenClosed)
+                }
+            })) { token in
+                APITokenDetails(
+                    token: token,
+                    now: store.now,
+                    errorMessage: store.errorMessage,
+                    onRename: { store.send(.renameButtonTapped(token)) },
+                    onRevoke: { store.send(.revokeButtonTapped(token)) },
+                    onClose: { store.send(.tokenClosed) }
+                )
+                .modifier(APITokenChanges(store: store))
+            }
+    }
+}
+
+struct APITokenChanges: ViewModifier {
+    @Bindable var store: StoreOf<APITokensFeature>
+
+    func body(content: Content) -> some View {
+        content
             .dsSheet(isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })) {
                 APITokenRenameSheet(store: store)
             }

@@ -34,9 +34,9 @@ public struct UploadSettingsView: View {
 
             Card {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-                    Stepper(
+                    LargeTextStepper(
                         value: $store.chunkSizeMiB.sending(\.chunkSizeChanged),
-                        in: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB
+                        range: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB
                     ) {
                         HStack {
                             Text(L10n.UploadSettings.chunkSize).type(.body2(.regular), style: .primaryOnSurface)
@@ -62,18 +62,15 @@ public struct UploadSettingsView: View {
                     isOn: $store.form.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
                 )
             }
-
-            DSSaveButton(
-                L10n.UploadSettings.saveButton,
-                isSaving: store.form.isSaving,
-                isDirty: store.isDirty,
-                isEnabled: store.isSaveEnabled
-            ) {
-                store.send(.saveButtonTapped)
-            }
-            .padding(.top, .space4)
-            .formActionAlignment()
         }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.UploadSettings.saveButton,
+            isSaving: store.form.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
     }
 }
 

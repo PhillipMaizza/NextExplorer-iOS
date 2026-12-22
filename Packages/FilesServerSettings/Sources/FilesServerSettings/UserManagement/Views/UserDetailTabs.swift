@@ -240,6 +240,7 @@ struct VolumesTabView: View {
                     .padding(.vertical, .space8)
                 } else {
                     ForEach(store.volumes) { volume in
+                        if volume.id != store.volumes.first?.id { Divider() }
                         volumeRow(volume)
                     }
                 }
@@ -256,30 +257,30 @@ struct VolumesTabView: View {
 
     private func volumeRow(_ volume: UserVolume) -> some View {
         HStack(spacing: .space12) {
-            IconKit.folder
-                .resizable().scaledToFit()
-                .foregroundStyle(Color.secondaryDS)
-                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+            FolderTile(size: .size32)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(volume.label).type(.body2(.semibold), style: .primaryOnSurface).lineLimit(1)
                 Text(volume.path).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.middle)
+                AccessModeBadge(mode: volume.accessMode)
+                    .padding(.top, .space4)
             }
             Spacer(minLength: .space8)
-            AccessModeBadge(mode: volume.accessMode)
-            Button { store.send(.editVolumeButtonTapped(volume)) } label: {
-                IconKit.rename.resizable().scaledToFit()
+            Menu {
+                Button { store.send(.editVolumeButtonTapped(volume)) } label: {
+                    Label { Text(L10n.Common.edit) } icon: { IconKit.rename }
+                }
+                .tint(Color.primaryDS)
+                Button(role: .destructive) { store.send(.removeVolumeButtonTapped(volume)) } label: {
+                    Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+                }
+                .tint(Color.red)
+            } label: {
+                IconKit.ellipsis
                     .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                    .frame(width: .size44, height: .size44)
+                    .contentShape(Rectangle())
             }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
-            Button { store.send(.removeVolumeButtonTapped(volume)) } label: {
-                IconKit.delete.resizable().scaledToFit()
-                    .foregroundStyle(Color.negative)
-                    .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
+            .accessibilityLabel(L10n.ApiTokens.menuAccessibilityLabel(volume.label))
         }
         .padding(.vertical, .space8)
     }

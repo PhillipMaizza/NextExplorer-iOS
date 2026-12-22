@@ -1,10 +1,12 @@
 import ClientCertificateFeature
 import ComposableArchitecture
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesServerSettings
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -185,6 +187,29 @@ struct AccountSecurityFeatureTests {
             $0.passwordStatus = .present
             $0.changePassword = nil
         }
+    }
+
+    @Test
+    func aChangedPasswordGoesBackWithAMessageOnThePhoneOnly() async {
+        var state = makeState(password: .present)
+        state.changePassword = ChangePasswordFeature.State(serverURL: serverURL, mode: .change)
+        let store = makeStore(state: state)
+
+        guard Device.isPhone else {
+            await store.send(.changePassword(.presented(.delegate(.passwordChanged))))
+            return
+        }
+        await store.send(.changePassword(.presented(.delegate(.passwordChanged)))) {
+            $0.changePassword = nil
+            $0.passwordToast = DSToastNotice(L10n.UserManagement.toastPasswordUpdated, after: nil)
+        }
+        await store.send(.passwordToastDismissed) { $0.passwordToast = nil }
+    }
+
+    @Test
+    func onlyAnInstalledCertificateHasANameForItsRow() {
+        #expect(makeState(certificate: .installed(summary)).clientCertificateName == summary.subject)
+        #expect(makeState(certificate: .empty).clientCertificateName == nil)
     }
 
     @Test

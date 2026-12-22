@@ -55,17 +55,16 @@ public struct SearchIndexSettingsView: View {
                 onAdd: { store.send(.addPathButtonTapped) },
                 onToggle: { store.send(.pathToggled($0)) }
             )
-
-            SettingsSaveRow(
-                saveTitle: L10n.SearchIndexSettings.saveButton,
-                discardTitle: L10n.SearchIndexSettings.discardButton,
-                isSaving: store.isSaving,
-                isSaveEnabled: store.isSaveEnabled,
-                isDirty: store.isDirty,
-                onSave: { store.send(.saveButtonTapped) },
-                onDiscard: { store.send(.discardButtonTapped) }
-            )
         }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.SearchIndexSettings.saveButton,
+            discardTitle: L10n.SearchIndexSettings.discardButton,
+            isSaving: store.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
     }
 }
 

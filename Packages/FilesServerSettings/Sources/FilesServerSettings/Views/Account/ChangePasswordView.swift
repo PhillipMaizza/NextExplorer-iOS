@@ -27,13 +27,8 @@ public struct ChangePasswordView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.groupSpacing) {
-                DSNote(store.mode.intro, kind: .info)
-
                 if let error = store.errorMessage {
                     DSNote(error, kind: .error)
-                }
-                if store.hasSucceeded {
-                    DSNote(L10n.ChangePassword.success, kind: .success)
                 }
 
                 if store.mode == .change {
@@ -81,6 +76,11 @@ public struct ChangePasswordView: View {
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(store.mode.title)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: store.mode.title, message: store.mode.intro)
+            }
+        }
         .scrollDismissesKeyboard(.interactively)
     }
 

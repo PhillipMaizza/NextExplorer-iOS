@@ -20,6 +20,7 @@ public struct AccessRulesFeature {
         public var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
+        @Presents var editor: AccessRuleEditorFeature.State?
 
         init(serverURL: URL) {
             self.serverURL = serverURL
@@ -64,7 +65,11 @@ public struct AccessRulesFeature {
         case addRuleButtonTapped
         case removeRule(id: AccessRule.ID)
         case saveButtonTapped
+        case discardButtonTapped
         case saveResponse(Result<[AccessRule], FilesClientError>)
+        case ruleTapped(AccessRule.ID)
+        case newRuleButtonTapped
+        case editor(PresentationAction<AccessRuleEditorFeature.Action>)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
@@ -140,29 +145,50 @@ public struct AccessRulesFeature {
                 state.errorMessage = nil
                 return .none
 
+            case .discardButtonTapped:
+                state.drafts = IdentifiedArray(uniqueElements: state.loaded ?? [])
+                state.errorMessage = nil
+                return .none
+
             case .saveButtonTapped:
                 guard state.isSaveEnabled else { return .none }
-                state.phase = .saving
-                state.errorMessage = nil
-                let serverURL = state.serverURL
-                let rules = state.drafts.elements.filter { !$0.isBlank }
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.saveResponse(apiResult {
-                        try await filesClient.updateAccessRules(serverURL, rules)
-                    }))
-                }
-                .cancellable(id: CancelID.save, cancelInFlight: true)
-                .merge(with: .cancel(id: CancelID.load))
+                return save(state.drafts, in: &state)
+
+            case let .ruleTapped(id):
+                guard !state.isSaving, let rule = state.drafts[id: id] else { return .none }
+                state.editor = AccessRuleEditorFeature.State(editing: rule)
+                return .none
+
+            case .newRuleButtonTapped:
+                guard !state.isSaving, state.loaded != nil else { return .none }
+                state.editor = AccessRuleEditorFeature.State(newRuleID: uuid().uuidString)
+                return .none
+
+            case let .editor(.presented(.delegate(.save(rule)))):
+                var rules = state.drafts
+                rules.updateOrAppend(rule)
+                return save(rules, in: &state)
+
+            case let .editor(.presented(.delegate(.remove(id)))):
+                var rules = state.drafts
+                rules.remove(id: id)
+                return save(rules, in: &state)
+
+            case .editor:
+                return .none
 
             case let .saveResponse(.success(rules)):
                 state.phase = .loaded
                 state.loaded = rules
                 state.drafts = IdentifiedArrayOf.firstWins(rules)
+                state.editor = nil
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error)):
                 state.phase = .loaded
+                if state.editor != nil {
+                    return .send(.editor(.presented(.saveFailed(error.userMessage))))
+                }
                 state.errorMessage = error.userMessage
                 return .none
 
@@ -170,6 +196,24 @@ public struct AccessRulesFeature {
                 return .none
             }
         }
+        .ifLet(\.$editor, action: \.editor) {
+            AccessRuleEditorFeature()
+        }
+    }
+
+    private func save(_ rules: IdentifiedArrayOf<AccessRule>, in state: inout State) -> Effect<Action> {
+        state.phase = .saving
+        state.errorMessage = nil
+        let serverURL = state.serverURL
+        let filledRules = rules.elements.filter { !$0.isBlank }
+        let filesClient = filesClient
+        return .run { send in
+            try await send(.saveResponse(apiResult {
+                try await filesClient.updateAccessRules(serverURL, filledRules)
+            }))
+        }
+        .cancellable(id: CancelID.save, cancelInFlight: true)
+        .merge(with: .cancel(id: CancelID.load))
     }
 }
 

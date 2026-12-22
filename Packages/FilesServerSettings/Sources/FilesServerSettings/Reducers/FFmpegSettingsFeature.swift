@@ -68,6 +68,7 @@ public struct FFmpegSettingsFeature {
         case ffmpegPathChanged(String)
         case ffprobePathChanged(String)
         case saveButtonTapped
+        case discardButtonTapped
         case saveResponse(Result<FFmpegSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -128,6 +129,10 @@ public struct FFmpegSettingsFeature {
 
             case let .ffprobePathChanged(path):
                 state.form.edit { $0.ffprobePath = path }
+                return .none
+
+            case .discardButtonTapped:
+                state.form.discard()
                 return .none
 
             case .saveButtonTapped:

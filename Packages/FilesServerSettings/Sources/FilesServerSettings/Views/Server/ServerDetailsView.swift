@@ -42,23 +42,20 @@ public struct ServerDetailsView: View {
                 if let error = store.errorMessage {
                     DSNote(error, kind: .error)
                 }
-
-                DSSaveButton(
-                    L10n.ServerDetails.updateButton,
-                    isSaving: store.isSaving,
-                    isDirty: store.isDirty,
-                    isEnabled: store.isSaveEnabled
-                ) {
-                    store.send(.updateButtonTapped)
-                }
-                .padding(.top, .space4)
-                .formActionAlignment()
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
             .padding(.bottom, Metrics.contentSpacing)
         }
         .backgroundGradient(bottomEdge: .faded)
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.ServerDetails.updateButton,
+            isSaving: store.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.updateButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
         .navigationTitle(L10n.Settings.rowBranding)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)

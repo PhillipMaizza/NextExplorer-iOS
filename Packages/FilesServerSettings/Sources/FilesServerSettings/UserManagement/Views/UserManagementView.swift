@@ -31,6 +31,7 @@ public struct UserManagementView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
@@ -136,16 +137,38 @@ public struct UserManagementView: View {
 /// row shared by the user management sheets and the detail Profile tab.
 struct LabeledField<Content: View>: View {
     let title: String
+    let help: String?
     @ViewBuilder let content: Content
+    @State private var isHelpShown = false
 
-    init(_ title: String, @ViewBuilder content: () -> Content) {
+    init(_ title: String, help: String? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
+        self.help = help
         self.content = content()
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space4) {
-            DSFieldLabel(title)
+            if let help {
+                Button { isHelpShown = true } label: {
+                    HStack(spacing: .space4) {
+                        DSFieldLabel(title)
+                        IconKit.help
+                            .iconFrame(.iconXSmall)
+                            .foregroundStyle(Color.secondaryText)
+                    }
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityHint(help)
+                .popover(isPresented: $isHelpShown) {
+                    Text(help)
+                        .type(.body3(.regular), style: .primaryOnSurface)
+                        .padding(.space16)
+                        .presentationCompactAdaptation(.popover)
+                }
+            } else {
+                DSFieldLabel(title)
+            }
             content
         }
         .environment(\.hasOuterFieldLabel, true)

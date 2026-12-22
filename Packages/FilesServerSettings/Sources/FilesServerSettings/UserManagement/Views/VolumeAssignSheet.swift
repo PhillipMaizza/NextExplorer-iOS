@@ -86,19 +86,22 @@ struct VolumeAssignSheet: View {
 
     private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
         HStack(spacing: .space8) {
-            Text(listing.current).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.head)
-            Spacer()
             if let parent = listing.parent {
                 Button {
                     store.send(.volumeBrowseRequested(parent))
                 } label: {
-                    IconKit.levelUp.resizable().scaledToFit()
-                        .foregroundStyle(Color.accentText)
+                    IconKit.back.resizable().scaledToFit()
+                        .foregroundStyle(Color.primaryDS)
                         .frame(width: .size12, height: .size12)
+                        .dsMinimumHitTarget()
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.UserDetail.directoryPickerGoUp)
             }
+            Text(listing.current)
+                .type(.body3(.semibold), style: .primaryOnSurface)
+                .lineLimit(1)
+                .truncationMode(.head)
         }
     }
 
@@ -109,10 +112,15 @@ struct VolumeAssignSheet: View {
                 Button {
                     store.send(.volumePathSelected(directory.path))
                 } label: {
-                    rowLabel(directory.name, isSelected: selectedPath == directory.path, icon: IconKit.folder)
+                    HStack(spacing: .space8) {
+                        rowLabel(directory.name)
+                        Spacer(minLength: .space8)
+                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
+                    }
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
-                Spacer()
+                .accessibilityAddTraits(selectedPath == directory.path ? .isSelected : [])
                 Button {
                     store.send(.volumeBrowseRequested(directory.path))
                 } label: {
@@ -144,15 +152,10 @@ struct VolumeAssignSheet: View {
                 } label: {
                     let isSelected = selectedPath == listing.current
                     HStack(spacing: .space8) {
-                        Text(L10n.UserDetail.directoryPickerUseThis)
-                            .type(.body3(.regular), style: isSelected ? .link : .primaryOnSurface)
-                            .lineLimit(1)
+                        rowLabel(L10n.UserDetail.directoryPickerUseThis)
                         Spacer(minLength: .space8)
-                        IconKit.checkmark.resizable().scaledToFit()
-                            .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
-                            .frame(width: .size12, height: .size12)
+                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                     }
-                    .padding(.vertical, .space12)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
@@ -166,13 +169,11 @@ struct VolumeAssignSheet: View {
         .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.backgroundSecondary))
     }
 
-    private func rowLabel(_ text: String, isSelected: Bool, icon: Image) -> some View {
+    private func rowLabel(_ text: String) -> some View {
         HStack(spacing: .space8) {
-            icon.resizable().scaledToFit()
-                .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
-                .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+            FolderTile(size: .size24)
             Text(text)
-                .type(.body3(.regular), style: isSelected ? .link : .primaryOnSurface)
+                .type(.body3(.regular), style: .primaryOnSurface)
                 .lineLimit(1)
         }
         .padding(.vertical, .space12)

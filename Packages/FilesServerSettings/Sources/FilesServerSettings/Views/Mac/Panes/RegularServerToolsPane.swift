@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesSupport
+import Localization
 import SwiftUI
 
 /// The Server tools pane: the optional programs the server found, read only.
@@ -14,8 +15,8 @@ public struct RegularServerToolsPane: View {
 
     public var body: some View {
         RegularAdminPane(
-            isUnavailable: false,
-            unavailableMessage: "",
+            isUnavailable: store.isUnavailable,
+            unavailableMessage: L10n.ServerTools.unavailable,
             failureMessage: store.phase.errorMessage,
             isLoadingFirstTime: store.phase == .loading,
             onAppear: { store.send(.onAppear) }

@@ -16,6 +16,7 @@ private typealias Metrics = UserDetailMetrics
 struct UserDetailView: View {
     let hasVolumesTab: Bool
     @Bindable var store: StoreOf<UserDetailFeature>
+    @State private var isNameScrolledAway = false
 
     private var tabs: [UserDetailFeature.DetailTab] {
         hasVolumesTab ? UserDetailFeature.DetailTab.allCases : [.profile, .security]
@@ -49,7 +50,12 @@ struct UserDetailView: View {
             .padding(.vertical, Metrics.contentSpacing)
         }
         .backgroundGradient(bottomEdge: .faded)
-        .navigationTitle(store.user.displayLabel)
+        .onScrollGeometryChange(for: Bool.self) {
+            $0.contentOffset.y + $0.contentInsets.top > .size48
+        } action: { _, isScrolledAway in
+            withAnimation(DSMotion.quickFade) { isNameScrolledAway = isScrolledAway }
+        }
+        .navigationTitle(isNameScrolledAway ? store.user.displayLabel : "")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if store.tab == .volumes {

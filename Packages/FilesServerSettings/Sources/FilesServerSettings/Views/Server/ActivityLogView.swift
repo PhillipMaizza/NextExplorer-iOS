@@ -54,13 +54,23 @@ public struct ActivityLogView: View {
             errorMessage: store.bannerError,
             isLoadingFirstTime: store.phase == .loading && store.events.isEmpty,
             isBusy: store.isSavingSettings,
+            onRefresh: { store.send(.refreshButtonTapped) },
+            isRefreshing: store.phase == .loading,
             onAppear: { store.send(.onAppear) }
         ) {
             settingsCard
-            filtersCard
+            searchField
             eventsCard
             clearButton
         }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.ActivityLog.saveButton,
+            isSaving: store.isSavingSettings,
+            isSaveEnabled: store.isSaveSettingsEnabled,
+            isDirty: store.isSettingsDirty,
+            onSave: { store.send(.saveSettingsButtonTapped) },
+            onDiscard: { store.send(.discardSettingsButtonTapped) }
+        ))
         .activityLogClearAlert(store)
     }
 
@@ -89,20 +99,21 @@ public struct ActivityLogView: View {
                     DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
                 }
             }
-            DSSaveButton(
-                L10n.ActivityLog.saveButton,
-                isSaving: store.isSavingSettings,
-                isDirty: store.isSettingsDirty,
-                isEnabled: store.isSaveSettingsEnabled
-            ) {
-                store.send(.saveSettingsButtonTapped)
-            }
-            .formActionAlignment()
         }
     }
 
+    private var searchField: some View {
+        FilterSearchField(
+            prompt: L10n.ActivityLog.searchPlaceholder,
+            query: $store.filter.query.sending(\.queryChanged),
+            isNarrowed: store.filter.isNarrowed,
+            onSubmit: { store.send(.searchSubmitted) },
+            filters: { filterCards }
+        )
+    }
+
     @ViewBuilder
-    private var filtersCard: some View {
+    private var filterCards: some View {
         Card(L10n.ActivityLog.filterAction) {
             ChoiceMenuRow(
                 selection: $store.filter.action.sending(\.actionFilterChanged),
@@ -122,24 +133,6 @@ public struct ActivityLogView: View {
                 edges: .both,
                 onSelect: { store.send(.outcomeFilterChanged($0)) }
             )
-        }
-        Card {
-            DSTextField(
-                L10n.Common.search,
-                text: $store.filter.query.sending(\.queryChanged),
-                prompt: Text(L10n.ActivityLog.searchPlaceholder)
-            )
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            .submitLabel(.search)
-            .onSubmit { store.send(.searchSubmitted) }
-            Button {
-                store.send(.refreshButtonTapped)
-            } label: {
-                DSButtonLabel(L10n.ActivityLog.refresh, icon: IconKit.retry)
-            }
-            .buttonStyle(.ds(.secondary, width: .full))
-            .formActionAlignment()
         }
     }
 
@@ -173,20 +166,35 @@ public struct ActivityLogView: View {
         }
     }
 
+    private func eventTitle(_ event: ActivityEvent) -> some View {
+        HStack(alignment: .firstTextBaseline) {
+            Text(ActivityActionLabel.title(for: event.action))
+                .type(.body2(.semibold), style: .primaryOnSurface)
+            if event.outcome == .refused {
+                RefusedTag()
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func eventDate(_ event: ActivityEvent) -> some View {
+        if let date = event.date {
+            Text(ServerSettingsFormat.dateAndTime(date))
+                .type(.body3(.regular), style: .tertiary)
+        }
+    }
+
     private func eventRow(_ event: ActivityEvent) -> some View {
         VStack(alignment: .leading, spacing: .space4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(ActivityActionLabel.title(for: event.action))
-                    .type(.body2(.semibold), style: .primaryOnSurface)
-                if event.outcome == .refused {
-                    RefusedTag()
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .firstTextBaseline) {
+                    eventTitle(event)
+                    Spacer(minLength: ServerSettingsMetrics.rowSpacing)
+                    eventDate(event)
                 }
-                Spacer(minLength: ServerSettingsMetrics.rowSpacing)
-                if let date = event.date {
-                    Text(ServerSettingsFormat.dateAndTime(date))
-                        .type(.body3(.regular), style: .tertiary)
-                        .lineLimit(1)
-                        .fixedSize()
+                VStack(alignment: .leading, spacing: .space4) {
+                    eventTitle(event)
+                    eventDate(event)
                 }
             }
             if let actor = event.actor {

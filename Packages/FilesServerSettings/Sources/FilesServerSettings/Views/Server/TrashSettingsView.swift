@@ -25,9 +25,16 @@ public struct TrashSettingsView: View {
         ) {
             trashCard
             versionsCard
-            saveRow
             zonesSection
         }
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.TrashSettings.saveButton,
+            isSaving: store.isSaving,
+            isSaveEnabled: store.isSaveEnabled,
+            isDirty: store.isDirty,
+            onSave: { store.send(.saveButtonTapped) },
+            onDiscard: { store.send(.discardButtonTapped) }
+        ))
     }
 
     // MARK: Trash
@@ -122,27 +129,6 @@ public struct TrashSettingsView: View {
             Text(L10n.TrashSettings.versionsEnvironmentNote).type(.body3(.regular), style: .tertiary)
             Text(L10n.TrashSettings.sharedSpace).type(.body3(.regular), style: .tertiary)
         }
-    }
-
-    private var saveRow: some View {
-        VStack(spacing: ServerSettingsMetrics.rowSpacing) {
-            DSSaveButton(
-                L10n.TrashSettings.saveButton,
-                isSaving: store.isSaving,
-                isDirty: store.isDirty,
-                isEnabled: store.isSaveEnabled
-            ) {
-                store.send(.saveButtonTapped)
-            }
-            if store.isDirty {
-                Button(L10n.TrashSettings.discardButton) {
-                    store.send(.discardButtonTapped)
-                }
-                .buttonStyle(.ds(.secondary, width: .full))
-            }
-        }
-        .padding(.top, .space4)
-        .formActionAlignment()
     }
 
     // MARK: Volumes

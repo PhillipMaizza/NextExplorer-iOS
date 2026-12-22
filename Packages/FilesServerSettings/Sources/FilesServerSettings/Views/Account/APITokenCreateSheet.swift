@@ -47,7 +47,7 @@ struct APITokenCreateSheet: View {
                         .dsCard()
                     }
                     if store.isPasswordRequired {
-                        LabeledField(L10n.ApiTokens.fieldPassword) {
+                        LabeledField(L10n.ApiTokens.fieldPassword, help: L10n.ApiTokens.passwordHint) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
                                 text: $store.createPassword,
@@ -55,7 +55,6 @@ struct APITokenCreateSheet: View {
                             )
                             .textContentType(.password)
                         }
-                        DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                     }
                     if let message = store.errorMessage {
                         DSNote(message, kind: .error)

@@ -47,6 +47,7 @@ public struct UploadSettingsFeature {
         case autoFallbackChanged(Bool)
         case chunkSizeChanged(Int)
         case saveButtonTapped
+        case discardButtonTapped
         case saveResponse(Result<UploadSettings, FilesClientError>)
         case delegate(Delegate)
 
@@ -100,6 +101,10 @@ public struct UploadSettingsFeature {
             case let .chunkSizeChanged(mib):
                 let clamped = min(max(mib, UploadSettings.minChunkSizeMiB), state.maxChunkSizeMiB)
                 state.form.edit { $0.chunkSizeBytes = clamped * UploadSettings.bytesPerMiB }
+                return .none
+
+            case .discardButtonTapped:
+                state.form.discard()
                 return .none
 
             case .saveButtonTapped:
