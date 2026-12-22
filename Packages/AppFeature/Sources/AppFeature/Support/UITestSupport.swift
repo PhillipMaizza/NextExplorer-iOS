@@ -41,6 +41,8 @@ import FilesSettings
     ///                                 simulator ignores `XCUIDevice` rotation; only foldables (and
     ///                                 media viewers) allow landscape, so elsewhere it is a no op.
     public enum UITestSupport {
+        static var referenceDate: Date { UITestEnvironment.fixedNow ?? Date() }
+
         static let pinnedFileName = UITestFixture.File.notes.name
         static let legacyDownloadName = "legacy-report.pdf"
 
@@ -92,7 +94,8 @@ import FilesSettings
             let metadata = Dictionary(uniqueKeysWithValues: files.map {
                 ($0.name, OfflineCopyMetadata(dateModified: $0.dateModified, size: $0.size))
             })
-            let folderSize = (MockBrowseTree.seed(now: Date())[folder.path] ?? []).reduce(Int64.zero) { $0 + $1.size }
+            let folderSize = (MockBrowseTree.seed(now: UITestSupport.referenceDate)[folder.path] ?? [])
+                .reduce(Int64.zero) { $0 + $1.size }
             let sizes = Dictionary(uniqueKeysWithValues: files.map { ($0.name, $0.size) })
                 .merging([folder.path: folderSize]) { $1 }
             var offline = OfflineFileStore.inMemory(localURLs: urls, copyMetadata: metadata)
@@ -377,7 +380,7 @@ import FilesSettings
         )
 
         static var rootItems: [FileItem] {
-            MockBrowseTree.seed(now: Date())[""] ?? []
+            MockBrowseTree.seed(now: UITestSupport.referenceDate)[""] ?? []
         }
     }
 #endif

@@ -7,6 +7,16 @@ public enum UITestEnvironment {
     public static let disableAnimationsKey = UITestLaunchKey.disableAnimations.rawValue
     static let on = UITestLaunchKey.on
 
+    public static let fixedNow: Date? = {
+        #if DEBUG
+            ProcessInfo.processInfo.environment["UITEST_NOW"]
+                .flatMap(TimeInterval.init)
+                .map(Date.init(timeIntervalSince1970:))
+        #else
+            nil
+        #endif
+    }()
+
     /// Whether this launch runs under the mocked XCUITest graph.
     public static let isActive: Bool = {
         #if DEBUG

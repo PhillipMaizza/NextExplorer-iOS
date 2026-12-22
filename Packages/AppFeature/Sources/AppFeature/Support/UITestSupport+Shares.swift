@@ -21,7 +21,7 @@
                     guard let index = list.firstIndex(where: { $0.id == shareID }) else {
                         throw notFound
                     }
-                    list[index] = list[index].applying(request, at: Date())
+                    list[index] = list[index].applying(request, at: UITestSupport.referenceDate)
                     return list[index]
                 }
             }

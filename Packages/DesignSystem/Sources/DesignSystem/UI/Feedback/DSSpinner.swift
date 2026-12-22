@@ -1,3 +1,4 @@
+import CoreModels
 import Localization
 import SwiftUI
 
@@ -63,7 +64,7 @@ public struct DSSpinner: View {
                 }
         }
         .frame(width: diameter, height: diameter)
-        .onAppear { isAnimating = true }
+        .onAppear { isAnimating = UITestEnvironment.fixedNow == nil }
         .accessibilityElement()
         .accessibilityLabel(accessibilityLabel)
         .accessibilityAddTraits(.updatesFrequently)
