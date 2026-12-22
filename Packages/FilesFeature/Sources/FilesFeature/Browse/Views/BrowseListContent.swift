@@ -78,7 +78,6 @@ struct BrowseListContent<Menu: View>: View {
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
-                BrowseOfflineFooter(dataSource: store.dataSource, isListRow: true)
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard, isListRow: true)
             }
             .listStyle(.insetGrouped)
@@ -161,7 +160,6 @@ struct BrowseGridContent<Menu: View>: View {
                 if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
                     BrowseSearchFooter(store: store, isRegular: isRegularLayout)
                 }
-                BrowseOfflineFooter(dataSource: store.dataSource)
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard)
             }
             .scrollDismissesKeyboard(.immediately)

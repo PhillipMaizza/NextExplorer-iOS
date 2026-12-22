@@ -15,8 +15,10 @@ struct BrowsePreviewCover: View {
     @Binding var shareTarget: FileItem?
     @Binding var isDestinationPickerOnScreen: Bool
 
-    /// Lifts a toast clear of the `previewChrome` bottom action bar.
-    private static let toolbarToastInset: CGFloat = .size56
+    private var playbackControlsInset: CGFloat {
+        let shown = galleryCurrentItemID.flatMap { store.items[id: $0] } ?? item
+        return shown.isStreamableMedia ? .size56 : .zero
+    }
 
     var body: some View {
         ZoomingPreview(
@@ -49,7 +51,7 @@ struct BrowsePreviewCover: View {
         .modifier(BrowseToasts(
             store: store,
             isInPreview: true,
-            extraBottomInset: Self.toolbarToastInset
+            extraBottomInset: playbackControlsInset
         ))
     }
 }

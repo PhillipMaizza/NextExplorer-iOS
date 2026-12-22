@@ -93,7 +93,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
         if let trash = actions.trash {
             ToolbarItem(placement: .topBarLeading) {
                 Button(action: trash) {
-                    IconKit.delete.foregroundStyle(Color.negative)
+                    IconKit.delete.foregroundStyle(Color.primaryDS)
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabelWithTooltip(L10n.Trash.title)
@@ -172,6 +172,7 @@ private struct SelectModeCancelButton: View {
                 action()
             }
         }
+        .padding(.horizontal, .space8)
         .buttonStyle(DSPressableButtonStyle())
     }
 }

@@ -80,7 +80,7 @@ struct FavoriteEditSheet: View {
 
         DSFieldSection(L10n.Favorites.editIconLabel) {
             DSNavigationRow(
-                title: store.iconStyleDraft.title,
+                title: L10n.ServerDetails.changeLogo,
                 icon: FavoriteIcon.symbol(for: store.iconDraft)
             ) {
                 store.send(.iconPickerOpened)

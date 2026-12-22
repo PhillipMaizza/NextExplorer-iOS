@@ -11,7 +11,6 @@ private enum Constants {
     static let fullOpacity: Double = 1.0
     static let nameLineLimit = 2
     static let badgeSpacing: CGFloat = .size6
-    static let offlineBadgeOpacity: Double = .opacityHalf
 }
 
 public struct FileRowView: View {
@@ -56,6 +55,7 @@ public struct FileRowView: View {
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.areSelectionIndicatorsShown) private var areSelectionIndicatorsShown
 
     /// `thumbnailFile` opts a caller with only a name/kind (a search hit, which carries no size or
@@ -147,10 +147,21 @@ public struct FileRowView: View {
         if let customSubtitle {
             return customSubtitle
         }
-        guard let dateModified else { return nil }
-        let dateText = dateFormat.string(from: dateModified, includeTime: shouldIncludeTime)
-        guard let size else { return dateText }
-        return "\(FileSizeFormat.string(size)) • \(dateText)"
+        return details?.onOneLine
+    }
+
+    private var details: FileRowDetails? {
+        dateModified.map {
+            FileRowDetails(
+                size: size.map(FileSizeFormat.string),
+                date: dateFormat.string(from: $0, includeTime: shouldIncludeTime)
+            )
+        }
+    }
+
+    private var wrappedSubtitle: String? {
+        guard dynamicTypeSize.isAccessibilitySize, customSubtitle == nil else { return nil }
+        return details?.onTwoLines
     }
 
     private var isHidden: Bool {
@@ -181,13 +192,21 @@ public struct FileRowView: View {
                     Text(displayName)
                         .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
                         .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
-                    nameBadges
+                    FileRowBadges(
+                        isLaunchFolder: isLaunchFolder,
+                        isAvailableOffline: isAvailableOffline,
+                        isFavorite: isFavorite
+                    )
                 }
                 if let subtitle {
-                    Text(subtitle)
-                        .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
-                        .lineLimit(shouldWrapText ? nil : 1)
-                        .lineSpacing(shouldWrapText ? .space4 : 0)
+                    if let wrappedSubtitle {
+                        ViewThatFits(in: .horizontal) {
+                            subtitleText(subtitle, lineLimit: 1)
+                            subtitleText(wrappedSubtitle, lineLimit: Constants.nameLineLimit)
+                        }
+                    } else {
+                        subtitleText(subtitle, lineLimit: shouldWrapText ? nil : 1)
+                    }
                 }
                 if let lineLabel {
                     Text(lineLabel)
@@ -223,47 +242,18 @@ public struct FileRowView: View {
         )
     }
 
-    @ViewBuilder
-    private var nameBadges: some View {
-        if isLaunchFolder {
-            IconKit.homeFill
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.accent)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .symbolEffect(.bounce, value: isLaunchFolder)
-                .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
-        }
-
-        if isAvailableOffline {
-            IconKit.downloadFill
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.tertiaryDS)
-                .opacity(Constants.offlineBadgeOpacity)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .symbolEffect(.bounce, value: isAvailableOffline)
-                .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel(L10n.Offline.badgeAvailable)
-        }
-
-        if isFavorite {
-            IconKit.starFill
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.accent)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .symbolEffect(.bounce, value: isFavorite)
-                .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel(L10n.Favorites.accessibilityBadge)
-        }
+    private func subtitleText(_ text: String, lineLimit: Int?) -> some View {
+        Text(text)
+            .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
+            .lineLimit(lineLimit)
+            .lineSpacing(shouldWrapText ? .space4 : 0)
     }
 
     @ViewBuilder
     private var leadingIcon: some View {
         if let customIcon {
-            FavoriteGlyph(icon: customIcon, tint: customIconTint, isFilled: isCustomIconFilled)
+            FolderTile(size: Constants.iconFrame, glyph: customIcon, tint: customIconTint ?? .accent)
+                .symbolVariant(isCustomIconFilled ? .fill : .none)
         } else if isEligibleForThumbnail, let serverURL, let itemID {
             ThumbnailImage(
                 serverURL: serverURL, path: itemID, signature: thumbnailSignature, fallbackIcon: IconKit.document,

@@ -57,3 +57,12 @@ extension BrowseFeature.State {
         )
     }
 }
+
+extension BrowseFeature.State {
+    func hasMoreActions(for item: FileItem) -> Bool {
+        guard !shouldShowDeviceContent else { return false }
+        let actions = actions(for: item)
+        return item.isDirectory || item.isHTML || isVersionsEnabled || canOpenInOfficeEditor(item)
+            || actions.canEditPermissions || actions.canCopy || actions.canCompress
+    }
+}

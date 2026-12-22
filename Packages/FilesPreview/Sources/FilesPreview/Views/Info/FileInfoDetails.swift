@@ -47,7 +47,7 @@ struct FileInfoDetails: View {
             case .facts:
                 facts
                 if metadata.directory == nil {
-                    card { row(L10n.FileInfo.rowLocation, metadata.path) }
+                    card { row(L10n.FileInfo.rowLocation, location) }
                 }
             case .phone:
                 card {
@@ -59,7 +59,7 @@ struct FileInfoDetails: View {
                     )
                     if metadata.directory == nil {
                         Divider()
-                        stackedValue(L10n.FileInfo.rowLocation, metadata.path)
+                        stackedValue(L10n.FileInfo.rowLocation, location)
                     }
                 }
             case .rows:
@@ -68,7 +68,7 @@ struct FileInfoDetails: View {
                     if metadata.directory == nil {
                         row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
                     }
-                    row(L10n.FileInfo.rowLocation, metadata.path)
+                    row(L10n.FileInfo.rowLocation, location)
                     row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
                     row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
                 }
@@ -76,8 +76,8 @@ struct FileInfoDetails: View {
 
             if let directory = metadata.directory {
                 card {
-                    row(L10n.FileInfo.rowFiles, "\(directory.fileCount)")
-                    row(L10n.FileInfo.rowFolders, "\(directory.dirCount)")
+                    row(L10n.FileInfo.rowFiles, directory.fileCount.formatted())
+                    row(L10n.FileInfo.rowFolders, directory.dirCount.formatted())
                     row(L10n.FileInfo.rowTotalSize, FileSizeFormat.string(directory.totalSize))
                     if directory.isTruncated {
                         Text(L10n.FileInfo.partialScan)
@@ -120,7 +120,7 @@ struct FileInfoDetails: View {
                         )
                     }
                     if let gps = image.gps {
-                        row(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                        row(L10n.FileInfo.rowCoordinates, String(format: "%.4f, %.4f", gps.lat, gps.lon))
                     }
                 }
             }
@@ -138,10 +138,14 @@ struct FileInfoDetails: View {
         }
     }
 
+    private var location: String {
+        InspectorLocation.trail(parent: (metadata.path as NSString).deletingLastPathComponent)
+    }
+
     private var sizeOrLocation: (String, String) {
         metadata.directory == nil
             ? (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-            : (L10n.FileInfo.rowLocation, metadata.path)
+            : (L10n.FileInfo.rowLocation, location)
     }
 
     private enum Layout { case facts, phone, rows }

@@ -100,10 +100,10 @@
                     Menu {
                         VersionActions(store: store, rights: rights, version: version)
                     } label: {
-                        IconKit.moreOptions
-                            .foregroundStyle(Color.primaryDS)
+                        IconKit.ellipsis
+                            .foregroundStyle(Color.secondaryDS)
                             .frame(width: .size44, height: .size44)
-                            .background(Color.backgroundPrimary, in: Circle())
+                            .contentShape(Rectangle())
                     }
                     .accessibilityLabel(L10n.FileInfo.versionActions)
                 }

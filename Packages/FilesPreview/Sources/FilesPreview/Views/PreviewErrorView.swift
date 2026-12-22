@@ -29,21 +29,27 @@ struct PreviewErrorView: View {
                 onRetry: onRetry
             )
         } else {
-            notice
+            #if os(iOS)
+                EmptyStateView(icon: IconKit.error, message: message, retry: onRetry)
+            #else
+                notice
+            #endif
         }
     }
 
-    private var notice: some View {
-        DSNote(
-            message,
-            kind: .error,
-            actionTitle: onRetry == nil ? nil : L10n.Common.retry,
-            actionStyle: .link,
-            action: { onRetry?() }
-        )
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .padding(.horizontal, .space16)
-    }
+    #if os(macOS)
+        private var notice: some View {
+            DSNote(
+                message,
+                kind: .error,
+                actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+                actionStyle: .link,
+                action: { onRetry?() }
+            )
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.horizontal, .space16)
+        }
+    #endif
 }
 
 #Preview("With retry") {

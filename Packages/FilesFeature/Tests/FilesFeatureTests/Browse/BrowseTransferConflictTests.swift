@@ -190,4 +190,15 @@ struct BrowseTransferConflictTests {
             clearsClipboard: false
         )
     }
+
+    @Test("One clash names the file, several are counted")
+    func conflictWording() {
+        let one = BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing])
+        #expect(one.title == L10n.Browse.transferConflictTitleOne(existing.name))
+        #expect(one.message == L10n.Browse.transferConflictMessageNamed)
+
+        let several = BrowseFeature.TransferConflict(retry: askRetry, collidingItems: [existing, incoming])
+        #expect(several.title == L10n.Browse.transferConflictTitle)
+        #expect(several.message == L10n.Browse.transferConflictMessageMany(2))
+    }
 }

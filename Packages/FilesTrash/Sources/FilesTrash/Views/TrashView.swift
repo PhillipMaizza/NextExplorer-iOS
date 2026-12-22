@@ -79,9 +79,7 @@ public struct TrashView: View {
             VStack(spacing: .space12) {
                 #if os(iOS)
                     ListGuideView(guide: .trash(retentionDays: store.retentionDays))
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxHeight: .infinity)
-                        .overlay(alignment: .top) {
+                        .safeAreaInset(edge: .top, spacing: .zero) {
                             footer
                                 .padding(.horizontal, .space16)
                         }

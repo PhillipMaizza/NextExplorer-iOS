@@ -56,6 +56,12 @@
         @State private var phase = Phase.loading
         @State private var pill: PageCount?
         @State private var attempt = PasswordAttempt.fresh
+        @State private var parseCount = 0
+
+        private struct ParseRequest: Equatable {
+            let fileURL: URL
+            let count: Int
+        }
 
         private enum Phase {
             case loading
@@ -100,12 +106,15 @@
                         }
                     }
                 case .failed:
-                    PreviewErrorView(message: L10n.EmptyState.loadFailed)
+                    PreviewErrorView(message: L10n.Archive.openFailed) {
+                        phase = .loading
+                        parseCount += 1
+                    }
                 }
             }
             .overlay(alignment: .topLeading) { pageLabel }
-            .background(Color(uiColor: .secondarySystemBackground))
-            .task(id: fileURL) {
+            .background(Color.backgroundPrimary)
+            .task(id: ParseRequest(fileURL: fileURL, count: parseCount)) {
                 let url = fileURL
                 let parsed = await Task.detached(priority: .userInitiated) {
                     PDFDocument(url: url).map(PDFDocumentBox.init)
@@ -232,7 +241,7 @@
             pdfView.autoScales = true
             pdfView.displaysPageBreaks = true
             pdfView.pageShadowsEnabled = true
-            pdfView.backgroundColor = .secondarySystemBackground
+            pdfView.backgroundColor = UIColor(Color.backgroundPrimary)
             view = pdfView
         }
     }

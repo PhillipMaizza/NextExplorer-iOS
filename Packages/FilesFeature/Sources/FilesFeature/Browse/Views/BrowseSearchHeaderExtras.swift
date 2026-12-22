@@ -23,6 +23,15 @@ struct BrowseSearchHeaderExtras: View {
             BrowseFilterChipRow(store: store)
                 .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
                 .padding(.bottom, isRegularLayout ? .space12 : .zero)
+            if !isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+                DSNote(
+                    L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)),
+                    kind: .warning
+                )
+                .padding(.horizontal, .space16)
+                .padding(.top, .space12)
+                .transition(.opacity)
+            }
             if isRegularLayout, store.isSearchFailedBannerShown {
                 FailureBanner(title: L10n.EmptyGuide.searchFailedBanner, inset: PaneInset.sectionHeader) {
                     store.send(.search(.searchRetryButtonTapped))

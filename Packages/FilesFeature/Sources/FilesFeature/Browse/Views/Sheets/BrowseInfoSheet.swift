@@ -30,19 +30,22 @@ struct BrowseInfoSheetContent: View {
     let serverURL: URL
     let account: String
     let versions: StoreOf<VersionsFeature>
+    let onRetry: () -> Void
     let onDismiss: () -> Void
     let onShowAllVersions: (FileItem) -> Void
 
     var body: some View {
         switch phase {
         case let .loading(item):
-            FileInfoLoadingSheet(item: item, onDismiss: onDismiss)
+            FileInfoLoadingSheet(item: item, serverURL: serverURL, onDismiss: onDismiss)
         case let .result(item):
             FileInfoSheet(
                 item: item,
                 metadata: metadata,
                 usage: usage,
                 errorMessage: errorMessage,
+                serverURL: serverURL,
+                onRetry: onRetry,
                 onDismiss: onDismiss
             ) {
                 #if os(iOS)
@@ -71,6 +74,7 @@ struct BrowseInfoSheetContent: View {
         serverURL: SampleServer.cloudURL,
         account: "",
         versions: Store(initialState: VersionsFeature.State()) { VersionsFeature() },
+        onRetry: {},
         onDismiss: {},
         onShowAllVersions: { _ in }
     )

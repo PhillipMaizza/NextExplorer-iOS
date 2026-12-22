@@ -259,7 +259,7 @@ struct FileInspector<More: View>: View {
                 InspectorRow(L10n.FileInfo.rowDateTaken, date(dateTaken))
             }
             if let gps = image.gps {
-                InspectorRow(L10n.FileInfo.rowLocation, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                InspectorRow(L10n.FileInfo.rowCoordinates, String(format: "%.4f, %.4f", gps.lat, gps.lon))
             }
         }
     }

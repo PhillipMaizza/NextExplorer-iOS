@@ -175,7 +175,7 @@ public struct ListingFailedGuide: View {
             #endif
             explanation(isCard: isCard)
             if isCard {
-                if message.firstMatch(of: ListingFailedVariant.statusCodePattern) != nil {
+                if showsCardDetails {
                     messageDetails
                 }
                 buttons(isCard: true)
@@ -204,14 +204,22 @@ public struct ListingFailedGuide: View {
         VStack(alignment: columnAlignment(isCard: isCard), spacing: .space8) {
             Text(variant.title)
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
-            Text(variant.body)
-                .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-                .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
+            Text(
+                variant == .other && isCard && !showsCardDetails
+                    ? L10n.EmptyGuide.listFailedOtherBodyShort
+                    : variant.body
+            )
+            .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
+            .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
             if variant.hasChecks {
                 checkList(isCard: isCard)
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var showsCardDetails: Bool {
+        variant != .folderMissing && message.firstMatch(of: ListingFailedVariant.statusCodePattern) != nil
     }
 
     private var status: GuideStatus? {

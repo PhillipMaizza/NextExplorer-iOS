@@ -59,7 +59,6 @@ struct EmptyFolderTile: View {
 }
 
 enum EmptyFolderMetrics {
-    static let compactMaxWidth: CGFloat = 360
     static let padMaxWidth: CGFloat = 560
     static let macMaxWidth: CGFloat = 400
     static let dropHintMaxWidth: CGFloat = 300

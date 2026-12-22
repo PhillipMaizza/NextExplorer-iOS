@@ -22,7 +22,6 @@ private enum Constants {
     static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 180
-    static let denseTextScale: CGFloat = 0.8
 }
 
 /// A folder in the grid: a roomy filled card with its glyph top leading, then the name and size,
@@ -75,7 +74,6 @@ struct FolderGridTile<Icon: View>: View {
                     Text(sizeText)
                         .type(.caption(.regular), style: .secondary)
                         .lineLimit(1)
-                        .minimumScaleFactor(size.isDense ? Constants.denseTextScale : 1)
                 }
             }
         }

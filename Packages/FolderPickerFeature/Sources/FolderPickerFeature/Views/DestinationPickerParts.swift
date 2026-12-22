@@ -118,9 +118,13 @@ extension DestinationPickerFeature.State {
             PickerFolderRow(
                 id: $0.id,
                 title: PersonalSpace.displayName(forSegment: $0.name, isFirstSegment: true),
-                glyph: $0.id == PersonalSpace.rootPath ? IconKit.person : IconKit.drive
+                glyph: $0.id == PersonalSpace.rootPath ? IconKit.person : IconKit.folderFill
             )
         }
+    }
+
+    var phoneFoldersTitle: String? {
+        showsShortcuts && !directoryPath.isEmpty ? L10n.Browse.destinationPickerInside(navigationTitle) : nil
     }
 
     var phoneFolderRows: [PickerFolderRow] {

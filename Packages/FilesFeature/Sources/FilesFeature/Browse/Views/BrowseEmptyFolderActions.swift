@@ -78,7 +78,7 @@ struct BrowseEmptyFolderActions: View {
     @ViewBuilder
     private var actions: some View {
         if hasAnyAction, isCompact {
-            compactGuide
+            compactCard
         } else if hasAnyAction {
             VStack(spacing: .space4) {
                 Text(title)
@@ -138,7 +138,7 @@ struct BrowseEmptyFolderActions: View {
 
     private var maxWidth: CGFloat {
         #if os(iOS)
-            isCompact ? EmptyFolderMetrics.compactMaxWidth : EmptyFolderMetrics.padMaxWidth
+            EmptyFolderMetrics.padMaxWidth
         #else
             EmptyFolderMetrics.macMaxWidth
         #endif
@@ -201,42 +201,39 @@ struct BrowseEmptyFolderActions: View {
         }
     }
 
-    private var compactGuide: some View {
-        VStack(spacing: .space16) {
-            EmptyGuideTile(icon: IconKit.folderFill, size: .size64)
-            Text(L10n.EmptyState.folderEmpty)
-                .type(.headline3)
-                .foregroundStyle(Color.primaryDS)
-            if store.canUploadHere {
-                uploadMenu { DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload) }
-                    .menuStyle(.button)
-                    .buttonStyle(.ds(.primary, size: .large, width: .full))
-            }
-            if !createActions.isEmpty {
-                VStack(spacing: .zero) {
-                    ForEach(createActions) { action in
-                        DSNavigationRow(
-                            title: action.title,
-                            icon: action.icon,
-                            accessory: .none,
-                            role: .accentIcon,
-                            action: action.perform
-                        )
-                        .disabled(!action.isEnabled)
-                        .opacity(action.isEnabled ? 1 : EmptyFolderMetrics.disabledOpacity)
-                        .padding(.vertical, .space12)
-                        if action.id != createActions.last?.id {
-                            Divider()
-                        }
+    private var compactCard: some View {
+        EmptyCard(
+            icons: EmptyCardIcons(
+                leading: [IconKit.film, IconKit.photo],
+                highlighted: IconKit.folderFill,
+                trailing: [IconKit.document, IconKit.music]
+            ),
+            title: L10n.EmptyState.folderEmpty,
+            message: L10n.EmptyState.folderEmptyBody
+        ) {
+            VStack(spacing: .space12) {
+                if store.canUploadHere {
+                    uploadMenu {
+                        DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload)
                     }
+                    .menuStyle(.button)
+                    .buttonStyle(.ds(.primary, width: .full))
                 }
-                .padding(.horizontal, .space16)
-                .dsCard(padding: .zero)
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: .space8) { compactCreateButtons }
+                    VStack(spacing: .space8) { compactCreateButtons }
+                }
             }
         }
-        .multilineTextAlignment(.center)
-        .frame(maxWidth: maxWidth)
-        .padding(.horizontal, .space16)
+    }
+
+    private var compactCreateButtons: some View {
+        ForEach(createActions.filter(\.isEnabled)) { action in
+            Button(action: action.perform) {
+                DSButtonLabel(action.title, icon: action.icon)
+            }
+            .buttonStyle(.ds(.secondary, width: .full))
+        }
     }
 
     private var createActions: [EmptyFolderAction] {

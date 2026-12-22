@@ -75,6 +75,15 @@ struct BrowseDeleteToTrashTests {
         #expect(BrowseDeleteCopy.message(.loaded(impact)) == L10n.Browse.deleteMessage)
     }
 
+    @Test("Only a delete that goes to the trash whole can be undone")
+    func reversibleDeletes() {
+        #expect(BrowseDeleteCopy.isReversible(.loaded(allToTrash)))
+        #expect(!BrowseDeleteCopy.isReversible(.loaded(mixed)))
+        #expect(!BrowseDeleteCopy.isReversible(.loaded(DeleteImpact(shareCount: 0))))
+        #expect(!BrowseDeleteCopy.isReversible(.checking))
+        #expect(!BrowseDeleteCopy.isReversible(.unavailable))
+    }
+
     // MARK: Delete
 
     @Test("Moving to the trash removes the row, writes the listing through and announces the trash")

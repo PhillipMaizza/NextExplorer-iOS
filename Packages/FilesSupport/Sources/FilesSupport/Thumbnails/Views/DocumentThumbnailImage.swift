@@ -72,6 +72,10 @@ public struct DocumentThumbnailImage<Fallback: View>: View {
                     .resizable()
                     .scaledToFit()
                     .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                            .strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
+                    }
             }
             .transition(.asymmetric(
                 insertion: .scale(scale: Constants.revealInitialScale).combined(with: .opacity),

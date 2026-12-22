@@ -97,21 +97,17 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
                 .ignoresSafeArea()
 
             if controller.status == .failed || stage.isBlockedByClientCertificate {
-                VStack(spacing: .space12) {
-                    DSNote(
-                        stage.isBlockedByClientCertificate
-                            ? L10n.Media.clientCertificateUnsupported
-                            : L10n.Archive.openFailed,
-                        kind: .error
-                    )
-                    if stage.isBlockedByClientCertificate, let onDownload {
-                        Button(action: onDownload) {
-                            DSButtonLabel(L10n.Common.download, icon: IconKit.download)
-                        }
-                        .buttonStyle(.ds(.primary, width: .full))
-                        .fixedSize()
-                    }
-                }
+                DSNote(
+                    stage.isBlockedByClientCertificate
+                        ? L10n.Media.clientCertificateUnsupported
+                        : L10n.Archive.openFailed,
+                    kind: .error,
+                    actionTitle: stage.isBlockedByClientCertificate && onDownload != nil
+                        ? L10n.UnsupportedPreview.downloadInstead
+                        : nil,
+                    actionStyle: .link,
+                    action: { onDownload?() }
+                )
                 .padding(.horizontal, .space16)
                 .environment(\.colorScheme, .dark)
             } else {

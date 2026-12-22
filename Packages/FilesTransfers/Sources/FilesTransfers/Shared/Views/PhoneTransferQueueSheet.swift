@@ -91,6 +91,11 @@
                 .padding(.vertical, .space8)
                 .frame(maxWidth: .infinity)
                 .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                .overlay(alignment: .top) {
+                    if !isRegularLayout {
+                        DSBottomFade().offset(y: -.space24)
+                    }
+                }
             }
         }
 

@@ -73,6 +73,9 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             )
             VStack(alignment: .leading, spacing: Constants.noteSpacing) {
                 pathRow
+                if !store.hasDestination {
+                    DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
+                }
                 if !store.duplicateFileIDs.isEmpty {
                     DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning)
                 }

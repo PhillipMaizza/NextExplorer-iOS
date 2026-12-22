@@ -38,7 +38,7 @@ extension BrowseFeature.State {
             offlineAction: selectedOfflineAction,
             canFavorite: isFavoriteActionVisible,
             isAllFavorite: isEntireSelectionAlreadyFavorited,
-            hasLoadedFavorites: hasLoadedFavorites
+            canChangeFavorite: hasLoadedFavorites
         )
     }
 

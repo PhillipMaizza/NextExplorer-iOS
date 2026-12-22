@@ -103,8 +103,85 @@ extension ListGuide {
     }
 }
 
+extension ListGuide {
+    public var touchInstruction: String {
+        touchBody?.split(separator: "\n").first.map(String.init) ?? ""
+    }
+
+    var touchBody: String? {
+        switch self {
+        case .favorites: L10n.EmptyGuide.favoritesBodyTouch(
+                L10n.Browse.actionAddToFavorites,
+                L10n.Favorites.actionEdit
+            )
+        case .sharedByMe: L10n.EmptyGuide.sharedBodyTouch(L10n.Browse.actionShare)
+        case .offline: L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionAvailableOffline)
+        default: nil
+        }
+    }
+}
+
 #if os(iOS)
+    struct ListGuideCard {
+        let icons: EmptyCardIcons
+        let title: String
+        let message: String
+    }
+
     extension ListGuide {
+        var card: ListGuideCard? {
+            switch self {
+            case .favorites:
+                ListGuideCard(
+                    icons: EmptyCardIcons(
+                        leading: [IconKit.music, IconKit.document],
+                        highlighted: IconKit.star,
+                        trailing: [IconKit.photo, IconKit.film]
+                    ),
+                    title: L10n.EmptyGuide.favoritesTitleCard,
+                    message: touchInstruction
+                )
+            case .sharedByMe:
+                ListGuideCard(
+                    icons: Self.sharedCardIcons,
+                    title: L10n.EmptyGuide.sharedTitleCard,
+                    message: L10n.EmptyGuide.sharedBodyCard
+                )
+            case .sharedWithMe:
+                ListGuideCard(icons: Self.sharedCardIcons, title: title, message: message ?? "")
+            case .offline:
+                ListGuideCard(
+                    icons: EmptyCardIcons(
+                        leading: [IconKit.film, IconKit.document],
+                        highlighted: IconKit.availableOffline,
+                        trailing: [IconKit.photo, IconKit.music]
+                    ),
+                    title: touchTitle,
+                    message: touchInstruction
+                )
+            case .trash:
+                ListGuideCard(
+                    icons: EmptyCardIcons(
+                        leading: [IconKit.document, IconKit.time],
+                        highlighted: IconKit.delete,
+                        trailing: [IconKit.restore, IconKit.photo]
+                    ),
+                    title: title,
+                    message: bullets.first?.text ?? ""
+                )
+            case .browseRootUnassigned, .browseRootNoVolumes, .readOnlyFolder, .folderMissing, .serverProblem:
+                nil
+            }
+        }
+
+        private static var sharedCardIcons: EmptyCardIcons {
+            EmptyCardIcons(
+                leading: [IconKit.photo, IconKit.person],
+                highlighted: IconKit.link,
+                trailing: [IconKit.people, IconKit.document]
+            )
+        }
+
         var usesRegularGuide: Bool {
             switch self {
             case .favorites, .sharedByMe, .sharedWithMe, .offline, .trash, .readOnlyFolder, .browseRootNoVolumes,
@@ -118,18 +195,6 @@ extension ListGuide {
             case .favorites: .favorite
             case .sharedByMe: .shareLink
             case .offline: .offline
-            default: nil
-            }
-        }
-
-        var touchBody: String? {
-            switch self {
-            case .favorites: L10n.EmptyGuide.favoritesBodyTouch(
-                    L10n.Browse.actionAddToFavorites,
-                    L10n.Favorites.actionEdit
-                )
-            case .sharedByMe: L10n.EmptyGuide.sharedBodyTouch(L10n.Browse.actionShare)
-            case .offline: L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionAvailableOffline)
             default: nil
             }
         }

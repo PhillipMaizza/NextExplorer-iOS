@@ -45,7 +45,7 @@ extension SelectionActionsMenu.Availability {
     func isEnabled(_ action: SelectionAction) -> Bool {
         switch action {
         case .offline: offlineAction != nil
-        case .favorite: hasLoadedFavorites
+        case .favorite: canChangeFavorite
         case .getInfo, .rename, .shareLink, .shareKept, .move, .copy, .save, .delete: true
         }
     }

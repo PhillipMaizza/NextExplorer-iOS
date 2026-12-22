@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -24,6 +25,8 @@ public struct FileInfoSheet<Footer: View>: View {
     /// Server disk figures for a directory, when the server reported them.
     var usage: StorageUsage?
     let errorMessage: String?
+    var serverURL: URL?
+    var onRetry: (() -> Void)?
     let onDismiss: () -> Void
     @ViewBuilder var footer: () -> Footer
 
@@ -32,6 +35,8 @@ public struct FileInfoSheet<Footer: View>: View {
         metadata: FileMetadata?,
         usage: StorageUsage? = nil,
         errorMessage: String?,
+        serverURL: URL? = nil,
+        onRetry: (() -> Void)? = nil,
         onDismiss: @escaping () -> Void,
         @ViewBuilder footer: @escaping () -> Footer
     ) {
@@ -39,6 +44,8 @@ public struct FileInfoSheet<Footer: View>: View {
         self.metadata = metadata
         self.usage = usage
         self.errorMessage = errorMessage
+        self.serverURL = serverURL
+        self.onRetry = onRetry
         self.onDismiss = onDismiss
         self.footer = footer
     }
@@ -56,11 +63,18 @@ public struct FileInfoSheet<Footer: View>: View {
                 title: item.name,
                 titleLineLimit: nil,
                 closeAccessibilityLabel: L10n.Common.close,
+                leading: AnyView(FileTile(item: item, serverURL: serverURL, size: EmptyGuideTile.cardSize)),
                 onClose: onDismiss
             )
 
             if let errorMessage {
-                DSNote(errorMessage, kind: .error)
+                DSNote(
+                    errorMessage,
+                    kind: .error,
+                    actionTitle: onRetry == nil ? nil : L10n.Common.retry,
+                    actionStyle: .link,
+                    action: { onRetry?() }
+                )
             } else if let metadata {
                 FileInfoDetails(metadata: metadata, usage: usage)
             }

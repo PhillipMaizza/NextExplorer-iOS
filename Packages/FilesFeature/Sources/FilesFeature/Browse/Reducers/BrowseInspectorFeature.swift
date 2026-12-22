@@ -26,6 +26,7 @@ public struct BrowseInspectorFeature {
     public enum Action: Equatable, Sendable {
         case infoButtonTapped(FileItem)
         case infoLoadRequested(FileItem, settle: Duration?)
+        case infoRetryButtonTapped
         case selectionInfoShown
         case searchPanelOpened
         case searchResultInspected(SearchResultItem)
@@ -118,6 +119,29 @@ public struct BrowseInspectorFeature {
         }
     }
 
+    func reduceInfoDetails(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .infoPermissionsRequested:
+            return loadPermissions(&state)
+
+        case let .infoPermissionsLoaded(permissions):
+            state.infoPermissions = permissions
+            return .none
+
+        case .sharedLinksRequested:
+            guard state.infoItem != nil else { return .none }
+            return FileInfoLoad.sharedLinksEffect(serverURL: state.serverURL, response: Action.sharedLinksLoaded)
+                .cancellable(id: state.cancelID(.sharedLinks), cancelInFlight: true)
+
+        case let .sharedLinksLoaded(links):
+            state.sharedLinks = links
+            return .none
+
+        default:
+            return .none
+        }
+    }
+
     func reduceInspector(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .infoButtonTapped(item):
@@ -125,6 +149,10 @@ public struct BrowseInspectorFeature {
 
         case let .infoLoadRequested(item, settle):
             return .merge(loadInfo(&state, item: item, settle: settle), .send(.delegate(.loadStarted)))
+
+        case .infoRetryButtonTapped:
+            guard let item = state.infoItem else { return .none }
+            return loadInfo(&state, item: item)
 
         case .selectionInfoShown, .searchPanelOpened, .searchResultInspected, .sourceSet, .delegate:
             return reduceInfoSource(&state, action)
@@ -157,21 +185,8 @@ public struct BrowseInspectorFeature {
         case .infoUsageResponse(.failure):
             return .none
 
-        case .infoPermissionsRequested:
-            return loadPermissions(&state)
-
-        case let .infoPermissionsLoaded(permissions):
-            state.infoPermissions = permissions
-            return .none
-
-        case .sharedLinksRequested:
-            guard state.infoItem != nil else { return .none }
-            return FileInfoLoad.sharedLinksEffect(serverURL: state.serverURL, response: Action.sharedLinksLoaded)
-                .cancellable(id: state.cancelID(.sharedLinks), cancelInFlight: true)
-
-        case let .sharedLinksLoaded(links):
-            state.sharedLinks = links
-            return .none
+        case .infoPermissionsRequested, .infoPermissionsLoaded, .sharedLinksRequested, .sharedLinksLoaded:
+            return reduceInfoDetails(&state, action)
         }
     }
 }

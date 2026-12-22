@@ -78,10 +78,11 @@ public struct FileSummaryView<Action: View>: View {
                     .type(.headline3, style: .primaryOnSurface)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
-                Text(item.previewTypeText)
-                    .type(.body2(.regular), style: .secondary)
-                Text(FileSizeFormat.string(item.size))
-                    .type(.body2(.regular), style: .secondary)
+                Text(
+                    [item.previewTypeText, FileSizeFormat.string(item.size)]
+                        .joined(separator: InspectorMetrics.separator)
+                )
+                .type(.body2(.regular), style: .secondary)
             }
 
             if let message {

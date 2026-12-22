@@ -20,33 +20,39 @@ struct SearchFilterChips: View {
     let onSelectAll: () -> Void
 
     var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: Constants.rowSpacing) {
-                chip(
-                    title: L10n.Filter.all,
-                    isSelected: selectedCategories.isEmpty,
-                    action: onSelectAll
-                )
-                ForEach(Array(availableCategories.enumerated()), id: \.element) { index, category in
+        ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: Constants.rowSpacing) {
                     chip(
-                        title: category.title,
-                        isSelected: selectedCategories.contains(category)
-                    ) {
-                        onToggle(category)
+                        title: L10n.Filter.all,
+                        isSelected: selectedCategories.isEmpty,
+                        action: onSelectAll
+                    )
+                    ForEach(Array(availableCategories.enumerated()), id: \.element) { index, category in
+                        chip(
+                            title: category.title,
+                            isSelected: selectedCategories.contains(category)
+                        ) {
+                            onToggle(category)
+                        }
+                        .transition(.scale(scale: DSMotion.swapScale).combined(with: .opacity))
+                        .animation(DSMotion.pop.delay(Double(index) * DSMotion.staggerStep), value: availableCategories)
                     }
-                    .transition(.scale(scale: DSMotion.swapScale).combined(with: .opacity))
-                    .animation(DSMotion.pop.delay(Double(index) * DSMotion.staggerStep), value: availableCategories)
                 }
             }
+            // Runs to the screen edges, starting in line with the header's text.
+            .contentMargins(.horizontal, Constants.edgeInset, for: .scrollContent)
+            .scrollStartOnResize()
+            .onChange(of: selectedCategories) { previous, current in
+                guard let added = current.subtracting(previous).first else { return }
+                withAnimation(DSMotion.pop) { proxy.scrollTo(added) }
+            }
+            .padding(.horizontal, -Constants.edgeInset)
+            .animation(
+                DSMotion.pop,
+                value: selectedCategories
+            )
         }
-        // Runs to the screen edges, starting in line with the header's text.
-        .contentMargins(.horizontal, Constants.edgeInset, for: .scrollContent)
-        .scrollStartOnResize()
-        .padding(.horizontal, -Constants.edgeInset)
-        .animation(
-            DSMotion.pop,
-            value: selectedCategories
-        )
     }
 
     private func chip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {

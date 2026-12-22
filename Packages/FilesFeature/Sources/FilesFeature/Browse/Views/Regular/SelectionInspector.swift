@@ -97,7 +97,7 @@ struct SelectionInspector: View {
                 icon: MenuIcon.favorite(isOn: availability.isAllFavorite).image,
                 title: L10n.FileInfo.quickFavorite,
                 isOn: availability.isAllFavorite,
-                isEnabled: availability.hasLoadedFavorites
+                isEnabled: availability.canChangeFavorite
             ) { store.send(.bulkFavoriteButtonTapped) })
         }
         return actions

@@ -146,7 +146,7 @@
                     .accessibilityLabel(L10n.Common.back)
                 }
             }
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
                 Button { onDismiss() } label: {
                     IconKit.close.foregroundStyle(Color.primaryDS)
                 }
@@ -160,7 +160,6 @@
                 EmptyStateView(icon: IconKit.error, message: failure) {
                     store.send(.retryButtonTapped)
                 }
-                .padding(.horizontal, .space16)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if store.phase != .loaded {
                 DSSpinner()

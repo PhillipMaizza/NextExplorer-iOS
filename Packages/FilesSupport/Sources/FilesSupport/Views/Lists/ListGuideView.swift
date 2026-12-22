@@ -25,6 +25,13 @@
                     regularDetail
                 }
                 .onGeometryChange(for: Bool.self) { $0.size.width > $0.size.height } action: { isLandscape = $0 }
+            } else if !isRegularLayout, let card = guide.card {
+                EmptyCard(icons: card.icons, title: card.title, message: card.message) {
+                    if guide.touchAction != nil, let showBrowse {
+                        Button(L10n.EmptyGuide.goToBrowse) { showBrowse() }
+                            .buttonStyle(.ds(.primary, width: .full))
+                    }
+                }
             } else {
                 EmptyGuide(title: title) {
                     EmptyGuideTile(icon: guide.icon, size: Metrics.tileSize)
@@ -73,14 +80,6 @@
                     EmptyGuideBullet(icon: icon, text: bullet.text)
                 } else {
                     message(bullet.text)
-                }
-            }
-            if !isRegularLayout, let touchAction = guide.touchAction {
-                GuideMenuSlice(lit: touchAction)
-                    .padding(.top, .space16)
-                if let showBrowse {
-                    GuideButton(L10n.EmptyGuide.goToBrowse) { showBrowse() }
-                        .padding(.top, .space16)
                 }
             }
         }

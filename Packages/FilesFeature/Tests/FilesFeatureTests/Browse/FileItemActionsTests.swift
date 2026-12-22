@@ -198,4 +198,17 @@ struct FileItemActionsTests {
             #expect(own.showsOpenWith && own.showsDownload && own.showsKeepOffline && own.actions.canDelete)
         }
     #endif
+
+    @Test("The phone menu offers More only when something is in it")
+    func moreActions() {
+        #expect(screen(access()).hasMoreActions(for: Self.file))
+
+        var atRoot = BrowseFixtures.state(items: [Self.file, Self.subfolder], access: access())
+        atRoot.isVersionsEnabled = false
+        #expect(!atRoot.hasMoreActions(for: Self.file))
+        #expect(atRoot.hasMoreActions(for: Self.subfolder))
+        atRoot.isVersionsEnabled = true
+        #expect(atRoot.hasMoreActions(for: Self.file))
+        #expect(!screen(access(write: true), isKeptOffline: true).hasMoreActions(for: Self.subfolder))
+    }
 }

@@ -32,7 +32,7 @@ struct SelectionActionsMenu: View {
         var offlineAction: OfflineBulkAction?
         var canFavorite = false
         var isAllFavorite = false
-        var hasLoadedFavorites = true
+        var canChangeFavorite = true
 
         /// Whether the menu would list anything for this selection: with nothing, the button is
         /// disabled rather than opening an empty menu (device content with no kept pick).
