@@ -61,7 +61,7 @@ struct SharedInspector: View {
                         }
                         .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .accessibilityIdentifier(AccessibilityIdentifiers.Shared.openShare)
                 }
                 if let share {
@@ -189,9 +189,7 @@ struct SharedInspector: View {
                                 }
                             }
                             Spacer(minLength: .space8)
-                            IconKit.chevronRight
-                                .foregroundStyle(Color.regularChromeSecondary)
-                                .accessibilityHidden(true)
+                            DSChevron()
                         }
                         .frame(minHeight: InspectorMetrics.rowHeight)
                         .contentShape(Rectangle())

@@ -88,10 +88,10 @@ struct RegularLaunchFolderRow: View {
             } control: {
                 HStack(spacing: .space8) {
                     Button(L10n.MacSettings.choose, action: onChoose)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                     if path != nil {
                         Button(L10n.Settings.launchFolderClear, action: onClear)
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                     }
                 }
             }

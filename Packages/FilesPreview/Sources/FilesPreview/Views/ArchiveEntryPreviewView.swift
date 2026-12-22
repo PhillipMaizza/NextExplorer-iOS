@@ -129,7 +129,7 @@
                         ZoomableScrollView { image.resizable().scaledToFit() }
                     case .failure:
                         VStack(spacing: Constants.statusSpacing) {
-                            IconKit.warning
+                            IconKit.error
                                 .resizable()
                                 .scaledToFit()
                                 .foregroundStyle(Color.negative)
@@ -190,7 +190,7 @@
             case .failed where screen == .phone:
                 GuideCard {
                     VStack(alignment: .leading, spacing: .space16) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                         Text(L10n.Archive.openFailed).type(.headline3, style: .primaryOnSurface)
                         Text(item.name).type(.body2(.regular), style: .secondary)
                         HStack(spacing: .space8) {
@@ -201,7 +201,7 @@
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             case .failed:
-                EmptyStateView(icon: IconKit.warning, message: L10n.Archive.openFailed) {
+                EmptyStateView(icon: IconKit.error, message: L10n.Archive.openFailed) {
                     retryText(isMarkdown)
                 }
                 .padding(.horizontal, .space16)

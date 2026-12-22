@@ -79,7 +79,7 @@ public struct APITokensView: View {
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
                         GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }

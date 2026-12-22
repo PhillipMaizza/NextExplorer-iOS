@@ -58,18 +58,34 @@ public struct DSSegmentedControl<Value: Hashable>: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space2) {
-            ForEach(options, id: \.self) { option in
-                segment(option)
+        Group {
+            if isFullWidth {
+                ViewThatFits(in: .horizontal) {
+                    row
+                    stack
+                }
+            } else {
+                row
             }
         }
-        .padding(Constants.inset)
-        .background(Capsule().fill(Color.regularSegment))
-        .overlay(Capsule().stroke(Color.secondaryDS.opacity(.opacityFaint), lineWidth: .borderWidthHairline))
         .fixedSize(horizontal: !isFullWidth, vertical: true)
         .regularDisabledDim()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(title)
+    }
+
+    private var row: some View {
+        HStack(spacing: .space2) { segments }
+            .modifier(SegmentTrack(shape: Capsule()))
+    }
+
+    private var stack: some View {
+        VStack(spacing: .space2) { segments }
+            .modifier(SegmentTrack(shape: RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)))
+    }
+
+    private var segments: some View {
+        ForEach(options, id: \.self, content: segment)
     }
 
     private var pillFill: Color {
@@ -84,6 +100,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
             Text(label(option))
                 .type(.body3(isSelected ? .semibold : .regular))
                 .lineLimit(1)
+                .fixedSize()
                 .foregroundStyle(Color.regularChromeText)
                 .padding(.horizontal, .space12)
                 .frame(maxWidth: isFullWidth ? .infinity : nil)
@@ -100,6 +117,17 @@ public struct DSSegmentedControl<Value: Hashable>: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+}
+
+private struct SegmentTrack<S: Shape>: ViewModifier {
+    let shape: S
+
+    func body(content: Content) -> some View {
+        content
+            .padding(Constants.inset)
+            .background(shape.fill(Color.regularSegment))
+            .overlay(shape.stroke(Color.secondaryDS.opacity(.opacityFaint), lineWidth: .borderWidthHairline))
     }
 }
 

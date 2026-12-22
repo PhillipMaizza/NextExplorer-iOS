@@ -1,16 +1,12 @@
 import SwiftUI
 
 public struct DSChevron: View {
-    private let color: Color
-
-    public init(color: Color = .secondaryDS) {
-        self.color = color
-    }
+    public init() {}
 
     public var body: some View {
         IconKit.chevronRight
             .iconFrame(.iconXSmall)
-            .foregroundStyle(color)
+            .foregroundStyle(Color.secondaryDS)
             .accessibilityHidden(true)
     }
 }

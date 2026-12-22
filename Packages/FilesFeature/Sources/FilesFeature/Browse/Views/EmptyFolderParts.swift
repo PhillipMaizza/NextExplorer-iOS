@@ -38,7 +38,7 @@ struct EmptyFolderTile: View {
                 }
             }
             Text(title)
-                .type(.label4)
+                .type(.body3(.semibold))
                 .foregroundStyle(Color.primaryDS)
                 .multilineTextAlignment(.leading)
                 .lineLimit(2)

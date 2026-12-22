@@ -79,9 +79,40 @@ public extension View {
         modifier(ScaledFrame(base: points, shape: .height))
     }
 
+    func regularWidth(_ width: CGFloat) -> some View {
+        modifier(ScaledFrame(base: width, shape: .width))
+    }
+
     func regularSquare(_ side: CGFloat) -> some View {
         modifier(ScaledFrame(base: side, shape: .square))
     }
+}
+
+@propertyWrapper
+struct ControlScale: DynamicProperty {
+    #if os(iOS)
+        private static let range: ClosedRange<CGFloat> = 1 ... 2
+        private static let lineHeight: CGFloat = .size20
+        @ScaledMetric(relativeTo: .body) private var dynamicScale: CGFloat = 1
+
+        var wrappedValue: CGFloat {
+            min(max(dynamicScale, Self.range.lowerBound), Self.range.upperBound)
+        }
+
+        func height(_ base: CGFloat) -> CGFloat {
+            base + Self.lineHeight * (wrappedValue - 1)
+        }
+    #else
+        @Environment(\.regularTextScale) private var textScale
+
+        var wrappedValue: CGFloat {
+            TextScale.clamped(textScale)
+        }
+
+        func height(_ base: CGFloat) -> CGFloat {
+            base * wrappedValue
+        }
+    #endif
 }
 
 private struct ScaledFrame: ViewModifier {
@@ -89,18 +120,20 @@ private struct ScaledFrame: ViewModifier {
         case minHeight
         case height
         case square
+        case width
     }
 
     let base: CGFloat
     let shape: Shape
-    @Environment(\.regularTextScale) private var scale
+    @ControlScale private var scale
 
     func body(content: Content) -> some View {
-        let side = base * TextScale.clamped(scale)
+        let side = base * scale
         switch shape {
-        case .minHeight: content.frame(minHeight: side)
-        case .height: content.frame(height: side)
+        case .minHeight: content.frame(minHeight: _scale.height(base))
+        case .height: content.frame(height: _scale.height(base))
         case .square: content.frame(width: side, height: side)
+        case .width: content.frame(width: side)
         }
     }
 }

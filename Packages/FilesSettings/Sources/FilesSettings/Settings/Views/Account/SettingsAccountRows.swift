@@ -105,9 +105,7 @@ struct DisclosureChevron: View {
     }
 
     var body: some View {
-        IconKit.chevronRight
-            .iconFrame(.iconXSmall)
-            .foregroundStyle(Color.secondaryDS)
+        DSChevron()
             .rotationEffect(isExpanded ? expandedAngle : .zero)
             .animation(DSMotion.listDiff, value: isExpanded)
     }

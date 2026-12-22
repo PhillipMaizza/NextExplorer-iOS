@@ -40,10 +40,7 @@ struct UserRow: View {
 
             AuthMethodChips(methods: user.authMethods)
 
-            IconKit.chevronRight
-                .resizable().scaledToFit()
-                .foregroundStyle(Color.tertiaryDS)
-                .frame(width: Metrics.authIconSize, height: Metrics.authIconSize)
+            DSChevron()
         }
         .padding(.vertical, .space4)
         .contentShape(Rectangle())

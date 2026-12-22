@@ -113,7 +113,7 @@ public struct RegularTwoFactorSheet: View {
                     onConfirm: onClose
                 ) {
                     Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffButtonTapped) }
-                        .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+                        .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                         .disabled(store.isWorking)
                 }
             }
@@ -145,16 +145,16 @@ public struct RegularTwoFactorSheet: View {
         Button { PlatformPasteboard.copySecret(text) } label: {
             Text(L10n.TwoFactor.copyCodesButton).frame(maxWidth: maxWidth)
         }
-        .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+        .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
         ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton).frame(maxWidth: maxWidth) }
-            .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+            .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
     }
 
     private func recoveryDoneButton(maxWidth: CGFloat? = nil) -> some View {
         Button { store.send(.recoveryCodesDoneButtonTapped) } label: {
             Text(L10n.TwoFactor.recoveryDoneButton).frame(maxWidth: maxWidth)
         }
-        .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
+        .buttonStyle(.ds(.primary, size: FormSheetMetrics.buttonSize))
         .keyboardShortcut(.defaultAction)
     }
 
@@ -247,10 +247,10 @@ public struct RegularTwoFactorSheet: View {
                 DSSpinner(size: .small)
             }
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
-                .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
             Button(L10n.TwoFactor.passwordConfirmButton) { store.send(.passwordPromptConfirmed) }
-                .buttonStyle(.regularDS(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!store.isPasswordPromptConfirmEnabled || store.isWorking)
         }

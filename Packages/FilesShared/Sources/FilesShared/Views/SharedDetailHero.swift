@@ -33,7 +33,7 @@ struct SharedDetailHero: View {
             .dimmedWhenExpired(isExpired)
             .overlay(alignment: .bottomTrailing) {
                 if isExpired {
-                    IconKit.warning
+                    IconKit.error
                         .iconFrame(.iconSmall)
                         .foregroundStyle(Color.negative)
                         .padding(.space4)

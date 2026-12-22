@@ -67,13 +67,10 @@ public struct ChangePasswordView: View {
                     }
                 }
 
-                DSButton(
-                    store.mode.submitTitle,
-                    style: .primary,
-                    isLoading: store.isSubmitting
-                ) {
+                Button(store.mode.submitTitle) {
                     store.send(.submitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSubmitting))
                 .disabled(!store.isSubmitEnabled)
                 .padding(.top, .space4)
                 .formActionAlignment()

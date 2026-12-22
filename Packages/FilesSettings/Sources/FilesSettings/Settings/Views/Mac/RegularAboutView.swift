@@ -68,7 +68,7 @@ struct RegularAboutContent: View {
                             RegularFormIconLabel(L10n.Settings.creditsLikeApp, icon: IconKit.coffee)
                         } control: {
                             Button(L10n.Settings.creditsBuyCoffee, action: onTip)
-                                .buttonStyle(.regularDS(.primary, size: .small))
+                                .buttonStyle(.ds(.primary, size: .small))
                         }
                     }
                     RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }

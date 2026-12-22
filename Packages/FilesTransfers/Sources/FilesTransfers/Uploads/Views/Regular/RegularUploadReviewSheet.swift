@@ -78,7 +78,7 @@ struct RegularUploadReviewSheet: View {
             Spacer(minLength: .space8)
             Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathButtonTapped)
             }
-            .buttonStyle(.regularDS(store.hasDestination ? .secondary : .primary, size: .small))
+            .buttonStyle(.ds(store.hasDestination ? .secondary : .primary, size: .small))
         }
         .padding(.space12)
         .regularInsetBackground(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
@@ -122,9 +122,10 @@ struct RegularUploadReviewSheet: View {
             }
             Button(action: onAddFiles) {
                 Label { Text(L10n.Uploads.reviewAddMore) } icon: { IconKit.plus }
-                    .frame(maxWidth: .infinity, minHeight: Metrics.rowContent, alignment: .leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .buttonStyle(.regularDS(.tertiary, size: .small))
+            .buttonStyle(.ds(.tertiary, size: .small))
+            .frame(minHeight: Metrics.rowContent)
             .padding(.horizontal, .space12)
             .disabled(store.isPreparing)
         }

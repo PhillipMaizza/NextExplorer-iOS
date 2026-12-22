@@ -99,7 +99,7 @@
 
         private var preparingProgress: some View {
             VStack(alignment: .leading, spacing: .space4) {
-                ProgressView(value: store.preparationFraction)
+                DSProgressBar(value: store.preparationFraction)
                     .animation(DSMotion.stateFade, value: store.preparationFraction)
                 Text(L10n.ShareUpload.keepOpen).font(.callout).foregroundStyle(.secondary)
             }
@@ -210,7 +210,7 @@
             var icon: Image {
                 switch self {
                 case .done: IconKit.checkmark
-                case .problem: IconKit.warning
+                case .problem: IconKit.error
                 }
             }
 

@@ -98,20 +98,13 @@ public struct DSNote: View {
         .padding(surface == .tinted ? .space12 : .zero)
         .background(
             RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(surface == .tinted ? kind.tint.opacity(.opacityTint) : .clear)
+                .fill(surface == .tinted ? kind.fill : .clear)
         )
         .accessibilityElement(children: action == nil ? .combine : .contain)
     }
 
-    private func isCentred(_ placement: ActionPlacement) -> Bool {
-        placement == .trailing || (title == nil && action == nil)
-    }
-
     private func content(placement: ActionPlacement) -> some View {
-        HStack(
-            alignment: isCentred(placement) ? .center : .firstTextBaseline,
-            spacing: .space8
-        ) {
+        HStack(alignment: .firstTextBaseline, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(surface == .plain ? .iconXSmall : .iconSmall)
@@ -121,7 +114,9 @@ public struct DSNote: View {
             }
             VStack(alignment: .leading, spacing: .space4) {
                 if let title {
-                    Text(title).type(.body2(.semibold))
+                    Text(title)
+                        .type(.body2(.semibold))
+                        .multilineTextAlignment(alignment == .center ? .center : .leading)
                 }
                 Text(text)
                     .type(.body3(.regular), style: textStyle)
@@ -153,7 +148,7 @@ public struct DSNote: View {
         switch actionStyle {
         case .button:
             Button(action.title, action: action.run)
-                .buttonStyle(.regularDS(.secondary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
         case .link:
             Button(action: action.run) {
                 Text(action.title).type(.body3(.semibold), style: .link)
@@ -170,6 +165,13 @@ extension DSNote.Kind {
         case .warning: IconKit.warningFill
         case .info: IconKit.infoFill
         case .success: IconKit.checkmarkCircleFill
+        }
+    }
+
+    var fill: Color {
+        switch self {
+        case .warning: .accent.opacity(.opacityWash)
+        case .error, .info, .success: tint.opacity(.opacityTint)
         }
     }
 

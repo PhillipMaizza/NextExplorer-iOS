@@ -70,9 +70,8 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
-    var sharedCardText: String {
-        guard presentation == .notice, let detail else { return text }
-        return text + "\n" + detail
+    var cardTint: Color {
+        tint == .attention ? .accent : tint
     }
 
     var isSuccess: Bool {

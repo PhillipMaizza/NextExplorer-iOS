@@ -29,7 +29,7 @@ struct LoginSSOButton: View {
                             .resizable()
                             .frame(width: Constants.iconSize, height: Constants.iconSize)
                         Text(L10n.Login.ssoButton)
-                            .type(.label3)
+                            .type(.body2(.semibold))
                     }
                     .foregroundStyle(labelColor)
                 case .authenticating:

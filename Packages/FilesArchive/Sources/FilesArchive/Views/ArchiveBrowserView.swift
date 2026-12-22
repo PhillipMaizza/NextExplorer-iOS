@@ -157,7 +157,7 @@
         @ViewBuilder
         private var content: some View {
             if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure) {
+                EmptyStateView(icon: IconKit.error, message: failure) {
                     store.send(.retryButtonTapped)
                 }
                 .padding(.horizontal, .space16)

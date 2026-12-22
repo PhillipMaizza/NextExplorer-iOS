@@ -105,8 +105,11 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
                         kind: .error
                     )
                     if stage.isBlockedByClientCertificate, let onDownload {
-                        DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
-                            .fixedSize()
+                        Button(action: onDownload) {
+                            DSButtonLabel(L10n.Common.download, icon: IconKit.download)
+                        }
+                        .buttonStyle(.ds(.primary, width: .full))
+                        .fixedSize()
                     }
                 }
                 .padding(.horizontal, .space16)

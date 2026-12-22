@@ -5,6 +5,7 @@ private enum Constants {
     static let sliderWidth: CGFloat = 220
     static let knobShadowOpacity: Double = 0.3
     static let stepperButtonWidth: CGFloat = 30
+    static let stepperValueWidth: CGFloat = .size56
     static let stepperGlyph: CGFloat = 13
     static let stepperShape = RoundedRectangle(cornerRadius: 9, style: .continuous)
 }
@@ -139,7 +140,7 @@ public struct RegularStepper: View {
                 .onChange(of: value, initial: true) { _, newValue in
                     text = String(newValue)
                 }
-                .frame(width: .size56)
+                .regularWidth(Constants.stepperValueWidth)
                 .padding(.horizontal, .space4)
             stepButton(IconKit.plus, label: L10n.Common.increase, isEnabled: value < range.upperBound) {
                 onChange(valueRange.stepped(from: value, direction: 1))
@@ -149,11 +150,10 @@ public struct RegularStepper: View {
         .background(Constants.stepperShape.fill(Color.regularField))
         .overlay(
             Constants.stepperShape.strokeBorder(
-                isValueFocused ? Color.accent : Color.regularLine,
+                isValueFocused ? Color.accent : Color.fieldBorder,
                 lineWidth: .borderWidthHairline
             )
         )
-        .clipShape(Constants.stepperShape)
         .regularDisabledDim()
         .accessibilityElement(children: .contain)
         .accessibilityLabel(label)
@@ -187,12 +187,14 @@ public struct RegularStepper: View {
                 .scaledToFit()
                 .regularSquare(Constants.stepperGlyph)
                 .foregroundStyle(Color.regularChromeText)
-                .frame(width: Constants.stepperButtonWidth)
+                .regularWidth(Constants.stepperButtonWidth)
                 .regularMinHeight(.regular)
                 .contentShape(Rectangle())
+                .dsMinimumHitTarget()
         }
-        .buttonStyle(.plain)
+        .buttonStyle(DSPressableButtonStyle())
         .disabled(!isEnabled)
+        .opacity(isEnabled ? 1 : .opacityDim)
         .accessibilityLabel(label)
     }
 }

@@ -60,9 +60,10 @@ struct APITokenCreateSheet: View {
                     if let message = store.errorMessage {
                         DSNote(message, kind: .error)
                     }
-                    DSButton(L10n.ApiTokens.createSubmit, style: .primary, isLoading: store.isWorking) {
+                    Button(L10n.ApiTokens.createSubmit) {
                         store.send(.createSubmitted)
                     }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
                     .disabled(!store.isCreateEnabled)
                     .formActionAlignment()
                 }

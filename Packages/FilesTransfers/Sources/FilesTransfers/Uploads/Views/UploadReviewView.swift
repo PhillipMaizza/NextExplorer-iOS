@@ -19,8 +19,6 @@ private enum Constants {
     static let rowSpacing: CGFloat = .space12
     static let horizontalPadding: CGFloat = .space24
     static let verticalPadding: CGFloat = .space24
-    static let enabledOpacity: Double = 1
-    static let disabledOpacity: Double = .opacityDim
 }
 
 public struct UploadReviewView<Preview: View, Rename: View>: View {
@@ -55,11 +53,12 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
     /// mid preparation so two picks can't overlap.
     private var addMoreButton: some View {
         UploadSourceMenu(
-            label: { DSButtonLabel(L10n.Uploads.reviewAddMore, icon: IconKit.plus, style: .secondary) },
+            label: { DSButtonLabel(L10n.Uploads.reviewAddMore, icon: IconKit.plus) },
             picker: $store.picker.sending(\.pickerChanged)
         )
+        .menuStyle(.button)
+        .buttonStyle(.ds(.secondary, width: .full))
         .disabled(store.isPreparing)
-        .opacity(store.isPreparing ? Constants.disabledOpacity : Constants.enabledOpacity)
     }
 
     /// What stays put while the file list scrolls: the title with the total size, the destination
@@ -111,14 +110,12 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                     Text(FileSizeFormat.string(store.totalSize)).type(.body3(.regular), style: .secondary)
                 }
                 addMoreButton
-                DSButton(
-                    L10n.Uploads.reviewUploadButton,
-                    icon: IconKit.upload,
-                    style: .primary,
-                    isLoading: store.isPreparing
-                ) {
+                Button {
                     store.send(.uploadButtonTapped)
+                } label: {
+                    DSButtonLabel(L10n.Uploads.reviewUploadButton, icon: IconKit.upload)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isPreparing))
                 .disabled(!store.canUpload)
             }
         }
@@ -143,10 +140,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                 )
                 .type(.body2(.regular), style: .secondary)
                 .lineLimit(1)
-                IconKit.chevronRight
-                    .resizable().scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: .iconXSmall, height: .iconXSmall)
+                DSChevron()
             }
         }
         .buttonStyle(DSPressableButtonStyle())

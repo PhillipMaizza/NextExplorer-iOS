@@ -21,7 +21,7 @@ public struct RegularPaneSaveButton: View {
                 DSSpinner(size: .small)
             }
             Button(title, action: action)
-                .buttonStyle(.regularDS(.primary))
+                .buttonStyle(.ds(.primary))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!isEnabled)
         }

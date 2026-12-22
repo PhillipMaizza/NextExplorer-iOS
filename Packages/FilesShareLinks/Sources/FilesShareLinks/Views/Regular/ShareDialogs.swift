@@ -74,7 +74,7 @@ struct CreateShareLinkDialog: View {
             HStack(spacing: .space8) {
                 CopyField(shareLink.absoluteString) { PlatformPasteboard.copy(shareLink.absoluteString) }
                 ShareLink(item: shareLink) { IconKit.share }
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .accessibilityLabel(L10n.Common.share)
             }
             ShareSettingsChips(share: created.share, expiryText: store.expiryChipText)

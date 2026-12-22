@@ -87,7 +87,7 @@
                     )
                 }
                 if let progress {
-                    RegularProgressBar(value: progress, state: progressState)
+                    DSProgressBar(value: progress, state: progressState)
                 }
             }
         }
@@ -177,12 +177,12 @@
                         Text(L10n.Uploads.uploadMore)
                     }
                 }
-                .buttonStyle(.regularDS(.secondary))
+                .buttonStyle(.ds(.secondary))
                 .fixedSize()
             }
             if canRetryFailed {
                 Button(L10n.Common.retryFailed, action: onRetryFailed)
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .fixedSize()
             }
         }
@@ -190,11 +190,11 @@
         @ViewBuilder
         private var trailingButtons: some View {
             Button(L10n.Common.clearFinished, action: onClear)
-                .buttonStyle(.regularDS(.secondary))
+                .buttonStyle(.ds(.secondary))
                 .disabled(!canClear)
                 .fixedSize()
             Button(L10n.Common.done, action: onClose)
-                .buttonStyle(.regularDS(.primary))
+                .buttonStyle(.ds(.primary))
                 .keyboardShortcut(.defaultAction)
                 .fixedSize()
         }
@@ -203,7 +203,7 @@
         private func statusDetail(_ status: TransferQueueRow.Status) -> some View {
             switch status {
             case let .running(progress, _):
-                RegularProgressBar(value: progress)
+                DSProgressBar(value: progress)
                     .padding(.top, .space4)
             case let .failed(message):
                 DSNote(message, kind: .error, surface: .text)

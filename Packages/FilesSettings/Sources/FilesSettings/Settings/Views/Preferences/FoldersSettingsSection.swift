@@ -8,7 +8,6 @@ import SwiftUI
 
 private enum Constants {
     static let iconSize: CGFloat = .size20
-    static let chevronSize: CGFloat = .iconXSmall
     static let textSpacing: CGFloat = .space2
 }
 
@@ -96,11 +95,7 @@ struct LaunchFolderRow: View {
                     }
                 }
                 Spacer(minLength: .space8)
-                IconKit.chevronRight
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.tertiaryDS)
-                    .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                DSChevron()
             }
             .padding(.vertical, .space4)
             .contentShape(Rectangle())

@@ -52,7 +52,7 @@
         }
 
         private var isPlain: Bool {
-            runningTransfer != nil || (message.transfer == nil && message.action == nil)
+            runningTransfer != nil || (message.transfer == nil && message.action == nil && message.detail == nil)
         }
 
         private var card: some View {
@@ -65,12 +65,12 @@
                 ) {
                     badge
                     VStack(alignment: .leading, spacing: .space2) {
-                        Text(message.sharedCardText)
+                        Text(message.text)
                             .type(.body2(.semibold))
                             .foregroundStyle(Color.primaryDS)
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                        if message.presentation == .standard, let detail = message.detail {
+                        if let detail = message.detail {
                             Text(detail)
                                 .type(.body3(.regular))
                                 .foregroundStyle(Color.secondaryDS)
@@ -107,17 +107,17 @@
                 HStack(spacing: .space8) {
                     if let transfer = message.transfer {
                         Button(transfer.cancelTitle, action: transfer.cancel)
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                             .accessibilityIdentifier(AccessibilityIdentifiers.Toast.cancel)
                     }
                     if message.transfer == nil, let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                     }
                     Spacer(minLength: .zero)
                     if message.transfer != nil, let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(.regularDS(.secondary, size: .small, tone: .accent))
+                            .buttonStyle(.ds(.secondary, size: .small, tone: .accent))
                     }
                 }
                 .padding(.top, .space16)
@@ -141,7 +141,7 @@
         }
 
         private var closeButton: some View {
-            DSIconButton(IconKit.close, label: L10n.Common.close, size: .mini, tint: .secondaryDS, action: onClose)
+            DSCloseButton(size: .small, action: onClose)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
         }
     }

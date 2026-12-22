@@ -130,6 +130,21 @@ public struct InspectorSectionHeader: View {
     }
 
     public var body: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: .space8) {
+                heading
+                Spacer(minLength: .zero)
+                actionButton
+            }
+            VStack(alignment: .leading, spacing: .space4) {
+                heading
+                actionButton
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var heading: some View {
         HStack(spacing: .space8) {
             Text(title)
                 .type(.body2(.bold))
@@ -137,13 +152,16 @@ public struct InspectorSectionHeader: View {
             if let count {
                 DSChip(text: count.formatted(), tone: .gray, size: .small)
             }
-            Spacer(minLength: .zero)
-            if let actionTitle, let action {
-                Button(actionTitle, action: action)
-                    .buttonStyle(.plain)
-                    .type(.body3(.semibold))
-                    .foregroundStyle(isDestructive ? Color.negativeText : Color.accentText)
-            }
+        }
+    }
+
+    @ViewBuilder
+    private var actionButton: some View {
+        if let actionTitle, let action {
+            Button(actionTitle, action: action)
+                .buttonStyle(.plain)
+                .type(.body3(.semibold))
+                .foregroundStyle(isDestructive ? Color.negativeText : Color.accentText)
         }
     }
 }

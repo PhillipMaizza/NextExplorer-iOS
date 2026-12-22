@@ -42,7 +42,8 @@
                         }
                     }
                     .animation(DSMotion.quickFade, value: prompt.invalidAttempts)
-                    DSButton(L10n.Browse.actionExtract, style: .primary, isLoading: isBusy, action: submit)
+                    Button(L10n.Browse.actionExtract, action: submit)
+                        .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))
                         .disabled(password.isEmpty)
                 }
                 .padding(Metrics.padding)

@@ -40,6 +40,7 @@ public struct DSCodeBoxes: View {
 
     private enum Constants {
         static let regularHiddenFieldOpacity: Double = 0.01
+        static let digitMinScale: CGFloat = 0.5
         static let hiddenScale: CGFloat = 0.85
         static let boxFill = Color.regularField
     }
@@ -58,6 +59,7 @@ public struct DSCodeBoxes: View {
                     .animation(DSMotion.appear.delay(Double(index) * DSMotion.staggerStep), value: isShown)
             }
         }
+        .environment(\.layoutDirection, .leftToRight)
         .onAppear { isShown = true }
         .frame(maxWidth: .infinity, alignment: alignment)
         // The hidden field is only as tall as one line of text, so a tap on the rest of a box
@@ -83,6 +85,7 @@ public struct DSCodeBoxes: View {
             #endif
                 .focused(isFocused)
                 .accessibilityIdentifier(accessibilityIdentifier)
+                .environment(\.layoutDirection, .leftToRight)
         }
         .animation(DSMotion.quickFade, value: code)
         .animation(DSMotion.quickFade, value: isFocused.wrappedValue)
@@ -94,6 +97,8 @@ public struct DSCodeBoxes: View {
         let state = FieldState(isFocused: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
         return Text(verbatim: index < digits.count ? String(digits[index]) : "")
             .type(.headline3)
+            .lineLimit(1)
+            .minimumScaleFactor(Constants.digitMinScale)
             .frame(width: .size48, height: .size56)
             .background(Constants.boxFill, in: shape)
             .fieldOutline(state, in: shape)

@@ -141,7 +141,7 @@ public struct FormSheet<Content: View, Below: View>: View {
             ) {
                 if let destructiveTitle {
                     Button(destructiveTitle, role: .destructive, action: onDestructive)
-                        .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                        .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
                 }
                 if let footnote {
                     Text(footnote)
@@ -286,37 +286,50 @@ public struct DialogButtons<Leading: View>: View {
     }
 
     public var body: some View {
-        HStack(spacing: .space8) {
-            leading()
-            Spacer()
-            if let secondaryTitle {
-                Button(secondaryTitle, action: onSecondary)
-                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
-                    .disabled(!isSecondaryEnabled)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: .space8) {
+                leading()
+                Spacer()
+                secondaryButton(width: .fitting)
+                cancelButton(width: .fitting)
+                confirmButton(width: .fitting)
             }
-            if let cancelTitle {
-                Button(cancelTitle, action: onCancel)
-                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
-                    .keyboardShortcut(.cancelAction)
+            VStack(spacing: .space8) {
+                leading()
+                confirmButton(width: .full)
+                secondaryButton(width: .full)
+                cancelButton(width: .full)
             }
-            if let confirmTitle {
-                Button(action: onConfirm) {
-                    // The spinner takes the label's place, black like the label on the amber fill.
-                    Text(confirmTitle)
-                        .opacity(isWorking ? 0 : 1)
-                        .overlay {
-                            if isWorking {
-                                DSSpinner(size: .small, color: .black)
-                            }
-                        }
-                }
-                .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
+        }
+    }
+
+    @ViewBuilder
+    private func secondaryButton(width: DSButtonWidth) -> some View {
+        if let secondaryTitle {
+            Button(secondaryTitle, action: onSecondary)
+                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize, width: width))
+                .disabled(!isSecondaryEnabled)
+        }
+    }
+
+    @ViewBuilder
+    private func cancelButton(width: DSButtonWidth) -> some View {
+        if let cancelTitle {
+            Button(cancelTitle, action: onCancel)
+                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize, width: width))
+                .keyboardShortcut(.cancelAction)
+        }
+    }
+
+    @ViewBuilder
+    private func confirmButton(width: DSButtonWidth) -> some View {
+        if let confirmTitle {
+            Button(confirmTitle, action: onConfirm)
+                .buttonStyle(.ds(.primary, size: Metrics.buttonSize, width: width, isLoading: isWorking))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!isConfirmEnabled || isWorking)
                 .accessibilityIdentifier(confirmIdentifier)
-            }
         }
-        .animation(DSMotion.quickFade, value: isWorking)
     }
 }
 

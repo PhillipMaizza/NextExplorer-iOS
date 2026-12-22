@@ -63,8 +63,7 @@ struct ShareUploadStatus: View {
                 }
             case .preparing, .handingOff:
                 VStack(alignment: .leading, spacing: Constants.progressSpacing) {
-                    ProgressView(value: store.preparationFraction)
-                        .tint(Color.accent)
+                    DSProgressBar(value: store.preparationFraction)
                     HStack {
                         Text(L10n.Offline.preparing)
                         Spacer()
@@ -142,13 +141,15 @@ struct ShareUploadActions: View {
     var body: some View {
         VStack(spacing: .space8) {
             if let confirmControl = store.confirmControl {
-                DSButton(confirmControl.title, style: .primary, isLoading: store.isWorking) {
+                Button(confirmControl.title) {
                     store.send(confirmControl.action)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
                 .disabled(!store.isConfirmControlEnabled)
             }
             if let retryControl = store.retryControl {
-                DSButton(retryControl.title, style: .secondary) { store.send(retryControl.action) }
+                Button(retryControl.title) { store.send(retryControl.action) }
+                    .buttonStyle(.ds(.secondary, width: .full))
             }
         }
     }

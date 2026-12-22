@@ -248,13 +248,9 @@ extension DestinationPickerFeature.State {
                         }
                     }
                     .animation(DSMotion.quickFade, value: folder.problem ?? folder.phase.errorMessage)
-                    DSButton(
-                        L10n.Browse.newFolderConfirm,
-                        style: .primary,
-                        isLoading: folder.phase == .loading,
-                        action: onConfirm
-                    )
-                    .disabled(!folder.canCreate)
+                    Button(L10n.Browse.newFolderConfirm, action: onConfirm)
+                        .buttonStyle(.ds(.primary, width: .full, isLoading: folder.phase == .loading))
+                        .disabled(!folder.canCreate)
                 }
                 .padding(Metrics.padding)
             }

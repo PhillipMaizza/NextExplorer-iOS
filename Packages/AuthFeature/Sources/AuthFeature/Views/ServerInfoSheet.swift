@@ -50,7 +50,8 @@ struct ServerInfoSheet: View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             HStack(alignment: .top, spacing: .space12) {
                 DialogHeading(title: L10n.Login.serverInfoTitle, message: paragraphs.first)
-                DSCloseButton(style: .dialog, action: onClose)
+                DSCloseButton(action: onClose)
+                    .keyboardShortcut(.cancelAction)
             }
             HStack(alignment: .top, spacing: .space12) {
                 if let setup = paragraphs.dropFirst().first {
@@ -101,7 +102,7 @@ struct ServerInfoSheet: View {
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: .zero)
             Button(button.title, action: action)
-                .buttonStyle(.regularDS(button.style, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.ds(button.style, size: FormSheetMetrics.buttonSize))
         }
         .padding(.space16)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -154,7 +155,8 @@ struct ServerInfoSheet: View {
                             L10n.Login.serverInfoNeedCertificateDetail
                         )
                         Spacer(minLength: .zero)
-                        DSButton(L10n.Login.serverInfoBack, style: .primary, action: onClose)
+                        Button(L10n.Login.serverInfoBack, action: onClose)
+                            .buttonStyle(.ds(.primary, width: .full))
                     }
                     .id(InfoBox.signIn)
                     box(icon: IconKit.serverRack, title: L10n.Login.serverInfoSetupTitle) {
@@ -164,7 +166,8 @@ struct ServerInfoSheet: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: .zero)
-                        DSButton(L10n.Login.serverInfoGuide, style: .secondary, action: openGuide)
+                        Button(L10n.Login.serverInfoGuide, action: openGuide)
+                            .buttonStyle(.ds(.secondary, width: .full))
                     }
                     .id(InfoBox.setUp)
                 }

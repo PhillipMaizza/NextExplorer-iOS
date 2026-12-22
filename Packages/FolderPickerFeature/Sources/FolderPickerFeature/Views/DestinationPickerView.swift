@@ -138,12 +138,12 @@ public struct DestinationPickerView: View {
                 DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .failed(message):
-                EmptyStateView(icon: IconKit.warning, message: message) {
+                EmptyStateView(icon: IconKit.error, message: message) {
                     store.send(.retryButtonTapped)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             case let .searchFailed(message):
-                EmptyStateView(icon: IconKit.warning, message: message)
+                EmptyStateView(icon: IconKit.error, message: message)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .noFolders:
                 EmptyStateView(icon: IconKit.folder, message: L10n.Browse.destinationPickerNoFolders)

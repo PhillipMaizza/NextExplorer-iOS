@@ -63,11 +63,11 @@ struct BrowseEmptyFolderActions: View {
                     if store.canUploadHere {
                         uploadMenu { Text(L10n.Uploads.menuTitle) }
                             .menuStyle(.button)
-                            .buttonStyle(.regularDS(.primary))
+                            .buttonStyle(.ds(.primary))
                     }
                     ForEach(createActions.filter(\.isEnabled)) { action in
                         Button(action.title, action: action.perform)
-                            .buttonStyle(.regularDS(.secondary))
+                            .buttonStyle(.ds(.secondary))
                     }
                 }
                 .padding(.top, .space8)
@@ -208,8 +208,9 @@ struct BrowseEmptyFolderActions: View {
                 .type(.headline3)
                 .foregroundStyle(Color.primaryDS)
             if store.canUploadHere {
-                uploadMenu { DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload, style: .primary, size: .large)
-                }
+                uploadMenu { DSButtonLabel(L10n.Uploads.menuTitle, icon: IconKit.upload) }
+                    .menuStyle(.button)
+                    .buttonStyle(.ds(.primary, size: .large, width: .full))
             }
             if !createActions.isEmpty {
                 VStack(spacing: .zero) {

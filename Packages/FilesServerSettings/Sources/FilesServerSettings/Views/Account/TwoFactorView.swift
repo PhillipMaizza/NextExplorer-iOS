@@ -37,7 +37,7 @@ public struct TwoFactorView: View {
                     DSSpinner().frame(maxWidth: .infinity)
                 case let .failed(message):
                     EmptyGuide(title: L10n.TwoFactor.navigationTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
                         GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
@@ -90,13 +90,15 @@ public struct TwoFactorView: View {
             if let prompt = store.passwordPrompt {
                 passwordPrompt(prompt)
             } else {
-                DSButton(L10n.TwoFactor.newCodesButton, style: .secondary) {
+                Button(L10n.TwoFactor.newCodesButton) {
                     store.send(.newRecoveryCodesButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
                 .formActionAlignment()
-                DSButton(L10n.TwoFactor.turnOffButton, style: .tertiary) {
+                Button(L10n.TwoFactor.turnOffButton) {
                     store.send(.turnOffButtonTapped)
                 }
+                .buttonStyle(.ds(.tertiary, width: .full))
                 .formActionAlignment()
             }
         }
@@ -120,14 +122,16 @@ public struct TwoFactorView: View {
             )
             .onSubmit { store.send(.confirmButtonTapped) }
             errorCard
-            DSButton(L10n.TwoFactor.confirmButton, style: .primary, isLoading: store.isWorking) {
+            Button(L10n.TwoFactor.confirmButton) {
                 store.send(.confirmButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
             .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
             .formActionAlignment()
-            DSButton(L10n.Common.cancel, style: .tertiary) {
+            Button(L10n.Common.cancel) {
                 store.send(.cancelSetupButtonTapped)
             }
+            .buttonStyle(.ds(.tertiary, width: .full))
             .formActionAlignment()
         }
     }
@@ -149,18 +153,19 @@ public struct TwoFactorView: View {
                     }
                 }
             }
-            HStack(spacing: .space12) {
-                ShareLink(item: text) {
-                    DSButtonLabel(L10n.TwoFactor.shareCodesButton, style: .secondary)
-                }
-                .buttonStyle(.plain)
-                DSButton(L10n.TwoFactor.copyCodesButton, style: .secondary) {
+            DSButtonPair {
+                Button(L10n.TwoFactor.copyCodesButton) {
                     PlatformPasteboard.copySecret(text)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
+            } other: {
+                ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
+                    .buttonStyle(.ds(.secondary, width: .full))
             }
-            DSButton(L10n.TwoFactor.recoveryDoneButton, style: .primary) {
+            Button(L10n.TwoFactor.recoveryDoneButton) {
                 store.send(.recoveryCodesDoneButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full))
             .formActionAlignment()
         }
     }
@@ -177,18 +182,16 @@ public struct TwoFactorView: View {
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }
             }
-            DSButton(
-                L10n.TwoFactor.passwordConfirmButton,
-                style: prompt.action.touchConfirmStyle,
-                isLoading: store.isWorking
-            ) {
+            Button(L10n.TwoFactor.passwordConfirmButton) {
                 store.send(.passwordPromptConfirmed)
             }
+            .buttonStyle(.ds(prompt.action.touchConfirmStyle, width: .full, isLoading: store.isWorking))
             .disabled(!store.isPasswordPromptConfirmEnabled)
             .formActionAlignment()
-            DSButton(L10n.Common.cancel, style: .tertiary) {
+            Button(L10n.Common.cancel) {
                 store.send(.passwordPromptCancelled)
             }
+            .buttonStyle(.ds(.tertiary, width: .full))
             .formActionAlignment()
         }
     }

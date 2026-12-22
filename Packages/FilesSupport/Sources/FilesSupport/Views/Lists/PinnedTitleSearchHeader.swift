@@ -133,7 +133,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         .background(Color.regularCard)
         .overlay(alignment: .bottom) {
             if isSearchPending {
-                RegularProgressBar(value: nil)
+                DSProgressBar(value: nil)
                     .accessibilityLabel(L10n.Common.loading)
                     .allowsHitTesting(false)
             }

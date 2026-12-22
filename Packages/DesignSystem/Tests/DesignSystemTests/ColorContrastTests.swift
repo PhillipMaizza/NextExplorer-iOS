@@ -41,7 +41,7 @@ struct ColorContrastTests {
     func colouredLabelsOnButtonFill() {
         for surface in [Color.regularCard, .backgroundPrimary] {
             let fill = composited(.buttonFill, over: surface, in: .light)
-            for label in [Color.negativeLabel, .accentLabel] {
+            for label in [Color.negativeText, .accentText] {
                 #expect(contrast(label, on: fill, in: .light) >= Self.textMinimum)
             }
         }
@@ -55,6 +55,22 @@ struct ColorContrastTests {
                 #expect(contrast(tone.text, on: fill, in: scheme) >= Self.textMinimum, "\(tone)")
             }
         }
+    }
+
+    @Test("an unavailable main button stays readable", arguments: [ColorScheme.light, .dark])
+    func unavailableMainButton(scheme: ColorScheme) {
+        #expect(contrast(.unavailableText, on: .unavailableFill, in: scheme) >= Self.textMinimum)
+    }
+
+    @Test(
+        "status text stays readable on the page and on cards",
+        arguments: [ColorScheme.light, .dark],
+        [Color.regularChrome, .regularCard, .backgroundPrimary, .backgroundSecondary]
+    )
+    func statusTextOnEverySurface(scheme: ColorScheme, surface: Color) {
+        #expect(contrast(.negativeText, on: surface, in: scheme) >= Self.textMinimum)
+        #expect(contrast(.positiveText, on: surface, in: scheme) >= Self.textMinimum)
+        #expect(contrast(.accentText, on: surface, in: scheme) >= Self.textMinimum)
     }
 
     @Test("hints stay readable on every surface", arguments: [ColorScheme.light, .dark])

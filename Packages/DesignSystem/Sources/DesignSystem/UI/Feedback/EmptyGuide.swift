@@ -178,16 +178,26 @@ public struct EmptyGuideBullet: View {
         self.text = text
     }
 
+    private var showsIcon: Bool {
+        #if os(iOS)
+            !isRegularLayout
+        #else
+            true
+        #endif
+    }
+
     public var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: .space8) {
-            icon
-                .resizable()
-                .scaledToFit()
-                .guideBulletSquare
-                .foregroundStyle(Color.secondaryDS)
-                .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.bulletIconBaselineDrop
-                }
-                .accessibilityHidden(true)
+            if showsIcon {
+                icon
+                    .resizable()
+                    .scaledToFit()
+                    .guideBulletSquare
+                    .foregroundStyle(Color.secondaryDS)
+                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + Metrics.bulletIconBaselineDrop
+                    }
+                    .accessibilityHidden(true)
+            }
             Text(text)
                 .type(guideBodyType(isRegularLayout: isRegularLayout), style: .secondary)
         }
@@ -277,7 +287,8 @@ public struct GuideButton: View {
             if isRegularLayout {
                 regular
             } else {
-                DSButton(title, style: phoneStyle, size: .medium, action: action)
+                Button(title, action: action)
+                    .buttonStyle(.ds(phoneStyle, width: .full))
             }
         #else
             regular
@@ -286,7 +297,7 @@ public struct GuideButton: View {
 
     private var regular: some View {
         Button(title, action: action)
-            .buttonStyle(.regularDS(role == .primary ? .primary : .secondary))
+            .buttonStyle(.ds(role == .primary ? .primary : .secondary))
     }
 
     private var phoneStyle: DSButtonStyle {

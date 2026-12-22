@@ -232,20 +232,6 @@ public struct FormSheetRow<Content: View>: View {
     }
 }
 
-public struct ControlNote: View {
-    private let lines: [String]
-
-    public init(_ lines: String...) {
-        self.lines = lines
-    }
-
-    public var body: some View {
-        VStack(alignment: .leading, spacing: .space2) {
-            ForEach(lines, id: \.self) { Text($0).type(.body3(.regular), style: .secondary) }
-        }
-    }
-}
-
 #Preview("Form page") {
     FormPage {
         FormGroup("General") {
@@ -266,7 +252,6 @@ public struct ControlNote: View {
     Form {
         FormSheetRow("Name") {
             DSTextField("Name", text: .constant(""), prompt: "A name")
-            ControlNote("Shown to everyone with the link.")
         }
         FormSheetRow("Expiry") {
             FormRowTitle(title: "90 days", subtitle: "Renew any time.")

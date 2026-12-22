@@ -23,7 +23,7 @@ struct RegularTransferStatus: View {
                 RegularTransferPercent(fraction: fraction, type: .caption(.bold))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            RegularProgressBar(value: fraction)
+            DSProgressBar(value: fraction)
             if let timeLeft {
                 Text(timeLeft)
                     .type(.caption(.regular), style: .secondary)

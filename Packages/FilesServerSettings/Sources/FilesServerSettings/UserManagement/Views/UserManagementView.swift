@@ -103,7 +103,7 @@ public struct UserManagementView: View {
             DSSpinner()
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
             EmptyStateView(
-                icon: IconKit.warning,
+                icon: IconKit.error,
                 message: error
             ) {
                 store.send(.refreshRequested)

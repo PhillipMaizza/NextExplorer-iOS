@@ -47,7 +47,10 @@ public struct MediaGalleryPage: View {
             poster
         } else {
             FileSummaryView(item: item, artworkServerURL: serverURL) {
-                DSButton(L10n.Media.play, icon: IconKit.play, style: .primary, action: onPlay)
+                Button(action: onPlay) {
+                    DSButtonLabel(L10n.Media.play, icon: IconKit.play)
+                }
+                .buttonStyle(.ds(.primary, width: .full))
             }
         }
     }

@@ -23,7 +23,7 @@
         public var body: some View {
             HStack(spacing: .borderWidthHairline) {
                 Button(action: action) { label }
-                    .buttonStyle(MacSplitHalfStyle(padding: DSButtonSize.medium.regularPadding))
+                    .buttonStyle(MacSplitHalfStyle(padding: DSButtonSize.medium.pointerPadding))
                 Menu(content: items) {
                     IconKit.chevronDown
                         .imageScale(.small)
@@ -36,25 +36,26 @@
                 .accessibilityLabelWithTooltip(menuLabel)
             }
             .clipShape(ButtonShape.pill)
-            .regularDisabledDim()
         }
     }
 
     private struct MacSplitHalfStyle: ButtonStyle {
         let padding: CGFloat
+        @Environment(\.isEnabled) private var isEnabled
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .type(DSButtonSize.medium.regularTextType)
+                .type(DSButtonSize.medium.textType)
                 .lineLimit(1)
-                .foregroundStyle(DSButtonStyle.primary.regularForeground(isDestructive: false, tone: .neutral))
+                .foregroundStyle(DSButtonStyle.primary.labelColor(isEnabled: isEnabled))
                 .padding(.horizontal, padding)
-                .regularMinHeight(DSButtonSize.medium.regularHeight)
-                .background(DSButtonStyle.primary.backgroundColor)
+                .regularMinHeight(DSButtonSize.medium.pointerHeight)
+                .background(DSButtonStyle.primary.backgroundColor(isEnabled: isEnabled))
                 .modifier(ButtonInteraction(
                     shape: Rectangle(),
                     isPressed: configuration.isPressed,
-                    scalesOnPress: false
+                    scalesOnPress: false,
+                    disabledOpacity: DSButtonStyle.primary.disabledOpacity
                 ))
         }
     }

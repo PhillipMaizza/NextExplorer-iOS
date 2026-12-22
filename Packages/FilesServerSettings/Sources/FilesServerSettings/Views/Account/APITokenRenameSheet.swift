@@ -23,9 +23,10 @@ struct APITokenRenameSheet: View {
                 if let message = store.errorMessage {
                     DSNote(message, kind: .error)
                 }
-                DSButton(L10n.ApiTokens.renameSave, style: .primary, isLoading: store.isWorking) {
+                Button(L10n.ApiTokens.renameSave) {
                     store.send(.renameSubmitted)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
                 .disabled(!store.isRenameEnabled)
             }
             .padding(.space24)

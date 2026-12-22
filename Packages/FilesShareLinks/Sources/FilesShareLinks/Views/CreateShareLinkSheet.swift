@@ -91,23 +91,30 @@ public struct CreateShareLinkSheet: View {
         DSSheetFooter {
             if store.createdShare != nil {
                 if let onViewShares {
-                    HStack(spacing: .space12) {
-                        DSButton(L10n.CreateShare.viewInShared, style: .ghost) {
+                    DSButtonPair {
+                        Button(L10n.Common.done) { dismiss() }
+                            .buttonStyle(.ds(.primary, width: .full))
+                    } other: {
+                        Button(L10n.CreateShare.viewInShared) {
                             dismiss()
                             onViewShares()
                         }
-                        DSButton(L10n.Common.done, style: .primary) { dismiss() }
+                        .buttonStyle(.ds(.ghost, width: .full))
                     }
                 } else {
-                    DSButton(L10n.Common.done, style: .primary) { dismiss() }
+                    Button(L10n.Common.done) { dismiss() }
+                        .buttonStyle(.ds(.primary, width: .full))
                 }
             } else {
-                HStack(spacing: .space12) {
-                    DSButton(L10n.Common.cancel, style: .ghost) { dismiss() }
-                    DSButton(L10n.CreateShare.submit, style: .primary, isLoading: store.isCreating) {
+                DSButtonPair {
+                    Button(L10n.CreateShare.submit) {
                         store.send(.createButtonTapped)
                     }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.isCreating))
                     .disabled(!store.isCreateEnabled)
+                } other: {
+                    Button(L10n.Common.cancel) { dismiss() }
+                        .buttonStyle(.ds(.ghost, width: .full))
                 }
             }
         }

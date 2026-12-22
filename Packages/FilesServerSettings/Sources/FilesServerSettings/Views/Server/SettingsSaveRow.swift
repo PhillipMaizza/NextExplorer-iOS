@@ -23,7 +23,8 @@ struct SettingsSaveRow: View {
                 action: onSave
             )
             if isDirty {
-                DSButton(discardTitle, style: .secondary, action: onDiscard)
+                Button(discardTitle, action: onDiscard)
+                    .buttonStyle(.ds(.secondary, width: .full))
             }
         }
         .padding(.top, .space4)

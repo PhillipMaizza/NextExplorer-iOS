@@ -191,7 +191,7 @@ struct FileInfoDetails: View {
             Text(label)
                 .type(.body3(.regular), style: .secondary)
             Text(value)
-                .type(.label3, style: .primaryOnSurface)
+                .type(.body2(.semibold), style: .primaryOnSurface)
                 .lineLimit(1)
         }
         .frame(maxWidth: .infinity, alignment: .leading)

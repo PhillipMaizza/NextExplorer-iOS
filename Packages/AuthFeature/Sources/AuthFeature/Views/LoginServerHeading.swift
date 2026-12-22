@@ -62,7 +62,7 @@ struct LoginServerHeading: View {
 
     private var changeButton: some View {
         Button(L10n.Common.change, action: onChange)
-            .buttonStyle(.regularDS(.secondary, size: .small))
+            .buttonStyle(.ds(.secondary, size: .small))
             .padding(.space12)
             .accessibilityValue(host)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)

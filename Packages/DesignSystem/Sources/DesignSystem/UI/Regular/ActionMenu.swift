@@ -89,15 +89,14 @@ public struct ActionMenuRow: View {
                 Text(title)
                     .type(Self.titleType)
                     .foregroundStyle(labelColor)
-                    .lineLimit(1)
                     .opacity(isEnabled ? 1 : .opacityMuted)
                 if let subtitle {
                     Text(subtitle)
                         .type(.caption(.regular), style: .secondary)
-                        .lineLimit(1)
                 }
             }
-            .padding(.vertical, subtitle == nil ? .zero : .space4)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.vertical, .space4)
             Spacer(minLength: .space12)
             switch accessory {
             case .none:

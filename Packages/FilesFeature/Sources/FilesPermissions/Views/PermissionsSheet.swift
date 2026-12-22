@@ -63,9 +63,10 @@ package struct PermissionsSheet: View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
             if let loadError = store.phase.errorMessage {
                 DSNote(loadError, kind: .error)
-                DSButton(L10n.Common.retry, style: .secondary) {
+                Button(L10n.Common.retry) {
                     store.send(.retryButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
             }
 
             if store.phase == .loading, store.permissions == nil {
@@ -90,18 +91,16 @@ package struct PermissionsSheet: View {
                 if let actionError = store.actionError {
                     DSNote(actionError, kind: .error)
                 }
-                DSButton(
-                    L10n.Permissions.applyOwnership,
-                    style: .secondary,
-                    isLoading: store.saveStep.isSavingOwnership
-                ) {
+                Button(L10n.Permissions.applyOwnership) {
                     store.send(.applyOwnershipButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full, isLoading: store.saveStep.isSavingOwnership))
                 .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
 
-                DSButton(L10n.Permissions.applyPermissions, style: .primary, isLoading: store.saveStep.isSavingMode) {
+                Button(L10n.Permissions.applyPermissions) {
                     store.send(.applyModeButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.saveStep.isSavingMode))
                 .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
             }
         }

@@ -58,7 +58,7 @@ public struct OfficeEditorView: View {
                     .ignoresSafeArea(edges: .bottom)
             } else if let message = store.phase.errorMessage {
                 EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                    EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                    EmptyGuideTile(icon: IconKit.error, tone: .negative)
                 } detail: {
                     GuideBody(message)
                     GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }

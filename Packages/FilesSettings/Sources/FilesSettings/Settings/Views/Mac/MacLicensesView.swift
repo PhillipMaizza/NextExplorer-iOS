@@ -99,7 +99,7 @@
                 HStack {
                     Spacer(minLength: .zero)
                     Button(L10n.Common.close, action: onClose)
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                         .keyboardShortcut(.defaultAction)
                 }
             }

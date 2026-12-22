@@ -45,8 +45,7 @@ struct LoginPhaseGlyph: View {
             switch glyph {
             case .idle:
                 Text(idleTitle)
-                    .type(.label3)
-                    .foregroundStyle(Color.onAccent)
+                    .type(.body2(.semibold))
             case .busy:
                 DSSpinner(color: .onAccent)
             case .success:

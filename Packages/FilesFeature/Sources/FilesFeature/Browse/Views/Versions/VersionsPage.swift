@@ -39,7 +39,7 @@
             if let history = store.state.history(for: item), history.rights.canSee {
                 list(history)
             } else if let failure = phase.errorMessage {
-                EmptyStateView(icon: IconKit.warning, message: failure) {
+                EmptyStateView(icon: IconKit.error, message: failure) {
                     Task { await load() }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

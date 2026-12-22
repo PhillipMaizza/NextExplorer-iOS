@@ -10,6 +10,7 @@ public struct MonthCalendar: View {
     private let minimum: Date?
     @State private var month: Date?
     @Environment(\.calendar) private var calendar
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     public init(selection: Binding<Date>, minimum: Date? = nil) {
         _selection = selection
@@ -28,6 +29,7 @@ public struct MonthCalendar: View {
                     ForEach(weekdaySymbols.indices, id: \.self) { index in
                         Text(weekdaySymbols[index])
                             .type(.caption(.regular), style: .secondary)
+                            .lineLimit(1)
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -62,6 +64,7 @@ public struct MonthCalendar: View {
                 .foregroundStyle(Color.secondaryDS)
                 .frame(width: .size24, height: .size24)
                 .contentShape(Rectangle())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
         .regularDisabledDim()
@@ -76,6 +79,7 @@ public struct MonthCalendar: View {
         } label: {
             Text(day.formatted(.dateTime.day()))
                 .type(.body3(isSelected ? .bold : .regular))
+                .lineLimit(1)
                 .foregroundStyle(
                     isSelected
                         ? Color.onAccent
@@ -123,7 +127,9 @@ public struct MonthCalendar: View {
     }
 
     private var weekdaySymbols: [String] {
-        let symbols = calendar.shortStandaloneWeekdaySymbols
+        let symbols = dynamicTypeSize.isAccessibilitySize
+            ? calendar.veryShortStandaloneWeekdaySymbols
+            : calendar.shortStandaloneWeekdaySymbols
         let first = calendar.firstWeekday - 1
         return Array(symbols[first...] + symbols[..<first])
     }

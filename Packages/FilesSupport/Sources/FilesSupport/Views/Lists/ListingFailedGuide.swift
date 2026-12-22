@@ -62,7 +62,7 @@ enum ListingFailedVariant {
         case .offline: IconKit.availableOffline
         case .noAccess: IconKit.lock
         case .folderMissing: IconKit.folder
-        case .unreachable, .serverProblem, .other: IconKit.warning
+        case .unreachable, .serverProblem, .other: IconKit.error
         }
     }
 
@@ -322,7 +322,7 @@ public struct ListingFailedGuide: View {
     private var regularButtons: some View {
         HStack(spacing: .space12) {
             Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.regularDS(.primary, size: Metrics.buttonSize))
+                .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
             if variant.shouldOfferOffline, let showOffline {
                 Button {
                     showOffline()
@@ -337,7 +337,7 @@ public struct ListingFailedGuide: View {
                     }
                     .labelStyle(.titleAndIcon)
                 }
-                .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
+                .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
             }
         }
     }

@@ -124,7 +124,7 @@ struct DestinationPickerSheet: View {
                         IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
                     }
                 }
-                .buttonStyle(.regularDS(.secondary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
                 .disabled(!store.canCreateFolder)
             }
             Text(store.statusMessage ?? "")
@@ -215,7 +215,7 @@ struct DestinationPickerSheet: View {
             Spacer(minLength: .zero)
             if let retry {
                 Button(L10n.Common.retry, action: retry)
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             }
         }
         .padding(.horizontal, Metrics.rowInset)

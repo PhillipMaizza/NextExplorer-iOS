@@ -35,8 +35,7 @@ public extension Color {
     static let borderPrimary = Color("Border", bundle: .module)
     static let fieldBorder = Color("FieldBorder", bundle: .module)
     static let buttonFill = Color("ButtonFill", bundle: .module)
-    static let negativeLabel = Color("DangerLabel", bundle: .module)
-    static let positiveLabel = Color("SuccessLabel", bundle: .module)
-    static let accentLabel = Color("AccentLabel", bundle: .module)
+    static let unavailableFill = Color("UnavailableFill", bundle: .module)
+    static let unavailableText = Color("UnavailableText", bundle: .module)
     static let primaryInverted = Color("TextPrimaryInverted", bundle: .module)
 }

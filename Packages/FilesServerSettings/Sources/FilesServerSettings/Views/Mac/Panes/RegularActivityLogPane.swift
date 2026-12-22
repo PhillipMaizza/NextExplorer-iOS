@@ -141,7 +141,7 @@ private struct RegularRefreshButton: View {
         Button(action: action) {
             ZStack {
                 Text(L10n.ActivityLog.refresh)
-                    .type(.label4)
+                    .type(.body3(.semibold))
                     .lineLimit(1)
                     .opacity(phase.labelOpacity)
                 switch phase {

@@ -79,10 +79,12 @@
             if hasRunning || canRetryFailed {
                 VStack(spacing: .space8) {
                     if canRetryFailed {
-                        DSButton(L10n.Transfers.retryAllFailed, style: .primary, action: onRetryFailed)
+                        Button(L10n.Transfers.retryAllFailed, action: onRetryFailed)
+                            .buttonStyle(.ds(.primary, width: .full))
                     }
                     if hasRunning {
-                        DSButton(cancelAllTitle, style: .destructiveText, action: onCancelAll)
+                        Button(cancelAllTitle, action: onCancelAll)
+                            .buttonStyle(.ds(.destructiveText, width: .full))
                     }
                 }
                 .padding(.horizontal, .space16)
@@ -128,7 +130,7 @@
                     .type(.body2(.regular), style: .secondary)
                     .multilineTextAlignment(.center)
                 Button(L10n.Tab.browse, action: onClose)
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .padding(.top, .space8)
             }
             .padding(.horizontal, .space32)
@@ -172,14 +174,8 @@
                 }
             case let .running(progress, detail):
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Group {
-                        if let progress {
-                            ProgressView(value: progress).tint(Color.accent)
-                        } else {
-                            IndeterminateProgressBar()
-                        }
-                    }
-                    .padding(.top, .space8)
+                    DSProgressBar(value: progress)
+                        .padding(.top, .space8)
                     if let detail {
                         Text(detail)
                             .type(.body3(.regular), style: .secondary)
@@ -195,7 +191,7 @@
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             switch row.status.phoneAction {
             case .cancel:
-                DSIconButton(IconKit.close, label: TransferRowAction.cancel.label, size: .mini, tint: .secondaryDS) {
+                DSCloseButton(size: .small, accessibilityLabel: TransferRowAction.cancel.label) {
                     onCancel(row.id)
                 }
             case .retry:

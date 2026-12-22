@@ -44,11 +44,8 @@ public struct DSSecureField: View {
             #if os(iOS)
                 .accessibilityLabel(title)
             #endif
-            #if os(iOS)
-            .accessibilityLabel(title)
-            #endif
-            .type(textType)
-            .focused($isFocused)
+                .type(textType)
+                .focused($isFocused)
             Button {
                 reveal.toggle()
                 isFocused = true
@@ -98,30 +95,6 @@ public struct DSSecureField: View {
     }
 #endif
 
-struct RegularPathField: View {
-    private let path: String?
-    private let placeholder: String
-    private let onChoose: () -> Void
-
-    init(path: String?, placeholder: String, onChoose: @escaping () -> Void) {
-        self.path = path
-        self.placeholder = placeholder
-        self.onChoose = onChoose
-    }
-
-    var body: some View {
-        HStack(spacing: .space8) {
-            Text(path ?? placeholder)
-                .type(.body2(.regular), style: path == nil ? .secondary : .primaryOnSurface)
-                .lineLimit(1)
-                .truncationMode(.head)
-            Spacer(minLength: .space8)
-            Button(L10n.MacSettings.choose, action: onChoose)
-                .buttonStyle(.regularDS(.secondary, size: .small))
-        }
-    }
-}
-
 public extension View {
     func regularAccentCaret(isFocused: Bool, isRevealed: Bool) -> some View {
         #if os(macOS)
@@ -166,18 +139,4 @@ public extension View {
     .padding(.space24)
     .frame(width: FormSheetMetrics.width)
     .regularCard()
-}
-
-#Preview("Path field") {
-    Form {
-        LabeledContent(L10n.Uploads.reviewSectionPath) {
-            RegularPathField(path: nil, placeholder: L10n.Uploads.reviewChooseFolder) {}
-        }
-        LabeledContent(L10n.Uploads.reviewSectionPath) {
-            RegularPathField(path: "/Documents/Invoices/2026", placeholder: L10n.Uploads.reviewChooseFolder) {}
-        }
-    }
-    .formStyle(.columns)
-    .padding(.space24)
-    .frame(width: FormSheetMetrics.width)
 }

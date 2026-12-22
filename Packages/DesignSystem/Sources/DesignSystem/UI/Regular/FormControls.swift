@@ -2,6 +2,7 @@ import SwiftUI
 
 private enum Constants {
     static let calendarWidth: CGFloat = 280
+    static let besideFieldMaxWidth: CGFloat = 200
     static let focusHaloWidth: CGFloat = 3
     static let focusHaloOpacity: Double = 0.32
     static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
@@ -102,10 +103,8 @@ extension View {
         HStack(spacing: .zero) {
             self
             if isShown {
-                IconKit.warning
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: .iconSmall, height: .iconSmall)
+                IconKit.errorFill
+                    .iconFrame(.iconSmall)
                     .foregroundStyle(Color.negativeText)
                     .padding(.trailing, trailing)
                     .accessibilityHidden(true)
@@ -292,6 +291,7 @@ private struct PopupLabel: View {
         }
         .padding(.leading, isRegularLayout ? .space16 : .space12)
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
+        .frame(maxWidth: isBesideField ? Constants.besideFieldMaxWidth : nil)
         .regularMinHeight(isBesideField ? fieldSize.height ?? .regular : .regular)
         .background(shape.fill(Color.regularField))
         .overlay(shape.strokeBorder(Color.fieldBorder, lineWidth: .borderWidthHairline))

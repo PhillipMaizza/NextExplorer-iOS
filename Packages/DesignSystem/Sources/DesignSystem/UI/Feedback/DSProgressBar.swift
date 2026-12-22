@@ -12,7 +12,7 @@ public enum DSProgressState: Sendable {
     }
 }
 
-public struct RegularProgressBar: View {
+public struct DSProgressBar: View {
     private enum Metrics {
         static let segmentFraction: CGFloat = 0.35
         static let loopDuration: Double = 1.1
@@ -20,20 +20,18 @@ public struct RegularProgressBar: View {
 
     let value: Double?
     let state: DSProgressState
-    let track: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isSliding = false
 
-    public init(value: Double?, state: DSProgressState = .running, track: Color = .regularRaisedLine) {
+    public init(value: Double?, state: DSProgressState = .running) {
         self.value = value
         self.state = state
-        self.track = track
     }
 
     public var body: some View {
         GeometryReader { proxy in
             Capsule()
-                .fill(track)
+                .fill(Color.regularRaisedLine)
                 .overlay(alignment: .leading) { fill(width: proxy.size.width) }
                 .clipShape(Capsule())
         }
@@ -69,11 +67,11 @@ public struct RegularProgressBar: View {
 
 #Preview("Progress") {
     VStack(spacing: .space16) {
-        RegularProgressBar(value: 0)
-        RegularProgressBar(value: 0.42)
-        RegularProgressBar(value: 1, state: .done)
-        RegularProgressBar(value: 0.7, state: .failed)
-        RegularProgressBar(value: nil)
+        DSProgressBar(value: 0)
+        DSProgressBar(value: 0.42)
+        DSProgressBar(value: 1, state: .done)
+        DSProgressBar(value: 0.7, state: .failed)
+        DSProgressBar(value: nil)
     }
     .padding(.space24)
     .frame(width: 320)

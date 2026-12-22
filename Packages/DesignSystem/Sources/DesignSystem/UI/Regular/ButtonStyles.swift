@@ -1,129 +1,6 @@
 import Localization
 import SwiftUI
 
-extension DSButtonSize {
-    var regularHeight: ControlHeight {
-        #if os(iOS)
-            switch self {
-            case .large: .xxLarge
-            case .medium: .xLarge
-            case .small: .medium
-            }
-        #else
-            switch self {
-            case .large: .regular
-            case .medium: .small
-            case .small: .mini
-            }
-        #endif
-    }
-
-    var regularPadding: CGFloat {
-        #if os(iOS)
-            switch self {
-            case .large: CGFloat.space24
-            case .medium: 20
-            case .small: CGFloat.space16
-            }
-        #else
-            switch self {
-            case .large: CGFloat.space16
-            case .medium: CGFloat.space12
-            case .small: CGFloat.space8
-            }
-        #endif
-    }
-
-    var regularTextType: Typography.TextType {
-        self == .small ? .label4 : .label3
-    }
-}
-
-public enum ButtonTone: CaseIterable, Sendable {
-    case neutral
-    case accent
-
-    var labelColor: Color {
-        switch self {
-        case .neutral: .regularChromeText
-        case .accent: .accentLabel
-        }
-    }
-}
-
-extension DSButtonStyle {
-    func regularForeground(isDestructive: Bool, tone: ButtonTone) -> Color {
-        switch self {
-        case .primary: .onAccent
-        case .success, .failure: .white
-        case .secondary: isDestructive ? .negativeLabel : tone.labelColor
-        case .ghost: Self.destructive(isDestructive, else: .regularChromeText)
-        case .tertiary: Self.destructive(isDestructive, else: .accentText)
-        case .destructiveText: .negativeText
-        }
-    }
-
-    private static func destructive(_ isDestructive: Bool, else color: Color) -> Color {
-        isDestructive ? .negativeText : color
-    }
-}
-
-public struct RegularButtonStyle: ButtonStyle {
-    let style: DSButtonStyle
-    let size: DSButtonSize
-    let tone: ButtonTone
-
-    init(style: DSButtonStyle, size: DSButtonSize, tone: ButtonTone = .neutral) {
-        self.style = style
-        self.size = size
-        self.tone = tone
-    }
-
-    public func makeBody(configuration: Configuration) -> some View {
-        RegularButtonBody(
-            label: configuration.label,
-            isPressed: configuration.isPressed,
-            isDestructive: configuration.role == .destructive,
-            style: style,
-            size: size,
-            tone: tone
-        )
-    }
-}
-
-public extension ButtonStyle where Self == RegularButtonStyle {
-    static func regularDS(
-        _ style: DSButtonStyle = .secondary,
-        size: DSButtonSize = .medium,
-        tone: ButtonTone = .neutral
-    ) -> RegularButtonStyle {
-        RegularButtonStyle(style: style, size: size, tone: tone)
-    }
-}
-
-private struct RegularButtonBody<Label: View>: View {
-    let label: Label
-    let isPressed: Bool
-    let isDestructive: Bool
-    let style: DSButtonStyle
-    let size: DSButtonSize
-    let tone: ButtonTone
-
-    var body: some View {
-        label
-            .type(size.regularTextType)
-            .lineLimit(1)
-            .foregroundStyle(style.regularForeground(isDestructive: isDestructive, tone: tone))
-            .padding(.horizontal, size.regularPadding)
-            .regularMinHeight(size.regularHeight)
-            .background(ButtonShape.pill.fill(style.backgroundColor))
-            .modifier(ButtonInteraction(
-                shape: ButtonShape.pill,
-                isPressed: isPressed
-            ))
-    }
-}
-
 public struct ToolbarButtonStyle: ButtonStyle {
     let isAccent: Bool
 
@@ -160,6 +37,7 @@ private struct ToolbarButtonBody<Label: View>: View {
             .regularSquare(ControlHeight.large.points)
             .background(Circle().fill(isAccent ? Color.accent : Color.regularChromeButton))
             .modifier(ButtonInteraction(shape: Circle(), isPressed: isPressed))
+            .dynamicTypeSize(.large)
     }
 }
 
@@ -171,6 +49,7 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
     let shape: S
     let isPressed: Bool
     var scalesOnPress = true
+    var disabledOpacity = Double.opacityDim
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.isFocused) private var isFocused
     @State private var isHovered = false
@@ -180,7 +59,8 @@ struct ButtonInteraction<S: InsettableShape>: ViewModifier {
             .overlay(shape.fill(Color.regularChromeText.opacity(tintOpacity)))
             .regularFocusRing(isFocused, in: shape)
             .contentShape(shape)
-            .regularDisabledDim()
+            .opacity(isEnabled ? 1 : disabledOpacity)
+            .animation(DSMotion.stateFade, value: isEnabled)
             .pressScale(isPressed && isEnabled && scalesOnPress)
             .onHover { isHovered = $0 }
             .animation(DSMotion.quickFade, value: isHovered)
@@ -257,23 +137,23 @@ public extension View {
     VStack(alignment: .leading, spacing: .space16) {
         ForEach(DSButtonSize.allCases, id: \.self) { size in
             HStack(spacing: .space8) {
-                Button(L10n.Common.save) {}.buttonStyle(.regularDS(.primary, size: size))
-                Button(L10n.Common.cancel) {}.buttonStyle(.regularDS(.secondary, size: size))
-                Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.regularDS(.secondary, size: size))
-                Button(L10n.Common.remove) {}.buttonStyle(.regularDS(.failure, size: size))
-                Button(L10n.Common.edit) {}.buttonStyle(.regularDS(.secondary, size: size))
-                Button(L10n.Common.share) {}.buttonStyle(.regularDS(.tertiary, size: size))
+                Button(L10n.Common.save) {}.buttonStyle(.ds(.primary, size: size))
+                Button(L10n.Common.cancel) {}.buttonStyle(.ds(.secondary, size: size))
+                Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.ds(.secondary, size: size))
+                Button(L10n.Common.remove) {}.buttonStyle(.ds(.failure, size: size))
+                Button(L10n.Common.edit) {}.buttonStyle(.ds(.secondary, size: size))
+                Button(L10n.Common.share) {}.buttonStyle(.ds(.tertiary, size: size))
             }
         }
         HStack(spacing: .space8) {
             ForEach(ButtonTone.allCases, id: \.self) { tone in
-                Button(L10n.Common.edit) {}.buttonStyle(.regularDS(.secondary, size: .small, tone: tone))
+                Button(L10n.Common.edit) {}.buttonStyle(.ds(.secondary, size: .small, tone: tone))
             }
-            Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.regularDS(.secondary, size: .small))
+            Button(L10n.Common.delete, role: .destructive) {}.buttonStyle(.ds(.secondary, size: .small))
         }
         HStack(spacing: .space8) {
-            Button(L10n.Common.save) {}.buttonStyle(.regularDS(.primary)).disabled(true)
-            Button(L10n.Common.cancel) {}.buttonStyle(.regularDS(.secondary)).disabled(true)
+            Button(L10n.Common.save) {}.buttonStyle(.ds(.primary)).disabled(true)
+            Button(L10n.Common.cancel) {}.buttonStyle(.ds(.secondary)).disabled(true)
         }
     }
     .padding(.space24)

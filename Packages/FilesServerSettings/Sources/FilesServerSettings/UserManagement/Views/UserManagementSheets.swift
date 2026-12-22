@@ -69,13 +69,10 @@ struct CreateUserSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                DSButton(
-                    L10n.UserManagement.createSubmit,
-                    style: .primary,
-                    isLoading: store.createSheet?.isSubmitting ?? false
-                ) {
+                Button(L10n.UserManagement.createSubmit) {
                     store.send(.createSubmitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.createSheet?.isSubmitting ?? false))
                 .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
         }
@@ -123,15 +120,14 @@ struct SetPasswordSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                DSButton(
+                Button(
                     (store.passwordSheet?.hasExistingPassword ?? false)
                         ? L10n.UserManagement.setPasswordResetTitle
-                        : L10n.UserManagement.setPasswordSetTitle,
-                    style: .primary,
-                    isLoading: store.passwordSheet?.isSubmitting ?? false
+                        : L10n.UserManagement.setPasswordSetTitle
                 ) {
                     store.send(.passwordSubmitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.passwordSheet?.isSubmitting ?? false))
                 .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }
         }

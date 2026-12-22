@@ -88,7 +88,8 @@ struct ProfileTabView: View {
                         Spacer(minLength: 0)
                     }
                 } else {
-                    DSButton(L10n.UserDetail.roleGrantAdmin, style: .secondary) { store.send(.grantAdminButtonTapped) }
+                    Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminButtonTapped) }
+                        .buttonStyle(.ds(.secondary, width: .full))
                 }
             }
 
@@ -103,9 +104,12 @@ struct ProfileTabView: View {
             DSNote(L10n.UserDetail.dangerZoneTitle, kind: .error)
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
-            DSButton(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete, style: .failure) {
+            Button {
                 store.send(.deleteUserButtonTapped(user))
+            } label: {
+                DSButtonLabel(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete)
             }
+            .buttonStyle(.ds(.failure, width: .full))
         }
         .padding(Metrics.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -142,12 +146,10 @@ struct SecurityTabView: View {
                     .type(.body3(.regular), style: .secondary)
                     Spacer(minLength: .space8)
                 }
-                DSButton(
-                    user.hasLocalPassword ? L10n.UserDetail.passwordReset : L10n.UserDetail.passwordSet,
-                    style: .secondary
-                ) {
+                Button(user.hasLocalPassword ? L10n.UserDetail.passwordReset : L10n.UserDetail.passwordSet) {
                     store.send(.setPasswordButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
             }
 
             if !store.isOwnAccount {
@@ -167,9 +169,10 @@ struct SecurityTabView: View {
                                     }
                                     Spacer(minLength: .space8)
                                 }
-                                DSButton(row.reset.actionTitle, style: .secondary) {
+                                Button(row.reset.actionTitle) {
                                     store.send(.securityResetButtonTapped(row.reset))
                                 }
+                                .buttonStyle(.ds(.secondary, width: .full))
                                 .disabled(store.isResettingSecurity)
                             }
                         }
@@ -240,9 +243,12 @@ struct VolumesTabView: View {
                         volumeRow(volume)
                     }
                 }
-                DSButton(L10n.UserDetail.volumesAssign, icon: IconKit.plus, style: .secondary) {
+                Button {
                     store.send(.addVolumeButtonTapped)
+                } label: {
+                    DSButtonLabel(L10n.UserDetail.volumesAssign, icon: IconKit.plus)
                 }
+                .buttonStyle(.ds(.secondary, width: .full))
                 .padding(.top, .space4)
             }
         }

@@ -75,7 +75,7 @@ public struct RegularAccessRulesPane: View {
                 text: L10n.EmptyGuide.accessRulesHidden(L10n.AccessRules.permissionHidden)
             )
             Button(L10n.AccessRules.addRule) { store.send(.addRuleButtonTapped, animation: DSMotion.listDiff) }
-                .buttonStyle(.regularDS(.primary))
+                .buttonStyle(.ds(.primary))
                 .padding(.top, .space4)
         }
     }
@@ -132,7 +132,7 @@ public struct RegularAccessRulesPane: View {
             Button(L10n.AccessRules.remove, role: .destructive) {
                 store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
             }
-            .buttonStyle(.regularDS(.secondary, size: .small))
+            .buttonStyle(.ds(.secondary, size: .small))
             .fixedSize()
         }
     }

@@ -113,7 +113,7 @@ struct RegularUserDetailForm: View {
                 DSSpinner(size: .small)
             } else if !user.isAdmin {
                 Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminButtonTapped) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             }
         }
         .frame(minHeight: Metrics.tallRowHeight)
@@ -137,7 +137,7 @@ struct RegularUserDetailForm: View {
                     Button(L10n.UserDetail.dangerZoneRemoveUser, role: .destructive) {
                         store.send(.deleteUserButtonTapped(user))
                     }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                 }
                 .frame(minHeight: Metrics.tallRowHeight)
             }
@@ -158,7 +158,7 @@ struct RegularUserDetailForm: View {
                     ) {
                         store.send(.setPasswordButtonTapped)
                     }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                 }
             }
             let recoveryRows = store.isOwnAccount ? [] : UserRecoveryRow.rows(for: user)
@@ -176,7 +176,7 @@ struct RegularUserDetailForm: View {
                             ) {
                                 store.send(.securityResetButtonTapped(row.reset))
                             }
-                            .buttonStyle(.regularDS(.secondary, size: .small))
+                            .buttonStyle(.ds(.secondary, size: .small))
                             .disabled(store.isResettingSecurity)
                         }
                         .frame(minHeight: Metrics.tallRowHeight)
@@ -223,7 +223,7 @@ struct RegularUserDetailForm: View {
             }
             FormFootnote(L10n.UserDetail.volumesFootnote)
             Button(L10n.UserDetail.volumesAssign) { store.send(.volumes(.addVolumeButtonTapped)) }
-                .buttonStyle(.regularDS(.primary, size: .small))
+                .buttonStyle(.ds(.primary, size: .small))
                 .padding(.top, .space8)
         }
     }
@@ -248,12 +248,12 @@ struct RegularUserDetailForm: View {
                     tone: volume.accessMode.chipTone
                 )
                 Button(L10n.Common.edit) { store.send(.volumes(.editVolumeButtonTapped(volume))) }
-                    .buttonStyle(.regularDS(.ghost, size: .small))
+                    .buttonStyle(.ds(.ghost, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.volumes(.removeVolumeButtonTapped(volume)))
                 }
-                .buttonStyle(.regularDS(.destructiveText, size: .small))
+                .buttonStyle(.ds(.destructiveText, size: .small))
                 .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
         }

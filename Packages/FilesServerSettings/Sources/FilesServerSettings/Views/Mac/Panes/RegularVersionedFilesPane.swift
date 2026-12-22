@@ -105,10 +105,10 @@ public struct RegularVersionedFilesPane: View {
                     .type(.body2(.regular), style: .secondary)
                 Spacer(minLength: .zero)
                 Button(L10n.VersionedFiles.previous) { store.send(.previousPageButtonTapped) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(!page.hasPrevious || store.isReloading)
                 Button(L10n.VersionedFiles.next) { store.send(.nextPageButtonTapped) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(!page.hasNext || store.isReloading)
             }
         }
@@ -136,12 +136,12 @@ struct RegularVersionedFileDetail: View {
                     ) {
                         store.send(.deleteSelectedButtonTapped(fileID: file.id))
                     }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(selectedCount == 0 || store.isWorking)
                     Button(L10n.VersionedFiles.deleteAll, role: .destructive) {
                         store.send(.deleteAllButtonTapped(fileID: file.id))
                     }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(store.isWorking)
                 }
                 .fixedSize()

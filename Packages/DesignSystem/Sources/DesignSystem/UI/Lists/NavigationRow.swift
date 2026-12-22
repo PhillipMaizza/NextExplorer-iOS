@@ -84,19 +84,11 @@ public struct DSNavigationRow: View {
                     .resizable()
                     .scaledToFit()
                     .foregroundStyle(role.iconColor)
-                    .frame(width: .size20, height: .size20)
+                    .regularSquare(.size20)
             }
         }
         .fullRowHitArea()
         .contentShape(Rectangle())
-    }
-
-    private var chevron: some View {
-        IconKit.chevronRight
-            .resizable()
-            .scaledToFit()
-            .foregroundStyle(Color.tertiaryDS)
-            .frame(width: .iconXSmall, height: .iconXSmall)
     }
 
     /// A numeric text transition so a changing value (a cache/offline size after a clear)
@@ -115,7 +107,7 @@ public struct DSNavigationRow: View {
     private var accessoryView: some View {
         switch accessory {
         case .chevron:
-            chevron
+            DSChevron()
         case let .detail(text):
             detailText(text, trait: .regular, style: .secondary)
         case let .linkDetail(text):

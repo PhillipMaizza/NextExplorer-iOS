@@ -140,23 +140,27 @@ public struct ClientCertificateSheet: View {
     @ViewBuilder
     private var footerButtons: some View {
         if store.pendingFile != nil {
-            DSButton(store.confirmButton.title, style: .primary, isLoading: store.isImporting) {
+            Button(store.confirmButton.title) {
                 store.send(.installButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full, isLoading: store.isImporting))
             .disabled(!store.isConfirmButtonEnabled)
-            DSButton(L10n.ClientCertificate.chooseAnother, style: .tertiary) {
+            Button(L10n.ClientCertificate.chooseAnother) {
                 store.send(.chooseFileButtonTapped)
             }
+            .buttonStyle(.ds(.tertiary, width: .full))
             .disabled(store.isImporting)
         } else {
-            DSButton(store.confirmButton.title, style: .primary) {
+            Button(store.confirmButton.title) {
                 store.send(.chooseFileButtonTapped)
             }
+            .buttonStyle(.ds(.primary, width: .full))
             .disabled(!store.isConfirmButtonEnabled)
             if store.installedSummary != nil {
-                DSButton(L10n.ClientCertificate.remove, style: .destructiveText) {
+                Button(L10n.ClientCertificate.remove) {
                     store.send(.removeButtonTapped)
                 }
+                .buttonStyle(.ds(.destructiveText, width: .full))
             }
         }
     }

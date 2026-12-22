@@ -89,9 +89,10 @@ struct FavoriteEditSheet: View {
             .dsCard()
         }
 
-        DSButton(L10n.Favorites.editSave, style: .primary, isLoading: store.isSaving) {
+        Button(L10n.Favorites.editSave) {
             store.send(.saveButtonTapped)
         }
+        .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
         .disabled(!store.isSaveEnabled)
     }
 

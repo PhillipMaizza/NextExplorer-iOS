@@ -145,7 +145,7 @@ public enum IconKit {
     public static let music = Image("music", bundle: .module).renderingMode(.template)
     public static let minus = Image(systemName: "minus")
     public static let removeCircle = Image(systemName: "minus.circle.fill")
-    public static let error = Image(systemName: "exclamationmark.circle")
+    public static let error = Image("error", bundle: .module).renderingMode(.template)
     public static let errorFill = Image(systemName: "exclamationmark.circle.fill")
     public static let warningFill = Image(systemName: "exclamationmark.triangle.fill")
     static let infoFill = Image(systemName: "info.circle.fill")

@@ -133,9 +133,12 @@ public struct ActivityLogView: View {
             .autocorrectionDisabled()
             .submitLabel(.search)
             .onSubmit { store.send(.searchSubmitted) }
-            DSButton(L10n.ActivityLog.refresh, icon: IconKit.retry, style: .secondary) {
+            Button {
                 store.send(.refreshButtonTapped)
+            } label: {
+                DSButtonLabel(L10n.ActivityLog.refresh, icon: IconKit.retry)
             }
+            .buttonStyle(.ds(.secondary, width: .full))
             .formActionAlignment()
         }
     }
@@ -160,9 +163,10 @@ public struct ActivityLogView: View {
                     }
                 }
                 if store.canLoadMore {
-                    DSButton(L10n.ActivityLog.more, style: .secondary, isLoading: store.isLoadingMore) {
+                    Button(L10n.ActivityLog.more) {
                         store.send(.loadMoreButtonTapped)
                     }
+                    .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isLoadingMore))
                     .formActionAlignment()
                 }
             }
@@ -200,9 +204,12 @@ public struct ActivityLogView: View {
     }
 
     private var clearButton: some View {
-        DSButton(L10n.ActivityLog.clear, icon: IconKit.delete, style: .failure, isLoading: store.clearPhase.isRunning) {
+        Button {
             store.send(.clearButtonTapped)
+        } label: {
+            DSButtonLabel(L10n.ActivityLog.clear, icon: IconKit.delete)
         }
+        .buttonStyle(.ds(.failure, width: .full, isLoading: store.clearPhase.isRunning))
         .formActionAlignment()
     }
 }

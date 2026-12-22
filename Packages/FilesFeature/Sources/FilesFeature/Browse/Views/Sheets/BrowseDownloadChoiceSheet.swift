@@ -105,9 +105,12 @@
                             isFullWidth: true
                         ) { $0.title }
                     }
-                    DSButton(L10n.Common.download, icon: IconKit.download, size: .large) {
+                    Button {
                         onSave(choice, target.destination)
+                    } label: {
+                        DSButtonLabel(L10n.Common.download, icon: IconKit.download)
                     }
+                    .buttonStyle(.ds(.primary, size: .large, width: .full))
                 }
                 .padding(Metrics.padding)
             }

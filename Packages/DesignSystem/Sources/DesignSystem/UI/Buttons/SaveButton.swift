@@ -49,15 +49,13 @@ public struct DSSaveButton: View {
                 switch phase {
                 case .idle:
                     Text(title)
-                        .type(.label3)
-                        .foregroundStyle(DSButtonStyle.primary.foregroundColor)
+                        .type(.body2(.semibold))
                 case .saving:
-                    DSSpinner(size: .small, color: DSButtonStyle.primary.foregroundColor)
+                    DSSpinner(size: .small, color: .onAccent)
                 case .saved:
                     IconKit.checkmark
                         .iconFrame(.iconSmall)
                         .bold()
-                        .foregroundStyle(DSButtonStyle.primary.foregroundColor)
                 }
             }
         }

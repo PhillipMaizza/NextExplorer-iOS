@@ -70,7 +70,7 @@ struct ServerSettingsPage<Content: View>: View {
                     }
                 } else if let failureMessage {
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(failureMessage)
                         GuideButton(L10n.Common.retry, action: onAppear)

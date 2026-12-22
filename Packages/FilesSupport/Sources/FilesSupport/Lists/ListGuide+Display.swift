@@ -41,7 +41,7 @@ extension ListGuide {
         case .browseRootUnassigned, .browseRootNoVolumes: IconKit.serverRack
         case .readOnlyFolder: IconKit.lock
         case .folderMissing: IconKit.folder
-        case .serverProblem: IconKit.warning
+        case .serverProblem: IconKit.error
         }
     }
 

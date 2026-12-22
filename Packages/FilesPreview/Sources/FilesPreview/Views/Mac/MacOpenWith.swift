@@ -130,12 +130,12 @@
             HStack(spacing: Metrics.buttonSpacing) {
                 if store.canViewAsText {
                     Button(L10n.OpenWith.viewAsText) { store.send(.viewAsTextButtonTapped) }
-                        .buttonStyle(.regularDS(.secondary))
+                        .buttonStyle(.ds(.secondary))
                 }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {
                         Button { store.send(.openButtonTapped(nil)) } label: { openLabel(preferred) }
-                            .buttonStyle(.regularDS(.primary))
+                            .buttonStyle(.ds(.primary))
                     } else {
                         MacSplitButton(menuLabel: L10n.OpenWith.openWith) {
                             store.send(.openButtonTapped(nil))
@@ -151,7 +151,7 @@
                     }
                 } else if apps != nil, !store.canViewAsText, let download {
                     Button(L10n.Common.download, action: download.perform)
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                 }
             }
             .disabled(store.isWorking)

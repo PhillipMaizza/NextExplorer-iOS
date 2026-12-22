@@ -70,15 +70,14 @@ struct VolumeAssignSheet: View {
             .padding(.vertical, Metrics.volumeSheetSpacing)
         } footer: {
             DSSheetFooter {
-                DSButton(
+                Button(
                     (sheet?.isEditing ?? false)
                         ? L10n.UserDetail.volumeSheetSaveEdit
-                        : L10n.UserDetail.volumeSheetSaveNew,
-                    style: .primary,
-                    isLoading: sheet?.isSubmitting ?? false
+                        : L10n.UserDetail.volumeSheetSaveNew
                 ) {
                     store.send(.volumeSubmitButtonTapped)
                 }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: sheet?.isSubmitting ?? false))
                 .disabled(!(sheet?.isSubmitEnabled ?? false))
             }
         }

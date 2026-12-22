@@ -106,15 +106,18 @@ public struct DSAlertSheet: View {
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {
-                    DSButton(confirmTitle, style: role.confirmStyle, isLoading: isConfirmLoading, action: onConfirm)
+                    Button(confirmTitle, action: onConfirm)
+                        .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: isConfirmLoading))
                         .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: .secondary, action: onNeutral)
+                        Button(neutralTitle, action: onNeutral)
+                            .buttonStyle(.ds(.secondary, width: .full))
                             .disabled(isConfirmLoading)
                     }
-                    DSButton(dismissTitle, style: .ghost, action: onDismiss)
+                    Button(dismissTitle, action: onDismiss)
+                        .buttonStyle(.ds(.ghost, width: .full))
                         .keyboardShortcut(.cancelAction)
                         .disabled(isConfirmLoading)
                 }

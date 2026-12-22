@@ -77,12 +77,12 @@ public struct EmptyStateView: View {
 }
 
 #Preview("Error") {
-    EmptyStateView(icon: IconKit.warning, message: "Couldn't reach the server.", retry: {})
+    EmptyStateView(icon: IconKit.error, message: "Couldn't reach the server.", retry: {})
 }
 
 #Preview("Error with a cause") {
     EmptyStateView(
-        icon: IconKit.warning,
+        icon: IconKit.error,
         message: "Couldn't reach the server.",
         note: GuideNote(kind: .error, title: "No answer", text: "nextexplorer.example.com didn't respond."),
         retry: {}

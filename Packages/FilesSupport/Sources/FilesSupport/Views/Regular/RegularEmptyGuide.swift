@@ -50,7 +50,7 @@
                 .accessibilityElement(children: .combine)
                 if let showBrowse {
                     Button(L10n.EmptyGuide.goToBrowse) { showBrowse() }
-                        .buttonStyle(.regularDS(.primary, size: .large))
+                        .buttonStyle(.ds(.primary, size: .large))
                         .padding(.top, Metrics.buttonTopGap)
                 }
             }

@@ -5,8 +5,10 @@ import SwiftUI
 private enum Constants {
     #if os(iOS)
         static let width: CGFloat = 340
+        static let buttonSize = DSButtonSize.small
     #else
         static let width: CGFloat = 280
+        static let buttonSize = DSButtonSize.large
     #endif
 }
 
@@ -87,16 +89,12 @@ public struct AlertDialog<Accessory: View>: View {
                 .multilineTextAlignment(.leading)
                 .padding(.vertical, .space4)
             VStack(spacing: .space8) {
-                Button(action: onConfirm) {
-                    ZStack {
-                        Text(confirmTitle).opacity(confirmState == .loading ? 0 : 1)
-                        if confirmState == .loading {
-                            DSSpinner(size: .small, color: isDestructive ? .white : .black)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, minHeight: .size32)
-                }
-                .buttonStyle(.regularDS(isDestructive ? .failure : .primary, size: .small))
+                button(
+                    confirmTitle,
+                    style: isDestructive ? .failure : .primary,
+                    isLoading: confirmState == .loading,
+                    action: onConfirm
+                )
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
                 .disabled(confirmState == .disabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
@@ -130,11 +128,16 @@ public struct AlertDialog<Accessory: View>: View {
         isDestructive ? .destructive : .standard
     }
 
-    private func button(_ title: String, style: DSButtonStyle, action: @escaping () -> Void) -> some View {
+    private func button(
+        _ title: String,
+        style: DSButtonStyle,
+        isLoading: Bool = false,
+        action: @escaping () -> Void
+    ) -> some View {
         Button(action: action) {
-            Text(title).frame(maxWidth: .infinity, minHeight: .size32)
+            Text(title).frame(maxWidth: .infinity)
         }
-        .buttonStyle(.regularDS(style, size: .small))
+        .buttonStyle(.ds(style, size: Constants.buttonSize, isLoading: isLoading))
     }
 }
 

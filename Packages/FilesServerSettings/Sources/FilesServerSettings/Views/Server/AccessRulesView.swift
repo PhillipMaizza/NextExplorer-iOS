@@ -26,7 +26,7 @@ public struct AccessRulesView: View {
                         DSNote(L10n.AccessRules.unavailable, kind: .error)
                     } else if let message = store.phase.errorMessage, store.drafts.isEmpty {
                         EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                            EmptyGuideTile(icon: IconKit.warning, tone: .negative)
+                            EmptyGuideTile(icon: IconKit.error, tone: .negative)
                         } detail: {
                             GuideBody(message)
                             GuideButton(L10n.Common.retry) { store.send(.onAppear) }
@@ -42,9 +42,12 @@ public struct AccessRulesView: View {
                         }
 
                         if !store.drafts.isEmpty {
-                            DSButton(L10n.AccessRules.addRule, icon: IconKit.plus, style: .secondary) {
+                            Button {
                                 store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+                            } label: {
+                                DSButtonLabel(L10n.AccessRules.addRule, icon: IconKit.plus)
                             }
+                            .buttonStyle(.ds(.secondary, width: .full))
                         }
 
                         if let error = store.errorMessage ?? store.pathError ?? store.phase.errorMessage {

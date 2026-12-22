@@ -170,16 +170,17 @@ public struct VersionedFilesView: View {
                 onSelect: { store.send(.versionToggled(fileID: file.id, versionID: $0)) }
             )
             let count = store.selection[file.id]?.count ?? 0
-            DSButton(
-                count == 0 ? L10n.VersionedFiles.deleteSelectedNone : L10n.VersionedFiles.deleteSelected(count),
-                style: .secondary
-            ) {
+            Button(count == 0 ? L10n.VersionedFiles.deleteSelectedNone : L10n.VersionedFiles.deleteSelected(count)) {
                 store.send(.deleteSelectedButtonTapped(fileID: file.id))
             }
+            .buttonStyle(.ds(.secondary, width: .full))
             .disabled(count == 0 || store.isWorking)
-            DSButton(L10n.VersionedFiles.deleteAll, icon: IconKit.delete, style: .failure, isLoading: store.isWorking) {
+            Button {
                 store.send(.deleteAllButtonTapped(fileID: file.id))
+            } label: {
+                DSButtonLabel(L10n.VersionedFiles.deleteAll, icon: IconKit.delete)
             }
+            .buttonStyle(.ds(.failure, width: .full, isLoading: store.isWorking))
             .disabled(store.isWorking)
         } else {
             DSSpinner()
@@ -196,13 +197,15 @@ public struct VersionedFilesView: View {
                 Text(L10n.VersionedFiles.pageRange(page.firstShown, page.lastShown, page.total))
                     .type(.body3(.regular), style: .secondary)
                 HStack(spacing: ServerSettingsMetrics.rowSpacing) {
-                    DSButton(L10n.VersionedFiles.previous, style: .secondary) {
+                    Button(L10n.VersionedFiles.previous) {
                         store.send(.previousPageButtonTapped)
                     }
+                    .buttonStyle(.ds(.secondary, width: .full))
                     .disabled(!page.hasPrevious || store.isReloading)
-                    DSButton(L10n.VersionedFiles.next, style: .secondary) {
+                    Button(L10n.VersionedFiles.next) {
                         store.send(.nextPageButtonTapped)
                     }
+                    .buttonStyle(.ds(.secondary, width: .full))
                     .disabled(!page.hasNext || store.isReloading)
                 }
             }

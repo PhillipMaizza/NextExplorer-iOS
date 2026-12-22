@@ -89,7 +89,7 @@ struct RegularExcludedPathsGroups: View {
                     .onSubmit(onAdd)
             } control: {
                 Button(addTitle, action: onAdd)
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
                     .disabled(!isAddEnabled)
             }
         }
@@ -105,10 +105,10 @@ struct RegularExcludedPathsGroups: View {
         } control: {
             if isExcluded {
                 Button(L10n.Common.remove, role: .destructive) { onToggle(path) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             } else {
                 Button(addTitle) { onToggle(path) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
+                    .buttonStyle(.ds(.secondary, size: .small))
             }
         }
     }

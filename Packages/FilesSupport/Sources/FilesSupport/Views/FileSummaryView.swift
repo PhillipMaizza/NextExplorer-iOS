@@ -136,7 +136,10 @@ public extension FileSummaryView where Action == EmptyView {
     FileSummaryView(
         item: FileItem(name: "photos.zip", path: "", dateModified: .distantPast, size: 52_428_800, kind: "zip")
     ) {
-        DSButton(L10n.Browse.open, icon: IconKit.openInApp, style: .primary) {}
+        Button {} label: {
+            DSButtonLabel(L10n.Browse.open, icon: IconKit.openInApp)
+        }
+        .buttonStyle(.ds(.primary, width: .full))
     }
 }
 

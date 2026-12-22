@@ -146,9 +146,7 @@
                     Text(L10n.Shared.people).type(.body2(.regular), style: .primaryOnSurface)
                     Spacer(minLength: .space8)
                     peopleSummary
-                    IconKit.chevronRight
-                        .foregroundStyle(Color.tertiaryDS)
-                        .accessibilityHidden(true)
+                    DSChevron()
                 }
                 .contentShape(Rectangle())
             }

@@ -76,7 +76,7 @@
                 FileTile(item: item, size: MacPeekMetrics.iconSize, shouldShowPlayBadge: false)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(item.name)
-                        .type(.subtitle2)
+                        .type(.body2(.regular))
                         .lineLimit(1)
                         .truncationMode(.middle)
                     Text(subtitle)
@@ -86,7 +86,7 @@
                 .frame(maxWidth: .infinity, alignment: .leading)
                 if let onOpen {
                     Button(L10n.Browse.open, action: onOpen)
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                 }
                 if let onShare {
                     DSIconButton(IconKit.link, label: L10n.Common.share, action: onShare)

@@ -35,9 +35,9 @@ public struct DialogChoiceRow: View {
                 icon
                     .resizable()
                     .scaledToFit()
-                    .frame(width: Metrics.glyph, height: Metrics.glyph)
+                    .regularSquare(Metrics.glyph)
                     .foregroundStyle(Color.primaryDS)
-                    .frame(width: .size32, height: .size32)
+                    .regularSquare(.size32)
                     .background(Metrics.tileShape.fill(Color.regularSegment))
                 VStack(alignment: .leading, spacing: .zero) {
                     Text(title).type(.body2(.semibold))
@@ -45,6 +45,7 @@ public struct DialogChoiceRow: View {
                         Text(subtitle).type(.caption(.regular), style: .secondary)
                     }
                 }
+                .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 IconKit.checkmark
                     .fontWeight(.bold)
@@ -55,7 +56,7 @@ public struct DialogChoiceRow: View {
             .padding(.vertical, .space8)
             .regularMinHeight(points: Metrics.minHeight)
             .padding(.horizontal, .space16)
-            .background(Color.accent.opacity(isSelected ? .opacityFaint : .zero))
+            .background(Color.accent.opacity(isSelected ? .opacitySelection : .zero))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

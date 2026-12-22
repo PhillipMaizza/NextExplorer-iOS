@@ -39,40 +39,6 @@ public struct TransferFailedBar: View {
     }
 }
 
-/// A thin bar with a sliding segment, for transfers whose total size isn't known.
-struct IndeterminateProgressBar: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var isAnimating = false
-
-    private enum Metrics {
-        static let height: CGFloat = .size4
-        static let segmentFraction: CGFloat = 0.35
-        static let duration: Double = 1.1
-        static let trackOpacity: Double = 0.2
-    }
-
-    var body: some View {
-        GeometryReader { proxy in
-            let segment = proxy.size.width * Metrics.segmentFraction
-            Capsule()
-                .fill(Color.accent.opacity(Metrics.trackOpacity))
-                .overlay(alignment: .leading) {
-                    Capsule()
-                        .fill(Color.accent)
-                        .frame(width: segment)
-                        .offset(x: isAnimating ? proxy.size.width : (reduceMotion ? 0 : -segment))
-                        .animation(
-                            reduceMotion ? nil : DSMotion.loop(duration: Metrics.duration),
-                            value: isAnimating
-                        )
-                }
-                .clipShape(Capsule())
-        }
-        .frame(height: Metrics.height)
-        .onAppear { isAnimating = !reduceMotion }
-    }
-}
-
 #Preview("Failed") {
     TransferFailedBar(label: "3 downloads failed", onRetry: {}, onDismiss: {})
         .padding()

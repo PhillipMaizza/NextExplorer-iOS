@@ -99,14 +99,14 @@ struct TrashTextPage: View {
             Button(action: onRestore) {
                 Label { Text(L10n.Trash.restore) } icon: { IconKit.restore }
             }
-            .buttonStyle(.regularDS(.secondary))
+            .buttonStyle(.ds(.secondary))
             .disabled(isBusy)
         }
         if let onDelete {
             Button(role: .destructive, action: onDelete) {
                 Label { Text(L10n.Trash.deletePermanently) } icon: { MenuIcon.delete.image }
             }
-            .buttonStyle(.regularDS(.secondary))
+            .buttonStyle(.ds(.secondary))
             .disabled(isBusy)
         }
     }

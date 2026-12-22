@@ -39,11 +39,11 @@ public struct DSLinkRow: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                DSChevron(color: .tertiaryText)
+                DSChevron()
             }
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
-            .padding(.vertical, .space8)
+            .padding(.vertical, .space12)
             .frame(minHeight: .size56)
             .background(background)
             .contentShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))

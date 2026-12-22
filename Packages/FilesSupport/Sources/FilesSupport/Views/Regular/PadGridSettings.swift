@@ -91,7 +91,7 @@
         var body: some View {
             VStack(alignment: .leading, spacing: Constants.spacing) {
                 Text(L10n.Grid.settingsTitle)
-                    .type(.label3, style: .primaryOnSurface)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     DSFieldLabel(L10n.Grid.sizeTitle)
                     GridSizeTiles()

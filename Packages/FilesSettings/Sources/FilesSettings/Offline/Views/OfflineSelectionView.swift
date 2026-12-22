@@ -80,7 +80,7 @@ struct OfflineSelectionView: View {
         if store.phase == .loading, store.items.isEmpty {
             DSSpinner().frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let errorMessage = store.phase.errorMessage {
-            EmptyStateView(icon: IconKit.warning, message: errorMessage) { store.send(.retryButtonTapped) }
+            EmptyStateView(icon: IconKit.error, message: errorMessage) { store.send(.retryButtonTapped) }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if store.items.isEmpty {
             emptyGuide
@@ -111,7 +111,7 @@ struct OfflineSelectionView: View {
                         .type(.body3(.regular), style: .secondary)
                     Spacer()
                     Text(estimateText)
-                        .type(.label3, style: .primaryOnSurface)
+                        .type(.body2(.semibold), style: .primaryOnSurface)
                         .monospacedDigit()
                         .multilineTextAlignment(.trailing)
                 }
@@ -119,11 +119,9 @@ struct OfflineSelectionView: View {
                     DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                DSButton(
-                    L10n.Offline.selectionDownload,
-                    action: { store.send(.confirmButtonTapped) }
-                )
-                .disabled(!store.canConfirm || store.isOverFreeSpace)
+                Button(L10n.Offline.selectionDownload, action: { store.send(.confirmButtonTapped) })
+                    .buttonStyle(.ds(.primary, width: .full))
+                    .disabled(!store.canConfirm || store.isOverFreeSpace)
             }
         }
     }
@@ -186,11 +184,7 @@ private struct OfflineSelectionRow: View {
             }
             Spacer()
             if item.isDirectory {
-                IconKit.chevronRight
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                DSChevron()
             }
         }
         .contentShape(Rectangle())

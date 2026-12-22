@@ -41,7 +41,7 @@ private struct RegularCheckbox: View {
         outline
             .fill(configuration.isOn ? Color.accent : Color.regularField)
             .overlay(outline.strokeBorder(
-                configuration.isOn ? Color.clear : Color.regularLine,
+                configuration.isOn ? Color.clear : Color.fieldBorder,
                 lineWidth: .borderWidthHairline
             ))
             .overlay {
@@ -50,11 +50,11 @@ private struct RegularCheckbox: View {
                         .resizable()
                         .scaledToFit()
                         .fontWeight(.bold)
-                        .frame(width: glyph, height: glyph)
+                        .regularSquare(glyph)
                         .foregroundStyle(Color.onAccent)
                 }
             }
-            .frame(width: side, height: side)
+            .regularSquare(side)
     }
 
     var body: some View {
@@ -68,6 +68,7 @@ private struct RegularCheckbox: View {
                     .foregroundStyle(Color.regularChromeText)
             }
             .contentShape(Rectangle())
+            .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
         .regularDisabledDim()

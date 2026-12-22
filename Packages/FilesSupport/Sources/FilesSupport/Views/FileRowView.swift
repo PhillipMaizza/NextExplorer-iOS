@@ -8,7 +8,6 @@ import SwiftUI
 private enum Constants {
     static let iconFrame: CGFloat = .size32
     static let tileRadius: CGFloat = .radiusSmall
-    static let chevronSize: CGFloat = .iconXSmall
     static let fullOpacity: Double = 1.0
     static let nameLineLimit = 2
     static let badgeSpacing: CGFloat = .size6
@@ -204,11 +203,7 @@ public struct FileRowView: View {
             }
 
             if isDirectory {
-                IconKit.chevronRight
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                DSChevron()
             }
         }
         .padding(.vertical, .space4)

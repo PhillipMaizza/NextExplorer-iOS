@@ -160,7 +160,8 @@ struct NameInputSheet: View {
                     }
                 }
                 .animation(DSMotion.quickFade, value: validationError)
-                DSButton(confirmTitle, style: .primary, isLoading: isBusy, action: submit)
+                Button(confirmTitle, action: submit)
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))
                     .disabled(!canSubmit)
             }
             .padding(.horizontal, Constants.horizontalPadding)

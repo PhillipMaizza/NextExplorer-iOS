@@ -205,7 +205,7 @@ public struct TextFilePreviewView: View {
                 DSSpinner(size: .small)
             } else if content != nil, canEdit {
                 Button(mode.actionTitle, action: toggleEditing)
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .keyboardShortcut(mode.shortcut)
             }
         }

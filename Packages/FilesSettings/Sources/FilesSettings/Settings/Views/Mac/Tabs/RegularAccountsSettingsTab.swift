@@ -88,7 +88,7 @@ struct RegularAccountsSettingsTab: View {
                 Button(L10n.Settings.switchAccountButton) {
                     store.send(.account(.switchAccountButtonTapped(account.id)))
                 }
-                .buttonStyle(.regularDS(.tertiary))
+                .buttonStyle(.ds(.tertiary))
             }
             Button(L10n.MacSettings.signOut, role: .destructive) {
                 store.send(
@@ -97,7 +97,7 @@ struct RegularAccountsSettingsTab: View {
                         : .account(.removeAccountButtonTapped(account))
                 )
             }
-            .buttonStyle(.regularDS(.secondary))
+            .buttonStyle(.ds(.secondary))
         }
         .disabled(store.account.isSigningOut)
     }
@@ -137,7 +137,7 @@ private struct RegularAccountRow: View {
                 Button(L10n.Settings.switchAccountButton) {
                     store.send(.account(.switchAccountButtonTapped(account.id)))
                 }
-                .buttonStyle(.regularDS(.tertiary, size: .small))
+                .buttonStyle(.ds(.tertiary, size: .small))
                 .fixedSize()
             }
         }

@@ -102,7 +102,8 @@ private struct APITokenIssuedSheet: View {
                 VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                     Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
                     CopyField(issued.secret) { PlatformPasteboard.copySecret(issued.secret) }
-                    DSButton(L10n.ApiTokens.issuedDone, style: .primary, action: onDone)
+                    Button(L10n.ApiTokens.issuedDone, action: onDone)
+                        .buttonStyle(.ds(.primary, width: .full))
                         .formActionAlignment()
                 }
                 .padding(.horizontal, Metrics.horizontalPadding)

@@ -27,7 +27,8 @@
                     )
                     .submitLabel(.go)
                     .onSubmit(submit)
-                    DSButton(L10n.Browse.open, style: .primary, action: submit)
+                    Button(L10n.Browse.open, action: submit)
+                        .buttonStyle(.ds(.primary, width: .full))
                         .disabled(password.isEmpty)
                 }
                 .frame(maxWidth: 360)

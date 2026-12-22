@@ -30,7 +30,7 @@ struct LoginCertificateStatus: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityElement(children: .combine)
                     Button(L10n.Login.changeClientCertificate, action: onChange)
-                        .buttonStyle(.regularDS(.secondary, size: .small))
+                        .buttonStyle(.ds(.secondary, size: .small))
                 }
                 .padding(.space12)
                 .background(

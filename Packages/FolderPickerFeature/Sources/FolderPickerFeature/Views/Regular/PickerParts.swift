@@ -248,10 +248,7 @@ public struct PickerRow: View {
                     .truncationMode(.head)
             }
             if showsChevron {
-                IconKit.chevronRight
-                    .imageScale(.small)
-                    .foregroundStyle(Color.regularChromeSecondary)
-                    .accessibilityHidden(true)
+                DSChevron()
             }
         }
         .foregroundStyle(Color.regularChromeText)

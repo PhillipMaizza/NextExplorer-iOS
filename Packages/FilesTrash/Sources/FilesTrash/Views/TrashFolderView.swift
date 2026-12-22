@@ -86,7 +86,7 @@ struct TrashFolderView: View {
                 EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
                 EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
                 Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
-                    .buttonStyle(.regularDS(.primary))
+                    .buttonStyle(.ds(.primary))
                     .disabled(store.restore.isRestoring)
                     .padding(.top, .space8)
             }
@@ -165,7 +165,7 @@ struct TrashFolderView: View {
         ) {
             if !store.entries.isEmpty {
                 Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
-                    .buttonStyle(.regularDS(.secondary))
+                    .buttonStyle(.ds(.secondary))
                     .disabled(store.restore.isRestoring)
             }
         }

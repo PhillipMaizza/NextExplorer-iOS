@@ -47,7 +47,8 @@ struct ExcludedPathsEditor: View {
                         .autocorrectionDisabled()
                         .submitLabel(.done)
                         .onSubmit(onAdd)
-                    DSButton(addTitle, style: .secondary, action: onAdd)
+                    Button(addTitle, action: onAdd)
+                        .buttonStyle(.ds(.secondary, width: .full))
                         .disabled(newPath.trimmed.isEmpty)
                         .formActionAlignment()
                 }

@@ -71,7 +71,7 @@ struct RegularUsersList: View {
                     EmptyGuideTile(icon: IconKit.search)
                 } detail: {
                     Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                         .padding(.top, .space16)
                 }
             } else if store.users.isEmpty, store.phase.errorMessage == nil, store.phase != .loading {
@@ -79,7 +79,7 @@ struct RegularUsersList: View {
                     EmptyGuideTile(icon: IconKit.plus)
                 } detail: {
                     Button(L10n.UserManagement.createUser) { store.send(.createUserButtonTapped) }
-                        .buttonStyle(.regularDS(.primary))
+                        .buttonStyle(.ds(.primary))
                         .padding(.top, .space16)
                 }
             }
@@ -165,9 +165,7 @@ private struct RegularUserListRow: View {
                     }
                 }
                 #if os(iOS)
-                    IconKit.chevronRight
-                        .foregroundStyle(Color.regularChromeSecondary)
-                        .accessibilityHidden(true)
+                    DSChevron()
                 #endif
             }
             .foregroundStyle(Color.regularChromeText)

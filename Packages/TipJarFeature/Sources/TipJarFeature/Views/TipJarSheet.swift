@@ -64,7 +64,8 @@ struct TipJarSheet: View {
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Metrics.verticalPadding)
         case .failed:
-            DSButton(L10n.Common.retry, style: .secondary, size: .medium) { store.send(.retryButtonTapped) }
+            Button(L10n.Common.retry) { store.send(.retryButtonTapped) }
+                .buttonStyle(.ds(.secondary, width: .full))
         case .loaded:
             VStack(spacing: Metrics.rowSpacing) {
                 ForEach(store.products) { product in

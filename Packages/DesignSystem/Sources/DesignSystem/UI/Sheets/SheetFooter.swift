@@ -27,16 +27,20 @@ public struct DSSheetFooter<Content: View>: View {
 
 #Preview("Single button") {
     DSSheetFooter {
-        DSButton("Save", style: .primary) {}
+        Button("Save") {}
+            .buttonStyle(.ds(.primary, width: .full))
     }
     .background(Color.backgroundSecondary)
 }
 
 #Preview("Cancel / Save") {
     DSSheetFooter {
-        HStack(spacing: .space12) {
-            DSButton("Cancel", style: .ghost) {}
-            DSButton("Save", style: .primary) {}
+        DSButtonPair {
+            Button("Save") {}
+                .buttonStyle(.ds(.primary, width: .full))
+        } other: {
+            Button("Cancel") {}
+                .buttonStyle(.ds(.ghost, width: .full))
         }
     }
     .background(Color.backgroundSecondary)

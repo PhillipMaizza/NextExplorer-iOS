@@ -94,7 +94,7 @@ struct TipJarDialog: View {
                 DSSpinner(size: .small)
             } else {
                 Button(product.displayPrice) { store.send(.tipButtonTapped(product.id)) }
-                    .buttonStyle(.regularDS(.primary, size: .small))
+                    .buttonStyle(.ds(.primary, size: .small))
                     .disabled(store.purchasingID != nil)
                     .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
             }
