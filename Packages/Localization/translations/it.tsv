@@ -1443,10 +1443,8 @@ trash.restoreHere	Ripristina qui
 trash.restoreFolder	Ripristina l'intera cartella
 trash.openLocation	Apri posizione originale
 trash.emptyTrash	Svuota cestino
-trash.forget	Dimentica
-trash.confirmForgetTitle	Dimenticare questo elemento?
-trash.confirmForgetMessage	“%@” scompare dall'elenco del cestino. Dopo non potrai ripristinarlo, anche se il suo volume torna disponibile.
 trash.confirmDeleteNamed	“%@” verrà rimosso per sempre. L'operazione non può essere annullata.
+trash.confirmDeleteUnavailable	Il volume di “%@” non è disponibile. L'elemento esce dal cestino, ma il file resta su quel volume e riapparirà qui se il volume torna.
 trash.confirmDeleteTitle	Eliminare definitivamente?
 trash.confirmDeleteMessage#one	%lld elemento verrà rimosso definitivamente. L’operazione non può essere annullata.
 trash.confirmDeleteMessage#other	Questi %lld elementi saranno eliminati definitivamente. L'azione non può essere annullata.

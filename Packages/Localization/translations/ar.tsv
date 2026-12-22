@@ -1547,10 +1547,8 @@ trash.restoreHere	استعادة هنا
 trash.restoreFolder	استعادة المجلد كاملًا
 trash.openLocation	فتح الموقع الأصلي
 trash.emptyTrash	إفراغ سلة المحذوفات
-trash.forget	نسيان
-trash.confirmForgetTitle	هل تريد نسيان هذا العنصر؟
-trash.confirmForgetMessage	ستتم إزالة ⁨“%@”⁩ من قائمة سلة المهملات. لن تتمكن من استعادته بعد ذلك، حتى لو عادت وحدة التخزين.
 trash.confirmDeleteNamed	ستتم إزالة ⁨“%@”⁩ نهائيًا. لا يمكن التراجع عن ذلك.
+trash.confirmDeleteUnavailable	وحدة تخزين ⁨“%@”⁩ غير متاحة. سيُزال العنصر من سلة المهملات، لكن الملف يبقى على تلك الوحدة وسيظهر هنا مجددًا إذا عادت.
 trash.confirmDeleteTitle	حذف نهائي؟
 trash.confirmDeleteMessage#zero	ستُزال العناصر نهائيًا (العدد: %lld). لا يمكن التراجع عن ذلك.
 trash.confirmDeleteMessage#one	ستُزال العناصر نهائيًا (العدد: %lld). لا يمكن التراجع عن ذلك.

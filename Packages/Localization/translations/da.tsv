@@ -1436,10 +1436,8 @@ trash.restoreHere	Gendan her
 trash.restoreFolder	Gendan hele mappen
 trash.openLocation	Åbn oprindelig placering
 trash.emptyTrash	Tøm papirkurv
-trash.forget	Glem
-trash.confirmForgetTitle	Glem dette element?
-trash.confirmForgetMessage	“%@” fjernes fra papirkurvens liste. Du kan ikke gendanne det bagefter, heller ikke hvis drevet kommer tilbage.
 trash.confirmDeleteNamed	“%@” fjernes for altid. Dette kan ikke fortrydes.
+trash.confirmDeleteUnavailable	Drevet med “%@” er ikke tilgængeligt. Elementet fjernes fra papirkurven, men filen bliver på drevet og dukker op her igen, hvis drevet kommer tilbage.
 trash.confirmDeleteTitle	Slet permanent?
 trash.confirmDeleteMessage#one	%lld emne fjernes permanent. Det kan ikke fortrydes.
 trash.confirmDeleteMessage#other	%lld emner fjernes permanent. Det kan ikke fortrydes.

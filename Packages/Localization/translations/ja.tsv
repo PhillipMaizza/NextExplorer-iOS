@@ -1417,10 +1417,8 @@ trash.restoreHere	ここに復元
 trash.restoreFolder	フォルダ全体を復元
 trash.openLocation	元の場所を開く
 trash.emptyTrash	ゴミ箱を空にする
-trash.forget	記録を消去
-trash.confirmForgetTitle	この項目の記録を消去しますか？
-trash.confirmForgetMessage	“%@”はゴミ箱のリストから消えます。ボリュームが戻っても、あとから復元することはできません。
 trash.confirmDeleteNamed	“%@”は完全に削除されます。この操作は取り消せません。
+trash.confirmDeleteUnavailable	“%@”のボリュームは利用できません。項目はゴミ箱から消えますが、ファイルはそのボリュームに残り、ボリュームが戻るとここに再び表示されます。
 trash.confirmDeleteTitle	完全に削除しますか？
 trash.confirmDeleteMessage#other	%lld 項目が完全に削除されます。この操作は取り消せません。
 trash.confirmEmptyTitle	ゴミ箱を空にしますか？

@@ -33,7 +33,7 @@ struct TrashItemMenu: View {
             }
         } else {
             // Its volume is gone: an administrator may drop the record; the server refuses anyone else.
-            RemovableMenuButton(title: L10n.Trash.forget, icon: MenuIcon.delete.image, isRemoval: true) {
+            RemovableMenuButton(title: L10n.Trash.deletePermanently, icon: MenuIcon.delete.image, isRemoval: true) {
                 store.send(.forgetButtonTapped(item))
             }
         }
@@ -100,7 +100,7 @@ extension BrowseQuickAction {
     }
 #endif
 
-/// The confirmations of Delete Permanently, Forget and Empty Trash.
+/// The confirmations of Delete Permanently and Empty Trash.
 @MainActor
 enum TrashConfirmation {
     static func alert(

@@ -53,3 +53,10 @@ struct AdminTag: View {
             .accessibilityLabel(L10n.UserManagement.badgeAdmin)
     }
 }
+
+#Preview {
+    VStack {
+        ForEach(User.previewManagedUsers) { UserRow(user: $0) }
+    }
+    .padding()
+}

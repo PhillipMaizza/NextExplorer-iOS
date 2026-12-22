@@ -1410,10 +1410,8 @@ trash.restoreHere	กู้คืนที่นี่
 trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
 trash.openLocation	เปิดตำแหน่งเดิม
 trash.emptyTrash	ล้างถังขยะ
-trash.forget	ลืม
-trash.confirmForgetTitle	ลืมรายการนี้หรือไม่
-trash.confirmForgetMessage	“%@” จะหายไปจากรายการถังขยะ หลังจากนั้นจะกู้คืนไม่ได้ แม้โวลุ่มจะกลับมา
 trash.confirmDeleteNamed	“%@” จะถูกลบอย่างถาวร ไม่สามารถเลิกทำได้
+trash.confirmDeleteUnavailable	โวลุ่มของ “%@” ไม่พร้อมใช้งาน รายการจะออกจากถังขยะ แต่ไฟล์ยังอยู่ในโวลุ่มนั้นและจะปรากฏที่นี่อีกครั้งหากโวลุ่มกลับมา
 trash.confirmDeleteTitle	ลบถาวรหรือไม่
 trash.confirmDeleteMessage#other	%lld รายการจะถูกลบถาวร ไม่สามารถเลิกทำได้
 trash.confirmEmptyTitle	ล้างถังขยะหรือไม่

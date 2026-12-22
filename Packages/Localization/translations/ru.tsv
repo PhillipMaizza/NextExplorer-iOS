@@ -1495,10 +1495,8 @@ trash.restoreHere	Восстановить сюда
 trash.restoreFolder	Восстановить всю папку
 trash.openLocation	Открыть исходное расположение
 trash.emptyTrash	Очистить корзину
-trash.forget	Забыть
-trash.confirmForgetTitle	Забыть этот объект?
-trash.confirmForgetMessage	«%@» исчезнет из списка корзины. После этого восстановить его нельзя, даже если том вернётся.
 trash.confirmDeleteNamed	«%@» будет удалён навсегда. Это действие нельзя отменить.
+trash.confirmDeleteUnavailable	Том объекта «%@» недоступен. Объект исчезнет из корзины, но файл останется на этом томе и снова появится здесь, если том вернётся.
 trash.confirmDeleteTitle	Удалить навсегда?
 trash.confirmDeleteMessage#one	%lld объект будет удалён навсегда. Это действие нельзя отменить.
 trash.confirmDeleteMessage#few	Эти %lld элемента будут удалены навсегда. Это действие нельзя отменить.

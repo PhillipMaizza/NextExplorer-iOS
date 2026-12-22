@@ -1417,10 +1417,8 @@ trash.restoreHere	여기에 복원
 trash.restoreFolder	폴더 전체 복원
 trash.openLocation	원래 위치 열기
 trash.emptyTrash	휴지통 비우기
-trash.forget	잊기
-trash.confirmForgetTitle	이 항목을 잊을까요?
-trash.confirmForgetMessage	“%@”이(가) 휴지통 목록에서 사라집니다. 볼륨이 다시 연결되어도 이후에는 복원할 수 없습니다.
 trash.confirmDeleteNamed	“%@”이(가) 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.
+trash.confirmDeleteUnavailable	“%@”의 볼륨을 사용할 수 없습니다. 항목은 휴지통에서 사라지지만 파일은 해당 볼륨에 남아 있으며, 볼륨이 다시 연결되면 여기에 다시 나타납니다.
 trash.confirmDeleteTitle	영구 삭제하시겠습니까?
 trash.confirmDeleteMessage#other	항목 %lld개가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
 trash.confirmEmptyTitle	휴지통을 비우시겠습니까?

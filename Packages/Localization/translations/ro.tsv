@@ -1469,10 +1469,8 @@ trash.restoreHere	Restaurează aici
 trash.restoreFolder	Restaurează tot dosarul
 trash.openLocation	Deschide locația originală
 trash.emptyTrash	Golește coșul de gunoi
-trash.forget	Uită
-trash.confirmForgetTitle	Uiți acest element?
-trash.confirmForgetMessage	„%@” dispare din lista coșului de gunoi. După aceea nu îl mai poți restaura, chiar dacă volumul revine.
 trash.confirmDeleteNamed	„%@” va fi eliminat definitiv. Acțiunea nu poate fi anulată.
+trash.confirmDeleteUnavailable	Volumul pentru „%@” nu este disponibil. Elementul dispare din coșul de gunoi, dar fișierul rămâne pe acel volum și va apărea din nou aici dacă volumul revine.
 trash.confirmDeleteTitle	Ștergeți definitiv?
 trash.confirmDeleteMessage#one	%lld element va fi eliminat definitiv. Acțiunea nu poate fi anulată.
 trash.confirmDeleteMessage#few	Aceste %lld elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.

@@ -938,7 +938,7 @@ userDetail.fallbackName	User
 userDetail.sectionGeneralInfo	General info
 userDetail.sectionRoles	Roles & permissions
 userDetail.sectionLocalPassword	Local password
-userDetail.sectionSSO	Single sign-On
+userDetail.sectionSSO	Single sign-on
 userDetail.sectionAssignedVolumes	Assigned volumes
 userDetail.profileDisplayNameField	Display name
 userDetail.profileDisplayNamePlaceholder	Display name
@@ -1096,7 +1096,7 @@ changePassword.errorMinLength	Use at least %lld characters.
 changePassword.errorMismatch	Passwords don't match.
 
 # ---- twoFactor ----
-twoFactor.navigationTitle	Two-Factor authentication
+twoFactor.navigationTitle	Two-factor authentication
 twoFactor.offTitle	Two-factor authentication is off
 twoFactor.offIntro	Add a second step to signing in. After your password you will enter a code from an authenticator app.
 twoFactor.turnOnButton	Turn on
@@ -1278,7 +1278,7 @@ offline.selectionInsufficientSpace	Not enough free space on this device
 offline.resyncRow	Update offline files
 offline.badgeAvailable	Available offline
 offline.manageRow	Manage Offline Files
-offline.manageTitle	Offline Files
+offline.manageTitle	Offline files
 offline.sectionSavedEarlier	Saved earlier
 offline.newFilesBadge	New files available offline
 search.onDevice	On device
@@ -1519,7 +1519,7 @@ shareUpload.notificationHiddenPreview	Open NextExplorer to see how your upload w
 shareUpload.retryFailedTitle	Couldn't retry
 shareUpload.retryFailedBody	Open NextExplorer and share the files again.
 shareUpload.insufficientSpace	There isn't enough free space on this device to prepare these files for upload.
-settings.uploadDefaultsRow	Shared Files
+settings.uploadDefaultsRow	Shared files
 settings.uploadDefaultsFolder	Default folder
 settings.uploadDefaultsFolderNone	Ask each time
 settings.uploadDefaultsWithoutAsking	Upload without asking
@@ -1637,10 +1637,8 @@ trash.restoreHere	Restore here
 trash.restoreFolder	Restore whole folder
 trash.openLocation	Open original location
 trash.emptyTrash	Empty trash
-trash.forget	Forget
-trash.confirmForgetTitle	Forget this item?
-trash.confirmForgetMessage	“%@” leaves the trash list. You can't restore it afterwards, even if its volume comes back.
 trash.confirmDeleteNamed	“%@” will be removed for good. This cannot be undone.
+trash.confirmDeleteUnavailable	The volume of “%@” is not available. The item leaves the trash, but the file stays on that volume and shows up here again if the volume comes back.
 trash.confirmDeleteTitle	Delete permanently?
 trash.confirmDeleteMessage#one	%lld item will be removed for good. This cannot be undone.
 trash.confirmDeleteMessage#other	These %lld items will be removed for good. This cannot be undone.

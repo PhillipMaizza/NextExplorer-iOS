@@ -1443,10 +1443,8 @@ trash.restoreHere	Restaurer ici
 trash.restoreFolder	Restaurer tout le dossier
 trash.openLocation	Ouvrir l'emplacement d'origine
 trash.emptyTrash	Vider la corbeille
-trash.forget	Oublier
-trash.confirmForgetTitle	Oublier cet élément ?
-trash.confirmForgetMessage	« %@ » disparaît de la liste de la corbeille. Vous ne pourrez plus le restaurer, même si son volume revient.
 trash.confirmDeleteNamed	« %@ » sera supprimé pour de bon. Cette action est irréversible.
+trash.confirmDeleteUnavailable	Le volume de « %@ » n’est pas disponible. L’élément quitte la corbeille, mais le fichier reste sur ce volume et réapparaîtra ici si le volume revient.
 trash.confirmDeleteTitle	Supprimer définitivement ?
 trash.confirmDeleteMessage#one	%lld élément sera supprimé définitivement. Cette action est irréversible.
 trash.confirmDeleteMessage#other	Ces %lld éléments seront supprimés définitivement. Cette action est irréversible.

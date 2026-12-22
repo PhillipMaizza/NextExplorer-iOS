@@ -1417,10 +1417,8 @@ trash.restoreHere	恢复到此处
 trash.restoreFolder	还原整个文件夹
 trash.openLocation	打开原位置
 trash.emptyTrash	清空回收站
-trash.forget	忘记
-trash.confirmForgetTitle	忘记此项目？
-trash.confirmForgetMessage	“%@”将从废纸篓列表中移除。此后即使其宗卷恢复，也无法还原。
 trash.confirmDeleteNamed	“%@”将被永久移除。此操作无法撤销。
+trash.confirmDeleteUnavailable	“%@”所在的宗卷不可用。项目会从废纸篓中移除，但文件仍保留在该宗卷上，宗卷恢复后会再次显示在这里。
 trash.confirmDeleteTitle	永久删除？
 trash.confirmDeleteMessage#other	%lld 项将被永久删除。此操作无法撤销。
 trash.confirmEmptyTitle	清空回收站？

@@ -1461,10 +1461,8 @@ trash.restoreHere	שחזור לכאן
 trash.restoreFolder	שחזור התיקייה כולה
 trash.openLocation	פתיחת המיקום המקורי
 trash.emptyTrash	ריקון הפח
-trash.forget	שכחה
-trash.confirmForgetTitle	לשכוח את הפריט הזה?
-trash.confirmForgetMessage	“%@” יוסר מרשימת האשפה. לא ניתן יהיה לשחזר אותו לאחר מכן, גם אם אמצעי האחסון יחזור.
 trash.confirmDeleteNamed	“%@” יוסר לצמיתות. לא ניתן לבטל פעולה זו.
+trash.confirmDeleteUnavailable	אמצעי האחסון של “%@” אינו זמין. הפריט יוסר מהאשפה, אך הקובץ יישאר באמצעי האחסון ויופיע כאן שוב אם הוא יחזור.
 trash.confirmDeleteTitle	למחוק לצמיתות?
 trash.confirmDeleteMessage#one	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
 trash.confirmDeleteMessage#two	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.

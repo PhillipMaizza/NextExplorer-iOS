@@ -161660,7 +161660,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Offline Files"
+            "value": "Offline files"
           }
         },
         "ar": {
@@ -207942,7 +207942,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared Files"
+            "value": "Shared files"
           }
         },
         "ar": {
@@ -252044,6 +252044,191 @@
         }
       }
     },
+    "trash.confirmDeleteUnavailable": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The volume of “%@” is not available. The item leaves the trash, but the file stays on that volume and shows up here again if the volume comes back."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وحدة تخزين ⁨“%@”⁩ غير متاحة. سيُزال العنصر من سلة المهملات، لكن الملف يبقى على تلك الوحدة وسيظهر هنا مجددًا إذا عادت."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Svazek položky „%@“ není dostupný. Položka zmizí z koše, ale soubor na svazku zůstane a znovu se tu objeví, pokud se svazek vrátí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drevet med “%@” er ikke tilgængeligt. Elementet fjernes fra papirkurven, men filen bliver på drevet og dukker op her igen, hvis drevet kommer tilbage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Volume von „%@“ ist nicht verfügbar. Das Objekt verschwindet aus dem Papierkorb, aber die Datei bleibt auf dem Volume und erscheint hier wieder, wenn es zurückkommt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ο τόμος του «%@» δεν είναι διαθέσιμος. Το στοιχείο φεύγει από τον κάδο, αλλά το αρχείο μένει στον τόμο και θα εμφανιστεί ξανά εδώ αν ο τόμος επιστρέψει."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El volumen de “%@” no está disponible. El elemento sale de la papelera, pero el archivo se queda en ese volumen y volverá a aparecer aquí si el volumen vuelve."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kohteen ”%@” taltio ei ole käytettävissä. Kohde poistuu roskakorista, mutta tiedosto jää taltiolle ja näkyy täällä taas, jos taltio palaa."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le volume de « %@ » n’est pas disponible. L’élément quitte la corbeille, mais le fichier reste sur ce volume et réapparaîtra ici si le volume revient."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אמצעי האחסון של “%@” אינו זמין. הפריט יוסר מהאשפה, אך הקובץ יישאר באמצעי האחסון ויופיע כאן שוב אם הוא יחזור."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” का वॉल्यूम उपलब्ध नहीं है. आइटम ट्रैश से हट जाएगा, लेकिन फ़ाइल उसी वॉल्यूम पर रहेगी और वॉल्यूम वापस आने पर यहाँ फिर दिखेगी."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” kötete nem érhető el. Az elem lekerül a kukából, de a fájl a köteten marad, és újra megjelenik itt, ha a kötet visszatér."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volume “%@” tidak tersedia. Item keluar dari sampah, tetapi filenya tetap ada di volume itu dan muncul lagi di sini jika volumenya kembali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il volume di “%@” non è disponibile. L'elemento esce dal cestino, ma il file resta su quel volume e riapparirà qui se il volume torna."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”のボリュームは利用できません。項目はゴミ箱から消えますが、ファイルはそのボリュームに残り、ボリュームが戻るとここに再び表示されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”의 볼륨을 사용할 수 없습니다. 항목은 휴지통에서 사라지지만 파일은 해당 볼륨에 남아 있으며, 볼륨이 다시 연결되면 여기에 다시 나타납니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumet til «%@» er ikke tilgjengelig. Elementet fjernes fra papirkurven, men filen blir liggende på volumet og dukker opp her igjen hvis volumet kommer tilbake."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het volume van ‘%@’ is niet beschikbaar. Het onderdeel verdwijnt uit de prullenmand, maar het bestand blijft op dat volume staan en verschijnt hier weer als het volume terugkomt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wolumin elementu „%@” jest niedostępny. Element zniknie z kosza, ale plik zostanie na tym woluminie i pojawi się tu ponownie, jeśli wolumin wróci."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O volume de “%@” não está disponível. O item sai do lixo, mas o ficheiro continua nesse volume e aparecerá aqui de novo se o volume voltar."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O volume de “%@” não está disponível. O item sai da lixeira, mas o arquivo continua nesse volume e aparecerá aqui de novo se o volume voltar."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volumul pentru „%@” nu este disponibil. Elementul dispare din coșul de gunoi, dar fișierul rămâne pe acel volum și va apărea din nou aici dacă volumul revine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Том объекта «%@» недоступен. Объект исчезнет из корзины, но файл останется на этом томе и снова появится здесь, если том вернётся."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volymen för ”%@” är inte tillgänglig. Objektet försvinner från papperskorgen, men filen ligger kvar på volymen och visas här igen om volymen kommer tillbaka."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "โวลุ่มของ “%@” ไม่พร้อมใช้งาน รายการจะออกจากถังขยะ แต่ไฟล์ยังอยู่ในโวลุ่มนั้นและจะปรากฏที่นี่อีกครั้งหากโวลุ่มกลับมา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” öğesinin birimi kullanılamıyor. Öğe çöp sepetinden çıkar, ancak dosya o birimde kalır ve birim geri gelirse burada yeniden görünür."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Том об’єкта «%@» недоступний. Об’єкт зникне з кошика, але файл залишиться на цьому томі й знову з’явиться тут, якщо том повернеться."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ổ đĩa của “%@” không khả dụng. Mục này sẽ rời thùng rác, nhưng tệp vẫn nằm trên ổ đĩa đó và sẽ xuất hiện lại ở đây nếu ổ đĩa có lại."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”所在的宗卷不可用。项目会从废纸篓中移除，但文件仍保留在该宗卷上，宗卷恢复后会再次显示在这里。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」所在的卷宗無法使用。項目會從垃圾桶移除，但檔案仍保留在該卷宗上，卷宗恢復後會再次顯示在這裡。"
+          }
+        }
+      }
+    },
     "trash.confirmEmptyMessage": {
       "extractionState": "manual",
       "localizations": {
@@ -252410,376 +252595,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "清空資源回收筒？"
-          }
-        }
-      }
-    },
-    "trash.confirmForgetMessage": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” leaves the trash list. You can't restore it afterwards, even if its volume comes back."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ستتم إزالة ⁨“%@”⁩ من قائمة سلة المهملات. لن تتمكن من استعادته بعد ذلك، حتى لو عادت وحدة التخزين."
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@“ zmizí ze seznamu koše. Potom už položku nepůjde obnovit, ani když se její svazek vrátí."
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” fjernes fra papirkurvens liste. Du kan ikke gendanne det bagefter, heller ikke hvis drevet kommer tilbage."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@“ verschwindet aus der Papierkorbliste. Danach lässt es sich nicht wiederherstellen, auch wenn das Volume zurückkommt."
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Το «%@» αφαιρείται από τη λίστα του κάδου. Δεν θα μπορείτε να το επαναφέρετε μετά, ακόμη κι αν επιστρέψει ο τόμος του."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” desaparece de la lista de la papelera. Después no podrás restaurarlo, aunque vuelva su volumen."
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "”%@” poistuu roskakorin luettelosta. Et voi palauttaa sitä sen jälkeen, vaikka sen taltio palaisi."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "« %@ » disparaît de la liste de la corbeille. Vous ne pourrez plus le restaurer, même si son volume revient."
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” יוסר מרשימת האשפה. לא ניתן יהיה לשחזר אותו לאחר מכן, גם אם אמצעי האחסון יחזור."
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” ट्रैश सूची से हट जाएगा. इसके बाद इसे बहाल नहीं किया जा सकेगा, भले ही इसका वॉल्यूम वापस आ जाए."
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A(z) „%@” lekerül a kuka listájáról. Utána nem állítható vissza, akkor sem, ha a kötete visszatér."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” hilang dari daftar sampah. Setelah itu tidak dapat dipulihkan, meskipun volumenya kembali."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” scompare dall'elenco del cestino. Dopo non potrai ripristinarlo, anche se il suo volume torna disponibile."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@”はゴミ箱のリストから消えます。ボリュームが戻っても、あとから復元することはできません。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@”이(가) 휴지통 목록에서 사라집니다. 볼륨이 다시 연결되어도 이후에는 복원할 수 없습니다."
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«%@» fjernes fra papirkurvlisten. Du kan ikke gjenopprette det etterpå, selv om volumet kommer tilbake."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "‘%@’ verdwijnt uit de prullenmandlijst. Daarna kun je het niet meer herstellen, ook niet als het volume terugkomt."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@” zniknie z listy kosza. Potem nie będzie można go przywrócić, nawet jeśli wolumin wróci."
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” sai da lista do lixo. Depois não será possível restaurá-lo, mesmo que o volume volte."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” sai da lista da lixeira. Depois não será possível restaurá-lo, mesmo que o volume volte."
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "„%@” dispare din lista coșului de gunoi. După aceea nu îl mai poți restaura, chiar dacă volumul revine."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«%@» исчезнет из списка корзины. После этого восстановить его нельзя, даже если том вернётся."
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "”%@” försvinner från papperskorgens lista. Du kan inte återställa det efteråt, även om volymen kommer tillbaka."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” จะหายไปจากรายการถังขยะ หลังจากนั้นจะกู้คืนไม่ได้ แม้โวลุ่มจะกลับมา"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” çöp sepeti listesinden kaldırılır. Birimi geri gelse bile sonrasında geri yükleyemezsiniz."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "«%@» зникне зі списку кошика. Після цього його не можна буде відновити, навіть якщо том повернеться."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” sẽ biến mất khỏi danh sách thùng rác. Sau đó bạn không thể khôi phục, kể cả khi ổ đĩa có lại."
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@”将从废纸篓列表中移除。此后即使其宗卷恢复，也无法还原。"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「%@」會從垃圾桶列表中移除。之後即使其卷宗恢復，也無法還原。"
-          }
-        }
-      }
-    },
-    "trash.confirmForgetTitle": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forget this item?"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "هل تريد نسيان هذا العنصر؟"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapomenout tuto položku?"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glem dette element?"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dieses Objekt vergessen?"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Να ξεχαστεί αυτό το στοιχείο;"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "¿Olvidar este elemento?"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unohdetaanko tämä kohde?"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oublier cet élément ?"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "לשכוח את הפריט הזה?"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "यह आइटम भूलें?"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elfelejti ezt az elemet?"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lupakan item ini?"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimenticare questo elemento?"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "この項目の記録を消去しますか？"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "이 항목을 잊을까요?"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glemme dette elementet?"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dit onderdeel vergeten?"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapomnieć ten element?"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquecer este item?"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquecer este item?"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uiți acest element?"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Забыть этот объект?"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glömma det här objektet?"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ลืมรายการนี้หรือไม่"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu öğe unutulsun mu?"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Забути цей об’єкт?"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bỏ qua mục này?"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忘记此项目？"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要忘記此項目嗎？"
           }
         }
       }
@@ -259785,191 +259600,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "無法開啟此資料夾。"
-          }
-        }
-      }
-    },
-    "trash.forget": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Forget"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "نسيان"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapomenout"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glem"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergessen"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ξέχασε"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olvidar"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unohda"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oublier"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "שכחה"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "भूलें"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Elfelejtés"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lupakan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dimentica"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "記録を消去"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잊기"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glem"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vergeten"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zapomnij"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquecer"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esquecer"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uită"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Забыть"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Glöm"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ลืม"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unut"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Забути"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bỏ qua"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忘记"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忘記"
           }
         }
       }
@@ -285460,7 +285090,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Two-Factor authentication"
+            "value": "Two-factor authentication"
           }
         },
         "ar": {
@@ -309944,7 +309574,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Single sign-On"
+            "value": "Single sign-on"
           }
         },
         "ar": {

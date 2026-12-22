@@ -929,7 +929,7 @@ public enum L10n {
         public static var manageEmpty: String { tr("offline.manageEmpty") }  // "Nothing is downloaded for offline use."
         public static var manageEmptyTitle: String { tr("offline.manageEmptyTitle") }  // "Nothing downloaded yet"
         public static var manageRow: String { tr("offline.manageRow") }  // "Manage Offline Files"
-        public static var manageTitle: String { tr("offline.manageTitle") }  // "Offline Files"
+        public static var manageTitle: String { tr("offline.manageTitle") }  // "Offline files"
         public static var newFilesBadge: String { tr("offline.newFilesBadge") }  // "New files available offline"
         public static var preferOfflineSubtitle: String { tr("offline.preferOfflineSubtitle") }
         public static var preferOfflineToggle: String { tr("offline.preferOfflineToggle") }  // "Play downloaded copies"
@@ -1201,7 +1201,7 @@ public enum L10n {
         public static var uploadDefaultsFolder: String { tr("settings.uploadDefaultsFolder") }  // "Default folder"
         public static var uploadDefaultsFolderNone: String { tr("settings.uploadDefaultsFolderNone") }  // "Ask each time"
         public static var uploadDefaultsFooter: String { tr("settings.uploadDefaultsFooter") }
-        public static var uploadDefaultsRow: String { tr("settings.uploadDefaultsRow") }  // "Shared Files"
+        public static var uploadDefaultsRow: String { tr("settings.uploadDefaultsRow") }  // "Shared files"
         public static var uploadDefaultsWithoutAsking: String { tr("settings.uploadDefaultsWithoutAsking") }  // "Upload without asking"
     }
     public enum ShareTarget {
@@ -1433,10 +1433,9 @@ public enum L10n {
         public static func confirmDeleteMessage(_ a0: CVarArg) -> String { tr("trash.confirmDeleteMessage", a0) }
         public static func confirmDeleteNamed(_ a0: CVarArg) -> String { tr("trash.confirmDeleteNamed", a0) }
         public static var confirmDeleteTitle: String { tr("trash.confirmDeleteTitle") }  // "Delete permanently?"
+        public static func confirmDeleteUnavailable(_ a0: CVarArg) -> String { tr("trash.confirmDeleteUnavailable", a0) }
         public static var confirmEmptyMessage: String { tr("trash.confirmEmptyMessage") }
         public static var confirmEmptyTitle: String { tr("trash.confirmEmptyTitle") }  // "Empty the trash?"
-        public static func confirmForgetMessage(_ a0: CVarArg) -> String { tr("trash.confirmForgetMessage", a0) }
-        public static var confirmForgetTitle: String { tr("trash.confirmForgetTitle") }  // "Forget this item?"
         public static func deleteLinkedShares(_ a0: CVarArg) -> String { tr("trash.deleteLinkedShares", a0) }
         public static func deleteMessage(_ a0: CVarArg) -> String { tr("trash.deleteMessage", a0) }
         public static var deleteMessageGeneric: String { tr("trash.deleteMessageGeneric") }  // "Deleted items can be restored from the trash."
@@ -1464,7 +1463,6 @@ public enum L10n {
         public static var failureUnknown: String { tr("trash.failureUnknown") }  // "It couldn't be handled."
         public static var folderEmpty: String { tr("trash.folderEmpty") }  // "This folder is empty"
         public static var folderLoadFailed: String { tr("trash.folderLoadFailed") }  // "This folder couldn't be opened."
-        public static var forget: String { tr("trash.forget") }  // "Forget"
         public static func keptReason(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("trash.keptReason", a0, a1) }
         public static var keptTitle: String { tr("trash.keptTitle") }  // "Couldn't go to the trash"
         public static func keptTooLarge(_ a0: CVarArg, _ a1: CVarArg, _ a2: CVarArg) -> String { tr("trash.keptTooLarge", a0, a1, a2) }
@@ -1585,7 +1583,7 @@ public enum L10n {
         public static var hideQRCode: String { tr("twoFactor.hideQRCode") }  // "Hide QR code"
         public static var keyLabel: String { tr("twoFactor.keyLabel") }  // "Setup key"
         public static var manageButton: String { tr("twoFactor.manageButton") }  // "Manage"
-        public static var navigationTitle: String { tr("twoFactor.navigationTitle") }  // "Two-Factor authentication"
+        public static var navigationTitle: String { tr("twoFactor.navigationTitle") }  // "Two-factor authentication"
         public static var newCodesButton: String { tr("twoFactor.newCodesButton") }  // "Get new recovery codes"
         public static var offIntro: String { tr("twoFactor.offIntro") }
         public static var offTitle: String { tr("twoFactor.offTitle") }  // "Two-factor authentication is off"
@@ -1721,7 +1719,7 @@ public enum L10n {
         public static var sectionGeneralInfo: String { tr("userDetail.sectionGeneralInfo") }  // "General info"
         public static var sectionLocalPassword: String { tr("userDetail.sectionLocalPassword") }  // "Local password"
         public static var sectionRoles: String { tr("userDetail.sectionRoles") }  // "Roles & permissions"
-        public static var sectionSSO: String { tr("userDetail.sectionSSO") }  // "Single sign-On"
+        public static var sectionSSO: String { tr("userDetail.sectionSSO") }  // "Single sign-on"
         public static var ssoBadge: String { tr("userDetail.ssoBadge") }  // "SSO"
         public static var ssoLinked: String { tr("userDetail.ssoLinked") }  // "Linked"
         public static var ssoNone: String { tr("userDetail.ssoNone") }  // "No linked SSO providers."

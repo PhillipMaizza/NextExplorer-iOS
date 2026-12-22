@@ -1436,10 +1436,8 @@ trash.restoreHere	Gjenopprett her
 trash.restoreFolder	Gjenopprett hele mappen
 trash.openLocation	Åpne opprinnelig plassering
 trash.emptyTrash	Tøm papirkurven
-trash.forget	Glem
-trash.confirmForgetTitle	Glemme dette elementet?
-trash.confirmForgetMessage	«%@» fjernes fra papirkurvlisten. Du kan ikke gjenopprette det etterpå, selv om volumet kommer tilbake.
 trash.confirmDeleteNamed	«%@» fjernes for godt. Dette kan ikke angres.
+trash.confirmDeleteUnavailable	Volumet til «%@» er ikke tilgjengelig. Elementet fjernes fra papirkurven, men filen blir liggende på volumet og dukker opp her igjen hvis volumet kommer tilbake.
 trash.confirmDeleteTitle	Slette permanent?
 trash.confirmDeleteMessage#one	%lld element fjernes permanent. Dette kan ikke angres.
 trash.confirmDeleteMessage#other	%lld elementer fjernes permanent. Dette kan ikke angres.

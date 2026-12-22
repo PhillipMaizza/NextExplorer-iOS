@@ -1443,10 +1443,8 @@ trash.restoreHere	Restaurar aquí
 trash.restoreFolder	Restaurar la carpeta entera
 trash.openLocation	Abrir ubicación original
 trash.emptyTrash	Vaciar papelera
-trash.forget	Olvidar
-trash.confirmForgetTitle	¿Olvidar este elemento?
-trash.confirmForgetMessage	“%@” desaparece de la lista de la papelera. Después no podrás restaurarlo, aunque vuelva su volumen.
 trash.confirmDeleteNamed	“%@” se eliminará para siempre. Esta acción no se puede deshacer.
+trash.confirmDeleteUnavailable	El volumen de “%@” no está disponible. El elemento sale de la papelera, pero el archivo se queda en ese volumen y volverá a aparecer aquí si el volumen vuelve.
 trash.confirmDeleteTitle	¿Eliminar definitivamente?
 trash.confirmDeleteMessage#one	Se eliminará %lld elemento de forma definitiva. No se puede deshacer.
 trash.confirmDeleteMessage#other	Estos %lld elementos se eliminarán definitivamente. Esta acción no se puede deshacer.

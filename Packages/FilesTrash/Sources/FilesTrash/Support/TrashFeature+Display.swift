@@ -5,8 +5,7 @@ extension TrashFeature.Confirmation {
     var title: String {
         switch self {
         case .empty: L10n.Trash.confirmEmptyTitle
-        case .purge: L10n.Trash.confirmDeleteTitle
-        case .forget: L10n.Trash.confirmForgetTitle
+        case .purge, .forget: L10n.Trash.confirmDeleteTitle
         }
     }
 
@@ -19,15 +18,14 @@ extension TrashFeature.Confirmation {
             } else {
                 L10n.Trash.confirmDeleteMessage(items.count)
             }
-        case let .forget(item): L10n.Trash.confirmForgetMessage(item.name)
+        case let .forget(item): L10n.Trash.confirmDeleteUnavailable(item.name)
         }
     }
 
     var confirmTitle: String {
         switch self {
         case .empty: L10n.Trash.emptyTrash
-        case .purge: L10n.Trash.deletePermanently
-        case .forget: L10n.Trash.forget
+        case .purge, .forget: L10n.Trash.deletePermanently
         }
     }
 }

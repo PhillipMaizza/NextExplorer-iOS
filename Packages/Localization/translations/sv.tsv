@@ -1443,10 +1443,8 @@ trash.restoreHere	Återställ här
 trash.restoreFolder	Återställ hela mappen
 trash.openLocation	Öppna ursprunglig plats
 trash.emptyTrash	Töm papperskorgen
-trash.forget	Glöm
-trash.confirmForgetTitle	Glömma det här objektet?
-trash.confirmForgetMessage	”%@” försvinner från papperskorgens lista. Du kan inte återställa det efteråt, även om volymen kommer tillbaka.
 trash.confirmDeleteNamed	”%@” tas bort för gott. Detta kan inte ångras.
+trash.confirmDeleteUnavailable	Volymen för ”%@” är inte tillgänglig. Objektet försvinner från papperskorgen, men filen ligger kvar på volymen och visas här igen om volymen kommer tillbaka.
 trash.confirmDeleteTitle	Radera permanent?
 trash.confirmDeleteMessage#one	%lld objekt tas bort permanent. Det går inte att ångra.
 trash.confirmDeleteMessage#other	Dessa %lld objekt tas bort permanent. Åtgärden går inte att ångra.

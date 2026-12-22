@@ -1487,10 +1487,8 @@ trash.restoreHere	Відновити сюди
 trash.restoreFolder	Відновити всю папку
 trash.openLocation	Відкрити початкове розташування
 trash.emptyTrash	Очистити кошик
-trash.forget	Забути
-trash.confirmForgetTitle	Забути цей об’єкт?
-trash.confirmForgetMessage	«%@» зникне зі списку кошика. Після цього його не можна буде відновити, навіть якщо том повернеться.
 trash.confirmDeleteNamed	«%@» буде видалено назавжди. Цю дію не можна скасувати.
+trash.confirmDeleteUnavailable	Том об’єкта «%@» недоступний. Об’єкт зникне з кошика, але файл залишиться на цьому томі й знову з’явиться тут, якщо том повернеться.
 trash.confirmDeleteTitle	Видалити назавжди?
 trash.confirmDeleteMessage#one	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmDeleteMessage#few	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.

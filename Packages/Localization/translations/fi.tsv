@@ -1436,10 +1436,8 @@ trash.restoreHere	Palauta tähän
 trash.restoreFolder	Palauta koko kansio
 trash.openLocation	Avaa alkuperäinen sijainti
 trash.emptyTrash	Tyhjennä roskakori
-trash.forget	Unohda
-trash.confirmForgetTitle	Unohdetaanko tämä kohde?
-trash.confirmForgetMessage	”%@” poistuu roskakorin luettelosta. Et voi palauttaa sitä sen jälkeen, vaikka sen taltio palaisi.
 trash.confirmDeleteNamed	”%@” poistetaan pysyvästi. Tätä ei voi kumota.
+trash.confirmDeleteUnavailable	Kohteen ”%@” taltio ei ole käytettävissä. Kohde poistuu roskakorista, mutta tiedosto jää taltiolle ja näkyy täällä taas, jos taltio palaa.
 trash.confirmDeleteTitle	Poistetaanko pysyvästi?
 trash.confirmDeleteMessage#one	%lld kohde poistetaan pysyvästi. Tätä ei voi kumota.
 trash.confirmDeleteMessage#other	%lld kohdetta poistetaan pysyvästi. Tätä ei voi kumota.

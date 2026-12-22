@@ -1495,10 +1495,8 @@ trash.restoreHere	Przywróć tutaj
 trash.restoreFolder	Przywróć cały folder
 trash.openLocation	Otwórz pierwotną lokalizację
 trash.emptyTrash	Opróżnij kosz
-trash.forget	Zapomnij
-trash.confirmForgetTitle	Zapomnieć ten element?
-trash.confirmForgetMessage	„%@” zniknie z listy kosza. Potem nie będzie można go przywrócić, nawet jeśli wolumin wróci.
 trash.confirmDeleteNamed	„%@” zostanie trwale usunięte. Tej czynności nie można cofnąć.
+trash.confirmDeleteUnavailable	Wolumin elementu „%@” jest niedostępny. Element zniknie z kosza, ale plik zostanie na tym woluminie i pojawi się tu ponownie, jeśli wolumin wróci.
 trash.confirmDeleteTitle	Usunąć trwale?
 trash.confirmDeleteMessage#one	%lld element zostanie trwale usunięty. Tej operacji nie można cofnąć.
 trash.confirmDeleteMessage#few	Te %lld elementy zostaną usunięte trwale. Tej operacji nie można cofnąć.

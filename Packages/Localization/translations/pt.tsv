@@ -1443,10 +1443,8 @@ trash.restoreHere	Restaurar aqui
 trash.restoreFolder	Restaurar a pasta inteira
 trash.openLocation	Abrir localização original
 trash.emptyTrash	Esvaziar a reciclagem
-trash.forget	Esquecer
-trash.confirmForgetTitle	Esquecer este item?
-trash.confirmForgetMessage	“%@” sai da lista do lixo. Depois não será possível restaurá-lo, mesmo que o volume volte.
 trash.confirmDeleteNamed	“%@” será removido para sempre. Isto não pode ser anulado.
+trash.confirmDeleteUnavailable	O volume de “%@” não está disponível. O item sai do lixo, mas o ficheiro continua nesse volume e aparecerá aqui de novo se o volume voltar.
 trash.confirmDeleteTitle	Eliminar definitivamente?
 trash.confirmDeleteMessage#one	%lld item será removido definitivamente. Esta ação não pode ser anulada.
 trash.confirmDeleteMessage#other	%lld itens serão removidos definitivamente. Esta ação não pode ser anulada.

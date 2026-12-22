@@ -1410,10 +1410,8 @@ trash.restoreHere	Pulihkan di Sini
 trash.restoreFolder	Pulihkan Seluruh Folder
 trash.openLocation	Buka Lokasi Asli
 trash.emptyTrash	Kosongkan Sampah
-trash.forget	Lupakan
-trash.confirmForgetTitle	Lupakan item ini?
-trash.confirmForgetMessage	“%@” hilang dari daftar sampah. Setelah itu tidak dapat dipulihkan, meskipun volumenya kembali.
 trash.confirmDeleteNamed	“%@” akan dihapus selamanya. Tindakan ini tidak dapat diurungkan.
+trash.confirmDeleteUnavailable	Volume “%@” tidak tersedia. Item keluar dari sampah, tetapi filenya tetap ada di volume itu dan muncul lagi di sini jika volumenya kembali.
 trash.confirmDeleteTitle	Hapus Permanen?
 trash.confirmDeleteMessage#other	%lld item akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
 trash.confirmEmptyTitle	Kosongkan Sampah?

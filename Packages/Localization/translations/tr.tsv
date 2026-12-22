@@ -1436,10 +1436,8 @@ trash.restoreHere	Buraya Geri Yükle
 trash.restoreFolder	Tüm Klasörü Geri Yükle
 trash.openLocation	Özgün Konumu Aç
 trash.emptyTrash	Çöp Kutusunu Boşalt
-trash.forget	Unut
-trash.confirmForgetTitle	Bu öğe unutulsun mu?
-trash.confirmForgetMessage	“%@” çöp sepeti listesinden kaldırılır. Birimi geri gelse bile sonrasında geri yükleyemezsiniz.
 trash.confirmDeleteNamed	“%@” kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.
+trash.confirmDeleteUnavailable	“%@” öğesinin birimi kullanılamıyor. Öğe çöp sepetinden çıkar, ancak dosya o birimde kalır ve birim geri gelirse burada yeniden görünür.
 trash.confirmDeleteTitle	Kalıcı olarak silinsin mi?
 trash.confirmDeleteMessage#one	%lld öğe kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.
 trash.confirmDeleteMessage#other	%lld öğe kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.

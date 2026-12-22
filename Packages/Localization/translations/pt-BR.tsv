@@ -1438,10 +1438,8 @@ trash.restoreHere	Restaurar aqui
 trash.restoreFolder	Restaurar a pasta inteira
 trash.openLocation	Abrir local original
 trash.emptyTrash	Esvaziar lixeira
-trash.forget	Esquecer
-trash.confirmForgetTitle	Esquecer este item?
-trash.confirmForgetMessage	“%@” sai da lista da lixeira. Depois não será possível restaurá-lo, mesmo que o volume volte.
 trash.confirmDeleteNamed	“%@” será removido para sempre. Isso não pode ser desfeito.
+trash.confirmDeleteUnavailable	O volume de “%@” não está disponível. O item sai da lixeira, mas o arquivo continua nesse volume e aparecerá aqui de novo se o volume voltar.
 trash.confirmDeleteTitle	Excluir permanentemente?
 trash.confirmDeleteMessage#one	%lld item será removido definitivamente. Isso não pode ser desfeito.
 trash.confirmDeleteMessage#other	Estes %lld itens serão excluídos permanentemente. Esta ação não pode ser desfeita.

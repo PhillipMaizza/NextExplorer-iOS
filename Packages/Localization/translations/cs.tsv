@@ -1487,10 +1487,8 @@ trash.restoreHere	Obnovit sem
 trash.restoreFolder	Obnovit celou složku
 trash.openLocation	Otevřít původní umístění
 trash.emptyTrash	Vysypat koš
-trash.forget	Zapomenout
-trash.confirmForgetTitle	Zapomenout tuto položku?
-trash.confirmForgetMessage	„%@“ zmizí ze seznamu koše. Potom už položku nepůjde obnovit, ani když se její svazek vrátí.
 trash.confirmDeleteNamed	„%@“ bude trvale odstraněno. Tuto akci nelze vrátit zpět.
+trash.confirmDeleteUnavailable	Svazek položky „%@“ není dostupný. Položka zmizí z koše, ale soubor na svazku zůstane a znovu se tu objeví, pokud se svazek vrátí.
 trash.confirmDeleteTitle	Smazat trvale?
 trash.confirmDeleteMessage#one	Položky budou trvale odstraněny (počet: %lld). Tuto akci nelze vrátit.
 trash.confirmDeleteMessage#few	Položky budou trvale odstraněny (počet: %lld). Tuto akci nelze vrátit.

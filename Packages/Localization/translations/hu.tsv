@@ -1436,10 +1436,8 @@ trash.restoreHere	Visszaállítás ide
 trash.restoreFolder	Teljes mappa visszaállítása
 trash.openLocation	Eredeti hely megnyitása
 trash.emptyTrash	Kuka ürítése
-trash.forget	Elfelejtés
-trash.confirmForgetTitle	Elfelejti ezt az elemet?
-trash.confirmForgetMessage	A(z) „%@” lekerül a kuka listájáról. Utána nem állítható vissza, akkor sem, ha a kötete visszatér.
 trash.confirmDeleteNamed	A(z) „%@” végleg törlődik. Ez nem vonható vissza.
+trash.confirmDeleteUnavailable	A(z) „%@” kötete nem érhető el. Az elem lekerül a kukából, de a fájl a köteten marad, és újra megjelenik itt, ha a kötet visszatér.
 trash.confirmDeleteTitle	Végleges törlés?
 trash.confirmDeleteMessage#one	%lld elem véglegesen törlődik. Ez nem vonható vissza.
 trash.confirmDeleteMessage#other	%lld elem véglegesen törlődik. Ez nem vonható vissza.

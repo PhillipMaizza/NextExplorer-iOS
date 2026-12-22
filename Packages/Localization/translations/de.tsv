@@ -1443,10 +1443,8 @@ trash.restoreHere	Hier wiederherstellen
 trash.restoreFolder	Ganzen Ordner wiederherstellen
 trash.openLocation	Ursprünglichen Ort öffnen
 trash.emptyTrash	Papierkorb leeren
-trash.forget	Vergessen
-trash.confirmForgetTitle	Dieses Objekt vergessen?
-trash.confirmForgetMessage	„%@“ verschwindet aus der Papierkorbliste. Danach lässt es sich nicht wiederherstellen, auch wenn das Volume zurückkommt.
 trash.confirmDeleteNamed	„%@“ wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden.
+trash.confirmDeleteUnavailable	Das Volume von „%@“ ist nicht verfügbar. Das Objekt verschwindet aus dem Papierkorb, aber die Datei bleibt auf dem Volume und erscheint hier wieder, wenn es zurückkommt.
 trash.confirmDeleteTitle	Endgültig löschen?
 trash.confirmDeleteMessage#one	%lld Objekt wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden.
 trash.confirmDeleteMessage#other	Diese %lld Elemente werden endgültig entfernt. Das kann nicht rückgängig gemacht werden.

@@ -1436,10 +1436,8 @@ trash.restoreHere	Επαναφορά εδώ
 trash.restoreFolder	Επαναφορά ολόκληρου του φακέλου
 trash.openLocation	Άνοιγμα αρχικής θέσης
 trash.emptyTrash	Άδειασμα κάδου
-trash.forget	Ξέχασε
-trash.confirmForgetTitle	Να ξεχαστεί αυτό το στοιχείο;
-trash.confirmForgetMessage	Το «%@» αφαιρείται από τη λίστα του κάδου. Δεν θα μπορείτε να το επαναφέρετε μετά, ακόμη κι αν επιστρέψει ο τόμος του.
 trash.confirmDeleteNamed	Το «%@» θα αφαιρεθεί οριστικά. Αυτό δεν μπορεί να αναιρεθεί.
+trash.confirmDeleteUnavailable	Ο τόμος του «%@» δεν είναι διαθέσιμος. Το στοιχείο φεύγει από τον κάδο, αλλά το αρχείο μένει στον τόμο και θα εμφανιστεί ξανά εδώ αν ο τόμος επιστρέψει.
 trash.confirmDeleteTitle	Οριστική διαγραφή;
 trash.confirmDeleteMessage#one	%lld στοιχείο θα αφαιρεθεί οριστικά. Δεν αναιρείται.
 trash.confirmDeleteMessage#other	%lld στοιχεία θα αφαιρεθούν οριστικά. Δεν αναιρείται.

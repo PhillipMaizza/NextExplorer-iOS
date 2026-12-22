@@ -1443,10 +1443,8 @@ trash.restoreHere	Hier terugzetten
 trash.restoreFolder	Hele map terugzetten
 trash.openLocation	Oorspronkelijke locatie openen
 trash.emptyTrash	Prullenbak leegmaken
-trash.forget	Vergeten
-trash.confirmForgetTitle	Dit onderdeel vergeten?
-trash.confirmForgetMessage	‘%@’ verdwijnt uit de prullenmandlijst. Daarna kun je het niet meer herstellen, ook niet als het volume terugkomt.
 trash.confirmDeleteNamed	‘%@’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
+trash.confirmDeleteUnavailable	Het volume van ‘%@’ is niet beschikbaar. Het onderdeel verdwijnt uit de prullenmand, maar het bestand blijft op dat volume staan en verschijnt hier weer als het volume terugkomt.
 trash.confirmDeleteTitle	Definitief verwijderen?
 trash.confirmDeleteMessage#one	%lld onderdeel wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
 trash.confirmDeleteMessage#other	Deze %lld items worden definitief gewist. Dit kan niet ongedaan worden gemaakt.

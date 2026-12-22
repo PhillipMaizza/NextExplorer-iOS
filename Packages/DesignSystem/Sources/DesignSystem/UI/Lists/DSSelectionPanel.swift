@@ -1,12 +1,11 @@
 #if os(iOS)
-    import CoreModels
-    import Localization
     import SwiftUI
 
     private enum Metrics {
         static let icon: CGFloat = .iconMedium
         static let itemWidth: CGFloat = .size72
         static let titleLines = 2
+        static let dividerHeight: CGFloat = .size40
         static let listCornerRadius: CGFloat = .size40
         static let shadowOpacity = 0.1
         static let maxHomeIndicatorInset: CGFloat = 34
@@ -122,55 +121,43 @@
                 HStack(alignment: .top, spacing: .zero) {
                     ForEach(actions, content: item)
                 }
-                ForEach(shortenedCounts, id: \.self, content: shortenedRow)
+                HStack(spacing: .space8) {
+                    ScrollView(.horizontal) {
+                        HStack(alignment: .top, spacing: .zero) {
+                            ForEach(actions.filter { $0.role != .destructive }, content: item)
+                        }
+                    }
+                    .scrollIndicators(.hidden)
+                    .contentMargins(.trailing, .space24, for: .scrollContent)
+                    .mask {
+                        HStack(spacing: .zero) {
+                            Color.black
+                            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
+                                .frame(width: .space24)
+                        }
+                    }
+                    ForEach(actions.filter { $0.role == .destructive }) { action in
+                        Divider().frame(height: Metrics.dividerHeight)
+                        item(action).frame(width: Metrics.itemWidth)
+                    }
+                }
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
         }
 
-        private var regularActions: [DSPanelAction] {
-            actions.filter { $0.role != .destructive }
-        }
-
-        private var shortenedCounts: [Int] {
-            Array((0 ..< max(regularActions.count - 1, 1)).reversed())
-        }
-
-        private func shortenedRow(_ count: Int) -> some View {
-            HStack(alignment: .top, spacing: .zero) {
-                ForEach(regularActions.prefix(count), content: item)
-                Menu {
-                    ForEach(regularActions.dropFirst(count)) { action in
-                        SelectionPanelButton(action: action) {
-                            Label { Text(action.title) } icon: { action.icon }
-                        }
-                    }
-                } label: {
-                    itemLabel(L10n.Common.more, icon: IconKit.moreOptions)
-                        .foregroundStyle(Color.primaryDS)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityIdentifier(AccessibilityIdentifiers.Selection.more)
-                ForEach(actions.filter { $0.role == .destructive }, content: item)
-            }
-        }
-
         private func item(_ action: DSPanelAction) -> some View {
             SelectionPanelButton(action: action) {
-                itemLabel(action.title, icon: action.icon)
+                VStack(spacing: .space8) {
+                    icon(action)
+                    Text(action.title)
+                        .type(.body3(.regular))
+                        .lineLimit(Metrics.titleLines)
+                        .multilineTextAlignment(.center)
+                }
+                .frame(minWidth: Metrics.itemWidth, idealWidth: Metrics.itemWidth, maxWidth: .infinity)
+                .frame(minHeight: .size44, alignment: .top)
             }
-        }
-
-        private func itemLabel(_ title: String, icon: Image) -> some View {
-            VStack(spacing: .space8) {
-                icon.iconFrame(Metrics.icon)
-                Text(title)
-                    .type(.body3(.regular))
-                    .lineLimit(Metrics.titleLines)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(minWidth: Metrics.itemWidth, idealWidth: Metrics.itemWidth, maxWidth: .infinity)
-            .frame(minHeight: .size44, alignment: .top)
         }
 
         private var list: some View {
@@ -179,7 +166,7 @@
                     ForEach(actions) { action in
                         SelectionPanelButton(action: action) {
                             HStack(spacing: .space16) {
-                                action.icon.iconFrame(Metrics.icon)
+                                icon(action)
                                 Text(action.title)
                                     .type(.body2(.regular))
                                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -193,6 +180,10 @@
             }
             .scrollBounceBehavior(.basedOnSize)
             .frame(height: min(listHeight, isLandscape ? Metrics.maxLandscapeListHeight : Metrics.maxListHeight))
+        }
+
+        private func icon(_ action: DSPanelAction) -> some View {
+            action.icon.iconFrame(Metrics.icon)
         }
     }
 

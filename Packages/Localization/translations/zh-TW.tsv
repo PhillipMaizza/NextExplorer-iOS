@@ -1417,10 +1417,8 @@ trash.restoreHere	回復到這裡
 trash.restoreFolder	還原整個資料夾
 trash.openLocation	開啟原始位置
 trash.emptyTrash	清空資源回收筒
-trash.forget	忘記
-trash.confirmForgetTitle	要忘記此項目嗎？
-trash.confirmForgetMessage	「%@」會從垃圾桶列表中移除。之後即使其卷宗恢復，也無法還原。
 trash.confirmDeleteNamed	「%@」將被永久移除。此動作無法還原。
+trash.confirmDeleteUnavailable	「%@」所在的卷宗無法使用。項目會從垃圾桶移除，但檔案仍保留在該卷宗上，卷宗恢復後會再次顯示在這裡。
 trash.confirmDeleteTitle	永久刪除？
 trash.confirmDeleteMessage#other	%lld 個項目將被永久刪除。此動作無法還原。
 trash.confirmEmptyTitle	清空資源回收筒？

@@ -1410,10 +1410,8 @@ trash.restoreHere	Khôi phục tại đây
 trash.restoreFolder	Khôi phục cả thư mục
 trash.openLocation	Mở vị trí ban đầu
 trash.emptyTrash	Dọn sạch thùng rác
-trash.forget	Bỏ qua
-trash.confirmForgetTitle	Bỏ qua mục này?
-trash.confirmForgetMessage	“%@” sẽ biến mất khỏi danh sách thùng rác. Sau đó bạn không thể khôi phục, kể cả khi ổ đĩa có lại.
 trash.confirmDeleteNamed	“%@” sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.
+trash.confirmDeleteUnavailable	Ổ đĩa của “%@” không khả dụng. Mục này sẽ rời thùng rác, nhưng tệp vẫn nằm trên ổ đĩa đó và sẽ xuất hiện lại ở đây nếu ổ đĩa có lại.
 trash.confirmDeleteTitle	Xóa vĩnh viễn?
 trash.confirmDeleteMessage#other	%lld mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.
 trash.confirmEmptyTitle	Dọn sạch thùng rác?
