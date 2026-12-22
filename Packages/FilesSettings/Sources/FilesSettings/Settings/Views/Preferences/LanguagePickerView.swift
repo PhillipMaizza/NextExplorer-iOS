@@ -25,7 +25,7 @@ struct LanguagePickerView: View {
             .listRowBackground(Color.backgroundSecondary)
         }
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Language.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .hapticFeedback(.selection, trigger: appLanguage)

@@ -32,7 +32,7 @@ public struct UserManagementView: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
         .overlay { overlay }
         .safeAreaInset(edge: .top, spacing: 0) {

@@ -72,7 +72,7 @@ public struct AccessRulesView: View {
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.AccessRules.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)

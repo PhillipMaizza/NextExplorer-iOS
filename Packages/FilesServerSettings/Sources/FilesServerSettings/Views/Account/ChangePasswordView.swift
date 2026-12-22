@@ -78,7 +78,7 @@ public struct ChangePasswordView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(store.mode.title)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)

@@ -144,7 +144,7 @@ public struct SettingsView: View {
         .scrollContentBackground(.hidden)
         .settingsSectionSpacing()
         .contentMargins(.bottom, Metrics.listBottomPadding, for: .scrollContent)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .dismissKeyboardOnTap()
         #if os(iOS)
             .safeAreaInset(edge: .top, spacing: 0) {

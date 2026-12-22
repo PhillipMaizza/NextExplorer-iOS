@@ -56,6 +56,7 @@ public struct FileRowView: View {
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    @Environment(\.areSelectionIndicatorsShown) private var areSelectionIndicatorsShown
 
     /// `thumbnailFile` opts a caller with only a name/kind (a search hit, which carries no size or
     /// modified date) into the same thumbnail rendering a browse row gets, while keeping a custom
@@ -202,7 +203,7 @@ public struct FileRowView: View {
                     .controlSize(.small)
             }
 
-            if isDirectory {
+            if isDirectory, areSelectionIndicatorsShown != true {
                 DSChevron()
             }
         }

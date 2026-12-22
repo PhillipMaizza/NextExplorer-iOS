@@ -58,7 +58,7 @@ public struct ServerDetailsView: View {
             .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
             .padding(.bottom, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Settings.rowBranding)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)

@@ -50,7 +50,7 @@ public struct ThumbnailSettingsView: View {
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

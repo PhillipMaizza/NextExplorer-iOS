@@ -53,6 +53,7 @@ public struct CreateShareLinkFeature {
         /// What the form says went wrong as a whole: the server refusing the link.
         var errorMessage: String?
         var fieldError: EditShareFeature.FieldError?
+        var refusedSubmits = 0
         var directLinkMode: DirectLinkMode = .auto
         var copied: CopiedField?
 
@@ -133,6 +134,11 @@ public struct CreateShareLinkFeature {
             case .shareLink: shareLinkText
             case .directLink: directLinkText
             }
+        }
+
+        mutating func refuse(_ error: EditShareFeature.FieldError) {
+            fieldError = error
+            refusedSubmits += 1
         }
 
         mutating func clearErrors() {
@@ -314,11 +320,11 @@ public struct CreateShareLinkFeature {
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
                 if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
-                    state.fieldError = .passwordRequired
+                    state.refuse(.passwordRequired)
                     return .none
                 }
                 if state.isExpiryEnabled, state.expiresAt <= date.now {
-                    state.fieldError = .pastExpiration
+                    state.refuse(.pastExpiration)
                     return .none
                 }
                 state.step = .creating

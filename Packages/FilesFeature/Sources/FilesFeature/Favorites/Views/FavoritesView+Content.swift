@@ -38,9 +38,10 @@ extension FavoritesView {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .modifier(dragToSelect)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
     }
@@ -58,7 +59,7 @@ extension FavoritesView {
             .animation(listPhase == .content ? DSMotion.listDiff : nil, value: store.displayedFavorites)
         }
         .modifier(dragToSelect)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
     }

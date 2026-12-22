@@ -19,7 +19,7 @@ public struct TrashView: View {
     public var body: some View {
         content
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .backgroundGradient()
+            .backgroundGradient(bottomEdge: .faded)
             .safeAreaInset(edge: .top, spacing: 0) {
                 PinnedTitleSearchHeader(
                     title: L10n.Trash.title,
@@ -42,6 +42,9 @@ public struct TrashView: View {
                 store: store.scope(state: \.restore, action: \.restore),
                 screenNotice: store.notice
             ))
+        #if os(iOS)
+            .selectionPanel(selectionPanelActions)
+        #endif
             .dsAlert(isPresented: confirmationBinding) { confirmationAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .sheet(isPresented: textBinding) {
@@ -51,6 +54,18 @@ public struct TrashView: View {
                 TrashFolderView(store: folderStore)
             }
     }
+
+    #if os(iOS)
+        private var selectionPanelActions: [DSPanelAction] {
+            guard store.isSelecting, !store.selectedIDs.isEmpty else { return [] }
+            return TrashSelectionPanel.actions(
+                isEnabled: !store.isBusy,
+                onRestore: { store.send(.restoreButtonTapped(store.selectedItems)) },
+                onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedItems)) },
+                onDelete: { store.send(.deletePermanentlyButtonTapped(store.selectedItems)) }
+            )
+        }
+    #endif
 
     private var content: some View {
         TrashPhaseContent(
@@ -109,6 +124,7 @@ public struct TrashView: View {
             }
         }
         .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
         .scrollContentBackground(.hidden)
         .animation(DSMotion.listDiff, value: items)
     }

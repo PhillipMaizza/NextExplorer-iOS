@@ -10,16 +10,19 @@ import SwiftUI
 /// screen and an active filter stays visible), and nothing when there is only one kind to show.
 struct BrowseFilterChipRow: View {
     let store: StoreOf<BrowseFeature>
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        if store.isSearching, !store.availableSearchCategories.isEmpty {
-            SearchFilterChips(
-                availableCategories: store.availableSearchCategories,
-                selectedCategories: store.selectedSearchCategories,
-                onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
-                onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
-            )
-        } else if !store.isSearching, !store.availableFolderCategories.isEmpty {
+        if store.isSearching {
+            if !store.availableSearchCategories.isEmpty {
+                SearchFilterChips(
+                    availableCategories: store.availableSearchCategories,
+                    selectedCategories: store.selectedSearchCategories,
+                    onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
+                    onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
+                )
+            }
+        } else if !store.availableFolderCategories.isEmpty, isRegularLayout || store.isFolderFilterUsable {
             SearchFilterChips(
                 availableCategories: store.availableFolderCategories,
                 selectedCategories: store.selectedFolderCategories,

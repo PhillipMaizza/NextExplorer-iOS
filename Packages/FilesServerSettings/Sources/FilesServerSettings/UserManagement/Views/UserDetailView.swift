@@ -48,7 +48,7 @@ struct UserDetailView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.contentSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(store.user.displayLabel)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

@@ -187,10 +187,10 @@ extension BrowseContentView {
             ))
         #else
             .modifier(IOSBrowseBackgroundDragDrop(store: store))
+            .selectionPanel(store.selectionPanelActions { store.send(.shareTargetChanged($0)) })
         #endif
             .selectModeChrome(isSelecting: store.isSelecting)
             .prefersToolbarItemsInVerticalBar()
-            .toolbar { BrowseSelectionToolbar(store: store) { store.send(.shareTargetChanged($0)) } }
             .modifier(BrowseListSheets(store: store, isSortSheetPresented: presentation.isPresenting(.sort)))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))

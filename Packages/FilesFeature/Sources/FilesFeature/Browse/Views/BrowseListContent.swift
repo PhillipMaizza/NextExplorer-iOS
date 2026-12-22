@@ -82,6 +82,7 @@ struct BrowseListContent<Menu: View>: View {
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard, isListRow: true)
             }
             .listStyle(.insetGrouped)
+            .contentMargins(.top, .space4, for: .scrollContent)
             .groupedListRowHover()
             .scrollContentBackground(.hidden)
             // Scrolling the results dismisses the search keyboard, the expected gesture when the
@@ -93,7 +94,7 @@ struct BrowseListContent<Menu: View>: View {
                 order: { store.displayedItems.map(\.id) },
                 onChange: { store.send(.selectionSwept($0)) }
             )
-            .backgroundGradient()
+            .backgroundGradient(bottomEdge: .faded)
             .safeAreaPadding(.bottom, bottomClearance)
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
         }
@@ -170,7 +171,7 @@ struct BrowseGridContent<Menu: View>: View {
                 order: { store.displayedItems.map(\.id) },
                 onChange: { store.send(.selectionSwept($0)) }
             )
-            .backgroundGradient()
+            .backgroundGradient(bottomEdge: .faded)
             .safeAreaPadding(.bottom, bottomClearance)
             .dismissKeyboardOnTap()
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)

@@ -75,4 +75,15 @@ struct BrowseSelectionAvailabilityTests {
         #expect(state.singleSelectedItem == notes)
         #expect(state.selectedItems == [notes])
     }
+
+    @Test("One file adds info, rename and sharing in front of what several files offer")
+    func onePickOffersMoreThanSeveral() {
+        var state = state(isKeptOffline: false, kept: [])
+        #expect(state.selectionAvailability.actions == [.move, .copy, .save, .offline, .delete])
+
+        state.selectedItemIDs = [notes.id]
+        #expect(state.selectionAvailability.actions == [
+            .getInfo, .rename, .shareLink, .move, .copy, .save, .offline, .delete,
+        ])
+    }
 }

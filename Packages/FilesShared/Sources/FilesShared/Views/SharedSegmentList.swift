@@ -77,33 +77,37 @@ struct SharedSegmentList: View {
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
+        .contentMargins(.horizontal, .space16, for: .scrollContent)
         .contentMargins(.top, (showsRail ? railHeight : 0) + .space4, for: .scrollContent)
         .onScrollGeometryChange(for: CGFloat.self) {
             $0.contentOffset.y + $0.contentInsets.top
         } action: { _, offset in
             scrollOffset = offset
         }
+        .backgroundGradient(bottomEdge: .faded)
         .scrollPullOffset($pullOffset)
         .dismissKeyboardOnTap()
-        .overlay {
-            ListStateOverlay(
-                phase: listPhase,
-                loadPhase: phase,
-                emptyIcon: IconKit.link,
-                emptyMessage: store.state.emptyMessage(for: segment),
-                noResultsMessage: store.state.noResultsMessage(for: segment),
-                pullOffset: pullOffset,
-                guide: segment.guide,
-                failureDetails: store.failureDetails,
-                onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
-                onRetry: { store.send(.refreshRequested) }
-            )
-            .padding(.top, showsRail ? railHeight : 0)
-            .animation(DSMotion.contentReveal, value: listPhase)
-        }
+        .overlay { stateOverlay(showsRail: showsRail) }
         .syncRefreshFeedback(errorMessage: phase.errorMessage, shouldSignalErrorHaptic: false) {
             await store.send(.refreshRequested).finish()
         }
+    }
+
+    private func stateOverlay(showsRail: Bool) -> some View {
+        ListStateOverlay(
+            phase: listPhase,
+            loadPhase: phase,
+            emptyIcon: IconKit.link,
+            emptyMessage: store.state.emptyMessage(for: segment),
+            noResultsMessage: store.state.noResultsMessage(for: segment),
+            pullOffset: pullOffset,
+            guide: segment.guide,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+            onRetry: { store.send(.refreshRequested) }
+        )
+        .padding(.top, showsRail ? railHeight : 0)
+        .animation(DSMotion.contentReveal, value: listPhase)
     }
 
     /// Redacted stand ins that sit in the same grouped `List` as the real rows (and the Mac
@@ -163,8 +167,12 @@ struct SharedSegmentList: View {
                 withAnimation(DSMotion.listDiff) { _ = store.send(.filterChanged(segment, filter)) }
             }
         )
+        .padding(.vertical, .space12)
+        .background(Color.backgroundSecondary)
+        .clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
+        .padding(.horizontal, .space16)
         .padding(.top, .space4)
-        .padding(.bottom, .space24)
+        .padding(.bottom, .space12)
     }
 
     private func section(for items: [SharedFeature.Item], header: String?) -> some View {

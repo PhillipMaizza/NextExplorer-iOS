@@ -222,44 +222,6 @@ struct FavoritesView: FileListModeView {
                 zoom: zoom,
                 onViewShares: { store.send(.previewCover(.viewSharesButtonTapped)) }
             ))
-            .toolbar {
-                // The bar's actions only once something is picked, never greyed out over nothing. Showing
-                // the saved list with no network, only taking kept folders off the device works, so with
-                // nothing kept picked there is no bar at all.
-                let isOffline = store.dataSource != .live
-                let action = store.selectedOfflineAction
-                if !isPadTable, store.isSelecting, !store.selectedFavoriteIDs.isEmpty, store.canActOnSelection {
-                    #if os(iOS)
-                        ToolbarItem(placement: .bottomBar) {
-                            Spacer()
-                        }
-                    #endif
-                    ToolbarItem(placement: .selectionBar) {
-                        SelectionToolbarButton(
-                            icon: action?.icon ?? IconKit.availableOffline,
-                            accessibilityLabel: action?.title ?? L10n.Browse.actionAvailableOffline,
-                            isDisabled: action == nil
-                        ) {
-                            store.send(.bulkOfflineButtonTapped)
-                        }
-                    }
-                    if !isOffline {
-                        ToolbarItem(placement: .selectionBar) {
-                            // A struck star, not trash: the underlying folders and files stay, so "delete"
-                            // iconography would overstate what the action does.
-                            SelectionToolbarButton(
-                                icon: IconKit.unfavorite,
-                                role: .destructive,
-                                tint: .red,
-                                accessibilityLabel: L10n.Favorites.actionRemoveFromFavorites,
-                                isDisabled: store.selectedFavoriteIDs.isEmpty
-                            ) {
-                                store.send(.bulkRemoveButtonTapped)
-                            }
-                        }
-                    }
-                }
-            }
             // Dismiss disabled: the sheet only closes through its own buttons, which drive the reducer.
             .dsAlert(isPresented: .constant(store.bulkRemovePhase.isConfirming)) {
                 DSAlertSheet(
@@ -280,6 +242,7 @@ struct FavoritesView: FileListModeView {
             .navigationHistoryTitle(L10n.Favorites.navigationTitle)
             .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
+            .selectionPanel(store.selectionPanelActions)
             .modifier(store.padChrome(isGrid: viewModeRaw == FileListViewMode.grid.rawValue))
         #endif
             .task {

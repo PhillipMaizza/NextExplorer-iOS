@@ -37,23 +37,12 @@ struct SelectionActionsMenu: View {
         /// Whether the menu would list anything for this selection: with nothing, the button is
         /// disabled rather than opening an empty menu (device content with no kept pick).
         var hasActions: Bool {
-            let singleActions = single != nil && (canGetInfo || canWrite || canShare)
-            return singleActions || canTransfer || canShareKept || canSave || canKeepOffline || canFavorite
-                || canDelete
+            !actions.isEmpty
         }
     }
 
     let availability: Availability
-    let onInfo: (FileItem) -> Void
-    let onRename: (FileItem) -> Void
-    let onShareLink: (FileItem) -> Void
-    var onShareKept: () -> Void = {}
-    let onCopy: () -> Void
-    let onMove: () -> Void
-    let onSave: () -> Void
-    let onOffline: () -> Void
-    let onFavorite: () -> Void
-    let onDelete: () -> Void
+    let onAction: (SelectionAction) -> Void
 
     private enum Constants {
         static let iconSize: CGFloat = .iconMedium
@@ -61,64 +50,10 @@ struct SelectionActionsMenu: View {
 
     var body: some View {
         Menu {
-            Section {
-                if let single = availability.single {
-                    if availability.canGetInfo {
-                        item(L10n.Browse.actionGetInfo, MenuIcon.getInfo.image) { onInfo(single) }
-                    }
-                    if availability.canWrite {
-                        item(L10n.Browse.actionRename, MenuIcon.rename.image) { onRename(single) }
-                    }
-                }
-                if availability.canTransfer {
-                    item(L10n.Browse.actionCopy, MenuIcon.copy.image, action: onCopy)
-                    if availability.canMove {
-                        item(L10n.Browse.actionMove, MenuIcon.move.image, action: onMove)
-                    }
-                }
-            }
-            Section {
-                if availability.canShareKept {
-                    item(L10n.PreviewToolbar.share, MenuIcon.systemShare.image, action: onShareKept)
-                } else if let single = availability.single, availability.canShare {
-                    item(L10n.Browse.actionShare, MenuIcon.shareLink.image) { onShareLink(single) }
-                }
-                if availability.canSave {
-                    item(SaveActionStyle.title, MenuIcon.download.image, action: onSave)
-                }
-            }
-            Section {
-                if availability.canKeepOffline {
-                    let action = availability.offlineAction
-                    RemovableMenuButton(
-                        title: action?.title ?? L10n.Browse.actionAvailableOffline,
-                        icon: action?.icon ?? MenuIcon.keepOffline.image,
-                        isRemoval: action == .remove,
-                        action: onOffline
-                    )
-                    .disabled(action == nil)
-                }
-                if availability.canFavorite {
-                    let favorite = FavoriteToggle(isFavorite: availability.isAllFavorite)
-                    RemovableMenuButton(
-                        title: favorite.title,
-                        icon: favorite.menuIcon,
-                        isRemoval: false,
-                        action: onFavorite
-                    )
-                    .disabled(!availability.hasLoadedFavorites)
-                }
-            }
-            if availability.canDelete {
-                Section {
-                    RemovableMenuButton(
-                        title: L10n.Browse.actionDelete,
-                        icon: MenuIcon.delete.image,
-                        isRemoval: true,
-                        action: onDelete
-                    )
-                }
-            }
+            section([.getInfo, .rename, .copy, .move])
+            section([.shareKept, .shareLink, .save])
+            section([.offline, .favorite])
+            section([.delete])
         } label: {
             IconKit.moreOptions
                 .resizable()
@@ -132,9 +67,17 @@ struct SelectionActionsMenu: View {
         .accessibilityLabel(L10n.Common.more)
     }
 
-    private func item(_ title: String, _ icon: Image, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Label { Text(title) } icon: { icon }
+    private func section(_ actions: [SelectionAction]) -> some View {
+        Section {
+            ForEach(actions.filter(availability.offers)) { action in
+                RemovableMenuButton(
+                    title: availability.title(action),
+                    icon: availability.icon(action),
+                    isRemoval: availability.isRemoval(action),
+                    action: { onAction(action) }
+                )
+                .disabled(!availability.isEnabled(action))
+            }
         }
     }
 }
@@ -152,15 +95,7 @@ private enum PreviewSample {
     static func menu(_ availability: SelectionActionsMenu.Availability) -> some View {
         SelectionActionsMenu(
             availability: availability,
-            onInfo: { _ in },
-            onRename: { _ in },
-            onShareLink: { _ in },
-            onCopy: {},
-            onMove: {},
-            onSave: {},
-            onOffline: {},
-            onFavorite: {},
-            onDelete: {}
+            onAction: { _ in }
         )
         .padding()
         .background(Color.backgroundPrimary)

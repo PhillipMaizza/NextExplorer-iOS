@@ -92,7 +92,7 @@ public struct APITokensView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.sectionSpacing)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

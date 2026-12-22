@@ -32,7 +32,7 @@ struct DateFormatPickerView: View {
             .listRowBackground(Color.backgroundSecondary)
         }
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Settings.dateFormatNavigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .hapticFeedback(.selection, trigger: selection)

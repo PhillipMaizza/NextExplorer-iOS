@@ -52,7 +52,7 @@ struct RequireSignInView: View {
             }
         }
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.RequireSignIn.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .hapticFeedback(.selection, trigger: requireSignIn)

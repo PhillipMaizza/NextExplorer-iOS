@@ -36,7 +36,7 @@ struct OfflineManageView: View {
                 .scrollContentBackground(.hidden)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Offline.manageTitle)
         .navigationBarTitleDisplayMode(.inline)
         .task { store.send(.onAppear) }

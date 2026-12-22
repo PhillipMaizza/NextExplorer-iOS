@@ -203,7 +203,7 @@ struct SettingsSubpage<Content: View>: View {
         }
         .scrollContentBackground(.hidden)
         .settingsSectionSpacing()
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .environment(\.isSettingsSubpage, true)
         .navigationTitle(title)
         #if os(iOS)
@@ -217,7 +217,7 @@ struct SettingsSubpage<Content: View>: View {
         DSGroupedList {
             SettingsMenuSection(store: .settingsMenuPreview(isAdmin: true), onOpen: { _ in })
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
     }
 }
 
@@ -226,7 +226,7 @@ struct SettingsSubpage<Content: View>: View {
         DSGroupedList {
             SettingsMenuSection(store: .settingsMenuPreview(isAdmin: false), onOpen: { _ in })
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
     }
 }
 

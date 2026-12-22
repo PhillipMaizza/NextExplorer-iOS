@@ -82,6 +82,7 @@ struct CreateShareLinkFeatureTests {
 
         await store.send(.createButtonTapped) {
             $0.fieldError = .pastExpiration
+            $0.refusedSubmits = 1
         }
     }
 
@@ -99,6 +100,7 @@ struct CreateShareLinkFeatureTests {
 
         await store.send(.createButtonTapped) {
             $0.fieldError = .passwordRequired
+            $0.refusedSubmits = 1
         }
         await store.send(.passwordChanged(TestAccount.password)) {
             $0.password = TestAccount.password

@@ -36,7 +36,7 @@ struct ServerSettingsPage<Content: View>: View {
         FirstLoadGate(isLoading: isLoadingFirstTime) {
             scrollingContent
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

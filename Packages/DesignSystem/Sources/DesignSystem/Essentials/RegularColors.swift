@@ -68,7 +68,7 @@ public extension ColorScheme {
         #if os(macOS)
             cardFill
         #else
-            if self == .light {
+            if self == .light || !isRegular {
                 surfaceFill(isRegular: isRegular)
             } else {
                 Color.primaryDS.opacity(.opacitySelection)

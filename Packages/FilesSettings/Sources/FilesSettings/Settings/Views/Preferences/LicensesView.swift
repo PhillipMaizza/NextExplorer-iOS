@@ -190,7 +190,7 @@ struct LicensesView: View {
             .listRowBackground(Color.backgroundSecondary)
         }
         .scrollContentBackground(.hidden)
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.Licenses.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -212,7 +212,7 @@ struct LicenseDetailView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Constants.detailPadding)
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(license.name)
         .navigationBarTitleDisplayMode(.inline)
     }

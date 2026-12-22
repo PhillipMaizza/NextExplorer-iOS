@@ -25,8 +25,8 @@
                     expirySection
                         .id(EditShareFeature.FieldError.pastExpiration)
                 }
-                .onChange(of: store.fieldError) { _, error in
-                    withAnimation(DSMotion.stateFade) { proxy.scrollTo(error, anchor: .center) }
+                .onChange(of: store.refusedSubmits) {
+                    withAnimation(DSMotion.stateFade) { proxy.scrollTo(store.fieldError, anchor: .center) }
                 }
             }
             .sharedSheetList()

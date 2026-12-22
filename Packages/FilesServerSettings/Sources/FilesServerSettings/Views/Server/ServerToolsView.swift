@@ -106,7 +106,7 @@ public struct ServerToolsView: View {
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
         }
-        .backgroundGradient()
+        .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ServerTools.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
