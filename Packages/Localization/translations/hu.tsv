@@ -1531,6 +1531,16 @@ emptyGuide.listFailedNoAccessTitle	Nincs hozzáférésed
 emptyGuide.listFailedNoAccessBody	Kérd meg a szerver adminisztrátorát, hogy adjon hozzáférést a fiókodnak.
 emptyGuide.listFailedOtherTitle	Nem sikerült betölteni a listát
 emptyGuide.listFailedOtherBody	Próbáld újra egy kicsit később. Ha ismétlődik, az alábbi részletek segítenek a szerver adminisztrátorának.
+emptyGuide.showDetails	Részletek megjelenítése
+emptyGuide.hideDetails	Részletek elrejtése
+emptyGuide.noConnection	Nincs kapcsolat
+emptyGuide.noResponse	Nincs válasz
+emptyGuide.status403	Tiltott
+emptyGuide.status404	Nem található
+emptyGuide.status500	Belső szerverhiba
+emptyGuide.status502	Hibás átjáró
+emptyGuide.status503	A szolgáltatás nem érhető el
+emptyGuide.status504	Átjáró időtúllépés
 macSettings.addAccountOnHeader	Fiók hozzáadása ezen:
 macSettings.anotherServer	Másik szerver
 macSettings.anotherServerDetail	Adjon meg egy szervercímet

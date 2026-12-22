@@ -21,6 +21,7 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
                     }
                     footer()
                 }
+                .padding(.horizontal, .space16)
             }
             .focusable()
             .focused($isFocused)

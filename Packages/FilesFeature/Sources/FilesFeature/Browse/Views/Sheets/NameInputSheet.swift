@@ -119,22 +119,18 @@ struct NameInputSheet: View {
             onCancel: onCancel,
             onConfirm: submit
         ) {
-            let fieldText = placeholder ?? label
-            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+            FormSheetRow(label) {
                 DSTextField(
-                    fieldText,
+                    label,
                     text: nameBinding,
-                    prompt: fieldText,
-                    isInvalid: validationError != nil
+                    prompt: Text(placeholder ?? ""),
+                    error: validationError
                 )
                 .focused($isFieldFocused)
                 .autocorrectionDisabled()
                 .onSubmit(submit)
-                if let line = validationError ?? hint {
-                    Text(line)
-                        .type(.body3(.regular), style: validationError == nil ? .secondary : .error)
-                        .contentTransition(.opacity)
-                        .animation(DSMotion.stateFade, value: line)
+                if validationError == nil, let hint {
+                    DSNote(hint, kind: .info)
                         .regularDialogReveal()
                 }
             }
@@ -150,7 +146,7 @@ struct NameInputSheet: View {
                     DSTextField(
                         label,
                         text: nameBinding,
-                        prompt: placeholder.map { Text($0) },
+                        prompt: Text(placeholder ?? ""),
                         focused: $isFieldFocused
                     )
                     .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)

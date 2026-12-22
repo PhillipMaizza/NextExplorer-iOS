@@ -22,13 +22,11 @@
                     DSSecureField(
                         L10n.Gallery.passwordPlaceholder,
                         text: $password,
-                        prompt: Text(L10n.Gallery.passwordPlaceholder)
+                        prompt: Text(L10n.Gallery.passwordPlaceholder),
+                        error: isRejected ? L10n.Gallery.passwordInvalid : nil
                     )
                     .submitLabel(.go)
                     .onSubmit(submit)
-                    if isRejected {
-                        DSNote(L10n.Gallery.passwordInvalid, kind: .error)
-                    }
                     DSButton(L10n.Browse.open, style: .primary, action: submit)
                         .disabled(password.isEmpty)
                 }

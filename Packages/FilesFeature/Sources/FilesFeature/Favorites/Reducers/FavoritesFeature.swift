@@ -21,6 +21,7 @@ public struct FavoritesFeature {
         /// The load lifecycle: `.idle` → `.loading` → `.loaded` / `.failed`. Drives the
         /// skeleton (`.loading` with no data) and the full screen error (`.failed`).
         var phase: DataPhase = .idle
+        var failureDetails = FailureDetails.hidden
         /// A failed remove/reorder, or a refresh failure over an already populated list,
         /// surfaced as a toast rather than the full screen `phase.errorMessage`.
         var actionErrorMessage: String?
@@ -188,6 +189,7 @@ public struct FavoritesFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case refreshButtonTapped
+        case failureDetailsButtonTapped
         case favoritesResponse(Result<[Favorite], FilesClientError>)
         /// The saved list read off the main actor after an offline failure, `nil` when none is stored.
         case offlineFavoritesResolved(cached: [Favorite]?, fetchedAt: Date?, error: FilesClientError)

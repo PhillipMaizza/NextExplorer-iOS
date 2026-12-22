@@ -74,14 +74,18 @@ struct RegularAboutContent: View {
                     RegularFormLinkRow(L10n.Settings.rowRateApp, icon: IconKit.star) { requestReview() }
                     RegularFormLinkRow(
                         L10n.MacSettings.support,
-                        icon: IconKit.regularSidebarHelp,
+                        icon: IconKit.help,
                         destination: .external
                     ) {
                         openURL(AppLinks.supportMail)
                     }
                 }
                 FormGroup {
-                    RegularFormLinkRow(L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, destination: .external) {
+                    RegularFormLinkRow(
+                        L10n.Settings.rowPrivacyPolicy,
+                        icon: IconKit.handRaised,
+                        destination: .external
+                    ) {
                         openURL(AppLinks.privacy)
                     }
                     RegularFormLinkRow(L10n.Settings.rowTermsOfUse, icon: IconKit.document, destination: .external) {

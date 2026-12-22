@@ -41,7 +41,7 @@ public struct TrashTableView: View {
                         Button(role: .destructive) { store.send(.emptyTrashButtonTapped) } label: {
                             Label { Text(L10n.Trash.emptyTrash) } icon: { MenuIcon.delete.image }
                         }
-                        .buttonStyle(.regularDS(.destructiveOutline))
+                        .buttonStyle(.regularDS(.secondary))
                         .disabled(store.items.isEmpty || store.isBusy)
                     }
                 }
@@ -116,6 +116,8 @@ public struct TrashTableView: View {
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
             showsTableSkeleton: true,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.retryButtonTapped) }
         ) {
             emptyGuide

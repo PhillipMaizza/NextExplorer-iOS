@@ -1640,6 +1640,16 @@ emptyGuide.listFailedNoAccessTitle	Nu ai acces
 emptyGuide.listFailedNoAccessBody	Cere administratorului serverului să dea acces contului tău.
 emptyGuide.listFailedOtherTitle	Lista nu a putut fi încărcată
 emptyGuide.listFailedOtherBody	Încearcă din nou peste puțin timp. Dacă se repetă, detaliile de mai jos ajută administratorul serverului.
+emptyGuide.showDetails	Afișează detaliile
+emptyGuide.hideDetails	Ascunde detaliile
+emptyGuide.noConnection	Fără conexiune
+emptyGuide.noResponse	Niciun răspuns
+emptyGuide.status403	Interzis
+emptyGuide.status404	Negăsit
+emptyGuide.status500	Eroare internă a serverului
+emptyGuide.status502	Gateway invalid
+emptyGuide.status503	Serviciu indisponibil
+emptyGuide.status504	Timp de așteptare gateway expirat
 macSettings.addAccountOnHeader	Adaugă un cont pe
 macSettings.anotherServer	Alt server
 macSettings.anotherServerDetail	Introdu adresa unui server

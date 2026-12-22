@@ -1,5 +1,17 @@
 import SwiftUI
 
+public enum DSProgressState: Sendable {
+    case running, done, failed
+
+    var tint: Color {
+        switch self {
+        case .running: .accent
+        case .done: .positive
+        case .failed: .negative
+        }
+    }
+}
+
 public struct RegularProgressBar: View {
     private enum Metrics {
         static let segmentFraction: CGFloat = 0.35
@@ -7,14 +19,14 @@ public struct RegularProgressBar: View {
     }
 
     let value: Double?
-    let tint: Color
+    let state: DSProgressState
     let track: Color
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isSliding = false
 
-    public init(value: Double?, tint: Color = .accent, track: Color = .regularRaisedLine) {
+    public init(value: Double?, state: DSProgressState = .running, track: Color = .regularRaisedLine) {
         self.value = value
-        self.tint = tint
+        self.state = state
         self.track = track
     }
 
@@ -42,12 +54,12 @@ public struct RegularProgressBar: View {
     private func fill(width: CGFloat) -> some View {
         if let value {
             Capsule()
-                .fill(tint)
+                .fill(state.tint)
                 .frame(width: width * min(max(value, 0), 1))
         } else {
             let segment = width * Metrics.segmentFraction
             Capsule()
-                .fill(tint)
+                .fill(state.tint)
                 .frame(width: segment)
                 .offset(x: isSliding ? width : (reduceMotion ? 0 : -segment))
                 .animation(reduceMotion ? nil : DSMotion.loop(duration: Metrics.loopDuration), value: isSliding)
@@ -59,8 +71,8 @@ public struct RegularProgressBar: View {
     VStack(spacing: .space16) {
         RegularProgressBar(value: 0)
         RegularProgressBar(value: 0.42)
-        RegularProgressBar(value: 1)
-        RegularProgressBar(value: 0.8, tint: .positive)
+        RegularProgressBar(value: 1, state: .done)
+        RegularProgressBar(value: 0.7, state: .failed)
         RegularProgressBar(value: nil)
     }
     .padding(.space24)

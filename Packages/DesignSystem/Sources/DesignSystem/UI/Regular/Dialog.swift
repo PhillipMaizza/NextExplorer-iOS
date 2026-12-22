@@ -291,12 +291,12 @@ public struct DialogButtons<Leading: View>: View {
             Spacer()
             if let secondaryTitle {
                 Button(secondaryTitle, action: onSecondary)
-                    .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                     .disabled(!isSecondaryEnabled)
             }
             if let cancelTitle {
                 Button(cancelTitle, action: onCancel)
-                    .buttonStyle(.regularDS(.outline, size: Metrics.buttonSize))
+                    .buttonStyle(.regularDS(.secondary, size: Metrics.buttonSize))
                     .keyboardShortcut(.cancelAction)
             }
             if let confirmTitle {

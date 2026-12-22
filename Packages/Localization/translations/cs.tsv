@@ -1614,6 +1614,16 @@ emptyGuide.listFailedNoAccessTitle	Nemáte přístup
 emptyGuide.listFailedNoAccessBody	Požádejte správce serveru, aby vašemu účtu udělil přístup.
 emptyGuide.listFailedOtherTitle	Tento seznam se nepodařilo načíst
 emptyGuide.listFailedOtherBody	Zkuste to za chvíli znovu. Pokud se to opakuje, podrobnosti níže pomohou správci serveru.
+emptyGuide.showDetails	Zobrazit podrobnosti
+emptyGuide.hideDetails	Skrýt podrobnosti
+emptyGuide.noConnection	Bez připojení
+emptyGuide.noResponse	Žádná odpověď
+emptyGuide.status403	Zakázáno
+emptyGuide.status404	Nenalezeno
+emptyGuide.status500	Interní chyba serveru
+emptyGuide.status502	Chybná brána
+emptyGuide.status503	Služba nedostupná
+emptyGuide.status504	Vypršel časový limit brány
 macSettings.addAccountOnHeader	Přidat účet na
 macSettings.anotherServer	Jiný server
 macSettings.anotherServerDetail	Zadejte adresu serveru

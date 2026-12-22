@@ -71,7 +71,7 @@ public struct DSNoticeCard: View {
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
         ProgressView(value: transfer.fraction)
             .progressViewStyle(.linear)
-            .tint(Color.positive)
+            .tint(Color.accent)
             .padding(.vertical, .space4)
         if let fraction = transfer.fraction {
             Text(fraction.formatted(.percent.precision(.fractionLength(0))))

@@ -1,10 +1,17 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import NXTSwiftUI
 import SampleData
 import SwiftUI
+
+#if os(iOS)
+    private let fillsAccessRow = true
+#else
+    private let fillsAccessRow = false
+#endif
 
 struct RegularAPITokenCreateSheet: View {
     @Bindable var store: StoreOf<APITokensFeature>
@@ -34,7 +41,8 @@ struct RegularAPITokenCreateSheet: View {
                 DSSegmentedControl(
                     L10n.ApiTokens.fieldAccess,
                     options: APIToken.Scope.allCases,
-                    selection: $store.createScope
+                    selection: $store.createScope,
+                    isFullWidth: fillsAccessRow
                 ) { $0.title }
             }
             FormSheetRow(L10n.ApiTokens.fieldExpiry) {
@@ -49,10 +57,11 @@ struct RegularAPITokenCreateSheet: View {
                 }
             }
             if store.isPasswordRequired {
-                FormSheetRow(L10n.ApiTokens.fieldPassword) {
+                FormSheetRow(L10n.Common.password) {
                     DSSecureField(
-                        L10n.ApiTokens.fieldPassword,
-                        text: $store.createPassword
+                        L10n.Common.password,
+                        text: $store.createPassword,
+                        prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword)
                     )
                     DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                 }

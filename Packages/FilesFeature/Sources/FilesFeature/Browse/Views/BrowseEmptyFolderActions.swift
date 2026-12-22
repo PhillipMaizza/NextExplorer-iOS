@@ -51,11 +51,13 @@ struct BrowseEmptyFolderActions: View {
     #if os(iOS)
         private var regularGuide: some View {
             EmptyGuide(title: L10n.EmptyState.folderEmpty) {
-                EmptyGuideTile(icon: IconKit.folderFill)
+                EmptyGuideTile(icon: IconKit.folderFill, size: .size112)
             } detail: {
                 if let dropHint {
                     Text(dropHint)
                         .type(.body1(.regular), style: .secondary)
+                        .frame(maxWidth: EmptyFolderMetrics.dropHintMaxWidth)
+                        .multilineTextAlignment(.center)
                 }
                 DSFlowLayout(horizontalSpacing: .space8, verticalSpacing: .space8, isRowCentered: true) {
                     if store.canUploadHere {
@@ -65,7 +67,7 @@ struct BrowseEmptyFolderActions: View {
                     }
                     ForEach(createActions.filter(\.isEnabled)) { action in
                         Button(action.title, action: action.perform)
-                            .buttonStyle(.regularDS(.outline))
+                            .buttonStyle(.regularDS(.secondary))
                     }
                 }
                 .padding(.top, .space8)

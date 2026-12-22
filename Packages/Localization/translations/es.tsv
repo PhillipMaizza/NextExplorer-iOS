@@ -1600,6 +1600,16 @@ emptyGuide.listFailedNoAccessTitle	No tienes acceso
 emptyGuide.listFailedNoAccessBody	Pide al administrador del servidor que dé acceso a tu cuenta.
 emptyGuide.listFailedOtherTitle	No se pudo cargar esta lista
 emptyGuide.listFailedOtherBody	Vuelve a intentarlo en un momento. Si sigue pasando, los detalles de abajo ayudan al administrador del servidor.
+emptyGuide.showDetails	Mostrar detalles
+emptyGuide.hideDetails	Ocultar detalles
+emptyGuide.noConnection	Sin conexión
+emptyGuide.noResponse	Sin respuesta
+emptyGuide.status403	Prohibido
+emptyGuide.status404	No encontrado
+emptyGuide.status500	Error interno del servidor
+emptyGuide.status502	Puerta de enlace incorrecta
+emptyGuide.status503	Servicio no disponible
+emptyGuide.status504	Tiempo de espera de la puerta de enlace agotado
 macSettings.addAccountOnHeader	Añadir una cuenta en
 macSettings.anotherServer	Otro servidor
 macSettings.anotherServerDetail	Introduce la dirección de un servidor

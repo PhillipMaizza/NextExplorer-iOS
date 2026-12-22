@@ -83,11 +83,13 @@ public struct ActionMenuRow: View {
                 .scaledToFit()
                 .regularSquare(Metrics.rowIconSize)
                 .foregroundStyle(labelColor)
+                .regularDisabledDim()
             VStack(alignment: .leading, spacing: .space2) {
                 Text(title)
                     .type(Self.titleType)
                     .foregroundStyle(labelColor)
                     .lineLimit(1)
+                    .regularDisabledDim()
                 if let subtitle {
                     Text(subtitle)
                         .type(.caption(.regular), style: .secondary)
@@ -102,12 +104,14 @@ public struct ActionMenuRow: View {
             case let .shortcut(keys):
                 Text(keys)
                     .type(.body3(.regular), style: .secondary)
+                    .regularDisabledDim()
             case .submenu:
                 IconKit.chevronRight
                     .resizable()
                     .scaledToFit()
                     .regularSquare(Metrics.chevronSize)
                     .foregroundStyle(Color.regularChromeSecondary)
+                    .regularDisabledDim()
             }
         }
         .regularContextMenuRow(isHighlighted: isHovered)
@@ -258,7 +262,6 @@ private struct MenuRowChrome: ViewModifier {
                     .fill(isHighlighted && isEnabled ? Color.regularMenuHover : Color.clear)
             )
             .contentShape(Rectangle())
-            .opacity(isEnabled ? 1 : .opacityDim)
     }
 }
 

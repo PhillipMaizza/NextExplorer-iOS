@@ -24,6 +24,7 @@ public struct BrowseFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case refreshButtonTapped
+        case failureDetailsButtonTapped
         /// Recompute which visible items are available offline (from the offline store), off the
         /// main actor. Sent on appear and when a download finishes.
         case offlineAvailabilityRequested

@@ -13,7 +13,7 @@ struct LoginCertificateButton: View {
         DSLinkRow(
             kind.title,
             subtitle: L10n.Login.addClientCertificateHint,
-            icon: IconKit.shield,
+            icon: IconKit.certificate,
             style: .outlined,
             action: action
         )

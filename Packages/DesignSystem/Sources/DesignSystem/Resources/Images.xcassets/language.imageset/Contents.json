@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "language.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "language-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

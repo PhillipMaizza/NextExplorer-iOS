@@ -64,7 +64,7 @@ struct ServerSettingsPage<Content: View>: View {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                 if isUnavailable {
                     EmptyGuide(title: L10n.Common.unavailableTitle, isEmbedded: true) {
-                        EmptyGuideTile(icon: IconKit.handRaised, tone: .negative)
+                        EmptyGuideTile(icon: IconKit.lock, tone: .negative)
                     } detail: {
                         GuideBody(unavailableMessage)
                     }
@@ -172,7 +172,8 @@ struct ChoiceRow: View {
                 .opacity(isSelected ? 0 : 1)
             (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
                 .resizable()
-                .foregroundStyle(Color.accent)
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(indicator == .radio ? Color.accent : Color.onAccent, Color.accent)
                 .opacity(isSelected ? 1 : 0)
         }
         .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)

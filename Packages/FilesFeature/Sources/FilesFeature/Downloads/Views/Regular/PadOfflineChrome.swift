@@ -49,7 +49,7 @@
                             .sortChanged(store.sortOption, $0),
                             animation: DSMotion.listChange
                         ) },
-                        icon: IconKit.regularToolbarSort
+                        icon: IconKit.sort
                     )
                 )
             ) { selectionBar })

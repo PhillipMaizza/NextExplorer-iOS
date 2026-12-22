@@ -25,27 +25,21 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(
-                    L10n.UserDetail.profileUsernameField,
-                    error: store.isProfileDirty ? store.profileUsernameError : nil,
-                    uppercased: false
-                ) {
+                LabeledField(L10n.UserDetail.profileUsernameField, uppercased: false) {
                     DSTextField(
                         L10n.UserDetail.profileUsernamePlaceholder,
-                        text: $store.editUsername
+                        text: $store.editUsername,
+                        error: store.isProfileDirty ? store.profileUsernameError : nil
                     )
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                LabeledField(
-                    L10n.UserDetail.profileEmailField,
-                    error: store.isProfileDirty ? store.profileEmailError : nil,
-                    uppercased: false
-                ) {
+                LabeledField(L10n.UserDetail.profileEmailField, uppercased: false) {
                     DSTextField(
                         L10n.UserDetail.profileEmailPlaceholder,
-                        text: $store.editEmail
+                        text: $store.editEmail,
+                        error: store.isProfileDirty ? store.profileEmailError : nil
                     )
                     .keyboardType(.emailAddress)
                     .textInputAutocapitalization(.never)
@@ -186,7 +180,7 @@ struct SecurityTabView: View {
             Card(L10n.UserDetail.sectionSSO) {
                 if user.oidcMethods.isEmpty {
                     HStack(spacing: .space8) {
-                        IconKit.cloud
+                        IconKit.singleSignOn
                             .resizable().scaledToFit()
                             .foregroundStyle(Color.tertiaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -195,7 +189,7 @@ struct SecurityTabView: View {
                 } else {
                     ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
                         HStack(spacing: .space8) {
-                            IconKit.cloud
+                            IconKit.singleSignOn
                                 .resizable().scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
                                 .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)

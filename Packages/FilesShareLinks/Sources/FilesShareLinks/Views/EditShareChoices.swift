@@ -116,7 +116,7 @@
                     .opacity(isSelected ? 0 : 1)
                 IconKit.checkmarkCircleFill
                     .resizable()
-                    .foregroundStyle(Color.accent)
+                    .accentCheckmark()
                     .opacity(isSelected ? 1 : 0)
                     .symbolEffect(.bounce, value: isSelected)
             }

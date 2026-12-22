@@ -492,6 +492,7 @@ public enum L10n {
         public static var goBack: String { tr("emptyGuide.goBack") }  // "Go Back"
         public static var goToBrowse: String { tr("emptyGuide.goToBrowse") }  // "Go to Browse"
         public static var goToShared: String { tr("emptyGuide.goToShared") }  // "Go to Shared"
+        public static var hideDetails: String { tr("emptyGuide.hideDetails") }  // "Hide Details"
         public static var listFailedChecks: String { tr("emptyGuide.listFailedChecks") }  // "Check these, then try again:"
         public static var listFailedNetwork: String { tr("emptyGuide.listFailedNetwork") }  // "Wi-Fi or another network is on"
         public static var listFailedNoAccessBody: String { tr("emptyGuide.listFailedNoAccessBody") }  // "Ask the server's admin to give your account access."
@@ -504,6 +505,8 @@ public enum L10n {
         public static func listFailedStep(_ a0: CVarArg) -> String { tr("emptyGuide.listFailedStep", a0) }
         public static var listFailedTitle: String { tr("emptyGuide.listFailedTitle") }  // "Couldn't reach the server"
         public static var listFailedVPN: String { tr("emptyGuide.listFailedVPN") }  // "VPN is connected, if the server needs one"
+        public static var noConnection: String { tr("emptyGuide.noConnection") }  // "No connection"
+        public static var noResponse: String { tr("emptyGuide.noResponse") }  // "No response"
         public static func offlineBody(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBody", a0) }
         public static func offlineBodyTouch(_ a0: CVarArg) -> String { tr("emptyGuide.offlineBodyTouch", a0) }
         public static var offlineTitle: String { tr("emptyGuide.offlineTitle") }  // "Keep files on this Mac"
@@ -525,6 +528,13 @@ public enum L10n {
         public static func sharedBodyTouch(_ a0: CVarArg) -> String { tr("emptyGuide.sharedBodyTouch", a0) }
         public static var sharedTitle: String { tr("emptyGuide.sharedTitle") }  // "Share with a link"
         public static var sharedWithMeTitle: String { tr("emptyGuide.sharedWithMeTitle") }  // "Nothing shared with you yet"
+        public static var showDetails: String { tr("emptyGuide.showDetails") }  // "Show Details"
+        public static var status403: String { tr("emptyGuide.status403") }  // "Forbidden"
+        public static var status404: String { tr("emptyGuide.status404") }  // "Not found"
+        public static var status500: String { tr("emptyGuide.status500") }  // "Internal server error"
+        public static var status502: String { tr("emptyGuide.status502") }  // "Bad gateway"
+        public static var status503: String { tr("emptyGuide.status503") }  // "Service unavailable"
+        public static var status504: String { tr("emptyGuide.status504") }  // "Gateway timeout"
         public static var trashRestore: String { tr("emptyGuide.trashRestore") }
         public static var trashShareLinks: String { tr("emptyGuide.trashShareLinks") }
         public static var trashTitle: String { tr("emptyGuide.trashTitle") }  // "The trash is empty"

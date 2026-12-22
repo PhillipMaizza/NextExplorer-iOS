@@ -1531,6 +1531,16 @@ emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta
 emptyGuide.listFailedNoAccessBody	Pyydä palvelimen ylläpitäjää antamaan tilillesi käyttöoikeus.
 emptyGuide.listFailedOtherTitle	Luetteloa ei voitu ladata
 emptyGuide.listFailedOtherBody	Yritä hetken päästä uudelleen. Jos tämä toistuu, alla olevat tiedot auttavat palvelimen ylläpitäjää.
+emptyGuide.showDetails	Näytä tiedot
+emptyGuide.hideDetails	Piilota tiedot
+emptyGuide.noConnection	Ei yhteyttä
+emptyGuide.noResponse	Ei vastausta
+emptyGuide.status403	Kielletty
+emptyGuide.status404	Ei löytynyt
+emptyGuide.status500	Palvelimen sisäinen virhe
+emptyGuide.status502	Virheellinen yhdyskäytävä
+emptyGuide.status503	Palvelu ei ole käytettävissä
+emptyGuide.status504	Yhdyskäytävän aikakatkaisu
 macSettings.addAccountOnHeader	Lisää tili palvelimelle
 macSettings.anotherServer	Muu palvelin
 macSettings.anotherServerDetail	Anna palvelimen osoite

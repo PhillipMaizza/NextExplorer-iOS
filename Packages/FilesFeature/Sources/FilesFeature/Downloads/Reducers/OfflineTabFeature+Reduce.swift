@@ -9,17 +9,25 @@ import Localization
 import SwiftUI
 
 extension OfflineTabFeature {
+    private func loadSavedDownloads(_ state: inout State) {
+        do {
+            state.downloads = try IdentifiedArrayOf.firstWins(localDownloadStore.list(state.downloadScope))
+            state.phase = .loaded
+        } catch {
+            let failure = (error as? FilesClientError) ?? .network(String(describing: error))
+            state.phase = .failed(failure.userMessage)
+        }
+    }
+
     func reduceOfflineTab(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .onAppear:
             guard state.phase.shouldLoadOnAppear else { return .none }
-            do {
-                state.downloads = try IdentifiedArrayOf.firstWins(localDownloadStore.list(state.downloadScope))
-                state.phase = .loaded
-            } catch {
-                let failure = (error as? FilesClientError) ?? .network(String(describing: error))
-                state.phase = .failed(failure.userMessage)
-            }
+            loadSavedDownloads(&state)
+            return .none
+
+        case .failureDetailsButtonTapped:
+            state.failureDetails.toggle()
             return .none
 
         case .refreshButtonTapped:

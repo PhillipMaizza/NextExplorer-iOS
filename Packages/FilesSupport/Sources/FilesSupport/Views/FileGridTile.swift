@@ -87,11 +87,11 @@ struct FileGridTile<Picture: View>: View {
                 HStack(spacing: Constants.overlayInset) {
                     if selection != .off {
                         DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
-                            .background(Circle().fill(
-                                isRegularLayout
-                                    ? colorScheme.gridTileFill(isRegular: true)
-                                    : Color.backgroundPrimary
-                            ))
+                            .background {
+                                if !isRegularLayout {
+                                    Circle().fill(Color.backgroundPrimary)
+                                }
+                            }
                     }
                 }
                 .padding(Constants.overlayInset)

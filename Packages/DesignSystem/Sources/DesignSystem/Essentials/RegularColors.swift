@@ -52,7 +52,6 @@ public extension Color {
     static let regularButtonRaised = Color("RegularButtonRaised", bundle: .module)
     static let regularRaisedSurface = Color("RegularRaisedSurface", bundle: .module)
     static let regularTagBlue = Color("RegularTagBlue", bundle: .module)
-    static let regularTagBlueFill = Color("RegularTagBlueFill", bundle: .module)
     static let regularChromeTertiary = Color("RegularChromeTertiary", bundle: .module)
     static let regularChromeDisabled = Color.regularChromeSecondary.opacity(.opacityMuted)
     #if os(macOS)

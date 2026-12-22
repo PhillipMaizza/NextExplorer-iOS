@@ -87,7 +87,7 @@
                     DSSpinner()
                         .frame(width: .iconMedium, height: .iconMedium)
                 } else {
-                    IconKit.regularToolbarSearch
+                    IconKit.search
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)

@@ -21,7 +21,7 @@ struct SettingsSecuritySection: View {
                 .disabled(store.account.isSigningOut)
             }
             if store.security.shouldShowTwoFactorRow {
-                DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.shield) {
+                DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.twoFactor) {
                     store.send(.security(.twoFactorButtonTapped))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)

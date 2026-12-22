@@ -1,5 +1,10 @@
 import SwiftUI
 
+private enum Tint {
+    static let fillMix: Double = 0.75
+    static let textMix: Double = 0.55
+}
+
 public extension Color {
     /// Hand tuned categorical swatches for labelling distinct entities (recipient names,
     /// tags): each one stays legible as both a chip tint (~15% alpha fill) and the chip's
@@ -22,6 +27,14 @@ public extension Color {
     static func categorical(for key: String) -> Color {
         let hash = key.unicodeScalars.reduce(into: UInt64(5_381)) { $0 = ($0 &* 33) &+ UInt64($1.value) }
         return categoricalPalette[Int(hash % UInt64(categoricalPalette.count))]
+    }
+
+    static func categoricalFill(for key: String) -> Color {
+        categorical(for: key).mix(with: .backgroundSecondary, by: Tint.fillMix)
+    }
+
+    static func categoricalText(for key: String) -> Color {
+        categorical(for: key).mix(with: .primaryDS, by: Tint.textMix)
     }
 }
 

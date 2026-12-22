@@ -1,37 +1,37 @@
 import SwiftUI
 
 private enum LargeFieldConstants {
-    static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+    #if os(macOS)
+        static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+    #else
+        static let shape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+    #endif
 }
 
 public extension View {
     func regularLargeField(isFocused: Bool, isInvalid: Bool = false) -> some View {
         textFieldStyle(.plain)
+        #if os(macOS)
             .type(.body1(.regular))
+        #else
+            .type(.body2(.regular))
+        #endif
             .padding(.horizontal, .space16)
+            .invalidFieldMark(isShown: isInvalid, trailing: .space16)
         #if os(macOS)
             .regularMinHeight(.xxLarge)
         #else
             .frame(minHeight: .size48)
         #endif
             .background(LargeFieldConstants.shape.fill(Color.regularField))
-            .overlay(
-                LargeFieldConstants.shape.strokeBorder(
-                    macLargeFieldBorder(isFocused: isFocused, isInvalid: isInvalid),
-                    lineWidth: isFocused || isInvalid ? .borderWidthFocused : .borderWidthHairline
-                )
+            .fieldOutline(
+                FieldState(isFocused: isFocused, isInvalid: isInvalid),
+                in: LargeFieldConstants.shape
             )
             .focusEffectDisabled()
             .animation(DSMotion.quickFade, value: isFocused)
             .animation(DSMotion.stateFade, value: isInvalid)
     }
-}
-
-private func macLargeFieldBorder(isFocused: Bool, isInvalid: Bool) -> Color {
-    if isInvalid {
-        return .negative
-    }
-    return isFocused ? .accentText : .regularLine
 }
 
 #Preview("Large field states") {

@@ -15,6 +15,7 @@ public struct TrashFeature {
     public struct State: Equatable {
         var serverURL: URL
         public var phase: DataPhase = .idle
+        var failureDetails = FailureDetails.hidden
         public var items: IdentifiedArrayOf<TrashItem> = []
         var isEnabled = true
         public var retentionDays: Int?
@@ -60,6 +61,7 @@ public struct TrashFeature {
         case refreshIfLoaded
         case folderUpRequested
         case retryButtonTapped
+        case failureDetailsButtonTapped
         case loadResponse(Result<TrashListing, FilesClientError>)
         case itemButtonTapped(TrashItem)
         case selectModeToggled
@@ -108,6 +110,10 @@ public struct TrashFeature {
             case .task:
                 guard state.phase.shouldLoadOnAppear else { return .none }
                 return load(&state)
+
+            case .failureDetailsButtonTapped:
+                state.failureDetails.toggle()
+                return .none
 
             case .refreshPulled, .retryButtonTapped:
                 return load(&state)

@@ -151,7 +151,7 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.UploadSettings.navigationTitle, icon: IconKit.upload) {
                     store.send(.admin(.paneOpened(.uploads)))
                 }
-                gatedRow(.folderSize, icon: IconKit.folder, pane: .folderSize)
+                gatedRow(.folderSize, icon: IconKit.folderSize, pane: .folderSize)
                 DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
                     store.send(.admin(.paneOpened(.searchIndex)))
                 }
@@ -163,11 +163,11 @@ struct SettingsServerAdminSection: View {
             }
             .listRowBackground(Color.backgroundSecondary)
             Section {
-                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
+                DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.accessRules) {
                     store.send(.admin(.paneOpened(.accessRules)))
                 }
                 gatedRow(.trash, icon: IconKit.delete, pane: .trash)
-                gatedRow(.versions, icon: IconKit.archiveDocument, pane: .versions)
+                gatedRow(.versions, icon: IconKit.versions, pane: .versions)
             } header: {
                 AdminGroupHeader(title: L10n.Settings.adminGroupAccess)
             }
@@ -218,7 +218,7 @@ struct SettingsServerInfoSection: View {
         Section {
             DSNavigationRow(
                 title: L10n.Settings.serverAddressRow,
-                icon: IconKit.server,
+                icon: IconKit.web,
                 accessory: .detail(info.serverAddress)
             )
             if let version = info.serverVersion {

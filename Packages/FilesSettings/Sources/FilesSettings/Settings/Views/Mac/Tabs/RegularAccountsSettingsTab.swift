@@ -85,8 +85,10 @@ struct RegularAccountsSettingsTab: View {
     private func accountActions(_ account: AccountSummary) -> some View {
         HStack(spacing: .space8) {
             if !account.isActive {
-                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountButtonTapped(account.id))) }
-                    .buttonStyle(.regularDS(.primary))
+                Button(L10n.Settings.switchAccountButton) {
+                    store.send(.account(.switchAccountButtonTapped(account.id)))
+                }
+                .buttonStyle(.regularDS(.tertiary))
             }
             Button(L10n.MacSettings.signOut, role: .destructive) {
                 store.send(
@@ -132,9 +134,11 @@ private struct RegularAccountRow: View {
             if account.isActive {
                 DSChip(text: L10n.Settings.badgeActive, tone: .green)
             } else if !isSelected {
-                Button(L10n.MacSettings.switchAccount) { store.send(.account(.switchAccountButtonTapped(account.id))) }
-                    .buttonStyle(.regularDS(.secondary, size: .small))
-                    .fixedSize()
+                Button(L10n.Settings.switchAccountButton) {
+                    store.send(.account(.switchAccountButtonTapped(account.id)))
+                }
+                .buttonStyle(.regularDS(.tertiary, size: .small))
+                .fixedSize()
             }
         }
         .frame(minHeight: Metrics.accountRowHeight)

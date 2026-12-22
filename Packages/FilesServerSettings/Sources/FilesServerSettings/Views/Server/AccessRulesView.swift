@@ -85,7 +85,7 @@ public struct AccessRulesView: View {
 
     private var emptyState: some View {
         EmptyGuide(title: L10n.AccessRules.empty, isEmbedded: true) {
-            EmptyGuideTile(icon: IconKit.shield)
+            EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             GuideBody(L10n.AccessRules.emptyHint)
             DSNote(L10n.AccessRules.subtitle, kind: .info)

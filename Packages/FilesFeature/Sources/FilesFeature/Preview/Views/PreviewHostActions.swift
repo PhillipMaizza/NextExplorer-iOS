@@ -41,7 +41,6 @@ struct PreviewHostActions: ViewModifier {
                     icon: IconKit.rename,
                     title: L10n.Browse.renameTitle,
                     label: L10n.Browse.renameLabel,
-                    placeholder: L10n.Browse.renameNamePlaceholder,
                     confirmTitle: L10n.Common.save,
                     initialName: item.name,
                     isBusy: host.isPerformingFileAction,

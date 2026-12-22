@@ -112,7 +112,9 @@ struct BrowseOverlayContent<Skeleton: View, EmptyFolder: View>: View {
             ListingFailedGuide(
                 message: errorMessage,
                 reason: store.phase.failure ?? .other,
-                failureGuide: store.failureGuide
+                failureGuide: store.failureGuide,
+                details: store.failureDetails,
+                onDetailsTapped: { store.send(.failureDetailsButtonTapped) }
             ) {
                 store.send(.refreshButtonTapped)
             }

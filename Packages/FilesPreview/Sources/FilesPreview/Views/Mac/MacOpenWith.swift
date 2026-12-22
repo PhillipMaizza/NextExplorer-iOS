@@ -130,7 +130,7 @@
             HStack(spacing: Metrics.buttonSpacing) {
                 if store.canViewAsText {
                     Button(L10n.OpenWith.viewAsText) { store.send(.viewAsTextButtonTapped) }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.regularDS(.secondary))
                 }
                 if let preferred = apps?.preferred {
                     if others.isEmpty {

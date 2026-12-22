@@ -40,26 +40,8 @@ public struct DSCodeBoxes: View {
 
     private enum Constants {
         static let regularHiddenFieldOpacity: Double = 0.01
-        static let idleBorderWidth: CGFloat = 1
-        static let activeBorderWidth: CGFloat = 2
         static let hiddenScale: CGFloat = 0.85
-        #if os(macOS)
-            static var boxFill: Color {
-                .regularField
-            }
-
-            static var idleBorder: Color {
-                .regularLine
-            }
-        #else
-            static var boxFill: Color {
-                .regularField
-            }
-
-            static var idleBorder: Color {
-                .regularLine
-            }
-        #endif
+        static let boxFill = Color.regularField
     }
 
     private var activeIndex: Int {
@@ -108,41 +90,14 @@ public struct DSCodeBoxes: View {
 
     private func box(at index: Int) -> some View {
         let digits = Array(code)
-        let state = BoxState(isActive: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
+        let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+        let state = FieldState(isFocused: isFocused.wrappedValue && index == activeIndex, isInvalid: isInvalid)
         return Text(verbatim: index < digits.count ? String(digits[index]) : "")
             .type(.headline3)
             .frame(width: .size48, height: .size56)
-            .background(
-                Constants.boxFill,
-                in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-            )
-            .overlay {
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .strokeBorder(state.borderColor, lineWidth: state.lineWidth)
-            }
+            .background(Constants.boxFill, in: shape)
+            .fieldOutline(state, in: shape)
             .accessibilityHidden(true)
-    }
-
-    private enum BoxState {
-        case idle
-        case active
-        case invalid
-
-        init(isActive: Bool, isInvalid: Bool) {
-            self = isInvalid ? .invalid : isActive ? .active : .idle
-        }
-
-        var borderColor: Color {
-            switch self {
-            case .idle: Constants.idleBorder
-            case .active: .accent
-            case .invalid: .negative
-            }
-        }
-
-        var lineWidth: CGFloat {
-            self == .idle ? Constants.idleBorderWidth : Constants.activeBorderWidth
-        }
     }
 }
 

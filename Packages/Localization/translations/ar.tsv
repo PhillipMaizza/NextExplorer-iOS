@@ -1760,6 +1760,16 @@ emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول
 emptyGuide.listFailedNoAccessBody	اطلب من مسؤول الخادم منح حسابك صلاحية الوصول.
 emptyGuide.listFailedOtherTitle	تعذر تحميل هذه القائمة
 emptyGuide.listFailedOtherBody	حاول مرة أخرى بعد قليل. إذا تكرر ذلك، فالتفاصيل أدناه تساعد مسؤول الخادم.
+emptyGuide.showDetails	عرض التفاصيل
+emptyGuide.hideDetails	إخفاء التفاصيل
+emptyGuide.noConnection	لا يوجد اتصال
+emptyGuide.noResponse	لا توجد استجابة
+emptyGuide.status403	محظور
+emptyGuide.status404	غير موجود
+emptyGuide.status500	خطأ داخلي في الخادم
+emptyGuide.status502	بوابة غير صالحة
+emptyGuide.status503	الخدمة غير متاحة
+emptyGuide.status504	انتهت مهلة البوابة
 macSettings.addAccountOnHeader	إضافة حساب على
 macSettings.anotherServer	خادم آخر
 macSettings.anotherServerDetail	أدخل عنوان خادم

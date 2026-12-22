@@ -1560,6 +1560,16 @@ emptyGuide.listFailedNoAccessTitle	アクセス権がありません
 emptyGuide.listFailedNoAccessBody	サーバの管理者にアカウントへのアクセス権の付与を依頼してください。
 emptyGuide.listFailedOtherTitle	このリストを読み込めませんでした
 emptyGuide.listFailedOtherBody	しばらくしてからもう一度お試しください。繰り返し起きる場合は、下の詳細がサーバの管理者の役に立ちます。
+emptyGuide.showDetails	詳細を表示
+emptyGuide.hideDetails	詳細を隠す
+emptyGuide.noConnection	接続なし
+emptyGuide.noResponse	応答なし
+emptyGuide.status403	禁止
+emptyGuide.status404	見つかりません
+emptyGuide.status500	サーバー内部エラー
+emptyGuide.status502	不正なゲートウェイ
+emptyGuide.status503	サービス利用不可
+emptyGuide.status504	ゲートウェイタイムアウト
 macSettings.addAccountOnHeader	アカウントを追加するサーバ
 macSettings.anotherServer	ほかのサーバ
 macSettings.anotherServerDetail	サーバのアドレスを入力

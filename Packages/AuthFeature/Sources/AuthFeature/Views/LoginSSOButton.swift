@@ -25,7 +25,7 @@ struct LoginSSOButton: View {
                 switch phase {
                 case .idle:
                     HStack(spacing: .space8) {
-                        IconKit.person
+                        IconKit.singleSignOn
                             .resizable()
                             .frame(width: Constants.iconSize, height: Constants.iconSize)
                         Text(L10n.Login.ssoButton)

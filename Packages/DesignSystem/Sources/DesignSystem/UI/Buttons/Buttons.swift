@@ -5,41 +5,26 @@ import SwiftUI
 public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     /// Filled accent background: primary call to action.
     case primary
-    /// Filled surface background: secondary action.
+    /// Light neutral fill, neutral text: the action beside a filled one.
     case secondary
     /// Transparent background, accent text: low emphasis inline action.
     case tertiary
     /// Transparent, no border, no lift, neutral text: a dismiss ("Cancel") that shouldn't
     /// compete with the primary CTA beside it. Unlike `.tertiary` the label isn't accent.
     case ghost
-    /// Clear background, hairline border, neutral text: a lighter dismiss than `.secondary`
-    /// (which fills a surface) for pairing beside a filled primary without competing with it.
-    case outline
     /// Filled positive background: confirms a completed action.
     case success
     /// Filled negative background: flags a failed action.
     case failure
-    /// Fixed dark charcoal fill, white text: SSO/secondary CTAs that should read as a
-    /// distinct, high contrast brand element in both light and dark mode, rather than
-    /// flipping to whichever color currently contrasts with the background.
-    case inverted
-    case accentOutline
-    case destructiveOutline
     case destructiveText
 
     var backgroundColor: Color {
         switch self {
         case .primary: .accent
-        case .secondary:
-            #if os(iOS)
-                .clear
-            #else
-                .backgroundSecondary
-            #endif
-        case .tertiary, .ghost, .outline, .accentOutline, .destructiveOutline, .destructiveText: .clear
-        case .success: .positive
-        case .failure: .negative
-        case .inverted: Color(white: Constants.invertedFillWhite)
+        case .secondary: .buttonFill
+        case .tertiary, .ghost, .destructiveText: .clear
+        case .success: .positiveFill
+        case .failure: .negativeFill
         }
     }
 
@@ -48,44 +33,12 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
         // `.accent` is a pale gold: white text on it fails contrast in both appearances,
         // so its label stays fixed dark rather than following the semantic on fill color.
         case .primary: .black
-        case .success, .failure, .inverted: .white
-        case .secondary, .outline: .primaryDS
+        case .success, .failure: .white
+        case .secondary: .primaryDS
         case .ghost: .secondaryDS
-        case .tertiary, .accentOutline: .accentText
-        case .destructiveOutline, .destructiveText: .negativeText
+        case .tertiary: .accentText
+        case .destructiveText: .negativeText
         }
-    }
-
-    var borderColor: Color {
-        switch self {
-        case .outline: Self.hairline
-        #if os(iOS)
-            case .secondary: Self.hairline
-        #endif
-        case .accentOutline: .accent
-        case .destructiveOutline: Color.negative.opacity(Constants.destructiveBorderOpacity)
-        default: .clear
-        }
-    }
-
-    private static var outlined: Set<DSButtonStyle> {
-        #if os(iOS)
-            [.secondary, .outline, .accentOutline, .destructiveOutline]
-        #else
-            [.outline, .accentOutline, .destructiveOutline]
-        #endif
-    }
-
-    var borderLineWidth: CGFloat {
-        Self.outlined.contains(self) ? .borderWidthHairline : 0
-    }
-
-    private static var hairline: Color {
-        #if os(macOS)
-            .regularLine
-        #else
-            .borderPrimary
-        #endif
     }
 }
 
@@ -105,9 +58,6 @@ public enum DSButtonSize: CaseIterable, Hashable, Sendable {
 
 private enum Constants {
     static let loadingOpacity: Double = 0.7
-    static let destructiveBorderOpacity: Double = 0.5
-    /// Fixed dark charcoal fill for `.inverted`, deliberately not theme adaptive.
-    static let invertedFillWhite: Double = 0.15
 }
 
 /// A plain tappable row, icon or button that shrinks a little while pressed, without any of
@@ -202,7 +152,6 @@ public struct DSButtonLabel: View {
         .fixedSize(horizontal: false, vertical: true)
         .frame(minHeight: size.height)
         .background(chromeShape.fill(style.backgroundColor))
-        .overlay(chromeShape.stroke(style.borderColor, lineWidth: style.borderLineWidth))
         .frame(minHeight: .size44)
         .contentShape(Rectangle())
     }
@@ -261,8 +210,7 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
                     progress: isCollapsed ? 1 : 0,
                     expandedWidth: proxy.size.width,
                     height: size.height,
-                    fillColor: style.backgroundColor,
-                    borderColor: style.borderColor
+                    fillColor: style.backgroundColor
                 )
             )
             .frame(maxWidth: .infinity)
@@ -282,7 +230,6 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
     let expandedWidth: CGFloat
     let height: CGFloat
     let fillColor: Color
-    let borderColor: Color
 
     nonisolated var animatableData: CGFloat {
         get { progress }
@@ -301,7 +248,6 @@ struct MorphingButtonChrome: Animatable, ViewModifier {
         content
             .frame(width: width, height: height)
             .background(Capsule().fill(fillColor))
-            .overlay(Capsule().strokeBorder(borderColor, lineWidth: .borderWidthHairline))
     }
 }
 

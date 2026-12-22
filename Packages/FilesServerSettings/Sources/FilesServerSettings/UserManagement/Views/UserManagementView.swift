@@ -136,13 +136,11 @@ public struct UserManagementView: View {
 /// row shared by the user management sheets and the detail Profile tab.
 struct LabeledField<Content: View>: View {
     let title: String
-    var error: String?
     var isUppercased = true
     @ViewBuilder let content: Content
 
-    init(_ title: String, error: String? = nil, uppercased: Bool = true, @ViewBuilder content: () -> Content) {
+    init(_ title: String, uppercased: Bool = true, @ViewBuilder content: () -> Content) {
         self.title = title
-        self.error = error
         isUppercased = uppercased
         self.content = content()
     }
@@ -151,9 +149,6 @@ struct LabeledField<Content: View>: View {
         VStack(alignment: .leading, spacing: .space4) {
             DSFieldLabel(title, uppercased: isUppercased)
             content
-            if let error {
-                DSNote(error, kind: .error)
-            }
         }
         .environment(\.hasOuterFieldLabel, true)
     }

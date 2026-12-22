@@ -26,6 +26,8 @@ public extension Color {
     static let positive = Color("Success", bundle: .module)
     static let attention = Color("Warning", bundle: .module)
     static let negative = Color("Danger", bundle: .module)
+    static let positiveFill = Color("SuccessFill", bundle: .module)
+    static let negativeFill = Color("DangerFill", bundle: .module)
     /// Danger/success tuned for use AS TEXT: lighter in dark mode so error/success copy stays
     /// AA legible on the elevated dark `backgroundSecondary` surface, where the saturated fill
     /// colors fall below 4.5:1. `Color.negative`/`Color.positive` stay the fill/icon colors,
@@ -34,7 +36,11 @@ public extension Color {
     static let positiveText = Color("SuccessText", bundle: .module)
     static let backgroundPrimary = Color("Background", bundle: .module)
     static let backgroundSecondary = Color("Surface", bundle: .module)
-    /// Default element divider/border (input fields, dividers).
+    /// Default element divider/border.
     static let borderPrimary = Color("Border", bundle: .module)
+    static let fieldBorder = Color("FieldBorder", bundle: .module)
+    static let buttonFill = Color("ButtonFill", bundle: .module)
+    static let buttonNegativeText = Color("ButtonDangerText", bundle: .module)
+    static let buttonAccentText = Color("ButtonAccentText", bundle: .module)
     static let primaryInverted = Color("TextPrimaryInverted", bundle: .module)
 }

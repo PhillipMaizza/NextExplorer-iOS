@@ -160,6 +160,8 @@ extension OfflineTabView {
             emptyMessage: L10n.Offline.tabEmpty,
             noResultsMessage: L10n.EmptyState.noSearchMatches(store.searchQuery),
             guide: .offline,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.refreshButtonTapped) }
         )
         .environment(\.showOffline, nil)

@@ -36,7 +36,7 @@ struct ClientCertificateMacForm: View {
             onConfirm: confirmAction
         ) {
             VStack(alignment: .leading, spacing: .zero) {
-                CertificateFact(label: L10n.ClientCertificate.serverLabel, icon: IconKit.server) {
+                CertificateFact(label: L10n.ClientCertificate.serverLabel, icon: IconKit.serverRack) {
                     Text(store.serverName)
                         .type(.body1(.semibold))
                         .textSelection(.enabled)

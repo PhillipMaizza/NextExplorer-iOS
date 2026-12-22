@@ -65,11 +65,15 @@ struct FavoriteEditSheet: View {
             DSNote(error, kind: .error)
         }
 
-        DSFieldSection(L10n.Favorites.editNameLabel, error: store.nameErrorText) {
-            DSTextField(store.favorite.folderName, text: $store.nameDraft.sending(\.nameChanged))
-                .textInputAutocapitalization(.words)
-                .autocorrectionDisabled()
-                .submitLabel(.done)
+        DSFieldSection(L10n.Favorites.editNameLabel) {
+            DSTextField(
+                store.favorite.folderName,
+                text: $store.nameDraft.sending(\.nameChanged),
+                error: store.nameErrorText
+            )
+            .textInputAutocapitalization(.words)
+            .autocorrectionDisabled()
+            .submitLabel(.done)
         }
 
         DSFieldSection(L10n.Favorites.editColorLabel) { colorRow }

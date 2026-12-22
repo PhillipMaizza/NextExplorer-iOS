@@ -72,12 +72,14 @@ struct LoginServerPage: View {
                 onCancel: onCancel,
                 onConfirm: submitTestConnection
             ) {
-                Button {
+                LoginLinkButton(
+                    title: L10n.Login.serverInfoTitle,
+                    icon: IconKit.help,
+                    style: screen.usesPadDesign ? .tertiary : .custom(.accent),
+                    iconColor: screen.usesPadDesign ? .tertiaryText : .accentText
+                ) {
                     store.send(.serverInfoButtonTapped)
-                } label: {
-                    Label { Text(L10n.Login.serverInfoTitle) } icon: { IconKit.help }
                 }
-                .buttonStyle(.regularDS(.tertiary, size: FormSheetMetrics.buttonSize))
                 .accessibilityHint(L10n.Login.serverInfoAccessibility)
             }
         }
@@ -106,7 +108,7 @@ struct LoginServerPage: View {
             DSLinkRow(
                 L10n.Login.addClientCertificate,
                 subtitle: L10n.Login.addClientCertificateHint,
-                icon: IconKit.shield,
+                icon: IconKit.certificate,
                 style: .outlined
             ) {
                 isHostFocused = false
@@ -171,7 +173,7 @@ struct LoginServerPage: View {
                     DSLinkRow(
                         L10n.Login.usingClientCertificate(summary.subject),
                         subtitle: L10n.Login.changeClientCertificate,
-                        icon: IconKit.shield,
+                        icon: IconKit.certificate,
                         style: .outlined
                     ) {
                         isHostFocused = false
@@ -202,7 +204,10 @@ struct LoginServerPage: View {
                 label: \.displayName
             )
             hostTextField()
-                .regularLargeField(isFocused: isHostFocused)
+                .regularLargeField(
+                    isFocused: isHostFocused,
+                    isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false
+                )
                 .shake(trigger: shakeTrigger)
             message
             certificate
@@ -238,7 +243,11 @@ struct LoginServerPage: View {
         ) {
             EmptyView()
         }
-        .type(isCompact ? .body2(.regular) : .body1(.regular))
+        #if os(iOS)
+        .type(.body2(.regular))
+        #else
+        .type(.body1(.regular))
+        #endif
         .tint(Color.accent)
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)

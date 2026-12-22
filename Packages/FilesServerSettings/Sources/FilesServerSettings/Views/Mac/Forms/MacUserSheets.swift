@@ -25,20 +25,20 @@ struct RegularCreateUserSheet: View {
                 DSTextField(
                     L10n.UserManagement.createEmailField,
                     text: $store.createEmail,
-                    prompt: L10n.UserManagement.createEmailPlaceholder
+                    prompt: L10n.UserManagement.createEmailPlaceholder,
+                    error: sheet?.emailError
                 )
                 .textContentType(.emailAddress)
                 .autocorrectionDisabled()
-                DSFieldError(message: sheet?.emailError)
             }
             FormSheetRow(L10n.UserManagement.createUsernameField) {
                 DSTextField(
                     L10n.UserManagement.createUsernameField,
                     text: $store.createUsername,
-                    prompt: L10n.UserManagement.createUsernamePlaceholder
+                    prompt: L10n.UserManagement.createUsernamePlaceholder,
+                    error: sheet?.usernameError
                 )
                 .autocorrectionDisabled()
-                DSFieldError(message: sheet?.usernameError)
             }
             FormSheetRow(L10n.Common.password) {
                 DSSecureField(
@@ -47,9 +47,9 @@ struct RegularCreateUserSheet: View {
                     prompt: Text(
                         L10n.UserManagement
                             .createPasswordPlaceholder(CredentialRules.minimumPasswordLength)
-                    )
+                    ),
+                    error: sheet?.passwordError
                 )
-                DSFieldError(message: sheet?.passwordError)
             }
         } below: {
             FormGroup(L10n.UserDetail.sectionRoles) {
@@ -101,9 +101,9 @@ struct RegularSetPasswordSheet: View {
                 DSSecureField(
                     L10n.UserManagement.setPasswordNewField,
                     text: $store.newPassword,
-                    prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength))
+                    prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength)),
+                    error: sheet?.passwordError
                 )
-                DSFieldError(message: sheet?.passwordError)
             }
         }
     }
@@ -135,7 +135,8 @@ public struct RegularChangePasswordSheet: View {
                 FormSheetRow(L10n.ChangePassword.fieldCurrentPassword) {
                     DSSecureField(
                         L10n.ChangePassword.fieldCurrentPassword,
-                        text: $store.currentPassword.sending(\.currentPasswordChanged)
+                        text: $store.currentPassword.sending(\.currentPasswordChanged),
+                        prompt: Text("")
                     )
                     .textContentType(.password)
                 }
@@ -144,19 +145,19 @@ public struct RegularChangePasswordSheet: View {
                 DSSecureField(
                     L10n.ChangePassword.fieldNewPasswordLabel,
                     text: $store.newPassword.sending(\.newPasswordChanged),
-                    prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength))
+                    prompt: Text(L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength)),
+                    error: newPasswordError
                 )
                 .textContentType(.newPassword)
-                DSFieldError(message: newPasswordError)
             }
             FormSheetRow(L10n.ChangePassword.fieldConfirmPasswordLabel) {
                 DSSecureField(
                     L10n.ChangePassword.fieldConfirmPasswordLabel,
                     text: $store.confirmPassword.sending(\.confirmPasswordChanged),
-                    prompt: Text(L10n.ChangePassword.fieldConfirmPassword)
+                    prompt: Text(L10n.ChangePassword.fieldConfirmPassword),
+                    error: confirmError
                 )
                 .textContentType(.newPassword)
-                DSFieldError(message: confirmError)
             }
             if store.hasSucceeded {
                 Text(L10n.ChangePassword.success)

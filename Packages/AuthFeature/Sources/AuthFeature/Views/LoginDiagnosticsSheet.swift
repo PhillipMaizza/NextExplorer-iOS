@@ -78,7 +78,7 @@ struct LoginDiagnosticsSheet: View {
                     }
                     .frame(maxWidth: .infinity)
                 }
-                .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                 Button {
                     PlatformPasteboard.copy(text)
                 } label: {

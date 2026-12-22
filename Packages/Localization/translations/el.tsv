@@ -1531,6 +1531,16 @@ emptyGuide.listFailedNoAccessTitle	Δεν έχετε πρόσβαση
 emptyGuide.listFailedNoAccessBody	Ζητήστε από τον διαχειριστή του διακομιστή να δώσει πρόσβαση στον λογαριασμό σας.
 emptyGuide.listFailedOtherTitle	Δεν ήταν δυνατή η φόρτωση της λίστας
 emptyGuide.listFailedOtherBody	Δοκιμάστε ξανά σε λίγο. Αν συνεχιστεί, οι λεπτομέρειες παρακάτω βοηθούν τον διαχειριστή του διακομιστή.
+emptyGuide.showDetails	Εμφάνιση λεπτομερειών
+emptyGuide.hideDetails	Απόκρυψη λεπτομερειών
+emptyGuide.noConnection	Χωρίς σύνδεση
+emptyGuide.noResponse	Καμία απόκριση
+emptyGuide.status403	Απαγορεύεται
+emptyGuide.status404	Δεν βρέθηκε
+emptyGuide.status500	Εσωτερικό σφάλμα διακομιστή
+emptyGuide.status502	Μη έγκυρη πύλη
+emptyGuide.status503	Η υπηρεσία δεν είναι διαθέσιμη
+emptyGuide.status504	Λήξη χρόνου πύλης
 macSettings.addAccountOnHeader	Προσθήκη λογαριασμού σε
 macSettings.anotherServer	Άλλος διακομιστής
 macSettings.anotherServerDetail	Εισαγάγετε διεύθυνση διακομιστή

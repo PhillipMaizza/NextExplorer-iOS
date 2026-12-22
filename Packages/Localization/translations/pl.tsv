@@ -1680,6 +1680,16 @@ emptyGuide.listFailedNoAccessTitle	Nie masz dostępu
 emptyGuide.listFailedNoAccessBody	Poproś administratora serwera o nadanie dostępu Twojemu kontu.
 emptyGuide.listFailedOtherTitle	Nie można wczytać tej listy
 emptyGuide.listFailedOtherBody	Spróbuj ponownie za chwilę. Jeśli to się powtarza, szczegóły poniżej pomogą administratorowi serwera.
+emptyGuide.showDetails	Pokaż szczegóły
+emptyGuide.hideDetails	Ukryj szczegóły
+emptyGuide.noConnection	Brak połączenia
+emptyGuide.noResponse	Brak odpowiedzi
+emptyGuide.status403	Zabronione
+emptyGuide.status404	Nie znaleziono
+emptyGuide.status500	Wewnętrzny błąd serwera
+emptyGuide.status502	Nieprawidłowa brama
+emptyGuide.status503	Usługa niedostępna
+emptyGuide.status504	Przekroczono limit czasu bramy
 macSettings.addAccountOnHeader	Dodaj konto na
 macSettings.anotherServer	Inny serwer
 macSettings.anotherServerDetail	Wpisz adres serwera

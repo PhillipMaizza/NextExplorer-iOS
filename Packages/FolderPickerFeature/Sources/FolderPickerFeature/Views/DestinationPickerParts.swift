@@ -235,6 +235,7 @@ extension DestinationPickerFeature.State {
                         DSTextField(
                             L10n.Browse.newFolderPlaceholder,
                             text: $name,
+                            prompt: Text(""),
                             focused: $isFocused
                         )
                         .autocorrectionDisabled()

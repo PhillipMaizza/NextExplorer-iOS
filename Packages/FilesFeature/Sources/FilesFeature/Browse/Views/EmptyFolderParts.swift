@@ -62,6 +62,7 @@ enum EmptyFolderMetrics {
     static let compactMaxWidth: CGFloat = 360
     static let padMaxWidth: CGFloat = 560
     static let macMaxWidth: CGFloat = 400
+    static let dropHintMaxWidth: CGFloat = 300
     static let padColumns = 4
     static let macColumns = 2
     static let tileMinHeight: CGFloat = .size72

@@ -1560,6 +1560,16 @@ emptyGuide.listFailedNoAccessTitle	你沒有存取權
 emptyGuide.listFailedNoAccessBody	請伺服器管理者為你的帳號授予存取權。
 emptyGuide.listFailedOtherTitle	無法載入此列表
 emptyGuide.listFailedOtherBody	請稍後再試一次。如果持續發生，下方的詳細資訊可以協助伺服器管理者。
+emptyGuide.showDetails	顯示詳細資訊
+emptyGuide.hideDetails	隱藏詳細資訊
+emptyGuide.noConnection	無連線
+emptyGuide.noResponse	無回應
+emptyGuide.status403	禁止存取
+emptyGuide.status404	找不到
+emptyGuide.status500	伺服器內部錯誤
+emptyGuide.status502	閘道錯誤
+emptyGuide.status503	服務無法使用
+emptyGuide.status504	閘道逾時
 macSettings.addAccountOnHeader	新增帳號至
 macSettings.anotherServer	其他伺服器
 macSettings.anotherServerDetail	輸入伺服器位址

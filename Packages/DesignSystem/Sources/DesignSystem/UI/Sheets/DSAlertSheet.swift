@@ -34,14 +34,6 @@ public struct DSAlertSheet: View {
             self == .destructive ? .failure : .primary
         }
 
-        var neutralStyle: DSButtonStyle {
-            self == .destructive ? .destructiveOutline : .outline
-        }
-
-        func dismissStyle(hasNeutralAction: Bool) -> DSButtonStyle {
-            self == .destructive || hasNeutralAction ? .ghost : .outline
-        }
-
         var confirmShortcut: KeyboardShortcut? {
             self == .standard ? .defaultAction : nil
         }
@@ -53,7 +45,6 @@ public struct DSAlertSheet: View {
     let confirmTitle: String
     let dismissTitle: String
     let neutralTitle: String?
-    let neutralStyle: DSButtonStyle?
     let role: Role
     let isConfirmLoading: Bool
     let isDismissedByTappingOutside: Bool
@@ -70,7 +61,6 @@ public struct DSAlertSheet: View {
         confirmTitle: String,
         dismissTitle: String = L10n.Common.cancel,
         neutralTitle: String? = nil,
-        neutralStyle: DSButtonStyle? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
         isDismissedByTappingOutside: Bool = false,
@@ -85,7 +75,6 @@ public struct DSAlertSheet: View {
         self.confirmTitle = confirmTitle
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
-        self.neutralStyle = neutralStyle
         self.role = role
         self.isConfirmLoading = isConfirmLoading
         self.isDismissedByTappingOutside = isDismissedByTappingOutside
@@ -122,7 +111,7 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        DSButton(neutralTitle, style: neutralStyle ?? role.neutralStyle, action: onNeutral)
+                        DSButton(neutralTitle, style: .secondary, action: onNeutral)
                             .disabled(isConfirmLoading)
                     }
                     DSButton(dismissTitle, style: .ghost, action: onDismiss)

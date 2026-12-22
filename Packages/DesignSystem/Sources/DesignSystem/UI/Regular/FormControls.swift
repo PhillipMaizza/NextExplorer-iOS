@@ -57,29 +57,82 @@ extension EnvironmentValues {
     @Entry var fieldSize = FieldSize.platform
 }
 
+enum FieldState {
+    case idle
+    case focused
+    case invalid
+
+    init(isFocused: Bool, isInvalid: Bool) {
+        self = isInvalid ? .invalid : isFocused ? .focused : .idle
+    }
+
+    var borderColor: Color {
+        switch self {
+        case .idle: .fieldBorder
+        case .focused: .accent
+        case .invalid: .negative
+        }
+    }
+
+    var borderWidth: CGFloat {
+        switch self {
+        case .idle: .borderWidthHairline
+        case .focused, .invalid: .borderWidthFocused
+        }
+    }
+}
+
+extension View {
+    func fieldOutline(_ state: FieldState, in shape: some InsettableShape) -> some View {
+        background(
+            shape
+                .stroke(
+                    Color.accent.opacity(Constants.focusHaloOpacity),
+                    lineWidth: Constants.focusHaloWidth
+                )
+                .opacity(state == .focused ? 1 : 0)
+        )
+        .overlay(shape.strokeBorder(state.borderColor, lineWidth: state.borderWidth))
+    }
+
+    func invalidFieldMark(isShown: Bool, trailing: CGFloat) -> some View {
+        HStack(spacing: .zero) {
+            self
+            if isShown {
+                IconKit.warning
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: .iconSmall, height: .iconSmall)
+                    .foregroundStyle(Color.negativeText)
+                    .padding(.trailing, trailing)
+                    .accessibilityHidden(true)
+                    .transition(.opacity)
+            }
+        }
+    }
+
+    func fieldErrorBelow(_ error: String?) -> some View {
+        VStack(alignment: .leading, spacing: .space8) {
+            alignmentGuide(VerticalAlignment.center) { $0[VerticalAlignment.center] }
+            if let error {
+                DSNote(error, kind: .error, surface: .text)
+                    .contentTransition(.opacity)
+                    .regularDialogReveal()
+            }
+        }
+        .animation(DSMotion.stateFade, value: error)
+    }
+}
+
 public extension View {
     func regularFieldChrome(isFocused: Bool, isInvalid: Bool = false, size: FieldSize = .regular) -> some View {
-        let isPhoneField = size == .touch
-        let shape = isPhoneField ? Constants.phoneShape : Constants.shape
-        let ring = isInvalid ? Color.negative : Color.accentText
-        return tint(Color.accent)
+        let shape = size == .touch ? Constants.phoneShape : Constants.shape
+        return invalidFieldMark(isShown: isInvalid, trailing: .space12)
+            .tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
             .regularMinHeight(points: size.height?.points ?? .zero)
-            .background(shape.fill(isPhoneField ? Color.backgroundSecondary : Color.regularField))
-            .background(
-                shape
-                    .stroke(
-                        ring.opacity(Constants.focusHaloOpacity),
-                        lineWidth: Constants.focusHaloWidth
-                    )
-                    .opacity(isFocused && !isInvalid ? 1 : 0)
-            )
-            .overlay(
-                shape.strokeBorder(
-                    isInvalid || isFocused ? ring : (isPhoneField ? Color.borderPrimary : .regularLine),
-                    lineWidth: .borderWidthHairline
-                )
-            )
+            .background(shape.fill(Color.regularField))
+            .fieldOutline(FieldState(isFocused: isFocused, isInvalid: isInvalid), in: shape)
             .focusEffectDisabled()
             .regularDisabledDim()
     }
@@ -228,7 +281,7 @@ private struct PopupLabel: View {
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
         .regularMinHeight(.regular)
         .background(Constants.shape.fill(Color.regularField))
-        .overlay(Constants.shape.strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
+        .overlay(Constants.shape.strokeBorder(Color.fieldBorder, lineWidth: .borderWidthHairline))
         .contentShape(Constants.shape)
     }
 }

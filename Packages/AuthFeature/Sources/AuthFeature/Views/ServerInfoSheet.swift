@@ -66,7 +66,7 @@ struct ServerInfoSheet: View {
                     icon: IconKit.chat,
                     title: L10n.Login.serverInfoAdminTitle,
                     text: L10n.Login.serverInfoAdminBody,
-                    button: (L10n.Login.serverInfoBack, .outline),
+                    button: (L10n.Login.serverInfoBack, .secondary),
                     action: onClose
                 )
             }
@@ -146,10 +146,10 @@ struct ServerInfoSheet: View {
             ScrollView(.horizontal) {
                 HStack(spacing: .space12) {
                     box(icon: IconKit.key, title: L10n.Login.serverInfoAdminTitle) {
-                        need(IconKit.globe, L10n.Login.serverInfoNeedAddress, L10n.Login.serverInfoNeedAddressDetail)
+                        need(IconKit.web, L10n.Login.serverInfoNeedAddress, L10n.Login.serverInfoNeedAddressDetail)
                         need(IconKit.person, L10n.Login.serverInfoNeedAccount, L10n.Login.serverInfoNeedAccountDetail)
                         need(
-                            IconKit.shield,
+                            IconKit.certificate,
                             L10n.Login.serverInfoNeedCertificate,
                             L10n.Login.serverInfoNeedCertificateDetail
                         )
@@ -164,7 +164,7 @@ struct ServerInfoSheet: View {
                                 .fixedSize(horizontal: false, vertical: true)
                         }
                         Spacer(minLength: .zero)
-                        DSButton(L10n.Login.serverInfoGuide, style: .outline, action: openGuide)
+                        DSButton(L10n.Login.serverInfoGuide, style: .secondary, action: openGuide)
                     }
                     .id(InfoBox.setUp)
                 }

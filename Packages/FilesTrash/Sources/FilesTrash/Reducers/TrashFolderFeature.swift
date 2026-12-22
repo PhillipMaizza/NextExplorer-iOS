@@ -17,6 +17,7 @@ public struct TrashFolderFeature {
         /// Where inside the deleted folder the list is, "" for its top.
         var path = ""
         var phase: DataPhase = .idle
+        var failureDetails = FailureDetails.hidden
         var entries: IdentifiedArrayOf<TrashEntry> = []
         var mode = Mode.browsing
         var selectedNames: Set<TrashEntry.ID> = []
@@ -84,6 +85,7 @@ public struct TrashFolderFeature {
     public enum Action: Equatable, Sendable {
         case task
         case retryButtonTapped
+        case failureDetailsButtonTapped
         case loadResponse(path: String, Result<TrashFolderListing, FilesClientError>)
         case entryButtonTapped(TrashEntry)
         case upButtonTapped
@@ -122,6 +124,10 @@ public struct TrashFolderFeature {
             case .task:
                 guard state.phase.shouldLoadOnAppear else { return .none }
                 return load(&state)
+
+            case .failureDetailsButtonTapped:
+                state.failureDetails.toggle()
+                return .none
 
             case .retryButtonTapped:
                 return load(&state)

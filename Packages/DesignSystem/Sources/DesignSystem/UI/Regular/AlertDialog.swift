@@ -3,7 +3,11 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let width: CGFloat = 280
+    #if os(iOS)
+        static let width: CGFloat = 340
+    #else
+        static let width: CGFloat = 280
+    #endif
 }
 
 public struct AlertDialog<Accessory: View>: View {
@@ -23,13 +27,6 @@ public struct AlertDialog<Accessory: View>: View {
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
     let onCancel: () -> Void
-    var dismissStyleOverride: DSButtonStyle?
-
-    public func quietDismiss() -> Self {
-        var copy = self
-        copy.dismissStyleOverride = .ghost
-        return copy
-    }
 
     public init(
         icon: DSAlertIcon,
@@ -65,9 +62,9 @@ public struct AlertDialog<Accessory: View>: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: .size24, height: .size24)
-                .foregroundStyle(isDestructive ? Color.regularTagRed : Color.regularTagBlue)
+                .foregroundStyle(isDestructive ? Color.regularTagRed : Color.accent)
                 .frame(width: .size56, height: .size56)
-                .background(isDestructive ? Color.regularTagRedFill : Color.regularTagBlueFill)
+                .background(isDestructive ? Color.regularTagRedFill : Color.accent.opacity(.opacityTint))
                 .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
                 .padding(.bottom, .space4)
                 .accessibilityHidden(true)
@@ -81,8 +78,10 @@ public struct AlertDialog<Accessory: View>: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
             accessory
+                .environment(\.fieldSize, FieldSize.stackedDialog)
+                .environment(\.hasOuterFieldLabel, true)
                 .multilineTextAlignment(.leading)
-                .padding(.top, .space4)
+                .padding(.vertical, .space4)
             VStack(spacing: .space8) {
                 Button(action: onConfirm) {
                     ZStack {
@@ -98,17 +97,17 @@ public struct AlertDialog<Accessory: View>: View {
                 .disabled(confirmState == .disabled)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                 if let neutralTitle, let onNeutral {
-                    button(neutralTitle, style: role.neutralStyle, action: onNeutral)
+                    button(neutralTitle, style: .secondary, action: onNeutral)
                 }
                 button(
                     cancelTitle,
-                    style: dismissStyleOverride ?? role.dismissStyle(hasNeutralAction: neutralTitle != nil),
+                    style: .ghost,
                     action: onCancel
                 )
                 .keyboardShortcut(.cancelAction)
             }
             .disabled(confirmState == .loading)
-            .padding(.top, .space8)
+            .padding(.top, .space16)
         }
         .multilineTextAlignment(.center)
         .padding(.top, .space24)
@@ -216,11 +215,11 @@ public extension AlertDialog where Accessory == EmptyView {
             onConfirm: {},
             onCancel: {},
             accessory: {
-                VStack(alignment: .leading, spacing: .space4) {
-                    DSSecureField("Archive password", text: .constant("secret"), isInvalid: true)
-                    Text("Incorrect password, or the archive is damaged.")
-                        .type(.caption(.regular), style: .error)
-                }
+                DSSecureField(
+                    "Archive password",
+                    text: .constant("secret"),
+                    error: "Incorrect password, or the archive is damaged."
+                )
             }
         )
         .background(Color.regularCard)

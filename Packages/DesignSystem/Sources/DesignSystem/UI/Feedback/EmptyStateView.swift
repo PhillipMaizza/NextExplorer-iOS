@@ -56,6 +56,7 @@ public struct EmptyStateView: View {
             }
             if let note {
                 DSNote(note.text, kind: note.kind, title: note.title)
+                    .frame(maxWidth: Self.embeddedWidth, alignment: .leading)
             }
             if let retry {
                 GuideButton(L10n.Common.retry, action: retry)

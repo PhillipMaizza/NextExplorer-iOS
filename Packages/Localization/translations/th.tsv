@@ -1493,6 +1493,16 @@ emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เ
 emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
 emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
 emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้นอีก รายละเอียดด้านล่างจะช่วยผู้ดูแลเซิร์ฟเวอร์ได้
+emptyGuide.showDetails	แสดงรายละเอียด
+emptyGuide.hideDetails	ซ่อนรายละเอียด
+emptyGuide.noConnection	ไม่มีการเชื่อมต่อ
+emptyGuide.noResponse	ไม่มีการตอบกลับ
+emptyGuide.status403	ถูกห้าม
+emptyGuide.status404	ไม่พบ
+emptyGuide.status500	ข้อผิดพลาดภายในเซิร์ฟเวอร์
+emptyGuide.status502	เกตเวย์ไม่ถูกต้อง
+emptyGuide.status503	บริการไม่พร้อมใช้งาน
+emptyGuide.status504	เกตเวย์หมดเวลา
 macSettings.addAccountOnHeader	เพิ่มบัญชีบน
 macSettings.anotherServer	เซิร์ฟเวอร์อื่น
 macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์

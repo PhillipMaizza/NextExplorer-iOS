@@ -33,7 +33,7 @@ struct AccountHeroRow: View {
         HStack(spacing: Constants.rowSpacing) {
             identity
             Button(action: onServer) {
-                IconKit.tabSettings
+                IconKit.gearshape
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.gearGlyph, height: Constants.gearGlyph)

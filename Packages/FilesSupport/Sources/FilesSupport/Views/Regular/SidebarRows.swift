@@ -355,7 +355,7 @@ public enum MacShortcutHint {
     VStack(spacing: 0) {
         SidebarRow(
             title: L10n.Tab.browse,
-            icon: IconKit.regularSidebarBrowse,
+            icon: IconKit.folder,
             isSelected: true,
             size: .regular,
             shortcut: MacShortcutHint.tab(1),
@@ -363,13 +363,13 @@ public enum MacShortcutHint {
         )
         SidebarRow(
             title: L10n.Tab.offline,
-            icon: IconKit.regularSidebarOffline,
+            icon: IconKit.availableOffline,
             size: .regular,
             shortcut: MacShortcutHint.tab(4),
             hasDot: true,
             action: {}
         )
-        SidebarRow(title: L10n.Tab.settings, icon: IconKit.regularSidebarSettings, size: .regular, action: {})
+        SidebarRow(title: L10n.Tab.settings, icon: IconKit.gearshape, size: .regular, action: {})
     }
     .padding()
     .frame(width: SidebarWidth.ideal)

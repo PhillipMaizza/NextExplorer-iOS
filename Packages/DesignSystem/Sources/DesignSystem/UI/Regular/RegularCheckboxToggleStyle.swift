@@ -2,7 +2,7 @@ import SwiftUI
 
 private enum Constants {
     static let glyphSize: CGFloat = 9
-    static let roundGlyphSize: CGFloat = 7
+    static let roundGlyphSize: CGFloat = .size12
 }
 
 public struct RegularCheckboxToggleStyle: ToggleStyle {
@@ -26,7 +26,7 @@ private struct RegularCheckbox: View {
     let configuration: ToggleStyleConfiguration
     let shape: RegularCheckboxToggleStyle.Shape
 
-    private var side: CGFloat { shape == .round ? .size12 : .size16 }
+    private var side: CGFloat { shape == .round ? .size20 : .size16 }
     private var glyph: CGFloat { shape == .round ? Constants.roundGlyphSize : Constants.glyphSize }
 
     @ViewBuilder

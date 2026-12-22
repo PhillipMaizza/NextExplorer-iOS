@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "envelope.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "envelope-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

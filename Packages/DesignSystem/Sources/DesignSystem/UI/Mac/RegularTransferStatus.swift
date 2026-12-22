@@ -4,22 +4,6 @@ struct RegularTransferStatus: View {
     let fileName: String?
     let timeLeft: String?
     let fraction: Double?
-    let tint: Color
-    let showsLabel: Bool
-
-    init(
-        fileName: String?,
-        timeLeft: String?,
-        fraction: Double?,
-        tint: Color = .positive,
-        showsLabel: Bool = true
-    ) {
-        self.fileName = fileName
-        self.timeLeft = timeLeft
-        self.fraction = fraction
-        self.tint = tint
-        self.showsLabel = showsLabel
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
@@ -31,20 +15,20 @@ struct RegularTransferStatus: View {
                         .lineLimit(2)
                         .truncationMode(.middle)
                     Spacer(minLength: .zero)
-                    if showsLabel, let fraction {
+                    if let fraction {
                         RegularTransferPercent(fraction: fraction)
                     }
                 }
+            } else if let fraction {
+                RegularTransferPercent(fraction: fraction, type: .caption(.bold))
+                    .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            RegularProgressBar(value: fraction, tint: tint)
-            if fileName != nil, showsLabel, let timeLeft {
+            RegularProgressBar(value: fraction)
+            if let timeLeft {
                 Text(timeLeft)
                     .type(.caption(.regular), style: .secondary)
                     .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
-            if fileName == nil, showsLabel, timeLeft != nil || fraction != nil {
-                RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
+                    .frame(maxWidth: .infinity, alignment: fileName == nil ? .leading : .trailing)
             }
         }
     }
@@ -52,11 +36,12 @@ struct RegularTransferStatus: View {
 
 struct RegularTransferPercent: View {
     let fraction: Double
+    var type: Typography.TextType = .body3(.semibold)
 
     var body: some View {
         let percent = fraction.formatted(.percent.precision(.fractionLength(0)))
         Text(percent)
-            .type(.body3(.semibold))
+            .type(type)
             .monospacedDigit()
             .rollingNumber(percent)
             .foregroundStyle(Color.primaryDS)

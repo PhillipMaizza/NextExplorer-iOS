@@ -201,7 +201,7 @@
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             case .failed:
-                EmptyStateView(icon: IconKit.warning, message: L10n.Archive.openFailed, isEmbedded: true) {
+                EmptyStateView(icon: IconKit.warning, message: L10n.Archive.openFailed) {
                     retryText(isMarkdown)
                 }
                 .padding(.horizontal, .space16)

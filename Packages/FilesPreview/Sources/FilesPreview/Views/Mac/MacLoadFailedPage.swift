@@ -49,7 +49,7 @@
                         .buttonStyle(.regularDS(.primary))
                     if let download {
                         Button(L10n.Common.download, action: download.perform)
-                            .buttonStyle(.regularDS(.outline))
+                            .buttonStyle(.regularDS(.secondary))
                     }
                 }
                 .padding(.top, .space8)

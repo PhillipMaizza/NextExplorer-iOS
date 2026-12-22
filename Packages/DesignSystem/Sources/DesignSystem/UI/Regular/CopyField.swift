@@ -32,12 +32,7 @@ public struct CopyField: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .environment(\.layoutDirection, .leftToRight)
             Button(action: onCopy) {
-                IconKit.copy
-                    .resizable()
-                    .scaledToFit()
-                    .regularSquare(.iconSmall)
-                    .foregroundStyle(Color.accent)
-                    .regularSquare(.size24)
+                EmptyGuideTile(icon: IconKit.copy, size: .size32)
                     .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())

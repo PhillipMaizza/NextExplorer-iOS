@@ -18,6 +18,10 @@ extension BrowseFeature {
             guard state.phase == .idle else { return .none }
             return load(&state)
 
+        case .failureDetailsButtonTapped:
+            state.failureDetails.toggle()
+            return .none
+
         case .refreshButtonTapped:
             return .merge(load(&state), refreshSearch(state))
 

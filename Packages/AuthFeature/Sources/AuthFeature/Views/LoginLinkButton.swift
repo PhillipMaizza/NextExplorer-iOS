@@ -11,14 +11,20 @@ private enum Metrics {
 
 struct LoginLinkButton: View {
     let title: String
+    var icon: Image?
+    var style: Typography.TextStyle = .custom(.accent)
+    var iconColor = Color.accentText
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .type(.body2(.semibold), style: .custom(.accentText))
-                .frame(minHeight: Metrics.minHeight)
-                .contentShape(Rectangle())
+            HStack(spacing: .space8) {
+                icon?.iconFrame(.iconXSmall).foregroundStyle(iconColor)
+                Text(title)
+            }
+            .type(.body2(.semibold), style: style)
+            .frame(minHeight: Metrics.minHeight)
+            .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
     }

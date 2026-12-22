@@ -28,7 +28,7 @@
                         MacGuideButton(title: L10n.Menu.enclosingFolder, icon: IconKit.regularToolbarUp) {
                             enclosingFolder()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.regularDS(.secondary))
                     }
                 }
                 .padding(.top, .space8)
@@ -49,14 +49,14 @@
                     .type(.body1(.regular), style: .secondary)
                 HStack(spacing: .space8) {
                     if let retry {
-                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.toolbarRefresh) { retry() }
+                        MacGuideButton(title: L10n.Common.retry, icon: IconKit.retry) { retry() }
                             .buttonStyle(.regularDS(.primary))
                     }
                     if let previousFolder {
                         MacGuideButton(title: L10n.EmptyGuide.goBack, icon: IconKit.regularToolbarBack) {
                             previousFolder()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.regularDS(.secondary))
                     }
                 }
                 .padding(.top, .space8)

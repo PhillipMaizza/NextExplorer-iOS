@@ -42,7 +42,7 @@ public extension View {
 
         private var button: some View {
             Button { setExpanded(true) } label: {
-                Label { Text(L10n.Common.search) } icon: { IconKit.regularToolbarSearch }
+                Label { Text(L10n.Common.search) } icon: { IconKit.search }
             }
             .tint(Color.regularChromeText)
         }

@@ -148,7 +148,7 @@ struct MacLoginFooterLinks: View {
     private var rows: some View {
         MacLoginFooterLink(
             title: L10n.Login.serverInfoTitle,
-            icon: IconKit.regularSidebarHelp,
+            icon: IconKit.help,
             action: onServerInfoTapped
         )
         .accessibilityHint(L10n.Login.serverInfoAccessibility)

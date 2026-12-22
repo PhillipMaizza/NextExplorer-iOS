@@ -1531,6 +1531,16 @@ emptyGuide.listFailedNoAccessTitle	Erişiminiz yok
 emptyGuide.listFailedNoAccessBody	Sunucu yöneticisinden hesabınıza erişim vermesini isteyin.
 emptyGuide.listFailedOtherTitle	Bu liste yüklenemedi
 emptyGuide.listFailedOtherBody	Biraz sonra yeniden deneyin. Tekrarlarsa aşağıdaki ayrıntılar sunucu yöneticisine yardımcı olur.
+emptyGuide.showDetails	Ayrıntıları Göster
+emptyGuide.hideDetails	Ayrıntıları Gizle
+emptyGuide.noConnection	Bağlantı yok
+emptyGuide.noResponse	Yanıt yok
+emptyGuide.status403	Yasak
+emptyGuide.status404	Bulunamadı
+emptyGuide.status500	Sunucu iç hatası
+emptyGuide.status502	Hatalı ağ geçidi
+emptyGuide.status503	Hizmet kullanılamıyor
+emptyGuide.status504	Ağ geçidi zaman aşımı
 macSettings.addAccountOnHeader	Şurada hesap ekle
 macSettings.anotherServer	Başka Sunucu
 macSettings.anotherServerDetail	Sunucu adresi girin

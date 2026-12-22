@@ -55,7 +55,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
     /// mid preparation so two picks can't overlap.
     private var addMoreButton: some View {
         UploadSourceMenu(
-            label: { DSButtonLabel(L10n.Uploads.reviewAddMore, icon: IconKit.plus, style: .outline) },
+            label: { DSButtonLabel(L10n.Uploads.reviewAddMore, icon: IconKit.plus, style: .secondary) },
             picker: $store.picker.sending(\.pickerChanged)
         )
         .disabled(store.isPreparing)

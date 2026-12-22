@@ -94,6 +94,8 @@ struct SharedSegmentList: View {
                 noResultsMessage: store.state.noResultsMessage(for: segment),
                 pullOffset: pullOffset,
                 guide: segment.guide,
+                failureDetails: store.failureDetails,
+                onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
                 onRetry: { store.send(.refreshRequested) }
             )
             .padding(.top, showsRail ? railHeight : 0)

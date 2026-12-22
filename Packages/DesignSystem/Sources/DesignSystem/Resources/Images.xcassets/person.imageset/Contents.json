@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "person.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "person-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

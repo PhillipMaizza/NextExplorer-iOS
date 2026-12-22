@@ -225,7 +225,7 @@ struct DisplaySettingsSection: View {
                 if !Platform.isMac, !isSplitViewDetail, filter.matches(L10n.Settings.toggleShowTabLabels) {
                     DSToggleRow(
                         title: L10n.Settings.toggleShowTabLabels,
-                        icon: IconKit.tabBrowse,
+                        icon: IconKit.folder,
                         isOn: $shouldShowTabLabels
                     )
                 }
@@ -319,7 +319,7 @@ struct LegalSettingsSection: View {
         if filter.anyMatch([L10n.Settings.rowPrivacyPolicy, L10n.Settings.rowTermsOfUse]) {
             Section {
                 if filter.matches(L10n.Settings.rowPrivacyPolicy) {
-                    legalRow(title: L10n.Settings.rowPrivacyPolicy, icon: IconKit.shield, link: AppLinks.privacy)
+                    legalRow(title: L10n.Settings.rowPrivacyPolicy, icon: IconKit.handRaised, link: AppLinks.privacy)
                 }
                 if filter.matches(L10n.Settings.rowTermsOfUse) {
                     legalRow(title: L10n.Settings.rowTermsOfUse, icon: IconKit.document, link: AppLinks.terms)

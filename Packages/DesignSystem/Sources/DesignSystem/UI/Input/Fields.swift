@@ -69,12 +69,10 @@ public struct DSFieldLabel: View {
 
 public struct DSFieldSection<Content: View>: View {
     private let title: String
-    private let error: String?
     private let content: Content
 
-    public init(_ title: String, error: String? = nil, @ViewBuilder content: () -> Content) {
+    public init(_ title: String, @ViewBuilder content: () -> Content) {
         self.title = title
-        self.error = error
         self.content = content()
     }
 
@@ -82,9 +80,6 @@ public struct DSFieldSection<Content: View>: View {
         VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
             DSFieldLabel(title)
             content.environment(\.hasOuterFieldLabel, true)
-            if let error {
-                DSNote(error, kind: .error)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -99,7 +94,8 @@ public struct DSTextField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
-    private let isInvalid: Bool
+    private var isPromptTitle = false
+    private let error: String?
     private let focus: FocusState<Bool>.Binding?
     @FocusState private var isOwnFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
@@ -109,18 +105,19 @@ public struct DSTextField: View {
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
-        isInvalid: Bool = false,
+        error: String? = nil,
         focused focus: FocusState<Bool>.Binding? = nil
     ) {
         self.title = title
         _text = text
         self.prompt = prompt.map { $0.foregroundStyle(Color.regularChromeSecondary) }
-        self.isInvalid = isInvalid
+        self.error = error
         self.focus = focus
     }
 
-    public init(_ title: String, text: Binding<String>, prompt: String, isInvalid: Bool = false) {
-        self.init(title, text: text, prompt: Text(prompt), isInvalid: isInvalid)
+    public init(_ title: String, text: Binding<String>, prompt: String, error: String? = nil) {
+        self.init(title, text: text, prompt: Text(prompt), error: error)
+        isPromptTitle = prompt == title
     }
 
     private var isFocused: Bool { focus?.wrappedValue ?? isOwnFocused }
@@ -135,10 +132,10 @@ public struct DSTextField: View {
                         .padding(.leading, .space4)
                         .accessibilityHidden(true)
                 }
-                box(prompt: prompt)
+                box(prompt: isPromptTitle ? nil : prompt)
             }
         } else {
-            box(prompt: prompt)
+            box(prompt: hasOuterLabel && isPromptTitle ? nil : prompt)
         }
     }
 
@@ -152,7 +149,8 @@ public struct DSTextField: View {
             .type(.body2(.regular))
             .foregroundStyle(Color.primaryDS)
             .padding(.horizontal, .space12)
-            .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
+            .regularFieldChrome(isFocused: isFocused, isInvalid: error != nil, size: fieldSize)
+            .fieldErrorBelow(error)
     }
 
     @ViewBuilder

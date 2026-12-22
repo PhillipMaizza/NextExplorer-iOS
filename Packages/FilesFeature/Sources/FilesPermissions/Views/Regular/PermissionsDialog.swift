@@ -8,6 +8,11 @@ import SwiftUI
 private enum Metrics {
     static let gridColumnWidth: CGFloat = .size72
     static let numericWidth: CGFloat = 84
+    #if os(iOS)
+        static let rowIcon: CGFloat = .iconSmall
+    #else
+        static let rowIcon: CGFloat = .iconXSmall
+    #endif
 }
 
 /// Permissions as a native Mac dialog: owner and group, the read, write and execute checkboxes
@@ -44,8 +49,10 @@ package struct PermissionsDialog: View {
                 accessGrid
                 numericRow
                 if store.item.isDirectory {
-                    Toggle(L10n.Permissions.applyToEnclosed, isOn: $store.recursive.sending(\.recursiveChanged))
-                        .toggleStyle(.regularRoundCheckbox)
+                    Toggle(isOn: $store.recursive.sending(\.recursiveChanged)) {
+                        rowLabel(L10n.Permissions.applyToEnclosed, icon: IconKit.folder)
+                    }
+                    .toggleStyle(.regularSwitch)
                 }
             }
         }
@@ -55,7 +62,10 @@ package struct PermissionsDialog: View {
     private var accessGrid: some View {
         Grid(horizontalSpacing: .zero, verticalSpacing: .space16) {
             GridRow {
-                Color.clear.gridCellUnsizedAxes([.horizontal, .vertical])
+                Text(FilePermissions.symbolicString(from: store.grid))
+                    .type(.body3(.semibold), style: .secondary)
+                    .monospaced()
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 ForEach(PermissionRight.allCases, id: \.self) { right in
                     Text(right.macTitle(isDirectory: store.item.isDirectory))
                         .type(.caption(.semibold), style: .secondary)
@@ -87,19 +97,25 @@ package struct PermissionsDialog: View {
         .regularGroupedRows()
     }
 
-    private var numericRow: some View {
+    private func rowLabel(_ title: String, icon: Image) -> some View {
         HStack(spacing: .space8) {
-            Text(L10n.Permissions.numericLabel).type(.body3(.regular), style: .secondary)
+            icon.iconFrame(Metrics.rowIcon).foregroundStyle(Color.secondaryDS)
+            Text(title).type(.body2(.regular))
+        }
+    }
+
+    private var numericRow: some View {
+        HStack {
+            rowLabel(L10n.Permissions.numericLabel, icon: IconKit.number)
+            Spacer()
             DSTextField(
                 L10n.Permissions.numericLabel,
                 text: $store.numericDraft.sending(\.numericChanged)
             )
+            .environment(\.hasOuterFieldLabel, true)
             .monospaced()
             .multilineTextAlignment(.center)
             .frame(width: Metrics.numericWidth)
-            Text(FilePermissions.symbolicString(from: store.grid))
-                .type(.body3(.semibold), style: .secondary)
-                .monospaced()
         }
     }
 

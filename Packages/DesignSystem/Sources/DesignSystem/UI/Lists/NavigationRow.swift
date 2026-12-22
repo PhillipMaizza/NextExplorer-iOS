@@ -160,7 +160,7 @@ extension DSNavigationRow.Role {
         DSNavigationRow(title: "Clear Cache", icon: IconKit.delete, accessory: .detail("128 MB"), role: .accent) {}
         DSNavigationRow(
             title: "Server",
-            icon: IconKit.server,
+            icon: IconKit.serverRack,
             accessory: .detail("files.a-very-long-subdomain.example.com:8443")
         ) {}
         DSNavigationRow(title: "Sign Out", icon: IconKit.signOut, accessory: .none, role: .destructive) {}

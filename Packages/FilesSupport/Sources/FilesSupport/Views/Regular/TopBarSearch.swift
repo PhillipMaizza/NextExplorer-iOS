@@ -163,7 +163,7 @@ public struct TopBarSearch: View {
         @ViewBuilder content: () -> some View
     ) -> some View {
         HStack(spacing: .space8) {
-            IconKit.regularToolbarSearch.toolbarGlyph()
+            IconKit.search.toolbarGlyph()
             content()
             trailing
         }

@@ -1560,6 +1560,16 @@ emptyGuide.listFailedNoAccessTitle	접근 권한이 없습니다
 emptyGuide.listFailedNoAccessBody	서버 관리자에게 계정 접근 권한을 요청하세요.
 emptyGuide.listFailedOtherTitle	이 목록을 불러올 수 없음
 emptyGuide.listFailedOtherBody	잠시 후 다시 시도하세요. 계속 발생하면 아래 세부사항이 서버 관리자에게 도움이 됩니다.
+emptyGuide.showDetails	세부사항 보기
+emptyGuide.hideDetails	세부사항 숨기기
+emptyGuide.noConnection	연결 없음
+emptyGuide.noResponse	응답 없음
+emptyGuide.status403	금지됨
+emptyGuide.status404	찾을 수 없음
+emptyGuide.status500	내부 서버 오류
+emptyGuide.status502	잘못된 게이트웨이
+emptyGuide.status503	서비스를 사용할 수 없음
+emptyGuide.status504	게이트웨이 시간 초과
 macSettings.addAccountOnHeader	계정 추가 위치
 macSettings.anotherServer	다른 서버
 macSettings.anotherServerDetail	서버 주소 입력

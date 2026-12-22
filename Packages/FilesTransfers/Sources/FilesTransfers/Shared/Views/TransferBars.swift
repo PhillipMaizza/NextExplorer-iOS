@@ -55,10 +55,10 @@ struct IndeterminateProgressBar: View {
         GeometryReader { proxy in
             let segment = proxy.size.width * Metrics.segmentFraction
             Capsule()
-                .fill(Color.positive.opacity(Metrics.trackOpacity))
+                .fill(Color.accent.opacity(Metrics.trackOpacity))
                 .overlay(alignment: .leading) {
                     Capsule()
-                        .fill(Color.positive)
+                        .fill(Color.accent)
                         .frame(width: segment)
                         .offset(x: isAnimating ? proxy.size.width : (reduceMotion ? 0 : -segment))
                         .animation(

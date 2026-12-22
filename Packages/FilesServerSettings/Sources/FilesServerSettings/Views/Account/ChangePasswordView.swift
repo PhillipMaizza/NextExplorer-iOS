@@ -40,32 +40,27 @@ public struct ChangePasswordView: View {
                     LabeledField(L10n.ChangePassword.fieldCurrentPassword, uppercased: false) {
                         DSSecureField(
                             L10n.ChangePassword.fieldCurrentPassword,
-                            text: $store.currentPassword.sending(\.currentPasswordChanged)
+                            text: $store.currentPassword.sending(\.currentPasswordChanged),
+                            prompt: Text("")
                         )
                         .textContentType(.password)
                     }
                 }
 
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                    LabeledField(
-                        L10n.ChangePassword.fieldNewPasswordLabel,
-                        error: newPasswordErrorText,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.ChangePassword.fieldNewPasswordLabel, uppercased: false) {
                         DSSecureField(
                             L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength),
-                            text: $store.newPassword.sending(\.newPasswordChanged)
+                            text: $store.newPassword.sending(\.newPasswordChanged),
+                            error: newPasswordErrorText
                         )
                         .textContentType(.newPassword)
                     }
-                    LabeledField(
-                        L10n.ChangePassword.fieldConfirmPasswordLabel,
-                        error: confirmErrorText,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.ChangePassword.fieldConfirmPasswordLabel, uppercased: false) {
                         DSSecureField(
                             L10n.ChangePassword.fieldConfirmPassword,
-                            text: $store.confirmPassword.sending(\.confirmPasswordChanged)
+                            text: $store.confirmPassword.sending(\.confirmPasswordChanged),
+                            error: confirmErrorText
                         )
                         .textContentType(.newPassword)
                         .onSubmit { store.send(.submitButtonTapped) }

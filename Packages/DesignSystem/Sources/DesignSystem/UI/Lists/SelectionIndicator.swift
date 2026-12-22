@@ -24,7 +24,8 @@ public struct DSSelectionIndicator: View {
         (isSelected ? IconKit.checkmarkCircleFill : IconKit.radioUnselected)
             .resizable()
             .scaledToFit()
-            .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
+            .symbolRenderingMode(.palette)
+            .foregroundStyle(isSelected ? Color.onAccent : Color.secondaryDS, Color.accent)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))
@@ -32,6 +33,10 @@ public struct DSSelectionIndicator: View {
 }
 
 public extension View {
+    func accentCheckmark() -> some View {
+        symbolRenderingMode(.palette).foregroundStyle(Color.onAccent, Color.accent)
+    }
+
     /// A list row's selection circle on its leading edge. It is always part of the row, only
     /// narrowed to nothing outside select mode, so entering it slides the row over instead of
     /// rebuilding the row, which made the list flash.

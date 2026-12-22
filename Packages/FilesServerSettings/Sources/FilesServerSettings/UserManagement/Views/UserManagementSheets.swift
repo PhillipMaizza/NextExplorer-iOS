@@ -29,31 +29,30 @@ struct CreateUserSheet: View {
                     if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
                     }
-                    LabeledField(L10n.UserManagement.createEmailField, error: sheet.emailError, uppercased: false) {
+                    LabeledField(L10n.UserManagement.createEmailField, uppercased: false) {
                         DSTextField(
                             L10n.UserManagement.createEmailPlaceholder,
-                            text: $store.createEmail
+                            text: $store.createEmail,
+                            error: sheet.emailError
                         )
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(
-                        L10n.UserManagement.createUsernameField,
-                        error: sheet.usernameError,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.UserManagement.createUsernameField, uppercased: false) {
                         DSTextField(
                             L10n.UserManagement.createUsernamePlaceholder,
-                            text: $store.createUsername
+                            text: $store.createUsername,
+                            error: sheet.usernameError
                         )
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
                     }
-                    LabeledField(L10n.Common.password, error: sheet.passwordError, uppercased: false) {
+                    LabeledField(L10n.Common.password, uppercased: false) {
                         DSSecureField(
                             L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
-                            text: $store.createPassword
+                            text: $store.createPassword,
+                            error: sheet.passwordError
                         )
                         .onSubmit { store.send(.createSubmitButtonTapped) }
                     }
@@ -110,14 +109,11 @@ struct SetPasswordSheet: View {
                     )
                     .type(.body3(.regular), style: .secondary)
 
-                    LabeledField(
-                        L10n.UserManagement.setPasswordNewField,
-                        error: sheet.passwordError,
-                        uppercased: false
-                    ) {
+                    LabeledField(L10n.UserManagement.setPasswordNewField, uppercased: false) {
                         DSSecureField(
                             L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
-                            text: $store.newPassword
+                            text: $store.newPassword,
+                            error: sheet.passwordError
                         )
                         .onSubmit { store.send(.passwordSubmitButtonTapped) }
                     }

@@ -129,9 +129,9 @@ public struct RegularTwoFactorSheet: View {
             HStack(spacing: .space8) {
                 Spacer()
                 Button(L10n.TwoFactor.copyCodesButton) { PlatformPasteboard.copySecret(text) }
-                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                 ShareLink(item: text) { Text(L10n.TwoFactor.shareCodesButton) }
-                    .buttonStyle(.regularDS(.outline, size: FormSheetMetrics.buttonSize))
+                    .buttonStyle(.regularDS(.secondary, size: FormSheetMetrics.buttonSize))
                 Button(L10n.TwoFactor.recoveryDoneButton) { store.send(.recoveryCodesDoneButtonTapped) }
                     .buttonStyle(.regularDS(.primary, size: FormSheetMetrics.buttonSize))
                     .keyboardShortcut(.defaultAction)
@@ -141,7 +141,7 @@ public struct RegularTwoFactorSheet: View {
 
     private func statusBox(_ status: TwoFactorFeature.Phase.Status) -> some View {
         HStack(alignment: .top, spacing: .space12) {
-            IconKit.shield
+            IconKit.twoFactor
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.statusIconSize, height: Metrics.statusIconSize)

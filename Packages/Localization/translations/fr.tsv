@@ -1600,6 +1600,16 @@ emptyGuide.listFailedNoAccessTitle	Vous n’avez pas accès
 emptyGuide.listFailedNoAccessBody	Demandez à l’administrateur du serveur de donner accès à votre compte.
 emptyGuide.listFailedOtherTitle	Impossible de charger cette liste
 emptyGuide.listFailedOtherBody	Réessayez dans un instant. Si cela se reproduit, les détails ci-dessous aideront l’administrateur du serveur.
+emptyGuide.showDetails	Afficher les détails
+emptyGuide.hideDetails	Masquer les détails
+emptyGuide.noConnection	Aucune connexion
+emptyGuide.noResponse	Aucune réponse
+emptyGuide.status403	Interdit
+emptyGuide.status404	Introuvable
+emptyGuide.status500	Erreur interne du serveur
+emptyGuide.status502	Passerelle incorrecte
+emptyGuide.status503	Service indisponible
+emptyGuide.status504	Délai de la passerelle dépassé
 macSettings.addAccountOnHeader	Ajouter un compte sur
 macSettings.anotherServer	Autre serveur
 macSettings.anotherServerDetail	Saisissez l’adresse d’un serveur

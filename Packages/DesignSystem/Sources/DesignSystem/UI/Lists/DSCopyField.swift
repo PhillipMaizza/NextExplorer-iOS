@@ -3,8 +3,6 @@ import SwiftUI
 
 private enum Metrics {
     static let fieldHeight: CGFloat = .size48
-    static let iconSize: CGFloat = .iconSmall
-    static let checkmarkSize: CGFloat = .iconXSmall
     static let copyHitSize: CGFloat = .size36
     static let padding: CGFloat = .space12
 }
@@ -20,8 +18,6 @@ public struct DSCopyField: View {
         self.onCopy = onCopy
     }
 
-    private var iconSide: CGFloat { isCopied ? Metrics.checkmarkSize : Metrics.iconSize }
-
     public var body: some View {
         HStack(spacing: .space8) {
             Text(value)
@@ -30,14 +26,13 @@ public struct DSCopyField: View {
                 .truncationMode(.middle)
                 .frame(maxWidth: .infinity, alignment: .leading)
             Button(action: onCopy) {
-                (isCopied ? IconKit.checkmark : IconKit.copy)
-                    .resizable()
-                    .scaledToFit()
-                    .fontWeight(isCopied ? .heavy : .regular)
-                    .foregroundStyle(isCopied ? Color.positive : Color.accent)
-                    .frame(width: iconSide, height: iconSide)
-                    .frame(width: Metrics.copyHitSize, height: Metrics.copyHitSize)
-                    .contentShape(Rectangle())
+                EmptyGuideTile(
+                    icon: isCopied ? IconKit.checkmark : IconKit.copy,
+                    size: .size32,
+                    tone: isCopied ? .positive : .accent
+                )
+                .frame(width: Metrics.copyHitSize, height: Metrics.copyHitSize)
+                .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(isCopied ? L10n.Common.copied : L10n.Common.copy)

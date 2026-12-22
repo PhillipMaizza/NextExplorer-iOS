@@ -51,7 +51,11 @@ public struct ClientCertificateExpiryWarning: View {
 
     public var body: some View {
         if let summary, let text = Self.text(for: summary, now: now) {
-            DSNote(text, kind: summary.expiry(now: now) == .expired ? .error : .warning)
+            DSNote(
+                text,
+                kind: summary.expiry(now: now) == .expired ? .error : .warning,
+                surface: .tinted
+            )
         }
     }
 

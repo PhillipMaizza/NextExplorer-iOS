@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SampleData
 import SwiftUI
@@ -15,7 +16,6 @@ private enum Metrics {
     static let codeColumns = 2
     static let lowRecoveryCodes = 2
     static let codeSpacing: CGFloat = .space16
-    static let passwordPlaceholder = "••••••"
 }
 
 /// Turn two factor authentication on or off for the signed in account, mirroring the web
@@ -68,7 +68,7 @@ public struct TwoFactorView: View {
     private var offSection: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             EmptyGuide(title: L10n.TwoFactor.offTitle, isEmbedded: true) {
-                EmptyGuideTile(icon: IconKit.shield)
+                EmptyGuideTile(icon: IconKit.twoFactor)
             } detail: {
                 GuideBody(L10n.TwoFactor.offIntro)
                 GuideButton(L10n.TwoFactor.turnOnButton) { store.send(.turnOnButtonTapped) }
@@ -151,10 +151,10 @@ public struct TwoFactorView: View {
             }
             HStack(spacing: .space12) {
                 ShareLink(item: text) {
-                    DSButtonLabel(L10n.TwoFactor.shareCodesButton, style: .outline)
+                    DSButtonLabel(L10n.TwoFactor.shareCodesButton, style: .secondary)
                 }
                 .buttonStyle(.plain)
-                DSButton(L10n.TwoFactor.copyCodesButton, style: .outline) {
+                DSButton(L10n.TwoFactor.copyCodesButton, style: .secondary) {
                     PlatformPasteboard.copySecret(text)
                 }
             }
@@ -172,7 +172,7 @@ public struct TwoFactorView: View {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
                     text: $store.promptPassword,
-                    prompt: Text(verbatim: Metrics.passwordPlaceholder)
+                    prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword)
                 )
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }

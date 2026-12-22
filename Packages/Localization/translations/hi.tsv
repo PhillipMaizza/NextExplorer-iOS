@@ -1600,6 +1600,16 @@ emptyGuide.listFailedNoAccessTitle	आपके पास ऐक्सेस न
 emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को ऐक्सेस देने को कहें।
 emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
 emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर यह बार-बार हो, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करते हैं।
+emptyGuide.showDetails	विवरण दिखाएं
+emptyGuide.hideDetails	विवरण छिपाएं
+emptyGuide.noConnection	कोई कनेक्शन नहीं
+emptyGuide.noResponse	कोई जवाब नहीं
+emptyGuide.status403	निषिद्ध
+emptyGuide.status404	नहीं मिला
+emptyGuide.status500	आंतरिक सर्वर त्रुटि
+emptyGuide.status502	खराब गेटवे
+emptyGuide.status503	सेवा उपलब्ध नहीं
+emptyGuide.status504	गेटवे टाइमआउट
 macSettings.addAccountOnHeader	इस पर खाता जोड़ें
 macSettings.anotherServer	दूसरा सर्वर
 macSettings.anotherServerDetail	सर्वर पता दर्ज करें

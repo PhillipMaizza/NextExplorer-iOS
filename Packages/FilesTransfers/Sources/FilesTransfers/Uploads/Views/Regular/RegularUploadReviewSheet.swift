@@ -78,10 +78,10 @@ struct RegularUploadReviewSheet: View {
             Spacer(minLength: .space8)
             Button(store.hasDestination ? L10n.Common.change : L10n.MacSettings.choose) { store.send(.pathButtonTapped)
             }
-            .buttonStyle(.regularDS(store.hasDestination ? .outline : .primary, size: .small))
+            .buttonStyle(.regularDS(store.hasDestination ? .secondary : .primary, size: .small))
         }
         .padding(.space12)
-        .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+        .regularInsetBackground(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
         .animation(DSMotion.stateFade, value: store.hasDestination)
     }
 
@@ -128,7 +128,7 @@ struct RegularUploadReviewSheet: View {
             .padding(.horizontal, .space12)
             .disabled(store.isPreparing)
         }
-        .background(Color.regularRow, in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+        .regularInsetBackground(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
     }
 
     private func fileRow(_ file: PickedFile) -> some View {

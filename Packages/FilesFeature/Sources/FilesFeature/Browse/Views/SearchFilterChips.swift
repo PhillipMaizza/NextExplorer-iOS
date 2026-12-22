@@ -103,7 +103,7 @@ extension FileCategory {
         case .video: IconKit.film
         case .audio: IconKit.music
         case .document: IconKit.document
-        case .archive: IconKit.extract
+        case .archive: IconKit.archiveDocument
         case .other: IconKit.moreOptions
         }
     }

@@ -24,6 +24,10 @@ extension FavoritesFeature {
             guard state.phase.shouldLoadOnAppear else { return availability }
             return .merge(load(&state), availability)
 
+        case .failureDetailsButtonTapped:
+            state.failureDetails.toggle()
+            return .none
+
         case .refreshButtonTapped:
             return .merge(load(&state), refreshSearch(state))
 

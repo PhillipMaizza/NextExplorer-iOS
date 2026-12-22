@@ -1531,6 +1531,16 @@ emptyGuide.listFailedNoAccessTitle	Du har ikke adgang
 emptyGuide.listFailedNoAccessBody	Bed serverens administrator om at give din konto adgang.
 emptyGuide.listFailedOtherTitle	Kunne ikke indlæse listen
 emptyGuide.listFailedOtherBody	Prøv igen om lidt. Hvis det bliver ved, kan detaljerne herunder hjælpe serverens administrator.
+emptyGuide.showDetails	Vis detaljer
+emptyGuide.hideDetails	Skjul detaljer
+emptyGuide.noConnection	Ingen forbindelse
+emptyGuide.noResponse	Intet svar
+emptyGuide.status403	Forbudt
+emptyGuide.status404	Ikke fundet
+emptyGuide.status500	Intern serverfejl
+emptyGuide.status502	Ugyldig gateway
+emptyGuide.status503	Tjenesten er utilgængelig
+emptyGuide.status504	Gateway-timeout
 macSettings.addAccountOnHeader	Tilføj en konto på
 macSettings.anotherServer	En anden server
 macSettings.anotherServerDetail	Indtast en serveradresse

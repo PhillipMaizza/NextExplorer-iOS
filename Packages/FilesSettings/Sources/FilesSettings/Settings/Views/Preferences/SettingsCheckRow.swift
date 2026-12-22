@@ -61,7 +61,7 @@ struct SettingsCheckRow: View {
 #Preview {
     List {
         SettingsCheckRow(title: L10n.Sort.name, icon: IconKit.textformat, isSelected: true) {}
-        SettingsCheckRow(title: L10n.Sort.size, icon: IconKit.size, isSelected: false) {}
+        SettingsCheckRow(title: L10n.Sort.size, icon: IconKit.drive, isSelected: false) {}
         SettingsCheckRow(
             title: L10n.Language.systemDefault,
             subtitle: L10n.Language.systemDefaultSubtitle,

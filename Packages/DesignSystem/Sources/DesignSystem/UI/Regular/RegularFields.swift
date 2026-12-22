@@ -8,7 +8,7 @@ public struct DSSecureField: View {
     private let title: String
     @Binding private var text: String
     private let prompt: Text?
-    private let isInvalid: Bool
+    private let error: String?
     private let textType: Typography.TextType
     @State private var reveal = PasswordReveal.hidden
     @FocusState private var isFocused: Bool
@@ -18,13 +18,13 @@ public struct DSSecureField: View {
         _ title: String,
         text: Binding<String>,
         prompt: Text? = nil,
-        isInvalid: Bool = false,
+        error: String? = nil,
         textType: Typography.TextType = .body2(.regular)
     ) {
         self.title = title
         _text = text
         self.prompt = prompt
-        self.isInvalid = isInvalid
+        self.error = error
         self.textType = textType
     }
 
@@ -62,8 +62,9 @@ public struct DSSecureField: View {
         }
         .padding(.leading, .space12)
         .padding(.trailing, .space12)
-        .regularFieldChrome(isFocused: isFocused, isInvalid: isInvalid, size: fieldSize)
+        .regularFieldChrome(isFocused: isFocused, isInvalid: error != nil, size: fieldSize)
         .regularAccentCaret(isFocused: isFocused, isRevealed: reveal.isRevealed)
+        .fieldErrorBelow(error)
     }
 
     private var revealLabel: String {

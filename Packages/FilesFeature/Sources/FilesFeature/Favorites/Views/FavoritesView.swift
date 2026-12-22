@@ -67,6 +67,8 @@ struct FavoritesView: FileListModeView {
             noResultsMessage: store.noResultsMessage,
             pullOffset: pullOffset,
             guide: .favorites,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(store.isSearching ? .search(.searchRetryButtonTapped) : .refreshButtonTapped) }
         )
     }
@@ -143,6 +145,7 @@ struct FavoritesView: FileListModeView {
                             onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
                             onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
                         )
+                        .padding(.bottom, isRegularLayout ? .space12 : .zero)
                     }
                 #endif
             }

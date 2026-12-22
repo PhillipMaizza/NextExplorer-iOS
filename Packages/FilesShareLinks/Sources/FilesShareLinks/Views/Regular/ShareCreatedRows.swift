@@ -62,7 +62,7 @@ struct ShareAudienceRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.space12)
-            .background(Metrics.shape.fill(Color.regularRow))
+            .regularInsetBackground(Metrics.shape)
         } else {
             HStack(spacing: .space12) {
                 RowBubble(icon: target.icon)
@@ -73,7 +73,7 @@ struct ShareAudienceRow: View {
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space12)
-            .background(Metrics.shape.fill(Color.regularRow))
+            .regularInsetBackground(Metrics.shape)
         }
     }
 

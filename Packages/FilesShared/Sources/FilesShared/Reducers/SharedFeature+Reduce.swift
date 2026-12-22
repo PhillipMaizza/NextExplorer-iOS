@@ -78,6 +78,10 @@ extension SharedFeature {
             guard state.phase.hasLoaded else { return .none }
             return .send(.segmentChanged(state.segment))
 
+        case .failureDetailsButtonTapped:
+            state.failureDetails.toggle()
+            return .none
+
         case .refreshRequested:
             return refresh(&state)
 

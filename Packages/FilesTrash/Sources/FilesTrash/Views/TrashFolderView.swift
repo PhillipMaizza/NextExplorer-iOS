@@ -76,6 +76,8 @@ struct TrashFolderView: View {
         TrashPhaseContent(
             phase: store.phase,
             isEmpty: store.entries.isEmpty,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.retryButtonTapped) }
         ) {
             EmptyGuide(title: L10n.Trash.folderEmpty) {

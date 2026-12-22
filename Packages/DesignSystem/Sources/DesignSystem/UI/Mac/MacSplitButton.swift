@@ -50,7 +50,7 @@
                 .foregroundStyle(DSButtonStyle.primary.regularForeground(isDestructive: false, tone: .neutral))
                 .padding(.horizontal, padding)
                 .regularMinHeight(DSButtonSize.medium.regularHeight)
-                .background(DSButtonStyle.primary.regularFill)
+                .background(DSButtonStyle.primary.backgroundColor)
                 .modifier(ButtonInteraction(
                     shape: Rectangle(),
                     isPressed: configuration.isPressed,

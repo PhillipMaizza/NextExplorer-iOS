@@ -3,6 +3,7 @@ import Foundation
 import Localization
 
 public enum ServerSettingsMetrics {
+    public static let maskedPassword = "••••••"
     public static let contentSpacing: CGFloat = .space32
     public static let horizontalPadding: CGFloat = .space16
     public static let rowSpacing: CGFloat = .space8

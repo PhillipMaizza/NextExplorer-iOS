@@ -89,7 +89,6 @@ public struct DSToastMessage: Equatable, Identifiable {
         let fraction: Double?
         let fileName: String?
         let timeLeft: String?
-        let hasFailures: Bool
         let cancelTitle: String
         let cancel: () -> Void
 
@@ -97,13 +96,11 @@ public struct DSToastMessage: Equatable, Identifiable {
             let fraction: Double?
             let fileName: String?
             let timeLeft: String?
-            let hasFailures: Bool
 
-            public init(fraction: Double?, fileName: String?, timeLeft: String?, hasFailures: Bool = false) {
+            public init(fraction: Double?, fileName: String?, timeLeft: String?) {
                 self.fraction = fraction
                 self.fileName = fileName
                 self.timeLeft = timeLeft
-                self.hasFailures = hasFailures
             }
         }
 
@@ -117,7 +114,6 @@ public struct DSToastMessage: Equatable, Identifiable {
             fraction = progress.fraction
             fileName = progress.fileName
             timeLeft = progress.timeLeft
-            hasFailures = progress.hasFailures
             self.cancelTitle = cancelTitle
             self.cancel = cancel
         }
@@ -212,7 +208,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: icon,
             text: text,
-            tint: .accentText,
+            tint: .accent,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer
@@ -259,7 +255,6 @@ public struct DSToastMessage: Equatable, Identifiable {
             && lhs.transfer?.fraction == rhs.transfer?.fraction
             && lhs.transfer?.fileName == rhs.transfer?.fileName
             && lhs.transfer?.timeLeft == rhs.transfer?.timeLeft
-            && lhs.transfer?.hasFailures == rhs.transfer?.hasFailures
             && lhs.transfer?.phase == rhs.transfer?.phase
     }
 }

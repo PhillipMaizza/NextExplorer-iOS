@@ -271,7 +271,6 @@ public struct TextFilePreviewView: View {
                         kind: .error,
                         title: L10n.TextPreview.saveFailedTitle,
                         actionTitle: L10n.Common.retry,
-                        actionStyle: .link,
                         action: { onSave(currentText) }
                     )
                     .padding(.horizontal, .space16)

@@ -47,6 +47,7 @@ public extension BrowseFeature {
         var toast = BrowseToastSlot()
         var padToast = BrowseToastSlot()
         var phase: DataPhase = .idle
+        var failureDetails = FailureDetails.hidden
         var listingFailure: ListingFailure?
         var dataSource: DataSource = .live
         var createdFolderIDs: Set<FileItem.ID> = []

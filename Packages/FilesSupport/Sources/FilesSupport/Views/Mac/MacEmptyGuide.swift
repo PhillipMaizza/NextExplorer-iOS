@@ -132,7 +132,7 @@
                             accessRules()
                             openSettings()
                         }
-                        .buttonStyle(.regularDS(.outline))
+                        .buttonStyle(.regularDS(.secondary))
                     }
                 }
                 .padding(.top, .space8)

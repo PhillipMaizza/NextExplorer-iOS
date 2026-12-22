@@ -53,7 +53,7 @@
         let action: () -> Void
 
         public var body: some View {
-            Button(action: action) { IconKit.toolbarRefresh.toolbarGlyph() }
+            Button(action: action) { IconKit.retry.toolbarGlyph() }
                 .buttonStyle(.toolbarCircle)
                 .disabled(isRefreshing)
                 .accessibilityLabelWithTooltip(L10n.Menu.refresh)

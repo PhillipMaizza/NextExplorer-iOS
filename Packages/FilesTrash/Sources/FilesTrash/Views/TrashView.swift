@@ -57,6 +57,8 @@ public struct TrashView: View {
             phase: store.phase,
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
+            failureDetails: store.failureDetails,
+            onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.retryButtonTapped) }
         ) {
             VStack(spacing: .space12) {

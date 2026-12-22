@@ -83,7 +83,7 @@ public struct ClientCertificateSheet: View {
     private var phoneForm: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             DSSheetHeader(
-                icon: IconKit.shield,
+                icon: IconKit.certificate,
                 title: L10n.ClientCertificate.title,
                 closeAccessibilityLabel: L10n.Common.close
             ) {

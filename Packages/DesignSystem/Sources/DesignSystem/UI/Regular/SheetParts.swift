@@ -23,7 +23,7 @@ public struct DialogField<Content: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             Text(title).type(.caption(.semibold), style: .secondary)
-            content()
+            content().environment(\.hasOuterFieldLabel, true)
             if let hint {
                 Text(hint)
                     .type(.caption(.regular), style: .secondary)

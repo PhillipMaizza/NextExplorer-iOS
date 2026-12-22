@@ -1493,6 +1493,16 @@ emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập
 emptyGuide.listFailedNoAccessBody	Hãy nhờ quản trị viên máy chủ cấp quyền truy cập cho tài khoản của bạn.
 emptyGuide.listFailedOtherTitle	Không thể tải danh sách này
 emptyGuide.listFailedOtherBody	Hãy thử lại sau giây lát. Nếu vẫn xảy ra, chi tiết bên dưới sẽ giúp quản trị viên máy chủ.
+emptyGuide.showDetails	Hiện chi tiết
+emptyGuide.hideDetails	Ẩn chi tiết
+emptyGuide.noConnection	Không có kết nối
+emptyGuide.noResponse	Không có phản hồi
+emptyGuide.status403	Bị cấm
+emptyGuide.status404	Không tìm thấy
+emptyGuide.status500	Lỗi máy chủ nội bộ
+emptyGuide.status502	Cổng không hợp lệ
+emptyGuide.status503	Dịch vụ không khả dụng
+emptyGuide.status504	Hết thời gian chờ cổng
 macSettings.addAccountOnHeader	Thêm tài khoản trên
 macSettings.anotherServer	Máy chủ khác
 macSettings.anotherServerDetail	Nhập địa chỉ máy chủ

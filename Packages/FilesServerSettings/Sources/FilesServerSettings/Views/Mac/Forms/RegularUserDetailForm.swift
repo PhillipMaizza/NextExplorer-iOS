@@ -137,7 +137,7 @@ struct RegularUserDetailForm: View {
                     Button(L10n.UserDetail.dangerZoneRemoveUser, role: .destructive) {
                         store.send(.deleteUserButtonTapped(user))
                     }
-                    .buttonStyle(.regularDS(.outline, size: .small))
+                    .buttonStyle(.regularDS(.secondary, size: .small))
                 }
                 .frame(minHeight: Metrics.tallRowHeight)
             }

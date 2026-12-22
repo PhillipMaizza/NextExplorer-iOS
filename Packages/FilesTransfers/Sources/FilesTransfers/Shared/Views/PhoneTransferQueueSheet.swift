@@ -174,7 +174,7 @@
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Group {
                         if let progress {
-                            ProgressView(value: progress).tint(Color.positive)
+                            ProgressView(value: progress).tint(Color.accent)
                         } else {
                             IndeterminateProgressBar()
                         }

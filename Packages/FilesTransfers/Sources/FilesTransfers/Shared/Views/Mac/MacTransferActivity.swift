@@ -119,8 +119,8 @@
 
     #Preview("Ring glyph") {
         HStack(spacing: .space16) {
-            MacToolbarRingGlyph(glyph: IconKit.transfers, progress: 0.65, hasFailures: false)
-            MacToolbarRingGlyph(glyph: IconKit.transfers, progress: nil, hasFailures: true)
+            MacToolbarRingGlyph(glyph: IconKit.download, progress: 0.65, hasFailures: false)
+            MacToolbarRingGlyph(glyph: IconKit.download, progress: nil, hasFailures: true)
             MacToolbarRingGlyph(glyph: IconKit.upload, progress: nil, hasFailures: false)
         }
         .padding(.space24)

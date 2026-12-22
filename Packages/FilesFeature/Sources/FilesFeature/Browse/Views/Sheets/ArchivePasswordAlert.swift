@@ -26,16 +26,12 @@
                             L10n.Browse.archivePasswordPlaceholder,
                             text: $password,
                             prompt: Text(L10n.Browse.archivePasswordPlaceholder),
-                            isInvalid: prompt.isInvalid
+                            error: prompt.isInvalid ? L10n.Browse.archivePasswordInvalid : nil
                         )
                         .onSubmit(submit)
-                        if prompt.isInvalid {
-                            DSNote(L10n.Browse.archivePasswordInvalid, kind: .error)
-                        }
                     }
                 }
             )
-            .quietDismiss()
             .onChange(of: prompt.invalidAttempts) { password = "" }
         }
 

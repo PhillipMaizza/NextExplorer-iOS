@@ -184,7 +184,7 @@ struct InspectorPermissionsSection: View {
         Group {
             if isAllowed {
                 IconKit.checkmarkCircleFill
-                    .foregroundStyle(Color.accent)
+                    .accentCheckmark()
             } else {
                 IconKit.minus
                     .foregroundStyle(Color.regularLine)

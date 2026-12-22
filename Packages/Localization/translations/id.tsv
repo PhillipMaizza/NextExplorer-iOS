@@ -1493,6 +1493,16 @@ emptyGuide.listFailedNoAccessTitle	Anda tidak punya akses
 emptyGuide.listFailedNoAccessBody	Minta admin server memberi akses ke akun Anda.
 emptyGuide.listFailedOtherTitle	Tidak dapat memuat daftar ini
 emptyGuide.listFailedOtherBody	Coba lagi sebentar lagi. Jika terus terjadi, detail di bawah membantu admin server.
+emptyGuide.showDetails	Tampilkan Detail
+emptyGuide.hideDetails	Sembunyikan Detail
+emptyGuide.noConnection	Tidak ada koneksi
+emptyGuide.noResponse	Tidak ada respons
+emptyGuide.status403	Dilarang
+emptyGuide.status404	Tidak ditemukan
+emptyGuide.status500	Kesalahan server internal
+emptyGuide.status502	Gateway buruk
+emptyGuide.status503	Layanan tidak tersedia
+emptyGuide.status504	Waktu gateway habis
 macSettings.addAccountOnHeader	Tambahkan Akun di
 macSettings.anotherServer	Server Lain
 macSettings.anotherServerDetail	Masukkan alamat server

@@ -25,6 +25,7 @@ public enum PickerMetrics {
         static let searchWidth: CGFloat = 200
         static let barHeight: CGFloat = .size40
         public static let rowHeight: CGFloat = .size40
+        static let sectionGap: CGFloat = .space8
     #else
         static let width: CGFloat = 1080
         public static let bodyHeight: CGFloat? = nil
@@ -36,8 +37,9 @@ public enum PickerMetrics {
         static let screenMargin: CGFloat = .space40
         static let sidebarWidth: CGFloat = 240
         static let searchWidth: CGFloat = 260
-        static let barHeight: CGFloat = .size48
+        static let barHeight: CGFloat = .size56
         public static let rowHeight: CGFloat = .size40
+        static let sectionGap: CGFloat = .space24
     #endif
     public static let tileSize: CGFloat = 28
     static let stackTile: CGFloat = .size32
@@ -175,20 +177,16 @@ struct PickerNewFolderDialog: View {
             onCancel: onCancel,
             onConfirm: onConfirm
         ) {
-            FormSheetRow(L10n.Browse.renameNamePlaceholder) {
+            FormSheetRow(L10n.Browse.newFolderPlaceholder) {
                 DSTextField(
                     L10n.Browse.newFolderPlaceholder,
                     text: $name,
-                    prompt: L10n.Browse.newFolderPlaceholder,
-                    isInvalid: folder.problem != nil
+                    prompt: Text(""),
+                    error: folder.problem
                 )
                 .focused($isFocused)
                 .autocorrectionDisabled()
                 .onSubmit(onConfirm)
-                if let problem = folder.problem {
-                    DSNote(problem, kind: .error)
-                        .regularDialogReveal()
-                }
             }
         }
         .task { isFocused = true }

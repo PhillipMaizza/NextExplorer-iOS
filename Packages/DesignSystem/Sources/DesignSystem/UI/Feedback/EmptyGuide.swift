@@ -4,8 +4,23 @@ public extension EnvironmentValues {
     @Entry var guideTileSize: CGFloat?
 }
 
+#if os(iOS)
+    public enum RegularGuideMetrics {
+        public static let tileSize: CGFloat = .size112
+        public static let spacing: CGFloat = .space16
+        public static let maxWidth: CGFloat = 620
+        public static let bodyMaxWidth: CGFloat = 440
+        public static var titleType: Typography.TextType {
+            .headline2
+        }
+
+        public static var bodyType: Typography.TextType {
+            .subtitle1
+        }
+    }
+#endif
+
 private enum Metrics {
-    static let phoneTextWidth: CGFloat = 400
     static let cardTileSize: CGFloat = .size44
     static let tileIconRatio: CGFloat = 0.4375
     static let bulletIconBaselineDrop: CGFloat = 5
@@ -13,20 +28,17 @@ private enum Metrics {
 
 public struct EmptyGuide<Art: View, Detail: View>: View {
     private let title: String
-    private let isWide: Bool
     private let isEmbedded: Bool
     private let art: () -> Art
     private let detail: () -> Detail
 
     public init(
         title: String,
-        isWide: Bool = false,
         isEmbedded: Bool = false,
         @ViewBuilder art: @escaping () -> Art,
         @ViewBuilder detail: @escaping () -> Detail
     ) {
         self.title = title
-        self.isWide = isWide
         self.isEmbedded = isEmbedded
         self.art = art
         self.detail = detail
@@ -42,18 +54,24 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
         #elseif os(iOS)
             if isEmbedded {
                 GuideCardSurface(padding: .space16) { cardContent }
-            } else if isWide {
-                wide
             } else if isRegularLayout {
-                VStack(alignment: .leading, spacing: .space24) {
+                VStack(alignment: .center, spacing: RegularGuideMetrics.spacing) {
                     art()
-                    textBlock(alignment: .leading).frame(maxWidth: .infinity, alignment: .leading)
+                        .environment(\.guideTileSize, RegularGuideMetrics.tileSize)
+                    VStack(spacing: .space8) {
+                        Text(title)
+                            .type(RegularGuideMetrics.titleType, style: .primaryOnSurface)
+                        detail()
+                            .frame(maxWidth: RegularGuideMetrics.bodyMaxWidth)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
                 }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: Metrics.phoneTextWidth)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: RegularGuideMetrics.maxWidth)
                 .padding(.horizontal, .space32)
+                .padding(.vertical, .space24)
                 .padding(.bottom, .size96)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             } else {
                 GuideCard { cardContent }
             }
@@ -95,12 +113,14 @@ public struct EmptyGuideTile: View {
     public enum Tone: Sendable {
         case accent
         case negative
+        case positive
         case neutral
 
         var fill: Color {
             switch self {
             case .accent: .accent
             case .negative: .negative
+            case .positive: .positive
             case .neutral: .secondaryDS
             }
         }
@@ -109,6 +129,7 @@ public struct EmptyGuideTile: View {
             switch self {
             case .accent: .accentText
             case .negative: .negativeText
+            case .positive: .positiveText
             case .neutral: .primaryDS
             }
         }
@@ -197,7 +218,7 @@ private extension View {
 
     #Preview("Empty guide, largest text, dark") {
         EmptyGuide(title: "Nothing shared with you") {
-            EmptyGuideTile(icon: IconKit.regularSidebarShared)
+            EmptyGuideTile(icon: IconKit.link)
         } detail: {
             Text(verbatim: "Files people share with you show up here.")
                 .type(.body1(.regular), style: .secondary)
@@ -337,7 +358,7 @@ public struct GuideBody: View {
 private func guideBodyType(isRegularLayout: Bool) -> Typography.TextType {
     #if os(iOS)
         if isRegularLayout {
-            .body1(.regular)
+            RegularGuideMetrics.bodyType
         } else {
             .body2(.regular)
         }

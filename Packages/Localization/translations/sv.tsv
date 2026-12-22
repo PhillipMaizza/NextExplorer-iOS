@@ -1600,6 +1600,16 @@ emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst
 emptyGuide.listFailedNoAccessBody	Be serverns administratör att ge ditt konto åtkomst.
 emptyGuide.listFailedOtherTitle	Det gick inte att läsa in listan
 emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter hjälper informationen nedan serverns administratör.
+emptyGuide.showDetails	Visa detaljer
+emptyGuide.hideDetails	Dölj detaljer
+emptyGuide.noConnection	Ingen anslutning
+emptyGuide.noResponse	Inget svar
+emptyGuide.status403	Förbjudet
+emptyGuide.status404	Hittades inte
+emptyGuide.status500	Internt serverfel
+emptyGuide.status502	Felaktig gateway
+emptyGuide.status503	Tjänsten är inte tillgänglig
+emptyGuide.status504	Tidsgräns för gateway
 macSettings.addAccountOnHeader	Lägg till ett konto på
 macSettings.anotherServer	En annan server
 macSettings.anotherServerDetail	Ange en serveradress

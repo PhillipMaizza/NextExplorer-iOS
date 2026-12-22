@@ -62,6 +62,7 @@ public struct FormColumns<Leading: View, Trailing: View>: View {
 }
 
 public struct FormGroup<Content: View>: View {
+    @Environment(\.regularInsetFill) private var fill
     private let title: String?
     private let info: [String]
     private let content: () -> Content
@@ -83,7 +84,7 @@ public struct FormGroup<Content: View>: View {
                 }
             }
             FormRows(content: content)
-                .background(Constants.groupShape.fill(Color.regularRow))
+                .background(Constants.groupShape.fill(fill))
                 .clipShape(Constants.groupShape)
         }
     }
@@ -218,7 +219,7 @@ public struct FormSheetRow<Content: View>: View {
         case .stacked:
             VStack(alignment: .leading, spacing: .space8) {
                 Text(title).type(.body3(.semibold), style: .secondary)
-                fields
+                fields.environment(\.hasOuterFieldLabel, true)
             }
         }
     }

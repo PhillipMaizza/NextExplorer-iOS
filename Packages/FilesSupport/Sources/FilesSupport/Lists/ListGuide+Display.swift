@@ -38,7 +38,7 @@ extension ListGuide {
         case .sharedByMe, .sharedWithMe: IconKit.link
         case .offline: IconKit.availableOffline
         case .trash: IconKit.delete
-        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.server
+        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.serverRack
         case .readOnlyFolder: IconKit.lock
         case .folderMissing: IconKit.folder
         case .serverProblem: IconKit.warning
@@ -47,8 +47,8 @@ extension ListGuide {
 
     var macIcon: Image {
         switch self {
-        case .sharedWithMe: IconKit.regularSidebarShared
-        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.regularSidebarBrowse
+        case .sharedWithMe: IconKit.link
+        case .browseRootUnassigned, .browseRootNoVolumes: IconKit.folder
         default: icon
         }
     }
@@ -72,7 +72,7 @@ extension ListGuide {
                 ListGuideBullet(icon: IconKit.restore, macIcon: IconKit.restore, text: L10n.EmptyGuide.trashRestore),
                 ListGuideBullet(
                     icon: IconKit.link,
-                    macIcon: IconKit.regularSidebarShared,
+                    macIcon: IconKit.link,
                     text: L10n.EmptyGuide.trashShareLinks
                 ),
             ]
@@ -80,12 +80,12 @@ extension ListGuide {
             [
                 ListGuideBullet(
                     icon: nil,
-                    macIcon: IconKit.regularSidebarBrowse,
+                    macIcon: IconKit.folder,
                     text: L10n.EmptyGuide.browseRootVolumeFolders
                 ),
                 ListGuideBullet(
                     icon: nil,
-                    macIcon: IconKit.toolbarRefresh,
+                    macIcon: IconKit.retry,
                     text: L10n.EmptyGuide.browseRootAddFolder
                 ),
             ]
@@ -107,8 +107,9 @@ extension ListGuide {
     extension ListGuide {
         var usesRegularGuide: Bool {
             switch self {
-            case .favorites, .sharedByMe, .sharedWithMe, .offline, .trash: true
-            default: false
+            case .favorites, .sharedByMe, .sharedWithMe, .offline, .trash, .readOnlyFolder, .browseRootNoVolumes,
+                 .browseRootUnassigned: true
+            case .folderMissing, .serverProblem: false
             }
         }
 

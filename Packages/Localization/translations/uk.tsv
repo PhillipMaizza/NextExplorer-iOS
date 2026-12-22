@@ -1615,6 +1615,16 @@ emptyGuide.listFailedNoAccessTitle	У вас немає доступу
 emptyGuide.listFailedNoAccessBody	Попросіть адміністратора сервера надати доступ вашому обліковому запису.
 emptyGuide.listFailedOtherTitle	Не вдалося завантажити список
 emptyGuide.listFailedOtherBody	Спробуйте ще раз за мить. Якщо це повторюється, подробиці нижче допоможуть адміністратору сервера.
+emptyGuide.showDetails	Показати деталі
+emptyGuide.hideDetails	Сховати деталі
+emptyGuide.noConnection	Немає з’єднання
+emptyGuide.noResponse	Немає відповіді
+emptyGuide.status403	Заборонено
+emptyGuide.status404	Не знайдено
+emptyGuide.status500	Внутрішня помилка сервера
+emptyGuide.status502	Недійсний шлюз
+emptyGuide.status503	Сервіс недоступний
+emptyGuide.status504	Час очікування шлюзу вичерпано
 macSettings.addAccountOnHeader	Додати обліковий запис на
 macSettings.anotherServer	Інший сервер
 macSettings.anotherServerDetail	Введіть адресу сервера

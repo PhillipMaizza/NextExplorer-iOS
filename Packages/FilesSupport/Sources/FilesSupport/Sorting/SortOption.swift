@@ -17,7 +17,7 @@ public enum SortOption: String, Hashable, Sendable, CaseIterable {
     public var icon: Image {
         switch self {
         case .name: IconKit.textformat
-        case .size: IconKit.size
+        case .size: IconKit.drive
         case .dateModified: IconKit.calendar
         case .kind: IconKit.tag
         }

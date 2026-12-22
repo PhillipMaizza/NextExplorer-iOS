@@ -220,7 +220,7 @@ private struct RegularOfflineProgress: View {
                 Spacer(minLength: .zero)
                 RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
             }
-            RegularProgressBar(value: fraction, tint: .positive)
+            RegularProgressBar(value: fraction)
             HStack(spacing: .space8) {
                 Text(L10n.Offline.progressCount(progress.currentFileNumber, progress.filesTotal))
                     .type(.body3(.regular), style: .secondary)

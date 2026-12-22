@@ -11,6 +11,8 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
     let isEmpty: Bool
     var searchMiss: String?
     var showsTableSkeleton = false
+    var failureDetails = FailureDetails.hidden
+    var onFailureDetailsTapped: () -> Void = {}
     let onRetry: () -> Void
     @ViewBuilder let empty: () -> Empty
     @ViewBuilder let loaded: () -> Loaded
@@ -26,7 +28,13 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             case let .failed(message, reason):
-                ListingFailedGuide(message: message, reason: reason, onRetry: onRetry)
+                ListingFailedGuide(
+                    message: message,
+                    reason: reason,
+                    details: failureDetails,
+                    onDetailsTapped: onFailureDetailsTapped,
+                    onRetry: onRetry
+                )
             case .loaded:
                 empty()
             }
