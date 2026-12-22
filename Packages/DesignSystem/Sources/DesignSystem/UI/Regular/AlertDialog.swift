@@ -21,7 +21,7 @@ public struct AlertDialog<Accessory: View>: View {
     let title: String
     let message: String?
     let confirmTitle: String
-    let cancelTitle: String
+    let cancelTitle: String?
     let neutralTitle: String?
     let isDestructive: Bool
     let confirmState: ConfirmState
@@ -35,7 +35,7 @@ public struct AlertDialog<Accessory: View>: View {
         title: String,
         message: String?,
         confirmTitle: String,
-        cancelTitle: String = L10n.Common.cancel,
+        cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
         confirmState: ConfirmState = .ready,
@@ -101,12 +101,14 @@ public struct AlertDialog<Accessory: View>: View {
                 if let neutralTitle, let onNeutral {
                     button(neutralTitle, style: .secondary, action: onNeutral)
                 }
-                button(
-                    cancelTitle,
-                    style: .ghost,
-                    action: onCancel
-                )
-                .keyboardShortcut(.cancelAction)
+                if let cancelTitle {
+                    button(
+                        cancelTitle,
+                        style: .ghost,
+                        action: onCancel
+                    )
+                    .keyboardShortcut(.cancelAction)
+                }
             }
             .disabled(confirmState == .loading)
             .padding(.top, .space16)
@@ -147,7 +149,7 @@ public extension AlertDialog where Accessory == EmptyView {
         title: String,
         message: String?,
         confirmTitle: String,
-        cancelTitle: String = L10n.Common.cancel,
+        cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
         confirmState: ConfirmState = .ready,

@@ -103,10 +103,34 @@ import SwiftUI
             }
         }
     }
-#else
-    /// On iOS the grouped list is exactly a `List`, so every existing modifier and scroll
-    /// behavior applies to the real list view unchanged.
-    public typealias DSGroupedList<Content: View> = List<Never, Content>
+#elseif os(iOS)
+    public struct DSGroupedList<Content: View>: View {
+        private let content: Content
+        @Environment(\.isRegularLayout) private var isRegularLayout
+
+        public init(@ViewBuilder content: () -> Content) {
+            self.content = content()
+        }
+
+        public init<Data: RandomAccessCollection, RowContent: View>(
+            _ data: Data,
+            @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent
+        ) where Data.Element: Identifiable, Content == ForEach<Data, Data.Element.ID, RowContent> {
+            content = ForEach(data, content: rowContent)
+        }
+
+        public var body: some View {
+            List {
+                if isRegularLayout {
+                    content
+                } else {
+                    Group { content }
+                        .listRowBackground(Color.backgroundSecondary)
+                }
+            }
+            .largeTextLabels()
+        }
+    }
 #endif
 
 extension EnvironmentValues {

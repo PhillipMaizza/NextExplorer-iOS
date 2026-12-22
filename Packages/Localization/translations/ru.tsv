@@ -37,9 +37,10 @@ select.selectAll	Выбрать все
 select.deselectAll	Снять выделение
 select.listView	Список
 select.gridView	Сетка
-emptyState.folderEmpty	Эта папка пуста.
+emptyState.folderEmpty	Эта папка пуста
+emptyState.folderEmptyBody	Добавьте фото, документы, видео или всё, что хотите хранить здесь.
 emptyState.loadFailed	Не удалось связаться с сервером.
-emptyState.noSearchMatches	Нет результатов для «%@».
+emptyState.noSearchMatches	Нет результатов для «%@»
 accessMode.readonly	Только чтение
 accessMode.readwrite	Чтение и запись
 shareTarget.anyone	Любой, у кого есть ссылка
@@ -99,7 +100,7 @@ browse.deleteMessage	Это действие нельзя отменить.
 browse.deleteLinkedSharesOne	При этом также удаляется 1 ссылка, ведущая сюда.
 browse.deleteLinkedSharesMany	При этом также удаляется ссылок, ведущих сюда: %lld.
 browse.deleteLinkedSharesUnavailable	Не удалось проверить ссылки, ведущие сюда. Существующие перестанут работать.
-browse.searchNoMatchesInFolder	Нет результатов для «%@».
+browse.searchNoMatchesInFolder	Нет результатов для «%@»
 browse.searchEverywhere	Искать везде
 browse.searchFailed	Не удалось выполнить поиск. Проверьте соединение и повторите попытку.
 browse.progressExtracting	Извлечение…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	Переместить в
 browse.destinationPickerConfirmMove	Переместить сюда
 browse.destinationPickerCopyTitle	Скопировать в
 browse.destinationPickerConfirmCopy	Скопировать сюда
+browse.destinationPickerInside	В папке %@
 browse.actionMoveTo	Переместить в
-browse.actionCopyTo	Скопировать в
+browse.actionCopyTo	Копировать в папку
 browse.destinationPickerNoFolders	Здесь нет папок
 browse.destinationPickerLoadFailed	Не удалось загрузить папки.
 browse.destinationPickerRecent	Недавние
@@ -162,7 +164,9 @@ browse.transferCopiedWithSkipped#few	Скопировано объектов: %1
 browse.transferCopiedWithSkipped#many	Скопировано объектов: %1$lld, пропущено: %2$lld
 browse.transferCopiedWithSkipped#other	Скопировано объектов: %1$lld, пропущено: %2$lld
 browse.transferConflictTitle	Заменить объекты?
+browse.transferConflictTitleOne	Заменить «%@»?
 browse.transferConflictMessageOne	«%@» уже существует в этой папке.
+browse.transferConflictMessageNamed	Уже есть в этой папке.
 browse.transferConflictMessageMany	%lld объектов уже существуют в этой папке.
 browse.transferConflictReplace	Заменить
 browse.transferConflictKeepBoth	Оставить оба
@@ -220,7 +224,7 @@ uploads.reviewTitleOne	Отправить 1 файл
 uploads.reviewTitleMany	Отправить файлов: %lld
 uploads.reviewSameName	То же имя
 uploads.reviewSameNameNote	У некоторых файлов одинаковые имена. Переименуйте один из них или удалите.
-uploads.reviewSectionPath	Путь
+uploads.reviewSectionPath	Папка
 uploads.reviewTotal	Итого %@
 uploads.reviewChooseFolder	Выберите папку
 uploads.reviewUploadButton	Отправить
@@ -412,6 +416,7 @@ thumbnailSettings.saveButton	Сохранить изменения
 accessRules.navigationTitle	Правила доступа к папкам
 accessRules.subtitle	Переопределите доступ на чтение и запись для определённых путей.
 accessRules.addRule	Добавить правило
+accessRules.errorPath	«%@» не является путём к папке внутри тома.
 accessRules.empty	Правила доступа не настроены.
 accessRules.emptyHint	Добавьте правило, чтобы переопределить доступ к пути.
 accessRules.pathLabel	Путь
@@ -421,6 +426,12 @@ accessRules.permissionReadWrite	Чтение и запись
 accessRules.permissionReadOnly	Только чтение
 accessRules.permissionHidden	Скрыто
 accessRules.remove	Убрать
+accessRules.removeMessage	К «%@» снова применяется обычный доступ.
+accessRules.removeTitle	Удалить это правило?
+accessRules.onlyThisFolder	Только эта папка
+accessRules.withSubfolders	С вложенными папками
+accessRules.removeRule	Удалить правило
+accessRules.newRule	Новое правило
 accessRules.unavailable	Правила доступа доступны только администраторам.
 accessRules.saveButton	Сохранить изменения
 settings.changesSaved	Изменения сохранены
@@ -495,6 +506,7 @@ fileInfo.navigationTitleFolder	Папка
 fileInfo.rowKind	Тип
 fileInfo.rowSize	Размер
 fileInfo.rowLocation	Расположение
+fileInfo.rowCoordinates	Координаты
 fileInfo.rowDateModified	Дата изменения
 fileInfo.rowDateCreated	Дата создания
 fileInfo.rowContains	Содержит
@@ -513,6 +525,7 @@ fileInfo.rowDateTaken	Дата съёмки
 fileInfo.rowDuration	Длительность
 fileInfo.partialScan	Подсчитано частичное сканирование: эта папка очень большая.
 permissions.title	Права доступа
+permissions.errorAccountName	Используйте только буквы, цифры, «.», «-» и «_», начиная с буквы, цифры или «_».
 permissions.titleFor	Права доступа к «%@»
 permissions.sectionMode	Режим
 permissions.numericLabel	Числовой
@@ -531,7 +544,8 @@ permissions.rightExecute	Выполнение
 permissions.rightOpen	Открыть
 permissions.rightRun	Запуск
 permissions.scopeEveryone	Все
-archive.emptyFolder	Эта папка пуста.
+archive.emptyFolder	Эта папка пуста
+archive.emptyArchive	Этот архив пуст.
 archive.unreadable	Этот архив пуст или не может быть прочитан.
 archive.openFailed	Не удалось открыть этот файл.
 archive.openArchiveFailed	Не удалось открыть этот архив.
@@ -540,6 +554,9 @@ archive.passwordProtected	Этот архив защищён паролем.
 archive.tooManyEntries	В этом архиве слишком много объектов, чтобы его открыть.
 archive.entryEncrypted	Этот файл зашифрован, и его нельзя просмотреть.
 gallery.loadFailed	Не удалось загрузить это изображение.
+gallery.passwordProtected	Этот документ защищён паролем.
+gallery.passwordPlaceholder	Пароль
+gallery.passwordInvalid	Неверный пароль.
 gallery.loadFailedTitle	Не удалось загрузить %@
 gallery.decodeFailed	Файл может быть повреждён или иметь формат, который этот Mac не может прочитать.
 gallery.checkConnection	Проверьте подключение и повторите попытку.
@@ -550,6 +567,7 @@ userManagement.searchPrompt	Поиск пользователей
 userManagement.createUser	Создать пользователя
 userManagement.badgeAdmin	Администратор
 userManagement.emptyList	Пока нет пользователей.
+userManagement.clearSearch	Очистить поиск
 userManagement.noSearchMatches	Нет пользователей, соответствующих «%@».
 userManagement.sortType	Тип
 userManagement.sortName	Имя
@@ -586,6 +604,8 @@ userManagement.toastVolumeRemoved	Том удалён
 userManagement.errorEmailRequired	Требуется адрес эл. почты.
 userManagement.errorEmailInvalid	Введите действительный адрес эл. почты.
 userManagement.errorUsernameRequired	Требуется имя пользователя.
+userManagement.errorUsernameTaken	Это имя пользователя уже занято.
+userManagement.errorEmailTaken	Этот адрес эл. почты уже используется.
 userManagement.errorPasswordTooShort	Используйте не менее %lld символов.
 userDetail.fallbackName	Пользователь
 userDetail.sectionGeneralInfo	Общая информация
@@ -617,6 +637,9 @@ userDetail.dangerZoneRemoveUser	Удалить пользователя
 userDetail.volumesNone	Тома не назначены.
 userDetail.volumesNoneSubtitle	Этот пользователь видит только стандартное общее пространство.
 userDetail.volumesAssign	Назначить том
+userDetail.volumeErrorLabelTaken	У этого пользователя уже есть том с таким названием.
+userDetail.volumeErrorPathTaken	Эта папка уже назначена этому пользователю.
+userDetail.volumeErrorReservedLabel	Сервер оставляет «%@» за собой. Выберите другое название.
 userDetail.volumesFootnote	Тома дают пользователю доступ к каталогу вне стандартного общего пространства. Удаление тома никогда не удаляет файлы.
 userDetail.volumeEditAccessibility	Изменить %@
 userDetail.volumeRemoveAccessibility	Удалить %@
@@ -707,6 +730,7 @@ browse.searchShowMore	Показать ещё
 browse.searchMatchedByName	Имя
 browse.searchMatchedByContent	Содержимое
 browse.searchMatchedByBoth	Имя и содержимое
+browse.searchFoundInLine	Найдено в строке %1$lld: «%2$@»
 createShare.errorPasswordRequired	Введите пароль или отключите защиту паролем.
 filter.all	Все типы
 filter.folders	Папки
@@ -737,6 +761,10 @@ login.serverInfoNeedCertificateDetail	Только если вам скажут,
 login.serverInfoTitle	Что такое сервер?
 login.serverInfoBody	NextExplorer подключается к вашему собственному серверу NextExplorer. Администратор управляет сервером, создаёт учётные записи и сообщает вам его веб-адрес. Введите этот адрес, чтобы войти.\n\nЕщё нет сервера? Руководство по установке покажет, как разместить свой.
 login.serverInfoGuide	Открыть руководство по установке
+login.serverInfoSetupTitle	Настроить свой сервер
+login.serverInfoAdminTitle	Кто-то настроил его для меня
+login.serverInfoAdminBody	Попросите веб-адрес сервера и данные своей учётной записи, затем введите их здесь.
+login.serverInfoBack	Назад ко входу
 login.ssoButton	Войти через SSO
 login.ssoOnlyNote	Этот сервер использует единый вход. Вы входите с учётной записью своей организации в защищённом окне.
 login.errorSso	Не удалось выполнить единый вход. Повторите попытку.
@@ -782,7 +810,7 @@ offline.downloadingName	Загрузка %@
 offline.progressCount	%lld из %lld файлов
 offline.downloadFailed	Не удалось завершить офлайн-загрузку.
 offline.selectionTitle	Загрузить для офлайна
-offline.selectionEmpty	Эта папка пуста.
+offline.selectionEmpty	Эта папка пуста
 offline.selectionLoadFailed	Не удалось загрузить эту папку.
 offline.selectionEstimate	Примерный размер загрузки
 offline.selectionDownload	Загрузить
@@ -792,6 +820,7 @@ offline.badgeAvailable	Доступно офлайн
 offline.manageRow	Управление офлайн-файлами
 offline.manageTitle	Офлайн-файлы
 offline.manageEmpty	Ничего не загружено для офлайн-доступа.
+offline.manageEmptyTitle	Пока ничего не загружено
 offline.preferOfflineToggle	Воспроизводить загруженные копии
 offline.preferOfflineSubtitle	Использовать загруженное видео вместо потоковой передачи, когда оно доступно.
 offline.tunnelSpeedNote	Доступ к серверу через удалённый туннель может замедлить загрузки. Для больших файлов подключитесь к той же сети и используйте локальный адрес сервера.
@@ -828,6 +857,8 @@ browse.today	Сегодня
 browse.yesterday	Вчера
 downloadQueue.navigationTitle	Очередь загрузок
 downloadQueue.emptyList	Нет активных загрузок.
+downloadQueue.emptyTitle	Пока нет загрузок
+downloadQueue.emptyHint	Скачиваемые файлы появляются здесь с индикатором выполнения.
 downloadQueue.statusSaved	Сохранено
 downloadQueue.cancelAll	Отменить все загрузки
 downloadQueue.barFailedOne	1 загрузка не удалась
@@ -865,6 +896,10 @@ uploads.notifyDone	Загрузка на сервер завершена
 uploads.notifyBody#one	Загружено файлов: %lld
 uploads.notifyBody#few	Загружено файлов: %lld
 uploads.notifyBody#many	Загружено файлов: %lld
+uploads.reviewPickFolderHint	Выберите папку, в которую нужно загрузить эти файлы.
+uploads.destinationRootNotice	В корневую папку нельзя загружать файлы. Откройте папку для загрузки.
+uploads.emptyTitle	Пока нет загрузок на сервер
+uploads.emptyHint	Файлы, которые вы загружаете, появляются здесь с индикатором выполнения.
 uploads.notifyBody#other	Загружено файлов: %lld
 uploads.summary	Загружено %1$lld из %2$lld
 uploads.uploadMore	Загрузить ещё файлы
@@ -933,7 +968,7 @@ login.addClientCertificate	Добавить сертификат
 login.manageClientCertificate	Управлять сертификатом
 settings.clientCertificate	Клиентский сертификат
 settings.clientCertificateNone	Нет
-media.clientCertificateUnsupported	Этот формат нельзя воспроизвести потоком с сервера, который запрашивает клиентский сертификат. Скачайте файл, чтобы воспроизвести его.
+media.clientCertificateUnsupported	Этот формат нельзя воспроизвести потоком с сервера, который запрашивает клиентский сертификат.
 clientCertificate.title	Клиентский сертификат
 clientCertificate.intro	Некоторые серверы пускают только устройства с клиентским сертификатом (mTLS). Выберите файл .p12 или .pfx, который вам выдали для этого сервера.
 clientCertificate.serverLabel	Сервер
@@ -1023,6 +1058,7 @@ settings.uploadDefaultsWithoutAsking	Загружать без вопросов
 settings.uploadDefaultsFooter	Фото и файлы, которыми вы делитесь с NextExplorer из других приложений, начинают с этой папки. Если включено «Загружать без вопросов», они сразу загружаются туда.
 settings.uploadDefaultsClear	Спрашивать каждый раз
 common.change	Изменить
+common.add	Добавить
 shareUpload.sessionUnreadable	NextExplorer не смог прочитать ваш вход на этом устройстве. Откройте NextExplorer один раз, затем поделитесь снова.
 shareUpload.keepOpen	Не закрывайте это окно, пока подготовка не завершится.
 shareUpload.checking	Проверка соединения с %@…
@@ -1199,12 +1235,12 @@ trashSettings.verifyOk	Корзина каждого тома согласова
 trashSettings.verifyIssues	Найдено проблем: %lld
 trashSettings.zoneProblems	Проблем: %lld
 trashSettings.journalHeader	Журнал
-trashSettings.eventEvicted	"%@" удалён до окончания срока хранения, чтобы освободить место
-trashSettings.eventAdopted	"%@" восстановлен после прерывания
-trashSettings.eventLost	Содержимое "%@" отсутствовало
-trashSettings.eventFailed	Не удалось удалить "%@"
+trashSettings.eventEvicted	«%@» удалён до окончания срока хранения, чтобы освободить место
+trashSettings.eventAdopted	«%@» восстановлен после прерывания
+trashSettings.eventLost	Содержимое «%@» отсутствовало
+trashSettings.eventFailed	Не удалось удалить «%@»
 trashSettings.eventBreaker	Слишком много элементов пропало сразу: ничего не изменено
-trashSettings.eventForgotten	"%@" забыт администратором
+trashSettings.eventForgotten	«%@» забыт администратором
 trashSettings.eventVersionEvicted	Версия «%@» удалена, чтобы освободить место
 trashSettings.eventVersionFailed	Не удалось удалить версию
 trashSettings.eventVersionLost	Отсутствовало содержимое версии
@@ -1270,6 +1306,7 @@ apiTokens.fieldAccess	Доступ
 apiTokens.fieldExpiry	Срок действия
 apiTokens.fieldLastUsed	Последнее использование
 apiTokens.fieldCreated	Создан
+apiTokens.fieldStatus	Статус
 apiTokens.fieldName	Имя
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.formTitle	Новый API-токен
@@ -1303,6 +1340,7 @@ changePassword.addNavigationTitle	Добавить пароль
 changePassword.addSubmitButton	Добавить пароль
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Код
 login.codeIntroAuthenticator	Для этой учётной записи нужен второй шаг. Введите 6-значный код из приложения-аутентификатора.
 login.codeIntroRecovery	Введите один из резервных кодов. Каждый работает только один раз.
@@ -1384,11 +1422,11 @@ trash.title	Корзина
 trash.searchPrompt	Поиск в корзине
 trash.moveToTrash	В корзину
 trash.deletePermanently	Удалить навсегда
-trash.deleteMessage#one	Объект попадёт в корзину, где удалённые объекты хранятся (дней: %lld), чтобы их можно было восстановить.
-trash.deleteMessage#few	Объект попадёт в корзину, где удалённые объекты хранятся (дней: %lld), чтобы их можно было восстановить.
-trash.deleteMessage#many	Объект попадёт в корзину, где удалённые объекты хранятся (дней: %lld), чтобы их можно было восстановить.
-trash.deleteMessage#other	Объект попадёт в корзину, где удалённые объекты хранятся (дней: %lld), чтобы их можно было восстановить.
-trash.deleteMessageGeneric	Объект попадёт в корзину, откуда удалённые объекты можно восстановить.
+trash.deleteMessage#one	Удалённые объекты хранятся в корзине (дней: %lld), чтобы их можно было восстановить.
+trash.deleteMessage#few	Удалённые объекты хранятся в корзине (дней: %lld), чтобы их можно было восстановить.
+trash.deleteMessage#many	Удалённые объекты хранятся в корзине (дней: %lld), чтобы их можно было восстановить.
+trash.deleteMessage#other	Удалённые объекты хранятся в корзине (дней: %lld), чтобы их можно было восстановить.
+trash.deleteMessageGeneric	Удалённые объекты можно восстановить из корзины.
 trash.deleteSomePermanent#one	%lld из них не может попасть в корзину и будет удалён навсегда.
 trash.deleteSomePermanent#few	%lld из них не могут попасть в корзину и будут удалены навсегда.
 trash.deleteSomePermanent#many	%lld из них не могут попасть в корзину и будут удалены навсегда.
@@ -1449,7 +1487,7 @@ trash.restored#one	Восстановлен %lld элемент
 trash.restored#few	Восстановлено %lld элемента
 trash.restored#many	Восстановлено %lld элементов
 trash.restored#other	Восстановлено %lld элементов
-trash.renamed	"%1$@" восстановлен как "%2$@": имя было занято.
+trash.renamed	«%1$@» восстановлен как «%2$@»: имя было занято.
 trash.notRestored#one	Не удалось восстановить %lld элемент.
 trash.notRestored#few	Не удалось восстановить %lld элемента.
 trash.notRestored#many	Не удалось восстановить %lld элементов.
@@ -1499,7 +1537,7 @@ trash.sharesDropped#many	Удалено ссылок общего доступа
 trash.sharesDropped#other	Удалено ссылок общего доступа: %lld
 trash.loadFailed	Не удалось загрузить корзину.
 trash.folderLoadFailed	Не удалось открыть эту папку.
-trash.folderEmpty	Эта папка пуста.
+trash.folderEmpty	Эта папка пуста
 trash.restoring	Восстановление…
 trash.columnOriginalLocation	Исходное расположение
 trash.columnDeletedBy	Кем удалено
@@ -1510,6 +1548,7 @@ media.subtitles	Субтитры
 media.tracks	Звук и субтитры
 serverTools.navigationTitle	Инструменты сервера
 serverTools.subtitle	Необязательные программы, которые сервер использует для миниатюр, поиска и архивов.
+serverTools.unavailable	Инструменты сервера доступны только администраторам.
 serverTools.installed	Установлено
 serverTools.missing	Отсутствует
 serverTools.notUsed	Не используется
@@ -1528,6 +1567,10 @@ shareUpload.startedDeferred	Сохранено для NextExplorer. Открой
 menu.goToFolderPlaceholder	Документы/Отчёты
 menu.toggleSidebar	Показать или скрыть боковое меню
 menu.hideInspector	Скрыть инспектор
+menu.newFolder	Создать папку
+menu.newFile	Создать файл
+menu.getInfo	Свойства
+menu.selectAll	Выбрать все
 emptyState.dropHintFiles	Вы также можете перетащить сюда файлы из «Файлов» или «Фото».
 emptyState.dropHintFinder	Вы также можете перетащить сюда файлы из Finder.
 login.stepServer	Сервер
@@ -1550,6 +1593,7 @@ common.decrease	Уменьшить
 common.increase	Увеличить
 common.moreInfo	Подробнее
 common.retryFailed	Повторить неудачные
+common.filters	Фильтры
 common.clearFinished	Очистить завершённые
 versionedFiles.pathHeader	Путь
 versionedFiles.versionsHeader	Версии
@@ -1597,11 +1641,14 @@ requireSignIn.toggle	Требовать вход
 emptyGuide.goToBrowse	Перейти в Обзор
 emptyGuide.favoritesTitle	Папки в один клик
 emptyGuide.favoritesTitleTouch	Папки в одно касание
+emptyGuide.favoritesTitleCard	Выберите избранные папки
 emptyGuide.favoritesBody	Нажмите правой кнопкой на папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
 emptyGuide.favoritesBodyTouch	Нажмите и удерживайте папку в Обзоре и выберите «%1$@».\nОна появится здесь, а «%2$@» даст ей своё имя, цвет и значок.
 emptyGuide.sharedTitle	Поделиться ссылкой
+emptyGuide.sharedTitleCard	Вы пока ничем не поделились
 emptyGuide.sharedBody	Нажмите правой кнопкой на файл или папку в Обзоре и выберите «%@».\nСсылка появится здесь вместе с тем, кто и до какого срока может её открыть.
 emptyGuide.sharedBodyTouch	Нажмите и удерживайте файл или папку в Обзоре и выберите «%@».\nСсылка появится здесь вместе с тем, кто и до какого срока может её открыть.
+emptyGuide.sharedBodyCard	Ссылки, созданные в разделе «Обзор», появляются здесь вместе с тем, кто может их открыть.
 emptyGuide.sharedWithMeTitle	С вами пока ничем не поделились
 emptyGuide.offlineTitle	Храните файлы на этом Mac
 emptyGuide.offlineTitleDevice	Храните файлы на этом устройстве
@@ -1680,6 +1727,7 @@ emptyGuide.listFailedNoAccessTitle	У вас нет доступа
 emptyGuide.listFailedNoAccessBody	Попросите администратора сервера предоставить доступ вашей учётной записи.
 emptyGuide.listFailedOtherTitle	Не удалось загрузить список
 emptyGuide.listFailedOtherBody	Повторите попытку чуть позже. Если это повторяется, сведения ниже помогут администратору сервера.
+emptyGuide.listFailedOtherBodyShort	Повторите попытку чуть позже.
 emptyGuide.showDetails	Показать подробности
 emptyGuide.hideDetails	Скрыть подробности
 emptyGuide.noConnection	Нет подключения
@@ -1740,3 +1788,11 @@ browse.launchFolderInfoTitle	Домашняя папка
 browse.launchFolderInfoMessage	Эта папка открывается при запуске приложения. Чтобы изменить её, выберите «Открывать при запуске» в меню «Ещё» другой папки.
 settings.toggleShowExtensionWhenRenaming	Показывать расширение при переименовании
 settings.toggleShowExtensionWhenRenamingInfo	Поля переименования скрывают расширение файла, например .pdf, и возвращают его при сохранении, чтобы переименование случайно не изменило тип файла. Включите, чтобы видеть и редактировать расширение.
+settings.toggleShowExtensionWhenRenamingHint	Если выключено, переименование не может случайно изменить тип файла.
+settings.brandingNameAndLogo	Название и логотип
+settings.serverFeaturesHeader	Функции
+settings.storageFootnoteDevice	Очистка кэша влияет только на это устройство; на сервере ничего не меняется.
+settings.sectionPasting	Вставка
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Сменить учётную запись?
+settings.switchAccountMessage	Переключиться на %1$@ на %2$@?

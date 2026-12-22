@@ -25,9 +25,10 @@ public struct DSAlertSheet: View {
     public enum Role {
         case standard
         case destructive
+        case reversible
 
         var headerTone: EmptyGuideTile.Tone {
-            self == .destructive ? .negative : .accent
+            self == .standard ? .accent : .negative
         }
 
         var confirmStyle: DSButtonStyle {
@@ -43,7 +44,7 @@ public struct DSAlertSheet: View {
     let title: String
     let message: String?
     let confirmTitle: String
-    let dismissTitle: String
+    let dismissTitle: String?
     let neutralTitle: String?
     let role: Role
     let isConfirmLoading: Bool
@@ -59,7 +60,7 @@ public struct DSAlertSheet: View {
         title: String,
         message: String? = nil,
         confirmTitle: String,
-        dismissTitle: String = L10n.Common.cancel,
+        dismissTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         role: Role = .standard,
         isConfirmLoading: Bool = false,
@@ -112,14 +113,16 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        Button(neutralTitle, action: onNeutral)
+                        Button(neutralTitle, role: role == .reversible ? .destructive : nil, action: onNeutral)
                             .buttonStyle(.ds(.secondary, width: .full))
                             .disabled(isConfirmLoading)
                     }
-                    Button(dismissTitle, action: onDismiss)
-                        .buttonStyle(.ds(.ghost, width: .full))
-                        .keyboardShortcut(.cancelAction)
-                        .disabled(isConfirmLoading)
+                    if let dismissTitle {
+                        Button(dismissTitle, action: onDismiss)
+                            .buttonStyle(.ds(.ghost, width: .full))
+                            .keyboardShortcut(.cancelAction)
+                            .disabled(isConfirmLoading)
+                    }
                 }
             }
         }

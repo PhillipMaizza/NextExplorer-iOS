@@ -279,6 +279,17 @@ struct FileItemDecodingTests {
         #expect(item.isPreviewableViaDownload)
     }
 
+    @Test("Text, PDF, audio and office files sit on the page of the app, pictures and films on their own", arguments: [
+        (TestKind.text, true), (TestKind.pdf, true), (TestKind.word, true), ("mp3", true), ("jpg", false), (
+            "mov",
+            false
+        ),
+    ])
+    func previewBackground(kind: String, isAppBackground: Bool) {
+        let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isPreviewedOnAppBackground == isAppBackground)
+    }
+
     @Test(
         "edge case: plain text and other kinds are not office documents",
         arguments: [

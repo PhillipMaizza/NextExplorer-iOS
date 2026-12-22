@@ -41,6 +41,7 @@ select.deselectAll	ยกเลิกการเลือกทั้งหม�
 select.listView	มุมมองรายการ
 select.gridView	มุมมองตาราง
 emptyState.folderEmpty	โฟลเดอร์นี้ว่างเปล่า
+emptyState.folderEmptyBody	เพิ่มรูปภาพ เอกสาร วิดีโอ หรือสิ่งอื่นๆ ที่คุณต้องการเก็บไว้ที่นี่
 emptyState.loadFailed	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
 emptyState.noSearchMatches	ไม่พบผลลัพธ์สำหรับ “%@”
 accessMode.readonly	อ่านอย่างเดียว
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	ย้ายไปที่
 browse.destinationPickerConfirmMove	ย้ายมาที่นี่
 browse.destinationPickerCopyTitle	คัดลอกไปที่
 browse.destinationPickerConfirmCopy	คัดลอกมาที่นี่
+browse.destinationPickerInside	ใน %@
 browse.actionMoveTo	ย้ายไปที่
-browse.actionCopyTo	คัดลอกไปที่
+browse.actionCopyTo	คัดลอกไปยังโฟลเดอร์
 browse.destinationPickerNoFolders	ไม่มีโฟลเดอร์ที่นี่
 browse.destinationPickerLoadFailed	ไม่สามารถโหลดโฟลเดอร์ได้
 browse.destinationPickerMoveItems#other	ย้าย %lld รายการ
@@ -148,7 +150,9 @@ browse.transferCopied#other	คัดลอก %lld รายการแล้�
 browse.transferMovedWithSkipped#other	ย้าย %1$lld รายการแล้ว ข้าม %2$lld รายการ
 browse.transferCopiedWithSkipped#other	คัดลอก %1$lld รายการแล้ว ข้าม %2$lld รายการ
 browse.transferConflictTitle	แทนที่รายการหรือไม่
-browse.transferConflictMessageOne	มี "%@" อยู่ในโฟลเดอร์นี้แล้ว
+browse.transferConflictTitleOne	แทนที่ “%@” หรือไม่
+browse.transferConflictMessageOne	มี “%@” อยู่ในโฟลเดอร์นี้แล้ว
+browse.transferConflictMessageNamed	มีอยู่แล้วในโฟลเดอร์นี้
 browse.transferConflictMessageMany	มี %lld รายการอยู่ในโฟลเดอร์นี้แล้ว
 browse.transferConflictReplace	แทนที่
 browse.transferConflictKeepBoth	เก็บไว้ทั้งสอง
@@ -201,11 +205,13 @@ uploads.cameraDeniedTitle	ต้องใช้สิทธิ์เข้าถ
 uploads.cameraDeniedMessage	อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อถ่ายภาพหรือวิดีโอ
 uploads.destinationTitle	อัปโหลดไปที่
 uploads.destinationConfirm	อัปโหลดที่นี่
+uploads.reviewPickFolderHint	เลือกโฟลเดอร์ที่จะอัปโหลดไฟล์เหล่านี้
+uploads.destinationRootNotice	อัปโหลดไฟล์ไปยังโฟลเดอร์รากไม่ได้ เปิดโฟลเดอร์ที่ต้องการอัปโหลด
 uploads.reviewTitleOne	อัปโหลด 1 ไฟล์
 uploads.reviewTitleMany	อัปโหลด %lld ไฟล์
 uploads.reviewSameName	ชื่อซ้ำ
 uploads.reviewSameNameNote	บางไฟล์มีชื่อซ้ำกัน เปลี่ยนชื่อไฟล์หนึ่งหรือลบออก
-uploads.reviewSectionPath	พาธ
+uploads.reviewSectionPath	โฟลเดอร์
 uploads.reviewTotal	รวม %@
 uploads.reviewChooseFolder	เลือกโฟลเดอร์
 uploads.reviewUploadButton	อัปโหลด
@@ -228,6 +234,8 @@ uploads.completeMany	อัปโหลดแล้ว %lld ไฟล์
 uploads.failedGeneric	ไม่สามารถอัปโหลดไฟล์นี้ได้
 uploads.clear	ล้าง
 uploads.emptyList	ยังไม่มีการอัปโหลด
+uploads.emptyTitle	ยังไม่มีการอัปโหลด
+uploads.emptyHint	ไฟล์ที่คุณอัปโหลดจะแสดงที่นี่พร้อมความคืบหน้า
 uploads.cancelAll	ยกเลิกการอัปโหลดทั้งหมด
 shared.navigationTitle	ที่แชร์
 shared.segmentByMe	โดยฉัน
@@ -309,6 +317,7 @@ shared.metaSharedBy	แชร์โดย
 shared.metaSharedWith	แชร์กับ
 shared.anyoneWithLink	ทุกคนที่มีลิงก์
 shared.actionShareLink	ลิงก์แชร์
+shared.moreRecipients	+%lld
 shared.copiedShareLink	คัดลอกลิงก์แชร์แล้ว
 shared.copiedFolderZip	คัดลอกลิงก์ ZIP ของโฟลเดอร์แล้ว
 shared.copiedDirectFile	คัดลอกลิงก์โดยตรงของไฟล์แล้ว
@@ -351,7 +360,7 @@ createShare.permissionUpload	อัปโหลดไฟล์และโฟล
 createShare.versionsVisible	แสดงเวอร์ชันของไฟล์
 createShare.versionsVisibleHint	ผู้ที่ใช้การแชร์นี้จะเห็นเวอร์ชันก่อนหน้าของไฟล์ และกู้คืนได้หากมีสิทธิ์แก้ไข
 createShare.versionsDownload	ดาวน์โหลดเวอร์ชัน
-createShare.passwordAnyoneOnly	สำหรับ "ทุกคนที่มีลิงก์" เท่านั้น ผู้ที่คุณเลือกจะลงชื่อเข้าใช้แทน
+createShare.passwordAnyoneOnly	สำหรับ “ทุกคนที่มีลิงก์” เท่านั้น ผู้ที่คุณเลือกจะลงชื่อเข้าใช้แทน
 editShare.title	แก้ไขลิงก์แชร์
 editShare.save	บันทึกการเปลี่ยนแปลง
 editShare.passwordKeepHint	เว้นว่างไว้เพื่อใช้รหัสผ่านปัจจุบันต่อ
@@ -381,6 +390,7 @@ uploadSettings.chunkedEnable	เปิดใช้การอัปโหลด
 uploadSettings.chunkedEnableHelp	ใช้ TUS เพื่อส่งไฟล์ขนาดใหญ่ผ่านคำขอที่เล็กลงหลายคำขอ
 uploadSettings.chunkSize	ขนาดส่วน
 uploadSettings.chunkSizeHelp	ขนาดสูงสุดของแต่ละคำขออัปโหลด ควรตั้งให้ต่ำกว่าขีดจำกัดของรีเวิร์สพร็อกซีของคุณ ส่วนที่เล็กลงให้ความคืบหน้าที่ราบรื่นกว่า
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	สลับเป็นแบบแบ่งส่วนอัตโนมัติ
 uploadSettings.autoFallbackHelp	หากการอัปโหลดโดยตรงล้มเหลวเพราะรีเวิร์สพร็อกซีปฏิเสธขนาด ระบบจะสลับเป็นการอัปโหลดแบบแบ่งส่วนโดยอัตโนมัติ
 uploadSettings.unavailable	การตั้งค่าการอัปโหลดใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
@@ -393,6 +403,7 @@ ffmpegSettings.invalid	พาธทั้งสองต้องเป็นพ
 ffmpegSettings.defaultHelp	เว้นพาธว่างไว้เพื่อใช้ FFMPEG_PATH หรือ FFPROBE_PATH จากสภาพแวดล้อม แล้วจึงใช้ไฟล์ที่มาพร้อมแอป การเปลี่ยนแปลงมีผลทันที
 ffmpegSettings.unavailable	การตั้งค่า FFmpeg ใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 ffmpegSettings.saveButton	บันทึกการเปลี่ยนแปลง
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	ตรวจพบ %@
 searchIndexSettings.navigationTitle	ดัชนีการค้นหา
 searchIndexSettings.subtitle	ยกเว้นพาธจากการสร้างดัชนีเนื้อหา
@@ -402,6 +413,7 @@ searchIndexSettings.locked	กำหนดโดย %@ ในสภาพแว�
 searchIndexSettings.environment	รายการยกเว้นที่สภาพแวดล้อมกำหนด
 searchIndexSettings.additional	รายการยกเว้นเพิ่มเติม
 searchIndexSettings.none	ไม่ได้กำหนดพาธ
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	เพิ่ม
 searchIndexSettings.unavailable	การตั้งค่าดัชนีการค้นหาใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 searchIndexSettings.saveButton	บันทึกการเปลี่ยนแปลง
@@ -417,6 +429,7 @@ folderSizeSettings.locked	กำหนดโดย %@ ในสภาพแว�
 folderSizeSettings.environment	รายการยกเว้นที่สภาพแวดล้อมกำหนด
 folderSizeSettings.additional	รายการยกเว้นเพิ่มเติม
 folderSizeSettings.none	ไม่ได้กำหนดพาธ
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	เพิ่ม
 folderSizeSettings.unavailable	การตั้งค่าขนาดโฟลเดอร์ใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 folderSizeSettings.saveButton	บันทึกการเปลี่ยนแปลง
@@ -516,16 +529,16 @@ trashSettings.verifyOk	ถังขยะของทุกวอลุ่มส
 trashSettings.verifyIssues	พบปัญหา: %lld
 trashSettings.zoneProblems	ปัญหา: %lld
 trashSettings.journalHeader	บันทึกเหตุการณ์
-trashSettings.eventEvicted	"%@" ถูกนำออกก่อนหมดระยะเวลาเก็บรักษาเพื่อเพิ่มพื้นที่ว่าง
-trashSettings.eventAdopted	กู้คืน "%@" แล้วหลังจากการหยุดชะงัก
-trashSettings.eventLost	"%@" ขาดเนื้อหา
-trashSettings.eventFailed	ไม่สามารถนำ "%@" ออกได้
+trashSettings.eventEvicted	“%@” ถูกนำออกก่อนหมดระยะเวลาเก็บรักษาเพื่อเพิ่มพื้นที่ว่าง
+trashSettings.eventAdopted	กู้คืน “%@” แล้วหลังจากการหยุดชะงัก
+trashSettings.eventLost	“%@” ขาดเนื้อหา
+trashSettings.eventFailed	ไม่สามารถนำ “%@” ออกได้
 trashSettings.eventBreaker	มีรายการหายไปพร้อมกันมากเกินไป: ไม่มีการเปลี่ยนแปลงใดๆ
-trashSettings.eventForgotten	ผู้ดูแลระบบลืม "%@"
-trashSettings.eventVersionEvicted	นำเวอร์ชันหนึ่งของ "%@" ออกเพื่อเพิ่มพื้นที่ว่าง
+trashSettings.eventForgotten	ผู้ดูแลระบบลืม “%@”
+trashSettings.eventVersionEvicted	นำเวอร์ชันหนึ่งของ “%@” ออกเพื่อเพิ่มพื้นที่ว่าง
 trashSettings.eventVersionFailed	ไม่สามารถนำเวอร์ชันหนึ่งออกได้
 trashSettings.eventVersionLost	เวอร์ชันหนึ่งขาดเนื้อหา
-trashSettings.eventVersionTooLarge	"%@" ใหญ่กว่าพื้นที่ทั้งหมด: สิ่งที่ถูกแทนที่ไม่ได้ถูกเก็บไว้
+trashSettings.eventVersionTooLarge	“%@” ใหญ่กว่าพื้นที่ทั้งหมด: สิ่งที่ถูกแทนที่ไม่ได้ถูกเก็บไว้
 trashSettings.eventVersionsBreaker	มีเวอร์ชันหายไปพร้อมกันมากเกินไป: ไม่มีการเปลี่ยนแปลงใดๆ
 versionedFiles.navigationTitle	เวอร์ชันไฟล์
 versionedFiles.subtitle	ทุกไฟล์ที่มีประวัติ ไม่ว่าจะอยู่ที่ใด แสดงพาธจากทุกพื้นที่ รวมถึงโฟลเดอร์ส่วนตัว จึงใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
@@ -556,7 +569,7 @@ versionedFiles.versionBy	โดย %@
 versionedFiles.deleteSelectedNone	ลบที่เลือก
 versionedFiles.deleteSelected	ลบที่เลือก (%lld)
 versionedFiles.deleteAll	ลบทุกเวอร์ชัน
-versionedFiles.confirmAllTitle	ลบทุกเวอร์ชันของ "%@" หรือไม่
+versionedFiles.confirmAllTitle	ลบทุกเวอร์ชันของ “%@” หรือไม่
 versionedFiles.confirmSomeTitle	ลบเวอร์ชันที่เลือก (%lld) หรือไม่
 versionedFiles.confirmMessage	ไม่สามารถกู้คืนเวอร์ชันที่ลบแล้วได้
 versionedFiles.confirmDelete	ลบ
@@ -566,20 +579,29 @@ versionedFiles.pageRange	%1$lld ถึง %2$lld จาก %3$lld
 accessRules.navigationTitle	กฎการเข้าถึงโฟลเดอร์
 accessRules.subtitle	แทนที่สิทธิ์การอ่านและเขียนสำหรับพาธที่ระบุ
 accessRules.addRule	เพิ่มกฎ
+accessRules.errorPath	“%@” ไม่ใช่เส้นทางของโฟลเดอร์ภายในวอลุ่ม
 accessRules.empty	ยังไม่ได้กำหนดกฎการเข้าถึง
 accessRules.emptyHint	เพิ่มกฎเพื่อแทนที่การเข้าถึงสำหรับพาธ
 accessRules.pathLabel	พาธ
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	ใช้กับโฟลเดอร์ย่อย
 accessRules.permissionReadWrite	อ่านและเขียน
 accessRules.permissionReadOnly	อ่านอย่างเดียว
 accessRules.permissionHidden	ซ่อน
 accessRules.remove	นำออก
+accessRules.removeMessage	การเข้าถึงตามปกติจะมีผลกับ “%@” อีกครั้ง
+accessRules.removeTitle	เอากฎนี้ออกหรือไม่
+accessRules.onlyThisFolder	เฉพาะโฟลเดอร์นี้
+accessRules.withSubfolders	รวมโฟลเดอร์ย่อย
+accessRules.removeRule	เอากฎออก
+accessRules.newRule	กฎใหม่
 accessRules.unavailable	กฎการเข้าถึงใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 accessRules.saveButton	บันทึกการเปลี่ยนแปลง
 settings.changesSaved	บันทึกการเปลี่ยนแปลงแล้ว
 settings.rowThumbnails	ภาพขนาดย่อ
 settings.rowAccessRules	กฎการเข้าถึงโฟลเดอร์
 settings.navigationTitle	การตั้งค่า
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	ทั่วไป
 settings.sectionDisplay	การแสดงผล
 settings.sectionStorage	พื้นที่จัดเก็บ
@@ -647,6 +669,7 @@ serverDetails.changeLogo	เปลี่ยนไอคอน
 serverDetails.takePhoto	ถ่ายภาพ
 serverDetails.chooseFromGallery	อัปโหลดจากคลังภาพ
 serverDetails.nameLabel	ชื่อเซิร์ฟเวอร์
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	ชื่อเซิร์ฟเวอร์ต้องไม่ว่างเปล่า
 serverDetails.urlLabel	URL ของเซิร์ฟเวอร์
 serverDetails.urlFootnote	ที่อยู่ที่ติดตั้ง NextExplorer ของคุณ หากต้องการเปลี่ยน ให้ออกจากระบบแล้วเพิ่มเซิร์ฟเวอร์ใหม่อีกครั้ง
@@ -659,6 +682,7 @@ fileInfo.navigationTitleFolder	โฟลเดอร์
 fileInfo.rowKind	ชนิด
 fileInfo.rowSize	ขนาด
 fileInfo.rowLocation	ตำแหน่งที่ตั้ง
+fileInfo.rowCoordinates	พิกัด
 fileInfo.rowDateModified	วันที่แก้ไข
 fileInfo.rowDateCreated	วันที่สร้าง
 fileInfo.rowContains	ประกอบด้วย
@@ -677,6 +701,7 @@ fileInfo.rowDateTaken	วันที่ถ่าย
 fileInfo.rowDuration	ระยะเวลา
 fileInfo.partialScan	นับจากการสแกนบางส่วน: โฟลเดอร์นี้ใหญ่มาก
 permissions.title	สิทธิ์
+permissions.errorAccountName	ใช้เฉพาะตัวอักษร ตัวเลข “.” “-” และ “_” โดยขึ้นต้นด้วยตัวอักษร ตัวเลข หรือ “_”
 permissions.titleFor	สิทธิ์ของ “%@”
 permissions.sectionMode	โหมด
 permissions.numericLabel	ตัวเลข
@@ -696,6 +721,7 @@ permissions.rightOpen	เปิด
 permissions.rightRun	เรียกใช้
 permissions.scopeEveryone	ทุกคน
 archive.emptyFolder	โฟลเดอร์นี้ว่างเปล่า
+archive.emptyArchive	ไฟล์บีบอัดนี้ว่างเปล่า
 archive.unreadable	ไฟล์บีบอัดนี้ว่างเปล่าหรืออ่านไม่ได้
 archive.openFailed	ไม่สามารถเปิดไฟล์นี้ได้
 archive.openArchiveFailed	ไม่สามารถเปิดไฟล์เก็บถาวรนี้ได้
@@ -704,6 +730,9 @@ archive.passwordProtected	ไฟล์บีบอัดนี้ได้รั
 archive.tooManyEntries	ไฟล์บีบอัดนี้มีรายการมากเกินไปที่จะเปิด
 archive.entryEncrypted	ไฟล์นี้ถูกเข้ารหัสและไม่สามารถแสดงตัวอย่างได้
 gallery.loadFailed	ไม่สามารถโหลดรูปภาพนี้ได้
+gallery.passwordProtected	เอกสารนี้มีการป้องกันด้วยรหัสผ่าน
+gallery.passwordPlaceholder	รหัสผ่าน
+gallery.passwordInvalid	รหัสผ่านไม่ถูกต้อง
 gallery.loadFailedTitle	โหลด %@ ไม่ได้
 gallery.decodeFailed	ไฟล์อาจเสียหายหรืออยู่ในรูปแบบที่ Mac เครื่องนี้อ่านไม่ได้
 gallery.checkConnection	ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
@@ -717,6 +746,7 @@ userManagement.searchPrompt	ค้นหาผู้ใช้
 userManagement.createUser	สร้างผู้ใช้
 userManagement.badgeAdmin	ผู้ดูแลระบบ
 userManagement.emptyList	ยังไม่มีผู้ใช้
+userManagement.clearSearch	ล้างการค้นหา
 userManagement.noSearchMatches	ไม่มีผู้ใช้ที่ตรงกับ “%@”
 userManagement.sortType	ประเภท
 userManagement.sortName	ชื่อ
@@ -726,6 +756,7 @@ userManagement.tabSecurity	ความปลอดภัย
 userManagement.tabVolumes	วอลุ่ม
 userManagement.createNavigationTitle	สร้างผู้ใช้
 userManagement.createEmailField	อีเมล
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	ชื่อผู้ใช้ (ไม่บังคับ)
 userManagement.createUsernamePlaceholder	สร้างจากอีเมล
 userManagement.createPasswordPlaceholder	อย่างน้อย %lld อักขระ
@@ -742,6 +773,9 @@ userManagement.setPasswordSetIntro	ให้รหัสผ่านภายใ
 userManagement.toastProfileUpdated	อัปเดตโปรไฟล์แล้ว
 userManagement.toastAdminGranted	ให้สิทธิ์ผู้ดูแลระบบแล้ว
 userManagement.toastUserRemoved	นำผู้ใช้ออกแล้ว
+userManagement.toastUnlocked	ปลดล็อกบัญชีแล้ว
+userManagement.toastTwoFactorReset	รีเซ็ตการยืนยันตัวตนสองขั้นตอนแล้ว
+userManagement.toastPasskeysRemoved	เอาพาสคีย์ออกแล้ว
 userManagement.toastUserCreated	สร้างผู้ใช้แล้ว
 userManagement.toastPasswordUpdated	อัปเดตรหัสผ่านแล้ว
 userManagement.toastVolumeSaved	บันทึกวอลุ่มแล้ว
@@ -749,6 +783,8 @@ userManagement.toastVolumeRemoved	นำวอลุ่มออกแล้ว
 userManagement.errorEmailRequired	ต้องระบุอีเมล
 userManagement.errorEmailInvalid	ป้อนที่อยู่อีเมลที่ถูกต้อง
 userManagement.errorUsernameRequired	ต้องระบุชื่อผู้ใช้
+userManagement.errorUsernameTaken	ชื่อผู้ใช้นี้ถูกใช้แล้ว
+userManagement.errorEmailTaken	อีเมลนี้ถูกใช้แล้ว
 userManagement.errorPasswordTooShort	ใช้อย่างน้อย %lld อักขระ
 userDetail.fallbackName	ผู้ใช้
 userDetail.sectionGeneralInfo	ข้อมูลทั่วไป
@@ -761,6 +797,7 @@ userDetail.profileDisplayNamePlaceholder	ชื่อที่แสดง
 userDetail.profileUsernameField	ชื่อผู้ใช้
 userDetail.profileUsernamePlaceholder	ชื่อผู้ใช้
 userDetail.profileEmailField	อีเมล
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	บันทึกการเปลี่ยนแปลง
 userDetail.roleAdmin	ผู้ดูแลระบบ
 userDetail.roleAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่
@@ -779,6 +816,9 @@ userDetail.dangerZoneRemoveUser	นำผู้ใช้ออก
 userDetail.volumesNone	ยังไม่ได้กำหนดวอลุ่ม
 userDetail.volumesNoneSubtitle	ผู้ใช้นี้เห็นเฉพาะพื้นที่ใช้ร่วมกันเริ่มต้น
 userDetail.volumesAssign	กำหนดวอลุ่ม
+userDetail.volumeErrorLabelTaken	ผู้ใช้นี้มีวอลุ่มชื่อนี้อยู่แล้ว
+userDetail.volumeErrorPathTaken	โฟลเดอร์นี้ถูกกำหนดให้ผู้ใช้นี้แล้ว
+userDetail.volumeErrorReservedLabel	เซิร์ฟเวอร์สงวน “%@” ไว้ใช้เอง โปรดเลือกชื่ออื่น
 userDetail.volumesFootnote	วอลุ่มให้ผู้ใช้เข้าถึงไดเรกทอรีนอกพื้นที่ใช้ร่วมกันเริ่มต้น การนำวอลุ่มออกจะไม่ลบไฟล์เลย
 userDetail.volumeEditAccessibility	แก้ไข %@
 userDetail.volumeRemoveAccessibility	นำ %@ ออก
@@ -786,6 +826,20 @@ userDetail.removeVolumeTitle	นำวอลุ่มออกหรือไม
 userDetail.removeVolumeMessage	%@ ไม่ได้ถูกกำหนดให้ผู้ใช้นี้อีกต่อไป ตัวไดเรกทอรีเองไม่ได้รับผลกระทบ
 userDetail.removeUserTitle	นำผู้ใช้ออกหรือไม่
 userDetail.removeUserMessage	%@ สูญเสียสิทธิ์การเข้าถึงทันที ไฟล์ของผู้ใช้บนเซิร์ฟเวอร์จะไม่ถูกลบ
+userDetail.sectionAccountRecovery	การกู้คืนบัญชี
+userDetail.lockTitle	การล็อกการลงชื่อเข้าใช้
+userDetail.lockedUntil	ถูกล็อกเนื่องจากลงชื่อเข้าใช้ไม่สำเร็จหลายครั้งเกินไปจนถึง %@
+userDetail.lockRelease	ปลดล็อก
+userDetail.twoFactorTitle	การยืนยันตัวตนสองขั้นตอน
+userDetail.twoFactorOn	เปิดอยู่ รีเซ็ตหากผู้ใช้ทำอุปกรณ์และรหัสกู้คืนหาย
+userDetail.twoFactorReset	รีเซ็ต
+userDetail.passkeysTitle	พาสคีย์
+userDetail.passkeysSubtitle	เอาพาสคีย์ทั้งหมดออก ผู้ใช้จะลงชื่อเข้าใช้ด้วยรหัสผ่านและเพิ่มพาสคีย์ใหม่ได้ภายหลัง
+userDetail.passkeysRemove	เอาออกทั้งหมด
+userDetail.resetTwoFactorTitle	รีเซ็ตการยืนยันตัวตนสองขั้นตอนหรือไม่
+userDetail.resetTwoFactorMessage	%@ จะลงชื่อเข้าใช้ได้โดยไม่ต้องมีขั้นตอนที่สองจนกว่าจะตั้งค่าอีกครั้ง
+userDetail.resetPasskeysTitle	เอาพาสคีย์ออกหรือไม่
+userDetail.resetPasskeysMessage	พาสคีย์ทั้งหมดของ %@ จะถูกเอาออก ผู้ใช้จะลงชื่อเข้าใช้ด้วยรหัสผ่าน
 userDetail.grantAdminTitle	ให้สิทธิ์ผู้ดูแลระบบหรือไม่
 userDetail.grantAdminMessage	%@ จะเป็นผู้ดูแลระบบที่ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่ ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากในแอปได้
 userDetail.volumeSheetLabelField	ป้ายกำกับ
@@ -821,6 +875,10 @@ login.serverInfoNeedCertificateDetail	เฉพาะเมื่อได้ร
 login.serverInfoTitle	เซิร์ฟเวอร์คืออะไร
 login.serverInfoBody	NextExplorer เชื่อมต่อกับเซิร์ฟเวอร์ NextExplorer ของคุณเอง ผู้ดูแลระบบเป็นผู้เรียกใช้เซิร์ฟเวอร์ สร้างบัญชี และแชร์ที่อยู่เว็บของเซิร์ฟเวอร์ให้คุณ ป้อนที่อยู่นั้นเพื่อเข้าสู่ระบบ\n\nยังไม่มีเซิร์ฟเวอร์ใช่ไหม คู่มือการตั้งค่าจะแสดงวิธีโฮสต์เซิร์ฟเวอร์
 login.serverInfoGuide	เปิดคู่มือการตั้งค่า
+login.serverInfoSetupTitle	ตั้งค่าเซิร์ฟเวอร์ของฉันเอง
+login.serverInfoAdminTitle	มีคนตั้งค่าไว้ให้ฉันแล้ว
+login.serverInfoAdminBody	ขอที่อยู่เว็บของเซิร์ฟเวอร์และบัญชีของคุณ แล้วป้อนที่นี่
+login.serverInfoBack	กลับไปที่การลงชื่อเข้าใช้
 login.testConnection	ทดสอบการเชื่อมต่อ
 login.identifierField	อีเมลหรือชื่อผู้ใช้
 login.passwordField	รหัสผ่าน
@@ -903,6 +961,7 @@ apiTokens.fieldAccess	การเข้าถึง
 apiTokens.fieldExpiry	หมดอายุ
 apiTokens.fieldLastUsed	ใช้ล่าสุด
 apiTokens.fieldCreated	สร้างเมื่อ
+apiTokens.fieldStatus	สถานะ
 apiTokens.expiry30	ใน 30 วัน
 apiTokens.expiry90	ใน 90 วัน
 apiTokens.expiryYear	ใน 1 ปี
@@ -919,7 +978,7 @@ apiTokens.issuedDone	ฉันคัดลอกแล้ว
 apiTokens.renameTitle	เปลี่ยนชื่อโทเคน
 apiTokens.renameSave	บันทึก
 apiTokens.revokeTitle	เพิกถอนโทเคนหรือไม่
-apiTokens.revokeMessage	ทุกสิ่งที่ใช้ "%@" จะหยุดทำงานทันที ไม่สามารถเลิกทำได้
+apiTokens.revokeMessage	ทุกสิ่งที่ใช้ “%@” จะหยุดทำงานทันที ไม่สามารถเลิกทำได้
 apiTokens.revokeConfirm	เพิกถอน
 login.portHint	เพิ่มพอร์ต (เช่น :3000) เซิร์ฟเวอร์ homelab ส่วนใหญ่ไม่รับฟังที่พอร์ต 80 ปกติ
 login.errorInvalidServer	ป้อนที่อยู่เซิร์ฟเวอร์ที่ถูกต้อง
@@ -958,6 +1017,7 @@ browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
 browse.searchMatchedByContent	เนื้อหา
 browse.searchMatchedByBoth	ชื่อและเนื้อหา
+browse.searchFoundInLine	พบในบรรทัด %1$lld: “%2$@”
 createShare.errorPasswordRequired	ป้อนรหัสผ่านหรือปิดการป้องกันด้วยรหัสผ่าน
 login.errorServer	เซิร์ฟเวอร์พบปัญหา (ข้อผิดพลาด %lld) โปรดลองอีกครั้งในภายหลัง
 filter.all	ทุกชนิด
@@ -1004,6 +1064,7 @@ offline.badgeAvailable	ใช้งานแบบออฟไลน์ได้
 offline.manageRow	จัดการไฟล์ออฟไลน์
 offline.manageTitle	ไฟล์ออฟไลน์
 offline.manageEmpty	ยังไม่ได้ดาวน์โหลดสิ่งใดไว้ใช้แบบออฟไลน์
+offline.manageEmptyTitle	ยังไม่มีรายการที่ดาวน์โหลด
 offline.preferOfflineToggle	เล่นสำเนาที่ดาวน์โหลด
 offline.preferOfflineSubtitle	ใช้วิดีโอที่ดาวน์โหลดแทนการสตรีมเมื่อมีให้ใช้
 offline.tunnelSpeedNote	การเข้าถึงเซิร์ฟเวอร์ผ่านอุโมงค์ระยะไกลอาจทำให้การดาวน์โหลดช้าลง สำหรับไฟล์ขนาดใหญ่ ให้เชื่อมต่อเครือข่ายเดียวกันและใช้ที่อยู่ภายในของเซิร์ฟเวอร์
@@ -1043,6 +1104,8 @@ browse.today	วันนี้
 browse.yesterday	เมื่อวาน
 downloadQueue.navigationTitle	คิวดาวน์โหลด
 downloadQueue.emptyList	ไม่มีการดาวน์โหลดที่กำลังดำเนินการ
+downloadQueue.emptyTitle	ยังไม่มีการดาวน์โหลด
+downloadQueue.emptyHint	ไฟล์ที่คุณดาวน์โหลดจะแสดงที่นี่พร้อมความคืบหน้า
 downloadQueue.statusSaved	บันทึกแล้ว
 downloadQueue.cancelAll	ยกเลิกการดาวน์โหลดทั้งหมด
 downloadQueue.barFailedOne	ดาวน์โหลดไม่สำเร็จ 1 รายการ
@@ -1093,6 +1156,9 @@ fileInfo.newLink	ลิงก์ใหม่
 fileInfo.versionCurrent	ปัจจุบัน
 fileInfo.quickFavorite	รายการโปรด
 fileInfo.versionActions	การดำเนินการของเวอร์ชัน
+fileInfo.versionViewText	ดูข้อความ
+fileInfo.versionTextTruncated	กำลังแสดงส่วนแรกของเวอร์ชันนี้
+fileInfo.versionReplaced	แทนที่ %@ แล้ว
 fileInfo.versionDownload	ดาวน์โหลด
 fileInfo.versionSaveCopy	บันทึกเป็นสำเนา
 fileInfo.versionRename	เปลี่ยนชื่อ
@@ -1103,6 +1169,9 @@ fileInfo.versionUnpin	เลิกเก็บเวอร์ชันนี้
 fileInfo.versionKept	เก็บไว้แล้ว
 fileInfo.versionDelete	ลบ
 fileInfo.versionRestored	กู้คืนเวอร์ชันก่อนหน้าของ %@ แล้ว
+fileInfo.versionReplace	แทนที่ไฟล์อื่น
+fileInfo.replaceTitle	แทนที่ไฟล์นี้หรือไม่
+fileInfo.replaceMessage	%1$@ จะถูกแทนที่ด้วยเวอร์ชันจาก %2$@ เนื้อหาปัจจุบันจะถูกเก็บไว้เป็นเวอร์ชัน
 fileInfo.deleteTitle	ลบเวอร์ชันนี้หรือไม่
 fileInfo.deleteAll	ลบทุกเวอร์ชัน
 fileInfo.deleteAllTitle	ลบทุกเวอร์ชันหรือไม่
@@ -1111,6 +1180,7 @@ macSettings.choose	เลือก
 menu.forward	ไปข้างหน้า
 menu.goToFolder	ไปที่โฟลเดอร์
 menu.goToFolderTitle	ไปที่โฟลเดอร์:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	คัดลอกพาธ
 menu.recentFolders	โฟลเดอร์ล่าสุด
 menu.clearRecent	ล้างเมนู
@@ -1123,13 +1193,21 @@ menu.quitTransfersMessage	การอัปโหลดหรือการด
 menu.quitTransfersConfirm	ออก
 menu.toggleSidebar	แสดงหรือซ่อนแถบด้านข้าง
 menu.hideInspector	ซ่อนตัวตรวจสอบ
+menu.newFolder	สร้างโฟลเดอร์
+menu.newFile	สร้างไฟล์
+menu.getInfo	แสดงข้อมูล
+menu.selectAll	เลือกทั้งหมด
 media.play	เล่น
 media.pause	หยุดชั่วคราว
 media.position	ตำแหน่งการเล่น
 media.positionValue	%1$@ จาก %2$@
-media.clientCertificateUnsupported	ไม่สามารถสตรีมรูปแบบนี้จากเซิร์ฟเวอร์ที่ขอใบรับรองไคลเอนต์ ดาวน์โหลดไฟล์เพื่อเล่น
+media.clientCertificateUnsupported	ไม่สามารถสตรีมรูปแบบนี้จากเซิร์ฟเวอร์ที่ขอใบรับรองไคลเอนต์
+media.audioTrack	แทร็กเสียง
+media.subtitles	คำบรรยาย
+media.tracks	เสียงและคำบรรยาย
 clientCertificate.title	ใบรับรองไคลเอนต์
 clientCertificate.intro	เซิร์ฟเวอร์บางแห่งอนุญาตเฉพาะอุปกรณ์ที่แสดงใบรับรองไคลเอนต์ (mTLS) เลือกไฟล์ .p12 หรือ .pfx ที่คุณได้รับสำหรับเซิร์ฟเวอร์นี้
+clientCertificate.serverLabel	เซิร์ฟเวอร์
 clientCertificate.certificateLabel	ใบรับรอง
 clientCertificate.none	ไม่ได้ติดตั้งใบรับรอง
 clientCertificate.issuedBy	ออกโดย %@
@@ -1139,6 +1217,7 @@ clientCertificate.chooseFile	เลือกไฟล์
 clientCertificate.replace	แทนที่ใบรับรอง
 clientCertificate.remove	นำใบรับรองออก
 clientCertificate.install	ติดตั้ง
+clientCertificate.fileLabel	ไฟล์
 clientCertificate.passwordLabel	รหัสผ่านของไฟล์
 clientCertificate.passwordPrompt	รหัสผ่านที่ใช้ส่งออกไฟล์
 clientCertificate.chooseAnother	เลือกไฟล์อื่น
@@ -1196,6 +1275,7 @@ settings.uploadDefaultsWithoutAsking	อัปโหลดโดยไม่ถ�
 settings.uploadDefaultsFooter	รูปภาพและไฟล์ที่คุณแชร์ไปยัง NextExplorer จากแอปอื่นจะเริ่มต้นในโฟลเดอร์นี้ เมื่อเปิด “อัปโหลดโดยไม่ถาม” ไฟล์จะถูกอัปโหลดไปที่นั่นโดยตรง
 settings.uploadDefaultsClear	ถามทุกครั้ง
 common.change	เปลี่ยน
+common.add	เพิ่ม
 shareUpload.sessionUnreadable	NextExplorer ไม่สามารถอ่านการเข้าสู่ระบบของคุณบนอุปกรณ์เครื่องนี้ได้ เปิด NextExplorer หนึ่งครั้ง แล้วแชร์อีกครั้ง
 shareUpload.keepOpen	เปิดหน้านี้ไว้จนกว่าการเตรียมจะเสร็จสิ้น
 shareUpload.checking	กำลังตรวจสอบการเชื่อมต่อกับ %@…
@@ -1232,6 +1312,7 @@ serverSettings.featureOffUseSwitch	เปิดด้วยสวิตช์ด
 serverSettings.featureOffHowTo	หากต้องการเปิด ให้ตั้งค่า %@ แล้วรีสตาร์ตคอนเทนเนอร์
 trashSettings.environmentNote	ค่าเริ่มต้นมาจาก TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT และ TRASH_MAX_SIZE
 trashSettings.versionsEnvironmentNote	ค่าเริ่มต้นมาจาก VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE และ VERSIONS_SESSION_CHECKPOINT_MINUTES
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	รีเฟรช
 browse.actionAvailableOffline	ใช้งานแบบออฟไลน์ได้
 browse.actionKeepOffline	เก็บไว้ใช้ออฟไลน์
@@ -1274,8 +1355,8 @@ trash.title	ถังขยะ
 trash.searchPrompt	ค้นหาในถังขยะ
 trash.moveToTrash	ย้ายไปที่ถังขยะ
 trash.deletePermanently	ลบถาวร
-trash.deleteMessage#other	รายการจะไปที่ถังขยะ ซึ่งเก็บรายการที่ลบไว้ %lld วันเพื่อให้กู้คืนได้
-trash.deleteMessageGeneric	รายการจะไปที่ถังขยะ ซึ่งกู้คืนรายการที่ลบได้
+trash.deleteMessage#other	ถังขยะเก็บรายการที่ลบไว้ %lld วันเพื่อให้กู้คืนได้
+trash.deleteMessageGeneric	กู้คืนรายการที่ลบได้จากถังขยะ
 trash.deleteSomePermanent#other	มี %lld รายการที่ไปถังขยะไม่ได้และจะถูกลบถาวร
 trash.reasonDisabled	ถังขยะปิดอยู่
 trash.reasonOtherDevice	อยู่บนดิสก์คนละตัวกับถังขยะของวอลุ่ม
@@ -1369,6 +1450,7 @@ common.decrease	ลด
 common.increase	เพิ่ม
 common.moreInfo	ข้อมูลเพิ่มเติม
 common.retryFailed	ลองรายการที่ล้มเหลวอีกครั้ง
+common.filters	ตัวกรอง
 common.clearFinished	ล้างรายการที่เสร็จแล้ว
 versionedFiles.pathHeader	เส้นทาง
 versionedFiles.versionsHeader	เวอร์ชัน
@@ -1403,6 +1485,12 @@ requireSignIn.fiveMinutes	หลังจาก 5 นาที
 requireSignIn.keepOfflineFiles	เก็บไฟล์ออฟไลน์ไว้
 requireSignIn.keepOfflineFilesFooter	เมื่อปิด การล็อกจะลบไฟล์ออฟไลน์และโฟลเดอร์ที่แคชไว้ของบัญชีนี้ออกจากอุปกรณ์นี้ด้วย
 shareUpload.locked	NextExplorer ถูกล็อก เปิดแอป ลงชื่อเข้าใช้อีกครั้ง แล้วแชร์ใหม่
+shareUpload.deferredTitle	ไฟล์ขนาดใหญ่กำลังรออยู่
+shareUpload.deferredBody#other	เปิด NextExplorer เพื่ออัปโหลดไฟล์ขนาดใหญ่ %lld ไฟล์
+shareUpload.failureTooLarge#other	อัปโหลดไม่สำเร็จ %lld ไฟล์ การเชื่อมต่อเซิร์ฟเวอร์ของคุณไม่รับไฟล์ขนาดใหญ่เท่านี้ แชร์อีกครั้งแล้ว NextExplorer จะส่งเป็นส่วนๆ
+shareUpload.startedDeferred	บันทึกไว้สำหรับ NextExplorer แล้ว เปิดแอปเพื่ออัปโหลดไฟล์ขนาดใหญ่ของคุณ
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	กำหนดให้ลงชื่อเข้าใช้
 requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใช้
 
@@ -1410,11 +1498,14 @@ requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใ�
 emptyGuide.goToBrowse	ไปที่เรียกดู
 emptyGuide.favoritesTitle	โฟลเดอร์ที่อยู่ห่างแค่คลิกเดียว
 emptyGuide.favoritesTitleTouch	โฟลเดอร์ที่อยู่ห่างแค่แตะเดียว
+emptyGuide.favoritesTitleCard	เลือกโฟลเดอร์โปรดของคุณ
 emptyGuide.favoritesBody	คลิกขวาที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
 emptyGuide.favoritesBodyTouch	แตะค้างที่โฟลเดอร์ในเรียกดูแล้วเลือก “%1$@”\nโฟลเดอร์จะแสดงที่นี่ และ “%2$@” ให้ชื่อ สี และไอคอนของตัวเอง
 emptyGuide.sharedTitle	แชร์ด้วยลิงก์
+emptyGuide.sharedTitleCard	ยังไม่ได้แชร์อะไร
 emptyGuide.sharedBody	คลิกขวาที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
 emptyGuide.sharedBodyTouch	แตะค้างที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
+emptyGuide.sharedBodyCard	ลิงก์ที่คุณสร้างใน เรียกดู จะแสดงที่นี่ พร้อมผู้ที่เปิดได้
 emptyGuide.sharedWithMeTitle	ยังไม่มีใครแชร์อะไรกับคุณ
 emptyGuide.offlineTitle	เก็บไฟล์ไว้ใน Mac เครื่องนี้
 emptyGuide.offlineTitleDevice	เก็บไฟล์ไว้ในอุปกรณ์นี้
@@ -1475,6 +1566,11 @@ officeEditor.saving	กำลังบันทึก…
 officeEditor.saved	บันทึกการเปลี่ยนแปลงทั้งหมดแล้ว
 officeEditor.viewOnly	ดูอย่างเดียว
 browse.actionPreview	แสดงตัวอย่าง
+browse.actionRefreshSize	รีเฟรชขนาด
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	ล่าสุด
+browse.destinationPickerReplaceTitle	แทนที่ไฟล์ใด
+browse.progressDeleting	กำลังลบ…
 browse.searchInspectorTitle	ไม่ได้เลือกผลลัพธ์
 browse.searchInspectorTip	เลือกผลลัพธ์เพื่อดูว่าอยู่ที่ไหนและตรงกันอย่างไร
 fileInfo.rowMatched	ตรงกับ
@@ -1493,6 +1589,7 @@ emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เ
 emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
 emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
 emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้นอีก รายละเอียดด้านล่างจะช่วยผู้ดูแลเซิร์ฟเวอร์ได้
+emptyGuide.listFailedOtherBodyShort	ลองอีกครั้งในอีกสักครู่
 emptyGuide.showDetails	แสดงรายละเอียด
 emptyGuide.hideDetails	ซ่อนรายละเอียด
 emptyGuide.noConnection	ไม่มีการเชื่อมต่อ
@@ -1534,6 +1631,7 @@ settings.serverFeatureFolderSizes	ขนาดโฟลเดอร์
 settings.serverOlderNote	เซิร์ฟเวอร์นี้เก่ากว่าที่แอปคาดไว้
 excludedPaths.newPath	เพิ่มเส้นทางใหม่
 common.defaultValue	ค่าเริ่มต้น: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#other	อีก %lld บัญชี
 browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
 browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์
@@ -1550,3 +1648,23 @@ browse.launchFolderInfoTitle	โฟลเดอร์หลัก
 browse.launchFolderInfoMessage	โฟลเดอร์นี้จะเปิดเมื่อคุณเปิดแอป หากต้องการเปลี่ยน ให้เลือกเปิดเมื่อเริ่มต้นในเมนูเพิ่มเติมของโฟลเดอร์อื่น
 settings.toggleShowExtensionWhenRenaming	แสดงนามสกุลเมื่อเปลี่ยนชื่อ
 settings.toggleShowExtensionWhenRenamingInfo	ช่องเปลี่ยนชื่อจะซ่อนนามสกุลไฟล์ เช่น .pdf และใส่กลับให้เมื่อบันทึก เพื่อไม่ให้การเปลี่ยนชื่อทำให้ชนิดของไฟล์เปลี่ยนโดยไม่ตั้งใจ เปิดตัวเลือกนี้เพื่อดูและแก้ไขนามสกุล
+settings.toggleShowExtensionWhenRenamingHint	เมื่อปิดอยู่ การเปลี่ยนชื่อจะไม่เปลี่ยนประเภทไฟล์โดยไม่ตั้งใจ
+settings.brandingNameAndLogo	ชื่อและโลโก้
+settings.serverFeaturesHeader	คุณสมบัติ
+settings.storageFootnoteDevice	การล้างแคชมีผลกับอุปกรณ์นี้เท่านั้น ไม่มีสิ่งใดบนเซิร์ฟเวอร์เปลี่ยนแปลง
+settings.sectionPasting	การวาง
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	สลับบัญชีหรือไม่
+settings.switchAccountMessage	สลับไปยัง %1$@ บน %2$@ หรือไม่
+serverTools.unavailable	เครื่องมือเซิร์ฟเวอร์ใช้ได้เฉพาะผู้ดูแลระบบเท่านั้น
+serverTools.navigationTitle	เครื่องมือเซิร์ฟเวอร์
+serverTools.subtitle	โปรแกรมเสริมที่เซิร์ฟเวอร์ใช้สำหรับภาพย่อ การค้นหา และไฟล์บีบอัด
+serverTools.installed	ติดตั้งแล้ว
+serverTools.missing	ไม่พบ
+serverTools.notUsed	ไม่ได้ใช้
+serverTools.package	แพ็คเกจ: %@
+serverTools.missingFormats	เปิดไม่ได้: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 

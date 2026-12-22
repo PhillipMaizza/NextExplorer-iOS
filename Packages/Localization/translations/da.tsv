@@ -40,9 +40,10 @@ select.selectAll	Vælg alle
 select.deselectAll	Fravælg alle
 select.listView	Listevisning
 select.gridView	Gittervisning
-emptyState.folderEmpty	Denne mappe er tom.
+emptyState.folderEmpty	Denne mappe er tom
+emptyState.folderEmptyBody	Tilføj fotos, dokumenter, videoer eller andet, du vil gemme her.
 emptyState.loadFailed	Serveren kunne ikke nås.
-emptyState.noSearchMatches	Ingen resultater for “%@”.
+emptyState.noSearchMatches	Ingen resultater for “%@”
 accessMode.readonly	Skrivebeskyttet
 accessMode.readwrite	Læse og skrive
 shareTarget.anyone	Alle med linket
@@ -106,7 +107,7 @@ browse.deleteMessage	Dette kan ikke fortrydes.
 browse.deleteLinkedSharesOne	Dette fjerner også 1 delingslink, der peger hertil.
 browse.deleteLinkedSharesMany	Dette fjerner også %lld delingslinks, der peger hertil.
 browse.deleteLinkedSharesUnavailable	Delingslinks, der peger hertil, kunne ikke kontrolleres. Eksisterende links holder op med at virke.
-browse.searchNoMatchesInFolder	Ingen resultater for “%@”.
+browse.searchNoMatchesInFolder	Ingen resultater for “%@”
 browse.searchEverywhere	Søg overalt
 browse.searchFailed	Søgningen mislykkedes. Tjek din forbindelse, og prøv igen.
 browse.progressExtracting	Udpakker…
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	Flyt til
 browse.destinationPickerConfirmMove	Flyt hertil
 browse.destinationPickerCopyTitle	Kopiér til
 browse.destinationPickerConfirmCopy	Kopiér hertil
+browse.destinationPickerInside	I %@
 browse.actionMoveTo	Flyt til
-browse.actionCopyTo	Kopiér til
+browse.actionCopyTo	Kopiér til mappe
 browse.destinationPickerNoFolders	Ingen mapper her
 browse.destinationPickerLoadFailed	Mapperne kunne ikke indlæses.
 browse.destinationPickerMoveItems#one	Flyt %lld emne
@@ -154,7 +156,9 @@ browse.transferMovedWithSkipped#other	%1$lld emner flyttet, %2$lld sprunget over
 browse.transferCopiedWithSkipped#one	%1$lld emne kopieret, %2$lld sprunget over
 browse.transferCopiedWithSkipped#other	%1$lld emner kopieret, %2$lld sprunget over
 browse.transferConflictTitle	Erstat emner?
-browse.transferConflictMessageOne	"%@" findes allerede i denne mappe.
+browse.transferConflictTitleOne	Erstat “%@”?
+browse.transferConflictMessageOne	“%@” findes allerede i denne mappe.
+browse.transferConflictMessageNamed	Det findes allerede i denne mappe.
 browse.transferConflictMessageMany	%lld emner findes allerede i denne mappe.
 browse.transferConflictReplace	Erstat
 browse.transferConflictKeepBoth	Behold begge
@@ -208,11 +212,13 @@ uploads.cameraDeniedTitle	Adgang til kamera påkrævet
 uploads.cameraDeniedMessage	Tillad adgang til kameraet i Indstillinger for at tage et foto eller en video.
 uploads.destinationTitle	Upload til
 uploads.destinationConfirm	Upload her
+uploads.reviewPickFolderHint	Vælg en mappe, som filerne skal uploades til.
+uploads.destinationRootNotice	Filer kan ikke uploades til rodmappen. Åbn en mappe at uploade til.
 uploads.reviewTitleOne	Upload 1 fil
 uploads.reviewTitleMany	Upload %lld filer
 uploads.reviewSameName	Samme navn
 uploads.reviewSameNameNote	Nogle filer har samme navn. Omdøb eller fjern en af dem.
-uploads.reviewSectionPath	Sti
+uploads.reviewSectionPath	Mappe
 uploads.reviewTotal	I alt %@
 uploads.reviewChooseFolder	Vælg en mappe
 uploads.reviewUploadButton	Upload
@@ -236,6 +242,8 @@ uploads.completeMany	%lld filer uploadet
 uploads.failedGeneric	Filen kunne ikke uploades.
 uploads.clear	Ryd
 uploads.emptyList	Ingen uploads endnu.
+uploads.emptyTitle	Ingen uploads endnu
+uploads.emptyHint	Filer, du uploader, vises her med status.
 uploads.cancelAll	Annuller alle uploads
 shared.navigationTitle	Delt
 shared.segmentByMe	Af mig
@@ -322,6 +330,7 @@ shared.metaSharedBy	Delt af
 shared.metaSharedWith	Delt med
 shared.anyoneWithLink	Alle med linket
 shared.actionShareLink	Delingslink
+shared.moreRecipients	+%lld
 shared.copiedShareLink	Delingslink kopieret
 shared.copiedFolderZip	Link til mappens ZIP kopieret
 shared.copiedDirectFile	Direkte fillink kopieret
@@ -394,6 +403,7 @@ uploadSettings.chunkedEnable	Aktivér opdelte uploads
 uploadSettings.chunkedEnableHelp	Bruger TUS til at sende store filer i flere mindre forespørgsler.
 uploadSettings.chunkSize	Bloktørrelse
 uploadSettings.chunkSizeHelp	Maksimal størrelse på hver uploadforespørgsel. Hold den under grænsen på din reverse proxy. Mindre blokke giver jævnere fremdrift.
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Automatisk skift til opdelt
 uploadSettings.autoFallbackHelp	Hvis en direkte upload mislykkes, fordi en reverse proxy afviser størrelsen, skiftes der automatisk til opdelte uploads.
 uploadSettings.unavailable	Indstillinger for upload er kun tilgængelige for administratorer.
@@ -406,6 +416,7 @@ ffmpegSettings.invalid	Begge stier skal være absolutte containerstier, der begy
 ffmpegSettings.defaultHelp	Lad en sti stå tom for at bruge FFMPEG_PATH eller FFPROBE_PATH fra miljøet og derefter den medfølgende programfil. Ændringer træder i kraft med det samme.
 ffmpegSettings.unavailable	Indstillinger for FFmpeg er kun tilgængelige for administratorer.
 ffmpegSettings.saveButton	Gem ændringer
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Fundet %@
 searchIndexSettings.navigationTitle	Søgeindeks
 searchIndexSettings.subtitle	Udeluk stier fra indeksering af indhold.
@@ -415,6 +426,7 @@ searchIndexSettings.locked	Angivet af %@ i miljøet, så det bestemmes dér og i
 searchIndexSettings.environment	Udelukkelser fra miljøet
 searchIndexSettings.additional	Yderligere udelukkelser
 searchIndexSettings.none	Ingen sti konfigureret
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Tilføj
 searchIndexSettings.unavailable	Indstillinger for søgeindeks er kun tilgængelige for administratorer.
 searchIndexSettings.saveButton	Gem ændringer
@@ -430,6 +442,7 @@ folderSizeSettings.locked	Angivet af %@ i miljøet, så det bestemmes dér og ik
 folderSizeSettings.environment	Udelukkelser fra miljøet
 folderSizeSettings.additional	Yderligere udelukkelser
 folderSizeSettings.none	Ingen stier konfigureret
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Tilføj
 folderSizeSettings.unavailable	Indstillinger for mappestørrelser er kun tilgængelige for administratorer.
 folderSizeSettings.saveButton	Gem ændringer
@@ -529,16 +542,16 @@ trashSettings.verifyOk	Hvert drevs papirkurv er konsistent.
 trashSettings.verifyIssues	Problemer fundet: %lld
 trashSettings.zoneProblems	Problemer: %lld
 trashSettings.journalHeader	Journal
-trashSettings.eventEvicted	"%@" fjernet før udløb af opbevaringstiden for at frigøre plads
-trashSettings.eventAdopted	"%@" blev gendannet efter en afbrydelse
-trashSettings.eventLost	Indholdet manglede for "%@"
-trashSettings.eventFailed	"%@" kunne ikke fjernes
+trashSettings.eventEvicted	“%@” fjernet før udløb af opbevaringstiden for at frigøre plads
+trashSettings.eventAdopted	“%@” blev gendannet efter en afbrydelse
+trashSettings.eventLost	Indholdet manglede for “%@”
+trashSettings.eventFailed	“%@” kunne ikke fjernes
 trashSettings.eventBreaker	For mange emner mangler på én gang: intet blev ændret
-trashSettings.eventForgotten	"%@" blev glemt af en administrator
-trashSettings.eventVersionEvicted	En version af "%@" blev fjernet for at frigøre plads
+trashSettings.eventForgotten	“%@” blev glemt af en administrator
+trashSettings.eventVersionEvicted	En version af “%@” blev fjernet for at frigøre plads
 trashSettings.eventVersionFailed	En version kunne ikke fjernes
 trashSettings.eventVersionLost	Indholdet manglede for en version
-trashSettings.eventVersionTooLarge	"%@" er større end hele pladsen: det, den erstattede, blev ikke bevaret
+trashSettings.eventVersionTooLarge	“%@” er større end hele pladsen: det, den erstattede, blev ikke bevaret
 trashSettings.eventVersionsBreaker	For mange versioner mangler på én gang: intet blev ændret
 versionedFiles.navigationTitle	Filversioner
 versionedFiles.subtitle	Alle filer, der har en historik, uanset hvor de er. Viser stier fra alle områder, også personlige mapper, og er derfor kun for administratorer.
@@ -569,7 +582,7 @@ versionedFiles.versionBy	Af %@
 versionedFiles.deleteSelectedNone	Slet valgte
 versionedFiles.deleteSelected	Slet valgte (%lld)
 versionedFiles.deleteAll	Slet alle versioner
-versionedFiles.confirmAllTitle	Slet alle versioner af "%@"?
+versionedFiles.confirmAllTitle	Slet alle versioner af “%@”?
 versionedFiles.confirmSomeTitle	Slet de valgte versioner (%lld)?
 versionedFiles.confirmMessage	Slettede versioner kan ikke gendannes.
 versionedFiles.confirmDelete	Slet
@@ -579,20 +592,29 @@ versionedFiles.pageRange	%1$lld til %2$lld af %3$lld
 accessRules.navigationTitle	Adgangsregler for mapper
 accessRules.subtitle	Tilsidesæt læse- og skriveadgang for bestemte stier.
 accessRules.addRule	Tilføj regel
+accessRules.errorPath	“%@” er ikke stien til en mappe i et drev.
 accessRules.empty	Ingen adgangsregler konfigureret.
 accessRules.emptyHint	Tilføj en regel for at tilsidesætte adgangen til en sti.
 accessRules.pathLabel	Sti
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Anvend på undermapper
 accessRules.permissionReadWrite	Læse og skrive
 accessRules.permissionReadOnly	Skrivebeskyttet
 accessRules.permissionHidden	Skjult
 accessRules.remove	Fjern
+accessRules.removeMessage	Den normale adgang gælder igen for “%@”.
+accessRules.removeTitle	Fjern denne regel?
+accessRules.onlyThisFolder	Kun denne mappe
+accessRules.withSubfolders	Med undermapper
+accessRules.removeRule	Fjern regel
+accessRules.newRule	Ny regel
 accessRules.unavailable	Adgangsregler er kun tilgængelige for administratorer.
 accessRules.saveButton	Gem ændringer
 settings.changesSaved	Ændringer gemt
 settings.rowThumbnails	Miniaturer
 settings.rowAccessRules	Adgangsregler for mapper
 settings.navigationTitle	Indstillinger
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Generelt
 settings.sectionDisplay	Visning
 settings.sectionStorage	Lagring
@@ -660,6 +682,7 @@ serverDetails.changeLogo	Skift symbol
 serverDetails.takePhoto	Tag foto
 serverDetails.chooseFromGallery	Upload fra Galleri
 serverDetails.nameLabel	Servernavn
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Servernavnet må ikke være tomt.
 serverDetails.urlLabel	Server-URL
 serverDetails.urlFootnote	Adressen, hvor din NextExplorer-instans er installeret. Hvis du vil ændre den, skal du logge ud og tilføje serveren igen.
@@ -672,6 +695,7 @@ fileInfo.navigationTitleFolder	Mappe
 fileInfo.rowKind	Art
 fileInfo.rowSize	Størrelse
 fileInfo.rowLocation	Placering
+fileInfo.rowCoordinates	Koordinater
 fileInfo.rowDateModified	Ændringsdato
 fileInfo.rowDateCreated	Oprettelsesdato
 fileInfo.rowContains	Indeholder
@@ -690,6 +714,7 @@ fileInfo.rowDateTaken	Optagelsesdato
 fileInfo.rowDuration	Varighed
 fileInfo.partialScan	Der blev talt ved en delvis scanning: denne mappe er meget stor.
 permissions.title	Tilladelser
+permissions.errorAccountName	Brug kun bogstaver, tal, “.”, “-” og “_”, og begynd med et bogstav, et tal eller “_”.
 permissions.titleFor	Tilladelser for “%@”
 permissions.sectionMode	Tilstand
 permissions.numericLabel	Numerisk
@@ -708,7 +733,8 @@ permissions.rightExecute	Udføre
 permissions.rightOpen	Åbn
 permissions.rightRun	Kør
 permissions.scopeEveryone	Alle
-archive.emptyFolder	Denne mappe er tom.
+archive.emptyFolder	Denne mappe er tom
+archive.emptyArchive	Dette arkiv er tomt.
 archive.unreadable	Dette arkiv er tomt eller kan ikke læses.
 archive.openFailed	Filen kunne ikke åbnes.
 archive.openArchiveFailed	Arkivet kunne ikke åbnes.
@@ -717,6 +743,9 @@ archive.passwordProtected	Dette arkiv er beskyttet med en adgangskode.
 archive.tooManyEntries	Dette arkiv indeholder for mange emner til at blive åbnet.
 archive.entryEncrypted	Denne fil er krypteret og kan ikke vises.
 gallery.loadFailed	Billedet kunne ikke indlæses.
+gallery.passwordProtected	Dette dokument er beskyttet med adgangskode.
+gallery.passwordPlaceholder	Adgangskode
+gallery.passwordInvalid	Forkert adgangskode.
 gallery.loadFailedTitle	Kunne ikke indlæse %@
 gallery.decodeFailed	Filen kan være beskadiget eller i et format, denne Mac ikke kan læse.
 gallery.checkConnection	Tjek forbindelsen, og prøv igen.
@@ -730,6 +759,7 @@ userManagement.searchPrompt	Søg efter brugere
 userManagement.createUser	Opret bruger
 userManagement.badgeAdmin	Administrator
 userManagement.emptyList	Ingen brugere endnu.
+userManagement.clearSearch	Ryd søgning
 userManagement.noSearchMatches	Ingen brugere matcher “%@”.
 userManagement.sortType	Type
 userManagement.sortName	Navn
@@ -739,6 +769,7 @@ userManagement.tabSecurity	Sikkerhed
 userManagement.tabVolumes	Drev
 userManagement.createNavigationTitle	Opret bruger
 userManagement.createEmailField	E-mail
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Brugernavn (valgfrit)
 userManagement.createUsernamePlaceholder	Udledt af e-mail
 userManagement.createPasswordPlaceholder	Mindst %lld tegn
@@ -755,6 +786,9 @@ userManagement.setPasswordSetIntro	Giv %@ en lokal adgangskode, så vedkommende 
 userManagement.toastProfileUpdated	Profil opdateret
 userManagement.toastAdminGranted	Administratoradgang givet
 userManagement.toastUserRemoved	Bruger fjernet
+userManagement.toastUnlocked	Kontoen er låst op
+userManagement.toastTwoFactorReset	Totrinsgodkendelse nulstillet
+userManagement.toastPasskeysRemoved	Adgangsnøgler fjernet
 userManagement.toastUserCreated	Bruger oprettet
 userManagement.toastPasswordUpdated	Adgangskode opdateret
 userManagement.toastVolumeSaved	Drev gemt
@@ -762,6 +796,8 @@ userManagement.toastVolumeRemoved	Drev fjernet
 userManagement.errorEmailRequired	E-mail er påkrævet.
 userManagement.errorEmailInvalid	Indtast en gyldig e-mailadresse.
 userManagement.errorUsernameRequired	Brugernavn er påkrævet.
+userManagement.errorUsernameTaken	Dette brugernavn er allerede i brug.
+userManagement.errorEmailTaken	Denne e-mail er allerede i brug.
 userManagement.errorPasswordTooShort	Brug mindst %lld tegn.
 userDetail.fallbackName	Bruger
 userDetail.sectionGeneralInfo	Generelle oplysninger
@@ -774,6 +810,7 @@ userDetail.profileDisplayNamePlaceholder	Visningsnavn
 userDetail.profileUsernameField	Brugernavn
 userDetail.profileUsernamePlaceholder	Brugernavn
 userDetail.profileEmailField	E-mail
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Gem ændringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Fuld kontrol over filer, delinger og brugere.
@@ -792,6 +829,9 @@ userDetail.dangerZoneRemoveUser	Fjern bruger
 userDetail.volumesNone	Ingen drev tildelt.
 userDetail.volumesNoneSubtitle	Denne bruger kan kun se det delte standardområde.
 userDetail.volumesAssign	Tildel drev
+userDetail.volumeErrorLabelTaken	Denne bruger har allerede et drev med dette navn.
+userDetail.volumeErrorPathTaken	Denne mappe er allerede tildelt denne bruger.
+userDetail.volumeErrorReservedLabel	Serveren beholder “%@” til sig selv. Vælg et andet navn.
 userDetail.volumesFootnote	Drev giver en bruger adgang til en mappe uden for det delte standardområde. Fjernelse af et drev sletter aldrig filer.
 userDetail.volumeEditAccessibility	Rediger %@
 userDetail.volumeRemoveAccessibility	Fjern %@
@@ -799,6 +839,20 @@ userDetail.removeVolumeTitle	Fjern drev?
 userDetail.removeVolumeMessage	%@ er ikke længere tildelt denne bruger. Selve mappen berøres ikke.
 userDetail.removeUserTitle	Fjern bruger?
 userDetail.removeUserMessage	%@ mister straks adgang. Vedkommendes filer på serveren slettes ikke.
+userDetail.sectionAccountRecovery	Kontogendannelse
+userDetail.lockTitle	Login-lås
+userDetail.lockedUntil	Låst efter for mange mislykkede loginforsøg indtil %@.
+userDetail.lockRelease	Lås op
+userDetail.twoFactorTitle	Totrinsgodkendelse
+userDetail.twoFactorOn	Til. Nulstil den, hvis brugeren har mistet sin enhed og sine gendannelseskoder.
+userDetail.twoFactorReset	Nulstil
+userDetail.passkeysTitle	Adgangsnøgler
+userDetail.passkeysSubtitle	Fjerner alle adgangsnøgler. Brugeren logger ind med sin adgangskode og kan derefter tilføje en ny adgangsnøgle.
+userDetail.passkeysRemove	Fjern alle
+userDetail.resetTwoFactorTitle	Nulstil totrinsgodkendelse?
+userDetail.resetTwoFactorMessage	%@ kan logge ind uden et ekstra trin, indtil det konfigureres igen.
+userDetail.resetPasskeysTitle	Fjern adgangsnøgler?
+userDetail.resetPasskeysMessage	Alle adgangsnøgler for %@ fjernes. Brugeren logger ind med sin adgangskode.
 userDetail.grantAdminTitle	Giv administratoradgang?
 userDetail.grantAdminMessage	%@ bliver administrator med fuld kontrol over filer, delinger og brugere. Administratorer kan ikke nedgraderes fra appen.
 userDetail.volumeSheetLabelField	Etiket
@@ -834,6 +888,10 @@ login.serverInfoNeedCertificateDetail	Kun hvis de siger, at serveren kræver det
 login.serverInfoTitle	Hvad er en server?
 login.serverInfoBody	NextExplorer forbinder til din egen NextExplorer-server. En administrator driver serveren, opretter konti og deler dens webadresse med dig. Indtast adressen for at logge ind.\n\nIngen server endnu? Opsætningsguiden viser, hvordan du hoster en.
 login.serverInfoGuide	Åbn opsætningsguiden
+login.serverInfoSetupTitle	Konfigurer min egen
+login.serverInfoAdminTitle	Nogen har konfigureret den for mig
+login.serverInfoAdminBody	Bed om serverens webadresse og din konto, og indtast dem her.
+login.serverInfoBack	Tilbage til log ind
 login.testConnection	Test forbindelse
 login.identifierField	E-mail eller brugernavn
 login.passwordField	Adgangskode
@@ -916,6 +974,7 @@ apiTokens.fieldAccess	Adgang
 apiTokens.fieldExpiry	Udløber
 apiTokens.fieldLastUsed	Sidst brugt
 apiTokens.fieldCreated	Oprettet
+apiTokens.fieldStatus	Status
 apiTokens.expiry30	Om 30 dage
 apiTokens.expiry90	Om 90 dage
 apiTokens.expiryYear	Om 1 år
@@ -932,7 +991,7 @@ apiTokens.issuedDone	Jeg har kopieret det
 apiTokens.renameTitle	Omdøb token
 apiTokens.renameSave	Gem
 apiTokens.revokeTitle	Tilbagekald token?
-apiTokens.revokeMessage	Alt, der bruger "%@", holder straks op med at virke. Dette kan ikke fortrydes.
+apiTokens.revokeMessage	Alt, der bruger “%@”, holder straks op med at virke. Dette kan ikke fortrydes.
 apiTokens.revokeConfirm	Tilbagekald
 login.portHint	Tilføj en port (f.eks. :3000). De fleste homelab-servere lytter ikke på den almindelige port 80.
 login.errorInvalidServer	Indtast en gyldig serveradresse.
@@ -971,6 +1030,7 @@ browse.searchShowMore	Vis mere
 browse.searchMatchedByName	Navn
 browse.searchMatchedByContent	Indhold
 browse.searchMatchedByBoth	Navn og indhold
+browse.searchFoundInLine	Fundet i linje %1$lld: “%2$@”
 createShare.errorPasswordRequired	Indtast en adgangskode, eller slå adgangskodebeskyttelse fra.
 login.errorServer	Serveren stødte på et problem (fejl %lld). Prøv igen senere.
 filter.all	Alle typer
@@ -1007,7 +1067,7 @@ offline.downloadingName	Henter %@
 offline.progressCount	%lld af %lld filer
 offline.downloadFailed	Offline-hentningen kunne ikke gennemføres.
 offline.selectionTitle	Hent til offline
-offline.selectionEmpty	Denne mappe er tom.
+offline.selectionEmpty	Denne mappe er tom
 offline.selectionLoadFailed	Denne mappe kunne ikke indlæses.
 offline.selectionEstimate	Anslået download
 offline.selectionDownload	Hent
@@ -1017,6 +1077,7 @@ offline.badgeAvailable	Tilgængelig offline
 offline.manageRow	Administrer offlinefiler
 offline.manageTitle	Offlinefiler
 offline.manageEmpty	Intet er hentet til offline brug.
+offline.manageEmptyTitle	Intet hentet endnu
 offline.preferOfflineToggle	Afspil hentede kopier
 offline.preferOfflineSubtitle	Brug en hentet video i stedet for streaming, når den er tilgængelig.
 offline.tunnelSpeedNote	At nå din server via en fjerntunnel kan gøre downloads langsommere. Til store filer skal du oprette forbindelse til samme netværk og bruge serverens lokale adresse.
@@ -1056,6 +1117,8 @@ browse.today	I dag
 browse.yesterday	I går
 downloadQueue.navigationTitle	Downloadkø
 downloadQueue.emptyList	Ingen downloads i gang.
+downloadQueue.emptyTitle	Ingen downloads endnu
+downloadQueue.emptyHint	Filer, du downloader, vises her med status.
 downloadQueue.statusSaved	Gemt
 downloadQueue.cancelAll	Annuller alle downloads
 downloadQueue.barFailedOne	1 download mislykkedes
@@ -1107,6 +1170,9 @@ fileInfo.newLink	Nyt link
 fileInfo.versionCurrent	Aktuel
 fileInfo.quickFavorite	Favorit
 fileInfo.versionActions	Versionshandlinger
+fileInfo.versionViewText	Vis tekst
+fileInfo.versionTextTruncated	Viser den første del af denne version.
+fileInfo.versionReplaced	%@ er erstattet.
 fileInfo.versionDownload	Hent
 fileInfo.versionSaveCopy	Gem som kopi
 fileInfo.versionRename	Omdøb
@@ -1117,6 +1183,9 @@ fileInfo.versionUnpin	Stop med at beholde denne version
 fileInfo.versionKept	Beholdt
 fileInfo.versionDelete	Slet
 fileInfo.versionRestored	En tidligere version af %@ er gendannet.
+fileInfo.versionReplace	Erstat en anden fil
+fileInfo.replaceTitle	Erstat denne fil?
+fileInfo.replaceMessage	%1$@ erstattes med versionen fra %2$@. Det nuværende indhold gemmes som en version.
 fileInfo.deleteTitle	Slet denne version?
 fileInfo.deleteAll	Slet alle versioner
 fileInfo.deleteAllTitle	Slet alle versioner?
@@ -1125,6 +1194,7 @@ macSettings.choose	Vælg
 menu.forward	Frem
 menu.goToFolder	Gå til mappe
 menu.goToFolderTitle	Gå til mappen:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Kopiér sti
 menu.recentFolders	Seneste mapper
 menu.clearRecent	Ryd menu
@@ -1137,13 +1207,21 @@ menu.quitTransfersMessage	Uploads eller downloads er stadig i gang. Hvis du afsl
 menu.quitTransfersConfirm	Afslut
 menu.toggleSidebar	Vis eller skjul indholdsoversigt
 menu.hideInspector	Skjul inspektør
+menu.newFolder	Opret mappe
+menu.newFile	Opret fil
+menu.getInfo	Vis info
+menu.selectAll	Vælg alle
 media.play	Afspil
 media.pause	Pause
 media.position	Afspilningsposition
 media.positionValue	%1$@ af %2$@
-media.clientCertificateUnsupported	Dette format kan ikke streames fra en server, der kræver et klientcertifikat. Hent filen for at afspille den.
+media.clientCertificateUnsupported	Dette format kan ikke streames fra en server, der kræver et klientcertifikat.
+media.audioTrack	Lydspor
+media.subtitles	Undertekster
+media.tracks	Lyd og undertekster
 clientCertificate.title	Klientcertifikat
 clientCertificate.intro	Nogle servere lukker kun enheder ind, der fremviser et klientcertifikat (mTLS). Vælg den .p12- eller .pfx-fil, du har fået til denne server.
+clientCertificate.serverLabel	Server
 clientCertificate.certificateLabel	Certifikat
 clientCertificate.none	Intet certifikat installeret
 clientCertificate.issuedBy	Udstedt af %@
@@ -1153,6 +1231,7 @@ clientCertificate.chooseFile	Vælg fil
 clientCertificate.replace	Erstat certifikat
 clientCertificate.remove	Fjern certifikat
 clientCertificate.install	Installér
+clientCertificate.fileLabel	Fil
 clientCertificate.passwordLabel	Filens adgangskode
 clientCertificate.passwordPrompt	Den adgangskode, filen blev eksporteret med
 clientCertificate.chooseAnother	Vælg en anden fil
@@ -1216,6 +1295,7 @@ settings.uploadDefaultsWithoutAsking	Upload uden at spørge
 settings.uploadDefaultsFooter	Fotos og filer, du deler til NextExplorer fra andre apps, starter i denne mappe. Når Upload uden at spørge er slået til, uploades de direkte dertil.
 settings.uploadDefaultsClear	Spørg hver gang
 common.change	Skift
+common.add	Tilføj
 shareUpload.sessionUnreadable	NextExplorer kunne ikke læse dit login på denne enhed. Åbn NextExplorer én gang, og del derefter igen.
 shareUpload.keepOpen	Hold denne åben, indtil forberedelsen er færdig.
 shareUpload.checking	Tjekker forbindelsen til %@…
@@ -1252,6 +1332,7 @@ serverSettings.featureOffUseSwitch	Slå den til med kontakten ovenfor.
 serverSettings.featureOffHowTo	For at slå den til skal du angive %@ og genstarte containeren.
 trashSettings.environmentNote	Standardværdierne kommer fra TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT og TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Standardværdierne kommer fra VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE og VERSIONS_SESSION_CHECKPOINT_MINUTES.
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Opdater
 browse.actionAvailableOffline	Tilgængelig offline
 browse.actionKeepOffline	Behold offline
@@ -1294,9 +1375,9 @@ trash.title	Papirkurv
 trash.searchPrompt	Søg i papirkurven
 trash.moveToTrash	Flyt til papirkurven
 trash.deletePermanently	Slet permanent
-trash.deleteMessage#one	Det havner i papirkurven, som gemmer slettede emner i %lld dag, så de kan gendannes.
-trash.deleteMessage#other	Det havner i papirkurven, som gemmer slettede emner i %lld dage, så de kan gendannes.
-trash.deleteMessageGeneric	Det havner i papirkurven, hvorfra slettede emner kan gendannes.
+trash.deleteMessage#one	Papirkurven gemmer slettede emner i %lld dag, så de kan gendannes.
+trash.deleteMessage#other	Papirkurven gemmer slettede emner i %lld dage, så de kan gendannes.
+trash.deleteMessageGeneric	Slettede emner kan gendannes fra papirkurven.
 trash.deleteSomePermanent#one	%lld af dem kan ikke komme i papirkurven og slettes permanent.
 trash.deleteSomePermanent#other	%lld af dem kan ikke komme i papirkurven og slettes permanent.
 trash.reasonDisabled	Papirkurven er slået fra.
@@ -1377,7 +1458,7 @@ trash.sharesDropped#one	%lld delingslink slettet
 trash.sharesDropped#other	%lld delingslinks slettet
 trash.loadFailed	Papirkurven kunne ikke indlæses.
 trash.folderLoadFailed	Mappen kunne ikke åbnes.
-trash.folderEmpty	Mappen er tom.
+trash.folderEmpty	Mappen er tom
 trash.restoring	Gendanner…
 trash.columnOriginalLocation	Oprindelig placering
 trash.columnDeletedBy	Slettet af
@@ -1405,6 +1486,7 @@ common.decrease	Formindsk
 common.increase	Forøg
 common.moreInfo	Flere oplysninger
 common.retryFailed	Prøv mislykkede igen
+common.filters	Filtre
 common.clearFinished	Ryd færdige
 versionedFiles.pathHeader	Sti
 versionedFiles.versionsHeader	Versioner
@@ -1441,6 +1523,14 @@ requireSignIn.fiveMinutes	Efter 5 minutter
 requireSignIn.keepOfflineFiles	Behold offlinefiler
 requireSignIn.keepOfflineFilesFooter	Når det er slået fra, fjerner låsning også denne kontos offlinefiler og cachelagrede mapper fra denne enhed.
 shareUpload.locked	NextExplorer er låst. Åbn appen, log ind igen, og del derefter igen.
+shareUpload.deferredTitle	Store filer venter
+shareUpload.deferredBody#one	Åbn NextExplorer for at uploade %lld stor fil.
+shareUpload.deferredBody#other	Åbn NextExplorer for at uploade %lld store filer.
+shareUpload.failureTooLarge#one	%lld fil blev ikke uploadet. Din serverforbindelse afviser så store filer. Del den igen, så sender NextExplorer den i dele.
+shareUpload.failureTooLarge#other	%lld filer blev ikke uploadet. Din serverforbindelse afviser så store filer. Del dem igen, så sender NextExplorer dem i dele.
+shareUpload.startedDeferred	Gemt til NextExplorer. Åbn appen for at uploade dine store filer.
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	Kræv login
 requireSignIn.toggle	Kræv login
 
@@ -1448,11 +1538,14 @@ requireSignIn.toggle	Kræv login
 emptyGuide.goToBrowse	Gå til Gennemse
 emptyGuide.favoritesTitle	Mapper et klik væk
 emptyGuide.favoritesTitleTouch	Mapper et tryk væk
+emptyGuide.favoritesTitleCard	Vælg dine favoritmapper
 emptyGuide.favoritesBody	Højreklik på en mappe i Gennemse, og vælg “%1$@”.\nDen vises her, og med “%2$@” giver du den sit eget navn, farve og symbol.
 emptyGuide.favoritesBodyTouch	Hold fingeren på en mappe i Gennemse, og vælg “%1$@”.\nDen vises her, og med “%2$@” giver du den sit eget navn, farve og symbol.
 emptyGuide.sharedTitle	Del med et link
+emptyGuide.sharedTitleCard	Intet delt endnu
 emptyGuide.sharedBody	Højreklik på en fil eller mappe i Gennemse, og vælg “%@”.\nLinket vises her, med hvem der kan åbne det og indtil hvornår.
 emptyGuide.sharedBodyTouch	Hold fingeren på en fil eller mappe i Gennemse, og vælg “%@”.\nLinket vises her, med hvem der kan åbne det og indtil hvornår.
+emptyGuide.sharedBodyCard	Links, du opretter i Gennemse, vises her sammen med, hvem der kan åbne dem.
 emptyGuide.sharedWithMeTitle	Intet er delt med dig endnu
 emptyGuide.offlineTitle	Behold filer på denne Mac
 emptyGuide.offlineTitleDevice	Behold filer på denne enhed
@@ -1513,6 +1606,11 @@ officeEditor.saving	Gemmer…
 officeEditor.saved	Alle ændringer er gemt
 officeEditor.viewOnly	Kun visning
 browse.actionPreview	Eksempel
+browse.actionRefreshSize	Opdater størrelse
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	Seneste
+browse.destinationPickerReplaceTitle	Hvilken fil skal erstattes?
+browse.progressDeleting	Sletter…
 browse.searchInspectorTitle	Intet resultat valgt
 browse.searchInspectorTip	Vælg et resultat for at se, hvor det ligger, og hvordan det matchede.
 fileInfo.rowMatched	Match
@@ -1531,6 +1629,7 @@ emptyGuide.listFailedNoAccessTitle	Du har ikke adgang
 emptyGuide.listFailedNoAccessBody	Bed serverens administrator om at give din konto adgang.
 emptyGuide.listFailedOtherTitle	Kunne ikke indlæse listen
 emptyGuide.listFailedOtherBody	Prøv igen om lidt. Hvis det bliver ved, kan detaljerne herunder hjælpe serverens administrator.
+emptyGuide.listFailedOtherBodyShort	Prøv igen om et øjeblik.
 emptyGuide.showDetails	Vis detaljer
 emptyGuide.hideDetails	Skjul detaljer
 emptyGuide.noConnection	Ingen forbindelse
@@ -1572,6 +1671,7 @@ settings.serverFeatureFolderSizes	Mappestørrelser
 settings.serverOlderNote	Denne server er ældre, end appen forventer.
 excludedPaths.newPath	Tilføj en ny sti
 common.defaultValue	Standard: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#one	%lld anden konto
 settings.otherAccounts#other	%lld andre konti
 browse.searchEverywhereTitle	Ikke her?
@@ -1589,3 +1689,23 @@ browse.launchFolderInfoTitle	Hjemmemappe
 browse.launchFolderInfoMessage	Denne mappe åbnes, når du starter appen. Du ændrer den ved at vælge Åbn ved start i menuen Mere for en anden mappe.
 settings.toggleShowExtensionWhenRenaming	Vis filendelse ved omdøbning
 settings.toggleShowExtensionWhenRenamingInfo	Felter til omdøbning skjuler filendelsen, f.eks. .pdf, og sætter den på igen ved gem, så et nyt navn ikke ved en fejl ændrer filens type. Slå til for at se og redigere endelsen.
+settings.toggleShowExtensionWhenRenamingHint	Når det er slået fra, kan en omdøbning ikke ændre filens type ved et uheld.
+settings.brandingNameAndLogo	Navn og logo
+settings.serverFeaturesHeader	Funktioner
+settings.storageFootnoteDevice	Rydning af cachen påvirker kun denne enhed; intet på serveren ændres.
+settings.sectionPasting	Indsættelse
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Skift konto?
+settings.switchAccountMessage	Skift til %1$@ på %2$@?
+serverTools.unavailable	Serverværktøjer er kun tilgængelige for administratorer.
+serverTools.navigationTitle	Serverværktøjer
+serverTools.subtitle	Valgfrie programmer, som serveren bruger til miniaturer, søgning og arkiver.
+serverTools.installed	Installeret
+serverTools.missing	Mangler
+serverTools.notUsed	Bruges ikke
+serverTools.package	Pakke: %@
+serverTools.missingFormats	Kan ikke åbne: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 

@@ -40,9 +40,10 @@ select.selectAll	Vybrat vše
 select.deselectAll	Zrušit výběr všeho
 select.listView	Zobrazení seznamu
 select.gridView	Zobrazení mřížky
-emptyState.folderEmpty	Tato složka je prázdná.
+emptyState.folderEmpty	Tato složka je prázdná
+emptyState.folderEmptyBody	Přidejte fotky, dokumenty, videa nebo cokoli dalšího, co tu chcete mít.
 emptyState.loadFailed	Server není dostupný.
-emptyState.noSearchMatches	Žádné shody pro „%@“.
+emptyState.noSearchMatches	Žádné shody pro „%@“
 accessMode.readonly	Pouze pro čtení
 accessMode.readwrite	Čtení a zápis
 shareTarget.anyone	Kdokoli s odkazem
@@ -106,7 +107,7 @@ browse.deleteMessage	Tuto akci nelze vrátit zpět.
 browse.deleteLinkedSharesOne	Tím se odebere také 1 odkaz ke sdílení, který sem vede.
 browse.deleteLinkedSharesMany	Tím se odeberou také odkazy ke sdílení, které sem vedou (%lld).
 browse.deleteLinkedSharesUnavailable	Nepodařilo se zkontrolovat odkazy ke sdílení, které sem vedou. Případné stávající přestanou fungovat.
-browse.searchNoMatchesInFolder	Žádné shody pro „%@“.
+browse.searchNoMatchesInFolder	Žádné shody pro „%@“
 browse.searchEverywhere	Hledat všude
 browse.searchFailed	Hledání se nezdařilo. Zkontrolujte připojení a zkuste to znovu.
 browse.progressExtracting	Rozbalování…
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	Přesunout do
 browse.destinationPickerConfirmMove	Přesunout sem
 browse.destinationPickerCopyTitle	Kopírovat do
 browse.destinationPickerConfirmCopy	Kopírovat sem
+browse.destinationPickerInside	Ve složce %@
 browse.actionMoveTo	Přesunout do
-browse.actionCopyTo	Kopírovat do
+browse.actionCopyTo	Kopírovat do složky
 browse.destinationPickerNoFolders	Žádné složky
 browse.destinationPickerLoadFailed	Složky se nepodařilo načíst.
 browse.destinationPickerMoveItems#one	Přesunout %lld položku
@@ -166,7 +168,9 @@ browse.transferCopiedWithSkipped#few	Zkopírováno položek: %1$lld, přeskočen
 browse.transferCopiedWithSkipped#many	Zkopírováno položek: %1$lld, přeskočeno: %2$lld
 browse.transferCopiedWithSkipped#other	Zkopírováno položek: %1$lld, přeskočeno: %2$lld
 browse.transferConflictTitle	Nahradit položky?
-browse.transferConflictMessageOne	"%@" v této složce již existuje.
+browse.transferConflictTitleOne	Nahradit „%@“?
+browse.transferConflictMessageOne	„%@“ v této složce již existuje.
+browse.transferConflictMessageNamed	V této složce už existuje.
 browse.transferConflictMessageMany	Položky, které již v této složce existují: %lld.
 browse.transferConflictReplace	Nahradit
 browse.transferConflictKeepBoth	Ponechat obě
@@ -226,7 +230,7 @@ uploads.reviewTitleOne	Nahrát 1 soubor
 uploads.reviewTitleMany	Nahrát soubory (%lld)
 uploads.reviewSameName	Stejný název
 uploads.reviewSameNameNote	Některé soubory mají stejný název. Přejmenujte jeden nebo ho odeberte.
-uploads.reviewSectionPath	Cesta
+uploads.reviewSectionPath	Složka
 uploads.reviewTotal	Celkem %@
 uploads.reviewChooseFolder	Vyberte složku
 uploads.reviewUploadButton	Nahrát
@@ -348,6 +352,7 @@ shared.metaSharedBy	Sdílí
 shared.metaSharedWith	Sdíleno s
 shared.anyoneWithLink	Kdokoli s odkazem
 shared.actionShareLink	Odkaz ke sdílení
+shared.moreRecipients	+%lld
 shared.copiedShareLink	Odkaz ke sdílení zkopírován
 shared.copiedFolderZip	Odkaz na ZIP složky zkopírován
 shared.copiedDirectFile	Přímý odkaz na soubor zkopírován
@@ -420,6 +425,7 @@ uploadSettings.chunkedEnable	Povolit nahrávání po částech
 uploadSettings.chunkedEnableHelp	Používá TUS k odesílání velkých souborů několika menšími požadavky.
 uploadSettings.chunkSize	Velikost části
 uploadSettings.chunkSizeHelp	Maximální velikost každého požadavku na nahrání. Držte ji pod limitem vašeho reverzního proxy. Menší části dávají plynulejší průběh.
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Automatický přechod na části
 uploadSettings.autoFallbackHelp	Pokud přímé nahrání selže, protože reverzní proxy odmítne velikost těla požadavku, automaticky se přepne na nahrávání po částech.
 uploadSettings.unavailable	Nastavení nahrávání je dostupné pouze správcům.
@@ -432,6 +438,7 @@ ffmpegSettings.invalid	Obě cesty musí být absolutní cesty v kontejneru zač�
 ffmpegSettings.defaultHelp	Nechte cestu prázdnou, aby se použila proměnná FFMPEG_PATH nebo FFPROBE_PATH z prostředí a poté přibalený spustitelný soubor. Změny se projeví okamžitě.
 ffmpegSettings.unavailable	Nastavení FFmpeg je dostupné pouze správcům.
 ffmpegSettings.saveButton	Uložit změny
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Zjištěno %@
 searchIndexSettings.navigationTitle	Vyhledávací index
 searchIndexSettings.subtitle	Vyloučit cesty z indexování obsahu.
@@ -441,6 +448,7 @@ searchIndexSettings.locked	Nastaveno proměnnou %@ v prostředí, takže se rozh
 searchIndexSettings.environment	Vyloučení definovaná prostředím
 searchIndexSettings.additional	Další vyloučení
 searchIndexSettings.none	Není nastavena žádná cesta
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Přidat
 searchIndexSettings.unavailable	Nastavení vyhledávacího indexu je dostupné pouze správcům.
 searchIndexSettings.saveButton	Uložit změny
@@ -456,6 +464,7 @@ folderSizeSettings.locked	Nastaveno proměnnou %@ v prostředí, takže se rozho
 folderSizeSettings.environment	Vyloučení definovaná prostředím
 folderSizeSettings.additional	Další vyloučení
 folderSizeSettings.none	Nejsou nastaveny žádné cesty
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Přidat
 folderSizeSettings.unavailable	Nastavení velikostí složek je dostupné pouze správcům.
 folderSizeSettings.saveButton	Uložit změny
@@ -555,7 +564,7 @@ trashSettings.verifyOk	Koš každého svazku je konzistentní.
 trashSettings.verifyIssues	Nalezené problémy: %lld
 trashSettings.zoneProblems	Problémy: %lld
 trashSettings.journalHeader	Deník
-trashSettings.eventEvicted	"%@" odstraněno před koncem doby uchování, aby se uvolnilo místo
+trashSettings.eventEvicted	„%@“ odstraněno před koncem doby uchování, aby se uvolnilo místo
 trashSettings.eventAdopted	„%@“ bylo obnoveno po přerušení
 trashSettings.eventLost	U „%@“ chyběl obsah
 trashSettings.eventFailed	„%@“ se nepodařilo odebrat
@@ -605,14 +614,22 @@ versionedFiles.pageRange	%1$lld až %2$lld z %3$lld
 accessRules.navigationTitle	Pravidla přístupu ke složkám
 accessRules.subtitle	Přepište přístup pro čtení a zápis u konkrétních cest.
 accessRules.addRule	Přidat pravidlo
+accessRules.errorPath	„%@“ není cesta ke složce uvnitř svazku.
 accessRules.empty	Nejsou nastavena žádná pravidla přístupu.
 accessRules.emptyHint	Přidejte pravidlo, které přepíše přístup k cestě.
 accessRules.pathLabel	Cesta
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Použít na podsložky
 accessRules.permissionReadWrite	Čtení a zápis
 accessRules.permissionReadOnly	Pouze pro čtení
 accessRules.permissionHidden	Skryté
 accessRules.remove	Odebrat
+accessRules.removeMessage	Pro „%@“ bude znovu platit obvyklý přístup.
+accessRules.removeTitle	Odstranit toto pravidlo?
+accessRules.onlyThisFolder	Jen tato složka
+accessRules.withSubfolders	Včetně podsložek
+accessRules.removeRule	Odstranit pravidlo
+accessRules.newRule	Nové pravidlo
 accessRules.unavailable	Pravidla přístupu jsou dostupná pouze správcům.
 accessRules.saveButton	Uložit změny
 settings.changesSaved	Změny uloženy
@@ -686,6 +703,7 @@ serverDetails.changeLogo	Změnit ikonu
 serverDetails.takePhoto	Pořídit fotku
 serverDetails.chooseFromGallery	Nahrát z galerie
 serverDetails.nameLabel	Název serveru
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Název serveru nesmí být prázdný.
 serverDetails.urlLabel	URL serveru
 serverDetails.urlFootnote	Adresa, na které je nainstalována vaše instance NextExploreru. Chcete-li ji změnit, odhlaste se a přidejte server znovu.
@@ -698,6 +716,7 @@ fileInfo.navigationTitleFolder	Složka
 fileInfo.rowKind	Druh
 fileInfo.rowSize	Velikost
 fileInfo.rowLocation	Umístění
+fileInfo.rowCoordinates	Souřadnice
 fileInfo.rowDateModified	Datum změny
 fileInfo.rowDateCreated	Datum vytvoření
 fileInfo.rowContains	Obsahuje
@@ -715,7 +734,9 @@ fileInfo.rowLens	Objektiv
 fileInfo.rowDateTaken	Datum pořízení
 fileInfo.rowDuration	Doba trvání
 fileInfo.partialScan	Spočítáno částečným skenováním: tato složka je velmi velká.
+fileInfo.rowSoftware	Software
 permissions.title	Oprávnění
+permissions.errorAccountName	Použijte jen písmena, číslice, „.“, „-“ a „_“ a začněte písmenem, číslicí nebo „_“.
 permissions.titleFor	Oprávnění pro „%@“
 permissions.sectionMode	Režim
 permissions.numericLabel	Číselný
@@ -734,7 +755,8 @@ permissions.rightExecute	Spuštění
 permissions.rightOpen	Otevřít
 permissions.rightRun	Spustit
 permissions.scopeEveryone	Všichni
-archive.emptyFolder	Tato složka je prázdná.
+archive.emptyFolder	Tato složka je prázdná
+archive.emptyArchive	Tento archiv je prázdný.
 archive.unreadable	Tento archiv je prázdný nebo ho nelze přečíst.
 archive.openFailed	Tento soubor se nepodařilo otevřít.
 archive.openArchiveFailed	Tento archiv se nepodařilo otevřít.
@@ -743,6 +765,9 @@ archive.passwordProtected	Tento archiv je chráněn heslem.
 archive.tooManyEntries	Tento archiv obsahuje příliš mnoho položek na otevření.
 archive.entryEncrypted	Tento soubor je zašifrovaný a nelze jej zobrazit.
 gallery.loadFailed	Tento obrázek se nepodařilo načíst.
+gallery.passwordProtected	Tento dokument je chráněný heslem.
+gallery.passwordPlaceholder	Heslo
+gallery.passwordInvalid	Nesprávné heslo.
 gallery.loadFailedTitle	%@ se nepodařilo načíst
 gallery.decodeFailed	Soubor může být poškozený nebo ve formátu, který tento Mac neumí přečíst.
 gallery.checkConnection	Zkontrolujte připojení a zkuste to znovu.
@@ -756,6 +781,7 @@ userManagement.searchPrompt	Hledat uživatele
 userManagement.createUser	Vytvořit uživatele
 userManagement.badgeAdmin	Správce
 userManagement.emptyList	Zatím žádní uživatelé.
+userManagement.clearSearch	Vymazat hledání
 userManagement.noSearchMatches	Žádní uživatelé neodpovídají „%@“.
 userManagement.sortType	Typ
 userManagement.sortName	Název
@@ -765,6 +791,7 @@ userManagement.tabSecurity	Zabezpečení
 userManagement.tabVolumes	Svazky
 userManagement.createNavigationTitle	Vytvořit uživatele
 userManagement.createEmailField	E-mail
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Uživatelské jméno (volitelné)
 userManagement.createUsernamePlaceholder	Odvozeno z e-mailu
 userManagement.createPasswordPlaceholder	Alespoň znaků: %lld
@@ -781,6 +808,9 @@ userManagement.setPasswordSetIntro	Dejte uživateli %@ místní heslo, aby se mo
 userManagement.toastProfileUpdated	Profil aktualizován
 userManagement.toastAdminGranted	Práva správce udělena
 userManagement.toastUserRemoved	Uživatel odebrán
+userManagement.toastUnlocked	Účet odemčen
+userManagement.toastTwoFactorReset	Dvoufázové ověření resetováno
+userManagement.toastPasskeysRemoved	Přístupové klíče odstraněny
 userManagement.toastUserCreated	Uživatel vytvořen
 userManagement.toastPasswordUpdated	Heslo aktualizováno
 userManagement.toastVolumeSaved	Svazek uložen
@@ -788,6 +818,8 @@ userManagement.toastVolumeRemoved	Svazek odebrán
 userManagement.errorEmailRequired	E-mail je povinný.
 userManagement.errorEmailInvalid	Zadejte platnou e-mailovou adresu.
 userManagement.errorUsernameRequired	Uživatelské jméno je povinné.
+userManagement.errorUsernameTaken	Toto uživatelské jméno se už používá.
+userManagement.errorEmailTaken	Tento e-mail se už používá.
 userManagement.errorPasswordTooShort	Použijte alespoň znaků: %lld.
 userDetail.fallbackName	Uživatel
 userDetail.sectionGeneralInfo	Obecné informace
@@ -800,6 +832,7 @@ userDetail.profileDisplayNamePlaceholder	Zobrazované jméno
 userDetail.profileUsernameField	Uživatelské jméno
 userDetail.profileUsernamePlaceholder	Uživatelské jméno
 userDetail.profileEmailField	E-mail
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Uložit změny
 userDetail.roleAdmin	Správce
 userDetail.roleAdminSubtitle	Plná kontrola nad soubory, sdíleními a uživateli.
@@ -818,6 +851,9 @@ userDetail.dangerZoneRemoveUser	Odebrat uživatele
 userDetail.volumesNone	Nejsou přiřazeny žádné svazky.
 userDetail.volumesNoneSubtitle	Tento uživatel vidí pouze výchozí sdílený prostor.
 userDetail.volumesAssign	Přiřadit svazek
+userDetail.volumeErrorLabelTaken	Tento uživatel už má svazek s tímto názvem.
+userDetail.volumeErrorPathTaken	Tato složka už je tomuto uživateli přiřazena.
+userDetail.volumeErrorReservedLabel	Server si „%@“ nechává pro sebe. Zvolte jiný název.
 userDetail.volumesFootnote	Svazky dávají uživateli přístup k adresáři mimo výchozí sdílený prostor. Odebráním svazku se nikdy nesmažou soubory.
 userDetail.volumeEditAccessibility	Upravit %@
 userDetail.volumeRemoveAccessibility	Odebrat %@
@@ -825,6 +861,20 @@ userDetail.removeVolumeTitle	Odebrat svazek?
 userDetail.removeVolumeMessage	%@ již není tomuto uživateli přiřazen. Samotný adresář se nemění.
 userDetail.removeUserTitle	Odebrat uživatele?
 userDetail.removeUserMessage	%@ okamžitě ztrácí přístup. Jeho soubory na serveru se nemažou.
+userDetail.sectionAccountRecovery	Obnovení účtu
+userDetail.lockTitle	Zámek přihlášení
+userDetail.lockedUntil	Uzamčeno po příliš mnoha neúspěšných pokusech o přihlášení do %@.
+userDetail.lockRelease	Odemknout
+userDetail.twoFactorTitle	Dvoufázové ověření
+userDetail.twoFactorOn	Zapnuto. Resetujte ho, pokud uživatel ztratil zařízení i obnovovací kódy.
+userDetail.twoFactorReset	Resetovat
+userDetail.passkeysTitle	Přístupové klíče
+userDetail.passkeysSubtitle	Odstraní všechny přístupové klíče. Uživatel se přihlásí heslem a poté si může přidat nový klíč.
+userDetail.passkeysRemove	Odstranit vše
+userDetail.resetTwoFactorTitle	Resetovat dvoufázové ověření?
+userDetail.resetTwoFactorMessage	%@ se může přihlásit bez druhého kroku, dokud si ho znovu nenastaví.
+userDetail.resetPasskeysTitle	Odstranit přístupové klíče?
+userDetail.resetPasskeysMessage	Všechny přístupové klíče uživatele %@ budou odstraněny. Přihlásí se heslem.
 userDetail.grantAdminTitle	Udělit práva správce?
 userDetail.grantAdminMessage	%@ se stane správcem s plnou kontrolou nad soubory, sdíleními a uživateli. Správce nelze v aplikaci degradovat.
 userDetail.volumeSheetLabelField	Popisek
@@ -860,6 +910,10 @@ login.serverInfoNeedCertificateDetail	Jen pokud vám řeknou, že ho server vyž
 login.serverInfoTitle	Co je server?
 login.serverInfoBody	NextExplorer se připojuje k vašemu vlastnímu serveru NextExplorer. Správce server provozuje, vytváří účty a sdílí s vámi jeho webovou adresu. Zadejte tuto adresu a přihlaste se.\n\nZatím nemáte server? Průvodce nastavením ukáže, jak si ho zřídit.
 login.serverInfoGuide	Otevřít průvodce nastavením
+login.serverInfoSetupTitle	Nastavit vlastní
+login.serverInfoAdminTitle	Někdo ho nastavil za mě
+login.serverInfoAdminBody	Požádejte o webovou adresu serveru a svůj účet a zadejte je sem.
+login.serverInfoBack	Zpět k přihlášení
 login.testConnection	Otestovat připojení
 login.identifierField	E-mail nebo uživatelské jméno
 login.passwordField	Heslo
@@ -942,6 +996,7 @@ apiTokens.fieldAccess	Přístup
 apiTokens.fieldExpiry	Vyprší
 apiTokens.fieldLastUsed	Naposledy použito
 apiTokens.fieldCreated	Vytvořeno
+apiTokens.fieldStatus	Stav
 apiTokens.expiry30	Za 30 dní
 apiTokens.expiry90	Za 90 dní
 apiTokens.expiryYear	Za 1 rok
@@ -958,7 +1013,7 @@ apiTokens.issuedDone	Token zkopírován
 apiTokens.renameTitle	Přejmenovat token
 apiTokens.renameSave	Uložit
 apiTokens.revokeTitle	Odvolat token?
-apiTokens.revokeMessage	Vše, co používá "%@", okamžitě přestane fungovat. Tuto akci nelze vrátit zpět.
+apiTokens.revokeMessage	Vše, co používá „%@“, okamžitě přestane fungovat. Tuto akci nelze vrátit zpět.
 apiTokens.revokeConfirm	Odvolat
 login.portHint	Přidejte port (např. :3000). Většina domácích serverů neposlouchá na běžném portu 80.
 login.errorInvalidServer	Zadejte platnou adresu serveru.
@@ -997,6 +1052,7 @@ browse.searchShowMore	Zobrazit další
 browse.searchMatchedByName	Název
 browse.searchMatchedByContent	Obsah
 browse.searchMatchedByBoth	Název a obsah
+browse.searchFoundInLine	Nalezeno na řádku %1$lld: „%2$@“
 createShare.errorPasswordRequired	Zadejte heslo nebo vypněte ochranu heslem.
 login.errorServer	Na serveru došlo k problému (chyba %lld). Zkuste to prosím později.
 filter.all	Všechny typy
@@ -1033,7 +1089,7 @@ offline.downloadingName	Stahování: %@
 offline.progressCount	%lld z %lld souborů
 offline.downloadFailed	Offline stahování se nepodařilo dokončit.
 offline.selectionTitle	Stáhnout pro offline
-offline.selectionEmpty	Tato složka je prázdná.
+offline.selectionEmpty	Tato složka je prázdná
 offline.selectionLoadFailed	Tuto složku se nepodařilo načíst.
 offline.selectionEstimate	Odhadovaná velikost stažení
 offline.selectionDownload	Stáhnout
@@ -1043,6 +1099,7 @@ offline.badgeAvailable	Dostupné offline
 offline.manageRow	Spravovat offline soubory
 offline.manageTitle	Offline soubory
 offline.manageEmpty	Nic není staženo pro offline použití.
+offline.manageEmptyTitle	Zatím nic staženého
 offline.preferOfflineToggle	Přehrávat stažené kopie
 offline.preferOfflineSubtitle	Použít stažené video místo streamování, když je k dispozici.
 offline.tunnelSpeedNote	Připojení k serveru přes vzdálený tunel může stahování zpomalit. U velkých souborů se připojte ke stejné síti a použijte místní adresu serveru.
@@ -1082,6 +1139,8 @@ browse.today	Dnes
 browse.yesterday	Včera
 downloadQueue.navigationTitle	Fronta stahování
 downloadQueue.emptyList	Nic se právě nestahuje.
+downloadQueue.emptyTitle	Zatím žádná stahování
+downloadQueue.emptyHint	Soubory, které stahujete, se zde zobrazují s průběhem.
 downloadQueue.statusSaved	Uloženo
 downloadQueue.cancelAll	Zrušit všechna stahování
 downloadQueue.barFailedOne	1 stahování se nezdařilo
@@ -1117,6 +1176,10 @@ uploads.notifyDone	Nahrávání dokončeno
 uploads.notifyBody#one	Nahráno souborů: %lld
 uploads.notifyBody#few	Nahráno souborů: %lld
 uploads.notifyBody#many	Nahráno souborů: %lld
+uploads.reviewPickFolderHint	Vyberte složku, do které chcete tyto soubory nahrát.
+uploads.destinationRootNotice	Do kořenové složky nelze nahrávat soubory. Otevřete složku, do které chcete nahrávat.
+uploads.emptyTitle	Zatím žádná nahrávání
+uploads.emptyHint	Soubory, které nahráváte, se zde zobrazují s průběhem.
 uploads.notifyBody#other	Nahráno souborů: %lld
 uploads.summary	Nahráno %1$lld z %2$lld
 uploads.uploadMore	Nahrát další soubory
@@ -1134,6 +1197,9 @@ fileInfo.newLink	Nový odkaz
 fileInfo.versionCurrent	Aktuální
 fileInfo.quickFavorite	Oblíbené
 fileInfo.versionActions	Akce s verzí
+fileInfo.versionViewText	Zobrazit text
+fileInfo.versionTextTruncated	Zobrazuje se první část této verze.
+fileInfo.versionReplaced	Nahrazeno: %@.
 fileInfo.versionDownload	Stáhnout
 fileInfo.versionSaveCopy	Uložit jako kopii
 fileInfo.versionRename	Přejmenovat
@@ -1144,6 +1210,9 @@ fileInfo.versionUnpin	Přestat ponechávat tuto verzi
 fileInfo.versionKept	Ponechána
 fileInfo.versionDelete	Smazat
 fileInfo.versionRestored	Obnovena dřívější verze souboru %@.
+fileInfo.versionReplace	Nahradit jiný soubor
+fileInfo.replaceTitle	Nahradit tento soubor?
+fileInfo.replaceMessage	%1$@ se nahradí verzí z %2$@. Současný obsah zůstane uložen jako verze.
 fileInfo.deleteTitle	Smazat tuto verzi?
 fileInfo.deleteAll	Smazat všechny verze
 fileInfo.deleteAllTitle	Smazat všechny verze?
@@ -1152,6 +1221,7 @@ macSettings.choose	Vybrat
 menu.forward	Vpřed
 menu.goToFolder	Přejít do složky
 menu.goToFolderTitle	Přejít do složky:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Kopírovat cestu
 menu.recentFolders	Nedávné složky
 menu.clearRecent	Vymazat nabídku
@@ -1164,13 +1234,21 @@ menu.quitTransfersMessage	Nahrávání nebo stahování stále probíhá. Ukonč
 menu.quitTransfersConfirm	Ukončit
 menu.toggleSidebar	Zobrazit nebo skrýt boční panel
 menu.hideInspector	Skrýt inspektor
+menu.newFolder	Vytvořit složku
+menu.newFile	Vytvořit soubor
+menu.getInfo	Informace
+menu.selectAll	Vybrat vše
 media.play	Přehrát
 media.pause	Pozastavit
 media.position	Pozice přehrávání
 media.positionValue	%1$@ z %2$@
-media.clientCertificateUnsupported	Tento formát nelze streamovat ze serveru, který vyžaduje klientský certifikát. Stáhněte soubor a přehrajte ho.
+media.clientCertificateUnsupported	Tento formát nelze streamovat ze serveru, který vyžaduje klientský certifikát.
+media.audioTrack	Zvuková stopa
+media.subtitles	Titulky
+media.tracks	Zvuk a titulky
 clientCertificate.title	Klientský certifikát
 clientCertificate.intro	Některé servery pouštějí jen zařízení, která předloží klientský certifikát (mTLS). Vyberte soubor .p12 nebo .pfx, který jste pro tento server dostali.
+clientCertificate.serverLabel	Server
 clientCertificate.certificateLabel	Certifikát
 clientCertificate.none	Není nainstalován žádný certifikát
 clientCertificate.issuedBy	Vystavil: %@
@@ -1180,6 +1258,7 @@ clientCertificate.chooseFile	Vybrat soubor
 clientCertificate.replace	Nahradit certifikát
 clientCertificate.remove	Odebrat certifikát
 clientCertificate.install	Nainstalovat
+clientCertificate.fileLabel	Soubor
 clientCertificate.passwordLabel	Heslo souboru
 clientCertificate.passwordPrompt	Heslo, se kterým byl soubor exportován
 clientCertificate.chooseAnother	Vybrat jiný soubor
@@ -1255,6 +1334,7 @@ settings.uploadDefaultsWithoutAsking	Nahrát bez ptaní
 settings.uploadDefaultsFooter	Fotky a soubory, které sdílíte do NextExploreru z jiných aplikací, začínají v této složce. Když je zapnuto Nahrát bez ptaní, nahrají se přímo sem.
 settings.uploadDefaultsClear	Vždy se zeptat
 common.change	Změnit
+common.add	Přidat
 shareUpload.sessionUnreadable	NextExplorer nedokázal přečíst vaše přihlášení na tomto zařízení. Jednou otevřete NextExplorer a pak sdílejte znovu.
 shareUpload.keepOpen	Nechte to otevřené, dokud se příprava nedokončí.
 shareUpload.checking	Kontrola připojení k %@…
@@ -1291,6 +1371,7 @@ serverSettings.featureOffUseSwitch	Zapněte ji přepínačem výše.
 serverSettings.featureOffHowTo	Chcete-li ji zapnout, nastavte %@ a restartujte kontejner.
 trashSettings.environmentNote	Výchozí hodnoty pocházejí z TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT a TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Výchozí hodnoty pocházejí z VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE a VERSIONS_SESSION_CHECKPOINT_MINUTES.
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Obnovit
 browse.actionAvailableOffline	Dostupné offline
 browse.actionKeepOffline	Ponechat offline
@@ -1333,11 +1414,11 @@ trash.title	Koš
 trash.searchPrompt	Hledat v koši
 trash.moveToTrash	Přesunout do koše
 trash.deletePermanently	Smazat trvale
-trash.deleteMessage#one	Přesune se do koše, který smazané položky uchovává (dní: %lld), aby šly obnovit.
-trash.deleteMessage#few	Přesune se do koše, který smazané položky uchovává (dní: %lld), aby šly obnovit.
-trash.deleteMessage#many	Přesune se do koše, který smazané položky uchovává (dní: %lld), aby šly obnovit.
-trash.deleteMessage#other	Přesune se do koše, který smazané položky uchovává (dní: %lld), aby šly obnovit.
-trash.deleteMessageGeneric	Přesune se do koše, odkud lze smazané položky obnovit.
+trash.deleteMessage#one	Koš uchovává smazané položky (dní: %lld), aby šly obnovit.
+trash.deleteMessage#few	Koš uchovává smazané položky (dní: %lld), aby šly obnovit.
+trash.deleteMessage#many	Koš uchovává smazané položky (dní: %lld), aby šly obnovit.
+trash.deleteMessage#other	Koš uchovává smazané položky (dní: %lld), aby šly obnovit.
+trash.deleteMessageGeneric	Smazané položky lze obnovit z koše.
 trash.deleteSomePermanent#one	Počet položek, které nemohou do koše a budou smazány trvale: %lld.
 trash.deleteSomePermanent#few	Počet položek, které nemohou do koše a budou smazány trvale: %lld.
 trash.deleteSomePermanent#many	Počet položek, které nemohou do koše a budou smazány trvale: %lld.
@@ -1448,7 +1529,7 @@ trash.sharesDropped#many	Smazané sdílené odkazy: %lld
 trash.sharesDropped#other	Smazané sdílené odkazy: %lld
 trash.loadFailed	Koš se nepodařilo načíst.
 trash.folderLoadFailed	Složku se nepodařilo otevřít.
-trash.folderEmpty	Složka je prázdná.
+trash.folderEmpty	Složka je prázdná
 trash.restoring	Obnovování…
 trash.columnOriginalLocation	Původní umístění
 trash.columnDeletedBy	Smazal(a)
@@ -1484,6 +1565,7 @@ common.decrease	Snížit
 common.increase	Zvýšit
 common.moreInfo	Další informace
 common.retryFailed	Zopakovat neúspěšné
+common.filters	Filtry
 common.clearFinished	Vymazat dokončené
 versionedFiles.pathHeader	Cesta
 versionedFiles.versionsHeader	Verze
@@ -1524,6 +1606,10 @@ requireSignIn.fiveMinutes	Po 5 minutách
 requireSignIn.keepOfflineFiles	Ponechat offline soubory
 requireSignIn.keepOfflineFilesFooter	Když je vypnuto, zamčení z tohoto zařízení odstraní i offline soubory a složky v mezipaměti tohoto účtu.
 shareUpload.locked	NextExplorer je zamčený. Otevřete ho, znovu se přihlaste a pak sdílejte znovu.
+shareUpload.deferredTitle	Čekají velké soubory
+shareUpload.startedDeferred	Uloženo pro NextExplorer. Otevřete aplikaci a nahrajte velké soubory.
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	Vyžadovat přihlášení
 requireSignIn.toggle	Vyžadovat přihlášení
 
@@ -1531,11 +1617,14 @@ requireSignIn.toggle	Vyžadovat přihlášení
 emptyGuide.goToBrowse	Přejít do sekce Procházet
 emptyGuide.favoritesTitle	Složky na jedno kliknutí
 emptyGuide.favoritesTitleTouch	Složky na jedno klepnutí
+emptyGuide.favoritesTitleCard	Vyberte si oblíbené složky
 emptyGuide.favoritesBody	Klikněte pravým tlačítkem na složku v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.favoritesBodyTouch	Podržte prst na složce v sekci Procházet a vyberte „%1$@“.\nObjeví se tady a pomocí „%2$@“ jí dáte vlastní název, barvu a ikonu.
 emptyGuide.sharedTitle	Sdílet odkazem
+emptyGuide.sharedTitleCard	Zatím nic nesdílíte
 emptyGuide.sharedBody	Klikněte pravým tlačítkem na soubor nebo složku v sekci Procházet a vyberte „%@“.\nOdkaz se objeví tady, i s tím, kdo ho může otevřít a do kdy.
 emptyGuide.sharedBodyTouch	Podržte prst na souboru nebo složce v sekci Procházet a vyberte „%@“.\nOdkaz se objeví tady, i s tím, kdo ho může otevřít a do kdy.
+emptyGuide.sharedBodyCard	Odkazy, které vytvoříte v sekci Procházet, se objeví tady i s tím, kdo je může otevřít.
 emptyGuide.sharedWithMeTitle	Zatím s vámi nikdo nic nesdílel
 emptyGuide.offlineTitle	Mít soubory na tomto Macu
 emptyGuide.offlineTitleDevice	Mít soubory v tomto zařízení
@@ -1596,6 +1685,11 @@ officeEditor.saving	Ukládání…
 officeEditor.saved	Všechny změny uloženy
 officeEditor.viewOnly	Jen pro čtení
 browse.actionPreview	Náhled
+browse.actionRefreshSize	Obnovit velikost
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	Nedávné
+browse.destinationPickerReplaceTitle	Který soubor nahradit?
+browse.progressDeleting	Mazání…
 browse.searchInspectorTitle	Není vybrán žádný výsledek
 browse.searchInspectorTip	Vyberte výsledek a uvidíte, kde je a v čem se shoduje.
 fileInfo.rowMatched	Shoda
@@ -1614,6 +1708,7 @@ emptyGuide.listFailedNoAccessTitle	Nemáte přístup
 emptyGuide.listFailedNoAccessBody	Požádejte správce serveru, aby vašemu účtu udělil přístup.
 emptyGuide.listFailedOtherTitle	Tento seznam se nepodařilo načíst
 emptyGuide.listFailedOtherBody	Zkuste to za chvíli znovu. Pokud se to opakuje, podrobnosti níže pomohou správci serveru.
+emptyGuide.listFailedOtherBodyShort	Zkuste to za chvíli znovu.
 emptyGuide.showDetails	Zobrazit podrobnosti
 emptyGuide.hideDetails	Skrýt podrobnosti
 emptyGuide.noConnection	Bez připojení
@@ -1655,9 +1750,11 @@ settings.serverFeatureFolderSizes	Velikosti složek
 settings.serverOlderNote	Tento server je starší, než aplikace očekává.
 excludedPaths.newPath	Přidat novou cestu
 common.defaultValue	Výchozí: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#one	%lld další účet
 settings.otherAccounts#few	%lld další účty
 settings.otherAccounts#many	%lld dalšího účtu
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.otherAccounts#other	%lld dalších účtů
 browse.searchEverywhereTitle	Není to tady?
 browse.searchEverywhereSubtitle	Hledat „%@“ ve všech složkách
@@ -1674,3 +1771,23 @@ browse.launchFolderInfoTitle	Domovská složka
 browse.launchFolderInfoMessage	Tato složka se otevře při spuštění aplikace. Změníte ji volbou Otevřít při spuštění v nabídce Více u jiné složky.
 settings.toggleShowExtensionWhenRenaming	Zobrazit příponu při přejmenování
 settings.toggleShowExtensionWhenRenamingInfo	Pole pro přejmenování skrývají příponu souboru, například .pdf, a při uložení ji vrátí, takže přejmenování omylem nezmění typ souboru. Zapněte, chcete-li příponu vidět a upravovat.
+settings.toggleShowExtensionWhenRenamingHint	Když je vypnuto, přejmenování nemůže omylem změnit typ souboru.
+settings.brandingNameAndLogo	Název a logo
+settings.serverFeaturesHeader	Funkce
+settings.storageFootnoteDevice	Vymazání mezipaměti ovlivní jen toto zařízení; na serveru se nic nezmění.
+settings.sectionPasting	Vkládání
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Přepnout účet?
+settings.switchAccountMessage	Přepnout na %1$@ na %2$@?
+serverTools.unavailable	Nástroje serveru jsou dostupné jen správcům.
+serverTools.navigationTitle	Nástroje serveru
+serverTools.subtitle	Volitelné programy, které server používá pro miniatury, hledání a archivy.
+serverTools.installed	Nainstalováno
+serverTools.missing	Chybí
+serverTools.notUsed	Nepoužívá se
+serverTools.package	Balíček: %@
+serverTools.missingFormats	Nelze otevřít: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 

@@ -12,7 +12,7 @@ common.loadFailedTitle	Couldn't load
 common.unavailableTitle	Permission denied
 common.edit	Edit
 common.create	Create
-common.retry	Try Again
+common.retry	Try again
 common.delete	Delete
 common.remove	Remove
 common.clear	Clear
@@ -53,21 +53,22 @@ sort.ascending	Ascending
 sort.descending	Descending
 
 # ---- multi-select toolbar ----
-select.selectAll	Select All
-select.deselectAll	Deselect All
-select.listView	List View
-select.gridView	Grid View
+select.selectAll	Select all
+select.deselectAll	Deselect all
+select.listView	List view
+select.gridView	Grid view
 
 # ---- empty states ----
 emptyState.dropHintFiles	You can also drag files here from Files or Photos.
 emptyState.dropHintFinder	You can also drag files here from Finder.
-emptyState.folderEmpty	This folder is empty.
+emptyState.folderEmpty	This folder is empty
+emptyState.folderEmptyBody	Add photos, documents, videos or anything else you want to keep here.
 emptyState.loadFailed	Couldn't reach the server.
-emptyState.noSearchMatches	No matches for “%@”.
+emptyState.noSearchMatches	No matches for “%@”
 
 # ---- enums: access mode / share target / direct link / thumbnail size / download location ----
-accessMode.readonly	Read Only
-accessMode.readwrite	Read & Write
+accessMode.readonly	Read only
+accessMode.readwrite	Read and write
 shareTarget.anyone	Anyone with link
 shareTarget.users	Specific users
 directLinkMode.auto	Auto
@@ -92,41 +93,41 @@ browse.scopeEverywhere	Everywhere
 browse.locations	Locations
 browse.breadcrumbHint	Opens this folder
 browse.open	Open
-browse.actionGetInfo	Get Info
+browse.actionGetInfo	Get info
 browse.actionPreview	Preview
 browse.actionPermissions	Permissions
 browse.actionRename	Rename
-browse.actionRefreshSize	Refresh Size
+browse.actionRefreshSize	Refresh size
 browse.actionExtract	Extract
 browse.actionExtractHere	Extract here
 browse.actionVersions	Versions
-browse.actionShowAllVersions	Show All Versions
+browse.actionShowAllVersions	Show all versions
 browse.downloadAsTitle	Download %lld items as
-browse.downloadOneArchive	One Archive
-browse.downloadSeparateFiles	Separate Files
+browse.downloadOneArchive	One archive
+browse.downloadSeparateFiles	Separate files
 browse.downloadSeparateFilesHint	Each folder comes as its own zip.
 browse.downloadSaveTo	Save to
 browse.downloadToFilesApp	Files
 browse.downloadToShareSheet	Share
 browse.actionCompress	Compress
 browse.actionDownload	Download
-browse.actionAvailableOffline	Available Offline
+browse.actionAvailableOffline	Available offline
 browse.actionKeepOffline	Keep Offline
-browse.actionSaveToDevice	Save to Device
-browse.actionRemoveFromOffline	Remove from Offline
-browse.actionAddToFavorites	Add to Favorites
-browse.actionRemoveFromFavorites	Remove from Favorites
+browse.actionSaveToDevice	Save to device
+browse.actionRemoveFromOffline	Remove from offline
+browse.actionAddToFavorites	Add to favorites
+browse.actionRemoveFromFavorites	Remove from favorites
 browse.actionShare	Create share link
 browse.actionDelete	Delete
 browse.actionDuplicate	Duplicate
 browse.renameTitle	Rename
 browse.renameNamePlaceholder	Name
 browse.renameLabel	New name
-browse.actionNewFolder	Create Folder
+browse.actionNewFolder	Create folder
 browse.newFolderTitle	New Folder
 browse.newFolderPlaceholder	Folder name
 browse.newFolderConfirm	Create
-browse.actionNewFile	Create File
+browse.actionNewFile	Create file
 browse.newFileTitle	New File
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	File name
@@ -138,7 +139,7 @@ browse.deleteMessage	This can't be undone.
 browse.deleteLinkedSharesOne	This also removes 1 share link that points here.
 browse.deleteLinkedSharesMany	This also removes %lld share links that point here.
 browse.deleteLinkedSharesUnavailable	Couldn't check for share links that point here. Any that exist will stop working.
-browse.searchNoMatchesInFolder	No matches for “%@”.
+browse.searchNoMatchesInFolder	No matches for “%@”
 browse.searchEverywhere	Search everywhere
 browse.searchFailed	Couldn't search. Check your connection and try again.
 browse.progressExtracting	Extracting…
@@ -151,11 +152,12 @@ browse.offlineBannerDetail	Showing a saved copy from %@
 
 browse.actionCopy	Copy
 browse.destinationPickerMoveTitle	Move To
-browse.destinationPickerConfirmMove	Move Here
+browse.destinationPickerConfirmMove	Move here
 browse.destinationPickerCopyTitle	Copy To
-browse.destinationPickerConfirmCopy	Copy Here
-browse.actionMoveTo	Move To
-browse.actionCopyTo	Copy To
+browse.destinationPickerConfirmCopy	Copy here
+browse.destinationPickerInside	In %@
+browse.actionMoveTo	Move to
+browse.actionCopyTo	Copy to folder
 browse.destinationPickerNoFolders	No folders here
 browse.destinationPickerLoadFailed	Couldn't load folders.
 browse.destinationPickerRecent	Recent
@@ -190,16 +192,18 @@ browse.transferMovedWithSkipped#other	Moved %1$lld items, skipped %2$lld
 browse.transferCopiedWithSkipped#one	Copied %1$lld item, skipped %2$lld
 browse.transferCopiedWithSkipped#other	Copied %1$lld items, skipped %2$lld
 browse.transferConflictTitle	Replace items?
-browse.transferConflictMessageOne	"%@" already exists in this folder.
+browse.transferConflictTitleOne	Replace “%@”?
+browse.transferConflictMessageOne	“%@” already exists in this folder.
+browse.transferConflictMessageNamed	It already exists in this folder.
 browse.transferConflictMessageMany	%lld items already exist in this folder.
 browse.transferConflictReplace	Replace
-browse.transferConflictKeepBoth	Keep Both
-browse.actionOpenInBrowser	Open in Browser
+browse.transferConflictKeepBoth	Keep both
+browse.actionOpenInBrowser	Open in browser
 
 # ---- favorites ----
 favorites.navigationTitle	Favorites
 favorites.emptyList	Star folders in Browse to see them here.
-favorites.actionRemoveFromFavorites	Remove from Favorites
+favorites.actionRemoveFromFavorites	Remove from favorites
 favorites.accessibilityBadge	Favorite
 favorites.actionEdit	Edit
 favorites.editTitle	Edit Favorite
@@ -245,20 +249,20 @@ unsupportedPreview.noPreview	No preview for %@ files
 # ---- uploads ----
 uploads.navigationTitle	Uploads
 uploads.menuTitle	Upload
-uploads.actionUploadFromFiles	Upload from Files
-uploads.actionUploadFromPhotos	Upload from Gallery
-uploads.actionTakePhoto	Take Photo or Video
+uploads.actionUploadFromFiles	Upload from files
+uploads.actionUploadFromPhotos	Upload from gallery
+uploads.actionTakePhoto	Take photo or video
 uploads.cameraDeniedTitle	Camera access needed
 uploads.cameraDeniedMessage	Allow camera access in Settings to take a photo or video.
 uploads.destinationTitle	Upload To
-uploads.destinationConfirm	Upload Here
+uploads.destinationConfirm	Upload here
 uploads.reviewPickFolderHint	Pick a folder to upload these files into.
 uploads.destinationRootNotice	Files can't be uploaded to the root folder. Open a folder to upload into.
 uploads.reviewTitleOne	Upload 1 file
 uploads.reviewTitleMany	Upload %lld files
 uploads.reviewSameName	Same name
 uploads.reviewSameNameNote	Some files share a name. Rename or remove one.
-uploads.reviewSectionPath	Path
+uploads.reviewSectionPath	Folder
 uploads.reviewChooseFolder	Choose a folder
 uploads.reviewUploadButton	Upload
 uploads.reviewPreparing	Preparing %lld…
@@ -388,7 +392,7 @@ createShare.sectionShareLink	Share Link
 createShare.togglePasswordProtect	Password protect
 createShare.toggleSetExpiration	Set expiration date
 createShare.fieldExpires	Expires
-createShare.submit	Create Share Link
+createShare.submit	Create share link
 createShare.loadingUsers	Loading users…
 createShare.noOtherUsers	No other users to share with.
 createShare.createdBanner	Share link created successfully!
@@ -422,7 +426,7 @@ createShare.passwordAnyoneOnly	Only for Anyone with link. People you pick sign i
 
 # ---- edit share ----
 editShare.title	Edit Share Link
-editShare.save	Save Changes
+editShare.save	Save changes
 editShare.passwordKeepHint	Leave blank to keep the current password
 editShare.saved	Changes saved
 editShare.custom	Custom
@@ -442,12 +446,12 @@ thumbnailSettings.enable	Generate Thumbnails
 thumbnailSettings.enableHelp	Turn off to serve full images everywhere instead.
 thumbnailSettings.quality	Quality
 thumbnailSettings.qualityHelp	Higher looks better and uses more space.
-thumbnailSettings.maxDimension	Max Dimension
+thumbnailSettings.maxDimension	Max size
 thumbnailSettings.maxDimensionHelp	Longest edge of a generated thumbnail, in pixels.
 thumbnailSettings.concurrency	Concurrency
 thumbnailSettings.concurrencyHelp	How many thumbnails the server builds at once.
 thumbnailSettings.unavailable	Thumbnail settings are only available to administrators.
-thumbnailSettings.saveButton	Save Changes
+thumbnailSettings.saveButton	Save changes
 
 # ---- admin: uploads ----
 uploadSettings.navigationTitle	Uploads
@@ -460,7 +464,7 @@ uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Fall Back to Chunked Uploads
 uploadSettings.autoFallbackHelp	If a direct upload fails because a reverse proxy rejects the body size, switch to chunked uploads automatically.
 uploadSettings.unavailable	Upload settings are only available to administrators.
-uploadSettings.saveButton	Save Changes
+uploadSettings.saveButton	Save changes
 
 # ---- admin: ffmpeg ----
 ffmpegSettings.navigationTitle	FFmpeg
@@ -473,7 +477,7 @@ ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.invalid	Both paths must be absolute container paths beginning with /.
 ffmpegSettings.defaultHelp	Leave a path empty to use FFMPEG_PATH or FFPROBE_PATH from the environment, then the bundled executable. Changes apply immediately.
 ffmpegSettings.unavailable	FFmpeg settings are only available to administrators.
-ffmpegSettings.saveButton	Save Changes
+ffmpegSettings.saveButton	Save changes
 ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Detected %@
 
@@ -489,7 +493,7 @@ searchIndexSettings.none	No paths configured
 searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Add
 searchIndexSettings.unavailable	Search index settings are only available to administrators.
-searchIndexSettings.saveButton	Save Changes
+searchIndexSettings.saveButton	Save changes
 searchIndexSettings.discardButton	Discard
 
 # ---- admin: folder sizes ----
@@ -508,7 +512,7 @@ folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Add
 excludedPaths.newPath	Add a new path
 folderSizeSettings.unavailable	Folder size settings are only available to administrators.
-folderSizeSettings.saveButton	Save Changes
+folderSizeSettings.saveButton	Save changes
 folderSizeSettings.discardButton	Discard
 
 # ---- admin: activity log ----
@@ -518,7 +522,7 @@ activityLog.enabled	Record Activity
 activityLog.enabledHelp	Sign-ins, downloads, uploads, deletions, restores, share links and account changes are written down while this is on. Nothing before it was switched on is there.
 activityLog.retention	Keep For (days)
 activityLog.retentionInvalid	Between 1 and 3650 days.
-activityLog.saveButton	Save Changes
+activityLog.saveButton	Save changes
 activityLog.off	The log is off, so nothing is being recorded.
 activityLog.none	Nothing recorded yet.
 activityLog.noMatches	Nothing matches these filters.
@@ -530,11 +534,11 @@ activityLog.outcomeOk	Succeeded
 activityLog.outcomeRefused	Refused
 activityLog.searchPlaceholder	A name or a path
 activityLog.refresh	Refresh
-activityLog.clear	Empty the Log
+activityLog.clear	Empty the log
 activityLog.clearTitle	Empty the log?
 activityLog.clearMessage	Every recorded line is deleted. This cannot be undone.
-activityLog.clearConfirm	Empty the Log
-activityLog.more	Show More
+activityLog.clearConfirm	Empty the log
+activityLog.more	Show more
 activityLog.refusedSuffix	Refused
 activityLog.fromAddress	From %@
 activityLog.unavailable	The activity log is only available to administrators.
@@ -584,7 +588,7 @@ trashSettings.checkpointMinutes	Office Checkpoint (minutes)
 trashSettings.tiersHelp	After these tiers, one version per week is kept. An office editing session leaves one version, plus a checkpoint at most this often. Pinned versions escape the thinning and the per-file limit.
 trashSettings.versionsInvalid	Check the values: 1 to 720 hours, 1 to 365 days per hour, 1 to 3650 days per day, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.
 trashSettings.sharedSpace	Versions and the trash share each volume's reserved space. When it runs short, older versions go first, then trash items, then each file's latest version, and pinned versions last.
-trashSettings.saveButton	Save Changes
+trashSettings.saveButton	Save changes
 trashSettings.discardButton	Discard
 trashSettings.unavailable	Trash and version settings are only available to administrators.
 trashSettings.zonesHeader	Trash by Volume
@@ -604,21 +608,21 @@ trashSettings.lastPass	Last maintenance: %@
 trashSettings.lastPassPurged	%1$@ · removed: %2$lld
 trashSettings.never	not yet
 trashSettings.verify	Verify
-trashSettings.runMaintenance	Run Maintenance Now
+trashSettings.runMaintenance	Run maintenance now
 trashSettings.verifyOk	Every volume's trash is consistent.
 trashSettings.verifyIssues	Problems found: %lld
 trashSettings.zoneProblems	Problems: %lld
 trashSettings.journalHeader	Journal
-trashSettings.eventEvicted	"%@" removed before its retention to free space
-trashSettings.eventAdopted	"%@" recovered after an interruption
-trashSettings.eventLost	"%@" was missing its content
-trashSettings.eventFailed	"%@" could not be removed
+trashSettings.eventEvicted	“%@” removed before its retention to free space
+trashSettings.eventAdopted	“%@” recovered after an interruption
+trashSettings.eventLost	“%@” was missing its content
+trashSettings.eventFailed	“%@” couldn't be removed
 trashSettings.eventBreaker	Too many items missing at once: nothing was changed
-trashSettings.eventForgotten	"%@" forgotten by an administrator
-trashSettings.eventVersionEvicted	A version of "%@" removed to free space
-trashSettings.eventVersionFailed	A version could not be removed
+trashSettings.eventForgotten	“%@” forgotten by an administrator
+trashSettings.eventVersionEvicted	A version of “%@” removed to free space
+trashSettings.eventVersionFailed	A version couldn't be removed
 trashSettings.eventVersionLost	A version was missing its content
-trashSettings.eventVersionTooLarge	"%@" is larger than the whole space: what it replaced was not kept
+trashSettings.eventVersionTooLarge	“%@” is larger than the whole space: what it replaced was not kept
 trashSettings.eventVersionsBreaker	Too many versions missing at once: nothing was changed
 
 # ---- admin: file versions ----
@@ -650,10 +654,10 @@ versionedFiles.newest	Latest: %@
 versionedFiles.versionPinned	Pinned
 versionedFiles.versionUnavailable	Unavailable
 versionedFiles.versionBy	By %@
-versionedFiles.deleteSelectedNone	Delete Selected
-versionedFiles.deleteSelected	Delete Selected (%lld)
-versionedFiles.deleteAll	Delete All Versions
-versionedFiles.confirmAllTitle	Delete every version of "%@"?
+versionedFiles.deleteSelectedNone	Delete selected
+versionedFiles.deleteSelected	Delete selected (%lld)
+versionedFiles.deleteAll	Delete all versions
+versionedFiles.confirmAllTitle	Delete every version of “%@”?
 versionedFiles.confirmSomeTitle	Delete the selected versions (%lld)?
 versionedFiles.confirmMessage	Deleted versions cannot be recovered.
 versionedFiles.confirmDelete	Delete
@@ -664,19 +668,25 @@ versionedFiles.pageRange	%1$lld to %2$lld of %3$lld
 # ---- admin: access rules ----
 accessRules.navigationTitle	Folder Access Rules
 accessRules.subtitle	Override read and write access for specific paths.
-accessRules.addRule	Add Rule
+accessRules.addRule	Add rule
 accessRules.errorPath	“%@” is not the path of a folder inside a volume.
 accessRules.empty	No access rules configured.
 accessRules.emptyHint	Add a rule to override access for a path.
 accessRules.pathLabel	Path
 accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Apply to Subfolders
-accessRules.permissionReadWrite	Read & Write
-accessRules.permissionReadOnly	Read Only
+accessRules.permissionReadWrite	Read and write
+accessRules.permissionReadOnly	Read only
 accessRules.permissionHidden	Hidden
 accessRules.remove	Remove
+accessRules.removeMessage	The usual access applies to “%@” again.
+accessRules.removeTitle	Remove this rule?
+accessRules.onlyThisFolder	Only this folder
+accessRules.withSubfolders	With subfolders
+accessRules.removeRule	Remove rule
+accessRules.newRule	New rule
 accessRules.unavailable	Access rules are only available to administrators.
-accessRules.saveButton	Save Changes
+accessRules.saveButton	Save changes
 
 # ---- settings rows ----
 settings.changesSaved	Changes saved
@@ -708,6 +718,7 @@ settings.toggleShowThumbnails	Show Thumbnails
 settings.toggleShowExtensions	Show Filename Extensions
 settings.toggleShowExtensionWhenRenaming	Show Extension When Renaming
 settings.toggleShowExtensionWhenRenamingInfo	Rename fields hide the file extension, such as .pdf, and put it back when you save, so a rename can't change a file's type by accident. Turn this on to see and edit the extension.
+settings.toggleShowExtensionWhenRenamingHint	When off, a rename can't change a file's type by accident.
 settings.toggleShowTabLabels	Show Tab Labels
 settings.toggleKeepClipboard	Keep Items After Paste
 settings.toggleKeepClipboardSubtitle	Copied items stay ready to paste into another folder. Moved items always clear.
@@ -718,7 +729,7 @@ settings.defaultSortFooter	Folders you have not sorted open in this order.\nA fo
 settings.rowLanguage	Language
 settings.rowThumbnailSize	Thumbnail Size
 settings.rowRemoveAllDownloads	Remove All Downloads
-settings.rowClearCache	Clear Cache
+settings.rowClearCache	Clear cache
 settings.rowOpenSourceLicenses	Open Source Licenses
 settings.rowPrivacyPolicy	Privacy Policy
 settings.rowTermsOfUse	Terms of Use
@@ -746,14 +757,14 @@ settings.storageFootnoteMac	Clearing the cache only affects this Mac; nothing on
 settings.storageFootnoteDevice	Clearing the cache only affects this device; nothing on the server is touched.
 settings.sectionPasting	Pasting
 settings.removeAllDownloadsTitle	Remove all downloads?
-settings.removeAllDownloadsConfirm	Remove All
+settings.removeAllDownloadsConfirm	Remove all
 settings.removeAllDownloadsMessage	This deletes every downloaded file from this device. They stay on the server.
 settings.clearCacheTitle	Clear cache?
 settings.clearCacheConfirm	Clear
 settings.clearCacheMessage	This clears this account's cached previews, thumbnails, and saved folder listings used offline. Other accounts and the server are not affected.
 settings.signOutAlertTitle	Sign out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
-settings.signOutButton	Sign Out
+settings.signOutButton	Sign out
 settings.switchAccountButton	Switch
 settings.otherAccounts#one	%lld other account
 settings.otherAccounts#other	%lld other accounts
@@ -766,7 +777,7 @@ settings.sectionAccounts	Accounts
 settings.sectionSecurity	Security
 settings.rowRequireSignIn	Require Sign In
 settings.addAccount	Add Account
-settings.accountSignOut	Sign Out
+settings.accountSignOut	Sign out
 settings.accountSignOutTitle	Sign out?
 settings.accountSignOutMessage	Sign %@ out on this device? You'll need to sign in again to use this account.
 settings.accountChangeFailed	Couldn't change your accounts right now. Please try again.
@@ -782,15 +793,15 @@ language.systemDefault	System Default
 language.systemDefaultSubtitle	Follow your device language
 
 # ---- server details ----
-serverDetails.changeLogo	Change Icon
+serverDetails.changeLogo	Change icon
 serverDetails.takePhoto	Take Photo
-serverDetails.chooseFromGallery	Upload from Gallery
+serverDetails.chooseFromGallery	Upload from gallery
 serverDetails.nameLabel	Server Name
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Server name can't be empty.
 serverDetails.urlLabel	Server URL
 serverDetails.urlFootnote	The address where your NextExplorer instance is installed. To change it, sign out and add the server again.
-serverDetails.updateButton	Update Server
+serverDetails.updateButton	Update server
 serverDetails.logoErrorTooLarge	That image is too large. Pick one under 2 MB.
 serverDetails.cameraDeniedTitle	Camera Access Off
 serverDetails.cameraDeniedMessage	Turn on camera access in Settings to take a photo.
@@ -803,6 +814,7 @@ fileInfo.navigationTitleFolder	Folder
 fileInfo.rowKind	Kind
 fileInfo.rowSize	Size
 fileInfo.rowLocation	Location
+fileInfo.rowCoordinates	Coordinates
 fileInfo.rowDateModified	Date Modified
 fileInfo.rowDateCreated	Date Created
 fileInfo.rowContains	Contains
@@ -844,7 +856,7 @@ permissions.rightRun	Run
 permissions.scopeEveryone	Everyone
 
 # ---- archive browser ----
-archive.emptyFolder	This folder is empty.
+archive.emptyFolder	This folder is empty
 archive.emptyArchive	This archive is empty.
 archive.unreadable	This archive is empty or can't be read.
 archive.openFailed	Couldn't open this file.
@@ -866,15 +878,15 @@ textPreview.saved	Saved
 textPreview.loadFailed	Couldn't load this file. Check your connection and try again.
 textPreview.unsavedTitle	Save changes to “%@”?
 textPreview.unsavedMessage	Your changes are lost if you don't save them.
-textPreview.dontSave	Don't Save
+textPreview.dontSave	Don't save
 
 # ---- user management ----
 userManagement.navigationTitle	User Management
 userManagement.searchPrompt	Search users
-userManagement.createUser	Create User
+userManagement.createUser	Create user
 userManagement.badgeAdmin	Admin
 userManagement.emptyList	No users yet.
-userManagement.clearSearch	Clear Search
+userManagement.clearSearch	Clear search
 userManagement.noSearchMatches	No users match “%@”.
 userManagement.sortType	Type
 userManagement.sortName	Name
@@ -890,7 +902,7 @@ userManagement.createUsernamePlaceholder	Derived from email
 userManagement.createPasswordPlaceholder	At least %lld characters
 userManagement.createGrantAdminToggle	Grant Admin Access
 userManagement.createGrantAdminSubtitle	Full control over files, shares and users.
-userManagement.createSubmit	Create User
+userManagement.createSubmit	Create user
 userManagement.setPasswordNavigationTitle	Password
 userManagement.setPasswordNewField	New Password
 userManagement.setPasswordPlaceholder	At least %lld characters
@@ -928,24 +940,24 @@ userDetail.profileUsernameField	Username
 userDetail.profileUsernamePlaceholder	Username
 userDetail.profileEmailField	Email
 userDetail.profileEmailPlaceholder	name@example.com
-userDetail.profileSave	Save Changes
+userDetail.profileSave	Save changes
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Full control over files, shares and users.
 userDetail.roleAdminLocked	Administrators can't be demoted from the app.
-userDetail.roleGrantAdmin	Grant Admin
+userDetail.roleGrantAdmin	Grant admin
 userDetail.passwordHasLocal	This user signs in with an email and password.
 userDetail.passwordSSOOnly	This user has no local password and signs in with SSO only.
-userDetail.passwordReset	Reset Password
-userDetail.passwordSet	Set Password
+userDetail.passwordReset	Reset password
+userDetail.passwordSet	Set password
 userDetail.ssoNone	No linked SSO providers.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Linked
 userDetail.dangerZoneTitle	Danger Zone
 userDetail.dangerZoneSubtitle	Removing a user revokes their access immediately. Files they own on the server are not deleted.
-userDetail.dangerZoneRemoveUser	Remove User
+userDetail.dangerZoneRemoveUser	Remove user
 userDetail.volumesNone	No volumes assigned.
 userDetail.volumesNoneSubtitle	This user only sees the default shared space.
-userDetail.volumesAssign	Assign Volume
+userDetail.volumesAssign	Assign volume
 userDetail.volumeErrorLabelTaken	This user already has a volume with this name.
 userDetail.volumeErrorPathTaken	This folder is already assigned to this user.
 userDetail.volumeErrorReservedLabel	The server keeps “%@” for itself. Choose another name.
@@ -976,12 +988,12 @@ userDetail.volumeSheetLabelField	Label
 userDetail.volumeSheetLabelPlaceholder	Volume label
 userDetail.volumeSheetAccessMode	Access Mode
 userDetail.volumeSheetDirectory	Directory
-userDetail.volumeSheetSaveEdit	Save Volume
-userDetail.volumeSheetSaveNew	Assign Volume
+userDetail.volumeSheetSaveEdit	Save volume
+userDetail.volumeSheetSaveNew	Assign volume
 userDetail.volumeSheetTitleEdit	Edit Volume
 userDetail.volumeSheetTitleNew	Assign Volume
 userDetail.directoryPickerGoUp	Go up one directory
-userDetail.directoryPickerUseThis	Use This Directory
+userDetail.directoryPickerUseThis	Use this directory
 userDetail.directoryPickerOpen	Open %@
 userDetail.directoryPickerFailed	Couldn't list directories.
 
@@ -1019,7 +1031,7 @@ login.identifierField	Email or username
 login.passwordField	Password
 login.showPassword	Show Password
 login.hidePassword	Hide Password
-login.submit	Log In
+login.submit	Sign in
 login.plaintextWarning	This connection isn't encrypted. Your password and session are sent in the clear over the local network.
 
 # ---- errors (FilesClientError.userMessage) ----
@@ -1040,12 +1052,12 @@ error.serverCertificateChanged	This server's certificate changed since you trust
 # ---- lock ----
 lock.title	NextExplorer is locked
 lock.subtitle	Sign in again to open your files.
-lock.signIn	Sign In
+lock.signIn	Sign in
 lock.otherAccount	That's a different account. Sign in as %@ to unlock, or sign out.
 lock.status	Locked
 lock.selectOrAddAccount	Select or Add Account
 lockedSettings.note	%@ is locked. Account and server settings come back after you sign in again.
-lockedSettings.showLockScreen	Show Lock Screen
+lockedSettings.showLockScreen	Show lock screen
 lockedSettings.accountFooter	This account is locked and its session has ended. Sign in again from the lock screen to see its settings and the server's.
 # ---- require sign in ----
 requireSignIn.navigationTitle	Require Sign In
@@ -1067,7 +1079,7 @@ changePassword.fieldNewPasswordLabel	New Password
 changePassword.fieldConfirmPasswordLabel	Confirm New Password
 changePassword.fieldConfirmPassword	Re-enter new password
 changePassword.fieldNewPasswordPrompt	At least %lld characters
-changePassword.submitButton	Update Password
+changePassword.submitButton	Update password
 changePassword.success	Your password has been updated.
 changePassword.addNavigationTitle	Add Password
 changePassword.addIntro	This account signs in with single sign-on and has no password yet. Add one to also sign in with your email address or username.
@@ -1079,22 +1091,22 @@ changePassword.errorMismatch	Passwords don't match.
 twoFactor.navigationTitle	Two-Factor Authentication
 twoFactor.offTitle	Two-factor authentication is off
 twoFactor.offIntro	Add a second step to signing in. After your password you will enter a code from an authenticator app.
-twoFactor.turnOnButton	Turn On
+twoFactor.turnOnButton	Turn on
 twoFactor.enrollIntro	Scan this QR code with your authenticator app, or type the key in by hand. Then enter the 6-digit code the app shows.
 twoFactor.qrAccessibilityLabel	QR code for your authenticator app
 twoFactor.keyLabel	Setup Key
 twoFactor.copyKeyAccessibilityLabel	Copy setup key
 twoFactor.codeAccessibilityLabel	Authenticator code
-twoFactor.confirmButton	Verify and Turn On
+twoFactor.confirmButton	Verify and turn on
 twoFactor.recoveryTitle	Save your recovery codes
 twoFactor.recoveryIntro	Each code works once if you lose your authenticator app. They won't be shown again, so store them somewhere safe.
-twoFactor.copyCodesButton	Copy Codes
+twoFactor.copyCodesButton	Copy codes
 twoFactor.shareCodesButton	Share Codes
-twoFactor.recoveryDoneButton	I've Saved Them
+twoFactor.recoveryDoneButton	I've saved them
 twoFactor.onTitle	Two-factor authentication is on
 twoFactor.recoveryCodesLeft	Recovery codes left: %lld
-twoFactor.newCodesButton	Get New Recovery Codes
-twoFactor.turnOffButton	Turn Off
+twoFactor.newCodesButton	Get new recovery codes
+twoFactor.turnOffButton	Turn off
 twoFactor.passwordNewCodesIntro	Enter your password to replace your recovery codes. The old ones stop working.
 twoFactor.passwordTurnOffIntro	Enter your password to turn off two-factor authentication.
 twoFactor.passwordField	Password
@@ -1109,7 +1121,7 @@ apiTokens.badgeExpiresSoon	Expires soon
 apiTokens.badgeActive	Active
 apiTokens.emptyTitle	No API tokens
 apiTokens.emptyMessage	Create one to let a script use your account.
-apiTokens.newButton	New Token
+apiTokens.newButton	New token
 apiTokens.limitReached	You have reached the limit of %lld tokens. Revoke one to create another.
 apiTokens.scopeRead	Read only
 apiTokens.scopeWrite	Read and write
@@ -1131,6 +1143,7 @@ apiTokens.fieldAccess	Access
 apiTokens.fieldExpiry	Expires
 apiTokens.fieldLastUsed	Last used
 apiTokens.fieldCreated	Created
+apiTokens.fieldStatus	Status
 apiTokens.expiry30	In 30 days
 apiTokens.expiry90	In 90 days
 apiTokens.expiryYear	In 1 year
@@ -1138,25 +1151,25 @@ apiTokens.expiryNever	Never
 apiTokens.fieldPassword	Your password
 apiTokens.passwordHint	Enter your password to create a token.
 apiTokens.noPasswordWarning	Your account has no password, so tokens are created without asking for one. Add a password to your account to protect token creation.
-apiTokens.createSubmit	Create Token
+apiTokens.createSubmit	Create token
 apiTokens.issuedTitle	Copy your token
 apiTokens.issuedIntro	This is the only time it is shown. Store it somewhere safe. If you lose it, revoke it and create a new one.
 apiTokens.copyToken	Copy Token
 apiTokens.copiedToken	Copied
-apiTokens.issuedDone	I've Copied It
+apiTokens.issuedDone	I've copied it
 apiTokens.renameTitle	Rename Token
 apiTokens.renameSave	Save
 apiTokens.revokeTitle	Revoke token?
-apiTokens.revokeMessage	Anything using "%@" will stop working right away. This can't be undone.
+apiTokens.revokeMessage	Anything using “%@” will stop working right away. This can't be undone.
 apiTokens.revokeConfirm	Revoke
 login.portHint	Add a port (e.g. :3000). Most homelab servers don't listen on plain port 80.
 login.errorInvalidServer	Enter a valid server address.
 login.errorInvalidCredentials	Incorrect username or password.
 login.errorSessionExpired	Your session expired. Please sign in again.
 login.errorIncomplete	Sign-in didn't complete. Please try again.
-login.errorUnreachable	Could not reach that server. Check the address and try again.
+login.errorUnreachable	Couldn't reach that server. Check the address and try again.
 login.errorUnexpectedResponse	Unexpected response from server.
-login.errorKeychain	Could not save your session on this device.
+login.errorKeychain	Couldn't save your session on this device.
 login.errorRateLimited	Too many attempts. Please wait a few minutes and try again.
 login.ssoButton	Sign in with SSO
 login.ssoOnlyNote	This server uses single sign-on. You sign in with your organization account in a secure window.
@@ -1190,10 +1203,11 @@ browse.searchMatchLineLabel	Line %lld
 browse.searchTooShort	Type at least %lld characters to search subfolders.
 browse.searchStoppedEarly	The search stopped at its time limit. These are the results found so far.
 browse.searchFirstOnly	First %lld results. Narrow the search to see more.
-browse.searchShowMore	Show More
+browse.searchShowMore	Show more
 browse.searchMatchedByName	Name
 browse.searchMatchedByContent	Contents
 browse.searchMatchedByBoth	Name and Contents
+browse.searchFoundInLine	Found in line %1$lld: “%2$@”
 createShare.errorPasswordRequired	Enter a password or turn off password protection.
 login.errorServer	The server ran into a problem (error %lld). Please try again later.
 # ---- filter by type ----
@@ -1226,7 +1240,7 @@ offline.sectionTitle	Offline
 offline.settingsRow	Download Files for Offline Use
 offline.footnote	Downloaded files open even without a connection.
 offline.available	%@ available offline
-offline.removeRow	Remove Offline Files
+offline.removeRow	Remove offline files
 offline.removeConfirmTitle	Remove offline files?
 offline.removeConfirmMessage	This deletes the files saved for offline use on this device. Your files on the server are not affected.
 offline.removeConfirm	Remove
@@ -1239,12 +1253,12 @@ offline.downloadingName	Downloading %@
 offline.progressCount	%lld of %lld files
 offline.downloadFailed	The offline download couldn't be completed.
 offline.selectionTitle	Download for Offline
-offline.selectionEmpty	This folder is empty.
+offline.selectionEmpty	This folder is empty
 offline.selectionLoadFailed	This folder couldn't be loaded.
 offline.selectionEstimate	Estimated Download
 offline.selectionDownload	Download
 offline.selectionInsufficientSpace	Not enough free space on this device
-offline.resyncRow	Update Offline Files
+offline.resyncRow	Update offline files
 offline.badgeAvailable	Available offline
 offline.manageRow	Manage Offline Files
 offline.manageTitle	Offline Files
@@ -1258,6 +1272,7 @@ search.nothingInThisFolder	Nothing named or containing “%@” in this folder.
 search.showAllEverywhere	Show all results everywhere
 offline.tabEmpty	Nothing is available offline yet. Choose Available Offline on a file or folder.
 offline.manageEmpty	Nothing is downloaded for offline use.
+offline.manageEmptyTitle	Nothing downloaded yet
 offline.preferOfflineToggle	Play Downloaded Copies
 offline.preferOfflineSubtitle	Use a downloaded video instead of streaming when it's available.
 offline.tunnelSpeedNote	Reaching your server through a remote tunnel can slow downloads. For large files, connect to the same network and use your server's local address.
@@ -1275,8 +1290,8 @@ browse.downloadSavedTo	Saved to %@
 browse.downloadSavedAllTo	Saved %1$lld items to %2$@
 # ---- open with (macOS) ----
 openWith.openIn	Open in %@
-openWith.openWith	Open With
-openWith.viewAsText	View as Text
+openWith.openWith	Open with
+openWith.viewAsText	View as text
 openWith.failed	Couldn't open this file.
 browse.showInFinder	Show in Finder
 browse.showInEnclosingFolder	Show in Enclosing Folder
@@ -1318,15 +1333,15 @@ downloadQueue.photosSaveFailed	Couldn't add this to Photos.
 downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
-macSettings.addAccount	Add Account
+macSettings.addAccount	Add account
 macSettings.accountSettings	Account Settings
 macSettings.switchAccountHeader	Switch Account
 macSettings.addAccountOnHeader	Add an Account on
 macSettings.anotherServer	Another Server
 macSettings.anotherServerDetail	Enter a server address
-macSettings.changePassword	Change Password
-macSettings.signOut	Sign Out
-macSettings.switchAccount	Switch to This Account
+macSettings.changePassword	Change password
+macSettings.signOut	Sign out
+macSettings.switchAccount	Switch to this account
 macSettings.username	Username
 macSettings.email	Email
 macSettings.role	Role
@@ -1358,28 +1373,28 @@ fileInfo.restoreMessage	The file goes back to how it was on %@. What it holds no
 fileInfo.restoreConfirm	Restore
 fileInfo.sectionSharing	Sharing
 fileInfo.notShared	No share links
-fileInfo.newLink	New Link
+fileInfo.newLink	New link
 fileInfo.versionCurrent	Current
 fileInfo.quickFavorite	Favorite
 fileInfo.versionActions	Version actions
-fileInfo.versionViewText	View Text
+fileInfo.versionViewText	View text
 fileInfo.versionTextTruncated	Showing the first part of this version.
 fileInfo.versionReplaced	Replaced %@.
 fileInfo.versionRestored	Restored an earlier version of %@.
 fileInfo.versionDownload	Download
-fileInfo.versionSaveCopy	Save as Copy
+fileInfo.versionSaveCopy	Save as copy
 fileInfo.versionRename	Rename
-fileInfo.versionReplace	Replace Another File
+fileInfo.versionReplace	Replace another file
 fileInfo.replaceTitle	Replace this file?
 fileInfo.replaceMessage	%1$@ is replaced with the version from %2$@. What it holds now is kept as a version.
 fileInfo.renameTitle	Rename Version
 fileInfo.renamePlaceholder	Version name
-fileInfo.versionPin	Keep This Version
+fileInfo.versionPin	Keep this version
 fileInfo.versionUnpin	Stop Keeping This Version
 fileInfo.versionKept	Kept
 fileInfo.versionDelete	Delete
 fileInfo.deleteTitle	Delete this version?
-fileInfo.deleteAll	Delete All Versions
+fileInfo.deleteAll	Delete all versions
 fileInfo.deleteAllTitle	Delete all versions?
 fileInfo.deleteMessage	Deleted versions are gone for good. The file itself stays as it is.
 macSettings.choose	Choose
@@ -1399,11 +1414,15 @@ menu.quitTransfersMessage	Uploads or downloads are still in progress. Quitting n
 menu.quitTransfersConfirm	Quit
 menu.toggleSidebar	Show or Hide Sidebar
 menu.hideInspector	Hide Inspector
+menu.newFolder	Create Folder
+menu.newFile	Create File
+menu.getInfo	Get Info
+menu.selectAll	Select All
 media.play	Play
 media.pause	Pause
 media.position	Playback Position
 media.positionValue	%1$@ of %2$@
-media.clientCertificateUnsupported	This format can't stream from a server that asks for a client certificate. Download the file to play it.
+media.clientCertificateUnsupported	This format can't stream from a server that asks for a client certificate.
 
 # Client certificates (mTLS)
 clientCertificate.title	Client Certificate
@@ -1416,12 +1435,12 @@ clientCertificate.expires	Expires %@
 clientCertificate.expired	Expired %@
 clientCertificate.chooseFile	Choose File
 clientCertificate.replace	Replace Certificate
-clientCertificate.remove	Remove Certificate
+clientCertificate.remove	Remove certificate
 clientCertificate.install	Install
 clientCertificate.fileLabel	File
 clientCertificate.passwordLabel	File Password
 clientCertificate.passwordPrompt	The password the file was exported with
-clientCertificate.chooseAnother	Choose Another File
+clientCertificate.chooseAnother	Choose another file
 clientCertificate.errorWrongPassword	That password doesn't unlock this file.
 clientCertificate.errorInvalidFile	This isn't a valid .p12 or .pfx certificate file.
 clientCertificate.errorNoIdentity	This file has no private key. Export the certificate together with its key.
@@ -1433,7 +1452,7 @@ clientCertificate.removeMessage	NextExplorer will stop presenting it to %@. If t
 clientCertificate.removeConfirm	Remove
 clientCertificate.expiredWarning	This certificate has expired. The server will likely refuse it.
 login.addClientCertificate	Add Certificate
-login.manageClientCertificate	Manage Certificate
+login.manageClientCertificate	Manage certificate
 settings.clientCertificate	Client Certificate
 settings.clientCertificateNone	None
 login.clientCertificateAdded	Certificate added
@@ -1448,7 +1467,7 @@ shareUpload.title	Upload to NextExplorer
 shareUpload.itemCount	Files to upload: %lld
 shareUpload.accountLabel	Account
 shareUpload.folderLabel	Folder
-shareUpload.folderChoose	Choose a Folder
+shareUpload.folderChoose	Choose a folder
 shareUpload.upload	Upload
 shareUpload.preparing	Preparing %lld of %lld…
 shareUpload.preparingCount	%lld of %lld
@@ -1488,12 +1507,14 @@ settings.uploadDefaultsFolder	Default Folder
 settings.uploadDefaultsFolderNone	Ask Each Time
 settings.uploadDefaultsWithoutAsking	Upload Without Asking
 settings.uploadDefaultsFooter	Photos and files you share to NextExplorer from other apps start in this folder. With Upload Without Asking on, they upload straight there.
-settings.uploadDefaultsClear	Ask Each Time
+settings.uploadDefaultsClear	Ask each time
 common.change	Change
+common.add	Add
 common.moreInfo	More Info
-common.retryFailed	Retry Failed
+common.retryFailed	Retry failed
+common.filters	Filters
 common.minimize	Minimize
-common.clearFinished	Clear Finished
+common.clearFinished	Clear finished
 shareUpload.sessionUnreadable	NextExplorer couldn't read your sign in on this device. Open NextExplorer once, then share again.
 shareUpload.keepOpen	Keep this open until preparing finishes.
 shareUpload.checking	Checking connection to %@…
@@ -1528,7 +1549,7 @@ shareUpload.notificationMoreNames	%lld more
 
 # ---- admin: shared ----
 serverSettings.detailSeparator	 · 
-versionedFiles.deleteFailed	Some versions could not be deleted. Check them and try again.
+versionedFiles.deleteFailed	Some versions couldn't be deleted. Check them and try again.
 serverSettings.featureOffTitle	This feature is not enabled
 serverSettings.featureOffKept	What you configure here is saved and applies as soon as it is enabled.
 serverSettings.featureOffUseSwitch	Turn it on with the switch above.
@@ -1553,11 +1574,11 @@ spotlight.hintOpen	Open
 # Trash: delete confirmations, the trash screen and its Mac table
 trash.title	Trash
 trash.searchPrompt	Search Trash
-trash.moveToTrash	Move to Trash
-trash.deletePermanently	Delete Permanently
-trash.deleteMessage#one	It goes to the trash, which keeps deleted items for %lld day so they can be restored.
-trash.deleteMessage#other	It goes to the trash, which keeps deleted items for %lld days so they can be restored.
-trash.deleteMessageGeneric	It goes to the trash, where deleted items can be restored.
+trash.moveToTrash	Move to trash
+trash.deletePermanently	Delete permanently
+trash.deleteMessage#one	The trash keeps deleted items for %lld day so they can be restored.
+trash.deleteMessage#other	The trash keeps deleted items for %lld days so they can be restored.
+trash.deleteMessageGeneric	Deleted items can be restored from the trash.
 trash.deleteSomePermanent#one	%lld of them cannot go to the trash and will be deleted for good.
 trash.deleteSomePermanent#other	%lld of them cannot go to the trash and will be deleted for good.
 trash.reasonDisabled	The trash is switched off.
@@ -1569,12 +1590,12 @@ trash.reasonNoZone	It is not in a place that has a trash.
 trash.reasonUnknown	The server did not say why.
 trash.deleteLinkedShares#one	This content has %lld share link. It stops working while the content is in the trash, and can be brought back when it is restored.
 trash.deleteLinkedShares#other	This content has %lld share links. They stop working while the content is in the trash, and can be brought back when it is restored.
-trash.keptTitle	Could not go to the trash
+trash.keptTitle	Couldn't go to the trash
 trash.keptTooLarge	“%1$@” is %2$@, more than the %3$@ its volume's trash can hold.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item moved to the trash
 trash.movedToTrash#other	%lld items moved to the trash
-trash.replaceKept	“%@” could not go to the trash, so nothing was replaced.
+trash.replaceKept	“%@” couldn't go to the trash, so nothing was replaced.
 trash.subtitle#one	Items are removed for good %lld day after they were deleted.
 trash.subtitle#other	Items are removed for good %lld days after they were deleted.
 trash.emptyState	The trash is empty.
@@ -1593,7 +1614,7 @@ trash.restore	Restore
 trash.restoreTo	Restore To
 trash.restoreToTitle	Restore To
 trash.restoreHere	Restore Here
-trash.restoreFolder	Restore Whole Folder
+trash.restoreFolder	Restore whole folder
 trash.openLocation	Open Original Location
 trash.emptyTrash	Empty Trash
 trash.forget	Forget
@@ -1605,16 +1626,16 @@ trash.confirmEmptyMessage	Everything in your trash will be removed for good. Thi
 trash.restored#one	%lld item restored
 trash.restored#other	%lld items restored
 trash.renamed	“%1$@” was restored as “%2$@”: its name was taken.
-trash.notRestored#one	%lld item could not be restored.
-trash.notRestored#other	%lld items could not be restored.
+trash.notRestored#one	%lld item couldn't be restored.
+trash.notRestored#other	%lld items couldn't be restored.
 trash.deletedPermanently#one	%lld item deleted permanently
 trash.deletedPermanently#other	%lld items deleted permanently
-trash.notDeleted#one	%lld item could not be deleted.
-trash.notDeleted#other	%lld items could not be deleted.
+trash.notDeleted#one	%lld item couldn't be deleted.
+trash.notDeleted#other	%lld items couldn't be deleted.
 trash.emptied#one	Trash emptied: %lld item removed
 trash.emptied#other	Trash emptied: %lld items removed
-trash.leftBehind#one	%lld item could not be removed and is still there.
-trash.leftBehind#other	%lld items could not be removed and are still there.
+trash.leftBehind#one	%lld item couldn't be removed and is still there.
+trash.leftBehind#other	%lld items couldn't be removed and are still there.
 trash.failureForbidden	You can no longer write where it was.
 trash.failureBlocked	Something now stands where its folder was.
 trash.failureUnavailable	Its volume is not available.
@@ -1624,21 +1645,21 @@ trash.failureNotFound	It is no longer in the trash.
 trash.failureDestinationForbidden	You cannot create items in that folder.
 trash.failureInvalidDestination	That folder cannot receive it.
 trash.failureCancelled	The restore stopped before reaching it.
-trash.failureUnknown	It could not be handled.
+trash.failureUnknown	It couldn't be handled.
 trash.sharesBadge	Shared
 trash.sharesChooseTitle	What about the share links?
 trash.sharesChooseMessage#one	%lld share link belonged to what you are restoring. It has stopped working since the deletion.
 trash.sharesChooseMessage#other	%lld share links belonged to what you are restoring. They have stopped working since the deletion.
 trash.sharesChooseElsewhere	Brought back, they will point to the new location.
-trash.sharesKeep	Restore the Share Links
-trash.sharesDrop	Delete the Share Links
+trash.sharesKeep	Restore the share links
+trash.sharesDrop	Delete the share links
 trash.sharesRestored#one	%lld share link brought back
 trash.sharesRestored#other	%lld share links brought back
 trash.sharesDropped#one	%lld share link deleted
 trash.sharesDropped#other	%lld share links deleted
-trash.loadFailed	The trash could not be loaded.
-trash.folderLoadFailed	This folder could not be opened.
-trash.folderEmpty	This folder is empty.
+trash.loadFailed	The trash couldn't be loaded.
+trash.folderLoadFailed	This folder couldn't be opened.
+trash.folderEmpty	This folder is empty
 trash.restoring	Restoring…
 trash.columnOriginalLocation	Original Location
 trash.columnDeletedBy	Deleted By
@@ -1653,13 +1674,14 @@ media.speedValue	%@×
 media.skipBack	Back 10 Seconds
 media.skipForward	Forward 10 Seconds
 serverTools.subtitle	Optional programs the server uses for thumbnails, search and archives.
+serverTools.unavailable	Server tools are only available to administrators.
 serverTools.installed	Installed
 serverTools.missing	Missing
 serverTools.notUsed	Not used
 serverTools.package	Package: %@
 serverTools.missingFormats	Cannot open: %@
 login.stepServer	Server
-login.stepLogIn	Log In
+login.stepLogIn	Sign In
 login.stepCode	Code
 login.serverAddressLabel	Server address
 login.serverSubtitle	The address you open NextExplorer at in a browser.
@@ -1685,11 +1707,14 @@ browse.contentSummary	%1$@, %2$@
 emptyGuide.goToBrowse	Go to Browse
 emptyGuide.favoritesTitle	Keep folders one click away
 emptyGuide.favoritesTitleTouch	Keep folders one tap away
+emptyGuide.favoritesTitleCard	Pick your favorite folders
 emptyGuide.favoritesBody	Right click a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.favoritesBodyTouch	Touch and hold a folder in Browse and choose %1$@.\nIt shows up here, and %2$@ gives it its own name, color and icon.
 emptyGuide.sharedTitle	Share with a link
+emptyGuide.sharedTitleCard	Nothing shared yet
 emptyGuide.sharedBody	Right click a file or folder in Browse and choose %@.\nIts link shows up here, with who can open it and until when.
 emptyGuide.sharedBodyTouch	Touch and hold a file or folder in Browse and choose %@.\nIts link shows up here, with who can open it and until when.
+emptyGuide.sharedBodyCard	Links you create in Browse show up here, with who can open them.
 emptyGuide.sharedWithMeTitle	Nothing shared with you yet
 emptyGuide.offlineTitle	Keep files on this Mac
 emptyGuide.offlineTitleDevice	Keep files on this device
@@ -1721,13 +1746,13 @@ emptyGuide.folderMissingTitle	This folder isn't here
 emptyGuide.folderMissingBody	It may have been moved, renamed or deleted, or you don't have access to it.
 emptyGuide.serverProblemTitle	The server ran into a problem
 emptyGuide.serverProblemBody	It couldn't open this folder just now. It may be busy or restarting, so trying again usually works.
-emptyGuide.goBack	Go Back
+emptyGuide.goBack	Go back
 emptyGuide.errorCode	Error %lld
 emptyGuide.searchNoMatchesTitle	No matches for “%@”
 emptyGuide.searchNoMatchesTip	Check the spelling, or look in every folder.
 emptyGuide.searchNoMatchesAnywhereTip	Check the spelling, or try part of the name.
 emptyGuide.searchFailedTitle	Search didn't finish
-emptyGuide.clearSearch	Clear Search
+emptyGuide.clearSearch	Clear search
 emptyGuide.searchFailedBanner	Server search didn't finish.
 emptyGuide.listFailedTitle	Couldn't reach the server
 emptyGuide.listFailedChecks	Check these, then try again:
@@ -1742,6 +1767,7 @@ emptyGuide.listFailedNoAccessTitle	You don't have access
 emptyGuide.listFailedNoAccessBody	Ask the server's admin to give your account access.
 emptyGuide.listFailedOtherTitle	Couldn't load this list
 emptyGuide.listFailedOtherBody	Try again in a moment. If it keeps happening, the details below help the server's admin.
+emptyGuide.listFailedOtherBodyShort	Try again in a moment.
 emptyGuide.showDetails	Show Details
 emptyGuide.hideDetails	Hide Details
 emptyGuide.noConnection	No connection
@@ -1753,7 +1779,7 @@ emptyGuide.status502	Bad gateway
 emptyGuide.status503	Service unavailable
 emptyGuide.status504	Gateway timeout
 settings.sectionFolders	Folders
-browse.actionOpenAtLaunch	Open at Launch
+browse.actionOpenAtLaunch	Open at launch
 browse.actionStopOpeningAtLaunch	Stop Opening at Launch
 browse.launchFolderSet	%@ opens at launch
 browse.launchFolderMissing	%@ is gone, so the nearest folder above it opened.
@@ -1761,12 +1787,12 @@ browse.launchFolderInfoTitle	Home Folder
 browse.launchFolderInfoMessage	This folder opens when you launch the app. To change it, choose Open at Launch in the more menu of another folder.
 browse.launchFolderChangeTitle	Change the home folder?
 browse.launchFolderChangeMessage	The home folder is set to %@. It will be set to %@.
-browse.launchFolderChangeConfirm	Change Home Folder
-browse.launchFolderChangeKeep	Keep the Old One
+browse.launchFolderChangeConfirm	Change home folder
+browse.launchFolderChangeKeep	Keep the old one
 settings.rowOpensAtLaunch	Opens at Launch
 settings.launchFolderTopLevel	Top Level
 settings.launchFolderClear	Clear
-settings.launchFolderFooter	Long press any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
+settings.launchFolderFooter	Touch and hold any folder and choose Open at Launch, or tap the folder above, to change it. Only for %@ on this server.
 settings.launchFolderFooterMac	Right click a folder and choose Open at Launch, or click Choose, to change it.
 settings.launchFolderFooterTouch	Touch and hold a folder and choose Open at Launch, or tap Choose, to change it.
 settings.launchFolderAccount	For %@ on this server

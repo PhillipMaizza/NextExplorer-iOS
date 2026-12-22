@@ -40,11 +40,12 @@ select.selectAll	Selecionar tudo
 select.deselectAll	Desmarcar tudo
 select.listView	Exibição em lista
 select.gridView	Exibição em grade
-emptyState.folderEmpty	Esta pasta está vazia.
+emptyState.folderEmpty	Esta pasta está vazia
+emptyState.folderEmptyBody	Adicione fotos, documentos, vídeos ou qualquer outra coisa que queira guardar aqui.
 emptyState.loadFailed	Não foi possível conectar ao servidor.
-emptyState.noSearchMatches	Sem resultados para “%@”.
-accessMode.readonly	Somente Leitura
-accessMode.readwrite	Leitura e Escrita
+emptyState.noSearchMatches	Sem resultados para “%@”
+accessMode.readonly	Somente leitura
+accessMode.readwrite	Leitura e gravação
 shareTarget.anyone	Qualquer pessoa com o link
 shareTarget.users	Usuários específicos
 directLinkMode.auto	Automático
@@ -108,7 +109,7 @@ browse.deleteMessage	Esta ação não pode ser desfeita.
 browse.deleteLinkedSharesOne	Isto também remove 1 link de compartilhamento que aponta para aqui.
 browse.deleteLinkedSharesMany	Isto também remove %lld links de compartilhamento que apontam para aqui.
 browse.deleteLinkedSharesUnavailable	Não foi possível verificar os links que apontam para cá. Os existentes deixarão de funcionar.
-browse.searchNoMatchesInFolder	Sem resultados para “%@”.
+browse.searchNoMatchesInFolder	Sem resultados para “%@”
 browse.searchEverywhere	Pesquisar em todo lugar
 browse.searchFailed	Não foi possível pesquisar. Verifique a conexão e tente novamente.
 browse.progressExtracting	Extraindo…
@@ -123,8 +124,9 @@ browse.destinationPickerMoveTitle	Mover para
 browse.destinationPickerConfirmMove	Mover para cá
 browse.destinationPickerCopyTitle	Copiar para
 browse.destinationPickerConfirmCopy	Copiar para cá
+browse.destinationPickerInside	Em %@
 browse.actionMoveTo	Mover para
-browse.actionCopyTo	Copiar para
+browse.actionCopyTo	Copiar para pasta
 browse.destinationPickerNoFolders	Nenhuma pasta aqui
 browse.destinationPickerLoadFailed	Não foi possível carregar as pastas.
 browse.destinationPickerRecent	Recentes
@@ -159,7 +161,9 @@ browse.transferMovedWithSkipped#other	Movidos %1$lld itens, ignorados %2$lld
 browse.transferCopiedWithSkipped#one	Copiado %1$lld item, ignorados %2$lld
 browse.transferCopiedWithSkipped#other	Copiados %1$lld itens, ignorados %2$lld
 browse.transferConflictTitle	Substituir itens?
-browse.transferConflictMessageOne	"%@" já existe nesta pasta.
+browse.transferConflictTitleOne	Substituir “%@”?
+browse.transferConflictMessageOne	“%@” já existe nesta pasta.
+browse.transferConflictMessageNamed	Já existe nesta pasta.
 browse.transferConflictMessageMany	%lld itens já existem nesta pasta.
 browse.transferConflictReplace	Substituir
 browse.transferConflictKeepBoth	Manter ambos
@@ -213,11 +217,13 @@ uploads.cameraDeniedTitle	É necessário acesso à câmera
 uploads.cameraDeniedMessage	Permita o acesso à câmera em Configurações para tirar uma foto ou gravar um vídeo.
 uploads.destinationTitle	Enviar para
 uploads.destinationConfirm	Enviar para aqui
+uploads.reviewPickFolderHint	Escolha uma pasta para enviar estes arquivos.
+uploads.destinationRootNotice	Não é possível enviar arquivos para a pasta raiz. Abra uma pasta para enviar.
 uploads.reviewTitleOne	Enviar 1 arquivo
 uploads.reviewTitleMany	Enviar %lld arquivos
 uploads.reviewSameName	Mesmo nome
 uploads.reviewSameNameNote	Alguns arquivos têm o mesmo nome. Renomeie um deles ou remova-o.
-uploads.reviewSectionPath	Caminho
+uploads.reviewSectionPath	Pasta
 uploads.reviewTotal	Total %@
 uploads.reviewChooseFolder	Escolher uma pasta
 uploads.reviewUploadButton	Enviar
@@ -241,6 +247,8 @@ uploads.completeMany	%lld arquivos enviados
 uploads.failedGeneric	Não foi possível enviar este arquivo.
 uploads.clear	Limpar
 uploads.emptyList	Ainda não há envios.
+uploads.emptyTitle	Nenhum envio ainda
+uploads.emptyHint	Os arquivos que você envia aparecem aqui com o progresso.
 uploads.cancelAll	Cancelar todos os envios
 shared.navigationTitle	Compartilhado
 shared.segmentByMe	Por mim
@@ -538,16 +546,16 @@ trashSettings.verifyOk	A lixeira de cada volume está consistente.
 trashSettings.verifyIssues	Problemas encontrados: %lld
 trashSettings.zoneProblems	Problemas: %lld
 trashSettings.journalHeader	Registro
-trashSettings.eventEvicted	"%@" removido antes do fim da retenção para liberar espaço
-trashSettings.eventAdopted	"%@" recuperado após uma interrupção
-trashSettings.eventLost	O conteúdo de "%@" estava faltando
-trashSettings.eventFailed	"%@" não pôde ser removido
+trashSettings.eventEvicted	“%@” removido antes do fim da retenção para liberar espaço
+trashSettings.eventAdopted	“%@” recuperado após uma interrupção
+trashSettings.eventLost	O conteúdo de “%@” estava faltando
+trashSettings.eventFailed	“%@” não pôde ser removido
 trashSettings.eventBreaker	Itens demais faltando de uma vez: nada foi alterado
-trashSettings.eventForgotten	"%@" esquecido por um administrador
-trashSettings.eventVersionEvicted	Uma versão de "%@" removida para liberar espaço
+trashSettings.eventForgotten	“%@” esquecido por um administrador
+trashSettings.eventVersionEvicted	Uma versão de “%@” removida para liberar espaço
 trashSettings.eventVersionFailed	Não foi possível remover uma versão
 trashSettings.eventVersionLost	O conteúdo de uma versão estava faltando
-trashSettings.eventVersionTooLarge	"%@" é maior que todo o espaço: o que ele substituiu não foi guardado
+trashSettings.eventVersionTooLarge	“%@” é maior que todo o espaço: o que ele substituiu não foi guardado
 trashSettings.eventVersionsBreaker	Versões demais faltando de uma vez: nada foi alterado
 versionedFiles.navigationTitle	Versões de arquivos
 versionedFiles.subtitle	Todos os arquivos que têm um histórico, onde quer que estejam. Mostra caminhos de todos os espaços, inclusive pastas pessoais, por isso é apenas para administradores.
@@ -588,15 +596,22 @@ versionedFiles.pageRange	%1$lld a %2$lld de %3$lld
 accessRules.navigationTitle	Regras de acesso a pastas
 accessRules.subtitle	Substitua o acesso de leitura e escrita para caminhos específicos.
 accessRules.addRule	Adicionar regra
+accessRules.errorPath	“%@” não é o caminho de uma pasta dentro de um volume.
 accessRules.empty	Nenhuma regra de acesso configurada.
 accessRules.emptyHint	Adicione uma regra para substituir o acesso a um caminho.
 accessRules.pathLabel	Caminho
 accessRules.pathPlaceholder	Documentos/Relatórios
 accessRules.recursive	Aplicar às subpastas
-accessRules.permissionReadWrite	Leitura e Escrita
-accessRules.permissionReadOnly	Somente Leitura
+accessRules.permissionReadWrite	Leitura e gravação
+accessRules.permissionReadOnly	Somente leitura
 accessRules.permissionHidden	Oculto
 accessRules.remove	Remover
+accessRules.removeMessage	O acesso habitual volta a valer para “%@”.
+accessRules.removeTitle	Remover esta regra?
+accessRules.onlyThisFolder	Só esta pasta
+accessRules.withSubfolders	Com subpastas
+accessRules.removeRule	Remover regra
+accessRules.newRule	Nova regra
 accessRules.unavailable	As regras de acesso só estão disponíveis para administradores.
 accessRules.saveButton	Salvar as alterações
 settings.changesSaved	Alterações salvas
@@ -684,6 +699,7 @@ fileInfo.navigationTitleFolder	Pasta
 fileInfo.rowKind	Tipo
 fileInfo.rowSize	Tamanho
 fileInfo.rowLocation	Localização
+fileInfo.rowCoordinates	Coordenadas
 fileInfo.rowDateModified	Data de modificação
 fileInfo.rowDateCreated	Data de criação
 fileInfo.rowContains	Contém
@@ -702,6 +718,7 @@ fileInfo.rowDateTaken	Data de captura
 fileInfo.rowDuration	Duração
 fileInfo.partialScan	Contagem parcial: esta pasta é muito grande.
 permissions.title	Permissões
+permissions.errorAccountName	Use apenas letras, números, “.”, “-” e “_”, começando com uma letra, um número ou “_”.
 permissions.titleFor	Permissões de “%@”
 permissions.sectionMode	Modo
 permissions.numericLabel	Numérico
@@ -720,7 +737,8 @@ permissions.rightExecute	Execução
 permissions.rightOpen	Abrir
 permissions.rightRun	Executar
 permissions.scopeEveryone	Todos
-archive.emptyFolder	Esta pasta está vazia.
+archive.emptyFolder	Esta pasta está vazia
+archive.emptyArchive	Este arquivo compactado está vazio.
 archive.unreadable	Este arquivo compactado está vazio ou não pode ser lido.
 archive.openFailed	Não foi possível abrir este arquivo.
 archive.openArchiveFailed	Não foi possível abrir este arquivo.
@@ -729,6 +747,9 @@ archive.passwordProtected	Este arquivo compactado está protegido por senha.
 archive.tooManyEntries	Este arquivo compactado tem itens demais para ser aberto.
 archive.entryEncrypted	Este arquivo está criptografado e não pode ser visualizado.
 gallery.loadFailed	Não foi possível carregar esta imagem.
+gallery.passwordProtected	Este documento é protegido por senha.
+gallery.passwordPlaceholder	Senha
+gallery.passwordInvalid	Senha incorreta.
 gallery.loadFailedTitle	Não foi possível carregar %@
 gallery.decodeFailed	O arquivo pode estar danificado ou em um formato que este Mac não consegue ler.
 gallery.checkConnection	Verifique a conexão e tente novamente.
@@ -742,6 +763,7 @@ userManagement.searchPrompt	Pesquisar usuários
 userManagement.createUser	Criar Usuário
 userManagement.badgeAdmin	Administrador
 userManagement.emptyList	Ainda não há usuários.
+userManagement.clearSearch	Limpar busca
 userManagement.noSearchMatches	Nenhum usuário corresponde a “%@”.
 userManagement.sortType	Tipo
 userManagement.sortName	Nome
@@ -778,6 +800,8 @@ userManagement.toastVolumeRemoved	Volume removido
 userManagement.errorEmailRequired	O e-mail é obrigatório.
 userManagement.errorEmailInvalid	Digite um endereço de e-mail válido.
 userManagement.errorUsernameRequired	O nome de usuário é obrigatório.
+userManagement.errorUsernameTaken	Este nome de usuário já está em uso.
+userManagement.errorEmailTaken	Este e-mail já está em uso.
 userManagement.errorPasswordTooShort	Use pelo menos %lld caracteres.
 userDetail.fallbackName	Usuário
 userDetail.sectionGeneralInfo	Informações gerais
@@ -809,6 +833,9 @@ userDetail.dangerZoneRemoveUser	Remover usuário
 userDetail.volumesNone	Nenhum volume atribuído.
 userDetail.volumesNoneSubtitle	Este usuário só vê o espaço compartilhado padrão.
 userDetail.volumesAssign	Atribuir volume
+userDetail.volumeErrorLabelTaken	Este usuário já tem um volume com este nome.
+userDetail.volumeErrorPathTaken	Esta pasta já está atribuída a este usuário.
+userDetail.volumeErrorReservedLabel	O servidor reserva “%@” para si. Escolha outro nome.
 userDetail.volumesFootnote	Os volumes dão a um usuário acesso a um diretório fora do espaço compartilhado padrão. Remover um volume nunca exclui arquivos.
 userDetail.volumeEditAccessibility	Editar %@
 userDetail.volumeRemoveAccessibility	Remover %@
@@ -865,6 +892,10 @@ login.serverInfoNeedCertificateDetail	Só se disserem que o servidor precisa de 
 login.serverInfoTitle	O que é um servidor?
 login.serverInfoBody	O NextExplorer se conecta ao seu próprio servidor NextExplorer. Um administrador gerencia o servidor, cria as contas e compartilha o endereço web dele com você. Digite esse endereço para entrar.\n\nAinda não tem um servidor? O guia de configuração mostra como hospedar um.
 login.serverInfoGuide	Abrir guia de configuração
+login.serverInfoSetupTitle	Configurar o meu
+login.serverInfoAdminTitle	Alguém configurou para mim
+login.serverInfoAdminBody	Peça o endereço web do servidor e a sua conta e digite aqui.
+login.serverInfoBack	Voltar ao início de sessão
 login.testConnection	Testar conexão
 login.passwordField	Senha
 login.showPassword	Mostrar senha
@@ -919,6 +950,7 @@ browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	conteúdo
 browse.searchMatchedByBoth	nome e conteúdo
+browse.searchFoundInLine	Encontrado na linha %1$lld: “%2$@”
 createShare.errorPasswordRequired	Digite uma senha ou desative a proteção por senha.
 login.errorServer	O servidor teve um problema (erro %lld). Tente novamente mais tarde.
 filter.all	Todos os tipos
@@ -955,7 +987,7 @@ offline.downloadingName	Baixando %@
 offline.progressCount	%lld de %lld arquivos
 offline.downloadFailed	Não foi possível concluir o download offline.
 offline.selectionTitle	Baixar para offline
-offline.selectionEmpty	Esta pasta está vazia.
+offline.selectionEmpty	Esta pasta está vazia
 offline.selectionLoadFailed	Não foi possível carregar esta pasta.
 offline.selectionEstimate	Download estimado
 offline.selectionDownload	Baixar
@@ -965,6 +997,7 @@ offline.badgeAvailable	Disponível offline
 offline.manageRow	Gerenciar arquivos offline
 offline.manageTitle	Arquivos offline
 offline.manageEmpty	Nada foi baixado para uso offline.
+offline.manageEmptyTitle	Nada baixado ainda
 offline.preferOfflineToggle	Reproduzir cópias baixadas
 offline.preferOfflineSubtitle	Usar um vídeo baixado em vez de transmitir quando estiver disponível.
 offline.tunnelSpeedNote	Acessar seu servidor por um túnel remoto pode deixar os downloads lentos. Para arquivos grandes, conecte-se à mesma rede e use o endereço local do servidor.
@@ -1004,6 +1037,8 @@ browse.today	Hoje
 browse.yesterday	Ontem
 downloadQueue.navigationTitle	Fila de downloads
 downloadQueue.emptyList	Nenhum download em andamento.
+downloadQueue.emptyTitle	Nenhum download ainda
+downloadQueue.emptyHint	Os arquivos que você baixa aparecem aqui com o progresso.
 downloadQueue.statusSaved	Salvo
 downloadQueue.cancelAll	Cancelar todos os downloads
 downloadQueue.barFailedOne	1 download falhou
@@ -1093,7 +1128,7 @@ media.play	Reproduzir
 media.pause	Pausar
 media.position	Posição de reprodução
 media.positionValue	%1$@ de %2$@
-media.clientCertificateUnsupported	Este formato não pode ser transmitido de um servidor que exige certificado de cliente. Baixe o arquivo para reproduzi-lo.
+media.clientCertificateUnsupported	Este formato não pode ser transmitido de um servidor que exige certificado de cliente.
 clientCertificate.title	Certificado de cliente
 clientCertificate.intro	Alguns servidores só aceitam dispositivos que apresentam um certificado de cliente (mTLS). Escolha o arquivo .p12 ou .pfx que você recebeu para este servidor.
 clientCertificate.serverLabel	Servidor
@@ -1170,6 +1205,7 @@ settings.uploadDefaultsWithoutAsking	Enviar sem perguntar
 settings.uploadDefaultsFooter	Fotos e arquivos que você compartilha com o NextExplorer a partir de outros apps começam nesta pasta. Com Enviar sem perguntar ativado, eles vão direto para lá.
 settings.uploadDefaultsClear	Perguntar sempre
 common.change	Alterar
+common.add	Adicionar
 shareUpload.sessionUnreadable	O NextExplorer não conseguiu ler o seu login neste dispositivo. Abra o NextExplorer uma vez e compartilhe novamente.
 shareUpload.keepOpen	Mantenha isto aberto até a preparação terminar.
 shareUpload.checking	Verificando a conexão com %@…
@@ -1225,6 +1261,7 @@ apiTokens.fieldAccess	Acesso
 apiTokens.fieldExpiry	Expira
 apiTokens.fieldLastUsed	Último uso
 apiTokens.fieldCreated	Criado
+apiTokens.fieldStatus	Situação
 apiTokens.fieldName	Nome
 apiTokens.fieldPassword	Sua senha
 apiTokens.formTitle	Novo token de API
@@ -1258,6 +1295,7 @@ changePassword.addNavigationTitle	Adicionar senha
 changePassword.addSubmitButton	Adicionar senha
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Código
 login.codeIntroAuthenticator	Esta conta pede uma segunda etapa. Digite o código de 6 dígitos do seu app autenticador.
 login.codeIntroRecovery	Digite um dos seus códigos de recuperação. Cada um funciona apenas uma vez.
@@ -1339,9 +1377,9 @@ trash.title	Lixeira
 trash.searchPrompt	Buscar na lixeira
 trash.moveToTrash	Mover para a lixeira
 trash.deletePermanently	Excluir permanentemente
-trash.deleteMessage#one	Vai para a lixeira, que guarda os itens excluídos por %lld dia para que possam ser restaurados.
-trash.deleteMessage#other	Vai para a lixeira, que guarda os itens excluídos por %lld dias para que possam ser restaurados.
-trash.deleteMessageGeneric	Vai para a lixeira, de onde os itens excluídos podem ser restaurados.
+trash.deleteMessage#one	A lixeira guarda os itens excluídos por %lld dia para que possam ser restaurados.
+trash.deleteMessage#other	A lixeira guarda os itens excluídos por %lld dias para que possam ser restaurados.
+trash.deleteMessageGeneric	Os itens excluídos podem ser restaurados da lixeira.
 trash.deleteSomePermanent#one	%lld deles não pode ir para a lixeira e será excluído permanentemente.
 trash.deleteSomePermanent#other	%lld deles não podem ir para a lixeira e serão excluídos permanentemente.
 trash.reasonDisabled	A lixeira está desativada.
@@ -1388,7 +1426,7 @@ trash.confirmEmptyTitle	Esvaziar a lixeira?
 trash.confirmEmptyMessage	Tudo o que está na sua lixeira será excluído permanentemente. Esta ação não pode ser desfeita.
 trash.restored#one	%lld item restaurado
 trash.restored#other	%lld itens restaurados
-trash.renamed	"%1$@" foi restaurado como "%2$@": o nome já estava em uso.
+trash.renamed	“%1$@” foi restaurado como “%2$@”: o nome já estava em uso.
 trash.notRestored#one	%lld item não pôde ser restaurado.
 trash.notRestored#other	%lld itens não puderam ser restaurados.
 trash.deletedPermanently#one	%lld item excluído permanentemente
@@ -1422,7 +1460,7 @@ trash.sharesDropped#one	%lld link de compartilhamento excluído
 trash.sharesDropped#other	%lld links de compartilhamento excluídos
 trash.loadFailed	Não foi possível carregar a lixeira.
 trash.folderLoadFailed	Não foi possível abrir esta pasta.
-trash.folderEmpty	Esta pasta está vazia.
+trash.folderEmpty	Esta pasta está vazia
 trash.restoring	Restaurando…
 trash.columnOriginalLocation	Local original
 trash.columnDeletedBy	Excluído por
@@ -1433,6 +1471,7 @@ media.subtitles	Legendas
 media.tracks	Áudio e legendas
 serverTools.navigationTitle	Ferramentas do servidor
 serverTools.subtitle	Programas opcionais que o servidor usa para miniaturas, busca e arquivos compactados.
+serverTools.unavailable	As ferramentas do servidor estão disponíveis apenas para administradores.
 serverTools.installed	Instalado
 serverTools.missing	Ausente
 serverTools.notUsed	Não usado
@@ -1447,6 +1486,10 @@ shareUpload.startedDeferred	Salvo para o NextExplorer. Abra o app para enviar os
 menu.goToFolderPlaceholder	Documentos/Relatórios
 menu.toggleSidebar	Mostrar ou ocultar barra lateral
 menu.hideInspector	Ocultar inspetor
+menu.newFolder	Criar pasta
+menu.newFile	Criar arquivo
+menu.getInfo	Obter Informações
+menu.selectAll	Selecionar tudo
 emptyState.dropHintFiles	Você também pode arrastar arquivos para cá do app Arquivos ou Fotos.
 emptyState.dropHintFinder	Você também pode arrastar arquivos para cá do Finder.
 login.stepServer	Servidor
@@ -1469,6 +1512,7 @@ common.decrease	Diminuir
 common.increase	Aumentar
 common.moreInfo	Mais informações
 common.retryFailed	Tentar novamente com falha
+common.filters	Filtros
 common.clearFinished	Limpar concluídos
 versionedFiles.pathHeader	Caminho
 versionedFiles.versionsHeader	Versões
@@ -1512,11 +1556,14 @@ requireSignIn.toggle	Exigir login
 emptyGuide.goToBrowse	Ir para Explorar
 emptyGuide.favoritesTitle	Suas pastas a um clique
 emptyGuide.favoritesTitleTouch	Suas pastas a um toque
+emptyGuide.favoritesTitleCard	Escolha suas pastas favoritas
 emptyGuide.favoritesBody	Clique com o botão direito em uma pasta em Explorar e escolha “%1$@”.\nEla aparece aqui, e “%2$@” dá a ela um nome, uma cor e um ícone próprios.
 emptyGuide.favoritesBodyTouch	Toque e segure uma pasta em Explorar e escolha “%1$@”.\nEla aparece aqui, e “%2$@” dá a ela um nome, uma cor e um ícone próprios.
 emptyGuide.sharedTitle	Compartilhar com um link
+emptyGuide.sharedTitleCard	Nada compartilhado ainda
 emptyGuide.sharedBody	Clique com o botão direito em um arquivo ou pasta em Explorar e escolha “%@”.\nO link aparece aqui, com quem pode abrir e até quando.
 emptyGuide.sharedBodyTouch	Toque e segure um arquivo ou pasta em Explorar e escolha “%@”.\nO link aparece aqui, com quem pode abrir e até quando.
+emptyGuide.sharedBodyCard	Os links que você cria em Explorar aparecem aqui, com quem pode abri-los.
 emptyGuide.sharedWithMeTitle	Nada foi compartilhado com você ainda
 emptyGuide.offlineTitle	Manter arquivos neste Mac
 emptyGuide.offlineTitleDevice	Manter arquivos neste dispositivo
@@ -1595,6 +1642,7 @@ emptyGuide.listFailedNoAccessTitle	Você não tem acesso
 emptyGuide.listFailedNoAccessBody	Peça ao administrador do servidor para dar acesso à sua conta.
 emptyGuide.listFailedOtherTitle	Não foi possível carregar esta lista
 emptyGuide.listFailedOtherBody	Tente novamente em instantes. Se continuar acontecendo, os detalhes abaixo ajudam o administrador do servidor.
+emptyGuide.listFailedOtherBodyShort	Tente novamente em instantes.
 emptyGuide.showDetails	Mostrar detalhes
 emptyGuide.hideDetails	Ocultar detalhes
 emptyGuide.noConnection	Sem conexão
@@ -1653,3 +1701,11 @@ browse.launchFolderInfoTitle	Pasta inicial
 browse.launchFolderInfoMessage	Esta pasta abre ao iniciar o app. Para alterá-la, escolha Abrir ao iniciar no menu Mais de outra pasta.
 settings.toggleShowExtensionWhenRenaming	Mostrar extensão ao renomear
 settings.toggleShowExtensionWhenRenamingInfo	Os campos de renomear escondem a extensão do arquivo, como .pdf, e a repõem ao salvar, para que renomear não mude o tipo do arquivo por engano. Ative para ver e editar a extensão.
+settings.toggleShowExtensionWhenRenamingHint	Quando desativado, renomear não altera o tipo do arquivo por acidente.
+settings.brandingNameAndLogo	Nome e logotipo
+settings.serverFeaturesHeader	Recursos
+settings.storageFootnoteDevice	Limpar o cache afeta apenas este dispositivo; nada muda no servidor.
+settings.sectionPasting	Colar
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Trocar de conta?
+settings.switchAccountMessage	Trocar para %1$@ em %2$@?

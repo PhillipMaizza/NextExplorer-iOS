@@ -40,9 +40,10 @@ select.selectAll	Επιλογή όλων
 select.deselectAll	Αποεπιλογή όλων
 select.listView	Προβολή λίστας
 select.gridView	Προβολή πλέγματος
-emptyState.folderEmpty	Αυτός ο φάκελος είναι κενός.
+emptyState.folderEmpty	Αυτός ο φάκελος είναι κενός
+emptyState.folderEmptyBody	Προσθέστε φωτογραφίες, έγγραφα, βίντεο ή οτιδήποτε άλλο θέλετε να κρατήσετε εδώ.
 emptyState.loadFailed	Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή.
-emptyState.noSearchMatches	Κανένα αποτέλεσμα για «%@».
+emptyState.noSearchMatches	Κανένα αποτέλεσμα για «%@»
 accessMode.readonly	Μόνο ανάγνωση
 accessMode.readwrite	Ανάγνωση και εγγραφή
 shareTarget.anyone	Όποιος έχει τον σύνδεσμο
@@ -106,7 +107,7 @@ browse.deleteMessage	Αυτό δεν μπορεί να αναιρεθεί.
 browse.deleteLinkedSharesOne	Αυτό αφαιρεί επίσης 1 σύνδεσμο κοινοποίησης που οδηγεί εδώ.
 browse.deleteLinkedSharesMany	Αυτό αφαιρεί επίσης %lld συνδέσμους κοινοποίησης που οδηγούν εδώ.
 browse.deleteLinkedSharesUnavailable	Δεν ήταν δυνατός ο έλεγχος των συνδέσμων κοινοποίησης που οδηγούν εδώ. Όσοι υπάρχουν θα σταματήσουν να λειτουργούν.
-browse.searchNoMatchesInFolder	Κανένα αποτέλεσμα για «%@».
+browse.searchNoMatchesInFolder	Κανένα αποτέλεσμα για «%@»
 browse.searchEverywhere	Αναζήτηση παντού
 browse.searchFailed	Η αναζήτηση απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.
 browse.progressExtracting	Εξαγωγή…
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	Μετακίνηση σε
 browse.destinationPickerConfirmMove	Μετακίνηση εδώ
 browse.destinationPickerCopyTitle	Αντιγραφή σε
 browse.destinationPickerConfirmCopy	Αντιγραφή εδώ
+browse.destinationPickerInside	Στο %@
 browse.actionMoveTo	Μετακίνηση σε
-browse.actionCopyTo	Αντιγραφή σε
+browse.actionCopyTo	Αντιγραφή σε φάκελο
 browse.destinationPickerNoFolders	Δεν υπάρχουν φάκελοι εδώ
 browse.destinationPickerLoadFailed	Δεν ήταν δυνατή η φόρτωση των φακέλων.
 browse.destinationPickerMoveItems#one	Μετακίνηση %lld στοιχείου
@@ -154,7 +156,9 @@ browse.transferMovedWithSkipped#other	Μετακινήθηκαν %1$lld στοι
 browse.transferCopiedWithSkipped#one	Αντιγράφηκε %1$lld στοιχείο, παραλείφθηκαν %2$lld
 browse.transferCopiedWithSkipped#other	Αντιγράφηκαν %1$lld στοιχεία, παραλείφθηκαν %2$lld
 browse.transferConflictTitle	Αντικατάσταση στοιχείων;
-browse.transferConflictMessageOne	Το "%@" υπάρχει ήδη σε αυτόν τον φάκελο.
+browse.transferConflictTitleOne	Αντικατάσταση του «%@»;
+browse.transferConflictMessageOne	Το «%@» υπάρχει ήδη σε αυτόν τον φάκελο.
+browse.transferConflictMessageNamed	Υπάρχει ήδη σε αυτόν τον φάκελο.
 browse.transferConflictMessageMany	%lld στοιχεία υπάρχουν ήδη σε αυτόν τον φάκελο.
 browse.transferConflictReplace	Αντικατάσταση
 browse.transferConflictKeepBoth	Διατήρηση και των δύο
@@ -208,11 +212,13 @@ uploads.cameraDeniedTitle	Απαιτείται πρόσβαση στην κάμ�
 uploads.cameraDeniedMessage	Επιτρέψτε την πρόσβαση στην κάμερα στις Ρυθμίσεις για να τραβήξετε φωτογραφία ή βίντεο.
 uploads.destinationTitle	Μεταφόρτωση σε
 uploads.destinationConfirm	Μεταφόρτωση εδώ
+uploads.reviewPickFolderHint	Επιλέξτε έναν φάκελο για τη μεταφόρτωση αυτών των αρχείων.
+uploads.destinationRootNotice	Δεν είναι δυνατή η μεταφόρτωση αρχείων στον ριζικό φάκελο. Ανοίξτε έναν φάκελο για μεταφόρτωση.
 uploads.reviewTitleOne	Μεταφόρτωση 1 αρχείου
 uploads.reviewTitleMany	Μεταφόρτωση %lld αρχείων
 uploads.reviewSameName	Ίδιο όνομα
 uploads.reviewSameNameNote	Ορισμένα αρχεία έχουν το ίδιο όνομα. Μετονομάστε ή αφαιρέστε ένα.
-uploads.reviewSectionPath	Διαδρομή
+uploads.reviewSectionPath	Φάκελος
 uploads.reviewTotal	Σύνολο %@
 uploads.reviewChooseFolder	Επιλέξτε φάκελο
 uploads.reviewUploadButton	Μεταφόρτωση
@@ -236,6 +242,8 @@ uploads.completeMany	Μεταφορτώθηκαν %lld αρχεία
 uploads.failedGeneric	Δεν ήταν δυνατή η μεταφόρτωση αυτού του αρχείου.
 uploads.clear	Εκκαθάριση
 uploads.emptyList	Δεν υπάρχουν ακόμη μεταφορτώσεις.
+uploads.emptyTitle	Καμία μεταφόρτωση ακόμα
+uploads.emptyHint	Τα αρχεία που μεταφορτώνετε εμφανίζονται εδώ με την πρόοδό τους.
 uploads.cancelAll	Ακύρωση όλων των μεταφορτώσεων
 shared.navigationTitle	Κοινόχρηστα
 shared.segmentByMe	Από εμένα
@@ -322,6 +330,7 @@ shared.metaSharedBy	Κοινοποιήθηκε από
 shared.metaSharedWith	Κοινοποιήθηκε σε
 shared.anyoneWithLink	Όποιος έχει τον σύνδεσμο
 shared.actionShareLink	Σύνδεσμος κοινοποίησης
+shared.moreRecipients	+%lld
 shared.copiedShareLink	Ο σύνδεσμος κοινοποίησης αντιγράφηκε
 shared.copiedFolderZip	Ο σύνδεσμος ZIP του φακέλου αντιγράφηκε
 shared.copiedDirectFile	Ο άμεσος σύνδεσμος αρχείου αντιγράφηκε
@@ -394,6 +403,7 @@ uploadSettings.chunkedEnable	Ενεργοποίηση τμηματικών με�
 uploadSettings.chunkedEnableHelp	Χρησιμοποιεί το TUS για την αποστολή μεγάλων αρχείων με πολλά μικρότερα αιτήματα.
 uploadSettings.chunkSize	Μέγεθος τμήματος
 uploadSettings.chunkSizeHelp	Το μέγιστο μέγεθος κάθε αιτήματος μεταφόρτωσης. Κρατήστε το κάτω από το όριο του αντίστροφου διακομιστή μεσολάβησης. Τα μικρότερα τμήματα δίνουν πιο ομαλή πρόοδο.
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Αυτόματη εναλλαγή σε τμηματική
 uploadSettings.autoFallbackHelp	Αν μια άμεση μεταφόρτωση αποτύχει επειδή ένας αντίστροφος διακομιστής μεσολάβησης απορρίπτει το μέγεθος, γίνεται αυτόματη εναλλαγή σε τμηματική μεταφόρτωση.
 uploadSettings.unavailable	Οι ρυθμίσεις μεταφόρτωσης είναι διαθέσιμες μόνο στους διαχειριστές.
@@ -406,6 +416,7 @@ ffmpegSettings.invalid	Και οι δύο διαδρομές πρέπει να �
 ffmpegSettings.defaultHelp	Αφήστε μια διαδρομή κενή για να χρησιμοποιηθεί το FFMPEG_PATH ή το FFPROBE_PATH από το περιβάλλον και μετά το ενσωματωμένο εκτελέσιμο. Οι αλλαγές ισχύουν άμεσα.
 ffmpegSettings.unavailable	Οι ρυθμίσεις FFmpeg είναι διαθέσιμες μόνο στους διαχειριστές.
 ffmpegSettings.saveButton	Αποθήκευση αλλαγών
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Εντοπίστηκε %@
 searchIndexSettings.navigationTitle	Ευρετήριο αναζήτησης
 searchIndexSettings.subtitle	Εξαίρεση διαδρομών από την ευρετηρίαση περιεχομένου.
@@ -415,6 +426,7 @@ searchIndexSettings.locked	Ορίζεται από το %@ στο περιβάλ
 searchIndexSettings.environment	Εξαιρέσεις που ορίζονται από το περιβάλλον
 searchIndexSettings.additional	Πρόσθετες εξαιρέσεις
 searchIndexSettings.none	Δεν έχει ρυθμιστεί διαδρομή
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Προσθήκη
 searchIndexSettings.unavailable	Οι ρυθμίσεις ευρετηρίου αναζήτησης είναι διαθέσιμες μόνο στους διαχειριστές.
 searchIndexSettings.saveButton	Αποθήκευση αλλαγών
@@ -430,6 +442,7 @@ folderSizeSettings.locked	Ορίζεται από το %@ στο περιβάλ�
 folderSizeSettings.environment	Εξαιρέσεις που ορίζονται από το περιβάλλον
 folderSizeSettings.additional	Πρόσθετες εξαιρέσεις
 folderSizeSettings.none	Δεν έχουν ρυθμιστεί διαδρομές
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Προσθήκη
 folderSizeSettings.unavailable	Οι ρυθμίσεις μεγεθών φακέλων είναι διαθέσιμες μόνο στους διαχειριστές.
 folderSizeSettings.saveButton	Αποθήκευση αλλαγών
@@ -529,16 +542,16 @@ trashSettings.verifyOk	Ο κάδος κάθε τόμου είναι συνεπή
 trashSettings.verifyIssues	Προβλήματα που βρέθηκαν: %lld
 trashSettings.zoneProblems	Προβλήματα: %lld
 trashSettings.journalHeader	Ημερολόγιο
-trashSettings.eventEvicted	Το "%@" αφαιρέθηκε πριν από τη λήξη της διατήρησής του για να ελευθερωθεί χώρος
-trashSettings.eventAdopted	Το "%@" ανακτήθηκε μετά από διακοπή
-trashSettings.eventLost	Στο "%@" έλειπε το περιεχόμενο
-trashSettings.eventFailed	Δεν ήταν δυνατή η αφαίρεση του "%@"
+trashSettings.eventEvicted	Το «%@» αφαιρέθηκε πριν από τη λήξη της διατήρησής του για να ελευθερωθεί χώρος
+trashSettings.eventAdopted	Το «%@» ανακτήθηκε μετά από διακοπή
+trashSettings.eventLost	Στο «%@» έλειπε το περιεχόμενο
+trashSettings.eventFailed	Δεν ήταν δυνατή η αφαίρεση του «%@»
 trashSettings.eventBreaker	Λείπουν πάρα πολλά στοιχεία ταυτόχρονα: δεν άλλαξε τίποτα
-trashSettings.eventForgotten	Το "%@" ξεχάστηκε από διαχειριστή
-trashSettings.eventVersionEvicted	Μια έκδοση του "%@" αφαιρέθηκε για να ελευθερωθεί χώρος
+trashSettings.eventForgotten	Το «%@» ξεχάστηκε από διαχειριστή
+trashSettings.eventVersionEvicted	Μια έκδοση του «%@» αφαιρέθηκε για να ελευθερωθεί χώρος
 trashSettings.eventVersionFailed	Δεν ήταν δυνατή η αφαίρεση μιας έκδοσης
 trashSettings.eventVersionLost	Σε μια έκδοση έλειπε το περιεχόμενο
-trashSettings.eventVersionTooLarge	Το "%@" είναι μεγαλύτερο από ολόκληρο τον χώρο: αυτό που αντικατέστησε δεν διατηρήθηκε
+trashSettings.eventVersionTooLarge	Το «%@» είναι μεγαλύτερο από ολόκληρο τον χώρο: αυτό που αντικατέστησε δεν διατηρήθηκε
 trashSettings.eventVersionsBreaker	Λείπουν πάρα πολλές εκδόσεις ταυτόχρονα: δεν άλλαξε τίποτα
 versionedFiles.navigationTitle	Εκδόσεις αρχείων
 versionedFiles.subtitle	Κάθε αρχείο που έχει ιστορικό, οπουδήποτε κι αν βρίσκεται. Εμφανίζει διαδρομές από όλους τους χώρους, συμπεριλαμβανομένων των προσωπικών φακέλων, γι' αυτό είναι μόνο για διαχειριστές.
@@ -569,7 +582,7 @@ versionedFiles.versionBy	Από %@
 versionedFiles.deleteSelectedNone	Διαγραφή επιλεγμένων
 versionedFiles.deleteSelected	Διαγραφή επιλεγμένων (%lld)
 versionedFiles.deleteAll	Διαγραφή όλων των εκδόσεων
-versionedFiles.confirmAllTitle	Διαγραφή κάθε έκδοσης του "%@";
+versionedFiles.confirmAllTitle	Διαγραφή κάθε έκδοσης του «%@»;
 versionedFiles.confirmSomeTitle	Διαγραφή των επιλεγμένων εκδόσεων (%lld);
 versionedFiles.confirmMessage	Οι διαγραμμένες εκδόσεις δεν μπορούν να ανακτηθούν.
 versionedFiles.confirmDelete	Διαγραφή
@@ -579,20 +592,29 @@ versionedFiles.pageRange	%1$lld έως %2$lld από %3$lld
 accessRules.navigationTitle	Κανόνες πρόσβασης φακέλων
 accessRules.subtitle	Παράκαμψη πρόσβασης ανάγνωσης και εγγραφής για συγκεκριμένες διαδρομές.
 accessRules.addRule	Προσθήκη κανόνα
+accessRules.errorPath	Το «%@» δεν είναι διαδρομή φακέλου μέσα σε τόμο.
 accessRules.empty	Δεν έχουν ρυθμιστεί κανόνες πρόσβασης.
 accessRules.emptyHint	Προσθέστε έναν κανόνα για να παρακάμψετε την πρόσβαση σε μια διαδρομή.
 accessRules.pathLabel	Διαδρομή
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Εφαρμογή σε υποφακέλους
 accessRules.permissionReadWrite	Ανάγνωση και εγγραφή
 accessRules.permissionReadOnly	Μόνο ανάγνωση
 accessRules.permissionHidden	Κρυφό
 accessRules.remove	Αφαίρεση
+accessRules.removeMessage	Για το «%@» θα ισχύει ξανά η συνήθης πρόσβαση.
+accessRules.removeTitle	Αφαίρεση αυτού του κανόνα;
+accessRules.onlyThisFolder	Μόνο αυτός ο φάκελος
+accessRules.withSubfolders	Με υποφακέλους
+accessRules.removeRule	Αφαίρεση κανόνα
+accessRules.newRule	Νέος κανόνας
 accessRules.unavailable	Οι κανόνες πρόσβασης είναι διαθέσιμοι μόνο στους διαχειριστές.
 accessRules.saveButton	Αποθήκευση αλλαγών
 settings.changesSaved	Οι αλλαγές αποθηκεύτηκαν
 settings.rowThumbnails	Μικρογραφίες
 settings.rowAccessRules	Κανόνες πρόσβασης φακέλων
 settings.navigationTitle	Ρυθμίσεις
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Γενικά
 settings.sectionDisplay	Προβολή
 settings.sectionStorage	Αποθηκευτικός χώρος
@@ -660,6 +682,7 @@ serverDetails.changeLogo	Αλλαγή εικονιδίου
 serverDetails.takePhoto	Λήψη φωτογραφίας
 serverDetails.chooseFromGallery	Μεταφόρτωση από τη Συλλογή
 serverDetails.nameLabel	Όνομα διακομιστή
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Το όνομα του διακομιστή δεν μπορεί να είναι κενό.
 serverDetails.urlLabel	URL διακομιστή
 serverDetails.urlFootnote	Η διεύθυνση όπου είναι εγκατεστημένο το NextExplorer σας. Για να την αλλάξετε, αποσυνδεθείτε και προσθέστε ξανά τον διακομιστή.
@@ -672,6 +695,7 @@ fileInfo.navigationTitleFolder	Φάκελος
 fileInfo.rowKind	Είδος
 fileInfo.rowSize	Μέγεθος
 fileInfo.rowLocation	Θέση
+fileInfo.rowCoordinates	Συντεταγμένες
 fileInfo.rowDateModified	Ημερομηνία τροποποίησης
 fileInfo.rowDateCreated	Ημερομηνία δημιουργίας
 fileInfo.rowContains	Περιέχει
@@ -690,6 +714,7 @@ fileInfo.rowDateTaken	Ημερομηνία λήψης
 fileInfo.rowDuration	Διάρκεια
 fileInfo.partialScan	Μετρήθηκε με μερική σάρωση: αυτός ο φάκελος είναι πολύ μεγάλος.
 permissions.title	Δικαιώματα
+permissions.errorAccountName	Χρησιμοποιήστε μόνο γράμματα, αριθμούς, «.», «-» και «_», ξεκινώντας με γράμμα, αριθμό ή «_».
 permissions.titleFor	Δικαιώματα για «%@»
 permissions.sectionMode	Λειτουργία
 permissions.numericLabel	Αριθμητικό
@@ -708,7 +733,8 @@ permissions.rightExecute	Εκτέλεση
 permissions.rightOpen	Άνοιγμα
 permissions.rightRun	Εκτέλεση
 permissions.scopeEveryone	Όλοι
-archive.emptyFolder	Αυτός ο φάκελος είναι κενός.
+archive.emptyFolder	Αυτός ο φάκελος είναι κενός
+archive.emptyArchive	Αυτή η αρχειοθήκη είναι κενή.
 archive.unreadable	Αυτό το αρχείο συμπίεσης είναι κενό ή δεν μπορεί να διαβαστεί.
 archive.openFailed	Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου.
 archive.openArchiveFailed	Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου συμπίεσης.
@@ -717,6 +743,9 @@ archive.passwordProtected	Αυτό το αρχείο συμπίεσης προσ
 archive.tooManyEntries	Αυτό το αρχείο συμπίεσης περιέχει πάρα πολλά στοιχεία για να ανοίξει.
 archive.entryEncrypted	Αυτό το αρχείο είναι κρυπτογραφημένο και δεν μπορεί να προβληθεί.
 gallery.loadFailed	Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας.
+gallery.passwordProtected	Αυτό το έγγραφο προστατεύεται με κωδικό πρόσβασης.
+gallery.passwordPlaceholder	Κωδικός πρόσβασης
+gallery.passwordInvalid	Λανθασμένος κωδικός πρόσβασης.
 gallery.loadFailedTitle	Δεν ήταν δυνατή η φόρτωση του %@
 gallery.decodeFailed	Το αρχείο μπορεί να είναι κατεστραμμένο ή σε μορφή που δεν διαβάζει αυτό το Mac.
 gallery.checkConnection	Ελέγξτε τη σύνδεση και δοκιμάστε ξανά.
@@ -730,6 +759,7 @@ userManagement.searchPrompt	Αναζήτηση χρηστών
 userManagement.createUser	Δημιουργία χρήστη
 userManagement.badgeAdmin	Διαχειριστής
 userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες.
+userManagement.clearSearch	Απαλοιφή αναζήτησης
 userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@».
 userManagement.sortType	Τύπος
 userManagement.sortName	Όνομα
@@ -739,6 +769,7 @@ userManagement.tabSecurity	Ασφάλεια
 userManagement.tabVolumes	Τόμοι
 userManagement.createNavigationTitle	Δημιουργία χρήστη
 userManagement.createEmailField	Email
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Όνομα χρήστη (προαιρετικό)
 userManagement.createUsernamePlaceholder	Προκύπτει από το email
 userManagement.createPasswordPlaceholder	Τουλάχιστον %lld χαρακτήρες
@@ -755,6 +786,9 @@ userManagement.setPasswordSetIntro	Δώστε στον χρήστη %@ έναν 
 userManagement.toastProfileUpdated	Το προφίλ ενημερώθηκε
 userManagement.toastAdminGranted	Η πρόσβαση διαχειριστή δόθηκε
 userManagement.toastUserRemoved	Ο χρήστης αφαιρέθηκε
+userManagement.toastUnlocked	Ο λογαριασμός ξεκλειδώθηκε
+userManagement.toastTwoFactorReset	Έγινε επαναφορά του ελέγχου δύο βημάτων
+userManagement.toastPasskeysRemoved	Τα κλειδιά πρόσβασης αφαιρέθηκαν
 userManagement.toastUserCreated	Ο χρήστης δημιουργήθηκε
 userManagement.toastPasswordUpdated	Ο κωδικός πρόσβασης ενημερώθηκε
 userManagement.toastVolumeSaved	Ο τόμος αποθηκεύτηκε
@@ -762,6 +796,8 @@ userManagement.toastVolumeRemoved	Ο τόμος αφαιρέθηκε
 userManagement.errorEmailRequired	Απαιτείται email.
 userManagement.errorEmailInvalid	Εισαγάγετε μια έγκυρη διεύθυνση email.
 userManagement.errorUsernameRequired	Απαιτείται όνομα χρήστη.
+userManagement.errorUsernameTaken	Αυτό το όνομα χρήστη χρησιμοποιείται ήδη.
+userManagement.errorEmailTaken	Αυτό το email χρησιμοποιείται ήδη.
 userManagement.errorPasswordTooShort	Χρησιμοποιήστε τουλάχιστον %lld χαρακτήρες.
 userDetail.fallbackName	Χρήστης
 userDetail.sectionGeneralInfo	Γενικές πληροφορίες
@@ -774,6 +810,7 @@ userDetail.profileDisplayNamePlaceholder	Εμφανιζόμενο όνομα
 userDetail.profileUsernameField	Όνομα χρήστη
 userDetail.profileUsernamePlaceholder	Όνομα χρήστη
 userDetail.profileEmailField	Email
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Αποθήκευση αλλαγών
 userDetail.roleAdmin	Διαχειριστής
 userDetail.roleAdminSubtitle	Πλήρης έλεγχος αρχείων, κοινοποιήσεων και χρηστών.
@@ -792,6 +829,9 @@ userDetail.dangerZoneRemoveUser	Αφαίρεση χρήστη
 userDetail.volumesNone	Δεν έχουν εκχωρηθεί τόμοι.
 userDetail.volumesNoneSubtitle	Αυτός ο χρήστης βλέπει μόνο τον προεπιλεγμένο κοινόχρηστο χώρο.
 userDetail.volumesAssign	Εκχώρηση τόμου
+userDetail.volumeErrorLabelTaken	Αυτός ο χρήστης έχει ήδη έναν τόμο με αυτό το όνομα.
+userDetail.volumeErrorPathTaken	Αυτός ο φάκελος έχει ήδη ανατεθεί σε αυτόν τον χρήστη.
+userDetail.volumeErrorReservedLabel	Ο διακομιστής κρατά το «%@» για τον εαυτό του. Επιλέξτε άλλο όνομα.
 userDetail.volumesFootnote	Οι τόμοι δίνουν στον χρήστη πρόσβαση σε έναν κατάλογο εκτός του προεπιλεγμένου κοινόχρηστου χώρου. Η αφαίρεση ενός τόμου δεν διαγράφει ποτέ αρχεία.
 userDetail.volumeEditAccessibility	Επεξεργασία του %@
 userDetail.volumeRemoveAccessibility	Αφαίρεση του %@
@@ -799,6 +839,20 @@ userDetail.removeVolumeTitle	Αφαίρεση τόμου;
 userDetail.removeVolumeMessage	Η εκχώρηση του %@ σε αυτόν τον χρήστη καταργείται. Ο ίδιος ο κατάλογος δεν επηρεάζεται.
 userDetail.removeUserTitle	Αφαίρεση χρήστη;
 userDetail.removeUserMessage	Ο χρήστης %@ χάνει αμέσως την πρόσβαση. Τα αρχεία του στον διακομιστή δεν διαγράφονται.
+userDetail.sectionAccountRecovery	Ανάκτηση λογαριασμού
+userDetail.lockTitle	Κλείδωμα σύνδεσης
+userDetail.lockedUntil	Κλειδωμένος μετά από πολλές αποτυχημένες προσπάθειες σύνδεσης έως %@.
+userDetail.lockRelease	Ξεκλείδωμα
+userDetail.twoFactorTitle	Έλεγχος ταυτότητας δύο βημάτων
+userDetail.twoFactorOn	Ενεργός. Κάντε επαναφορά αν ο χρήστης έχασε τη συσκευή και τους κωδικούς ανάκτησης.
+userDetail.twoFactorReset	Επαναφορά
+userDetail.passkeysTitle	Κλειδιά πρόσβασης
+userDetail.passkeysSubtitle	Αφαιρεί όλα τα κλειδιά πρόσβασης. Ο χρήστης συνδέεται με τον κωδικό πρόσβασής του και μπορεί μετά να προσθέσει νέο κλειδί.
+userDetail.passkeysRemove	Αφαίρεση όλων
+userDetail.resetTwoFactorTitle	Επαναφορά του ελέγχου δύο βημάτων;
+userDetail.resetTwoFactorMessage	Ο χρήστης %@ μπορεί να συνδέεται χωρίς δεύτερο βήμα μέχρι να τον ρυθμίσει ξανά.
+userDetail.resetPasskeysTitle	Αφαίρεση κλειδιών πρόσβασης;
+userDetail.resetPasskeysMessage	Όλα τα κλειδιά πρόσβασης του χρήστη %@ αφαιρούνται. Η σύνδεση γίνεται με τον κωδικό πρόσβασης.
 userDetail.grantAdminTitle	Παροχή δικαιωμάτων διαχειριστή;
 userDetail.grantAdminMessage	Ο χρήστης %@ γίνεται διαχειριστής με πλήρη έλεγχο αρχείων, κοινοποιήσεων και χρηστών. Οι διαχειριστές δεν μπορούν να υποβαθμιστούν μέσα από την εφαρμογή.
 userDetail.volumeSheetLabelField	Ετικέτα
@@ -834,6 +888,10 @@ login.serverInfoNeedCertificateDetail	Μόνο αν σας πουν ότι το 
 login.serverInfoTitle	Τι είναι ο διακομιστής;
 login.serverInfoBody	Το NextExplorer συνδέεται στον δικό σας διακομιστή NextExplorer. Ένας διαχειριστής εκτελεί τον διακομιστή, δημιουργεί λογαριασμούς και μοιράζεται μαζί σας τη διεύθυνση ιστού του. Εισαγάγετε αυτήν τη διεύθυνση για να συνδεθείτε.\n\nΔεν έχετε ακόμη διακομιστή; Ο οδηγός ρύθμισης δείχνει πώς να φιλοξενήσετε έναν.
 login.serverInfoGuide	Άνοιγμα οδηγού ρύθμισης
+login.serverInfoSetupTitle	Θα ρυθμίσω τον δικό μου
+login.serverInfoAdminTitle	Κάποιος τον ρύθμισε για μένα
+login.serverInfoAdminBody	Ζητήστε τη διεύθυνση ιστού του διακομιστή και τον λογαριασμό σας και εισαγάγετέ τα εδώ.
+login.serverInfoBack	Πίσω στη σύνδεση
 login.testConnection	Δοκιμή σύνδεσης
 login.identifierField	Email ή όνομα χρήστη
 login.passwordField	Κωδικός πρόσβασης
@@ -916,6 +974,7 @@ apiTokens.fieldAccess	Πρόσβαση
 apiTokens.fieldExpiry	Λήγει
 apiTokens.fieldLastUsed	Τελευταία χρήση
 apiTokens.fieldCreated	Δημιουργήθηκε
+apiTokens.fieldStatus	Κατάσταση
 apiTokens.expiry30	Σε 30 ημέρες
 apiTokens.expiry90	Σε 90 ημέρες
 apiTokens.expiryYear	Σε 1 έτος
@@ -932,7 +991,7 @@ apiTokens.issuedDone	Το αντέγραψα
 apiTokens.renameTitle	Μετονομασία διακριτικού
 apiTokens.renameSave	Αποθήκευση
 apiTokens.revokeTitle	Ανάκληση διακριτικού;
-apiTokens.revokeMessage	Ό,τι χρησιμοποιεί το "%@" θα σταματήσει να λειτουργεί αμέσως. Αυτό δεν μπορεί να αναιρεθεί.
+apiTokens.revokeMessage	Ό,τι χρησιμοποιεί το «%@» θα σταματήσει να λειτουργεί αμέσως. Αυτό δεν μπορεί να αναιρεθεί.
 apiTokens.revokeConfirm	Ανάκληση
 login.portHint	Προσθέστε μια θύρα (π.χ. :3000). Οι περισσότεροι διακομιστές homelab δεν ακούν στην απλή θύρα 80.
 login.errorInvalidServer	Εισαγάγετε μια έγκυρη διεύθυνση διακομιστή.
@@ -971,6 +1030,7 @@ browse.searchShowMore	Εμφάνιση περισσότερων
 browse.searchMatchedByName	Όνομα
 browse.searchMatchedByContent	Περιεχόμενο
 browse.searchMatchedByBoth	Όνομα και περιεχόμενο
+browse.searchFoundInLine	Βρέθηκε στη γραμμή %1$lld: «%2$@»
 createShare.errorPasswordRequired	Εισαγάγετε έναν κωδικό πρόσβασης ή απενεργοποιήστε την προστασία με κωδικό.
 login.errorServer	Ο διακομιστής αντιμετώπισε πρόβλημα (σφάλμα %lld). Δοκιμάστε ξανά αργότερα.
 filter.all	Όλοι οι τύποι
@@ -1007,7 +1067,7 @@ offline.downloadingName	Λήψη του %@
 offline.progressCount	%lld από %lld αρχεία
 offline.downloadFailed	Δεν ήταν δυνατή η ολοκλήρωση της λήψης για χρήση εκτός σύνδεσης.
 offline.selectionTitle	Λήψη για χρήση εκτός σύνδεσης
-offline.selectionEmpty	Αυτός ο φάκελος είναι κενός.
+offline.selectionEmpty	Αυτός ο φάκελος είναι κενός
 offline.selectionLoadFailed	Δεν ήταν δυνατή η φόρτωση αυτού του φακέλου.
 offline.selectionEstimate	Εκτιμώμενη λήψη
 offline.selectionDownload	Λήψη
@@ -1017,6 +1077,7 @@ offline.badgeAvailable	Διαθέσιμο εκτός σύνδεσης
 offline.manageRow	Διαχείριση αρχείων εκτός σύνδεσης
 offline.manageTitle	Αρχεία εκτός σύνδεσης
 offline.manageEmpty	Δεν έχει ληφθεί τίποτα για χρήση εκτός σύνδεσης.
+offline.manageEmptyTitle	Δεν έχει ληφθεί τίποτα ακόμα
 offline.preferOfflineToggle	Αναπαραγωγή ληφθέντων αντιγράφων
 offline.preferOfflineSubtitle	Χρήση ληφθέντος βίντεο αντί ροής όταν είναι διαθέσιμο.
 offline.tunnelSpeedNote	Η πρόσβαση στον διακομιστή μέσω απομακρυσμένης σήραγγας μπορεί να επιβραδύνει τις λήψεις. Για μεγάλα αρχεία, συνδεθείτε στο ίδιο δίκτυο και χρησιμοποιήστε την τοπική διεύθυνση του διακομιστή.
@@ -1056,6 +1117,8 @@ browse.today	Σήμερα
 browse.yesterday	Χθες
 downloadQueue.navigationTitle	Ουρά λήψεων
 downloadQueue.emptyList	Δεν υπάρχουν λήψεις σε εξέλιξη.
+downloadQueue.emptyTitle	Καμία λήψη ακόμα
+downloadQueue.emptyHint	Τα αρχεία που κατεβάζετε εμφανίζονται εδώ με την πρόοδό τους.
 downloadQueue.statusSaved	Αποθηκεύτηκε
 downloadQueue.cancelAll	Ακύρωση όλων των λήψεων
 downloadQueue.barFailedOne	1 λήψη απέτυχε
@@ -1107,6 +1170,9 @@ fileInfo.newLink	Νέος σύνδεσμος
 fileInfo.versionCurrent	Τρέχουσα
 fileInfo.quickFavorite	Αγαπημένο
 fileInfo.versionActions	Ενέργειες έκδοσης
+fileInfo.versionViewText	Προβολή κειμένου
+fileInfo.versionTextTruncated	Εμφανίζεται το πρώτο μέρος αυτής της έκδοσης.
+fileInfo.versionReplaced	Αντικαταστάθηκε: %@.
 fileInfo.versionDownload	Λήψη
 fileInfo.versionSaveCopy	Αποθήκευση ως αντίγραφο
 fileInfo.versionRename	Μετονομασία
@@ -1117,6 +1183,9 @@ fileInfo.versionUnpin	Διακοπή διατήρησης αυτής της έκ
 fileInfo.versionKept	Διατηρείται
 fileInfo.versionDelete	Διαγραφή
 fileInfo.versionRestored	Έγινε επαναφορά παλαιότερης έκδοσης του %@.
+fileInfo.versionReplace	Αντικατάσταση άλλου αρχείου
+fileInfo.replaceTitle	Αντικατάσταση αυτού του αρχείου;
+fileInfo.replaceMessage	Το %1$@ αντικαθίσταται με την έκδοση από %2$@. Το τωρινό περιεχόμενο διατηρείται ως έκδοση.
 fileInfo.deleteTitle	Διαγραφή αυτής της έκδοσης;
 fileInfo.deleteAll	Διαγραφή όλων των εκδόσεων
 fileInfo.deleteAllTitle	Διαγραφή όλων των εκδόσεων;
@@ -1125,6 +1194,7 @@ macSettings.choose	Επιλογή
 menu.forward	Μπροστά
 menu.goToFolder	Μετάβαση σε φάκελο
 menu.goToFolderTitle	Μετάβαση στον φάκελο:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Αντιγραφή διαδρομής
 menu.recentFolders	Πρόσφατοι φάκελοι
 menu.clearRecent	Εκκαθάριση μενού
@@ -1137,13 +1207,21 @@ menu.quitTransfersMessage	Μεταφορτώσεις ή λήψεις βρίσκ�
 menu.quitTransfersConfirm	Έξοδος
 menu.toggleSidebar	Εμφάνιση ή απόκρυψη πλαϊνής στήλης
 menu.hideInspector	Απόκρυψη επιθεωρητή
+menu.newFolder	Δημιουργία φακέλου
+menu.newFile	Δημιουργία αρχείου
+menu.getInfo	Λήψη πληροφοριών
+menu.selectAll	Επιλογή όλων
 media.play	Αναπαραγωγή
 media.pause	Παύση
 media.position	Θέση αναπαραγωγής
 media.positionValue	%1$@ από %2$@
-media.clientCertificateUnsupported	Αυτή η μορφή δεν μπορεί να αναπαραχθεί ως ροή από διακομιστή που ζητά πιστοποιητικό πελάτη. Κάντε λήψη του αρχείου για να το αναπαραγάγετε.
+media.clientCertificateUnsupported	Αυτή η μορφή δεν μπορεί να αναπαραχθεί ως ροή από διακομιστή που ζητά πιστοποιητικό πελάτη.
+media.audioTrack	Κομμάτι ήχου
+media.subtitles	Υπότιτλοι
+media.tracks	Ήχος και υπότιτλοι
 clientCertificate.title	Πιστοποιητικό πελάτη
 clientCertificate.intro	Ορισμένοι διακομιστές δέχονται μόνο συσκευές που παρουσιάζουν πιστοποιητικό πελάτη (mTLS). Επιλέξτε το αρχείο .p12 ή .pfx που σας δόθηκε για αυτόν τον διακομιστή.
+clientCertificate.serverLabel	Διακομιστής
 clientCertificate.certificateLabel	Πιστοποιητικό
 clientCertificate.none	Δεν έχει εγκατασταθεί πιστοποιητικό
 clientCertificate.issuedBy	Εκδόθηκε από %@
@@ -1153,6 +1231,7 @@ clientCertificate.chooseFile	Επιλογή αρχείου
 clientCertificate.replace	Αντικατάσταση πιστοποιητικού
 clientCertificate.remove	Αφαίρεση πιστοποιητικού
 clientCertificate.install	Εγκατάσταση
+clientCertificate.fileLabel	Αρχείο
 clientCertificate.passwordLabel	Κωδικός πρόσβασης αρχείου
 clientCertificate.passwordPrompt	Ο κωδικός πρόσβασης με τον οποίο εξήχθη το αρχείο
 clientCertificate.chooseAnother	Επιλογή άλλου αρχείου
@@ -1216,6 +1295,7 @@ settings.uploadDefaultsWithoutAsking	Μεταφόρτωση χωρίς ερώτ�
 settings.uploadDefaultsFooter	Οι φωτογραφίες και τα αρχεία που κοινοποιείτε στο NextExplorer από άλλες εφαρμογές ξεκινούν σε αυτόν τον φάκελο. Όταν η «Μεταφόρτωση χωρίς ερώτηση» είναι ενεργή, μεταφορτώνονται απευθείας εκεί.
 settings.uploadDefaultsClear	Ερώτηση κάθε φορά
 common.change	Αλλαγή
+common.add	Προσθήκη
 shareUpload.sessionUnreadable	Το NextExplorer δεν μπόρεσε να διαβάσει τη σύνδεσή σας σε αυτήν τη συσκευή. Ανοίξτε μία φορά το NextExplorer και μετά κοινοποιήστε ξανά.
 shareUpload.keepOpen	Κρατήστε το ανοιχτό μέχρι να ολοκληρωθεί η προετοιμασία.
 shareUpload.checking	Έλεγχος σύνδεσης με το %@…
@@ -1252,6 +1332,7 @@ serverSettings.featureOffUseSwitch	Ενεργοποιήστε την με τον
 serverSettings.featureOffHowTo	Για να την ενεργοποιήσετε, ορίστε το %@ και κάντε επανεκκίνηση του κοντέινερ.
 trashSettings.environmentNote	Οι προεπιλογές προέρχονται από τα TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT και TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Οι προεπιλογές προέρχονται από τα VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE και VERSIONS_SESSION_CHECKPOINT_MINUTES.
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Ανανέωση
 browse.actionAvailableOffline	Διαθέσιμο εκτός σύνδεσης
 browse.actionKeepOffline	Διατήρηση εκτός σύνδεσης
@@ -1294,9 +1375,9 @@ trash.title	Κάδος απορριμμάτων
 trash.searchPrompt	Αναζήτηση στον κάδο
 trash.moveToTrash	Μεταφορά στον κάδο
 trash.deletePermanently	Οριστική διαγραφή
-trash.deleteMessage#one	Θα πάει στον κάδο, που κρατά τα διαγραμμένα στοιχεία για %lld ημέρα ώστε να μπορούν να επανέλθουν.
-trash.deleteMessage#other	Θα πάει στον κάδο, που κρατά τα διαγραμμένα στοιχεία για %lld ημέρες ώστε να μπορούν να επανέλθουν.
-trash.deleteMessageGeneric	Θα πάει στον κάδο, από όπου τα διαγραμμένα στοιχεία μπορούν να επανέλθουν.
+trash.deleteMessage#one	Ο κάδος κρατά τα διαγραμμένα στοιχεία για %lld ημέρα ώστε να μπορούν να επανέλθουν.
+trash.deleteMessage#other	Ο κάδος κρατά τα διαγραμμένα στοιχεία για %lld ημέρες ώστε να μπορούν να επανέλθουν.
+trash.deleteMessageGeneric	Τα διαγραμμένα στοιχεία μπορούν να επανέλθουν από τον κάδο.
 trash.deleteSomePermanent#one	%lld από αυτά δεν μπορεί να πάει στον κάδο και θα διαγραφεί οριστικά.
 trash.deleteSomePermanent#other	%lld από αυτά δεν μπορούν να πάνε στον κάδο και θα διαγραφούν οριστικά.
 trash.reasonDisabled	Ο κάδος είναι απενεργοποιημένος.
@@ -1377,7 +1458,7 @@ trash.sharesDropped#one	%lld σύνδεσμος διαγράφηκε
 trash.sharesDropped#other	%lld σύνδεσμοι διαγράφηκαν
 trash.loadFailed	Δεν ήταν δυνατή η φόρτωση του κάδου.
 trash.folderLoadFailed	Δεν ήταν δυνατό το άνοιγμα του φακέλου.
-trash.folderEmpty	Ο φάκελος είναι άδειος.
+trash.folderEmpty	Ο φάκελος είναι άδειος
 trash.restoring	Επαναφορά…
 trash.columnOriginalLocation	Αρχική θέση
 trash.columnDeletedBy	Διαγράφηκε από
@@ -1405,6 +1486,7 @@ common.decrease	Μείωση
 common.increase	Αύξηση
 common.moreInfo	Περισσότερες πληροφορίες
 common.retryFailed	Επανάληψη αποτυχημένων
+common.filters	Φίλτρα
 common.clearFinished	Εκκαθάριση ολοκληρωμένων
 versionedFiles.pathHeader	Διαδρομή
 versionedFiles.versionsHeader	Εκδόσεις
@@ -1441,6 +1523,14 @@ requireSignIn.fiveMinutes	Μετά από 5 λεπτά
 requireSignIn.keepOfflineFiles	Διατήρηση αρχείων εκτός σύνδεσης
 requireSignIn.keepOfflineFilesFooter	Όταν είναι ανενεργό, το κλείδωμα αφαιρεί επίσης από τη συσκευή τα αρχεία εκτός σύνδεσης και τους αποθηκευμένους φακέλους αυτού του λογαριασμού.
 shareUpload.locked	Το NextExplorer είναι κλειδωμένο. Ανοίξτε το, συνδεθείτε ξανά και μετά κοινοποιήστε ξανά.
+shareUpload.deferredTitle	Μεγάλα αρχεία σε αναμονή
+shareUpload.deferredBody#one	Ανοίξτε το NextExplorer για να μεταφορτώσετε %lld μεγάλο αρχείο.
+shareUpload.deferredBody#other	Ανοίξτε το NextExplorer για να μεταφορτώσετε %lld μεγάλα αρχεία.
+shareUpload.failureTooLarge#one	%lld αρχείο δεν μεταφορτώθηκε. Η σύνδεση με τον διακομιστή απορρίπτει τόσο μεγάλα αρχεία. Κοινοποιήστε το ξανά και το NextExplorer θα το στείλει σε τμήματα.
+shareUpload.failureTooLarge#other	%lld αρχεία δεν μεταφορτώθηκαν. Η σύνδεση με τον διακομιστή απορρίπτει τόσο μεγάλα αρχεία. Κοινοποιήστε τα ξανά και το NextExplorer θα τα στείλει σε τμήματα.
+shareUpload.startedDeferred	Αποθηκεύτηκε για το NextExplorer. Ανοίξτε την εφαρμογή για να μεταφορτώσετε τα μεγάλα αρχεία.
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	Απαίτηση σύνδεσης
 requireSignIn.toggle	Απαίτηση σύνδεσης
 
@@ -1448,11 +1538,14 @@ requireSignIn.toggle	Απαίτηση σύνδεσης
 emptyGuide.goToBrowse	Μετάβαση στην Περιήγηση
 emptyGuide.favoritesTitle	Οι φάκελοι με ένα κλικ
 emptyGuide.favoritesTitleTouch	Οι φάκελοι με ένα άγγιγμα
+emptyGuide.favoritesTitleCard	Επιλέξτε τους αγαπημένους σας φακέλους
 emptyGuide.favoritesBody	Κάντε δεξί κλικ σε έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
 emptyGuide.favoritesBodyTouch	Πατήστε παρατεταμένα έναν φάκελο στην Περιήγηση και επιλέξτε «%1$@».\nΕμφανίζεται εδώ, και με το «%2$@» του δίνετε δικό του όνομα, χρώμα και εικονίδιο.
 emptyGuide.sharedTitle	Κοινή χρήση με σύνδεσμο
+emptyGuide.sharedTitleCard	Δεν έχετε κοινοποιήσει τίποτα ακόμη
 emptyGuide.sharedBody	Κάντε δεξί κλικ σε ένα αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟ σύνδεσμος εμφανίζεται εδώ, με το ποιος μπορεί να τον ανοίξει και μέχρι πότε.
 emptyGuide.sharedBodyTouch	Πατήστε παρατεταμένα ένα αρχείο ή φάκελο στην Περιήγηση και επιλέξτε «%@».\nΟ σύνδεσμος εμφανίζεται εδώ, με το ποιος μπορεί να τον ανοίξει και μέχρι πότε.
+emptyGuide.sharedBodyCard	Οι σύνδεσμοι που δημιουργείτε στην ενότητα Περιήγηση εμφανίζονται εδώ, μαζί με το ποιος μπορεί να τους ανοίξει.
 emptyGuide.sharedWithMeTitle	Δεν έχει κοινοποιηθεί τίποτα σε εσάς ακόμη
 emptyGuide.offlineTitle	Κρατήστε αρχεία σε αυτό το Mac
 emptyGuide.offlineTitleDevice	Κρατήστε αρχεία σε αυτή τη συσκευή
@@ -1513,6 +1606,11 @@ officeEditor.saving	Αποθήκευση…
 officeEditor.saved	Όλες οι αλλαγές αποθηκεύτηκαν
 officeEditor.viewOnly	Μόνο προβολή
 browse.actionPreview	Προεπισκόπηση
+browse.actionRefreshSize	Ανανέωση μεγέθους
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	Πρόσφατα
+browse.destinationPickerReplaceTitle	Ποιο αρχείο θα αντικατασταθεί;
+browse.progressDeleting	Διαγραφή…
 browse.searchInspectorTitle	Δεν επιλέχθηκε αποτέλεσμα
 browse.searchInspectorTip	Επιλέξτε ένα αποτέλεσμα για να δείτε πού βρίσκεται και πώς ταίριαξε.
 fileInfo.rowMatched	Αντιστοιχία
@@ -1531,6 +1629,7 @@ emptyGuide.listFailedNoAccessTitle	Δεν έχετε πρόσβαση
 emptyGuide.listFailedNoAccessBody	Ζητήστε από τον διαχειριστή του διακομιστή να δώσει πρόσβαση στον λογαριασμό σας.
 emptyGuide.listFailedOtherTitle	Δεν ήταν δυνατή η φόρτωση της λίστας
 emptyGuide.listFailedOtherBody	Δοκιμάστε ξανά σε λίγο. Αν συνεχιστεί, οι λεπτομέρειες παρακάτω βοηθούν τον διαχειριστή του διακομιστή.
+emptyGuide.listFailedOtherBodyShort	Δοκιμάστε ξανά σε λίγο.
 emptyGuide.showDetails	Εμφάνιση λεπτομερειών
 emptyGuide.hideDetails	Απόκρυψη λεπτομερειών
 emptyGuide.noConnection	Χωρίς σύνδεση
@@ -1572,6 +1671,7 @@ settings.serverFeatureFolderSizes	Μεγέθη φακέλων
 settings.serverOlderNote	Αυτός ο διακομιστής είναι παλαιότερος από όσο αναμένει η εφαρμογή.
 excludedPaths.newPath	Προσθήκη νέας διαδρομής
 common.defaultValue	Προεπιλογή: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#one	%lld άλλος λογαριασμός
 settings.otherAccounts#other	%lld άλλοι λογαριασμοί
 browse.searchEverywhereTitle	Δεν είναι εδώ;
@@ -1589,3 +1689,23 @@ browse.launchFolderInfoTitle	Αρχικός φάκελος
 browse.launchFolderInfoMessage	Αυτός ο φάκελος ανοίγει όταν ξεκινά η εφαρμογή. Για να τον αλλάξετε, επιλέξτε Άνοιγμα κατά την εκκίνηση στο μενού Περισσότερα ενός άλλου φακέλου.
 settings.toggleShowExtensionWhenRenaming	Εμφάνιση επέκτασης κατά τη μετονομασία
 settings.toggleShowExtensionWhenRenamingInfo	Τα πεδία μετονομασίας κρύβουν την επέκταση αρχείου, όπως .pdf, και την επαναφέρουν κατά την αποθήκευση, ώστε η μετονομασία να μην αλλάζει κατά λάθος τον τύπο του αρχείου. Ενεργοποιήστε το για να βλέπετε και να επεξεργάζεστε την επέκταση.
+settings.toggleShowExtensionWhenRenamingHint	Όταν είναι ανενεργό, η μετονομασία δεν μπορεί να αλλάξει κατά λάθος τον τύπο ενός αρχείου.
+settings.brandingNameAndLogo	Όνομα και λογότυπο
+settings.serverFeaturesHeader	Λειτουργίες
+settings.storageFootnoteDevice	Η εκκαθάριση της κρυφής μνήμης επηρεάζει μόνο αυτήν τη συσκευή· τίποτα δεν αλλάζει στον διακομιστή.
+settings.sectionPasting	Επικόλληση
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Αλλαγή λογαριασμού;
+settings.switchAccountMessage	Αλλαγή σε %1$@ στο %2$@;
+serverTools.unavailable	Τα εργαλεία διακομιστή είναι διαθέσιμα μόνο σε διαχειριστές.
+serverTools.navigationTitle	Εργαλεία διακομιστή
+serverTools.subtitle	Προαιρετικά προγράμματα που χρησιμοποιεί ο διακομιστής για μικρογραφίες, αναζήτηση και αρχειοθήκες.
+serverTools.installed	Εγκατεστημένο
+serverTools.missing	Λείπει
+serverTools.notUsed	Δεν χρησιμοποιείται
+serverTools.package	Πακέτο: %@
+serverTools.missingFormats	Δεν ανοίγει: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 

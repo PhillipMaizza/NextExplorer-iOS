@@ -84,4 +84,13 @@ struct VersionedFilesTests {
 
         #expect(outcome == VersionsDeletion(deleted: 2, remaining: 3, failed: 2))
     }
+
+    @Test("Only a volume, a state or another order narrows the list, a search does not")
+    func narrowedFilter() {
+        #expect(!VersionedFilesFilter(query: TestFolder.docs).isNarrowed)
+        #expect(VersionedFilesFilter(zoneID: TestFolder.docs).isNarrowed)
+        #expect(VersionedFilesFilter(state: .orphaned).isNarrowed)
+        #expect(VersionedFileSort.allCases.filter { VersionedFilesFilter(sort: $0).isNarrowed }
+            == VersionedFileSort.allCases.filter { $0 != VersionedFilesFilter().sort })
+    }
 }

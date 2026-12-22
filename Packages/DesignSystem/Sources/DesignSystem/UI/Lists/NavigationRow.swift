@@ -14,7 +14,7 @@ private enum Constants {
 /// For a switch use `DSToggleRow`; for a plain push segue a `NavigationLink` in a `List` is
 /// already full width and needs nothing from here.
 public struct DSNavigationRow: View {
-    public enum Accessory {
+    public enum Accessory: Equatable {
         /// Disclosure chevron: the row pushes a screen.
         case chevron
         /// A trailing secondary string (a size, a current value) and no chevron.
@@ -67,12 +67,20 @@ public struct DSNavigationRow: View {
         }
     }
 
+    private var titleText: some View {
+        Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
+    }
+
     private var rowLabel: some View {
         Label {
-            HStack(spacing: .space8) {
-                Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
-                Spacer(minLength: .space8)
-                accessoryView
+            if accessory == .chevron {
+                HStack(spacing: .space8) {
+                    titleText
+                    Spacer(minLength: .space8)
+                    accessoryView
+                }
+            } else {
+                DSTitleValueStack { titleText } value: { accessoryView }
             }
         } icon: {
             if isLoading {

@@ -4,6 +4,7 @@ public enum DSAlertIcon: Sendable {
     case delete
     case warning
     case signOut
+    case switchAccount
     case shield
     case drive
     case home
@@ -21,6 +22,7 @@ public enum DSAlertIcon: Sendable {
         case .delete: IconKit.delete
         case .warning: IconKit.warning
         case .signOut: IconKit.signOut
+        case .switchAccount: IconKit.people
         case .shield: IconKit.shield
         case .drive: IconKit.drive
         case .home: IconKit.homeFill

@@ -37,9 +37,10 @@ select.selectAll	Seleziona tutto
 select.deselectAll	Deseleziona tutto
 select.listView	Vista elenco
 select.gridView	Vista griglia
-emptyState.folderEmpty	Questa cartella è vuota.
+emptyState.folderEmpty	Questa cartella è vuota
+emptyState.folderEmptyBody	Aggiungi foto, documenti, video o qualsiasi altra cosa tu voglia conservare qui.
 emptyState.loadFailed	Impossibile raggiungere il server.
-emptyState.noSearchMatches	Nessun risultato per “%@”.
+emptyState.noSearchMatches	Nessun risultato per “%@”
 accessMode.readonly	Sola lettura
 accessMode.readwrite	Lettura e scrittura
 shareTarget.anyone	Chiunque abbia il link
@@ -99,7 +100,7 @@ browse.deleteMessage	Questa azione non può essere annullata.
 browse.deleteLinkedSharesOne	Questo rimuove anche 1 link di condivisione che punta qui.
 browse.deleteLinkedSharesMany	Questo rimuove anche %lld link di condivisione che puntano qui.
 browse.deleteLinkedSharesUnavailable	Impossibile verificare i link che puntano qui. Quelli esistenti smetteranno di funzionare.
-browse.searchNoMatchesInFolder	Nessun risultato per “%@”.
+browse.searchNoMatchesInFolder	Nessun risultato per “%@”
 browse.searchEverywhere	Cerca ovunque
 browse.searchFailed	Ricerca non riuscita. Controlla la connessione e riprova.
 browse.progressExtracting	Estrazione…
@@ -114,8 +115,9 @@ browse.destinationPickerMoveTitle	Sposta in
 browse.destinationPickerConfirmMove	Sposta qui
 browse.destinationPickerCopyTitle	Copia in
 browse.destinationPickerConfirmCopy	Copia qui
+browse.destinationPickerInside	In %@
 browse.actionMoveTo	Sposta in
-browse.actionCopyTo	Copia in
+browse.actionCopyTo	Copia in una cartella
 browse.destinationPickerNoFolders	Nessuna cartella qui
 browse.destinationPickerLoadFailed	Impossibile caricare le cartelle.
 browse.destinationPickerRecent	Recenti
@@ -150,7 +152,9 @@ browse.transferMovedWithSkipped#other	Spostati %1$lld elementi, saltati %2$lld
 browse.transferCopiedWithSkipped#one	Copiato %1$lld elemento, saltati %2$lld
 browse.transferCopiedWithSkipped#other	Copiati %1$lld elementi, saltati %2$lld
 browse.transferConflictTitle	Sostituire gli elementi?
-browse.transferConflictMessageOne	"%@" esiste già in questa cartella.
+browse.transferConflictTitleOne	Sostituire “%@”?
+browse.transferConflictMessageOne	“%@” esiste già in questa cartella.
+browse.transferConflictMessageNamed	Esiste già in questa cartella.
 browse.transferConflictMessageMany	%lld elementi esistono già in questa cartella.
 browse.transferConflictReplace	Sostituisci
 browse.transferConflictKeepBoth	Mantieni entrambi
@@ -202,11 +206,13 @@ uploads.cameraDeniedTitle	Accesso alla fotocamera necessario
 uploads.cameraDeniedMessage	Consenti l'accesso alla fotocamera in Impostazioni per scattare una foto o un video.
 uploads.destinationTitle	Carica in
 uploads.destinationConfirm	Carica qui
+uploads.reviewPickFolderHint	Scegli una cartella in cui caricare questi file.
+uploads.destinationRootNotice	Non è possibile caricare file nella cartella principale. Apri una cartella in cui caricarli.
 uploads.reviewTitleOne	Carica 1 file
 uploads.reviewTitleMany	Carica %lld file
 uploads.reviewSameName	Stesso nome
 uploads.reviewSameNameNote	Alcuni file hanno lo stesso nome. Rinominane uno o rimuovilo.
-uploads.reviewSectionPath	Percorso
+uploads.reviewSectionPath	Cartella
 uploads.reviewTotal	Totale %@
 uploads.reviewChooseFolder	Scegli una cartella
 uploads.reviewUploadButton	Carica
@@ -230,6 +236,8 @@ uploads.completeMany	%lld file caricati
 uploads.failedGeneric	Impossibile caricare questo file.
 uploads.clear	Cancella
 uploads.emptyList	Ancora nessun caricamento.
+uploads.emptyTitle	Ancora nessun caricamento
+uploads.emptyHint	I file che carichi appaiono qui con l’avanzamento.
 uploads.cancelAll	Annulla tutti i caricamenti
 shared.navigationTitle	Condivisi
 shared.segmentByMe	Da me
@@ -386,6 +394,7 @@ thumbnailSettings.saveButton	Salva modifiche
 accessRules.navigationTitle	Regole di accesso alle cartelle
 accessRules.subtitle	Sovrascrivi l'accesso in lettura e scrittura per percorsi specifici.
 accessRules.addRule	Aggiungi regola
+accessRules.errorPath	“%@” non è il percorso di una cartella all’interno di un volume.
 accessRules.empty	Nessuna regola di accesso configurata.
 accessRules.emptyHint	Aggiungi una regola per sovrascrivere l'accesso a un percorso.
 accessRules.pathLabel	Percorso
@@ -395,6 +404,12 @@ accessRules.permissionReadWrite	Lettura e scrittura
 accessRules.permissionReadOnly	Sola lettura
 accessRules.permissionHidden	Nascosto
 accessRules.remove	Rimuovi
+accessRules.removeMessage	A “%@” si applica di nuovo l’accesso abituale.
+accessRules.removeTitle	Rimuovere questa regola?
+accessRules.onlyThisFolder	Solo questa cartella
+accessRules.withSubfolders	Con le sottocartelle
+accessRules.removeRule	Rimuovi regola
+accessRules.newRule	Nuova regola
 accessRules.unavailable	Le regole di accesso sono disponibili solo per gli amministratori.
 accessRules.saveButton	Salva modifiche
 settings.changesSaved	Modifiche salvate
@@ -468,6 +483,7 @@ fileInfo.navigationTitleFolder	Cartella
 fileInfo.rowKind	Tipo
 fileInfo.rowSize	Dimensione
 fileInfo.rowLocation	Posizione
+fileInfo.rowCoordinates	Coordinate
 fileInfo.rowDateModified	Data di modifica
 fileInfo.rowDateCreated	Data di creazione
 fileInfo.rowContains	Contiene
@@ -486,6 +502,7 @@ fileInfo.rowDateTaken	Data dello scatto
 fileInfo.rowDuration	Durata
 fileInfo.partialScan	Conteggiata una scansione parziale: questa cartella è molto grande.
 permissions.title	Autorizzazioni
+permissions.errorAccountName	Usa solo lettere, numeri, “.”, “-” e “_”, iniziando con una lettera, un numero o “_”.
 permissions.titleFor	Autorizzazioni per “%@”
 permissions.sectionMode	Modalità
 permissions.numericLabel	Numerico
@@ -504,7 +521,8 @@ permissions.rightExecute	Esecuzione
 permissions.rightOpen	Apri
 permissions.rightRun	Esegui
 permissions.scopeEveryone	Tutti
-archive.emptyFolder	Questa cartella è vuota.
+archive.emptyFolder	Questa cartella è vuota
+archive.emptyArchive	Questo archivio è vuoto.
 archive.unreadable	Questo archivio è vuoto o non può essere letto.
 archive.openFailed	Impossibile aprire questo file.
 archive.openArchiveFailed	Impossibile aprire questo archivio.
@@ -513,6 +531,9 @@ archive.passwordProtected	Questo archivio è protetto da password.
 archive.tooManyEntries	Questo archivio contiene troppi elementi per essere aperto.
 archive.entryEncrypted	Questo file è crittografato e non può essere visualizzato.
 gallery.loadFailed	Impossibile caricare questa immagine.
+gallery.passwordProtected	Questo documento è protetto da password.
+gallery.passwordPlaceholder	Password
+gallery.passwordInvalid	Password errata.
 gallery.loadFailedTitle	Impossibile caricare %@
 gallery.decodeFailed	Il file potrebbe essere danneggiato o in un formato che questo Mac non riesce a leggere.
 gallery.checkConnection	Controlla la connessione e riprova.
@@ -523,6 +544,7 @@ userManagement.searchPrompt	Cerca utenti
 userManagement.createUser	Crea utente
 userManagement.badgeAdmin	Amministratore
 userManagement.emptyList	Ancora nessun utente.
+userManagement.clearSearch	Cancella ricerca
 userManagement.noSearchMatches	Nessun utente corrisponde a “%@”.
 userManagement.sortType	Tipo
 userManagement.sortName	Nome
@@ -559,6 +581,8 @@ userManagement.toastVolumeRemoved	Volume rimosso
 userManagement.errorEmailRequired	L'email è obbligatoria.
 userManagement.errorEmailInvalid	Inserisci un indirizzo email valido.
 userManagement.errorUsernameRequired	Il nome utente è obbligatorio.
+userManagement.errorUsernameTaken	Questo nome utente è già in uso.
+userManagement.errorEmailTaken	Questa email è già in uso.
 userManagement.errorPasswordTooShort	Usa almeno %lld caratteri.
 userDetail.fallbackName	Utente
 userDetail.sectionGeneralInfo	Informazioni generali
@@ -590,6 +614,9 @@ userDetail.dangerZoneRemoveUser	Rimuovi utente
 userDetail.volumesNone	Nessun volume assegnato.
 userDetail.volumesNoneSubtitle	Questo utente vede solo lo spazio condiviso predefinito.
 userDetail.volumesAssign	Assegna volume
+userDetail.volumeErrorLabelTaken	Questo utente ha già un volume con questo nome.
+userDetail.volumeErrorPathTaken	Questa cartella è già assegnata a questo utente.
+userDetail.volumeErrorReservedLabel	Il server riserva “%@” per sé. Scegli un altro nome.
 userDetail.volumesFootnote	I volumi danno a un utente accesso a una directory fuori dallo spazio condiviso predefinito. Rimuovere un volume non elimina mai i file.
 userDetail.volumeEditAccessibility	Modifica %@
 userDetail.volumeRemoveAccessibility	Rimuovi %@
@@ -680,6 +707,7 @@ browse.searchShowMore	Mostra altri
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	Contenuto
 browse.searchMatchedByBoth	Nome e contenuto
+browse.searchFoundInLine	Trovato alla riga %1$lld: “%2$@”
 createShare.errorPasswordRequired	Inserisci una password o disattiva la protezione con password.
 filter.all	Tutti i tipi
 filter.folders	Cartelle
@@ -711,6 +739,10 @@ login.serverInfoNeedCertificateDetail	Solo se ti dicono che il server lo richied
 login.serverInfoTitle	Cos'è un server?
 login.serverInfoBody	NextExplorer si connette al tuo server NextExplorer. Un amministratore gestisce il server, crea gli account e ti comunica il suo indirizzo web. Inserisci quell'indirizzo per accedere.\n\nNon hai ancora un server? La guida alla configurazione ti mostra come ospitarne uno.
 login.serverInfoGuide	Apri la guida alla configurazione
+login.serverInfoSetupTitle	Configurare il mio
+login.serverInfoAdminTitle	Qualcuno l’ha configurato per me
+login.serverInfoAdminBody	Chiedi l’indirizzo web del server e il tuo account, poi inseriscili qui.
+login.serverInfoBack	Torna all’accesso
 login.ssoButton	Accedi con SSO
 login.ssoOnlyNote	Questo server usa l’accesso unico. Accedi con l’account della tua organizzazione in una finestra sicura.
 login.errorSso	L'accesso Single Sign-On non è andato a buon fine. Riprova.
@@ -756,7 +788,7 @@ offline.downloadingName	Download di %@
 offline.progressCount	%lld di %lld file
 offline.downloadFailed	Impossibile completare il download offline.
 offline.selectionTitle	Scarica per offline
-offline.selectionEmpty	Questa cartella è vuota.
+offline.selectionEmpty	Questa cartella è vuota
 offline.selectionLoadFailed	Impossibile caricare questa cartella.
 offline.selectionEstimate	Download stimato
 offline.selectionDownload	Scarica
@@ -766,6 +798,7 @@ offline.badgeAvailable	Disponibile offline
 offline.manageRow	Gestisci file offline
 offline.manageTitle	File offline
 offline.manageEmpty	Nessun elemento è scaricato per l'uso offline.
+offline.manageEmptyTitle	Ancora nessun download
 offline.preferOfflineToggle	Riproduci le copie scaricate
 offline.preferOfflineSubtitle	Usa un video scaricato invece dello streaming quando è disponibile.
 offline.tunnelSpeedNote	Raggiungere il server tramite un tunnel remoto può rallentare i download. Per i file di grandi dimensioni, collegati alla stessa rete e usa l'indirizzo locale del server.
@@ -802,6 +835,8 @@ browse.today	Oggi
 browse.yesterday	Ieri
 downloadQueue.navigationTitle	Coda di download
 downloadQueue.emptyList	Nessun download in corso.
+downloadQueue.emptyTitle	Ancora nessun download
+downloadQueue.emptyHint	I file che scarichi appaiono qui con l’avanzamento.
 downloadQueue.statusSaved	Salvato
 downloadQueue.cancelAll	Annulla tutti i download
 downloadQueue.barFailedOne	1 download non riuscito
@@ -905,7 +940,7 @@ login.addClientCertificate	Aggiungi certificato
 login.manageClientCertificate	Gestisci certificato
 settings.clientCertificate	Certificato client
 settings.clientCertificateNone	Nessuno
-media.clientCertificateUnsupported	Questo formato non può essere riprodotto in streaming da un server che richiede un certificato client. Scarica il file per riprodurlo.
+media.clientCertificateUnsupported	Questo formato non può essere riprodotto in streaming da un server che richiede un certificato client.
 clientCertificate.title	Certificato client
 clientCertificate.intro	Alcuni server accettano solo dispositivi che presentano un certificato client (mTLS). Scegli il file .p12 o .pfx che ti è stato fornito per questo server.
 clientCertificate.serverLabel	Server
@@ -983,6 +1018,7 @@ settings.uploadDefaultsWithoutAsking	Carica senza chiedere
 settings.uploadDefaultsFooter	Le foto e i file che condividi con NextExplorer da altre app partono da questa cartella. Con Carica senza chiedere attivo, vengono caricati direttamente lì.
 settings.uploadDefaultsClear	Chiedi ogni volta
 common.change	Cambia
+common.add	Aggiungi
 shareUpload.sessionUnreadable	NextExplorer non è riuscito a leggere il tuo accesso su questo dispositivo. Apri NextExplorer una volta, poi condividi di nuovo.
 shareUpload.keepOpen	Tieni aperta questa schermata finché la preparazione non è terminata.
 shareUpload.checking	Verifica della connessione a %@…
@@ -1159,12 +1195,12 @@ trashSettings.verifyOk	Il cestino di ogni volume è coerente.
 trashSettings.verifyIssues	Problemi trovati: %lld
 trashSettings.zoneProblems	Problemi: %lld
 trashSettings.journalHeader	Registro
-trashSettings.eventEvicted	"%@" eliminato prima della fine della conservazione per liberare spazio
-trashSettings.eventAdopted	"%@" recuperato dopo un'interruzione
-trashSettings.eventLost	Il contenuto di "%@" mancava
-trashSettings.eventFailed	"%@" non è stato eliminato
+trashSettings.eventEvicted	“%@” eliminato prima della fine della conservazione per liberare spazio
+trashSettings.eventAdopted	“%@” recuperato dopo un'interruzione
+trashSettings.eventLost	Il contenuto di “%@” mancava
+trashSettings.eventFailed	“%@” non è stato eliminato
 trashSettings.eventBreaker	Troppi elementi mancanti in una volta: nulla è stato modificato
-trashSettings.eventForgotten	"%@" dimenticato da un amministratore
+trashSettings.eventForgotten	“%@” dimenticato da un amministratore
 trashSettings.eventVersionEvicted	Una versione di «%@» rimossa per liberare spazio
 trashSettings.eventVersionFailed	Impossibile rimuovere una versione
 trashSettings.eventVersionLost	Mancava il contenuto di una versione
@@ -1230,6 +1266,7 @@ apiTokens.fieldAccess	Accesso
 apiTokens.fieldExpiry	Scade
 apiTokens.fieldLastUsed	Ultimo utilizzo
 apiTokens.fieldCreated	Creato
+apiTokens.fieldStatus	Stato
 apiTokens.fieldName	Nome
 apiTokens.fieldPassword	La tua password
 apiTokens.formTitle	Nuovo token API
@@ -1263,6 +1300,7 @@ changePassword.addNavigationTitle	Aggiungi password
 changePassword.addSubmitButton	Aggiungi password
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+ffmpegSettings.ffprobeTitle	FFprobe
 login.codeField	Codice
 login.codeIntroAuthenticator	Questo account richiede un secondo passaggio. Inserisci il codice a 6 cifre della tua app di autenticazione.
 login.codeIntroRecovery	Inserisci uno dei tuoi codici di recupero. Ognuno funziona una sola volta.
@@ -1344,9 +1382,9 @@ trash.title	Cestino
 trash.searchPrompt	Cerca nel cestino
 trash.moveToTrash	Sposta nel cestino
 trash.deletePermanently	Elimina definitivamente
-trash.deleteMessage#one	Andrà nel cestino, che conserva gli elementi eliminati per %lld giorno così da poterli ripristinare.
-trash.deleteMessage#other	Andrà nel cestino, che conserva gli elementi eliminati per %lld giorni così da poterli ripristinare.
-trash.deleteMessageGeneric	Andrà nel cestino, da cui gli elementi eliminati possono essere ripristinati.
+trash.deleteMessage#one	Il cestino conserva gli elementi eliminati per %lld giorno così da poterli ripristinare.
+trash.deleteMessage#other	Il cestino conserva gli elementi eliminati per %lld giorni così da poterli ripristinare.
+trash.deleteMessageGeneric	Gli elementi eliminati si possono ripristinare dal cestino.
 trash.deleteSomePermanent#one	%lld di essi non può andare nel cestino e sarà eliminato definitivamente.
 trash.deleteSomePermanent#other	%lld di essi non possono andare nel cestino e saranno eliminati definitivamente.
 trash.reasonDisabled	Il cestino è disattivato.
@@ -1393,7 +1431,7 @@ trash.confirmEmptyTitle	Svuotare il cestino?
 trash.confirmEmptyMessage	Tutto ciò che è nel tuo cestino sarà eliminato definitivamente. L'azione non può essere annullata.
 trash.restored#one	%lld elemento ripristinato
 trash.restored#other	%lld elementi ripristinati
-trash.renamed	"%1$@" è stato ripristinato come "%2$@": il nome era già in uso.
+trash.renamed	“%1$@” è stato ripristinato come “%2$@”: il nome era già in uso.
 trash.notRestored#one	%lld elemento non è stato ripristinato.
 trash.notRestored#other	%lld elementi non sono stati ripristinati.
 trash.deletedPermanently#one	%lld elemento eliminato definitivamente
@@ -1427,7 +1465,7 @@ trash.sharesDropped#one	%lld link di condivisione eliminato
 trash.sharesDropped#other	%lld link di condivisione eliminati
 trash.loadFailed	Impossibile caricare il cestino.
 trash.folderLoadFailed	Impossibile aprire questa cartella.
-trash.folderEmpty	Questa cartella è vuota.
+trash.folderEmpty	Questa cartella è vuota
 trash.restoring	Ripristino…
 trash.columnOriginalLocation	Posizione originale
 trash.columnDeletedBy	Eliminato da
@@ -1438,6 +1476,7 @@ media.subtitles	Sottotitoli
 media.tracks	Audio e sottotitoli
 serverTools.navigationTitle	Strumenti del server
 serverTools.subtitle	Programmi facoltativi che il server usa per miniature, ricerca e archivi.
+serverTools.unavailable	Gli strumenti del server sono disponibili solo per gli amministratori.
 serverTools.installed	Installato
 serverTools.missing	Mancante
 serverTools.notUsed	Non usato
@@ -1452,6 +1491,10 @@ shareUpload.startedDeferred	Salvato per NextExplorer. Apri l'app per caricare i 
 menu.goToFolderPlaceholder	Documenti/Report
 menu.toggleSidebar	Mostra o nascondi barra laterale
 menu.hideInspector	Nascondi Inspector
+menu.newFolder	Crea cartella
+menu.newFile	Crea file
+menu.getInfo	Informazioni
+menu.selectAll	Seleziona tutto
 emptyState.dropHintFiles	Puoi anche trascinare qui i file da File o Foto.
 emptyState.dropHintFinder	Puoi anche trascinare qui i file dal Finder.
 login.stepServer	Server
@@ -1474,6 +1517,7 @@ common.decrease	Diminuisci
 common.increase	Aumenta
 common.moreInfo	Altre informazioni
 common.retryFailed	Riprova non riusciti
+common.filters	Filtri
 common.clearFinished	Cancella completati
 versionedFiles.pathHeader	Percorso
 versionedFiles.versionsHeader	Versioni
@@ -1517,11 +1561,14 @@ requireSignIn.toggle	Richiedi accesso
 emptyGuide.goToBrowse	Vai a Esplora
 emptyGuide.favoritesTitle	Cartelle a portata di clic
 emptyGuide.favoritesTitleTouch	Cartelle a portata di tocco
+emptyGuide.favoritesTitleCard	Scegli le tue cartelle preferite
 emptyGuide.favoritesBody	Fai clic destro su una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
 emptyGuide.favoritesBodyTouch	Tieni premuta una cartella in Esplora e scegli «%1$@».\nComparirà qui, e con «%2$@» puoi darle un nome, un colore e un’icona.
 emptyGuide.sharedTitle	Condividi con un link
+emptyGuide.sharedTitleCard	Ancora niente di condiviso
 emptyGuide.sharedBody	Fai clic destro su un file o una cartella in Esplora e scegli «%@».\nIl link comparirà qui, con chi può aprirlo e fino a quando.
 emptyGuide.sharedBodyTouch	Tieni premuto un file o una cartella in Esplora e scegli «%@».\nIl link comparirà qui, con chi può aprirlo e fino a quando.
+emptyGuide.sharedBodyCard	I link che crei in Esplora compaiono qui, con chi può aprirli.
 emptyGuide.sharedWithMeTitle	Ancora nulla condiviso con te
 emptyGuide.offlineTitle	Tieni i file su questo Mac
 emptyGuide.offlineTitleDevice	Tieni i file su questo dispositivo
@@ -1600,6 +1647,7 @@ emptyGuide.listFailedNoAccessTitle	Non hai accesso
 emptyGuide.listFailedNoAccessBody	Chiedi all’amministratore del server di dare accesso al tuo account.
 emptyGuide.listFailedOtherTitle	Impossibile caricare questo elenco
 emptyGuide.listFailedOtherBody	Riprova tra un momento. Se continua a succedere, i dettagli qui sotto aiutano l’amministratore del server.
+emptyGuide.listFailedOtherBodyShort	Riprova tra un momento.
 emptyGuide.showDetails	Mostra dettagli
 emptyGuide.hideDetails	Nascondi dettagli
 emptyGuide.noConnection	Nessuna connessione
@@ -1658,3 +1706,11 @@ browse.launchFolderInfoTitle	Cartella iniziale
 browse.launchFolderInfoMessage	Questa cartella si apre all’avvio dell’app. Per cambiarla, scegli Apri all’avvio nel menu Altro di un’altra cartella.
 settings.toggleShowExtensionWhenRenaming	Mostra estensione durante la rinomina
 settings.toggleShowExtensionWhenRenamingInfo	I campi di rinomina nascondono l’estensione del file, ad esempio .pdf, e la rimettono al salvataggio, così una rinomina non cambia per errore il tipo del file. Attiva per vedere e modificare l’estensione.
+settings.toggleShowExtensionWhenRenamingHint	Se è disattivata, rinominare un file non può cambiarne il tipo per errore.
+settings.brandingNameAndLogo	Nome e logo
+settings.serverFeaturesHeader	Funzioni
+settings.storageFootnoteDevice	Svuotare la cache riguarda solo questo dispositivo; sul server non cambia nulla.
+settings.sectionPasting	Incolla
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Cambiare account?
+settings.switchAccountMessage	Passare a %1$@ su %2$@?

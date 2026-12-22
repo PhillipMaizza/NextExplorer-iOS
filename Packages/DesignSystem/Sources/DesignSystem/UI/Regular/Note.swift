@@ -53,6 +53,7 @@ public struct DSNote: View {
     private let alignment: Alignment
     private let title: String?
     private let icon: Image?
+    private let messageStyle: Typography.TextStyle?
     private let actionStyle: ActionStyle
     @Environment(\.screen) private var screen
     private let action: (title: String, run: () -> Void)?
@@ -64,6 +65,7 @@ public struct DSNote: View {
         alignment: Alignment = .leading,
         title: String? = nil,
         icon: Image? = nil,
+        messageStyle: Typography.TextStyle? = nil,
         actionTitle: String? = nil,
         actionStyle: ActionStyle = .button,
         action: @escaping () -> Void = {}
@@ -74,6 +76,7 @@ public struct DSNote: View {
         self.surface = surface
         self.alignment = alignment
         self.title = title
+        self.messageStyle = messageStyle
         self.icon = icon
         self.action = actionTitle.map { ($0, action) }
     }
@@ -119,7 +122,7 @@ public struct DSNote: View {
                         .multilineTextAlignment(alignment == .center ? .center : .leading)
                 }
                 Text(text)
-                    .type(.body3(.regular), style: textStyle)
+                    .type(.body3(.regular), style: messageStyle ?? textStyle)
                     .multilineTextAlignment(alignment == .center ? .center : .leading)
                     .fixedSize(horizontal: placement == .trailing, vertical: true)
                 if let action, placement == .below {

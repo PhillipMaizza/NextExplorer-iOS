@@ -75,4 +75,11 @@ struct ActivityLogTests {
         #expect(settings.activity == ActivitySettings(isEnabled: true, retentionDays: 14))
         #expect(try CoreModelsFixture.emptyObject.decode(SystemSettings.self).activity == nil)
     }
+
+    @Test("Only an action or an outcome narrows the log, a search does not")
+    func narrowedFilter() {
+        #expect(!ActivityFilter(query: TestFolder.docs).isNarrowed)
+        #expect(ActivityFilter(action: "login").isNarrowed)
+        #expect(ActivityFilter(outcome: .refused).isNarrowed)
+    }
 }

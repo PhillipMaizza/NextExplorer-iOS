@@ -40,9 +40,10 @@ select.selectAll	Valitse kaikki
 select.deselectAll	Poista kaikkien valinta
 select.listView	Luettelonäkymä
 select.gridView	Ruudukkonäkymä
-emptyState.folderEmpty	Tämä kansio on tyhjä.
+emptyState.folderEmpty	Tämä kansio on tyhjä
+emptyState.folderEmptyBody	Lisää kuvia, dokumentteja, videoita tai mitä tahansa muuta, mitä haluat säilyttää täällä.
 emptyState.loadFailed	Palvelimeen ei saatu yhteyttä.
-emptyState.noSearchMatches	Ei tuloksia haulle “%@”.
+emptyState.noSearchMatches	Ei tuloksia haulle “%@”
 accessMode.readonly	Vain luku
 accessMode.readwrite	Luku ja kirjoitus
 shareTarget.anyone	Kuka tahansa, jolla on linkki
@@ -106,7 +107,7 @@ browse.deleteMessage	Tätä ei voi kumota.
 browse.deleteLinkedSharesOne	Tämä poistaa myös 1 tänne osoittavan jakolinkin.
 browse.deleteLinkedSharesMany	Tämä poistaa myös %lld tänne osoittavaa jakolinkkiä.
 browse.deleteLinkedSharesUnavailable	Tänne osoittavia jakolinkkejä ei voitu tarkistaa. Mahdolliset olemassa olevat linkit lakkaavat toimimasta.
-browse.searchNoMatchesInFolder	Ei tuloksia haulle “%@”.
+browse.searchNoMatchesInFolder	Ei tuloksia haulle “%@”
 browse.searchEverywhere	Hae kaikkialta
 browse.searchFailed	Hakua ei voitu tehdä. Tarkista yhteytesi ja yritä uudelleen.
 browse.progressExtracting	Puretaan…
@@ -121,8 +122,9 @@ browse.destinationPickerMoveTitle	Siirrä kohteeseen
 browse.destinationPickerConfirmMove	Siirrä tänne
 browse.destinationPickerCopyTitle	Kopioi kohteeseen
 browse.destinationPickerConfirmCopy	Kopioi tänne
+browse.destinationPickerInside	Kansiossa %@
 browse.actionMoveTo	Siirrä kohteeseen
-browse.actionCopyTo	Kopioi kohteeseen
+browse.actionCopyTo	Kopioi kansioon
 browse.destinationPickerNoFolders	Ei kansioita täällä
 browse.destinationPickerLoadFailed	Kansioita ei voitu ladata.
 browse.destinationPickerMoveItems#one	Siirrä %lld kohde
@@ -154,7 +156,9 @@ browse.transferMovedWithSkipped#other	%1$lld kohdetta siirretty, %2$lld ohitettu
 browse.transferCopiedWithSkipped#one	%1$lld kohde kopioitu, %2$lld ohitettu
 browse.transferCopiedWithSkipped#other	%1$lld kohdetta kopioitu, %2$lld ohitettu
 browse.transferConflictTitle	Korvataanko kohteet?
-browse.transferConflictMessageOne	"%@" on jo tässä kansiossa.
+browse.transferConflictTitleOne	Korvataanko ”%@”?
+browse.transferConflictMessageOne	”%@” on jo tässä kansiossa.
+browse.transferConflictMessageNamed	Se on jo tässä kansiossa.
 browse.transferConflictMessageMany	%lld kohdetta on jo tässä kansiossa.
 browse.transferConflictReplace	Korvaa
 browse.transferConflictKeepBoth	Säilytä molemmat
@@ -208,11 +212,13 @@ uploads.cameraDeniedTitle	Kameran käyttöoikeus vaaditaan
 uploads.cameraDeniedMessage	Salli kameran käyttö Asetuksissa ottaaksesi kuvan tai videon.
 uploads.destinationTitle	Lähetä kohteeseen
 uploads.destinationConfirm	Lähetä tänne
+uploads.reviewPickFolderHint	Valitse kansio, johon nämä tiedostot lähetetään.
+uploads.destinationRootNotice	Tiedostoja ei voi lähettää juurikansioon. Avaa kansio, johon haluat lähettää.
 uploads.reviewTitleOne	Lähetä 1 tiedosto
 uploads.reviewTitleMany	Lähetä %lld tiedostoa
 uploads.reviewSameName	Sama nimi
 uploads.reviewSameNameNote	Joillakin tiedostoilla on sama nimi. Nimeä yksi uudelleen tai poista se.
-uploads.reviewSectionPath	Polku
+uploads.reviewSectionPath	Kansio
 uploads.reviewTotal	Yhteensä %@
 uploads.reviewChooseFolder	Valitse kansio
 uploads.reviewUploadButton	Lähetä
@@ -236,6 +242,8 @@ uploads.completeMany	%lld tiedostoa lähetetty
 uploads.failedGeneric	Tätä tiedostoa ei voitu lähettää.
 uploads.clear	Tyhjennä
 uploads.emptyList	Ei vielä lähetyksiä.
+uploads.emptyTitle	Ei vielä lähetyksiä
+uploads.emptyHint	Lähettämäsi tiedostot näkyvät täällä edistymisen kanssa.
 uploads.cancelAll	Peruuta kaikki lähetykset
 shared.navigationTitle	Jaetut
 shared.segmentByMe	Minun
@@ -322,6 +330,7 @@ shared.metaSharedBy	Jakaja
 shared.metaSharedWith	Jaettu henkilölle
 shared.anyoneWithLink	Kuka tahansa, jolla on linkki
 shared.actionShareLink	Jakolinkki
+shared.moreRecipients	+%lld
 shared.copiedShareLink	Jakolinkki kopioitu
 shared.copiedFolderZip	Kansion ZIP-linkki kopioitu
 shared.copiedDirectFile	Suora tiedostolinkki kopioitu
@@ -394,6 +403,7 @@ uploadSettings.chunkedEnable	Ota käyttöön osissa lähettäminen
 uploadSettings.chunkedEnableHelp	Käyttää TUS:ia suurten tiedostojen lähettämiseen useissa pienemmissä pyynnöissä.
 uploadSettings.chunkSize	Osan koko
 uploadSettings.chunkSizeHelp	Kunkin lähetyspyynnön enimmäiskoko. Pidä se käänteisen välityspalvelimesi rajan alapuolella. Pienemmät osat antavat tasaisemman edistymisen.
+uploadSettings.chunkSizeValue	%lld MiB
 uploadSettings.autoFallback	Automaattinen siirtyminen osiin
 uploadSettings.autoFallbackHelp	Jos suora lähetys epäonnistuu, koska käänteinen välityspalvelin hylkää sisällön koon, siirrytään automaattisesti osissa lähettämiseen.
 uploadSettings.unavailable	Lähetysasetukset ovat vain ylläpitäjien käytettävissä.
@@ -406,6 +416,7 @@ ffmpegSettings.invalid	Molempien polkujen on oltava absoluuttisia säiliön polk
 ffmpegSettings.defaultHelp	Jätä polku tyhjäksi, jos haluat käyttää ympäristön muuttujaa FFMPEG_PATH tai FFPROBE_PATH ja sen jälkeen mukana tulevaa ohjelmaa. Muutokset tulevat voimaan heti.
 ffmpegSettings.unavailable	FFmpeg-asetukset ovat vain ylläpitäjien käytettävissä.
 ffmpegSettings.saveButton	Tallenna muutokset
+ffmpegSettings.ffprobeTitle	FFprobe
 ffmpegSettings.detected	Havaittu %@
 searchIndexSettings.navigationTitle	Hakuindeksi
 searchIndexSettings.subtitle	Rajaa polkuja pois sisällön indeksoinnista.
@@ -415,6 +426,7 @@ searchIndexSettings.locked	Asetettu ympäristössä muuttujalla %@, joten asia p
 searchIndexSettings.environment	Ympäristön määrittämät poikkeukset
 searchIndexSettings.additional	Lisäpoikkeukset
 searchIndexSettings.none	Polkua ei ole määritetty
+searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Lisää
 searchIndexSettings.unavailable	Hakuindeksin asetukset ovat vain ylläpitäjien käytettävissä.
 searchIndexSettings.saveButton	Tallenna muutokset
@@ -430,6 +442,7 @@ folderSizeSettings.locked	Asetettu ympäristössä muuttujalla %@, joten asia p�
 folderSizeSettings.environment	Ympäristön määrittämät poikkeukset
 folderSizeSettings.additional	Lisäpoikkeukset
 folderSizeSettings.none	Polkuja ei ole määritetty
+folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Lisää
 folderSizeSettings.unavailable	Kansioiden kokojen asetukset ovat vain ylläpitäjien käytettävissä.
 folderSizeSettings.saveButton	Tallenna muutokset
@@ -529,16 +542,16 @@ trashSettings.verifyOk	Jokaisen taltion roskakori on yhdenmukainen.
 trashSettings.verifyIssues	Löydetyt ongelmat: %lld
 trashSettings.zoneProblems	Ongelmat: %lld
 trashSettings.journalHeader	Tapahtumaloki
-trashSettings.eventEvicted	"%@" poistettiin ennen säilytysajan päättymistä tilan vapauttamiseksi
-trashSettings.eventAdopted	"%@" palautettiin keskeytyksen jälkeen
-trashSettings.eventLost	Kohteelta "%@" puuttui sisältö
-trashSettings.eventFailed	Kohdetta "%@" ei voitu poistaa
+trashSettings.eventEvicted	”%@” poistettiin ennen säilytysajan päättymistä tilan vapauttamiseksi
+trashSettings.eventAdopted	”%@” palautettiin keskeytyksen jälkeen
+trashSettings.eventLost	Kohteelta ”%@” puuttui sisältö
+trashSettings.eventFailed	Kohdetta ”%@” ei voitu poistaa
 trashSettings.eventBreaker	Liian monta kohdetta puuttuu kerralla: mitään ei muutettu
-trashSettings.eventForgotten	Ylläpitäjä unohti kohteen "%@"
-trashSettings.eventVersionEvicted	Kohteen "%@" versio poistettiin tilan vapauttamiseksi
+trashSettings.eventForgotten	Ylläpitäjä unohti kohteen ”%@”
+trashSettings.eventVersionEvicted	Kohteen ”%@” versio poistettiin tilan vapauttamiseksi
 trashSettings.eventVersionFailed	Versiota ei voitu poistaa
 trashSettings.eventVersionLost	Versiolta puuttui sisältö
-trashSettings.eventVersionTooLarge	"%@" on suurempi kuin koko tila: sen korvaamaa sisältöä ei säilytetty
+trashSettings.eventVersionTooLarge	”%@” on suurempi kuin koko tila: sen korvaamaa sisältöä ei säilytetty
 trashSettings.eventVersionsBreaker	Liian monta versiota puuttuu kerralla: mitään ei muutettu
 versionedFiles.navigationTitle	Tiedostoversiot
 versionedFiles.subtitle	Jokainen tiedosto, jolla on historia, missä tahansa se onkin. Näyttää polut kaikista tiloista, myös henkilökohtaisista kansioista, joten se on vain ylläpitäjille.
@@ -569,7 +582,7 @@ versionedFiles.versionBy	Tekijä: %@
 versionedFiles.deleteSelectedNone	Poista valitut
 versionedFiles.deleteSelected	Poista valitut (%lld)
 versionedFiles.deleteAll	Poista kaikki versiot
-versionedFiles.confirmAllTitle	Poistetaanko kaikki kohteen "%@" versiot?
+versionedFiles.confirmAllTitle	Poistetaanko kaikki kohteen ”%@” versiot?
 versionedFiles.confirmSomeTitle	Poistetaanko valitut versiot (%lld)?
 versionedFiles.confirmMessage	Poistettuja versioita ei voi palauttaa.
 versionedFiles.confirmDelete	Poista
@@ -579,20 +592,29 @@ versionedFiles.pageRange	%1$lld–%2$lld / %3$lld
 accessRules.navigationTitle	Kansioiden käyttösäännöt
 accessRules.subtitle	Ohita luku- ja kirjoitusoikeudet tietyille poluille.
 accessRules.addRule	Lisää sääntö
+accessRules.errorPath	”%@” ei ole taltion sisällä olevan kansion polku.
 accessRules.empty	Käyttösääntöjä ei ole määritetty.
 accessRules.emptyHint	Lisää sääntö ohittaaksesi polun käyttöoikeudet.
 accessRules.pathLabel	Polku
+accessRules.pathPlaceholder	Documents/Reports
 accessRules.recursive	Käytä alikansioihin
 accessRules.permissionReadWrite	Luku ja kirjoitus
 accessRules.permissionReadOnly	Vain luku
 accessRules.permissionHidden	Piilotettu
 accessRules.remove	Poista
+accessRules.removeMessage	Tavallinen käyttöoikeus koskee taas kohdetta ”%@”.
+accessRules.removeTitle	Poistetaanko tämä sääntö?
+accessRules.onlyThisFolder	Vain tämä kansio
+accessRules.withSubfolders	Alikansioineen
+accessRules.removeRule	Poista sääntö
+accessRules.newRule	Uusi sääntö
 accessRules.unavailable	Käyttösäännöt ovat vain ylläpitäjien käytettävissä.
 accessRules.saveButton	Tallenna muutokset
 settings.changesSaved	Muutokset tallennettu
 settings.rowThumbnails	Pikkukuvat
 settings.rowAccessRules	Kansioiden käyttösäännöt
 settings.navigationTitle	Asetukset
+settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Yleiset
 settings.sectionDisplay	Näyttö
 settings.sectionStorage	Tallennustila
@@ -660,6 +682,7 @@ serverDetails.changeLogo	Vaihda kuvake
 serverDetails.takePhoto	Ota kuva
 serverDetails.chooseFromGallery	Lähetä Galleriasta
 serverDetails.nameLabel	Palvelimen nimi
+serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Palvelimen nimi ei voi olla tyhjä.
 serverDetails.urlLabel	Palvelimen URL
 serverDetails.urlFootnote	Osoite, jossa NextExplorer-instanssisi on asennettuna. Jos haluat muuttaa sitä, kirjaudu ulos ja lisää palvelin uudelleen.
@@ -672,6 +695,7 @@ fileInfo.navigationTitleFolder	Kansio
 fileInfo.rowKind	Laji
 fileInfo.rowSize	Koko
 fileInfo.rowLocation	Sijainti
+fileInfo.rowCoordinates	Koordinaatit
 fileInfo.rowDateModified	Muokkauspäivä
 fileInfo.rowDateCreated	Luontipäivä
 fileInfo.rowContains	Sisältää
@@ -690,6 +714,7 @@ fileInfo.rowDateTaken	Kuvauspäivä
 fileInfo.rowDuration	Kesto
 fileInfo.partialScan	Laskettu osittaisella skannauksella: tämä kansio on hyvin suuri.
 permissions.title	Käyttöoikeudet
+permissions.errorAccountName	Käytä vain kirjaimia, numeroita sekä merkkejä ”.”, ”-” ja ”_”. Aloita kirjaimella, numerolla tai merkillä ”_”.
 permissions.titleFor	Käyttöoikeudet: ”%@”
 permissions.sectionMode	Tila
 permissions.numericLabel	Numeerinen
@@ -708,7 +733,8 @@ permissions.rightExecute	Suoritus
 permissions.rightOpen	Avaa
 permissions.rightRun	Suorita
 permissions.scopeEveryone	Kaikki
-archive.emptyFolder	Tämä kansio on tyhjä.
+archive.emptyFolder	Tämä kansio on tyhjä
+archive.emptyArchive	Tämä arkisto on tyhjä.
 archive.unreadable	Tämä arkisto on tyhjä tai sitä ei voi lukea.
 archive.openFailed	Tiedostoa ei voitu avata.
 archive.openArchiveFailed	Arkistoa ei voitu avata.
@@ -717,6 +743,9 @@ archive.passwordProtected	Tämä arkisto on suojattu salasanalla.
 archive.tooManyEntries	Tässä arkistossa on liian monta kohdetta avattavaksi.
 archive.entryEncrypted	Tämä tiedosto on salattu, eikä sitä voi esikatsella.
 gallery.loadFailed	Kuvaa ei voitu ladata.
+gallery.passwordProtected	Tämä dokumentti on suojattu salasanalla.
+gallery.passwordPlaceholder	Salasana
+gallery.passwordInvalid	Väärä salasana.
 gallery.loadFailedTitle	Kohdetta %@ ei voitu ladata
 gallery.decodeFailed	Tiedosto voi olla vioittunut tai muodossa, jota tämä Mac ei pysty lukemaan.
 gallery.checkConnection	Tarkista yhteys ja yritä uudelleen.
@@ -730,6 +759,7 @@ userManagement.searchPrompt	Hae käyttäjiä
 userManagement.createUser	Luo käyttäjä
 userManagement.badgeAdmin	Ylläpitäjä
 userManagement.emptyList	Ei vielä käyttäjiä.
+userManagement.clearSearch	Tyhjennä haku
 userManagement.noSearchMatches	Mikään käyttäjä ei vastaa hakua “%@”.
 userManagement.sortType	Tyyppi
 userManagement.sortName	Nimi
@@ -739,6 +769,7 @@ userManagement.tabSecurity	Suojaus
 userManagement.tabVolumes	Taltiot
 userManagement.createNavigationTitle	Luo käyttäjä
 userManagement.createEmailField	Sähköposti
+userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Käyttäjänimi (valinnainen)
 userManagement.createUsernamePlaceholder	Johdettu sähköpostista
 userManagement.createPasswordPlaceholder	Vähintään %lld merkkiä
@@ -755,6 +786,9 @@ userManagement.setPasswordSetIntro	Anna käyttäjälle %@ paikallinen salasana, 
 userManagement.toastProfileUpdated	Profiili päivitetty
 userManagement.toastAdminGranted	Ylläpitäjän käyttöoikeus annettu
 userManagement.toastUserRemoved	Käyttäjä poistettu
+userManagement.toastUnlocked	Tilin lukitus avattu
+userManagement.toastTwoFactorReset	Kaksivaiheinen todennus nollattu
+userManagement.toastPasskeysRemoved	Pääsyavaimet poistettu
 userManagement.toastUserCreated	Käyttäjä luotu
 userManagement.toastPasswordUpdated	Salasana päivitetty
 userManagement.toastVolumeSaved	Taltio tallennettu
@@ -762,6 +796,8 @@ userManagement.toastVolumeRemoved	Taltio poistettu
 userManagement.errorEmailRequired	Sähköposti vaaditaan.
 userManagement.errorEmailInvalid	Anna kelvollinen sähköpostiosoite.
 userManagement.errorUsernameRequired	Käyttäjänimi vaaditaan.
+userManagement.errorUsernameTaken	Tämä käyttäjänimi on jo käytössä.
+userManagement.errorEmailTaken	Tämä sähköpostiosoite on jo käytössä.
 userManagement.errorPasswordTooShort	Käytä vähintään %lld merkkiä.
 userDetail.fallbackName	Käyttäjä
 userDetail.sectionGeneralInfo	Yleistiedot
@@ -774,6 +810,7 @@ userDetail.profileDisplayNamePlaceholder	Näyttönimi
 userDetail.profileUsernameField	Käyttäjänimi
 userDetail.profileUsernamePlaceholder	Käyttäjänimi
 userDetail.profileEmailField	Sähköposti
+userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Tallenna muutokset
 userDetail.roleAdmin	Ylläpitäjä
 userDetail.roleAdminSubtitle	Täysi hallinta tiedostoihin, jakoihin ja käyttäjiin.
@@ -792,6 +829,9 @@ userDetail.dangerZoneRemoveUser	Poista käyttäjä
 userDetail.volumesNone	Taltioita ei ole määritetty.
 userDetail.volumesNoneSubtitle	Tämä käyttäjä näkee vain oletusarvoisen jaetun tilan.
 userDetail.volumesAssign	Määritä taltio
+userDetail.volumeErrorLabelTaken	Tällä käyttäjällä on jo samanniminen taltio.
+userDetail.volumeErrorPathTaken	Tämä kansio on jo määritetty tälle käyttäjälle.
+userDetail.volumeErrorReservedLabel	Palvelin varaa nimen ”%@” itselleen. Valitse toinen nimi.
 userDetail.volumesFootnote	Taltiot antavat käyttäjälle pääsyn oletusarvoisen jaetun tilan ulkopuolella olevaan hakemistoon. Taltion poistaminen ei koskaan poista tiedostoja.
 userDetail.volumeEditAccessibility	Muokkaa: %@
 userDetail.volumeRemoveAccessibility	Poista: %@
@@ -799,6 +839,20 @@ userDetail.removeVolumeTitle	Poistetaanko taltio?
 userDetail.removeVolumeMessage	%@ ei ole enää määritetty tälle käyttäjälle. Itse hakemistoon ei kosketa.
 userDetail.removeUserTitle	Poistetaanko käyttäjä?
 userDetail.removeUserMessage	%@ menettää käyttöoikeutensa heti. Hänen palvelimella olevia tiedostojaan ei poisteta.
+userDetail.sectionAccountRecovery	Tilin palautus
+userDetail.lockTitle	Kirjautumisen lukitus
+userDetail.lockedUntil	Lukittu liian monen epäonnistuneen kirjautumisyrityksen vuoksi %@ asti.
+userDetail.lockRelease	Avaa lukitus
+userDetail.twoFactorTitle	Kaksivaiheinen todennus
+userDetail.twoFactorOn	Käytössä. Nollaa se, jos käyttäjä on menettänyt laitteensa ja palautuskoodinsa.
+userDetail.twoFactorReset	Nollaa
+userDetail.passkeysTitle	Pääsyavaimet
+userDetail.passkeysSubtitle	Poistaa kaikki pääsyavaimet. Käyttäjä kirjautuu salasanallaan ja voi sen jälkeen lisätä uuden pääsyavaimen.
+userDetail.passkeysRemove	Poista kaikki
+userDetail.resetTwoFactorTitle	Nollataanko kaksivaiheinen todennus?
+userDetail.resetTwoFactorMessage	%@ voi kirjautua ilman toista vaihetta, kunnes se otetaan uudelleen käyttöön.
+userDetail.resetPasskeysTitle	Poistetaanko pääsyavaimet?
+userDetail.resetPasskeysMessage	Kaikki käyttäjän %@ pääsyavaimet poistetaan. Kirjautuminen tapahtuu salasanalla.
 userDetail.grantAdminTitle	Annetaanko ylläpitäjän oikeudet?
 userDetail.grantAdminMessage	%@:sta tulee ylläpitäjä, jolla on täysi hallinta tiedostoihin, jakoihin ja käyttäjiin. Ylläpitäjiltä ei voi poistaa oikeuksia sovelluksessa.
 userDetail.volumeSheetLabelField	Nimike
@@ -834,6 +888,10 @@ login.serverInfoNeedCertificateDetail	Vain jos sinulle sanotaan, että palvelin 
 login.serverInfoTitle	Mikä palvelin on?
 login.serverInfoBody	NextExplorer yhdistää omaan NextExplorer-palvelimeesi. Ylläpitäjä ylläpitää palvelinta, luo tilit ja jakaa sen verkko-osoitteen kanssasi. Kirjoita osoite kirjautuaksesi sisään.\n\nEikö palvelinta vielä ole? Asennusopas näyttää, miten sellaisen isännöidään.
 login.serverInfoGuide	Avaa asennusopas
+login.serverInfoSetupTitle	Otan käyttöön oman
+login.serverInfoAdminTitle	Joku otti sen käyttöön puolestani
+login.serverInfoAdminBody	Pyydä palvelimen verkko-osoite ja tilisi tiedot ja syötä ne tähän.
+login.serverInfoBack	Takaisin kirjautumiseen
 login.testConnection	Testaa yhteys
 login.identifierField	Sähköposti tai käyttäjänimi
 login.passwordField	Salasana
@@ -916,6 +974,7 @@ apiTokens.fieldAccess	Käyttöoikeus
 apiTokens.fieldExpiry	Vanhenee
 apiTokens.fieldLastUsed	Viimeksi käytetty
 apiTokens.fieldCreated	Luotu
+apiTokens.fieldStatus	Tila
 apiTokens.expiry30	30 päivän kuluttua
 apiTokens.expiry90	90 päivän kuluttua
 apiTokens.expiryYear	1 vuoden kuluttua
@@ -932,7 +991,7 @@ apiTokens.issuedDone	Olen kopioinut sen
 apiTokens.renameTitle	Nimeä tunnus uudelleen
 apiTokens.renameSave	Tallenna
 apiTokens.revokeTitle	Perutaanko tunnus?
-apiTokens.revokeMessage	Kaikki, mikä käyttää tunnusta "%@", lakkaa toimimasta heti. Tätä ei voi kumota.
+apiTokens.revokeMessage	Kaikki, mikä käyttää tunnusta ”%@”, lakkaa toimimasta heti. Tätä ei voi kumota.
 apiTokens.revokeConfirm	Peru
 login.portHint	Lisää portti (esim. :3000). Useimmat kotilaboratoriopalvelimet eivät kuuntele tavallista porttia 80.
 login.errorInvalidServer	Anna kelvollinen palvelimen osoite.
@@ -971,6 +1030,7 @@ browse.searchShowMore	Näytä lisää
 browse.searchMatchedByName	Nimi
 browse.searchMatchedByContent	Sisältö
 browse.searchMatchedByBoth	Nimi ja sisältö
+browse.searchFoundInLine	Löytyi riviltä %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Anna salasana tai poista salasanasuojaus käytöstä.
 login.errorServer	Palvelimella oli ongelma (virhe %lld). Yritä myöhemmin uudelleen.
 filter.all	Kaikki tyypit
@@ -1007,7 +1067,7 @@ offline.downloadingName	Ladataan: %@
 offline.progressCount	%lld / %lld tiedostoa
 offline.downloadFailed	Offline-latausta ei voitu suorittaa loppuun.
 offline.selectionTitle	Lataa offline-käyttöön
-offline.selectionEmpty	Tämä kansio on tyhjä.
+offline.selectionEmpty	Tämä kansio on tyhjä
 offline.selectionLoadFailed	Tätä kansiota ei voitu ladata.
 offline.selectionEstimate	Arvioitu lataus
 offline.selectionDownload	Lataa
@@ -1017,6 +1077,7 @@ offline.badgeAvailable	Saatavilla offline-tilassa
 offline.manageRow	Hallinnoi offline-tiedostoja
 offline.manageTitle	Offline-tiedostot
 offline.manageEmpty	Mitään ei ole ladattu offline-käyttöön.
+offline.manageEmptyTitle	Mitään ei ole vielä ladattu
 offline.preferOfflineToggle	Toista ladatut kopiot
 offline.preferOfflineSubtitle	Käytä ladattua videota suoratoiston sijaan, kun se on saatavilla.
 offline.tunnelSpeedNote	Palvelimeen pääsy etätunnelin kautta voi hidastaa latauksia. Suurille tiedostoille yhdistä samaan verkkoon ja käytä palvelimen paikallista osoitetta.
@@ -1056,6 +1117,8 @@ browse.today	Tänään
 browse.yesterday	Eilen
 downloadQueue.navigationTitle	Latausjono
 downloadQueue.emptyList	Ei käynnissä olevia latauksia.
+downloadQueue.emptyTitle	Ei vielä latauksia
+downloadQueue.emptyHint	Lataamasi tiedostot näkyvät täällä edistymisen kanssa.
 downloadQueue.statusSaved	Tallennettu
 downloadQueue.cancelAll	Peruuta kaikki lataukset
 downloadQueue.barFailedOne	1 lataus epäonnistui
@@ -1107,6 +1170,9 @@ fileInfo.newLink	Uusi linkki
 fileInfo.versionCurrent	Nykyinen
 fileInfo.quickFavorite	Suosikki
 fileInfo.versionActions	Version toiminnot
+fileInfo.versionViewText	Näytä teksti
+fileInfo.versionTextTruncated	Näytetään tämän version alkuosa.
+fileInfo.versionReplaced	Korvattu: %@.
 fileInfo.versionDownload	Lataa
 fileInfo.versionSaveCopy	Tallenna kopiona
 fileInfo.versionRename	Nimeä uudelleen
@@ -1117,6 +1183,9 @@ fileInfo.versionUnpin	Lopeta tämän version säilyttäminen
 fileInfo.versionKept	Säilytetty
 fileInfo.versionDelete	Poista
 fileInfo.versionRestored	Kohteen %@ aiempi versio palautettiin.
+fileInfo.versionReplace	Korvaa toinen tiedosto
+fileInfo.replaceTitle	Korvataanko tämä tiedosto?
+fileInfo.replaceMessage	%1$@ korvataan versiolla, joka on ajalta %2$@. Nykyinen sisältö säilytetään versiona.
 fileInfo.deleteTitle	Poistetaanko tämä versio?
 fileInfo.deleteAll	Poista kaikki versiot
 fileInfo.deleteAllTitle	Poistetaanko kaikki versiot?
@@ -1125,6 +1194,7 @@ macSettings.choose	Valitse
 menu.forward	Eteenpäin
 menu.goToFolder	Siirry kansioon
 menu.goToFolderTitle	Siirry kansioon:
+menu.goToFolderPlaceholder	Documents/Reports
 menu.copyPath	Kopioi polku
 menu.recentFolders	Viimeisimmät kansiot
 menu.clearRecent	Tyhjennä valikko
@@ -1137,13 +1207,21 @@ menu.quitTransfersMessage	Lähetyksiä tai latauksia on yhä kesken. Lopettamine
 menu.quitTransfersConfirm	Lopeta
 menu.toggleSidebar	Näytä tai kätke sivupalkki
 menu.hideInspector	Piilota tarkastaja
+menu.newFolder	Luo kansio
+menu.newFile	Luo tiedosto
+menu.getInfo	Näytä tiedot
+menu.selectAll	Valitse kaikki
 media.play	Toista
 media.pause	Tauko
 media.position	Toiston kohta
 media.positionValue	%1$@ / %2$@
-media.clientCertificateUnsupported	Tätä muotoa ei voi suoratoistaa palvelimelta, joka pyytää asiakasvarmennetta. Lataa tiedosto toistaaksesi sen.
+media.clientCertificateUnsupported	Tätä muotoa ei voi suoratoistaa palvelimelta, joka pyytää asiakasvarmennetta.
+media.audioTrack	Ääniraita
+media.subtitles	Tekstitykset
+media.tracks	Ääni ja tekstitykset
 clientCertificate.title	Asiakasvarmenne
 clientCertificate.intro	Jotkin palvelimet päästävät sisään vain laitteet, jotka esittävät asiakasvarmenteen (mTLS). Valitse .p12- tai .pfx-tiedosto, jonka sait tälle palvelimelle.
+clientCertificate.serverLabel	Palvelin
 clientCertificate.certificateLabel	Varmenne
 clientCertificate.none	Varmennetta ei ole asennettu
 clientCertificate.issuedBy	Myöntäjä: %@
@@ -1153,6 +1231,7 @@ clientCertificate.chooseFile	Valitse tiedosto
 clientCertificate.replace	Korvaa varmenne
 clientCertificate.remove	Poista varmenne
 clientCertificate.install	Asenna
+clientCertificate.fileLabel	Tiedosto
 clientCertificate.passwordLabel	Tiedoston salasana
 clientCertificate.passwordPrompt	Salasana, jolla tiedosto vietiin
 clientCertificate.chooseAnother	Valitse toinen tiedosto
@@ -1216,6 +1295,7 @@ settings.uploadDefaultsWithoutAsking	Lähetä kysymättä
 settings.uploadDefaultsFooter	Valokuvat ja tiedostot, joita jaat NextExploreriin muista sovelluksista, alkavat tästä kansiosta. Kun Lähetä kysymättä on päällä, ne lähetetään suoraan sinne.
 settings.uploadDefaultsClear	Kysy joka kerta
 common.change	Vaihda
+common.add	Lisää
 shareUpload.sessionUnreadable	NextExplorer ei voinut lukea kirjautumistasi tällä laitteella. Avaa NextExplorer kerran ja jaa sitten uudelleen.
 shareUpload.keepOpen	Pidä tämä auki, kunnes valmistelu on valmis.
 shareUpload.checking	Tarkistetaan yhteyttä palvelimeen %@…
@@ -1252,6 +1332,7 @@ serverSettings.featureOffUseSwitch	Ota se käyttöön yllä olevalla kytkimellä
 serverSettings.featureOffHowTo	Ota se käyttöön asettamalla %@ ja käynnistämällä säiliö uudelleen.
 trashSettings.environmentNote	Oletusarvot tulevat muuttujista TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT ja TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Oletusarvot tulevat muuttujista VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE ja VERSIONS_SESSION_CHECKPOINT_MINUTES.
+trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Päivitä
 browse.actionAvailableOffline	Saatavilla offline-tilassa
 browse.actionKeepOffline	Pidä offline-tilassa
@@ -1294,9 +1375,9 @@ trash.title	Roskakori
 trash.searchPrompt	Hae roskakorista
 trash.moveToTrash	Siirrä roskakoriin
 trash.deletePermanently	Poista pysyvästi
-trash.deleteMessage#one	Se siirtyy roskakoriin, joka säilyttää poistettuja kohteita %lld päivän, jotta ne voi palauttaa.
-trash.deleteMessage#other	Se siirtyy roskakoriin, joka säilyttää poistettuja kohteita %lld päivää, jotta ne voi palauttaa.
-trash.deleteMessageGeneric	Se siirtyy roskakoriin, josta poistetut kohteet voi palauttaa.
+trash.deleteMessage#one	Roskakori säilyttää poistettuja kohteita %lld päivän, jotta ne voi palauttaa.
+trash.deleteMessage#other	Roskakori säilyttää poistettuja kohteita %lld päivää, jotta ne voi palauttaa.
+trash.deleteMessageGeneric	Poistetut kohteet voi palauttaa roskakorista.
 trash.deleteSomePermanent#one	%lld niistä ei voi siirtyä roskakoriin, ja se poistetaan pysyvästi.
 trash.deleteSomePermanent#other	%lld niistä ei voi siirtyä roskakoriin, ja ne poistetaan pysyvästi.
 trash.reasonDisabled	Roskakori on pois päältä.
@@ -1377,7 +1458,7 @@ trash.sharesDropped#one	%lld jakolinkki poistettu
 trash.sharesDropped#other	%lld jakolinkkiä poistettu
 trash.loadFailed	Roskakoria ei voitu ladata.
 trash.folderLoadFailed	Kansiota ei voitu avata.
-trash.folderEmpty	Kansio on tyhjä.
+trash.folderEmpty	Kansio on tyhjä
 trash.restoring	Palautetaan…
 trash.columnOriginalLocation	Alkuperäinen sijainti
 trash.columnDeletedBy	Poistaja
@@ -1405,6 +1486,7 @@ common.decrease	Vähennä
 common.increase	Lisää
 common.moreInfo	Lisätietoja
 common.retryFailed	Yritä epäonnistuneita uudelleen
+common.filters	Suodattimet
 common.clearFinished	Tyhjennä valmiit
 versionedFiles.pathHeader	Polku
 versionedFiles.versionsHeader	Versiot
@@ -1441,6 +1523,14 @@ requireSignIn.fiveMinutes	5 minuutin kuluttua
 requireSignIn.keepOfflineFiles	Säilytä offline-tiedostot
 requireSignIn.keepOfflineFilesFooter	Kun tämä on pois päältä, lukitus poistaa myös tilin offline-tiedostot ja välimuistissa olevat kansiot tältä laitteelta.
 shareUpload.locked	NextExplorer on lukittu. Avaa sovellus, kirjaudu uudelleen ja jaa sitten uudelleen.
+shareUpload.deferredTitle	Suuria tiedostoja odottaa
+shareUpload.deferredBody#one	Avaa NextExplorer lähettääksesi %lld suuren tiedoston.
+shareUpload.deferredBody#other	Avaa NextExplorer lähettääksesi %lld suurta tiedostoa.
+shareUpload.failureTooLarge#one	%lld tiedostoa ei lähetetty. Palvelinyhteytesi ei hyväksy näin suuria tiedostoja. Jaa se uudelleen, niin NextExplorer lähettää sen osina.
+shareUpload.failureTooLarge#other	%lld tiedostoa ei lähetetty. Palvelinyhteytesi ei hyväksy näin suuria tiedostoja. Jaa ne uudelleen, niin NextExplorer lähettää ne osina.
+shareUpload.startedDeferred	Tallennettu NextExploreria varten. Avaa appi, niin suuret tiedostot lähetetään.
+shareUpload.failedItemLine	%1$@: %2$@
+shareUpload.accountSummary	%1$@ · %2$@
 requireSignIn.navigationTitle	Vaadi kirjautuminen
 requireSignIn.toggle	Vaadi kirjautuminen
 
@@ -1448,11 +1538,14 @@ requireSignIn.toggle	Vaadi kirjautuminen
 emptyGuide.goToBrowse	Siirry Selaa-näkymään
 emptyGuide.favoritesTitle	Kansiot yhden klikkauksen päässä
 emptyGuide.favoritesTitleTouch	Kansiot yhden napautuksen päässä
+emptyGuide.favoritesTitleCard	Valitse suosikkikansiosi
 emptyGuide.favoritesBody	Napsauta kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.favoritesBodyTouch	Paina pitkään kansiota Selaa-näkymässä ja valitse ”%1$@”.\nSe näkyy täällä, ja ”%2$@” antaa sille oman nimen, värin ja kuvakkeen.
 emptyGuide.sharedTitle	Jaa linkillä
+emptyGuide.sharedTitleCard	Mitään ei ole vielä jaettu
 emptyGuide.sharedBody	Napsauta tiedostoa tai kansiota hiiren oikealla painikkeella Selaa-näkymässä ja valitse ”%@”.\nLinkki näkyy täällä, ja siinä kerrotaan, kuka voi avata sen ja mihin asti.
 emptyGuide.sharedBodyTouch	Paina pitkään tiedostoa tai kansiota Selaa-näkymässä ja valitse ”%@”.\nLinkki näkyy täällä, ja siinä kerrotaan, kuka voi avata sen ja mihin asti.
+emptyGuide.sharedBodyCard	Kohdassa Selaa luomasi linkit näkyvät täällä, samoin kuin se, kuka voi avata ne.
 emptyGuide.sharedWithMeTitle	Kanssasi ei ole vielä jaettu mitään
 emptyGuide.offlineTitle	Pidä tiedostot tällä Macilla
 emptyGuide.offlineTitleDevice	Pidä tiedostot tällä laitteella
@@ -1513,6 +1606,11 @@ officeEditor.saving	Tallennetaan…
 officeEditor.saved	Kaikki muutokset tallennettu
 officeEditor.viewOnly	Vain luku
 browse.actionPreview	Esikatselu
+browse.actionRefreshSize	Päivitä koko
+browse.newFilePlaceholder	notes.txt
+browse.destinationPickerRecent	Viimeisimmät
+browse.destinationPickerReplaceTitle	Mikä tiedosto korvataan?
+browse.progressDeleting	Poistetaan…
 browse.searchInspectorTitle	Tulosta ei ole valittu
 browse.searchInspectorTip	Valitse tulos nähdäksesi, missä se on ja miten se osui.
 fileInfo.rowMatched	Osuma
@@ -1531,6 +1629,7 @@ emptyGuide.listFailedNoAccessTitle	Sinulla ei ole käyttöoikeutta
 emptyGuide.listFailedNoAccessBody	Pyydä palvelimen ylläpitäjää antamaan tilillesi käyttöoikeus.
 emptyGuide.listFailedOtherTitle	Luetteloa ei voitu ladata
 emptyGuide.listFailedOtherBody	Yritä hetken päästä uudelleen. Jos tämä toistuu, alla olevat tiedot auttavat palvelimen ylläpitäjää.
+emptyGuide.listFailedOtherBodyShort	Yritä hetken kuluttua uudelleen.
 emptyGuide.showDetails	Näytä tiedot
 emptyGuide.hideDetails	Piilota tiedot
 emptyGuide.noConnection	Ei yhteyttä
@@ -1572,6 +1671,7 @@ settings.serverFeatureFolderSizes	Kansioiden koot
 settings.serverOlderNote	Tämä palvelin on vanhempi kuin sovellus odottaa.
 excludedPaths.newPath	Lisää uusi polku
 common.defaultValue	Oletus: %@
+common.pair	%1$@, %2$@
 settings.otherAccounts#one	%lld toinen tili
 settings.otherAccounts#other	%lld muuta tiliä
 browse.searchEverywhereTitle	Ei täällä?
@@ -1589,3 +1689,23 @@ browse.launchFolderInfoTitle	Kotikansio
 browse.launchFolderInfoMessage	Tämä kansio avautuu, kun käynnistät sovelluksen. Voit vaihtaa sen valitsemalla toisen kansion Lisää-valikosta Avaa käynnistyksessä.
 settings.toggleShowExtensionWhenRenaming	Näytä tiedostopääte uudelleennimettäessä
 settings.toggleShowExtensionWhenRenamingInfo	Uudelleennimeämiskentät piilottavat tiedostopäätteen, kuten .pdf, ja palauttavat sen tallennettaessa, jotta nimen vaihto ei vahingossa muuta tiedoston tyyppiä. Ota käyttöön nähdäksesi ja muokataksesi päätettä.
+settings.toggleShowExtensionWhenRenamingHint	Kun tämä on pois päältä, nimen muuttaminen ei voi vahingossa muuttaa tiedostotyyppiä.
+settings.brandingNameAndLogo	Nimi ja logo
+settings.serverFeaturesHeader	Ominaisuudet
+settings.storageFootnoteDevice	Välimuistin tyhjennys koskee vain tätä laitetta; palvelimella mikään ei muutu.
+settings.sectionPasting	Liittäminen
+settings.moreAccountsBadge	+%lld
+settings.switchAccountTitle	Vaihdetaanko tiliä?
+settings.switchAccountMessage	Vaihdetaanko tiliin %1$@ palvelimella %2$@?
+serverTools.unavailable	Palvelimen työkalut ovat vain ylläpitäjien käytettävissä.
+serverTools.navigationTitle	Palvelimen työkalut
+serverTools.subtitle	Valinnaisia ohjelmia, joita palvelin käyttää pienoiskuviin, hakuun ja arkistoihin.
+serverTools.installed	Asennettu
+serverTools.missing	Puuttuu
+serverTools.notUsed	Ei käytössä
+serverTools.package	Paketti: %@
+serverTools.missingFormats	Ei voi avata: %@
+ffmpegSettings.navigationTitle	FFmpeg
+ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
+ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverSettings.detailSeparator	 · 
