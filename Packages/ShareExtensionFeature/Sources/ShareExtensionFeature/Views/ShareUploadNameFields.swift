@@ -73,6 +73,7 @@ private struct ShareUploadNameField: View {
                 .autocorrectionDisabled()
                 .submitLabel(.done)
                 .accessibilityHint(L10n.ShareUpload.nameHint)
+                .environment(\.hasOuterFieldLabel, true)
         #endif
     }
 }
