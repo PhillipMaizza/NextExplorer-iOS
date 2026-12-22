@@ -491,11 +491,11 @@ permissions.titleFor	Rechten voor “%@”
 permissions.sectionMode	Modus
 permissions.numericLabel	Numeriek
 permissions.applyToEnclosed	Toepassen op ingesloten items
-permissions.applyPermissions	Rechten toepassen
+permissions.apply	Pas toe
 permissions.fieldOwner	Eigenaar
 permissions.fieldGroup	Groep
 permissions.ownershipNote	Eigendom wijzigen vereist meestal root- of beheerdersrechten op de server.
-permissions.applyOwnership	Eigendom toepassen
+permissions.modeSavedOwnershipFailed	De modus is bewaard, maar de eigenaar en groep niet.
 permissions.scopeOwner	Eigenaar
 permissions.scopeGroup	Groep
 permissions.scopeOthers	Anderen

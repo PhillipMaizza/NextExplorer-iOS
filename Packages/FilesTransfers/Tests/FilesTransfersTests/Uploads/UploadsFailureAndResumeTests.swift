@@ -133,7 +133,6 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     @Test(
         "A permanent failure keeps the server's words when it has them, never requeues on resume, and is not retried",
         arguments: [
-            FailureCase(error: .server(statusCode: 413), message: L10n.Uploads.failedGeneric),
             FailureCase(error: .serverMessage(statusCode: 507, message: "Quota exceeded"), message: "Quota exceeded"),
             FailureCase(error: .forbidden(message: nil), message: L10n.Uploads.failedGeneric),
             FailureCase(error: .server(statusCode: 400), message: L10n.Uploads.failedGeneric),

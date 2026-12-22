@@ -491,11 +491,11 @@ permissions.titleFor	Autorisations de « %@ »
 permissions.sectionMode	Mode
 permissions.numericLabel	Numérique
 permissions.applyToEnclosed	Appliquer aux éléments contenus
-permissions.applyPermissions	Appliquer les autorisations
+permissions.apply	Appliquer
 permissions.fieldOwner	Propriétaire
 permissions.fieldGroup	Groupe
 permissions.ownershipNote	Changer la propriété nécessite généralement des privilèges root ou administrateur sur le serveur.
-permissions.applyOwnership	Appliquer la propriété
+permissions.modeSavedOwnershipFailed	Le mode a été enregistré, mais pas le propriétaire ni le groupe.
 permissions.scopeOwner	Propriétaire
 permissions.scopeGroup	Groupe
 permissions.scopeOthers	Autres

@@ -205,7 +205,7 @@
             case let .running(progress, _):
                 DSProgressBar(value: progress)
                     .padding(.top, .space4)
-            case let .failed(message):
+            case let .failed(message), let .rejected(message):
                 DSNote(message, kind: .error, surface: .text)
                     .lineLimit(2)
                     .help(message)

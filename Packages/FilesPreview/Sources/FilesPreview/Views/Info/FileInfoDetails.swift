@@ -46,25 +46,28 @@ struct FileInfoDetails: View {
             switch layout {
             case .facts:
                 facts
-                card { row(L10n.FileInfo.rowLocation, metadata.path) }
+                if metadata.directory == nil {
+                    card { row(L10n.FileInfo.rowLocation, metadata.path) }
+                }
             case .phone:
                 card {
-                    stackedPair(
-                        (L10n.FileInfo.rowKind, kindTitle(for: metadata)),
-                        (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
-                    )
+                    stackedPair((L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation)
                     Divider()
                     stackedPair(
                         (L10n.FileInfo.rowDateModified, formatted(metadata.dateModified)),
                         (L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
                     )
-                    Divider()
-                    stackedValue(L10n.FileInfo.rowLocation, metadata.path)
+                    if metadata.directory == nil {
+                        Divider()
+                        stackedValue(L10n.FileInfo.rowLocation, metadata.path)
+                    }
                 }
             case .rows:
                 card {
                     row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-                    row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    if metadata.directory == nil {
+                        row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+                    }
                     row(L10n.FileInfo.rowLocation, metadata.path)
                     row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
                     row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
@@ -135,6 +138,12 @@ struct FileInfoDetails: View {
         }
     }
 
+    private var sizeOrLocation: (String, String) {
+        metadata.directory == nil
+            ? (L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            : (L10n.FileInfo.rowLocation, metadata.path)
+    }
+
     private enum Layout { case facts, phone, rows }
 
     private var layout: Layout {
@@ -180,7 +189,7 @@ struct FileInfoDetails: View {
             spacing: Constants.cardSpacing
         ) {
             fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-            fact(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
+            fact(sizeOrLocation.0, sizeOrLocation.1)
             fact(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
             fact(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
         }

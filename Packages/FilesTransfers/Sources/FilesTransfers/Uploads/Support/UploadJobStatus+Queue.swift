@@ -10,6 +10,7 @@ extension TransferJobStatus {
         case .completed: .done(Self.destinationLabel(destination))
         case let .failed(message), let .interrupted(message): .failed(message)
         case let .blocked(message): .blocked(message)
+        case let .rejected(message): .rejected(message)
         }
     }
 

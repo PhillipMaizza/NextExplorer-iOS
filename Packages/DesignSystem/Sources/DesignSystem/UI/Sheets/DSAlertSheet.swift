@@ -153,7 +153,7 @@ public struct DSAlertSheet: View {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
             icon: .signOut,
-            title: "Sign Out?",
+            title: "Sign out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
             onConfirm: {},
@@ -196,7 +196,7 @@ public struct DSAlertSheet: View {
     Color.clear.sheet(isPresented: .constant(true)) {
         DSAlertSheet(
             icon: .signOut,
-            title: "Sign Out?",
+            title: "Sign out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
             isConfirmLoading: true,

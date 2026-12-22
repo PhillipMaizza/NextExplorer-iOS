@@ -517,11 +517,11 @@ permissions.titleFor	Uprawnienia dla „%@”
 permissions.sectionMode	Tryb
 permissions.numericLabel	Numeryczny
 permissions.applyToEnclosed	Zastosuj do zawartych elementów
-permissions.applyPermissions	Zastosuj uprawnienia
+permissions.apply	Zastosuj
 permissions.fieldOwner	Właściciel
 permissions.fieldGroup	Grupa
 permissions.ownershipNote	Zmiana własności zwykle wymaga uprawnień roota lub administratora na serwerze.
-permissions.applyOwnership	Zastosuj własność
+permissions.modeSavedOwnershipFailed	Tryb zapisano, ale właściciela i grupy nie.
 permissions.scopeOwner	Właściciel
 permissions.scopeGroup	Grupa
 permissions.scopeOthers	Inni

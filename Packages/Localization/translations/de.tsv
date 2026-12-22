@@ -491,11 +491,11 @@ permissions.titleFor	Berechtigungen für „%@“
 permissions.sectionMode	Modus
 permissions.numericLabel	Numerisch
 permissions.applyToEnclosed	Auf enthaltene Objekte anwenden
-permissions.applyPermissions	Berechtigungen anwenden
+permissions.apply	Anwenden
 permissions.fieldOwner	Eigentümer
 permissions.fieldGroup	Gruppe
 permissions.ownershipNote	Das Ändern des Eigentums erfordert auf dem Server meist Root- oder Administratorrechte.
-permissions.applyOwnership	Eigentum anwenden
+permissions.modeSavedOwnershipFailed	Der Modus wurde gesichert, Eigentümer und Gruppe nicht.
 permissions.scopeOwner	Eigentümer
 permissions.scopeGroup	Gruppe
 permissions.scopeOthers	Andere

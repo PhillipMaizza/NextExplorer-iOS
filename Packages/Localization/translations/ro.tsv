@@ -504,11 +504,11 @@ permissions.titleFor	Permisiuni pentru „%@”
 permissions.sectionMode	Mod
 permissions.numericLabel	Numeric
 permissions.applyToEnclosed	Aplică la elementele conținute
-permissions.applyPermissions	Aplică permisiunile
+permissions.apply	Aplică
 permissions.fieldOwner	Proprietar
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Schimbarea proprietății necesită de obicei privilegii de root sau administrator pe server.
-permissions.applyOwnership	Aplică proprietatea
+permissions.modeSavedOwnershipFailed	Modul a fost salvat, dar proprietarul și grupul nu.
 permissions.scopeOwner	Proprietar
 permissions.scopeGroup	Grup
 permissions.scopeOthers	Alții

@@ -131,6 +131,23 @@ public struct DSToastMessage: Equatable, Identifiable {
         DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryDS)
     }
 
+    public static func downloading(
+        _ text: String,
+        actionTitle: String,
+        id: String,
+        action: @escaping () -> Void
+    ) -> DSToastMessage {
+        DSToastMessage(
+            .success,
+            id: id,
+            icon: IconKit.download,
+            text: text,
+            tint: .tertiaryDS,
+            actionTitle: actionTitle,
+            action: action
+        )
+    }
+
     /// A brief, auto dismissing success confirmation (e.g. "Saved to Documents"). `actionTitle`/
     /// `action` add a trailing button (e.g. "Open"): omit both for a plain confirmation.
     public static func success(

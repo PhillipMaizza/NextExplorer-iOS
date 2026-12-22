@@ -19432,7 +19432,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Revoke Token?"
+            "value": "Revoke token?"
           }
         },
         "ar": {
@@ -35776,7 +35776,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "ar": {
@@ -35788,13 +35788,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "de": {
@@ -35806,7 +35806,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "es": {
@@ -35818,7 +35818,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "fr": {
@@ -35830,7 +35830,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "hi": {
@@ -35842,13 +35842,13 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "it": {
@@ -35872,7 +35872,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "nl": {
@@ -35920,25 +35920,25 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Which File?"
+            "value": "Replace which file?"
           }
         },
         "zh-CN": {
@@ -110785,7 +110785,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "ar": {
@@ -110797,13 +110797,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "de": {
@@ -110815,7 +110815,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "es": {
@@ -110827,7 +110827,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "fr": {
@@ -110839,7 +110839,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "hi": {
@@ -110851,13 +110851,13 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "it": {
@@ -110881,7 +110881,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "nl": {
@@ -110929,25 +110929,25 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace This File?"
+            "value": "Replace this file?"
           }
         },
         "zh-CN": {
@@ -142605,7 +142605,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trust This Server?"
+            "value": "Trust this server?"
           }
         },
         "ar": {
@@ -157220,7 +157220,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Offline Files?"
+            "value": "Remove offline files?"
           }
         },
         "ar": {
@@ -162579,372 +162579,187 @@
         }
       }
     },
-    "permissions.applyOwnership": {
+    "permissions.apply": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apply Ownership"
+            "value": "Apply"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "تطبيق الملكية"
+            "value": "تطبيق"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Použít vlastnictví"
+            "value": "Použít"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anvend ejerskab"
+            "value": "Anvend"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eigentum anwenden"
+            "value": "Anwenden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Εφαρμογή ιδιοκτησίας"
+            "value": "Εφαρμογή"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplicar propiedad"
+            "value": "Aplicar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Käytä omistajuus"
+            "value": "Käytä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Appliquer la propriété"
+            "value": "Appliquer"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "החלת בעלות"
+            "value": "החל"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "स्वामित्व लागू करें"
+            "value": "लागू करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tulajdonjog alkalmazása"
+            "value": "Alkalmazás"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terapkan Kepemilikan"
+            "value": "Terapkan"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applica proprietà"
+            "value": "Applica"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "所有権を適用"
+            "value": "適用"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "소유권 적용"
+            "value": "적용"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bruk eierskap"
+            "value": "Bruk"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eigendom toepassen"
+            "value": "Pas toe"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zastosuj własność"
+            "value": "Zastosuj"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplicar propriedade"
+            "value": "Aplicar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplicar propriedade"
+            "value": "Aplicar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aplică proprietatea"
+            "value": "Aplică"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Применить владение"
+            "value": "Применить"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tillämpa ägarskap"
+            "value": "Använd"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ใช้ความเป็นเจ้าของ"
+            "value": "ใช้"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sahipliği Uygula"
+            "value": "Uygula"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Застосувати власника"
+            "value": "Застосувати"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Áp dụng quyền sở hữu"
+            "value": "Áp dụng"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "应用所有权"
+            "value": "应用"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "套用擁有權"
-          }
-        }
-      }
-    },
-    "permissions.applyPermissions": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apply Permissions"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تطبيق الأذونات"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Použít oprávnění"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anvend tilladelser"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berechtigungen anwenden"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Εφαρμογή δικαιωμάτων"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicar permisos"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aseta käyttöoikeudet"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appliquer les autorisations"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "החלת הרשאות"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "अनुमतियां लागू करें"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Engedélyek alkalmazása"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terapkan Izin"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applica autorizzazioni"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "アクセス権を適用"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "권한 적용"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bruk tillatelser"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechten toepassen"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zastosuj uprawnienia"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicar permissões"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplicar permissões"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aplică permisiunile"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Применить права"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tillämpa behörigheter"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใช้สิทธิ์"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "İzinleri Uygula"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Застосувати дозволи"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Áp dụng quyền"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "应用权限"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "套用權限"
+            "value": "套用"
           }
         }
       }
@@ -163685,6 +163500,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "擁有者"
+          }
+        }
+      }
+    },
+    "permissions.modeSavedOwnershipFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The mode was saved, but not the owner or group."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم حفظ الوضع، لكن لم يتغير المالك أو المجموعة."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Režim byl uložen, vlastník a skupina ne."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilstanden blev gemt, men ejer og gruppe blev ikke ændret."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Modus wurde gesichert, Eigentümer und Gruppe nicht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Η λειτουργία αποθηκεύτηκε, ο κάτοχος και η ομάδα όχι."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El modo se guardó, pero no el propietario ni el grupo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tila tallennettiin, mutta omistajaa ja ryhmää ei."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le mode a été enregistré, mais pas le propriétaire ni le groupe."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "המצב נשמר, אך הבעלים והקבוצה לא."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "मोड सहेजा गया, लेकिन स्वामी और समूह नहीं।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A mód mentve, a tulajdonos és a csoport nem."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode disimpan, tetapi pemilik dan grup tidak."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La modalità è stata salvata, il proprietario e il gruppo no."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "モードは保存されましたが、所有者とグループは保存されませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모드는 저장되었지만 소유자와 그룹은 저장되지 않았습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modusen ble lagret, men ikke eier og gruppe."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "De modus is bewaard, maar de eigenaar en groep niet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tryb zapisano, ale właściciela i grupy nie."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modo foi guardado, mas o proprietário e o grupo não."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O modo foi salvo, mas o proprietário e o grupo não."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modul a fost salvat, dar proprietarul și grupul nu."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим сохранён, владелец и группа не изменены."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Läget sparades, men inte ägare och grupp."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บันทึกโหมดแล้ว แต่ไม่ได้บันทึกเจ้าของและกลุ่ม"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mod kaydedildi, ancak sahip ve grup kaydedilmedi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим збережено, власника й групу не змінено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã lưu chế độ, nhưng chưa lưu chủ sở hữu và nhóm."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模式已保存，但所有者和群组未保存。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模式已儲存，但擁有者和群組未儲存。"
           }
         }
       }
@@ -179790,7 +179790,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign Out?"
+            "value": "Sign out?"
           }
         },
         "ar": {
@@ -181640,7 +181640,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Clear Cache?"
+            "value": "Clear cache?"
           }
         },
         "ar": {
@@ -186667,7 +186667,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove All Downloads?"
+            "value": "Remove all downloads?"
           }
         },
         "ar": {
@@ -196287,7 +196287,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign Out?"
+            "value": "Sign out?"
           }
         },
         "ar": {
@@ -198137,181 +198137,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "Switch Account?"
+            "value": "Switch account?"
           }
         }
       }
@@ -219181,7 +219181,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete Share Link?"
+            "value": "Delete share link?"
           }
         },
         "ar": {
@@ -244871,7 +244871,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete Permanently?"
+            "value": "Delete permanently?"
           }
         },
         "ar": {
@@ -245241,7 +245241,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty the Trash?"
+            "value": "Empty the trash?"
           }
         },
         "ar": {
@@ -252616,7 +252616,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Could Not Go to the Trash"
+            "value": "Could not go to the trash"
           }
         },
         "ar": {
@@ -261535,7 +261535,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What About the Share Links?"
+            "value": "What about the share links?"
           }
         },
         "ar": {
@@ -294070,7 +294070,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grant Admin?"
+            "value": "Grant admin?"
           }
         },
         "ar": {
@@ -297585,7 +297585,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove User?"
+            "value": "Remove user?"
           }
         },
         "ar": {
@@ -297955,7 +297955,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Volume?"
+            "value": "Remove volume?"
           }
         },
         "ar": {
@@ -298325,7 +298325,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "ar": {
@@ -298337,13 +298337,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "de": {
@@ -298355,7 +298355,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "es": {
@@ -298367,7 +298367,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "fr": {
@@ -298379,7 +298379,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "hi": {
@@ -298391,13 +298391,13 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "it": {
@@ -298421,7 +298421,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "nl": {
@@ -298469,25 +298469,25 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove Passkeys?"
+            "value": "Remove passkeys?"
           }
         },
         "zh-CN": {
@@ -298695,7 +298695,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "ar": {
@@ -298707,13 +298707,13 @@
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "de": {
@@ -298725,7 +298725,7 @@
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "es": {
@@ -298737,7 +298737,7 @@
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "fr": {
@@ -298749,7 +298749,7 @@
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "hi": {
@@ -298761,13 +298761,13 @@
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "it": {
@@ -298791,7 +298791,7 @@
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "nl": {
@@ -298839,25 +298839,25 @@
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Two Factor?"
+            "value": "Reset two-factor?"
           }
         },
         "zh-CN": {

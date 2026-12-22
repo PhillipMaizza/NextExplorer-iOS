@@ -54,12 +54,12 @@ struct ShareFormFieldActionTests {
     func createPasswordSwitchClearsTheError() async {
         let store = createStore {
             $0.password = TestAccount.password
-            $0.errorMessage = L10n.CreateShare.errorPasswordRequired
+            $0.fieldError = .passwordRequired
         }
 
         await store.send(.passwordEnabledChanged(true)) {
             $0.isPasswordEnabled = true
-            $0.errorMessage = nil
+            $0.fieldError = nil
         }
         await store.send(.passwordEnabledChanged(false)) { $0.isPasswordEnabled = false }
     }
@@ -91,12 +91,12 @@ extension ShareFormFieldActionTests {
     @Test("Choosing an expiry date on a new link keeps it, marks the expiry as touched and clears an error")
     func createExpiryDateIsKeptAndTouched() async {
         let date = MockDate.date.addingTimeInterval(86_400 * 3)
-        let store = createStore { $0.errorMessage = L10n.CreateShare.errorPastExpiration }
+        let store = createStore { $0.fieldError = .pastExpiration }
 
         await store.send(.expiresAtChanged(date)) {
             $0.expiresAt = date
             $0.hasTouchedExpiry = true
-            $0.errorMessage = nil
+            $0.fieldError = nil
         }
     }
 

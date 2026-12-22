@@ -681,11 +681,11 @@ permissions.titleFor	Izin untuk “%@”
 permissions.sectionMode	Mode
 permissions.numericLabel	Numerik
 permissions.applyToEnclosed	Terapkan ke item di dalamnya
-permissions.applyPermissions	Terapkan Izin
+permissions.apply	Terapkan
 permissions.fieldOwner	Pemilik
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Mengubah kepemilikan biasanya memerlukan hak akses root atau admin di server.
-permissions.applyOwnership	Terapkan Kepemilikan
+permissions.modeSavedOwnershipFailed	Mode disimpan, tetapi pemilik dan grup tidak.
 permissions.scopeOwner	Pemilik
 permissions.scopeGroup	Grup
 permissions.scopeOthers	Lainnya

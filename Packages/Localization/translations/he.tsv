@@ -707,11 +707,11 @@ permissions.titleFor	הרשאות עבור “%@”
 permissions.sectionMode	מצב
 permissions.numericLabel	מספרי
 permissions.applyToEnclosed	החלה על פריטים בתוכה
-permissions.applyPermissions	החלת הרשאות
+permissions.apply	החל
 permissions.fieldOwner	בעלים
 permissions.fieldGroup	קבוצה
 permissions.ownershipNote	שינוי בעלות דורש בדרך כלל הרשאות root או מנהל מערכת בשרת.
-permissions.applyOwnership	החלת בעלות
+permissions.modeSavedOwnershipFailed	המצב נשמר, אך הבעלים והקבוצה לא.
 permissions.scopeOwner	בעלים
 permissions.scopeGroup	קבוצה
 permissions.scopeOthers	אחרים

@@ -478,11 +478,11 @@ permissions.titleFor	“%@”的权限
 permissions.sectionMode	模式
 permissions.numericLabel	数字
 permissions.applyToEnclosed	应用于所含项目
-permissions.applyPermissions	应用权限
+permissions.apply	应用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	组
 permissions.ownershipNote	更改所有权通常需要服务器上的 root 或管理员权限。
-permissions.applyOwnership	应用所有权
+permissions.modeSavedOwnershipFailed	模式已保存，但所有者和群组未保存。
 permissions.scopeOwner	所有者
 permissions.scopeGroup	组
 permissions.scopeOthers	其他

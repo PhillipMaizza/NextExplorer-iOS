@@ -491,11 +491,11 @@ permissions.titleFor	“%@” की अनुमतियां
 permissions.sectionMode	मोड
 permissions.numericLabel	संख्यात्मक
 permissions.applyToEnclosed	संलग्न आइटम पर लागू करें
-permissions.applyPermissions	अनुमतियां लागू करें
+permissions.apply	लागू करें
 permissions.fieldOwner	स्वामी
 permissions.fieldGroup	समूह
 permissions.ownershipNote	स्वामित्व बदलने के लिए आमतौर पर सर्वर पर रूट या व्यवस्थापक विशेषाधिकार की आवश्यकता होती है।
-permissions.applyOwnership	स्वामित्व लागू करें
+permissions.modeSavedOwnershipFailed	मोड सहेजा गया, लेकिन स्वामी और समूह नहीं।
 permissions.scopeOwner	स्वामी
 permissions.scopeGroup	समूह
 permissions.scopeOthers	अन्य

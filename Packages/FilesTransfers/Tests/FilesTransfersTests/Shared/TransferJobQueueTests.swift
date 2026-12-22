@@ -106,6 +106,12 @@ struct TransferJobQueueTests {
             let result2 = one.requeueFailed(id: UUID(2)) { _ in }
             #expect(!result2)
 
+            var tooLarge = fixture.queue([.rejected("z")])
+            let resent = tooLarge.requeueFailed { _ in }
+            #expect(!resent)
+            #expect(!tooLarge.canRetryFailed)
+            #expect(tooLarge.failedCount == 1)
+
             var all = fixture.queue([.failed("x"), .interrupted("y"), .completed])
             let result3 = all.requeueFailed { _ in }
             #expect(result3)

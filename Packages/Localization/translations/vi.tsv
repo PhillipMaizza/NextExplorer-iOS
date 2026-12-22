@@ -681,11 +681,11 @@ permissions.titleFor	Quyền của “%@”
 permissions.sectionMode	Chế độ
 permissions.numericLabel	Dạng số
 permissions.applyToEnclosed	Áp dụng cho các mục bên trong
-permissions.applyPermissions	Áp dụng quyền
+permissions.apply	Áp dụng
 permissions.fieldOwner	Chủ sở hữu
 permissions.fieldGroup	Nhóm
 permissions.ownershipNote	Đổi quyền sở hữu thường cần quyền root hoặc quản trị trên máy chủ.
-permissions.applyOwnership	Áp dụng quyền sở hữu
+permissions.modeSavedOwnershipFailed	Đã lưu chế độ, nhưng chưa lưu chủ sở hữu và nhóm.
 permissions.scopeOwner	Chủ sở hữu
 permissions.scopeGroup	Nhóm
 permissions.scopeOthers	Người khác

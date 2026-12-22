@@ -105,7 +105,7 @@ public struct UploadsFeature {
                         switch job.status {
                         case let .interrupted(message):
                             state.jobs[id: job.id]?.status = .failed(message)
-                        case .failed, .blocked:
+                        case .failed, .blocked, .rejected:
                             break
                         case .queued, .running, .completed:
                             state.jobs[id: job.id]?.status = .failed(L10n.Uploads.failedGeneric)
@@ -154,9 +154,13 @@ public struct UploadsFeature {
                     discardEffect = discard([job.fileURL])
                 case let .failure(error):
                     let message = Self.message(for: error)
-                    state.jobs[id: id]?.status = Self.isTransportFailure(error)
-                        ? .interrupted(message)
-                        : .failed(message)
+                    state.jobs[id: id]?.status = if Self.isTransportFailure(error) {
+                        .interrupted(message)
+                    } else if error.isPayloadTooLarge {
+                        .rejected(message)
+                    } else {
+                        .failed(message)
+                    }
                 }
 
                 if state.jobs.contains(where: { $0.status == .queued }) {

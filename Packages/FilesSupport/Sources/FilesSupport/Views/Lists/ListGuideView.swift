@@ -58,7 +58,7 @@
         }
 
         private var title: String {
-            guide.touchTitle(isRegularLayout: isRegularLayout)
+            guide.touchTitle
         }
 
         @ViewBuilder

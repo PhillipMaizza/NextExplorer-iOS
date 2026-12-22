@@ -39,7 +39,7 @@
                 rows: (activity?.row).map { [$0] + queueRows } ?? queueRows,
                 emptyMessage: L10n.DownloadQueue.emptyList,
                 canClear: store.hasCompletedJobs,
-                canRetryFailed: store.failedCount > 0,
+                canRetryFailed: store.canRetryFailed,
                 onCancel: { id in
                     if id == activity?.rowID {
                         activity?.cancelRow()

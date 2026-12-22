@@ -50,9 +50,9 @@ public struct CreateShareLinkFeature {
         var hasTouchedExpiry = false
 
         var step: Step = .form
-        /// What the form says went wrong: a field left inconsistent, the user list failing to
-        /// load, or the server refusing the link. Several sources, so it lives beside `step`.
+        /// What the form says went wrong as a whole: the server refusing the link.
         var errorMessage: String?
+        var fieldError: EditShareFeature.FieldError?
         var directLinkMode: DirectLinkMode = .auto
         var copied: CopiedField?
 
@@ -133,6 +133,11 @@ public struct CreateShareLinkFeature {
             case .shareLink: shareLinkText
             case .directLink: directLinkText
             }
+        }
+
+        mutating func clearErrors() {
+            errorMessage = nil
+            fieldError = nil
         }
 
         var recipients: [User] {
@@ -240,7 +245,7 @@ public struct CreateShareLinkFeature {
             case let .accessChoiceChanged(choice):
                 state.permissions = choice.applied(to: state.permissions, from: state.accessChoice)
                 state.accessChoice = choice
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .permissionsChanged(permissions):
@@ -251,7 +256,7 @@ public struct CreateShareLinkFeature {
                 state.target = target
                 state.permissions.showsVersions = target == .users
                 state.permissions.canDownloadVersions = target == .users
-                state.errorMessage = nil
+                state.clearErrors()
                 return state.loadUsersIfNeeded(filesClient, as: Action.shareableUsersResponse)
 
             case let .shareableUsersResponse(result):
@@ -264,24 +269,24 @@ public struct CreateShareLinkFeature {
 
             case let .passwordEnabledChanged(isEnabled):
                 state.isPasswordEnabled = isEnabled
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .passwordChanged(password):
                 state.password = password
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .expiryEnabledChanged(isEnabled):
                 state.isExpiryEnabled = isEnabled
                 state.hasTouchedExpiry = true
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .expiresAtChanged(date):
                 state.expiresAt = date
                 state.hasTouchedExpiry = true
-                state.errorMessage = nil
+                state.clearErrors()
                 return .none
 
             case let .directLinkModeChanged(mode):
@@ -309,15 +314,15 @@ public struct CreateShareLinkFeature {
                 // Turning protection on but leaving the field blank would otherwise send no
                 // password and quietly create an unprotected share, the opposite of intent.
                 if state.target == .anyone, state.isPasswordEnabled, state.password.isEmpty {
-                    state.errorMessage = L10n.CreateShare.errorPasswordRequired
+                    state.fieldError = .passwordRequired
                     return .none
                 }
                 if state.isExpiryEnabled, state.expiresAt <= date.now {
-                    state.errorMessage = L10n.CreateShare.errorPastExpiration
+                    state.fieldError = .pastExpiration
                     return .none
                 }
                 state.step = .creating
-                state.errorMessage = nil
+                state.clearErrors()
                 let request = CreateShareLinkRequest(
                     sourcePath: state.sourcePath,
                     label: state.label.trimmed.isEmpty

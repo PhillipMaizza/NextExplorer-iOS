@@ -26,7 +26,7 @@ struct CreateShareLinkDialog: View {
             confirmTitle: L10n.CreateShare.submit,
             isConfirmEnabled: store.isCreateEnabled,
             phase: FormSheetPhase(isWorking: store.isCreating),
-            errorMessage: store.errorMessage ?? store.usersPhase.errorMessage,
+            errorMessage: store.fieldError?.message ?? store.errorMessage ?? store.usersPhase.errorMessage,
             width: ShareFormMetrics.sheetWidth,
             layout: .stacked,
             onCancel: { dismiss() },

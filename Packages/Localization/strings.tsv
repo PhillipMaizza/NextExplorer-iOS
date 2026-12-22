@@ -159,7 +159,7 @@ browse.actionCopyTo	Copy To
 browse.destinationPickerNoFolders	No folders here
 browse.destinationPickerLoadFailed	Couldn't load folders.
 browse.destinationPickerRecent	Recent
-browse.destinationPickerReplaceTitle	Replace Which File?
+browse.destinationPickerReplaceTitle	Replace which file?
 browse.destinationPickerMoveItems#one	Move %lld Item
 browse.destinationPickerMoveItems#other	Move %lld Items
 browse.destinationPickerCopyItems#one	Copy %lld Item
@@ -318,7 +318,7 @@ shared.inSevenDays	In 7 days
 shared.inThirtyDays	In 30 days
 shared.inSixtyDays	In 60 days
 shared.endsOn	Ends %@
-shared.deleteTitle	Delete Share Link?
+shared.deleteTitle	Delete share link?
 shared.deleteMessage	The link stops working immediately. The file or folder itself isn't touched.
 shared.sharedByUnknown	Someone
 shared.metaAccess	Access
@@ -745,20 +745,20 @@ settings.storageFootnote	Folders download as a zip, with nothing left behind on 
 settings.storageFootnoteMac	Clearing the cache only affects this Mac; nothing on the server is touched.
 settings.storageFootnoteDevice	Clearing the cache only affects this device; nothing on the server is touched.
 settings.sectionPasting	Pasting
-settings.removeAllDownloadsTitle	Remove All Downloads?
+settings.removeAllDownloadsTitle	Remove all downloads?
 settings.removeAllDownloadsConfirm	Remove All
 settings.removeAllDownloadsMessage	This deletes every downloaded file from this device. They stay on the server.
-settings.clearCacheTitle	Clear Cache?
+settings.clearCacheTitle	Clear cache?
 settings.clearCacheConfirm	Clear
 settings.clearCacheMessage	This clears this account's cached previews, thumbnails, and saved folder listings used offline. Other accounts and the server are not affected.
-settings.signOutAlertTitle	Sign Out?
+settings.signOutAlertTitle	Sign out?
 settings.signOutMessage	You'll need to sign in again to access your files. Cached previews, thumbnails, and saved folder listings on this device will be cleared.
 settings.signOutButton	Sign Out
 settings.switchAccountButton	Switch
 settings.otherAccounts#one	%lld other account
 settings.otherAccounts#other	%lld other accounts
 settings.moreAccountsBadge	+%lld
-settings.switchAccountTitle	Switch Account?
+settings.switchAccountTitle	Switch account?
 settings.switchAccountMessage	Switch to %1$@ on %2$@?
 settings.signOutOfAccount	Sign Out of %@
 settings.signingOut	Signing Out…
@@ -767,7 +767,7 @@ settings.sectionSecurity	Security
 settings.rowRequireSignIn	Require Sign In
 settings.addAccount	Add Account
 settings.accountSignOut	Sign Out
-settings.accountSignOutTitle	Sign Out?
+settings.accountSignOutTitle	Sign out?
 settings.accountSignOutMessage	Sign %@ out on this device? You'll need to sign in again to use this account.
 settings.accountChangeFailed	Couldn't change your accounts right now. Please try again.
 common.pair	%1$@, %2$@
@@ -828,11 +828,11 @@ permissions.titleFor	Permissions for “%@”
 permissions.sectionMode	Mode
 permissions.numericLabel	Numeric
 permissions.applyToEnclosed	Apply to enclosed items
-permissions.applyPermissions	Apply Permissions
+permissions.apply	Apply
 permissions.fieldOwner	Owner
 permissions.fieldGroup	Group
 permissions.ownershipNote	Changing ownership usually needs root or admin privileges on the server.
-permissions.applyOwnership	Apply Ownership
+permissions.modeSavedOwnershipFailed	The mode was saved, but not the owner or group.
 permissions.scopeOwner	Owner
 permissions.scopeGroup	Group
 permissions.scopeOthers	Others
@@ -952,9 +952,9 @@ userDetail.volumeErrorReservedLabel	The server keeps “%@” for itself. Choose
 userDetail.volumesFootnote	Volumes give a user access to a directory outside the default shared space. Removing a volume never deletes files.
 userDetail.volumeEditAccessibility	Edit %@
 userDetail.volumeRemoveAccessibility	Remove %@
-userDetail.removeVolumeTitle	Remove Volume?
+userDetail.removeVolumeTitle	Remove volume?
 userDetail.removeVolumeMessage	%@ is unassigned from this user. The directory itself is untouched.
-userDetail.removeUserTitle	Remove User?
+userDetail.removeUserTitle	Remove user?
 userDetail.removeUserMessage	%@ loses access immediately. Their files on the server are not deleted.
 userDetail.sectionAccountRecovery	Account Recovery
 userDetail.lockTitle	Sign In Lock
@@ -966,11 +966,11 @@ userDetail.twoFactorReset	Reset
 userDetail.passkeysTitle	Passkeys
 userDetail.passkeysSubtitle	Removes every passkey. The user signs in with their password and can add a new passkey afterwards.
 userDetail.passkeysRemove	Remove All
-userDetail.resetTwoFactorTitle	Reset Two Factor?
+userDetail.resetTwoFactorTitle	Reset two-factor?
 userDetail.resetTwoFactorMessage	%@ can sign in without a second step until they set it up again.
-userDetail.resetPasskeysTitle	Remove Passkeys?
+userDetail.resetPasskeysTitle	Remove passkeys?
 userDetail.resetPasskeysMessage	All passkeys of %@ are removed. They sign in with their password.
-userDetail.grantAdminTitle	Grant Admin?
+userDetail.grantAdminTitle	Grant admin?
 userDetail.grantAdminMessage	%@ becomes an administrator with full control over files, shares and users. Administrators can't be demoted from the app.
 userDetail.volumeSheetLabelField	Label
 userDetail.volumeSheetLabelPlaceholder	Volume label
@@ -1146,7 +1146,7 @@ apiTokens.copiedToken	Copied
 apiTokens.issuedDone	I've Copied It
 apiTokens.renameTitle	Rename Token
 apiTokens.renameSave	Save
-apiTokens.revokeTitle	Revoke Token?
+apiTokens.revokeTitle	Revoke token?
 apiTokens.revokeMessage	Anything using "%@" will stop working right away. This can't be undone.
 apiTokens.revokeConfirm	Revoke
 login.portHint	Add a port (e.g. :3000). Most homelab servers don't listen on plain port 80.
@@ -1167,7 +1167,7 @@ login.errorClientCertificateRequired	This server asks for a client certificate.
 login.errorClientCertificateRejected	The server refused this client certificate.
 login.errorServerCertificateNotTrusted	This server's certificate is not trusted.
 login.errorServerCertificateChanged	This server's certificate changed since you trusted it. If you did not expect that, do not continue.
-login.trustCertificateTitle	Trust This Server?
+login.trustCertificateTitle	Trust this server?
 login.trustCertificateMessage	“%1$@” presents a certificate your device cannot verify. Only continue if this fingerprint matches your server:\n\n%2$@
 login.trustCertificateButton	Trust and Continue
 login.codeIntroAuthenticator	This account asks for a second step. Enter the 6 digit code from your authenticator app.
@@ -1227,7 +1227,7 @@ offline.settingsRow	Download Files for Offline Use
 offline.footnote	Downloaded files open even without a connection.
 offline.available	%@ available offline
 offline.removeRow	Remove Offline Files
-offline.removeConfirmTitle	Remove Offline Files?
+offline.removeConfirmTitle	Remove offline files?
 offline.removeConfirmMessage	This deletes the files saved for offline use on this device. Your files on the server are not affected.
 offline.removeConfirm	Remove
 offline.removeItemTitle	Remove “%@” from Available Offline?
@@ -1370,7 +1370,7 @@ fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Save as Copy
 fileInfo.versionRename	Rename
 fileInfo.versionReplace	Replace Another File
-fileInfo.replaceTitle	Replace This File?
+fileInfo.replaceTitle	Replace this file?
 fileInfo.replaceMessage	%1$@ is replaced with the version from %2$@. What it holds now is kept as a version.
 fileInfo.renameTitle	Rename Version
 fileInfo.renamePlaceholder	Version name
@@ -1569,7 +1569,7 @@ trash.reasonNoZone	It is not in a place that has a trash.
 trash.reasonUnknown	The server did not say why.
 trash.deleteLinkedShares#one	This content has %lld share link. It stops working while the content is in the trash, and can be brought back when it is restored.
 trash.deleteLinkedShares#other	This content has %lld share links. They stop working while the content is in the trash, and can be brought back when it is restored.
-trash.keptTitle	Could Not Go to the Trash
+trash.keptTitle	Could not go to the trash
 trash.keptTooLarge	“%1$@” is %2$@, more than the %3$@ its volume's trash can hold.
 trash.keptReason	“%1$@”: %2$@
 trash.movedToTrash#one	%lld item moved to the trash
@@ -1597,10 +1597,10 @@ trash.restoreFolder	Restore Whole Folder
 trash.openLocation	Open Original Location
 trash.emptyTrash	Empty Trash
 trash.forget	Forget
-trash.confirmDeleteTitle	Delete Permanently?
+trash.confirmDeleteTitle	Delete permanently?
 trash.confirmDeleteMessage#one	%lld item will be removed for good. This cannot be undone.
 trash.confirmDeleteMessage#other	These %lld items will be removed for good. This cannot be undone.
-trash.confirmEmptyTitle	Empty the Trash?
+trash.confirmEmptyTitle	Empty the trash?
 trash.confirmEmptyMessage	Everything in your trash will be removed for good. This cannot be undone.
 trash.restored#one	%lld item restored
 trash.restored#other	%lld items restored
@@ -1626,7 +1626,7 @@ trash.failureInvalidDestination	That folder cannot receive it.
 trash.failureCancelled	The restore stopped before reaching it.
 trash.failureUnknown	It could not be handled.
 trash.sharesBadge	Shared
-trash.sharesChooseTitle	What About the Share Links?
+trash.sharesChooseTitle	What about the share links?
 trash.sharesChooseMessage#one	%lld share link belonged to what you are restoring. It has stopped working since the deletion.
 trash.sharesChooseMessage#other	%lld share links belonged to what you are restoring. They have stopped working since the deletion.
 trash.sharesChooseElsewhere	Brought back, they will point to the new location.

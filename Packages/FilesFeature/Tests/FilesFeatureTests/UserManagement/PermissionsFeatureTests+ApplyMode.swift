@@ -27,7 +27,7 @@ extension PermissionsFeatureTests {
             $0.grid[.others] = [.read]
             $0.numericDraft = TestMode.standardFile
         }
-        await store.send(.applyModeButtonTapped) { $0.saveStep = .savingMode }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -53,12 +53,15 @@ extension PermissionsFeatureTests {
         let store = makeStore(state, fetch: { [self] in permissions() }, chmod: {}, chown: {})
 
         await store.send(.saveButtonTapped) { $0.saveStep = .savingModeThenOwnership }
-        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
-        await store.receive(\.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
+        await store.receive(\.modeResponse.success) {
+            $0.saveStep = .savingOwnershipAfterMode
+            $0.permissions = permissions(mode: 0o100_455)
+        }
         await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
             $0.phase = .loaded
+            $0.permissions = permissions()
             $0.grid = permissions().grid
             $0.ownerDraft = TestAccount.username
         }
@@ -71,7 +74,7 @@ extension PermissionsFeatureTests {
     func applyModeDoesNothingWhenTheGridIsUnchanged() async {
         let store = makeStore(loadedState(permissions()), chmod: {})
 
-        await store.send(.applyModeButtonTapped)
+        await store.send(.saveButtonTapped)
         #expect(chmodCalls.value.isEmpty)
     }
 
@@ -82,7 +85,7 @@ extension PermissionsFeatureTests {
         state.saveStep = .savingMode
         let store = makeStore(state, chmod: {})
 
-        await store.send(.applyModeButtonTapped)
+        await store.send(.saveButtonTapped)
         #expect(chmodCalls.value.isEmpty)
     }
 
@@ -94,7 +97,7 @@ extension PermissionsFeatureTests {
             $0.grid[.owner] = [.read, .execute]
             $0.numericDraft = "555"
         }
-        await store.send(.applyModeButtonTapped) { $0.saveStep = .savingMode }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.failure) {
             $0.saveStep = .idle
             $0.actionError = L10n.Error.server(403)
@@ -138,7 +141,7 @@ extension PermissionsFeatureTests {
         state.groupDraft = testCase.group
         let store = makeStore(state, fetch: { permissions() }, chown: {})
 
-        await store.send(.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.success) { $0.saveStep = .idle }
         await store.receive(\.onAppear) { $0.phase = .loading }
         await store.receive(\.permissionsResponse.success) {
@@ -169,7 +172,7 @@ extension PermissionsFeatureTests {
         state.groupDraft = group
         let store = makeStore(state, chown: {})
 
-        await store.send(.applyOwnershipButtonTapped)
+        await store.send(.saveButtonTapped)
         #expect(chownCalls.value.isEmpty)
     }
 
@@ -180,11 +183,56 @@ extension PermissionsFeatureTests {
         state.ownerDraft = "root"
         let store = makeStore(state, chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) })
 
-        await store.send(.applyOwnershipButtonTapped) { $0.saveStep = .savingOwnership }
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingOwnership }
         await store.receive(\.ownershipResponse.failure) {
             $0.saveStep = .idle
             $0.actionError = message
         }
         #expect(store.state.ownerDraft == "root")
+    }
+
+    @Test("A denied owner after a saved mode says so, keeps the drafts and only sends the owner again")
+    func aDeniedOwnerAfterASavedModeIsRetriedAlone() async {
+        let message = "Permission denied."
+        var state = loadedState(permissions())
+        state.grid[.owner] = [.read]
+        state.ownerDraft = TestUser.alice
+        let store = makeStore(
+            state,
+            chmod: {},
+            chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) }
+        )
+
+        await store.send(.saveButtonTapped) { $0.saveStep = .savingModeThenOwnership }
+        await store.receive(\.modeResponse.success) {
+            $0.saveStep = .savingOwnershipAfterMode
+            $0.permissions = permissions(mode: 0o100_455)
+        }
+        await store.receive(\.ownershipResponse.failure) {
+            $0.saveStep = .idle
+            $0.actionError = L10n.Permissions.modeSavedOwnershipFailed + "\n" + message
+        }
+        #expect(!store.state.isModeDirty)
+
+        await store.send(.saveButtonTapped) {
+            $0.saveStep = .savingOwnership
+            $0.actionError = nil
+        }
+        await store.receive(\.ownershipResponse.failure) {
+            $0.saveStep = .idle
+            $0.actionError = message
+        }
+        #expect(chmodCalls.value.count == 1)
+        #expect(chownCalls.value.count == 2)
+    }
+
+    @Test("Nothing is sent while a name in the form is not valid")
+    func saveIgnoresAnInvalidOwner() async {
+        var state = loadedState(permissions())
+        state.ownerDraft = "-alice"
+        let store = makeStore(state, chown: {})
+
+        await store.send(.saveButtonTapped)
+        #expect(chownCalls.value.isEmpty)
     }
 }

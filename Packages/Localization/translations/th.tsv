@@ -681,11 +681,11 @@ permissions.titleFor	สิทธิ์ของ “%@”
 permissions.sectionMode	โหมด
 permissions.numericLabel	ตัวเลข
 permissions.applyToEnclosed	ใช้กับรายการที่อยู่ข้างใน
-permissions.applyPermissions	ใช้สิทธิ์
+permissions.apply	ใช้
 permissions.fieldOwner	เจ้าของ
 permissions.fieldGroup	กลุ่ม
 permissions.ownershipNote	การเปลี่ยนความเป็นเจ้าของมักต้องใช้สิทธิ์ root หรือผู้ดูแลระบบบนเซิร์ฟเวอร์
-permissions.applyOwnership	ใช้ความเป็นเจ้าของ
+permissions.modeSavedOwnershipFailed	บันทึกโหมดแล้ว แต่ไม่ได้บันทึกเจ้าของและกลุ่ม
 permissions.scopeOwner	เจ้าของ
 permissions.scopeGroup	กลุ่ม
 permissions.scopeOthers	อื่นๆ

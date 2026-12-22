@@ -10,17 +10,24 @@
         @Bindable var store: StoreOf<CreateShareLinkFeature>
 
         var body: some View {
-            DSGroupedList {
-                if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
-                    Section { DSNote(errorMessage, kind: .error).clearRow() }
+            ScrollViewReader { proxy in
+                DSGroupedList {
+                    if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
+                        Section { DSNote(errorMessage, kind: .error).clearRow() }
+                    }
+                    labelSection
+                    audienceSection
+                    accessSection
+                    if store.target == .anyone {
+                        passwordSection
+                            .id(EditShareFeature.FieldError.passwordRequired)
+                    }
+                    expirySection
+                        .id(EditShareFeature.FieldError.pastExpiration)
                 }
-                labelSection
-                audienceSection
-                accessSection
-                if store.target == .anyone {
-                    passwordSection
+                .onChange(of: store.fieldError) { _, error in
+                    withAnimation(DSMotion.stateFade) { proxy.scrollTo(error, anchor: .center) }
                 }
-                expirySection
             }
             .sharedSheetList()
             .animation(DSMotion.stateFade, value: store.accessChoice)
@@ -101,6 +108,10 @@
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)
+            } footer: {
+                if let error = store.fieldError, error == .passwordRequired {
+                    DSNote(error.message, kind: .error)
+                }
             }
         }
 
@@ -123,6 +134,10 @@
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.summaryExpires)
+            } footer: {
+                if let error = store.fieldError, error == .pastExpiration {
+                    DSNote(error.message, kind: .error)
+                }
             }
         }
     }

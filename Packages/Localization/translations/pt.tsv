@@ -490,11 +490,11 @@ permissions.titleFor	Permissões de “%@”
 permissions.sectionMode	Modo
 permissions.numericLabel	Numérico
 permissions.applyToEnclosed	Aplicar aos itens contidos
-permissions.applyPermissions	Aplicar permissões
+permissions.apply	Aplicar
 permissions.fieldOwner	Proprietário
 permissions.fieldGroup	Grupo
 permissions.ownershipNote	Alterar a propriedade normalmente requer privilégios de root ou de administrador no servidor.
-permissions.applyOwnership	Aplicar propriedade
+permissions.modeSavedOwnershipFailed	O modo foi guardado, mas o proprietário e o grupo não.
 permissions.scopeOwner	Proprietário
 permissions.scopeGroup	Grupo
 permissions.scopeOthers	Outros

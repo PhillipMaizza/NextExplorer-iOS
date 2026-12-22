@@ -543,11 +543,11 @@ permissions.titleFor	أذونات “%@”
 permissions.sectionMode	الوضع
 permissions.numericLabel	رقمي
 permissions.applyToEnclosed	تطبيق على العناصر المضمّنة
-permissions.applyPermissions	تطبيق الأذونات
+permissions.apply	تطبيق
 permissions.fieldOwner	المالك
 permissions.fieldGroup	المجموعة
 permissions.ownershipNote	عادةً ما يتطلب تغيير الملكية صلاحيات الجذر أو المسؤول على الخادم.
-permissions.applyOwnership	تطبيق الملكية
+permissions.modeSavedOwnershipFailed	تم حفظ الوضع، لكن لم يتغير المالك أو المجموعة.
 permissions.scopeOwner	المالك
 permissions.scopeGroup	المجموعة
 permissions.scopeOthers	الآخرون

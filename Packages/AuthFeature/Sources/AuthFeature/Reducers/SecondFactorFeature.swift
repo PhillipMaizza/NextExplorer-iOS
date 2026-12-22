@@ -29,7 +29,12 @@ public struct SecondFactorFeature {
         }
 
         var canSubmit: Bool {
-            !code.trimmed.isEmpty && phase == .idle
+            guard phase == .idle else { return false }
+            return switch codeMode {
+            case .authenticator:
+                CredentialRules.authenticatorCode(code).count == CredentialRules.authenticatorCodeLength
+            case .recovery: !code.trimmed.isEmpty
+            }
         }
     }
 
@@ -139,7 +144,7 @@ public struct SecondFactorFeature {
 
     private func submit(_ state: inout State) -> Effect<Action> {
         let code = state.code.trimmed
-        guard state.phase == .idle, !code.isEmpty, let url = state.serverURL else { return .none }
+        guard state.canSubmit, let url = state.serverURL else { return .none }
         state.phase = .submitting
         let authClient = authClient
         let clock = clock

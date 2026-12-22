@@ -81,7 +81,7 @@ struct CreateShareLinkFeatureTests {
         }
 
         await store.send(.createButtonTapped) {
-            $0.errorMessage = L10n.CreateShare.errorPastExpiration
+            $0.fieldError = .pastExpiration
         }
     }
 
@@ -98,11 +98,11 @@ struct CreateShareLinkFeatureTests {
         }
 
         await store.send(.createButtonTapped) {
-            $0.errorMessage = L10n.CreateShare.errorPasswordRequired
+            $0.fieldError = .passwordRequired
         }
         await store.send(.passwordChanged(TestAccount.password)) {
             $0.password = TestAccount.password
-            $0.errorMessage = nil
+            $0.fieldError = nil
         }
     }
 

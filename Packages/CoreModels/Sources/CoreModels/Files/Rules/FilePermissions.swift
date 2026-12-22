@@ -72,6 +72,19 @@ public struct FilePermissions: Decodable, Equatable, Sendable {
         mode & 0o777
     }
 
+    public func applying(octal: String) -> FilePermissions {
+        guard let bits = Int(octal, radix: 8) else { return self }
+        return FilePermissions(
+            path: path,
+            mode: mode & ~0o777 | bits,
+            owner: owner,
+            group: group,
+            uid: uid,
+            gid: gid,
+            isDirectory: isDirectory
+        )
+    }
+
     /// Three digit, zero padded octal: the exact shape `POST /api/permissions/chmod`
     /// requires (`/^[0-7]{3}$/`).
     public var octalString: String {

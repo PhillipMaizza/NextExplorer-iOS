@@ -478,11 +478,11 @@ permissions.titleFor	“%@” 권한
 permissions.sectionMode	모드
 permissions.numericLabel	숫자
 permissions.applyToEnclosed	포함된 항목에 적용
-permissions.applyPermissions	권한 적용
+permissions.apply	적용
 permissions.fieldOwner	소유자
 permissions.fieldGroup	그룹
 permissions.ownershipNote	소유권을 변경하려면 보통 서버에서 root 또는 관리자 권한이 필요합니다.
-permissions.applyOwnership	소유권 적용
+permissions.modeSavedOwnershipFailed	모드는 저장되었지만 소유자와 그룹은 저장되지 않았습니다.
 permissions.scopeOwner	소유자
 permissions.scopeGroup	그룹
 permissions.scopeOthers	기타

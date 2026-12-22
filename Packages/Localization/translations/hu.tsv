@@ -694,11 +694,11 @@ permissions.titleFor	„%@” engedélyei
 permissions.sectionMode	Mód
 permissions.numericLabel	Numerikus
 permissions.applyToEnclosed	Alkalmazás a benne lévő elemekre
-permissions.applyPermissions	Engedélyek alkalmazása
+permissions.apply	Alkalmazás
 permissions.fieldOwner	Tulajdonos
 permissions.fieldGroup	Csoport
 permissions.ownershipNote	A tulajdonjog módosításához általában root vagy rendszergazdai jogosultság kell a kiszolgálón.
-permissions.applyOwnership	Tulajdonjog alkalmazása
+permissions.modeSavedOwnershipFailed	A mód mentve, a tulajdonos és a csoport nem.
 permissions.scopeOwner	Tulajdonos
 permissions.scopeGroup	Csoport
 permissions.scopeOthers	Mások

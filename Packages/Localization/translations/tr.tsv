@@ -694,11 +694,11 @@ permissions.titleFor	“%@” izinleri
 permissions.sectionMode	Mod
 permissions.numericLabel	Sayısal
 permissions.applyToEnclosed	İçindeki öğelere uygula
-permissions.applyPermissions	İzinleri Uygula
+permissions.apply	Uygula
 permissions.fieldOwner	Sahip
 permissions.fieldGroup	Grup
 permissions.ownershipNote	Sahipliği değiştirmek genellikle sunucuda root veya yönetici ayrıcalıkları gerektirir.
-permissions.applyOwnership	Sahipliği Uygula
+permissions.modeSavedOwnershipFailed	Mod kaydedildi, ancak sahip ve grup kaydedilmedi.
 permissions.scopeOwner	Sahip
 permissions.scopeGroup	Grup
 permissions.scopeOthers	Diğerleri

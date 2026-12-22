@@ -694,11 +694,11 @@ permissions.titleFor	Tilladelser for “%@”
 permissions.sectionMode	Tilstand
 permissions.numericLabel	Numerisk
 permissions.applyToEnclosed	Anvend på indeholdte emner
-permissions.applyPermissions	Anvend tilladelser
+permissions.apply	Anvend
 permissions.fieldOwner	Ejer
 permissions.fieldGroup	Gruppe
 permissions.ownershipNote	Ændring af ejerskab kræver normalt root- eller administratorrettigheder på serveren.
-permissions.applyOwnership	Anvend ejerskab
+permissions.modeSavedOwnershipFailed	Tilstanden blev gemt, men ejer og gruppe blev ikke ændret.
 permissions.scopeOwner	Ejer
 permissions.scopeGroup	Gruppe
 permissions.scopeOthers	Andre

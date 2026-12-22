@@ -694,11 +694,11 @@ permissions.titleFor	Käyttöoikeudet: ”%@”
 permissions.sectionMode	Tila
 permissions.numericLabel	Numeerinen
 permissions.applyToEnclosed	Käytä sisällä oleviin kohteisiin
-permissions.applyPermissions	Aseta käyttöoikeudet
+permissions.apply	Käytä
 permissions.fieldOwner	Omistaja
 permissions.fieldGroup	Ryhmä
 permissions.ownershipNote	Omistajuuden muuttaminen vaatii yleensä root- tai ylläpitäjän oikeudet palvelimella.
-permissions.applyOwnership	Käytä omistajuus
+permissions.modeSavedOwnershipFailed	Tila tallennettiin, mutta omistajaa ja ryhmää ei.
 permissions.scopeOwner	Omistaja
 permissions.scopeGroup	Ryhmä
 permissions.scopeOthers	Muut

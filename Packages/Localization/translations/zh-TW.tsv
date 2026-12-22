@@ -478,11 +478,11 @@ permissions.titleFor	「%@」的權限
 permissions.sectionMode	模式
 permissions.numericLabel	數字
 permissions.applyToEnclosed	套用至所含項目
-permissions.applyPermissions	套用權限
+permissions.apply	套用
 permissions.fieldOwner	擁有者
 permissions.fieldGroup	群組
 permissions.ownershipNote	更改擁有權通常需要伺服器上的 root 或管理員權限。
-permissions.applyOwnership	套用擁有權
+permissions.modeSavedOwnershipFailed	模式已儲存，但擁有者和群組未儲存。
 permissions.scopeOwner	擁有者
 permissions.scopeGroup	群組
 permissions.scopeOthers	其他

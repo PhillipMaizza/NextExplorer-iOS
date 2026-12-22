@@ -285,6 +285,6 @@ struct DownloadQueueFeatureTests {
         job.expectedBytes = 1_600_000_000
         job.bytesPerSecond = 10_000_000
         #expect(DownloadProgressText
-            .detail(for: job, locale: MockDate.english) == "400 MB of 1.6 GB · 2m left")
+            .detail(for: job, locale: MockDate.english) == "400 MB of 1.6 GB\u{00A0}· 2m left")
     }
 }

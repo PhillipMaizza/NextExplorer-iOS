@@ -491,11 +491,11 @@ permissions.titleFor	Behörigheter för ”%@”
 permissions.sectionMode	Läge
 permissions.numericLabel	Numeriskt
 permissions.applyToEnclosed	Tillämpa på inneslutna objekt
-permissions.applyPermissions	Tillämpa behörigheter
+permissions.apply	Använd
 permissions.fieldOwner	Ägare
 permissions.fieldGroup	Grupp
 permissions.ownershipNote	Att ändra ägarskap kräver oftast root- eller administratörsbehörighet på servern.
-permissions.applyOwnership	Tillämpa ägarskap
+permissions.modeSavedOwnershipFailed	Läget sparades, men inte ägare och grupp.
 permissions.scopeOwner	Ägare
 permissions.scopeGroup	Grupp
 permissions.scopeOthers	Andra

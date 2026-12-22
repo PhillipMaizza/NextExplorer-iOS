@@ -3,7 +3,7 @@ import SwiftUI
 
 public enum InspectorMetrics {
     public static let width: CGFloat = 340
-    public static let separator = " \u{00B7} "
+    public static let separator = "\u{00A0}\u{00B7} "
     public static let gap: CGFloat = .space12
     static let tileTitleMinScale: CGFloat = 0.7
     public static let padding: CGFloat = .space24

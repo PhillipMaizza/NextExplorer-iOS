@@ -74,14 +74,7 @@ public struct PermissionsFeature {
         case savingMode
         case savingModeThenOwnership
         case savingOwnership
-
-        var isSavingMode: Bool {
-            self == .savingMode || self == .savingModeThenOwnership
-        }
-
-        var isSavingOwnership: Bool {
-            self == .savingOwnership
-        }
+        case savingOwnershipAfterMode
 
         var isBusy: Bool {
             self != .idle
@@ -98,9 +91,7 @@ public struct PermissionsFeature {
         case ownerDraftChanged(String)
         case groupDraftChanged(String)
         case saveButtonTapped
-        case applyModeButtonTapped
         case modeResponse(Result<Bool, FilesClientError>)
-        case applyOwnershipButtonTapped
         case ownershipResponse(Result<Bool, FilesClientError>)
     }
 
@@ -168,57 +159,61 @@ public struct PermissionsFeature {
                 return .none
 
             case .saveButtonTapped:
-                guard state.isModeDirty else { return .send(.applyOwnershipButtonTapped) }
+                guard state.isDirty, !state.saveStep.isBusy else { return .none }
+                guard state.isModeDirty else { return applyOwnership(&state, step: .savingOwnership) }
                 return applyMode(&state, thenOwnership: state.isOwnershipDirty)
 
-            case .applyModeButtonTapped:
-                return applyMode(&state, thenOwnership: false)
-
             case .modeResponse(.success):
-                let thenOwnership = state.saveStep == .savingModeThenOwnership
-                state.saveStep = .idle
-                guard thenOwnership else { return .send(.onAppear) }
-                return .send(.applyOwnershipButtonTapped)
+                guard state.saveStep == .savingModeThenOwnership else {
+                    state.saveStep = .idle
+                    return .send(.onAppear)
+                }
+                state.permissions = state.permissions?.applying(octal: state.octalString)
+                return applyOwnership(&state, step: .savingOwnershipAfterMode)
 
             case let .modeResponse(.failure(error)):
                 state.saveStep = .idle
                 state.actionError = error.userMessage
                 return .none
 
-            case .applyOwnershipButtonTapped:
-                guard state.isOwnershipDirty, !state.saveStep.isBusy,
-                      let permissions = state.permissions else { return .none }
-                state.saveStep = .savingOwnership
-                state.actionError = nil
-                let owner = state.ownerDraft.trimmed
-                let group = state.groupDraft.trimmed
-                let ownerArg = (owner.isEmpty || owner == permissions.owner) ? nil : owner
-                let groupArg = (group.isEmpty || group == permissions.group) ? nil : group
-                let serverURL = state.serverURL
-                let path = state.item.id
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.ownershipResponse(apiResult {
-                        try await filesClient.changeOwnership(serverURL, path, ownerArg, groupArg)
-                        return true
-                    }))
-                }
-                .cancellable(id: CancelID.chown, cancelInFlight: true)
-
             case .ownershipResponse(.success):
                 state.saveStep = .idle
                 return .send(.onAppear)
 
             case let .ownershipResponse(.failure(error)):
+                state.actionError = state.saveStep == .savingOwnershipAfterMode
+                    ? L10n.Permissions.modeSavedOwnershipFailed + "\n" + error.userMessage
+                    : error.userMessage
                 state.saveStep = .idle
-                state.actionError = error.userMessage
                 return .none
             }
         }
     }
 
+    private func applyOwnership(_ state: inout State, step: SaveStep) -> Effect<Action> {
+        guard state.isOwnershipDirty, let permissions = state.permissions else {
+            state.saveStep = .idle
+            return .none
+        }
+        state.saveStep = step
+        state.actionError = nil
+        let owner = state.ownerDraft.trimmed
+        let group = state.groupDraft.trimmed
+        let ownerArg = (owner.isEmpty || owner == permissions.owner) ? nil : owner
+        let groupArg = (group.isEmpty || group == permissions.group) ? nil : group
+        let serverURL = state.serverURL
+        let path = state.item.id
+        let filesClient = filesClient
+        return .run { send in
+            try await send(.ownershipResponse(apiResult {
+                try await filesClient.changeOwnership(serverURL, path, ownerArg, groupArg)
+                return true
+            }))
+        }
+        .cancellable(id: CancelID.chown, cancelInFlight: true)
+    }
+
     private func applyMode(_ state: inout State, thenOwnership: Bool) -> Effect<Action> {
-        guard state.isModeDirty, !state.saveStep.isBusy else { return .none }
         state.saveStep = thenOwnership ? .savingModeThenOwnership : .savingMode
         state.actionError = nil
         let serverURL = state.serverURL

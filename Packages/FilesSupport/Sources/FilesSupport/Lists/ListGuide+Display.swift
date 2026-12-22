@@ -24,9 +24,9 @@ extension ListGuide {
         }
     }
 
-    func touchTitle(isRegularLayout: Bool) -> String {
+    var touchTitle: String {
         switch self {
-        case .favorites: isRegularLayout ? L10n.EmptyGuide.favoritesTitleTouch : title
+        case .favorites: L10n.EmptyGuide.favoritesTitleTouch
         case .offline: L10n.EmptyGuide.offlineTitleDevice
         default: title
         }

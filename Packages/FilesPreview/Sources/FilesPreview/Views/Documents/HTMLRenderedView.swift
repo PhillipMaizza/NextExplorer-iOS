@@ -23,7 +23,7 @@ struct HTMLRenderedView: View {
                     contentRules: staged.contentRules
                 )
             case .failed:
-                PreviewErrorView(message: L10n.Gallery.loadFailed) {
+                PreviewErrorView(message: L10n.Archive.openFailed) {
                     store.send(.stageRequested(request))
                 }
             }

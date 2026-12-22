@@ -157,7 +157,7 @@
 
         private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
             switch status {
-            case .failed: .error
+            case .failed, .rejected: .error
             case .blocked: .link
             case .waiting, .running, .done: .secondary
             }
@@ -166,7 +166,7 @@
         @ViewBuilder
         private func subtitle(_ status: TransferQueueRow.Status) -> some View {
             switch status {
-            case .waiting, .done, .failed, .blocked:
+            case .waiting, .done, .failed, .blocked, .rejected:
                 if let text = status.captionText {
                     Text(text)
                         .type(.body3(.regular), style: textStyle(status))
@@ -191,9 +191,9 @@
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
             switch row.status.phoneAction {
             case .cancel:
-                DSCloseButton(size: .small, accessibilityLabel: TransferRowAction.cancel.label) {
-                    onCancel(row.id)
-                }
+                removeButton(.cancel, row: row)
+            case .clear:
+                removeButton(.clear, row: row)
             case .retry:
                 Button { onRetry(row.id) } label: {
                     IconKit.retry
@@ -205,9 +205,13 @@
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(TransferRowAction.retry.label)
-            case .clear, nil:
+            case nil:
                 glyph
             }
+        }
+
+        private func removeButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
+            DSCloseButton(size: .small, accessibilityLabel: action.label) { onCancel(row.id) }
         }
 
         private func icon(_ image: Image, color: Color, size: CGFloat = Constants.controlSize) -> some View {

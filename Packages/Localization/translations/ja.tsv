@@ -478,11 +478,11 @@ permissions.titleFor	「%@」のアクセス権
 permissions.sectionMode	モード
 permissions.numericLabel	数値
 permissions.applyToEnclosed	内包する項目に適用
-permissions.applyPermissions	アクセス権を適用
+permissions.apply	適用
 permissions.fieldOwner	所有者
 permissions.fieldGroup	グループ
 permissions.ownershipNote	所有権の変更には通常、サーバー上の root または管理者権限が必要です。
-permissions.applyOwnership	所有権を適用
+permissions.modeSavedOwnershipFailed	モードは保存されましたが、所有者とグループは保存されませんでした。
 permissions.scopeOwner	所有者
 permissions.scopeGroup	グループ
 permissions.scopeOthers	その他

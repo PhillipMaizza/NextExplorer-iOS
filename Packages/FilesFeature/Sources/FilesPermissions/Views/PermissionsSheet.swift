@@ -91,17 +91,11 @@ package struct PermissionsSheet: View {
                 if let actionError = store.actionError {
                     DSNote(actionError, kind: .error)
                 }
-                Button(L10n.Permissions.applyOwnership) {
-                    store.send(.applyOwnershipButtonTapped)
+                Button(L10n.Permissions.apply) {
+                    store.send(.saveButtonTapped)
                 }
-                .buttonStyle(.ds(.secondary, width: .full, isLoading: store.saveStep.isSavingOwnership))
-                .disabled(!store.isOwnershipDirty || store.saveStep.isSavingMode)
-
-                Button(L10n.Permissions.applyPermissions) {
-                    store.send(.applyModeButtonTapped)
-                }
-                .buttonStyle(.ds(.primary, width: .full, isLoading: store.saveStep.isSavingMode))
-                .disabled(!store.isModeDirty || store.saveStep.isSavingOwnership)
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.saveStep.isBusy))
+                .disabled(!store.isDirty)
             }
         }
     }
@@ -195,7 +189,7 @@ package struct PermissionsSheet: View {
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .onSubmit { store.send(.applyOwnershipButtonTapped) }
+                .onSubmit { store.send(.saveButtonTapped) }
             }
             .environment(\.hasOuterFieldLabel, true)
 

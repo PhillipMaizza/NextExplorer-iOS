@@ -720,11 +720,11 @@ permissions.titleFor	Дозволи для «%@»
 permissions.sectionMode	Режим
 permissions.numericLabel	Числовий
 permissions.applyToEnclosed	Застосувати до вкладених елементів
-permissions.applyPermissions	Застосувати дозволи
+permissions.apply	Застосувати
 permissions.fieldOwner	Власник
 permissions.fieldGroup	Група
 permissions.ownershipNote	Для зміни власника зазвичай потрібні права root або адміністратора на сервері.
-permissions.applyOwnership	Застосувати власника
+permissions.modeSavedOwnershipFailed	Режим збережено, власника й групу не змінено.
 permissions.scopeOwner	Власник
 permissions.scopeGroup	Група
 permissions.scopeOthers	Інші

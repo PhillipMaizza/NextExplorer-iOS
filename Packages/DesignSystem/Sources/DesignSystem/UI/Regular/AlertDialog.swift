@@ -175,7 +175,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert") {
     AlertDialog(
         icon: .delete,
-        title: "Revoke Token?",
+        title: "Revoke token?",
         message: "Anything using \"home automation\" will stop working right away. This can't be undone.",
         confirmTitle: "Revoke",
         onConfirm: {},
@@ -187,7 +187,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert with a third choice") {
     AlertDialog(
         icon: .signOut,
-        title: "Sign Out?",
+        title: "Sign out?",
         message: nil,
         confirmTitle: "Sign Out",
         neutralTitle: "Sign Out and Keep Offline Files",
@@ -201,7 +201,7 @@ public extension AlertDialog where Accessory == EmptyView {
 #Preview("Alert working") {
     AlertDialog(
         icon: .delete,
-        title: "Empty the Trash?",
+        title: "Empty the trash?",
         message: "Everything in the trash is deleted for good.",
         confirmTitle: "Empty Trash",
         confirmState: .loading,

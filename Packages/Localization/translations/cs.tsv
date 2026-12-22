@@ -720,11 +720,11 @@ permissions.titleFor	Oprávnění pro „%@“
 permissions.sectionMode	Režim
 permissions.numericLabel	Číselný
 permissions.applyToEnclosed	Použít na obsažené položky
-permissions.applyPermissions	Použít oprávnění
+permissions.apply	Použít
 permissions.fieldOwner	Vlastník
 permissions.fieldGroup	Skupina
 permissions.ownershipNote	Změna vlastnictví obvykle vyžaduje na serveru práva roota nebo správce.
-permissions.applyOwnership	Použít vlastnictví
+permissions.modeSavedOwnershipFailed	Režim byl uložen, vlastník a skupina ne.
 permissions.scopeOwner	Vlastník
 permissions.scopeGroup	Skupina
 permissions.scopeOthers	Ostatní

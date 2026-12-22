@@ -517,11 +517,11 @@ permissions.titleFor	Права доступа к «%@»
 permissions.sectionMode	Режим
 permissions.numericLabel	Числовой
 permissions.applyToEnclosed	Применить к вложенным объектам
-permissions.applyPermissions	Применить права
+permissions.apply	Применить
 permissions.fieldOwner	Владелец
 permissions.fieldGroup	Группа
 permissions.ownershipNote	Изменение владельца обычно требует прав root или администратора на сервере.
-permissions.applyOwnership	Применить владение
+permissions.modeSavedOwnershipFailed	Режим сохранён, владелец и группа не изменены.
 permissions.scopeOwner	Владелец
 permissions.scopeGroup	Группа
 permissions.scopeOthers	Остальные

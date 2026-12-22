@@ -694,11 +694,11 @@ permissions.titleFor	Δικαιώματα για «%@»
 permissions.sectionMode	Λειτουργία
 permissions.numericLabel	Αριθμητικό
 permissions.applyToEnclosed	Εφαρμογή στα περιεχόμενα στοιχεία
-permissions.applyPermissions	Εφαρμογή δικαιωμάτων
+permissions.apply	Εφαρμογή
 permissions.fieldOwner	Ιδιοκτήτης
 permissions.fieldGroup	Ομάδα
 permissions.ownershipNote	Η αλλαγή ιδιοκτησίας απαιτεί συνήθως δικαιώματα root ή διαχειριστή στον διακομιστή.
-permissions.applyOwnership	Εφαρμογή ιδιοκτησίας
+permissions.modeSavedOwnershipFailed	Η λειτουργία αποθηκεύτηκε, ο κάτοχος και η ομάδα όχι.
 permissions.scopeOwner	Ιδιοκτήτης
 permissions.scopeGroup	Ομάδα
 permissions.scopeOthers	Άλλοι
