@@ -33,6 +33,7 @@ extension FavoritesView {
                         onRemove: { store.send(.removeButtonTapped(favorite)) },
                         contextMenu: { store.contextMenu(for: favorite) }
                     )
+                    .removing(store.removingIDs.contains(favorite.id))
                 }
                 .onMove(perform: store.canReorder ? { store.send(.favoritesMoved($0, $1)) } : nil)
             }
@@ -84,6 +85,15 @@ extension FavoritesView {
                 onOpen: { store.send(.rowButtonTapped(favorite)) },
                 contextMenu: { store.contextMenu(for: favorite) }
             )
+            .removing(store.removingIDs.contains(favorite.id))
         }
+    }
+}
+
+private extension View {
+    func removing(_ isRemoving: Bool) -> some View {
+        opacity(isRemoving ? .opacityDim : 1)
+            .disabled(isRemoving)
+            .animation(DSMotion.stateFade, value: isRemoving)
     }
 }

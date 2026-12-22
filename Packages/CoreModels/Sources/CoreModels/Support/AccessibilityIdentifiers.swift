@@ -7,6 +7,10 @@ public enum AccessibilityIdentifiers {
         public static let player = "media.player"
     }
 
+    public enum Selection {
+        public static let more = "selection.more"
+    }
+
     public enum Tab {
         public static let browse = "tab.browse"
         public static let favorites = "tab.favorites"

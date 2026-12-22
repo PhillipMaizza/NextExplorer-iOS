@@ -59,7 +59,7 @@ struct GridTileName: View {
         HStack(alignment: .firstTextBaseline, spacing: Constants.nameSpacing) {
             Text(name)
                 .type(type, style: style)
-                .lineLimit(2)
+                .lineLimit(name.contains(where: \.isWhitespace) ? 2 : 1)
                 .truncationMode(.middle)
                 .multilineTextAlignment(.leading)
             if isFavorite {

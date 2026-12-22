@@ -141,6 +141,8 @@ browse.actionMove	Flyt
 browse.actionPaste	Indsæt
 browse.actionPasteCount	Indsæt %lld emner
 browse.actionPasteHere	Indsæt her
+browse.readyToPaste	Klar til at indsætte
+browse.readyToMove	Klar til at flytte
 browse.actionPasteIntoFolder	Indsæt i mappe
 browse.actionClearClipboard	Ryd udklipsholder
 browse.clipboardCopiedOne	%@ kopieret
@@ -451,6 +453,9 @@ activityLog.navigationTitle	Aktivitetslog
 activityLog.subtitle	Hvem gjorde hvad, hvornår og hvorfra. Slået fra, medmindre du slår den til.
 activityLog.enabled	Registrér aktivitet
 activityLog.enabledHelp	Logins, downloads, uploads, sletninger, gendannelser, delingslinks og kontoændringer registreres, mens dette er slået til. Det, der skete før, er ikke med.
+activityLog.recordingOn	Registrering slået til
+activityLog.recordingOff	Registrering slået fra
+activityLog.keptFor	Gemmes i %@
 activityLog.retention	Behold i (dage)
 activityLog.retentionInvalid	Mellem 1 og 3650 dage.
 activityLog.saveButton	Gem ændringer
@@ -663,7 +668,6 @@ settings.signOutAlertTitle	Log ud?
 settings.signOutMessage	Du skal logge ind igen for at få adgang til dine filer. Cachede eksempelvisninger, miniaturer og gemte mappelister på denne enhed ryddes.
 settings.signOutButton	Log ud
 settings.switchAccountButton	Skift
-settings.signOutOfAccount	Log %@ ud
 settings.signingOut	Logger ud…
 settings.sectionAccounts	Konti
 settings.addAccount	Tilføj konto
@@ -671,6 +675,8 @@ settings.accountSignOut	Log ud
 settings.accountSignOutTitle	Log ud?
 settings.accountSignOutMessage	Log %@ ud på denne enhed? Du skal logge ind igen for at bruge denne konto.
 settings.accountChangeFailed	Dine konti kunne ikke ændres lige nu. Prøv igen.
+settings.signOutFailed	Du kunne ikke logges ud lige nu. Prøv igen.
+settings.switchFailed	Kontoen kunne ikke skiftes lige nu. Prøv igen.
 settings.accountActiveLabel	%1$@, %2$@, aktiv konto
 settings.badgeActive	Aktiv
 settings.dateFormatNavigationTitle	Datoformat
@@ -815,6 +821,8 @@ userDetail.profileSave	Gem ændringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Fuld kontrol over filer, delinger og brugere.
 userDetail.roleAdminLocked	Administratorer kan ikke nedgraderes fra appen.
+userDetail.roleMember	Medlem
+userDetail.roleMemberSubtitle	Kan bruge de filer, vedkommende har adgang til.
 userDetail.roleGrantAdmin	Gør til administrator
 userDetail.passwordHasLocal	Denne bruger logger ind med e-mail og adgangskode.
 userDetail.passwordSSOOnly	Denne bruger har ingen lokal adgangskode og logger kun ind med SSO.
@@ -929,6 +937,12 @@ twoFactor.offTitle	Tofaktorgodkendelse er slået fra
 twoFactor.offIntro	Tilføj et ekstra trin til login. Efter din adgangskode indtaster du en kode fra en godkendelsesapp.
 twoFactor.turnOnButton	Slå til
 twoFactor.enrollIntro	Scan denne QR-kode med din godkendelsesapp, eller skriv nøglen ind manuelt. Indtast derefter den 6-cifrede kode, appen viser.
+twoFactor.stepAddKey	Føj nøglen til din app
+twoFactor.openAppButton	Åbn i godkendelsesapp
+twoFactor.showQRCode	Vis QR-kode
+twoFactor.hideQRCode	Skjul QR-kode
+twoFactor.qrHint	Scan den med en app på en anden enhed
+twoFactor.stepEnterCode	Indtast koden, den viser
 twoFactor.qrAccessibilityLabel	QR-kode til din godkendelsesapp
 twoFactor.keyLabel	Opsætningsnøgle
 twoFactor.copyKeyAccessibilityLabel	Kopiér opsætningsnøgle
@@ -970,6 +984,7 @@ apiTokens.menuAccessibilityLabel	Handlinger for %@
 apiTokens.formTitle	Nyt API-token
 apiTokens.fieldName	Navn
 apiTokens.namePlaceholder	For eksempel backupscript
+apiTokens.nameTooLong	Brug højst %lld tegn.
 apiTokens.fieldAccess	Adgang
 apiTokens.fieldExpiry	Udløber
 apiTokens.fieldLastUsed	Sidst brugt
@@ -978,6 +993,7 @@ apiTokens.fieldStatus	Status
 apiTokens.expiry30	Om 30 dage
 apiTokens.expiry90	Om 90 dage
 apiTokens.expiryYear	Om 1 år
+apiTokens.lengthYear	1 år
 apiTokens.expiryNever	Aldrig
 apiTokens.fieldPassword	Din adgangskode
 apiTokens.passwordHint	Indtast din adgangskode for at oprette et token.
@@ -1030,7 +1046,8 @@ browse.searchShowMore	Vis mere
 browse.searchMatchedByName	Navn
 browse.searchMatchedByContent	Indhold
 browse.searchMatchedByBoth	Navn og indhold
-browse.searchFoundInLine	Fundet i linje %1$lld: “%2$@”
+browse.searchInFolder	I %@
+browse.searchLineSnippet	linje %1$lld: “%2$@”
 createShare.errorPasswordRequired	Indtast en adgangskode, eller slå adgangskodebeskyttelse fra.
 login.errorServer	Serveren stødte på et problem (fejl %lld). Prøv igen senere.
 filter.all	Alle typer
@@ -1317,8 +1334,8 @@ error.timedOut	Serveren var for længe om at svare. Handlingen kan stadig blive 
 error.changedOnServer	Denne fil blev ændret på serveren, efter du åbnede den.
 textPreview.conflictTitle	“%@” blev ændret på serveren
 textPreview.conflictMessage	Overskriv den med din version, eller genindlæs filen, og kassér dine rettelser. Den erstattede version forbliver i filens versionshistorik.
-textPreview.conflictOverwrite	Overskriv
-textPreview.conflictReload	Genindlæs
+textPreview.conflictOverwrite	Behold min version
+textPreview.conflictReload	Kassér mine ændringer og genindlæs
 offline.waitingForNetwork	Hentes, når du er online igen
 browse.bulkFavoriteFailed	%1$lld af %2$lld mislykkedes
 shareUpload.livePhotoNote	Live Photos uploades med deres bevægelsesvideo.
@@ -1401,6 +1418,8 @@ trash.emptyState	Papirkurven er tom.
 trash.disabledNotice	Papirkurven er slået fra: sletning fjerner emner permanent. Det, der stadig ligger her, kan gendannes.
 trash.unavailable	Enheden er ikke tilgængelig
 trash.removedToday	Fjernes i dag
+trash.timeLeft	%@ tilbage
+trash.lastDay	Sidste dag
 trash.removedIn#one	Fjernes om %lld dag
 trash.removedIn#other	Fjernes om %lld dage
 trash.locationPersonal	Personlig mappe
@@ -1409,6 +1428,7 @@ trash.deletedByYou	Dig
 trash.deletedByShareLink	Delingslink
 trash.deletedByUnknown	Ukendt
 trash.deletedBy	Slettet af %@
+trash.deletedThroughShareLink	Slettet via et delingslink
 trash.restore	Gendan
 trash.restoreTo	Gendan til
 trash.restoreToTitle	Gendan til
@@ -1417,6 +1437,9 @@ trash.restoreFolder	Gendan hele mappen
 trash.openLocation	Åbn oprindelig placering
 trash.emptyTrash	Tøm papirkurv
 trash.forget	Glem
+trash.confirmForgetTitle	Glem dette element?
+trash.confirmForgetMessage	“%@” fjernes fra papirkurvens liste. Du kan ikke gendanne det bagefter, heller ikke hvis drevet kommer tilbage.
+trash.confirmDeleteNamed	“%@” fjernes for altid. Dette kan ikke fortrydes.
 trash.confirmDeleteTitle	Slet permanent?
 trash.confirmDeleteMessage#one	%lld emne fjernes permanent. Det kan ikke fortrydes.
 trash.confirmDeleteMessage#other	%lld emner fjernes permanent. Det kan ikke fortrydes.
@@ -1445,7 +1468,7 @@ trash.failureDestinationForbidden	Du kan ikke oprette emner i den mappe.
 trash.failureInvalidDestination	Den mappe kan ikke modtage det.
 trash.failureCancelled	Gendannelsen stoppede, før den nåede det.
 trash.failureUnknown	Det kunne ikke behandles.
-trash.sharesBadge	Delt
+trash.sharesBadge	Havde delingslinks
 trash.sharesChooseTitle	Hvad med delingslinkene?
 trash.sharesChooseMessage#one	%lld delingslink hørte til det, du gendanner. Det har ikke virket siden sletningen.
 trash.sharesChooseMessage#other	%lld delingslinks hørte til det, du gendanner. De har ikke virket siden sletningen.
@@ -1677,6 +1700,8 @@ settings.otherAccounts#other	%lld andre konti
 browse.searchEverywhereTitle	Ikke her?
 browse.searchEverywhereSubtitle	Søg i alle mapper efter “%@”
 transfers.title	Overførsler
+transfers.cancelAllQuestion	Annullere alt, der ikke er færdigt?
+transfers.keepGoing	Fortsæt
 transfers.downloads	Downloads
 transfers.retryAllFailed	Prøv alle mislykkede igen
 textPreview.saveFailedTitle	Kunne ikke gemme

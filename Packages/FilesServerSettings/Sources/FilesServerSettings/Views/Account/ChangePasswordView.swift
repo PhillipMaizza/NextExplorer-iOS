@@ -45,8 +45,12 @@ public struct ChangePasswordView: View {
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                     LabeledField(L10n.ChangePassword.fieldNewPasswordLabel) {
                         DSSecureField(
-                            L10n.ChangePassword.fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength),
+                            L10n.ChangePassword.fieldNewPasswordLabel,
                             text: $store.newPassword.sending(\.newPasswordChanged),
+                            prompt: Text(
+                                L10n.ChangePassword
+                                    .fieldNewPasswordPrompt(CredentialRules.minimumPasswordLength)
+                            ),
                             error: newPasswordErrorText
                         )
                         .textContentType(.newPassword)

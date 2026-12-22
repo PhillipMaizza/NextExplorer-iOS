@@ -1117,7 +1117,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder Access Rules"
+            "value": "Folder access rules"
           }
         },
         "ar": {
@@ -2597,7 +2597,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apply to Subfolders"
+            "value": "Apply to subfolders"
           }
         },
         "ar": {
@@ -8887,7 +8887,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record Activity"
+            "value": "Record activity"
           }
         },
         "ar": {
@@ -9806,6 +9806,191 @@
         }
       }
     },
+    "activityLog.keptFor": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kept for %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة الاحتفاظ: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uchovává se: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gemmes i %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufbewahrung: %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διατήρηση: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se conserva %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säilytys: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservation : %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נשמר למשך %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ तक रखा जाता है"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megőrzés: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disimpan selama %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservazione: %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存期間：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "보관 기간: %@"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beholdes i %@"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewaard: %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przechowywanie: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantido durante %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantido por %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Păstrare: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Хранится: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sparas i %@"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เก็บไว้ %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saklama süresi: %@"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зберігається: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lưu trong %@"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留 %@"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保留 %@"
+          }
+        }
+      }
+    },
     "activityLog.more": {
       "extractionState": "manual",
       "localizations": {
@@ -9997,7 +10182,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activity Log"
+            "value": "Activity log"
           }
         },
         "ar": {
@@ -11101,6 +11286,376 @@
         }
       }
     },
+    "activityLog.recordingOff": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording off"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التسجيل متوقف"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznamenávání vypnuto"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrering slået fra"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufzeichnung aus"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Καταγραφή ανενεργή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro desactivado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennus pois päältä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement désactivé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרישום כבוי"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग बंद"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naplózás kikapcsolva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencatatan nonaktif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrazione disattivata"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録オフ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 꺼짐"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loggføring av"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registratie uit"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejestrowanie wyłączone"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registo desativado"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro desativado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înregistrare dezactivată"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись выключена"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loggning av"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ปิดการบันทึก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt kapalı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запис вимкнено"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tắt ghi"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录已关闭"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄已關閉"
+          }
+        }
+      }
+    },
+    "activityLog.recordingOn": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recording on"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التسجيل قيد التشغيل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaznamenávání zapnuto"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrering slået til"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aufzeichnung an"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Καταγραφή ενεργή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro activado"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tallennus päällä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrement activé"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הרישום פועל"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "रिकॉर्डिंग चालू"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naplózás bekapcsolva"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencatatan aktif"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registrazione attiva"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記録オン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기록 켜짐"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loggføring på"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registratie aan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejestrowanie włączone"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registo ativado"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro ativado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Înregistrare activată"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запись включена"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loggning på"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดการบันทึก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt açık"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запис увімкнено"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đang ghi"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "记录已开启"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "記錄已開啟"
+          }
+        }
+      }
+    },
     "activityLog.refresh": {
       "extractionState": "manual",
       "localizations": {
@@ -11477,7 +12032,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep For (days)"
+            "value": "Keep for (days)"
           }
         },
         "ar": {
@@ -13327,7 +13882,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Token"
+            "value": "Copy token"
           }
         },
         "ar": {
@@ -16657,7 +17212,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New API Token"
+            "value": "New API token"
           }
         },
         "ar": {
@@ -17946,6 +18501,191 @@
         }
       }
     },
+    "apiTokens.lengthYear": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 year"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سنة واحدة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 rok"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 år"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 Jahr"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 έτος"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 año"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 vuosi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 an"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שנה אחת"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 साल"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 év"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 tahun"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 anno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1年"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1년"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 år"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 jaar"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 rok"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ano"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ano"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 an"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 год"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 år"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 ปี"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 yıl"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 рік"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 năm"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 年"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 年"
+          }
+        }
+      }
+    },
     "apiTokens.limitReached": {
       "extractionState": "manual",
       "localizations": {
@@ -18501,13 +19241,198 @@
         }
       }
     },
+    "apiTokens.nameTooLong": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use at most %lld characters."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدم %lld حرفًا على الأكثر."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Použijte nejvýše tento počet znaků: %lld."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brug højst %lld tegn."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwende höchstens %lld Zeichen."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Χρησιμοποιήστε έως %lld χαρακτήρες."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa como máximo %lld caracteres."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Käytä enintään %lld merkkiä."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez %lld caractères au maximum."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אפשר להשתמש ב־%lld תווים לכל היותר."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ज़्यादा से ज़्यादा %lld अक्षर इस्तेमाल करें."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legfeljebb %lld karaktert használj."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gunakan paling banyak %lld karakter."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa al massimo %lld caratteri."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld文字以内にしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최대 %lld자까지 사용하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bruk høyst %lld tegn."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gebruik maximaal %lld tekens."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Użyj co najwyżej tylu znaków: %lld."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use no máximo %lld caracteres."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use no máximo %lld caracteres."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folosește cel mult %lld de caractere."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не больше %lld символов."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Använd högst %lld tecken."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ได้ไม่เกิน %lld อักขระ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla %lld karakter kullanın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не більше %lld символів."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dùng tối đa %lld ký tự."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多使用 %lld 个字符。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多使用 %lld 個字元。"
+          }
+        }
+      }
+    },
     "apiTokens.navigationTitle": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "API Tokens"
+            "value": "API tokens"
           }
         },
         "ar": {
@@ -19987,7 +20912,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rename Token"
+            "value": "Rename token"
           }
         },
         "ar": {
@@ -29792,7 +30717,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop Opening at Launch"
+            "value": "Stop opening at launch"
           }
         },
         "ar": {
@@ -34235,13 +35160,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Copy %lld Item"
+                  "value": "Copy %lld item"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Copy %lld Items"
+                  "value": "Copy %lld items"
                 }
               }
             }
@@ -34819,7 +35744,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy To"
+            "value": "Copy to"
           }
         },
         "ar": {
@@ -35932,13 +36857,13 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Move %lld Item"
+                  "value": "Move %lld item"
                 }
               },
               "other": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Move %lld Items"
+                  "value": "Move %lld items"
                 }
               }
             }
@@ -36516,7 +37441,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Move To"
+            "value": "Move to"
           }
         },
         "ar": {
@@ -41205,7 +42130,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Home Folder"
+            "value": "Home folder"
           }
         },
         "ar": {
@@ -43240,7 +44165,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New File"
+            "value": "New file"
           }
         },
         "ar": {
@@ -43980,7 +44905,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Folder"
+            "value": "New folder"
           }
         },
         "ar": {
@@ -45639,6 +46564,376 @@
         }
       }
     },
+    "browse.readyToMove": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to move"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهز للنقل"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připraveno k přesunu"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar til at flytte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit zum Bewegen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έτοιμο για μετακίνηση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo para mover"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valmis siirrettäväksi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt à déplacer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוכן להעברה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ले जाने के लिए तैयार"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Áthelyezésre kész"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap dipindahkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto da spostare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動できます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이동 준비됨"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar til å flytte"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar om te verplaatsen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe do przeniesienia"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto a mover"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para mover"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata de mutat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово к перемещению"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo att flytta"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พร้อมย้าย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taşımaya hazır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово до переміщення"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng di chuyển"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以移动"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以移動"
+          }
+        }
+      }
+    },
+    "browse.readyToPaste": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to paste"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهز للصق"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Připraveno ke vložení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar til at indsætte"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit zum Einsetzen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Έτοιμο για επικόλληση"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo para pegar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valmis liitettäväksi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt à coller"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "מוכן להדבקה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "पेस्ट के लिए तैयार"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beillesztésre kész"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap ditempel"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto da incollare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペーストできます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "붙여넣기 준비됨"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klar til å lime inn"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar om te plakken"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe do wklejenia"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto a colar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para colar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gata de lipit"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово к вставке"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redo att klistra in"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "พร้อมวาง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıştırmaya hazır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово до вставлення"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng dán"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以粘贴"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以貼上"
+          }
+        }
+      }
+    },
     "browse.renameLabel": {
       "extractionState": "manual",
       "localizations": {
@@ -46385,7 +47680,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This Folder"
+            "value": "This folder"
           }
         },
         "ar": {
@@ -47489,187 +48784,187 @@
         }
       }
     },
-    "browse.searchFoundInLine": {
+    "browse.searchInFolder": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Found in line %1$lld: “%2$@”"
+            "value": "In %@"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "وُجد في السطر %1$lld: «%2$@»"
+            "value": "في %@"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nalezeno na řádku %1$lld: „%2$@“"
+            "value": "Ve složce %@"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fundet i linje %1$lld: “%2$@”"
+            "value": "I %@"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gefunden in Zeile %1$lld: „%2$@“"
+            "value": "In %@"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Βρέθηκε στη γραμμή %1$lld: «%2$@»"
+            "value": "Στον φάκελο %@"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encontrado en la línea %1$lld: “%2$@”"
+            "value": "En %@"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Löytyi riviltä %1$lld: ”%2$@”"
+            "value": "Kansiossa %@"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trouvé à la ligne %1$lld : « %2$@ »"
+            "value": "Dans %@"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "נמצא בשורה %1$lld: „%2$@”"
+            "value": "בתיקייה %@"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "लाइन %1$lld में मिला: “%2$@”"
+            "value": "%@ में"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Találat a(z) %1$lld. sorban: „%2$@”"
+            "value": "Hely: %@"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ditemukan di baris %1$lld: “%2$@”"
+            "value": "Di %@"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trovato alla riga %1$lld: “%2$@”"
+            "value": "In %@"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld行目に一致：「%2$@」"
+            "value": "%@ 内"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld행에서 찾음: “%2$@”"
+            "value": "%@ 폴더"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Funnet på linje %1$lld: «%2$@»"
+            "value": "I %@"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gevonden in regel %1$lld: ‘%2$@’"
+            "value": "In %@"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Znaleziono w wierszu %1$lld: „%2$@”"
+            "value": "W folderze %@"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encontrado na linha %1$lld: “%2$@”"
+            "value": "Em %@"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Encontrado na linha %1$lld: “%2$@”"
+            "value": "Em %@"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Găsit pe linia %1$lld: „%2$@”"
+            "value": "În %@"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Найдено в строке %1$lld: «%2$@»"
+            "value": "В папке %@"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hittades på rad %1$lld: ”%2$@”"
+            "value": "I %@"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "พบในบรรทัด %1$lld: “%2$@”"
+            "value": "ใน %@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld. satırda bulundu: “%2$@”"
+            "value": "Konum: %@"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Знайдено в рядку %1$lld: «%2$@»"
+            "value": "У папці %@"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tìm thấy ở dòng %1$lld: “%2$@”"
+            "value": "Trong %@"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "在第 %1$lld 行找到：“%2$@”"
+            "value": "位于 %@"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "在第 %1$lld 行找到：「%2$@」"
+            "value": "位於 %@"
           }
         }
       }
@@ -47865,7 +49160,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No Result Selected"
+            "value": "No result selected"
           }
         },
         "ar": {
@@ -48040,6 +49335,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "未選擇結果"
+          }
+        }
+      }
+    },
+    "browse.searchLineSnippet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "line %1$lld: “%2$@”"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السطر %1$lld: «%2$@»"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "řádek %1$lld: „%2$@“"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linje %1$lld: “%2$@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeile %1$lld: „%2$@“"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "γραμμή %1$lld: «%2$@»"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "línea %1$lld: “%2$@”"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rivi %1$lld: ”%2$@”"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ligne %1$lld : « %2$@ »"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "שורה %1$lld: „%2$@”"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "लाइन %1$lld: “%2$@”"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. sor: „%2$@”"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "baris %1$lld: “%2$@”"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "riga %1$lld: “%2$@”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld行目：「%2$@」"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld행: “%2$@”"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linje %1$lld: «%2$@»"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "regel %1$lld: ‘%2$@’"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wiersz %1$lld: „%2$@”"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linha %1$lld: “%2$@”"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linha %1$lld: “%2$@”"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "linia %1$lld: „%2$@”"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "строка %1$lld: «%2$@»"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rad %1$lld: ”%2$@”"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "บรรทัด %1$lld: “%2$@”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld. satır: “%2$@”"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "рядок %1$lld: «%2$@»"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dòng %1$lld: “%2$@”"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 行：“%2$@”"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$lld 行：「%2$@」"
           }
         }
       }
@@ -48235,7 +49715,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name and Contents"
+            "value": "Name and contents"
           }
         },
         "ar": {
@@ -49715,7 +51195,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show in Enclosing Folder"
+            "value": "Show in enclosing folder"
           }
         },
         "ar": {
@@ -54883,7 +56363,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Password"
+            "value": "Add password"
           }
         },
         "ar": {
@@ -55068,7 +56548,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Password"
+            "value": "Add password"
           }
         },
         "ar": {
@@ -55808,7 +57288,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Confirm New Password"
+            "value": "Confirm new password"
           }
         },
         "ar": {
@@ -55993,7 +57473,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Current Password"
+            "value": "Current password"
           }
         },
         "ar": {
@@ -56178,7 +57658,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Password"
+            "value": "New password"
           }
         },
         "ar": {
@@ -56733,7 +58213,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Password"
+            "value": "Change password"
           }
         },
         "ar": {
@@ -57658,7 +59138,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose File"
+            "value": "Choose file"
           }
         },
         "ar": {
@@ -60618,7 +62098,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Password"
+            "value": "File password"
           }
         },
         "ar": {
@@ -61728,7 +63208,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Replace Certificate"
+            "value": "Replace certificate"
           }
         },
         "ar": {
@@ -62098,7 +63578,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Client Certificate"
+            "value": "Client certificate"
           }
         },
         "ar": {
@@ -66538,7 +68018,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "More Info"
+            "value": "More info"
           }
         },
         "ar": {
@@ -69498,7 +70978,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld Selected"
+            "value": "%lld selected"
           }
         },
         "ar": {
@@ -74863,7 +76343,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share Link"
+            "value": "Share link"
           }
         },
         "ar": {
@@ -76343,7 +77823,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create Share Link"
+            "value": "Create share link"
           }
         },
         "ar": {
@@ -76528,7 +78008,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share Created"
+            "value": "Share created"
           }
         },
         "ar": {
@@ -80783,7 +82263,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Queue"
+            "value": "Download queue"
           }
         },
         "ar": {
@@ -86148,7 +87628,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Share Link"
+            "value": "Edit share link"
           }
         },
         "ar": {
@@ -90403,7 +91883,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide Details"
+            "value": "Hide details"
           }
         },
         "ar": {
@@ -97618,7 +99098,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Details"
+            "value": "Show details"
           }
         },
         "ar": {
@@ -100763,7 +102243,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in again with Add Account."
+            "value": "Sign in again with Add account."
           }
         },
         "ar": {
@@ -106683,7 +108163,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Favorite"
+            "value": "Edit favorite"
           }
         },
         "ar": {
@@ -107241,7 +108721,7 @@
               "one": {
                 "stringUnit": {
                   "state": "translated",
-                  "value": "Remove %lld Favorite?"
+                  "value": "Remove %lld favorite?"
                 }
               },
               "other": {
@@ -113375,7 +114855,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show in Folder"
+            "value": "Show in folder"
           }
         },
         "ar": {
@@ -113745,7 +115225,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rename Version"
+            "value": "Rename version"
           }
         },
         "ar": {
@@ -115595,7 +117075,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Created"
+            "value": "Date created"
           }
         },
         "ar": {
@@ -115780,7 +117260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Modified"
+            "value": "Date modified"
           }
         },
         "ar": {
@@ -115965,7 +117445,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Taken"
+            "value": "Date taken"
           }
         },
         "ar": {
@@ -118370,7 +119850,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Total Size"
+            "value": "Total size"
           }
         },
         "ar": {
@@ -118925,7 +120405,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server Disk"
+            "value": "Server disk"
           }
         },
         "ar": {
@@ -122070,7 +123550,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Stop Keeping This Version"
+            "value": "Stop keeping this version"
           }
         },
         "ar": {
@@ -122810,7 +124290,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All Types"
+            "value": "All types"
           }
         },
         "ar": {
@@ -124475,7 +125955,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Additional Exclusions"
+            "value": "Additional exclusions"
           }
         },
         "ar": {
@@ -124845,7 +126325,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Environment Exclusions"
+            "value": "Environment exclusions"
           }
         },
         "ar": {
@@ -125770,7 +127250,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder Sizes"
+            "value": "Folder sizes"
           }
         },
         "ar": {
@@ -126325,7 +127805,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Measure Folder Sizes"
+            "value": "Measure folder sizes"
           }
         },
         "ar": {
@@ -129840,7 +131320,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "System Default"
+            "value": "System default"
           }
         },
         "ar": {
@@ -130210,7 +131690,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Source Licenses"
+            "value": "Open source licenses"
           }
         },
         "ar": {
@@ -130580,7 +132060,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Select or Add Account"
+            "value": "Select or add account"
           }
         },
         "ar": {
@@ -132060,7 +133540,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Certificate"
+            "value": "Add certificate"
           }
         },
         "ar": {
@@ -138350,7 +139830,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hide Password"
+            "value": "Hide password"
           }
         },
         "ar": {
@@ -143900,7 +145380,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Password"
+            "value": "Show password"
           }
         },
         "ar": {
@@ -144825,7 +146305,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign In"
+            "value": "Sign in"
           }
         },
         "ar": {
@@ -145750,7 +147230,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trust and Continue"
+            "value": "Trust and continue"
           }
         },
         "ar": {
@@ -150745,7 +152225,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio Track"
+            "value": "Audio track"
           }
         },
         "ar": {
@@ -151485,7 +152965,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Speed"
+            "value": "Playback speed"
           }
         },
         "ar": {
@@ -151670,7 +153150,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Playback Position"
+            "value": "Playback position"
           }
         },
         "ar": {
@@ -152040,7 +153520,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back 10 Seconds"
+            "value": "Back 10 seconds"
           }
         },
         "ar": {
@@ -152225,7 +153705,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Forward 10 Seconds"
+            "value": "Forward 10 seconds"
           }
         },
         "ar": {
@@ -152780,7 +154260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Audio and Subtitles"
+            "value": "Audio and subtitles"
           }
         },
         "ar": {
@@ -158515,7 +159995,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "View Only"
+            "value": "View only"
           }
         },
         "ar": {
@@ -160735,7 +162215,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play Downloaded Copies"
+            "value": "Play downloaded copies"
           }
         },
         "ar": {
@@ -162215,7 +163695,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove “%@” from Available Offline?"
+            "value": "Remove “%@” from available Offline?"
           }
         },
         "ar": {
@@ -162400,7 +163880,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove %lld items from Available Offline?"
+            "value": "Remove %lld items from available Offline?"
           }
         },
         "ar": {
@@ -164250,7 +165730,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Estimated Download"
+            "value": "Estimated download"
           }
         },
         "ar": {
@@ -164990,7 +166470,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Download Files for Offline Use"
+            "value": "Download files for Offline use"
           }
         },
         "ar": {
@@ -171650,7 +173130,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save Photo"
+            "value": "Save photo"
           }
         },
         "ar": {
@@ -171835,7 +173315,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save to Device"
+            "value": "Save to device"
           }
         },
         "ar": {
@@ -172020,7 +173500,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Save Video"
+            "value": "Save video"
           }
         },
         "ar": {
@@ -173500,7 +174980,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Require Sign In"
+            "value": "Require sign in"
           }
         },
         "ar": {
@@ -174240,7 +175720,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Require Sign In"
+            "value": "Require sign in"
           }
         },
         "ar": {
@@ -175720,7 +177200,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Additional Exclusions"
+            "value": "Additional exclusions"
           }
         },
         "ar": {
@@ -176090,7 +177570,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Environment Exclusions"
+            "value": "Environment exclusions"
           }
         },
         "ar": {
@@ -176460,7 +177940,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Index"
+            "value": "Search index"
           }
         },
         "ar": {
@@ -177015,7 +178495,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep a Search Index"
+            "value": "Keep a search index"
           }
         },
         "ar": {
@@ -178865,7 +180345,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Slide to Select"
+            "value": "Slide to select"
           }
         },
         "ar": {
@@ -179235,7 +180715,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Camera Access Off"
+            "value": "Camera access off"
           }
         },
         "ar": {
@@ -180160,7 +181640,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server Name"
+            "value": "Server name"
           }
         },
         "ar": {
@@ -180530,7 +182010,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Take Photo"
+            "value": "Take photo"
           }
         },
         "ar": {
@@ -182750,7 +184230,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server Tools"
+            "value": "Server tools"
           }
         },
         "ar": {
@@ -184600,7 +186080,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Account"
+            "value": "Add account"
           }
         },
         "ar": {
@@ -184785,7 +186265,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Access and Recovery"
+            "value": "Access and recovery"
           }
         },
         "ar": {
@@ -185525,7 +187005,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Name and Logo"
+            "value": "Name and logo"
           }
         },
         "ar": {
@@ -186450,7 +187930,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Client Certificate"
+            "value": "Client certificate"
           }
         },
         "ar": {
@@ -187745,7 +189225,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Format"
+            "value": "Date format"
           }
         },
         "ar": {
@@ -187930,7 +189410,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Time"
+            "value": "Show time"
           }
         },
         "ar": {
@@ -188300,7 +189780,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Lists"
+            "value": "File lists"
           }
         },
         "ar": {
@@ -189780,7 +191260,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Top Level"
+            "value": "Top level"
           }
         },
         "ar": {
@@ -191477,7 +192957,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Folder Access Rules"
+            "value": "Folder access rules"
           }
         },
         "ar": {
@@ -191662,7 +193142,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add Password"
+            "value": "Add password"
           }
         },
         "ar": {
@@ -192217,7 +193697,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change Password"
+            "value": "Change password"
           }
         },
         "ar": {
@@ -192587,7 +194067,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Format"
+            "value": "Date format"
           }
         },
         "ar": {
@@ -192772,7 +194252,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default Sort"
+            "value": "Default sort"
           }
         },
         "ar": {
@@ -193142,7 +194622,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Source Licenses"
+            "value": "Open source licenses"
           }
         },
         "ar": {
@@ -193327,7 +194807,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opens at Launch"
+            "value": "Opens at launch"
           }
         },
         "ar": {
@@ -193512,7 +194992,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Privacy Policy"
+            "value": "Privacy policy"
           }
         },
         "ar": {
@@ -193882,7 +195362,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove All Downloads"
+            "value": "Remove all Downloads"
           }
         },
         "ar": {
@@ -194067,7 +195547,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Require Sign In"
+            "value": "Require sign in"
           }
         },
         "ar": {
@@ -194622,7 +196102,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Help & Support"
+            "value": "Help & support"
           }
         },
         "ar": {
@@ -194807,7 +196287,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Terms of Use"
+            "value": "Terms of use"
           }
         },
         "ar": {
@@ -194992,7 +196472,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Thumbnail Size"
+            "value": "Thumbnail size"
           }
         },
         "ar": {
@@ -195362,7 +196842,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Management"
+            "value": "User management"
           }
         },
         "ar": {
@@ -197767,7 +199247,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Server Storage"
+            "value": "Server storage"
           }
         },
         "ar": {
@@ -201276,6 +202756,191 @@
         }
       }
     },
+    "settings.signOutFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't sign out right now. Please try again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تسجيل الخروج الآن. يُرجى المحاولة مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teď se nelze odhlásit. Zkuste to prosím znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kunne ikke logges ud lige nu. Prøv igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abmelden ist gerade nicht möglich. Bitte versuche es erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ήταν δυνατή η αποσύνδεση αυτήν τη στιγμή. Δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cerrar la sesión en este momento. Inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uloskirjautuminen ei onnistunut juuri nyt. Yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de se déconnecter pour le moment. Veuillez réessayer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להתנתק כרגע. נסו שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी साइन आउट नहीं हो सका. कृपया फिर से कोशिश करें."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most nem sikerült kijelentkezni. Próbálja újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat keluar saat ini. Coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile uscire in questo momento. Riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在サインアウトできません。もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 로그아웃할 수 없습니다. 다시 시도해 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke logge ut akkurat nå. Prøv igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uitloggen is nu niet gelukt. Probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się teraz wylogować. Spróbuj ponownie."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível terminar a sessão agora. Tente novamente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível sair agora. Tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deconectarea nu a reușit acum. Încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас не удалось выйти. Попробуйте ещё раз."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att logga ut just nu. Försök igen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถออกจากระบบได้ในขณะนี้ โปรดลองอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda çıkış yapılamadı. Lütfen tekrar deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зараз не вдалося вийти. Спробуйте ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể đăng xuất lúc này. Vui lòng thử lại."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法退出登录，请重试。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前無法登出，請再試一次。"
+          }
+        }
+      }
+    },
     "settings.signOutMessage": {
       "extractionState": "manual",
       "localizations": {
@@ -201461,198 +203126,13 @@
         }
       }
     },
-    "settings.signOutOfAccount": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign Out of %@"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تسجيل الخروج من %@"
-          }
-        },
-        "cs": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odhlásit %@"
-          }
-        },
-        "da": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log %@ ud"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ abmelden"
-          }
-        },
-        "el": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Αποσύνδεση του %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cerrar sesión de %@"
-          }
-        },
-        "fi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kirjaa ulos %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Déconnecter %@"
-          }
-        },
-        "he": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "התנתקות מ־%@"
-          }
-        },
-        "hi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ से साइन आउट करें"
-          }
-        },
-        "hu": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ kijelentkeztetése"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keluar dari %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esci da %@"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ からサインアウト"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ 로그아웃"
-          }
-        },
-        "nb": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logg ut %@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ afmelden"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wyloguj %@"
-          }
-        },
-        "pt": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terminar sessão de %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sair de %@"
-          }
-        },
-        "ro": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deconectează %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выйти из %@"
-          }
-        },
-        "sv": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Logga ut %@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ออกจากระบบ %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ oturumunu kapat"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вийти з %@"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đăng xuất %@"
-          }
-        },
-        "zh-CN": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "退出 %@"
-          }
-        },
-        "zh-TW": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "登出 %@"
-          }
-        }
-      }
-    },
     "settings.signingOut": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Signing Out…"
+            "value": "Signing out…"
           }
         },
         "ar": {
@@ -202941,6 +204421,191 @@
         }
       }
     },
+    "settings.switchFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't switch accounts right now. Please try again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تبديل الحساب الآن. يُرجى المحاولة مرة أخرى."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Účet teď nelze přepnout. Zkuste to prosím znovu."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontoen kunne ikke skiftes lige nu. Prøv igen."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Account kann gerade nicht gewechselt werden. Bitte versuche es erneut."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ήταν δυνατή η εναλλαγή λογαριασμού αυτήν τη στιγμή. Δοκιμάστε ξανά."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cambiar de cuenta en este momento. Inténtalo de nuevo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilin vaihtaminen ei onnistunut juuri nyt. Yritä uudelleen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de changer de compte pour le moment. Veuillez réessayer."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן להחליף חשבון כרגע. נסו שוב."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "अभी खाता नहीं बदला जा सका. कृपया फिर से कोशिश करें."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most nem sikerült fiókot váltani. Próbálja újra."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat beralih akun saat ini. Coba lagi."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile cambiare account in questo momento. Riprova."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在アカウントを切り替えられません。もう一度お試しください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지금은 계정을 전환할 수 없습니다. 다시 시도해 주세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke bytte konto akkurat nå. Prøv igjen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wisselen van account is nu niet gelukt. Probeer het opnieuw."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie udało się teraz przełączyć konta. Spróbuj ponownie."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível mudar de conta agora. Tente novamente."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível trocar de conta agora. Tente novamente."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schimbarea contului nu a reușit acum. Încearcă din nou."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас не удалось сменить аккаунт. Попробуйте ещё раз."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att byta konto just nu. Försök igen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถสลับบัญชีได้ในขณะนี้ โปรดลองอีกครั้ง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda hesap değiştirilemedi. Lütfen tekrar deneyin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зараз не вдалося змінити обліковий запис. Спробуйте ще раз."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể chuyển tài khoản lúc này. Vui lòng thử lại."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂时无法切换账户，请重试。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前無法切換帳戶，請再試一次。"
+          }
+        }
+      }
+    },
     "settings.toggleHaptics": {
       "extractionState": "manual",
       "localizations": {
@@ -203132,7 +204797,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep Items After Paste"
+            "value": "Keep items after paste"
           }
         },
         "ar": {
@@ -203502,7 +205167,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Office Files in ONLYOFFICE"
+            "value": "Edit Office files in ONLYOFFICE"
           }
         },
         "ar": {
@@ -203872,7 +205537,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Render HTML Pages"
+            "value": "Render HTML pages"
           }
         },
         "ar": {
@@ -204242,7 +205907,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Extension When Renaming"
+            "value": "Show extension when renaming"
           }
         },
         "ar": {
@@ -204797,7 +206462,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Filename Extensions"
+            "value": "Show filename extensions"
           }
         },
         "ar": {
@@ -204982,7 +206647,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Hidden Files"
+            "value": "Show hidden files"
           }
         },
         "ar": {
@@ -205167,7 +206832,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Tab Labels"
+            "value": "Show tab labels"
           }
         },
         "ar": {
@@ -205352,7 +207017,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Thumbnails"
+            "value": "Show thumbnails"
           }
         },
         "ar": {
@@ -205722,7 +207387,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Default Folder"
+            "value": "Default folder"
           }
         },
         "ar": {
@@ -205907,7 +207572,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ask Each Time"
+            "value": "Ask each time"
           }
         },
         "ar": {
@@ -206092,7 +207757,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Photos and files you share to NextExplorer from other apps start in this folder. With Upload Without Asking on, they upload straight there."
+            "value": "Photos and files you share to NextExplorer from other apps start in this folder. With Upload without asking on, they upload straight there."
           }
         },
         "ar": {
@@ -206462,7 +208127,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload Without Asking"
+            "value": "Upload without asking"
           }
         },
         "ar": {
@@ -215751,7 +217416,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Name"
+            "value": "File name"
           }
         },
         "ar": {
@@ -215936,7 +217601,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Names"
+            "value": "File names"
           }
         },
         "ar": {
@@ -218743,7 +220408,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retry Failed Files"
+            "value": "Retry failed files"
           }
         },
         "ar": {
@@ -220593,7 +222258,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload Ready Files"
+            "value": "Upload ready files"
           }
         },
         "ar": {
@@ -223585,7 +225250,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delete Link"
+            "value": "Delete link"
           }
         },
         "ar": {
@@ -229754,7 +231419,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Link Expires"
+            "value": "Link expires"
           }
         },
         "ar": {
@@ -236478,7 +238143,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared with Me"
+            "value": "Shared with me"
           }
         },
         "ar": {
@@ -236663,7 +238328,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Less"
+            "value": "Show less"
           }
         },
         "ar": {
@@ -236848,7 +238513,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show More"
+            "value": "Show more"
           }
         },
         "ar": {
@@ -237958,7 +239623,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Added"
+            "value": "Date added"
           }
         },
         "ar": {
@@ -238143,7 +239808,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Date Modified"
+            "value": "Date modified"
           }
         },
         "ar": {
@@ -239253,7 +240918,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sort By"
+            "value": "Sort by"
           }
         },
         "ar": {
@@ -241288,181 +242953,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overwrite"
+            "value": "Keep my version"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "استبدال"
+            "value": "الاحتفاظ بنسختي"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Přepsat"
+            "value": "Ponechat moji verzi"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overskriv"
+            "value": "Behold min version"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Überschreiben"
+            "value": "Meine Version behalten"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Αντικατάσταση"
+            "value": "Διατήρηση της έκδοσής μου"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sobrescribir"
+            "value": "Conservar mi versión"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Korvaa"
+            "value": "Säilytä oma versioni"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Écraser"
+            "value": "Garder ma version"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "דריסה"
+            "value": "לשמור את הגרסה שלי"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "ओवरराइट करें"
+            "value": "मेरा संस्करण रखें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Felülírás"
+            "value": "Saját verzió megtartása"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Timpa"
+            "value": "Simpan versi saya"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sovrascrivi"
+            "value": "Mantieni la mia versione"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "上書き"
+            "value": "自分のバージョンを残す"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "덮어쓰기"
+            "value": "내 버전 유지"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overskriv"
+            "value": "Behold min versjon"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overschrijven"
+            "value": "Mijn versie behouden"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nadpisz"
+            "value": "Zachowaj moją wersję"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir"
+            "value": "Manter a minha versão"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Substituir"
+            "value": "Manter minha versão"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Suprascrie"
+            "value": "Păstrează versiunea mea"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезаписать"
+            "value": "Оставить мою версию"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Skriv över"
+            "value": "Behåll min version"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เขียนทับ"
+            "value": "เก็บเวอร์ชันของฉัน"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Üzerine Yaz"
+            "value": "Benim sürümümü koru"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезаписати"
+            "value": "Залишити мою версію"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ghi đè"
+            "value": "Giữ phiên bản của tôi"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "覆盖"
+            "value": "保留我的版本"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "覆寫"
+            "value": "保留我的版本"
           }
         }
       }
@@ -241473,181 +243138,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reload"
+            "value": "Discard my edits and reload"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "إعادة التحميل"
+            "value": "تجاهل تعديلاتي وإعادة التحميل"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Znovu načíst"
+            "value": "Zahodit mé úpravy a načíst znovu"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Genindlæs"
+            "value": "Kassér mine ændringer og genindlæs"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neu laden"
+            "value": "Meine Änderungen verwerfen und neu laden"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Επαναφόρτωση"
+            "value": "Απόρριψη αλλαγών μου και επαναφόρτωση"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recargar"
+            "value": "Descartar mis cambios y recargar"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lataa uudelleen"
+            "value": "Hylkää muutokseni ja lataa uudelleen"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recharger"
+            "value": "Abandonner mes modifications et recharger"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "טעינה מחדש"
+            "value": "לבטל את השינויים שלי ולטעון מחדש"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "फिर से लोड करें"
+            "value": "मेरे बदलाव हटाकर फिर से लोड करें"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Újratöltés"
+            "value": "Módosításaim elvetése és újratöltés"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Muat Ulang"
+            "value": "Buang perubahan saya dan muat ulang"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ricarica"
+            "value": "Scarta le mie modifiche e ricarica"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "再読み込み"
+            "value": "編集内容を破棄して再読み込み"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "다시 불러오기"
+            "value": "내 편집을 버리고 다시 불러오기"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last inn på nytt"
+            "value": "Forkast endringene mine og last på nytt"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Opnieuw laden"
+            "value": "Mijn wijzigingen weggooien en opnieuw laden"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Wczytaj ponownie"
+            "value": "Odrzuć moje zmiany i wczytaj ponownie"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recarregar"
+            "value": "Descartar as minhas alterações e recarregar"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Recarregar"
+            "value": "Descartar minhas alterações e recarregar"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reîncarcă"
+            "value": "Renunță la modificările mele și reîncarcă"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезагрузить"
+            "value": "Отменить мои правки и загрузить заново"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Läs in igen"
+            "value": "Kasta mina ändringar och läs in igen"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "โหลดใหม่"
+            "value": "ทิ้งการแก้ไขของฉันแล้วโหลดใหม่"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeniden Yükle"
+            "value": "Düzenlemelerimi at ve yeniden yükle"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Перезавантажити"
+            "value": "Скасувати мої правки й завантажити знову"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tải lại"
+            "value": "Bỏ chỉnh sửa của tôi và tải lại"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新载入"
+            "value": "放弃我的修改并重新载入"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新載入"
+            "value": "放棄我的修改並重新載入"
           }
         }
       }
@@ -243508,7 +245173,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Generate Thumbnails"
+            "value": "Generate thumbnails"
           }
         },
         "ar": {
@@ -246468,7 +248133,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Most Popular"
+            "value": "Most popular"
           }
         },
         "ar": {
@@ -247757,6 +249422,191 @@
         }
       }
     },
+    "transfers.cancelAllQuestion": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel everything that is not finished?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء كل ما لم يكتمل؟"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zrušit vše, co není hotové?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullere alt, der ikke er færdigt?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles abbrechen, was nicht fertig ist?"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ακύρωση όσων δεν έχουν ολοκληρωθεί;"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cancelar todo lo que no ha terminado?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perutaanko kaikki keskeneräinen?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler tout ce qui n’est pas terminé ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לבטל את כל מה שלא הסתיים?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जो पूरा नहीं हुआ, वह सब रद्द करें?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megszakítod mindazt, ami nincs kész?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Batalkan semua yang belum selesai?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annullare tutto ciò che non è finito?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未完了のものをすべてキャンセルしますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "완료되지 않은 항목을 모두 취소할까요?"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryte alt som ikke er ferdig?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles annuleren wat nog niet klaar is?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulować wszystko, co nie jest gotowe?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar tudo o que não terminou?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar tudo o que não terminou?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anulezi tot ce nu s-a terminat?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить всё, что не завершено?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avbryta allt som inte är klart?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ยกเลิกทุกอย่างที่ยังไม่เสร็จหรือไม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmeyen her şey iptal edilsin mi?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скасувати все, що не завершено?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hủy mọi thứ chưa hoàn tất?"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消所有未完成的项目？"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消所有未完成的項目？"
+          }
+        }
+      }
+    },
     "transfers.downloads": {
       "extractionState": "manual",
       "localizations": {
@@ -247938,6 +249788,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "下載"
+          }
+        }
+      }
+    },
+    "transfers.keepGoing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep going"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokračovat"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsæt"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiterlaufen lassen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Συνέχεια"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jatka"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "להמשיך"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जारी रखें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folytatás"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanjutkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continua"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "続ける"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "계속하기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsett"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doorgaan"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontynuuj"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuă"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продолжить"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsätt"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ดำเนินต่อ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam et"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Продовжити"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tiếp tục"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續"
           }
         }
       }
@@ -248318,7 +250353,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deleted By"
+            "value": "Deleted by"
           }
         },
         "ar": {
@@ -248503,7 +250538,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deleted On"
+            "value": "Deleted on"
           }
         },
         "ar": {
@@ -248688,7 +250723,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Original Location"
+            "value": "Original location"
           }
         },
         "ar": {
@@ -249639,6 +251674,191 @@
         }
       }
     },
+    "trash.confirmDeleteNamed": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” will be removed for good. This cannot be undone."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتم إزالة ⁨“%@”⁩ نهائيًا. لا يمكن التراجع عن ذلك."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ bude trvale odstraněno. Tuto akci nelze vrátit zpět."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” fjernes for altid. Dette kan ikke fortrydes."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το «%@» θα αφαιρεθεί οριστικά. Αυτό δεν μπορεί να αναιρεθεί."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” se eliminará para siempre. Esta acción no se puede deshacer."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” poistetaan pysyvästi. Tätä ei voi kumota."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » sera supprimé pour de bon. Cette action est irréversible."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” יוסר לצמיתות. לא ניתן לבטל פעולה זו."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” हमेशा के लिए हटा दिया जाएगा. इसे पूर्ववत नहीं किया जा सकता."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” végleg törlődik. Ez nem vonható vissza."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” akan dihapus selamanya. Tindakan ini tidak dapat diurungkan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” verrà rimosso per sempre. L'operazione non può essere annullata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”は完全に削除されます。この操作は取り消せません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”이(가) 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» fjernes for godt. Dette kan ikke angres."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” zostanie trwale usunięte. Tej czynności nie można cofnąć."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” será removido para sempre. Isto não pode ser anulado."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” será removido para sempre. Isso não pode ser desfeito."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” va fi eliminat definitiv. Acțiunea nu poate fi anulată."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» будет удалён навсегда. Это действие нельзя отменить."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” tas bort för gott. Detta kan inte ångras."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” จะถูกลบอย่างถาวร ไม่สามารถเลิกทำได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” kalıcı olarak kaldırılacak. Bu işlem geri alınamaz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» буде видалено назавжди. Цю дію не можна скасувати."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”将被永久移除。此操作无法撤销。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」將被永久移除。此動作無法還原。"
+          }
+        }
+      }
+    },
     "trash.confirmDeleteTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -250190,6 +252410,376 @@
           "stringUnit": {
             "state": "translated",
             "value": "清空資源回收筒？"
+          }
+        }
+      }
+    },
+    "trash.confirmForgetMessage": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” leaves the trash list. You can't restore it afterwards, even if its volume comes back."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستتم إزالة ⁨“%@”⁩ من قائمة سلة المهملات. لن تتمكن من استعادته بعد ذلك، حتى لو عادت وحدة التخزين."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ zmizí ze seznamu koše. Potom už položku nepůjde obnovit, ani když se její svazek vrátí."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” fjernes fra papirkurvens liste. Du kan ikke gendanne det bagefter, heller ikke hvis drevet kommer tilbage."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ verschwindet aus der Papierkorbliste. Danach lässt es sich nicht wiederherstellen, auch wenn das Volume zurückkommt."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Το «%@» αφαιρείται από τη λίστα του κάδου. Δεν θα μπορείτε να το επαναφέρετε μετά, ακόμη κι αν επιστρέψει ο τόμος του."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” desaparece de la lista de la papelera. Después no podrás restaurarlo, aunque vuelva su volumen."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” poistuu roskakorin luettelosta. Et voi palauttaa sitä sen jälkeen, vaikka sen taltio palaisi."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » disparaît de la liste de la corbeille. Vous ne pourrez plus le restaurer, même si son volume revient."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” יוסר מרשימת האשפה. לא ניתן יהיה לשחזר אותו לאחר מכן, גם אם אמצעי האחסון יחזור."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” ट्रैश सूची से हट जाएगा. इसके बाद इसे बहाल नहीं किया जा सकेगा, भले ही इसका वॉल्यूम वापस आ जाए."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A(z) „%@” lekerül a kuka listájáról. Utána nem állítható vissza, akkor sem, ha a kötete visszatér."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” hilang dari daftar sampah. Setelah itu tidak dapat dipulihkan, meskipun volumenya kembali."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” scompare dall'elenco del cestino. Dopo non potrai ripristinarlo, anche se il suo volume torna disponibile."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”はゴミ箱のリストから消えます。ボリュームが戻っても、あとから復元することはできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”이(가) 휴지통 목록에서 사라집니다. 볼륨이 다시 연결되어도 이후에는 복원할 수 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» fjernes fra papirkurvlisten. Du kan ikke gjenopprette det etterpå, selv om volumet kommer tilbake."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘%@’ verdwijnt uit de prullenmandlijst. Daarna kun je het niet meer herstellen, ook niet als het volume terugkomt."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” zniknie z listy kosza. Potem nie będzie można go przywrócić, nawet jeśli wolumin wróci."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sai da lista do lixo. Depois não será possível restaurá-lo, mesmo que o volume volte."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sai da lista da lixeira. Depois não será possível restaurá-lo, mesmo que o volume volte."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@” dispare din lista coșului de gunoi. După aceea nu îl mai poți restaura, chiar dacă volumul revine."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» исчезнет из списка корзины. После этого восстановить его нельзя, даже если том вернётся."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "”%@” försvinner från papperskorgens lista. Du kan inte återställa det efteråt, även om volymen kommer tillbaka."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” จะหายไปจากรายการถังขยะ หลังจากนั้นจะกู้คืนไม่ได้ แม้โวลุ่มจะกลับมา"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” çöp sepeti listesinden kaldırılır. Birimi geri gelse bile sonrasında geri yükleyemezsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«%@» зникне зі списку кошика. Після цього його не можна буде відновити, навіть якщо том повернеться."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” sẽ biến mất khỏi danh sách thùng rác. Sau đó bạn không thể khôi phục, kể cả khi ổ đĩa có lại."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”将从废纸篓列表中移除。此后即使其宗卷恢复，也无法还原。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「%@」會從垃圾桶列表中移除。之後即使其卷宗恢復，也無法還原。"
+          }
+        }
+      }
+    },
+    "trash.confirmForgetTitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget this item?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد نسيان هذا العنصر؟"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapomenout tuto položku?"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glem dette element?"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Objekt vergessen?"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Να ξεχαστεί αυτό το στοιχείο;"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Olvidar este elemento?"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unohdetaanko tämä kohde?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oublier cet élément ?"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לשכוח את הפריט הזה?"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह आइटम भूलें?"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elfelejti ezt az elemet?"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lupakan item ini?"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimenticare questo elemento?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この項目の記録を消去しますか？"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 항목을 잊을까요?"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glemme dette elementet?"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dit onderdeel vergeten?"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapomnieć ten element?"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer este item?"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esquecer este item?"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uiți acest element?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забыть этот объект?"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glömma det här objektet?"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลืมรายการนี้หรือไม่"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu öğe unutulsun mu?"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Забути цей об’єкт?"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bỏ qua mục này?"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "忘记此项目？"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要忘記此項目嗎？"
           }
         }
       }
@@ -253652,6 +256242,191 @@
         }
       }
     },
+    "trash.deletedThroughShareLink": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted through a share link"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حُذف عبر رابط مشاركة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smazáno přes odkaz ke sdílení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slettet via et delingslink"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Über einen Freigabelink gelöscht"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Διαγράφηκε μέσω συνδέσμου κοινής χρήσης"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminado desde un enlace compartido"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poistettu jakolinkin kautta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimé via un lien de partage"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נמחק דרך קישור שיתוף"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "शेयर लिंक से हटाया गया"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megosztási hivatkozáson át törölve"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dihapus lewat tautan berbagi"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminato tramite un link di condivisione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有リンクから削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "공유 링크를 통해 삭제됨"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slettet via en delingslenke"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verwijderd via een deellink"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usunięto przez link udostępniania"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagado através de uma ligação de partilha"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apagado por um link compartilhado"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Șters printr-un link de partajare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалено по ссылке общего доступа"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Raderad via en delningslänk"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ลบผ่านลิงก์แชร์"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşım bağlantısıyla silindi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Видалено через посилання спільного доступу"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã xóa qua liên kết chia sẻ"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过共享链接删除"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過共享連結刪除"
+          }
+        }
+      }
+    },
     "trash.disabledNotice": {
       "extractionState": "manual",
       "localizations": {
@@ -254615,7 +257390,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Empty Trash"
+            "value": "Empty trash"
           }
         },
         "ar": {
@@ -257754,6 +260529,191 @@
         }
       }
     },
+    "trash.lastDay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last day"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اليوم الأخير"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poslední den"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidste dag"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Tag"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Τελευταία ημέρα"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último día"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viimeinen päivä"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier jour"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היום האחרון"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "आख़िरी दिन"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utolsó nap"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hari terakhir"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultimo giorno"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最終日"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마지막 날"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siste dag"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laatste dag"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ostatni dzień"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último dia"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Último dia"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultima zi"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний день"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sista dagen"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "วันสุดท้าย"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Останній день"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ngày cuối"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最后一天"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最後一天"
+          }
+        }
+      }
+    },
     "trash.leftBehind": {
       "extractionState": "manual",
       "localizations": {
@@ -260848,7 +263808,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Original Location"
+            "value": "Open original location"
           }
         },
         "ar": {
@@ -263840,7 +266800,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore Here"
+            "value": "Restore here"
           }
         },
         "ar": {
@@ -264025,7 +266985,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore To"
+            "value": "Restore to"
           }
         },
         "ar": {
@@ -264210,7 +267170,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Restore To"
+            "value": "Restore to"
           }
         },
         "ar": {
@@ -265167,7 +268127,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search Trash"
+            "value": "Search trash"
           }
         },
         "ar": {
@@ -265352,181 +268312,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared"
+            "value": "Had share links"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "مُشارك"
+            "value": "كانت له روابط مشاركة"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sdíleno"
+            "value": "Mělo odkazy ke sdílení"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delt"
+            "value": "Havde delingslinks"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Freigegeben"
+            "value": "Hatte Freigabelinks"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κοινόχρηστο"
+            "value": "Είχε συνδέσμους κοινής χρήσης"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartido"
+            "value": "Tenía enlaces compartidos"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jaettu"
+            "value": "Oli jakolinkkejä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partagé"
+            "value": "Avait des liens de partage"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "משותף"
+            "value": "היו לו קישורי שיתוף"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "साझा"
+            "value": "इसके शेयर लिंक थे"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Megosztva"
+            "value": "Voltak megosztási hivatkozásai"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dibagikan"
+            "value": "Pernah punya tautan berbagi"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Condiviso"
+            "value": "Aveva link di condivisione"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "共有中"
+            "value": "共有リンクあり"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "공유됨"
+            "value": "공유 링크가 있었음"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delt"
+            "value": "Hadde delingslenker"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gedeeld"
+            "value": "Had deellinks"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Udostępnione"
+            "value": "Miało linki udostępniania"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partilhado"
+            "value": "Tinha ligações de partilha"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compartilhado"
+            "value": "Tinha links compartilhados"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Partajat"
+            "value": "Avea linkuri de partajare"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Общий доступ"
+            "value": "Были ссылки общего доступа"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Delad"
+            "value": "Hade delningslänkar"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "แชร์แล้ว"
+            "value": "เคยมีลิงก์แชร์"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paylaşılan"
+            "value": "Paylaşım bağlantıları vardı"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Спільне"
+            "value": "Мало посилання спільного доступу"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Đã chia sẻ"
+            "value": "Từng có liên kết chia sẻ"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "已共享"
+            "value": "曾有共享链接"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "已分享"
+            "value": "曾有共享連結"
           }
         }
       }
@@ -268619,6 +271579,191 @@
         }
       }
     },
+    "trash.timeLeft": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ left"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متبقٍ: %@"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zbývá: %@"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ tilbage"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %@"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απομένουν %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan: %@"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jäljellä %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste %@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותרו %@"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ बाकी"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Még %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sisa %@"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restano %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 남음"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ igjen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nog %@"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pozostało: %@"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restam: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restam: %@"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rămas: %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Осталось: %@"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kvar"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เหลือ %@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kaldı"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Залишилося: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Còn %@"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余 %@"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘 %@"
+          }
+        }
+      }
+    },
     "trash.title": {
       "extractionState": "manual",
       "localizations": {
@@ -269180,7 +272325,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Office Checkpoint (minutes)"
+            "value": "Office checkpoint (minutes)"
           }
         },
         "ar": {
@@ -269365,7 +272510,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Then One per Day (days)"
+            "value": "Then one per day (days)"
           }
         },
         "ar": {
@@ -269735,7 +272880,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Send Deleted Items to the Trash"
+            "value": "Send deleted items to the trash"
           }
         },
         "ar": {
@@ -272325,7 +275470,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Then One per Hour (days)"
+            "value": "Then one per hour (days)"
           }
         },
         "ar": {
@@ -272695,7 +275840,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep Every Version (hours)"
+            "value": "Keep every version (hours)"
           }
         },
         "ar": {
@@ -273250,7 +276395,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Versions per File at Most"
+            "value": "Versions per file at most"
           }
         },
         "ar": {
@@ -273435,7 +276580,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share of Each Volume (%)"
+            "value": "Share of each volume (%)"
           }
         },
         "ar": {
@@ -273805,7 +276950,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Size Cap per Volume (GiB)"
+            "value": "Size cap per volume (GiB)"
           }
         },
         "ar": {
@@ -274360,7 +277505,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trash and Versions"
+            "value": "Trash and versions"
           }
         },
         "ar": {
@@ -278060,7 +281205,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keep Earlier Versions of Files"
+            "value": "Keep earlier versions of files"
           }
         },
         "ar": {
@@ -278615,7 +281760,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Versions"
+            "value": "File versions"
           }
         },
         "ar": {
@@ -280465,7 +283610,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Trash by Volume"
+            "value": "Trash by volume"
           }
         },
         "ar": {
@@ -281754,13 +284899,198 @@
         }
       }
     },
+    "twoFactor.hideQRCode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide QR code"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إخفاء رمز QR"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skrýt QR kód"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul QR-kode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code ausblenden"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Απόκρυψη κωδικού QR"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar código QR"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piilota QR-koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masquer le QR code"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתרת קוד QR"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR कोड छिपाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-kód elrejtése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sembunyikan kode QR"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nascondi codice QR"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコードを隠す"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR 코드 숨기기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skjul QR-kode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verberg QR-code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ukryj kod QR"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar código QR"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ocultar código QR"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ascunde codul QR"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скрыть QR-код"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dölj QR-kod"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ซ่อนคิวอาร์โค้ด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR kodunu gizle"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сховати QR-код"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ẩn mã QR"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏二维码"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏 QR 碼"
+          }
+        }
+      }
+    },
     "twoFactor.keyLabel": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Setup Key"
+            "value": "Setup key"
           }
         },
         "ar": {
@@ -282130,7 +285460,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Two-Factor Authentication"
+            "value": "Two-Factor authentication"
           }
         },
         "ar": {
@@ -283045,6 +286375,191 @@
           "stringUnit": {
             "state": "translated",
             "value": "雙重認證已開啟"
+          }
+        }
+      }
+    },
+    "twoFactor.openAppButton": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in authenticator app"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح في تطبيق المصادقة"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otevřít v ověřovací aplikaci"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åbn i godkendelsesapp"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Authenticator-App öffnen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Άνοιγμα στην εφαρμογή ελέγχου ταυτότητας"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir en la app de autenticación"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaa todennussovelluksessa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir dans l’app d’authentification"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחה באפליקציית האימות"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ऑथेंटिकेटर ऐप में खोलें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Megnyitás a hitelesítő appban"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buka di app autentikator"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apri nell’app di autenticazione"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "認証Appで開く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "인증 앱에서 열기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Åpne i autentiseringsappen"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in authenticator-app"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otwórz w aplikacji uwierzytelniającej"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir na app de autenticação"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir no app autenticador"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deschide în aplicația de autentificare"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Открыть в приложении для кодов"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öppna i autentiseringsappen"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เปิดในแอปยืนยันตัวตน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimlik doğrulayıcı uygulamada aç"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відкрити в застосунку для кодів"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mở trong ứng dụng xác thực"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在验证器 App 中打开"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在驗證器 App 中打開"
           }
         }
       }
@@ -283974,6 +287489,191 @@
         }
       }
     },
+    "twoFactor.qrHint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan it with an app on another device"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "امسحه بتطبيق على جهاز آخر"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naskenujte ho aplikací na jiném zařízení"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan den med en app på en anden enhed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit einer App auf einem anderen Gerät scannen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Σαρώστε τον με εφαρμογή σε άλλη συσκευή"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escanéalo con una app en otro dispositivo"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skannaa se toisen laitteen sovelluksella"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scannez-le avec une app sur un autre appareil"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "סרקו אותו באפליקציה במכשיר אחר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसे किसी दूसरे डिवाइस के ऐप से स्कैन करें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Olvasd be egy másik eszköz appjával"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pindai dengan app di perangkat lain"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scansionalo con un’app su un altro dispositivo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "別のデバイスのAppでスキャンしてください"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다른 기기의 앱으로 스캔하세요"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skann den med en app på en annen enhet"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan hem met een app op een ander apparaat"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeskanuj go aplikacją na innym urządzeniu"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digitalize-o com uma app noutro dispositivo"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escaneie com um app em outro dispositivo"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scanează-l cu o aplicație de pe alt dispozitiv"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отсканируйте его приложением на другом устройстве"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skanna den med en app på en annan enhet"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สแกนด้วยแอปบนอุปกรณ์เครื่องอื่น"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir cihazdaki uygulamayla tarayın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відскануйте його застосунком на іншому пристрої"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quét bằng ứng dụng trên thiết bị khác"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用其他设备上的 App 扫描"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用其他裝置上的 App 掃描"
+          }
+        }
+      }
+    },
     "twoFactor.recoveryCodesLeft": {
       "extractionState": "manual",
       "localizations": {
@@ -284720,7 +288420,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Share Codes"
+            "value": "Share codes"
           }
         },
         "ar": {
@@ -284895,6 +288595,561 @@
           "stringUnit": {
             "state": "translated",
             "value": "共享復原碼"
+          }
+        }
+      }
+    },
+    "twoFactor.showQRCode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show QR code"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار رمز QR"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zobrazit QR kód"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis QR-kode"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-Code anzeigen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εμφάνιση κωδικού QR"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar código QR"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Näytä QR-koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le QR code"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת קוד QR"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR कोड दिखाएँ"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR-kód megjelenítése"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tampilkan kode QR"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostra codice QR"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QRコードを表示"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR 코드 보기"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vis QR-kode"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toon QR-code"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pokaż kod QR"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar código QR"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar código QR"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arată codul QR"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать QR-код"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visa QR-kod"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "แสดงคิวอาร์โค้ด"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QR kodunu göster"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показати QR-код"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiện mã QR"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示二维码"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示 QR 碼"
+          }
+        }
+      }
+    },
+    "twoFactor.stepAddKey": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the key to your app"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف المفتاح إلى تطبيقك"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Přidejte klíč do aplikace"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Føj nøglen til din app"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel zur App hinzufügen"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Προσθέστε το κλειδί στην εφαρμογή σας"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade la clave a tu app"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisää avain sovellukseesi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez la clé à votre app"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הוסיפו את המפתח לאפליקציה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "कुंजी को अपने ऐप में जोड़ें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add hozzá a kulcsot az appodhoz"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tambahkan kunci ke app Anda"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aggiungi la chiave alla tua app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーをAppに追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "앱에 키 추가"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legg til nøkkelen i appen din"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg de sleutel toe aan je app"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dodaj klucz do aplikacji"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione a chave à sua app"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione a chave ao seu app"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaugă cheia în aplicația ta"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте ключ в приложение"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lägg till nyckeln i din app"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "เพิ่มคีย์ลงในแอปของคุณ"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anahtarı uygulamanıza ekleyin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Додайте ключ до застосунку"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thêm khóa vào ứng dụng của bạn"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将密钥添加到你的 App"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將金鑰加入你的 App"
+          }
+        }
+      }
+    },
+    "twoFactor.stepEnterCode": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the code it shows"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخل الرمز الذي يظهر فيه"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zadejte kód, který ukazuje"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indtast koden, den viser"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angezeigten Code eingeben"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Εισαγάγετε τον κωδικό που εμφανίζει"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduce el código que muestra"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anna sen näyttämä koodi"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisissez le code affiché"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הזינו את הקוד שמופיע בה"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "उसमें दिखा कोड डालें"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Írd be az ott látható kódot"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masukkan kode yang ditampilkan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserisci il codice che mostra"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "表示されたコードを入力"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "표시된 코드를 입력하세요"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skriv inn koden den viser"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voer de getoonde code in"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wpisz wyświetlony kod"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introduza o código apresentado"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Digite o código exibido"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introdu codul afișat"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введите показанный код"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ange koden som visas"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ป้อนรหัสที่แสดง"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilen kodu girin"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Введіть показаний код"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhập mã được hiển thị"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入其中显示的代码"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輸入其中顯示的代碼"
           }
         }
       }
@@ -286015,7 +290270,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fall Back to Chunked Uploads"
+            "value": "Fall back to chunked uploads"
           }
         },
         "ar": {
@@ -286385,7 +290640,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chunk Size"
+            "value": "Chunk size"
           }
         },
         "ar": {
@@ -286940,7 +291195,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enable Chunked Uploads"
+            "value": "Enable chunked uploads"
           }
         },
         "ar": {
@@ -290825,7 +295080,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload To"
+            "value": "Upload to"
           }
         },
         "ar": {
@@ -296994,7 +301249,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Upload More Files"
+            "value": "Upload more files"
           }
         },
         "ar": {
@@ -297549,7 +301804,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Danger Zone"
+            "value": "Danger zone"
           }
         },
         "ar": {
@@ -299214,7 +303469,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign In Lock"
+            "value": "Sign in lock"
           }
         },
         "ar": {
@@ -299584,7 +303839,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Remove All"
+            "value": "Remove all"
           }
         },
         "ar": {
@@ -300879,7 +305134,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Display Name"
+            "value": "Display name"
           }
         },
         "ar": {
@@ -304388,13 +308643,383 @@
         }
       }
     },
+    "userDetail.roleMember": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Member"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عضو"
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Člen"
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medlem"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitglied"
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μέλος"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miembro"
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jäsen"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membre"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חבר"
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "सदस्य"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anggota"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membro"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "メンバー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "구성원"
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medlem"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lid"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Członek"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membro"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membro"
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Membru"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Участник"
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medlem"
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "สมาชิก"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üye"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Учасник"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thành viên"
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成员"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成員"
+          }
+        }
+      }
+    },
+    "userDetail.roleMemberSubtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can use the files they have access to."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يمكنه استخدام الملفات المتاحة له."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Může používat soubory, ke kterým má přístup."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan bruge de filer, vedkommende har adgang til."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kann die Dateien nutzen, auf die Zugriff besteht."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Μπορεί να χρησιμοποιεί τα αρχεία στα οποία έχει πρόσβαση."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puede usar los archivos a los que tiene acceso."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voi käyttää tiedostoja, joihin hänellä on pääsy."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Peut utiliser les fichiers auxquels il a accès."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יכול להשתמש בקבצים שיש לו גישה אליהם."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "जिन फ़ाइलों तक पहुँच है, उनका उपयोग कर सकता है."
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Használhatja azokat a fájlokat, amelyekhez hozzáfér."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dapat memakai file yang bisa diaksesnya."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Può usare i file a cui ha accesso."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アクセスできるファイルを使用できます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "접근 권한이 있는 파일을 사용할 수 있습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan bruke filene vedkommende har tilgang til."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan de bestanden gebruiken waartoe toegang is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Może używać plików, do których ma dostęp."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode usar os ficheiros a que tem acesso."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pode usar os arquivos aos quais tem acesso."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Poate folosi fișierele la care are acces."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Может пользоваться файлами, к которым есть доступ."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan använda de filer som personen har åtkomst till."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ใช้ไฟล์ที่มีสิทธิ์เข้าถึงได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişimi olan dosyaları kullanabilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Може користуватися файлами, до яких має доступ."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Có thể dùng các tệp mà họ có quyền truy cập."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以使用其有权访问的文件。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以使用其有權存取的檔案。"
+          }
+        }
+      }
+    },
     "userDetail.sectionAccountRecovery": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Account Recovery"
+            "value": "Account recovery"
           }
         },
         "ar": {
@@ -304579,7 +309204,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assigned Volumes"
+            "value": "Assigned volumes"
           }
         },
         "ar": {
@@ -304764,7 +309389,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "General Info"
+            "value": "General info"
           }
         },
         "ar": {
@@ -304949,7 +309574,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Local Password"
+            "value": "Local password"
           }
         },
         "ar": {
@@ -305134,7 +309759,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Roles & Permissions"
+            "value": "Roles & permissions"
           }
         },
         "ar": {
@@ -305319,7 +309944,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Single Sign-On"
+            "value": "Single sign-On"
           }
         },
         "ar": {
@@ -306429,7 +311054,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Two Factor Authentication"
+            "value": "Two factor authentication"
           }
         },
         "ar": {
@@ -307539,7 +312164,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Access Mode"
+            "value": "Access mode"
           }
         },
         "ar": {
@@ -308649,7 +313274,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Edit Volume"
+            "value": "Edit volume"
           }
         },
         "ar": {
@@ -308834,7 +313459,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Assign Volume"
+            "value": "Assign volume"
           }
         },
         "ar": {
@@ -310684,7 +315309,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Grant Admin Access"
+            "value": "Grant admin access"
           }
         },
         "ar": {
@@ -310869,7 +315494,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Create User"
+            "value": "Create user"
           }
         },
         "ar": {
@@ -313274,7 +317899,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "User Management"
+            "value": "User management"
           }
         },
         "ar": {
@@ -314014,7 +318639,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "New Password"
+            "value": "New password"
           }
         },
         "ar": {
@@ -314569,7 +319194,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reset Password"
+            "value": "Reset password"
           }
         },
         "ar": {
@@ -314939,7 +319564,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Set Password"
+            "value": "Set password"
           }
         },
         "ar": {
@@ -319934,7 +324559,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "File Versions"
+            "value": "File versions"
           }
         },
         "ar": {

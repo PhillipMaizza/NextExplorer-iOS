@@ -60,14 +60,15 @@ struct ProfileTabView: View {
 
             Card(L10n.UserDetail.sectionRoles) {
                 HStack(alignment: .top, spacing: .space8) {
-                    IconKit.shield
+                    (user.isAdmin ? IconKit.shield : IconKit.person)
                         .resizable().scaledToFit()
-                        .foregroundStyle(Color.accent)
+                        .foregroundStyle(user.isAdmin ? Color.accent : Color.secondaryDS)
                         .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                         .padding(.top, .space2)
                     VStack(alignment: .leading, spacing: .space2) {
-                        Text(L10n.UserDetail.roleAdmin).type(.body2(.semibold), style: .primaryOnSurface)
-                        Text(L10n.UserDetail.roleAdminSubtitle)
+                        Text(user.isAdmin ? L10n.UserDetail.roleAdmin : L10n.UserDetail.roleMember)
+                            .type(.body2(.semibold), style: .primaryOnSurface)
+                        Text(user.isAdmin ? L10n.UserDetail.roleAdminSubtitle : L10n.UserDetail.roleMemberSubtitle)
                             .type(.body3(.regular), style: .secondary)
                     }
                     Spacer(minLength: .space8)
@@ -84,7 +85,7 @@ struct ProfileTabView: View {
                             .foregroundStyle(Color.tertiaryDS)
                             .frame(width: Metrics.lockedInfoIconSize, height: Metrics.lockedInfoIconSize)
                         Text(L10n.UserDetail.roleAdminLocked)
-                            .type(.caption(.regular), style: .tertiary)
+                            .type(.body3(.regular), style: .secondary)
                         Spacer(minLength: 0)
                     }
                 } else {
@@ -109,7 +110,7 @@ struct ProfileTabView: View {
             } label: {
                 DSButtonLabel(L10n.UserDetail.dangerZoneRemoveUser, icon: IconKit.delete)
             }
-            .buttonStyle(.ds(.failure, width: .full))
+            .buttonStyle(.ds(.failure, width: .full, isLoading: store.isRemovingUser))
         }
         .padding(Metrics.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)

@@ -136,6 +136,8 @@ browse.actionMove	Flytta
 browse.actionPaste	Klistra in
 browse.actionPasteCount	Klistra in %lld objekt
 browse.actionPasteHere	Klistra in här
+browse.readyToPaste	Redo att klistra in
+browse.readyToMove	Redo att flytta
 browse.actionPasteIntoFolder	Klistra in i mapp
 browse.actionClearClipboard	Rensa urklipp
 browse.clipboardCopiedOne	%@ kopierad
@@ -463,7 +465,6 @@ settings.signOutAlertTitle	Logga ut?
 settings.signOutMessage	Du måste logga in igen för att komma åt dina filer.
 settings.signOutButton	Logga ut
 settings.switchAccountButton	Byt
-settings.signOutOfAccount	Logga ut %@
 settings.signingOut	Loggar ut…
 settings.dateFormatNavigationTitle	Datumformat
 settings.dateFormatShowTime	Visa tid
@@ -601,6 +602,8 @@ userDetail.profileSave	Spara ändringar
 userDetail.roleAdmin	Administratör
 userDetail.roleAdminSubtitle	Full kontroll över filer, delningar och användare.
 userDetail.roleAdminLocked	Administratörer kan inte nedgraderas från appen.
+userDetail.roleMember	Medlem
+userDetail.roleMemberSubtitle	Kan använda de filer som personen har åtkomst till.
 userDetail.roleGrantAdmin	Ge administratör
 userDetail.passwordHasLocal	Den här användaren loggar in med en e-post och ett lösenord.
 userDetail.passwordSSOOnly	Den här användaren har inget lokalt lösenord: endast SSO.
@@ -708,7 +711,8 @@ browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
 browse.searchMatchedByContent	Innehåll
 browse.searchMatchedByBoth	Namn och innehåll
-browse.searchFoundInLine	Hittades på rad %1$lld: ”%2$@”
+browse.searchInFolder	I %@
+browse.searchLineSnippet	rad %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Ange ett lösenord eller stäng av lösenordsskydd.
 filter.all	Alla typer
 filter.folders	Mappar
@@ -769,6 +773,8 @@ settings.accountSignOut	Logga ut
 settings.accountSignOutTitle	Logga ut?
 settings.accountSignOutMessage	Logga ut %@ på den här enheten? Du måste logga in igen för att använda det här kontot.
 settings.accountChangeFailed	Det gick inte att ändra dina konton just nu. Försök igen.
+settings.signOutFailed	Det gick inte att logga ut just nu. Försök igen.
+settings.switchFailed	Det gick inte att byta konto just nu. Försök igen.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, aktivt konto
 settings.badgeActive	Aktiv
@@ -1041,8 +1047,8 @@ error.timedOut	Servern svarade för långsamt. Åtgärden kan ändå slutföras.
 error.changedOnServer	Den här filen ändrades på servern efter att du öppnade den.
 textPreview.conflictTitle	”%@” ändrades på servern
 textPreview.conflictMessage	Skriv över den med din version, eller läs in filen igen och förkasta dina ändringar. Den ersatta versionen finns kvar i filens versionshistorik.
-textPreview.conflictOverwrite	Skriv över
-textPreview.conflictReload	Läs in igen
+textPreview.conflictOverwrite	Behåll min version
+textPreview.conflictReload	Kasta mina ändringar och läs in igen
 offline.waitingForNetwork	Laddas ned när du är online igen
 browse.bulkFavoriteFailed	%1$lld av %2$lld misslyckades
 shareUpload.livePhotoNote	Live Photos laddas upp med sin rörelsevideo.
@@ -1104,6 +1110,9 @@ activityLog.navigationTitle	Aktivitetslogg
 activityLog.subtitle	Vem som gjorde vad, när och varifrån. Av tills du ber om den.
 activityLog.enabled	Registrera aktivitet
 activityLog.enabledHelp	Inloggningar, nedladdningar, uppladdningar, borttagningar, återställningar, delningar och kontoändringar skrivs ned så länge detta är på. Det som hände innan finns inte med.
+activityLog.recordingOn	Loggning på
+activityLog.recordingOff	Loggning av
+activityLog.keptFor	Sparas i %@
 activityLog.retention	Behåll (dagar)
 activityLog.retentionInvalid	Mellan 1 och 3650 dagar.
 activityLog.saveButton	Spara ändringar
@@ -1262,6 +1271,7 @@ apiTokens.expiry30	Om 30 dagar
 apiTokens.expiry90	Om 90 dagar
 apiTokens.expiryNever	Aldrig
 apiTokens.expiryYear	Om 1 år
+apiTokens.lengthYear	1 år
 apiTokens.fieldAccess	Åtkomst
 apiTokens.fieldExpiry	Går ut
 apiTokens.fieldLastUsed	Senast använd
@@ -1279,6 +1289,7 @@ apiTokens.lastUsedFrom	Senast använd %1$@ från %2$@
 apiTokens.limitReached	Du har nått gränsen på %lld tokens. Återkalla en för att skapa en ny.
 apiTokens.menuAccessibilityLabel	Åtgärder för %@
 apiTokens.namePlaceholder	Till exempel säkerhetskopieringsskript
+apiTokens.nameTooLong	Använd högst %lld tecken.
 apiTokens.navigationTitle	API-tokens
 apiTokens.neverExpires	Går aldrig ut
 apiTokens.neverUsed	Aldrig använd
@@ -1322,6 +1333,12 @@ twoFactor.confirmButton	Verifiera och slå på
 twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
 twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
+twoFactor.stepAddKey	Lägg till nyckeln i din app
+twoFactor.openAppButton	Öppna i autentiseringsappen
+twoFactor.showQRCode	Visa QR-kod
+twoFactor.hideQRCode	Dölj QR-kod
+twoFactor.qrHint	Skanna den med en app på en annan enhet
+twoFactor.stepEnterCode	Ange koden som visas
 twoFactor.keyLabel	Installationsnyckel
 twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
@@ -1408,6 +1425,8 @@ trash.emptyState	Papperskorgen är tom.
 trash.disabledNotice	Papperskorgen är avstängd: radering tar bort permanent. Det som fortfarande finns här kan återställas.
 trash.unavailable	Volymen är inte tillgänglig
 trash.removedToday	Tas bort i dag
+trash.timeLeft	%@ kvar
+trash.lastDay	Sista dagen
 trash.removedIn#one	Tas bort om %lld dag
 trash.removedIn#other	Tas bort om %lld dagar
 trash.locationPersonal	Personlig mapp
@@ -1416,6 +1435,7 @@ trash.deletedByYou	Du
 trash.deletedByShareLink	Delningslänk
 trash.deletedByUnknown	Okänd
 trash.deletedBy	Raderat av %@
+trash.deletedThroughShareLink	Raderad via en delningslänk
 trash.restore	Återställ
 trash.restoreTo	Återställ till
 trash.restoreToTitle	Återställ till
@@ -1424,6 +1444,9 @@ trash.restoreFolder	Återställ hela mappen
 trash.openLocation	Öppna ursprunglig plats
 trash.emptyTrash	Töm papperskorgen
 trash.forget	Glöm
+trash.confirmForgetTitle	Glömma det här objektet?
+trash.confirmForgetMessage	”%@” försvinner från papperskorgens lista. Du kan inte återställa det efteråt, även om volymen kommer tillbaka.
+trash.confirmDeleteNamed	”%@” tas bort för gott. Detta kan inte ångras.
 trash.confirmDeleteTitle	Radera permanent?
 trash.confirmDeleteMessage#one	%lld objekt tas bort permanent. Det går inte att ångra.
 trash.confirmDeleteMessage#other	Dessa %lld objekt tas bort permanent. Åtgärden går inte att ångra.
@@ -1452,7 +1475,7 @@ trash.failureDestinationForbidden	Du kan inte skapa objekt i den mappen.
 trash.failureInvalidDestination	Den mappen kan inte ta emot det.
 trash.failureCancelled	Återställningen stoppades innan den nådde dit.
 trash.failureUnknown	Det kunde inte hanteras.
-trash.sharesBadge	Delad
+trash.sharesBadge	Hade delningslänkar
 trash.sharesChooseTitle	Vad ska hända med delningslänkarna?
 trash.sharesChooseMessage#one	%lld delningslänk hörde till det du återställer. Den har inte fungerat sedan borttagningen.
 trash.sharesChooseMessage#other	%lld delningslänkar hörde till det du återställer. De har inte fungerat sedan borttagningen.
@@ -1694,6 +1717,8 @@ settings.otherAccounts#other	%lld andra konton
 browse.searchEverywhereTitle	Inte här?
 browse.searchEverywhereSubtitle	Sök efter “%@” i alla mappar
 transfers.title	Överföringar
+transfers.cancelAllQuestion	Avbryta allt som inte är klart?
+transfers.keepGoing	Fortsätt
 transfers.downloads	Nedladdningar
 transfers.retryAllFailed	Försök igen med alla misslyckade
 textPreview.saveFailedTitle	Det gick inte att spara

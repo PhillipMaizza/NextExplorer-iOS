@@ -7,6 +7,7 @@ struct APITokenDetails: View {
     let token: APIToken
     let now: Date
     let errorMessage: String?
+    let isWorking: Bool
     let onRename: () -> Void
     let onRevoke: () -> Void
     let onClose: () -> Void
@@ -44,8 +45,9 @@ struct APITokenDetails: View {
                 VStack(spacing: .space8) {
                     Button(L10n.ApiTokens.renameAction, action: onRename)
                         .buttonStyle(.ds(.secondary, width: .full))
+                        .disabled(isWorking)
                     Button(L10n.ApiTokens.revokeAction, action: onRevoke)
-                        .buttonStyle(.ds(.destructiveText, width: .full))
+                        .buttonStyle(.ds(.destructiveText, width: .full, isLoading: isWorking))
                     Button(L10n.Common.close, action: onClose)
                         .buttonStyle(.ds(.ghost, width: .full))
                 }
@@ -72,6 +74,7 @@ struct APITokenDetails: View {
         token: APIToken(id: "t1", name: "backup script", scope: .read, createdAt: "2026-11-01T07:00:00.000Z"),
         now: Date(timeIntervalSince1970: 1_797_000_000),
         errorMessage: nil,
+        isWorking: false,
         onRename: {},
         onRevoke: {},
         onClose: {}
@@ -89,6 +92,7 @@ struct APITokenDetails: View {
         ),
         now: Date(timeIntervalSince1970: 1_797_000_000),
         errorMessage: "Couldn't reach the server.",
+        isWorking: false,
         onRename: {},
         onRevoke: {},
         onClose: {}

@@ -133,6 +133,37 @@ struct TwoFactorFeatureTests {
         }
     }
 
+    @Test("Only an authenticator link can be opened from the set up page", arguments: [
+        ("otpauth://totp/Demo?secret=ABC", true),
+        ("OTPAUTH://totp/Demo?secret=ABC", true),
+        ("https://example.com", false),
+        ("", false),
+    ])
+    func onlyAnAuthenticatorLinkOpens(uri: String, opens: Bool) {
+        #expect((TwoFactorSetup(secret: "ABC", uri: uri).authenticatorURL != nil) == opens)
+    }
+
+    @Test("A new set up starts with the QR code closed")
+    func aNewSetUpStartsWithTheQRCodeClosed() async {
+        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.qrCodeDisplay = .shown })
+
+        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
+        await store.receive(\.setupResponse.success) {
+            $0.isWorking = false
+            $0.phase = .enrolling(setup)
+            $0.qrCodeDisplay = .hidden
+        }
+        await store.receive(\.qrCodeRendered) { $0.qrCodePNG = TwoFactorFeature.qrCodePNG(for: setup.uri) }
+    }
+
+    @Test("The QR code opens and closes")
+    func theQRCodeOpensAndCloses() async {
+        let store = makeStore(phase: .enrolling(setup))
+
+        await store.send(.qrCodeToggled) { $0.qrCodeDisplay = .shown }
+        await store.send(.qrCodeToggled) { $0.qrCodeDisplay = .hidden }
+    }
+
     private static let pngSignature: [UInt8] = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]
 
     @Test

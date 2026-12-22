@@ -138,6 +138,8 @@ browse.actionMove	Mută
 browse.actionPaste	Lipește
 browse.actionPasteCount	Lipește %lld elemente
 browse.actionPasteHere	Lipește aici
+browse.readyToPaste	Gata de lipit
+browse.readyToMove	Gata de mutat
 browse.actionPasteIntoFolder	Lipește în dosar
 browse.actionClearClipboard	Golește clipboardul
 browse.clipboardCopiedOne	%@ copiat
@@ -472,7 +474,6 @@ settings.signOutAlertTitle	Te deconectezi?
 settings.signOutMessage	Va trebui să te conectezi din nou pentru a-ți accesa fișierele.
 settings.signOutButton	Deconectează-te
 settings.switchAccountButton	Schimbă
-settings.signOutOfAccount	Deconectează %@
 settings.signingOut	Se deconectează…
 settings.dateFormatNavigationTitle	Format dată
 settings.dateFormatShowTime	Afișează ora
@@ -610,6 +611,8 @@ userDetail.profileSave	Salvează modificările
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Control complet asupra fișierelor, partajărilor și utilizatorilor.
 userDetail.roleAdminLocked	Administratorii nu pot fi retrogradați din aplicație.
+userDetail.roleMember	Membru
+userDetail.roleMemberSubtitle	Poate folosi fișierele la care are acces.
 userDetail.roleGrantAdmin	Acordă administrator
 userDetail.passwordHasLocal	Acest utilizator se conectează cu un e-mail și o parolă.
 userDetail.passwordSSOOnly	Acest utilizator nu are parolă locală: doar SSO.
@@ -717,7 +720,8 @@ browse.searchShowMore	Afișează mai multe
 browse.searchMatchedByName	Nume
 browse.searchMatchedByContent	Conținut
 browse.searchMatchedByBoth	Nume și conținut
-browse.searchFoundInLine	Găsit pe linia %1$lld: „%2$@”
+browse.searchInFolder	În %@
+browse.searchLineSnippet	linia %1$lld: „%2$@”
 createShare.errorPasswordRequired	Introdu o parolă sau dezactivează protecția cu parolă.
 filter.all	Toate tipurile
 filter.folders	Dosare
@@ -778,6 +782,8 @@ settings.accountSignOut	Deconectare
 settings.accountSignOutTitle	Deconectare?
 settings.accountSignOutMessage	Deconectezi %@ de pe acest dispozitiv? Va trebui să te autentifici din nou pentru a folosi acest cont.
 settings.accountChangeFailed	Conturile tale nu au putut fi modificate acum. Încearcă din nou.
+settings.signOutFailed	Deconectarea nu a reușit acum. Încearcă din nou.
+settings.switchFailed	Schimbarea contului nu a reușit acum. Încearcă din nou.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, cont activ
 settings.badgeActive	Activ
@@ -1061,8 +1067,8 @@ error.timedOut	Serverul a răspuns prea greu. Acțiunea se poate totuși finaliz
 error.changedOnServer	Acest fișier a fost modificat pe server după ce l-ai deschis.
 textPreview.conflictTitle	„%@” a fost modificat pe server
 textPreview.conflictMessage	Suprascrie-l cu versiunea ta sau reîncarcă fișierul și renunță la modificări. Versiunea înlocuită rămâne în istoricul versiunilor fișierului.
-textPreview.conflictOverwrite	Suprascrie
-textPreview.conflictReload	Reîncarcă
+textPreview.conflictOverwrite	Păstrează versiunea mea
+textPreview.conflictReload	Renunță la modificările mele și reîncarcă
 offline.waitingForNetwork	Se va descărca când revii online
 browse.bulkFavoriteFailed	%1$lld din %2$lld au eșuat
 shareUpload.livePhotoNote	Live Photos se încarcă împreună cu videoclipul lor în mișcare.
@@ -1124,6 +1130,9 @@ activityLog.navigationTitle	Jurnal de activitate
 activityLog.subtitle	Cine ce a făcut, când și de unde. Oprit până îl cereți.
 activityLog.enabled	Înregistrează activitatea
 activityLog.enabledHelp	Conectările, descărcările, încărcările, ștergerile, restaurările, partajările și schimbările de cont sunt notate cât timp este pornit. Ce a fost înainte nu apare.
+activityLog.recordingOn	Înregistrare activată
+activityLog.recordingOff	Înregistrare dezactivată
+activityLog.keptFor	Păstrare: %@
 activityLog.retention	Păstrează (zile)
 activityLog.retentionInvalid	Între 1 și 3650 de zile.
 activityLog.saveButton	Salvează modificările
@@ -1282,6 +1291,7 @@ apiTokens.expiry30	În 30 de zile
 apiTokens.expiry90	În 90 de zile
 apiTokens.expiryNever	Niciodată
 apiTokens.expiryYear	Într-un an
+apiTokens.lengthYear	1 an
 apiTokens.fieldAccess	Acces
 apiTokens.fieldExpiry	Expiră
 apiTokens.fieldLastUsed	Ultima utilizare
@@ -1299,6 +1309,7 @@ apiTokens.lastUsedFrom	Folosit ultima dată %1$@ de pe %2$@
 apiTokens.limitReached	Ai atins limita de %lld tokenuri. Revocă unul pentru a crea altul.
 apiTokens.menuAccessibilityLabel	Acțiuni pentru %@
 apiTokens.namePlaceholder	De exemplu, script de backup
+apiTokens.nameTooLong	Folosește cel mult %lld de caractere.
 apiTokens.navigationTitle	Tokenuri API
 apiTokens.neverExpires	Nu expiră niciodată
 apiTokens.neverUsed	Niciodată folosit
@@ -1342,6 +1353,12 @@ twoFactor.confirmButton	Verifică și activează
 twoFactor.copyCodesButton	Copiază codurile
 twoFactor.copyKeyAccessibilityLabel	Copiază cheia de configurare
 twoFactor.enrollIntro	Scanează acest cod QR cu aplicația ta de autentificare sau introdu cheia manual. Apoi introdu codul din 6 cifre afișat de aplicație.
+twoFactor.stepAddKey	Adaugă cheia în aplicația ta
+twoFactor.openAppButton	Deschide în aplicația de autentificare
+twoFactor.showQRCode	Arată codul QR
+twoFactor.hideQRCode	Ascunde codul QR
+twoFactor.qrHint	Scanează-l cu o aplicație de pe alt dispozitiv
+twoFactor.stepEnterCode	Introdu codul afișat
 twoFactor.keyLabel	Cheie de configurare
 twoFactor.manageButton	Gestionează
 twoFactor.navigationTitle	Autentificare în doi pași
@@ -1433,6 +1450,8 @@ trash.emptyState	Coșul de gunoi este gol.
 trash.disabledNotice	Coșul de gunoi este dezactivat: ștergerea elimină definitiv. Ce se află încă aici poate fi restaurat.
 trash.unavailable	Volum indisponibil
 trash.removedToday	Se elimină azi
+trash.timeLeft	Rămas: %@
+trash.lastDay	Ultima zi
 trash.removedIn#one	Se elimină peste (zile): %lld
 trash.removedIn#few	Se elimină peste (zile): %lld
 trash.removedIn#other	Se elimină peste (zile): %lld
@@ -1442,6 +1461,7 @@ trash.deletedByYou	Dvs.
 trash.deletedByShareLink	Link de partajare
 trash.deletedByUnknown	Necunoscut
 trash.deletedBy	Șters de %@
+trash.deletedThroughShareLink	Șters printr-un link de partajare
 trash.restore	Restaurează
 trash.restoreTo	Restaurează în
 trash.restoreToTitle	Restaurează în
@@ -1450,6 +1470,9 @@ trash.restoreFolder	Restaurează tot dosarul
 trash.openLocation	Deschide locația originală
 trash.emptyTrash	Golește coșul de gunoi
 trash.forget	Uită
+trash.confirmForgetTitle	Uiți acest element?
+trash.confirmForgetMessage	„%@” dispare din lista coșului de gunoi. După aceea nu îl mai poți restaura, chiar dacă volumul revine.
+trash.confirmDeleteNamed	„%@” va fi eliminat definitiv. Acțiunea nu poate fi anulată.
 trash.confirmDeleteTitle	Ștergeți definitiv?
 trash.confirmDeleteMessage#one	%lld element va fi eliminat definitiv. Acțiunea nu poate fi anulată.
 trash.confirmDeleteMessage#few	Aceste %lld elemente vor fi șterse definitiv. Acțiunea nu poate fi anulată.
@@ -1485,7 +1508,7 @@ trash.failureDestinationForbidden	Nu puteți crea elemente în acel dosar.
 trash.failureInvalidDestination	Acel dosar nu îl poate primi.
 trash.failureCancelled	Restaurarea s-a oprit înainte să ajungă la el.
 trash.failureUnknown	Nu a putut fi procesat.
-trash.sharesBadge	Partajat
+trash.sharesBadge	Avea linkuri de partajare
 trash.sharesChooseTitle	Ce se întâmplă cu linkurile de partajare?
 trash.sharesChooseMessage#one	%lld link de partajare aparținea celor pe care le restaurați. Nu mai funcționează de la ștergere.
 trash.sharesChooseMessage#few	%lld linkuri de partajare aparțineau celor pe care le restaurați. Nu mai funcționează de la ștergere.
@@ -1735,6 +1758,8 @@ settings.otherAccounts#other	%lld de alte conturi
 browse.searchEverywhereTitle	Nu e aici?
 browse.searchEverywhereSubtitle	Caută „%@” în toate dosarele
 transfers.title	Transferuri
+transfers.cancelAllQuestion	Anulezi tot ce nu s-a terminat?
+transfers.keepGoing	Continuă
 transfers.downloads	Descărcări
 transfers.retryAllFailed	Reîncearcă toate cele eșuate
 textPreview.saveFailedTitle	Nu s-a putut salva

@@ -6,6 +6,7 @@ public struct BrowseToastSlot: Equatable, Sendable {
     public enum Kind: Equatable, Sendable {
         case warning(String)
         case success(String)
+        case clipboardStaged(String, isInPreview: Bool)
         case failure(String)
         case downloaded(String, isInPreview: Bool)
         case transferred(String, canUndo: Bool)

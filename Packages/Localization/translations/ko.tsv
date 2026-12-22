@@ -134,6 +134,8 @@ browse.actionMove	이동
 browse.actionPaste	붙여넣기
 browse.actionPasteCount	항목 %lld개 붙여넣기
 browse.actionPasteHere	여기에 붙여넣기
+browse.readyToPaste	붙여넣기 준비됨
+browse.readyToMove	이동 준비됨
 browse.actionPasteIntoFolder	폴더에 붙여넣기
 browse.actionClearClipboard	클립보드 비우기
 browse.clipboardCopiedOne	%@ 복사됨
@@ -450,7 +452,6 @@ settings.signOutAlertTitle	로그아웃할까요?
 settings.signOutMessage	파일에 접근하려면 다시 로그인해야 합니다.
 settings.signOutButton	로그아웃
 settings.switchAccountButton	전환
-settings.signOutOfAccount	%@ 로그아웃
 settings.signingOut	로그아웃 중…
 settings.dateFormatNavigationTitle	날짜 형식
 settings.dateFormatShowTime	시간 표시
@@ -588,6 +589,8 @@ userDetail.profileSave	변경 사항 저장
 userDetail.roleAdmin	관리자
 userDetail.roleAdminSubtitle	파일, 공유 및 사용자에 대한 전체 제어.
 userDetail.roleAdminLocked	관리자는 앱에서 강등할 수 없습니다.
+userDetail.roleMember	구성원
+userDetail.roleMemberSubtitle	접근 권한이 있는 파일을 사용할 수 있습니다.
 userDetail.roleGrantAdmin	관리자 부여
 userDetail.passwordHasLocal	이 사용자는 이메일과 비밀번호로 로그인합니다.
 userDetail.passwordSSOOnly	이 사용자는 로컬 비밀번호가 없습니다: SSO 전용.
@@ -695,7 +698,8 @@ browse.searchShowMore	더 보기
 browse.searchMatchedByName	이름
 browse.searchMatchedByContent	내용
 browse.searchMatchedByBoth	이름 및 내용
-browse.searchFoundInLine	%1$lld행에서 찾음: “%2$@”
+browse.searchInFolder	%@ 폴더
+browse.searchLineSnippet	%1$lld행: “%2$@”
 createShare.errorPasswordRequired	비밀번호를 입력하거나 비밀번호 보호를 끄세요.
 filter.all	모든 유형
 filter.folders	폴더
@@ -756,6 +760,8 @@ settings.accountSignOut	로그아웃
 settings.accountSignOutTitle	로그아웃하시겠어요?
 settings.accountSignOutMessage	이 기기에서 %@ 계정을 로그아웃할까요? 이 계정을 사용하려면 다시 로그인해야 합니다.
 settings.accountChangeFailed	지금은 계정을 변경할 수 없습니다. 다시 시도해 주세요.
+settings.signOutFailed	지금은 로그아웃할 수 없습니다. 다시 시도해 주세요.
+settings.switchFailed	지금은 계정을 전환할 수 없습니다. 다시 시도해 주세요.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, 활성 계정
 settings.badgeActive	활성
@@ -1021,8 +1027,8 @@ error.timedOut	서버 응답이 너무 오래 걸렸습니다. 작업은 그래�
 error.changedOnServer	이 파일은 연 이후 서버에서 변경되었습니다.
 textPreview.conflictTitle	“%@” 파일이 서버에서 변경되었습니다
 textPreview.conflictMessage	내 버전으로 덮어쓰거나, 파일을 다시 불러와 수정 내용을 버리세요. 대체된 버전은 파일의 버전 기록에 남습니다.
-textPreview.conflictOverwrite	덮어쓰기
-textPreview.conflictReload	다시 불러오기
+textPreview.conflictOverwrite	내 버전 유지
+textPreview.conflictReload	내 편집을 버리고 다시 불러오기
 offline.waitingForNetwork	다시 온라인이 되면 다운로드됩니다
 browse.bulkFavoriteFailed	%2$lld개 중 %1$lld개 실패
 shareUpload.livePhotoNote	Live Photos는 모션 동영상과 함께 업로드됩니다.
@@ -1084,6 +1090,9 @@ activityLog.navigationTitle	활동 로그
 activityLog.subtitle	누가, 언제, 어디서 무엇을 했는지. 요청하기 전에는 꺼져 있습니다.
 activityLog.enabled	활동 기록
 activityLog.enabledHelp	켜져 있는 동안 로그인, 다운로드, 업로드, 삭제, 복원, 공유, 계정 변경이 기록됩니다. 켜기 전의 일은 남아 있지 않습니다.
+activityLog.recordingOn	기록 켜짐
+activityLog.recordingOff	기록 꺼짐
+activityLog.keptFor	보관 기간: %@
 activityLog.retention	보관 기간(일)
 activityLog.retentionInvalid	1일에서 3650일 사이.
 activityLog.saveButton	변경 사항 저장
@@ -1242,6 +1251,7 @@ apiTokens.expiry30	30일 후
 apiTokens.expiry90	90일 후
 apiTokens.expiryNever	안 함
 apiTokens.expiryYear	1년 후
+apiTokens.lengthYear	1년
 apiTokens.fieldAccess	접근
 apiTokens.fieldExpiry	만료
 apiTokens.fieldLastUsed	마지막 사용
@@ -1259,6 +1269,7 @@ apiTokens.lastUsedFrom	마지막 사용: %1$@ (%2$@에서)
 apiTokens.limitReached	토큰 한도 %lld개에 도달했습니다. 다른 토큰을 만들려면 하나를 폐기하세요.
 apiTokens.menuAccessibilityLabel	%@ 동작
 apiTokens.namePlaceholder	예: 백업 스크립트
+apiTokens.nameTooLong	최대 %lld자까지 사용하세요.
 apiTokens.navigationTitle	API 토큰
 apiTokens.neverExpires	만료 안 됨
 apiTokens.neverUsed	사용 안 함
@@ -1302,6 +1313,12 @@ twoFactor.confirmButton	확인하고 켜기
 twoFactor.copyCodesButton	코드 복사
 twoFactor.copyKeyAccessibilityLabel	설정 키 복사
 twoFactor.enrollIntro	인증 앱으로 이 QR 코드를 스캔하거나 키를 직접 입력하세요. 그런 다음 앱에 표시되는 6자리 코드를 입력하세요.
+twoFactor.stepAddKey	앱에 키 추가
+twoFactor.openAppButton	인증 앱에서 열기
+twoFactor.showQRCode	QR 코드 보기
+twoFactor.hideQRCode	QR 코드 숨기기
+twoFactor.qrHint	다른 기기의 앱으로 스캔하세요
+twoFactor.stepEnterCode	표시된 코드를 입력하세요
 twoFactor.keyLabel	설정 키
 twoFactor.manageButton	관리
 twoFactor.navigationTitle	2단계 인증
@@ -1383,6 +1400,8 @@ trash.emptyState	휴지통이 비어 있습니다.
 trash.disabledNotice	휴지통이 꺼져 있습니다. 삭제하면 영구적으로 제거됩니다. 여기에 남은 항목은 복원할 수 있습니다.
 trash.unavailable	볼륨을 사용할 수 없음
 trash.removedToday	오늘 삭제됨
+trash.timeLeft	%@ 남음
+trash.lastDay	마지막 날
 trash.removedIn#other	%lld일 후 삭제됨
 trash.locationPersonal	개인 폴더
 trash.locationUnknown	알 수 없음
@@ -1390,6 +1409,7 @@ trash.deletedByYou	나
 trash.deletedByShareLink	공유 링크
 trash.deletedByUnknown	알 수 없음
 trash.deletedBy	삭제한 사람: %@
+trash.deletedThroughShareLink	공유 링크를 통해 삭제됨
 trash.restore	복원
 trash.restoreTo	다른 위치에 복원
 trash.restoreToTitle	다른 위치에 복원
@@ -1398,6 +1418,9 @@ trash.restoreFolder	폴더 전체 복원
 trash.openLocation	원래 위치 열기
 trash.emptyTrash	휴지통 비우기
 trash.forget	잊기
+trash.confirmForgetTitle	이 항목을 잊을까요?
+trash.confirmForgetMessage	“%@”이(가) 휴지통 목록에서 사라집니다. 볼륨이 다시 연결되어도 이후에는 복원할 수 없습니다.
+trash.confirmDeleteNamed	“%@”이(가) 영구적으로 삭제됩니다. 이 작업은 취소할 수 없습니다.
 trash.confirmDeleteTitle	영구 삭제하시겠습니까?
 trash.confirmDeleteMessage#other	항목 %lld개가 영구 삭제됩니다. 이 작업은 되돌릴 수 없습니다.
 trash.confirmEmptyTitle	휴지통을 비우시겠습니까?
@@ -1419,7 +1442,7 @@ trash.failureDestinationForbidden	그 폴더에 항목을 만들 수 없습니�
 trash.failureInvalidDestination	그 폴더로는 옮길 수 없습니다.
 trash.failureCancelled	복원이 이 항목에 이르기 전에 중지되었습니다.
 trash.failureUnknown	처리할 수 없습니다.
-trash.sharesBadge	공유됨
+trash.sharesBadge	공유 링크가 있었음
 trash.sharesChooseTitle	공유 링크는 어떻게 할까요?
 trash.sharesChooseMessage#other	복원하는 항목에 공유 링크 %lld개가 있었습니다. 삭제된 뒤로 작동하지 않습니다.
 trash.sharesChooseElsewhere	되살리면 새 위치를 가리킵니다.
@@ -1653,6 +1676,8 @@ settings.otherAccounts#other	다른 계정 %lld개
 browse.searchEverywhereTitle	여기에 없나요?
 browse.searchEverywhereSubtitle	모든 폴더에서 “%@” 검색
 transfers.title	전송
+transfers.cancelAllQuestion	완료되지 않은 항목을 모두 취소할까요?
+transfers.keepGoing	계속하기
 transfers.downloads	다운로드
 transfers.retryAllFailed	실패한 항목 모두 다시 시도
 textPreview.saveFailedTitle	저장할 수 없음

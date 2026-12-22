@@ -75,7 +75,12 @@ struct LoginFormSignInTests {
             $0.errorMessage = testCase.message
         }
         if let message = testCase.message {
-            await Support.revealError(store, clock: clock, message: message, highlighting: .identifier)
+            await Support.revealError(
+                store,
+                clock: clock,
+                message: message,
+                highlighting: LoginFormFeature.InvalidFieldHighlight.none
+            )
             await Support.expireFieldHighlight(store, clock: clock)
         }
         await store.finish()
@@ -214,13 +219,13 @@ struct LoginFormSignInTests {
                 error: .rateLimited,
                 message: L10n.Login.errorRateLimited,
                 scope: nil,
-                highlight: .identifier
+                highlight: .none
             ),
             LoginFailureCase(
                 error: .server(statusCode: 503),
                 message: L10n.Login.errorServer(503),
                 scope: nil,
-                highlight: .identifier
+                highlight: .none
             ),
         ]
     )
@@ -274,7 +279,7 @@ struct LoginFormSignInTests {
             store,
             clock: clock,
             message: L10n.Login.errorIncomplete,
-            highlighting: .identifier
+            highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
         // The button still reexpands so the user can retry: only the message is sticky.
         await clock.advance(by: .seconds(1))

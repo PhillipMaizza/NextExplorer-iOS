@@ -143,6 +143,8 @@ browse.actionMove	העברה
 browse.actionPaste	הדבקה
 browse.actionPasteCount	הדבקת %lld פריטים
 browse.actionPasteHere	הדבקה כאן
+browse.readyToPaste	מוכן להדבקה
+browse.readyToMove	מוכן להעברה
 browse.actionPasteIntoFolder	הדבקה לתיקייה
 browse.actionClearClipboard	ניקוי הלוח
 browse.clipboardCopiedOne	%@ הועתק
@@ -460,6 +462,9 @@ activityLog.navigationTitle	יומן פעילות
 activityLog.subtitle	מי עשה מה, מתי ומאיפה. כבוי אלא אם תפעילו אותו.
 activityLog.enabled	תיעוד פעילות
 activityLog.enabledHelp	התחברויות, הורדות, העלאות, מחיקות, שחזורים, קישורי שיתוף ושינויים בחשבון נרשמים כל עוד האפשרות מופעלת. מה שקרה לפני ההפעלה לא מופיע כאן.
+activityLog.recordingOn	הרישום פועל
+activityLog.recordingOff	הרישום כבוי
+activityLog.keptFor	נשמר למשך %@
 activityLog.retention	שמירה למשך (ימים)
 activityLog.retentionInvalid	בין 1 ל-3650 ימים.
 activityLog.saveButton	שמירת שינויים
@@ -671,7 +676,6 @@ settings.signOutAlertTitle	להתנתק?
 settings.signOutMessage	תצטרכו להתחבר שוב כדי לגשת לקבצים. תצוגות מקדימות, תמונות ממוזערות ורשימות תיקיות שמורות במכשיר זה יימחקו.
 settings.signOutButton	התנתקות
 settings.switchAccountButton	החלפה
-settings.signOutOfAccount	התנתקות מ־%@
 settings.signingOut	מתנתק…
 settings.sectionAccounts	חשבונות
 settings.addAccount	הוספת חשבון
@@ -679,6 +683,8 @@ settings.accountSignOut	התנתקות
 settings.accountSignOutTitle	להתנתק?
 settings.accountSignOutMessage	להתנתק מהחשבון של %@ במכשיר זה? תצטרכו להתחבר שוב כדי להשתמש בחשבון הזה.
 settings.accountChangeFailed	לא ניתן לשנות את החשבונות שלכם כרגע. נסו שוב.
+settings.signOutFailed	לא ניתן להתנתק כרגע. נסו שוב.
+settings.switchFailed	לא ניתן להחליף חשבון כרגע. נסו שוב.
 settings.accountActiveLabel	%1$@, %2$@, חשבון פעיל
 settings.badgeActive	פעיל
 settings.dateFormatNavigationTitle	פורמט תאריך
@@ -823,6 +829,8 @@ userDetail.profileSave	שמירת שינויים
 userDetail.roleAdmin	מנהל מערכת
 userDetail.roleAdminSubtitle	שליטה מלאה בקבצים, בשיתופים ובמשתמשים.
 userDetail.roleAdminLocked	לא ניתן להסיר הרשאת מנהל מתוך האפליקציה.
+userDetail.roleMember	חבר
+userDetail.roleMemberSubtitle	יכול להשתמש בקבצים שיש לו גישה אליהם.
 userDetail.roleGrantAdmin	הענקת הרשאת מנהל
 userDetail.passwordHasLocal	המשתמש הזה מתחבר באמצעות אימייל וסיסמה.
 userDetail.passwordSSOOnly	למשתמש הזה אין סיסמה מקומית והוא מתחבר באמצעות SSO בלבד.
@@ -937,6 +945,12 @@ twoFactor.offTitle	האימות הדו-שלבי כבוי
 twoFactor.offIntro	הוסיפו שלב שני להתחברות. אחרי הסיסמה תזינו קוד מאפליקציית אימות.
 twoFactor.turnOnButton	הפעלה
 twoFactor.enrollIntro	סרקו את קוד ה-QR הזה באפליקציית האימות שלכם, או הקלידו את המפתח ידנית. לאחר מכן הזינו את הקוד בן 6 הספרות שהאפליקציה מציגה.
+twoFactor.stepAddKey	הוסיפו את המפתח לאפליקציה
+twoFactor.openAppButton	פתיחה באפליקציית האימות
+twoFactor.showQRCode	הצגת קוד QR
+twoFactor.hideQRCode	הסתרת קוד QR
+twoFactor.qrHint	סרקו אותו באפליקציה במכשיר אחר
+twoFactor.stepEnterCode	הזינו את הקוד שמופיע בה
 twoFactor.qrAccessibilityLabel	קוד QR לאפליקציית האימות שלכם
 twoFactor.keyLabel	מפתח הגדרה
 twoFactor.copyKeyAccessibilityLabel	העתקת מפתח ההגדרה
@@ -978,6 +992,7 @@ apiTokens.menuAccessibilityLabel	פעולות עבור %@
 apiTokens.formTitle	אסימון API חדש
 apiTokens.fieldName	שם
 apiTokens.namePlaceholder	לדוגמה, סקריפט גיבוי
+apiTokens.nameTooLong	אפשר להשתמש ב־%lld תווים לכל היותר.
 apiTokens.fieldAccess	גישה
 apiTokens.fieldExpiry	תפוגה
 apiTokens.fieldLastUsed	שימוש אחרון
@@ -986,6 +1001,7 @@ apiTokens.fieldStatus	מצב
 apiTokens.expiry30	בעוד 30 יום
 apiTokens.expiry90	בעוד 90 יום
 apiTokens.expiryYear	בעוד שנה
+apiTokens.lengthYear	שנה אחת
 apiTokens.expiryNever	לעולם לא
 apiTokens.fieldPassword	הסיסמה שלכם
 apiTokens.passwordHint	הזינו את הסיסמה כדי ליצור אסימון.
@@ -1038,7 +1054,8 @@ browse.searchShowMore	הצגת עוד
 browse.searchMatchedByName	שם
 browse.searchMatchedByContent	תוכן
 browse.searchMatchedByBoth	שם ותוכן
-browse.searchFoundInLine	נמצא בשורה %1$lld: „%2$@”
+browse.searchInFolder	בתיקייה %@
+browse.searchLineSnippet	שורה %1$lld: „%2$@”
 createShare.errorPasswordRequired	הזינו סיסמה או כבו את ההגנה בסיסמה.
 login.errorServer	השרת נתקל בבעיה (שגיאה %lld). אנא נסו שוב מאוחר יותר.
 filter.all	כל הסוגים
@@ -1336,8 +1353,8 @@ error.timedOut	השרת התעכב יותר מדי בתגובה. ייתכן שה
 error.changedOnServer	הקובץ הזה שונה בשרת אחרי שפתחתם אותו.
 textPreview.conflictTitle	“%@” השתנה בשרת
 textPreview.conflictMessage	החליפו אותו בגרסה שלכם, או טענו מחדש את הקובץ וזרקו את העריכות שלכם. הגרסה שהוחלפה נשארת בהיסטוריית הגרסאות של הקובץ.
-textPreview.conflictOverwrite	דריסה
-textPreview.conflictReload	טעינה מחדש
+textPreview.conflictOverwrite	לשמור את הגרסה שלי
+textPreview.conflictReload	לבטל את השינויים שלי ולטעון מחדש
 offline.waitingForNetwork	יורד כשתחזרו להיות מחוברים
 browse.bulkFavoriteFailed	%1$lld מתוך %2$lld נכשלו
 shareUpload.livePhotoNote	תמונות Live Photo מועלות יחד עם סרטון התנועה שלהן.
@@ -1425,6 +1442,8 @@ trash.emptyState	הפח ריק.
 trash.disabledNotice	הפח כבוי: מחיקה מסירה פריטים לצמיתות. מה שעדיין כאן ניתן לשחזור.
 trash.unavailable	הכרך אינו זמין
 trash.removedToday	יוסר היום
+trash.timeLeft	נותרו %@
+trash.lastDay	היום האחרון
 trash.removedIn#one	יוסר בעוד (ימים): %lld
 trash.removedIn#two	יוסר בעוד (ימים): %lld
 trash.removedIn#other	יוסר בעוד (ימים): %lld
@@ -1434,6 +1453,7 @@ trash.deletedByYou	את/ה
 trash.deletedByShareLink	קישור שיתוף
 trash.deletedByUnknown	לא ידוע
 trash.deletedBy	נמחק על ידי %@
+trash.deletedThroughShareLink	נמחק דרך קישור שיתוף
 trash.restore	שחזור
 trash.restoreTo	שחזור אל
 trash.restoreToTitle	שחזור אל
@@ -1442,6 +1462,9 @@ trash.restoreFolder	שחזור התיקייה כולה
 trash.openLocation	פתיחת המיקום המקורי
 trash.emptyTrash	ריקון הפח
 trash.forget	שכחה
+trash.confirmForgetTitle	לשכוח את הפריט הזה?
+trash.confirmForgetMessage	“%@” יוסר מרשימת האשפה. לא ניתן יהיה לשחזר אותו לאחר מכן, גם אם אמצעי האחסון יחזור.
+trash.confirmDeleteNamed	“%@” יוסר לצמיתות. לא ניתן לבטל פעולה זו.
 trash.confirmDeleteTitle	למחוק לצמיתות?
 trash.confirmDeleteMessage#one	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
 trash.confirmDeleteMessage#two	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
@@ -1477,7 +1500,7 @@ trash.failureDestinationForbidden	אי אפשר ליצור פריטים בתיק
 trash.failureInvalidDestination	התיקייה הזו לא יכולה לקבל אותו.
 trash.failureCancelled	השחזור נעצר לפני שהגיע אליו.
 trash.failureUnknown	לא ניתן היה לטפל בו.
-trash.sharesBadge	משותף
+trash.sharesBadge	היו לו קישורי שיתוף
 trash.sharesChooseTitle	מה לעשות בקישורי השיתוף?
 trash.sharesChooseMessage#one	קישורי שיתוף ששייכים למה שמשוחזר: %lld. הם לא פועלים מאז המחיקה.
 trash.sharesChooseMessage#two	קישורי שיתוף ששייכים למה שמשוחזר: %lld. הם לא פועלים מאז המחיקה.
@@ -1718,6 +1741,8 @@ settings.otherAccounts#other	%lld חשבונות נוספים
 browse.searchEverywhereTitle	לא כאן?
 browse.searchEverywhereSubtitle	חפש את “%@” בכל התיקיות
 transfers.title	העברות
+transfers.cancelAllQuestion	לבטל את כל מה שלא הסתיים?
+transfers.keepGoing	להמשיך
 transfers.downloads	הורדות
 transfers.retryAllFailed	נסה שוב את כל הכושלות
 textPreview.saveFailedTitle	השמירה נכשלה

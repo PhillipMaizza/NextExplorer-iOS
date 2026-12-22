@@ -103,7 +103,7 @@ public extension LoginFormFeature {
             switch scope {
             case .identifierAndPassword: self = .identifierAndPassword
             case .password: self = .password
-            case nil: self = .identifier
+            case nil: self = .none
             }
         }
     }
@@ -184,7 +184,7 @@ public extension LoginFormFeature {
         }
 
         var canAddCertificate: Bool {
-            certificate.prompt == nil && certificate.inUse == nil && serverURL != nil
+            scheme == .https && certificate.prompt == nil && certificate.inUse == nil && serverURL != nil
         }
 
         var canSubmitCredentials: Bool {

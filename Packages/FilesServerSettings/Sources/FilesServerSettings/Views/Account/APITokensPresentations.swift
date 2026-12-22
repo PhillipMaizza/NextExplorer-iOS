@@ -31,6 +31,7 @@ struct APITokensPresentations: ViewModifier {
                     token: token,
                     now: store.now,
                     errorMessage: store.errorMessage,
+                    isWorking: store.isWorking,
                     onRename: { store.send(.renameButtonTapped(token)) },
                     onRevoke: { store.send(.revokeButtonTapped(token)) },
                     onClose: { store.send(.tokenClosed) }
@@ -118,15 +119,24 @@ extension APIToken {
 private struct APITokenIssuedSheet: View {
     let issued: IssuedAPIToken
     let onDone: () -> Void
+    @State private var hasCopied = false
+
+    private func copy() {
+        PlatformPasteboard.copySecret(issued.secret)
+        hasCopied = true
+    }
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                     Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
-                    CopyField(issued.secret) { PlatformPasteboard.copySecret(issued.secret) }
-                    Button(L10n.ApiTokens.issuedDone, action: onDone)
+                    CopyField(issued.secret, isCopied: hasCopied, onCopy: copy)
+                    Button(hasCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken, action: copy)
                         .buttonStyle(.ds(.primary, width: .full))
+                        .formActionAlignment()
+                    Button(L10n.Common.done, action: onDone)
+                        .buttonStyle(.ds(.ghost, width: .full))
                         .formActionAlignment()
                 }
                 .padding(.horizontal, Metrics.horizontalPadding)

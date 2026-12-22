@@ -19,6 +19,8 @@ public struct FileRowView: View {
     let dateModified: Date?
     let size: Int64?
     let customSubtitle: String?
+    let subtitleWarning: String?
+    let mark: FileRowMark?
     /// Whether the name and subtitle wrap instead of being cut to one line each: where the row's
     /// details matter more than an even list (the trash).
     var shouldWrapText = false
@@ -66,6 +68,8 @@ public struct FileRowView: View {
         name: String,
         isDirectory: Bool,
         subtitle: String? = nil,
+        subtitleWarning: String? = nil,
+        mark: FileRowMark? = nil,
         lineLabel: String? = nil,
         isFavorite: Bool = false,
         kind: String? = nil,
@@ -89,6 +93,8 @@ public struct FileRowView: View {
         self.dateModified = dateModified
         self.size = isDirectory ? nil : size
         customSubtitle = subtitle
+        self.subtitleWarning = subtitleWarning
+        self.mark = mark
         self.lineLabel = lineLabel
         self.isFavorite = isFavorite
         itemID = thumbnailFile?.id
@@ -123,6 +129,8 @@ public struct FileRowView: View {
         dateModified = item.hasKnownDate ? item.dateModified : nil
         size = item.isDirectory ? folderSize : item.size
         customSubtitle = nil
+        subtitleWarning = nil
+        mark = nil
         lineLabel = nil
         self.isFavorite = isFavorite
         itemID = item.id
@@ -192,6 +200,7 @@ public struct FileRowView: View {
                     Text(displayName)
                         .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
                         .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
+                        .truncationMode(.middle)
                     FileRowBadges(
                         isLaunchFolder: isLaunchFolder,
                         isAvailableOffline: isAvailableOffline,
@@ -216,6 +225,10 @@ public struct FileRowView: View {
             }
 
             Spacer()
+
+            if let mark {
+                FileRowMarkView(mark: mark)
+            }
 
             if isOpening {
                 DSSpinner()
@@ -242,8 +255,15 @@ public struct FileRowView: View {
         )
     }
 
+    private func marked(_ text: String) -> AttributedString {
+        guard let subtitleWarning else { return AttributedString(text) }
+        var warning = AttributedString(subtitleWarning)
+        warning.foregroundColor = Color.negativeText
+        return AttributedString(text + InspectorMetrics.separator) + warning
+    }
+
     private func subtitleText(_ text: String, lineLimit: Int?) -> some View {
-        Text(text)
+        Text(marked(text))
             .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
             .lineLimit(lineLimit)
             .lineSpacing(shouldWrapText ? .space4 : 0)

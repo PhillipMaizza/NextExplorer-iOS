@@ -139,6 +139,8 @@ browse.actionMove	Di chuyển
 browse.actionPaste	Dán
 browse.actionPasteCount	Dán %lld mục
 browse.actionPasteHere	Dán vào đây
+browse.readyToPaste	Sẵn sàng dán
+browse.readyToMove	Sẵn sàng di chuyển
 browse.actionPasteIntoFolder	Dán vào thư mục
 browse.actionClearClipboard	Xóa bộ nhớ tạm
 browse.clipboardCopiedOne	Đã sao chép %@
@@ -438,6 +440,9 @@ activityLog.navigationTitle	Nhật ký hoạt động
 activityLog.subtitle	Ai đã làm gì, khi nào và từ đâu. Tắt trừ khi bạn bật.
 activityLog.enabled	Ghi lại hoạt động
 activityLog.enabledHelp	Đăng nhập, tải xuống, tải lên, xóa, khôi phục, liên kết chia sẻ và thay đổi tài khoản được ghi lại khi bật. Những gì xảy ra trước khi bật sẽ không có ở đây.
+activityLog.recordingOn	Đang ghi
+activityLog.recordingOff	Đã tắt ghi
+activityLog.keptFor	Lưu trong %@
 activityLog.retention	Giữ trong (ngày)
 activityLog.retentionInvalid	Từ 1 đến 3650 ngày.
 activityLog.saveButton	Lưu thay đổi
@@ -650,7 +655,6 @@ settings.signOutAlertTitle	Đăng xuất?
 settings.signOutMessage	Bạn sẽ cần đăng nhập lại để truy cập tệp. Bản xem trước, ảnh thu nhỏ và danh sách thư mục đã lưu trên thiết bị này sẽ bị xóa.
 settings.signOutButton	Đăng xuất
 settings.switchAccountButton	Chuyển
-settings.signOutOfAccount	Đăng xuất %@
 settings.signingOut	Đang đăng xuất…
 settings.sectionAccounts	Tài khoản
 settings.addAccount	Thêm tài khoản
@@ -658,6 +662,8 @@ settings.accountSignOut	Đăng xuất
 settings.accountSignOutTitle	Đăng xuất?
 settings.accountSignOutMessage	Đăng xuất %@ trên thiết bị này? Bạn sẽ cần đăng nhập lại để dùng tài khoản này.
 settings.accountChangeFailed	Không thể thay đổi tài khoản của bạn lúc này. Vui lòng thử lại.
+settings.signOutFailed	Không thể đăng xuất lúc này. Vui lòng thử lại.
+settings.switchFailed	Không thể chuyển tài khoản lúc này. Vui lòng thử lại.
 settings.accountActiveLabel	%1$@, %2$@, tài khoản đang dùng
 settings.badgeActive	Đang dùng
 settings.dateFormatNavigationTitle	Định dạng ngày
@@ -802,6 +808,8 @@ userDetail.profileSave	Lưu thay đổi
 userDetail.roleAdmin	Quản trị viên
 userDetail.roleAdminSubtitle	Toàn quyền kiểm soát tệp, chia sẻ và người dùng.
 userDetail.roleAdminLocked	Không thể hạ quyền quản trị viên từ ứng dụng.
+userDetail.roleMember	Thành viên
+userDetail.roleMemberSubtitle	Có thể dùng các tệp mà họ có quyền truy cập.
 userDetail.roleGrantAdmin	Cấp quyền quản trị
 userDetail.passwordHasLocal	Người dùng này đăng nhập bằng email và mật khẩu.
 userDetail.passwordSSOOnly	Người dùng này không có mật khẩu cục bộ và chỉ đăng nhập bằng SSO.
@@ -916,6 +924,12 @@ twoFactor.offTitle	Xác thực hai yếu tố đang tắt
 twoFactor.offIntro	Thêm bước thứ hai khi đăng nhập. Sau mật khẩu, bạn sẽ nhập mã từ ứng dụng xác thực.
 twoFactor.turnOnButton	Bật
 twoFactor.enrollIntro	Quét mã QR này bằng ứng dụng xác thực của bạn, hoặc nhập khóa bằng tay. Sau đó nhập mã 6 chữ số mà ứng dụng hiển thị.
+twoFactor.stepAddKey	Thêm khóa vào ứng dụng của bạn
+twoFactor.openAppButton	Mở trong ứng dụng xác thực
+twoFactor.showQRCode	Hiện mã QR
+twoFactor.hideQRCode	Ẩn mã QR
+twoFactor.qrHint	Quét bằng ứng dụng trên thiết bị khác
+twoFactor.stepEnterCode	Nhập mã được hiển thị
 twoFactor.qrAccessibilityLabel	Mã QR cho ứng dụng xác thực của bạn
 twoFactor.keyLabel	Khóa thiết lập
 twoFactor.copyKeyAccessibilityLabel	Sao chép khóa thiết lập
@@ -957,6 +971,7 @@ apiTokens.menuAccessibilityLabel	Thao tác cho %@
 apiTokens.formTitle	Token API mới
 apiTokens.fieldName	Tên
 apiTokens.namePlaceholder	Ví dụ: tập lệnh sao lưu
+apiTokens.nameTooLong	Dùng tối đa %lld ký tự.
 apiTokens.fieldAccess	Quyền truy cập
 apiTokens.fieldExpiry	Hết hạn
 apiTokens.fieldLastUsed	Dùng lần cuối
@@ -965,6 +980,7 @@ apiTokens.fieldStatus	Trạng thái
 apiTokens.expiry30	Sau 30 ngày
 apiTokens.expiry90	Sau 90 ngày
 apiTokens.expiryYear	Sau 1 năm
+apiTokens.lengthYear	1 năm
 apiTokens.expiryNever	Không bao giờ
 apiTokens.fieldPassword	Mật khẩu của bạn
 apiTokens.passwordHint	Nhập mật khẩu để tạo token.
@@ -1017,7 +1033,8 @@ browse.searchShowMore	Xem thêm
 browse.searchMatchedByName	Tên
 browse.searchMatchedByContent	Nội dung
 browse.searchMatchedByBoth	Tên và nội dung
-browse.searchFoundInLine	Tìm thấy ở dòng %1$lld: “%2$@”
+browse.searchInFolder	Trong %@
+browse.searchLineSnippet	dòng %1$lld: “%2$@”
 createShare.errorPasswordRequired	Nhập mật khẩu hoặc tắt bảo vệ bằng mật khẩu.
 login.errorServer	Máy chủ gặp sự cố (lỗi %lld). Vui lòng thử lại sau.
 filter.all	Mọi loại
@@ -1297,8 +1314,8 @@ error.timedOut	Máy chủ phản hồi quá lâu. Thao tác vẫn có thể hoà
 error.changedOnServer	Tệp này đã bị thay đổi trên máy chủ sau khi bạn mở.
 textPreview.conflictTitle	“%@” đã thay đổi trên máy chủ
 textPreview.conflictMessage	Ghi đè bằng phiên bản của bạn, hoặc tải lại tệp và bỏ các chỉnh sửa của bạn. Phiên bản bị thay thế vẫn nằm trong lịch sử phiên bản của tệp.
-textPreview.conflictOverwrite	Ghi đè
-textPreview.conflictReload	Tải lại
+textPreview.conflictOverwrite	Giữ phiên bản của tôi
+textPreview.conflictReload	Bỏ chỉnh sửa của tôi và tải lại
 offline.waitingForNetwork	Sẽ tải xuống khi bạn trực tuyến trở lại
 browse.bulkFavoriteFailed	Thất bại %1$lld trong %2$lld
 shareUpload.livePhotoNote	Live Photos được tải lên cùng video chuyển động của chúng.
@@ -1376,6 +1393,8 @@ trash.emptyState	Thùng rác trống.
 trash.disabledNotice	Thùng rác đang tắt: xóa sẽ loại bỏ mục vĩnh viễn. Những gì còn ở đây vẫn có thể khôi phục.
 trash.unavailable	Ổ không khả dụng
 trash.removedToday	Xóa hôm nay
+trash.timeLeft	Còn %@
+trash.lastDay	Ngày cuối
 trash.removedIn#other	Xóa sau %lld ngày
 trash.locationPersonal	Thư mục cá nhân
 trash.locationUnknown	Vị trí không xác định
@@ -1383,6 +1402,7 @@ trash.deletedByYou	Bạn
 trash.deletedByShareLink	Liên kết chia sẻ
 trash.deletedByUnknown	Không xác định
 trash.deletedBy	Người xóa: %@
+trash.deletedThroughShareLink	Đã xóa qua liên kết chia sẻ
 trash.restore	Khôi phục
 trash.restoreTo	Khôi phục vào
 trash.restoreToTitle	Khôi phục vào
@@ -1391,6 +1411,9 @@ trash.restoreFolder	Khôi phục cả thư mục
 trash.openLocation	Mở vị trí ban đầu
 trash.emptyTrash	Dọn sạch thùng rác
 trash.forget	Bỏ qua
+trash.confirmForgetTitle	Bỏ qua mục này?
+trash.confirmForgetMessage	“%@” sẽ biến mất khỏi danh sách thùng rác. Sau đó bạn không thể khôi phục, kể cả khi ổ đĩa có lại.
+trash.confirmDeleteNamed	“%@” sẽ bị xóa vĩnh viễn. Không thể hoàn tác thao tác này.
 trash.confirmDeleteTitle	Xóa vĩnh viễn?
 trash.confirmDeleteMessage#other	%lld mục sẽ bị xóa vĩnh viễn. Không thể hoàn tác.
 trash.confirmEmptyTitle	Dọn sạch thùng rác?
@@ -1412,7 +1435,7 @@ trash.failureDestinationForbidden	Bạn không thể tạo mục trong thư mụ
 trash.failureInvalidDestination	Thư mục đó không thể nhận mục này.
 trash.failureCancelled	Việc khôi phục đã dừng trước khi tới mục này.
 trash.failureUnknown	Không thể xử lý mục này.
-trash.sharesBadge	Đã chia sẻ
+trash.sharesBadge	Từng có liên kết chia sẻ
 trash.sharesChooseTitle	Còn liên kết chia sẻ thì sao?
 trash.sharesChooseMessage#other	Có %lld liên kết chia sẻ thuộc nội dung bạn đang khôi phục. Chúng ngừng hoạt động từ khi bị xóa.
 trash.sharesChooseElsewhere	Nếu khôi phục, liên kết sẽ trỏ đến vị trí mới.
@@ -1636,6 +1659,8 @@ settings.otherAccounts#other	%lld tài khoản khác
 browse.searchEverywhereTitle	Không có ở đây?
 browse.searchEverywhereSubtitle	Tìm “%@” trong mọi thư mục
 transfers.title	Truyền tệp
+transfers.cancelAllQuestion	Hủy mọi thứ chưa hoàn tất?
+transfers.keepGoing	Tiếp tục
 transfers.downloads	Tải xuống
 transfers.retryAllFailed	Thử lại tất cả mục lỗi
 textPreview.saveFailedTitle	Không thể lưu

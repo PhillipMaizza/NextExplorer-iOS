@@ -139,6 +139,8 @@ browse.actionMove	ย้าย
 browse.actionPaste	วาง
 browse.actionPasteCount	วาง %lld รายการ
 browse.actionPasteHere	วางที่นี่
+browse.readyToPaste	พร้อมวาง
+browse.readyToMove	พร้อมย้าย
 browse.actionPasteIntoFolder	วางลงในโฟลเดอร์
 browse.actionClearClipboard	ล้างคลิปบอร์ด
 browse.clipboardCopiedOne	คัดลอก %@ แล้ว
@@ -438,6 +440,9 @@ activityLog.navigationTitle	บันทึกกิจกรรม
 activityLog.subtitle	ใครทำอะไร เมื่อใด และจากที่ไหน ปิดอยู่เว้นแต่คุณจะเปิด
 activityLog.enabled	บันทึกกิจกรรม
 activityLog.enabledHelp	การเข้าสู่ระบบ ดาวน์โหลด อัปโหลด ลบ กู้คืน ลิงก์แชร์ และการเปลี่ยนแปลงบัญชีจะถูกบันทึกขณะที่เปิดอยู่ สิ่งที่เกิดขึ้นก่อนเปิดจะไม่อยู่ที่นี่
+activityLog.recordingOn	เปิดการบันทึก
+activityLog.recordingOff	ปิดการบันทึก
+activityLog.keptFor	เก็บไว้ %@
 activityLog.retention	เก็บไว้เป็นเวลา (วัน)
 activityLog.retentionInvalid	ระหว่าง 1 ถึง 3650 วัน
 activityLog.saveButton	บันทึกการเปลี่ยนแปลง
@@ -650,7 +655,6 @@ settings.signOutAlertTitle	ออกจากระบบหรือไม่
 settings.signOutMessage	คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อเข้าถึงไฟล์ของคุณ ตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ในอุปกรณ์เครื่องนี้จะถูกล้าง
 settings.signOutButton	ออกจากระบบ
 settings.switchAccountButton	สลับ
-settings.signOutOfAccount	ออกจากระบบ %@
 settings.signingOut	กำลังออกจากระบบ…
 settings.sectionAccounts	บัญชี
 settings.addAccount	เพิ่มบัญชี
@@ -658,6 +662,8 @@ settings.accountSignOut	ออกจากระบบ
 settings.accountSignOutTitle	ออกจากระบบหรือไม่
 settings.accountSignOutMessage	ออกจากระบบ %@ บนอุปกรณ์เครื่องนี้หรือไม่ คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อใช้บัญชีนี้
 settings.accountChangeFailed	ไม่สามารถเปลี่ยนแปลงบัญชีของคุณได้ในขณะนี้ โปรดลองอีกครั้ง
+settings.signOutFailed	ไม่สามารถออกจากระบบได้ในขณะนี้ โปรดลองอีกครั้ง
+settings.switchFailed	ไม่สามารถสลับบัญชีได้ในขณะนี้ โปรดลองอีกครั้ง
 settings.accountActiveLabel	%1$@, %2$@, บัญชีที่ใช้งานอยู่
 settings.badgeActive	ใช้งานอยู่
 settings.dateFormatNavigationTitle	รูปแบบวันที่
@@ -802,6 +808,8 @@ userDetail.profileSave	บันทึกการเปลี่ยนแปล
 userDetail.roleAdmin	ผู้ดูแลระบบ
 userDetail.roleAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่
 userDetail.roleAdminLocked	ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากในแอปได้
+userDetail.roleMember	สมาชิก
+userDetail.roleMemberSubtitle	ใช้ไฟล์ที่มีสิทธิ์เข้าถึงได้
 userDetail.roleGrantAdmin	ให้สิทธิ์ผู้ดูแลระบบ
 userDetail.passwordHasLocal	ผู้ใช้นี้เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน
 userDetail.passwordSSOOnly	ผู้ใช้นี้ไม่มีรหัสผ่านภายในและเข้าสู่ระบบด้วย SSO เท่านั้น
@@ -916,6 +924,12 @@ twoFactor.offTitle	การยืนยันตัวตนสองขั้�
 twoFactor.offIntro	เพิ่มขั้นตอนที่สองในการเข้าสู่ระบบ หลังจากรหัสผ่าน คุณจะป้อนรหัสจากแอปยืนยันตัวตน
 twoFactor.turnOnButton	เปิด
 twoFactor.enrollIntro	สแกนคิวอาร์โค้ดนี้ด้วยแอปยืนยันตัวตนของคุณ หรือพิมพ์คีย์ด้วยตนเอง จากนั้นป้อนรหัส 6 หลักที่แอปแสดง
+twoFactor.stepAddKey	เพิ่มคีย์ลงในแอปของคุณ
+twoFactor.openAppButton	เปิดในแอปยืนยันตัวตน
+twoFactor.showQRCode	แสดงคิวอาร์โค้ด
+twoFactor.hideQRCode	ซ่อนคิวอาร์โค้ด
+twoFactor.qrHint	สแกนด้วยแอปบนอุปกรณ์เครื่องอื่น
+twoFactor.stepEnterCode	ป้อนรหัสที่แสดง
 twoFactor.qrAccessibilityLabel	คิวอาร์โค้ดสำหรับแอปยืนยันตัวตนของคุณ
 twoFactor.keyLabel	คีย์การตั้งค่า
 twoFactor.copyKeyAccessibilityLabel	คัดลอกคีย์การตั้งค่า
@@ -957,6 +971,7 @@ apiTokens.menuAccessibilityLabel	การดำเนินการสำห�
 apiTokens.formTitle	โทเคน API ใหม่
 apiTokens.fieldName	ชื่อ
 apiTokens.namePlaceholder	เช่น สคริปต์สำรองข้อมูล
+apiTokens.nameTooLong	ใช้ได้ไม่เกิน %lld อักขระ
 apiTokens.fieldAccess	การเข้าถึง
 apiTokens.fieldExpiry	หมดอายุ
 apiTokens.fieldLastUsed	ใช้ล่าสุด
@@ -965,6 +980,7 @@ apiTokens.fieldStatus	สถานะ
 apiTokens.expiry30	ใน 30 วัน
 apiTokens.expiry90	ใน 90 วัน
 apiTokens.expiryYear	ใน 1 ปี
+apiTokens.lengthYear	1 ปี
 apiTokens.expiryNever	ไม่เคย
 apiTokens.fieldPassword	รหัสผ่านของคุณ
 apiTokens.passwordHint	ป้อนรหัสผ่านของคุณเพื่อสร้างโทเคน
@@ -1017,7 +1033,8 @@ browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
 browse.searchMatchedByContent	เนื้อหา
 browse.searchMatchedByBoth	ชื่อและเนื้อหา
-browse.searchFoundInLine	พบในบรรทัด %1$lld: “%2$@”
+browse.searchInFolder	ใน %@
+browse.searchLineSnippet	บรรทัด %1$lld: “%2$@”
 createShare.errorPasswordRequired	ป้อนรหัสผ่านหรือปิดการป้องกันด้วยรหัสผ่าน
 login.errorServer	เซิร์ฟเวอร์พบปัญหา (ข้อผิดพลาด %lld) โปรดลองอีกครั้งในภายหลัง
 filter.all	ทุกชนิด
@@ -1297,8 +1314,8 @@ error.timedOut	เซิร์ฟเวอร์ตอบกลับช้า�
 error.changedOnServer	ไฟล์นี้ถูกเปลี่ยนแปลงบนเซิร์ฟเวอร์หลังจากที่คุณเปิด
 textPreview.conflictTitle	“%@” เปลี่ยนแปลงบนเซิร์ฟเวอร์
 textPreview.conflictMessage	เขียนทับด้วยเวอร์ชันของคุณ หรือโหลดไฟล์ใหม่และทิ้งการแก้ไขของคุณ เวอร์ชันที่ถูกแทนที่จะยังอยู่ในประวัติเวอร์ชันของไฟล์
-textPreview.conflictOverwrite	เขียนทับ
-textPreview.conflictReload	โหลดใหม่
+textPreview.conflictOverwrite	เก็บเวอร์ชันของฉัน
+textPreview.conflictReload	ทิ้งการแก้ไขของฉันแล้วโหลดใหม่
 offline.waitingForNetwork	จะดาวน์โหลดเมื่อคุณกลับมาออนไลน์
 browse.bulkFavoriteFailed	ไม่สำเร็จ %1$lld จาก %2$lld
 shareUpload.livePhotoNote	Live Photos จะอัปโหลดพร้อมวิดีโอการเคลื่อนไหว
@@ -1376,6 +1393,8 @@ trash.emptyState	ถังขยะว่างเปล่า
 trash.disabledNotice	ถังขยะปิดอยู่: การลบจะลบรายการถาวร สิ่งที่ยังอยู่ที่นี่กู้คืนได้
 trash.unavailable	ใช้วอลุ่มไม่ได้
 trash.removedToday	ลบวันนี้
+trash.timeLeft	เหลือ %@
+trash.lastDay	วันสุดท้าย
 trash.removedIn#other	ลบในอีก %lld วัน
 trash.locationPersonal	โฟลเดอร์ส่วนตัว
 trash.locationUnknown	ไม่ทราบตำแหน่ง
@@ -1383,6 +1402,7 @@ trash.deletedByYou	คุณ
 trash.deletedByShareLink	ลิงก์แชร์
 trash.deletedByUnknown	ไม่ทราบ
 trash.deletedBy	ลบโดย %@
+trash.deletedThroughShareLink	ลบผ่านลิงก์แชร์
 trash.restore	กู้คืน
 trash.restoreTo	กู้คืนไปที่
 trash.restoreToTitle	กู้คืนไปที่
@@ -1391,6 +1411,9 @@ trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
 trash.openLocation	เปิดตำแหน่งเดิม
 trash.emptyTrash	ล้างถังขยะ
 trash.forget	ลืม
+trash.confirmForgetTitle	ลืมรายการนี้หรือไม่
+trash.confirmForgetMessage	“%@” จะหายไปจากรายการถังขยะ หลังจากนั้นจะกู้คืนไม่ได้ แม้โวลุ่มจะกลับมา
+trash.confirmDeleteNamed	“%@” จะถูกลบอย่างถาวร ไม่สามารถเลิกทำได้
 trash.confirmDeleteTitle	ลบถาวรหรือไม่
 trash.confirmDeleteMessage#other	%lld รายการจะถูกลบถาวร ไม่สามารถเลิกทำได้
 trash.confirmEmptyTitle	ล้างถังขยะหรือไม่
@@ -1412,7 +1435,7 @@ trash.failureDestinationForbidden	คุณสร้างรายการใ�
 trash.failureInvalidDestination	โฟลเดอร์นั้นรับรายการนี้ไม่ได้
 trash.failureCancelled	การกู้คืนหยุดก่อนถึงรายการนี้
 trash.failureUnknown	ดำเนินการกับรายการนี้ไม่ได้
-trash.sharesBadge	แชร์แล้ว
+trash.sharesBadge	เคยมีลิงก์แชร์
 trash.sharesChooseTitle	จะทำอย่างไรกับลิงก์แชร์
 trash.sharesChooseMessage#other	มีลิงก์แชร์ %lld ลิงก์ของสิ่งที่คุณกำลังกู้คืน ลิงก์ใช้ไม่ได้ตั้งแต่ถูกลบ
 trash.sharesChooseElsewhere	หากนำกลับมา ลิงก์จะชี้ไปที่ตำแหน่งใหม่
@@ -1636,6 +1659,8 @@ settings.otherAccounts#other	อีก %lld บัญชี
 browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
 browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์
 transfers.title	การโอนไฟล์
+transfers.cancelAllQuestion	ยกเลิกทุกอย่างที่ยังไม่เสร็จหรือไม่
+transfers.keepGoing	ดำเนินต่อ
 transfers.downloads	ดาวน์โหลด
 transfers.retryAllFailed	ลองใหม่ทั้งหมดที่ล้มเหลว
 textPreview.saveFailedTitle	บันทึกไม่ได้

@@ -22,9 +22,10 @@ struct SettingsSaveBar: View {
 
     var body: some View {
         layout {
-            if isDirty, !isSaving {
+            if isDirty || isSaving {
                 Button(discardTitle, action: onDiscard)
                     .buttonStyle(.ds(.secondary, width: .full))
+                    .disabled(isSaving)
                     .padding(.vertical, .space8)
             }
             DSSaveButton(

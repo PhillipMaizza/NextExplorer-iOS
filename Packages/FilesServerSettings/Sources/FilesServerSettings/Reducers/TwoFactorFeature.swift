@@ -11,6 +11,11 @@ import Foundation
 @Reducer
 public struct TwoFactorFeature {
     /// Where the screen is. One phase rather than a handful of flags, so it can't be two things.
+    enum QRCodeDisplay: Equatable, Sendable {
+        case hidden
+        case shown
+    }
+
     enum Phase: Equatable, Sendable {
         case loading
         case failed(String)
@@ -46,6 +51,7 @@ public struct TwoFactorFeature {
         var errorMessage: String?
         var passwordPrompt: PasswordPrompt?
         var qrCodePNG: Data?
+        var qrCodeDisplay: QRCodeDisplay = .hidden
 
         init(serverURL: URL, phase: Phase = .loading) {
             self.serverURL = serverURL
@@ -71,6 +77,7 @@ public struct TwoFactorFeature {
         case turnOnButtonTapped
         case setupResponse(Result<TwoFactorSetup, FilesClientError>)
         case qrCodeRendered(Data?)
+        case qrCodeToggled
         case codeChanged(String)
         case confirmButtonTapped
         case confirmResponse(Result<[String], FilesClientError>)
@@ -130,6 +137,7 @@ public struct TwoFactorFeature {
                 state.code = ""
                 state.phase = .enrolling(setup)
                 state.qrCodePNG = nil
+                state.qrCodeDisplay = .hidden
                 return .run { send in await send(.qrCodeRendered(Self.qrCodePNG(for: setup.uri))) }
                     .cancellable(id: CancelID.qrCode, cancelInFlight: true)
 
@@ -185,6 +193,10 @@ public struct TwoFactorFeature {
                 if case .serverMessage(401, _) = error {
                     state.code = ""
                 }
+                return .none
+
+            case .qrCodeToggled:
+                state.qrCodeDisplay = state.qrCodeDisplay == .shown ? .hidden : .shown
                 return .none
 
             case .cancelSetupButtonTapped:

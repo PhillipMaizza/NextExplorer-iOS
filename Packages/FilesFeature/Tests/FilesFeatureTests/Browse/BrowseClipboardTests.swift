@@ -42,6 +42,23 @@ struct BrowseClipboardTests {
         #expect(clipboard.cutItemPaths == (dims ? [landed.id] : []))
     }
 
+    @Test("The paste bar names what is staged and says whether it moves", arguments: [
+        (TransferOperation.move, true),
+        (.copy, false),
+    ])
+    func stagedClipboardNamesTheItem(operation: TransferOperation, isMove: Bool) {
+        var state = makeState()
+        #expect(state.stagedClipboard == nil)
+
+        state.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: operation) }
+        #expect(state.stagedClipboard?.title == landed.name)
+        #expect(state.stagedClipboard?.isMove == isMove)
+        #expect(state.stagedClipboard?.canPaste == state.canPasteHere)
+
+        state.$clipboard.withLock { $0 = FileClipboard(items: [landed, landed], operation: operation) }
+        #expect(state.stagedClipboard?.title == L10n.Shared.itemCount(2))
+    }
+
     @Test("Copy stages the item and confirms with a toast")
     func copyTappedStagesTheItemAndConfirmsWithAToast() async {
         let store = BrowseFixtures.store(makeState())
@@ -50,7 +67,7 @@ struct BrowseClipboardTests {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
             #if os(iOS)
-                $0.toast.raise(.success(L10n.Browse.clipboardCopiedOne(TestFile.aText)))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(TestFile.aText), isInPreview: false))
             #endif
         }
     }
@@ -69,7 +86,7 @@ struct BrowseClipboardTests {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, second], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
             #if os(iOS)
-                $0.toast.raise(.success(L10n.Browse.clipboardCopiedMany(2)))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedMany(2), isInPreview: false))
             #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []
@@ -89,7 +106,7 @@ struct BrowseClipboardTests {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [only], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(only.name)
             #if os(iOS)
-                $0.toast.raise(.success(L10n.Browse.clipboardCopiedOne(only.name)))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(only.name), isInPreview: false))
             #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []

@@ -58,48 +58,34 @@ public struct ActivityLogView: View {
             isRefreshing: store.phase == .loading,
             onAppear: { store.send(.onAppear) }
         ) {
-            settingsCard
+            recordingRow
             searchField
             eventsCard
             clearButton
         }
-        .settingsSaveBar(SettingsSaveBar(
-            saveTitle: L10n.ActivityLog.saveButton,
-            isSaving: store.isSavingSettings,
-            isSaveEnabled: store.isSaveSettingsEnabled,
-            isDirty: store.isSettingsDirty,
-            onSave: { store.send(.saveSettingsButtonTapped) },
-            onDiscard: { store.send(.discardSettingsButtonTapped) }
-        ))
         .activityLogClearAlert(store)
     }
 
-    @ViewBuilder
-    private var settingsCard: some View {
-        Card {
-            DSToggleRow(
-                title: L10n.ActivityLog.enabled,
-                subtitle: L10n.ActivityLog.enabledHelp,
-                icon: IconKit.time,
-                isOn: $store.draft.isEnabled.sending(\.enabledChanged)
-            )
-        }
-        Card(L10n.ActivityLog.retention) {
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-                DSTextField(
-                    L10n.ActivityLog.retention,
-                    text: $store.draft.retentionText.sending(\.retentionChanged),
-                    prompt: Text(String(ActivitySettings.defaultRetentionDays))
-                )
-                .keyboardType(.numberPad)
-                .environment(\.hasOuterFieldLabel, true)
-                Text(L10n.Common.defaultValue(String(ActivitySettings.defaultRetentionDays)))
-                    .type(.body3(.regular), style: .tertiary)
-                if !store.isRetentionValid {
-                    DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
+    private var recordingRow: some View {
+        NavigationLink {
+            ActivityRecordingPage(store: store)
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(store.isLogEnabled ? L10n.ActivityLog.recordingOn : L10n.ActivityLog.recordingOff)
+                        .type(.body2(.regular), style: .primaryOnSurface)
+                    if store.isLogEnabled, let settings = store.loadedSettings {
+                        Text(L10n.ActivityLog.keptFor(DayCount.text(settings.retentionDays)))
+                            .type(.body3(.regular), style: .secondary)
+                    }
                 }
+                Spacer()
+                DSChevron()
             }
+            .contentShape(Rectangle())
+            .dsCard()
         }
+        .buttonStyle(DSPressableButtonStyle())
     }
 
     private var searchField: some View {

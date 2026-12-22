@@ -145,6 +145,8 @@ browse.actionMove	Přesunout
 browse.actionPaste	Vložit
 browse.actionPasteCount	Vložit položky (%lld)
 browse.actionPasteHere	Vložit sem
+browse.readyToPaste	Připraveno ke vložení
+browse.readyToMove	Připraveno k přesunu
 browse.actionPasteIntoFolder	Vložit do složky
 browse.actionClearClipboard	Vymazat schránku
 browse.clipboardCopiedOne	Zkopírováno: %@
@@ -473,6 +475,9 @@ activityLog.navigationTitle	Protokol aktivity
 activityLog.subtitle	Kdo co udělal, kdy a odkud. Vypnuto, dokud to nezapnete.
 activityLog.enabled	Zaznamenávat aktivitu
 activityLog.enabledHelp	Přihlášení, stahování, nahrávání, mazání, obnovení, odkazy ke sdílení a změny účtů se zapisují, dokud je to zapnuté. Co se stalo před zapnutím, tu není.
+activityLog.recordingOn	Zaznamenávání zapnuto
+activityLog.recordingOff	Zaznamenávání vypnuto
+activityLog.keptFor	Uchovává se: %@
 activityLog.retention	Uchovávat (dnů)
 activityLog.retentionInvalid	Od 1 do 3650 dnů.
 activityLog.saveButton	Uložit změny
@@ -684,7 +689,6 @@ settings.signOutAlertTitle	Odhlásit se?
 settings.signOutMessage	Pro přístup k souborům se budete muset znovu přihlásit. Uložené náhledy, miniatury a výpisy složek na tomto zařízení budou vymazány.
 settings.signOutButton	Odhlásit se
 settings.switchAccountButton	Přepnout
-settings.signOutOfAccount	Odhlásit %@
 settings.signingOut	Odhlašování…
 settings.sectionAccounts	Účty
 settings.addAccount	Přidat účet
@@ -692,6 +696,8 @@ settings.accountSignOut	Odhlásit se
 settings.accountSignOutTitle	Odhlásit se?
 settings.accountSignOutMessage	Odhlásit účet %@ na tomto zařízení? Pro jeho použití se budete muset znovu přihlásit.
 settings.accountChangeFailed	Účty teď nelze změnit. Zkuste to prosím znovu.
+settings.signOutFailed	Teď se nelze odhlásit. Zkuste to prosím znovu.
+settings.switchFailed	Účet teď nelze přepnout. Zkuste to prosím znovu.
 settings.accountActiveLabel	%1$@, %2$@, aktivní účet
 settings.badgeActive	Aktivní
 settings.dateFormatNavigationTitle	Formát data
@@ -837,6 +843,8 @@ userDetail.profileSave	Uložit změny
 userDetail.roleAdmin	Správce
 userDetail.roleAdminSubtitle	Plná kontrola nad soubory, sdíleními a uživateli.
 userDetail.roleAdminLocked	Správce nelze v aplikaci degradovat.
+userDetail.roleMember	Člen
+userDetail.roleMemberSubtitle	Může používat soubory, ke kterým má přístup.
 userDetail.roleGrantAdmin	Udělit práva správce
 userDetail.passwordHasLocal	Tento uživatel se přihlašuje e-mailem a heslem.
 userDetail.passwordSSOOnly	Tento uživatel nemá místní heslo a přihlašuje se pouze přes SSO.
@@ -951,6 +959,12 @@ twoFactor.offTitle	Dvoufázové ověření je vypnuto
 twoFactor.offIntro	Přidejte při přihlášení druhý krok. Po zadání hesla zadáte kód z ověřovací aplikace.
 twoFactor.turnOnButton	Zapnout
 twoFactor.enrollIntro	Naskenujte tento QR kód ověřovací aplikací nebo zadejte klíč ručně. Pak zadejte 6místný kód, který aplikace zobrazí.
+twoFactor.stepAddKey	Přidejte klíč do aplikace
+twoFactor.openAppButton	Otevřít v ověřovací aplikaci
+twoFactor.showQRCode	Zobrazit QR kód
+twoFactor.hideQRCode	Skrýt QR kód
+twoFactor.qrHint	Naskenujte ho aplikací na jiném zařízení
+twoFactor.stepEnterCode	Zadejte kód, který ukazuje
 twoFactor.qrAccessibilityLabel	QR kód pro vaši ověřovací aplikaci
 twoFactor.keyLabel	Klíč pro nastavení
 twoFactor.copyKeyAccessibilityLabel	Kopírovat klíč pro nastavení
@@ -992,6 +1006,7 @@ apiTokens.menuAccessibilityLabel	Akce pro %@
 apiTokens.formTitle	Nový token API
 apiTokens.fieldName	Název
 apiTokens.namePlaceholder	Například záložní skript
+apiTokens.nameTooLong	Použijte nejvýše tento počet znaků: %lld.
 apiTokens.fieldAccess	Přístup
 apiTokens.fieldExpiry	Vyprší
 apiTokens.fieldLastUsed	Naposledy použito
@@ -1000,6 +1015,7 @@ apiTokens.fieldStatus	Stav
 apiTokens.expiry30	Za 30 dní
 apiTokens.expiry90	Za 90 dní
 apiTokens.expiryYear	Za 1 rok
+apiTokens.lengthYear	1 rok
 apiTokens.expiryNever	Nikdy
 apiTokens.fieldPassword	Vaše heslo
 apiTokens.passwordHint	Zadejte heslo, abyste vytvořili token.
@@ -1052,7 +1068,8 @@ browse.searchShowMore	Zobrazit další
 browse.searchMatchedByName	Název
 browse.searchMatchedByContent	Obsah
 browse.searchMatchedByBoth	Název a obsah
-browse.searchFoundInLine	Nalezeno na řádku %1$lld: „%2$@“
+browse.searchInFolder	Ve složce %@
+browse.searchLineSnippet	řádek %1$lld: „%2$@“
 createShare.errorPasswordRequired	Zadejte heslo nebo vypněte ochranu heslem.
 login.errorServer	Na serveru došlo k problému (chyba %lld). Zkuste to prosím později.
 filter.all	Všechny typy
@@ -1356,8 +1373,8 @@ error.timedOut	Server odpovídal příliš dlouho. Akce se přesto může dokon�
 error.changedOnServer	Tento soubor byl na serveru změněn poté, co jste ho otevřeli.
 textPreview.conflictTitle	„%@“ se na serveru změnil
 textPreview.conflictMessage	Přepište ho svou verzí, nebo soubor znovu načtěte a zahoďte své úpravy. Nahrazená verze zůstane v historii verzí souboru.
-textPreview.conflictOverwrite	Přepsat
-textPreview.conflictReload	Znovu načíst
+textPreview.conflictOverwrite	Ponechat moji verzi
+textPreview.conflictReload	Zahodit mé úpravy a načíst znovu
 offline.waitingForNetwork	Stáhne se, až budete zpět online
 browse.bulkFavoriteFailed	Selhalo %1$lld z %2$lld
 shareUpload.livePhotoNote	Živé fotky se nahrávají spolu s pohyblivým videem.
@@ -1450,6 +1467,8 @@ trash.emptyState	Koš je prázdný.
 trash.disabledNotice	Koš je vypnutý: mazání odstraňuje položky trvale. Co tu ještě zůstalo, lze obnovit.
 trash.unavailable	Svazek není dostupný
 trash.removedToday	Odstraní se dnes
+trash.timeLeft	Zbývá: %@
+trash.lastDay	Poslední den
 trash.removedIn#one	Odstraní se za (dní): %lld
 trash.removedIn#few	Odstraní se za (dní): %lld
 trash.removedIn#many	Odstraní se za (dní): %lld
@@ -1460,6 +1479,7 @@ trash.deletedByYou	Vy
 trash.deletedByShareLink	Sdílený odkaz
 trash.deletedByUnknown	Neznámý
 trash.deletedBy	Smazal(a): %@
+trash.deletedThroughShareLink	Smazáno přes odkaz ke sdílení
 trash.restore	Obnovit
 trash.restoreTo	Obnovit do
 trash.restoreToTitle	Obnovit do
@@ -1468,6 +1488,9 @@ trash.restoreFolder	Obnovit celou složku
 trash.openLocation	Otevřít původní umístění
 trash.emptyTrash	Vysypat koš
 trash.forget	Zapomenout
+trash.confirmForgetTitle	Zapomenout tuto položku?
+trash.confirmForgetMessage	„%@“ zmizí ze seznamu koše. Potom už položku nepůjde obnovit, ani když se její svazek vrátí.
+trash.confirmDeleteNamed	„%@“ bude trvale odstraněno. Tuto akci nelze vrátit zpět.
 trash.confirmDeleteTitle	Smazat trvale?
 trash.confirmDeleteMessage#one	Položky budou trvale odstraněny (počet: %lld). Tuto akci nelze vrátit.
 trash.confirmDeleteMessage#few	Položky budou trvale odstraněny (počet: %lld). Tuto akci nelze vrátit.
@@ -1510,7 +1533,7 @@ trash.failureDestinationForbidden	V této složce nemůžete vytvářet položky
 trash.failureInvalidDestination	Tato složka ho nemůže přijmout.
 trash.failureCancelled	Obnovení se zastavilo dřív, než se k němu dostalo.
 trash.failureUnknown	Nepodařilo se ho zpracovat.
-trash.sharesBadge	Sdíleno
+trash.sharesBadge	Mělo odkazy ke sdílení
 trash.sharesChooseTitle	Co se sdílenými odkazy?
 trash.sharesChooseMessage#one	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
 trash.sharesChooseMessage#few	K obnovovanému obsahu patřily sdílené odkazy (počet: %lld). Od smazání nefungují.
@@ -1759,6 +1782,8 @@ settings.otherAccounts#other	%lld dalších účtů
 browse.searchEverywhereTitle	Není to tady?
 browse.searchEverywhereSubtitle	Hledat „%@“ ve všech složkách
 transfers.title	Přenosy
+transfers.cancelAllQuestion	Zrušit vše, co není hotové?
+transfers.keepGoing	Pokračovat
 transfers.downloads	Stahování
 transfers.retryAllFailed	Opakovat všechny neúspěšné
 textPreview.saveFailedTitle	Nelze uložit

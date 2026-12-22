@@ -55,6 +55,16 @@ extension APITokensFeatureTests {
         #expect(createCalls.value.isEmpty)
     }
 
+    @Test("A name over the limit says so, one at the limit does not", arguments: [
+        (APITokenLimits.maxNameLength, String?.none),
+        (APITokenLimits.maxNameLength + 1, L10n.ApiTokens.nameTooLong(APITokenLimits.maxNameLength)),
+    ])
+    func nameLimitIsExplained(length: Int, message: String?) {
+        var state = makeStore().state
+        state.createForm = APITokensFeature.CreateForm(name: String(repeating: "a", count: length), password: "")
+        #expect(state.createNameError == message)
+    }
+
     @Test
     func cancellingTheFormDropsItAndTheError() async {
         let store = makeStore(initial: {

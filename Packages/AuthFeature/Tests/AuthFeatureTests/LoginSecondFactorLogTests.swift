@@ -268,7 +268,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             store,
             clock: clock,
             message: L10n.Login.errorAccountAlreadyAdded(Self.identifier),
-            highlighting: .identifier
+            highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
         await Support.expireFieldHighlight(store, clock: clock)
     }

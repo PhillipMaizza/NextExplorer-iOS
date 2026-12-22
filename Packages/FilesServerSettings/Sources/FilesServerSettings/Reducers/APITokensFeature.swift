@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
+import Localization
 import NXTFoundation
 import SwiftUI
 
@@ -85,6 +86,12 @@ public struct APITokensFeature {
         var isCreateEnabled: Bool {
             guard let form = createForm, !isWorking else { return false }
             return APITokensFeature.fitsLimit(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
+        }
+
+        var createNameError: String? {
+            APITokensFeature.fitsLimit(name: createName)
+                ? nil
+                : L10n.ApiTokens.nameTooLong(APITokenLimits.maxNameLength)
         }
 
         var createName: String {

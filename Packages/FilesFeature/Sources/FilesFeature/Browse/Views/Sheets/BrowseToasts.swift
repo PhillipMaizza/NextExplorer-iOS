@@ -10,6 +10,7 @@ struct BrowseToasts: ViewModifier {
     let store: StoreOf<BrowseFeature>
     let isInPreview: Bool
     let extraBottomInset: CGFloat
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     private var placement: DSToastPlacement {
         isInPreview ? .screen : .host
@@ -56,6 +57,8 @@ struct BrowseToasts: ViewModifier {
         case nil: nil
         case let .warning(text): .briefFailure(text, id: id)
         case let .success(text): .success(text, id: id)
+        case let .clipboardStaged(text, isStagedInPreview):
+            isRegularLayout || isStagedInPreview ? .success(text, id: id) : nil
         case let .failure(text): .failure(text, id: id)
         case let .downloaded(text, isInPreview):
             .downloading(text, actionTitle: L10n.Browse.open, id: id) {

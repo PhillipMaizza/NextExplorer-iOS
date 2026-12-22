@@ -93,6 +93,15 @@ extension BrowseFeature.State {
         canPaste(into: directoryPath)
     }
 
+    var stagedClipboard: StagedClipboard? {
+        guard let clipboard, let first = clipboard.items.first, !isSelecting else { return nil }
+        return StagedClipboard(
+            title: clipboard.items.count == 1 ? first.name : L10n.Shared.itemCount(clipboard.items.count),
+            isMove: clipboard.operation == .move,
+            canPaste: canPasteHere
+        )
+    }
+
     var pasteActionTitle: String {
         let count = clipboard?.items.count ?? 0
         return count <= 1 ? L10n.Browse.actionPaste : L10n.Browse.actionPasteCount(count)

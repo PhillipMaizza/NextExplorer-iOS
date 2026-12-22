@@ -1,4 +1,5 @@
 import CoreModels
+import DesignSystem
 import FilesClient
 import Foundation
 import Localization
@@ -15,8 +16,8 @@ public func searchResultSnippet(_ result: SearchResultItem) -> String? {
 
 public func searchResultFinding(_ result: SearchResultItem) -> String? {
     guard let snippet = searchResultSnippet(result) else { return nil }
-    guard let lineNumber = result.matchLineNumber else { return snippet }
-    return L10n.Browse.searchFoundInLine(lineNumber, snippet)
+    let line = result.matchLineNumber.map { L10n.Browse.searchLineSnippet($0, snippet) } ?? snippet
+    return [searchResultPlace(result), line].joined(separator: InspectorMetrics.separator)
 }
 
 /// The small "Line N" label shown under a content match's snippet. `nil` when the hit is a
@@ -24,6 +25,10 @@ public func searchResultFinding(_ result: SearchResultItem) -> String? {
 func searchResultLineLabel(_ result: SearchResultItem) -> String? {
     guard result.matchLine != nil, let lineNumber = result.matchLineNumber else { return nil }
     return L10n.Browse.searchMatchLineLabel(lineNumber)
+}
+
+public func searchResultPlace(_ result: SearchResultItem) -> String {
+    L10n.Browse.searchInFolder(searchResultLocation(result))
 }
 
 public func searchResultLocation(_ result: SearchResultItem) -> String {

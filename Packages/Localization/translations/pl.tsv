@@ -140,6 +140,8 @@ browse.actionMove	Przenieś
 browse.actionPaste	Wklej
 browse.actionPasteCount	Wklej %lld elementów
 browse.actionPasteHere	Wklej tutaj
+browse.readyToPaste	Gotowe do wklejenia
+browse.readyToMove	Gotowe do przeniesienia
 browse.actionPasteIntoFolder	Wklej do folderu
 browse.actionClearClipboard	Wyczyść schowek
 browse.clipboardCopiedOne	Skopiowano %@
@@ -485,7 +487,6 @@ settings.signOutAlertTitle	Wylogować się?
 settings.signOutMessage	Aby uzyskać dostęp do plików, musisz zalogować się ponownie.
 settings.signOutButton	Wyloguj się
 settings.switchAccountButton	Przełącz
-settings.signOutOfAccount	Wyloguj %@
 settings.signingOut	Wylogowywanie…
 settings.dateFormatNavigationTitle	Format daty
 settings.dateFormatShowTime	Pokaż godzinę
@@ -623,6 +624,8 @@ userDetail.profileSave	Zapisz zmiany
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Pełna kontrola nad plikami, udostępnieniami i użytkownikami.
 userDetail.roleAdminLocked	Administratorów nie można zdegradować z poziomu aplikacji.
+userDetail.roleMember	Członek
+userDetail.roleMemberSubtitle	Może używać plików, do których ma dostęp.
 userDetail.roleGrantAdmin	Przyznaj administratora
 userDetail.passwordHasLocal	Ten użytkownik loguje się za pomocą e-maila i hasła.
 userDetail.passwordSSOOnly	Ten użytkownik nie ma hasła lokalnego: tylko SSO.
@@ -730,7 +733,8 @@ browse.searchShowMore	Pokaż więcej
 browse.searchMatchedByName	Nazwa
 browse.searchMatchedByContent	Zawartość
 browse.searchMatchedByBoth	Nazwa i zawartość
-browse.searchFoundInLine	Znaleziono w wierszu %1$lld: „%2$@”
+browse.searchInFolder	W folderze %@
+browse.searchLineSnippet	wiersz %1$lld: „%2$@”
 createShare.errorPasswordRequired	Wprowadź hasło lub wyłącz ochronę hasłem.
 filter.all	Wszystkie typy
 filter.folders	Foldery
@@ -791,6 +795,8 @@ settings.accountSignOut	Wyloguj
 settings.accountSignOutTitle	Wylogować?
 settings.accountSignOutMessage	Wylogować %@ na tym urządzeniu? Aby korzystać z tego konta, trzeba będzie zalogować się ponownie.
 settings.accountChangeFailed	Nie udało się teraz zmienić kont. Spróbuj ponownie.
+settings.signOutFailed	Nie udało się teraz wylogować. Spróbuj ponownie.
+settings.switchFailed	Nie udało się teraz przełączyć konta. Spróbuj ponownie.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, aktywne konto
 settings.badgeActive	Aktywne
@@ -1081,8 +1087,8 @@ error.timedOut	Serwer zbyt długo nie odpowiadał. Akcja może się jeszcze zako
 error.changedOnServer	Ten plik został zmieniony na serwerze po jego otwarciu.
 textPreview.conflictTitle	„%@” zmieniono na serwerze
 textPreview.conflictMessage	Nadpisz go swoją wersją albo wczytaj plik ponownie i odrzuć swoje zmiany. Zastąpiona wersja pozostaje w historii wersji pliku.
-textPreview.conflictOverwrite	Nadpisz
-textPreview.conflictReload	Wczytaj ponownie
+textPreview.conflictOverwrite	Zachowaj moją wersję
+textPreview.conflictReload	Odrzuć moje zmiany i wczytaj ponownie
 offline.waitingForNetwork	Zostanie pobrane po powrocie do trybu online
 browse.bulkFavoriteFailed	Nie powiodło się: %1$lld z %2$lld
 shareUpload.livePhotoNote	Live Photos są przesyłane razem z filmem ruchu.
@@ -1144,6 +1150,9 @@ activityLog.navigationTitle	Dziennik aktywności
 activityLog.subtitle	Kto co zrobił, kiedy i skąd. Wyłączony, dopóki go nie włączysz.
 activityLog.enabled	Rejestruj aktywność
 activityLog.enabledHelp	Logowania, pobrania, wysyłki, usunięcia, przywrócenia, udostępnienia i zmiany konta są zapisywane, gdy to działa. Tego, co było wcześniej, tu nie ma.
+activityLog.recordingOn	Rejestrowanie włączone
+activityLog.recordingOff	Rejestrowanie wyłączone
+activityLog.keptFor	Przechowywanie: %@
 activityLog.retention	Przechowuj (dni)
 activityLog.retentionInvalid	Od 1 do 3650 dni.
 activityLog.saveButton	Zapisz zmiany
@@ -1302,6 +1311,7 @@ apiTokens.expiry30	Za 30 dni
 apiTokens.expiry90	Za 90 dni
 apiTokens.expiryNever	Nigdy
 apiTokens.expiryYear	Za rok
+apiTokens.lengthYear	1 rok
 apiTokens.fieldAccess	Dostęp
 apiTokens.fieldExpiry	Wygasa
 apiTokens.fieldLastUsed	Ostatnio użyty
@@ -1319,6 +1329,7 @@ apiTokens.lastUsedFrom	Ostatnio użyty %1$@ z %2$@
 apiTokens.limitReached	Osiągnięto limit tokenów: %lld. Unieważnij jeden, aby utworzyć kolejny.
 apiTokens.menuAccessibilityLabel	Działania dla: %@
 apiTokens.namePlaceholder	Na przykład skrypt kopii zapasowej
+apiTokens.nameTooLong	Użyj co najwyżej tylu znaków: %lld.
 apiTokens.navigationTitle	Tokeny API
 apiTokens.neverExpires	Nigdy nie wygasa
 apiTokens.neverUsed	Nigdy nie użyty
@@ -1362,6 +1373,12 @@ twoFactor.confirmButton	Zweryfikuj i włącz
 twoFactor.copyCodesButton	Kopiuj kody
 twoFactor.copyKeyAccessibilityLabel	Kopiuj klucz konfiguracji
 twoFactor.enrollIntro	Zeskanuj ten kod QR aplikacją uwierzytelniającą lub wpisz klucz ręcznie. Następnie wpisz 6-cyfrowy kod pokazany w aplikacji.
+twoFactor.stepAddKey	Dodaj klucz do aplikacji
+twoFactor.openAppButton	Otwórz w aplikacji uwierzytelniającej
+twoFactor.showQRCode	Pokaż kod QR
+twoFactor.hideQRCode	Ukryj kod QR
+twoFactor.qrHint	Zeskanuj go aplikacją na innym urządzeniu
+twoFactor.stepEnterCode	Wpisz wyświetlony kod
 twoFactor.keyLabel	Klucz konfiguracji
 twoFactor.manageButton	Zarządzaj
 twoFactor.navigationTitle	Uwierzytelnianie dwuskładnikowe
@@ -1458,6 +1475,8 @@ trash.emptyState	Kosz jest pusty.
 trash.disabledNotice	Kosz jest wyłączony: usuwanie jest trwałe. To, co nadal tu jest, można przywrócić.
 trash.unavailable	Wolumin niedostępny
 trash.removedToday	Usunięcie dzisiaj
+trash.timeLeft	Pozostało: %@
+trash.lastDay	Ostatni dzień
 trash.removedIn#one	Usunięcie za (dni): %lld
 trash.removedIn#few	Usunięcie za (dni): %lld
 trash.removedIn#many	Usunięcie za (dni): %lld
@@ -1468,6 +1487,7 @@ trash.deletedByYou	Ty
 trash.deletedByShareLink	Link udostępniania
 trash.deletedByUnknown	Nieznany
 trash.deletedBy	Usunięte przez: %@
+trash.deletedThroughShareLink	Usunięto przez link udostępniania
 trash.restore	Przywróć
 trash.restoreTo	Przywróć do
 trash.restoreToTitle	Przywróć do
@@ -1476,6 +1496,9 @@ trash.restoreFolder	Przywróć cały folder
 trash.openLocation	Otwórz pierwotną lokalizację
 trash.emptyTrash	Opróżnij kosz
 trash.forget	Zapomnij
+trash.confirmForgetTitle	Zapomnieć ten element?
+trash.confirmForgetMessage	„%@” zniknie z listy kosza. Potem nie będzie można go przywrócić, nawet jeśli wolumin wróci.
+trash.confirmDeleteNamed	„%@” zostanie trwale usunięte. Tej czynności nie można cofnąć.
 trash.confirmDeleteTitle	Usunąć trwale?
 trash.confirmDeleteMessage#one	%lld element zostanie trwale usunięty. Tej operacji nie można cofnąć.
 trash.confirmDeleteMessage#few	Te %lld elementy zostaną usunięte trwale. Tej operacji nie można cofnąć.
@@ -1518,7 +1541,7 @@ trash.failureDestinationForbidden	Nie możesz tworzyć elementów w tym folderze
 trash.failureInvalidDestination	Ten folder nie może go przyjąć.
 trash.failureCancelled	Przywracanie zatrzymało się, zanim do niego doszło.
 trash.failureUnknown	Nie udało się go przetworzyć.
-trash.sharesBadge	Udostępnione
+trash.sharesBadge	Miało linki udostępniania
 trash.sharesChooseTitle	Co zrobić z linkami udostępniania?
 trash.sharesChooseMessage#one	Do tego, co przywracasz, należały linki udostępniania (%lld). Od usunięcia nie działają.
 trash.sharesChooseMessage#few	Do tego, co przywracasz, należały linki udostępniania (%lld). Od usunięcia nie działają.
@@ -1776,6 +1799,8 @@ settings.otherAccounts#other	%lld innego konta
 browse.searchEverywhereTitle	Nie tutaj?
 browse.searchEverywhereSubtitle	Szukaj „%@” we wszystkich folderach
 transfers.title	Transfery
+transfers.cancelAllQuestion	Anulować wszystko, co nie jest gotowe?
+transfers.keepGoing	Kontynuuj
 transfers.downloads	Pobieranie
 transfers.retryAllFailed	Ponów wszystkie nieudane
 textPreview.saveFailedTitle	Nie można zapisać

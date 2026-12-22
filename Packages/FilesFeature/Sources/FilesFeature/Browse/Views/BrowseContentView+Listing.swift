@@ -187,6 +187,8 @@ extension BrowseContentView {
             ))
         #else
             .modifier(IOSBrowseBackgroundDragDrop(store: store))
+            .safeAreaInset(edge: .bottom, spacing: .zero) { pasteBar }
+            .animation(DSMotion.stateFade, value: store.stagedClipboard)
             .selectionPanel(store.selectionPanelActions { store.send(.shareTargetChanged($0)) })
         #endif
             .selectModeChrome(isSelecting: store.isSelecting)
@@ -196,4 +198,23 @@ extension BrowseContentView {
             .modifier(ArchivePeekPresenter(store: store))
         #endif
     }
+
+    #if os(iOS)
+        @ViewBuilder
+        private var pasteBar: some View {
+            if !isRegularLayout, let staged = store.stagedClipboard {
+                BrowsePasteBar(
+                    staged: staged,
+                    onPaste: {
+                        store.send(
+                            .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboardAfterCopy),
+                            animation: DSMotion.listDiff
+                        )
+                    },
+                    onClear: { store.send(.clipboardCleared, animation: DSMotion.listDiff) }
+                )
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+    #endif
 }

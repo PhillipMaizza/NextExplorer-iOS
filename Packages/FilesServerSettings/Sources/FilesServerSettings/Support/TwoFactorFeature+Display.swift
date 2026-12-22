@@ -31,10 +31,10 @@ extension TwoFactorFeature.PasswordAction {
         }
     }
 
-    var touchConfirmStyle: DSButtonStyle {
+    var confirmTitle: String {
         switch self {
-        case .newRecoveryCodes: .primary
-        case .turnOff: .secondary
+        case .newRecoveryCodes: L10n.TwoFactor.passwordConfirmButton
+        case .turnOff: L10n.TwoFactor.turnOffButton
         }
     }
 }

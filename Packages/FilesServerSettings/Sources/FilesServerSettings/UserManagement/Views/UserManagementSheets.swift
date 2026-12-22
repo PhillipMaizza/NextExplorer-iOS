@@ -31,8 +31,9 @@ struct CreateUserSheet: View {
                     }
                     LabeledField(L10n.UserManagement.createEmailField) {
                         DSTextField(
-                            L10n.UserManagement.createEmailPlaceholder,
+                            L10n.UserManagement.createEmailField,
                             text: $store.createEmail,
+                            prompt: Text(L10n.UserManagement.createEmailPlaceholder),
                             error: sheet.emailError
                         )
                         .keyboardType(.emailAddress)
@@ -41,8 +42,9 @@ struct CreateUserSheet: View {
                     }
                     LabeledField(L10n.UserManagement.createUsernameField) {
                         DSTextField(
-                            L10n.UserManagement.createUsernamePlaceholder,
+                            L10n.UserManagement.createUsernameField,
                             text: $store.createUsername,
+                            prompt: Text(L10n.UserManagement.createUsernamePlaceholder),
                             error: sheet.usernameError
                         )
                         .textInputAutocapitalization(.never)
@@ -50,8 +52,12 @@ struct CreateUserSheet: View {
                     }
                     LabeledField(L10n.Common.password) {
                         DSSecureField(
-                            L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
+                            L10n.Common.password,
                             text: $store.createPassword,
+                            prompt: Text(
+                                L10n.UserManagement
+                                    .createPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                            ),
                             error: sheet.passwordError
                         )
                         .onSubmit { store.send(.createSubmitButtonTapped) }
@@ -108,8 +114,12 @@ struct SetPasswordSheet: View {
 
                     LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
-                            L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
+                            L10n.UserManagement.setPasswordNewField,
                             text: $store.newPassword,
+                            prompt: Text(
+                                L10n.UserManagement
+                                    .setPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                            ),
                             error: sheet.passwordError
                         )
                         .onSubmit { store.send(.passwordSubmitButtonTapped) }

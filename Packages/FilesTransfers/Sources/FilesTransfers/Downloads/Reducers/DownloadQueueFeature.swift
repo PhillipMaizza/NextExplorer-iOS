@@ -17,6 +17,7 @@ public struct DownloadQueueFeature {
     public struct State: Equatable, Sendable, TransferJobQueue {
         var serverURL: URL
         public var jobs: IdentifiedArrayOf<DownloadJob> = []
+        var question: TransferQueueQuestion?
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
 
         public init(serverURL: URL) {
@@ -32,6 +33,8 @@ public struct DownloadQueueFeature {
         case progress(id: UUID, TransferProgress)
         case downloadResponse(id: UUID, Result<URL, FilesClientError>)
         case cancelJobButtonTapped(id: UUID)
+        case cancelAllQuestionRequested
+        case cancelAllQuestionDismissed
         case cancelAllButtonTapped
         /// The signed in account changed: the transfer of the account left stops and what it staged goes.
         case accountLeft
@@ -146,7 +149,16 @@ public struct DownloadQueueFeature {
                     : .none
                 return .merge(.cancel(id: CancelID.job(id)), discard, .send(.startNextIfIdle), finished, emptied(state))
 
+            case .cancelAllQuestionRequested:
+                state.question = .cancelAll
+                return .none
+
+            case .cancelAllQuestionDismissed:
+                state.question = nil
+                return .none
+
             case .cancelAllButtonTapped:
+                state.question = nil
                 let discard = discardStaged(Array(state.jobs))
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.hasLandedWhileActive

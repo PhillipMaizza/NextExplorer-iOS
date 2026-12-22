@@ -53,11 +53,15 @@ public struct PermissionsFeature {
         }
 
         public var ownershipError: String? {
-            let isValid = [ownerDraft, groupDraft].allSatisfy { draft in
-                let name = draft.trimmed
-                return name.isEmpty || FilePermissions.isValidAccountName(name)
-            }
-            return isValid ? nil : L10n.Permissions.errorAccountName
+            ownerError ?? groupError
+        }
+
+        public var ownerError: String? { Self.accountNameError(ownerDraft) }
+        public var groupError: String? { Self.accountNameError(groupDraft) }
+
+        private static func accountNameError(_ draft: String) -> String? {
+            let name = draft.trimmed
+            return name.isEmpty || FilePermissions.isValidAccountName(name) ? nil : L10n.Permissions.errorAccountName
         }
 
         public var isOwnershipDirty: Bool {

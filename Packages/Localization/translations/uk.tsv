@@ -145,6 +145,8 @@ browse.actionMove	Перемістити
 browse.actionPaste	Вставити
 browse.actionPasteCount	Вставити елементи (%lld)
 browse.actionPasteHere	Вставити сюди
+browse.readyToPaste	Готово до вставлення
+browse.readyToMove	Готово до переміщення
 browse.actionPasteIntoFolder	Вставити в папку
 browse.actionClearClipboard	Очистити буфер обміну
 browse.clipboardCopiedOne	Скопійовано: %@
@@ -473,6 +475,9 @@ activityLog.navigationTitle	Журнал дій
 activityLog.subtitle	Хто що зробив, коли і звідки. Вимкнено, доки ви не ввімкнете.
 activityLog.enabled	Записувати дії
 activityLog.enabledHelp	Входи, завантаження, вивантаження, видалення, відновлення, посилання для спільного доступу та зміни облікових записів записуються, доки це ввімкнено. Того, що було до ввімкнення, тут немає.
+activityLog.recordingOn	Запис увімкнено
+activityLog.recordingOff	Запис вимкнено
+activityLog.keptFor	Зберігається: %@
 activityLog.retention	Зберігати (днів)
 activityLog.retentionInvalid	Від 1 до 3650 днів.
 activityLog.saveButton	Зберегти зміни
@@ -684,7 +689,6 @@ settings.signOutAlertTitle	Вийти?
 settings.signOutMessage	Щоб отримати доступ до файлів, потрібно буде ввійти знову. Кешовані попередні перегляди, мініатюри та збережені списки папок на цьому пристрої буде очищено.
 settings.signOutButton	Вийти
 settings.switchAccountButton	Змінити
-settings.signOutOfAccount	Вийти з %@
 settings.signingOut	Вихід…
 settings.sectionAccounts	Облікові записи
 settings.addAccount	Додати обліковий запис
@@ -692,6 +696,8 @@ settings.accountSignOut	Вийти
 settings.accountSignOutTitle	Вийти?
 settings.accountSignOutMessage	Вийти з облікового запису %@ на цьому пристрої? Щоб користуватися ним, потрібно буде ввійти знову.
 settings.accountChangeFailed	Зараз не вдалося змінити облікові записи. Спробуйте ще раз.
+settings.signOutFailed	Зараз не вдалося вийти. Спробуйте ще раз.
+settings.switchFailed	Зараз не вдалося змінити обліковий запис. Спробуйте ще раз.
 settings.accountActiveLabel	%1$@, %2$@, активний обліковий запис
 settings.badgeActive	Активний
 settings.dateFormatNavigationTitle	Формат дати
@@ -836,6 +842,8 @@ userDetail.profileSave	Зберегти зміни
 userDetail.roleAdmin	Адміністратор
 userDetail.roleAdminSubtitle	Повний контроль над файлами, спільним доступом і користувачами.
 userDetail.roleAdminLocked	Адміністраторів не можна понизити в застосунку.
+userDetail.roleMember	Учасник
+userDetail.roleMemberSubtitle	Може користуватися файлами, до яких має доступ.
 userDetail.roleGrantAdmin	Призначити адміністратором
 userDetail.passwordHasLocal	Цей користувач входить за електронною поштою та паролем.
 userDetail.passwordSSOOnly	Цей користувач не має локального пароля й входить лише через SSO.
@@ -950,6 +958,12 @@ twoFactor.offTitle	Двофакторну автентифікацію вимк�
 twoFactor.offIntro	Додайте другий крок до входу. Після пароля ви вводитимете код із застосунку-автентифікатора.
 twoFactor.turnOnButton	Увімкнути
 twoFactor.enrollIntro	Скануйте цей QR-код застосунком-автентифікатором або введіть ключ уручну. Потім введіть 6-значний код, який показує застосунок.
+twoFactor.stepAddKey	Додайте ключ до застосунку
+twoFactor.openAppButton	Відкрити в застосунку для кодів
+twoFactor.showQRCode	Показати QR-код
+twoFactor.hideQRCode	Сховати QR-код
+twoFactor.qrHint	Відскануйте його застосунком на іншому пристрої
+twoFactor.stepEnterCode	Введіть показаний код
 twoFactor.qrAccessibilityLabel	QR-код для вашого застосунку-автентифікатора
 twoFactor.keyLabel	Ключ налаштування
 twoFactor.copyKeyAccessibilityLabel	Копіювати ключ налаштування
@@ -991,6 +1005,7 @@ apiTokens.menuAccessibilityLabel	Дії для %@
 apiTokens.formTitle	Новий токен API
 apiTokens.fieldName	Назва
 apiTokens.namePlaceholder	Наприклад, скрипт резервного копіювання
+apiTokens.nameTooLong	Не більше %lld символів.
 apiTokens.fieldAccess	Доступ
 apiTokens.fieldExpiry	Спливає
 apiTokens.fieldLastUsed	Останнє використання
@@ -999,6 +1014,7 @@ apiTokens.fieldStatus	Стан
 apiTokens.expiry30	Через 30 днів
 apiTokens.expiry90	Через 90 днів
 apiTokens.expiryYear	Через 1 рік
+apiTokens.lengthYear	1 рік
 apiTokens.expiryNever	Ніколи
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.passwordHint	Введіть пароль, щоб створити токен.
@@ -1051,7 +1067,8 @@ browse.searchShowMore	Показати більше
 browse.searchMatchedByName	Ім’я
 browse.searchMatchedByContent	Вміст
 browse.searchMatchedByBoth	Ім’я та вміст
-browse.searchFoundInLine	Знайдено в рядку %1$lld: «%2$@»
+browse.searchInFolder	У папці %@
+browse.searchLineSnippet	рядок %1$lld: «%2$@»
 createShare.errorPasswordRequired	Введіть пароль або вимкніть захист паролем.
 login.errorServer	На сервері сталася проблема (помилка %lld). Спробуйте пізніше.
 filter.all	Усі типи
@@ -1356,8 +1373,8 @@ error.timedOut	Сервер надто довго відповідав. Дія �
 error.changedOnServer	Цей файл було змінено на сервері після того, як ви його відкрили.
 textPreview.conflictTitle	“%@” змінено на сервері
 textPreview.conflictMessage	Перезапишіть його своєю версією або перезавантажте файл і відхиліть свої правки. Замінена версія залишається в історії версій файлу.
-textPreview.conflictOverwrite	Перезаписати
-textPreview.conflictReload	Перезавантажити
+textPreview.conflictOverwrite	Залишити мою версію
+textPreview.conflictReload	Скасувати мої правки й завантажити знову
 offline.waitingForNetwork	Буде завантажено, коли ви знову будете онлайн
 browse.bulkFavoriteFailed	Не вдалося: %1$lld із %2$lld
 shareUpload.livePhotoNote	Live Photos вивантажуються разом зі своїм відео руху.
@@ -1450,6 +1467,8 @@ trash.emptyState	Кошик порожній.
 trash.disabledNotice	Кошик вимкнено: видалення прибирає об’єкти назавжди. Те, що ще тут, можна відновити.
 trash.unavailable	Том недоступний
 trash.removedToday	Видаляється сьогодні
+trash.timeLeft	Залишилося: %@
+trash.lastDay	Останній день
 trash.removedIn#one	Видаляється через (днів): %lld
 trash.removedIn#few	Видаляється через (днів): %lld
 trash.removedIn#many	Видаляється через (днів): %lld
@@ -1460,6 +1479,7 @@ trash.deletedByYou	Ви
 trash.deletedByShareLink	Посилання для спільного доступу
 trash.deletedByUnknown	Невідомо
 trash.deletedBy	Видалив: %@
+trash.deletedThroughShareLink	Видалено через посилання спільного доступу
 trash.restore	Відновити
 trash.restoreTo	Відновити в
 trash.restoreToTitle	Відновити в
@@ -1468,6 +1488,9 @@ trash.restoreFolder	Відновити всю папку
 trash.openLocation	Відкрити початкове розташування
 trash.emptyTrash	Очистити кошик
 trash.forget	Забути
+trash.confirmForgetTitle	Забути цей об’єкт?
+trash.confirmForgetMessage	«%@» зникне зі списку кошика. Після цього його не можна буде відновити, навіть якщо том повернеться.
+trash.confirmDeleteNamed	«%@» буде видалено назавжди. Цю дію не можна скасувати.
 trash.confirmDeleteTitle	Видалити назавжди?
 trash.confirmDeleteMessage#one	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmDeleteMessage#few	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
@@ -1510,7 +1533,7 @@ trash.failureDestinationForbidden	Ви не можете створювати о
 trash.failureInvalidDestination	Ця папка не може його прийняти.
 trash.failureCancelled	Відновлення зупинилося, перш ніж дійшло до нього.
 trash.failureUnknown	Не вдалося його обробити.
-trash.sharesBadge	Спільне
+trash.sharesBadge	Мало посилання спільного доступу
 trash.sharesChooseTitle	Що з посиланнями для спільного доступу?
 trash.sharesChooseMessage#one	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
 trash.sharesChooseMessage#few	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
@@ -1759,6 +1782,8 @@ settings.otherAccounts#other	%lld іншого облікового запису
 browse.searchEverywhereTitle	Немає тут?
 browse.searchEverywhereSubtitle	Шукати «%@» у всіх папках
 transfers.title	Передачі
+transfers.cancelAllQuestion	Скасувати все, що не завершено?
+transfers.keepGoing	Продовжити
 transfers.downloads	Завантаження
 transfers.retryAllFailed	Повторити всі невдалі
 textPreview.saveFailedTitle	Не вдалося зберегти

@@ -136,6 +136,8 @@ browse.actionMove	Bewegen
 browse.actionPaste	Einsetzen
 browse.actionPasteCount	%lld Objekte einsetzen
 browse.actionPasteHere	Hier einsetzen
+browse.readyToPaste	Bereit zum Einsetzen
+browse.readyToMove	Bereit zum Bewegen
 browse.actionPasteIntoFolder	In Ordner einsetzen
 browse.actionClearClipboard	Zwischenablage leeren
 browse.clipboardCopiedOne	%@ kopiert
@@ -463,7 +465,6 @@ settings.signOutAlertTitle	Abmelden?
 settings.signOutMessage	Du musst dich erneut anmelden, um auf deine Dateien zuzugreifen.
 settings.signOutButton	Abmelden
 settings.switchAccountButton	Wechseln
-settings.signOutOfAccount	%@ abmelden
 settings.signingOut	Wird abgemeldet…
 settings.dateFormatNavigationTitle	Datumsformat
 settings.dateFormatShowTime	Uhrzeit anzeigen
@@ -601,6 +602,8 @@ userDetail.profileSave	Änderungen sichern
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Vollständige Kontrolle über Dateien, Freigaben und Benutzer.
 userDetail.roleAdminLocked	Administratoren können in der App nicht herabgestuft werden.
+userDetail.roleMember	Mitglied
+userDetail.roleMemberSubtitle	Kann die Dateien nutzen, auf die Zugriff besteht.
 userDetail.roleGrantAdmin	Admin gewähren
 userDetail.passwordHasLocal	Dieser Benutzer meldet sich mit E-Mail und Passwort an.
 userDetail.passwordSSOOnly	Dieser Benutzer hat kein lokales Passwort: nur SSO.
@@ -708,7 +711,8 @@ browse.searchShowMore	Mehr anzeigen
 browse.searchMatchedByName	Name
 browse.searchMatchedByContent	Inhalt
 browse.searchMatchedByBoth	Name und Inhalt
-browse.searchFoundInLine	Gefunden in Zeile %1$lld: „%2$@“
+browse.searchInFolder	In %@
+browse.searchLineSnippet	Zeile %1$lld: „%2$@“
 createShare.errorPasswordRequired	Gib ein Passwort ein oder deaktiviere den Passwortschutz.
 filter.all	Alle Typen
 filter.folders	Ordner
@@ -769,6 +773,8 @@ settings.accountSignOut	Abmelden
 settings.accountSignOutTitle	Abmelden?
 settings.accountSignOutMessage	%@ auf diesem Gerät abmelden? Du musst dich erneut anmelden, um dieses Konto zu verwenden.
 settings.accountChangeFailed	Deine Konten konnten gerade nicht geändert werden. Bitte versuche es erneut.
+settings.signOutFailed	Abmelden ist gerade nicht möglich. Bitte versuche es erneut.
+settings.switchFailed	Der Account kann gerade nicht gewechselt werden. Bitte versuche es erneut.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, aktives Konto
 settings.badgeActive	Aktiv
@@ -1041,8 +1047,8 @@ error.timedOut	Der Server hat zu lange nicht geantwortet. Die Aktion wird mögli
 error.changedOnServer	Diese Datei wurde auf dem Server geändert, nachdem du sie geöffnet hast.
 textPreview.conflictTitle	„%@“ wurde auf dem Server geändert
 textPreview.conflictMessage	Überschreibe sie mit deiner Version oder lade die Datei neu und verwirf deine Änderungen. Die ersetzte Version bleibt im Versionsverlauf der Datei.
-textPreview.conflictOverwrite	Überschreiben
-textPreview.conflictReload	Neu laden
+textPreview.conflictOverwrite	Meine Version behalten
+textPreview.conflictReload	Meine Änderungen verwerfen und neu laden
 offline.waitingForNetwork	Wird geladen, sobald du wieder online bist
 browse.bulkFavoriteFailed	%1$lld von %2$lld fehlgeschlagen
 shareUpload.livePhotoNote	Live Photos werden mit ihrem Bewegungsvideo hochgeladen.
@@ -1104,6 +1110,9 @@ activityLog.navigationTitle	Aktivitätsprotokoll
 activityLog.subtitle	Wer was wann und von wo getan hat. Aus, solange du es nicht einschaltest.
 activityLog.enabled	Aktivität aufzeichnen
 activityLog.enabledHelp	Anmeldungen, Downloads, Uploads, Löschungen, Wiederherstellungen, Freigabelinks und Kontoänderungen werden aufgezeichnet, solange dies aktiv ist. Was davor geschah, steht nicht darin.
+activityLog.recordingOn	Aufzeichnung an
+activityLog.recordingOff	Aufzeichnung aus
+activityLog.keptFor	Aufbewahrung: %@
 activityLog.retention	Aufbewahren (Tage)
 activityLog.retentionInvalid	Zwischen 1 und 3650 Tagen.
 activityLog.saveButton	Änderungen speichern
@@ -1262,6 +1271,7 @@ apiTokens.expiry30	In 30 Tagen
 apiTokens.expiry90	In 90 Tagen
 apiTokens.expiryNever	Nie
 apiTokens.expiryYear	In 1 Jahr
+apiTokens.lengthYear	1 Jahr
 apiTokens.fieldAccess	Zugriff
 apiTokens.fieldExpiry	Läuft ab
 apiTokens.fieldLastUsed	Zuletzt verwendet
@@ -1279,6 +1289,7 @@ apiTokens.lastUsedFrom	Zuletzt verwendet %1$@ von %2$@
 apiTokens.limitReached	Du hast das Limit von %lld Tokens erreicht. Widerrufe einen, um einen weiteren zu erstellen.
 apiTokens.menuAccessibilityLabel	Aktionen für %@
 apiTokens.namePlaceholder	Zum Beispiel Backup-Skript
+apiTokens.nameTooLong	Verwende höchstens %lld Zeichen.
 apiTokens.navigationTitle	API-Tokens
 apiTokens.neverExpires	Läuft nie ab
 apiTokens.neverUsed	Nie verwendet
@@ -1322,6 +1333,12 @@ twoFactor.confirmButton	Bestätigen und aktivieren
 twoFactor.copyCodesButton	Codes kopieren
 twoFactor.copyKeyAccessibilityLabel	Einrichtungsschlüssel kopieren
 twoFactor.enrollIntro	Scanne diesen QR-Code mit deiner Authenticator-App oder tippe den Schlüssel von Hand ein. Gib dann den 6-stelligen Code ein, den die App anzeigt.
+twoFactor.stepAddKey	Schlüssel zur App hinzufügen
+twoFactor.openAppButton	In Authenticator-App öffnen
+twoFactor.showQRCode	QR-Code anzeigen
+twoFactor.hideQRCode	QR-Code ausblenden
+twoFactor.qrHint	Mit einer App auf einem anderen Gerät scannen
+twoFactor.stepEnterCode	Angezeigten Code eingeben
 twoFactor.keyLabel	Einrichtungsschlüssel
 twoFactor.manageButton	Verwalten
 twoFactor.navigationTitle	Zwei-Faktor-Authentifizierung
@@ -1408,6 +1425,8 @@ trash.emptyState	Der Papierkorb ist leer.
 trash.disabledNotice	Der Papierkorb ist ausgeschaltet: Löschen entfernt Elemente endgültig. Was noch hier ist, kann wiederhergestellt werden.
 trash.unavailable	Volume nicht verfügbar
 trash.removedToday	Wird heute entfernt
+trash.timeLeft	Noch %@
+trash.lastDay	Letzter Tag
 trash.removedIn#one	Wird in %lld Tag entfernt
 trash.removedIn#other	Wird in %lld Tagen entfernt
 trash.locationPersonal	Persönlicher Ordner
@@ -1416,6 +1435,7 @@ trash.deletedByYou	Du
 trash.deletedByShareLink	Freigabelink
 trash.deletedByUnknown	Unbekannt
 trash.deletedBy	Gelöscht von %@
+trash.deletedThroughShareLink	Über einen Freigabelink gelöscht
 trash.restore	Wiederherstellen
 trash.restoreTo	Wiederherstellen nach
 trash.restoreToTitle	Wiederherstellen nach
@@ -1424,6 +1444,9 @@ trash.restoreFolder	Ganzen Ordner wiederherstellen
 trash.openLocation	Ursprünglichen Ort öffnen
 trash.emptyTrash	Papierkorb leeren
 trash.forget	Vergessen
+trash.confirmForgetTitle	Dieses Objekt vergessen?
+trash.confirmForgetMessage	„%@“ verschwindet aus der Papierkorbliste. Danach lässt es sich nicht wiederherstellen, auch wenn das Volume zurückkommt.
+trash.confirmDeleteNamed	„%@“ wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden.
 trash.confirmDeleteTitle	Endgültig löschen?
 trash.confirmDeleteMessage#one	%lld Objekt wird endgültig entfernt. Dies kann nicht rückgängig gemacht werden.
 trash.confirmDeleteMessage#other	Diese %lld Elemente werden endgültig entfernt. Das kann nicht rückgängig gemacht werden.
@@ -1452,7 +1475,7 @@ trash.failureDestinationForbidden	Du darfst in diesem Ordner nichts anlegen.
 trash.failureInvalidDestination	Dieser Ordner kann es nicht aufnehmen.
 trash.failureCancelled	Die Wiederherstellung wurde vorher gestoppt.
 trash.failureUnknown	Es konnte nicht bearbeitet werden.
-trash.sharesBadge	Freigegeben
+trash.sharesBadge	Hatte Freigabelinks
 trash.sharesChooseTitle	Was geschieht mit den Freigabelinks?
 trash.sharesChooseMessage#one	Zu dem, was du wiederherstellst, gehörte %lld Freigabelink. Er funktioniert seit dem Löschen nicht mehr.
 trash.sharesChooseMessage#other	Zu dem, was du wiederherstellst, gehörten %lld Freigabelinks. Sie funktionieren seit dem Löschen nicht mehr.
@@ -1694,6 +1717,8 @@ settings.otherAccounts#other	%lld weitere Konten
 browse.searchEverywhereTitle	Nicht hier?
 browse.searchEverywhereSubtitle	In allen Ordnern nach „%@“ suchen
 transfers.title	Übertragungen
+transfers.cancelAllQuestion	Alles abbrechen, was nicht fertig ist?
+transfers.keepGoing	Weiterlaufen lassen
 transfers.downloads	Downloads
 transfers.retryAllFailed	Alle fehlgeschlagenen wiederholen
 textPreview.saveFailedTitle	Sichern fehlgeschlagen

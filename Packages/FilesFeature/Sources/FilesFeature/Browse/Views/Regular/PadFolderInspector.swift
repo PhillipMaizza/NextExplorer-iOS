@@ -35,6 +35,7 @@
             return Binding(
                 get: {
                     switch slot.kind {
+                    case let .clipboardStaged(text, _): .success(text, id: slot.id)
                     case let .success(text): .success(text, id: slot.id)
                     case let .failure(text): .failure(text, id: slot.id)
                     case nil, .warning, .downloaded, .transferred, .movedToTrash, .transferFailed: nil

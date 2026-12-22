@@ -42,6 +42,23 @@ extension DownloadQueueFeatureTests {
         #expect(store.state.isBarVisible == false)
     }
 
+    @Test("Cancel all asks first: keeping on leaves the queue alone, confirming empties it")
+    func cancelAllAsksFirst() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .running)]
+        let store = makeStore(state)
+
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllQuestionDismissed) { $0.question = nil }
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllButtonTapped) {
+            $0.question = nil
+            $0.jobs = []
+        }
+        await store.receive(\.delegate.queueEmptied)
+        await store.finish()
+    }
+
     @Test
     func cancellingTheLastPendingDownloadAfterSomeSavedStillReportsTheSavedItems() async {
         var state = DownloadQueueFeature.State(serverURL: serverURL)

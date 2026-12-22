@@ -1,4 +1,5 @@
 import CoreModels
+import DesignSystem
 import FilesClient
 @testable import FilesFeature
 import FilesSupport
@@ -117,11 +118,14 @@ struct SearchResultDisplayTests {
             .enclosingFolderTitle == FilesFeatureTestValue.workFolder)
     }
 
-    @Test("A hit in the text names its line, one without a line number shows the text alone")
+    @Test("A hit in the text names its folder and line, one without a line number its folder and the text")
     func theFindingNamesTheLine() {
+        let place = searchResultPlace(hit(matchLine: nil))
         #expect(searchResultFinding(hit(matchLine: Constants.codeLine, matchLineNumber: 12)) ==
-            L10n.Browse.searchFoundInLine(12, Constants.codeLine))
-        #expect(searchResultFinding(hit(matchLine: Constants.codeLine)) == Constants.codeLine)
+            [place, L10n.Browse.searchLineSnippet(12, Constants.codeLine)]
+            .joined(separator: InspectorMetrics.separator))
+        #expect(searchResultFinding(hit(matchLine: Constants.codeLine)) ==
+            [place, Constants.codeLine].joined(separator: InspectorMetrics.separator))
         #expect(searchResultFinding(hit(matchLine: nil)) == nil)
     }
 

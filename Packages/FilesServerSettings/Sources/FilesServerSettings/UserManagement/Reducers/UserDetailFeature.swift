@@ -15,7 +15,7 @@ public struct UserDetailFeature {
     }
 
     enum Operation: Sendable {
-        case savingProfile, updatingRoles, resettingSecurity
+        case savingProfile, updatingRoles, resettingSecurity, removingUser
     }
 
     public enum DetailTab: String, Hashable, Sendable, CaseIterable {
@@ -73,6 +73,10 @@ public struct UserDetailFeature {
 
         var isUpdatingRoles: Bool {
             running.contains(.updatingRoles)
+        }
+
+        var isRemovingUser: Bool {
+            running.contains(.removingUser)
         }
 
         var isResettingSecurity: Bool {

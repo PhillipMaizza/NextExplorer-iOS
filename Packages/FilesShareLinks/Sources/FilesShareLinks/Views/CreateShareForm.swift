@@ -30,6 +30,7 @@
                 }
             }
             .sharedSheetList()
+            .overlay(alignment: .bottom) { DSBottomFade() }
             .animation(DSMotion.stateFade, value: store.accessChoice)
             .animation(DSMotion.stateFade, value: store.isPasswordEnabled)
             .animation(DSMotion.stateFade, value: store.isExpiryEnabled)
@@ -115,7 +116,7 @@
 
         private var expirySection: some View {
             Section {
-                ExpiryPresetChips(selected: store.expiryPreset) {
+                DSChoiceChips(EditShareFeature.ExpiryPreset.allCases, selected: store.expiryPreset, title: \.title) {
                     store.send(.expiryPresetButtonTapped($0), animation: DSMotion.stateFade)
                 }
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }

@@ -136,6 +136,8 @@ browse.actionMove	Verplaatsen
 browse.actionPaste	Plakken
 browse.actionPasteCount	%lld items plakken
 browse.actionPasteHere	Hier plakken
+browse.readyToPaste	Klaar om te plakken
+browse.readyToMove	Klaar om te verplaatsen
 browse.actionPasteIntoFolder	Plak in map
 browse.actionClearClipboard	Klembord wissen
 browse.clipboardCopiedOne	%@ gekopieerd
@@ -463,7 +465,6 @@ settings.signOutAlertTitle	Uitloggen?
 settings.signOutMessage	Je moet opnieuw inloggen om bij je bestanden te komen.
 settings.signOutButton	Uitloggen
 settings.switchAccountButton	Wissel
-settings.signOutOfAccount	%@ afmelden
 settings.signingOut	Uitloggen…
 settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen
@@ -601,6 +602,8 @@ userDetail.profileSave	Wijzigingen bewaren
 userDetail.roleAdmin	Beheerder
 userDetail.roleAdminSubtitle	Volledige controle over bestanden, deellinks en gebruikers.
 userDetail.roleAdminLocked	Beheerders kunnen niet vanuit de app worden gedegradeerd.
+userDetail.roleMember	Lid
+userDetail.roleMemberSubtitle	Kan de bestanden gebruiken waartoe toegang is.
 userDetail.roleGrantAdmin	Beheerder verlenen
 userDetail.passwordHasLocal	Deze gebruiker meldt zich aan met een e-mail en wachtwoord.
 userDetail.passwordSSOOnly	Deze gebruiker heeft geen lokaal wachtwoord: alleen SSO.
@@ -708,7 +711,8 @@ browse.searchShowMore	Meer tonen
 browse.searchMatchedByName	Naam
 browse.searchMatchedByContent	Inhoud
 browse.searchMatchedByBoth	Naam en inhoud
-browse.searchFoundInLine	Gevonden in regel %1$lld: ‘%2$@’
+browse.searchInFolder	In %@
+browse.searchLineSnippet	regel %1$lld: ‘%2$@’
 createShare.errorPasswordRequired	Voer een wachtwoord in of schakel wachtwoordbeveiliging uit.
 filter.all	Alle types
 filter.folders	Mappen
@@ -769,6 +773,8 @@ settings.accountSignOut	Afmelden
 settings.accountSignOutTitle	Afmelden?
 settings.accountSignOutMessage	%@ afmelden op dit apparaat? Je moet opnieuw inloggen om dit account te gebruiken.
 settings.accountChangeFailed	Je accounts konden nu niet worden gewijzigd. Probeer het opnieuw.
+settings.signOutFailed	Uitloggen is nu niet gelukt. Probeer het opnieuw.
+settings.switchFailed	Wisselen van account is nu niet gelukt. Probeer het opnieuw.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, actief account
 settings.badgeActive	Actief
@@ -1041,8 +1047,8 @@ error.timedOut	De server deed er te lang over om te antwoorden. De actie kan als
 error.changedOnServer	Dit bestand is op de server gewijzigd nadat je het opende.
 textPreview.conflictTitle	“%@” is gewijzigd op de server
 textPreview.conflictMessage	Overschrijf het met jouw versie, of laad het bestand opnieuw en gooi je wijzigingen weg. De vervangen versie blijft in de versiegeschiedenis van het bestand.
-textPreview.conflictOverwrite	Overschrijven
-textPreview.conflictReload	Opnieuw laden
+textPreview.conflictOverwrite	Mijn versie behouden
+textPreview.conflictReload	Mijn wijzigingen weggooien en opnieuw laden
 offline.waitingForNetwork	Wordt gedownload zodra je weer online bent
 browse.bulkFavoriteFailed	%1$lld van %2$lld mislukt
 shareUpload.livePhotoNote	Live Photos worden met hun bewegingsvideo geüpload.
@@ -1104,6 +1110,9 @@ activityLog.navigationTitle	Activiteitenlogboek
 activityLog.subtitle	Wie wat deed, wanneer en vanwaar. Uit tot je erom vraagt.
 activityLog.enabled	Activiteit vastleggen
 activityLog.enabledHelp	Aanmeldingen, downloads, uploads, verwijderingen, terugzettingen, deellinks en accountwijzigingen worden vastgelegd zolang dit aanstaat. Wat daarvoor gebeurde staat er niet in.
+activityLog.recordingOn	Registratie aan
+activityLog.recordingOff	Registratie uit
+activityLog.keptFor	Bewaard: %@
 activityLog.retention	Bewaren (dagen)
 activityLog.retentionInvalid	Tussen 1 en 3650 dagen.
 activityLog.saveButton	Wijzigingen bewaren
@@ -1262,6 +1271,7 @@ apiTokens.expiry30	Over 30 dagen
 apiTokens.expiry90	Over 90 dagen
 apiTokens.expiryNever	Nooit
 apiTokens.expiryYear	Over 1 jaar
+apiTokens.lengthYear	1 jaar
 apiTokens.fieldAccess	Toegang
 apiTokens.fieldExpiry	Verloopt
 apiTokens.fieldLastUsed	Laatst gebruikt
@@ -1279,6 +1289,7 @@ apiTokens.lastUsedFrom	Laatst gebruikt: %1$@ vanaf %2$@
 apiTokens.limitReached	Je hebt de limiet van %lld tokens bereikt. Trek er een in om een nieuw token te maken.
 apiTokens.menuAccessibilityLabel	Acties voor %@
 apiTokens.namePlaceholder	Bijvoorbeeld back-upscript
+apiTokens.nameTooLong	Gebruik maximaal %lld tekens.
 apiTokens.navigationTitle	API-tokens
 apiTokens.neverExpires	Verloopt nooit
 apiTokens.neverUsed	Nooit gebruikt
@@ -1322,6 +1333,12 @@ twoFactor.confirmButton	Verifiëren en inschakelen
 twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
 twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
+twoFactor.stepAddKey	Voeg de sleutel toe aan je app
+twoFactor.openAppButton	Open in authenticator-app
+twoFactor.showQRCode	Toon QR-code
+twoFactor.hideQRCode	Verberg QR-code
+twoFactor.qrHint	Scan hem met een app op een ander apparaat
+twoFactor.stepEnterCode	Voer de getoonde code in
 twoFactor.keyLabel	Installatiesleutel
 twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
@@ -1408,6 +1425,8 @@ trash.emptyState	De prullenbak is leeg.
 trash.disabledNotice	De prullenbak is uitgeschakeld: verwijderen wist items definitief. Wat hier nog staat, kan worden teruggezet.
 trash.unavailable	Volume niet beschikbaar
 trash.removedToday	Wordt vandaag verwijderd
+trash.timeLeft	Nog %@
+trash.lastDay	Laatste dag
 trash.removedIn#one	Wordt over %lld dag verwijderd
 trash.removedIn#other	Wordt over %lld dagen verwijderd
 trash.locationPersonal	Persoonlijke map
@@ -1416,6 +1435,7 @@ trash.deletedByYou	U
 trash.deletedByShareLink	Deellink
 trash.deletedByUnknown	Onbekend
 trash.deletedBy	Verwijderd door %@
+trash.deletedThroughShareLink	Verwijderd via een deellink
 trash.restore	Terugzetten
 trash.restoreTo	Terugzetten naar
 trash.restoreToTitle	Terugzetten naar
@@ -1424,6 +1444,9 @@ trash.restoreFolder	Hele map terugzetten
 trash.openLocation	Oorspronkelijke locatie openen
 trash.emptyTrash	Prullenbak leegmaken
 trash.forget	Vergeten
+trash.confirmForgetTitle	Dit onderdeel vergeten?
+trash.confirmForgetMessage	‘%@’ verdwijnt uit de prullenmandlijst. Daarna kun je het niet meer herstellen, ook niet als het volume terugkomt.
+trash.confirmDeleteNamed	‘%@’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
 trash.confirmDeleteTitle	Definitief verwijderen?
 trash.confirmDeleteMessage#one	%lld onderdeel wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
 trash.confirmDeleteMessage#other	Deze %lld items worden definitief gewist. Dit kan niet ongedaan worden gemaakt.
@@ -1452,7 +1475,7 @@ trash.failureDestinationForbidden	U kunt in die map geen items aanmaken.
 trash.failureInvalidDestination	Die map kan het niet ontvangen.
 trash.failureCancelled	Het terugzetten stopte voordat het eraan toe kwam.
 trash.failureUnknown	Het kon niet worden verwerkt.
-trash.sharesBadge	Gedeeld
+trash.sharesBadge	Had deellinks
 trash.sharesChooseTitle	Wat gebeurt er met de deellinks?
 trash.sharesChooseMessage#one	%lld deellink hoorde bij wat u terugzet. Die werkt niet meer sinds het verwijderen.
 trash.sharesChooseMessage#other	%lld deellinks hoorden bij wat u terugzet. Die werken niet meer sinds het verwijderen.
@@ -1694,6 +1717,8 @@ settings.otherAccounts#other	%lld andere accounts
 browse.searchEverywhereTitle	Niet hier?
 browse.searchEverywhereSubtitle	Zoek “%@” in alle mappen
 transfers.title	Overdrachten
+transfers.cancelAllQuestion	Alles annuleren wat nog niet klaar is?
+transfers.keepGoing	Doorgaan
 transfers.downloads	Downloads
 transfers.retryAllFailed	Alle mislukte opnieuw proberen
 textPreview.saveFailedTitle	Kan niet bewaren

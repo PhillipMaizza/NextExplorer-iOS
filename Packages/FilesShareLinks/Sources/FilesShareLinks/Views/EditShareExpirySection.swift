@@ -28,7 +28,11 @@
 
         var body: some View {
             Section {
-                ExpiryPresetChips(selected: store.expiryPreset) { preset in
+                DSChoiceChips(
+                    EditShareFeature.ExpiryPreset.allCases,
+                    selected: store.expiryPreset,
+                    title: \.title
+                ) { preset in
                     store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
                     if preset == .custom {
                         withAnimation(DSMotion.stateFade) { calendar = .expanded }

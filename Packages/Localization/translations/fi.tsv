@@ -141,6 +141,8 @@ browse.actionMove	Siirrä
 browse.actionPaste	Liitä
 browse.actionPasteCount	Liitä %lld kohdetta
 browse.actionPasteHere	Liitä tähän
+browse.readyToPaste	Valmis liitettäväksi
+browse.readyToMove	Valmis siirrettäväksi
 browse.actionPasteIntoFolder	Liitä kansioon
 browse.actionClearClipboard	Tyhjennä leikepöytä
 browse.clipboardCopiedOne	%@ kopioitu
@@ -451,6 +453,9 @@ activityLog.navigationTitle	Toimintaloki
 activityLog.subtitle	Kuka teki mitä, milloin ja mistä. Pois käytöstä, ellet ota sitä käyttöön.
 activityLog.enabled	Kirjaa toiminta
 activityLog.enabledHelp	Kirjautumiset, lataukset, lähetykset, poistot, palautukset, jakolinkit ja tilimuutokset kirjataan, kun tämä on päällä. Ennen käyttöönottoa tapahtunutta ei ole mukana.
+activityLog.recordingOn	Tallennus päällä
+activityLog.recordingOff	Tallennus pois päältä
+activityLog.keptFor	Säilytys: %@
 activityLog.retention	Säilytä (päivää)
 activityLog.retentionInvalid	1–3650 päivää.
 activityLog.saveButton	Tallenna muutokset
@@ -663,7 +668,6 @@ settings.signOutAlertTitle	Kirjaudutaanko ulos?
 settings.signOutMessage	Sinun on kirjauduttava uudelleen sisään päästäksesi tiedostoihisi. Tämän laitteen välimuistissa olevat esikatselut, pikkukuvat ja tallennetut kansioluettelot tyhjennetään.
 settings.signOutButton	Kirjaudu ulos
 settings.switchAccountButton	Vaihda
-settings.signOutOfAccount	Kirjaa ulos %@
 settings.signingOut	Kirjaudutaan ulos…
 settings.sectionAccounts	Tilit
 settings.addAccount	Lisää tili
@@ -671,6 +675,8 @@ settings.accountSignOut	Kirjaudu ulos
 settings.accountSignOutTitle	Kirjaudutaanko ulos?
 settings.accountSignOutMessage	Kirjataanko %@ ulos tässä laitteessa? Sinun on kirjauduttava uudelleen sisään käyttääksesi tätä tiliä.
 settings.accountChangeFailed	Tilejä ei voitu muuttaa juuri nyt. Yritä uudelleen.
+settings.signOutFailed	Uloskirjautuminen ei onnistunut juuri nyt. Yritä uudelleen.
+settings.switchFailed	Tilin vaihtaminen ei onnistunut juuri nyt. Yritä uudelleen.
 settings.accountActiveLabel	%1$@, %2$@, aktiivinen tili
 settings.badgeActive	Aktiivinen
 settings.dateFormatNavigationTitle	Päivämäärämuoto
@@ -815,6 +821,8 @@ userDetail.profileSave	Tallenna muutokset
 userDetail.roleAdmin	Ylläpitäjä
 userDetail.roleAdminSubtitle	Täysi hallinta tiedostoihin, jakoihin ja käyttäjiin.
 userDetail.roleAdminLocked	Ylläpitäjiltä ei voi poistaa oikeuksia sovelluksessa.
+userDetail.roleMember	Jäsen
+userDetail.roleMemberSubtitle	Voi käyttää tiedostoja, joihin hänellä on pääsy.
 userDetail.roleGrantAdmin	Tee ylläpitäjäksi
 userDetail.passwordHasLocal	Tämä käyttäjä kirjautuu sähköpostilla ja salasanalla.
 userDetail.passwordSSOOnly	Tällä käyttäjällä ei ole paikallista salasanaa, ja hän kirjautuu vain SSO:lla.
@@ -929,6 +937,12 @@ twoFactor.offTitle	Kaksivaiheinen tunnistautuminen on pois päältä
 twoFactor.offIntro	Lisää kirjautumiseen toinen vaihe. Salasanan jälkeen syötät koodin todennussovelluksesta.
 twoFactor.turnOnButton	Ota käyttöön
 twoFactor.enrollIntro	Skannaa tämä QR-koodi todennussovelluksellasi tai kirjoita avain käsin. Syötä sitten sovelluksen näyttämä 6-numeroinen koodi.
+twoFactor.stepAddKey	Lisää avain sovellukseesi
+twoFactor.openAppButton	Avaa todennussovelluksessa
+twoFactor.showQRCode	Näytä QR-koodi
+twoFactor.hideQRCode	Piilota QR-koodi
+twoFactor.qrHint	Skannaa se toisen laitteen sovelluksella
+twoFactor.stepEnterCode	Anna sen näyttämä koodi
 twoFactor.qrAccessibilityLabel	QR-koodi todennussovellustasi varten
 twoFactor.keyLabel	Asetusavain
 twoFactor.copyKeyAccessibilityLabel	Kopioi asetusavain
@@ -970,6 +984,7 @@ apiTokens.menuAccessibilityLabel	Toiminnot: %@
 apiTokens.formTitle	Uusi API-tunnus
 apiTokens.fieldName	Nimi
 apiTokens.namePlaceholder	Esimerkiksi varmuuskopiointikomentosarja
+apiTokens.nameTooLong	Käytä enintään %lld merkkiä.
 apiTokens.fieldAccess	Käyttöoikeus
 apiTokens.fieldExpiry	Vanhenee
 apiTokens.fieldLastUsed	Viimeksi käytetty
@@ -978,6 +993,7 @@ apiTokens.fieldStatus	Tila
 apiTokens.expiry30	30 päivän kuluttua
 apiTokens.expiry90	90 päivän kuluttua
 apiTokens.expiryYear	1 vuoden kuluttua
+apiTokens.lengthYear	1 vuosi
 apiTokens.expiryNever	Ei koskaan
 apiTokens.fieldPassword	Salasanasi
 apiTokens.passwordHint	Syötä salasanasi luodaksesi tunnuksen.
@@ -1030,7 +1046,8 @@ browse.searchShowMore	Näytä lisää
 browse.searchMatchedByName	Nimi
 browse.searchMatchedByContent	Sisältö
 browse.searchMatchedByBoth	Nimi ja sisältö
-browse.searchFoundInLine	Löytyi riviltä %1$lld: ”%2$@”
+browse.searchInFolder	Kansiossa %@
+browse.searchLineSnippet	rivi %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Anna salasana tai poista salasanasuojaus käytöstä.
 login.errorServer	Palvelimella oli ongelma (virhe %lld). Yritä myöhemmin uudelleen.
 filter.all	Kaikki tyypit
@@ -1317,8 +1334,8 @@ error.timedOut	Palvelin vastasi liian hitaasti. Toiminto voi silti onnistua.
 error.changedOnServer	Tätä tiedostoa muutettiin palvelimella sen jälkeen, kun avasit sen.
 textPreview.conflictTitle	“%@” muuttui palvelimella
 textPreview.conflictMessage	Korvaa se omalla versiollasi tai lataa tiedosto uudelleen ja hylkää muokkauksesi. Korvattu versio säilyy tiedoston versiohistoriassa.
-textPreview.conflictOverwrite	Korvaa
-textPreview.conflictReload	Lataa uudelleen
+textPreview.conflictOverwrite	Säilytä oma versioni
+textPreview.conflictReload	Hylkää muutokseni ja lataa uudelleen
 offline.waitingForNetwork	Ladataan, kun olet taas verkossa
 browse.bulkFavoriteFailed	%1$lld / %2$lld epäonnistui
 shareUpload.livePhotoNote	Live Photos -kuvat lähetetään liikevideoineen.
@@ -1401,6 +1418,8 @@ trash.emptyState	Roskakori on tyhjä.
 trash.disabledNotice	Roskakori on pois päältä: poistaminen poistaa kohteet pysyvästi. Täällä vielä olevat voi palauttaa.
 trash.unavailable	Taltio ei käytettävissä
 trash.removedToday	Poistetaan tänään
+trash.timeLeft	Jäljellä %@
+trash.lastDay	Viimeinen päivä
 trash.removedIn#one	Poistetaan %lld päivän päästä
 trash.removedIn#other	Poistetaan %lld päivän päästä
 trash.locationPersonal	Henkilökohtainen kansio
@@ -1409,6 +1428,7 @@ trash.deletedByYou	Sinä
 trash.deletedByShareLink	Jakolinkki
 trash.deletedByUnknown	Tuntematon
 trash.deletedBy	Poistaja: %@
+trash.deletedThroughShareLink	Poistettu jakolinkin kautta
 trash.restore	Palauta
 trash.restoreTo	Palauta kohteeseen
 trash.restoreToTitle	Palauta kohteeseen
@@ -1417,6 +1437,9 @@ trash.restoreFolder	Palauta koko kansio
 trash.openLocation	Avaa alkuperäinen sijainti
 trash.emptyTrash	Tyhjennä roskakori
 trash.forget	Unohda
+trash.confirmForgetTitle	Unohdetaanko tämä kohde?
+trash.confirmForgetMessage	”%@” poistuu roskakorin luettelosta. Et voi palauttaa sitä sen jälkeen, vaikka sen taltio palaisi.
+trash.confirmDeleteNamed	”%@” poistetaan pysyvästi. Tätä ei voi kumota.
 trash.confirmDeleteTitle	Poistetaanko pysyvästi?
 trash.confirmDeleteMessage#one	%lld kohde poistetaan pysyvästi. Tätä ei voi kumota.
 trash.confirmDeleteMessage#other	%lld kohdetta poistetaan pysyvästi. Tätä ei voi kumota.
@@ -1445,7 +1468,7 @@ trash.failureDestinationForbidden	Et voi luoda kohteita tuohon kansioon.
 trash.failureInvalidDestination	Tuo kansio ei voi vastaanottaa sitä.
 trash.failureCancelled	Palautus pysähtyi ennen sitä.
 trash.failureUnknown	Sitä ei voitu käsitellä.
-trash.sharesBadge	Jaettu
+trash.sharesBadge	Oli jakolinkkejä
 trash.sharesChooseTitle	Entä jakolinkit?
 trash.sharesChooseMessage#one	%lld jakolinkki kuului palautettavaan sisältöön. Se ei ole toiminut poistamisen jälkeen.
 trash.sharesChooseMessage#other	%lld jakolinkkiä kuului palautettavaan sisältöön. Ne eivät ole toimineet poistamisen jälkeen.
@@ -1677,6 +1700,8 @@ settings.otherAccounts#other	%lld muuta tiliä
 browse.searchEverywhereTitle	Ei täällä?
 browse.searchEverywhereSubtitle	Hae “%@” kaikista kansioista
 transfers.title	Siirrot
+transfers.cancelAllQuestion	Perutaanko kaikki keskeneräinen?
+transfers.keepGoing	Jatka
 transfers.downloads	Lataukset
 transfers.retryAllFailed	Yritä kaikkia epäonnistuneita uudelleen
 textPreview.saveFailedTitle	Tallennus epäonnistui

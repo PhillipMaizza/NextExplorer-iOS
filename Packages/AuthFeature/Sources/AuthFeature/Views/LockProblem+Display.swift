@@ -6,7 +6,8 @@ extension LockFeature.Problem {
         switch self {
         case let .signInFailed(error): LoginFormFeature.message(for: error)
         case .otherAccount: L10n.Lock.otherAccount(account.displayName)
-        case .signOutFailed, .switchFailed: L10n.Settings.accountChangeFailed
+        case .signOutFailed: L10n.Settings.signOutFailed
+        case .switchFailed: L10n.Settings.switchFailed
         }
     }
 }

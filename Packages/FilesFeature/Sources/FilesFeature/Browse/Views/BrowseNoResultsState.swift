@@ -17,6 +17,7 @@ struct BrowseNoResultsState: View {
                 phoneGuide
                     .padding(.horizontal, .space16)
             }
+            .guideAlignment(isGuideShown: true)
         }
     }
 

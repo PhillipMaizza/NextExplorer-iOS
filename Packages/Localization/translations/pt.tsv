@@ -136,6 +136,8 @@ browse.actionMove	Mover
 browse.actionPaste	Colar
 browse.actionPasteCount	Colar %lld itens
 browse.actionPasteHere	Colar aqui
+browse.readyToPaste	Pronto a colar
+browse.readyToMove	Pronto a mover
 browse.actionPasteIntoFolder	Colar na pasta
 browse.actionClearClipboard	Limpar área de transferência
 browse.clipboardCopiedOne	%@ copiado
@@ -462,7 +464,6 @@ settings.signOutAlertTitle	Terminar sessão?
 settings.signOutMessage	Terá de iniciar sessão novamente para aceder aos seus ficheiros.
 settings.signOutButton	Terminar sessão
 settings.switchAccountButton	Mudar
-settings.signOutOfAccount	Terminar sessão de %@
 settings.signingOut	A terminar sessão…
 settings.dateFormatNavigationTitle	Formato de data
 settings.dateFormatShowTime	Mostrar hora
@@ -600,6 +601,8 @@ userDetail.profileSave	Guardar alterações
 userDetail.roleAdmin	Administrador
 userDetail.roleAdminSubtitle	Controlo total sobre ficheiros, partilhas e utilizadores.
 userDetail.roleAdminLocked	Os administradores não podem ser despromovidos a partir da aplicação.
+userDetail.roleMember	Membro
+userDetail.roleMemberSubtitle	Pode usar os ficheiros a que tem acesso.
 userDetail.roleGrantAdmin	Conceder administrador
 userDetail.passwordHasLocal	Este utilizador inicia sessão com um e-mail e uma palavra-passe.
 userDetail.passwordSSOOnly	Este utilizador não tem palavra-passe local: apenas SSO.
@@ -707,7 +710,8 @@ browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	Conteúdo
 browse.searchMatchedByBoth	Nome e conteúdo
-browse.searchFoundInLine	Encontrado na linha %1$lld: “%2$@”
+browse.searchInFolder	Em %@
+browse.searchLineSnippet	linha %1$lld: “%2$@”
 createShare.errorPasswordRequired	Introduza uma palavra-passe ou desative a proteção por palavra-passe.
 filter.all	Todos os tipos
 filter.folders	Pastas
@@ -769,6 +773,8 @@ settings.accountSignOut	Terminar sessão
 settings.accountSignOutTitle	Terminar sessão?
 settings.accountSignOutMessage	Terminar a sessão de %@ neste dispositivo? Terá de iniciar sessão novamente para usar esta conta.
 settings.accountChangeFailed	Não foi possível alterar as suas contas agora. Tente novamente.
+settings.signOutFailed	Não foi possível terminar a sessão agora. Tente novamente.
+settings.switchFailed	Não foi possível mudar de conta agora. Tente novamente.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, conta ativa
 settings.badgeActive	Ativa
@@ -1041,8 +1047,8 @@ error.timedOut	O servidor demorou demais a responder. A ação ainda pode ser co
 error.changedOnServer	Este ficheiro foi alterado no servidor depois de o ter aberto.
 textPreview.conflictTitle	“%@” mudou no servidor
 textPreview.conflictMessage	Substitua-o pela sua versão ou volte a carregar o ficheiro e descarte as suas edições. A versão substituída permanece no histórico de versões do ficheiro.
-textPreview.conflictOverwrite	Substituir
-textPreview.conflictReload	Recarregar
+textPreview.conflictOverwrite	Manter a minha versão
+textPreview.conflictReload	Descartar as minhas alterações e recarregar
 offline.waitingForNetwork	Será transferido quando voltar a estar online
 browse.bulkFavoriteFailed	%1$lld de %2$lld falharam
 shareUpload.livePhotoNote	As Live Photos são enviadas com o respetivo vídeo de movimento.
@@ -1104,6 +1110,9 @@ activityLog.navigationTitle	Registo de atividade
 activityLog.subtitle	Quem fez o quê, quando e a partir de onde. Desativado enquanto não o ativar.
 activityLog.enabled	Registar atividade
 activityLog.enabledHelp	Inícios de sessão, transferências, envios, eliminações, restauros, ligações de partilha e alterações de conta ficam anotados enquanto isto estiver ativo. O que aconteceu antes não consta.
+activityLog.recordingOn	Registo ativado
+activityLog.recordingOff	Registo desativado
+activityLog.keptFor	Mantido durante %@
 activityLog.retention	Manter durante (dias)
 activityLog.retentionInvalid	Entre 1 e 3650 dias.
 activityLog.saveButton	Guardar alterações
@@ -1262,6 +1271,7 @@ apiTokens.expiry30	Daqui a 30 dias
 apiTokens.expiry90	Daqui a 90 dias
 apiTokens.expiryNever	Nunca
 apiTokens.expiryYear	Daqui a 1 ano
+apiTokens.lengthYear	1 ano
 apiTokens.fieldAccess	Acesso
 apiTokens.fieldExpiry	Expira
 apiTokens.fieldLastUsed	Última utilização
@@ -1279,6 +1289,7 @@ apiTokens.lastUsedFrom	Última utilização: %1$@, a partir de %2$@
 apiTokens.limitReached	Atingiu o limite de %lld tokens. Revogue um para criar outro.
 apiTokens.menuAccessibilityLabel	Ações para %@
 apiTokens.namePlaceholder	Por exemplo, script de cópia de segurança
+apiTokens.nameTooLong	Use no máximo %lld caracteres.
 apiTokens.navigationTitle	Tokens de API
 apiTokens.neverExpires	Nunca expira
 apiTokens.neverUsed	Nunca utilizado
@@ -1322,6 +1333,12 @@ twoFactor.confirmButton	Verificar e ativar
 twoFactor.copyCodesButton	Copiar códigos
 twoFactor.copyKeyAccessibilityLabel	Copiar chave de configuração
 twoFactor.enrollIntro	Leia este código QR com a sua aplicação de autenticação ou introduza a chave manualmente. Depois, introduza o código de 6 dígitos que a aplicação mostra.
+twoFactor.stepAddKey	Adicione a chave à sua app
+twoFactor.openAppButton	Abrir na app de autenticação
+twoFactor.showQRCode	Mostrar código QR
+twoFactor.hideQRCode	Ocultar código QR
+twoFactor.qrHint	Digitalize-o com uma app noutro dispositivo
+twoFactor.stepEnterCode	Introduza o código apresentado
 twoFactor.keyLabel	Chave de configuração
 twoFactor.manageButton	Gerir
 twoFactor.navigationTitle	Autenticação de dois fatores
@@ -1408,6 +1425,8 @@ trash.emptyState	A reciclagem está vazio.
 trash.disabledNotice	A reciclagem está desativado: eliminar remove os itens definitivamente. O que ainda está aqui pode ser restaurado.
 trash.unavailable	Volume indisponível
 trash.removedToday	Removido hoje
+trash.timeLeft	Restam: %@
+trash.lastDay	Último dia
 trash.removedIn#one	Removido daqui a %lld dia
 trash.removedIn#other	Removido daqui a %lld dias
 trash.locationPersonal	Pasta pessoal
@@ -1416,6 +1435,7 @@ trash.deletedByYou	Você
 trash.deletedByShareLink	Ligação de partilha
 trash.deletedByUnknown	Desconhecido
 trash.deletedBy	Eliminado por %@
+trash.deletedThroughShareLink	Apagado através de uma ligação de partilha
 trash.restore	Restaurar
 trash.restoreTo	Restaurar para
 trash.restoreToTitle	Restaurar para
@@ -1424,6 +1444,9 @@ trash.restoreFolder	Restaurar a pasta inteira
 trash.openLocation	Abrir localização original
 trash.emptyTrash	Esvaziar a reciclagem
 trash.forget	Esquecer
+trash.confirmForgetTitle	Esquecer este item?
+trash.confirmForgetMessage	“%@” sai da lista do lixo. Depois não será possível restaurá-lo, mesmo que o volume volte.
+trash.confirmDeleteNamed	“%@” será removido para sempre. Isto não pode ser anulado.
 trash.confirmDeleteTitle	Eliminar definitivamente?
 trash.confirmDeleteMessage#one	%lld item será removido definitivamente. Esta ação não pode ser anulada.
 trash.confirmDeleteMessage#other	%lld itens serão removidos definitivamente. Esta ação não pode ser anulada.
@@ -1452,7 +1475,7 @@ trash.failureDestinationForbidden	Não pode criar itens nessa pasta.
 trash.failureInvalidDestination	Essa pasta não o pode receber.
 trash.failureCancelled	O restauro parou antes de lá chegar.
 trash.failureUnknown	Não foi possível tratá-lo.
-trash.sharesBadge	Partilhado
+trash.sharesBadge	Tinha ligações de partilha
 trash.sharesChooseTitle	E as ligações de partilha?
 trash.sharesChooseMessage#one	%lld ligação de partilha pertencia ao que está a restaurar. Deixou de funcionar desde a eliminação.
 trash.sharesChooseMessage#other	%lld ligações de partilha pertenciam ao que está a restaurar. Deixaram de funcionar desde a eliminação.
@@ -1694,6 +1717,8 @@ settings.otherAccounts#other	%lld outras contas
 browse.searchEverywhereTitle	Não está aqui?
 browse.searchEverywhereSubtitle	Pesquisar “%@” em todas as pastas
 transfers.title	Transferências
+transfers.cancelAllQuestion	Cancelar tudo o que não terminou?
+transfers.keepGoing	Continuar
 transfers.downloads	Transferências recebidas
 transfers.retryAllFailed	Repetir todas as falhadas
 textPreview.saveFailedTitle	Não foi possível guardar

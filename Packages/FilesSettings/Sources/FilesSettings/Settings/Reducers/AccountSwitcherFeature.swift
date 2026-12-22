@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import Localization
 
 @Reducer
 public struct AccountSwitcherFeature {
@@ -23,8 +24,12 @@ public struct AccountSwitcherFeature {
             [.confirmingSignOut, .signingOut, .signOutFailed].contains(accountChange)
         }
 
-        public var hasAccountChangeFailed: Bool {
-            accountChange == .failed || accountChange == .signOutFailed
+        public var accountChangeError: String? {
+            switch accountChange {
+            case .failed: L10n.Settings.accountChangeFailed
+            case .signOutFailed: L10n.Settings.signOutFailed
+            case .idle, .confirmingSignOut, .signingOut, .leaving: nil
+            }
         }
     }
 

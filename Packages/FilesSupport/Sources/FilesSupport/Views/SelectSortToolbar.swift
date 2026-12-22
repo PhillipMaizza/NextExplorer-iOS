@@ -91,7 +91,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
     @ToolbarContentBuilder
     private func leadingTools(_ state: SelectSortState, actions: SelectSortActions) -> some ToolbarContent {
         if let trash = actions.trash {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button(action: trash) {
                     IconKit.delete.foregroundStyle(Color.primaryDS)
                 }
@@ -100,7 +100,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
                 .accessibilityIdentifier(AccessibilityIdentifiers.Browse.trashButton)
             }
             if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: .topBarLeading)
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
             }
         }
         if state.isGridView, state.menuItems.contains(.viewMode) {

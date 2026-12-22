@@ -50,8 +50,9 @@ public struct TrashFeature {
     }
 
     enum Confirmation: Equatable, Sendable {
-        /// `forget`: an administrator dropping the records of items whose volume is gone.
-        case purge(ids: [TrashItem.ID], forget: Bool)
+        case purge([TrashItem])
+        /// An administrator dropping the record of an item whose volume is gone.
+        case forget(TrashItem)
         case empty
     }
 
@@ -228,13 +229,13 @@ public struct TrashFeature {
 
             case let .deletePermanentlyButtonTapped(items):
                 guard !items.isEmpty, state.confirmPhase == .idle else { return .none }
-                state.confirmation = .purge(ids: items.map(\.id), forget: false)
+                state.confirmation = .purge(items)
                 state.confirmPhase.ask()
                 return .none
 
             case let .forgetButtonTapped(item):
                 guard state.confirmPhase == .idle else { return .none }
-                state.confirmation = .purge(ids: [item.id], forget: true)
+                state.confirmation = .forget(item)
                 state.confirmPhase.ask()
                 return .none
 
@@ -257,15 +258,10 @@ public struct TrashFeature {
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 switch confirmation {
-                case let .purge(ids, forget):
-                    return .run { send in
-                        try await send(.purgeResponse(apiResult { try await filesClient.purgeTrash(
-                            serverURL,
-                            ids,
-                            forget
-                        ) }))
-                    }
-                    .cancellable(id: CancelID.mutation, cancelInFlight: true)
+                case let .purge(items):
+                    return purge(items.map(\.id), forget: false, serverURL: serverURL)
+                case let .forget(item):
+                    return purge([item.id], forget: true, serverURL: serverURL)
                 case .empty:
                     return .run { send in
                         try await send(.emptyResponse(apiResult { try await filesClient.emptyTrash(serverURL) }))
@@ -378,5 +374,12 @@ private extension TrashFeature {
             return .cancel(id: CancelID.text)
         }
         return .none
+    }
+
+    func purge(_ ids: [TrashItem.ID], forget: Bool, serverURL: URL) -> Effect<Action> {
+        .run { [filesClient] send in
+            try await send(.purgeResponse(apiResult { try await filesClient.purgeTrash(serverURL, ids, forget) }))
+        }
+        .cancellable(id: CancelID.mutation, cancelInFlight: true)
     }
 }

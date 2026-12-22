@@ -14,9 +14,11 @@ extension LoginFormFeature {
         if trimmed.isEmpty {
             state.schemeChoice = .inferred(state.scheme)
         } else if trimmed.hasPrefix("http://") {
-            state.schemeChoice = .inferred(.http)
+            state.schemeChoice = .chosen(.http)
+            state.host = Self.strippingSchemePrefix(text)
         } else if trimmed.hasPrefix("https://") {
-            state.schemeChoice = .inferred(.https)
+            state.schemeChoice = .chosen(.https)
+            state.host = Self.strippingSchemePrefix(text)
         } else if case .inferred = state.schemeChoice, let first = trimmed.first {
             state.scheme = first.isNumber ? .http : .https
         }

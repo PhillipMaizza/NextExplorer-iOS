@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 @testable import FilesSettings
 import FilesSettingsTestSupport
+import Localization
 import Testing
 import TestUtils
 
@@ -14,16 +15,26 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         let change: Change
         let isSigningOut: Bool
         let isConfirmingSignOut: Bool
-        let hasFailed: Bool
+        let error: String?
     }
 
     @Test("Each account change state reads as one screen state", arguments: [
-        ReadingCase(change: .idle, isSigningOut: false, isConfirmingSignOut: false, hasFailed: false),
-        ReadingCase(change: .confirmingSignOut, isSigningOut: false, isConfirmingSignOut: true, hasFailed: false),
-        ReadingCase(change: .signingOut, isSigningOut: true, isConfirmingSignOut: true, hasFailed: false),
-        ReadingCase(change: .leaving, isSigningOut: true, isConfirmingSignOut: false, hasFailed: false),
-        ReadingCase(change: .failed, isSigningOut: false, isConfirmingSignOut: false, hasFailed: true),
-        ReadingCase(change: .signOutFailed, isSigningOut: false, isConfirmingSignOut: true, hasFailed: true),
+        ReadingCase(change: .idle, isSigningOut: false, isConfirmingSignOut: false, error: nil),
+        ReadingCase(change: .confirmingSignOut, isSigningOut: false, isConfirmingSignOut: true, error: nil),
+        ReadingCase(change: .signingOut, isSigningOut: true, isConfirmingSignOut: true, error: nil),
+        ReadingCase(change: .leaving, isSigningOut: true, isConfirmingSignOut: false, error: nil),
+        ReadingCase(
+            change: .failed,
+            isSigningOut: false,
+            isConfirmingSignOut: false,
+            error: L10n.Settings.accountChangeFailed
+        ),
+        ReadingCase(
+            change: .signOutFailed,
+            isSigningOut: false,
+            isConfirmingSignOut: true,
+            error: L10n.Settings.signOutFailed
+        ),
     ])
     func readings(_ testCase: ReadingCase) {
         var state = makeState()
@@ -31,7 +42,7 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
 
         #expect(state.account.isSigningOut == testCase.isSigningOut)
         #expect(state.account.isConfirmingSignOut == testCase.isConfirmingSignOut)
-        #expect(state.account.hasAccountChangeFailed == testCase.hasFailed)
+        #expect(state.account.accountChangeError == testCase.error)
     }
 
     @Test("Sign Out asks only from rest or after a failure, never over a sign out already running", arguments: [

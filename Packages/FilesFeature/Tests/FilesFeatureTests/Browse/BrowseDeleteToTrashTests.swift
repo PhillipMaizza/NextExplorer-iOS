@@ -84,6 +84,14 @@ struct BrowseDeleteToTrashTests {
         #expect(!BrowseDeleteCopy.isReversible(.unavailable))
     }
 
+    @Test("Deleting for good is red wherever it is offered, also when some items skip the trash")
+    func deleteRoles() {
+        #expect(BrowseDeleteCopy.role(.loaded(allToTrash)) == .reversible)
+        #expect(BrowseDeleteCopy.role(.loaded(mixed)) == .destructiveEitherWay)
+        #expect(BrowseDeleteCopy.role(.loaded(DeleteImpact(shareCount: 0))) == .destructive)
+        #expect(BrowseDeleteCopy.role(.checking) == .destructive)
+    }
+
     // MARK: Delete
 
     @Test("Moving to the trash removes the row, writes the listing through and announces the trash")

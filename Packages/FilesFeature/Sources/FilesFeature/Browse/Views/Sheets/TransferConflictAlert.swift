@@ -15,11 +15,11 @@ extension DSAlertSheet {
             icon: .warning,
             title: conflict?.title ?? L10n.Browse.transferConflictTitle,
             message: conflict?.message,
-            confirmTitle: L10n.Browse.transferConflictReplace,
-            neutralTitle: L10n.Browse.transferConflictKeepBoth,
-            role: .destructive,
-            onConfirm: { onResolve(.replace) },
-            onNeutral: { onResolve(.keepBoth) },
+            confirmTitle: L10n.Browse.transferConflictKeepBoth,
+            neutralTitle: L10n.Browse.transferConflictReplace,
+            role: .reversible,
+            onConfirm: { onResolve(.keepBoth) },
+            onNeutral: { onResolve(.replace) },
             onDismiss: { onResolve(nil) }
         )
     }

@@ -213,7 +213,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             store,
             clock: clock,
             message: L10n.Login.errorSecondFactorExpired,
-            highlighting: .identifier
+            highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
         await Support.expireSubmitError(store, clock: clock)
         await Support.expireFieldHighlight(store, clock: clock)

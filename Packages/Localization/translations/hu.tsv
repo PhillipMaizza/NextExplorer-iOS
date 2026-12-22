@@ -141,6 +141,8 @@ browse.actionMove	Áthelyezés
 browse.actionPaste	Beillesztés
 browse.actionPasteCount	%lld elem beillesztése
 browse.actionPasteHere	Beillesztés ide
+browse.readyToPaste	Beillesztésre kész
+browse.readyToMove	Áthelyezésre kész
 browse.actionPasteIntoFolder	Beillesztés a mappába
 browse.actionClearClipboard	Vágólap ürítése
 browse.clipboardCopiedOne	%@ másolva
@@ -451,6 +453,9 @@ activityLog.navigationTitle	Tevékenységnapló
 activityLog.subtitle	Ki mit csinált, mikor és honnan. Ki van kapcsolva, amíg be nem kapcsolja.
 activityLog.enabled	Tevékenység naplózása
 activityLog.enabledHelp	A bejelentkezések, letöltések, feltöltések, törlések, visszaállítások, megosztási hivatkozások és fiókmódosítások rögzítésre kerülnek, amíg ez be van kapcsolva. A bekapcsolás előtt történtek nem szerepelnek benne.
+activityLog.recordingOn	Naplózás bekapcsolva
+activityLog.recordingOff	Naplózás kikapcsolva
+activityLog.keptFor	Megőrzés: %@
 activityLog.retention	Megőrzés (nap)
 activityLog.retentionInvalid	1 és 3650 nap között.
 activityLog.saveButton	Módosítások mentése
@@ -663,7 +668,6 @@ settings.signOutAlertTitle	Kijelentkezik?
 settings.signOutMessage	A fájlok eléréséhez újra be kell jelentkeznie. A gyorsítótárazott előnézetek, miniatűrök és mentett mappalisták ezen az eszközön törlődnek.
 settings.signOutButton	Kijelentkezés
 settings.switchAccountButton	Váltás
-settings.signOutOfAccount	%@ kijelentkeztetése
 settings.signingOut	Kijelentkezés…
 settings.sectionAccounts	Fiókok
 settings.addAccount	Fiók hozzáadása
@@ -671,6 +675,8 @@ settings.accountSignOut	Kijelentkezés
 settings.accountSignOutTitle	Kijelentkezik?
 settings.accountSignOutMessage	Kijelentkezteti a(z) %@ fiókot ezen az eszközön? A fiók használatához újra be kell jelentkeznie.
 settings.accountChangeFailed	A fiókokat most nem sikerült módosítani. Próbálja újra.
+settings.signOutFailed	Most nem sikerült kijelentkezni. Próbálja újra.
+settings.switchFailed	Most nem sikerült fiókot váltani. Próbálja újra.
 settings.accountActiveLabel	%1$@, %2$@, aktív fiók
 settings.badgeActive	Aktív
 settings.dateFormatNavigationTitle	Dátumformátum
@@ -815,6 +821,8 @@ userDetail.profileSave	Módosítások mentése
 userDetail.roleAdmin	Rendszergazda
 userDetail.roleAdminSubtitle	Teljes irányítás a fájlok, megosztások és felhasználók felett.
 userDetail.roleAdminLocked	A rendszergazdák nem fokozhatók le az alkalmazásból.
+userDetail.roleMember	Tag
+userDetail.roleMemberSubtitle	Használhatja azokat a fájlokat, amelyekhez hozzáfér.
 userDetail.roleGrantAdmin	Rendszergazdai jog megadása
 userDetail.passwordHasLocal	Ez a felhasználó e-maillel és jelszóval jelentkezik be.
 userDetail.passwordSSOOnly	Ennek a felhasználónak nincs helyi jelszava, és csak SSO-val jelentkezik be.
@@ -929,6 +937,12 @@ twoFactor.offTitle	A kétlépcsős hitelesítés ki van kapcsolva
 twoFactor.offIntro	Adjon egy második lépést a bejelentkezéshez. A jelszó után egy hitelesítő alkalmazásból kapott kódot kell megadnia.
 twoFactor.turnOnButton	Bekapcsolás
 twoFactor.enrollIntro	Olvassa be ezt a QR-kódot a hitelesítő alkalmazással, vagy írja be kézzel a kulcsot. Ezután adja meg az alkalmazás által mutatott 6 számjegyű kódot.
+twoFactor.stepAddKey	Add hozzá a kulcsot az appodhoz
+twoFactor.openAppButton	Megnyitás a hitelesítő appban
+twoFactor.showQRCode	QR-kód megjelenítése
+twoFactor.hideQRCode	QR-kód elrejtése
+twoFactor.qrHint	Olvasd be egy másik eszköz appjával
+twoFactor.stepEnterCode	Írd be az ott látható kódot
 twoFactor.qrAccessibilityLabel	QR-kód a hitelesítő alkalmazáshoz
 twoFactor.keyLabel	Beállítókulcs
 twoFactor.copyKeyAccessibilityLabel	Beállítókulcs másolása
@@ -970,6 +984,7 @@ apiTokens.menuAccessibilityLabel	Műveletek: %@
 apiTokens.formTitle	Új API-token
 apiTokens.fieldName	Név
 apiTokens.namePlaceholder	Például biztonsági mentési szkript
+apiTokens.nameTooLong	Legfeljebb %lld karaktert használj.
 apiTokens.fieldAccess	Hozzáférés
 apiTokens.fieldExpiry	Lejár
 apiTokens.fieldLastUsed	Utoljára használva
@@ -978,6 +993,7 @@ apiTokens.fieldStatus	Állapot
 apiTokens.expiry30	30 nap múlva
 apiTokens.expiry90	90 nap múlva
 apiTokens.expiryYear	1 év múlva
+apiTokens.lengthYear	1 év
 apiTokens.expiryNever	Soha
 apiTokens.fieldPassword	Az Ön jelszava
 apiTokens.passwordHint	Adja meg a jelszavát a token létrehozásához.
@@ -1030,7 +1046,8 @@ browse.searchShowMore	Továbbiak megjelenítése
 browse.searchMatchedByName	Név
 browse.searchMatchedByContent	Tartalom
 browse.searchMatchedByBoth	Név és tartalom
-browse.searchFoundInLine	Találat a(z) %1$lld. sorban: „%2$@”
+browse.searchInFolder	Hely: %@
+browse.searchLineSnippet	%1$lld. sor: „%2$@”
 createShare.errorPasswordRequired	Adjon meg jelszót, vagy kapcsolja ki a jelszavas védelmet.
 login.errorServer	A kiszolgáló problémába ütközött (%lld. hiba). Próbálja újra később.
 filter.all	Minden típus
@@ -1317,8 +1334,8 @@ error.timedOut	A kiszolgáló túl sokáig válaszolt. A művelet még befejező
 error.changedOnServer	Ezt a fájlt módosították a kiszolgálón, miután megnyitotta.
 textPreview.conflictTitle	A(z) „%@” megváltozott a kiszolgálón
 textPreview.conflictMessage	Írja felül a saját verziójával, vagy töltse újra a fájlt, és dobja el a módosításait. A lecserélt verzió a fájl verzióelőzményeiben marad.
-textPreview.conflictOverwrite	Felülírás
-textPreview.conflictReload	Újratöltés
+textPreview.conflictOverwrite	Saját verzió megtartása
+textPreview.conflictReload	Módosításaim elvetése és újratöltés
 offline.waitingForNetwork	Letöltésre kerül, ha újra online lesz
 browse.bulkFavoriteFailed	%1$lld / %2$lld sikertelen
 shareUpload.livePhotoNote	A Live Photos fényképek a mozgóvideójukkal együtt kerülnek feltöltésre.
@@ -1401,6 +1418,8 @@ trash.emptyState	A kuka üres.
 trash.disabledNotice	A kuka ki van kapcsolva: a törlés véglegesen eltávolítja az elemeket. Ami még itt van, visszaállítható.
 trash.unavailable	A kötet nem érhető el
 trash.removedToday	Ma törlődik
+trash.timeLeft	Még %@
+trash.lastDay	Utolsó nap
 trash.removedIn#one	%lld nap múlva törlődik
 trash.removedIn#other	%lld nap múlva törlődik
 trash.locationPersonal	Személyes mappa
@@ -1409,6 +1428,7 @@ trash.deletedByYou	Te
 trash.deletedByShareLink	Megosztási hivatkozás
 trash.deletedByUnknown	Ismeretlen
 trash.deletedBy	Törölte: %@
+trash.deletedThroughShareLink	Megosztási hivatkozáson át törölve
 trash.restore	Visszaállítás
 trash.restoreTo	Visszaállítás ide
 trash.restoreToTitle	Visszaállítás ide
@@ -1417,6 +1437,9 @@ trash.restoreFolder	Teljes mappa visszaállítása
 trash.openLocation	Eredeti hely megnyitása
 trash.emptyTrash	Kuka ürítése
 trash.forget	Elfelejtés
+trash.confirmForgetTitle	Elfelejti ezt az elemet?
+trash.confirmForgetMessage	A(z) „%@” lekerül a kuka listájáról. Utána nem állítható vissza, akkor sem, ha a kötete visszatér.
+trash.confirmDeleteNamed	A(z) „%@” végleg törlődik. Ez nem vonható vissza.
 trash.confirmDeleteTitle	Végleges törlés?
 trash.confirmDeleteMessage#one	%lld elem véglegesen törlődik. Ez nem vonható vissza.
 trash.confirmDeleteMessage#other	%lld elem véglegesen törlődik. Ez nem vonható vissza.
@@ -1445,7 +1468,7 @@ trash.failureDestinationForbidden	Ebben a mappában nem hozhatsz létre elemeket
 trash.failureInvalidDestination	Ez a mappa nem fogadhatja.
 trash.failureCancelled	A visszaállítás leállt, mielőtt odaért volna.
 trash.failureUnknown	Nem sikerült feldolgozni.
-trash.sharesBadge	Megosztva
+trash.sharesBadge	Voltak megosztási hivatkozásai
 trash.sharesChooseTitle	Mi legyen a megosztási hivatkozásokkal?
 trash.sharesChooseMessage#one	%lld megosztási hivatkozás tartozott ahhoz, amit visszaállítasz. A törlés óta nem működik.
 trash.sharesChooseMessage#other	%lld megosztási hivatkozás tartozott ahhoz, amit visszaállítasz. A törlés óta nem működik.
@@ -1677,6 +1700,8 @@ settings.otherAccounts#other	%lld másik fiók
 browse.searchEverywhereTitle	Nincs itt?
 browse.searchEverywhereSubtitle	„%@” keresése az összes mappában
 transfers.title	Átvitelek
+transfers.cancelAllQuestion	Megszakítod mindazt, ami nincs kész?
+transfers.keepGoing	Folytatás
 transfers.downloads	Letöltések
 transfers.retryAllFailed	Az összes sikertelen újrapróbálása
 textPreview.saveFailedTitle	Nem sikerült menteni

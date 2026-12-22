@@ -234,10 +234,22 @@ struct UserDetailFeatureTests {
         await store.send(.deleteUserCancelled) { $0.userToDelete = nil }
         await store.send(.deleteUserConfirmed)
         await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse)
+        await store.send(.deleteUserConfirmed) {
+            $0.userToDelete = nil
+            $0.running = [.removingUser]
+        }
+        await store.receive(\.deleteUserResponse) { $0.running = [] }
         await store.receive(\.delegate.deleted)
         #expect(calls.value == ["2"])
+    }
+
+    @Test("A removal already running does not ask again")
+    func aRunningRemovalDoesNotAskAgain() async {
+        var state = makeState()
+        state.running = [.removingUser]
+        let store = makeStore(state)
+
+        await store.send(.deleteUserButtonTapped(user))
     }
 
     @Test
@@ -246,8 +258,14 @@ struct UserDetailFeatureTests {
         let store = makeStore(makeState()) { $0.deleteUser = { _, _ in throw failure } }
 
         await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse) { $0.errorMessage = failure.userMessage }
+        await store.send(.deleteUserConfirmed) {
+            $0.userToDelete = nil
+            $0.running = [.removingUser]
+        }
+        await store.receive(\.deleteUserResponse) {
+            $0.running = []
+            $0.errorMessage = failure.userMessage
+        }
     }
 
     @Test

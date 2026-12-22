@@ -99,7 +99,7 @@ public struct SettingsView: View {
             .dsToast(store.security.passwordToast) { store.send(.security(.passwordToastDismissed)) }
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
-            .featureToast(error: store.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
+            .featureToast(error: store.account.accountChangeError)
         #endif
     }
 

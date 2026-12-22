@@ -23,7 +23,7 @@ extension TrashFeatureTests {
         }
 
         await store.send(.deletePermanentlyButtonTapped([report, notes])) {
-            $0.confirmation = .purge(ids: ["t1", "t3"], forget: false)
+            $0.confirmation = .purge([report, notes])
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
@@ -51,7 +51,7 @@ extension TrashFeatureTests {
         }
 
         await store.send(.forgetButtonTapped(gone)) {
-            $0.confirmation = .purge(ids: ["t4"], forget: true)
+            $0.confirmation = .forget(gone)
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
@@ -94,7 +94,7 @@ extension TrashFeatureTests {
         let store = store(loadedState([report]))
 
         await store.send(.deletePermanentlyButtonTapped([report])) {
-            $0.confirmation = .purge(ids: ["t1"], forget: false)
+            $0.confirmation = .purge([report])
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationDismissed) {

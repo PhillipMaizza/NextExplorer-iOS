@@ -114,6 +114,7 @@ struct ServerSettingsPage<Content: View>: View {
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
             .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
+        .guideAlignment(isGuideShown: isUnavailable || failureMessage != nil)
     }
 }
 

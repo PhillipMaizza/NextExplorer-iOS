@@ -64,4 +64,8 @@ public struct TwoFactorSetup: Codable, Equatable, Sendable {
         self.secret = secret
         self.uri = uri
     }
+
+    public var authenticatorURL: URL? {
+        URL(string: uri).flatMap { $0.scheme?.lowercased() == "otpauth" ? $0 : nil }
+    }
 }

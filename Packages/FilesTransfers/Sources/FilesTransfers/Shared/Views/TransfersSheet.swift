@@ -48,13 +48,24 @@
                 cancelAllTitle: selected.cancelTitle,
                 canRetryFailed: queue.canRetryFailed,
                 onSelect: onSelect,
-                onCancelAll: queue.cancelAll,
+                onCancelAll: queue.askToCancelAll,
                 onRetryFailed: queue.retryFailed,
                 onCancel: queue.cancel,
                 onRetry: queue.retry,
                 onClear: queue.clear,
                 onClose: close
             )
+            .dsAlert(isShown: queue.question == .cancelAll) {
+                DSAlertSheet(
+                    icon: .warning,
+                    title: L10n.Transfers.cancelAllQuestion,
+                    confirmTitle: selected.cancelTitle,
+                    dismissTitle: L10n.Transfers.keepGoing,
+                    role: .destructive,
+                    onConfirm: queue.cancelAll,
+                    onDismiss: queue.keepGoing
+                )
+            }
         }
 
         private var uploadsQueue: Queue {
@@ -76,6 +87,9 @@
                 emptyHint: L10n.Uploads.emptyHint,
                 canClear: uploads.hasClearableJobs,
                 canRetryFailed: uploads.canRetryFailed,
+                question: uploads.question,
+                askToCancelAll: { uploads.send(.cancelAllQuestionRequested) },
+                keepGoing: { uploads.send(.cancelAllQuestionDismissed) },
                 cancelAll: { uploads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
                 retryFailed: { uploads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
                 cancel: { uploads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
@@ -93,6 +107,9 @@
                 emptyHint: L10n.DownloadQueue.emptyHint,
                 canClear: downloads.hasClearableJobs,
                 canRetryFailed: downloads.canRetryFailed,
+                question: downloads.question,
+                askToCancelAll: { downloads.send(.cancelAllQuestionRequested) },
+                keepGoing: { downloads.send(.cancelAllQuestionDismissed) },
                 cancelAll: { downloads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
                 retryFailed: { downloads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
                 cancel: { downloads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
@@ -110,6 +127,9 @@
         let emptyHint: String
         let canClear: Bool
         let canRetryFailed: Bool
+        let question: TransferQueueQuestion?
+        let askToCancelAll: () -> Void
+        let keepGoing: () -> Void
         let cancelAll: () -> Void
         let retryFailed: () -> Void
         let cancel: (UUID) -> Void

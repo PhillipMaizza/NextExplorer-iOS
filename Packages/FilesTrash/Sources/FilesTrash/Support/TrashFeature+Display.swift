@@ -6,13 +6,20 @@ extension TrashFeature.Confirmation {
         switch self {
         case .empty: L10n.Trash.confirmEmptyTitle
         case .purge: L10n.Trash.confirmDeleteTitle
+        case .forget: L10n.Trash.confirmForgetTitle
         }
     }
 
     var message: String {
         switch self {
         case .empty: L10n.Trash.confirmEmptyMessage
-        case let .purge(ids, _): L10n.Trash.confirmDeleteMessage(ids.count)
+        case let .purge(items):
+            if items.count == 1, let item = items.first {
+                L10n.Trash.confirmDeleteNamed(item.name)
+            } else {
+                L10n.Trash.confirmDeleteMessage(items.count)
+            }
+        case let .forget(item): L10n.Trash.confirmForgetMessage(item.name)
         }
     }
 
@@ -20,6 +27,7 @@ extension TrashFeature.Confirmation {
         switch self {
         case .empty: L10n.Trash.emptyTrash
         case .purge: L10n.Trash.deletePermanently
+        case .forget: L10n.Trash.forget
         }
     }
 }

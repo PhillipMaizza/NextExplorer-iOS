@@ -141,6 +141,8 @@ browse.actionMove	Taşı
 browse.actionPaste	Yapıştır
 browse.actionPasteCount	%lld öğeyi yapıştır
 browse.actionPasteHere	Buraya yapıştır
+browse.readyToPaste	Yapıştırmaya hazır
+browse.readyToMove	Taşımaya hazır
 browse.actionPasteIntoFolder	Klasöre yapıştır
 browse.actionClearClipboard	Panoyu temizle
 browse.clipboardCopiedOne	%@ kopyalandı
@@ -451,6 +453,9 @@ activityLog.navigationTitle	Etkinlik Günlüğü
 activityLog.subtitle	Kim ne yaptı, ne zaman ve nereden. Siz istemedikçe kapalıdır.
 activityLog.enabled	Etkinliği kaydet
 activityLog.enabledHelp	Bu açıkken oturum açmalar, indirmeler, yüklemeler, silmeler, geri yüklemeler, paylaşım bağlantıları ve hesap değişiklikleri yazılır. Açılmadan önceki hiçbir şey burada yer almaz.
+activityLog.recordingOn	Kayıt açık
+activityLog.recordingOff	Kayıt kapalı
+activityLog.keptFor	Saklama süresi: %@
 activityLog.retention	Saklama süresi (gün)
 activityLog.retentionInvalid	1 ile 3650 gün arasında.
 activityLog.saveButton	Değişiklikleri Kaydet
@@ -663,7 +668,6 @@ settings.signOutAlertTitle	Oturum Kapatılsın mı?
 settings.signOutMessage	Dosyalarınıza erişmek için yeniden oturum açmanız gerekir. Bu cihazdaki önbelleğe alınmış önizlemeler, küçük resimler ve kayıtlı klasör listeleri temizlenir.
 settings.signOutButton	Oturumu Kapat
 settings.switchAccountButton	Değiştir
-settings.signOutOfAccount	%@ oturumunu kapat
 settings.signingOut	Oturum Kapatılıyor…
 settings.sectionAccounts	Hesaplar
 settings.addAccount	Hesap Ekle
@@ -671,6 +675,8 @@ settings.accountSignOut	Oturumu Kapat
 settings.accountSignOutTitle	Oturum Kapatılsın mı?
 settings.accountSignOutMessage	%@ hesabının bu cihazdaki oturumu kapatılsın mı? Bu hesabı kullanmak için yeniden oturum açmanız gerekir.
 settings.accountChangeFailed	Hesaplarınız şu anda değiştirilemedi. Lütfen tekrar deneyin.
+settings.signOutFailed	Şu anda çıkış yapılamadı. Lütfen tekrar deneyin.
+settings.switchFailed	Şu anda hesap değiştirilemedi. Lütfen tekrar deneyin.
 settings.accountActiveLabel	%1$@, %2$@, etkin hesap
 settings.badgeActive	Etkin
 settings.dateFormatNavigationTitle	Tarih Biçimi
@@ -815,6 +821,8 @@ userDetail.profileSave	Değişiklikleri Kaydet
 userDetail.roleAdmin	Yönetici
 userDetail.roleAdminSubtitle	Dosyalar, paylaşımlar ve kullanıcılar üzerinde tam denetim.
 userDetail.roleAdminLocked	Yöneticilerin yetkisi uygulamadan alınamaz.
+userDetail.roleMember	Üye
+userDetail.roleMemberSubtitle	Erişimi olan dosyaları kullanabilir.
 userDetail.roleGrantAdmin	Yönetici Yap
 userDetail.passwordHasLocal	Bu kullanıcı e-posta ve parolayla oturum açar.
 userDetail.passwordSSOOnly	Bu kullanıcının yerel parolası yok ve yalnızca SSO ile oturum açar.
@@ -929,6 +937,12 @@ twoFactor.offTitle	İki faktörlü kimlik doğrulama kapalı
 twoFactor.offIntro	Oturum açmaya ikinci bir adım ekleyin. Parolanızdan sonra bir kimlik doğrulayıcı uygulamadan kod gireceksiniz.
 twoFactor.turnOnButton	Aç
 twoFactor.enrollIntro	Bu QR kodunu kimlik doğrulayıcı uygulamanızla tarayın veya anahtarı elle yazın. Ardından uygulamanın gösterdiği 6 haneli kodu girin.
+twoFactor.stepAddKey	Anahtarı uygulamanıza ekleyin
+twoFactor.openAppButton	Kimlik doğrulayıcı uygulamada aç
+twoFactor.showQRCode	QR kodunu göster
+twoFactor.hideQRCode	QR kodunu gizle
+twoFactor.qrHint	Başka bir cihazdaki uygulamayla tarayın
+twoFactor.stepEnterCode	Gösterilen kodu girin
 twoFactor.qrAccessibilityLabel	Kimlik doğrulayıcı uygulamanız için QR kodu
 twoFactor.keyLabel	Kurulum Anahtarı
 twoFactor.copyKeyAccessibilityLabel	Kurulum anahtarını kopyala
@@ -970,6 +984,7 @@ apiTokens.menuAccessibilityLabel	%@ için eylemler
 apiTokens.formTitle	Yeni API Belirteci
 apiTokens.fieldName	Ad
 apiTokens.namePlaceholder	Örneğin yedekleme betiği
+apiTokens.nameTooLong	En fazla %lld karakter kullanın.
 apiTokens.fieldAccess	Erişim
 apiTokens.fieldExpiry	Son kullanma
 apiTokens.fieldLastUsed	Son kullanım
@@ -978,6 +993,7 @@ apiTokens.fieldStatus	Durum
 apiTokens.expiry30	30 gün sonra
 apiTokens.expiry90	90 gün sonra
 apiTokens.expiryYear	1 yıl sonra
+apiTokens.lengthYear	1 yıl
 apiTokens.expiryNever	Asla
 apiTokens.fieldPassword	Parolanız
 apiTokens.passwordHint	Belirteç oluşturmak için parolanızı girin.
@@ -1030,7 +1046,8 @@ browse.searchShowMore	Daha Fazla Göster
 browse.searchMatchedByName	Ad
 browse.searchMatchedByContent	İçerik
 browse.searchMatchedByBoth	Ad ve İçerik
-browse.searchFoundInLine	%1$lld. satırda bulundu: “%2$@”
+browse.searchInFolder	Konum: %@
+browse.searchLineSnippet	%1$lld. satır: “%2$@”
 createShare.errorPasswordRequired	Bir parola girin veya parola korumasını kapatın.
 login.errorServer	Sunucuda bir sorun oluştu (hata %lld). Lütfen daha sonra tekrar deneyin.
 filter.all	Tüm Türler
@@ -1317,8 +1334,8 @@ error.timedOut	Sunucu yanıt vermekte çok gecikti. İşlem yine de tamamlanabil
 error.changedOnServer	Bu dosya, siz açtıktan sonra sunucuda değiştirildi.
 textPreview.conflictTitle	“%@” sunucuda değişti
 textPreview.conflictMessage	Kendi sürümünüzle üzerine yazın veya dosyayı yeniden yükleyip düzenlemelerinizi atın. Değiştirilen sürüm dosyanın sürüm geçmişinde kalır.
-textPreview.conflictOverwrite	Üzerine Yaz
-textPreview.conflictReload	Yeniden Yükle
+textPreview.conflictOverwrite	Benim sürümümü koru
+textPreview.conflictReload	Düzenlemelerimi at ve yeniden yükle
 offline.waitingForNetwork	Yeniden çevrimiçi olduğunuzda indirilecek
 browse.bulkFavoriteFailed	%2$lld öğeden %1$lld tanesi başarısız oldu
 shareUpload.livePhotoNote	Live Photos, hareketli videolarıyla yüklenir.
@@ -1401,6 +1418,8 @@ trash.emptyState	Çöp kutusu boş.
 trash.disabledNotice	Çöp kutusu kapalı: silme işlemi öğeleri kalıcı olarak kaldırır. Burada kalanlar geri yüklenebilir.
 trash.unavailable	Birim kullanılamıyor
 trash.removedToday	Bugün kaldırılacak
+trash.timeLeft	%@ kaldı
+trash.lastDay	Son gün
 trash.removedIn#one	%lld gün içinde kaldırılacak
 trash.removedIn#other	%lld gün içinde kaldırılacak
 trash.locationPersonal	Kişisel klasör
@@ -1409,6 +1428,7 @@ trash.deletedByYou	Siz
 trash.deletedByShareLink	Paylaşım bağlantısı
 trash.deletedByUnknown	Bilinmiyor
 trash.deletedBy	Silen: %@
+trash.deletedThroughShareLink	Paylaşım bağlantısıyla silindi
 trash.restore	Geri Yükle
 trash.restoreTo	Şuraya Geri Yükle
 trash.restoreToTitle	Şuraya Geri Yükle
@@ -1417,6 +1437,9 @@ trash.restoreFolder	Tüm Klasörü Geri Yükle
 trash.openLocation	Özgün Konumu Aç
 trash.emptyTrash	Çöp Kutusunu Boşalt
 trash.forget	Unut
+trash.confirmForgetTitle	Bu öğe unutulsun mu?
+trash.confirmForgetMessage	“%@” çöp sepeti listesinden kaldırılır. Birimi geri gelse bile sonrasında geri yükleyemezsiniz.
+trash.confirmDeleteNamed	“%@” kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.
 trash.confirmDeleteTitle	Kalıcı olarak silinsin mi?
 trash.confirmDeleteMessage#one	%lld öğe kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.
 trash.confirmDeleteMessage#other	%lld öğe kalıcı olarak kaldırılacak. Bu işlem geri alınamaz.
@@ -1445,7 +1468,7 @@ trash.failureDestinationForbidden	O klasörde öğe oluşturamazsınız.
 trash.failureInvalidDestination	O klasör bunu alamaz.
 trash.failureCancelled	Geri yükleme ona ulaşmadan durdu.
 trash.failureUnknown	İşlenemedi.
-trash.sharesBadge	Paylaşılan
+trash.sharesBadge	Paylaşım bağlantıları vardı
 trash.sharesChooseTitle	Paylaşım bağlantıları ne olsun?
 trash.sharesChooseMessage#one	Geri yüklediğiniz içeriğe ait %lld paylaşım bağlantısı vardı. Silindiğinden beri çalışmıyor.
 trash.sharesChooseMessage#other	Geri yüklediğiniz içeriğe ait %lld paylaşım bağlantısı vardı. Silindiğinden beri çalışmıyor.
@@ -1677,6 +1700,8 @@ settings.otherAccounts#other	%lld diğer hesap
 browse.searchEverywhereTitle	Burada yok mu?
 browse.searchEverywhereSubtitle	Tüm klasörlerde “%@” ara
 transfers.title	Aktarımlar
+transfers.cancelAllQuestion	Bitmeyen her şey iptal edilsin mi?
+transfers.keepGoing	Devam et
 transfers.downloads	İndirmeler
 transfers.retryAllFailed	Başarısız olanların tümünü yeniden dene
 textPreview.saveFailedTitle	Kaydedilemedi

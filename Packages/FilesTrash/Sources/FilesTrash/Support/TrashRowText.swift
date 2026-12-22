@@ -47,23 +47,42 @@ enum TrashRowText {
     static func timeLeft(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
         guard let days = item.daysUntilRemoval(now: now, calendar: calendar) else { return nil }
         guard days > 0 else { return L10n.Trash.removedToday }
-        return Duration.seconds(Double(days) * .day)
-            .formatted(.units(allowed: [.days], width: .wide).locale(LocalizationOverride.locale))
+        return DayCount.text(days)
     }
 
-    /// The row's details under the name: whether it can be reached, how long it has left, who deleted
-    /// it and whether it had share links, then on their own line the folder it came from.
     static func subtitle(_ item: TrashItem, now: Date, calendar: Calendar) -> String {
-        var parts: [String] = []
+        var parts = [location(item)]
         if !item.isAvailable {
             parts.append(L10n.Trash.unavailable)
+        } else if let days = item.daysUntilRemoval(now: now, calendar: calendar), days > 0,
+                  let left = timeLeft(item, now: now, calendar: calendar)
+        {
+            parts.append(L10n.Trash.timeLeft(left))
         }
-        if let timeLeft = timeLeft(item, now: now, calendar: calendar) {
-            parts.append(timeLeft)
+        return parts.joined(separator: InspectorMetrics.separator)
+    }
+
+    static func warning(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
+        item.isAvailable && item.daysUntilRemoval(now: now, calendar: calendar) == 0 ? L10n.Trash.lastDay : nil
+    }
+
+    static func history(_ item: TrashItem) -> String? {
+        let deleter: String? = switch mark(item) {
+        case let .person(name): L10n.Trash.deletedBy(name)
+        case .shareLink: L10n.Trash.deletedThroughShareLink
+        case nil: nil
         }
-        parts.append(L10n.Trash.deletedBy(deletedBy(item)))
-        let place = [location(item)] + (item.shareCount > 0 ? [L10n.Trash.sharesBadge] : [])
-        return [parts, place].map { $0.joined(separator: InspectorMetrics.separator) }.joined(separator: "\n")
+        let parts = [deleter, item.shareCount > 0 ? L10n.Trash.sharesBadge : nil].compactMap(\.self)
+        return parts.isEmpty ? nil : parts.joined(separator: InspectorMetrics.separator)
+    }
+
+    static func mark(_ item: TrashItem) -> FileRowMark? {
+        guard !item.deletedBy.isYou else { return nil }
+        switch item.deletedBy.label {
+        case TrashItem.DeletedBy.shareLinkLabel: return .shareLink
+        case let .some(name) where !name.isEmpty: return .person(name)
+        default: return nil
+        }
     }
 
     /// The extension a row's file icon is chosen by.

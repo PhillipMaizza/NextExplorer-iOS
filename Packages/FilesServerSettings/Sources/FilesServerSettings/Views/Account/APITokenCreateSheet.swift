@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SampleData
 import SwiftUI
@@ -8,7 +9,7 @@ import SwiftUI
 private typealias Metrics = APITokensMetrics
 
 /// The form for a new token: name, access as the app's segmented control, how long it lasts as a
-/// radio list, and the account password when the account has one. An account without a password
+/// row of buttons, and the account password when the account has one. An account without a password
 /// gets a warning instead, since the server then issues tokens without asking for one.
 struct APITokenCreateSheet: View {
     @Bindable var store: StoreOf<APITokensFeature>
@@ -26,6 +27,7 @@ struct APITokenCreateSheet: View {
                             L10n.ApiTokens.fieldName,
                             text: $store.createName,
                             prompt: Text(L10n.ApiTokens.namePlaceholder),
+                            error: store.createNameError,
                             focused: $isNameFocused
                         )
                         .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
@@ -38,10 +40,10 @@ struct APITokenCreateSheet: View {
                         DSNote(L10n.ApiTokens.scopeWriteWarning, kind: .warning)
                     }
                     LabeledField(L10n.ApiTokens.fieldExpiry) {
-                        ChoiceRowList(
-                            items: APITokensFeature.Expiry.allCases,
-                            title: \.title,
-                            isSelected: { $0 == store.createExpiry },
+                        DSChoiceChips(
+                            APITokensFeature.Expiry.allCases,
+                            selected: store.createExpiry,
+                            title: \.length,
                             onSelect: { store.createExpiry = $0 }
                         )
                         .dsCard()
@@ -50,8 +52,7 @@ struct APITokenCreateSheet: View {
                         LabeledField(L10n.ApiTokens.fieldPassword, help: L10n.ApiTokens.passwordHint) {
                             DSSecureField(
                                 L10n.ApiTokens.fieldPassword,
-                                text: $store.createPassword,
-                                prompt: Text(verbatim: "******")
+                                text: $store.createPassword
                             )
                             .textContentType(.password)
                         }
@@ -95,6 +96,15 @@ extension APITokensFeature.Expiry {
         case .days30: L10n.ApiTokens.expiry30
         case .days90: L10n.ApiTokens.expiry90
         case .year: L10n.ApiTokens.expiryYear
+        case .never: L10n.ApiTokens.expiryNever
+        }
+    }
+
+    var length: String {
+        switch self {
+        case .days30: DayCount.text(30)
+        case .days90: DayCount.text(90)
+        case .year: L10n.ApiTokens.lengthYear
         case .never: L10n.ApiTokens.expiryNever
         }
     }

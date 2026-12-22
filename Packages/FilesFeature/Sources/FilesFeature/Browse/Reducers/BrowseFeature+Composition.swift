@@ -63,7 +63,7 @@ extension BrowseFeature {
             }
         #if os(iOS)
             .onChange(of: \.clipboardStagedMessage) { _, message in
-                raising { _ in message.map(BrowseToastSlot.Kind.success) }
+                raising { state in message.map { .clipboardStaged($0, isInPreview: state.previewItem != nil) } }
             }
         #endif
             .onChange(of: \.transfer.transferErrorMessage) { _, message in

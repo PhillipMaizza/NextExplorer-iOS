@@ -145,7 +145,7 @@ public struct MainTabView: View {
             action: \.launchFolderChoice
         )))
         .featureToast(
-            error: store.settings.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil,
+            error: store.settings.account.accountChangeError,
             extraBottomInset: Constants.toastTabBarClearance
         )
         .environment(\.routesToastsToPane, true)

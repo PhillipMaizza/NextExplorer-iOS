@@ -238,6 +238,7 @@ struct LoginFormFeatureTests {
         let initial: LoginFormFeature.URLScheme
         let typed: String
         let expected: LoginFormFeature.URLScheme
+        var kept: String?
     }
 
     @Test(
@@ -245,17 +246,17 @@ struct LoginFormFeatureTests {
         arguments: [
             SchemeCase(initial: .https, typed: "192.168.1.50:3000", expected: .http),
             SchemeCase(initial: .http, typed: TestHost.nextExplorer, expected: .https),
-            SchemeCase(initial: .https, typed: "http://box.local", expected: .http),
-            SchemeCase(initial: .http, typed: "https://box.local", expected: .https),
-            SchemeCase(initial: .https, typed: "  HTTP://box.local", expected: .http),
+            SchemeCase(initial: .https, typed: "http://box.local", expected: .http, kept: "box.local"),
+            SchemeCase(initial: .http, typed: "https://box.local", expected: .https, kept: "box.local"),
+            SchemeCase(initial: .https, typed: "  HTTP://box.local", expected: .http, kept: "box.local"),
         ]
     )
     func schemeFollowsHost(_ testCase: SchemeCase) async {
         let store = Support.makeStore(LoginFormFeature.State(scheme: testCase.initial), clock: TestClock())
 
         await store.send(.binding(.set(\.host, testCase.typed))) {
-            $0.host = testCase.typed
-            $0.scheme = testCase.expected
+            $0.host = testCase.kept ?? testCase.typed
+            $0.schemeChoice = testCase.kept == nil ? .inferred(testCase.expected) : .chosen(testCase.expected)
         }
         await store.receive(\.certificate.lookUpRequested)
     }
@@ -295,6 +296,10 @@ struct LoginFormFeatureTests {
         #expect(state.canSubmitCredentials && !state.secondFactor.canSubmit)
         state.certificate.inUse = nil
         state.host = ""
+        #expect(!state.canAddCertificate)
+        state.host = TestHost.server
+        #expect(state.canAddCertificate)
+        state.scheme = .http
         #expect(!state.canAddCertificate)
     }
 }

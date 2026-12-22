@@ -35,6 +35,21 @@ struct UploadsCancelAndClearTests: UploadsTestSupport {
         #expect(Set(discarded.value) == [fileURL(TestFile.aText), fileURL(TestFile.bText)])
     }
 
+    @Test("Cancel all asks first: keeping on leaves the queue alone, confirming empties it")
+    func cancelAllAsksFirst() async {
+        let store = makeStore(state([job(TestFile.aText, 0, .failed(TestAccount.rejectedPassword))]))
+
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllQuestionDismissed) { $0.question = nil }
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllButtonTapped) {
+            $0.question = nil
+            $0.jobs = []
+        }
+        await store.receive(\.delegate.queueEmptied)
+        await store.finish()
+    }
+
     @Test
     func cancellingTheOnlyJob() async {
         let store = makeStore(state(

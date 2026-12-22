@@ -52,6 +52,7 @@ public struct AccessRulesView: View {
                 .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
+            .guideAlignment(isGuideShown: store.isUnavailable || store.drafts.isEmpty)
         }
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.AccessRules.navigationTitle)

@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -121,6 +122,21 @@ struct BrowseFileOperationsTests {
         let store = BrowseFixtures.store(state)
 
         await store.send(.newFolderConfirmed(TestValue.blank))
+        await store.receive(\.newItem.createFolder) {
+            $0.newItem.nameSheet = nil
+        }
+    }
+
+    @Test("A new try forgets why the last name was refused, so the same reason can show again")
+    func aNewTryForgetsTheLastRefusal() async {
+        var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
+        state.newItem.nameSheet = .newFolder
+        state.fileActionErrorMessage = L10n.Error.timedOut
+        let store = BrowseFixtures.store(state)
+
+        await store.send(.newFolderConfirmed(TestValue.blank)) {
+            $0.fileActionErrorMessage = nil
+        }
         await store.receive(\.newItem.createFolder) {
             $0.newItem.nameSheet = nil
         }

@@ -37,6 +37,11 @@ enum BrowseDeleteCopy {
         return impact.trash?.permanentCount == 0
     }
 
+    static func role(_ check: BrowseFeature.DeleteImpactCheck) -> DSAlertSheet.Role {
+        if isReversible(check) { return .reversible }
+        return impact(check)?.hasTrashBoundItems == true ? .destructiveEitherWay : .destructive
+    }
+
     /// The confirmation. Where the trash will take anything, the main button moves to the trash and
     /// a second one deletes for good; otherwise one button deletes, as before the trash.
     static func alert(
@@ -53,7 +58,7 @@ enum BrowseDeleteCopy {
             message: message(check),
             confirmTitle: isTrashBound ? L10n.Trash.moveToTrash : L10n.Common.delete,
             neutralTitle: isTrashBound ? L10n.Trash.deletePermanently : nil,
-            role: isReversible(check) ? .reversible : .destructive,
+            role: role(check),
             onConfirm: onConfirm,
             onNeutral: isTrashBound ? onDeletePermanently : nil,
             onDismiss: onDismiss

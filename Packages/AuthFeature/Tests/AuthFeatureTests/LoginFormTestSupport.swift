@@ -78,6 +78,10 @@ enum LoginFormTestSupport {
 
     static func expireFieldHighlight(_ store: Store, clock: TestClock<Duration>) async {
         await clock.advance(by: .seconds(2))
+        guard case let .shown(_, highlight) = store.state.errorReveal, highlight != .none else {
+            await store.receive(\.invalidFieldHighlightExpired)
+            return
+        }
         await store.receive(\.invalidFieldHighlightExpired) {
             $0.errorReveal = .shown(message: $0.displayedErrorMessage ?? "", highlight: .none)
         }

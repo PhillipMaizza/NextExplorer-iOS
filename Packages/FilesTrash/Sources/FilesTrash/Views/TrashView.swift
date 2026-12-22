@@ -24,8 +24,8 @@ public struct TrashView: View {
                 PinnedTitleSearchHeader(
                     title: L10n.Trash.title,
                     selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedIDs.count) : nil,
-                    searchText: .constant(""),
-                    shouldShowSearchField: false
+                    searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                    shouldShowSearchField: !store.items.isEmpty && !store.isSelecting
                 )
             }
             .navigationHistoryTitle(L10n.Trash.title)
@@ -149,6 +149,8 @@ public struct TrashView: View {
                 name: item.name,
                 isDirectory: item.isDirectory,
                 subtitle: TrashRowText.subtitle(item, now: store.now, calendar: store.calendar),
+                subtitleWarning: TrashRowText.warning(item, now: store.now, calendar: store.calendar),
+                mark: TrashRowText.mark(item),
                 kind: TrashRowText.kind(item.name, isDirectory: item.isDirectory),
                 shouldWrapText: true
             )

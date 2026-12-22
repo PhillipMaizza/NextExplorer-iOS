@@ -144,6 +144,8 @@ browse.actionMove	نقل
 browse.actionPaste	لصق
 browse.actionPasteCount	لصق %lld عنصر
 browse.actionPasteHere	اللصق هنا
+browse.readyToPaste	جاهز للصق
+browse.readyToMove	جاهز للنقل
 browse.actionPasteIntoFolder	لصق في المجلد
 browse.actionClearClipboard	مسح الحافظة
 browse.clipboardCopiedOne	تم نسخ %@
@@ -511,7 +513,6 @@ settings.signOutAlertTitle	تسجيل الخروج؟
 settings.signOutMessage	ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى ملفاتك.
 settings.signOutButton	تسجيل الخروج
 settings.switchAccountButton	تبديل
-settings.signOutOfAccount	تسجيل الخروج من %@
 settings.signingOut	جارٍ تسجيل الخروج…
 settings.dateFormatNavigationTitle	تنسيق التاريخ
 settings.dateFormatShowTime	إظهار الوقت
@@ -649,6 +650,8 @@ userDetail.profileSave	حفظ التغييرات
 userDetail.roleAdmin	مسؤول
 userDetail.roleAdminSubtitle	تحكّم كامل في الملفات والمشاركات والمستخدمين.
 userDetail.roleAdminLocked	لا يمكن تخفيض رتبة المسؤولين من التطبيق.
+userDetail.roleMember	عضو
+userDetail.roleMemberSubtitle	يمكنه استخدام الملفات المتاحة له.
 userDetail.roleGrantAdmin	منح المسؤول
 userDetail.passwordHasLocal	يسجّل هذا المستخدم الدخول ببريد إلكتروني وكلمة سر.
 userDetail.passwordSSOOnly	ليس لهذا المستخدم كلمة سر محلية: SSO فقط.
@@ -756,7 +759,8 @@ browse.searchShowMore	عرض المزيد
 browse.searchMatchedByName	الاسم
 browse.searchMatchedByContent	المحتوى
 browse.searchMatchedByBoth	الاسم والمحتوى
-browse.searchFoundInLine	وُجد في السطر %1$lld: «%2$@»
+browse.searchInFolder	في %@
+browse.searchLineSnippet	السطر %1$lld: «%2$@»
 createShare.errorPasswordRequired	أدخل كلمة سر أو أوقف الحماية بكلمة سر.
 filter.all	جميع الأنواع
 filter.folders	المجلدات
@@ -817,6 +821,8 @@ settings.accountSignOut	تسجيل الخروج
 settings.accountSignOutTitle	تسجيل الخروج؟
 settings.accountSignOutMessage	تسجيل خروج %@ من هذا الجهاز؟ ستحتاج إلى تسجيل الدخول مرة أخرى لاستخدام هذا الحساب.
 settings.accountChangeFailed	تعذّر تغيير حساباتك الآن. يُرجى المحاولة مرة أخرى.
+settings.signOutFailed	تعذّر تسجيل الخروج الآن. يُرجى المحاولة مرة أخرى.
+settings.switchFailed	تعذّر تبديل الحساب الآن. يُرجى المحاولة مرة أخرى.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, الحساب النشط
 settings.badgeActive	نشط
@@ -1121,8 +1127,8 @@ error.timedOut	استغرق الخادم وقتًا طويلًا للرد. قد 
 error.changedOnServer	تم تغيير هذا الملف على الخادم بعد أن فتحته.
 textPreview.conflictTitle	تم تغيير «%@» على الخادم
 textPreview.conflictMessage	استبدله بنسختك، أو أعد تحميل الملف وتجاهل تعديلاتك. تبقى النسخة المستبدلة في سجل إصدارات الملف.
-textPreview.conflictOverwrite	استبدال
-textPreview.conflictReload	إعادة التحميل
+textPreview.conflictOverwrite	الاحتفاظ بنسختي
+textPreview.conflictReload	تجاهل تعديلاتي وإعادة التحميل
 offline.waitingForNetwork	سيتم التنزيل عند عودتك إلى الاتصال
 browse.bulkFavoriteFailed	فشل %1$lld من %2$lld
 shareUpload.livePhotoNote	تُرفع صور Live Photos مع مقطع الفيديو المتحرك الخاص بها.
@@ -1184,6 +1190,9 @@ activityLog.navigationTitle	سجل النشاط
 activityLog.subtitle	من فعل ماذا، ومتى، ومن أين. متوقف ما لم تُشغّله.
 activityLog.enabled	تسجيل النشاط
 activityLog.enabledHelp	تُدوَّن عمليات تسجيل الدخول والتنزيل والرفع والحذف والاستعادة وروابط المشاركة وتغييرات الحساب ما دام هذا الخيار مفعّلًا. ما حدث قبل تفعيله غير موجود.
+activityLog.recordingOn	التسجيل قيد التشغيل
+activityLog.recordingOff	التسجيل متوقف
+activityLog.keptFor	مدة الاحتفاظ: %@
 activityLog.retention	مدة الاحتفاظ (بالأيام)
 activityLog.retentionInvalid	بين 1 و3650 يومًا.
 activityLog.saveButton	حفظ التغييرات
@@ -1342,6 +1351,7 @@ apiTokens.expiry30	بعد 30 يومًا
 apiTokens.expiry90	بعد 90 يومًا
 apiTokens.expiryNever	أبدًا
 apiTokens.expiryYear	بعد سنة واحدة
+apiTokens.lengthYear	سنة واحدة
 apiTokens.fieldAccess	الوصول
 apiTokens.fieldExpiry	تنتهي الصلاحية
 apiTokens.fieldLastUsed	آخر استخدام
@@ -1359,6 +1369,7 @@ apiTokens.lastUsedFrom	آخر استخدام %1$@ من %2$@
 apiTokens.limitReached	وصلت إلى الحد الأقصى وهو %lld رمز. أبطل رمزًا لإنشاء آخر.
 apiTokens.menuAccessibilityLabel	إجراءات «%@»
 apiTokens.namePlaceholder	مثلًا: سكربت النسخ الاحتياطي
+apiTokens.nameTooLong	استخدم %lld حرفًا على الأكثر.
 apiTokens.navigationTitle	رموز API
 apiTokens.neverExpires	لا تنتهي صلاحيته
 apiTokens.neverUsed	لم يُستخدم قط
@@ -1402,6 +1413,12 @@ twoFactor.confirmButton	تحقق وتشغيل
 twoFactor.copyCodesButton	نسخ الرموز
 twoFactor.copyKeyAccessibilityLabel	نسخ مفتاح الإعداد
 twoFactor.enrollIntro	امسح رمز QR هذا بتطبيق المصادقة، أو اكتب المفتاح يدويًا. ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق.
+twoFactor.stepAddKey	أضف المفتاح إلى تطبيقك
+twoFactor.openAppButton	فتح في تطبيق المصادقة
+twoFactor.showQRCode	إظهار رمز QR
+twoFactor.hideQRCode	إخفاء رمز QR
+twoFactor.qrHint	امسحه بتطبيق على جهاز آخر
+twoFactor.stepEnterCode	أدخل الرمز الذي يظهر فيه
 twoFactor.keyLabel	مفتاح الإعداد
 twoFactor.manageButton	إدارة
 twoFactor.navigationTitle	المصادقة الثنائية
@@ -1508,6 +1525,8 @@ trash.emptyState	سلة المحذوفات فارغة.
 trash.disabledNotice	سلة المحذوفات متوقفة: الحذف يزيل العناصر نهائيًا. ما زال يمكن استعادة ما هو موجود هنا.
 trash.unavailable	وحدة التخزين غير متاحة
 trash.removedToday	يُزال اليوم
+trash.timeLeft	متبقٍ: %@
+trash.lastDay	اليوم الأخير
 trash.removedIn#zero	يُزال بعد (أيام): %lld
 trash.removedIn#one	يُزال بعد (أيام): %lld
 trash.removedIn#two	يُزال بعد (أيام): %lld
@@ -1520,6 +1539,7 @@ trash.deletedByYou	أنت
 trash.deletedByShareLink	رابط مشاركة
 trash.deletedByUnknown	غير معروف
 trash.deletedBy	حذفه: %@
+trash.deletedThroughShareLink	حُذف عبر رابط مشاركة
 trash.restore	استعادة
 trash.restoreTo	استعادة إلى
 trash.restoreToTitle	استعادة إلى
@@ -1528,6 +1548,9 @@ trash.restoreFolder	استعادة المجلد كاملًا
 trash.openLocation	فتح الموقع الأصلي
 trash.emptyTrash	إفراغ سلة المحذوفات
 trash.forget	نسيان
+trash.confirmForgetTitle	هل تريد نسيان هذا العنصر؟
+trash.confirmForgetMessage	ستتم إزالة ⁨“%@”⁩ من قائمة سلة المهملات. لن تتمكن من استعادته بعد ذلك، حتى لو عادت وحدة التخزين.
+trash.confirmDeleteNamed	ستتم إزالة ⁨“%@”⁩ نهائيًا. لا يمكن التراجع عن ذلك.
 trash.confirmDeleteTitle	حذف نهائي؟
 trash.confirmDeleteMessage#zero	ستُزال العناصر نهائيًا (العدد: %lld). لا يمكن التراجع عن ذلك.
 trash.confirmDeleteMessage#one	ستُزال العناصر نهائيًا (العدد: %lld). لا يمكن التراجع عن ذلك.
@@ -1584,7 +1607,7 @@ trash.failureDestinationForbidden	لا يمكنك إنشاء عناصر في ذ�
 trash.failureInvalidDestination	لا يستطيع ذلك المجلد استقباله.
 trash.failureCancelled	توقفت الاستعادة قبل الوصول إليه.
 trash.failureUnknown	تعذّرت معالجته.
-trash.sharesBadge	مُشارك
+trash.sharesBadge	كانت له روابط مشاركة
 trash.sharesChooseTitle	ماذا عن روابط المشاركة؟
 trash.sharesChooseMessage#zero	روابط مشاركة تخص ما تستعيده: %lld. توقفت عن العمل منذ الحذف.
 trash.sharesChooseMessage#one	روابط مشاركة تخص ما تستعيده: %lld. توقفت عن العمل منذ الحذف.
@@ -1858,6 +1881,8 @@ settings.otherAccounts#other	%lld حساب آخر
 browse.searchEverywhereTitle	ليس هنا؟
 browse.searchEverywhereSubtitle	ابحث في كل المجلدات عن «%@»
 transfers.title	عمليات النقل
+transfers.cancelAllQuestion	إلغاء كل ما لم يكتمل؟
+transfers.keepGoing	متابعة
 transfers.downloads	التنزيلات
 transfers.retryAllFailed	إعادة محاولة كل ما فشل
 textPreview.saveFailedTitle	تعذر الحفظ

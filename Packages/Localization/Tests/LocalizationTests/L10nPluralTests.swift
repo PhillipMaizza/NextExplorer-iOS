@@ -83,7 +83,7 @@ struct L10nPluralTests {
         #expect(en { L10n.Browse.transferMoved(0) } == "Moved 0 items")
         #expect(en { L10n.Browse.transferCopied(1) } == "Copied 1 item")
         #expect(en { L10n.Browse.transferCopied(4) } == "Copied 4 items")
-        #expect(en { L10n.Favorites.removeConfirm(1) } == "Remove 1 Favorite?")
+        #expect(en { L10n.Favorites.removeConfirm(1) } == "Remove 1 favorite?")
         #expect(en { L10n.Favorites.removeConfirm(3) } == "Remove 3 Favorites?")
         #expect(en { L10n.Uploads.stagingSkipped(1) } == "1 item couldn't be prepared and was left out.")
         #expect(en { L10n.Uploads.stagingSkipped(2) } == "2 items couldn't be prepared and were left out.")

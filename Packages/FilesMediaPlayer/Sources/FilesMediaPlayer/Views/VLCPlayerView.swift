@@ -102,9 +102,7 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
                         ? L10n.Media.clientCertificateUnsupported
                         : L10n.Archive.openFailed,
                     kind: .error,
-                    actionTitle: stage.isBlockedByClientCertificate && onDownload != nil
-                        ? L10n.UnsupportedPreview.downloadInstead
-                        : nil,
+                    actionTitle: onDownload == nil ? nil : L10n.UnsupportedPreview.downloadInstead,
                     actionStyle: .link,
                     action: { onDownload?() }
                 )

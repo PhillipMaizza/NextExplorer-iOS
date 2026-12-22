@@ -186,16 +186,11 @@ extension AppSuites {
             await store.receive(\.addAccount.presented.errorRevealed) {
                 $0.addAccount?.errorReveal = .shown(
                     message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
-                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
-                )
-            }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
-                $0.addAccount?.errorReveal = .shown(
-                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
                     highlight: .none
                 )
             }
+            await clock.advance(by: .seconds(2))
+            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired)
 
             #expect(switchedTo.value == [AppFixtures.accountA])
             #expect(recorder.events.value.isEmpty)
@@ -231,16 +226,11 @@ extension AppSuites {
             await store.receive(\.addAccount.presented.errorRevealed) {
                 $0.addAccount?.errorReveal = .shown(
                     message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
-                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
-                )
-            }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
-                $0.addAccount?.errorReveal = .shown(
-                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
                     highlight: .none
                 )
             }
+            await clock.advance(by: .seconds(2))
+            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired)
         }
     }
 }

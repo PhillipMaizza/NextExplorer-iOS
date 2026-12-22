@@ -54,7 +54,7 @@ public struct CreateShareLinkSheet: View {
                 }
                 .background(Color.backgroundPrimary)
                 .presentationBackground(Color.backgroundPrimary)
-                .presentationDetents([.fraction(DSSheetHeight.tallFraction)])
+                .presentationDetents([.large])
                 .task { store.send(.onAppear) }
             } else {
                 createdSheet

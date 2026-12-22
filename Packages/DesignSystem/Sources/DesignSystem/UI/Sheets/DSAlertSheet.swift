@@ -26,13 +26,24 @@ public struct DSAlertSheet: View {
         case standard
         case destructive
         case reversible
+        case destructiveEitherWay
 
         var headerTone: EmptyGuideTile.Tone {
             self == .standard ? .accent : .negative
         }
 
         var confirmStyle: DSButtonStyle {
-            self == .destructive ? .failure : .primary
+            switch self {
+            case .destructive, .destructiveEitherWay: .failure
+            case .standard, .reversible: .primary
+            }
+        }
+
+        var neutralRole: ButtonRole? {
+            switch self {
+            case .reversible, .destructiveEitherWay: .destructive
+            case .standard, .destructive: nil
+            }
         }
 
         var confirmShortcut: KeyboardShortcut? {
@@ -113,7 +124,7 @@ public struct DSAlertSheet: View {
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        Button(neutralTitle, role: role == .reversible ? .destructive : nil, action: onNeutral)
+                        Button(neutralTitle, role: role.neutralRole, action: onNeutral)
                             .buttonStyle(.ds(.secondary, width: .full))
                             .disabled(isConfirmLoading)
                     }

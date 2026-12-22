@@ -76,19 +76,17 @@ struct LoginFormFeatureAddressTests {
         await store.receive(\.certificate.lookUpRequested)
     }
 
-    @Test("regression: a typed scheme prefix gives way to the picker")
+    @Test("A typed scheme prefix moves into the picker, which can still change it")
     func switchingSchemeDropsTypedPrefix() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
         await store.send(.binding(.set(\.host, LoginFormConstants.boxURLString))) {
-            $0.host = LoginFormConstants.boxURLString
-            $0.scheme = .http
+            $0.host = LoginFormConstants.boxHostWithPort
+            $0.schemeChoice = .chosen(.http)
         }
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.scheme, .https))) {
-            $0.host = LoginFormConstants.boxHostWithPort
-            $0.scheme = .https
-            $0.schemeChoice = .chosen($0.scheme)
+            $0.schemeChoice = .chosen(.https)
         }
         await store.receive(\.certificate.lookUpRequested)
     }

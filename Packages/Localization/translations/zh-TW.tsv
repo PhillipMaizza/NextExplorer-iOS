@@ -134,6 +134,8 @@ browse.actionMove	移動
 browse.actionPaste	貼上
 browse.actionPasteCount	貼上 %lld 個項目
 browse.actionPasteHere	貼上到此處
+browse.readyToPaste	可以貼上
+browse.readyToMove	可以移動
 browse.actionPasteIntoFolder	貼到資料夾
 browse.actionClearClipboard	清除剪貼板
 browse.clipboardCopiedOne	已拷貝 %@
@@ -450,7 +452,6 @@ settings.signOutAlertTitle	登出？
 settings.signOutMessage	您需要重新登入才能取用您的檔案。
 settings.signOutButton	登出
 settings.switchAccountButton	切換
-settings.signOutOfAccount	登出 %@
 settings.signingOut	正在登出…
 settings.dateFormatNavigationTitle	日期格式
 settings.dateFormatShowTime	顯示時間
@@ -588,6 +589,8 @@ userDetail.profileSave	儲存更改
 userDetail.roleAdmin	管理員
 userDetail.roleAdminSubtitle	對檔案、共享和使用者的完全控制。
 userDetail.roleAdminLocked	無法從 App 中降級管理員。
+userDetail.roleMember	成員
+userDetail.roleMemberSubtitle	可以使用其有權存取的檔案。
 userDetail.roleGrantAdmin	授予管理員
 userDetail.passwordHasLocal	此使用者使用電子郵件和密碼登入。
 userDetail.passwordSSOOnly	此使用者沒有本機密碼：僅限 SSO。
@@ -695,7 +698,8 @@ browse.searchShowMore	顯示更多
 browse.searchMatchedByName	名稱
 browse.searchMatchedByContent	內容
 browse.searchMatchedByBoth	名稱和內容
-browse.searchFoundInLine	在第 %1$lld 行找到：「%2$@」
+browse.searchInFolder	位於 %@
+browse.searchLineSnippet	第 %1$lld 行：「%2$@」
 createShare.errorPasswordRequired	請輸入密碼或關閉密碼保護。
 filter.all	所有類型
 filter.folders	檔案夾
@@ -756,6 +760,8 @@ settings.accountSignOut	登出
 settings.accountSignOutTitle	登出？
 settings.accountSignOutMessage	要在此裝置上登出 %@ 嗎？您需要重新登入才能使用此帳戶。
 settings.accountChangeFailed	目前無法變更您的帳戶，請再試一次。
+settings.signOutFailed	目前無法登出，請再試一次。
+settings.switchFailed	目前無法切換帳戶，請再試一次。
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, 使用中的帳戶
 settings.badgeActive	使用中
@@ -1021,8 +1027,8 @@ error.timedOut	伺服器回應時間過長。該動作仍可能完成。
 error.changedOnServer	此檔案在你開啟後已在伺服器上被更改。
 textPreview.conflictTitle	「%@」已在伺服器上更改
 textPreview.conflictMessage	以你的版本覆寫，或重新載入檔案並放棄你的編輯。被取代的版本會保留在檔案的版本記錄中。
-textPreview.conflictOverwrite	覆寫
-textPreview.conflictReload	重新載入
+textPreview.conflictOverwrite	保留我的版本
+textPreview.conflictReload	放棄我的修改並重新載入
 offline.waitingForNetwork	恢復連線後將下載
 browse.bulkFavoriteFailed	%2$lld 項中有 %1$lld 項失敗
 shareUpload.livePhotoNote	原況照片會連同其動態影片一起上傳。
@@ -1084,6 +1090,9 @@ activityLog.navigationTitle	活動記錄
 activityLog.subtitle	誰在何時、從何處做了什麼。除非你開啟，否則不記錄。
 activityLog.enabled	記錄活動
 activityLog.enabledHelp	開啟期間，登入、下載、上傳、刪除、還原、分享與帳戶變更都會被記錄。開啟之前發生的事不在其中。
+activityLog.recordingOn	記錄已開啟
+activityLog.recordingOff	記錄已關閉
+activityLog.keptFor	保留 %@
 activityLog.retention	保留（天）
 activityLog.retentionInvalid	1 到 3650 天之間。
 activityLog.saveButton	儲存變更
@@ -1242,6 +1251,7 @@ apiTokens.expiry30	30 天後
 apiTokens.expiry90	90 天後
 apiTokens.expiryNever	永不
 apiTokens.expiryYear	1 年後
+apiTokens.lengthYear	1 年
 apiTokens.fieldAccess	取用權限
 apiTokens.fieldExpiry	到期
 apiTokens.fieldLastUsed	上次使用
@@ -1259,6 +1269,7 @@ apiTokens.lastUsedFrom	上次使用：%1$@，來自 %2$@
 apiTokens.limitReached	您已達到 %lld 個權杖的上限。請撤銷一個後再建立。
 apiTokens.menuAccessibilityLabel	「%@」的操作
 apiTokens.namePlaceholder	例如：備份指令碼
+apiTokens.nameTooLong	最多使用 %lld 個字元。
 apiTokens.navigationTitle	API 權杖
 apiTokens.neverExpires	永不過期
 apiTokens.neverUsed	從未使用
@@ -1302,6 +1313,12 @@ twoFactor.confirmButton	驗證並開啟
 twoFactor.copyCodesButton	拷貝復原碼
 twoFactor.copyKeyAccessibilityLabel	拷貝設定密鑰
 twoFactor.enrollIntro	使用驗證器 App 掃描此 QR Code，或手動輸入密鑰。然後輸入 App 顯示的 6 位數驗證碼。
+twoFactor.stepAddKey	將金鑰加入你的 App
+twoFactor.openAppButton	在驗證器 App 中打開
+twoFactor.showQRCode	顯示 QR 碼
+twoFactor.hideQRCode	隱藏 QR 碼
+twoFactor.qrHint	用其他裝置上的 App 掃描
+twoFactor.stepEnterCode	輸入其中顯示的代碼
 twoFactor.keyLabel	設定密鑰
 twoFactor.manageButton	管理
 twoFactor.navigationTitle	雙重認證
@@ -1383,6 +1400,8 @@ trash.emptyState	資源回收筒是空的。
 trash.disabledNotice	資源回收筒已關閉：刪除會永久移除項目。這裡仍有的項目可以還原。
 trash.unavailable	磁碟區無法使用
 trash.removedToday	今天刪除
+trash.timeLeft	剩餘 %@
+trash.lastDay	最後一天
 trash.removedIn#other	%lld 天後刪除
 trash.locationPersonal	個人資料夾
 trash.locationUnknown	未知
@@ -1390,6 +1409,7 @@ trash.deletedByYou	你
 trash.deletedByShareLink	分享連結
 trash.deletedByUnknown	未知
 trash.deletedBy	刪除者：%@
+trash.deletedThroughShareLink	透過共享連結刪除
 trash.restore	還原
 trash.restoreTo	還原到
 trash.restoreToTitle	還原到
@@ -1398,6 +1418,9 @@ trash.restoreFolder	還原整個資料夾
 trash.openLocation	開啟原始位置
 trash.emptyTrash	清空資源回收筒
 trash.forget	忘記
+trash.confirmForgetTitle	要忘記此項目嗎？
+trash.confirmForgetMessage	「%@」會從垃圾桶列表中移除。之後即使其卷宗恢復，也無法還原。
+trash.confirmDeleteNamed	「%@」將被永久移除。此動作無法還原。
 trash.confirmDeleteTitle	永久刪除？
 trash.confirmDeleteMessage#other	%lld 個項目將被永久刪除。此動作無法還原。
 trash.confirmEmptyTitle	清空資源回收筒？
@@ -1419,7 +1442,7 @@ trash.failureDestinationForbidden	你無法在該資料夾中建立項目。
 trash.failureInvalidDestination	該資料夾無法接收它。
 trash.failureCancelled	回復在處理到它之前已停止。
 trash.failureUnknown	無法處理。
-trash.sharesBadge	已分享
+trash.sharesBadge	曾有共享連結
 trash.sharesChooseTitle	如何處理分享連結？
 trash.sharesChooseMessage#other	你要還原的內容有 %lld 個分享連結，自刪除起已失效。
 trash.sharesChooseElsewhere	恢復後，連結將指向新位置。
@@ -1653,6 +1676,8 @@ settings.otherAccounts#other	另外 %lld 個帳號
 browse.searchEverywhereTitle	這裡沒有?
 browse.searchEverywhereSubtitle	在所有資料夾中搜尋「%@」
 transfers.title	傳輸
+transfers.cancelAllQuestion	取消所有未完成的項目？
+transfers.keepGoing	繼續
 transfers.downloads	下載
 transfers.retryAllFailed	全部重試失敗項目
 textPreview.saveFailedTitle	無法儲存

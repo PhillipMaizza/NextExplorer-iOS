@@ -160,7 +160,7 @@ package struct PermissionsSheet: View {
             store.send(.toggle(scope, right))
         } label: {
             DSSelectionIndicator(isSelected: isOn, size: Constants.checkboxSize)
-                .contentShape(Rectangle())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
         .hapticFeedback(.selection, trigger: isOn)
@@ -174,7 +174,8 @@ package struct PermissionsSheet: View {
                 DSFieldLabel(L10n.Permissions.fieldOwner)
                 DSTextField(
                     L10n.Permissions.fieldOwner,
-                    text: $store.ownerDraft.sending(\.ownerDraftChanged)
+                    text: $store.ownerDraft.sending(\.ownerDraftChanged),
+                    error: store.ownerError
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -185,7 +186,8 @@ package struct PermissionsSheet: View {
                 DSFieldLabel(L10n.Permissions.fieldGroup)
                 DSTextField(
                     L10n.Permissions.fieldGroup,
-                    text: $store.groupDraft.sending(\.groupDraftChanged)
+                    text: $store.groupDraft.sending(\.groupDraftChanged),
+                    error: store.groupError
                 )
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -193,10 +195,7 @@ package struct PermissionsSheet: View {
             }
             .environment(\.hasOuterFieldLabel, true)
 
-            if let error = store.ownershipError {
-                DSNote(error, kind: .error)
-            }
-            Text(L10n.Permissions.ownershipNote).type(.body3(.regular), style: .tertiary)
+            Text(L10n.Permissions.ownershipNote).type(.body3(.regular), style: .secondary)
         }
     }
 

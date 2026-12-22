@@ -7,13 +7,10 @@ import SwiftUI
 private enum Metrics {
     static let avatarSize: CGFloat = .size40
     static let rowSpacing: CGFloat = .space12
-    static let authIconSize: CGFloat = .iconXSmall
-    static let authIconChipSize: CGFloat = .size24
     static let emailMinimumScale: CGFloat = 0.7
 }
 
-/// One row in the admin user list: avatar, name (+ admin pill), email, and the sign in method
-/// chips.
+/// One row in the admin user list: avatar, name (+ admin mark) and email.
 struct UserRow: View {
     let user: User
 
@@ -38,8 +35,6 @@ struct UserRow: View {
 
             Spacer(minLength: .space8)
 
-            AuthMethodChips(methods: user.authMethods)
-
             DSChevron()
         }
         .padding(.vertical, .space4)
@@ -53,26 +48,8 @@ struct AdminTag: View {
         IconKit.shield
             .iconFrame(.iconXSmall)
             .foregroundStyle(Color.accentText)
+            .padding(.space4)
+            .background(Circle().fill(Color.accent.opacity(.opacityWash)))
             .accessibilityLabel(L10n.UserManagement.badgeAdmin)
-    }
-}
-
-/// Overlapping circular chips, one per sign in method: key for a local password, cloud for
-/// SSO. Mirrors the web list's login type cluster.
-struct AuthMethodChips: View {
-    let methods: [AuthMethod]
-
-    var body: some View {
-        HStack(spacing: -Metrics.authIconSize / 2) {
-            ForEach(Array(methods.enumerated()), id: \.offset) { _, method in
-                (method.isPassword ? IconKit.key : IconKit.singleSignOn)
-                    .resizable().scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.authIconSize, height: Metrics.authIconSize)
-                    .frame(width: Metrics.authIconChipSize, height: Metrics.authIconChipSize)
-                    .background(Circle().fill(Color.backgroundPrimary))
-                    .overlay(Circle().strokeBorder(Color.backgroundSecondary, lineWidth: 2))
-            }
-        }
     }
 }

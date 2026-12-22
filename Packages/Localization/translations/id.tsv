@@ -139,6 +139,8 @@ browse.actionMove	Pindahkan
 browse.actionPaste	Tempel
 browse.actionPasteCount	Tempel %lld item
 browse.actionPasteHere	Tempel di sini
+browse.readyToPaste	Siap ditempel
+browse.readyToMove	Siap dipindahkan
 browse.actionPasteIntoFolder	Tempel ke folder
 browse.actionClearClipboard	Kosongkan papan klip
 browse.clipboardCopiedOne	%@ disalin
@@ -438,6 +440,9 @@ activityLog.navigationTitle	Log Aktivitas
 activityLog.subtitle	Siapa melakukan apa, kapan, dan dari mana. Mati kecuali Anda mengaktifkannya.
 activityLog.enabled	Catat aktivitas
 activityLog.enabledHelp	Login, unduhan, unggahan, penghapusan, pemulihan, tautan berbagi, dan perubahan akun dicatat selama ini aktif. Apa yang terjadi sebelum diaktifkan tidak ada di sini.
+activityLog.recordingOn	Pencatatan aktif
+activityLog.recordingOff	Pencatatan nonaktif
+activityLog.keptFor	Disimpan selama %@
 activityLog.retention	Simpan selama (hari)
 activityLog.retentionInvalid	Antara 1 dan 3650 hari.
 activityLog.saveButton	Simpan Perubahan
@@ -650,7 +655,6 @@ settings.signOutAlertTitle	Keluar?
 settings.signOutMessage	Anda perlu masuk lagi untuk mengakses file. Pratinjau, gambar mini, dan daftar folder tersimpan di perangkat ini akan dibersihkan.
 settings.signOutButton	Keluar
 settings.switchAccountButton	Ganti
-settings.signOutOfAccount	Keluar dari %@
 settings.signingOut	Sedang Keluar…
 settings.sectionAccounts	Akun
 settings.addAccount	Tambah Akun
@@ -658,6 +662,8 @@ settings.accountSignOut	Keluar
 settings.accountSignOutTitle	Keluar?
 settings.accountSignOutMessage	Keluarkan %@ di perangkat ini? Anda perlu masuk lagi untuk memakai akun ini.
 settings.accountChangeFailed	Akun Anda tidak dapat diubah saat ini. Coba lagi.
+settings.signOutFailed	Tidak dapat keluar saat ini. Coba lagi.
+settings.switchFailed	Tidak dapat beralih akun saat ini. Coba lagi.
 settings.accountActiveLabel	%1$@, %2$@, akun aktif
 settings.badgeActive	Aktif
 settings.dateFormatNavigationTitle	Format Tanggal
@@ -802,6 +808,8 @@ userDetail.profileSave	Simpan Perubahan
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Kendali penuh atas file, berbagi, dan pengguna.
 userDetail.roleAdminLocked	Administrator tidak dapat diturunkan dari aplikasi.
+userDetail.roleMember	Anggota
+userDetail.roleMemberSubtitle	Dapat memakai file yang bisa diaksesnya.
 userDetail.roleGrantAdmin	Jadikan Admin
 userDetail.passwordHasLocal	Pengguna ini masuk dengan email dan kata sandi.
 userDetail.passwordSSOOnly	Pengguna ini tidak punya kata sandi lokal dan hanya masuk lewat SSO.
@@ -916,6 +924,12 @@ twoFactor.offTitle	Autentikasi dua faktor mati
 twoFactor.offIntro	Tambahkan langkah kedua saat masuk. Setelah kata sandi, Anda akan memasukkan kode dari aplikasi autentikator.
 twoFactor.turnOnButton	Aktifkan
 twoFactor.enrollIntro	Pindai kode QR ini dengan aplikasi autentikator Anda, atau ketik kuncinya secara manual. Lalu masukkan kode 6 digit yang ditampilkan aplikasi.
+twoFactor.stepAddKey	Tambahkan kunci ke app Anda
+twoFactor.openAppButton	Buka di app autentikator
+twoFactor.showQRCode	Tampilkan kode QR
+twoFactor.hideQRCode	Sembunyikan kode QR
+twoFactor.qrHint	Pindai dengan app di perangkat lain
+twoFactor.stepEnterCode	Masukkan kode yang ditampilkan
 twoFactor.qrAccessibilityLabel	Kode QR untuk aplikasi autentikator Anda
 twoFactor.keyLabel	Kunci Penyiapan
 twoFactor.copyKeyAccessibilityLabel	Salin kunci penyiapan
@@ -957,6 +971,7 @@ apiTokens.menuAccessibilityLabel	Tindakan untuk %@
 apiTokens.formTitle	Token API Baru
 apiTokens.fieldName	Nama
 apiTokens.namePlaceholder	Misalnya, skrip pencadangan
+apiTokens.nameTooLong	Gunakan paling banyak %lld karakter.
 apiTokens.fieldAccess	Akses
 apiTokens.fieldExpiry	Kedaluwarsa
 apiTokens.fieldLastUsed	Terakhir digunakan
@@ -965,6 +980,7 @@ apiTokens.fieldStatus	Status
 apiTokens.expiry30	Dalam 30 hari
 apiTokens.expiry90	Dalam 90 hari
 apiTokens.expiryYear	Dalam 1 tahun
+apiTokens.lengthYear	1 tahun
 apiTokens.expiryNever	Tidak pernah
 apiTokens.fieldPassword	Kata sandi Anda
 apiTokens.passwordHint	Masukkan kata sandi Anda untuk membuat token.
@@ -1017,7 +1033,8 @@ browse.searchShowMore	Tampilkan Lebih Banyak
 browse.searchMatchedByName	Nama
 browse.searchMatchedByContent	Isi
 browse.searchMatchedByBoth	Nama dan Isi
-browse.searchFoundInLine	Ditemukan di baris %1$lld: “%2$@”
+browse.searchInFolder	Di %@
+browse.searchLineSnippet	baris %1$lld: “%2$@”
 createShare.errorPasswordRequired	Masukkan kata sandi atau matikan perlindungan kata sandi.
 login.errorServer	Server mengalami masalah (kesalahan %lld). Silakan coba lagi nanti.
 filter.all	Semua Jenis
@@ -1297,8 +1314,8 @@ error.timedOut	Server terlalu lama merespons. Tindakan mungkin tetap selesai.
 error.changedOnServer	File ini diubah di server setelah Anda membukanya.
 textPreview.conflictTitle	“%@” berubah di server
 textPreview.conflictMessage	Timpa dengan versi Anda, atau muat ulang file dan buang suntingan Anda. Versi yang diganti tetap ada di riwayat versi file.
-textPreview.conflictOverwrite	Timpa
-textPreview.conflictReload	Muat Ulang
+textPreview.conflictOverwrite	Simpan versi saya
+textPreview.conflictReload	Buang perubahan saya dan muat ulang
 offline.waitingForNetwork	Akan diunduh saat Anda kembali online
 browse.bulkFavoriteFailed	%1$lld dari %2$lld gagal
 shareUpload.livePhotoNote	Live Photos diunggah bersama video gerakannya.
@@ -1376,6 +1393,8 @@ trash.emptyState	Sampah kosong.
 trash.disabledNotice	Sampah dinonaktifkan: menghapus akan menghilangkan item secara permanen. Yang masih ada di sini bisa dipulihkan.
 trash.unavailable	Volume tidak tersedia
 trash.removedToday	Dihapus hari ini
+trash.timeLeft	Sisa %@
+trash.lastDay	Hari terakhir
 trash.removedIn#other	Dihapus dalam %lld hari
 trash.locationPersonal	Folder pribadi
 trash.locationUnknown	Lokasi tidak diketahui
@@ -1383,6 +1402,7 @@ trash.deletedByYou	Anda
 trash.deletedByShareLink	Tautan berbagi
 trash.deletedByUnknown	Tidak diketahui
 trash.deletedBy	Dihapus oleh %@
+trash.deletedThroughShareLink	Dihapus lewat tautan berbagi
 trash.restore	Pulihkan
 trash.restoreTo	Pulihkan ke
 trash.restoreToTitle	Pulihkan ke
@@ -1391,6 +1411,9 @@ trash.restoreFolder	Pulihkan Seluruh Folder
 trash.openLocation	Buka Lokasi Asli
 trash.emptyTrash	Kosongkan Sampah
 trash.forget	Lupakan
+trash.confirmForgetTitle	Lupakan item ini?
+trash.confirmForgetMessage	“%@” hilang dari daftar sampah. Setelah itu tidak dapat dipulihkan, meskipun volumenya kembali.
+trash.confirmDeleteNamed	“%@” akan dihapus selamanya. Tindakan ini tidak dapat diurungkan.
 trash.confirmDeleteTitle	Hapus Permanen?
 trash.confirmDeleteMessage#other	%lld item akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.
 trash.confirmEmptyTitle	Kosongkan Sampah?
@@ -1412,7 +1435,7 @@ trash.failureDestinationForbidden	Anda tidak dapat membuat item di folder itu.
 trash.failureInvalidDestination	Folder itu tidak dapat menerimanya.
 trash.failureCancelled	Pemulihan berhenti sebelum mencapainya.
 trash.failureUnknown	Item tidak dapat diproses.
-trash.sharesBadge	Dibagikan
+trash.sharesBadge	Pernah punya tautan berbagi
 trash.sharesChooseTitle	Bagaimana dengan Tautan Berbagi?
 trash.sharesChooseMessage#other	%lld tautan berbagi milik konten yang Anda pulihkan. Tautan itu tidak berfungsi sejak dihapus.
 trash.sharesChooseElsewhere	Jika dikembalikan, tautan akan mengarah ke lokasi baru.
@@ -1636,6 +1659,8 @@ settings.otherAccounts#other	%lld akun lain
 browse.searchEverywhereTitle	Tidak ada di sini?
 browse.searchEverywhereSubtitle	Cari “%@” di semua folder
 transfers.title	Transfer
+transfers.cancelAllQuestion	Batalkan semua yang belum selesai?
+transfers.keepGoing	Lanjutkan
 transfers.downloads	Unduhan
 transfers.retryAllFailed	Coba lagi semua yang gagal
 textPreview.saveFailedTitle	Tidak dapat menyimpan

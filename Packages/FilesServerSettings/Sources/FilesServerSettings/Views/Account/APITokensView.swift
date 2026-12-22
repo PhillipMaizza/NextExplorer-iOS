@@ -92,6 +92,7 @@ public struct APITokensView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.sectionSpacing)
         }
+        .guideAlignment(isGuideShown: store.phase != .loaded || store.tokens.isEmpty)
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)

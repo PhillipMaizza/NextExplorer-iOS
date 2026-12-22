@@ -207,6 +207,7 @@
                         .padding(.space4)
                         .frame(width: Constants.controlSize + .space8, height: Constants.controlSize + .space8)
                         .background(Circle().fill(Color.accent))
+                        .dsMinimumHitTarget()
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(TransferRowAction.retry.label)

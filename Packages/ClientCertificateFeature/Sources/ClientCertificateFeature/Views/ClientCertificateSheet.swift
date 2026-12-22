@@ -12,7 +12,6 @@ private enum Metrics {
     static let topPadding: CGFloat = .space24
     static let bottomPadding: CGFloat = .space48
     static let footerSpacing: CGFloat = .space12
-    static let passwordPlaceholder = "••••••"
     static let passwordFieldID = "password"
 }
 
@@ -76,6 +75,16 @@ public struct ClientCertificateSheet: View {
                     .onChange(of: store.failure) { showPasswordField(proxy) }
                     .onChange(of: store.pendingFile?.name) { showPasswordField(proxy) }
             }
+        } header: {
+            DSSheetHeader(
+                icon: IconKit.certificate,
+                title: L10n.ClientCertificate.title,
+                closeAccessibilityLabel: L10n.Common.close
+            ) {
+                store.send(.closeButtonTapped)
+            }
+            .padding(.horizontal, Metrics.horizontalPadding)
+            .padding(.top, Metrics.topPadding)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: Metrics.footerSpacing) {
@@ -92,13 +101,6 @@ public struct ClientCertificateSheet: View {
 
     private var phoneForm: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            DSSheetHeader(
-                icon: IconKit.certificate,
-                title: L10n.ClientCertificate.title,
-                closeAccessibilityLabel: L10n.Common.close
-            ) {
-                store.send(.closeButtonTapped)
-            }
             Text(L10n.ClientCertificate.intro)
                 .type(.body3(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -113,12 +115,14 @@ public struct ClientCertificateSheet: View {
                     .dsCard()
             }
 
-            DSFieldSection(L10n.ClientCertificate.certificateLabel) {
-                VStack(alignment: .leading, spacing: .space8) {
-                    ClientCertificateSummaryLines(summary: store.installedSummary)
-                    ClientCertificateExpiryWarning(summary: store.installedSummary)
+            if let summary = store.installedSummary {
+                DSFieldSection(L10n.ClientCertificate.certificateLabel) {
+                    VStack(alignment: .leading, spacing: .space8) {
+                        ClientCertificateSummaryLines(summary: summary)
+                        ClientCertificateExpiryWarning(summary: summary)
+                    }
+                    .dsCard()
                 }
-                .dsCard()
             }
 
             if let file = store.pendingFile {
@@ -131,17 +135,18 @@ public struct ClientCertificateSheet: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .dsCard()
                 }
-                DSFieldSection(L10n.ClientCertificate.passwordLabel) {
-                    DSSecureField(
-                        L10n.ClientCertificate.passwordLabel,
-                        text: $store.passphrase.sending(\.passphraseChanged),
-                        prompt: Text(verbatim: Metrics.passwordPlaceholder),
-                        error: store.failure == .wrongPassword ? store.failure?.message : nil
-                    )
-                    .submitLabel(.done)
-                    .onSubmit { store.send(.installButtonTapped) }
+                if store.failure != .invalidFile {
+                    DSFieldSection(L10n.ClientCertificate.passwordLabel) {
+                        DSSecureField(
+                            L10n.ClientCertificate.passwordLabel,
+                            text: $store.passphrase.sending(\.passphraseChanged),
+                            error: store.failure == .wrongPassword ? store.failure?.message : nil
+                        )
+                        .submitLabel(.done)
+                        .onSubmit { store.send(.installButtonTapped) }
+                    }
+                    .id(Metrics.passwordFieldID)
                 }
-                .id(Metrics.passwordFieldID)
             }
         }
         .padding(.horizontal, Metrics.horizontalPadding)
@@ -151,7 +156,12 @@ public struct ClientCertificateSheet: View {
 
     @ViewBuilder
     private var footerButtons: some View {
-        if store.pendingFile != nil {
+        if store.failure == .invalidFile {
+            Button(L10n.ClientCertificate.chooseAnother) {
+                store.send(.chooseFileButtonTapped)
+            }
+            .buttonStyle(.ds(.primary, width: .full))
+        } else if store.pendingFile != nil {
             Button(store.confirmButton.title) {
                 store.send(.installButtonTapped)
             }

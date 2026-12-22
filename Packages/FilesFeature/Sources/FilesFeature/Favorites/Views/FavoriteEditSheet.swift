@@ -162,6 +162,7 @@ struct FavoriteEditSheet: View {
                 }
             }
             .frame(width: Metrics.swatch, height: Metrics.swatch)
+            .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
     }

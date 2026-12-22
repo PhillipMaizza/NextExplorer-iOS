@@ -136,6 +136,8 @@ browse.actionMove	ले जाएं
 browse.actionPaste	पेस्ट करें
 browse.actionPasteCount	%lld आइटम पेस्ट करें
 browse.actionPasteHere	यहां पेस्ट करें
+browse.readyToPaste	पेस्ट के लिए तैयार
+browse.readyToMove	ले जाने के लिए तैयार
 browse.actionPasteIntoFolder	फ़ोल्डर में चिपकाएँ
 browse.actionClearClipboard	क्लिपबोर्ड साफ़ करें
 browse.clipboardCopiedOne	%@ कॉपी किया गया
@@ -463,7 +465,6 @@ settings.signOutAlertTitle	साइन आउट करें?
 settings.signOutMessage	अपनी फ़ाइलों तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।
 settings.signOutButton	साइन आउट करें
 settings.switchAccountButton	बदलें
-settings.signOutOfAccount	%@ से साइन आउट करें
 settings.signingOut	साइन आउट हो रहा है…
 settings.dateFormatNavigationTitle	तिथि प्रारूप
 settings.dateFormatShowTime	समय दिखाएं
@@ -601,6 +602,8 @@ userDetail.profileSave	परिवर्तन सहेजें
 userDetail.roleAdmin	व्यवस्थापक
 userDetail.roleAdminSubtitle	फ़ाइलों, साझाकरण और उपयोगकर्ताओं पर पूर्ण नियंत्रण।
 userDetail.roleAdminLocked	व्यवस्थापकों को ऐप से पदावनत नहीं किया जा सकता।
+userDetail.roleMember	सदस्य
+userDetail.roleMemberSubtitle	जिन फ़ाइलों तक पहुँच है, उनका उपयोग कर सकता है.
 userDetail.roleGrantAdmin	व्यवस्थापक बनाएं
 userDetail.passwordHasLocal	यह उपयोगकर्ता ईमेल और पासवर्ड से साइन इन करता है।
 userDetail.passwordSSOOnly	इस उपयोगकर्ता का कोई स्थानीय पासवर्ड नहीं है: केवल SSO।
@@ -708,7 +711,8 @@ browse.searchShowMore	और दिखाएँ
 browse.searchMatchedByName	नाम
 browse.searchMatchedByContent	सामग्री
 browse.searchMatchedByBoth	नाम और सामग्री
-browse.searchFoundInLine	लाइन %1$lld में मिला: “%2$@”
+browse.searchInFolder	%@ में
+browse.searchLineSnippet	लाइन %1$lld: “%2$@”
 createShare.errorPasswordRequired	एक पासवर्ड दर्ज करें या पासवर्ड सुरक्षा बंद करें।
 filter.all	सभी प्रकार
 filter.folders	फ़ोल्डर
@@ -769,6 +773,8 @@ settings.accountSignOut	साइन आउट
 settings.accountSignOutTitle	साइन आउट करें?
 settings.accountSignOutMessage	इस डिवाइस पर %@ को साइन आउट करें? इस खाते का उपयोग करने के लिए आपको फिर से साइन इन करना होगा.
 settings.accountChangeFailed	अभी आपके खाते नहीं बदले जा सके. कृपया फिर से कोशिश करें.
+settings.signOutFailed	अभी साइन आउट नहीं हो सका. कृपया फिर से कोशिश करें.
+settings.switchFailed	अभी खाता नहीं बदला जा सका. कृपया फिर से कोशिश करें.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, सक्रिय खाता
 settings.badgeActive	सक्रिय
@@ -1041,8 +1047,8 @@ error.timedOut	सर्वर ने जवाब देने में बह
 error.changedOnServer	आपके इस फ़ाइल को खोलने के बाद सर्वर पर यह बदल दी गई है।
 textPreview.conflictTitle	“%@” सर्वर पर बदल गई
 textPreview.conflictMessage	इसे अपने संस्करण से ओवरराइट करें, या फ़ाइल को फिर से लोड करें और अपने बदलाव छोड़ दें। बदला गया संस्करण फ़ाइल के संस्करण इतिहास में रहेगा।
-textPreview.conflictOverwrite	ओवरराइट करें
-textPreview.conflictReload	फिर से लोड करें
+textPreview.conflictOverwrite	मेरा संस्करण रखें
+textPreview.conflictReload	मेरे बदलाव हटाकर फिर से लोड करें
 offline.waitingForNetwork	ऑनलाइन लौटने पर डाउनलोड होगा
 browse.bulkFavoriteFailed	%2$lld में से %1$lld विफल रहे
 shareUpload.livePhotoNote	Live Photos अपने मोशन वीडियो के साथ अपलोड होती हैं।
@@ -1104,6 +1110,9 @@ activityLog.navigationTitle	गतिविधि लॉग
 activityLog.subtitle	किसने क्या किया, कब और कहाँ से। जब तक आप न कहें, बंद रहता है।.
 activityLog.enabled	गतिविधि दर्ज करें
 activityLog.enabledHelp	जब तक यह चालू है, साइन-इन, डाउनलोड, अपलोड, विलोपन, पुनर्स्थापन, साझा लिंक और खाते के बदलाव दर्ज होते हैं। इससे पहले जो हुआ, वह इसमें नहीं है।.
+activityLog.recordingOn	रिकॉर्डिंग चालू
+activityLog.recordingOff	रिकॉर्डिंग बंद
+activityLog.keptFor	%@ तक रखा जाता है
 activityLog.retention	कितने दिन रखें
 activityLog.retentionInvalid	1 से 3650 दिनों के बीच।
 activityLog.saveButton	बदलाव सहेजें
@@ -1262,6 +1271,7 @@ apiTokens.expiry30	30 दिन में
 apiTokens.expiry90	90 दिन में
 apiTokens.expiryNever	कभी नहीं
 apiTokens.expiryYear	1 साल में
+apiTokens.lengthYear	1 साल
 apiTokens.fieldAccess	पहुंच
 apiTokens.fieldExpiry	समाप्ति
 apiTokens.fieldLastUsed	आखिरी बार उपयोग किया
@@ -1279,6 +1289,7 @@ apiTokens.lastUsedFrom	अंतिम उपयोग %1$@, %2$@ से
 apiTokens.limitReached	आप %lld टोकन की सीमा तक पहुंच गए हैं। दूसरा बनाने के लिए एक को रद्द करें।
 apiTokens.menuAccessibilityLabel	%@ के लिए कार्रवाइयां
 apiTokens.namePlaceholder	उदाहरण के लिए, बैकअप स्क्रिप्ट
+apiTokens.nameTooLong	ज़्यादा से ज़्यादा %lld अक्षर इस्तेमाल करें.
 apiTokens.navigationTitle	API टोकन
 apiTokens.neverExpires	कभी समाप्त नहीं होता
 apiTokens.neverUsed	कभी उपयोग नहीं किया गया
@@ -1322,6 +1333,12 @@ twoFactor.confirmButton	सत्यापित करें और चाल�
 twoFactor.copyCodesButton	कोड कॉपी करें
 twoFactor.copyKeyAccessibilityLabel	सेटअप कुंजी कॉपी करें
 twoFactor.enrollIntro	इस QR कोड को अपने ऑथेंटिकेटर ऐप से स्कैन करें, या कुंजी हाथ से टाइप करें। फिर ऐप में दिखने वाला 6 अंकों का कोड दर्ज करें।
+twoFactor.stepAddKey	कुंजी को अपने ऐप में जोड़ें
+twoFactor.openAppButton	ऑथेंटिकेटर ऐप में खोलें
+twoFactor.showQRCode	QR कोड दिखाएँ
+twoFactor.hideQRCode	QR कोड छिपाएँ
+twoFactor.qrHint	इसे किसी दूसरे डिवाइस के ऐप से स्कैन करें
+twoFactor.stepEnterCode	उसमें दिखा कोड डालें
 twoFactor.keyLabel	सेटअप कुंजी
 twoFactor.manageButton	प्रबंधित करें
 twoFactor.navigationTitle	दो-चरणीय प्रमाणीकरण
@@ -1408,6 +1425,8 @@ trash.emptyState	रीसायकल बिन खाली है।
 trash.disabledNotice	रीसायकल बिन बंद है: हटाने से आइटम स्थायी रूप से हट जाते हैं। जो अभी यहाँ है उसे पुनर्स्थापित किया जा सकता है।
 trash.unavailable	वॉल्यूम उपलब्ध नहीं
 trash.removedToday	आज हटाया जाएगा
+trash.timeLeft	%@ बाकी
+trash.lastDay	आख़िरी दिन
 trash.removedIn#one	%lld दिन में हटाया जाएगा
 trash.removedIn#other	%lld दिनों में हटाया जाएगा
 trash.locationPersonal	निजी फ़ोल्डर
@@ -1416,6 +1435,7 @@ trash.deletedByYou	आप
 trash.deletedByShareLink	शेयर लिंक
 trash.deletedByUnknown	अज्ञात
 trash.deletedBy	%@ द्वारा हटाया गया
+trash.deletedThroughShareLink	शेयर लिंक से हटाया गया
 trash.restore	पुनर्स्थापित करें
 trash.restoreTo	कहीं और पुनर्स्थापित करें
 trash.restoreToTitle	कहीं और पुनर्स्थापित करें
@@ -1424,6 +1444,9 @@ trash.restoreFolder	पूरा फ़ोल्डर पुनर्स्थ�
 trash.openLocation	मूल स्थान खोलें
 trash.emptyTrash	रीसायकल बिन खाली करें
 trash.forget	भूलें
+trash.confirmForgetTitle	यह आइटम भूलें?
+trash.confirmForgetMessage	“%@” ट्रैश सूची से हट जाएगा. इसके बाद इसे बहाल नहीं किया जा सकेगा, भले ही इसका वॉल्यूम वापस आ जाए.
+trash.confirmDeleteNamed	“%@” हमेशा के लिए हटा दिया जाएगा. इसे पूर्ववत नहीं किया जा सकता.
 trash.confirmDeleteTitle	स्थायी रूप से हटाएँ?
 trash.confirmDeleteMessage#one	%lld आइटम स्थायी रूप से हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।
 trash.confirmDeleteMessage#other	ये %lld आइटम स्थायी रूप से हटा दिए जाएँगे। यह क्रिया वापस नहीं की जा सकती।
@@ -1452,7 +1475,7 @@ trash.failureDestinationForbidden	आप उस फ़ोल्डर में 
 trash.failureInvalidDestination	वह फ़ोल्डर इसे नहीं ले सकता।
 trash.failureCancelled	पुनर्स्थापना इस तक पहुँचने से पहले रुक गई।
 trash.failureUnknown	उसे संसाधित नहीं किया जा सका।
-trash.sharesBadge	साझा
+trash.sharesBadge	इसके शेयर लिंक थे
 trash.sharesChooseTitle	साझा लिंक का क्या करें?
 trash.sharesChooseMessage#one	आप जो पुनर्स्थापित कर रहे हैं उसका %lld साझा लिंक था। हटाए जाने के बाद से यह काम नहीं करता।
 trash.sharesChooseMessage#other	आप जो पुनर्स्थापित कर रहे हैं उसके %lld साझा लिंक थे। हटाए जाने के बाद से ये काम नहीं करते।
@@ -1694,6 +1717,8 @@ settings.otherAccounts#other	%lld अन्य खाते
 browse.searchEverywhereTitle	यहाँ नहीं है?
 browse.searchEverywhereSubtitle	सभी फ़ोल्डर में “%@” खोजें
 transfers.title	ट्रांसफ़र
+transfers.cancelAllQuestion	जो पूरा नहीं हुआ, वह सब रद्द करें?
+transfers.keepGoing	जारी रखें
 transfers.downloads	डाउनलोड
 transfers.retryAllFailed	सभी विफल दोबारा आज़माएँ
 textPreview.saveFailedTitle	सहेजा नहीं जा सका

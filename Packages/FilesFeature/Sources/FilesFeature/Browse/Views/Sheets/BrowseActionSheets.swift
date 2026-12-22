@@ -255,6 +255,7 @@ struct BrowseActionSheets: ViewModifier {
             confirmTitle: L10n.Common.save,
             initialName: naming.initialName,
             isBusy: store.isPerformingFileAction,
+            serverError: store.fileActionErrorMessage,
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(naming.saved(name), in: items, except: item.id)
             },
@@ -356,6 +357,7 @@ struct BrowseListSheets: ViewModifier {
             label: L10n.Browse.newFolderPlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
+            serverError: store.fileActionErrorMessage,
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(name, in: items)
             },
@@ -372,6 +374,7 @@ struct BrowseListSheets: ViewModifier {
             placeholder: L10n.Browse.newFilePlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
+            serverError: store.fileActionErrorMessage,
             additionalRule: { [extensions = store.newItem.newFileServerExtensions, items = store.items] name in
                 EditableTextFiles.isEditable(name: name, serverExtensions: extensions)
                     ? FileNameValidation.takenMessage(name, in: items)

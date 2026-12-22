@@ -134,6 +134,8 @@ browse.actionMove	移動
 browse.actionPaste	ペースト
 browse.actionPasteCount	%lld 項目をペースト
 browse.actionPasteHere	ここにペースト
+browse.readyToPaste	ペーストできます
+browse.readyToMove	移動できます
 browse.actionPasteIntoFolder	フォルダにペースト
 browse.actionClearClipboard	クリップボードを消去
 browse.clipboardCopiedOne	%@ をコピーしました
@@ -450,7 +452,6 @@ settings.signOutAlertTitle	サインアウトしますか？
 settings.signOutMessage	ファイルにアクセスするには再度サインインする必要があります。
 settings.signOutButton	サインアウト
 settings.switchAccountButton	切り替え
-settings.signOutOfAccount	%@ からサインアウト
 settings.signingOut	サインアウト中…
 settings.dateFormatNavigationTitle	日付形式
 settings.dateFormatShowTime	時刻を表示
@@ -588,6 +589,8 @@ userDetail.profileSave	変更を保存
 userDetail.roleAdmin	管理者
 userDetail.roleAdminSubtitle	ファイル、共有、ユーザを完全に制御できます。
 userDetail.roleAdminLocked	管理者はAppから降格できません。
+userDetail.roleMember	メンバー
+userDetail.roleMemberSubtitle	アクセスできるファイルを使用できます。
 userDetail.roleGrantAdmin	管理者を付与
 userDetail.passwordHasLocal	このユーザはメールとパスワードでサインインします。
 userDetail.passwordSSOOnly	このユーザにはローカルパスワードがありません: SSO のみ。
@@ -695,7 +698,8 @@ browse.searchShowMore	さらに表示
 browse.searchMatchedByName	名前
 browse.searchMatchedByContent	内容
 browse.searchMatchedByBoth	名前と内容
-browse.searchFoundInLine	%1$lld行目に一致：「%2$@」
+browse.searchInFolder	%@ 内
+browse.searchLineSnippet	%1$lld行目：「%2$@」
 createShare.errorPasswordRequired	パスワードを入力するか、パスワード保護をオフにしてください。
 filter.all	すべてのタイプ
 filter.folders	フォルダ
@@ -756,6 +760,8 @@ settings.accountSignOut	サインアウト
 settings.accountSignOutTitle	サインアウトしますか？
 settings.accountSignOutMessage	このデバイスで %@ をサインアウトしますか？このアカウントを使うには再度サインインする必要があります。
 settings.accountChangeFailed	現在アカウントを変更できませんでした。もう一度お試しください。
+settings.signOutFailed	現在サインアウトできません。もう一度お試しください。
+settings.switchFailed	現在アカウントを切り替えられません。もう一度お試しください。
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, 使用中のアカウント
 settings.badgeActive	アクティブ
@@ -1021,8 +1027,8 @@ error.timedOut	サーバーの応答に時間がかかりすぎました。操�
 error.changedOnServer	このファイルは、開いた後にサーバー上で変更されました。
 textPreview.conflictTitle	「%@」がサーバーで変更されました
 textPreview.conflictMessage	自分のバージョンで上書きするか、ファイルを再読み込みして編集内容を破棄してください。置き換えられたバージョンはファイルのバージョン履歴に残ります。
-textPreview.conflictOverwrite	上書き
-textPreview.conflictReload	再読み込み
+textPreview.conflictOverwrite	自分のバージョンを残す
+textPreview.conflictReload	編集内容を破棄して再読み込み
 offline.waitingForNetwork	オンラインに戻るとダウンロードされます
 browse.bulkFavoriteFailed	%2$lld件中%1$lld件が失敗しました
 shareUpload.livePhotoNote	Live Photosは動画部分も一緒にアップロードされます。
@@ -1084,6 +1090,9 @@ activityLog.navigationTitle	アクティビティログ
 activityLog.subtitle	誰がいつどこから何をしたかを記録します。オンにしない限りオフです。
 activityLog.enabled	アクティビティを記録する
 activityLog.enabledHelp	オンの間、サインイン、ダウンロード、アップロード、削除、復元、共有リンク、アカウントの変更が記録されます。オンにする前の操作は含まれません。
+activityLog.recordingOn	記録オン
+activityLog.recordingOff	記録オフ
+activityLog.keptFor	保存期間：%@
 activityLog.retention	保存期間（日）
 activityLog.retentionInvalid	1〜3650日の間で指定してください。
 activityLog.saveButton	変更を保存
@@ -1242,6 +1251,7 @@ apiTokens.expiry30	30 日後
 apiTokens.expiry90	90 日後
 apiTokens.expiryNever	なし
 apiTokens.expiryYear	1 年後
+apiTokens.lengthYear	1年
 apiTokens.fieldAccess	アクセス
 apiTokens.fieldExpiry	有効期限
 apiTokens.fieldLastUsed	最終使用
@@ -1259,6 +1269,7 @@ apiTokens.lastUsedFrom	最終使用: %1$@(%2$@ から)
 apiTokens.limitReached	トークンの上限 %lld 個に達しました。別のトークンを作成するには、どれかを失効させてください。
 apiTokens.menuAccessibilityLabel	%@ の操作
 apiTokens.namePlaceholder	例: バックアップスクリプト
+apiTokens.nameTooLong	%lld文字以内にしてください。
 apiTokens.navigationTitle	API トークン
 apiTokens.neverExpires	無期限
 apiTokens.neverUsed	未使用
@@ -1302,6 +1313,12 @@ twoFactor.confirmButton	確認してオンにする
 twoFactor.copyCodesButton	コードをコピー
 twoFactor.copyKeyAccessibilityLabel	セットアップキーをコピー
 twoFactor.enrollIntro	認証アプリでこの QR コードをスキャンするか、キーを手動で入力してください。その後、アプリに表示される 6 桁のコードを入力します。
+twoFactor.stepAddKey	キーをAppに追加
+twoFactor.openAppButton	認証Appで開く
+twoFactor.showQRCode	QRコードを表示
+twoFactor.hideQRCode	QRコードを隠す
+twoFactor.qrHint	別のデバイスのAppでスキャンしてください
+twoFactor.stepEnterCode	表示されたコードを入力
 twoFactor.keyLabel	セットアップキー
 twoFactor.manageButton	管理
 twoFactor.navigationTitle	2 要素認証
@@ -1383,6 +1400,8 @@ trash.emptyState	ゴミ箱は空です。
 trash.disabledNotice	ゴミ箱はオフです。削除すると項目は完全に消えます。ここに残っているものは復元できます。
 trash.unavailable	ボリュームを利用できません
 trash.removedToday	今日削除
+trash.timeLeft	残り%@
+trash.lastDay	最終日
 trash.removedIn#other	%lld 日後に削除
 trash.locationPersonal	個人フォルダ
 trash.locationUnknown	不明な場所
@@ -1390,6 +1409,7 @@ trash.deletedByYou	あなた
 trash.deletedByShareLink	共有リンク
 trash.deletedByUnknown	不明
 trash.deletedBy	削除したユーザ：%@
+trash.deletedThroughShareLink	共有リンクから削除
 trash.restore	復元
 trash.restoreTo	復元先を選択
 trash.restoreToTitle	復元先を選択
@@ -1398,6 +1418,9 @@ trash.restoreFolder	フォルダ全体を復元
 trash.openLocation	元の場所を開く
 trash.emptyTrash	ゴミ箱を空にする
 trash.forget	記録を消去
+trash.confirmForgetTitle	この項目の記録を消去しますか？
+trash.confirmForgetMessage	“%@”はゴミ箱のリストから消えます。ボリュームが戻っても、あとから復元することはできません。
+trash.confirmDeleteNamed	“%@”は完全に削除されます。この操作は取り消せません。
 trash.confirmDeleteTitle	完全に削除しますか？
 trash.confirmDeleteMessage#other	%lld 項目が完全に削除されます。この操作は取り消せません。
 trash.confirmEmptyTitle	ゴミ箱を空にしますか？
@@ -1419,7 +1442,7 @@ trash.failureDestinationForbidden	そのフォルダには項目を作成でき�
 trash.failureInvalidDestination	そのフォルダには移せません。
 trash.failureCancelled	復元はその項目に到達する前に停止しました。
 trash.failureUnknown	処理できませんでした。
-trash.sharesBadge	共有中
+trash.sharesBadge	共有リンクあり
 trash.sharesChooseTitle	共有リンクはどうしますか？
 trash.sharesChooseMessage#other	復元する内容には共有リンクが %lld 件ありました。削除後は機能していません。
 trash.sharesChooseElsewhere	戻したリンクは新しい場所を指します。
@@ -1653,6 +1676,8 @@ settings.otherAccounts#other	他の%lld件のアカウント
 browse.searchEverywhereTitle	見つかりませんか?
 browse.searchEverywhereSubtitle	すべてのフォルダで「%@」を検索
 transfers.title	転送
+transfers.cancelAllQuestion	未完了のものをすべてキャンセルしますか？
+transfers.keepGoing	続ける
 transfers.downloads	ダウンロード
 transfers.retryAllFailed	失敗した項目をすべて再試行
 textPreview.saveFailedTitle	保存できませんでした

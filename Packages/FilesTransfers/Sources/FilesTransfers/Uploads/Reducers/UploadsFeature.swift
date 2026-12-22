@@ -15,6 +15,7 @@ public struct UploadsFeature {
     public struct State: Equatable, Sendable, TransferJobQueue {
         var serverURL: URL
         public var jobs: IdentifiedArrayOf<UploadJob> = []
+        var question: TransferQueueQuestion?
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -35,6 +36,8 @@ public struct UploadsFeature {
         case progress(id: UUID, Double)
         case uploadResponse(id: UUID, Result<Bool, FilesClientError>)
         case cancelJobButtonTapped(id: UUID)
+        case cancelAllQuestionRequested
+        case cancelAllQuestionDismissed
         case cancelAllButtonTapped
         case retryButtonTapped(id: UUID)
         case retryAllFailedButtonTapped
@@ -184,7 +187,16 @@ public struct UploadsFeature {
                     emptied(state)
                 )
 
+            case .cancelAllQuestionRequested:
+                state.question = .cancelAll
+                return .none
+
+            case .cancelAllQuestionDismissed:
+                state.question = nil
+                return .none
+
             case .cancelAllButtonTapped:
+                state.question = nil
                 let stagedURLs = state.jobs.map(\.fileURL)
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.hasLandedWhileActive

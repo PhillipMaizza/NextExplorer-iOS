@@ -10,6 +10,15 @@ struct TrashItemMenu: View {
     let store: StoreOf<TrashFeature>
 
     var body: some View {
+        if let history = TrashRowText.history(item) {
+            Section(history) { actions }
+        } else {
+            actions
+        }
+    }
+
+    @ViewBuilder
+    private var actions: some View {
         if item.isAvailable {
             MenuAction(L10n.Trash.restore, MenuIcon.restore.image) { store.send(.restoreButtonTapped([item])) }
             MenuAction(L10n.Trash.restoreTo, MenuIcon.restoreTo.image) { store.send(.restoreToButtonTapped([item])) }
@@ -100,7 +109,7 @@ enum TrashConfirmation {
         onConfirm: @escaping () -> Void,
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
-        let kind = confirmation ?? .purge(ids: [], forget: false)
+        let kind = confirmation ?? .purge([])
         return DSAlertSheet(
             icon: .delete,
             title: kind.title,
@@ -125,7 +134,7 @@ enum TrashConfirmation {
 
 #Preview("Delete confirmation") {
     Color.clear.sheet(isPresented: .constant(true)) {
-        TrashConfirmation.alert(.purge(ids: ["a", "b"], forget: false), isRunning: false, onConfirm: {}, onDismiss: {})
+        TrashConfirmation.alert(.purge(TrashPreviewData.items), isRunning: false, onConfirm: {}, onDismiss: {})
     }
 }
 

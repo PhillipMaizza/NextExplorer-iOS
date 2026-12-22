@@ -28,6 +28,7 @@ struct NameInputSheet: View {
     let placeholder: String?
     let confirmTitle: String
     let isBusy: Bool
+    let serverError: String?
     /// A rule on top of the file name rules, such as "an extension the editor opens" for a new
     /// file: returns why the trimmed name can't be used, or `nil`.
     let additionalRule: ((String) -> String?)?
@@ -39,6 +40,7 @@ struct NameInputSheet: View {
 
     private let isRenaming: Bool
     @State private var name: String
+    @State private var refusal: Refusal?
     @FocusState private var isFieldFocused: Bool
     @Environment(\.isRegularLayout) private var isRegularLayout
 
@@ -50,6 +52,7 @@ struct NameInputSheet: View {
         confirmTitle: String,
         initialName: String = "",
         isBusy: Bool,
+        serverError: String? = nil,
         additionalRule: ((String) -> String?)? = nil,
         hint: String? = nil,
         shouldCapitalizeWords: Bool = true,
@@ -63,6 +66,7 @@ struct NameInputSheet: View {
         self.placeholder = placeholder
         self.confirmTitle = confirmTitle
         self.isBusy = isBusy
+        self.serverError = serverError
         self.additionalRule = additionalRule
         self.hint = hint
         self.shouldCapitalizeWords = shouldCapitalizeWords
@@ -71,6 +75,11 @@ struct NameInputSheet: View {
         self.onCancel = onCancel
         isRenaming = !initialName.isEmpty
         _name = State(initialValue: initialName)
+    }
+
+    private struct Refusal: Equatable {
+        let name: String
+        let message: String
     }
 
     private var trimmedName: String {
@@ -85,6 +94,9 @@ struct NameInputSheet: View {
         }
         if trimmedName.isEmpty {
             return isRenaming ? L10n.Favorites.editNameErrorEmpty : nil
+        }
+        if let refusal, refusal.name == trimmedName {
+            return refusal.message
         }
         return additionalRule?(trimmedName)
     }
@@ -102,10 +114,16 @@ struct NameInputSheet: View {
     }
 
     var body: some View {
-        if isRegularLayout {
-            dialogBody
-        } else {
-            phoneBody
+        Group {
+            if isRegularLayout {
+                dialogBody
+            } else {
+                phoneBody
+            }
+        }
+        .onChange(of: serverError) { _, message in
+            guard let message else { return }
+            refusal = Refusal(name: trimmedName, message: message)
         }
     }
 

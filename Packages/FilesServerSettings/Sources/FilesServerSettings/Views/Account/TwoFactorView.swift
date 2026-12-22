@@ -16,6 +16,7 @@ private enum Metrics {
     static let codeColumns = 2
     static let lowRecoveryCodes = 2
     static let codeSpacing: CGFloat = .space16
+    static let codeStepID = "codeStep"
 }
 
 /// Turn two factor authentication on or off for the signed in account, mirroring the web
@@ -30,13 +31,33 @@ public struct TwoFactorView: View {
     @FocusState private var isCodeFocused: Bool
 
     public var body: some View {
+        ScrollViewReader { proxy in
+            page
+                .onChange(of: isCodeFocused) { showCodeStep(proxy) }
+                .onChange(of: store.errorMessage) { showCodeStep(proxy) }
+        }
+    }
+
+    private func showCodeStep(_ proxy: ScrollViewProxy) {
+        guard isCodeFocused else { return }
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.codeStepID, anchor: .top) }
+    }
+
+    private var isCentred: Bool {
+        switch store.phase {
+        case .loading, .failed, .off: true
+        case .on, .enrolling, .showingRecoveryCodes: false
+        }
+    }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
                     PageSpinner()
                 case let .failed(message):
-                    EmptyGuide(title: L10n.TwoFactor.navigationTitle, isEmbedded: true) {
+                    EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
@@ -56,6 +77,7 @@ public struct TwoFactorView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.contentSpacing)
         }
+        .guideAlignment(isGuideShown: isCentred)
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.TwoFactor.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -87,10 +109,10 @@ public struct TwoFactorView: View {
                 title: L10n.TwoFactor.onTitle,
                 messageStyle: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .custom(.attention) : nil
             )
-            errorCard
             if let prompt = store.passwordPrompt {
                 passwordPrompt(prompt)
             } else {
+                errorCard
                 Button(L10n.TwoFactor.newCodesButton) {
                     store.send(.newRecoveryCodesButtonTapped)
                 }
@@ -99,7 +121,7 @@ public struct TwoFactorView: View {
                 Button(L10n.TwoFactor.turnOffButton) {
                     store.send(.turnOffButtonTapped)
                 }
-                .buttonStyle(.ds(.tertiary, width: .full))
+                .buttonStyle(.ds(.destructiveText, width: .full))
                 .formActionAlignment()
             }
         }
@@ -107,33 +129,79 @@ public struct TwoFactorView: View {
 
     private func enrollingSection(_ setup: TwoFactorSetup) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            DSNote(L10n.TwoFactor.enrollIntro, kind: .info)
-            QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
-                .frame(maxWidth: .infinity)
-            LabeledField(L10n.TwoFactor.keyLabel) {
-                CopyField(setup.secret) { PlatformPasteboard.copySecret(setup.secret) }
+            Card {
+                stepTitle(1, L10n.TwoFactor.stepAddKey)
+                if let url = setup.authenticatorURL {
+                    Link(L10n.TwoFactor.openAppButton, destination: url)
+                        .buttonStyle(.ds(.primary, width: .full))
+                }
+                LabeledField(L10n.TwoFactor.keyLabel) {
+                    CopyField(setup.secret) { PlatformPasteboard.copySecret(setup.secret) }
+                }
+                Divider()
+                qrCode
             }
-            DSCodeBoxes(
-                code: $store.code.sending(\.codeChanged),
-                isFocused: $isCodeFocused,
-                length: CredentialRules.authenticatorCodeLength,
-                isInvalid: store.errorMessage != nil,
-                accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
-                accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
-            )
-            .onSubmit { store.send(.confirmButtonTapped) }
-            errorCard
-            Button(L10n.TwoFactor.confirmButton) {
-                store.send(.confirmButtonTapped)
+            Card {
+                stepTitle(2, L10n.TwoFactor.stepEnterCode)
+                DSCodeBoxes(
+                    code: $store.code.sending(\.codeChanged),
+                    isFocused: $isCodeFocused,
+                    length: CredentialRules.authenticatorCodeLength,
+                    isInvalid: store.errorMessage != nil,
+                    accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
+                    accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField
+                )
+                .onSubmit { store.send(.confirmButtonTapped) }
+                errorCard
+                Button(L10n.TwoFactor.confirmButton) {
+                    store.send(.confirmButtonTapped)
+                }
+                .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
+                .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
             }
-            .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
-            .disabled(store.code.count != CredentialRules.authenticatorCodeLength)
-            .formActionAlignment()
+            .id(Metrics.codeStepID)
             Button(L10n.Common.cancel) {
                 store.send(.cancelSetupButtonTapped)
             }
             .buttonStyle(.ds(.ghost, width: .full))
             .formActionAlignment()
+        }
+    }
+
+    private func stepTitle(_ number: Int, _ title: String) -> some View {
+        HStack(spacing: .space8) {
+            Text(number, format: .number)
+                .type(.body3(.semibold), style: .custom(.accentText))
+                .frame(width: .size24, height: .size24)
+                .background(Circle().fill(Color.accent.opacity(.opacityWash)))
+            Text(title).type(.body1(.semibold), style: .primaryOnSurface)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isHeader)
+    }
+
+    @ViewBuilder
+    private var qrCode: some View {
+        let isShown = store.qrCodeDisplay == .shown
+        Button {
+            store.send(.qrCodeToggled, animation: DSMotion.stateFade)
+        } label: {
+            HStack {
+                Text(isShown ? L10n.TwoFactor.hideQRCode : L10n.TwoFactor.showQRCode)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                Spacer()
+                DSChevron().rotationEffect(.degrees(isShown ? -90 : 90))
+            }
+            .frame(minHeight: .size44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(DSPressableButtonStyle())
+        if isShown {
+            VStack(spacing: .space8) {
+                QRCodeView(png: store.qrCodePNG, accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel)
+                Text(L10n.TwoFactor.qrHint).type(.body3(.regular), style: .secondary)
+            }
+            .frame(maxWidth: .infinity)
         }
     }
 
@@ -178,15 +246,15 @@ public struct TwoFactorView: View {
                 DSSecureField(
                     L10n.TwoFactor.passwordField,
                     text: $store.promptPassword,
-                    prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword)
+                    error: store.errorMessage
                 )
                 .textContentType(.password)
                 .onSubmit { store.send(.passwordPromptConfirmed) }
             }
-            Button(L10n.TwoFactor.passwordConfirmButton) {
+            Button(prompt.action.confirmTitle) {
                 store.send(.passwordPromptConfirmed)
             }
-            .buttonStyle(.ds(prompt.action.touchConfirmStyle, width: .full, isLoading: store.isWorking))
+            .buttonStyle(.ds(prompt.action.confirmStyle, width: .full, isLoading: store.isWorking))
             .disabled(!store.isPasswordPromptConfirmEnabled)
             .formActionAlignment()
             Button(L10n.Common.cancel) {
