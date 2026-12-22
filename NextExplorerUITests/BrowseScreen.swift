@@ -167,7 +167,7 @@ struct BrowseScreen {
     }
 
     var renameNameField: XCUIElement {
-        app.textFields[L10n.Browse.renameNamePlaceholder]
+        app.textFields[L10n.Browse.renameLabel]
     }
 
     var renameConfirm: XCUIElement {

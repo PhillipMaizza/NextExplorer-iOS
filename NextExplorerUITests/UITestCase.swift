@@ -137,6 +137,16 @@ class UITestCase: XCTestCase {
             .tap()
     }
 
+    #if os(iOS)
+        func openMoreActions(of row: XCUIElement, in app: XCUIApplication, until sentinel: XCUIElement) {
+            guard !UITestDevice.isPad else { return openMenu({ row.longPress() }, until: sentinel) }
+            let more = app.labeledButton(L10n.Common.more)
+            openMenu({ row.longPress() }, until: more)
+            more.tap()
+            XCTAssertTrue(sentinel.waitToAppear())
+        }
+    #endif
+
     /// Runs a gesture that should open a menu (a long press or a menu button tap), then waits for
     /// a sentinel item in that menu. XCUITest occasionally drops the gesture, so it retries once.
     func openMenu(_ open: () -> Void, until sentinel: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {

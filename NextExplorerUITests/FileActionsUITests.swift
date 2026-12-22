@@ -1,4 +1,5 @@
 #if os(iOS)
+    import Localization
     import XCTest
 
     /// Critical path: the row context menu and its actions (rename, share, delete), driven against
@@ -11,16 +12,22 @@
 
             // Only folders can be favorited; Photos is not a favorite in the fixture.
             XCTAssertTrue(browse.item(Fixture.folderAlt).waitToAppear())
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.addToFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.addToFavoritesAction)
             browse.addToFavoritesAction.tap()
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.removeFromFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.removeFromFavoritesAction)
             XCTAssertTrue(browse.removeFromFavoritesAction.exists, "Favoriting should flip the menu to Remove")
             browse.removeFromFavoritesAction.tap()
             XCTAssertTrue(browse.removeFromFavoritesAction.waitToVanish())
 
             openFolder(Fixture.folder, in: browse)
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
-            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.compressAction)
+            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.deleteAction)
+            if !UITestDevice.isPad {
+                XCTAssertTrue(browse.deleteAction.isHittable, "Delete is in view without scrolling the menu")
+                XCTAssertFalse(browse.compressAction.exists, "Compress waits under More")
+                app.labeledButton(L10n.Common.more).tap()
+                XCTAssertTrue(browse.compressAction.waitToAppear())
+            }
             browse.compressAction.tap()
             XCTAssertTrue(browse.item(zip).waitToAppear(), "Compressing should add a .zip to the listing")
 

@@ -22,7 +22,7 @@
 
             let browse = BrowseScreen(app: app)
             selectTab(TabBar(app: app).browse, until: browse.item(Fixture.folderAlt))
-            openMenu({ browse.row(Fixture.folderAlt).longPress() }, until: browse.addToFavoritesAction)
+            openMoreActions(of: browse.row(Fixture.folderAlt), in: app, until: browse.addToFavoritesAction)
             browse.addToFavoritesAction.tap()
             selectTab(TabBar(app: app).favorites, until: favorites.item(Fixture.folderAlt))
             XCTAssertTrue(favorites.item(Fixture.folderAlt).exists, "A folder starred in Browse joins Favorites")

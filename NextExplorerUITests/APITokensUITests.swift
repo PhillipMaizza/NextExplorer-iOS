@@ -54,7 +54,8 @@
             XCTAssertTrue(screen.token(named: Self.tokenName).waitToAppear(), "The new token should be in the list")
             XCTAssertFalse(screen.emptyTitle.appears(), "The empty state should be gone")
 
-            screen.menu(for: Self.tokenName).tap()
+            screen.token(named: Self.tokenName).tap()
+            XCTAssertTrue(screen.renameAction.waitToAppear(), "A token should open its sheet")
             screen.renameAction.tap()
             XCTAssertTrue(screen.renameSaveButton.waitToAppear(), "Rename should ask for a new name")
             screen.renameField.clearAndType(Self.renamedName)
@@ -62,7 +63,6 @@
             XCTAssertTrue(screen.token(named: Self.renamedName).waitToAppear(), "The token should show its new name")
             XCTAssertFalse(screen.token(named: Self.tokenName).appears(), "The old name should be gone")
 
-            screen.menu(for: Self.renamedName).tap()
             screen.revokeAction.tap()
             XCTAssertTrue(screen.revokeConfirmButton.waitToAppear(), "Revoke should ask before it acts")
             screen.revokeConfirmButton.tap()
