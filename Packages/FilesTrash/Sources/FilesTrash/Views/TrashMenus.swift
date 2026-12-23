@@ -69,6 +69,7 @@ extension BrowseQuickAction {
     enum TrashSelectionPanel {
         static func actions(
             isEnabled: Bool,
+            canRestore: Bool,
             onRestore: @escaping () -> Void,
             onRestoreTo: @escaping () -> Void,
             onDelete: (() -> Void)?
@@ -77,13 +78,13 @@ extension BrowseQuickAction {
                 DSPanelAction(
                     L10n.Trash.restore,
                     icon: MenuIcon.restore.image,
-                    isEnabled: isEnabled,
+                    isEnabled: isEnabled && canRestore,
                     trigger: .run(onRestore)
                 ),
                 DSPanelAction(
                     L10n.Trash.restoreTo,
                     icon: MenuIcon.restoreTo.image,
-                    isEnabled: isEnabled,
+                    isEnabled: isEnabled && canRestore,
                     trigger: .run(onRestoreTo)
                 ),
             ]
@@ -116,7 +117,7 @@ enum TrashConfirmation {
             message: kind.message,
             confirmTitle: kind.confirmTitle,
             role: .destructive,
-            isConfirmLoading: isRunning,
+            confirmState: isRunning ? .loading : .ready,
             onConfirm: onConfirm,
             onDismiss: onDismiss
         )
@@ -140,6 +141,6 @@ enum TrashConfirmation {
 
 #Preview("Empty Trash running") {
     Color.clear.sheet(isPresented: .constant(true)) {
-        TrashConfirmation.alert(.empty, isRunning: true, onConfirm: {}, onDismiss: {})
+        TrashConfirmation.alert(.empty(TrashPreviewData.items), isRunning: true, onConfirm: {}, onDismiss: {})
     }
 }

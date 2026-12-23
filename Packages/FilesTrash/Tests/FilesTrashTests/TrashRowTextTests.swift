@@ -8,6 +8,7 @@ import Testing
 import TestUtils
 
 @Suite("Trash row text")
+@MainActor
 struct TrashRowTextTests {
     private enum Constants {
         static let day: TimeInterval = 86400

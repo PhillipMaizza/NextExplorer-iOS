@@ -13,6 +13,7 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
     var showsTableSkeleton = false
     var failureDetails = FailureDetails.hidden
     var onFailureDetailsTapped: () -> Void = {}
+    var onClearSearch: (() -> Void)?
     let onRetry: () -> Void
     @ViewBuilder let empty: () -> Empty
     @ViewBuilder let loaded: () -> Loaded
@@ -24,8 +25,7 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
                 if showsTableSkeleton {
                     BrowseDelayedSkeleton { ColumnsTableSkeleton(columns: SkeletonColumn.trash) }
                 } else {
-                    DSSpinner()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    BrowseDelayedSkeleton { BrowseSkeletonView(isGridView: false) }
                 }
             case let .failed(message, reason):
                 ListingFailedGuide(
@@ -39,7 +39,7 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
                 empty()
             }
         } else if let searchMiss {
-            EmptyStateView(icon: IconKit.search, message: searchMiss)
+            SearchMissGuide(message: searchMiss, onClear: onClearSearch)
         } else {
             loaded()
         }

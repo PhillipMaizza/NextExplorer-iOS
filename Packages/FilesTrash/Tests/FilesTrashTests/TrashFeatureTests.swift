@@ -265,7 +265,7 @@ struct TrashFeatureTests {
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
             $0.restore.notice = TrashNotice(
-                title: L10n.Trash.notRestored(1),
+                title: L10n.Trash.notRestoredNamed(SampleName.notesText),
                 reason: L10n.Trash.failureDestinationForbidden,
                 kind: .failure,
                 sequence: 1

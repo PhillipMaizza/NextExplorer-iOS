@@ -17,10 +17,10 @@ struct TrashNoticeTests {
         #expect(next.sequence == 2)
     }
 
-    @Test("A failed item names the count as the title and the cause as the reason")
+    @Test("A failed item is named in the title and the cause as the reason")
     func failureSplitsCountAndCause() {
         let result = TrashActionResult(items: [.init(key: "a", status: .blocked, name: "a.txt")])
         let lines = TrashRestoreFeature.summary(of: result)
-        #expect(lines == [L10n.Trash.notRestored(1), TrashActionResult.Status.blocked.reason])
+        #expect(lines == [L10n.Trash.notRestoredNamed("a.txt"), TrashActionResult.Status.blocked.reason])
     }
 }

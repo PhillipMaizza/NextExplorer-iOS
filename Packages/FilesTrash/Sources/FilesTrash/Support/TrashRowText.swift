@@ -50,8 +50,14 @@ enum TrashRowText {
         return DayCount.text(days)
     }
 
-    static func subtitle(_ item: TrashItem, now: Date, calendar: Calendar) -> String {
-        var parts = [location(item)]
+    @MainActor
+    static func subtitle(
+        _ item: TrashItem,
+        sortedBy sort: TrashSortOption = .name,
+        now: Date,
+        calendar: Calendar
+    ) -> String {
+        var parts = [sortedValue(item, sort), location(item)].compactMap(\.self)
         if !item.isAvailable {
             parts.append(L10n.Trash.unavailable)
         } else if let days = item.daysUntilRemoval(now: now, calendar: calendar), days > 0,
@@ -60,6 +66,19 @@ enum TrashRowText {
             parts.append(L10n.Trash.timeLeft(left))
         }
         return parts.joined(separator: InspectorMetrics.separator)
+    }
+
+    @MainActor
+    private static func sortedValue(_ item: TrashItem, _ sort: TrashSortOption) -> String? {
+        switch sort {
+        case .size: item.size.map { FileSizeFormat.string($0) }
+        case .deletedOn: deletedOn(item).map { L10n.Trash.deletedOnDate($0) }
+        case .name, .location, .deletedBy, .removed: nil
+        }
+    }
+
+    static func inTrash(_ item: TrashItem, now: Date, calendar: Calendar) -> String {
+        timeLeft(item, now: now, calendar: calendar).map { L10n.Trash.inTrashFor($0) } ?? L10n.Trash.inTrash
     }
 
     static func warning(_ item: TrashItem, now: Date, calendar: Calendar) -> String? {
