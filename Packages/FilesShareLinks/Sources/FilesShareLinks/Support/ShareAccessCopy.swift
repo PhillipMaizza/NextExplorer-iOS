@@ -57,7 +57,7 @@ extension ShareAccessChoice {
         case .viewOnly: L10n.CreateShare.accessViewOnly
         case .canDownload: L10n.CreateShare.accessCanDownload
         case .canEdit: L10n.CreateShare.accessCanEdit
-        case .custom: L10n.EditShare.custom
+        case .custom: L10n.CreateShare.accessCustom
         }
     }
 

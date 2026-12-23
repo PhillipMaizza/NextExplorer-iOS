@@ -7,20 +7,10 @@
     import Localization
     import SwiftUI
 
-    private enum Constants {
-        static let chipHorizontalPadding: CGFloat = .space12
-        static let chipVerticalPadding: CGFloat = .space8
-    }
-
-    /// Expiry as one choice: Never or a preset span, Custom for any other date. The calendar stays
-    /// folded until Custom, a tap on the date, or an expired share asks for it.
     struct EditShareExpirySection: View {
         @Bindable var store: StoreOf<EditShareFeature>
-        @Binding var calendar: DisclosureState
 
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
-
-        private static let timeStyle = Date.FormatStyle(date: .omitted, time: .shortened)
 
         private var dateFormat: DateDisplayFormat {
             DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
@@ -34,58 +24,23 @@
                     title: \.title
                 ) { preset in
                     store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
-                    if preset == .custom {
-                        withAnimation(DSMotion.stateFade) { calendar = .expanded }
-                    }
                 }
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
-                    dateRow
-                    if calendar.isExpanded {
-                        DatePicker(
-                            L10n.CreateShare.fieldExpires,
-                            selection: $store.expiresAt.sending(\.expiresAtChanged),
-                            in: store.openedAt...,
-                            displayedComponents: [.date, .hourAndMinute]
-                        )
-                        .datePickerStyle(.graphical)
-                        .labelsHidden()
-                        .tint(Color.accent)
-                    }
+                    DatePicker(
+                        L10n.CreateShare.fieldDate,
+                        selection: $store.expiresAt.sending(\.expiresAtChanged),
+                        in: store.openedAt...,
+                        displayedComponents: [.date, .hourAndMinute]
+                    )
+                    .datePickerStyle(.compact)
+                    .tint(Color.accent)
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.summaryExpires)
             } footer: {
                 footer
             }
-        }
-
-        private var dateRow: some View {
-            Button {
-                withAnimation(DSMotion.stateFade) { calendar.toggle() }
-            } label: {
-                HStack(spacing: .space8) {
-                    Text(L10n.CreateShare.fieldExpires).type(.body2(.regular), style: .primaryOnSurface)
-                    Spacer(minLength: .space8)
-                    chip(dateFormat.string(from: store.expiresAt))
-                    chip(store.expiresAt.formatted(Self.timeStyle))
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityElement(children: .combine)
-            .accessibilityHint(L10n.CreateShare.toggleSetExpiration)
-        }
-
-        private func chip(_ text: String) -> some View {
-            Text(text)
-                .type(.body2(.regular), style: calendar.isExpanded ? .custom(Color.primaryInverted) : .primaryOnSurface)
-                .padding(.horizontal, Constants.chipHorizontalPadding)
-                .padding(.vertical, Constants.chipVerticalPadding)
-                .background(
-                    RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                        .fill(calendar.isExpanded ? Color.accent : Color.backgroundPrimary)
-                )
         }
 
         @ViewBuilder
@@ -105,11 +60,10 @@
 
     private struct ExpiryPreview: View {
         let store: StoreOf<EditShareFeature>
-        @State var calendar: DisclosureState
 
         var body: some View {
             DSGroupedList {
-                EditShareExpirySection(store: store, calendar: $calendar)
+                EditShareExpirySection(store: store)
             }
             .sharedSheetList()
         }
@@ -118,12 +72,10 @@
     @MainActor
     private func expiryPreview(
         expiresAt: Date?,
-        calendar: DisclosureState = .collapsed,
         mutate: (inout EditShareFeature.State) -> Void = { _ in }
     ) -> some View {
         ExpiryPreview(
-            store: editSharePreviewStore(.previewCard(expiresAt: expiresAt), mutate: mutate),
-            calendar: calendar
+            store: editSharePreviewStore(.previewCard(expiresAt: expiresAt), mutate: mutate)
         )
     }
 
@@ -132,12 +84,12 @@
     }
 
     #Preview("Custom, calendar open, dark") {
-        expiryPreview(expiresAt: Date().addingTimeInterval(86_400 * 12), calendar: .expanded)
+        expiryPreview(expiresAt: Date().addingTimeInterval(86_400 * 12))
             .preferredColorScheme(.dark)
     }
 
     #Preview("Expired") {
-        expiryPreview(expiresAt: Date().addingTimeInterval(-86_400 * 9), calendar: .expanded)
+        expiryPreview(expiresAt: Date().addingTimeInterval(-86_400 * 9))
     }
 
     #Preview("Past date error") {

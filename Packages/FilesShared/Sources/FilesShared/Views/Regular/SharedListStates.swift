@@ -23,6 +23,7 @@ extension View {
                 guide: segment.guide,
                 failureDetails: store.failureDetails,
                 onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+                onClearSearch: { store.send(.searchQueryChanged("")) },
                 onRetry: { store.send(.refreshRequested) }
             )
         }

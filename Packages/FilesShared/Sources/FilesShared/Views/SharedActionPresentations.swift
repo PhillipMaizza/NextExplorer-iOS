@@ -43,7 +43,9 @@ struct SharedActionPresentations: ViewModifier {
             .dsAlert(isPresented: deleteConfirmationBinding) {
                 DSAlertSheet(
                     icon: .delete,
-                    title: L10n.Shared.deleteTitle,
+                    title: L10n.Shared.deleteNamedTitle(
+                        store.deleteConfirmationShare?.trimmedLabel ?? store.deleteConfirmationShare?.displayName ?? ""
+                    ),
                     message: L10n.Shared.deleteMessage,
                     confirmTitle: L10n.Common.delete,
                     role: .destructive,

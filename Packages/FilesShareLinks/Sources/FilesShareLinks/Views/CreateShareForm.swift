@@ -12,7 +12,7 @@
         var body: some View {
             ScrollViewReader { proxy in
                 DSGroupedList {
-                    if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
+                    if let errorMessage = store.usersPhase.errorMessage {
                         Section { DSNote(errorMessage, kind: .error).clearRow() }
                     }
                     labelSection
@@ -38,12 +38,13 @@
 
         private var labelSection: some View {
             Section {
-                TextField(
+                DSTextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
                     prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
-                .type(.body2(.regular), style: .primaryOnSurface)
+                .environment(\.hasOuterFieldLabel, true)
+                .clearRow()
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.createButtonTapped) }
                 .submitLabel(.done)
@@ -96,21 +97,20 @@
                     isOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged)
                 )
                 if store.isPasswordEnabled {
-                    SecureField(
+                    DSSecureField(
                         L10n.Common.password,
                         text: $store.password.sending(\.passwordChanged),
-                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText),
+                        error: store.fieldError == .passwordRequired
+                            ? EditShareFeature.FieldError.passwordRequired.message
+                            : nil
                     )
-                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .environment(\.hasOuterFieldLabel, true)
                     .textContentType(.newPassword)
                     .onSubmit { store.send(.createButtonTapped) }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)
-            } footer: {
-                if let error = store.fieldError, error == .passwordRequired {
-                    DSNote(error.message, kind: .error)
-                }
             }
         }
 
@@ -122,7 +122,7 @@
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     DatePicker(
-                        L10n.CreateShare.fieldExpires,
+                        L10n.CreateShare.fieldDate,
                         selection: $store.expiresAt.sending(\.expiresAtChanged),
                         in: Date()...,
                         displayedComponents: [.date, .hourAndMinute]

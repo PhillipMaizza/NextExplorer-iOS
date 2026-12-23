@@ -28,20 +28,6 @@ struct SharedShareList: View {
     var body: some View {
         DSGroupedList {
             Section {
-                SharedDetailHero(
-                    share: item.shares[0],
-                    iconName: item.name,
-                    title: item.title,
-                    subtitle: subtitle,
-                    serverURL: store.serverURL,
-                    isByMe: true,
-                    isExpired: item.isExpired,
-                    onClose: { store.send(.detailDismissed) }
-                )
-                .clearRow()
-            }
-
-            Section {
                 ForEach(item.shares) { share in
                     NavigationLink(value: share.id) {
                         SharedShareListRow(
@@ -54,12 +40,21 @@ struct SharedShareList: View {
                     .disabled(store.deletingIDs.contains(share.id))
                 }
             } header: {
-                DSFieldLabel(L10n.Shared.shareCount(item.shares.count))
-            }
-
-            Section {
-                DSNote(L10n.Shared.listFooter, kind: .info)
-                    .clearRow()
+                VStack(alignment: .leading, spacing: .space24) {
+                    SharedDetailHero(
+                        share: item.shares[0],
+                        iconName: item.name,
+                        title: item.title,
+                        subtitle: subtitle,
+                        serverURL: store.serverURL,
+                        isByMe: true,
+                        isExpired: item.isExpired,
+                        onClose: { store.send(.detailDismissed) }
+                    )
+                    .padding(.horizontal, -SharedSheetMetrics.headerInset)
+                    DSFieldLabel(L10n.Shared.shareCount(item.shares.count))
+                }
+                .textCase(nil)
             }
         }
         .sharedSheetList()
@@ -143,17 +138,17 @@ private struct SharedShareListRow: View {
         share.trimmedLabel ?? share.sharingType.listTitle
     }
 
-    /// "5 people · can edit · password · never expires", joined through the localized step.
     private var status: String {
         let audience = share.sharingType.statusAudience(
             people: L10n.Shared.peopleCount(share.permittedUserIds?.count ?? 0)
         )
-        var parts = [audience, share.accessMode.shareLabel]
-        if share.hasPassword {
-            parts.append(L10n.Shared.statusPassword)
-        }
-        parts.append(expiry)
-        return parts.dropFirst().reduce(parts[0]) { L10n.Shared.statusStep($0, $1) }
+        return Self.line([audience, share.accessMode.shareLabel])
+            + "\n" + Self.line(share.hasPassword ? [L10n.Shared.statusPassword, expiry] : [expiry])
+    }
+
+    private static func line(_ parts: [String]) -> String {
+        let text = parts.formatted(.list(type: .and, width: .narrow))
+        return text.prefix(1).localizedUppercase + text.dropFirst()
     }
 
     private var expiry: String {
