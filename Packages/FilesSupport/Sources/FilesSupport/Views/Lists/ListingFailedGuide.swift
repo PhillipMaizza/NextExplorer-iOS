@@ -105,6 +105,10 @@ public struct ListingFailedGuide: View {
         #endif
     }
 
+    private var guideTextAlignment: TextAlignment {
+        columnAlignment == .center ? .center : .leading
+    }
+
     private func column(isCard: Bool) -> some View {
         VStack(alignment: columnAlignment, spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
@@ -137,7 +141,7 @@ public struct ListingFailedGuide: View {
                 #endif
             }
         }
-        .multilineTextAlignment(columnAlignment == .center ? .center : .leading)
+        .multilineTextAlignment(guideTextAlignment)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: isCard ? nil : Metrics.maxWidth)
         .padding(.horizontal, isCard ? .zero : .space32)
@@ -153,9 +157,13 @@ public struct ListingFailedGuide: View {
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
             Text(variant.body)
                 .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
+                .multilineTextAlignment(isCard && variant.hasChecks ? .leading : guideTextAlignment)
                 .frame(
-                    maxWidth: isCard ? nil : Metrics.bodyMaxWidth,
-                    alignment: Alignment(horizontal: columnAlignment, vertical: .center)
+                    maxWidth: isCard ? (variant.hasChecks ? .infinity : nil) : Metrics.bodyMaxWidth,
+                    alignment: Alignment(
+                        horizontal: isCard && variant.hasChecks ? .leading : columnAlignment,
+                        vertical: .center
+                    )
                 )
             if variant.hasChecks {
                 checkList(isCard: isCard)
@@ -252,6 +260,7 @@ public struct ListingFailedGuide: View {
             }
         }
         .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .primaryOnSurface)
+        .multilineTextAlignment(.leading)
     }
 
     @ViewBuilder
