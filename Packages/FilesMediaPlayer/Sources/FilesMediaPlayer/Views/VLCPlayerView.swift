@@ -97,17 +97,7 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
                 .ignoresSafeArea()
 
             if controller.status == .failed || stage.isBlockedByClientCertificate {
-                DSNote(
-                    stage.isBlockedByClientCertificate
-                        ? L10n.Media.clientCertificateUnsupported
-                        : L10n.Archive.openFailed,
-                    kind: .error,
-                    actionTitle: onDownload == nil ? nil : L10n.UnsupportedPreview.downloadInstead,
-                    actionStyle: .link,
-                    action: { onDownload?() }
-                )
-                .padding(.horizontal, .space16)
-                .environment(\.colorScheme, .dark)
+                failure
             } else {
                 VLCPlaybackControls(controller: controller) { audioTile }
                     .opacity(stage.areControlsVisible || hasAudioTile ? 1 : 0)
@@ -120,12 +110,39 @@ public struct VLCPlayerView<Artwork: View, Chrome: View>: View {
         }
     }
 
+    private var failureWidth: CGFloat {
+        320
+    }
+
+    private var failure: some View {
+        VStack(spacing: .space16) {
+            DSNote(
+                stage.isBlockedByClientCertificate
+                    ? L10n.Media.clientCertificateUnsupported
+                    : L10n.Archive.openFailed,
+                kind: .error
+            )
+            VStack(spacing: .space8) {
+                if !stage.isBlockedByClientCertificate {
+                    Button(L10n.Common.retry) {
+                        controller.stop()
+                        controller.start(url: url, cookies: cookies)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
+                }
+                if let onDownload {
+                    Button(L10n.UnsupportedPreview.downloadInstead, action: onDownload)
+                        .buttonStyle(.ds(.secondary, width: .full))
+                }
+            }
+        }
+        .frame(maxWidth: failureWidth)
+        .padding(.horizontal, .space16)
+        .environment(\.colorScheme, .dark)
+    }
+
     private var hasAudioTile: Bool {
-        #if os(macOS)
-            isAudio
-        #else
-            false
-        #endif
+        isAudio
     }
 
     @ViewBuilder

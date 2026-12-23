@@ -34,6 +34,9 @@ public struct FileGalleryView: View {
     /// cover will actually dismiss back to, not the one first tapped.
     private let onCurrentItemChange: (FileItem) -> Void
 
+    #if os(iOS)
+        @Environment(\.screen) private var screen
+    #endif
     @State private var selection: String
     /// The pages on screen: `items`, taken over together with the selection in one update. A page
     /// `TabView` whose selected page vanishes jumps to its first page on its own, so a deleted or
@@ -92,6 +95,18 @@ public struct FileGalleryView: View {
 
     private var currentItem: FileItem? {
         pages.first { $0.id == selection }
+    }
+
+    private var isOnBlack: Bool {
+        #if os(iOS)
+            guard !screen.usesPadDesign, let currentItem else { return false }
+            return switch PreviewKind(currentItem) {
+            case .image, .media: true
+            case .document, .archive, .text, .unsupported: false
+            }
+        #else
+            false
+        #endif
     }
 
     private var currentName: String {
@@ -238,7 +253,7 @@ public struct FileGalleryView: View {
                     onEdit: currentItem.map { PreviewKind($0) == .text } == true
                         ? currentItemAction(actions.onEdit)
                         : nil,
-                    hasFrostedBars: true,
+                    hasFrostedBars: !isOnBlack,
                     hasBottomBar: false,
                     file: currentItem,
                     onClose: onDismiss
@@ -247,6 +262,9 @@ public struct FileGalleryView: View {
                 .hidesBottomBar(areControlsHidden)
                 .statusBarHidden(areControlsHidden)
         }
+        #if os(iOS)
+        .preferredColorScheme(isOnBlack ? .dark : nil)
+        #endif
         .onAppear { OrientationLock.shared.unlock() }
         .onDisappear { OrientationLock.shared.lock() }
     }

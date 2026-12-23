@@ -58,14 +58,14 @@ public struct FileInfoSheet<Footer: View>: View {
 
     private var content: some View {
         VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-            DSSheetHeader(
-                icon: item.typeIcon,
+            DSItemSheetHeader(
                 title: item.name,
-                titleLineLimit: nil,
+                subtitle: InspectorLocation.trail(parent: item.path),
                 closeAccessibilityLabel: L10n.Common.close,
-                leading: AnyView(FileTile(item: item, serverURL: serverURL, size: EmptyGuideTile.cardSize)),
                 onClose: onDismiss
-            )
+            ) {
+                FileTile(item: item, serverURL: serverURL, size: EmptyGuideTile.cardSize)
+            }
 
             if let errorMessage {
                 DSNote(

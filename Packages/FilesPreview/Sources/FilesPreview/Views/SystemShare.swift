@@ -104,6 +104,7 @@ struct SystemShareButton: View {
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
             .accessibilityValue(model.phase.accessibilityValue)
             .systemShareSheet(model)
+            .systemShareFailureToast(model)
             .onDisappear { model.cancel() }
             .onChange(of: source.fileID) { model.cancel() }
         #endif
@@ -125,6 +126,12 @@ struct IdentifiedURL: Identifiable {
                     .systemSharePresentation()
                     .accessibilityIdentifier(AccessibilityIdentifiers.Share.sheet)
             }
+        }
+
+        func systemShareFailureToast(_ model: SystemShareModel) -> some View {
+            dsToast(.presented(model.hasFailed ? .failure(L10n.PreviewToolbar.shareFailed) : nil) {
+                model.clearFailure()
+            })
         }
 
         public func keptFilesShareSheet(

@@ -1,5 +1,6 @@
 #if os(iOS)
     import DesignSystem
+    import FilesSupport
     import Localization
     import PDFKit
     import SwiftUI
@@ -13,18 +14,23 @@
         let isRejected: Bool
         let onSubmit: (String) -> Void
         @State private var password = ""
+        @FocusState private var isFocused: Bool
 
         var body: some View {
-            EmptyGuide(title: L10n.Gallery.passwordProtected) {
+            EmptyGuide(title: L10n.Browse.archivePasswordTitle) {
                 EmptyGuideTile(icon: IconKit.lock)
             } detail: {
+                GuideBody(L10n.Gallery.passwordProtected)
                 VStack(alignment: .leading, spacing: .space16) {
-                    DSSecureField(
-                        L10n.Gallery.passwordPlaceholder,
-                        text: $password,
-                        prompt: Text(L10n.Gallery.passwordPlaceholder),
-                        error: isRejected ? L10n.Gallery.passwordInvalid : nil
-                    )
+                    DSFieldSection(L10n.Common.password) {
+                        DSSecureField(
+                            L10n.Common.password,
+                            text: $password,
+                            error: isRejected ? L10n.Gallery.passwordInvalid : nil
+                        )
+                        .focused($isFocused)
+                        .onAppear { isFocused = true }
+                    }
                     .submitLabel(.go)
                     .onSubmit(submit)
                     Button(L10n.Browse.open, action: submit)

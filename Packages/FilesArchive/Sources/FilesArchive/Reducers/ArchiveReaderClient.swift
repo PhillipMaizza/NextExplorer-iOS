@@ -40,7 +40,13 @@ extension ArchiveReaderClient: DependencyKey {
             guard let first = components.first.map(String.init) else { continue }
             let path = prefix + first
             if components.count == 1, !entry.isDirectory {
-                files.append(ArchiveListingEntry(path: path, name: first, isDirectory: false, size: Int64(entry.size)))
+                files.append(ArchiveListingEntry(
+                    path: path,
+                    name: first,
+                    isDirectory: false,
+                    size: Int64(entry.size),
+                    dateModified: entry.dateModified
+                ))
             } else if folders[first] == nil {
                 folders[first] = ArchiveListingEntry(path: path, name: first, isDirectory: true, size: nil)
             }

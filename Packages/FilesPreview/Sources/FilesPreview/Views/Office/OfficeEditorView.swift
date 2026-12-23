@@ -57,7 +57,7 @@ public struct OfficeEditorView: View {
                 OfficeWebView(launch: launch) { store.send(.editor($0)) }
                     .ignoresSafeArea(edges: .bottom)
             } else if let message = store.phase.errorMessage {
-                EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                EmptyGuide(title: L10n.OfficeEditor.openFailedTitle, isEmbedded: true) {
                     EmptyGuideTile(icon: IconKit.error, tone: .negative)
                 } detail: {
                     GuideBody(message)

@@ -88,7 +88,9 @@ private struct PreviewChrome: ViewModifier {
     let onClose: () -> Void
     /// Share started from the title menu, whose item is gone the moment it is tapped.
     @State private var shareModel = SystemShareModel()
-    @State private var shareFailureToast: DSToastMessage?
+    #if os(iOS)
+        @Environment(\.screen) private var screen
+    #endif
 
     private var offlineAction: PreviewOfflineAction? {
         offline ?? environmentOffline
@@ -135,7 +137,7 @@ private struct PreviewChrome: ViewModifier {
             content
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
-                .modifier(PreviewSubtitle(text: subtitle))
+                .modifier(PreviewSubtitle(text: screen.usesPadDesign ? subtitle : nil))
                 .toolbarBackground(
                     file?.isPreviewedOnAppBackground == true
                         ? AnyShapeStyle(Color.backgroundPrimary)
@@ -146,19 +148,16 @@ private struct PreviewChrome: ViewModifier {
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .hidden, for: .navigationBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .automatic, for: .bottomBar)
                 .toolbarTitleMenu {
-                    fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
+                    if screen.usesPadDesign {
+                        fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
+                    }
                 }
                 .tint(Color.primaryDS)
                 .toolbar { navigationToolbar }
                 .systemShareSheet(shareModel)
+                .systemShareFailureToast(shareModel)
                 .onDisappear { shareModel.cancel() }
                 .onChange(of: shareSource.fileID) { shareModel.cancel() }
-                .onChange(of: shareModel.hasFailed) { _, hasFailed in
-                    guard hasFailed else { return }
-                    shareFailureToast = .failure(L10n.OpenWith.failed)
-                    shareModel.clearFailure()
-                }
-                .dsToast($shareFailureToast)
         #endif
     }
 
@@ -168,6 +167,16 @@ private struct PreviewChrome: ViewModifier {
             ToolbarItem(placement: .topBarLeading) {
                 Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
                     .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
+            }
+            if !screen.usesPadDesign {
+                ToolbarItem(placement: .principal) {
+                    Menu {
+                        fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
+                    } label: {
+                        PhoneTitle(title: title ?? "", subtitle: subtitle)
+                    }
+                    .tint(Color.primaryDS)
+                }
             }
             if let onEdit {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -308,6 +317,31 @@ private struct PreviewChrome: ViewModifier {
 }
 
 #if os(iOS)
+    private struct PhoneTitle: View {
+        let title: String
+        let subtitle: String?
+
+        var body: some View {
+            HStack(spacing: .space4) {
+                VStack(spacing: .zero) {
+                    Text(title)
+                        .type(.body2(.semibold), style: .primaryOnSurface)
+                        .truncationMode(.middle)
+                    if let subtitle {
+                        Text(subtitle).type(.caption(.regular), style: .secondary)
+                    }
+                }
+                .lineLimit(1)
+                IconKit.chevronDown
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: .iconXSmall, height: .iconXSmall)
+                    .foregroundStyle(Color.secondaryDS)
+                    .accessibilityHidden(true)
+            }
+        }
+    }
+
     private struct PreviewSubtitle: ViewModifier {
         let text: String?
 

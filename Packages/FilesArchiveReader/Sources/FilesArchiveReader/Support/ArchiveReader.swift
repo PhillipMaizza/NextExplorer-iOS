@@ -10,6 +10,7 @@ public struct ArchiveEntry: Sendable {
     public let path: String
     public let isDirectory: Bool
     public let size: UInt64
+    public let dateModified: Date?
 }
 
 public enum ArchiveReaderError: Error {
@@ -48,11 +49,21 @@ public final class ArchiveSource: @unchecked Sendable {
             switch kind {
             case let .zip(archive):
                 archive.map { entry in
-                    ArchiveEntry(path: entry.path, isDirectory: entry.type == .directory, size: entry.uncompressedSize)
+                    ArchiveEntry(
+                        path: entry.path,
+                        isDirectory: entry.type == .directory,
+                        size: entry.uncompressedSize,
+                        dateModified: entry.fileAttributes[.modificationDate] as? Date
+                    )
                 }
             case .rar:
                 try rarEntries().map { entry in
-                    ArchiveEntry(path: entry.fileName, isDirectory: entry.directory, size: entry.uncompressedSize)
+                    ArchiveEntry(
+                        path: entry.fileName,
+                        isDirectory: entry.directory,
+                        size: entry.uncompressedSize,
+                        dateModified: entry.modified
+                    )
                 }
             }
         }

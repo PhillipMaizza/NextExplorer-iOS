@@ -34,7 +34,7 @@ struct HTMLRenderedView: View {
     }
 
     private var request: HTMLPageFeature.Request {
-        .init(cacheKey: cacheKey, html: html, resolveAsset: resolveAsset)
+        .init(cacheKey: cacheKey, html: HTMLViewport.added(to: html), resolveAsset: resolveAsset)
     }
 }
 

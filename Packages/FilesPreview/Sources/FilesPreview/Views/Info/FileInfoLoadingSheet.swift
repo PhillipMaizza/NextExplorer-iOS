@@ -29,11 +29,30 @@ public struct FileInfoLoadingSheet: View {
     }
 
     public var body: some View {
-        FileInfoSheet(item: item, metadata: nil, errorMessage: nil, serverURL: serverURL, onDismiss: onDismiss) {
+        FileInfoSheet(
+            item: item,
+            metadata: FileMetadata(known: item),
+            errorMessage: nil,
+            serverURL: serverURL,
+            onDismiss: onDismiss
+        ) {
             DSSpinner()
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, Constants.progressVerticalPadding)
         }
+    }
+}
+
+private extension FileMetadata {
+    init(known item: FileItem) {
+        self.init(
+            path: item.id,
+            name: item.name,
+            kind: item.kind,
+            size: item.size,
+            dateModified: item.dateModified,
+            dateCreated: FileItem.unknownDate
+        )
     }
 }
 

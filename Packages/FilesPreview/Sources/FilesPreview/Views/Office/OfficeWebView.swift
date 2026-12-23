@@ -26,6 +26,9 @@ struct OfficeWebView {
         webView.navigationDelegate = coordinator
         webView.uiDelegate = coordinator
         #if os(iOS)
+            webView.isOpaque = false
+            webView.backgroundColor = .clear
+            webView.scrollView.backgroundColor = .clear
             webView.scrollView.bounces = false
             webView.scrollView.contentInsetAdjustmentBehavior = .never
         #endif
