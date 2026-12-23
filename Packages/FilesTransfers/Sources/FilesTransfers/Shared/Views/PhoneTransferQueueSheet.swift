@@ -126,7 +126,7 @@
                             Text(summary)
                                 .type(.body3(.regular), style: .secondary)
                                 .monospacedDigit()
-                                .frame(maxWidth: .infinity, alignment: .trailing)
+                                .frame(maxWidth: .infinity)
                         }
                     }
                 }

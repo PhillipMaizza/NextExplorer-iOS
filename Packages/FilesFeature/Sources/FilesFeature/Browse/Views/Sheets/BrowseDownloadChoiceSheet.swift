@@ -94,7 +94,8 @@
                         onClose: onCancel
                     )
                     options
-                        .dsCard()
+                        .padding(.horizontal, .space16)
+                        .dsCard(padding: .zero)
                     VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                         DSFieldLabel(L10n.Browse.downloadSaveTo)
                             .accessibilityAddTraits(.isHeader)
