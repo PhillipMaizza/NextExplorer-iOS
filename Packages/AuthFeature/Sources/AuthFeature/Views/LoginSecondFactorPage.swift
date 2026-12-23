@@ -97,9 +97,18 @@ struct LoginSecondFactorPage: View {
                     LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
                         .transition(.dsSlide(from: .bottom))
                 }
+                if secondFactor.codeMode == .recovery {
+                    lostCodesNote
+                }
             }
         #endif
     }
+
+    #if os(iOS)
+        private var lostCodesNote: some View {
+            DSNote(L10n.Login.lostCodesHint, kind: .info)
+        }
+    #endif
 
     private var pageInsets: EdgeInsets {
         EdgeInsets(
@@ -186,8 +195,8 @@ struct LoginSecondFactorPage: View {
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
             .disabled(secondFactor.phase != .idle)
-            if secondFactor.codeMode == .recovery {
-                DSNote(L10n.Login.lostCodesHint, kind: .info)
+            if secondFactor.codeMode == .recovery, horizontalSizeClass != .compact {
+                lostCodesNote
             }
         #endif
     }

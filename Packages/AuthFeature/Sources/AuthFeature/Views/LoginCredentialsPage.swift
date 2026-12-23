@@ -315,6 +315,7 @@ struct LoginCredentialsPage: View {
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(store.passwordReveal.toggleLabel)
+                .padding(.trailing, -.space12)
             }
         }
     }
