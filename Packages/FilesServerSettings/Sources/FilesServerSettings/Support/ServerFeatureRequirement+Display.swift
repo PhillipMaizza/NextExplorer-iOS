@@ -16,3 +16,9 @@ public extension ServerFeatureRequirement {
         minimumVersion.description
     }
 }
+
+public extension [ServerFeatureRequirement] {
+    var neededVersion: String {
+        self.max { $0.minimumVersion < $1.minimumVersion }?.neededVersion ?? ""
+    }
+}

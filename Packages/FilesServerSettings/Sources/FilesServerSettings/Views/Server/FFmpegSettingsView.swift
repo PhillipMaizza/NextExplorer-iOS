@@ -26,7 +26,6 @@ public struct FFmpegSettingsView: View {
             .joined(separator: "\n\n"),
             unavailableMessage: L10n.FfmpegSettings.unavailable,
             form: store.form,
-            onRetry: { store.send(.saveButtonTapped) },
             onAppear: { store.send(.onAppear) }
         ) {
             section(
@@ -56,6 +55,7 @@ public struct FFmpegSettingsView: View {
             isSaving: store.form.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.form.errorMessage,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))

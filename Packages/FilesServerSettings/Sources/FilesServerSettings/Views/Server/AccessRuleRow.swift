@@ -1,6 +1,7 @@
 import CoreModels
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 struct AccessRuleRow: View {
@@ -18,6 +19,7 @@ struct AccessRuleRow: View {
                         .type(.body2(.semibold), style: .primaryOnSurface)
                         .lineLimit(2)
                         .truncationMode(.middle)
+                        .leftToRightText()
                     Text(rule.isRecursive ? L10n.AccessRules.withSubfolders : L10n.AccessRules.onlyThisFolder)
                         .type(.body3(.regular), style: .secondary)
                 }

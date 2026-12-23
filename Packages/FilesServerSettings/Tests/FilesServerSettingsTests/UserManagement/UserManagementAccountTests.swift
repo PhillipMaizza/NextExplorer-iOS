@@ -66,7 +66,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.receive(\.detail.presented.profileResponse.failure) {
             $0.detail?.running.remove(.savingProfile)
-            $0.detail?.errorMessage = TestFailure.emailInUse
+            $0.detail?.failure = .init(operation: .savingProfile, message: TestFailure.emailInUse)
         }
         #expect(store.state.detail?.editEmail == "dupe@example.com")
     }
@@ -239,7 +239,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.rolesResponse.failure) {
             $0.detail?.running.remove(.updatingRoles)
-            $0.detail?.errorMessage = TestFailure.adminRequired
+            $0.detail?.failure = .init(operation: .updatingRoles, message: TestFailure.adminRequired)
         }
     }
 
@@ -306,7 +306,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.deleteUserResponse) {
             $0.detail?.running = []
-            $0.detail?.errorMessage = "Cannot remove the last admin."
+            $0.detail?.failure = .init(operation: .removingUser, message: "Cannot remove the last admin.")
         }
         #expect(store.state.users[id: "1"] == admin)
         #expect(store.state.phase.errorMessage == nil)

@@ -22,40 +22,24 @@ public struct ThumbnailSettingsView: View {
     }
 
     public var body: some View {
-        FirstLoadGate(isLoading: store.form.isLoadingFirstTime) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                    if store.form.isUnavailable {
-                        AdminOnlyGuide(message: L10n.ThumbnailSettings.unavailable)
-                    } else if !store.form.isLoadingFirstTime {
-                        formCard
-
-                        if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
-                            DSNote(error, kind: .error)
-                        }
-                    }
-                }
-                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
-            }
+        ServerSettingsPage(
+            title: L10n.ThumbnailSettings.navigationTitle,
+            subtitle: L10n.ThumbnailSettings.subtitle,
+            unavailableMessage: L10n.ThumbnailSettings.unavailable,
+            form: store.form,
+            onAppear: { store.send(.onAppear) }
+        ) {
+            formCard
         }
-        .backgroundGradient(bottomEdge: .faded)
         .settingsSaveBar(SettingsSaveBar(
             saveTitle: L10n.ThumbnailSettings.saveButton,
             isSaving: store.form.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.form.errorMessage,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))
-        .navigationTitle(L10n.ThumbnailSettings.navigationTitle)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                InfoSheetButton(title: L10n.ThumbnailSettings.navigationTitle, message: L10n.ThumbnailSettings.subtitle)
-            }
-        }
-        .onAppear { store.send(.onAppear) }
     }
 
     private var formCard: some View {
@@ -69,7 +53,7 @@ public struct ThumbnailSettingsView: View {
                 )
             }
 
-            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+            Card {
                 numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.quality,
@@ -82,6 +66,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.quality,
                     onChange: { store.send(.qualityChanged($0)) }
                 )
+                Divider()
                 numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.maxDimension,
@@ -94,6 +79,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.size,
                     onChange: { store.send(.sizeChanged($0)) }
                 )
+                Divider()
                 numericRow(
                     NumericOption(
                         title: L10n.ThumbnailSettings.concurrency,
@@ -112,8 +98,6 @@ public struct ThumbnailSettingsView: View {
         }
     }
 
-    /// One numeric option laid out as a grouped section: a card whose first line holds the icon,
-    /// the option name, the value and the stepper, with its help text under the card.
     private struct NumericOption {
         let title: String
         let footer: String
@@ -129,29 +113,26 @@ public struct ThumbnailSettingsView: View {
         onChange: @escaping @MainActor (Int) -> Void
     ) -> some View {
         VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
-            Card {
-                LargeTextStepper(
-                    value: .forwarding(value, to: onChange),
-                    range: option.range,
-                    step: option.step
-                ) {
-                    HStack(spacing: Metrics.rowIconSpacing) {
-                        option.icon
-                            .resizable().scaledToFit()
-                            .foregroundStyle(Color.secondaryDS)
-                            .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
-                        Text(option.title).type(.body2(.regular), style: .primaryOnSurface)
-                        Spacer(minLength: Metrics.rowIconSpacing)
-                        Text(option.unit.map { "\(value) \($0)" } ?? "\(value)")
-                            .type(.body2(.semibold), style: .primaryOnSurface)
-                            .monospacedDigit()
-                            .rollingNumber(value)
-                    }
+            LargeTextStepper(
+                value: .forwarding(value, to: onChange),
+                range: option.range,
+                step: option.step
+            ) {
+                HStack(spacing: Metrics.rowIconSpacing) {
+                    option.icon
+                        .resizable().scaledToFit()
+                        .foregroundStyle(Color.secondaryDS)
+                        .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                    Text(option.title).type(.body2(.regular), style: .primaryOnSurface)
+                    Spacer(minLength: Metrics.rowIconSpacing)
+                    Text(option.unit.map { "\(value) \($0)" } ?? "\(value)")
+                        .type(.body2(.semibold), style: .primaryOnSurface)
+                        .monospacedDigit()
+                        .rollingNumber(value)
                 }
             }
             Text(option.footer)
                 .type(.body3(.regular), style: .secondary)
-                .padding(.horizontal, .space12)
         }
     }
 }

@@ -19,7 +19,7 @@ struct FilterSearchField<Filters: View>: View {
                 .submitLabel(.search)
                 .onSubmit(onSubmit)
             Button { isShowingFilters = true } label: {
-                IconKit.sliders
+                IconKit.funnel
                     .iconFrame(.iconMedium)
                     .foregroundStyle(isNarrowed ? Color.onAccent : Color.primaryDS)
                     .frame(width: .size44, height: .size44)
@@ -33,7 +33,7 @@ struct FilterSearchField<Filters: View>: View {
             DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
                 VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
                     DSSheetHeader(
-                        icon: IconKit.sliders,
+                        icon: IconKit.funnel,
                         title: L10n.Common.filters,
                         closeAccessibilityLabel: L10n.Common.close
                     ) { isShowingFilters = false }

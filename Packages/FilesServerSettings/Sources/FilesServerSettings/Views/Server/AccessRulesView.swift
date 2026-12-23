@@ -35,17 +35,8 @@ public struct AccessRulesView: View {
                             ruleList
                         }
 
-                        if !store.drafts.isEmpty {
-                            Button {
-                                store.send(.newRuleButtonTapped)
-                            } label: {
-                                DSButtonLabel(L10n.AccessRules.addRule, icon: IconKit.plus)
-                            }
-                            .buttonStyle(.ds(.secondary, width: .full))
-                        }
-
                         if let error = store.errorMessage ?? store.phase.errorMessage {
-                            DSNote(error, kind: .error)
+                            DSNote(error, kind: .error, title: L10n.Common.saveFailedTitle)
                         }
                     }
                 }
@@ -62,6 +53,12 @@ public struct AccessRulesView: View {
             if !store.drafts.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {
                     InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button { store.send(.newRuleButtonTapped) } label: {
+                        IconKit.plus.foregroundStyle(Color.primaryDS)
+                    }
+                    .accessibilityLabel(L10n.AccessRules.addRule)
                 }
             }
         }

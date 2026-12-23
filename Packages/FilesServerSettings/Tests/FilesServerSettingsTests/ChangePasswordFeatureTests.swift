@@ -240,7 +240,7 @@ struct ChangePasswordFeatureTests {
     }
 
     @Test
-    func aWrongCurrentPasswordSurfacesTheServerMessageAndKeepsTheForm() async {
+    func aWrongCurrentPasswordMarksItsFieldAndKeepsTheForm() async {
         let store = makeStore(change: {
             throw FilesClientError.serverMessage(statusCode: 401, message: "Current password is incorrect.")
         })
@@ -248,8 +248,10 @@ struct ChangePasswordFeatureTests {
 
         await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.failure) {
-            $0.phase = .failed("Current password is incorrect.")
+            $0.phase = .wrongCurrentPassword
         }
+        #expect(store.state.currentPasswordError != nil)
+        #expect(store.state.errorMessage == nil)
         #expect(store.state.currentPassword == TestAccount.rejectedPassword)
         #expect(store.state.newPassword == "the-new-one")
     }

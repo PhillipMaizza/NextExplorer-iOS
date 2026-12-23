@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
+import NXTSwiftUI
 import SampleData
 import SwiftUI
 
@@ -10,9 +11,6 @@ private enum Metrics {
     static let sectionSpacing: CGFloat = .space24
     static let contentSpacing: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space16
-    static let qrSize: CGFloat = 200
-    static let qrPadding: CGFloat = .space12
-    static let qrCornerRadius: CGFloat = .radiusCard
     static let codeColumns = 2
     static let lowRecoveryCodes = 2
     static let codeSpacing: CGFloat = .space16
@@ -22,6 +20,7 @@ private enum Metrics {
 /// Turn two factor authentication on or off for the signed in account, mirroring the web
 /// client's two factor settings.
 public struct TwoFactorView: View {
+    @Environment(\.dismiss) private var dismiss
     @Bindable var store: StoreOf<TwoFactorFeature>
 
     public init(store: StoreOf<TwoFactorFeature>) {
@@ -82,6 +81,31 @@ public struct TwoFactorView: View {
         .navigationTitle(L10n.TwoFactor.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
+        .navigationBarBackButtonHidden(store.isShowingRecoveryCodes)
+        .toolbar {
+            if store.isShowingRecoveryCodes {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { store.send(.leaveCodesButtonTapped) } label: {
+                        IconKit.back.foregroundStyle(Color.primaryDS)
+                    }
+                    .accessibilityLabel(L10n.Common.back)
+                }
+            }
+        }
+        .dsAlert(isPresented: .shown(store.leavingCodes == .asking)) {
+            DSAlertSheet(
+                icon: .warning,
+                title: L10n.TwoFactor.leaveCodesTitle,
+                message: L10n.TwoFactor.leaveCodesMessage,
+                confirmTitle: L10n.TwoFactor.leaveCodesConfirm,
+                role: .destructive,
+                onConfirm: {
+                    store.send(.recoveryCodesDoneButtonTapped)
+                    dismiss()
+                },
+                onDismiss: { store.send(.leaveCodesCancelled) }
+            )
+        }
         .task { store.send(.task) }
     }
 
@@ -89,7 +113,7 @@ public struct TwoFactorView: View {
 
     private var offSection: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            EmptyGuide(title: L10n.TwoFactor.offTitle, isEmbedded: true) {
+            EmptyGuide(title: L10n.TwoFactor.addStepTitle, isEmbedded: true) {
                 EmptyGuideTile(icon: IconKit.twoFactor)
             } detail: {
                 GuideBody(L10n.TwoFactor.offIntro)
@@ -103,12 +127,19 @@ public struct TwoFactorView: View {
 
     private func onSection(recoveryCodesLeft: Int) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+            let isLow = recoveryCodesLeft <= Metrics.lowRecoveryCodes
             DSNote(
-                L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
+                isLow ? L10n.TwoFactor.navigationTitle : L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
                 kind: .success,
-                title: L10n.TwoFactor.onTitle,
-                messageStyle: recoveryCodesLeft <= Metrics.lowRecoveryCodes ? .custom(.attention) : nil
+                title: L10n.TwoFactor.onTitle
             )
+            if isLow {
+                DSNote(
+                    L10n.TwoFactor.lowCodesHint,
+                    kind: .warning,
+                    title: L10n.TwoFactor.lowCodes(recoveryCodesLeft)
+                )
+            }
             if let prompt = store.passwordPrompt {
                 passwordPrompt(prompt)
             } else {
@@ -116,12 +147,12 @@ public struct TwoFactorView: View {
                 Button(L10n.TwoFactor.newCodesButton) {
                     store.send(.newRecoveryCodesButtonTapped)
                 }
-                .buttonStyle(.ds(.secondary, width: .full))
+                .buttonStyle(.ds(isLow ? .primary : .secondary, width: .full))
                 .formActionAlignment()
-                Button(L10n.TwoFactor.turnOffButton) {
+                Button(L10n.TwoFactor.turnOffButton, role: .destructive) {
                     store.send(.turnOffButtonTapped)
                 }
-                .buttonStyle(.ds(.destructiveText, width: .full))
+                .buttonStyle(.ds(.secondary, width: .full))
                 .formActionAlignment()
             }
         }
@@ -190,7 +221,7 @@ public struct TwoFactorView: View {
                 Text(isShown ? L10n.TwoFactor.hideQRCode : L10n.TwoFactor.showQRCode)
                     .type(.body2(.semibold), style: .primaryOnSurface)
                 Spacer()
-                DSChevron().rotationEffect(.degrees(isShown ? -90 : 90))
+                DisclosureChevron(isExpanded: isShown)
             }
             .frame(minHeight: .size44)
             .contentShape(Rectangle())
@@ -219,6 +250,7 @@ public struct TwoFactorView: View {
                             .type(.body2(.regular), style: .primaryOnSurface)
                             .monospaced()
                             .textSelection(.enabled)
+                            .leftToRightText()
                     }
                 }
             }
@@ -272,30 +304,6 @@ public struct TwoFactorView: View {
         if let message = store.errorMessage {
             DSNote(message, kind: .error)
         }
-    }
-}
-
-/// Shows a rendered QR code (PNG bytes), a spinner until the reducer has produced it.
-struct QRCodeView: View {
-    let png: Data?
-    let accessibilityLabel: String
-    var size: CGFloat = Metrics.qrSize
-
-    var body: some View {
-        Group {
-            if let image = png.flatMap(PlatformImage.init(data:)) {
-                Image(platformImage: image)
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-            } else {
-                DSSpinner()
-            }
-        }
-        .frame(width: size, height: size)
-        .padding(Metrics.qrPadding)
-        .background(RoundedRectangle(cornerRadius: Metrics.qrCornerRadius).fill(Color.white))
-        .accessibilityLabel(accessibilityLabel)
     }
 }
 

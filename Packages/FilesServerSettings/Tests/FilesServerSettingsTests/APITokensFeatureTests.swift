@@ -219,7 +219,7 @@ struct APITokensFeatureTests {
     }
 
     @Test
-    func createNeedsThePasswordButNoName() async {
+    func createNeedsANameAndThePassword() async {
         let store = makeStore()
 
         await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
@@ -229,6 +229,9 @@ struct APITokensFeatureTests {
             .send(.binding(.set(\.createPassword, TestAccount.password))) {
                 $0.createForm?.password = TestAccount.password
             }
+        #expect(!store.state.isCreateEnabled)
+
+        await store.send(.binding(.set(\.createName, "ci"))) { $0.createForm?.name = "ci" }
         #expect(store.state.isCreateEnabled)
     }
 
@@ -330,8 +333,8 @@ struct APITokensFeatureTests {
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.failure) {
             $0.isWorking = false
-            $0.errorMessage = "That password is not right."
             $0.createForm?.password = ""
+            $0.createForm?.passwordError = "That password is not right."
         }
 
         #expect(store.state.createForm?.name == "ci")

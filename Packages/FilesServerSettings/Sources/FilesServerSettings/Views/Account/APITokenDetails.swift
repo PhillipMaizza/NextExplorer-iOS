@@ -36,7 +36,7 @@ struct APITokenDetails: View {
                     Divider()
                     row(L10n.ApiTokens.fieldCreated, token.createdValue)
                     Divider()
-                    row(L10n.ApiTokens.fieldLastUsed, token.lastUsedValue)
+                    row(L10n.ApiTokens.fieldLastUsed, token.lastUsedOrigin)
                 }
             }
             .padding(.space24)
@@ -46,10 +46,8 @@ struct APITokenDetails: View {
                     Button(L10n.ApiTokens.renameAction, action: onRename)
                         .buttonStyle(.ds(.secondary, width: .full))
                         .disabled(isWorking)
-                    Button(L10n.ApiTokens.revokeAction, action: onRevoke)
-                        .buttonStyle(.ds(.destructiveText, width: .full, isLoading: isWorking))
-                    Button(L10n.Common.close, action: onClose)
-                        .buttonStyle(.ds(.ghost, width: .full))
+                    Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
+                        .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking))
                 }
             }
         }

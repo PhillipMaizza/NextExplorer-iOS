@@ -49,6 +49,14 @@ public struct AccountSecurityFeature {
             shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
         }
 
+        public var isPasswordRowLoading: Bool {
+            localSignInStatus == .unknown
+        }
+
+        public var isTwoFactorRowLoading: Bool {
+            localSignInStatus == .unknown || (shouldShowPasswordRow && passwordStatus == .unknown)
+        }
+
         public var clientCertificateName: String? {
             guard case let .installed(summary) = clientCertificateStatus else { return nil }
             return summary.subject

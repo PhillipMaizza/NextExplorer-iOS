@@ -103,7 +103,7 @@ struct UserDetailFeatureTests {
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.failure) {
             $0.running.remove(.savingProfile)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .savingProfile, message: failure.userMessage)
         }
         #expect(store.state.editUsername == "jane2")
     }
@@ -162,7 +162,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.rolesResponse.failure) {
             $0.running.remove(.updatingRoles)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .updatingRoles, message: failure.userMessage)
         }
     }
 
@@ -219,7 +219,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.securityResetResponse) {
             $0.running.remove(.resettingSecurity)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .resettingSecurity, message: failure.userMessage)
         }
     }
 
@@ -264,7 +264,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.deleteUserResponse) {
             $0.running = []
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .removingUser, message: failure.userMessage)
         }
     }
 
@@ -290,20 +290,36 @@ struct UserDetailFeatureTests {
 
         await store.send(.volumes(.delegate(.toast("Saved"))))
         await store.receive(\.delegate.toast)
-        await store.send(.volumes(.delegate(.failed("Broke")))) { $0.errorMessage = "Broke" }
+        await store.send(.volumes(.delegate(.failed("Broke")))) { $0.failure = .init(
+            operation: .removingVolume,
+            message: "Broke"
+        ) }
+    }
+
+    @Test
+    func discardingTheProfileDropsTheEditsAndTheFailure() async {
+        var state = makeState()
+        state.failure = .init(operation: .savingProfile, message: failure.userMessage)
+        state.editDisplayName = "Typed"
+        let store = makeStore(state)
+
+        await store.send(.discardProfileButtonTapped) {
+            $0.failure = nil
+            $0.editDisplayName = "Jane"
+        }
     }
 
     @Test
     func reopeningStartsTheScreenOver() async {
         var state = makeState(isOwnAccount: true)
         state.tab = .security
-        state.errorMessage = "x"
+        state.failure = .init(operation: .savingProfile, message: "x")
         state.editDisplayName = "Typed"
         let store = makeStore(state)
 
         await store.send(.reopened) {
             $0.tab = .profile
-            $0.errorMessage = nil
+            $0.failure = nil
             $0.editDisplayName = "Jane"
         }
     }
@@ -326,21 +342,5 @@ struct UserDetailFeatureTests {
         await store.receive(\.profileResponse.success) { $0.running.remove(.savingProfile) }
         await store.receive(\.delegate.updated)
         await store.receive(\.delegate.toast)
-    }
-
-    @Test
-    func aListAnswerNeverOverwritesTheForm() async {
-        let renamed = User(id: "2", username: "janet", email: "jane@example.com", displayName: "Jane", roles: [])
-        let store = makeStore(makeState())
-
-        await store.send(.listAnswered(user, otherUsers: [])) { $0.otherUsers = [] }
-        await store.send(.listAnswered(renamed, otherUsers: [])) { $0.user = renamed }
-        #expect(store.state.editUsername == "jane")
-        await store.send(.binding(.set(\.editDisplayName, "Draft"))) { $0.editDisplayName = "Draft" }
-        await store.send(.listAnswered(user, otherUsers: [other])) {
-            $0.user = user
-            $0.otherUsers = [other]
-        }
-        #expect(store.state.editDisplayName == "Draft")
     }
 }

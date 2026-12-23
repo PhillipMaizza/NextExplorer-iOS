@@ -14,7 +14,7 @@ struct ActivityRecordingPage: View {
             subtitle: L10n.ActivityLog.subtitle,
             unavailableMessage: L10n.ActivityLog.unavailable,
             isUnavailable: store.isUnavailable,
-            errorMessage: store.bannerError,
+            errorMessage: nil,
             isLoadingFirstTime: false,
             isBusy: store.isSavingSettings,
             onAppear: {}
@@ -26,6 +26,7 @@ struct ActivityRecordingPage: View {
             isSaving: store.isSavingSettings,
             isSaveEnabled: store.isSaveSettingsEnabled,
             isDirty: store.isSettingsDirty,
+            errorMessage: store.settingsError,
             onSave: { store.send(.saveSettingsButtonTapped) },
             onDiscard: { store.send(.discardSettingsButtonTapped) }
         ))

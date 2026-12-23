@@ -45,12 +45,10 @@ struct ServerSettingsPage<Content: View>: View {
     /// A failure that leaves the loaded page usable, such as a save that was refused.
     let errorMessage: String?
     var errorTitle = L10n.Common.saveFailedTitle
-    var showsErrorInInfo = false
     let isLoadingFirstTime: Bool
     /// A save is under way. The form is held still so what the admin typed is not overwritten by
     /// the server's answer.
     var isBusy = false
-    var onRetry: (() -> Void)?
     var onRefresh: (() -> Void)?
     var isRefreshing = false
     let onAppear: () -> Void
@@ -74,9 +72,7 @@ struct ServerSettingsPage<Content: View>: View {
                 }
                 InfoSheetButton(
                     title: title,
-                    message: showsErrorInInfo
-                        ? [subtitle, errorMessage].compactMap { $0 }.joined(separator: "\n\n")
-                        : subtitle
+                    message: subtitle
                 )
             }
         }
@@ -97,14 +93,11 @@ struct ServerSettingsPage<Content: View>: View {
                             .padding(.top, .space4)
                     }
                 } else {
-                    if let errorMessage, !showsErrorInInfo {
+                    if let errorMessage {
                         DSNote(
                             errorMessage,
                             kind: .error,
-                            title: errorTitle,
-                            actionTitle: onRetry == nil ? nil : L10n.Common.retry,
-                            actionStyle: .link,
-                            action: { onRetry?() }
+                            title: errorTitle
                         )
                     }
                     content
@@ -133,7 +126,7 @@ enum ChoiceIndicator {
 }
 
 /// A row with its title on the left and a selection indicator on the right, laid out like the sort
-/// sheet's rows. The selected row's title is semibold.
+/// sheet's rows.
 struct ChoiceRow: View {
     let title: String
     var subtitle: String?
@@ -152,8 +145,8 @@ struct ChoiceRow: View {
                     Text(title)
                         .type(
                             isMonospaced
-                                ? .body3(isSelected ? .semibold : .regular)
-                                : .body2(isSelected ? .semibold : .regular),
+                                ? .body3(.regular)
+                                : .body2(.regular),
                             style: .primaryOnSurface
                         )
                         .monospaced(isMonospaced)

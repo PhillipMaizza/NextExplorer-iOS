@@ -352,4 +352,15 @@ struct TwoFactorFeatureTests {
     }
 
     // MARK: Password prompt
+
+    @Test
+    func leavingTheRecoveryCodesAsksFirst() async {
+        let store = makeStore(phase: .showingRecoveryCodes(codes))
+
+        await store.send(.leaveCodesButtonTapped) { $0.leavingCodes = .asking }
+        await store.send(.leaveCodesCancelled) { $0.leavingCodes = .notAsked }
+        #expect(store.state.isShowingRecoveryCodes)
+
+        await makeStore(phase: .off).send(.leaveCodesButtonTapped)
+    }
 }

@@ -31,6 +31,10 @@ public struct AccessRuleEditorFeature {
             original == nil
         }
 
+        var isDirty: Bool {
+            rule != original ?? Self(newRuleID: rule.id).rule
+        }
+
         var isSaving: Bool {
             phase == .saving
         }

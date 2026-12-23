@@ -107,7 +107,7 @@ public struct VersionedFilesView: View {
     @ViewBuilder
     private var filesList: some View {
         if store.files.isEmpty, store.phase == .loaded {
-            DSNote(L10n.VersionedFiles.none, kind: .warning)
+            DSNote(L10n.VersionedFiles.none, kind: .info)
         }
         ForEach(store.files) { file in
             fileCard(file)
@@ -120,18 +120,10 @@ public struct VersionedFilesView: View {
                 HStack(alignment: .top, spacing: ServerSettingsMetrics.rowSpacing) {
                     VStack(alignment: .leading, spacing: .space4) {
                         Text(file.name).type(.body2(.semibold), style: .primaryOnSurface)
-                        if !file.folder.isEmpty {
-                            Text(file.folder).type(.body3(.regular), style: .secondary).monospaced()
-                        }
-                        Text(VersionedFileWords.zone(file.zone)).type(.body3(.regular), style: .secondary)
-                        Text(VersionedFileWords.state(file.state)).type(
-                            .body3(.semibold),
-                            style: file.state.textStyle
-                        )
-                        Text(L10n.VersionedFiles.rowSummary(file.versions, ServerSettingsFormat.bytes(file.bytes)))
-                            .type(.body3(.regular), style: .tertiary)
-                        if let newest = ServerSettingsFormat.dateAndTime(iso: file.newest) {
-                            Text(L10n.VersionedFiles.newest(newest)).type(.body3(.regular), style: .tertiary)
+                        Text(VersionedFileWords.location(file)).type(.body3(.regular), style: .secondary)
+                        Text(VersionedFileWords.summary(file)).type(.body3(.regular), style: .secondary)
+                        if file.state != .live {
+                            DSChip(text: VersionedFileWords.state(file.state), tone: file.state.tone, size: .small)
                         }
                     }
                     Spacer(minLength: ServerSettingsMetrics.rowSpacing)
@@ -147,7 +139,7 @@ public struct VersionedFilesView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityAddTraits(store.expanded.contains(file.id) ? .isSelected : [])
+            .accessibilityValue(store.expanded.contains(file.id) ? L10n.Common.expanded : L10n.Common.collapsed)
 
             if store.expanded.contains(file.id) {
                 detail(file)
@@ -326,7 +318,7 @@ extension View {
         case let .all(fileID):
             L10n.VersionedFiles.confirmAllTitle(store.files.first { $0.id == fileID }?.name ?? "")
         case let .selected(_, versionIDs):
-            L10n.VersionedFiles.confirmSomeTitle(versionIDs.count)
+            L10n.VersionedFiles.confirmDeleteCount(versionIDs.count)
         case .none:
             ""
         }

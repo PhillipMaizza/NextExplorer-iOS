@@ -2,6 +2,8 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import Localization
+import NetworkClient
 
 /// The signed in user changing their own local password via `POST /api/auth/password`,
 /// mirroring the web client's `SettingsPassword.vue`. Reached from a row next to Sign Out.
@@ -35,6 +37,7 @@ public struct ChangePasswordFeature {
         case submitting
         case succeeded
         case failed(String)
+        case wrongCurrentPassword
     }
 
     @ObservableState
@@ -64,6 +67,10 @@ public struct ChangePasswordFeature {
                 return message
             }
             return nil
+        }
+
+        var currentPasswordError: String? {
+            phase == .wrongCurrentPassword ? L10n.ChangePassword.wrongCurrent : nil
         }
 
         /// Shown once the field has content. An empty field is "not filled in yet", not wrong.
@@ -151,7 +158,9 @@ public struct ChangePasswordFeature {
                 return .send(.delegate(state.mode == .add ? .passwordAdded : .passwordChanged))
 
             case let .response(.failure(error)):
-                state.phase = .failed(error.userMessage)
+                state.phase = state.mode == .change && error.statusCode == HTTPStatus.unauthorized.rawValue
+                    ? .wrongCurrentPassword
+                    : .failed(error.userMessage)
                 return .none
 
             case .delegate:

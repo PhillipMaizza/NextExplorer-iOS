@@ -9,6 +9,18 @@ enum VersionedFileWords {
         return zone.kind.label(name: zone.name, ownerName: zone.ownerName)
     }
 
+    static func location(_ file: VersionedFile) -> String {
+        file.folder.isEmpty ? zone(file.zone) : zone(file.zone) + "/" + file.folder
+    }
+
+    static func summary(_ file: VersionedFile) -> String {
+        ServerSettingsMetrics.joined([
+            L10n.VersionedFiles.versionCount(file.versions),
+            ServerSettingsFormat.bytes(file.bytes),
+            ServerSettingsFormat.dateAndTime(iso: file.newest),
+        ].compactMap(\.self))
+    }
+
     static func state(_ state: VersionedFileState?) -> String {
         switch state {
         case .none: L10n.VersionedFiles.anyState

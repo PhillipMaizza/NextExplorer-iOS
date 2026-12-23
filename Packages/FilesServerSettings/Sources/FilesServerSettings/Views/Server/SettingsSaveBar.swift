@@ -10,6 +10,7 @@ struct SettingsSaveBar: View {
     let isSaving: Bool
     let isSaveEnabled: Bool
     let isDirty: Bool
+    var errorMessage: String?
     let onSave: () -> Void
     let onDiscard: () -> Void
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
@@ -21,6 +22,21 @@ struct SettingsSaveBar: View {
     }
 
     var body: some View {
+        VStack(spacing: .space8) {
+            if let errorMessage {
+                DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
+            }
+            buttons
+        }
+        .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+        .padding(.top, errorMessage == nil ? .zero : .space8)
+        .padding(.bottom, .space8)
+        .dsBottomBarBackground(isShown: isDirty || isSaving || errorMessage != nil)
+        .animation(DSMotion.stateFade, value: isDirty)
+        .animation(DSMotion.stateFade, value: errorMessage)
+    }
+
+    private var buttons: some View {
         layout {
             if isDirty || isSaving {
                 Button(discardTitle, action: onDiscard)
@@ -37,16 +53,16 @@ struct SettingsSaveBar: View {
             )
             .padding(.vertical, .space8)
         }
-        .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-        .padding(.bottom, .space8)
-        .dsBottomBarBackground(isShown: isDirty || isSaving)
-        .animation(DSMotion.stateFade, value: isDirty)
     }
 }
 
 extension View {
-    func settingsSaveBar(_ bar: SettingsSaveBar) -> some View {
-        safeAreaInset(edge: .bottom, spacing: .zero) { bar }
+    func settingsSaveBar(_ bar: SettingsSaveBar, isShown: Bool = true) -> some View {
+        safeAreaInset(edge: .bottom, spacing: .zero) {
+            if isShown {
+                bar
+            }
+        }
     }
 }
 

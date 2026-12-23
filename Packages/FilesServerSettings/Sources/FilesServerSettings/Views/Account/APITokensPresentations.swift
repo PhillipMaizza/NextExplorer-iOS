@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import NXTSwiftUI
 import SwiftUI
@@ -12,10 +13,10 @@ struct APITokensPresentations: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .sheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
+            .dsSheet(isPresented: .shown(store.createForm != nil, onDismiss: { store.send(.createCancelled) })) {
                 APITokenCreateSheet(store: store)
             }
-            .sheet(item: .forwarding(store.issued, to: {
+            .dsSheet(item: .forwarding(store.issued, to: {
                 if $0 == nil {
                     store.send(.issuedDismissed)
                 }
@@ -105,6 +106,11 @@ extension APIToken {
         APITokenDates.display(createdAt).map { L10n.ApiTokens.created($0) }
     }
 
+    var lastUsedOrigin: String {
+        guard let ip = lastUsedIp, !ip.isEmpty, lastUsedAt != nil else { return lastUsedValue }
+        return ServerSettingsMetrics.joined([lastUsedValue, ip])
+    }
+
     var usageLine: String {
         guard let used = lastUsedAt.flatMap({ APITokenDates.display($0) }) else {
             return L10n.ApiTokens.neverUsed
@@ -127,29 +133,29 @@ private struct APITokenIssuedSheet: View {
     }
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
-                    Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
-                    CopyField(issued.secret, isCopied: hasCopied, onCopy: copy)
+        DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
+            VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
+                DSSheetHeader(
+                    icon: IconKit.key,
+                    title: L10n.ApiTokens.issuedTitle,
+                    closeAccessibilityLabel: L10n.Common.close,
+                    onClose: onDone
+                )
+                Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
+                CopyField(issued.secret, isCopied: hasCopied, onCopy: copy)
+            }
+            .padding(.space24)
+        } footer: {
+            DSSheetFooter {
+                VStack(spacing: .space8) {
                     Button(hasCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken, action: copy)
                         .buttonStyle(.ds(.primary, width: .full))
-                        .formActionAlignment()
                     Button(L10n.Common.done, action: onDone)
                         .buttonStyle(.ds(.ghost, width: .full))
-                        .formActionAlignment()
                 }
-                .padding(.horizontal, Metrics.horizontalPadding)
-                .padding(.vertical, Metrics.sectionSpacing)
             }
-            .backgroundGradient()
-            .navigationTitle(L10n.ApiTokens.issuedTitle)
-            .navigationBarTitleDisplayMode(.inline)
         }
         .interactiveDismissDisabled()
-        #if os(macOS)
-            .frame(minWidth: Metrics.sheetMinWidth, minHeight: Metrics.sheetMinHeight)
-        #endif
     }
 }
 

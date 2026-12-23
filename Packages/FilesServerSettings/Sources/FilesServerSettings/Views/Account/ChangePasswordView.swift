@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SampleData
 import SwiftUI
 
@@ -19,6 +20,13 @@ private enum Metrics {
 /// client's `SettingsPassword.vue`.
 public struct ChangePasswordView: View {
     @Bindable var store: StoreOf<ChangePasswordFeature>
+    @FocusState private var field: Field?
+
+    private enum Field {
+        case current
+        case new
+        case confirmation
+    }
 
     public init(store: StoreOf<ChangePasswordFeature>) {
         self.store = store
@@ -27,18 +35,16 @@ public struct ChangePasswordView: View {
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.groupSpacing) {
-                if let error = store.errorMessage {
-                    DSNote(error, kind: .error)
-                }
-
                 if store.mode == .change {
                     LabeledField(L10n.ChangePassword.fieldCurrentPassword) {
                         DSSecureField(
                             L10n.ChangePassword.fieldCurrentPassword,
                             text: $store.currentPassword.sending(\.currentPasswordChanged),
-                            prompt: Text("")
+                            prompt: Text(""),
+                            error: store.currentPasswordError
                         )
                         .textContentType(.password)
+                        .fieldStep(.current, in: $field, next: .new)
                     }
                 }
 
@@ -54,6 +60,7 @@ public struct ChangePasswordView: View {
                             error: newPasswordErrorText
                         )
                         .textContentType(.newPassword)
+                        .fieldStep(.new, in: $field, next: .confirmation)
                     }
                     LabeledField(L10n.ChangePassword.fieldConfirmPasswordLabel) {
                         DSSecureField(
@@ -62,8 +69,12 @@ public struct ChangePasswordView: View {
                             error: confirmErrorText
                         )
                         .textContentType(.newPassword)
-                        .onSubmit { store.send(.submitButtonTapped) }
+                        .lastFieldStep(.confirmation, in: $field) { store.send(.submitButtonTapped) }
                     }
+                }
+
+                if let error = store.errorMessage {
+                    DSNote(error, kind: .error)
                 }
 
                 Button(store.mode.submitTitle) {
@@ -86,6 +97,7 @@ public struct ChangePasswordView: View {
             }
         }
         .scrollDismissesKeyboard(.interactively)
+        .onAppear { field = store.mode == .change ? .current : .new }
     }
 
     private var newPasswordErrorText: String? {

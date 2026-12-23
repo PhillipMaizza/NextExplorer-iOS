@@ -46,16 +46,6 @@ struct ProfileTabView: View {
                     .autocorrectionDisabled()
                     .onSubmit { store.send(.saveProfileButtonTapped) }
                 }
-                DSSaveButton(
-                    L10n.UserDetail.profileSave,
-                    isSaving: store.isSavingProfile,
-                    isDirty: store.isProfileDirty,
-                    isEnabled: store.isProfileSaveEnabled
-                ) {
-                    store.send(.saveProfileButtonTapped)
-                }
-                .padding(.top, .space4)
-                .formActionAlignment()
             }
 
             Card(L10n.UserDetail.sectionRoles) {
@@ -73,6 +63,7 @@ struct ProfileTabView: View {
                     }
                     Spacer(minLength: .space8)
                 }
+                failureNote(.updatingRoles)
                 if store.isUpdatingRoles {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .leading)
                 } else if user.isAdmin {
@@ -100,11 +91,19 @@ struct ProfileTabView: View {
         }
     }
 
+    @ViewBuilder
+    private func failureNote(_ operation: UserDetailFeature.Operation) -> some View {
+        if let failure = store.state.failure(of: operation) {
+            DSNote(failure.message, kind: .error, title: store.state.title(for: failure))
+        }
+    }
+
     private var dangerZone: some View {
         VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
             DSNote(L10n.UserDetail.dangerZoneTitle, kind: .error)
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
+            failureNote(.removingUser)
             Button {
                 store.send(.deleteUserButtonTapped(user))
             } label: {
@@ -139,6 +138,7 @@ struct SecurityTabView: View {
                         .foregroundStyle(Color.secondaryDS)
                         .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                         .padding(.top, .space2)
+                        .accessibilityHidden(true)
                     Text(
                         user.hasLocalPassword
                             ? L10n.UserDetail.passwordHasLocal
@@ -155,6 +155,9 @@ struct SecurityTabView: View {
 
             if !store.isOwnAccount {
                 Card(L10n.UserDetail.sectionAccountRecovery) {
+                    if let failure = store.state.failure(of: .resettingSecurity) {
+                        DSNote(failure.message, kind: .error, title: store.state.title(for: failure))
+                    }
                     VStack(alignment: .leading, spacing: .space24) {
                         ForEach(UserRecoveryRow.rows(for: user)) { row in
                             VStack(alignment: .leading, spacing: .space8) {
@@ -164,6 +167,7 @@ struct SecurityTabView: View {
                                         .foregroundStyle(Color.secondaryDS)
                                         .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                                         .padding(.top, .space2)
+                                        .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: .space2) {
                                         Text(row.title).type(.body2(.semibold), style: .primaryOnSurface)
                                         Text(row.subtitle).type(.body3(.regular), style: .secondary)
@@ -188,6 +192,7 @@ struct SecurityTabView: View {
                             .resizable().scaledToFit()
                             .foregroundStyle(Color.tertiaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                            .accessibilityHidden(true)
                         Text(L10n.UserDetail.ssoNone).type(.body3(.regular), style: .secondary)
                     }
                 } else {
@@ -197,12 +202,13 @@ struct SecurityTabView: View {
                                 .resizable().scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
                                 .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
+                                .accessibilityHidden(true)
                             Text(method.provider ?? L10n.UserDetail.ssoBadge).type(
                                 .body2(.regular),
                                 style: .primaryOnSurface
                             )
                             Spacer()
-                            Text(L10n.UserDetail.ssoLinked).type(.caption(.semibold), style: .success)
+                            DSChip(text: L10n.UserDetail.ssoLinked, tone: .green, size: .small)
                         }
                     }
                 }
@@ -252,6 +258,7 @@ struct VolumesTabView: View {
                 }
                 .buttonStyle(.ds(.secondary, width: .full))
                 .padding(.top, .space4)
+                .disabled(store.phase != .loaded)
             }
         }
     }
@@ -277,7 +284,9 @@ struct VolumesTabView: View {
                 .tint(Color.red)
             } label: {
                 IconKit.ellipsis
-                    .foregroundStyle(Color.secondaryDS)
+                    .foregroundStyle(Color.primaryDS)
+                    .frame(width: .size32, height: .size32)
+                    .background(Color.buttonFill, in: Circle())
                     .frame(width: .size44, height: .size44)
                     .contentShape(Rectangle())
             }

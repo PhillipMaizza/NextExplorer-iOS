@@ -4,6 +4,7 @@ import DesignSystem
 import FilesClient
 import FilesSupport
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private typealias Metrics = UserDetailMetrics
@@ -31,28 +32,8 @@ struct VolumeAssignSheet: View {
                 )
 
                 if let sheet {
-                    if let error = sheet.errorMessage ?? sheet.pathError {
+                    if let error = sheet.errorMessage {
                         DSNote(error, kind: .error)
-                    }
-
-                    LabeledField(L10n.UserDetail.volumeSheetLabelField) {
-                        DSTextField(
-                            L10n.UserDetail.volumeSheetLabelField,
-                            text: $store.volumeLabel,
-                            prompt: Text(L10n.UserDetail.volumeSheetLabelPlaceholder),
-                            error: sheet.labelError
-                        )
-                        .autocorrectionDisabled()
-                        .onSubmit { store.send(.volumeSubmitButtonTapped) }
-                    }
-
-                    VStack(alignment: .leading, spacing: .space4) {
-                        DSFieldLabel(L10n.UserDetail.volumeSheetAccessMode)
-                        DSSegmentedControl(
-                            options: ShareAccessMode.allCases,
-                            selection: $store.volumeAccessMode,
-                            label: { $0.title }
-                        )
                     }
 
                     VStack(alignment: .leading, spacing: .space4) {
@@ -63,11 +44,37 @@ struct VolumeAssignSheet: View {
                                 .foregroundStyle(Color.secondaryDS)
                                 .lineLimit(1)
                                 .truncationMode(.middle)
+                                .leftToRightText()
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .roundedFieldStyle()
+                            Text(L10n.UserDetail.volumeEditFolderHint)
+                                .type(.body3(.regular), style: .tertiary)
                         } else {
                             directoryBrowser(selectedPath: sheet.selectedPath)
+                            if let error = sheet.pathError {
+                                DSNote(error, kind: .error, surface: .text)
+                            }
                         }
+                    }
+
+                    LabeledField(L10n.UserDetail.volumeSheetLabelField) {
+                        DSTextField(
+                            L10n.UserDetail.volumeSheetLabelField,
+                            text: $store.volumeLabel,
+                            prompt: Text(L10n.UserDetail.volumeSheetLabelPlaceholder),
+                            error: sheet.labelError
+                        )
+                        .autocorrectionDisabled()
+                        .submitLabel(.go)
+                        .onSubmit { store.send(.volumeSubmitButtonTapped) }
+                    }
+
+                    VStack(alignment: .leading, spacing: .space4) {
+                        DSFieldLabel(L10n.UserDetail.volumeSheetAccessMode)
+                        DSSegmentedControl(
+                            options: ShareAccessMode.allCases,
+                            selection: $store.volumeAccessMode,
+                            label: { $0.title }
+                        )
                     }
                 }
             }
@@ -86,6 +93,7 @@ struct VolumeAssignSheet: View {
                 .disabled(!(sheet?.isSubmitEnabled ?? false))
             }
         }
+        .dsDiscardGuard(isDirty: store.isSheetDirty)
         .task { store.send(.volumeBrowseRequested(nil)) }
     }
 
@@ -107,6 +115,11 @@ struct VolumeAssignSheet: View {
                 .type(.body3(.semibold), style: .primaryOnSurface)
                 .lineLimit(1)
                 .truncationMode(.head)
+                .leftToRightText()
+            if sheet?.browsePhase == .loading {
+                Spacer(minLength: .space8)
+                DSSpinner(size: .small)
+            }
         }
     }
 

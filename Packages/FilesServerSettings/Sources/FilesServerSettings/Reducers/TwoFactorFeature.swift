@@ -27,6 +27,11 @@ public struct TwoFactorFeature {
         case showingRecoveryCodes([String])
     }
 
+    enum LeavingCodes: Equatable, Sendable {
+        case notAsked
+        case asking
+    }
+
     enum PasswordAction: Equatable, Sendable {
         case newRecoveryCodes
         case turnOff
@@ -52,10 +57,15 @@ public struct TwoFactorFeature {
         var passwordPrompt: PasswordPrompt?
         var qrCodePNG: Data?
         var qrCodeDisplay: QRCodeDisplay = .hidden
+        var leavingCodes: LeavingCodes = .notAsked
 
         init(serverURL: URL, phase: Phase = .loading) {
             self.serverURL = serverURL
             self.phase = phase
+        }
+
+        var isShowingRecoveryCodes: Bool {
+            if case .showingRecoveryCodes = phase { true } else { false }
         }
 
         var promptPassword: String {
@@ -83,6 +93,8 @@ public struct TwoFactorFeature {
         case confirmResponse(Result<[String], FilesClientError>)
         case cancelSetupButtonTapped
         case recoveryCodesDoneButtonTapped
+        case leaveCodesButtonTapped
+        case leaveCodesCancelled
         case newRecoveryCodesButtonTapped
         case turnOffButtonTapped
         case passwordPromptCancelled
@@ -207,7 +219,17 @@ public struct TwoFactorFeature {
                 state.isWorking = false
                 return .cancel(id: CancelID.action)
 
+            case .leaveCodesButtonTapped:
+                guard state.isShowingRecoveryCodes else { return .none }
+                state.leavingCodes = .asking
+                return .none
+
+            case .leaveCodesCancelled:
+                state.leavingCodes = .notAsked
+                return .none
+
             case .recoveryCodesDoneButtonTapped:
+                state.leavingCodes = .notAsked
                 guard case let .showingRecoveryCodes(codes) = state.phase else { return .none }
                 state.phase = .on(recoveryCodesLeft: codes.count)
                 return .none

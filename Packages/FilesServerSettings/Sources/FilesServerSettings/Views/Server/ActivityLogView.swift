@@ -129,7 +129,7 @@ public struct ActivityLogView: View {
         }
         if store.events.isEmpty {
             if store.isLogEnabled, store.phase == .loaded {
-                DSNote(L10n.ActivityLog.none, kind: .warning)
+                DSNote(L10n.ActivityLog.none, kind: .info)
             }
         } else {
             Card {

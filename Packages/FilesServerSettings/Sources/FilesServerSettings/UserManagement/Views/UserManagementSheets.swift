@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum Metrics {
@@ -14,6 +15,13 @@ private enum Metrics {
 struct CreateUserSheet: View {
     @Bindable var store: StoreOf<UserManagementFeature>
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var field: Field?
+
+    private enum Field {
+        case email
+        case username
+        case password
+    }
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
@@ -39,6 +47,7 @@ struct CreateUserSheet: View {
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .fieldStep(.email, in: $field, next: .username)
                     }
                     LabeledField(L10n.UserManagement.createUsernameField) {
                         DSTextField(
@@ -49,6 +58,7 @@ struct CreateUserSheet: View {
                         )
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .fieldStep(.username, in: $field, next: .password)
                     }
                     LabeledField(L10n.Common.password) {
                         DSSecureField(
@@ -60,7 +70,8 @@ struct CreateUserSheet: View {
                             ),
                             error: sheet.passwordError
                         )
-                        .onSubmit { store.send(.createSubmitButtonTapped) }
+                        .textContentType(.newPassword)
+                        .lastFieldStep(.password, in: $field) { store.send(.createSubmitButtonTapped) }
                     }
                     DSToggleRow(
                         title: L10n.UserManagement.createGrantAdminToggle,
@@ -82,6 +93,8 @@ struct CreateUserSheet: View {
                 .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
         }
+        .dsDiscardGuard(isDirty: store.createSheet?.isDirty == true)
+        .onAppear { field = .email }
     }
 }
 
@@ -90,6 +103,7 @@ struct CreateUserSheet: View {
 struct SetPasswordSheet: View {
     @Bindable var store: StoreOf<UserManagementFeature>
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var isFieldFocused: Bool
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
@@ -122,6 +136,9 @@ struct SetPasswordSheet: View {
                             ),
                             error: sheet.passwordError
                         )
+                        .textContentType(.newPassword)
+                        .focused($isFieldFocused)
+                        .submitLabel(.go)
                         .onSubmit { store.send(.passwordSubmitButtonTapped) }
                     }
                 }
@@ -141,6 +158,8 @@ struct SetPasswordSheet: View {
                 .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }
         }
+        .dsDiscardGuard(isDirty: store.passwordSheet?.password.isEmpty == false)
+        .onAppear { isFieldFocused = true }
     }
 }
 

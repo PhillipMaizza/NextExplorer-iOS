@@ -27,10 +27,6 @@ struct UserDetailView: View {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 header(store.user)
 
-                if let error = store.errorMessage {
-                    DSNote(error, kind: .error)
-                }
-
                 DSSegmentedControl(
                     options: tabs,
                     selection: $store.tab.sending(\.tabChanged),
@@ -43,6 +39,9 @@ struct UserDetailView: View {
                 case .security:
                     SecurityTabView(store: store, user: store.user)
                 case .volumes:
+                    if let failure = store.state.failure(of: .removingVolume) {
+                        DSNote(failure.message, kind: .error, title: store.state.title(for: failure))
+                    }
                     VolumesTabView(store: store.scope(state: \.volumes, action: \.volumes))
                 }
             }
@@ -50,6 +49,15 @@ struct UserDetailView: View {
             .padding(.vertical, Metrics.contentSpacing)
         }
         .backgroundGradient(bottomEdge: .faded)
+        .settingsSaveBar(SettingsSaveBar(
+            saveTitle: L10n.UserDetail.profileSave,
+            isSaving: store.isSavingProfile,
+            isSaveEnabled: store.isProfileSaveEnabled,
+            isDirty: store.isProfileDirty,
+            errorMessage: store.state.failure(of: .savingProfile)?.message,
+            onSave: { store.send(.saveProfileButtonTapped) },
+            onDiscard: { store.send(.discardProfileButtonTapped) }
+        ), isShown: store.tab == .profile)
         .onScrollGeometryChange(for: Bool.self) {
             $0.contentOffset.y + $0.contentInsets.top > .size48
         } action: { _, isScrolledAway in
@@ -212,7 +220,7 @@ func previewDetailState(
 #Preview("Detail: error banner") {
     NavigationStack {
         UserDetailView(hasVolumesTab: true, store: Store(initialState: previewDetailState(userID: "u2") {
-            $0.errorMessage = "Email already in use."
+            $0.failure = .init(operation: .savingProfile, message: "Email already in use.")
         }) { UserDetailFeature() } withDependencies: { $0.filesClient = .previewValue })
     }
 }

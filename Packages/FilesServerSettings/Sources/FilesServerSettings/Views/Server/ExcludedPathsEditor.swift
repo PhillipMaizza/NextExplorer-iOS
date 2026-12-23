@@ -28,19 +28,24 @@ struct ExcludedPathsEditor: View {
             }
 
             Card(additionalTitle) {
-                if displayedPaths.isEmpty {
+                if checkedPaths.isEmpty {
                     Text(emptyTitle)
                         .type(.body3(.regular), style: .tertiary)
                 }
-                ChoiceRowList(
-                    items: displayedPaths,
-                    title: { $0 },
-                    isMonospaced: true,
-                    isSelected: { checkedPaths.contains($0) },
-                    indicator: .check,
-                    edges: .top,
-                    onSelect: onToggle
-                )
+                ForEach(displayedPaths.filter(checkedPaths.contains), id: \.self) { path in
+                    HStack(spacing: ServerSettingsMetrics.rowSpacing) {
+                        pathLabel(path)
+                        Spacer(minLength: ServerSettingsMetrics.rowSpacing)
+                        Button { onToggle(path) } label: {
+                            IconKit.removeCircle
+                                .iconFrame(.iconMedium)
+                                .foregroundStyle(Color.negative)
+                                .dsMinimumHitTarget()
+                        }
+                        .buttonStyle(DSPressableButtonStyle())
+                        .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(path))
+                    }
+                }
                 VStack(spacing: ServerSettingsMetrics.rowSpacing) {
                     DSTextField(L10n.ExcludedPaths.newPath, text: $newPath, prompt: Text(placeholder))
                         .textInputAutocapitalization(.never)

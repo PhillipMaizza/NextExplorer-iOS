@@ -136,7 +136,8 @@ public struct RegularChangePasswordSheet: View {
                     DSSecureField(
                         L10n.ChangePassword.fieldCurrentPassword,
                         text: $store.currentPassword.sending(\.currentPasswordChanged),
-                        prompt: Text("")
+                        prompt: Text(""),
+                        error: store.currentPasswordError
                     )
                     .textContentType(.password)
                 }

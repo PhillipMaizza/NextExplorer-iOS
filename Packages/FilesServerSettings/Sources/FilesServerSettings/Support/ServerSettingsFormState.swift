@@ -31,8 +31,6 @@ extension ServerSettingsPage {
         subtitle: String,
         unavailableMessage: String,
         form: some ServerSettingsFormState,
-        showsErrorInInfo: Bool = false,
-        onRetry: (() -> Void)? = nil,
         onAppear: @escaping () -> Void,
         @ViewBuilder content: () -> Content
     ) {
@@ -42,11 +40,9 @@ extension ServerSettingsPage {
             unavailableMessage: unavailableMessage,
             isUnavailable: form.isUnavailable,
             failureMessage: form.phase.errorMessage,
-            errorMessage: form.errorMessage,
-            showsErrorInInfo: showsErrorInInfo,
+            errorMessage: nil,
             isLoadingFirstTime: form.isLoadingFirstTime,
             isBusy: form.isSaving,
-            onRetry: onRetry,
             onAppear: onAppear,
             content: content
         )

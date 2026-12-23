@@ -97,9 +97,9 @@ public struct APITokensView: View {
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !store.tokens.isEmpty {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+                if !store.tokens.isEmpty {
                     Button { store.send(.newTokenButtonTapped) } label: {
                         IconKit.plus.foregroundStyle(Color.primaryDS)
                     }
@@ -124,7 +124,6 @@ public struct APITokensView: View {
                 EmptyGuideTile(icon: IconKit.key)
             } detail: {
                 GuideBody(L10n.ApiTokens.emptyMessage)
-                DSNote(L10n.ApiTokens.intro, kind: .info)
                 GuideButton(L10n.ApiTokens.newButton) { store.send(.newTokenButtonTapped) }
                     .padding(.top, .space4)
             }

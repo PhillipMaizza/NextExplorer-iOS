@@ -22,7 +22,7 @@ extension UserDetailFeature {
             state.userToGrantAdmin = nil
             guard !user.isAdmin, !state.isUpdatingRoles else { return .none }
             state.running.insert(.updatingRoles)
-            state.errorMessage = nil
+            state.failure = nil
             let request = UpdateUserRequest(roles: (Set(user.roles).union([UserRole.admin])).sorted())
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -44,7 +44,7 @@ extension UserDetailFeature {
 
         case let .rolesResponse(.failure(error)):
             state.running.remove(.updatingRoles)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .updatingRoles, message: error.userMessage)
             return .none
 
         default:
@@ -67,7 +67,7 @@ extension UserDetailFeature {
             state.securityResetToConfirm = nil
             guard let reset, !state.isResettingSecurity else { return .none }
             state.running.insert(.resettingSecurity)
-            state.errorMessage = nil
+            state.failure = nil
             let serverURL = state.serverURL
             let filesClient = filesClient
             let id = state.user.id
@@ -89,7 +89,7 @@ extension UserDetailFeature {
 
         case let .securityResetResponse(_, _, .failure(error)):
             state.running.remove(.resettingSecurity)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .resettingSecurity, message: error.userMessage)
             return .none
 
         default:
@@ -131,7 +131,7 @@ extension UserDetailFeature {
 
         case let .deleteUserResponse(_, .failure(error)):
             state.running.remove(.removingUser)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .removingUser, message: error.userMessage)
             return .none
 
         case .setPasswordButtonTapped:

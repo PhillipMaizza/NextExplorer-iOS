@@ -40,6 +40,7 @@ public struct APITokensFeature {
         var scope: APIToken.Scope = .read
         var expiry: Expiry = .days90
         var password = ""
+        var passwordError: String?
     }
 
     struct Rename: Equatable, Sendable {
@@ -85,7 +86,11 @@ public struct APITokensFeature {
 
         var isCreateEnabled: Bool {
             guard let form = createForm, !isWorking else { return false }
-            return APITokensFeature.fitsLimit(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
+            return APITokensFeature.isValid(name: form.name) && (!isPasswordRequired || !form.password.isEmpty)
+        }
+
+        var isCreateDirty: Bool {
+            createForm.map { $0 != CreateForm() } ?? false
         }
 
         var createNameError: String? {
@@ -111,7 +116,10 @@ public struct APITokensFeature {
 
         var createPassword: String {
             get { createForm?.password ?? "" }
-            set { createForm?.password = newValue }
+            set {
+                createForm?.password = newValue
+                createForm?.passwordError = nil
+            }
         }
 
         var renameName: String {
@@ -237,10 +245,12 @@ public struct APITokensFeature {
             case let .createResponse(.failure(error)):
                 state.isWorking = false
                 guard state.createForm != nil else { return .none }
-                state.errorMessage = error.userMessage
                 // A wrong password is typed again, so the field does not keep it.
                 if case .serverMessage(401, _) = error {
                     state.createForm?.password = ""
+                    state.createForm?.passwordError = error.userMessage
+                } else {
+                    state.errorMessage = error.userMessage
                 }
                 return .none
 

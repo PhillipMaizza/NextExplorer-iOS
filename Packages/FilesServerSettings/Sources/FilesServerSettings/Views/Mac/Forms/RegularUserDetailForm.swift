@@ -253,7 +253,7 @@ struct RegularUserDetailForm: View {
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.volumes(.removeVolumeButtonTapped(volume)))
                 }
-                .buttonStyle(.ds(.destructiveText, size: .small))
+                .buttonStyle(.ds(.ghost, size: .small))
                 .accessibilityLabel(L10n.UserDetail.volumeRemoveAccessibility(volume.label))
             }
         }
