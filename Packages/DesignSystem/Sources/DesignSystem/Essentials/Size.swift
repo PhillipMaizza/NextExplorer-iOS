@@ -11,6 +11,7 @@ public extension CGFloat {
     static let size4: CGFloat = 4.0
     static let size6: CGFloat = 6.0
     static let size12: CGFloat = 12.0
+    static let size14: CGFloat = 14.0
     static let size16: CGFloat = 16.0
     static let size18: CGFloat = 18.0
     static let size20: CGFloat = 20.0

@@ -111,7 +111,7 @@ public struct DSNote: View {
         HStack(alignment: .firstTextBaseline, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
-                    .iconFrame(surface == .plain ? .iconXSmall : .iconSmall)
+                    .iconFrame(surface == .plain ? .iconXSmall : .size14)
                     .foregroundStyle(kind.tint)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
                     .accessibilityHidden(true)

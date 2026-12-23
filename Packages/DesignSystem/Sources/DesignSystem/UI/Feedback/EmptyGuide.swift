@@ -80,10 +80,12 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
     }
 
     private var cardContent: some View {
-        VStack(alignment: .leading, spacing: .space16) {
+        VStack(spacing: .space16) {
             art().padding(.top, .space8)
-            textBlock(alignment: .leading, titleType: .headline3)
+            textBlock(alignment: .center, titleType: .headline3)
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
     }
 
     private var wide: some View {

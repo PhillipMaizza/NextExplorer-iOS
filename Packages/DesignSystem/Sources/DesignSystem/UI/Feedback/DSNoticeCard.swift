@@ -56,10 +56,14 @@ public struct DSNoticeCard: View {
 
     private var surface: some View {
         let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+        let isDark = colorScheme == .dark
         return shape.fill(Color.regularRaisedSurface)
-            .overlay(shape.fill(message.cardTint.opacity(.opacityFaint)))
-            .overlay(shape.strokeBorder(message.cardTint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
-            .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
+            .overlay(shape.fill(message.cardTint.opacity(isDark ? .opacityFaint : .zero)))
+            .overlay(shape.strokeBorder(
+                isDark ? message.cardTint.opacity(.opacityHalf) : Color.regularLine,
+                lineWidth: .borderWidthHairline
+            ))
+            .elevation(.level4)
     }
 
     private var halo: some View {
