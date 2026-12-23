@@ -22,6 +22,7 @@
             /// The first line of what a text file reads back (mirrors `UITestSupport.galleryNotesText`).
             static let notesText = "Gallery notes"
             static let renamedDocument = "summary.pdf"
+            static let typedText = "Changed "
             static let everyFile = [archive, video, unsupported, text, document, image]
             static let saveTitles = [
                 L10n.PreviewToolbar.savePhoto,
@@ -86,6 +87,25 @@
             let browse = BrowseScreen(app: app)
             browse.previewBackButton.tap()
             XCTAssertTrue(browse.item(Fixture.document).waitToAppear(), "Close goes back to the folder")
+        }
+
+        func testSwipingDownKeepsUnsavedText() {
+            let app = openGallery(at: Fixture.text)
+            app.labeledButton(L10n.Common.edit).tap()
+            let text = app.textViews.firstMatch
+            XCTAssertTrue(text.waitToAppear())
+            text.tap()
+            text.typeText(Fixture.typedText)
+
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.09))
+                .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)))
+
+            XCTAssertTrue(app.labeledButton(L10n.Common.save).waitToAppear(), "The editor stays open")
+            app.labeledButton(L10n.Common.close).tap()
+            XCTAssertTrue(
+                app.labeledButton(L10n.TextPreview.dontSave).waitToAppear(),
+                "Close asks about the unsaved text"
+            )
         }
 
         func testOpenedVideoPlayerFillsItsPage() {
@@ -247,14 +267,16 @@
             )
             XCTAssertTrue(browse.previewBackButton.exists, "The gallery stays open")
         }
+    }
 
-        private func choose(_ action: String, from name: String, in app: XCUIApplication) {
+    private extension GalleryUITests {
+        func choose(_ action: String, from name: String, in app: XCUIApplication) {
             let item = app.labeledButton(action)
             openMenu({ title(name, in: app).tap() }, until: item)
             item.tap()
         }
 
-        private func save(_ name: String, in app: XCUIApplication) {
+        func save(_ name: String, in app: XCUIApplication) {
             choose(saveTitle(for: name), from: name, in: app)
             XCTAssertTrue(
                 app.staticTexts[L10n.DownloadQueue.barTitleOne(name)].waitToAppear(),
@@ -263,7 +285,7 @@
             XCTAssertTrue(title(name, in: app).exists, "Saving keeps the gallery on \(name)")
         }
 
-        private func toggleBars(on name: String, in app: XCUIApplication) {
+        func toggleBars(on name: String, in app: XCUIApplication) {
             let close = BrowseScreen(app: app).previewBackButton
             XCTAssertTrue(close.waitToAppear(), "\(name) shows its bars")
             app.tap()
@@ -275,7 +297,7 @@
 
         /// Closes the open title menu with a tap below it. The tap can also reach the page and hide
         /// its bars, so they come back before the walk goes on.
-        private func dismissMenu(showing item: String, in app: XCUIApplication) {
+        func dismissMenu(showing item: String, in app: XCUIApplication) {
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
             XCTAssertTrue(app.labeledButton(item).waitToVanish(), "The title menu closes")
             if !BrowseScreen(app: app).previewBackButton.appears(within: UITestTimeout.short) {
@@ -284,7 +306,7 @@
         }
 
         /// A photo saves to Photos, a video to Photos as a video, anything else to the device.
-        private func saveTitle(for name: String) -> String {
+        func saveTitle(for name: String) -> String {
             switch name {
             case Fixture.image, Fixture.sunset: L10n.PreviewToolbar.savePhoto
             case Fixture.video: L10n.PreviewToolbar.saveVideo
@@ -292,7 +314,7 @@
             }
         }
 
-        private func openGallery(at name: String) -> XCUIApplication {
+        func openGallery(at name: String) -> XCUIApplication {
             let app = launchApp(auth: .loggedIn, scenario: .gallery)
             let browse = BrowseScreen(app: app)
             openFolder(Fixture.galleryFolder, in: browse)
@@ -303,11 +325,11 @@
         }
 
         /// The gallery's title, which names the file on screen (a button, since it opens a menu).
-        private func title(_ name: String, in app: XCUIApplication) -> XCUIElement {
+        func title(_ name: String, in app: XCUIApplication) -> XCUIElement {
             app.navigationBars.descendants(matching: .any).labeled(name)
         }
 
-        private func swipeToPage(
+        func swipeToPage(
             _ name: String,
             in app: XCUIApplication,
             backwards: Bool = false,
@@ -331,7 +353,7 @@
             keepScreenshot(of: name, in: app)
         }
 
-        private func keepScreenshot(of name: String, in app: XCUIApplication) {
+        func keepScreenshot(of name: String, in app: XCUIApplication) {
             let attachment = XCTAttachment(screenshot: app.screenshot())
             attachment.name = name
             attachment.lifetime = .keepAlways
