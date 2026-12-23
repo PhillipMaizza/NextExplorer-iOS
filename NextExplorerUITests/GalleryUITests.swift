@@ -112,6 +112,16 @@
             let app = openGallery(at: Fixture.video)
             let player = app.otherElements[AccessibilityIdentifiers.Media.player].firstMatch
             XCTAssertTrue(player.waitToAppear(), "The opened video has a player on its page")
+            XCTAssertEqual(player.frame.midX, app.frame.midX, accuracy: 1, "The page on screen is the tapped file's")
+            defer { XCUIDevice.shared.orientation = .portrait }
+            XCUIDevice.shared.orientation = .landscapeLeft
+            let turned = expectation(
+                for: NSPredicate { _, _ in
+                    app.frame.width > app.frame.height && abs(player.frame.midX - app.frame.midX) <= 1
+                },
+                evaluatedWith: nil
+            )
+            wait(for: [turned], timeout: 10)
             XCTAssertEqual(
                 player.frame.width,
                 app.windows.firstMatch.frame.width,
