@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	แยกเป็นไฟล์
 browse.downloadSeparateFilesHint	แต่ละโฟลเดอร์จะมาเป็น ZIP แยกกัน
 browse.downloadSaveTo	ส่งไปยัง
 browse.downloadToFilesApp	ไฟล์
-browse.downloadToShareSheet	แชร์
 browse.actionCompress	บีบอัด
 browse.actionDownload	ดาวน์โหลด
 browse.actionAddToFavorites	เพิ่มในรายการโปรด
@@ -1186,7 +1185,6 @@ fileInfo.versionActions	การดำเนินการของเวอ�
 fileInfo.versionViewText	ดูข้อความ
 fileInfo.versionTextTruncated	กำลังแสดงส่วนแรกของเวอร์ชันนี้
 fileInfo.versionReplaced	แทนที่ %@ แล้ว
-fileInfo.versionDownload	ดาวน์โหลด
 fileInfo.versionSaveCopy	บันทึกเป็นสำเนา
 fileInfo.versionRename	เปลี่ยนชื่อ
 fileInfo.renameTitle	เปลี่ยนชื่อเวอร์ชัน
@@ -1194,7 +1192,6 @@ fileInfo.renamePlaceholder	ชื่อเวอร์ชัน
 fileInfo.versionPin	เก็บเวอร์ชันนี้ไว้
 fileInfo.versionUnpin	เลิกเก็บเวอร์ชันนี้
 fileInfo.versionKept	เก็บไว้แล้ว
-fileInfo.versionDelete	ลบ
 fileInfo.versionRestored	กู้คืนเวอร์ชันก่อนหน้าของ %@ แล้ว
 fileInfo.versionReplace	แทนที่ไฟล์อื่น
 fileInfo.replaceTitle	แทนที่ไฟล์นี้หรือไม่
@@ -1289,7 +1286,6 @@ shareUpload.failureForbidden#other	ไม่ได้อัปโหลด %lld 
 shareUpload.failureServerFull#other	ไม่ได้อัปโหลด %lld ไฟล์ พื้นที่จัดเก็บของเซิร์ฟเวอร์เต็ม
 shareUpload.failureNetwork#other	ไม่ได้อัปโหลด %lld ไฟล์ การเชื่อมต่อล้มเหลว ลองอีกครั้งเมื่อคุณกลับมาออนไลน์
 shareUpload.failureOther#other	ไม่สามารถอัปโหลด %lld ไฟล์ได้
-shareUpload.notificationRetry	ลองอีกครั้ง
 shareUpload.notificationHiddenPreview	เปิด NextExplorer เพื่อดูผลการอัปโหลดของคุณ
 shareUpload.retryFailedTitle	ลองอีกครั้งไม่ได้
 shareUpload.retryFailedBody	เปิด NextExplorer แล้วแชร์ไฟล์อีกครั้ง
@@ -1311,7 +1307,6 @@ shareUpload.certificateRejected	เซิร์ฟเวอร์ปฏิเส
 shareUpload.defaultFolderUnavailable	โฟลเดอร์เริ่มต้นของคุณไม่พร้อมใช้งานอีกต่อไป เลือกโฟลเดอร์อื่น
 shareUpload.failedItemsHeader	ไม่สามารถเตรียมไฟล์เหล่านี้ได้:
 shareUpload.uploadReady	อัปโหลดไฟล์ที่พร้อม
-shareUpload.retryFailed	ลองไฟล์ที่ไม่สำเร็จอีกครั้ง
 shareUpload.fallbackItemName	ไฟล์ %lld
 shareUpload.causeCannotRead	ไม่สามารถอ่านได้
 shareUpload.causeNotEnoughSpace	พื้นที่ว่างบนอุปกรณ์เครื่องนี้ไม่เพียงพอ
@@ -1714,7 +1709,6 @@ transfers.cancelAllQuestion	ยกเลิกทุกอย่างที่�
 transfers.keepGoing	ดำเนินต่อ
 transfers.downloads	ดาวน์โหลด
 transfers.retryAllFailed	ลองรายการที่ไม่สำเร็จทั้งหมดอีกครั้ง
-textPreview.saveFailedTitle	บันทึกไม่ได้
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
 textPreview.conflictMessageNoVersions	หากเก็บเวอร์ชันของคุณไว้ การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะหายไป หรือทิ้งการแก้ไขของคุณแล้วโหลดไฟล์จากเซิร์ฟเวอร์
 browse.launchFolderChangeTitle	เปลี่ยนสิ่งที่เปิดเมื่อเริ่มแอปไหม

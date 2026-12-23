@@ -9,6 +9,7 @@ import SwiftUI
 enum APITokensMetrics {
     static let sectionSpacing: CGFloat = .space16
     static let rowIconSize: CGFloat = .size20
+    static let iconFillOpacity: Double = .opacityFaint
     static let horizontalPadding: CGFloat = .space16
     static let sheetMinWidth: CGFloat = 420
     static let sheetMinHeight: CGFloat = 460
@@ -155,7 +156,10 @@ private struct APITokenRow: View {
                     .regularSquare(.iconSmall)
                     .foregroundStyle(Color.accent)
                     .frame(width: .size36, height: .size36)
-                    .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent.opacity(0.12)))
+                    .background(
+                        RoundedRectangle(cornerRadius: .radiusControl)
+                            .fill(Color.accent.opacity(APITokensMetrics.iconFillOpacity))
+                    )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: .space8) {

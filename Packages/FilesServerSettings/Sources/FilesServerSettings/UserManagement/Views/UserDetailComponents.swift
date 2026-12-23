@@ -13,6 +13,8 @@ enum UserDetailMetrics {
     static let cardTitleSpacing: CGFloat = .space8
     static let cardPadding: CGFloat = .space16
     static let cardCornerRadius: CGFloat = .radiusCard
+    static let dangerFillOpacity: Double = .opacityTint
+    static let dangerBorderOpacity = 0.3
     static let horizontalPadding: CGFloat = .space16
     static let rowIconSize: CGFloat = .size20
     static let lockedInfoIconSize: CGFloat = .iconXSmall

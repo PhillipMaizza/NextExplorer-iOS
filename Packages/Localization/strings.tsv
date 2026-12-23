@@ -107,7 +107,6 @@ browse.downloadSeparateFiles	Separate files
 browse.downloadSeparateFilesHint	Each folder comes as its own zip.
 browse.downloadSaveTo	Send to
 browse.downloadToFilesApp	Files
-browse.downloadToShareSheet	Share
 browse.actionCompress	Compress
 browse.actionDownload	Download
 browse.actionAvailableOffline	Make available offline
@@ -1416,7 +1415,6 @@ fileInfo.versionViewText	View text
 fileInfo.versionTextTruncated	Showing the first part of this version.
 fileInfo.versionReplaced	Replaced %@.
 fileInfo.versionRestored	Restored an earlier version of %@.
-fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Save as copy
 fileInfo.versionRename	Rename
 fileInfo.versionReplace	Replace another file
@@ -1427,7 +1425,6 @@ fileInfo.renamePlaceholder	Version name
 fileInfo.versionPin	Keep this version
 fileInfo.versionUnpin	Stop keeping this version
 fileInfo.versionKept	Kept
-fileInfo.versionDelete	Delete
 fileInfo.deleteTitle	Delete this version?
 fileInfo.deleteAll	Delete all versions
 fileInfo.deleteAllTitle	Delete all versions?
@@ -1531,7 +1528,6 @@ shareUpload.failureNetwork#one	%lld file wasn't uploaded. The connection failed.
 shareUpload.failureNetwork#other	%lld files weren't uploaded. The connection failed. Try again when you're back online.
 shareUpload.failureOther#one	%lld file couldn't be uploaded.
 shareUpload.failureOther#other	%lld files couldn't be uploaded.
-shareUpload.notificationRetry	Try again
 shareUpload.notificationHiddenPreview	Open NextExplorer to see how your upload went.
 shareUpload.retryFailedTitle	Couldn't try again
 shareUpload.retryFailedBody	Open NextExplorer and share the files again.
@@ -1562,7 +1558,6 @@ shareUpload.failedItemsHeader	These files couldn't be prepared:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.readyCount	%1$lld of %2$lld files ready
 shareUpload.uploadReady	Upload ready files
-shareUpload.retryFailed	Try failed files again
 shareUpload.fallbackItemName	File %lld
 shareUpload.causeCannotRead	It couldn't be read.
 shareUpload.causeNotEnoughSpace	There isn't enough free space on this device.
@@ -1921,6 +1916,5 @@ transfers.cancelAllQuestion	Cancel everything that isn't finished?
 transfers.keepGoing	Keep going
 transfers.downloads	Downloads
 transfers.retryAllFailed	Try all failed again
-textPreview.saveFailedTitle	Couldn't save
 textPreview.saveFailedMessage	Your changes are still here.
 textPreview.conflictMessageNoVersions	Keep your version and the changes on the server are lost. Or discard your edits and load the server's file.

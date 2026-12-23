@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	File Terpisah
 browse.downloadSeparateFilesHint	Setiap folder datang sebagai ZIP tersendiri.
 browse.downloadSaveTo	Kirim ke
 browse.downloadToFilesApp	File
-browse.downloadToShareSheet	Bagikan
 browse.actionCompress	Kompres
 browse.actionDownload	Unduh
 browse.actionAddToFavorites	Tambahkan ke Favorit
@@ -1186,7 +1185,6 @@ fileInfo.versionActions	Tindakan versi
 fileInfo.versionViewText	Lihat teks
 fileInfo.versionTextTruncated	Menampilkan bagian pertama versi ini.
 fileInfo.versionReplaced	%@ diganti.
-fileInfo.versionDownload	Unduh
 fileInfo.versionSaveCopy	Simpan sebagai Salinan
 fileInfo.versionRename	Ganti Nama
 fileInfo.renameTitle	Ganti Nama Versi
@@ -1194,7 +1192,6 @@ fileInfo.renamePlaceholder	Nama versi
 fileInfo.versionPin	Pertahankan Versi Ini
 fileInfo.versionUnpin	Berhenti Mempertahankan Versi Ini
 fileInfo.versionKept	Dipertahankan
-fileInfo.versionDelete	Hapus
 fileInfo.versionRestored	Versi sebelumnya dari %@ dipulihkan.
 fileInfo.versionReplace	Ganti file lain
 fileInfo.replaceTitle	Ganti file ini?
@@ -1289,7 +1286,6 @@ shareUpload.failureForbidden#other	%lld file tidak diunggah. Anda tidak punya iz
 shareUpload.failureServerFull#other	%lld file tidak diunggah. Ruang penyimpanan server penuh.
 shareUpload.failureNetwork#other	%lld file tidak terunggah. Koneksi gagal. Coba lagi saat Anda kembali online.
 shareUpload.failureOther#other	%lld file tidak dapat diunggah.
-shareUpload.notificationRetry	Coba Lagi
 shareUpload.notificationHiddenPreview	Buka NextExplorer untuk melihat hasil unggahan Anda.
 shareUpload.retryFailedTitle	Tidak dapat mencoba lagi
 shareUpload.retryFailedBody	Buka NextExplorer dan bagikan file lagi.
@@ -1311,7 +1307,6 @@ shareUpload.certificateRejected	Server menolak sertifikat klien Anda. Buka NextE
 shareUpload.defaultFolderUnavailable	Folder default Anda tidak tersedia lagi. Pilih folder lain.
 shareUpload.failedItemsHeader	File ini tidak dapat disiapkan:
 shareUpload.uploadReady	Unggah File yang Siap
-shareUpload.retryFailed	Coba lagi file yang gagal
 shareUpload.fallbackItemName	File %lld
 shareUpload.causeCannotRead	Tidak dapat dibaca.
 shareUpload.causeNotEnoughSpace	Ruang kosong di perangkat ini tidak cukup.
@@ -1714,7 +1709,6 @@ transfers.cancelAllQuestion	Batalkan semua yang belum selesai?
 transfers.keepGoing	Lanjutkan
 transfers.downloads	Unduhan
 transfers.retryAllFailed	Coba lagi semua yang gagal
-textPreview.saveFailedTitle	Tidak dapat menyimpan
 textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.
 textPreview.conflictMessageNoVersions	Jika versi Anda dipertahankan, perubahan di server hilang. Atau buang suntingan Anda dan muat file dari server.
 browse.launchFolderChangeTitle	Ganti yang dibuka saat diluncurkan?

@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	File separati
 browse.downloadSeparateFilesHint	Ogni cartella arriva come ZIP a sé.
 browse.downloadSaveTo	Invia a
 browse.downloadToFilesApp	File
-browse.downloadToShareSheet	Condividi
 browse.actionCompress	Comprimi
 browse.actionDownload	Scarica
 browse.actionAddToFavorites	Aggiungi ai Preferiti
@@ -904,7 +903,6 @@ fileInfo.versionViewText	Mostra testo
 fileInfo.versionTextTruncated	Viene mostrata solo la prima parte di questa versione.
 fileInfo.versionReplaced	%@ sostituito.
 fileInfo.versionRestored	Ripristinata una versione precedente di %@.
-fileInfo.versionDownload	Scarica
 fileInfo.versionSaveCopy	Salva come copia
 fileInfo.versionRename	Rinomina
 fileInfo.versionReplace	Sostituisci un altro file
@@ -915,7 +913,6 @@ fileInfo.renamePlaceholder	Nome della versione
 fileInfo.versionPin	Conserva questa versione
 fileInfo.versionUnpin	Non conservare più questa versione
 fileInfo.versionKept	Conservata
-fileInfo.versionDelete	Elimina
 fileInfo.deleteTitle	Eliminare questa versione?
 fileInfo.deleteAll	Elimina tutte le versioni
 fileInfo.deleteAllTitle	Eliminare tutte le versioni?
@@ -1014,7 +1011,6 @@ shareUpload.failureNetwork#one	%lld file non è stato caricato. Connessione non 
 shareUpload.failureNetwork#other	%lld file non sono stati caricati. Connessione non riuscita. Riprova quando torni online.
 shareUpload.failureOther#one	%lld file non ha potuto essere caricato.
 shareUpload.failureOther#other	%lld file non hanno potuto essere caricati.
-shareUpload.notificationRetry	Riprova
 shareUpload.notificationHiddenPreview	Apri NextExplorer per vedere com'è andato il caricamento.
 shareUpload.retryFailedTitle	Impossibile riprovare
 shareUpload.retryFailedBody	Apri NextExplorer e condividi di nuovo i file.
@@ -1037,7 +1033,6 @@ shareUpload.defaultFolderUnavailable	La tua cartella predefinita non è più dis
 shareUpload.failedItemsHeader	Questi file non sono stati preparati:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Carica i file pronti
-shareUpload.retryFailed	Riprova i file non riusciti
 shareUpload.fallbackItemName	File %lld
 shareUpload.causeCannotRead	Non è stato possibile leggerlo.
 shareUpload.causeNotEnoughSpace	Non c'è abbastanza spazio libero su questo dispositivo.
@@ -1779,7 +1774,6 @@ transfers.cancelAllQuestion	Annullare tutto ciò che non è terminato?
 transfers.keepGoing	Continua
 transfers.downloads	Download
 transfers.retryAllFailed	Riprova tutti quelli non riusciti
-textPreview.saveFailedTitle	Impossibile salvare
 textPreview.saveFailedMessage	Le tue modifiche sono ancora qui.
 textPreview.conflictMessageNoVersions	Se mantieni la tua versione, le modifiche sul server vanno perse. Oppure annulla le tue modifiche e carica il file del server.
 browse.launchFolderChangeTitle	Cambiare cosa si apre all’avvio?

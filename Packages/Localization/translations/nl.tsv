@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	Losse bestanden
 browse.downloadSeparateFilesHint	Elke map komt als eigen ZIP.
 browse.downloadSaveTo	Versturen naar
 browse.downloadToFilesApp	Bestanden
-browse.downloadToShareSheet	Delen
 browse.actionCompress	Comprimeren
 browse.actionDownload	Downloaden
 browse.actionAddToFavorites	Aan favorieten toevoegen
@@ -904,7 +903,6 @@ fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
 fileInfo.versionReplaced	%@ vervangen.
 fileInfo.versionRestored	Een eerdere versie van %@ is hersteld.
-fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Bewaar als kopie
 fileInfo.versionRename	Wijzig naam
 fileInfo.versionReplace	Ander bestand vervangen
@@ -915,7 +913,6 @@ fileInfo.renamePlaceholder	Versienaam
 fileInfo.versionPin	Bewaar deze versie
 fileInfo.versionUnpin	Bewaar deze versie niet meer
 fileInfo.versionKept	Bewaard
-fileInfo.versionDelete	Verwijder
 fileInfo.deleteTitle	Deze versie verwijderen?
 fileInfo.deleteAll	Verwijder alle versies
 fileInfo.deleteAllTitle	Alle versies verwijderen?
@@ -1014,7 +1011,6 @@ shareUpload.failureNetwork#one	%lld bestand is niet geüpload. De verbinding is 
 shareUpload.failureNetwork#other	%lld bestanden zijn niet geüpload. De verbinding is mislukt. Probeer het opnieuw als je weer online bent.
 shareUpload.failureOther#one	%lld bestand kon niet worden geüpload.
 shareUpload.failureOther#other	%lld bestanden konden niet worden geüpload.
-shareUpload.notificationRetry	Opnieuw proberen
 shareUpload.notificationHiddenPreview	Open NextExplorer om te zien hoe je upload is gegaan.
 shareUpload.retryFailedTitle	Opnieuw proberen is mislukt
 shareUpload.retryFailedBody	Open NextExplorer en deel de bestanden opnieuw.
@@ -1037,7 +1033,6 @@ shareUpload.defaultFolderUnavailable	Je standaardmap is niet meer beschikbaar. K
 shareUpload.failedItemsHeader	Deze bestanden konden niet worden voorbereid:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Klare bestanden uploaden
-shareUpload.retryFailed	Mislukte bestanden opnieuw proberen
 shareUpload.fallbackItemName	Bestand %lld
 shareUpload.causeCannotRead	Het kon niet worden gelezen.
 shareUpload.causeNotEnoughSpace	Er is niet genoeg vrije ruimte op dit apparaat.
@@ -1779,7 +1774,6 @@ transfers.cancelAllQuestion	Alles annuleren wat nog niet klaar is?
 transfers.keepGoing	Doorgaan
 transfers.downloads	Downloads
 transfers.retryAllFailed	Alle mislukte opnieuw proberen
-textPreview.saveFailedTitle	Kan niet bewaren
 textPreview.saveFailedMessage	Je wijzigingen staan er nog.
 textPreview.conflictMessageNoVersions	Behoud je je versie, dan gaan de wijzigingen op de server verloren. Of verwerp je wijzigingen en laad het bestand van de server.
 browse.launchFolderChangeTitle	Wijzigen wat bij starten opent?

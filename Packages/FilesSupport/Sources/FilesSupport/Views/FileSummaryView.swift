@@ -4,6 +4,7 @@ import Localization
 import SwiftUI
 
 private enum Constants {
+    static let nameLines = 3
     static let iconSize: CGFloat = .size64
     /// The side of an audio file's cover art, shown in place of its icon.
     static let artworkSize: CGFloat = .size192
@@ -81,7 +82,7 @@ public struct FileSummaryView<Action: View>: View {
                 Text(item.name)
                     .type(.headline3, style: .primaryOnSurface)
                     .multilineTextAlignment(.center)
-                    .lineLimit(3)
+                    .lineLimit(Constants.nameLines)
                 Text(
                     [item.previewTypeText, FileSizeFormat.string(item.size)]
                         .joined(separator: InspectorMetrics.separator)

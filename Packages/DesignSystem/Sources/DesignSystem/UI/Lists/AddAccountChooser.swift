@@ -8,7 +8,7 @@ private enum Metrics {
     #if os(iOS)
     #else
     #endif
-    static let hoverOpacity: Double = 0.08
+    static let hoverOpacity: Double = .opacityTint
 }
 
 public extension StrokeStyle {

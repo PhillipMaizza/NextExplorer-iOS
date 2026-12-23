@@ -57,7 +57,7 @@ public extension OfflineRemovalRequest {
 /// What the Available Offline button does for a selection: add what is not offline yet, or, when
 /// everything already is, remove it (an item kept through a pinned folder comes off on its own).
 /// `nil` (button disabled) for no selection.
-public enum OfflineBulkAction: Equatable {
+public enum OfflineBulkAction: Equatable, Sendable {
     case add
     case remove
 

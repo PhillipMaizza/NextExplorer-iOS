@@ -4,6 +4,8 @@
     import SwiftUI
 
     private enum Metrics {
+        static let ascendingSymbol = "chevron.up"
+        static let descendingSymbol = "chevron.down"
         static let titleInset: CGFloat = .space8
         static let arrowSize: CGFloat = 9
         static let arrowTrailing: CGFloat = 10
@@ -38,7 +40,7 @@
 
         private final class FlatHeaderView: NSTableHeaderView {
             private func drawArrow(ascending: Bool, in frame: NSRect) {
-                let symbol = ascending ? "chevron.up" : "chevron.down"
+                let symbol = ascending ? Metrics.ascendingSymbol : Metrics.descendingSymbol
                 let configuration = NSImage.SymbolConfiguration(pointSize: Metrics.arrowSize, weight: .semibold)
                     .applying(.init(paletteColors: [.secondaryLabelColor]))
                 guard let arrow = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?

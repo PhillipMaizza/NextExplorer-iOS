@@ -113,10 +113,13 @@ struct ProfileTabView: View {
         }
         .padding(Metrics.cardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.negative.opacity(0.08)))
+        .background(
+            RoundedRectangle(cornerRadius: Metrics.cardCornerRadius)
+                .fill(Color.negative.opacity(Metrics.dangerFillOpacity))
+        )
         .overlay(
             RoundedRectangle(cornerRadius: Metrics.cardCornerRadius)
-                .strokeBorder(Color.negative.opacity(0.3), lineWidth: .borderWidthHairline)
+                .strokeBorder(Color.negative.opacity(Metrics.dangerBorderOpacity), lineWidth: .borderWidthHairline)
         )
     }
 }

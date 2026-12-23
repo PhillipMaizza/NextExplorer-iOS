@@ -147,7 +147,7 @@ extension ShareUploadFeature.Control {
         switch self {
         case .upload: L10n.ShareUpload.upload
         case .uploadReady: L10n.ShareUpload.uploadReady
-        case .retryFailed: L10n.ShareUpload.retryFailed
+        case .retryFailed: L10n.Common.retryFailed
         case .retry: L10n.Common.retry
         case .openApp: L10n.ShareUpload.openApp
         }

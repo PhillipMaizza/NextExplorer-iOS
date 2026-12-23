@@ -12,6 +12,7 @@ enum SharedRowMetrics {
 
 private enum Constants {
     static let iconSize: CGFloat = .size32
+    static let titleLines = 3
     static var dividerInset: CGFloat {
         .space16 + iconSize + .space12
     }
@@ -41,7 +42,7 @@ struct SharedItemRow: View {
                     HStack(alignment: .top, spacing: .space8) {
                         Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
-                            .lineLimit(3)
+                            .lineLimit(Constants.titleLines)
                             .fixedSize(horizontal: false, vertical: true)
                             .layoutPriority(1)
                             .dimmedWhenExpired(item.isExpired)

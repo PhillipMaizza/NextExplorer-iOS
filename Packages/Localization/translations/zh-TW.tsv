@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	個別檔案
 browse.downloadSeparateFilesHint	每個資料夾各自成為一個 ZIP。
 browse.downloadSaveTo	傳送到
 browse.downloadToFilesApp	檔案
-browse.downloadToShareSheet	分享
 browse.actionCompress	壓縮
 browse.actionDownload	下載
 browse.actionAddToFavorites	加入喜好項目
@@ -888,7 +887,6 @@ fileInfo.versionViewText	檢視文字
 fileInfo.versionTextTruncated	僅顯示此版本的開頭部分。
 fileInfo.versionReplaced	已取代 %@。
 fileInfo.versionRestored	已還原 %@ 的較早版本。
-fileInfo.versionDownload	下載
 fileInfo.versionSaveCopy	儲存為拷貝
 fileInfo.versionRename	重新命名
 fileInfo.versionReplace	取代其他檔案
@@ -899,7 +897,6 @@ fileInfo.renamePlaceholder	版本名稱
 fileInfo.versionPin	保留此版本
 fileInfo.versionUnpin	不再保留此版本
 fileInfo.versionKept	已保留
-fileInfo.versionDelete	刪除
 fileInfo.deleteTitle	刪除此版本？
 fileInfo.deleteAll	刪除所有版本
 fileInfo.deleteAllTitle	刪除所有版本？
@@ -992,7 +989,6 @@ shareUpload.failureForbidden#other	%lld 個檔案未能上傳。你沒有在此�
 shareUpload.failureServerFull#other	%lld 個檔案未能上傳。伺服器儲存空間已滿。
 shareUpload.failureNetwork#other	%lld 個檔案未上傳。連線失敗。請在恢復連線後再試一次。
 shareUpload.failureOther#other	%lld 個檔案無法上傳。
-shareUpload.notificationRetry	重試
 shareUpload.notificationHiddenPreview	開啟 NextExplorer 查看上傳結果。
 shareUpload.retryFailedTitle	無法重試
 shareUpload.retryFailedBody	請開啟 NextExplorer 並重新分享檔案。
@@ -1015,7 +1011,6 @@ shareUpload.defaultFolderUnavailable	你的預設資料夾已無法使用。請�
 shareUpload.failedItemsHeader	以下檔案無法準備:
 shareUpload.failedItemLine	%1$@:%2$@
 shareUpload.uploadReady	上傳已就緒的檔案
-shareUpload.retryFailed	重試失敗的檔案
 shareUpload.fallbackItemName	檔案 %lld
 shareUpload.causeCannotRead	無法讀取。
 shareUpload.causeNotEnoughSpace	此裝置的可用空間不足。
@@ -1729,7 +1724,6 @@ transfers.cancelAllQuestion	要取消所有未完成的項目嗎？
 transfers.keepGoing	繼續
 transfers.downloads	下載
 transfers.retryAllFailed	重試所有失敗項目
-textPreview.saveFailedTitle	無法儲存
 textPreview.saveFailedMessage	你的變更仍在這裡。
 textPreview.conflictMessageNoVersions	保留你的版本會遺失伺服器上的更改。或者捨棄你的編輯，載入伺服器上的檔案。
 browse.launchFolderChangeTitle	要變更啟動時打開的內容嗎？

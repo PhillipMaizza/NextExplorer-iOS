@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Ξεχωριστά αρχεία
 browse.downloadSeparateFilesHint	Κάθε φάκελος έρχεται ως ξεχωριστό ZIP.
 browse.downloadSaveTo	Αποστολή σε
 browse.downloadToFilesApp	Αρχεία
-browse.downloadToShareSheet	Κοινοποίηση
 browse.actionCompress	Συμπίεση
 browse.actionDownload	Λήψη
 browse.actionAddToFavorites	Προσθήκη στα Αγαπημένα
@@ -1203,7 +1202,6 @@ fileInfo.versionActions	Ενέργειες έκδοσης
 fileInfo.versionViewText	Προβολή κειμένου
 fileInfo.versionTextTruncated	Εμφανίζεται το πρώτο μέρος αυτής της έκδοσης.
 fileInfo.versionReplaced	Αντικαταστάθηκε: %@.
-fileInfo.versionDownload	Λήψη
 fileInfo.versionSaveCopy	Αποθήκευση ως αντίγραφο
 fileInfo.versionRename	Μετονομασία
 fileInfo.renameTitle	Μετονομασία έκδοσης
@@ -1211,7 +1209,6 @@ fileInfo.renamePlaceholder	Όνομα έκδοσης
 fileInfo.versionPin	Διατήρηση αυτής της έκδοσης
 fileInfo.versionUnpin	Διακοπή διατήρησης αυτής της έκδοσης
 fileInfo.versionKept	Διατηρείται
-fileInfo.versionDelete	Διαγραφή
 fileInfo.versionRestored	Έγινε επαναφορά παλαιότερης έκδοσης του %@.
 fileInfo.versionReplace	Αντικατάσταση άλλου αρχείου
 fileInfo.replaceTitle	Αντικατάσταση αυτού του αρχείου;
@@ -1312,7 +1309,6 @@ shareUpload.failureNetwork#one	%lld αρχείο δεν μεταφορτώθηκ
 shareUpload.failureNetwork#other	%lld αρχεία δεν μεταφορτώθηκαν. Η σύνδεση απέτυχε. Δοκιμάστε ξανά όταν είστε πάλι σε σύνδεση.
 shareUpload.failureOther#one	Δεν ήταν δυνατή η μεταφόρτωση του %lld αρχείου.
 shareUpload.failureOther#other	Δεν ήταν δυνατή η μεταφόρτωση των %lld αρχείων.
-shareUpload.notificationRetry	Δοκιμάστε ξανά
 shareUpload.notificationHiddenPreview	Ανοίξτε το NextExplorer για να δείτε πώς πήγε η μεταφόρτωση.
 shareUpload.retryFailedTitle	Δεν ήταν δυνατή η νέα προσπάθεια
 shareUpload.retryFailedBody	Ανοίξτε το NextExplorer και κοινοποιήστε ξανά τα αρχεία.
@@ -1334,7 +1330,6 @@ shareUpload.certificateRejected	Ο διακομιστής απέρριψε το 
 shareUpload.defaultFolderUnavailable	Ο προεπιλεγμένος φάκελός σας δεν είναι πλέον διαθέσιμος. Επιλέξτε άλλον φάκελο.
 shareUpload.failedItemsHeader	Δεν ήταν δυνατή η προετοιμασία αυτών των αρχείων:
 shareUpload.uploadReady	Μεταφόρτωση έτοιμων αρχείων
-shareUpload.retryFailed	Νέα προσπάθεια για τα αποτυχημένα αρχεία
 shareUpload.fallbackItemName	Αρχείο %lld
 shareUpload.causeCannotRead	Δεν ήταν δυνατή η ανάγνωσή του.
 shareUpload.causeNotEnoughSpace	Δεν υπάρχει αρκετός ελεύθερος χώρος σε αυτήν τη συσκευή.
@@ -1764,7 +1759,6 @@ transfers.cancelAllQuestion	Ακύρωση όλων όσα δεν έχουν ο�
 transfers.keepGoing	Συνέχεια
 transfers.downloads	Λήψεις
 transfers.retryAllFailed	Νέα προσπάθεια για όλα τα αποτυχημένα
-textPreview.saveFailedTitle	Δεν ήταν δυνατή η αποθήκευση
 textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.
 textPreview.conflictMessageNoVersions	Αν κρατήσετε τη δική σας έκδοση, οι αλλαγές στον διακομιστή χάνονται. Ή απορρίψτε τις αλλαγές σας και φορτώστε το αρχείο του διακομιστή.
 browse.launchFolderChangeTitle	Αλλαγή του τι ανοίγει κατά την εκκίνηση;

@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Erilliset tiedostot
 browse.downloadSeparateFilesHint	Jokainen kansio tulee omana ZIP-tiedostonaan.
 browse.downloadSaveTo	Lähetä kohteeseen
 browse.downloadToFilesApp	Tiedostot
-browse.downloadToShareSheet	Jaa
 browse.actionCompress	Pakkaa
 browse.actionDownload	Lataa
 browse.actionAddToFavorites	Lisää suosikkeihin
@@ -1203,7 +1202,6 @@ fileInfo.versionActions	Version toiminnot
 fileInfo.versionViewText	Näytä teksti
 fileInfo.versionTextTruncated	Näytetään tämän version alkuosa.
 fileInfo.versionReplaced	Korvattu: %@.
-fileInfo.versionDownload	Lataa
 fileInfo.versionSaveCopy	Tallenna kopiona
 fileInfo.versionRename	Nimeä uudelleen
 fileInfo.renameTitle	Nimeä versio uudelleen
@@ -1211,7 +1209,6 @@ fileInfo.renamePlaceholder	Version nimi
 fileInfo.versionPin	Säilytä tämä versio
 fileInfo.versionUnpin	Lopeta tämän version säilyttäminen
 fileInfo.versionKept	Säilytetty
-fileInfo.versionDelete	Poista
 fileInfo.versionRestored	Kohteen %@ aiempi versio palautettiin.
 fileInfo.versionReplace	Korvaa toinen tiedosto
 fileInfo.replaceTitle	Korvataanko tämä tiedosto?
@@ -1312,7 +1309,6 @@ shareUpload.failureNetwork#one	%lld tiedostoa ei lähetetty. Yhteys epäonnistui
 shareUpload.failureNetwork#other	%lld tiedostoa ei lähetetty. Yhteys epäonnistui. Yritä uudelleen, kun olet taas verkossa.
 shareUpload.failureOther#one	%lld tiedostoa ei voitu lähettää.
 shareUpload.failureOther#other	%lld tiedostoa ei voitu lähettää.
-shareUpload.notificationRetry	Yritä uudelleen
 shareUpload.notificationHiddenPreview	Avaa NextExplorer nähdäksesi, miten lähetys sujui.
 shareUpload.retryFailedTitle	Uudelleenyritys epäonnistui
 shareUpload.retryFailedBody	Avaa NextExplorer ja jaa tiedostot uudelleen.
@@ -1334,7 +1330,6 @@ shareUpload.certificateRejected	Palvelin hylkäsi asiakasvarmenteesi. Avaa NextE
 shareUpload.defaultFolderUnavailable	Oletuskansiosi ei ole enää käytettävissä. Valitse toinen kansio.
 shareUpload.failedItemsHeader	Näitä tiedostoja ei voitu valmistella:
 shareUpload.uploadReady	Lähetä valmiit tiedostot
-shareUpload.retryFailed	Yritä epäonnistuneita tiedostoja uudelleen
 shareUpload.fallbackItemName	Tiedosto %lld
 shareUpload.causeCannotRead	Sitä ei voitu lukea.
 shareUpload.causeNotEnoughSpace	Tässä laitteessa ei ole tarpeeksi vapaata tilaa.
@@ -1764,7 +1759,6 @@ transfers.cancelAllQuestion	Kumotaanko kaikki keskeneräiset?
 transfers.keepGoing	Jatka
 transfers.downloads	Lataukset
 transfers.retryAllFailed	Yritä kaikkia epäonnistuneita uudelleen
-textPreview.saveFailedTitle	Tallennus epäonnistui
 textPreview.saveFailedMessage	Muutoksesi ovat yhä tallessa tässä.
 textPreview.conflictMessageNoVersions	Jos pidät oman versiosi, palvelimella olevat muutokset menetetään. Voit myös hylätä muokkauksesi ja ladata palvelimen tiedoston.
 browse.launchFolderChangeTitle	Vaihdetaanko käynnistyksessä avautuva kansio?

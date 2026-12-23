@@ -30,6 +30,9 @@ public extension EnvironmentValues {
         static let size: CGFloat = .size32
         static let lineWidth: CGFloat = 3
         static let glyph: CGFloat = .size12
+        static let trackOpacity: Double = 0.25
+        static let minArcFraction = 0.03
+        static let percentScale: CGFloat = 0.5
     }
 
     private struct TransferRingButton: View {
@@ -50,7 +53,7 @@ public extension EnvironmentValues {
         var body: some View {
             Button(action: ring.open) {
                 ZStack {
-                    Circle().stroke(tint.opacity(0.25), lineWidth: Metrics.lineWidth)
+                    Circle().stroke(tint.opacity(Metrics.trackOpacity), lineWidth: Metrics.lineWidth)
                     switch ring.activity {
                     case .paused:
                         glyph(IconKit.pause)
@@ -61,12 +64,12 @@ public extension EnvironmentValues {
                         DSSpinner(size: .small, color: tint)
                     case let .running(progress?):
                         Circle()
-                            .trim(from: 0, to: max(progress, 0.03))
+                            .trim(from: 0, to: max(progress, Metrics.minArcFraction))
                             .stroke(tint, style: StrokeStyle(lineWidth: Metrics.lineWidth, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                         Text(progress, format: .percent.precision(.fractionLength(0)))
                             .type(.caption(.bold), style: .primaryOnSurface)
-                            .minimumScaleFactor(0.5)
+                            .minimumScaleFactor(Metrics.percentScale)
                             .lineLimit(1)
                             .padding(.space2)
                     }

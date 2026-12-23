@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Separate filer
 browse.downloadSeparateFilesHint	Hver mappe kommer som sin egen ZIP.
 browse.downloadSaveTo	Send til
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Del
 browse.actionCompress	Komprimer
 browse.actionDownload	Last ned
 browse.actionAddToFavorites	Legg til i favoritter
@@ -1203,7 +1202,6 @@ fileInfo.versionActions	Versjonshandlinger
 fileInfo.versionViewText	Vis tekst
 fileInfo.versionTextTruncated	Viser den første delen av denne versjonen.
 fileInfo.versionReplaced	Erstattet %@.
-fileInfo.versionDownload	Last ned
 fileInfo.versionSaveCopy	Lagre som kopi
 fileInfo.versionRename	Gi nytt navn
 fileInfo.renameTitle	Gi versjonen nytt navn
@@ -1211,7 +1209,6 @@ fileInfo.renamePlaceholder	Versjonsnavn
 fileInfo.versionPin	Behold denne versjonen
 fileInfo.versionUnpin	Slutt å beholde denne versjonen
 fileInfo.versionKept	Beholdt
-fileInfo.versionDelete	Slett
 fileInfo.versionRestored	En tidligere versjon av %@ er gjenopprettet.
 fileInfo.versionReplace	Erstatt en annen fil
 fileInfo.replaceTitle	Erstatte denne filen?
@@ -1312,7 +1309,6 @@ shareUpload.failureNetwork#one	%lld fil ble ikke lastet opp. Tilkoblingen mislyk
 shareUpload.failureNetwork#other	%lld filer ble ikke lastet opp. Tilkoblingen mislyktes. Prøv igjen når du er på nett.
 shareUpload.failureOther#one	%lld fil kunne ikke lastes opp.
 shareUpload.failureOther#other	%lld filer kunne ikke lastes opp.
-shareUpload.notificationRetry	Prøv igjen
 shareUpload.notificationHiddenPreview	Åpne NextExplorer for å se hvordan opplastingen gikk.
 shareUpload.retryFailedTitle	Kunne ikke prøve igjen
 shareUpload.retryFailedBody	Åpne NextExplorer og del filene på nytt.
@@ -1334,7 +1330,6 @@ shareUpload.certificateRejected	Serveren avviste klientsertifikatet ditt. Åpne 
 shareUpload.defaultFolderUnavailable	Standardmappen din er ikke lenger tilgjengelig. Velg en annen mappe.
 shareUpload.failedItemsHeader	Disse filene kunne ikke klargjøres:
 shareUpload.uploadReady	Last opp klare filer
-shareUpload.retryFailed	Prøv mislykkede filer igjen
 shareUpload.fallbackItemName	Fil %lld
 shareUpload.causeCannotRead	Den kunne ikke leses.
 shareUpload.causeNotEnoughSpace	Det er ikke nok ledig plass på denne enheten.
@@ -1764,7 +1759,6 @@ transfers.cancelAllQuestion	Avbryte alt som ikke er ferdig?
 transfers.keepGoing	Fortsett
 transfers.downloads	Nedlastinger
 transfers.retryAllFailed	Prøv alle mislykkede igjen
-textPreview.saveFailedTitle	Kunne ikke lagre
 textPreview.saveFailedMessage	Endringene dine er fortsatt her.
 textPreview.conflictMessageNoVersions	Hvis du beholder din versjon, går endringene på serveren tapt. Eller forkast endringene dine og last inn filen fra serveren.
 browse.launchFolderChangeTitle	Endre hva som åpnes ved oppstart?

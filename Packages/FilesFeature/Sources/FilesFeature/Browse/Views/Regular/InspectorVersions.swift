@@ -178,7 +178,7 @@ struct InspectorVersionsSection: View {
                     .disabled(!isAvailable)
             }
             if history.rights.canDownload {
-                Button(L10n.FileInfo.versionDownload) { downloadVersion(version) }
+                Button(L10n.Common.download) { downloadVersion(version) }
                     .disabled(!isAvailable)
                 if canSaveCopy {
                     Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyButtonTapped(version)) }
@@ -196,7 +196,7 @@ struct InspectorVersionsSection: View {
             }
             if history.rights.canRemove {
                 Divider()
-                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
+                Button(L10n.Common.delete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
             }
         } label: {
             IconKit.moreOptions.foregroundStyle(Color.secondaryDS)

@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	单独的文件
 browse.downloadSeparateFilesHint	每个文件夹各自成为一个 ZIP。
 browse.downloadSaveTo	发送到
 browse.downloadToFilesApp	文件
-browse.downloadToShareSheet	共享
 browse.actionCompress	压缩
 browse.actionDownload	下载
 browse.actionAddToFavorites	添加到收藏
@@ -888,7 +887,6 @@ fileInfo.versionViewText	查看文本
 fileInfo.versionTextTruncated	仅显示此版本的开头部分。
 fileInfo.versionReplaced	已替换 %@。
 fileInfo.versionRestored	已恢复 %@ 的早期版本。
-fileInfo.versionDownload	下载
 fileInfo.versionSaveCopy	存储为副本
 fileInfo.versionRename	重新命名
 fileInfo.versionReplace	替换其他文件
@@ -899,7 +897,6 @@ fileInfo.renamePlaceholder	版本名称
 fileInfo.versionPin	保留此版本
 fileInfo.versionUnpin	不再保留此版本
 fileInfo.versionKept	已保留
-fileInfo.versionDelete	删除
 fileInfo.deleteTitle	删除此版本？
 fileInfo.deleteAll	删除所有版本
 fileInfo.deleteAllTitle	删除所有版本？
@@ -992,7 +989,6 @@ shareUpload.failureForbidden#other	%lld 个文件未能上传。你没有向该�
 shareUpload.failureServerFull#other	%lld 个文件未能上传。服务器存储空间已满。
 shareUpload.failureNetwork#other	%lld 个文件未上传。连接失败。请在恢复联网后重试。
 shareUpload.failureOther#other	%lld 个文件无法上传。
-shareUpload.notificationRetry	重试
 shareUpload.notificationHiddenPreview	打开 NextExplorer 查看上传结果。
 shareUpload.retryFailedTitle	无法重试
 shareUpload.retryFailedBody	请打开 NextExplorer 并重新分享文件。
@@ -1015,7 +1011,6 @@ shareUpload.defaultFolderUnavailable	你的默认文件夹已不可用。请选�
 shareUpload.failedItemsHeader	以下文件无法准备:
 shareUpload.failedItemLine	%1$@:%2$@
 shareUpload.uploadReady	上传已就绪的文件
-shareUpload.retryFailed	重试失败的文件
 shareUpload.fallbackItemName	文件 %lld
 shareUpload.causeCannotRead	无法读取。
 shareUpload.causeNotEnoughSpace	此设备的可用空间不足。
@@ -1729,7 +1724,6 @@ transfers.cancelAllQuestion	要取消所有未完成的项目吗？
 transfers.keepGoing	继续
 transfers.downloads	下载
 transfers.retryAllFailed	重试所有失败项
-textPreview.saveFailedTitle	无法保存
 textPreview.saveFailedMessage	你的更改仍在这里。
 textPreview.conflictMessageNoVersions	保留你的版本会丢失服务器上的更改。或者放弃你的编辑，载入服务器上的文件。
 browse.launchFolderChangeTitle	要更改启动时打开的内容吗？

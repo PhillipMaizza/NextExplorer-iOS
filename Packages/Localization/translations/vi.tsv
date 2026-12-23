@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Các tệp riêng
 browse.downloadSeparateFilesHint	Mỗi thư mục đến dưới dạng một tệp ZIP riêng.
 browse.downloadSaveTo	Gửi đến
 browse.downloadToFilesApp	Tệp
-browse.downloadToShareSheet	Chia sẻ
 browse.actionCompress	Nén
 browse.actionDownload	Tải xuống
 browse.actionAddToFavorites	Thêm vào Yêu thích
@@ -1186,7 +1185,6 @@ fileInfo.versionActions	Thao tác phiên bản
 fileInfo.versionViewText	Xem văn bản
 fileInfo.versionTextTruncated	Đang hiển thị phần đầu của phiên bản này.
 fileInfo.versionReplaced	Đã thay thế %@.
-fileInfo.versionDownload	Tải xuống
 fileInfo.versionSaveCopy	Lưu thành bản sao
 fileInfo.versionRename	Đổi tên
 fileInfo.renameTitle	Đổi tên phiên bản
@@ -1194,7 +1192,6 @@ fileInfo.renamePlaceholder	Tên phiên bản
 fileInfo.versionPin	Giữ phiên bản này
 fileInfo.versionUnpin	Ngừng giữ phiên bản này
 fileInfo.versionKept	Đã giữ
-fileInfo.versionDelete	Xóa
 fileInfo.versionRestored	Đã khôi phục phiên bản trước của %@.
 fileInfo.versionReplace	Thay thế tệp khác
 fileInfo.replaceTitle	Thay thế tệp này?
@@ -1289,7 +1286,6 @@ shareUpload.failureForbidden#other	%lld tệp chưa được tải lên. Bạn k
 shareUpload.failureServerFull#other	%lld tệp chưa được tải lên. Máy chủ hết dung lượng lưu trữ.
 shareUpload.failureNetwork#other	%lld tệp chưa được tải lên. Kết nối bị lỗi. Hãy thử lại khi bạn có mạng trở lại.
 shareUpload.failureOther#other	Không thể tải %lld tệp lên.
-shareUpload.notificationRetry	Thử lại
 shareUpload.notificationHiddenPreview	Hãy mở NextExplorer để xem lượt tải lên diễn ra thế nào.
 shareUpload.retryFailedTitle	Không thể thử lại
 shareUpload.retryFailedBody	Hãy mở NextExplorer và chia sẻ lại các tệp.
@@ -1311,7 +1307,6 @@ shareUpload.certificateRejected	Máy chủ đã từ chối chứng chỉ máy k
 shareUpload.defaultFolderUnavailable	Thư mục mặc định của bạn không còn khả dụng. Hãy chọn thư mục khác.
 shareUpload.failedItemsHeader	Không thể chuẩn bị các tệp này:
 shareUpload.uploadReady	Tải lên các tệp đã sẵn sàng
-shareUpload.retryFailed	Thử lại các tệp bị lỗi
 shareUpload.fallbackItemName	Tệp %lld
 shareUpload.causeCannotRead	Không thể đọc được.
 shareUpload.causeNotEnoughSpace	Thiết bị này không đủ dung lượng trống.
@@ -1714,7 +1709,6 @@ transfers.cancelAllQuestion	Hủy mọi thứ chưa hoàn tất?
 transfers.keepGoing	Tiếp tục
 transfers.downloads	Tải xuống
 transfers.retryAllFailed	Thử lại tất cả mục bị lỗi
-textPreview.saveFailedTitle	Không thể lưu
 textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.
 textPreview.conflictMessageNoVersions	Nếu giữ phiên bản của bạn, các thay đổi trên máy chủ sẽ mất. Hoặc hủy các chỉnh sửa của bạn và tải tệp trên máy chủ.
 browse.launchFolderChangeTitle	Đổi mục mở khi khởi chạy?

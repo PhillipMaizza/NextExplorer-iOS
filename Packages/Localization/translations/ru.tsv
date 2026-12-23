@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	Отдельные файлы
 browse.downloadSeparateFilesHint	Каждая папка придёт отдельным ZIP.
 browse.downloadSaveTo	Отправить в
 browse.downloadToFilesApp	Файлы
-browse.downloadToShareSheet	Поделиться
 browse.actionCompress	Сжать
 browse.actionDownload	Загрузить
 browse.actionAddToFavorites	Добавить в избранное
@@ -936,7 +935,6 @@ fileInfo.versionViewText	Показать текст
 fileInfo.versionTextTruncated	Показано только начало этой версии.
 fileInfo.versionReplaced	Заменён файл %@.
 fileInfo.versionRestored	Восстановлена предыдущая версия %@.
-fileInfo.versionDownload	Загрузить
 fileInfo.versionSaveCopy	Сохранить как копию
 fileInfo.versionRename	Переименовать
 fileInfo.versionReplace	Заменить другой файл
@@ -947,7 +945,6 @@ fileInfo.renamePlaceholder	Название версии
 fileInfo.versionPin	Хранить эту версию
 fileInfo.versionUnpin	Не хранить эту версию
 fileInfo.versionKept	Хранится
-fileInfo.versionDelete	Удалить
 fileInfo.deleteTitle	Удалить эту версию?
 fileInfo.deleteAll	Удалить все версии
 fileInfo.deleteAllTitle	Удалить все версии?
@@ -1058,7 +1055,6 @@ shareUpload.failureOther#one	%lld файл не удалось загрузит�
 shareUpload.failureOther#few	%lld файла не удалось загрузить.
 shareUpload.failureOther#many	%lld файлов не удалось загрузить.
 shareUpload.failureOther#other	%lld файла не удалось загрузить.
-shareUpload.notificationRetry	Повторить
 shareUpload.notificationHiddenPreview	Откройте NextExplorer, чтобы узнать результат загрузки.
 shareUpload.retryFailedTitle	Не удалось повторить попытку
 shareUpload.retryFailedBody	Откройте NextExplorer и отправьте файлы снова.
@@ -1081,7 +1077,6 @@ shareUpload.defaultFolderUnavailable	Папка по умолчанию боль
 shareUpload.failedItemsHeader	Не удалось подготовить эти файлы:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Загрузить готовые файлы
-shareUpload.retryFailed	Повторить неудавшиеся файлы
 shareUpload.fallbackItemName	Файл %lld
 shareUpload.causeCannotRead	Его не удалось прочитать.
 shareUpload.causeNotEnoughSpace	На этом устройстве недостаточно свободного места.
@@ -1879,7 +1874,6 @@ transfers.cancelAllQuestion	Отменить всё, что ещё не заве
 transfers.keepGoing	Продолжить
 transfers.downloads	Загрузки
 transfers.retryAllFailed	Повторить все неудавшиеся
-textPreview.saveFailedTitle	Не удалось сохранить
 textPreview.saveFailedMessage	Ваши изменения всё ещё здесь.
 textPreview.conflictMessageNoVersions	Если оставить свою версию, изменения на сервере будут потеряны. Или отмените свои правки и загрузите файл с сервера.
 browse.launchFolderChangeTitle	Изменить то, что открывается при запуске?

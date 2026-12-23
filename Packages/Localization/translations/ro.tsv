@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	Fișiere separate
 browse.downloadSeparateFilesHint	Fiecare dosar vine ca ZIP separat.
 browse.downloadSaveTo	Trimite la
 browse.downloadToFilesApp	Fișiere
-browse.downloadToShareSheet	Partajează
 browse.actionCompress	Comprimă
 browse.actionDownload	Descarcă
 browse.actionAddToFavorites	Adaugă la favorite
@@ -920,7 +919,6 @@ fileInfo.versionViewText	Vezi textul
 fileInfo.versionTextTruncated	Se afișează doar începutul acestei versiuni.
 fileInfo.versionReplaced	%@ a fost înlocuit.
 fileInfo.versionRestored	A fost restaurată o versiune anterioară a %@.
-fileInfo.versionDownload	Descarcă
 fileInfo.versionSaveCopy	Salvează ca copie
 fileInfo.versionRename	Redenumește
 fileInfo.versionReplace	Înlocuiește alt fișier
@@ -931,7 +929,6 @@ fileInfo.renamePlaceholder	Numele versiunii
 fileInfo.versionPin	Păstrează această versiune
 fileInfo.versionUnpin	Nu mai păstra această versiune
 fileInfo.versionKept	Păstrată
-fileInfo.versionDelete	Șterge
 fileInfo.deleteTitle	Ștergi această versiune?
 fileInfo.deleteAll	Șterge toate versiunile
 fileInfo.deleteAllTitle	Ștergi toate versiunile?
@@ -1036,7 +1033,6 @@ shareUpload.failureNetwork#other	%lld de fișiere nu au fost încărcate. Conexi
 shareUpload.failureOther#one	%lld fișier nu a putut fi încărcat.
 shareUpload.failureOther#few	%lld fișiere nu au putut fi încărcate.
 shareUpload.failureOther#other	%lld de fișiere nu au putut fi încărcate.
-shareUpload.notificationRetry	Reîncearcă
 shareUpload.notificationHiddenPreview	Deschide NextExplorer pentru a vedea cum a decurs încărcarea.
 shareUpload.retryFailedTitle	Reîncercarea nu a reușit
 shareUpload.retryFailedBody	Deschide NextExplorer și partajează din nou fișierele.
@@ -1059,7 +1055,6 @@ shareUpload.defaultFolderUnavailable	Folderul tău implicit nu mai este disponib
 shareUpload.failedItemsHeader	Aceste fișiere nu au putut fi pregătite:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Încarcă fișierele pregătite
-shareUpload.retryFailed	Reîncearcă fișierele eșuate
 shareUpload.fallbackItemName	Fișierul %lld
 shareUpload.causeCannotRead	Nu a putut fi citit.
 shareUpload.causeNotEnoughSpace	Nu există suficient spațiu liber pe acest dispozitiv.
@@ -1829,7 +1824,6 @@ transfers.cancelAllQuestion	Anulezi tot ce nu s-a terminat?
 transfers.keepGoing	Continuă
 transfers.downloads	Descărcări
 transfers.retryAllFailed	Reîncearcă toate cele eșuate
-textPreview.saveFailedTitle	Nu s-a putut salva
 textPreview.saveFailedMessage	Modificările tale sunt încă aici.
 textPreview.conflictMessageNoVersions	Dacă păstrezi versiunea ta, modificările de pe server se pierd. Sau renunță la modificările tale și încarcă fișierul de pe server.
 browse.launchFolderChangeTitle	Schimbi ce se deschide la pornire?

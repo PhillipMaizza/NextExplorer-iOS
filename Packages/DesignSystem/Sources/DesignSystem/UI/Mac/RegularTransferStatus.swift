@@ -1,5 +1,9 @@
 import SwiftUI
 
+private enum Metrics {
+    static let messageLines = 2
+}
+
 struct RegularTransferStatus: View {
     let fileName: String?
     let timeLeft: String?
@@ -12,7 +16,7 @@ struct RegularTransferStatus: View {
                     Text(fileName)
                         .type(.body3(.regular))
                         .foregroundStyle(Color.secondaryDS)
-                        .lineLimit(2)
+                        .lineLimit(Metrics.messageLines)
                         .truncationMode(.middle)
                     Spacer(minLength: .zero)
                     if let fraction {

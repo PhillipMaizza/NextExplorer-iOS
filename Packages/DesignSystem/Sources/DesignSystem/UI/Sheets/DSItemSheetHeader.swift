@@ -1,5 +1,9 @@
 import SwiftUI
 
+private enum Metrics {
+    static let nameLines = 2
+}
+
 public struct DSItemSheetHeader<Tile: View>: View {
     private let title: String
     private let subtitle: String?
@@ -27,7 +31,7 @@ public struct DSItemSheetHeader<Tile: View>: View {
             VStack(alignment: .leading, spacing: .space2) {
                 Text(title)
                     .type(.body1(.semibold), style: .primaryOnSurface)
-                    .lineLimit(2)
+                    .lineLimit(Metrics.nameLines)
                 if let subtitle {
                     Text(subtitle)
                         .type(.body3(.regular), style: .secondary)

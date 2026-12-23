@@ -7,6 +7,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 private enum Constants {
+    static let valueLines = 2
     static let cardSpacing: CGFloat = .space12
     static let cardPadding: CGFloat = .space16
     static let firstColumnShare: CGFloat = 0.4
@@ -290,7 +291,7 @@ struct FileInfoDetails: View {
                 .type(.body2(.regular))
                 .foregroundStyle(valueColor)
                 .multilineTextAlignment(.trailing)
-                .lineLimit(2)
+                .lineLimit(Constants.valueLines)
         }
         .padding(.vertical, Constants.rowVerticalPadding)
     }

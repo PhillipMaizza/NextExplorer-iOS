@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	ملفات منفصلة
 browse.downloadSeparateFilesHint	يصل كل مجلد كملف ZIP خاص به.
 browse.downloadSaveTo	إرسال إلى
 browse.downloadToFilesApp	الملفات
-browse.downloadToShareSheet	مشاركة
 browse.actionCompress	ضغط
 browse.actionDownload	تنزيل
 browse.actionAddToFavorites	إضافة إلى المفضلة
@@ -968,7 +967,6 @@ fileInfo.versionViewText	عرض النص
 fileInfo.versionTextTruncated	يُعرض الجزء الأول فقط من هذا الإصدار.
 fileInfo.versionReplaced	تم استبدال %@.
 fileInfo.versionRestored	تمت استعادة إصدار سابق من %@.
-fileInfo.versionDownload	تنزيل
 fileInfo.versionSaveCopy	حفظ كنسخة
 fileInfo.versionRename	إعادة تسمية
 fileInfo.versionReplace	استبدال ملف آخر
@@ -979,7 +977,6 @@ fileInfo.renamePlaceholder	اسم الإصدار
 fileInfo.versionPin	الاحتفاظ بهذا الإصدار
 fileInfo.versionUnpin	إيقاف الاحتفاظ بهذا الإصدار
 fileInfo.versionKept	محفوظ
-fileInfo.versionDelete	حذف
 fileInfo.deleteTitle	حذف هذا الإصدار؟
 fileInfo.deleteAll	حذف كل الإصدارات
 fileInfo.deleteAllTitle	حذف كل الإصدارات؟
@@ -1102,7 +1099,6 @@ shareUpload.failureOther#two	تعذّر رفع %lld ملفين.
 shareUpload.failureOther#few	تعذّر رفع %lld ملفات.
 shareUpload.failureOther#many	تعذّر رفع %lld ملفًا.
 shareUpload.failureOther#other	تعذّر رفع %lld ملف.
-shareUpload.notificationRetry	إعادة المحاولة
 shareUpload.notificationHiddenPreview	افتح NextExplorer لمعرفة نتيجة الرفع.
 shareUpload.retryFailedTitle	تعذرت إعادة المحاولة
 shareUpload.retryFailedBody	افتح NextExplorer وشارك الملفات مرة أخرى.
@@ -1125,7 +1121,6 @@ shareUpload.defaultFolderUnavailable	لم يعد مجلدك الافتراضي �
 shareUpload.failedItemsHeader	تعذّر تحضير هذه الملفات:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	رفع الملفات الجاهزة
-shareUpload.retryFailed	إعادة محاولة الملفات الفاشلة
 shareUpload.fallbackItemName	الملف %lld
 shareUpload.causeCannotRead	تعذّرت قراءته.
 shareUpload.causeNotEnoughSpace	لا توجد مساحة فارغة كافية على هذا الجهاز.
@@ -1979,7 +1974,6 @@ transfers.cancelAllQuestion	هل تريد إلغاء كل ما لم يكتمل؟
 transfers.keepGoing	متابعة
 transfers.downloads	التنزيلات
 transfers.retryAllFailed	إعادة محاولة كل ما فشل
-textPreview.saveFailedTitle	تعذر الحفظ
 textPreview.saveFailedMessage	تغييراتك ما زالت هنا.
 textPreview.conflictMessageNoVersions	إذا احتفظت بنسختك، فستُفقد التغييرات على الخادم. أو تجاهل تعديلاتك وحمّل ملف الخادم.
 browse.launchFolderChangeTitle	تغيير ما يُفتح عند التشغيل؟

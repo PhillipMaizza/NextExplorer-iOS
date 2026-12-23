@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Samostatné soubory
 browse.downloadSeparateFilesHint	Každá složka přijde jako vlastní ZIP.
 browse.downloadSaveTo	Odeslat do
 browse.downloadToFilesApp	Soubory
-browse.downloadToShareSheet	Sdílet
 browse.actionCompress	Komprimovat
 browse.actionDownload	Stáhnout
 browse.actionAddToFavorites	Přidat do oblíbených
@@ -1236,7 +1235,6 @@ fileInfo.versionActions	Akce s verzí
 fileInfo.versionViewText	Zobrazit text
 fileInfo.versionTextTruncated	Zobrazuje se první část této verze.
 fileInfo.versionReplaced	Nahrazeno: %@.
-fileInfo.versionDownload	Stáhnout
 fileInfo.versionSaveCopy	Uložit jako kopii
 fileInfo.versionRename	Přejmenovat
 fileInfo.renameTitle	Přejmenovat verzi
@@ -1244,7 +1242,6 @@ fileInfo.renamePlaceholder	Název verze
 fileInfo.versionPin	Ponechat tuto verzi
 fileInfo.versionUnpin	Přestat ponechávat tuto verzi
 fileInfo.versionKept	Ponechána
-fileInfo.versionDelete	Smazat
 fileInfo.versionRestored	Obnovena dřívější verze souboru %@.
 fileInfo.versionReplace	Nahradit jiný soubor
 fileInfo.replaceTitle	Nahradit tento soubor?
@@ -1357,7 +1354,6 @@ shareUpload.failureOther#one	%lld soubor se nepodařilo nahrát.
 shareUpload.failureOther#other	%lld souborů se nepodařilo nahrát.
 shareUpload.failureOther#few	%lld soubory se nepodařilo nahrát.
 shareUpload.failureOther#many	%lld souboru se nepodařilo nahrát.
-shareUpload.notificationRetry	Zkusit znovu
 shareUpload.notificationHiddenPreview	Otevřete NextExplorer a zjistěte, jak nahrávání dopadlo.
 shareUpload.retryFailedTitle	Opakování se nezdařilo
 shareUpload.retryFailedBody	Otevřete NextExplorer a sdílejte soubory znovu.
@@ -1379,7 +1375,6 @@ shareUpload.certificateRejected	Server odmítl váš klientský certifikát. Ote
 shareUpload.defaultFolderUnavailable	Vaše výchozí složka už není k dispozici. Vyberte jinou složku.
 shareUpload.failedItemsHeader	Tyto soubory se nepodařilo připravit:
 shareUpload.uploadReady	Nahrát připravené soubory
-shareUpload.retryFailed	Zkusit neúspěšné soubory znovu
 shareUpload.fallbackItemName	Soubor %lld
 shareUpload.causeCannotRead	Nepodařilo se ho přečíst.
 shareUpload.causeNotEnoughSpace	Na tomto zařízení není dost volného místa.
@@ -1864,7 +1859,6 @@ transfers.cancelAllQuestion	Zrušit vše, co ještě není hotové?
 transfers.keepGoing	Pokračovat
 transfers.downloads	Stahování
 transfers.retryAllFailed	Zkusit všechny neúspěšné znovu
-textPreview.saveFailedTitle	Nelze uložit
 textPreview.saveFailedMessage	Vaše změny tu stále jsou.
 textPreview.conflictMessageNoVersions	Pokud si ponecháte svou verzi, změny na serveru se ztratí. Nebo zahoďte své úpravy a načtěte soubor ze serveru.
 browse.launchFolderChangeTitle	Změnit, co se otevírá při spuštění?

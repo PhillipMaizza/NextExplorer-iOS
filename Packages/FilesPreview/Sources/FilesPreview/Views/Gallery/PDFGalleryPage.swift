@@ -8,6 +8,7 @@
     private enum Constants {
         /// How long the page pill stays after the page changes.
         static let pillDuration: Duration = .seconds(1.5)
+        static let passwordFieldMaxWidth: CGFloat = 360
     }
 
     struct PDFLockedView: View {
@@ -37,7 +38,7 @@
                         .buttonStyle(.ds(.primary, width: .full))
                         .disabled(password.isEmpty)
                 }
-                .frame(maxWidth: 360)
+                .frame(maxWidth: Constants.passwordFieldMaxWidth)
                 .padding(.top, .space8)
             }
         }

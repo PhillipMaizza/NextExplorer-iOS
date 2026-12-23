@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Külön fájlok
 browse.downloadSeparateFilesHint	Minden mappa külön ZIP-ként érkezik.
 browse.downloadSaveTo	Küldés ide
 browse.downloadToFilesApp	Fájlok
-browse.downloadToShareSheet	Megosztás
 browse.actionCompress	Tömörítés
 browse.actionDownload	Letöltés
 browse.actionAddToFavorites	Hozzáadás a kedvencekhez
@@ -1203,7 +1202,6 @@ fileInfo.versionActions	Verzióműveletek
 fileInfo.versionViewText	Szöveg megtekintése
 fileInfo.versionTextTruncated	A verzió első része látható.
 fileInfo.versionReplaced	Lecserélve: %@.
-fileInfo.versionDownload	Letöltés
 fileInfo.versionSaveCopy	Mentés másolatként
 fileInfo.versionRename	Átnevezés
 fileInfo.renameTitle	Verzió átnevezése
@@ -1211,7 +1209,6 @@ fileInfo.renamePlaceholder	Verzió neve
 fileInfo.versionPin	Verzió megtartása
 fileInfo.versionUnpin	Verzió megtartásának leállítása
 fileInfo.versionKept	Megtartva
-fileInfo.versionDelete	Törlés
 fileInfo.versionRestored	A(z) %@ korábbi verziója visszaállítva.
 fileInfo.versionReplace	Másik fájl cseréje
 fileInfo.replaceTitle	Lecseréled ezt a fájlt?
@@ -1312,7 +1309,6 @@ shareUpload.failureNetwork#one	%lld fájl nem lett feltöltve. A kapcsolat megsz
 shareUpload.failureNetwork#other	%lld fájl nem lett feltöltve. A kapcsolat megszakadt. Próbálja újra, ha ismét online.
 shareUpload.failureOther#one	%lld fájlt nem sikerült feltölteni.
 shareUpload.failureOther#other	%lld fájlt nem sikerült feltölteni.
-shareUpload.notificationRetry	Próbálja újra
 shareUpload.notificationHiddenPreview	Nyissa meg a NextExplorert, hogy lássa, hogyan sikerült a feltöltés.
 shareUpload.retryFailedTitle	Nem sikerült újrapróbálni
 shareUpload.retryFailedBody	Nyissa meg a NextExplorert, és ossza meg újra a fájlokat.
@@ -1334,7 +1330,6 @@ shareUpload.certificateRejected	A kiszolgáló elutasította a kliens tanúsítv
 shareUpload.defaultFolderUnavailable	Az alapértelmezett mappa már nem érhető el. Válasszon másik mappát.
 shareUpload.failedItemsHeader	Ezeket a fájlokat nem sikerült előkészíteni:
 shareUpload.uploadReady	Kész fájlok feltöltése
-shareUpload.retryFailed	Sikertelen fájlok újrapróbálása
 shareUpload.fallbackItemName	%lld. fájl
 shareUpload.causeCannotRead	Nem sikerült beolvasni.
 shareUpload.causeNotEnoughSpace	Nincs elég szabad hely ezen az eszközön.
@@ -1764,7 +1759,6 @@ transfers.cancelAllQuestion	Megszakít mindent, ami még nem fejeződött be?
 transfers.keepGoing	Folytatás
 transfers.downloads	Letöltések
 transfers.retryAllFailed	Összes sikertelen újrapróbálása
-textPreview.saveFailedTitle	Nem sikerült menteni
 textPreview.saveFailedMessage	A módosításaid még itt vannak.
 textPreview.conflictMessageNoVersions	Ha megtartja a saját verzióját, a kiszolgálón lévő módosítások elvesznek. Vagy vesse el a módosításait, és töltse be a kiszolgáló fájlját.
 browse.launchFolderChangeTitle	Módosítja, mi nyíljon meg indításkor?

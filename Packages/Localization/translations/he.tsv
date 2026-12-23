@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	קבצים נפרדים
 browse.downloadSeparateFilesHint	כל תיקייה מגיעה כ־ZIP נפרד.
 browse.downloadSaveTo	שליחה אל
 browse.downloadToFilesApp	קבצים
-browse.downloadToShareSheet	שיתוף
 browse.actionCompress	דחיסה
 browse.actionDownload	הורדה
 browse.actionAddToFavorites	הוספה למועדפים
@@ -1219,7 +1218,6 @@ fileInfo.versionActions	פעולות גרסה
 fileInfo.versionViewText	הצגת טקסט
 fileInfo.versionTextTruncated	מוצג החלק הראשון של הגרסה הזו.
 fileInfo.versionReplaced	%@ הוחלף.
-fileInfo.versionDownload	הורדה
 fileInfo.versionSaveCopy	שמירה כעותק
 fileInfo.versionRename	שינוי שם
 fileInfo.renameTitle	שינוי שם הגרסה
@@ -1227,7 +1225,6 @@ fileInfo.renamePlaceholder	שם הגרסה
 fileInfo.versionPin	שמירת הגרסה הזו
 fileInfo.versionUnpin	הפסקת שמירת הגרסה הזו
 fileInfo.versionKept	נשמרת
-fileInfo.versionDelete	מחיקה
 fileInfo.versionRestored	גרסה קודמת של %@ שוחזרה.
 fileInfo.versionReplace	החלפת קובץ אחר
 fileInfo.replaceTitle	להחליף את הקובץ הזה?
@@ -1334,7 +1331,6 @@ shareUpload.failureNetwork#two	%lld קבצים לא הועלו. החיבור נ�
 shareUpload.failureOther#one	לא ניתן היה להעלות קובץ %lld.
 shareUpload.failureOther#other	לא ניתן היה להעלות %lld קבצים.
 shareUpload.failureOther#two	לא ניתן היה להעלות %lld קבצים.
-shareUpload.notificationRetry	נסה שוב
 shareUpload.notificationHiddenPreview	פתחו את NextExplorer כדי לראות איך עברה ההעלאה.
 shareUpload.retryFailedTitle	לא ניתן היה לנסות שוב
 shareUpload.retryFailedBody	פתחו את NextExplorer ושתפו את הקבצים שוב.
@@ -1356,7 +1352,6 @@ shareUpload.certificateRejected	השרת דחה את אישור הלקוח של�
 shareUpload.defaultFolderUnavailable	תיקיית ברירת המחדל שלכם אינה זמינה עוד. בחרו תיקייה אחרת.
 shareUpload.failedItemsHeader	לא ניתן היה להכין את הקבצים האלה:
 shareUpload.uploadReady	העלאת קבצים מוכנים
-shareUpload.retryFailed	ניסיון חוזר לקבצים שנכשלו
 shareUpload.fallbackItemName	קובץ %lld
 shareUpload.causeCannotRead	לא ניתן היה לקרוא אותו.
 shareUpload.causeNotEnoughSpace	אין מספיק מקום פנוי במכשיר הזה.
@@ -1814,7 +1809,6 @@ transfers.cancelAllQuestion	לבטל את כל מה שלא הסתיים?
 transfers.keepGoing	להמשיך
 transfers.downloads	הורדות
 transfers.retryAllFailed	ניסיון חוזר לכל מה שנכשל
-textPreview.saveFailedTitle	השמירה נכשלה
 textPreview.saveFailedMessage	השינויים שלך עדיין כאן.
 textPreview.conflictMessageNoVersions	אם תשמרו את הגרסה שלכם, השינויים בשרת יאבדו. לחלופין, בטלו את העריכות שלכם וטענו את הקובץ מהשרת.
 browse.launchFolderChangeTitle	לשנות מה נפתח בהפעלה?

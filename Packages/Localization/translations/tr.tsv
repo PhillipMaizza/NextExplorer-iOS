@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Ayrı Dosyalar
 browse.downloadSeparateFilesHint	Her klasör kendi ZIP dosyası olarak gelir.
 browse.downloadSaveTo	Şuraya gönder
 browse.downloadToFilesApp	Dosyalar
-browse.downloadToShareSheet	Paylaş
 browse.actionCompress	Sıkıştır
 browse.actionDownload	İndir
 browse.actionAddToFavorites	Favorilere Ekle
@@ -1203,7 +1202,6 @@ fileInfo.versionActions	Sürüm eylemleri
 fileInfo.versionViewText	Metni görüntüle
 fileInfo.versionTextTruncated	Bu sürümün ilk bölümü gösteriliyor.
 fileInfo.versionReplaced	%@ değiştirildi.
-fileInfo.versionDownload	İndir
 fileInfo.versionSaveCopy	Kopya Olarak Kaydet
 fileInfo.versionRename	Yeniden Adlandır
 fileInfo.renameTitle	Sürümü Yeniden Adlandır
@@ -1211,7 +1209,6 @@ fileInfo.renamePlaceholder	Sürüm adı
 fileInfo.versionPin	Bu Sürümü Sakla
 fileInfo.versionUnpin	Bu Sürümü Saklamayı Bırak
 fileInfo.versionKept	Saklanıyor
-fileInfo.versionDelete	Sil
 fileInfo.versionRestored	%@ dosyasının önceki bir sürümü geri yüklendi.
 fileInfo.versionReplace	Başka bir dosyayı değiştir
 fileInfo.replaceTitle	Bu dosya değiştirilsin mi?
@@ -1312,7 +1309,6 @@ shareUpload.failureNetwork#one	%lld dosya yüklenmedi. Bağlantı başarısız o
 shareUpload.failureNetwork#other	%lld dosya yüklenmedi. Bağlantı başarısız oldu. Yeniden çevrimiçi olduğunuzda tekrar deneyin.
 shareUpload.failureOther#one	%lld dosya yüklenemedi.
 shareUpload.failureOther#other	%lld dosya yüklenemedi.
-shareUpload.notificationRetry	Tekrar Dene
 shareUpload.notificationHiddenPreview	Yüklemenizin nasıl geçtiğini görmek için NextExplorer'ı açın.
 shareUpload.retryFailedTitle	Yeniden denenemedi
 shareUpload.retryFailedBody	NextExplorer'ı açın ve dosyaları tekrar paylaşın.
@@ -1334,7 +1330,6 @@ shareUpload.certificateRejected	Sunucu istemci sertifikanızı reddetti. NextExp
 shareUpload.defaultFolderUnavailable	Varsayılan klasörünüz artık kullanılamıyor. Başka bir klasör seçin.
 shareUpload.failedItemsHeader	Bu dosyalar hazırlanamadı:
 shareUpload.uploadReady	Hazır Dosyaları Yükle
-shareUpload.retryFailed	Başarısız dosyaları yeniden dene
 shareUpload.fallbackItemName	Dosya %lld
 shareUpload.causeCannotRead	Okunamadı.
 shareUpload.causeNotEnoughSpace	Bu cihazda yeterli boş alan yok.
@@ -1764,7 +1759,6 @@ transfers.cancelAllQuestion	Tamamlanmayan her şey iptal edilsin mi?
 transfers.keepGoing	Devam et
 transfers.downloads	İndirmeler
 transfers.retryAllFailed	Tüm başarısızları yeniden dene
-textPreview.saveFailedTitle	Kaydedilemedi
 textPreview.saveFailedMessage	Değişiklikleriniz hâlâ burada.
 textPreview.conflictMessageNoVersions	Kendi sürümünüzü korursanız sunucudaki değişiklikler kaybolur. Ya da düzenlemelerinizi silip sunucudaki dosyayı yükleyin.
 browse.launchFolderChangeTitle	Açılışta açılan değiştirilsin mi?

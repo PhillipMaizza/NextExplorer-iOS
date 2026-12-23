@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	個別のファイル
 browse.downloadSeparateFilesHint	フォルダはそれぞれ個別のZIPになります。
 browse.downloadSaveTo	送信先
 browse.downloadToFilesApp	ファイル
-browse.downloadToShareSheet	共有
 browse.actionCompress	圧縮
 browse.actionDownload	ダウンロード
 browse.actionAddToFavorites	お気に入りに追加
@@ -888,7 +887,6 @@ fileInfo.versionViewText	テキストを表示
 fileInfo.versionTextTruncated	このバージョンの先頭部分のみ表示しています。
 fileInfo.versionReplaced	%@ を置き換えました。
 fileInfo.versionRestored	%@ を以前のバージョンに戻しました。
-fileInfo.versionDownload	ダウンロード
 fileInfo.versionSaveCopy	コピーとして保存
 fileInfo.versionRename	名前を変更
 fileInfo.versionReplace	別のファイルを置き換える
@@ -899,7 +897,6 @@ fileInfo.renamePlaceholder	バージョン名
 fileInfo.versionPin	このバージョンを保持
 fileInfo.versionUnpin	このバージョンの保持をやめる
 fileInfo.versionKept	保持
-fileInfo.versionDelete	削除
 fileInfo.deleteTitle	このバージョンを削除しますか？
 fileInfo.deleteAll	すべてのバージョンを削除
 fileInfo.deleteAllTitle	すべてのバージョンを削除しますか？
@@ -992,7 +989,6 @@ shareUpload.failureForbidden#other	%lld 個のファイルをアップロード�
 shareUpload.failureServerFull#other	%lld 個のファイルをアップロードできませんでした。サーバーの空き容量がありません。
 shareUpload.failureNetwork#other	%lld件のファイルがアップロードされませんでした。接続に失敗しました。オンラインに戻ったら、もう一度お試しください。
 shareUpload.failureOther#other	%lld 個のファイルをアップロードできませんでした。
-shareUpload.notificationRetry	再試行
 shareUpload.notificationHiddenPreview	NextExplorerを開いて、アップロードの結果を確認してください。
 shareUpload.retryFailedTitle	再試行できませんでした
 shareUpload.retryFailedBody	NextExplorerを開いて、ファイルをもう一度共有してください。
@@ -1015,7 +1011,6 @@ shareUpload.defaultFolderUnavailable	デフォルトのフォルダは利用で�
 shareUpload.failedItemsHeader	次のファイルを準備できませんでした:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	準備できたファイルをアップロード
-shareUpload.retryFailed	失敗したファイルを再試行
 shareUpload.fallbackItemName	ファイル %lld
 shareUpload.causeCannotRead	読み取れませんでした。
 shareUpload.causeNotEnoughSpace	このデバイスの空き容量が足りません。
@@ -1729,7 +1724,6 @@ transfers.cancelAllQuestion	完了していないものをすべてキャンセ�
 transfers.keepGoing	続ける
 transfers.downloads	ダウンロード
 transfers.retryAllFailed	失敗したものをすべて再試行
-textPreview.saveFailedTitle	保存できませんでした
 textPreview.saveFailedMessage	変更内容はまだここに残っています。
 textPreview.conflictMessageNoVersions	自分のバージョンを残すと、サーバ上の変更は失われます。または、編集内容を破棄してサーバのファイルを読み込みます。
 browse.launchFolderChangeTitle	起動時に開く場所を変更しますか？

@@ -232,7 +232,6 @@ public enum L10n {
         public static var downloadSeparateFiles: String { tr("browse.downloadSeparateFiles") }  // "Separate files"
         public static var downloadSeparateFilesHint: String { tr("browse.downloadSeparateFilesHint") }  // "Each folder comes as its own zip."
         public static var downloadToFilesApp: String { tr("browse.downloadToFilesApp") }  // "Files"
-        public static var downloadToShareSheet: String { tr("browse.downloadToShareSheet") }  // "Share"
         public static func fileCount(_ a0: CVarArg) -> String { tr("browse.fileCount", a0) }
         public static func folderCount(_ a0: CVarArg) -> String { tr("browse.folderCount", a0) }
         public static var launchFolderChangeConfirm: String { tr("browse.launchFolderChangeConfirm") }  // "Change folder"
@@ -700,9 +699,7 @@ public enum L10n {
         public static var selectionFootnote: String { tr("fileInfo.selectionFootnote") }
         public static var versionActions: String { tr("fileInfo.versionActions") }  // "Version actions"
         public static var versionCurrent: String { tr("fileInfo.versionCurrent") }  // "Current"
-        public static var versionDelete: String { tr("fileInfo.versionDelete") }  // "Delete"
         public static func versionDeleteFailed(_ a0: CVarArg) -> String { tr("fileInfo.versionDeleteFailed", a0) }
-        public static var versionDownload: String { tr("fileInfo.versionDownload") }  // "Download"
         public static var versionKept: String { tr("fileInfo.versionKept") }  // "Kept"
         public static var versionPin: String { tr("fileInfo.versionPin") }  // "Keep this version"
         public static var versionRename: String { tr("fileInfo.versionRename") }  // "Rename"
@@ -1294,12 +1291,10 @@ public enum L10n {
         public static var notificationFailedTitle: String { tr("shareUpload.notificationFailedTitle") }  // "Some files didn't upload"
         public static var notificationHiddenPreview: String { tr("shareUpload.notificationHiddenPreview") }  // "Open NextExplorer to see how your upload went."
         public static func notificationMoreNames(_ a0: CVarArg) -> String { tr("shareUpload.notificationMoreNames", a0) }
-        public static var notificationRetry: String { tr("shareUpload.notificationRetry") }  // "Try again"
         public static var openApp: String { tr("shareUpload.openApp") }  // "Open NextExplorer"
         public static func preparing(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("shareUpload.preparing", a0, a1) }
         public static func preparingCount(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("shareUpload.preparingCount", a0, a1) }
         public static func readyCount(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("shareUpload.readyCount", a0, a1) }
-        public static var retryFailed: String { tr("shareUpload.retryFailed") }  // "Try failed files again"
         public static var retryFailedBody: String { tr("shareUpload.retryFailedBody") }  // "Open NextExplorer and share the files again."
         public static var retryFailedTitle: String { tr("shareUpload.retryFailedTitle") }  // "Couldn't try again"
         public static var retrySignInBody: String { tr("shareUpload.retrySignInBody") }  // "Sign in to NextExplorer, then tap Try again."
@@ -1429,7 +1424,6 @@ public enum L10n {
         public static var dontSave: String { tr("textPreview.dontSave") }  // "Don't save"
         public static var loadFailed: String { tr("textPreview.loadFailed") }
         public static var saveFailedMessage: String { tr("textPreview.saveFailedMessage") }  // "Your changes are still here."
-        public static var saveFailedTitle: String { tr("textPreview.saveFailedTitle") }  // "Couldn't save"
         public static var saved: String { tr("textPreview.saved") }  // "Saved"
         public static var unsavedMessage: String { tr("textPreview.unsavedMessage") }  // "Your changes are lost if you don't save them."
         public static func unsavedTitle(_ a0: CVarArg) -> String { tr("textPreview.unsavedTitle", a0) }

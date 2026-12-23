@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	Osobne pliki
 browse.downloadSeparateFilesHint	Każdy folder trafia jako osobny ZIP.
 browse.downloadSaveTo	Wyślij do
 browse.downloadToFilesApp	Pliki
-browse.downloadToShareSheet	Udostępnij
 browse.actionCompress	Skompresuj
 browse.actionDownload	Pobierz
 browse.actionAddToFavorites	Dodaj do ulubionych
@@ -936,7 +935,6 @@ fileInfo.versionViewText	Pokaż tekst
 fileInfo.versionTextTruncated	Wyświetlono tylko początek tej wersji.
 fileInfo.versionReplaced	Zastąpiono %@.
 fileInfo.versionRestored	Przywrócono wcześniejszą wersję pliku %@.
-fileInfo.versionDownload	Pobierz
 fileInfo.versionSaveCopy	Zapisz jako kopię
 fileInfo.versionRename	Zmień nazwę
 fileInfo.versionReplace	Zastąp inny plik
@@ -947,7 +945,6 @@ fileInfo.renamePlaceholder	Nazwa wersji
 fileInfo.versionPin	Zachowaj tę wersję
 fileInfo.versionUnpin	Przestań zachowywać tę wersję
 fileInfo.versionKept	Zachowana
-fileInfo.versionDelete	Usuń
 fileInfo.deleteTitle	Usunąć tę wersję?
 fileInfo.deleteAll	Usuń wszystkie wersje
 fileInfo.deleteAllTitle	Usunąć wszystkie wersje?
@@ -1058,7 +1055,6 @@ shareUpload.failureOther#one	%lld plik nie mógł zostać przesłany.
 shareUpload.failureOther#few	%lld pliki nie mogły zostać przesłane.
 shareUpload.failureOther#many	%lld plików nie mogło zostać przesłanych.
 shareUpload.failureOther#other	%lld pliku nie mogło zostać przesłane.
-shareUpload.notificationRetry	Spróbuj ponownie
 shareUpload.notificationHiddenPreview	Otwórz NextExplorer, aby zobaczyć wynik przesyłania.
 shareUpload.retryFailedTitle	Nie udało się ponowić próby
 shareUpload.retryFailedBody	Otwórz NextExplorer i udostępnij pliki ponownie.
@@ -1081,7 +1077,6 @@ shareUpload.defaultFolderUnavailable	Twój domyślny folder nie jest już dostę
 shareUpload.failedItemsHeader	Nie udało się przygotować tych plików:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Prześlij gotowe pliki
-shareUpload.retryFailed	Ponów nieudane pliki
 shareUpload.fallbackItemName	Plik %lld
 shareUpload.causeCannotRead	Nie udało się go odczytać.
 shareUpload.causeNotEnoughSpace	Na tym urządzeniu brakuje wolnego miejsca.
@@ -1879,7 +1874,6 @@ transfers.cancelAllQuestion	Anulować wszystko, co się nie zakończyło?
 transfers.keepGoing	Kontynuuj
 transfers.downloads	Pobieranie
 transfers.retryAllFailed	Ponów wszystkie nieudane
-textPreview.saveFailedTitle	Nie można zapisać
 textPreview.saveFailedMessage	Twoje zmiany nadal tu są.
 textPreview.conflictMessageNoVersions	Jeśli zachowasz swoją wersję, zmiany na serwerze przepadną. Możesz też odrzucić swoje zmiany i wczytać plik z serwera.
 browse.launchFolderChangeTitle	Zmienić to, co otwiera się przy uruchomieniu?

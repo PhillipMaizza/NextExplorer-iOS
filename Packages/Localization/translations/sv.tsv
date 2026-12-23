@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	Separata filer
 browse.downloadSeparateFilesHint	Varje mapp kommer som en egen ZIP.
 browse.downloadSaveTo	Skicka till
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Dela
 browse.actionCompress	Komprimera
 browse.actionDownload	Ladda ner
 browse.actionAddToFavorites	Lägg till i favoriter
@@ -904,7 +903,6 @@ fileInfo.versionViewText	Visa text
 fileInfo.versionTextTruncated	Bara början av den här versionen visas.
 fileInfo.versionReplaced	%@ ersatt.
 fileInfo.versionRestored	En tidigare version av %@ har återställts.
-fileInfo.versionDownload	Hämta
 fileInfo.versionSaveCopy	Spara som kopia
 fileInfo.versionRename	Byt namn
 fileInfo.versionReplace	Ersätt en annan fil
@@ -915,7 +913,6 @@ fileInfo.renamePlaceholder	Versionsnamn
 fileInfo.versionPin	Behåll den här versionen
 fileInfo.versionUnpin	Sluta behålla den här versionen
 fileInfo.versionKept	Behålls
-fileInfo.versionDelete	Radera
 fileInfo.deleteTitle	Radera den här versionen?
 fileInfo.deleteAll	Radera alla versioner
 fileInfo.deleteAllTitle	Radera alla versioner?
@@ -1014,7 +1011,6 @@ shareUpload.failureNetwork#one	%lld fil laddades inte upp. Anslutningen misslyck
 shareUpload.failureNetwork#other	%lld filer laddades inte upp. Anslutningen misslyckades. Försök igen när du är online.
 shareUpload.failureOther#one	%lld fil kunde inte laddas upp.
 shareUpload.failureOther#other	%lld filer kunde inte laddas upp.
-shareUpload.notificationRetry	Försök igen
 shareUpload.notificationHiddenPreview	Öppna NextExplorer för att se hur uppladdningen gick.
 shareUpload.retryFailedTitle	Det gick inte att försöka igen
 shareUpload.retryFailedBody	Öppna NextExplorer och dela filerna igen.
@@ -1037,7 +1033,6 @@ shareUpload.defaultFolderUnavailable	Din standardmapp är inte längre tillgäng
 shareUpload.failedItemsHeader	De här filerna kunde inte förberedas:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	Ladda upp klara filer
-shareUpload.retryFailed	Försök igen med misslyckade filer
 shareUpload.fallbackItemName	Fil %lld
 shareUpload.causeCannotRead	Den kunde inte läsas.
 shareUpload.causeNotEnoughSpace	Det finns inte tillräckligt med ledigt utrymme på den här enheten.
@@ -1779,7 +1774,6 @@ transfers.cancelAllQuestion	Avbryta allt som inte är klart?
 transfers.keepGoing	Fortsätt
 transfers.downloads	Nedladdningar
 transfers.retryAllFailed	Försök igen med alla misslyckade
-textPreview.saveFailedTitle	Det gick inte att spara
 textPreview.saveFailedMessage	Dina ändringar finns kvar.
 textPreview.conflictMessageNoVersions	Behåller du din version går ändringarna på servern förlorade. Eller kasta dina ändringar och läs in serverns fil.
 browse.launchFolderChangeTitle	Ändra vad som öppnas vid start?

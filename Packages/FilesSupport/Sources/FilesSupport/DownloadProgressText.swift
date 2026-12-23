@@ -28,6 +28,7 @@ public enum DownloadProgressText {
     }
 
     private enum Constants {
+        static let durationUnits = 2
         static let unitStep = 1000.0
     }
 
@@ -44,7 +45,7 @@ public enum DownloadProgressText {
         let rounded = Duration.seconds(max(Int(seconds.rounded(.up)), 1))
         return rounded
             .formatted(
-                .units(allowed: [.hours, .minutes, .seconds], width: .narrow, maximumUnitCount: 2)
+                .units(allowed: [.hours, .minutes, .seconds], width: .narrow, maximumUnitCount: Constants.durationUnits)
                     .locale(locale)
             )
     }

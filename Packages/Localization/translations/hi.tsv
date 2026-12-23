@@ -77,7 +77,6 @@ browse.downloadSeparateFiles	अलग फ़ाइलें
 browse.downloadSeparateFilesHint	हर फ़ोल्डर अपनी अलग ZIP के रूप में आता है।
 browse.downloadSaveTo	यहाँ भेजें
 browse.downloadToFilesApp	फ़ाइलें
-browse.downloadToShareSheet	साझा करें
 browse.actionCompress	संपीड़ित करें
 browse.actionDownload	डाउनलोड करें
 browse.actionAddToFavorites	पसंदीदा में जोड़ें
@@ -904,7 +903,6 @@ fileInfo.versionViewText	टेक्स्ट देखें
 fileInfo.versionTextTruncated	इस संस्करण का केवल शुरुआती हिस्सा दिखाया जा रहा है।
 fileInfo.versionReplaced	%@ बदल दिया गया।
 fileInfo.versionRestored	%@ का पिछला संस्करण पुनर्स्थापित किया गया।
-fileInfo.versionDownload	डाउनलोड करें
 fileInfo.versionSaveCopy	प्रति के रूप में सहेजें
 fileInfo.versionRename	नाम बदलें
 fileInfo.versionReplace	दूसरी फ़ाइल बदलें
@@ -915,7 +913,6 @@ fileInfo.renamePlaceholder	संस्करण का नाम
 fileInfo.versionPin	यह संस्करण रखें
 fileInfo.versionUnpin	यह संस्करण रखना बंद करें
 fileInfo.versionKept	रखा गया
-fileInfo.versionDelete	हटाएँ
 fileInfo.deleteTitle	यह संस्करण हटाएँ?
 fileInfo.deleteAll	सभी संस्करण हटाएँ
 fileInfo.deleteAllTitle	सभी संस्करण हटाएँ?
@@ -1014,7 +1011,6 @@ shareUpload.failureNetwork#one	%lld फ़ाइल अपलोड नहीं
 shareUpload.failureNetwork#other	%lld फ़ाइलें अपलोड नहीं हुईं। कनेक्शन विफल रहा। फिर से ऑनलाइन होने पर प्रयास करें।
 shareUpload.failureOther#one	%lld फ़ाइल अपलोड नहीं की जा सकी।
 shareUpload.failureOther#other	%lld फ़ाइलें अपलोड नहीं की जा सकीं।
-shareUpload.notificationRetry	पुनः प्रयास करें
 shareUpload.notificationHiddenPreview	अपलोड का नतीजा देखने के लिए NextExplorer खोलें।
 shareUpload.retryFailedTitle	फिर से प्रयास नहीं हो सका
 shareUpload.retryFailedBody	NextExplorer खोलें और फ़ाइलें फिर से शेयर करें।
@@ -1037,7 +1033,6 @@ shareUpload.defaultFolderUnavailable	आपका डिफ़ॉल्ट फ�
 shareUpload.failedItemsHeader	ये फ़ाइलें तैयार नहीं हो सकीं:
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.uploadReady	तैयार फ़ाइलें अपलोड करें
-shareUpload.retryFailed	विफल फ़ाइलें फिर से आज़माएं
 shareUpload.fallbackItemName	फ़ाइल %lld
 shareUpload.causeCannotRead	इसे पढ़ा नहीं जा सका।
 shareUpload.causeNotEnoughSpace	इस डिवाइस पर पर्याप्त खाली जगह नहीं है।
@@ -1779,7 +1774,6 @@ transfers.cancelAllQuestion	जो भी पूरा नहीं हुआ, �
 transfers.keepGoing	जारी रखें
 transfers.downloads	डाउनलोड
 transfers.retryAllFailed	सभी विफल फिर से आज़माएं
-textPreview.saveFailedTitle	सहेजा नहीं जा सका
 textPreview.saveFailedMessage	आपके बदलाव अभी भी यहीं हैं।
 textPreview.conflictMessageNoVersions	अपना संस्करण रखने पर सर्वर के बदलाव खो जाएंगे। या अपने संपादन छोड़ें और सर्वर की फ़ाइल लोड करें।
 browse.launchFolderChangeTitle	लॉन्च पर क्या खुले, यह बदलें?

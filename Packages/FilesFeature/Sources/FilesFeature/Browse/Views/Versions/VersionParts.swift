@@ -44,7 +44,7 @@
                     .disabled(!isAvailable)
             }
             if rights.canDownload {
-                Button(L10n.FileInfo.versionDownload) { store.send(.downloadButtonTapped(version)) }
+                Button(L10n.Common.download) { store.send(.downloadButtonTapped(version)) }
                     .disabled(!isAvailable)
                 Button(L10n.FileInfo.versionSaveCopy) { store.send(.saveCopyButtonTapped(version)) }
                     .disabled(!isAvailable)
@@ -58,7 +58,7 @@
             }
             if rights.canRemove {
                 Divider()
-                Button(L10n.FileInfo.versionDelete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
+                Button(L10n.Common.delete, role: .destructive) { store.send(.deleteButtonTapped(version)) }
             }
         }
     }

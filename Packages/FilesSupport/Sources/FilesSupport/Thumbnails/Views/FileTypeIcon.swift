@@ -11,6 +11,10 @@ private enum Constants {
     static let darkLift: Double = 0.35
     /// Colours for kinds with none of their own, kept clear of the photo, video, audio and archive colours.
     static let palette: [UInt32] = [0x14B8A6, 0xF43F5E, 0x0EA5E9, 0x84CC16, 0x6366F1, 0xEC4899]
+    static let pictureTint: UInt32 = 0x059669
+    static let videoTint: UInt32 = 0x7C3AED
+    static let audioTint: UInt32 = 0x06B6D4
+    static let archiveTint: UInt32 = 0xF59E0B
     static let hashMultiplier = 31
     static let plainTextKind = "txt"
     static let minLuminance: Double = 0.08
@@ -98,13 +102,13 @@ public struct FileTypeIcon: View {
     /// The colour a kind is known by, `nil` for kinds with none of their own.
     static func tint(forKind kind: String) -> Color? {
         if FileItem.isImageKind(kind) || FileItem.isRawImageKind(kind) {
-            Color(hex: 0x059669)
+            Color(hex: Constants.pictureTint)
         } else if FileItem.isVideoKind(kind) {
-            Color(hex: 0x7C3AED)
+            Color(hex: Constants.videoTint)
         } else if FileItem.isAudioKind(kind) {
-            Color(hex: 0x06B6D4)
+            Color(hex: Constants.audioTint)
         } else if FileItem.isArchiveKind(kind) || Constants.javaArchiveKinds.contains(kind.lowercased()) {
-            Color(hex: 0xF59E0B)
+            Color(hex: Constants.archiveTint)
         } else {
             FileItem.kindColor(forKind: kind)
         }

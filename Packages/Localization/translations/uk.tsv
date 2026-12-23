@@ -80,7 +80,6 @@ browse.downloadSeparateFiles	Окремі файли
 browse.downloadSeparateFilesHint	Кожна папка надійде окремим ZIP.
 browse.downloadSaveTo	Надіслати до
 browse.downloadToFilesApp	Файли
-browse.downloadToShareSheet	Поділитися
 browse.actionCompress	Стиснути
 browse.actionDownload	Завантажити
 browse.actionAddToFavorites	Додати до обраного
@@ -1236,7 +1235,6 @@ fileInfo.versionActions	Дії з версією
 fileInfo.versionViewText	Переглянути текст
 fileInfo.versionTextTruncated	Показано першу частину цієї версії.
 fileInfo.versionReplaced	Замінено: %@.
-fileInfo.versionDownload	Завантажити
 fileInfo.versionSaveCopy	Зберегти як копію
 fileInfo.versionRename	Перейменувати
 fileInfo.renameTitle	Перейменувати версію
@@ -1244,7 +1242,6 @@ fileInfo.renamePlaceholder	Назва версії
 fileInfo.versionPin	Зберегти цю версію
 fileInfo.versionUnpin	Припинити зберігати цю версію
 fileInfo.versionKept	Збережена
-fileInfo.versionDelete	Видалити
 fileInfo.versionRestored	Відновлено попередню версію %@.
 fileInfo.versionReplace	Замінити інший файл
 fileInfo.replaceTitle	Замінити цей файл?
@@ -1357,7 +1354,6 @@ shareUpload.failureOther#one	%lld файл не вдалося вивантаж�
 shareUpload.failureOther#other	%lld файлу не вдалося вивантажити.
 shareUpload.failureOther#few	%lld файли не вдалося вивантажити.
 shareUpload.failureOther#many	%lld файлів не вдалося вивантажити.
-shareUpload.notificationRetry	Спробувати ще раз
 shareUpload.notificationHiddenPreview	Відкрийте NextExplorer, щоб побачити, як минуло вивантаження.
 shareUpload.retryFailedTitle	Не вдалося повторити спробу
 shareUpload.retryFailedBody	Відкрийте NextExplorer і поділіться файлами знову.
@@ -1379,7 +1375,6 @@ shareUpload.certificateRejected	Сервер відхилив ваш клієн�
 shareUpload.defaultFolderUnavailable	Ваша типова папка більше недоступна. Виберіть іншу папку.
 shareUpload.failedItemsHeader	Не вдалося підготувати ці файли:
 shareUpload.uploadReady	Вивантажити готові файли
-shareUpload.retryFailed	Повторити невдалі файли
 shareUpload.fallbackItemName	Файл %lld
 shareUpload.causeCannotRead	Не вдалося прочитати.
 shareUpload.causeNotEnoughSpace	На цьому пристрої недостатньо вільного місця.
@@ -1864,7 +1859,6 @@ transfers.cancelAllQuestion	Скасувати все, що ще не завер
 transfers.keepGoing	Продовжити
 transfers.downloads	Завантаження
 transfers.retryAllFailed	Повторити всі невдалі
-textPreview.saveFailedTitle	Не вдалося зберегти
 textPreview.saveFailedMessage	Ваші зміни все ще тут.
 textPreview.conflictMessageNoVersions	Якщо залишити свою версію, зміни на сервері буде втрачено. Або відхиліть свої зміни й завантажте файл із сервера.
 browse.launchFolderChangeTitle	Змінити те, що відкривається під час запуску?

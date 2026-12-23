@@ -7,7 +7,7 @@
         static let barInset: CGFloat = 12
         static let barBottom: CGFloat = 8
         /// The empty track dims the icon under it, so the accent fill reads on any icon color.
-        static let trackOpacity: CGFloat = 0.5
+        static let trackOpacity: Double = .opacityHalf
         /// The bar redraws only when it moves by a whole percent, not on every received chunk.
         static let progressSteps: Double = 100
     }
