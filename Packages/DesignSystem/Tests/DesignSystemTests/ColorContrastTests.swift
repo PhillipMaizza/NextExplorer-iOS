@@ -8,6 +8,11 @@ struct ColorContrastTests {
     private static let textMinimum = 4.5
     private static let controlEdgeMinimum = 3.0
 
+    private struct Page: Sendable {
+        let scheme: ColorScheme
+        let surface: Color
+    }
+
     private func contrast(_ text: Color, on fill: Color, in scheme: ColorScheme) -> Double {
         var environment = EnvironmentValues()
         environment.colorScheme = scheme
@@ -22,13 +27,12 @@ struct ColorContrastTests {
 
     @Test("initials stay readable on every person's fill", arguments: [ColorScheme.light, .dark])
     func initialsOnTheirFill(scheme: ColorScheme) {
-        var seen = Set<Color>()
-        for key in (0 ..< 64).map({ "person\($0)" }) {
-            seen.insert(.categorical(for: key))
-            #expect(contrast(.categoricalText(for: key), on: .categoricalFill(for: key), in: scheme) >= Self
-                .textMinimum)
+        let people = (0 ..< 64).map { "person\($0)" }
+        let unreadable = people.filter {
+            contrast(.categoricalText(for: $0), on: .categoricalFill(for: $0), in: scheme) < Self.textMinimum
         }
-        #expect(seen.count == Color.categoricalPalette.count)
+        #expect(unreadable == [])
+        #expect(Set(people.map(Color.categorical(for:))).count == Color.categoricalPalette.count)
     }
 
     @Test("white labels stay readable on filled buttons", arguments: [ColorScheme.light, .dark])
@@ -37,24 +41,26 @@ struct ColorContrastTests {
         #expect(contrast(.white, on: .positiveFill, in: scheme) >= Self.textMinimum)
     }
 
-    @Test("coloured labels stay readable on the secondary button's fill, on a card and on the page")
-    func colouredLabelsOnButtonFill() {
-        for surface in [Color.regularCard, .backgroundPrimary] {
-            let fill = composited(.buttonFill, over: surface, in: .light)
-            for label in [Color.negativeText, .accentText] {
-                #expect(contrast(label, on: fill, in: .light) >= Self.textMinimum)
-            }
-        }
+    @Test(
+        "coloured labels stay readable on the secondary button's fill, on a card and on the page",
+        arguments: [Color.regularCard, .backgroundPrimary],
+        [Color.negativeText, .accentText]
+    )
+    func colouredLabelsOnButtonFill(surface: Color, label: Color) {
+        let fill = composited(.buttonFill, over: surface, in: .light)
+        #expect(contrast(label, on: fill, in: .light) >= Self.textMinimum)
     }
 
-    @Test("status words stay readable on their tint", arguments: [ColorScheme.light, .dark])
-    func statusWordsOnTheirTint(scheme: ColorScheme) {
-        for surface in [Color.regularCard, .backgroundPrimary, .backgroundSecondary] {
-            for tone in [DSChip.Tone.green, .red, .gray, .amber] {
-                let fill = composited(tone.fill, over: surface, in: scheme)
-                #expect(contrast(tone.text, on: fill, in: scheme) >= Self.textMinimum, "\(tone)")
-            }
-        }
+    @Test(
+        "status words stay readable on their tint",
+        arguments: [ColorScheme.light, .dark].flatMap { scheme in
+            [Color.regularCard, .backgroundPrimary, .backgroundSecondary].map { Page(scheme: scheme, surface: $0) }
+        },
+        [DSChip.Tone.green, .red, .gray, .amber]
+    )
+    private func statusWordsOnTheirTint(page: Page, tone: DSChip.Tone) {
+        let fill = composited(tone.fill, over: page.surface, in: page.scheme)
+        #expect(contrast(tone.text, on: fill, in: page.scheme) >= Self.textMinimum)
     }
 
     @Test("an unavailable main button stays readable", arguments: [ColorScheme.light, .dark])
@@ -73,17 +79,13 @@ struct ColorContrastTests {
         #expect(contrast(.accentText, on: surface, in: scheme) >= Self.textMinimum)
     }
 
-    @Test("hints stay readable on every surface", arguments: [ColorScheme.light, .dark])
-    func hintOnEverySurface(scheme: ColorScheme) {
-        for surface in [
-            Color.regularField,
-            .regularCard,
-            .backgroundPrimary,
-            .backgroundSecondary,
-            .regularRaisedSurface,
-        ] {
-            #expect(contrast(.tertiaryText, on: surface, in: scheme) >= Self.textMinimum)
-        }
+    @Test(
+        "hints stay readable on every surface",
+        arguments: [ColorScheme.light, .dark],
+        [Color.regularField, .regularCard, .backgroundPrimary, .backgroundSecondary, .regularRaisedSurface]
+    )
+    func hintOnEverySurface(scheme: ColorScheme, surface: Color) {
+        #expect(contrast(.tertiaryText, on: surface, in: scheme) >= Self.textMinimum)
     }
 
     private func composited(_ fill: Color, over surface: Color, in scheme: ColorScheme) -> Color {
@@ -98,10 +100,12 @@ struct ColorContrastTests {
         return Color(.sRGB, red: mix(\.red), green: mix(\.green), blue: mix(\.blue))
     }
 
-    @Test("a field's edge stands out from the field and the page", arguments: [ColorScheme.light, .dark])
-    func fieldEdge(scheme: ColorScheme) {
-        for surface in [Color.regularField, .regularCard, .regularChrome, .backgroundPrimary, .backgroundSecondary] {
-            #expect(contrast(.fieldBorder, on: surface, in: scheme) >= Self.controlEdgeMinimum)
-        }
+    @Test(
+        "a field's edge stands out from the field and the page",
+        arguments: [ColorScheme.light, .dark],
+        [Color.regularField, .regularCard, .regularChrome, .backgroundPrimary, .backgroundSecondary]
+    )
+    func fieldEdge(scheme: ColorScheme, surface: Color) {
+        #expect(contrast(.fieldBorder, on: surface, in: scheme) >= Self.controlEdgeMinimum)
     }
 }

@@ -32,16 +32,17 @@ struct BrowseFolderSortTests {
         #expect(state.sortDirection == .descending)
     }
 
-    @Test("A folder with no saved sort, or one this app cannot show, opens in the default sort")
-    func aFolderWithoutAUsableSortOpensInTheDefault() {
-        for saved in [nil, [TestPath.documentsWork: Constants.customColumn]] {
-            let state = folder(saved: saved)
-            state.$defaultSortOption.withLock { $0 = .size }
-            state.$defaultSortDirection.withLock { $0 = .descending }
+    @Test(
+        "A folder with no saved sort, or one this app cannot show, opens in the default sort",
+        arguments: [nil, [TestPath.documentsWork: Constants.customColumn]] as [[String: FolderSort]?]
+    )
+    func aFolderWithoutAUsableSortOpensInTheDefault(saved: [String: FolderSort]?) {
+        let state = folder(saved: saved)
+        state.$defaultSortOption.withLock { $0 = .size }
+        state.$defaultSortDirection.withLock { $0 = .descending }
 
-            #expect(state.sortOption == .size)
-            #expect(state.sortDirection == .descending)
-        }
+        #expect(state.sortOption == .size)
+        #expect(state.sortDirection == .descending)
     }
 
     @Test("Changing the sort applies at once, saves it for the folder and keeps what the server stored")

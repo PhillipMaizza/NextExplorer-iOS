@@ -15,7 +15,7 @@ extension FilesClientLiveTests {
 
             try expectRequest(.post, "/api/onlyoffice/config")
             try expectJSONBody(["path": Constants.path, "mode": "edit", "theme": "dark"])
-            #expect(launch.documentServerURL == URL(string: "https://office.example.com/"))
+            #expect(launch.documentServerURL == URL(string: TestHost.office))
             #expect(launch.sessionID == TestSession.firstID)
             #expect(launch.canEdit)
             let config = try #require(try JSONSerialization.jsonObject(with: launch.config) as? [String: Any])
@@ -46,24 +46,23 @@ extension FilesClientLiveTests {
             let client = makeClient()
 
             prepareEmpty(statusCode: 200)
-            try await client.heartbeatOfficeSession(serverURL, Constants.path, Constants.session)
+            try await client.heartbeatOfficeSession(serverURL, Constants.path, TestSession.firstID)
             try expectRequest(.post, "/api/onlyoffice/session-heartbeat")
-            try expectJSONBody(["path": Constants.path, "sessionId": Constants.session])
+            try expectJSONBody(["path": Constants.path, "sessionId": TestSession.firstID])
 
             prepareEmpty(statusCode: 202)
-            try await client.forceSaveOfficeDocument(serverURL, Constants.path, Constants.session, .close)
+            try await client.forceSaveOfficeDocument(serverURL, Constants.path, TestSession.firstID, .close)
             try expectRequest(.post, "/api/onlyoffice/force-save")
-            try expectJSONBody(["path": Constants.path, "sessionId": Constants.session, "reason": "close"])
+            try expectJSONBody(["path": Constants.path, "sessionId": TestSession.firstID, "reason": "close"])
 
             prepareEmpty(statusCode: 200)
-            try await client.endOfficeSession(serverURL, Constants.path, Constants.session)
+            try await client.endOfficeSession(serverURL, Constants.path, TestSession.firstID)
             try expectRequest(.post, "/api/onlyoffice/session-end")
-            try expectJSONBody(["path": Constants.path, "sessionId": Constants.session])
+            try expectJSONBody(["path": Constants.path, "sessionId": TestSession.firstID])
         }
     }
 }
 
 private enum Constants {
     static let path = "Files/Documents/letter.docx"
-    static let session = TestSession.firstID
 }

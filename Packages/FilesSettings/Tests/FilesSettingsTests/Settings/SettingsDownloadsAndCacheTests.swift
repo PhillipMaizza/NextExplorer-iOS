@@ -58,7 +58,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         await store.receive(\.delegate, .allDownloadsRemoved)
 
         #expect(listedScopes.value == [Constants.accountA, Constants.accountA])
-        #expect(deletedURLs.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
+        #expect(deletedURLs.value == [URL(fileURLWithPath: TestPath.tmpAPDF), URL(fileURLWithPath: TestPath.tmpBPhoto)])
     }
 
     @Test
@@ -95,7 +95,7 @@ struct SettingsDownloadsAndCacheTests: SettingsFeatureTestSupport {
         await store.receive(\.storage.delegate)
         await store.receive(\.delegate, .allDownloadsRemoved)
 
-        #expect(attempted.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
+        #expect(attempted.value == [URL(fileURLWithPath: TestPath.tmpAPDF), URL(fileURLWithPath: TestPath.tmpBPhoto)])
     }
 
     @Test

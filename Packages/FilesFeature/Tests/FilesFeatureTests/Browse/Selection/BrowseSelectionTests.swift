@@ -11,7 +11,7 @@ import TestUtils
 @MainActor
 struct BrowseSelectionTests {
     private let folder = BrowseFixtures.folder("A")
-    private let file = BrowseFixtures.file("B.txt")
+    private let file = BrowseFixtures.file(TestFile.capitalBText)
 
     private func selectingState(selected: Set<String> = []) -> BrowseFeature.State {
         var state = BrowseFixtures.state(items: [folder, file])
@@ -102,7 +102,7 @@ struct BrowseSelectionTests {
         await store.receive(\.delete.deleteImpactResponse.success) {
             $0.delete.phase = .confirming(.selection(inFolder), .loaded(DeleteImpact(shareCount: 3)))
         }
-        #expect(checked.value == [["A", "B.txt"]])
+        #expect(checked.value == [["A", TestFile.capitalBText]])
     }
 
     @Test("Confirming a bulk delete deletes every selected item in one call and leaves select mode")
@@ -142,7 +142,7 @@ struct BrowseSelectionTests {
         }
         await store.receive(.delegate(.favoritesChanged))
         await store.receive(\.delegate.contentsChanged)
-        #expect(deleted.value == [["A", "B.txt"]])
+        #expect(deleted.value == [["A", TestFile.capitalBText]])
     }
 
     @Test("A pick hidden since it was selected is left out of a bulk delete and its count")

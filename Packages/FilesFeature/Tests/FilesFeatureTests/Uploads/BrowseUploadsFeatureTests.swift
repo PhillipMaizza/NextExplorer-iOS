@@ -146,7 +146,7 @@ struct BrowseUploadsFeatureTests {
             startingDestination: TestFolder.docs
         )
         let store = store(initial, staged: [file])
-        store.dependencies.uploadDefaults = .inMemory([:], activeAccountID: "account")
+        store.dependencies.uploadDefaults = .inMemory([:], activeAccountID: TestAccountID.opaque)
 
         await store.send(.receiveSharedFiles([scan]))
         await store.receive(\.uploadReview.presented.stage) { $0.uploadReview?.preparingCount = 1 }
@@ -162,8 +162,8 @@ struct BrowseUploadsFeatureTests {
         let file = picked(UUID(0))
         let store = store(state(), staged: [file])
         store.dependencies.uploadDefaults = .inMemory(
-            ["account": UploadDefaults(folderPath: TestFolder.archive, shouldUploadWithoutAsking: true)],
-            activeAccountID: "account"
+            [TestAccountID.opaque: UploadDefaults(folderPath: TestFolder.archive, shouldUploadWithoutAsking: true)],
+            activeAccountID: TestAccountID.opaque
         )
 
         await store.send(.receiveSharedFiles([scan]))

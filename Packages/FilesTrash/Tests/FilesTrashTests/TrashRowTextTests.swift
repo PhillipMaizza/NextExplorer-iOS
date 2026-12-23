@@ -25,7 +25,7 @@ struct TrashRowTextTests {
         let item = TrashItem(
             id: "shared",
             name: SampleName.notesText,
-            deletedBy: .init(label: "Ada", isYou: false),
+            deletedBy: .init(label: TestUser.adaName, isYou: false),
             location: .init(isPersonal: true, name: "me", parent: "Shared Folder"),
             openPath: "\(PersonalSpace.rootPath)/Shared Folder"
         )
@@ -80,8 +80,8 @@ struct TrashRowTextTests {
     }
 
     @Test("Only somebody else's delete is marked", arguments: [
-        (TrashItem.DeletedBy(label: "Ada", isYou: true), FileRowMark?.none),
-        (TrashItem.DeletedBy(label: "Ada", isYou: false), .person("Ada")),
+        (TrashItem.DeletedBy(label: TestUser.adaName, isYou: true), FileRowMark?.none),
+        (TrashItem.DeletedBy(label: TestUser.adaName, isYou: false), .person(TestUser.adaName)),
         (TrashItem.DeletedBy(label: TrashItem.DeletedBy.shareLinkLabel, isYou: false), .shareLink),
         (TrashItem.DeletedBy(label: "", isYou: false), nil),
         (TrashItem.DeletedBy(label: nil, isYou: false), nil),
@@ -94,7 +94,12 @@ struct TrashRowTextTests {
     func history() {
         #expect(TrashRowText.history(item(daysLeft: 2)) == nil)
         #expect(TrashRowText.history(item(daysLeft: 2, shareCount: 1)) == L10n.Trash.sharesBadge)
-        #expect(TrashRowText.history(item(daysLeft: 2, deletedBy: .init(label: "Ada", isYou: false), shareCount: 2)) ==
-            [L10n.Trash.deletedBy("Ada"), L10n.Trash.sharesBadge].joined(separator: InspectorMetrics.separator))
+        #expect(TrashRowText.history(item(
+            daysLeft: 2,
+            deletedBy: .init(label: TestUser.adaName, isYou: false),
+            shareCount: 2
+        )) ==
+            [L10n.Trash.deletedBy(TestUser.adaName), L10n.Trash.sharesBadge]
+            .joined(separator: InspectorMetrics.separator))
     }
 }

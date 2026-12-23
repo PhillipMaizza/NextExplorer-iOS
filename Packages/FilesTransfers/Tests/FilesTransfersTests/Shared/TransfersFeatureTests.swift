@@ -74,14 +74,14 @@ struct TransfersFeatureTests {
     }
 
     @Test("A finished upload toasts with the count and an Open action unless the folder is on screen", arguments: [
-        (1, false, L10n.Uploads.complete, "Inbox" as String?),
-        (2, false, L10n.Uploads.completeMany(2), "Inbox"),
+        (1, false, L10n.Uploads.complete, TestFolder.inbox as String?),
+        (2, false, L10n.Uploads.completeMany(2), TestFolder.inbox),
         (1, true, L10n.Uploads.complete, nil),
     ])
     func uploadToast(count: Int, isVisible: Bool, message: String, openDestination: String?) async {
         let store = makeStore()
         let summary = UploadsFeature.FinishSummary(
-            uploadedCount: count, failedCount: 0, lastDestination: "Inbox", changedPaths: ["Inbox"]
+            uploadedCount: count, failedCount: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox]
         )
 
         await store.send(.uploadsFinished(summary, isDestinationVisible: isVisible)) {
@@ -98,7 +98,7 @@ struct TransfersFeatureTests {
         state.uploadToast = earlier
         let store = makeStore(state)
         let summary = UploadsFeature.FinishSummary(
-            uploadedCount: uploaded, failedCount: failed, lastDestination: "Inbox", changedPaths: []
+            uploadedCount: uploaded, failedCount: failed, lastDestination: TestFolder.inbox, changedPaths: []
         )
 
         await store.send(.uploadsFinished(summary, isDestinationVisible: false))
@@ -108,11 +108,11 @@ struct TransfersFeatureTests {
     @Test("Open on the upload toast clears it and asks for the folder")
     func openTheUploadedFolder() async {
         var state = TransfersFeature.State()
-        state.uploadToast = TransfersFeature.UploadToast(message: "done", openDestination: "Inbox")
+        state.uploadToast = TransfersFeature.UploadToast(message: "done", openDestination: TestFolder.inbox)
         let store = makeStore(state)
 
-        await store.send(.uploadToastOpenButtonTapped("Inbox")) { $0.uploadToast = nil }
-        await store.receive(\.delegate.openFolder, "Inbox")
+        await store.send(.uploadToastOpenButtonTapped(TestFolder.inbox)) { $0.uploadToast = nil }
+        await store.receive(\.delegate.openFolder, TestFolder.inbox)
     }
 
     @Test("Dismissing the upload toast clears it and the download toast")
@@ -150,7 +150,7 @@ struct TransfersFeatureTests {
     @Test("The device export confirmation becomes the download toast")
     func deviceExportConfirmation() async {
         var state = TransfersFeature.State()
-        state.deviceExport.pendingExportURLs = [URL(fileURLWithPath: "/staged/report.pdf")]
+        state.deviceExport.pendingExportURLs = [URL(fileURLWithPath: TestPath.stagedReportPDF)]
         let store = makeStore(state) { $0.deviceSaver.discard = { _ in } }
 
         await store.send(.deviceExport(.exportFinished(didSave: true))) { $0.deviceExport.pendingExportURLs = [] }
@@ -159,8 +159,8 @@ struct TransfersFeatureTests {
 
     #if os(macOS)
         @Test("A saved batch names the folder it landed in, and without a file it only counts", arguments: [
-            (1, "/Users/jdoe/Desktop/report.pdf" as String?, L10n.Browse.downloadSavedTo("Desktop")),
-            (3, "/Users/jdoe/Desktop/report.pdf", L10n.Browse.downloadSavedAllTo(3, "Desktop")),
+            (1, TestPath.desktopReportPDF as String?, L10n.Browse.downloadSavedTo("Desktop")),
+            (3, TestPath.desktopReportPDF, L10n.Browse.downloadSavedAllTo(3, "Desktop")),
             (1, nil, L10n.DownloadQueue.savedOne),
             (3, nil, L10n.DownloadQueue.savedMany(3)),
         ])
@@ -188,7 +188,7 @@ struct TransfersFeatureTests {
         @Test("Show in Finder reveals the file the last save wrote, and does nothing before one")
         func reveal() async {
             let revealed = LockIsolated<[URL]>([])
-            let saved = URL(fileURLWithPath: "/tmp/a.txt")
+            let saved = URL(fileURLWithPath: TestPath.tmpAText)
             var state = TransfersFeature.State()
             let store = makeStore(state) { $0.finder = FinderClient(reveal: { url in
                 revealed.withValue { $0.append(url) }
@@ -207,7 +207,7 @@ struct TransfersFeatureTests {
         @Test("A drained queue hands its staged files to the device export")
         func downloadsFinishedForwardsToTheExport() async {
             let store = makeStore()
-            let staged = URL(fileURLWithPath: "/staged/report.pdf")
+            let staged = URL(fileURLWithPath: TestPath.stagedReportPDF)
             var summary = DownloadQueueFeature.FinishSummary(savedCount: 1, failedCount: 0)
             summary.exportURLs = [staged]
 

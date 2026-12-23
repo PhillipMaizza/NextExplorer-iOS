@@ -27,13 +27,11 @@ struct SettingsHeaderToolsTests {
         .searchIndex, .folderSize, .activity, .users, .trash,
     ]
 
-    @Test(arguments: toollessCategories)
-    func categoriesWithoutAPaneToolHaveNone(_ category: SettingsCategory) {
-        #expect(settings().headerTools(for: category) == .none)
-    }
-
-    @Test(arguments: paneCategories)
-    func aPaneThatIsNotOpenHasNoTools(_ category: SettingsCategory) {
+    @Test(
+        "A category without a pane tool, or whose pane is not open, has none",
+        arguments: toollessCategories + paneCategories
+    )
+    func aCategoryWithoutAnOpenPaneToolHasNone(_ category: SettingsCategory) {
         #expect(settings().headerTools(for: category) == .none)
     }
 
@@ -197,7 +195,7 @@ struct SettingsHeaderToolsTests {
         }
         #expect(!filtered.isDisabled)
 
-        log.phase = .failed("offline")
+        log.phase = .failed(TestFailure.offline)
         #expect(settings { $0.admin.activityLog = log }.headerTools(for: .activity) == .none)
 
         log.phase = .idle

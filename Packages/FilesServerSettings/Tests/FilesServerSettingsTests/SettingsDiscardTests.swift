@@ -49,9 +49,9 @@ struct SettingsDiscardTests {
 
     @Test("Discard in FFmpeg brings back what the server has and drops the error")
     func ffmpeg() async {
-        let loaded = FFmpegSettings(ffmpegPath: "/usr/bin/ffmpeg", ffprobePath: "")
+        let loaded = FFmpegSettings(ffmpegPath: TestPath.ffmpeg, ffprobePath: "")
         var state = FFmpegSettingsFeature.State(serverURL: serverURL)
-        state.form = edited(loaded, FFmpegSettings(ffmpegPath: "/opt/ffmpeg", ffprobePath: ""))
+        state.form = edited(loaded, FFmpegSettings(ffmpegPath: TestPath.optFFmpeg, ffprobePath: ""))
         let store = TestStore(initialState: state) { FFmpegSettingsFeature() }
 
         await store.send(.discardButtonTapped) {

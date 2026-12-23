@@ -208,7 +208,7 @@ struct ArchivePreviewLoadingTests {
     @Test("A downloaded image becomes the entry's thumbnail once, and asking again does not download it again")
     func aThumbnailIsStoredAndNotFetchedTwice() async throws {
         let downloads = LockIsolated(0)
-        let pngName = "a.png"
+        let pngName = TestFile.screenshot
         let png = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
         defer { try? FileManager.default.removeItem(at: png) }
         try writePNG(to: png)

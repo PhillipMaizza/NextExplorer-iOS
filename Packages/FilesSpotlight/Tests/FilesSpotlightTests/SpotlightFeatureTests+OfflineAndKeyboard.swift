@@ -54,23 +54,21 @@ extension SpotlightFeatureTests {
         #expect(Set(asked.value.map(\.limit)) == [Constants.secondStep])
     }
 
-    @Test("Show more does nothing without a short answer, or at the last step")
-    func showMoreIsBounded() async {
-        let clock = TestClock<Duration>()
-        let page = SearchPage(items: [])
-        let complete = store(loaded([fileHit]), clock: clock, page: page)
-        await complete.send(.showMoreButtonTapped)
-
-        let first = SearchShortfall.firstOnly(count: Constants.lastStep)
-        let atLast = store(
-            loaded([fileHit], shortfall: first, limit: Constants.lastStep),
-            clock: clock,
-            page: page
+    @Test(
+        "Show more does nothing without a short answer, at the last step, or after a search that stopped early",
+        arguments: [
+            (SearchShortfall?.none, FilesClient.searchLimitSteps[0]),
+            (.firstOnly(count: Constants.lastStep), Constants.lastStep),
+            (.stoppedEarly, FilesClient.searchLimitSteps[0]),
+        ]
+    )
+    func showMoreIsBounded(shortfall: SearchShortfall?, limit: Int) async {
+        let store = store(
+            loaded([fileHit], shortfall: shortfall, limit: limit),
+            clock: TestClock<Duration>(),
+            page: SearchPage(items: [])
         )
-        await atLast.send(.showMoreButtonTapped)
-
-        let stopped = store(loaded([fileHit], shortfall: .stoppedEarly), clock: clock, page: page)
-        await stopped.send(.showMoreButtonTapped)
+        await store.send(.showMoreButtonTapped)
     }
 
     @Test("Arrow keys wrap through the hits, starting from the first, which Return already opens")

@@ -147,15 +147,13 @@ struct LocalAuthServiceTests {
 
     @Test(
         "a client certificate refusal keeps its own error and every other transport failure becomes a network error, on every route",
-        arguments: transportCases
+        arguments: transportCases, Operation.allCases
     )
-    private func transportFailuresAreMapped(_ testCase: TransportCase) async {
+    private func transportFailuresAreMapped(_ testCase: TransportCase, on operation: Operation) async {
         let service = makeService { _ in throw testCase.networkError }
 
-        for operation in Operation.allCases {
-            await #expect(throws: testCase.expected, "\(operation)") {
-                try await operation.run(service, serverURL: serverURL)
-            }
+        await #expect(throws: testCase.expected) {
+            try await operation.run(service, serverURL: serverURL)
         }
     }
 }

@@ -54,11 +54,11 @@ extension FilesClientLiveTests {
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
@@ -76,11 +76,11 @@ extension FilesClientLiveTests {
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
             resetStubs()
         }
@@ -98,7 +98,7 @@ extension FilesClientLiveTests {
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
             resetStubs()
@@ -113,7 +113,7 @@ extension FilesClientLiveTests {
             _ = try await client.fetchTextContent(serverURL, TestPath.docsNote)
 
             await #expect(throws: FilesClientError.sessionExpired) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             }
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.put.rawValue })
             resetStubs()
@@ -127,7 +127,7 @@ extension FilesClientLiveTests {
                 fixture: .commonSuccessTrue
             )
 
-            try await makeClient().saveTextContent(serverURL, TestPath.docsNew, FilesClientTestValue.localEdit)
+            try await makeClient().saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
 
             #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
             #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } == 1)
@@ -173,8 +173,8 @@ extension FilesClientLiveTests {
             resetStubs()
         }
 
-        @Test
-        func renamingMovingOrDeletingForgetsTheStoredETag() async throws {
+        @Test(arguments: ETagForgettingChange.allCases)
+        func renamingMovingOrDeletingForgetsTheStoredETag(change: ETagForgettingChange) async throws {
             let item = FileItem(
                 name: TestFile.nText,
                 path: TestFolder.docs,
@@ -182,26 +182,15 @@ extension FilesClientLiveTests {
                 size: 1,
                 kind: TestKind.text
             )
-            let serverURL = serverURL
-            let cases: [(String, @Sendable (FilesClient) async throws -> Void)] = [
-                ("rename", { _ = try await $0.renameItem(serverURL, item, "m.txt") }),
-                ("move", { _ = try await $0.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil) }),
-                ("delete", { _ = try await $0.deleteItems(serverURL, [item], false, nil) }),
-            ]
-            for (name, operation) in cases {
-                resetStubs()
-                try stubRenameMoveDeleteRoutes()
-                let client = makeClient()
-                _ = try await client.fetchTextContent(serverURL, item.id)
+            resetStubs()
+            try stubRenameMoveDeleteRoutes()
+            let client = makeClient()
+            _ = try await client.fetchTextContent(serverURL, item.id)
 
-                try await operation(client)
-                try await client.saveTextContent(serverURL, item.id, "x")
+            try await change.apply(to: item, with: client, serverURL: serverURL)
+            try await client.saveTextContent(serverURL, item.id, "x")
 
-                #expect(
-                    !StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue },
-                    "\(name) must drop the stored ETag"
-                )
-            }
+            #expect(!StubURLProtocol.requests.contains { $0.httpMethod == HTTPMethod.head.rawValue })
             resetStubs()
         }
 
@@ -255,6 +244,20 @@ extension FilesClientLiveTests {
             store.clear(scope: "scope-a")
             #expect(store.etag(for: keyA) == nil)
             resetStubs()
+        }
+    }
+}
+
+enum ETagForgettingChange: CaseIterable {
+    case rename
+    case move
+    case delete
+
+    func apply(to item: FileItem, with client: FilesClient, serverURL: URL) async throws {
+        switch self {
+        case .rename: _ = try await client.renameItem(serverURL, item, "m.txt")
+        case .move: _ = try await client.transferItems(serverURL, [item], TestFolder.capitalOther, .move, nil)
+        case .delete: _ = try await client.deleteItems(serverURL, [item], false, nil)
         }
     }
 }

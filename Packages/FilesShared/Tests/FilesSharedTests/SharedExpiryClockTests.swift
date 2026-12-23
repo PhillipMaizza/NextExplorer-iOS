@@ -13,7 +13,7 @@ struct SharedExpiryClockTests {
             id: "1",
             shareToken: "tok1",
             ownerId: "me",
-            sourcePath: "Documents/Report.pdf",
+            sourcePath: TestPath.documentsReportPDF,
             isDirectory: false,
             accessMode: .readonly,
             sharingType: .anyone,

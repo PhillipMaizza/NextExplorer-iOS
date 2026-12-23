@@ -5,6 +5,12 @@ import Testing
 import TestUtils
 import UserNotifications
 
+#if os(iOS)
+    private let answeredStatuses: [UNAuthorizationStatus] = [.authorized, .denied, .provisional, .ephemeral]
+#else
+    private let answeredStatuses: [UNAuthorizationStatus] = [.authorized, .denied, .provisional]
+#endif
+
 @Suite("Upload notifications")
 struct UploadNotificationTests {
     private func outcome(
@@ -94,17 +100,17 @@ struct UploadNotificationTests {
         #expect(line("ar", 5) == "\u{2068}f1.jpg\u{2069} و\u{2068}f2.jpg\u{2069} و\u{2068}f3.jpg\u{2069} و2 أخرى")
     }
 
-    @Test("The user info carries the batch, its account and its folder, never file names or the server")
-    func userInfo() {
-        let failures = [FailedUpload(name: TestFile.aPhoto, cause: .serverFull)]
-        let failed = UploadNotification(outcome: outcome(uploaded: 1, failures: failures)).userInfo
-        let clean = UploadNotification(outcome: outcome(uploaded: 1)).userInfo
-        for info in [failed, clean] {
-            #expect(info.count == 3)
-            #expect(info[UploadNotificationKey.batchID] as? String == TestUpload.batchID)
-            #expect(info[UploadNotificationKey.accountID] as? String == TestUpload.accountID)
-            #expect(info[UploadNotificationKey.destination] as? String == TestPath.photos2026)
-        }
+    @Test("The user info carries the batch, its account and its folder, never file names or the server", arguments: [
+        [FailedUpload(name: TestFile.aPhoto, cause: .serverFull)],
+        [],
+    ])
+    func userInfo(failures: [FailedUpload]) {
+        let info = UploadNotification(outcome: outcome(uploaded: 1, failures: failures)).userInfo
+
+        #expect(info.count == 3)
+        #expect(info[UploadNotificationKey.batchID] as? String == TestUpload.batchID)
+        #expect(info[UploadNotificationKey.accountID] as? String == TestUpload.accountID)
+        #expect(info[UploadNotificationKey.destination] as? String == TestPath.photos2026)
     }
 
     @Test("Both categories hide the body behind a placeholder when previews are hidden")
@@ -249,17 +255,11 @@ struct UploadNotificationTests {
         #expect(requests.options == [[.alert, .sound]])
     }
 
-    @Test("An earlier answer, quiet or not, is never asked again")
-    func neverAsksTwice() async {
-        var answered: [UNAuthorizationStatus] = [.authorized, .denied, .provisional]
-        #if os(iOS)
-            answered.append(.ephemeral)
-        #endif
-        for status in answered {
-            let requests = Requests()
-            await UploadNotifier.requestPermission(using: authorization(status: status, requests: requests))
-            #expect(requests.options.isEmpty, "\(status.rawValue)")
-        }
+    @Test("An earlier answer, quiet or not, is never asked again", arguments: answeredStatuses)
+    func neverAsksTwice(status: UNAuthorizationStatus) async {
+        let requests = Requests()
+        await UploadNotifier.requestPermission(using: authorization(status: status, requests: requests))
+        #expect(requests.options.isEmpty)
     }
 
     @Test("Where the full prompt cannot be shown the quiet permission is the fallback")

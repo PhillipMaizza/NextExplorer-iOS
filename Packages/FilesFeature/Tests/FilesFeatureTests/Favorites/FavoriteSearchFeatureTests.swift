@@ -12,12 +12,15 @@ import TestUtils
 struct FavoriteSearchFeatureTests: FavoritesTestSupport {
     private enum Constants {
         static let hiddenPhoto = ".internet.jpg"
-        static let keptPlan = "vacation-plan.pdf"
         static let noMatchTerm = "zzzzzz"
     }
 
     private let term = "internet"
-    private let hit = SearchResultItem(name: "internet.pdf", path: TestFolder.bills, kind: SearchResultItem.fileKind)
+    private let hit = SearchResultItem(
+        name: TestFile.internetPDF,
+        path: TestFolder.bills,
+        kind: SearchResultItem.fileKind
+    )
 
     private func state(
         query: String = "internet",
@@ -213,7 +216,7 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
             KeptCase(
                 paths: [TestFolder.docs, TestFolder.bills],
                 term: TestSearch.term,
-                matches: [SampleName.vacationJPG, Constants.keptPlan],
+                matches: [SampleName.vacationJPG, TestFile.vacationPlanPDF],
                 heldItems: true
             ),
             KeptCase(paths: [TestFolder.docs], term: Constants.noMatchTerm, matches: [], heldItems: true),
@@ -241,7 +244,7 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
         offline.saveListing(CachedDirectory(
             path: TestPath.docsTrips,
-            items: [BrowseFixtures.file(Constants.keptPlan, in: TestPath.docsTrips)],
+            items: [BrowseFixtures.file(TestFile.vacationPlanPDF, in: TestPath.docsTrips)],
             access: BrowseTestSupport.readOnlyAccess,
             fetchedAt: MockDate.date
         ))

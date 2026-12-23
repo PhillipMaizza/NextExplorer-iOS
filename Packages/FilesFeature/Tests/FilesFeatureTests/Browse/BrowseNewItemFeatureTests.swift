@@ -119,7 +119,7 @@ struct BrowseNewItemFeatureTests {
         gate.open()
     }
 
-    @Test("A failed or empty extension answer leaves the built in types")
+    @Test("An empty extension answer leaves the built in types")
     func missingExtensionsAreIgnored() async {
         let store = TestStore(initialState: state()) {
             BrowseNewItemFeature()
@@ -168,17 +168,25 @@ struct BrowseNewItemFeatureTests {
             $0.filesClient.createFile = { _, _, _ in throw Constants.failure }
         }
 
-        await store.send(.createFile("notes.md", screenWork: [])) { $0.isCreating = true }
+        await store.send(.createFile(SampleName.notesMarkdown, screenWork: [])) { $0.isCreating = true }
         await store.receive(\.newFileResponse.failure) { $0.isCreating = false }
         await store.receive(\.delegate.failed)
     }
 
-    @Test("A failed extension fetch leaves the built in types and the sheet open")
-    func failedExtensionFetchIsIgnored() async {
+    @Test(
+        "A failed extension fetch leaves the built in types and the sheet open",
+        arguments: [
+            Constants.failure,
+            .offline,
+            .server(statusCode: 500),
+            .serverMessage(statusCode: 404, message: TestFailure.nope)
+        ]
+    )
+    func failedExtensionFetchIsIgnored(failure: FilesClientError) async {
         let store = TestStore(initialState: state()) {
             BrowseNewItemFeature()
         } withDependencies: {
-            $0.filesClient.serverFeatures = { _ in throw Constants.failure }
+            $0.filesClient.serverFeatures = { _ in throw failure }
         }
 
         await store.send(.newFileSheetRequested) { $0.nameSheet = .newFile }
@@ -198,7 +206,7 @@ struct BrowseNewItemFeatureTests {
         initial.isCreating = true
         let store = TestStore(initialState: initial) { BrowseNewItemFeature() }
 
-        await store.send(.createFile("notes.md", screenWork: .fileAction))
+        await store.send(.createFile(SampleName.notesMarkdown, screenWork: .fileAction))
         await store.send(.delegate(.failed(Constants.failure)))
     }
 }

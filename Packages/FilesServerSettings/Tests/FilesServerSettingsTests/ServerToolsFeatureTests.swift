@@ -16,7 +16,7 @@ struct ServerToolsFeatureTests {
     ]
     private let ripgrep = ServerCapability(name: "ripgrep", isAvailable: false, installPackage: "ripgrep")
     private let archive = ServerCapability(
-        name: "7-Zip", isAvailable: true, version: "24.08", missingFormats: ["rar", "7z"]
+        name: "7-Zip", isAvailable: true, version: "24.08", missingFormats: [TestKind.rar, TestKind.sevenZip]
     )
 
     @Test

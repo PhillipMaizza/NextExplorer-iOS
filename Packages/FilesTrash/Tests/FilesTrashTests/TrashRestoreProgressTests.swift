@@ -12,7 +12,6 @@ import TestUtils
 @MainActor
 struct TrashRestoreProgressTests {
     private enum Constants {
-        static let destination = TestPath.filesRestored
         static let halfway = 0.5
     }
 
@@ -33,7 +32,7 @@ struct TrashRestoreProgressTests {
             $0.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
             $0.destinationPicker = DestinationPickerFeature.State(serverURL: TestHost.serverURL, restoringFrom: "")
         }
-        await store.send(.destinationPicker(.presented(.delegate(.confirmed(destination: Constants.destination))))) {
+        await store.send(.destinationPicker(.presented(.delegate(.confirmed(destination: TestPath.filesRestored))))) {
             $0.destinationPicker = nil
             $0.awaitingDestination = nil
             $0.phase = .toFolder(progress: nil)

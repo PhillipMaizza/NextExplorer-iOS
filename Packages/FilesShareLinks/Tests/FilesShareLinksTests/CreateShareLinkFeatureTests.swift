@@ -28,7 +28,7 @@ struct CreateShareLinkFeatureTests {
         CreatedShare(
             share: Share(
                 id: "s1", shareToken: "TOK123", ownerId: "me",
-                sourcePath: "Documents/Report.pdf", isDirectory: false,
+                sourcePath: TestPath.documentsReportPDF, isDirectory: false,
                 accessMode: .readonly, sharingType: target, hasPassword: false, expiresAt: expiresAt,
                 createdAt: now, updatedAt: now
             ),
@@ -49,7 +49,7 @@ struct CreateShareLinkFeatureTests {
             $0.date = .constant(now)
             $0.filesClient.createShareLink = { url, request in
                 #expect(url == serverURL)
-                #expect(request.sourcePath == "Documents/Report.pdf")
+                #expect(request.sourcePath == TestPath.documentsReportPDF)
                 #expect(request.accessMode == .readonly)
                 try await gate.wait()
                 return created

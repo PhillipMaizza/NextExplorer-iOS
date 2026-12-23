@@ -11,7 +11,6 @@ import TestUtils
 @Suite(.isolatedDependencies)
 struct VersionsFeatureTests {
     let serverURL = URL(string: TestHost.exampleURLString)!
-    static let account = "demo"
 
     nonisolated static func history(for path: String) -> FileVersionHistory {
         FileVersionHistory(
@@ -45,7 +44,7 @@ struct VersionsFeatureTests {
         }
     }
 
-    func load(_ store: StoreOf<VersionsFeature>, _ item: FileItem, account: String = Self.account) async {
+    func load(_ store: StoreOf<VersionsFeature>, _ item: FileItem, account: String = TestUser.demo) async {
         await store.send(.loadRequested(item: item, serverURL: serverURL, account: account)).finish()
     }
 

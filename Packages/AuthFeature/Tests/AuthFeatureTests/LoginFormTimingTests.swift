@@ -130,7 +130,10 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
-        state.secondFactor = SecondFactorFeature.State(serverURL: URL(string: Support.serverURL), isCodeFocused: true)
+        state.secondFactor = SecondFactorFeature.State(
+            serverURL: URL(string: TestHost.nextExplorerURLString),
+            isCodeFocused: true
+        )
         let store = Support.makeStore(state, clock: clock)
 
         await store.send(.secondFactor(.focusRequested)) { $0.secondFactor.isCodeFocused = false }
@@ -143,7 +146,7 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
-        state.secondFactor.serverURL = URL(string: Support.serverURL)
+        state.secondFactor.serverURL = URL(string: TestHost.nextExplorerURLString)
         let store = Support.makeStore(state, clock: clock)
 
         await store.send(.secondFactor(.focusRequested))

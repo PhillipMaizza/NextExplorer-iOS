@@ -69,22 +69,15 @@ struct UploadSettingsFeatureTests {
         #expect(!store.state.isDirty)
     }
 
-    @Test
-    func theCeilingFallsBackWhenTheFeatureFlagsCannotBeRead() async {
-        let store = store(features: { throw FilesClientError.server(statusCode: 500) })
-
-        await store.send(.onAppear) { $0.form.phase = .loading }
-        await store.receive(\.loadResponse.success) {
-            $0.form.phase = .loaded
-            $0.form.loaded = UploadSettings()
-        }
-
-        #expect(store.state.maxChunkSizeMiB == 512)
-    }
-
-    @Test(arguments: [nil, 0, -5])
-    func aMissingOrNonPositiveCeilingKeepsTheFallback(bytes: Int?) async {
-        let store = store(features: { ServerFeatures(maxUploadChunkSizeBytes: bytes) })
+    @Test("Feature flags that cannot be read, or carry no positive ceiling, keep the fallback", arguments: [
+        Result<ServerFeatures, FilesClientError>.failure(.server(statusCode: 500)),
+        .failure(.offline),
+        .success(ServerFeatures(maxUploadChunkSizeBytes: nil)),
+        .success(ServerFeatures(maxUploadChunkSizeBytes: 0)),
+        .success(ServerFeatures(maxUploadChunkSizeBytes: -5)),
+    ])
+    func theCeilingKeepsTheFallback(answer: Result<ServerFeatures, FilesClientError>) async {
+        let store = store(features: { try answer.get() })
 
         await store.send(.onAppear) { $0.form.phase = .loading }
         await store.receive(\.loadResponse.success) {

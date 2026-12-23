@@ -37,7 +37,7 @@ struct LegacyCacheCleanupTests {
                 let entry = directory.appendingPathComponent(name)
                 if isFolder {
                     try FileManager.default.createDirectory(at: entry, withIntermediateDirectories: true)
-                    try Fixture.bytes.write(to: entry.appendingPathComponent("file.bin"))
+                    try Fixture.bytes.write(to: entry.appendingPathComponent(TestFile.binary))
                 } else {
                     try Fixture.bytes.write(to: entry)
                 }

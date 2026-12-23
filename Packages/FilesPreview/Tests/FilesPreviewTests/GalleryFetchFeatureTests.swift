@@ -44,19 +44,20 @@ struct GalleryFetchFeatureTests {
         }
     }
 
-    @Test
-    func aTransportErrorShowsThePagesOwnMessage() async {
-        let store = makeStore()
-        await store.send(load(fetch: { throw FilesClientError.network("offline") }))
-        await store.receive(\.fetched) { $0.phase = .failed(Constants.failureMessage) }
-    }
-
-    @Test
-    func aServerErrorShowsItsOwnMessage() async {
-        let error = FilesClientError.sessionExpired
+    @Test(
+        "a transport error shows the page's own message, any other error its own",
+        arguments: [
+            (FilesClientError.network(TestFailure.offline), Constants.failureMessage),
+            (.sessionExpired, FilesClientError.sessionExpired.userMessage),
+            (.offline, FilesClientError.offline.userMessage),
+            (.server(statusCode: 500), FilesClientError.server(statusCode: 500).userMessage),
+            (.forbidden(message: nil), FilesClientError.forbidden(message: nil).userMessage),
+        ]
+    )
+    func aFailedFetchShowsAMessage(error: FilesClientError, message: String) async {
         let store = makeStore()
         await store.send(load(fetch: { throw error }))
-        await store.receive(\.fetched) { $0.phase = .failed(error.userMessage) }
+        await store.receive(\.fetched) { $0.phase = .failed(message) }
     }
 
     @Test

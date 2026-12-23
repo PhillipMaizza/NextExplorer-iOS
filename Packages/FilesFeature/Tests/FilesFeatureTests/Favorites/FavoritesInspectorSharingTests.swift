@@ -133,7 +133,15 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
     // MARK: Permissions
 
     private nonisolated func permissions(_ path: String) -> FilePermissions {
-        FilePermissions(path: path, mode: 0o755, owner: "alice", group: "staff", uid: 501, gid: 20, isDirectory: true)
+        FilePermissions(
+            path: path,
+            mode: 0o755,
+            owner: TestUser.alice,
+            group: TestUser.staff,
+            uid: 501,
+            gid: 20,
+            isDirectory: true
+        )
     }
 
     @Test

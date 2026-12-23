@@ -11,10 +11,6 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct SearchRevealTests {
-    private enum Constants {
-        static let reportTerm = TestValue.report
-    }
-
     private let folder = BrowseFixtures.folder(SampleName.photos)
 
     @Test("Show in Enclosing Folder selects and scrolls to the item without opening it")
@@ -139,7 +135,7 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder for a hit in this folder ends the search here")
     func showInEnclosingFolderForAHitHereEndsTheSearch() async {
         var state = BrowseFixtures.state(TestPath.documentsWork)
-        state.search.searchQuery = Constants.reportTerm
+        state.search.searchQuery = TestValue.report
         let result = SearchResultItem(
             name: SampleName.reportPDF,
             path: TestPath.documentsWork,
@@ -154,7 +150,7 @@ struct SearchRevealTests {
         }
         await store.receive(.delegate(.revealInFolder(
             path: TestPath.documentsWork,
-            title: FilesFeatureTestValue.workFolder,
+            title: TestFolder.work,
             itemID: result.id
         )))
     }
@@ -162,7 +158,7 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder for a hit elsewhere keeps the search, so Back returns to it")
     func showInEnclosingFolderKeepsTheSearchAndOpensTheFolder() async {
         var state = BrowseFixtures.state()
-        state.search.searchQuery = Constants.reportTerm
+        state.search.searchQuery = TestValue.report
         let result = SearchResultItem(
             name: SampleName.reportPDF,
             path: TestPath.documentsWork,
@@ -174,7 +170,7 @@ struct SearchRevealTests {
         await store.send(.searchResultEnclosingFolderButtonTapped(result))
         await store.receive(.delegate(.revealInFolder(
             path: TestPath.documentsWork,
-            title: FilesFeatureTestValue.workFolder,
+            title: TestFolder.work,
             itemID: result.id
         )))
     }
@@ -182,7 +178,7 @@ struct SearchRevealTests {
     @Test("Show in Enclosing Folder on a hit at the top opens the root under its own title")
     func showInEnclosingFolderAtTheTopOpensTheRoot() async {
         var state = BrowseFixtures.state(SampleName.photos)
-        state.search.searchQuery = Constants.reportTerm
+        state.search.searchQuery = TestValue.report
         state.search.searchScope = .everywhere
         let result = SearchResultItem(
             name: SampleName.reportPDF,

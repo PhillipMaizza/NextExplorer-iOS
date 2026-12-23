@@ -15,6 +15,11 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct SharedFileInboxTests {
+    private enum Constants {
+        static let scanName = TestFile.scannedPDF
+        static let scansFolder = "Inbox/Scans"
+    }
+
     private typealias Review = UploadReviewFeature.State
 
     private let serverURL = TestHost.serverURL
@@ -72,7 +77,7 @@ struct SharedFileInboxTests {
 
     @Test
     func sharedFilesDrainIntoAnUploadReviewOnTheBrowseTab() async {
-        let file = Self.picked("Scan.pdf")
+        let file = Self.picked(Constants.scanName)
         var state = MainTabFeature.State(serverURL: serverURL, user: user)
         state.selectedTab = .settings
         state.$sharedFileInbox.withLock { $0 = [scan] }
@@ -105,7 +110,7 @@ struct SharedFileInboxTests {
 
     @Test
     func sharedFilesGoToTheTopmostPushedScreen() async {
-        let file = Self.picked("Scan.pdf")
+        let file = Self.picked(Constants.scanName)
         var state = BrowseTabFeature.State(serverURL: serverURL)
         state.path.append(BrowseFeature.State(
             serverURL: serverURL,
@@ -164,12 +169,12 @@ struct SharedFileInboxTests {
 
     @Test
     func anOpenPreviewClosesBeforeTheReviewOpens() async {
-        let file = Self.picked("Scan.pdf")
+        let file = Self.picked(Constants.scanName)
         let store = browseStore(
             directoryPath: "",
             title: "Browse",
             state: { $0.preview.previewItem = FileItem(
-                name: "Notes.txt",
+                name: TestFile.capitalNotesText,
                 path: "",
                 dateModified: MockDate.date,
                 size: 1,
@@ -197,33 +202,58 @@ struct SharedFileInboxTests {
 
     // MARK: Settings > Shared Files
 
-    @Test
-    func theReviewStartsInTheDefaultFolder() async {
-        let file = Self.picked("Scan.pdf")
+    struct DefaultFolderCase: Sendable, CustomTestStringConvertible {
+        let testDescription: String
+        let defaults: [String: UploadDefaults]
+        let activeAccountID: String
+        let destination: String
+    }
+
+    @Test(
+        "The review starts in the default folder of the signed in account only",
+        arguments: [
+            DefaultFolderCase(
+                testDescription: "the account's own folder",
+                defaults: [TestAccountID.opaque: UploadDefaults(folderPath: Constants.scansFolder)],
+                activeAccountID: TestAccountID.opaque,
+                destination: Constants.scansFolder
+            ),
+            DefaultFolderCase(
+                testDescription: "another account's folder",
+                defaults: [
+                    TestUser.someoneElse: UploadDefaults(folderPath: "Theirs", shouldUploadWithoutAsking: true),
+                ],
+                activeAccountID: "me",
+                destination: SampleName.documents
+            ),
+        ]
+    )
+    func theReviewStartsInTheRightFolder(testCase: DefaultFolderCase) async {
+        let file = Self.picked(Constants.scanName)
         let store = browseStore {
             $0.uploadStaging = Self.staging([file])
-            $0.uploadDefaults = .inMemory(
-                ["account": UploadDefaults(folderPath: "Inbox/Scans")],
-                activeAccountID: "account"
-            )
+            $0.uploadDefaults = .inMemory(testCase.defaults, activeAccountID: testCase.activeAccountID)
         }
 
         await store.send(.uploads(.receiveSharedFiles([scan])))
         await store.receive(\.uploads.delegate.reviewWanted)
         await store.receive(\.uploads.reviewSharedFiles) {
-            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: "Inbox/Scans")
+            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: testCase.destination)
         }
         await receiveStaging(store, file)
     }
 
     @Test
     func uploadWithoutAskingSkipsTheReview() async {
-        let file = Self.picked("Scan.pdf")
+        let file = Self.picked(Constants.scanName)
         let store = browseStore {
             $0.uploadStaging = Self.staging([file])
             $0.uploadDefaults = .inMemory(
-                ["account": UploadDefaults(folderPath: "Inbox/Scans", shouldUploadWithoutAsking: true)],
-                activeAccountID: "account"
+                [TestAccountID.opaque: UploadDefaults(
+                    folderPath: Constants.scansFolder,
+                    shouldUploadWithoutAsking: true
+                )],
+                activeAccountID: TestAccountID.opaque
             )
         }
 
@@ -234,8 +264,8 @@ struct SharedFileInboxTests {
             PendingUpload(
                 id: file.id,
                 fileURL: file.fileURL,
-                fileName: "Scan.pdf",
-                destination: "Inbox/Scans",
+                fileName: Constants.scanName,
+                destination: Constants.scansFolder,
                 size: file.size
             ),
         ])))
@@ -247,8 +277,11 @@ struct SharedFileInboxTests {
         let store = browseStore {
             $0.uploadStaging = Self.staging([])
             $0.uploadDefaults = .inMemory(
-                ["account": UploadDefaults(folderPath: "Inbox/Scans", shouldUploadWithoutAsking: true)],
-                activeAccountID: "account"
+                [TestAccountID.opaque: UploadDefaults(
+                    folderPath: Constants.scansFolder,
+                    shouldUploadWithoutAsking: true
+                )],
+                activeAccountID: TestAccountID.opaque
             )
         }
 
@@ -259,24 +292,5 @@ struct SharedFileInboxTests {
             $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
         }
         #expect(store.state.uploads.uploadReview == nil)
-    }
-
-    @Test
-    func anotherAccountsDefaultFolderIsNeverUsed() async {
-        let file = Self.picked("Scan.pdf")
-        let store = browseStore {
-            $0.uploadStaging = Self.staging([file])
-            $0.uploadDefaults = .inMemory(
-                ["someone else": UploadDefaults(folderPath: "Theirs", shouldUploadWithoutAsking: true)],
-                activeAccountID: "me"
-            )
-        }
-
-        await store.send(.uploads(.receiveSharedFiles([scan])))
-        await store.receive(\.uploads.delegate.reviewWanted)
-        await store.receive(\.uploads.reviewSharedFiles) {
-            $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
-        }
-        await receiveStaging(store, file)
     }
 }

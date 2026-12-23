@@ -2,6 +2,7 @@ import CoreModels
 @testable import FilesTrash
 import Localization
 import Testing
+import TestUtils
 
 @Suite("Trash notice title and reason")
 struct TrashNoticeTests {
@@ -19,8 +20,8 @@ struct TrashNoticeTests {
 
     @Test("A failed item is named in the title and the cause as the reason")
     func failureSplitsCountAndCause() {
-        let result = TrashActionResult(items: [.init(key: "a", status: .blocked, name: "a.txt")])
+        let result = TrashActionResult(items: [.init(key: "a", status: .blocked, name: TestFile.aText)])
         let lines = TrashRestoreFeature.summary(of: result)
-        #expect(lines == [L10n.Trash.notRestoredNamed("a.txt"), TrashActionResult.Status.blocked.reason])
+        #expect(lines == [L10n.Trash.notRestoredNamed(TestFile.aText), TrashActionResult.Status.blocked.reason])
     }
 }

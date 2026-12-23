@@ -33,20 +33,21 @@ struct BackgroundUploadEventsTests {
         #expect(cleared.value == [account.accountID])
     }
 
-    @Test("A session the server still rejects, or cannot answer for, retries nothing")
-    func noRetryWithoutAWorkingSession() async {
+    @Test("A session the server still rejects, or cannot answer for, retries nothing", arguments: [
+        AuthClientError.sessionExpired,
+        .network(TestFailure.offline),
+    ])
+    func noRetryWithoutAWorkingSession(failure: AuthClientError) async {
         let account = credentials(username: TestAccount.username)
-        for failure in [AuthClientError.sessionExpired, .network(TestFailure.offline)] {
-            let retried = LockIsolated<[SessionCredentials]>([])
+        let retried = LockIsolated<[SessionCredentials]>([])
 
-            await BackgroundUploadEvents.checkRefusedSessions(
-                shareUploads: shareUploads(flagged: [account.accountID], cleared: LockIsolated([]), retried: retried),
-                authClient: authClient(active: account.accountID, sessions: [account], me: { _ in throw failure }),
-                expireSession: {}
-            )
+        await BackgroundUploadEvents.checkRefusedSessions(
+            shareUploads: shareUploads(flagged: [account.accountID], cleared: LockIsolated([]), retried: retried),
+            authClient: authClient(active: account.accountID, sessions: [account], me: { _ in throw failure }),
+            expireSession: {}
+        )
 
-            #expect(retried.value.isEmpty, "\(failure)")
-        }
+        #expect(retried.value.isEmpty)
     }
 
     @Test("A 401 from the server counts as a rejected session too")

@@ -21,7 +21,7 @@ extension SharedDetailTests {
                 guard attempt > 1 else { throw FilesClientError.offline }
                 return FileMetadata(
                     path: path,
-                    name: "brochure.pdf",
+                    name: TestFile.brochurePDF,
                     kind: TestKind.pdf,
                     size: Constants.fileSize,
                     dateModified: MockDate.date,

@@ -13,7 +13,7 @@ import TestUtils
 struct BrowseListingFailureTests {
     private let access = BrowseTestSupport.readOnlyAccess
     private let fetchedAt = MockDate.date.addingTimeInterval(1_000)
-    private let savedItem = BrowseFixtures.file("Saved.txt", in: TestPath.docsLowercase, size: 1)
+    private let savedItem = BrowseFixtures.file(TestFile.savedText, in: TestPath.docsLowercase, size: 1)
 
     private func docsStore(configure: (inout DependencyValues) -> Void) -> TestStoreOf<BrowseFeature> {
         BrowseFixtures.store(BrowseFixtures.state(TestPath.docsLowercase, title: TestFolder.docs)) { configure(&$0) }

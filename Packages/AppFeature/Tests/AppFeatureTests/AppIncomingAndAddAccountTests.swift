@@ -40,7 +40,7 @@ extension AppSuites {
         )
         func incomingFilesWhileSignedInAreHandedOver() async {
             let scan = URL(fileURLWithPath: Constants.scanPath)
-            let prepared = PickedFile(id: TestID.uuid(), fileURL: scan, fileName: "Scan.pdf", size: 10)
+            let prepared = PickedFile(id: TestID.uuid(), fileURL: scan, fileName: TestFile.scannedPDF, size: 10)
             let stagedURLs = LockIsolated<[URL]>([])
             let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
                 $0.uploadStaging.stageDocuments = { urls in

@@ -12,7 +12,7 @@ import TestUtils
 struct LocalCopyAndMediaSourcesTests {
     private let serverURL = URL(string: TestHost.serverURLString)!
     private let clip = FileItem(
-        name: "clip.webm", path: SampleName.documents, dateModified: MockDate.date, size: 2048, kind: "webm"
+        name: "clip.webm", path: SampleName.documents, dateModified: MockDate.date, size: 2048, kind: TestKind.webm
     )
 
     @Test
@@ -40,13 +40,14 @@ struct LocalCopyAndMediaSourcesTests {
                     value += 1
                     return value
                 }) == 1 {
-                    throw FilesClientError.network("down")
+                    throw FilesClientError.network(TestFailure.down)
                 }
                 return file
             }
         }
         await store.send(.downloadRequested(clip, serverURL: serverURL))
-        await store.receive(\.downloadFailed) { $0.phase = .failed(FilesClientError.network("down").userMessage) }
+        await store
+            .receive(\.downloadFailed) { $0.phase = .failed(FilesClientError.network(TestFailure.down).userMessage) }
         await store.send(.retryButtonTapped) {
             $0.phase = .downloading
             $0.attempt = 1

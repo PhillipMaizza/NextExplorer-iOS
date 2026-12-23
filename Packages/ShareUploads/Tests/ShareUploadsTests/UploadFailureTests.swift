@@ -19,30 +19,37 @@ struct UploadFailureTests {
         #expect(UploadFailureCause.classify(statusCode: 401, error: URLError(.timedOut)) == .unauthorized)
     }
 
-    @Test("Connectivity errors are network failures, other errors are not")
-    func transportErrors() {
-        for code in [
-            URLError.Code.notConnectedToInternet,
-            .networkConnectionLost,
-            .timedOut,
-            .cannotFindHost,
-            .dnsLookupFailed,
-        ] {
-            #expect(UploadFailureCause.classify(statusCode: nil, error: URLError(code)) == .network)
-        }
-        #expect(UploadFailureCause.classify(statusCode: nil, error: URLError(.cancelled)) == .other)
-        #expect(UploadFailureCause.classify(statusCode: nil, error: CocoaError(.fileReadUnknown)) == .other)
-        #expect(UploadFailureCause.classify(statusCode: nil, error: nil) == .other)
+    @Test("Connectivity errors are network failures", arguments: [
+        URLError.Code.notConnectedToInternet,
+        .networkConnectionLost,
+        .timedOut,
+        .cannotFindHost,
+        .dnsLookupFailed,
+    ])
+    func connectivityErrors(code: URLError.Code) {
+        #expect(UploadFailureCause.classify(statusCode: nil, error: URLError(code)) == .network)
     }
 
-    @Test("A result survives the round trip through its file token")
-    func resultTokens() {
-        #expect(UploadResult(token: UploadResult.success.token) == .success)
-        for cause in UploadFailureCause.allCases {
-            #expect(UploadResult(token: UploadResult.failure(cause).token) == .failure(cause))
-        }
-        #expect(UploadResult(token: "garbage") == nil)
-        #expect(UploadResult(token: "") == nil)
+    @Test("Other errors, or none, are not network failures", arguments: [
+        URLError(.cancelled),
+        CocoaError(.fileReadUnknown),
+        nil,
+    ] as [(any Error)?])
+    func otherErrors(error: (any Error)?) {
+        #expect(UploadFailureCause.classify(statusCode: nil, error: error) == .other)
+    }
+
+    @Test(
+        "A result survives the round trip through its file token",
+        arguments: [UploadResult.success] + UploadFailureCause.allCases.map(UploadResult.failure)
+    )
+    func resultTokens(result: UploadResult) {
+        #expect(UploadResult(token: result.token) == result)
+    }
+
+    @Test("A token no result writes reads as nothing", arguments: ["garbage", ""])
+    func unknownTokens(token: String) {
+        #expect(UploadResult(token: token) == nil)
     }
 
     private func response(_ status: Int) throws -> HTTPURLResponse {

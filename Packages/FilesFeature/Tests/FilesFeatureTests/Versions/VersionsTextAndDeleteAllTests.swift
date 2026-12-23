@@ -17,7 +17,7 @@ struct VersionsTextAndDeleteAllTests {
         var state = VersionsFeature.State()
         state.item = item
         state.serverURL = serverURL
-        state.account = "demo"
+        state.account = TestUser.demo
         state.dialog = dialog
         return state
     }
@@ -43,14 +43,14 @@ struct VersionsTextAndDeleteAllTests {
         let store = TestStore(initialState: state()) { VersionsFeature() }
 
         await store.send(.textLoaded(preview, fileID: "elsewhere"))
-        await store.send(.textFailed("Nope", fileID: "elsewhere"))
+        await store.send(.textFailed(TestFailure.nope, fileID: "elsewhere"))
     }
 
     @Test("A text that fails to load shows its message on the file it was asked for")
     func failedTextShowsItsMessage() async {
         let store = TestStore(initialState: state()) { VersionsFeature() }
 
-        await store.send(.textFailed("Nope", fileID: item.id)) { $0.errorMessage = "Nope" }
+        await store.send(.textFailed(TestFailure.nope, fileID: item.id)) { $0.errorMessage = TestFailure.nope }
     }
 
     @Test("Confirming Delete All removes every version on the server and closes the dialog")
@@ -85,7 +85,7 @@ extension VersionsTextAndDeleteAllTests {
             $0.filesClient.fetchVersions = { _, _ in throw FilesClientError.offline }
         }
 
-        await store.send(.loadRequested(item: next, serverURL: serverURL, account: "demo")) {
+        await store.send(.loadRequested(item: next, serverURL: serverURL, account: TestUser.demo)) {
             $0.item = next
             $0.dialog = nil
             $0.replacePicker = nil

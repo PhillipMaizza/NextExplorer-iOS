@@ -12,7 +12,6 @@ import TestUtils
 @MainActor
 struct BrowseLaunchFolderTests {
     private enum Constants {
-        static let account = "account"
         static let renamedPhotos = "Pictures"
     }
 
@@ -27,7 +26,7 @@ struct BrowseLaunchFolderTests {
 
     private func makeStore() -> TestStoreOf<BrowseFeature> {
         let state = withDependencies {
-            $0.cacheScope.current = { Constants.account }
+            $0.cacheScope.current = { TestAccountID.opaque }
         } operation: {
             BrowseFeature.State(
                 serverURL: BrowseTestSupport.serverURL,
@@ -87,7 +86,7 @@ struct BrowseLaunchFolderTests {
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
-        #expect(launchFolders.load(Constants.account) == renamed.id)
+        #expect(launchFolders.load(TestAccountID.opaque) == renamed.id)
 
         let entry = FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))
         await store.send(.undoResponse(.success(entry))) {
@@ -98,7 +97,7 @@ struct BrowseLaunchFolderTests {
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.favoritesChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
-        #expect(launchFolders.load(Constants.account) == folder.id)
+        #expect(launchFolders.load(TestAccountID.opaque) == folder.id)
 
         await store.send(.redoResponse(.success(entry))) {
             $0.$undoStack.withLock { $0 = [entry, entry] }
@@ -108,7 +107,7 @@ struct BrowseLaunchFolderTests {
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.favoritesChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
-        #expect(launchFolders.load(Constants.account) == renamed.id)
+        #expect(launchFolders.load(TestAccountID.opaque) == renamed.id)
     }
 
     @Test("Moving a folder above the launch folder carries it along")
@@ -118,7 +117,7 @@ struct BrowseLaunchFolderTests {
         let outcome = BrowseFeature.TransferOutcome(
             result: TransferResult(
                 destination: TestFolder.archive,
-                items: [TransferResult.Entry(from: SampleName.media, to: "Archive/Media")]
+                items: [TransferResult.Entry(from: SampleName.media, to: TestPath.archiveMedia)]
             ),
             operation: .move,
             shouldClearClipboard: false
@@ -133,7 +132,7 @@ struct BrowseLaunchFolderTests {
         }
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
-        #expect(launchFolders.load(Constants.account) == "Archive/Media/Photos")
+        #expect(launchFolders.load(TestAccountID.opaque) == "Archive/Media/Photos")
     }
 
     @Test("Undoing a move of a folder above the launch folder carries it back")
@@ -149,6 +148,6 @@ struct BrowseLaunchFolderTests {
             FileUndoEntry.MovedItem(item: moved, originalParent: ""),
         ])))
         #expect(moves.map(\.from) == [SampleName.media])
-        #expect(moves.map(\.to) == ["Archive/Media"])
+        #expect(moves.map(\.to) == [TestPath.archiveMedia])
     }
 }

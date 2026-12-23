@@ -64,9 +64,9 @@ struct UploadRequestTests {
 
     @Test("A plain name and destination are written as is")
     func plain() throws {
-        let parts = try parse(envelope(fileName: Constants.numberedPhoto, destination: TestPath.photos2026))
+        let parts = try parse(envelope(fileName: TestFile.numberedPhoto, destination: TestPath.photos2026))
         #expect(parts.destination == TestPath.photos2026)
-        #expect(parts.relativePath == Constants.numberedPhoto)
+        #expect(parts.relativePath == TestFile.numberedPhoto)
         #expect(parts.header.contains("filename=\"IMG_1.jpg\""))
     }
 
@@ -90,42 +90,42 @@ struct UploadRequestTests {
         #expect(parts.relativePath == "my \"best\" photo.jpg", "the stored name comes from the field, quotes intact")
     }
 
-    @Test("NUL in any field is refused and nothing is written")
-    func nulIsRefused() throws {
+    @Test("NUL in any field is refused and nothing is written", arguments: [
+        ("a\0b.jpg", SampleName.photos),
+        (TestFile.aPhoto, "Pho\0tos"),
+    ])
+    func nulIsRefused(name: String, destination: String) throws {
         let directory = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let source = directory.appendingPathComponent(Constants.sourceName)
         try Data("x".utf8).write(to: source)
         let envelopeURL = directory.appendingPathComponent(Constants.envelopeName)
 
-        for (name, destination) in [("a\0b.jpg", SampleName.photos), (TestFile.aPhoto, "Pho\0tos")] {
-            #expect(throws: UploadRequest.EnvelopeError.self) {
-                try UploadRequest.writeEnvelope(
-                    to: envelopeURL,
-                    boundary: boundary,
-                    fileURL: source,
-                    fileName: name,
-                    destination: destination
-                )
-            }
+        #expect(throws: UploadRequest.EnvelopeError.self) {
+            try UploadRequest.writeEnvelope(
+                to: envelopeURL,
+                boundary: boundary,
+                fileURL: source,
+                fileName: name,
+                destination: destination
+            )
         }
         #expect(!FileManager.default.fileExists(atPath: envelopeURL.path))
     }
 
-    @Test("Emoji, combining marks and very long names keep their bytes and the framing")
-    func unicodeAndLength() throws {
-        let decomposed = "Cafe\u{0301} 🙂 日本語.txt"
-        let composed = "Caf\u{00E9} 🙂 日本語.txt"
-        let long = String(repeating: "あ", count: 4000) + ".txt"
-        for name in [decomposed, composed, long] {
-            let data = try envelope(fileName: name, destination: TestFolder.docs)
-            let text = try #require(String(data: data, encoding: .utf8))
-            #expect(
-                text.contains("name=\"relativePath\"\r\n\r\n\(name)\r\n"),
-                "the name is not normalised or truncated"
-            )
-            #expect(text.components(separatedBy: "--\(boundary)").count == 5)
-        }
+    @Test("Emoji, combining marks and very long names keep their bytes and the framing", arguments: [
+        "Cafe\u{0301} 🙂 日本語.txt",
+        "Caf\u{00E9} 🙂 日本語.txt",
+        String(repeating: "あ", count: 4000) + ".txt",
+    ])
+    func unicodeAndLength(name: String) throws {
+        let data = try envelope(fileName: name, destination: TestFolder.docs)
+        let text = try #require(String(data: data, encoding: .utf8))
+        #expect(
+            text.contains("name=\"relativePath\"\r\n\r\n\(name)\r\n"),
+            "the name is not normalised or truncated"
+        )
+        #expect(text.components(separatedBy: "--\(boundary)").count == 5)
     }
 
     @Test("The file bytes are streamed between the header and the closing marker, whatever they contain")
@@ -157,8 +157,7 @@ struct UploadRequestTests {
 
 private enum Constants {
     static let envelopeName = "envelope.multipart"
-    static let sourceName = "source.bin"
-    static let numberedPhoto = "IMG_1.jpg"
+    static let sourceName = TestFile.sourceBinary
     /// One and a half of the envelope's 1 MiB chunks: a full chunk, a partial one, then the end.
     static let multiChunkBytes = 1_572_864
     /// Bytes left off the end of the 256 byte run, so the run never lines up with a chunk.

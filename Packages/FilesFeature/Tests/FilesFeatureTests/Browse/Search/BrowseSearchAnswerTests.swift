@@ -18,15 +18,13 @@ struct BrowseSearchAnswerTests {
     private enum Constants {
         static let serverError = 500
         static let docsPDFGlob = "Docs/*.pdf"
-        static let docsPDF = TestPath.docsAPDF
         static let lookalikePDF = "Docsy/a.pdf"
-        static let refreshedName = "vacation-3.jpg"
     }
 
     private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
     private let deepHit = BrowseFixtures.deepSearchHit
     private let newerHit = SearchResultItem(
-        name: Constants.refreshedName,
+        name: TestFile.vacationThirdPhoto,
         path: SampleName.photos,
         kind: SearchResultItem.fileKind,
         isNameMatch: true
@@ -253,19 +251,19 @@ struct BrowseSearchAnswerTests {
     func instantMatchesAreRankedLikeTheServer() {
         #expect(instantIDs(TestSearch.rankTerm, in: reportsState()) == [
             "Docs/Rapports",
-            "Docs/rapport.pdf",
+            TestPath.docsRapport,
             "Docs/vieux-rapport.pdf",
         ])
     }
 
     @Test("A shape finds the instant matches it fits, a path shape by the path below the search's folder")
     func instantMatchesFollowShapes() {
-        #expect(instantIDs(TestSearch.pdfGlob, in: reportsState()) == ["Docs/rapport.pdf", "Docs/vieux-rapport.pdf"])
+        #expect(instantIDs(TestSearch.pdfGlob, in: reportsState()) == [TestPath.docsRapport, "Docs/vieux-rapport.pdf"])
         // Searching this folder, a file's path below it is just its name.
         #expect(instantIDs(Constants.docsPDFGlob, in: reportsState()).isEmpty)
         // Searching everywhere, it is the whole path.
         #expect(instantIDs(Constants.docsPDFGlob, in: reportsState(scope: .everywhere)) == [
-            "Docs/rapport.pdf",
+            TestPath.docsRapport,
             "Docs/vieux-rapport.pdf",
         ])
     }
@@ -279,8 +277,8 @@ struct BrowseSearchAnswerTests {
 
     @Test("A path below a folder is what follows it, and the whole path below the root")
     func aPathBelowAFolder() {
-        #expect(SavedSearch.relativePath(Constants.docsPDF, below: TestFolder.docs) == "a.pdf")
-        #expect(SavedSearch.relativePath(Constants.docsPDF, below: "") == TestPath.docsAPDF)
+        #expect(SavedSearch.relativePath(TestPath.docsAPDF, below: TestFolder.docs) == TestFile.aPDF)
+        #expect(SavedSearch.relativePath(TestPath.docsAPDF, below: "") == TestPath.docsAPDF)
         #expect(SavedSearch.relativePath(Constants.lookalikePDF, below: TestFolder.docs) == "Docsy/a.pdf")
     }
 }

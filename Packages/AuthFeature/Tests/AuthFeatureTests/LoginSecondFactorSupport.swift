@@ -36,11 +36,11 @@ extension LoginSecondFactorSupport {
     ) -> LoginFormFeature.State {
         LoginFormFeature.State(
             currentPage: page,
-            host: LoginFormTestSupport.host,
+            host: TestHost.nextExplorer,
             identifier: Self.identifier,
             password: Self.password,
             secondFactor: SecondFactorFeature.State(
-                serverURL: page == .secondFactor ? URL(string: LoginFormTestSupport.serverURL) : nil,
+                serverURL: page == .secondFactor ? URL(string: TestHost.nextExplorerURLString) : nil,
                 code: code,
                 codeMode: mode,
                 phase: submitPhase
@@ -51,7 +51,7 @@ extension LoginSecondFactorSupport {
 
     func expectNoSecrets(in store: LoginFormTestSupport.Store, extra: [String] = []) {
         let log = store.state.diagnostics.rendered(header: [])
-        for secret in [Self.password, Self.identifier, LoginFormTestSupport.host] + extra {
+        for secret in [Self.password, Self.identifier, TestHost.nextExplorer] + extra {
             #expect(!log.contains(secret), "the log must not contain \(secret)")
         }
     }

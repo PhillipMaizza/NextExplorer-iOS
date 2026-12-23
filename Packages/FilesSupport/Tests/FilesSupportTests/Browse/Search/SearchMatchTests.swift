@@ -4,48 +4,30 @@ import Testing
 import TestUtils
 
 struct SearchMatchTests {
-    // MARK: Happy path
-
-    @Test
-    func contiguousSubstringMatchesAnywhereInTheName() {
-        #expect(SearchMatch.matches(query: "cat", in: SampleName.vacationJPG))
-        #expect(SearchMatch.matches(query: ".jpg", in: SampleName.vacationJPG))
+    @Test(
+        "a contiguous run matches anywhere in the name, ignoring case and the query's outer spaces",
+        arguments: [
+            ("cat", SampleName.vacationJPG),
+            (".jpg", SampleName.vacationJPG),
+            ("VACATION", SampleName.vacationJPG),
+            ("vacation", "VACATION.JPG"),
+            ("Cat", "vaCATion.jpg"),
+            ("", SampleName.vacationJPG),
+            (TestValue.blank, SampleName.vacationJPG),
+            ("", ""),
+            ("  cat  ", SampleName.vacationJPG),
+            ("日本", "日本語ファイル"),
+            ("📷", "vacation📷.jpg"),
+        ]
+    )
+    func matches(query: String, name: String) {
+        #expect(SearchMatch.matches(query: query, in: name))
     }
 
-    @Test
-    func isCaseInsensitive() {
-        #expect(SearchMatch.matches(query: "VACATION", in: SampleName.vacationJPG))
-        #expect(SearchMatch.matches(query: "vacation", in: "VACATION.JPG"))
-        #expect(SearchMatch.matches(query: "Cat", in: "vaCATion.jpg"))
-    }
-
-    // MARK: Error / no match path
-
-    @Test
-    func aScatteredSubsequenceDoesNotMatch() {
-        // Matches the backend `.includes` contract: only a contiguous run counts, not a
-        // command palette style subsequence.
-        #expect(!SearchMatch.matches(query: "vjpg", in: SampleName.vacationJPG))
-        #expect(!SearchMatch.matches(query: "vcto", in: SampleName.vacationJPG))
-    }
-
-    // MARK: Edge cases
-
-    @Test
-    func emptyOrWhitespaceQueryMatchesAnything() {
-        #expect(SearchMatch.matches(query: "", in: SampleName.vacationJPG))
-        #expect(SearchMatch.matches(query: TestValue.blank, in: SampleName.vacationJPG))
-        #expect(SearchMatch.matches(query: "", in: ""))
-    }
-
-    @Test
-    func leadingAndTrailingWhitespaceIsTrimmedBeforeMatching() {
-        #expect(SearchMatch.matches(query: "  cat  ", in: SampleName.vacationJPG))
-    }
-
-    @Test
-    func unicodeAndEmojiSubstringsMatch() {
-        #expect(SearchMatch.matches(query: "日本", in: "日本語ファイル"))
-        #expect(SearchMatch.matches(query: "📷", in: "vacation📷.jpg"))
+    /// The backend `.includes` contract: only a contiguous run counts, not a command palette style
+    /// subsequence.
+    @Test("a scattered subsequence does not match", arguments: ["vjpg", "vcto"])
+    func scatteredSubsequence(query: String) {
+        #expect(!SearchMatch.matches(query: query, in: SampleName.vacationJPG))
     }
 }

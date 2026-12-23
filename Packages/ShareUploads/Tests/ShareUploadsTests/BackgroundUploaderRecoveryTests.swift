@@ -194,7 +194,7 @@ struct BackgroundUploaderRecoveryTests {
 
         let removed = removals.entries
         #expect(removed.last?.name == batch.id, "the batch directory, with its claim inside, goes last")
-        #expect(Set(removed.dropLast().map(\.name)) == ["manifest.json", "results"])
+        #expect(Set(removed.dropLast().map(\.name)) == [TestFile.manifest, "results"])
         #expect(removed.allSatisfy { $0.hasClaim }, "no late uploader can claim the batch again while it goes")
         #expect(!FileManager.default.fileExists(atPath: batch.directory.path))
         #expect(harness.recorder.outcomes.count == 1)
@@ -221,7 +221,7 @@ struct BackgroundUploaderRecoveryTests {
         let started = try #require(harness.starter.started.first)
         #expect(started.identifier == BackgroundUploader.identifierPrefix + batch.id)
         #expect(started.specs.first?.request
-            .value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == "connect.sid=secret")
+            .value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.uploadCookieHeader)
         #expect(harness.recorder.outcomes.isEmpty, "nothing is abandoned while files can still go out")
         #expect(harness.events.scheduledDelays.isEmpty)
     }
@@ -330,7 +330,7 @@ struct BackgroundUploaderRecoveryTests {
         #expect(count == 1)
         #expect(specs(harness) == [[0]])
         #expect(harness.starter.started.first?.specs.first?.request
-            .value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == "connect.sid=fresh")
+            .value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.refreshedCookieHeader)
         #expect(harness.uploader.retryRefused(credentials: fresh) == 0, "a second look finds nothing refused left")
     }
 

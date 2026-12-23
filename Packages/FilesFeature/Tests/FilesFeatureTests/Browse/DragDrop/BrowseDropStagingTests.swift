@@ -39,27 +39,16 @@ struct BrowseDropStagingTests {
         }
     }
 
-    @Test("A temporary system copy is moved, not copied")
-    func aTemporarySystemCopyIsMovedNotCopied() throws {
-        let source = try temporaryFile("system")
-
-        let staged = try DroppedFileStaging.stage(source, isOriginal: false)
-        defer { DroppedFileStaging.discardCopy(at: staged) }
-
-        #expect(FileManager.default.fileExists(atPath: staged.path))
-        #expect(!FileManager.default.fileExists(atPath: source.path))
-    }
-
-    @Test("An original file is copied and left where it was")
-    func anOriginalFileIsCopiedAndLeftWhereItWas() throws {
-        let source = try temporaryFile("original")
+    @Test("A temporary system copy is moved, an original is copied and left where it was", arguments: [false, true])
+    func stagingKeepsOnlyAnOriginal(isOriginal: Bool) throws {
+        let source = try temporaryFile(TestID.name())
         defer { try? FileManager.default.removeItem(at: source) }
 
-        let staged = try DroppedFileStaging.stage(source, isOriginal: true)
+        let staged = try DroppedFileStaging.stage(source, isOriginal: isOriginal)
         defer { DroppedFileStaging.discardCopy(at: staged) }
 
         #expect(FileManager.default.fileExists(atPath: staged.path))
-        #expect(FileManager.default.fileExists(atPath: source.path))
+        #expect(FileManager.default.fileExists(atPath: source.path) == isOriginal)
     }
 
     @Test("A failed stage leaves no empty folder behind")
@@ -71,7 +60,7 @@ struct BrowseDropStagingTests {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: root) }
         let isolated = IsolatedTemporaryFileManager(root: root)
-        let missing = root.appendingPathComponent("missing.txt")
+        let missing = root.appendingPathComponent(TestFile.missingText)
 
         #expect(throws: CocoaError.self) { try DroppedFileStaging.stage(
             missing,
@@ -222,7 +211,7 @@ struct BrowseDropHandlerTests {
     func onlyTheFilesNoActionTookOverAreDiscarded() throws {
         let staged = try BrowseDropFixtures.stagedCopy()
         defer { BrowseDropFixtures.removeStagedCopy(staged) }
-        let foreign = BrowseDropFixtures.entry(TestFile.zPDF, in: TestFolder.other)
+        let foreign = BrowseDropFixtures.entry(TestFile.zPDF, in: TestValue.other)
 
         let resolution = BrowseDropHandler.resolve(
             drops: [.items([foreign], origin: receiver), .file(staged)],

@@ -23,9 +23,9 @@ struct UserManagementCreationTests: UserManagementTestSupport {
 
         await store.send(.binding(.set(\.createEmail, TestUser.newEmail)))
         await store.send(.binding(.set(\.createUsername, "newbie")))
-        await store.send(.binding(.set(\.createPassword, "secret1")))
+        await store.send(.binding(.set(\.createPassword, TestAccount.validPassword)))
         await store.send(.binding(.set(\.isNewUserAdmin, true)))
-        await store.send(.binding(.set(\.newPassword, "secret1")))
+        await store.send(.binding(.set(\.newPassword, TestAccount.validPassword)))
 
         #expect(store.state.createEmail.isEmpty)
         #expect(store.state.createUsername.isEmpty)
@@ -46,7 +46,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         }
         await store.send(.binding(.set(\.createEmail, TestUser.newEmail))) { $0.createSheet?.email = TestUser.newEmail }
         await store.send(.binding(.set(\.createUsername, "  newbie  "))) { $0.createSheet?.username = "  newbie  " }
-        await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
+        await store
+            .send(.binding(.set(\.createPassword, TestAccount.validPassword))) {
+                $0.createSheet?.password = TestAccount.validPassword
+            }
         await store.send(.binding(.set(\.isNewUserAdmin, true))) { $0.createSheet?.isAdmin = true }
         await store.send(.createSubmitButtonTapped) { $0.createSheet?.phase = .loading }
         await store.receive(\.createResponse.success) {
@@ -58,7 +61,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         #expect(calls.value == [.createUser(CreateUserRequest(
             email: TestUser.newEmail,
             username: "newbie",
-            password: "secret1",
+            password: TestAccount.validPassword,
             isAdmin: true
         ))])
     }
@@ -77,7 +80,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         if !username.isEmpty {
             await store.send(.binding(.set(\.createUsername, username))) { $0.createSheet?.username = username }
         }
-        await store.send(.binding(.set(\.createPassword, "secret1"))) { $0.createSheet?.password = "secret1" }
+        await store
+            .send(.binding(.set(\.createPassword, TestAccount.validPassword))) {
+                $0.createSheet?.password = TestAccount.validPassword
+            }
         await store.send(.createSubmitButtonTapped) { $0.createSheet?.phase = .loading }
         await store.receive(\.createResponse.success) {
             $0.createSheet = nil
@@ -88,7 +94,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         #expect(calls.value == [.createUser(CreateUserRequest(
             email: TestUser.newEmail,
             username: nil,
-            password: "secret1",
+            password: TestAccount.validPassword,
             isAdmin: false
         ))])
     }
@@ -187,7 +193,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
     @Test
     func aCreateUserFailureKeepsTheSheetOpenWithItsMessage() async {
         var state = loadedState([])
-        state.createSheet = .init(email: "dupe@example.com", password: "longenough")
+        state.createSheet = .init(email: TestUser.dupeEmail, password: "longenough")
         let store = makeStore(state, createUser: {
             throw FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)
         })
@@ -209,7 +215,10 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.delegate.setPasswordRequested) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: false)
         }
-        await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
+        await store
+            .send(.binding(.set(\.newPassword, TestAccount.validPassword))) {
+                $0.passwordSheet?.password = TestAccount.validPassword
+            }
         await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.phase = .loading }
         await store.receive(\.passwordResponse.success) {
             $0.passwordSheet = nil
@@ -219,7 +228,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             $0.users = IdentifiedArray(uniqueElements: refreshed)
         }
         await store.receive(\.detail.presented.listAnswered) { $0.detail?.user = refreshed[0] }
-        #expect(calls.value == [.setPassword(userID: "2", password: "secret1")])
+        #expect(calls.value == [.setPassword(userID: "2", password: TestAccount.validPassword)])
         #expect(store.state.users[id: "2"]?.hasLocalPassword == true)
     }
 
@@ -236,12 +245,15 @@ struct UserManagementCreationTests: UserManagementTestSupport {
         await store.receive(\.detail.presented.delegate.setPasswordRequested) {
             $0.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: true)
         }
-        await store.send(.binding(.set(\.newPassword, "secret1"))) { $0.passwordSheet?.password = "secret1" }
+        await store
+            .send(.binding(.set(\.newPassword, TestAccount.validPassword))) {
+                $0.passwordSheet?.password = TestAccount.validPassword
+            }
         await store.send(.passwordSubmitButtonTapped) { $0.passwordSheet?.phase = .loading }
         await store.receive(\.passwordResponse.failure) {
             $0.passwordSheet?.phase = .failed("Password must be at least 6 characters long.")
         }
-        #expect(store.state.passwordSheet?.password == "secret1")
+        #expect(store.state.passwordSheet?.password == TestAccount.validPassword)
     }
 
     @Test(
@@ -291,7 +303,7 @@ struct UserManagementCreationTests: UserManagementTestSupport {
             takenUsernames: ["user1"],
             passwordEmails: ["user1@example.com"]
         )
-        sheet.password = "secret1"
+        sheet.password = TestAccount.validPassword
         sheet.email = " USER1@example.com "
         sheet.username = "User1"
         #expect(sheet.emailError == L10n.UserManagement.errorEmailTaken)

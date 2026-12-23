@@ -149,7 +149,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
             &state,
             folders: [
                 folder(SampleName.photos, path: SampleName.media),
-                folder(PickerConstants.workFolder, path: SampleName.media),
+                folder(TestFolder.work, path: SampleName.media),
             ]
         )
         let clock = TestClock()
@@ -179,7 +179,7 @@ struct DestinationPickerSearchTests: DestinationPickerTestHelpers {
     @Test("An empty or blank term lists every folder, a searchable one shows the search instead")
     func theListingFollowsTheTerm() {
         var state = DestinationPickerFeature.State(serverURL: serverURL, items: [])
-        finishLoad(&state, folders: [folder(SampleName.photos), folder(PickerConstants.workFolder)])
+        finishLoad(&state, folders: [folder(SampleName.photos), folder(TestFolder.work)])
 
         state.searchQuery = TestValue.blank
         #expect(state.displayedFolders.count == 2)

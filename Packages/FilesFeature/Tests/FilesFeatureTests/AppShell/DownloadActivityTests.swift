@@ -59,24 +59,25 @@
 
         @Test("A failed run stays as a failed row and counts as a failure, not activity")
         func failedRunIsAFailedRow() {
-            let activity = activity { $0.phase = .failed("Lost connection") }
+            let activity = activity { $0.phase = .failed(TestFailure.lostConnection) }
 
             #expect(!activity.isActive)
             #expect(activity.hasFailures)
-            #expect(activity.failureTitle == "Lost connection")
-            #expect(activity.offlineRow?.status == .failed("Lost connection"))
+            #expect(activity.failureTitle == TestFailure.lostConnection)
+            #expect(activity.offlineRow?.status == .failed(TestFailure.lostConnection))
             #expect(activity.notification() == nil)
         }
 
-        @Test("An idle or finished run shows no row and no notification")
-        func idleRunShowsNothing() {
-            for phase in [OfflineDownloadProgress.Phase.idle, .completed] {
-                let activity = activity { $0.phase = phase }
+        @Test(
+            "An idle or finished run shows no row and no notification",
+            arguments: [OfflineDownloadProgress.Phase.idle, .completed]
+        )
+        func idleRunShowsNothing(phase: OfflineDownloadProgress.Phase) {
+            let activity = activity { $0.phase = phase }
 
-                #expect(!activity.isActive)
-                #expect(activity.offlineRow == nil)
-                #expect(activity.notification() == nil)
-            }
+            #expect(!activity.isActive)
+            #expect(activity.offlineRow == nil)
+            #expect(activity.notification() == nil)
         }
     }
 #endif

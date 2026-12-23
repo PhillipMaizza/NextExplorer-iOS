@@ -15,7 +15,6 @@ import TestUtils
 struct SearchOnDeviceTests {
     enum Constants {
         static let noMatchTerm = "zzzzzz"
-        static let plan = "vacation-plan.pdf"
         static let lookalike = "DocsArchive"
         static let keptCopy = URL(fileURLWithPath: "/tmp/kept.jpg")
     }
@@ -28,7 +27,7 @@ struct SearchOnDeviceTests {
 
     let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
-    let plan = BrowseFixtures.file(Constants.plan, in: TestPath.docsTrips)
+    let plan = BrowseFixtures.file(TestFile.vacationPlanPDF, in: TestPath.docsTrips)
 
     var photoHit: SearchResultItem {
         SearchResultItem(name: SampleName.vacationJPG, path: TestFolder.docs, kind: SearchResultItem.fileKind)
@@ -39,7 +38,7 @@ struct SearchOnDeviceTests {
     }
 
     var planHit: SearchResultItem {
-        SearchResultItem(name: Constants.plan, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: TestFile.vacationPlanPDF, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
     }
 
     let docsFavorite = Favorite(
@@ -114,9 +113,9 @@ struct SearchOnDeviceTests {
     func whatCountsAsOnTheDevice() {
         let entries = [
             Entry(id: TestPath.docsTrips, isDirectory: true, hasCopy: false),
-            Entry(id: "\(TestPath.docsTrips)/\(Constants.plan)", isDirectory: false, hasCopy: false),
+            Entry(id: "\(TestPath.docsTrips)/\(TestFile.vacationPlanPDF)", isDirectory: false, hasCopy: false),
             Entry(id: "\(TestFolder.docs)/\(SampleName.vacationJPG)", isDirectory: false, hasCopy: true),
-            Entry(id: "\(Constants.lookalike)/\(Constants.plan)", isDirectory: false, hasCopy: false),
+            Entry(id: "\(Constants.lookalike)/\(TestFile.vacationPlanPDF)", isDirectory: false, hasCopy: false),
             Entry(id: "\(TestPath.docsTrips)Old", isDirectory: true, hasCopy: false),
             Entry(id: SampleName.photos, isDirectory: true, hasCopy: true),
         ]
@@ -131,7 +130,7 @@ struct SearchOnDeviceTests {
 
         #expect(result.all == [
             TestPath.docsTrips,
-            "\(TestPath.docsTrips)/\(Constants.plan)",
+            "\(TestPath.docsTrips)/\(TestFile.vacationPlanPDF)",
             "\(TestFolder.docs)/\(SampleName.vacationJPG)",
         ])
         #expect(result.pinned == [TestPath.docsTrips])
@@ -139,7 +138,7 @@ struct SearchOnDeviceTests {
 
     @Test("What was taken off inside a pinned folder, and everything under it, is not on the device")
     func whatWasTakenOffIsNotOnTheDevice() {
-        let plan = "\(TestPath.docsTrips)/\(Constants.plan)"
+        let plan = "\(TestPath.docsTrips)/\(TestFile.vacationPlanPDF)"
         let entries: [(id: String, isDirectory: Bool)] = [(TestPath.docsTrips, true), (plan, false)]
 
         let result = OfflineAvailability.classify(
@@ -211,13 +210,13 @@ struct SearchOnDeviceTests {
     @Test("Offline, a pinned file is found with the size it was kept with, and is on the device")
     func offlineAPinnedFileIsFound() async {
         let clock = TestClock()
-        let planPath = "\(TestPath.docsTrips)/\(Constants.plan)"
+        let planPath = "\(TestPath.docsTrips)/\(TestFile.vacationPlanPDF)"
         let offline = OfflineFileStore.inMemory(copyMetadata: [
             planPath: OfflineCopyMetadata(dateModified: MockDate.date, size: 4_096),
         ])
         offline.setPinnedRoots([OfflinePinnedRoot(path: planPath, isDirectory: false)])
         let kept = FileItem(
-            name: Constants.plan,
+            name: TestFile.vacationPlanPDF,
             path: TestPath.docsTrips,
             dateModified: MockDate.date,
             size: 4_096,

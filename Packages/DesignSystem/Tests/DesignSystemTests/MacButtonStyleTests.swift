@@ -5,22 +5,31 @@
 
     @Suite("Mac button styles")
     struct MacButtonStyleTests {
-        @Test("a destructive role turns a neutral button's label red, never a filled one's")
-        func destructiveRoleColoursOnlyNeutralLabels() {
-            #expect(DSButtonStyle.secondary
-                .labelColor(isDestructive: true, tone: .neutral) == .negativeText)
-            #expect(DSButtonStyle.secondary
-                .labelColor(isDestructive: false, tone: .neutral) == .regularChromeText)
-            #expect(DSButtonStyle.primary.labelColor(isDestructive: true, tone: .neutral) == .onAccent)
-            #expect(DSButtonStyle.failure.labelColor(isDestructive: true, tone: .neutral) == .white)
+        private struct Case: Sendable, CustomTestStringConvertible {
+            let style: DSButtonStyle
+            let isDestructive: Bool
+            let tone: ButtonTone
+            let expected: Color
+
+            var testDescription: String {
+                "\(style) \(tone) destructive: \(isDestructive)"
+            }
         }
 
-        @Test("a secondary button takes its tone's colour, and a destructive role overrides it")
-        func secondaryToneColoursTheLabel() {
-            #expect(DSButtonStyle.secondary
-                .labelColor(isDestructive: false, tone: .accent) == .accentText)
-            #expect(DSButtonStyle.secondary
-                .labelColor(isDestructive: true, tone: .accent) == .negativeText)
+        @Test(
+            "a secondary button takes its tone's colour, a destructive role turns a neutral label red, never a filled one's",
+            arguments: [
+                Case(style: .secondary, isDestructive: true, tone: .neutral, expected: .negativeText),
+                Case(style: .secondary, isDestructive: false, tone: .neutral, expected: .regularChromeText),
+                Case(style: .primary, isDestructive: true, tone: .neutral, expected: .onAccent),
+                Case(style: .failure, isDestructive: true, tone: .neutral, expected: .white),
+                Case(style: .secondary, isDestructive: false, tone: .accent, expected: .accentText),
+                Case(style: .secondary, isDestructive: true, tone: .accent, expected: .negativeText),
+            ]
+        )
+        private func labelColour(testCase: Case) {
+            #expect(testCase.style
+                .labelColor(isDestructive: testCase.isDestructive, tone: testCase.tone) == testCase.expected)
         }
     }
 #endif

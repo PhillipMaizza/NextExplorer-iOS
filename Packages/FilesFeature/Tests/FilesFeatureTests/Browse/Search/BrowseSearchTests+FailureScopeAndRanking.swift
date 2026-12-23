@@ -77,7 +77,7 @@ extension BrowseSearchTests {
             isNameMatch: true
         )
         let content = SearchResultItem(
-            name: "alpha.txt",
+            name: TestFile.alphaText,
             path: TestFolder.docs,
             kind: SearchResultItem.fileKind,
             matchLine: Constants.zeta,
@@ -220,7 +220,7 @@ extension BrowseSearchTests {
 
     @Test("Opening a folder from the results ends the search")
     func openingAFolderFromSearchEndsTheSearch() async {
-        let result = SearchResultItem(name: Constants.payslips, path: "", kind: SearchResultItem.directoryKind)
+        let result = SearchResultItem(name: TestFolder.payslips, path: "", kind: SearchResultItem.directoryKind)
         var state = BrowseFixtures.state()
         state.search.searchQuery = "pay"
         state.search.searchResults = [result]
@@ -233,7 +233,7 @@ extension BrowseSearchTests {
             $0.search.searchResults = nil
             $0.search.searchPhase = .idle
         }
-        await store.receive(.delegate(.openPath(path: "Payslips", title: "Payslips")))
+        await store.receive(.delegate(.openPath(path: TestFolder.payslips, title: TestFolder.payslips)))
     }
 
     @Test("A file result that is kept offline opens as that copy, so the pinned file serves it first")

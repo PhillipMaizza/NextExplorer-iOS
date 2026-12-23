@@ -191,7 +191,7 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func aGalleryPickLoadsItsBytesAndClearsTheSelection() async {
-        let item = PhotosPickerItem(itemIdentifier: "photo")
+        let item = PhotosPickerItem(itemIdentifier: TestValue.photo)
         let bytes = Data("bytes".utf8)
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() } withDependencies: {
             $0.galleryPhoto.load = { picked in picked == item ? bytes : nil }
@@ -208,7 +208,7 @@ struct ServerDetailsFeatureTests {
     func aGalleryPickThatCannotBeLoadedFailsTheLogoPick() async {
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
 
-        await store.send(.binding(.set(\.galleryItem, PhotosPickerItem(itemIdentifier: "photo"))))
+        await store.send(.binding(.set(\.galleryItem, PhotosPickerItem(itemIdentifier: TestValue.photo))))
         await store.receive(\.logoPickFailed) {
             $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
         }

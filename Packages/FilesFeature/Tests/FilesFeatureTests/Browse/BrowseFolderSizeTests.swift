@@ -258,7 +258,7 @@ struct BrowseFolderSizeTests {
     func refusedRefreshIsReported() async {
         let store = BrowseFixtures.store(loadedState()) {
             $0.filesClient.refreshFolderSize = { _, _ in
-                throw FilesClientError.serverMessage(statusCode: 400, message: "Excluded.")
+                throw FilesClientError.serverMessage(statusCode: 400, message: TestFailure.excluded)
             }
         }
 
@@ -270,9 +270,9 @@ struct BrowseFolderSizeTests {
             $0.folderSizing.refreshingFolderSizeIDs = []
             $0.folderSizing.refusedFolderSizeRefreshIDs = [docs.id]
         }
-        await store.receive(.folderSizes(.delegate(.refreshFailed("Excluded.")))) {
-            $0.fileActionErrorMessage = "Excluded."
-            $0.toast.raise(.warning("Excluded."))
+        await store.receive(.folderSizes(.delegate(.refreshFailed(TestFailure.excluded)))) {
+            $0.fileActionErrorMessage = TestFailure.excluded
+            $0.toast.raise(.warning(TestFailure.excluded))
         }
         #expect(!store.state.offersFolderSizeRefresh(docs))
     }

@@ -52,13 +52,13 @@ struct DestinationPickerRowsTests: DestinationPickerTestHelpers {
     func phoneRows() {
         var state = state()
         state.directoryPath = ""
-        state.recents = [PickerConstants.documentsReports]
+        state.recents = [TestPath.documentsReports]
         state.locations = [folder(TestFolder.work)]
         finishLoad(&state, folders: [folder(SampleName.photos)])
         state.searchResults = [summerFolderResult(path: ""), summerFolderResult(path: TestFolder.work)]
 
-        #expect(state.phoneRecentRows.map(\.id) == [PickerConstants.documentsReports])
-        #expect(state.phoneRecentRows.map(\.subtitle) == [PickerConstants.documentsReports])
+        #expect(state.phoneRecentRows.map(\.id) == [TestPath.documentsReports])
+        #expect(state.phoneRecentRows.map(\.subtitle) == [TestPath.documentsReports])
         #expect(state.phoneLocationRows.map(\.title) == [TestFolder.work])
         #expect(state.phoneFolderRows.map(\.title) == [SampleName.photos])
         #expect(state.phoneSearchRows.map(\.title) == [PickerConstants.summerFolder, PickerConstants.summerFolder])
@@ -81,8 +81,8 @@ struct DestinationPickerRowsTests: DestinationPickerTestHelpers {
     func sidebarRows() {
         var state = state()
         state.locations = [folder(TestFolder.work)]
-        state.recents = [PickerConstants.documentsReports]
-        state.directoryPath = PickerConstants.documentsReports
+        state.recents = [TestPath.documentsReports]
+        state.directoryPath = TestPath.documentsReports
         #expect(state.sidebarRecentRows.map(\.isActive) == [true])
         #expect(state.sidebarLocationRows.map(\.isActive) == [false])
         state.directoryPath = "\(TestFolder.work)/\(PickerConstants.childFolder)"

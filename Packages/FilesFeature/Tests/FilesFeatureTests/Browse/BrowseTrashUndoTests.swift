@@ -53,11 +53,7 @@ struct BrowseTrashUndoTests {
         await store.receive(\.delete.delegate.deleted) {
             $0.items = [notes]
             $0.trashNotice = .init(count: 1, sequence: 1)
-            #if os(macOS)
-                $0.toast.raise(.movedToTrash(count: 1, canUndo: true))
-            #else
-                $0.toast.raise(.movedToTrash(count: 1, canUndo: false))
-            #endif
+            $0.toast.raise(.movedToTrash(count: 1, canUndo: true))
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))

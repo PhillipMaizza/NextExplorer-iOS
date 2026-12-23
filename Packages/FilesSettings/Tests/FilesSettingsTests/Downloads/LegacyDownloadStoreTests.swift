@@ -11,7 +11,6 @@ struct LegacyDownloadStoreTests {
         /// Account folders are named by `DownloadAccountScope.identifier`: 32 lowercase hex characters.
         static let scopeA = "0123456789abcdef0123456789abcdef"
         static let scopeB = "fedcba9876543210fedcba9876543210"
-        static let contents = TestValue.hello
         static let otherFileName = "notes.pdf"
     }
 
@@ -35,7 +34,7 @@ struct LegacyDownloadStoreTests {
             .onDisk(SavedEarlierDisk(privateRoot: privateRoot, sharedRoots: [documents, caches]))
         }
 
-        func source(_ name: String = SampleName.reportPDF, contents: String = Constants.contents) throws -> URL {
+        func source(_ name: String = SampleName.reportPDF, contents: String = TestValue.hello) throws -> URL {
             let folder = root.appendingPathComponent("source", isDirectory: true)
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
             let url = folder.appendingPathComponent(name)
@@ -49,7 +48,7 @@ struct LegacyDownloadStoreTests {
             let directory = folder.map { sharedRoot.appendingPathComponent($0, isDirectory: true) } ?? sharedRoot
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
             let url = directory.appendingPathComponent(name)
-            try Constants.contents.write(to: url, atomically: true, encoding: .utf8)
+            try TestValue.hello.write(to: url, atomically: true, encoding: .utf8)
             return url
         }
 
@@ -125,7 +124,7 @@ struct LegacyDownloadStoreTests {
             Constants.scopeA
         )
 
-        #expect(second.lastPathComponent == "report (1).pdf")
+        #expect(second.lastPathComponent == TestFile.numberedReportPDF)
         #expect(try String(contentsOf: first, encoding: .utf8) == TestValue.first)
         #expect(try String(contentsOf: second, encoding: .utf8) == TestValue.second)
     }
@@ -246,7 +245,7 @@ struct LegacyDownloadStoreTests {
         sandbox.store.moveSharedFilesToPrivateStorage()
 
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName).sorted() == [
-            "report (1).pdf",
+            TestFile.numberedReportPDF,
             SampleName.reportPDF,
         ])
     }

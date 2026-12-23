@@ -38,7 +38,7 @@ extension DownloadQueueFeatureTests {
         #expect(state([.running]).barTitle == L10n.DownloadQueue.barTitleOne("f0.txt"))
         #expect(state([.running, .queued]).barTitle == L10n.DownloadQueue.barTitleMany(2))
         #expect(state([.queued]).barTitle == L10n.DownloadQueue.barTitleMany(1))
-        #expect(state([.completed, .running]).barTitle == L10n.DownloadQueue.barTitleOne("f1.txt"))
+        #expect(state([.completed, .running]).barTitle == L10n.DownloadQueue.barTitleOne(TestFile.firstText))
     }
 
     @Test("Overall progress is the finished files plus the file in flight, over every file")

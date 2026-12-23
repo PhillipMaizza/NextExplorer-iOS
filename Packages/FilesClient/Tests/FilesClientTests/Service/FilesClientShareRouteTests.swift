@@ -11,15 +11,12 @@ extension FilesClientLiveTests {
     struct FilesClientShareRouteTests: FilesClientLiveHarness {
         private enum Constants {
             static let firstFavoriteID = "f1"
-            static let workLabel = TestFolder.work
             static let redColor = "red"
-            static let starIcon = TestValue.starIcon
             static let recipientID = "u2"
             static let expiryText = "2023-11-14T22:13:20Z"
             static let readonlyMode = "readonly"
             static let anyoneTarget = "anyone"
             static let shareID = "s1"
-            static let shareLabel = TestFolder.quarterly
             static let sharePassword = "open-sesame"
             static let favoriteID = "f2"
         }
@@ -81,7 +78,7 @@ extension FilesClientLiveTests {
 
             _ = try await makeClient().createShareLink(serverURL, CreateShareLinkRequest(
                 sourcePath: TestPath.docsNote,
-                label: Constants.shareLabel,
+                label: TestFolder.quarterly,
                 accessMode: .readwrite,
                 password: Constants.sharePassword,
                 expiresAt: MockDate.date.addingTimeInterval(0.75)
@@ -89,7 +86,7 @@ extension FilesClientLiveTests {
 
             try expectJSONBody([
                 "sourcePath": TestPath.docsNote,
-                "label": Constants.shareLabel,
+                "label": TestFolder.quarterly,
                 "accessMode": "readwrite",
                 "sharingType": Constants.anyoneTarget,
                 "password": Constants.sharePassword,
@@ -241,7 +238,7 @@ extension FilesClientLiveTests {
             expectNoBody()
             #expect(favorites.map(\.id) == [Constants.firstFavoriteID, Constants.favoriteID])
             #expect(favorites.map(\.path) == [SampleName.photos, TestFolder.docs])
-            #expect(favorites.map(\.label) == [nil, Constants.workLabel])
+            #expect(favorites.map(\.label) == [nil, TestFolder.work])
             #expect(favorites.map(\.position) == [0, 1])
         }
 
@@ -252,13 +249,13 @@ extension FilesClientLiveTests {
             let favorite = try await makeClient().updateFavorite(
                 serverURL,
                 Constants.favoriteID,
-                Constants.workLabel,
+                TestFolder.work,
                 TestValue.folder,
                 Constants.redColor
             )
 
             try expectRequest(.patch, "/api/favorites/f2")
-            try expectJSONBody(["label": Constants.workLabel, "icon": TestValue.folder, "color": Constants.redColor])
+            try expectJSONBody(["label": TestFolder.work, "icon": TestValue.folder, "color": Constants.redColor])
             #expect(favorite.id == Constants.favoriteID)
             #expect(favorite.color == Constants.redColor)
         }
@@ -267,9 +264,9 @@ extension FilesClientLiveTests {
         func updateFavoriteWritesExplicitNullsSoTheServerClearsTheLabelAndColor() async throws {
             try prepare(statusCode: 200, fixture: .favoriteUpdated)
 
-            _ = try await makeClient().updateFavorite(serverURL, Constants.favoriteID, nil, Constants.starIcon, nil)
+            _ = try await makeClient().updateFavorite(serverURL, Constants.favoriteID, nil, TestValue.starIcon, nil)
 
-            try expectJSONBody(["label": NSNull(), "icon": Constants.starIcon, "color": NSNull()])
+            try expectJSONBody(["label": NSNull(), "icon": TestValue.starIcon, "color": NSNull()])
         }
 
         @Test

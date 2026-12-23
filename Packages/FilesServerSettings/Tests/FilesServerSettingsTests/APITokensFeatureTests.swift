@@ -27,7 +27,7 @@ struct APITokensFeatureTests {
 
     let serverURL = SettingsTestSupport.serverURL
     let backup = APIToken(
-        id: APITokensFeatureConstants.id,
+        id: TestAPIToken.id,
         name: "backup",
         scope: .read,
         createdAt: TestValue.timestampNov10
@@ -86,7 +86,7 @@ struct APITokensFeatureTests {
 
     func tokens(count: Int) -> [APIToken] {
         (0 ..< count)
-            .map { APIToken(id: "t\($0)", name: "n\($0)", scope: .read, createdAt: "2026-11-10T07:00:00.000Z") }
+            .map { APIToken(id: "t\($0)", name: "n\($0)", scope: .read, createdAt: TestValue.timestampNov10) }
     }
 
     func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
@@ -281,7 +281,7 @@ struct APITokensFeatureTests {
 
     @Test
     func createSendsTheTrimmedNameScopeExpiryAndPasswordThenShowsTheSecret() async {
-        let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
+        let issued = IssuedAPIToken(token: nightly, secret: TestAPIToken.secret)
         let store = makeStore(create: { issued })
 
         await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
@@ -352,6 +352,5 @@ struct APITokensFeatureTests {
 }
 
 enum APITokensFeatureConstants {
-    static let id = "t1"
     static let nightlyTokenName = "nightly"
 }

@@ -11,14 +11,13 @@ import TestUtils
 @Suite(.isolatedDependencies)
 struct VersionsFeatureReducerTests {
     private let serverURL = URL(string: TestHost.exampleURLString)!
-    private let account = "demo"
     private let item = VersionsFeatureTests.file(TestFile.aText)
 
     private func loadedState() -> VersionsFeature.State {
         var state = VersionsFeature.State()
         state.item = item
         state.serverURL = serverURL
-        state.account = account
+        state.account = TestUser.demo
         return state
     }
 
@@ -26,11 +25,11 @@ struct VersionsFeatureReducerTests {
     func twoIdenticalMenuFailuresInARowAreTwoNotices() async {
         let store = TestStore(initialState: loadedState()) { VersionsFeature() }
 
-        await store.send(.changeFailed("Nope", fileID: item.id, isFromMenu: true)) {
-            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: "Nope", serial: 1)
+        await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: true)) {
+            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 1)
         }
-        await store.send(.changeFailed("Nope", fileID: item.id, isFromMenu: true)) {
-            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: "Nope", serial: 2)
+        await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: true)) {
+            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 2)
         }
     }
 
@@ -38,9 +37,9 @@ struct VersionsFeatureReducerTests {
     func aFailureForAFileThatLeftIsNotShownUnderTheCurrentOne() async {
         let store = TestStore(initialState: loadedState()) { VersionsFeature() }
 
-        await store.send(.changeFailed("Nope", fileID: "other", isFromMenu: false))
-        await store.send(.changeFailed("Nope", fileID: item.id, isFromMenu: false)) {
-            $0.errorMessage = "Nope"
+        await store.send(.changeFailed(TestFailure.nope, fileID: "other", isFromMenu: false))
+        await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: false)) {
+            $0.errorMessage = TestFailure.nope
         }
     }
 
@@ -50,7 +49,7 @@ struct VersionsFeatureReducerTests {
         let history = VersionsFeatureTests.history(for: item.id)
 
         await store.send(.historyLoaded(history, fileID: item.id, serverURL: serverURL, account: "someone"))
-        await store.send(.historyLoaded(history, fileID: item.id, serverURL: serverURL, account: account)) {
+        await store.send(.historyLoaded(history, fileID: item.id, serverURL: serverURL, account: TestUser.demo)) {
             $0.isServerEnabled = true
             $0.histories[item.id] = history
         }
@@ -61,7 +60,7 @@ struct VersionsFeatureReducerTests {
         let store = TestStore(initialState: loadedState()) { VersionsFeature() }
 
         await store.send(.historyFailed(fileID: item.id, serverURL: serverURL, account: "someone"))
-        await store.send(.historyFailed(fileID: item.id, serverURL: serverURL, account: account)) {
+        await store.send(.historyFailed(fileID: item.id, serverURL: serverURL, account: TestUser.demo)) {
             $0.failedLoads = [item.id]
         }
     }
@@ -78,10 +77,15 @@ struct VersionsFeatureReducerTests {
             $0.filesClient.fetchVersions = { _, _ in history }
         }
 
-        await store.send(.loadRequested(item: item, serverURL: serverURL, account: account, settle: .seconds(1))) {
+        await store.send(.loadRequested(
+            item: item,
+            serverURL: serverURL,
+            account: TestUser.demo,
+            settle: .seconds(1)
+        )) {
             $0.item = item
             $0.serverURL = serverURL
-            $0.account = account
+            $0.account = TestUser.demo
         }
         await clock.advance(by: .seconds(1))
         await store.receive(\.featuresLoaded) {
@@ -193,13 +197,13 @@ struct VersionsFeatureReducerTests {
         let request = VersionsFeature.Action.loadRequested(
             item: item,
             serverURL: serverURL,
-            account: account,
+            account: TestUser.demo,
             settle: .seconds(1)
         )
         let load = await store.send(request) {
             $0.item = item
             $0.serverURL = serverURL
-            $0.account = account
+            $0.account = TestUser.demo
         }
         await load.cancel()
         await clock.advance(by: .seconds(1))
@@ -221,10 +225,10 @@ struct VersionsFeatureReducerTests {
             }
         }
 
-        let load = await store.send(.loadRequested(item: item, serverURL: serverURL, account: account)) {
+        let load = await store.send(.loadRequested(item: item, serverURL: serverURL, account: TestUser.demo)) {
             $0.item = item
             $0.serverURL = serverURL
-            $0.account = account
+            $0.account = TestUser.demo
         }
         await store.receive(\.featuresLoaded) {
             $0.featuresServerURL = serverURL

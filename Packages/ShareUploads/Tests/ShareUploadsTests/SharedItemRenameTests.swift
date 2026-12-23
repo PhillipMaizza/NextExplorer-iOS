@@ -8,13 +8,9 @@ import TestUtils
 struct SharedItemRenameTests {
     private enum Constants {
         static let quarterlyName = "Quarterly.pdf"
-        static let quarterly = TestFolder.quarterly
         static let paddedQuarterly = "  Quarterly "
-        static let photoBase = TestFile.cameraRollName
         static let archiveName = "backup.tar.gz"
         static let archiveBase = "backup.tar"
-        static let archiveExtension = "gz"
-        static let dotFile = TestFile.dotFile
         static let bytes = "file bytes"
     }
 
@@ -22,7 +18,7 @@ struct SharedItemRenameTests {
     func renameKeepsTheExtension() {
         #expect(SharedItemLoader.renamed(SampleName.reportPDF, to: Constants.paddedQuarterly) == Constants
             .quarterlyName)
-        #expect(SharedItemLoader.renamed(Constants.photoBase, to: Constants.quarterly) == Constants.quarterly)
+        #expect(SharedItemLoader.renamed(TestFile.cameraRollName, to: TestFolder.quarterly) == TestFolder.quarterly)
     }
 
     @Test("No name, or a blank one, keeps the item's own name", arguments: [nil, "", "   "])
@@ -34,12 +30,12 @@ struct SharedItemRenameTests {
     func editableName() {
         let archive = SharedItemLoader.editableName(suggestedName: Constants.archiveName)
         #expect(archive?.base == Constants.archiveBase)
-        #expect(archive?.fileExtension == Constants.archiveExtension)
-        let photo = SharedItemLoader.editableName(suggestedName: Constants.photoBase)
-        #expect(photo?.base == Constants.photoBase)
+        #expect(archive?.fileExtension == TestKind.gz)
+        let photo = SharedItemLoader.editableName(suggestedName: TestFile.cameraRollName)
+        #expect(photo?.base == TestFile.cameraRollName)
         #expect(photo?.fileExtension == "")
-        let dotFile = SharedItemLoader.editableName(suggestedName: Constants.dotFile)
-        #expect(dotFile?.base == Constants.dotFile)
+        let dotFile = SharedItemLoader.editableName(suggestedName: TestFile.dotFile)
+        #expect(dotFile?.base == TestFile.dotFile)
         #expect(SharedItemLoader.editableName(suggestedName: nil) == nil)
         #expect(SharedItemLoader.editableName(suggestedName: "") == nil)
     }
@@ -59,7 +55,7 @@ struct SharedItemRenameTests {
             at: file,
             in: batch,
             access: FileAccess(ubiquityStatus: { _ in nil }, startDownload: { _ in }),
-            renamedTo: Constants.quarterly
+            renamedTo: TestFolder.quarterly
         )
 
         #expect(staged.fileName == Constants.quarterlyName)

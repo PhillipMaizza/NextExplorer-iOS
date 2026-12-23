@@ -39,7 +39,7 @@ extension PermissionsFeatureTests {
         }
 
         #expect(chmodCalls.value == [ChmodCall(
-            path: "Documents/report.pdf",
+            path: TestPath.documentsLowercaseReportPDF,
             mode: TestMode.standardFile,
             isRecursive: false
         )])
@@ -66,8 +66,16 @@ extension PermissionsFeatureTests {
             $0.ownerDraft = TestAccount.username
         }
 
-        #expect(chmodCalls.value == [ChmodCall(path: "Documents/report.pdf", mode: "455", isRecursive: false)])
-        #expect(chownCalls.value == [ChownCall(path: "Documents/report.pdf", owner: TestUser.alice, group: nil)])
+        #expect(chmodCalls.value == [ChmodCall(
+            path: TestPath.documentsLowercaseReportPDF,
+            mode: "455",
+            isRecursive: false
+        )])
+        #expect(chownCalls.value == [ChownCall(
+            path: TestPath.documentsLowercaseReportPDF,
+            owner: TestUser.alice,
+            group: nil
+        )])
     }
 
     @Test
@@ -103,7 +111,11 @@ extension PermissionsFeatureTests {
             $0.actionError = L10n.Error.server(403)
         }
         #expect(store.state.grid[.owner] == [.read, .execute])
-        #expect(chmodCalls.value == [ChmodCall(path: "Documents/report.pdf", mode: "555", isRecursive: false)])
+        #expect(chmodCalls.value == [ChmodCall(
+            path: TestPath.documentsLowercaseReportPDF,
+            mode: "555",
+            isRecursive: false
+        )])
     }
 
     @Test
@@ -112,7 +124,7 @@ extension PermissionsFeatureTests {
 
         await store.send(.toggle(.group, .execute)) {
             $0.grid[.group] = [.read]
-            $0.numericDraft = "745"
+            $0.numericDraft = TestMode.groupReadOnly
         }
         await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
         await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
@@ -121,18 +133,32 @@ extension PermissionsFeatureTests {
             $0.phase = .loaded
             $0.permissions = permissions(mode: 0o100_745)
         }
-        #expect(chmodCalls.value == [ChmodCall(path: "Documents/report.pdf", mode: "745", isRecursive: false)])
+        #expect(chmodCalls.value == [ChmodCall(
+            path: TestPath.documentsLowercaseReportPDF,
+            mode: TestMode.groupReadOnly,
+            isRecursive: false
+        )])
         #expect(chownCalls.value.isEmpty)
     }
 
     @Test(
         "Ownership sends only the fields that changed, trimmed",
         arguments: [
-            OwnershipCase(owner: "root", group: TestUser.staff, sentOwner: "root", sentGroup: nil),
-            OwnershipCase(owner: TestAccount.username, group: "wheel", sentOwner: nil, sentGroup: "wheel"),
-            OwnershipCase(owner: "root", group: "wheel", sentOwner: "root", sentGroup: "wheel"),
-            OwnershipCase(owner: "  root  ", group: TestUser.staff, sentOwner: "root", sentGroup: nil),
-            OwnershipCase(owner: "", group: "wheel", sentOwner: nil, sentGroup: "wheel"),
+            OwnershipCase(owner: TestUser.root, group: TestUser.staff, sentOwner: TestUser.root, sentGroup: nil),
+            OwnershipCase(
+                owner: TestAccount.username,
+                group: TestUser.wheelGroup,
+                sentOwner: nil,
+                sentGroup: TestUser.wheelGroup
+            ),
+            OwnershipCase(
+                owner: TestUser.root,
+                group: TestUser.wheelGroup,
+                sentOwner: TestUser.root,
+                sentGroup: TestUser.wheelGroup
+            ),
+            OwnershipCase(owner: "  root  ", group: TestUser.staff, sentOwner: TestUser.root, sentGroup: nil),
+            OwnershipCase(owner: "", group: TestUser.wheelGroup, sentOwner: nil, sentGroup: TestUser.wheelGroup),
         ]
     )
     func applyOwnershipSendsOnlyTheChangedFields(_ testCase: OwnershipCase) async {
@@ -151,22 +177,24 @@ extension PermissionsFeatureTests {
         }
 
         #expect(chownCalls.value == [ChownCall(
-            path: "Documents/report.pdf",
+            path: TestPath.documentsLowercaseReportPDF,
             owner: testCase.sentOwner,
             group: testCase.sentGroup
         )])
     }
 
     @Test(
-        "Ownership does nothing when no draft differs from the file",
+        "Ownership sends nothing when no draft differs from the file or a name is not valid",
         arguments: [
             (TestAccount.username, TestUser.staff),
             ("  phillip ", TestUser.staff),
             ("", ""),
-            (TestValue.blank, TestUser.staff)
+            (TestValue.blank, TestUser.staff),
+            ("-alice", TestUser.staff),
+            (TestAccount.username, "-staff")
         ]
     )
-    func applyOwnershipIsANoOpWhenNeitherDraftChanged(owner: String, group: String) async {
+    func applyOwnershipIsANoOpForUnchangedOrInvalidDrafts(owner: String, group: String) async {
         var state = loadedState(permissions())
         state.ownerDraft = owner
         state.groupDraft = group
@@ -180,7 +208,7 @@ extension PermissionsFeatureTests {
     func aDeniedChownSurfacesTheServerMessage() async {
         let message = "Permission denied. Changing ownership typically requires root/admin privileges."
         var state = loadedState(permissions())
-        state.ownerDraft = "root"
+        state.ownerDraft = TestUser.root
         let store = makeStore(state, chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) })
 
         await store.send(.saveButtonTapped) { $0.saveStep = .savingOwnership }
@@ -188,7 +216,7 @@ extension PermissionsFeatureTests {
             $0.saveStep = .idle
             $0.actionError = message
         }
-        #expect(store.state.ownerDraft == "root")
+        #expect(store.state.ownerDraft == TestUser.root)
     }
 
     @Test("A denied owner after a saved mode says so, keeps the drafts and only sends the owner again")
@@ -224,15 +252,5 @@ extension PermissionsFeatureTests {
         }
         #expect(chmodCalls.value.count == 1)
         #expect(chownCalls.value.count == 2)
-    }
-
-    @Test("Nothing is sent while a name in the form is not valid")
-    func saveIgnoresAnInvalidOwner() async {
-        var state = loadedState(permissions())
-        state.ownerDraft = "-alice"
-        let store = makeStore(state, chown: {})
-
-        await store.send(.saveButtonTapped)
-        #expect(chownCalls.value.isEmpty)
     }
 }

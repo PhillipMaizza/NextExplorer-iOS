@@ -97,8 +97,13 @@ extension ShareUploadFeatureTests {
             await store.receive(\.connectionChecked) { $0.phase = .ready }
         }
 
-        @Test
-        func aConnectionResultForAnotherAccountIsDroppedWhateverItSays() async {
+        @Test(arguments: [
+            ShareUploadFeature.ConnectionCheck.usable, .signedOut, .certificateRequired, .certificateRejected,
+        ])
+        func aConnectionResultForAnotherAccountIsDroppedWhateverItSays(
+            check: ShareUploadFeature
+                .ConnectionCheck
+        ) async {
             var state = ShareUploadFeature.State()
             state.phase = .checking
             state.credentials = .previewSecond
@@ -106,11 +111,7 @@ extension ShareUploadFeatureTests {
             let store = TestStore(initialState: state) { ShareUploadFeature() }
             let stale = SessionCredentials.preview.accountID
 
-            for check in [
-                ShareUploadFeature.ConnectionCheck.usable, .signedOut, .certificateRequired, .certificateRejected,
-            ] {
-                await store.send(.connectionChecked(accountID: stale, check))
-            }
+            await store.send(.connectionChecked(accountID: stale, check))
             #expect(store.state.phase == .checking, "the old account's answer never settles the new account's check")
 
             await store.send(.connectionChecked(accountID: SessionCredentials.previewSecond.accountID, .signedOut)) {

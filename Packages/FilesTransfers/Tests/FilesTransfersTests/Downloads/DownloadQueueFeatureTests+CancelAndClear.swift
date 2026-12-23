@@ -17,7 +17,7 @@ extension DownloadQueueFeatureTests {
             $0.filesClient.downloadItem = { _, _, _ in
                 started.continuation.yield()
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/never")
+                return URL(fileURLWithPath: TestPath.tmpNever)
             }
             $0.localDownloadStore.save = { _, _, _ in
                 Issue.record("a cancelled download must never be saved")
@@ -84,7 +84,7 @@ extension DownloadQueueFeatureTests {
         let store = makeStore(state) {
             $0.filesClient.downloadItem = { _, _, _ in
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/never")
+                return URL(fileURLWithPath: TestPath.tmpNever)
             }
         }
 

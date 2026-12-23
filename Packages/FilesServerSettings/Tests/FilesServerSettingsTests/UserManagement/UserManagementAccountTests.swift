@@ -60,15 +60,15 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         })
 
         await store
-            .send(.detail(.presented(.binding(.set(\.editEmail, "dupe@example.com"))))) {
-                $0.detail?.editEmail = "dupe@example.com"
+            .send(.detail(.presented(.binding(.set(\.editEmail, TestUser.dupeEmail))))) {
+                $0.detail?.editEmail = TestUser.dupeEmail
             }
         await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.receive(\.detail.presented.profileResponse.failure) {
             $0.detail?.running.remove(.savingProfile)
             $0.detail?.failure = .init(operation: .savingProfile, message: TestFailure.emailInUse)
         }
-        #expect(store.state.detail?.editEmail == "dupe@example.com")
+        #expect(store.state.detail?.editEmail == TestUser.dupeEmail)
     }
 
     struct ProfileEditCase: Sendable {

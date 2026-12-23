@@ -10,14 +10,10 @@ struct IconSizedPictureTests {
         PlatformImageRenderer.image(size: CGSize(width: side, height: side), opaque: true) { _ in }
     }
 
-    @Test
-    func aFaviconIsIconSized() throws {
-        #expect(try ThumbnailImage.isIconSized(#require(image(side: 32))))
-        #expect(try ThumbnailImage.isIconSized(#require(image(side: 128))))
-    }
-
-    @Test
-    func aPhotoThumbnailFillsTheWell() throws {
-        #expect(try !ThumbnailImage.isIconSized(#require(image(side: 129))))
+    @Test("a favicon is icon sized up to 128 pixels, a larger picture fills the well", arguments: [
+        (32, true), (128, true), (129, false),
+    ])
+    func iconSized(side: Int, expected: Bool) throws {
+        #expect(try ThumbnailImage.isIconSized(#require(image(side: side))) == expected)
     }
 }

@@ -18,7 +18,7 @@ struct OfflineTabTableSortAndSelectionTests {
         root: OfflinePinnedRoot(path: TestPath.photosPhoto, isDirectory: false), sizeBytes: 20
     )
     private let saved = LocalDownload(
-        url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)a.pdf"), fileName: "a.pdf", size: 5,
+        url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)a.pdf"), fileName: TestFile.aPDF, size: 5,
         modifiedDate: MockDate.date
     )
 

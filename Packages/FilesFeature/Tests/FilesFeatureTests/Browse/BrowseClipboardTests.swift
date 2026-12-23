@@ -269,7 +269,7 @@ struct BrowseClipboardTests {
         let store = BrowseFixtures.store(state) {
             $0.filesClient.transferItems = { _, _, _, _, _ in throw FilesClientError.serverMessage(
                 statusCode: 500,
-                message: "Nope."
+                message: TestFailure.nopeSentence
             ) }
         }
 
@@ -281,8 +281,8 @@ struct BrowseClipboardTests {
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .failed(pasteRetry(shouldClearClipboard: true))
-            $0.transfer.transferErrorMessage = "Nope."
-            $0.toast.raise(.transferFailed("Nope."))
+            $0.transfer.transferErrorMessage = TestFailure.nopeSentence
+            $0.toast.raise(.transferFailed(TestFailure.nopeSentence))
         }
         await store.receive(\.transfer.delegate.failed)
     }

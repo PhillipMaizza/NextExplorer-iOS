@@ -77,7 +77,7 @@ struct SharedDetailTests {
     @Test
     func theSheetListsEveryShareOnTheItemDespiteTheFilterAndSearch() {
         var state = state([roadmap("a"), roadmap("b", users: ["u1"], age: 1)])
-        state.userNames = ["u1": "Anna Moreau"]
+        state.userNames = ["u1": TestUser.annaName]
         state.filters[.byMe] = .people(["u1"])
         state.searchQuery = "zzz"
 
@@ -91,14 +91,14 @@ struct SharedDetailTests {
     func aWithMeShareIsItsOwnItem() {
         var state = state([], detail: nil)
         state.withMe = [Share(
-            id: "w1", shareToken: "tokw1", ownerId: "u2", sourceName: "Budget.xlsx", isDirectory: false,
+            id: "w1", shareToken: "tokw1", ownerId: "u2", sourceName: TestFile.budgetSheet, isDirectory: false,
             accessMode: .readwrite, sharingType: .users, hasPassword: true,
             createdAt: MockDate.date, updatedAt: MockDate.date
         )]
 
         let item = state.item(for: SharedFeature.Detail(segment: .withMe, id: "w1"))
 
-        #expect(item?.name == "Budget.xlsx")
+        #expect(item?.name == TestFile.budgetSheet)
         #expect(item?.shares.map(\.id) == ["w1"])
     }
 
@@ -282,7 +282,7 @@ struct SharedDetailTests {
                 fetched.withValue { $0.append(path) }
                 return FileMetadata(
                     path: path,
-                    name: "brochure.pdf",
+                    name: TestFile.brochurePDF,
                     kind: TestKind.pdf,
                     size: Constants.fileSize,
                     dateModified: MockDate.date,

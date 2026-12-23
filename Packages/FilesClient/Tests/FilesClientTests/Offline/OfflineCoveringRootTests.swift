@@ -5,7 +5,7 @@ import TestUtils
 
 struct OfflineCoveringRootTests {
     private enum Constants {
-        static let tripsPhoto = "Docs/Trips/a.jpg"
+        static let tripsPhoto = TestPath.docsTripsPhoto
         static let siblingPhoto = "Docs/Trips2/a.jpg"
     }
 
@@ -32,17 +32,13 @@ struct OfflineCoveringRootTests {
         #expect(store.coveringRoot(of: Constants.tripsPhoto) == nil)
     }
 
-    @Test("A folder that only shares a name prefix does not keep the path")
-    func aSiblingPrefixIsNotCovered() {
+    @Test(
+        "A sibling that shares a name prefix, the folder itself and its parent are not covered",
+        arguments: [Constants.siblingPhoto, TestPath.docsTrips, TestFolder.docs, TestPath.root]
+    )
+    func pathsAPinDoesNotCover(path: String) {
         let store = store([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
 
-        #expect(store.coveringRoot(of: Constants.siblingPhoto) == nil)
-    }
-
-    @Test("A pinned folder does not cover itself")
-    func aFolderDoesNotCoverItself() {
-        let store = store([OfflinePinnedRoot(path: TestPath.docsTrips, isDirectory: true)])
-
-        #expect(store.coveringRoot(of: TestPath.docsTrips) == nil)
+        #expect(store.coveringRoot(of: path) == nil)
     }
 }

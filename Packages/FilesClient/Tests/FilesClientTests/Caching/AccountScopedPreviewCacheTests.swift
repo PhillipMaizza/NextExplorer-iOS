@@ -23,7 +23,7 @@ struct AccountScopedPreviewCacheTests: AccountScopedCacheSupport {
             for scope in [accountA, accountB] {
                 let slot = FilesService.previewCacheDirectory(for: item, namespace: namespace, scope: scope, in: caches)
                 try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
-                try Data("x".utf8).write(to: slot.appendingPathComponent("file.bin"))
+                try Data("x".utf8).write(to: slot.appendingPathComponent(TestFile.binary))
                 slotsByScope[scope, default: []].append(slot)
             }
         }
@@ -57,7 +57,7 @@ struct AccountScopedPreviewCacheTests: AccountScopedCacheSupport {
             for namespace in [FilesService.previewCacheNamespace, FilesService.rawDownloadCacheNamespace] {
                 let slot = FilesService.previewCacheDirectory(for: item, namespace: namespace, scope: scope, in: caches)
                 try FileManager.default.createDirectory(at: slot, withIntermediateDirectories: true)
-                try Data(bytes.utf8).write(to: slot.appendingPathComponent("file.bin"))
+                try Data(bytes.utf8).write(to: slot.appendingPathComponent(TestFile.binary))
             }
             try Data(bytes.utf8).write(to: thumbnails.appendingPathComponent(
                 CacheAccountScope.scopedFileName("digest", scope: scope)
@@ -152,7 +152,7 @@ struct AccountScopedPreviewCacheTests: AccountScopedCacheSupport {
         }
         for url in [removedDirectory, keptDirectory] {
             try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
-            try Data("x".utf8).write(to: url.appendingPathComponent("manifest.json"))
+            try Data("x".utf8).write(to: url.appendingPathComponent(TestFile.manifest))
         }
 
         OfflineCache.removeScope(removed)

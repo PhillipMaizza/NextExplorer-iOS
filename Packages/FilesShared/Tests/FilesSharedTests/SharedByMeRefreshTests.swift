@@ -13,14 +13,14 @@ struct SharedByMeRefreshTests {
     @Test("A refresh asked for the links I made switches to them and reloads everything from scratch")
     func byMeRefreshSwitchesSegmentAndDropsEveryLoadedPhase() async {
         let share = Share(
-            id: "1", shareToken: "tok1", ownerId: "me", sourcePath: "Documents/Report.pdf", sourceName: nil,
+            id: "1", shareToken: "tok1", ownerId: "me", sourcePath: TestPath.documentsReportPDF, sourceName: nil,
             isDirectory: false, accessMode: .readonly, sharingType: .anyone, hasPassword: false, expiresAt: nil,
             createdAt: MockDate.date, updatedAt: MockDate.date
         )
         var state = SharedFeature.State(serverURL: TestHost.serverURL)
         state.segment = .withMe
         state.phases = [.withMe: .loaded, .byMe: .loaded]
-        state.requestedShareFileIDs = ["stale"]
+        state.requestedShareFileIDs = [TestValue.stale]
         let store = TestStore(initialState: state) {
             SharedFeature()
         } withDependencies: {

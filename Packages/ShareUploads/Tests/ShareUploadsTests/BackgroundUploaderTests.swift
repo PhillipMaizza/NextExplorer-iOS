@@ -126,7 +126,7 @@ struct BackgroundUploaderTests {
         #expect(started.specs.map(\.index) == [0, 1])
         #expect(started.specs
             .allSatisfy {
-                $0.request.value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == "connect.sid=secret"
+                $0.request.value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.uploadCookieHeader
             })
     }
 
@@ -151,7 +151,7 @@ struct BackgroundUploaderTests {
         #expect(started.specs.map(\.index) == [1, 2])
         #expect(started.specs
             .allSatisfy {
-                $0.request.value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == "connect.sid=fresh"
+                $0.request.value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.refreshedCookieHeader
             })
         #expect(harness.uploader.accountsNeedingSignIn().isEmpty, "signing in again settles the flag")
         let manifest = try #require(Manifest.load(from: batch.directory))

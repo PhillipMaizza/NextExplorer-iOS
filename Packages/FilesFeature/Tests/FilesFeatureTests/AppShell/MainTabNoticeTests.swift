@@ -10,7 +10,7 @@ import TestUtils
 @MainActor
 struct MainTabNoticeTests: MainTabTestSupport {
     private let ended = AccountSummary(
-        id: "ann", username: "ann", serverURL: URL(string: "https://files.example.com")!, isActive: false
+        id: "ann", username: "ann", serverURL: URL(string: TestHost.serverURLString)!, isActive: false
     )
 
     @Test("Accounts signed out by the server are kept for the notice")

@@ -33,36 +33,25 @@ struct BrowseSearchHitOfflineTests {
         return BrowseFixtures.store { $0.offlineFileStore = offline }
     }
 
-    @Test("A file result inside a pinned folder opens marked as kept, so its preview offers the removal")
-    func searchResultTappedInsideAPinnedFolderMarksItKept() async {
-        let store = store(pinning: [OfflinePinnedRoot(path: SampleName.media, isDirectory: true)])
+    @Test(
+        "A file result inside a pinned folder opens marked as kept, one pinned on its own also as pinned",
+        arguments: [
+            (OfflinePinnedRoot(path: SampleName.media, isDirectory: true), Set<String>()),
+            (
+                OfflinePinnedRoot(path: "\(SampleName.media)/\(SampleName.clipMP4)", isDirectory: false),
+                Set(["\(SampleName.media)/\(SampleName.clipMP4)"])
+            )
+        ]
+    )
+    func searchResultTappedOnAPinnedHitMarksIt(root: OfflinePinnedRoot, pinnedIDs: Set<String>) async {
+        let store = store(pinning: [root])
 
         await store.send(.searchResultButtonTapped(hit))
         await store.receive(\.preview.outsideListingMarked) {
             $0.preview.previewTraits.set(.outsideListing, to: true)
         }
         await store.receive(\.offline.kept) {
-            $0.offline.offlineItemIDs = [opened.id]
-        }
-        await store.receive(.rowButtonTapped(opened))
-        await store.receive(\.preview.opened) {
-            $0.preview.previewItem = opened
-        }
-        await store.receive(\.offline.previewHitChanged) {
-            $0.offline.previewHitID = opened.id
-        }
-    }
-
-    @Test("A file result pinned on its own opens marked as pinned")
-    func searchResultTappedOnAPinnedFileMarksItPinned() async {
-        let store = store(pinning: [OfflinePinnedRoot(path: opened.id, isDirectory: false)])
-
-        await store.send(.searchResultButtonTapped(hit))
-        await store.receive(\.preview.outsideListingMarked) {
-            $0.preview.previewTraits.set(.outsideListing, to: true)
-        }
-        await store.receive(\.offline.kept) {
-            $0.offline.offlinePinnedItemIDs = [opened.id]
+            $0.offline.offlinePinnedItemIDs = pinnedIDs
             $0.offline.offlineItemIDs = [opened.id]
         }
         await store.receive(.rowButtonTapped(opened))

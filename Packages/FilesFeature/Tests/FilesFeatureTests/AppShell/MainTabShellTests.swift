@@ -138,7 +138,7 @@ struct MainTabShellTests: MainTabTestSupport {
 
     @Test("A failed run shows the activity without waiting")
     func failedRunShowsActivity() {
-        let state = makeState { $0.$offlineProgress.withLock { $0.phase = .failed("Lost connection") } }
+        let state = makeState { $0.$offlineProgress.withLock { $0.phase = .failed(TestFailure.lostConnection) } }
         #expect(state.showsDownloadActivity)
     }
 

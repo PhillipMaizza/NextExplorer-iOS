@@ -147,7 +147,7 @@ struct TrashListingTests {
         #expect(listing.entries.map(\.isDirectory) == [true, false, false])
         #expect(listing.entries[0].shareCount == 1)
         #expect(listing.entries[1].size == 1024)
-        #expect(listing.entries[1].path(in: listing.path) == "2026/beach.jpg")
+        #expect(listing.entries[1].path(in: listing.path) == TestPath.beach2026)
         #expect(listing.entries[1].path(in: "") == SampleName.beachJPG)
     }
 
@@ -158,7 +158,7 @@ struct TrashListingTests {
             .restored, .restored, .destinationForbidden, .forbidden, .invalidDestination, .blocked,
             .lost, .notFound, .cancelled, .purged, .unknown,
         ])
-        #expect(result.items[1].key == "2026/beach.jpg")
+        #expect(result.items[1].key == TestPath.beach2026)
         #expect(result.items[0].isRenamed)
         #expect(result.items[0].restoredName == "a (1).txt")
         #expect(result.succeeded.count == 3)

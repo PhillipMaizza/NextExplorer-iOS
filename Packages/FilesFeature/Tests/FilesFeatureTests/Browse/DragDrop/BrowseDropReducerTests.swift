@@ -160,7 +160,7 @@ struct BrowseDropReducerTests {
         let store = BrowseFixtures.store(state(items: [], access: access(canUpload: false)))
 
         await store.send(.itemsDroppedFromOtherWindow(
-            [BrowseDropFixtures.entry(TestFile.zPDF, in: TestFolder.other)],
+            [BrowseDropFixtures.entry(TestFile.zPDF, in: TestValue.other)],
             destination: TestFolder.docs
         ))
     }

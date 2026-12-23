@@ -43,12 +43,13 @@ struct BrandingTests {
             == Constants.remoteLogoURLString)
     }
 
-    @Test("a logo URL that is not http or https resolves to nothing")
-    func nonWebLogoIsRefused() {
-        for value in [Constants.fileLogoURLString, Constants.dataLogoURLString] {
-            let branding = Branding(appName: "X", appLogoUrl: value)
-            #expect(branding.resolvedLogoURL(serverURL: serverURL) == nil)
-        }
+    @Test("a logo URL that is not http or https resolves to nothing", arguments: [
+        Constants.fileLogoURLString,
+        Constants.dataLogoURLString,
+    ])
+    func nonWebLogoIsRefused(value: String) {
+        let branding = Branding(appName: "X", appLogoUrl: value)
+        #expect(branding.resolvedLogoURL(serverURL: serverURL) == nil)
     }
 }
 

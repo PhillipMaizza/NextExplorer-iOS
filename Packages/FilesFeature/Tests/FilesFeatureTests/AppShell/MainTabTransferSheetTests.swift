@@ -72,7 +72,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
                     path: TestFolder.files,
                     dateModified: MockDate.date,
                     size: 10,
-                    kind: "mkv"
+                    kind: TestKind.mkv
                 ),
                 status: .completed
             )]
@@ -162,7 +162,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "mkv"
+                kind: TestKind.mkv
             ),
             status: .running
         )
@@ -192,7 +192,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "mkv"
+                kind: TestKind.mkv
             ),
             status: .failed(TestFailure.boom)
         )
@@ -226,7 +226,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
-                kind: "mkv"
+                kind: TestKind.mkv
             ),
             status: .failed(TestFailure.boom)
         )

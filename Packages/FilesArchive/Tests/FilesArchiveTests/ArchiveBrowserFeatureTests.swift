@@ -64,7 +64,10 @@ struct ArchiveBrowserFeatureTests {
         ) {
             ArchiveBrowserFeature()
         } withDependencies: {
-            $0.filesClient.serverFeatures = { _ in ServerFeatures(archiveExtensions: ["zip", "7z"]) }
+            $0.filesClient.serverFeatures = { _ in ServerFeatures(archiveExtensions: [
+                TestKind.archive,
+                TestKind.sevenZip,
+            ]) }
             $0.filesClient.listArchive = { [root, inPhotos] _, _, inside in
                 ArchiveListing(inside: inside, entries: inside.isEmpty ? root : [inPhotos])
             }
@@ -165,7 +168,8 @@ struct ArchiveBrowserFeatureTests {
     @Test("A thumbnail never lands on the file an archive entry named Thumbnails/x opens to")
     func thumbnailsStayOutOfOpenedEntries() {
         let opened = ArchiveBrowserFeature.scratchDirectory(for: archive).appendingPathComponent("Thumbnails/a.png")
-        let thumbnail = ArchiveBrowserFeature.thumbnailDirectory(for: archive).appendingPathComponent("a.png")
+        let thumbnail = ArchiveBrowserFeature.thumbnailDirectory(for: archive)
+            .appendingPathComponent(TestFile.screenshot)
 
         #expect(opened != thumbnail)
     }
@@ -213,9 +217,9 @@ struct ArchiveBrowserFeatureTests {
             $0.entry?.phase = .loaded(scratch.appendingPathComponent(inPhotos.path))
         }
 
-        await store.send(.assetRequested("logo.png"))
+        await store.send(.assetRequested(TestFile.logo))
         let asset = scratch.appendingPathComponent("assets/\(SampleName.photos)/logo.png")
-        await store.receive(\.assetResolved) { $0.entry?.assets["logo.png"] = asset }
+        await store.receive(\.assetResolved) { $0.entry?.assets[TestFile.logo] = asset }
         #expect(prepared.value == [asset])
     }
 

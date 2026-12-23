@@ -49,7 +49,7 @@ struct HTMLRenderedAssetTests {
         ResolveCase(reference: "../shared/app.js", directory: "docs/site", parent: "docs/shared", name: "app.js"),
         ResolveCase(reference: "/assets/app.js", directory: "docs", parent: "docs/assets", name: "app.js"),
         ResolveCase(reference: "style.css", directory: "", parent: "", name: "style.css"),
-        ResolveCase(reference: "../../../../secret.txt", directory: "docs", parent: "", name: "secret.txt"),
+        ResolveCase(reference: "../../../../secret.txt", directory: "docs", parent: "", name: TestFile.secretText),
     ])
     func resolvesAgainstTheFolder(_ testCase: ResolveCase) throws {
         let resolved = try #require(RelativeAssetPath.resolve(testCase.reference, relativeTo: testCase.directory))

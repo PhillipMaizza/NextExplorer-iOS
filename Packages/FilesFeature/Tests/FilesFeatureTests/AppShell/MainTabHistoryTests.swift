@@ -20,7 +20,7 @@ struct MainTabHistoryTests {
         #expect(!state.canGoBack)
         #expect(!state.canGoForward)
 
-        state.browse.path.append(folder("docs"))
+        state.browse.path.append(folder(TestPath.docsLowercase))
         #expect(state.canGoBack)
 
         state.browse.goBack()
@@ -38,7 +38,7 @@ struct MainTabHistoryTests {
         state.selectedTab = .downloads
         #expect(!state.canGoBack)
 
-        let docs = folder("docs")
+        let docs = folder(TestPath.docsLowercase)
         state.downloads.stack.forwardStack = [docs]
         let store = TestStore(initialState: state) { MainTabFeature() }
 
@@ -83,7 +83,7 @@ struct MainTabHistoryTests {
     func inspectorOfAFolderPushedInFavorites() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .favorites
-        var pushed = folder("docs")
+        var pushed = folder(TestPath.docsLowercase)
         pushed.inspector.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
         pushed.inspector.infoPhase = .loaded
         state.favorites.stack.path.append(pushed)
@@ -166,7 +166,7 @@ struct MainTabHistoryTests {
     @Test
     func backClosesTheTrashBeforeLeavingAFolder() async {
         var state = BrowseTabFeature.State(serverURL: TestHost.serverURL)
-        state.path.append(folder("docs"))
+        state.path.append(folder(TestPath.docsLowercase))
         state.trash = TrashFeature.State(serverURL: TestHost.serverURL)
         #expect(state.canGoBackFromScreen)
 

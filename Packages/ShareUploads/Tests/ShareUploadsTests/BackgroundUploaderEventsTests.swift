@@ -85,19 +85,20 @@ struct BackgroundUploaderEventsTests {
         #expect(first.count == 1)
     }
 
-    @Test("Finished events and an invalidated session together call the handler exactly once, in either order")
-    func handlerRunsExactlyOnce() throws {
+    @Test(
+        "Finished events and an invalidated session together call the handler exactly once, in either order",
+        arguments: [["finished", "invalid"], ["invalid", "finished"]]
+    )
+    func handlerRunsExactlyOnce(order: [String]) throws {
         let harness = try Harness()
         defer { harness.tearDown() }
-        for order in [["finished", "invalid"], ["invalid", "finished"]] {
-            let handler = Counter()
-            let session = identifier()
-            harness.uploader.registerEvents(forSession: session, completion: handler.call)
-            for _ in order {
-                harness.uploader.completeEvents(identifier: session)
-            }
-            #expect(handler.count == 1, "\(order)")
+        let handler = Counter()
+        let session = identifier()
+        harness.uploader.registerEvents(forSession: session, completion: handler.call)
+        for _ in order {
+            harness.uploader.completeEvents(identifier: session)
         }
+        #expect(handler.count == 1)
         harness.events.fireTimers()
     }
 

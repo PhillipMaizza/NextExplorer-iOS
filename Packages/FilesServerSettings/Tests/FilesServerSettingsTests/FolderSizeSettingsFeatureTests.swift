@@ -214,22 +214,16 @@ struct FolderSizeSettingsFeatureTests {
         #expect(patches.value.map(\.folderSize) == [SystemSettingsPatch.FolderSizePatch(mode: to)])
     }
 
-    @Test
-    func aLockedModeDoesNotChangeOrCallTheServer() async {
-        let store = store(state: loadedState(settings(mode: .full), lockedBy: "FOLDER_SIZE_MODE"))
+    @Test("A locked mode, or the mode already in force, is not sent", arguments: [
+        (FolderSizeMode.full, "FOLDER_SIZE_MODE" as String?, FolderSizeMode.off),
+        (.shallow, nil, .shallow),
+    ])
+    func aChoiceThatChangesNothingIsNotSent(mode: FolderSizeMode, lockedBy: String?, picked: FolderSizeMode) async {
+        let store = store(state: loadedState(settings(mode: mode), lockedBy: lockedBy))
 
-        await store.send(.choiceChanged(.off))
+        await store.send(.choiceChanged(picked))
 
-        #expect(store.state.choice == .full)
-        #expect(patches.value.isEmpty)
-    }
-
-    @Test
-    func choosingTheModeAlreadyInForceDoesNothing() async {
-        let store = store(state: loadedState(settings(mode: .shallow)))
-
-        await store.send(.choiceChanged(.shallow))
-
+        #expect(store.state.choice == mode)
         #expect(patches.value.isEmpty)
     }
 

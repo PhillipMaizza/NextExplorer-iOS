@@ -164,7 +164,7 @@ struct CacheFileNameTests {
         let scope = "\(Fixture.pinnedScopePrefix)\(TestID.name())"
         defer { OfflineCache.removeScope(scope) }
         let item = FileItem(
-            name: "a.bin",
+            name: TestFile.aBinary,
             path: TestPath.docsLowercase,
             dateModified: Fixture.fetchedAt,
             size: 1,

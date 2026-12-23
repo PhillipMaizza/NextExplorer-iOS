@@ -48,7 +48,7 @@ import TestUtils
                 try await transfer.wait()
                 return TransferResult(
                     destination: destination,
-                    items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
+                    items: [.init(from: TestPath.otherAText, to: TestPath.docsAText)]
                 )
             }
         }

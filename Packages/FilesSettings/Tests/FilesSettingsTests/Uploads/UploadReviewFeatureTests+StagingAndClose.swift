@@ -11,7 +11,7 @@ extension UploadReviewFeatureTests {
         let a = file(TestFile.aPhoto, id: 0, size: 10)
         let store = makeStore(state(files: [a]), documents: [])
 
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/b.txt")]))) { $0.preparingCount = 1 }
+        await store.send(.stage(.documents([URL(fileURLWithPath: TestPath.pickedBText)]))) { $0.preparingCount = 1 }
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1
@@ -27,7 +27,7 @@ extension UploadReviewFeatureTests {
         let a = file(TestFile.aPhoto, id: 0, size: 10)
         let store = makeStore(failed, documents: [a])
 
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/a.jpg")]))) {
+        await store.send(.stage(.documents([URL(fileURLWithPath: TestPath.pickedAPhoto)]))) {
             $0.staging = .idle
             $0.preparingCount = 1
         }

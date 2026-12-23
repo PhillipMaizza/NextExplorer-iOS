@@ -11,9 +11,7 @@ struct SearchResultDisplayTests {
     private enum Constants {
         static let kind = "file"
         static let codeLine = "func run() {}"
-        static let noExtension = TestFile.makefile
         static let folderKind = "dir"
-        static let unknownKind = TestValue.unknown
         static let video = SampleName.clipMP4
         static let serverWords = "You cannot search this folder."
     }
@@ -75,7 +73,7 @@ struct SearchResultDisplayTests {
     func aHitsKindComesFromItsName() {
         let photo = SearchResultItem(name: SampleName.vacationJPG, path: "", kind: Constants.kind)
         #expect(photo.displayKind == TestKind.photo)
-        #expect(SearchResultItem(name: Constants.noExtension, path: "", kind: Constants.kind).displayKind == "")
+        #expect(SearchResultItem(name: TestFile.makefile, path: "", kind: Constants.kind).displayKind == "")
         let folder = SearchResultItem(name: SampleName.photos, path: "", kind: Constants.folderKind)
         #expect(folder.displayKind == Constants.folderKind)
     }
@@ -84,7 +82,7 @@ struct SearchResultDisplayTests {
     func aFileHitOpensLikeARow() {
         let photo = SearchResultItem(name: SampleName.vacationJPG, path: SampleName.photos, kind: Constants.kind)
             .previewItem(openedAt: MockDate.date)
-        let bare = SearchResultItem(name: Constants.noExtension, path: TestFolder.docs, kind: Constants.kind)
+        let bare = SearchResultItem(name: TestFile.makefile, path: TestFolder.docs, kind: Constants.kind)
             .previewItem(openedAt: MockDate.date)
 
         #expect(photo == FileItem(
@@ -95,7 +93,7 @@ struct SearchResultDisplayTests {
             kind: TestKind.photo,
             supportsThumbnail: false
         ))
-        #expect(bare.kind == Constants.unknownKind)
+        #expect(bare.kind == TestValue.unknown)
     }
 
     @Test("Pictures and videos ask the server for a thumbnail, other files and folders do not")
@@ -115,7 +113,7 @@ struct SearchResultDisplayTests {
             .enclosingFolderTitle == L10n
             .Browse.navigationTitle)
         #expect(SearchResultItem(name: SampleName.notesText, path: TestPath.documentsWork, kind: Constants.kind)
-            .enclosingFolderTitle == FilesFeatureTestValue.workFolder)
+            .enclosingFolderTitle == TestFolder.work)
     }
 
     @Test("A hit in the text names its folder and line, one without a line number its folder and the text")

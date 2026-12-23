@@ -55,7 +55,7 @@ extension AppSuites {
             }
 
             @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()
-            $branding.withLock { $0 = Branding(appName: "Acme Files") }
+            $branding.withLock { $0 = Branding(appName: TestValue.brandName) }
 
             await store.send(.destination(.authenticated(.mainTab(.trash(.task))))) {
                 $0.destination.modify(\.authenticated) { $0.mainTab.trash.phase = .loading }

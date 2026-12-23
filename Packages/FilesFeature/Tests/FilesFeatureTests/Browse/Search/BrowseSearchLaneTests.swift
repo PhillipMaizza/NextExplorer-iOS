@@ -12,13 +12,13 @@ import TestUtils
 @MainActor
 struct BrowseSearchLaneTests {
     private let myHit = SearchResultItem(
-        name: "Trip plan.txt",
+        name: TestFile.tripPlanText,
         path: TestPath.personalSpace,
         kind: "file",
         isNameMatch: true
     )
     private let volumeHit = SearchResultItem(
-        name: "Project plan.pdf",
+        name: TestFile.projectPlanPDF,
         path: TestFolder.files,
         kind: "file",
         isNameMatch: true
@@ -75,23 +75,19 @@ struct BrowseSearchLaneTests {
         #expect(sent.value == [.search(.searchRetryButtonTapped), .search(.searchVolumesShowMoreButtonTapped)])
     }
 
-    @Test("Moving to the trash is undoable on a Mac only")
+    @Test("Moving to the trash is undoable, a rename is not offered there")
     func undoingTheTrashing() {
         let photo = FileItem(
             name: TestFile.photo,
             path: TestFolder.docs,
             dateModified: MockDate.date,
             size: 0,
-            kind: "jpg"
+            kind: TestKind.photo
         )
-        var state = state()
+        let state = state()
         #expect(!state.canUndoTrashing)
         state.$undoStack.withLock { $0 = [FileUndoEntry(.trashed([.init(item: photo, trashID: "1")]))] }
-        #if os(macOS)
-            #expect(state.canUndoTrashing)
-        #else
-            #expect(!state.canUndoTrashing)
-        #endif
+        #expect(state.canUndoTrashing)
         state.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(photo, previousName: TestFile.aText))] }
         #expect(!state.canUndoTrashing)
     }

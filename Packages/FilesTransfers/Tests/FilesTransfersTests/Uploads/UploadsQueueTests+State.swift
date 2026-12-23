@@ -27,7 +27,7 @@ extension UploadsQueueTests {
 
     @Test("A late progress report from a stopped run changes neither a queued nor a finished job")
     func lateProgressIsIgnoredOutsideARunningJob() async {
-        let store = makeStore(state([job("a.txt", 0, .queued), job("b.txt", 1, .completed)]))
+        let store = makeStore(state([job(TestFile.aText, 0, .queued), job(TestFile.bText, 1, .completed)]))
 
         await store.send(.progress(id: UUID(0), 0.4))
         await store.send(.progress(id: UUID(1), 0.2))
@@ -35,20 +35,26 @@ extension UploadsQueueTests {
 
     @Test("The bar names the one file in flight, and counts the rest once several are left")
     func theBarTitleNamesOneFileOrCountsMany() {
-        #expect(state([job("a.txt", 0, .running)]).barTitle == L10n.Uploads.barTitleOne("a.txt"))
-        #expect(state([job("a.txt", 0, .running), job("b.txt", 1, .queued)]).barTitle == L10n.Uploads.barTitleMany(2))
-        #expect(state([job("a.txt", 0, .queued)]).barTitle == L10n.Uploads.barTitleMany(1))
-        #expect(state([job("a.txt", 0, .completed), job("b.txt", 1, .running)]).barTitle
-            == L10n.Uploads.barTitleOne("b.txt"))
+        #expect(state([job(TestFile.aText, 0, .running)]).barTitle == L10n.Uploads.barTitleOne(TestFile.aText))
+        #expect(state([job(TestFile.aText, 0, .running), job(TestFile.bText, 1, .queued)]).barTitle == L10n.Uploads
+            .barTitleMany(2))
+        #expect(state([job(TestFile.aText, 0, .queued)]).barTitle == L10n.Uploads.barTitleMany(1))
+        #expect(state([job(TestFile.aText, 0, .completed), job(TestFile.bText, 1, .running)]).barTitle
+            == L10n.Uploads.barTitleOne(TestFile.bText))
     }
 
     @Test("Overall progress is the finished files plus the file in flight, over every file")
     func overallProgressCountsFinishedFilesAndTheFileInFlight() {
         #expect(state([]).overallProgress == nil)
 
-        var flying = job("b.txt", 1, .running)
+        var flying = job(TestFile.bText, 1, .running)
         flying.progress = 0.5
-        let half = state([job("a.txt", 0, .completed), flying, job("c.txt", 2, .queued), job("d.txt", 3, .queued)])
+        let half = state([
+            job(TestFile.aText, 0, .completed),
+            flying,
+            job(TestFile.cText, 2, .queued),
+            job(TestFile.dText, 3, .queued),
+        ])
         #expect(half.overallProgress == 0.375)
     }
 }

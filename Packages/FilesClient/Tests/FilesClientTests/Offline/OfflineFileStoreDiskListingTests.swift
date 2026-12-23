@@ -75,16 +75,16 @@ struct OfflineFileStoreDiskListingTests: OfflineFileStoreDiskSupport {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue.pinned(to: scope)
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
-        store.setPinnedRoots([root(TestFolder.docs), root(OfflineDiskConstants.docsSibling)])
+        store.setPinnedRoots([root(TestFolder.docs), root(TestFolder.docs2)])
         store.saveListing(listing(TestFolder.docs))
         store.saveListing(listing(OfflineDiskConstants.docsSub))
-        store.saveListing(listing(OfflineDiskConstants.docsSibling))
+        store.saveListing(listing(TestFolder.docs2))
 
         store.removeRoot(TestFolder.docs)
 
         #expect(store.listing(TestFolder.docs) == nil)
         #expect(store.listing(OfflineDiskConstants.docsSub) == nil, "A subfolder goes with the root that covered it")
-        #expect(store.listing(OfflineDiskConstants.docsSibling) == listing(OfflineDiskConstants.docsSibling))
+        #expect(store.listing(TestFolder.docs2) == listing(TestFolder.docs2))
     }
 
     @Test
@@ -94,12 +94,12 @@ struct OfflineFileStoreDiskListingTests: OfflineFileStoreDiskSupport {
         defer { OfflineFileStore.liveValue.removeAccount(scope) }
         store.setPinnedRoots([root(TestFolder.docs)])
         store.saveListing(listing(TestFolder.docs))
-        store.saveListing(listing(OfflineDiskConstants.docsSibling))
+        store.saveListing(listing(TestFolder.docs2))
 
         store.reconcile()
 
         #expect(store.listing(TestFolder.docs) == listing(TestFolder.docs))
-        #expect(store.listing(OfflineDiskConstants.docsSibling) == nil, "Docs2 is not under the pinned Docs")
+        #expect(store.listing(TestFolder.docs2) == nil, "Docs2 is not under the pinned Docs")
     }
 
     // MARK: pinned copy metadata

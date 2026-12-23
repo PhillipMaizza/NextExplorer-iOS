@@ -13,10 +13,6 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseSearchRefreshTests {
-    private enum Constants {
-        static let refreshedName = "vacation-3.jpg"
-    }
-
     private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: SampleName.photos)
     private let deepHit = BrowseFixtures.deepSearchHit
 
@@ -198,7 +194,7 @@ struct BrowseSearchRefreshTests {
     func refreshingWhileSearchingRefreshesTheResults() async {
         let state = answeredSearchState()
         let refreshed = SearchResultItem(
-            name: Constants.refreshedName,
+            name: TestFile.vacationThirdPhoto,
             path: SampleName.photos,
             kind: SearchResultItem.fileKind
         )

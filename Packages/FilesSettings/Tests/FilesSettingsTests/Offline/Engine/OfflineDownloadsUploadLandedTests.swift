@@ -19,7 +19,6 @@ struct OfflineDownloadsUploadLandedTests: OfflineDownloadsTestSupport {
         static let keptSubfolder = "A/Sub"
         static let other = "B"
         static let notPinned = "C"
-        static let uploaded = TestFile.newText
         static let excludedSubfolder = "A/Skip"
     }
 
@@ -33,7 +32,7 @@ struct OfflineDownloadsUploadLandedTests: OfflineDownloadsTestSupport {
             offline: offline,
             browse: { [self] path in
                 listed.withValue { $0.append(path) }
-                return listing([file(Constants.uploaded, path: path)], path: path)
+                return listing([file(TestFile.newText, path: path)], path: path)
             },
             download: { item in
                 downloaded.withValue { $0.append(item.id) }
@@ -53,7 +52,7 @@ struct OfflineDownloadsUploadLandedTests: OfflineDownloadsTestSupport {
         await run.store.send(.uploadsLanded(destinations: [Constants.keptSubfolder])).finish()
 
         #expect(listed.value == ["A"])
-        #expect(downloaded.value == ["A/new.txt"])
+        #expect(downloaded.value == [TestPath.newTextInA])
         #expect(run.phase == .completed)
         #expect(offline.lastAutoSyncAt() == nil)
     }

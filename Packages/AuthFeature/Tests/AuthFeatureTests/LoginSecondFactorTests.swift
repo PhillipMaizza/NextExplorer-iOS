@@ -35,7 +35,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             $0.submitPhase = .idle
             $0.currentPage = .secondFactor
         }
-        let serverURL = try Support.url(Support.serverURL)
+        let serverURL = try Support.url(TestHost.nextExplorerURLString)
         await store.receive(.secondFactor(.opened(serverURL))) { $0.secondFactor.serverURL = serverURL }
 
         #expect(calls.value == ["\(TestHost.nextExplorerURLString)|\(TestUser.asmith)|\(TestAccount.password)"])
@@ -92,7 +92,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
-        #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: testCase.sentCode)])
+        #expect(calls.value == [SecondFactorTOTPCall(url: TestHost.nextExplorerURLString, code: testCase.sentCode)])
         #expect(store.state.diagnostics.entries == [
             Support.entry(testCase.sendingLog),
             Support.entry("sign in: signed in"),
@@ -134,7 +134,8 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         arguments: [
             // Six boxes of a wrong code are cleared, not left to erase one by one.
             CodeFailureCase(
-                mode: .authenticator, code: "000000", error: .invalidCode, message: L10n.Login.errorInvalidCode,
+                mode: .authenticator, code: TestAccount.invalidTotpCode, error: .invalidCode,
+                message: L10n.Login.errorInvalidCode,
                 expectedCode: "", expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: code rejected by the server"
             ),
@@ -145,13 +146,14 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
                 sendingLog: "code: sending, other, 11 characters", resultLog: "code: code rejected by the server"
             ),
             CodeFailureCase(
-                mode: .authenticator, code: "123456", error: .rateLimited, message: L10n.Login.errorRateLimited,
+                mode: .authenticator, code: TestAccount.totpCode, error: .rateLimited,
+                message: L10n.Login.errorRateLimited,
                 expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits",
                 resultLog: "code: server answered 429, too many attempts or account locked"
             ),
             CodeFailureCase(
-                mode: .authenticator, code: "123456", error: .network(TestFailure.offline),
+                mode: .authenticator, code: TestAccount.totpCode, error: .network(TestFailure.offline),
                 message: L10n.Login.errorUnreachable,
                 expectedCode: TestAccount.totpCode, expectedMode: .authenticator,
                 sendingLog: "code: sending, 6 digits", resultLog: "code: network error: offline"
@@ -191,7 +193,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
     @Test(
         "A sign in the server no longer waits on sends the user back to the password page with the failure, clearing the code",
         arguments: [
-            ExpiredCase(mode: .authenticator, code: "123456", sendingLog: "code: sending, 6 digits"),
+            ExpiredCase(mode: .authenticator, code: TestAccount.totpCode, sendingLog: "code: sending, 6 digits"),
             ExpiredCase(mode: .recovery, code: "2HSMP-G9ZSX", sendingLog: "code: sending, other, 11 characters"),
         ]
     )
@@ -265,7 +267,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         "A blank code, or a code submitted outside the code page, is never sent",
         arguments: [
             BlockedSubmitCase(page: .secondFactor, code: ""),
-            BlockedSubmitCase(page: .secondFactor, code: "12345"),
+            BlockedSubmitCase(page: .secondFactor, code: TestValue.shortCode),
             BlockedSubmitCase(page: .secondFactor, code: TestValue.blank),
             BlockedSubmitCase(page: .secondFactor, code: "\n"),
             BlockedSubmitCase(page: .credentials, code: TestAccount.totpCode),
@@ -302,7 +304,7 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         await store.send(.secondFactor(.codeSubmitButtonTapped))
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
-        #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: TestAccount.totpCode)])
+        #expect(calls.value == [SecondFactorTOTPCall(url: TestHost.nextExplorerURLString, code: TestAccount.totpCode)])
     }
 
     // MARK: - The field

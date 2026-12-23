@@ -263,7 +263,7 @@ struct DirectoryCacheStoreTests {
         let cacheDirectory = root.appendingPathComponent("DirectoryCache")
         let file = try #require(
             try FileManager.default.contentsOfDirectory(at: cacheDirectory, includingPropertiesForKeys: nil)
-                .first { $0.pathExtension == "json" }
+                .first { $0.pathExtension == TestKind.json }
         )
         let stale = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         var mutated = stale

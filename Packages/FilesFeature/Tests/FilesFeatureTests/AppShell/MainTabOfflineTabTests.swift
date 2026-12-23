@@ -68,7 +68,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         await store.receive(\.transfers.queueActivityChanged)
         await store.receive(\.transfers.queueEmptied)
         await store.finish()
-        #expect(requested.value == ["Files/movie.mkv"])
+        #expect(requested.value == [TestPath.filesMovie])
     }
 
     private nonisolated static let movie = FileItem(

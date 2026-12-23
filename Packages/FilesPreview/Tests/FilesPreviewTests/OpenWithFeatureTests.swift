@@ -14,8 +14,8 @@
     @Suite(.isolatedDependencies)
     struct OpenWithFeatureTests {
         fileprivate enum Constants {
-            static let downloaded = URL(fileURLWithPath: "/cache/report.pdf")
-            static let local = URL(fileURLWithPath: "/device/notes.txt")
+            static let downloaded = URL(fileURLWithPath: TestPath.cachedReportPDF)
+            static let local = URL(fileURLWithPath: "/device/\(SampleName.notesText)")
             static let editor = MacOpenWithApp(
                 url: URL(fileURLWithPath: "/Applications/Editor.app"),
                 name: "Editor",
@@ -48,7 +48,7 @@
                     opened.withValue { $0.append(Opened(source: url, name: name, app: app)) }
                     try await open(url, name, app)
                 }
-                $0.workspaceClient.readText = { _ in "hello" }
+                $0.workspaceClient.readText = { _ in TestValue.hello }
                 $0.uuid = .incrementing
             }
         }
@@ -77,7 +77,7 @@
             await store.send(.openButtonTapped(nil)) { $0.phase = .working }
             await store.receive(\.finished) { $0.phase = .idle }
 
-            #expect(opened.value == [Opened(source: Constants.local, name: "notes.txt", app: nil)])
+            #expect(opened.value == [Opened(source: Constants.local, name: SampleName.notesText, app: nil)])
         }
 
         @Test("A failed download or open marks the failure, reports it and allows another try")
@@ -112,7 +112,7 @@
             await store.send(.viewAsTextButtonTapped) { $0.phase = .working }
             await store.receive(\.textRead) {
                 $0.phase = .idle
-                $0.rawText = RawTextDocument(id: UUID(0), name: "notes.txt", text: "hello")
+                $0.rawText = RawTextDocument(id: UUID(0), name: SampleName.notesText, text: TestValue.hello)
             }
         }
     }
@@ -127,7 +127,7 @@
             await store.send(.viewAsTextButtonTapped) { $0.phase = .working }
             await store.receive(\.textRead) {
                 $0.phase = .idle
-                $0.rawText = RawTextDocument(id: UUID(0), name: "notes.txt", text: "hello")
+                $0.rawText = RawTextDocument(id: UUID(0), name: SampleName.notesText, text: TestValue.hello)
             }
             await store.send(.binding(.set(\.rawText, nil))) { $0.rawText = nil }
         }
@@ -154,7 +154,7 @@
         @Test("Print does nothing for a file that cannot be printed")
         func ignoresAnUnprintableFile() async {
             let store = TestStore(initialState: OpenWithFeature.State(
-                source: .local(URL(fileURLWithPath: "/device/archive.zip")),
+                source: .local(URL(fileURLWithPath: "/device/\(TestFile.archive)")),
                 apps: nil
             )) {
                 OpenWithFeature(onFailure: { _ in })
@@ -166,11 +166,11 @@
         @Test(
             "View as Text is offered for text and source files and for names with no extension, not for others",
             arguments: [
-                ("notes.txt", true),
+                (SampleName.notesText, true),
                 ("main.swift", true),
                 ("Makefile", true),
                 ("photo.png", false),
-                ("report.pdf", false),
+                (SampleName.reportPDF, false),
                 ("data.zzunknown", false),
             ]
         )

@@ -8,13 +8,12 @@ import TestUtils
 struct StreamingPlaybackTests {
     private enum Constants {
         static let remoteURL = "\(TestHost.serverURLString)/api/preview?path=Media/clip.mp4"
-        static let fileExtension = "mp4"
     }
 
     @Test
     func aLocalFilePlaysFromThatFileAndLetsAVFoundationManageStalls() throws {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("\(TestID.name()).mp4")
-        let playback = StreamingPlayback(url: url, fileExtension: Constants.fileExtension)
+        let playback = StreamingPlayback(url: url, fileExtension: TestKind.video)
 
         let asset = try #require(playback.player.currentItem?.asset as? AVURLAsset)
 
@@ -25,7 +24,7 @@ struct StreamingPlaybackTests {
     @Test
     func aRemoteURLWithoutAnInstalledCertificateStreamsStraightFromThatURL() throws {
         let url = try #require(URL(string: Constants.remoteURL))
-        let playback = StreamingPlayback(url: url, fileExtension: Constants.fileExtension)
+        let playback = StreamingPlayback(url: url, fileExtension: TestKind.video)
 
         let asset = try #require(playback.player.currentItem?.asset as? AVURLAsset)
 
@@ -36,7 +35,7 @@ struct StreamingPlaybackTests {
     @Test
     func thePlayerIsBuiltOnceAndReusedUntilTornDown() throws {
         let url = try #require(URL(string: Constants.remoteURL))
-        let playback = StreamingPlayback(url: url, fileExtension: Constants.fileExtension)
+        let playback = StreamingPlayback(url: url, fileExtension: TestKind.video)
 
         let first = playback.player
         playback.tearDown()

@@ -23,23 +23,19 @@ struct TipTransactionSettlerTests {
         }
     }
 
-    @Test
-    func aVerifiedTipTransactionIsFinishedAndReportedVerified() async {
+    @Test(
+        "a tip transaction is always finished, so it is not redelivered, and reports whether it verified",
+        arguments: [
+            (nil as (any Error)?, true),
+            (VerificationFailure() as any Error, false),
+        ]
+    )
+    func settlingFinishes(error: (any Error)?, expected: Bool) async {
         let transaction = FakeTransaction(productID: TipProductID.coffee)
 
-        let isVerified = await TipTransactionSettler.settle(transaction, verificationError: nil)
+        let isVerified = await TipTransactionSettler.settle(transaction, verificationError: error)
 
-        #expect(isVerified)
-        #expect(transaction.finishes == 1)
-    }
-
-    @Test
-    func anUnverifiedTipTransactionIsStillFinishedSoItIsNotRedelivered() async {
-        let transaction = FakeTransaction(productID: TipProductID.cake)
-
-        let isVerified = await TipTransactionSettler.settle(transaction, verificationError: VerificationFailure())
-
-        #expect(!isVerified)
+        #expect(isVerified == expected)
         #expect(transaction.finishes == 1)
     }
 

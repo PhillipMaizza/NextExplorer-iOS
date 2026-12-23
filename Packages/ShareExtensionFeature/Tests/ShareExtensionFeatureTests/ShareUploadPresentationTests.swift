@@ -67,16 +67,14 @@ extension ShareUploadFeatureTests {
             }
         }
 
-        @Test
-        func theProblemNotePutsEachSentenceOnItsOwnLine() {
-            for phase in ShareUploadFeature.Phase.previewCases {
-                guard let note = phase.problemNoteText else {
-                    #expect(phase.problemMessage == nil, "note of \(phase)")
-                    continue
-                }
-                #expect(!note.contains(". "), "note of \(phase)")
-                #expect(note.replacingOccurrences(of: "\n", with: " ") == phase.problemMessage, "note of \(phase)")
+        @Test(arguments: ShareUploadFeature.Phase.previewCases)
+        func theProblemNotePutsEachSentenceOnItsOwnLine(phase: ShareUploadFeature.Phase) {
+            guard let note = phase.problemNoteText else {
+                #expect(phase.problemMessage == nil)
+                return
             }
+            #expect(!note.contains(". "))
+            #expect(note.replacingOccurrences(of: "\n", with: " ") == phase.problemMessage)
         }
 
         @Test
@@ -173,7 +171,7 @@ extension ShareUploadFeatureTests {
         @Test
         func theAccountIsNamedWithItsUserAndServerThroughTheLocalizedFormat() {
             #expect(ShareUploadFeature.State.name(for: .preview) == L10n.ShareUpload.accountSummary(
-                "phillip",
+                TestAccount.username,
                 TestHost.server
             ))
             var anonymous = SessionCredentials.preview
@@ -188,22 +186,20 @@ extension ShareUploadFeatureTests {
             ))
         }
 
-        @Test
-        func retryDoesNothingWhereItMakesNoSense() async {
-            for phase in [
-                ShareUploadFeature.Phase.ready,
-                .started,
-                .nothingToUpload,
-                .preparing,
-                .handingOff,
-                .checking,
-                .loading,
-            ] {
-                var state = ShareUploadFeature.State()
-                state.phase = phase
-                let store = TestStore(initialState: state) { ShareUploadFeature() }
-                await store.send(.retryButtonTapped)
-            }
+        @Test(arguments: [
+            ShareUploadFeature.Phase.ready,
+            .started,
+            .nothingToUpload,
+            .preparing,
+            .handingOff,
+            .checking,
+            .loading,
+        ])
+        func retryDoesNothingWhereItMakesNoSense(phase: ShareUploadFeature.Phase) async {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            let store = TestStore(initialState: state) { ShareUploadFeature() }
+            await store.send(.retryButtonTapped)
         }
 
         @Test

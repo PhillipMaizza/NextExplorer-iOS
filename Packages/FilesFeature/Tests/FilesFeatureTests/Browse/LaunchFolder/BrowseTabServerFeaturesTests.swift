@@ -12,7 +12,6 @@ import TestUtils
 @MainActor
 struct BrowseTabServerFeaturesTests {
     private enum Constants {
-        static let launch = TestPath.mediaPhotos2024
         static let office = [TestKind.word]
         static let archives = [TestKind.archive]
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
@@ -57,8 +56,12 @@ struct BrowseTabServerFeaturesTests {
         ([TestKind.word], []),
     ])
     func answerReachesEveryScreen(stale: [String], fresh: [String]) async {
-        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
-        state.forwardStack = [BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.launch, title: "")]
+        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024)
+        state.forwardStack = [BrowseFeature.State(
+            serverURL: serverURL,
+            directoryPath: TestPath.mediaPhotos2024,
+            title: ""
+        )]
         adopt(stale, [], in: &state)
         let store = makeStore(state)
 
@@ -73,7 +76,7 @@ struct BrowseTabServerFeaturesTests {
 
     @Test("A folder open below the root learns that Versions is on, so its menu offers it")
     func openFolderLearnsVersions() async {
-        let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
+        let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024)
         let store = makeStore(state)
 
         await store.send(.root(.serverFeaturesResponse(ServerFeatures(isVersionsEnabled: true)))) {
@@ -100,7 +103,7 @@ struct BrowseTabServerFeaturesTests {
         await store.receive(\.root.folderSizes.modeAdopted)
         await store.finish()
         let opened = withDependencies { $0.jsonCacheStore = cache } operation: {
-            BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.launch, title: "")
+            BrowseFeature.State(serverURL: serverURL, directoryPath: TestPath.mediaPhotos2024, title: "")
         }
         #expect(opened.isVersionsEnabled)
     }
@@ -113,7 +116,11 @@ struct BrowseTabServerFeaturesTests {
     nonisolated static let answers = [
         LaunchAnswer(
             name: "listed",
-            result: .success(BrowseResult(items: [], access: BrowseTestSupport.readOnlyAccess, path: Constants.launch))
+            result: .success(BrowseResult(
+                items: [],
+                access: BrowseTestSupport.readOnlyAccess,
+                path: TestPath.mediaPhotos2024
+            ))
         ),
         LaunchAnswer(name: "server error", result: .failure(Constants.serverError)),
     ]
@@ -122,7 +129,7 @@ struct BrowseTabServerFeaturesTests {
     func startFolderAsksForFeatures(_ answer: LaunchAnswer) async {
         let answerGate = AsyncGate()
         let store = makeStore(
-            BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch),
+            BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024),
             features: features,
             answerGate: answerGate
         )
@@ -158,7 +165,7 @@ struct BrowseTabServerFeaturesTests {
     @Test("A start folder that is gone, under a folder already shown, still asks for the server's features")
     func goneStartFolderUnderALoadedParentAsks() async {
         let answerGate = AsyncGate()
-        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
+        var state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024)
         state.path[id: state.path.ids[1]]?.phase = .loaded
         let store = makeStore(state, features: features, answerGate: answerGate)
         let id = store.state.path.ids[2]

@@ -11,7 +11,7 @@ import TestUtils
 struct BrowseBulkDeleteItemsTests {
     private let inFolder = [
         BrowseFixtures.folder("A", in: SampleName.documents),
-        BrowseFixtures.file("B.txt", in: SampleName.documents),
+        BrowseFixtures.file(TestFile.capitalBText, in: SampleName.documents),
     ]
 
     @Test("A bulk delete removes the items its confirmation showed, even when the selection changed since")

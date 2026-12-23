@@ -12,6 +12,12 @@ struct NewFolderNameTests {
         ("..", false, true),
         ("a/b", false, true),
         ("a\\b", false, true),
+        ("\t\n", false, false),
+        ("\u{0}", false, true),
+        (".env", true, false),
+        ("Été 2024", true, false),
+        ("reports 📁", true, false),
+        (".nextexplorer", false, true),
     ])
     func theNameRuleDecidesTheProblemAndCreate(name: String, canCreate: Bool, hasProblem: Bool) {
         var state = NewFolderFeature.State()

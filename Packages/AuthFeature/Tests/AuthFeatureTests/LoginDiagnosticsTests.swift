@@ -6,6 +6,16 @@ import SampleData
 import Testing
 import TestUtils
 
+struct IdentifierCase: Sendable, CustomTestStringConvertible {
+    let identifier: String
+    let description: String
+    let hidden: String
+
+    var testDescription: String {
+        identifier
+    }
+}
+
 @Suite("LoginDiagnostics")
 struct LoginDiagnosticsTests {
     private let timestamp = MockDate.date
@@ -19,18 +29,32 @@ struct LoginDiagnosticsTests {
 
     // MARK: - What is described, never what was typed
 
-    @Test("an email shaped name is described by shape and length, not by its text")
-    func emailShapedIdentifier() {
-        let text = LoginDiagnostics.describe(identifier: "alice.smith@example.com")
-        #expect(text == "email shaped, 23 characters")
-        #expect(!text.contains(TestUser.alice))
-    }
-
-    @Test("a username shaped name is described by shape and length, not by its text")
-    func usernameShapedIdentifier() {
-        let text = LoginDiagnostics.describe(identifier: TestUser.asmith)
-        #expect(text == "username shaped, 6 characters")
-        #expect(!text.contains(TestUser.asmith))
+    @Test("a name is described by shape, length and notes, not by its text", arguments: [
+        IdentifierCase(
+            identifier: "alice.smith@example.com",
+            description: "email shaped, 23 characters",
+            hidden: TestUser.alice
+        ),
+        IdentifierCase(
+            identifier: TestUser.asmith,
+            description: "username shaped, 6 characters",
+            hidden: TestUser.asmith
+        ),
+        IdentifierCase(
+            identifier: "  \(TestUser.asmith) ",
+            description: "username shaped, 6 characters, surrounding whitespace removed",
+            hidden: TestUser.asmith
+        ),
+        IdentifierCase(
+            identifier: "josé",
+            description: "username shaped, 4 characters, non ASCII characters",
+            hidden: "josé"
+        ),
+    ])
+    func identifierIsDescribedWithoutItsText(_ example: IdentifierCase) {
+        let text = LoginDiagnostics.describe(identifier: example.identifier)
+        #expect(text == example.description)
+        #expect(!text.contains(example.hidden))
     }
 
     @Test("edge case: surrounding whitespace is reported, because it is a real cause of a refused sign in")

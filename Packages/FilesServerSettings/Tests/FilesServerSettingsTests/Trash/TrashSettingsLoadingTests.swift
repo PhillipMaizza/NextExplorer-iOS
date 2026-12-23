@@ -112,10 +112,10 @@ struct TrashSettingsLoadingTests: TrashSettingsTestSupport {
                 try await zonesGate.wait()
                 return [personal, shared]
             },
-            users: [User(id: "u1", username: TestUser.jdoe, email: nil, displayName: "Jane")]
+            users: [User(id: "u1", username: TestUser.jdoe, email: nil, displayName: TestUser.janeName)]
         )
         var named = personal
-        named.ownerName = "Jane"
+        named.ownerName = TestUser.janeName
 
         await store.send(.onAppear) {
             $0.phase = .loading

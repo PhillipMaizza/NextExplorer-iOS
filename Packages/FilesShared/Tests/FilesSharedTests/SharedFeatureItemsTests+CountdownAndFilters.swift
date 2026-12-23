@@ -18,7 +18,7 @@ extension SharedFeatureItemsTests {
         }
 
         await store.send(.usersResponse([jonas])) {
-            $0.userNames = ["u2": "Jonas Keller"]
+            $0.userNames = ["u2": TestUser.jonasName]
             $0.filters[.byMe] = nil
         }
     }

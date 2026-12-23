@@ -13,8 +13,6 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     enum Constants {
         static let term = "internet"
         static let earlierTerm = "inter"
-        static let bills = TestFolder.bills
-        static let internetPDF = "internet.pdf"
         static let photosInternet = "photos-internet.png"
         static let billsID = "1"
         static let photosID = "2"
@@ -24,8 +22,8 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     }
 
     let hit = SearchResultItem(
-        name: Constants.internetPDF,
-        path: Constants.bills,
+        name: TestFile.internetPDF,
+        path: TestFolder.bills,
         kind: SearchResultItem.fileKind
     )
 
@@ -36,7 +34,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         queries: LockIsolated<[String]>
     ) -> TestStoreOf<FavoritesFeature> {
         var initial = state ?? FavoritesFeature.State(serverURL: serverURL)
-        initial.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        initial.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         initial.syncSearchPaths()
         let hit = hit
         return TestStore(initialState: initial) {
@@ -52,13 +50,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
 
     @Test("A hidden file shows in the results only while Show Hidden Files is on", arguments: [false, true])
     func hiddenResultsFollowThePreference(showsHidden: Bool) {
-        let dotFile = SearchResultItem(name: TestFile.dotFile, path: Constants.bills, kind: SearchResultItem.fileKind)
+        let dotFile = SearchResultItem(name: TestFile.dotFile, path: TestFolder.bills, kind: SearchResultItem.fileKind)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.$preferences.withLock { $0.shouldShowHiddenFiles = showsHidden }
         state.search.fileSearchResults = [hit, dotFile]
         #expect(state.displayedSearchResults.map(\.name) == (showsHidden
-                ? [Constants.internetPDF, TestFile.dotFile]
-                : [Constants.internetPDF]))
+                ? [TestFile.internetPDF, TestFile.dotFile]
+                : [TestFile.internetPDF]))
     }
 
     @Test("The Kind filter counts each kind, narrows the results and drops a kind the next answer no longer has")
@@ -66,7 +64,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         let hit = hit
         let photo = SearchResultItem(
             name: Constants.photosInternet,
-            path: Constants.bills,
+            path: TestFolder.bills,
             kind: SearchResultItem.fileKind
         )
         var state = FavoritesFeature.State(serverURL: serverURL)
@@ -152,7 +150,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
     func rootSearchFansOutAcrossEveryFavoriteAndMergesResults() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: Constants.billsID, path: Constants.bills),
+            makeFavorite(id: Constants.billsID, path: TestFolder.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
         state.syncSearchPaths()
@@ -173,7 +171,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.filesClient.search = { _, path, _, _ in
                 searchedPaths.withValue { _ = $0.insert(path) }
                 switch path {
-                case Constants.bills: return [billsHit]
+                case TestFolder.bills: return [billsHit]
                 case SampleName.photos: return [photosHit]
                 default: return []
                 }
@@ -191,13 +189,13 @@ struct FavoritesSearchTests: FavoritesTestSupport {
             $0.search.searchPhase = .loaded
         }
 
-        #expect(searchedPaths.value == [Constants.bills, SampleName.photos])
+        #expect(searchedPaths.value == [TestFolder.bills, SampleName.photos])
     }
 
     @Test
     func clearingTheQueryCancelsTheSearchAndClearsResults() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         state.syncSearchPaths()
         state.search.searchQuery = "internet"
         state.search.fileSearchResults = [hit]
@@ -326,7 +324,7 @@ struct FavoritesSearchTests: FavoritesTestSupport {
         queries: LockIsolated<[String]>
     ) -> TestStoreOf<FavoritesFeature> {
         let hit = hit
-        let bills = makeFavorite(id: Constants.billsID, path: Constants.bills)
+        let bills = makeFavorite(id: Constants.billsID, path: TestFolder.bills)
         return TestStore(initialState: state) {
             FavoritesFeature()
         } withDependencies: {

@@ -7,17 +7,22 @@ import TestUtils
 
 @MainActor
 struct FileKindChipTests {
-    @Test
-    func anExtensionAlwaysPicksTheSameColour() {
-        #expect(FileTypeIcon.paletteIndex(forKind: "exe") == 4)
-        #expect(FileTypeIcon.paletteIndex(forKind: "EXE") == 4)
-        #expect(FileTypeIcon.paletteIndex(forKind: "bin") == 1)
+    @Test("an extension always picks the same colour, whatever its case", arguments: [
+        (TestKind.exe, 4), (TestKind.exe.uppercased(), 4), ("bin", 1),
+    ])
+    func paletteIndex(kind: String, expected: Int) {
+        #expect(FileTypeIcon.paletteIndex(forKind: kind) == expected)
     }
 
-    @Test
-    func aKindTooDarkToReadTakesAPaletteColourAndJavaArchivesTakeTheArchiveColour() {
-        #expect(FileTypeIcon.color(forKind: "exe") == Color(hex: 0x6366F1))
-        #expect(FileTypeIcon.color(forKind: "jar") == Color(hex: 0xF59E0B))
-        #expect(FileTypeIcon.color(forKind: "") == Color.secondaryDS)
+    @Test(
+        "a kind too dark to read takes a palette colour, Java archives the archive colour, no extension stays neutral",
+        arguments: [
+            (TestKind.exe, Color(hex: 0x6366F1)),
+            ("jar", Color(hex: 0xF59E0B)),
+            ("", Color.secondaryDS),
+        ]
+    )
+    func colour(kind: String, expected: Color) {
+        #expect(FileTypeIcon.color(forKind: kind) == expected)
     }
 }

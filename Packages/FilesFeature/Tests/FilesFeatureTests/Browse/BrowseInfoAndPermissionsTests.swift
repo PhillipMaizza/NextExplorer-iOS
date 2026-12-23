@@ -235,8 +235,16 @@ struct BrowseInfoAndPermissionsTests {
 
     // MARK: Permissions
 
-    private nonisolated func permissions(_ path: String, owner: String = "alice") -> FilePermissions {
-        FilePermissions(path: path, mode: 0o644, owner: owner, group: "staff", uid: 501, gid: 20, isDirectory: false)
+    private nonisolated func permissions(_ path: String, owner: String = TestUser.alice) -> FilePermissions {
+        FilePermissions(
+            path: path,
+            mode: 0o644,
+            owner: owner,
+            group: TestUser.staff,
+            uid: 501,
+            gid: 20,
+            isDirectory: false
+        )
     }
 
     @Test("The inspector's permissions load after the follow delay and a failure leaves none")

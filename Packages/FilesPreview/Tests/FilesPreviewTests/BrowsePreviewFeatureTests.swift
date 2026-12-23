@@ -169,8 +169,8 @@ extension BrowsePreviewFeatureTests {
         state.textPreview.draft = "typed"
         let store = TestStore(initialState: state) { BrowsePreviewFeature() }
 
-        await store.send(.textContentResponse(.success("fresh"))) {
-            $0.textContent = "fresh"
+        await store.send(.textContentResponse(.success(TestValue.fresh))) {
+            $0.textContent = TestValue.fresh
             $0.textPreview.draft = nil
         }
     }

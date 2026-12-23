@@ -14,7 +14,7 @@ struct DownloadQueueLabelsTests {
 
     private let locale = Locale(identifier: "en_US")
     private let item = FileItem(
-        name: "a.pdf", path: TestFolder.files, dateModified: MockDate.date, size: 2_000_000, kind: "pdf"
+        name: TestFile.aPDF, path: TestFolder.files, dateModified: MockDate.date, size: 2_000_000, kind: TestKind.pdf
     )
 
     private func job(_ status: TransferJobStatus, received: Int64 = 0, id: Int = 0) -> Job {

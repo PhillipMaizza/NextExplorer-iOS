@@ -8,6 +8,11 @@ import TestUtils
 
 @MainActor
 struct SpotlightStatusTests {
+    private enum Constants {
+        static let query = "vacation"
+        static let failureMessage = "Offline"
+    }
+
     private let hit = SearchResultItem(
         name: SampleName.vacationJPG,
         path: SampleName.photos,
@@ -15,7 +20,7 @@ struct SpotlightStatusTests {
     )
 
     private func state(
-        query: String = "vacation",
+        query: String = Constants.query,
         phase: DataPhase = .idle,
         results: [SearchResultItem] = [],
         shortfall: SearchShortfall? = nil
@@ -30,7 +35,7 @@ struct SpotlightStatusTests {
 
     @Test
     func aQueryTooShortToSearchSaysSo() {
-        #expect(state(query: "v").statusText == SearchHint.tooShort)
+        #expect(state(query: TestSearch.shortTerm).statusText == SearchHint.tooShort)
     }
 
     @Test
@@ -48,13 +53,13 @@ struct SpotlightStatusTests {
 
     @Test
     func aFailureShowsItsMessage() {
-        #expect(state(phase: .failed("Offline")).statusText == "Offline")
+        #expect(state(phase: .failed(Constants.failureMessage)).statusText == Constants.failureMessage)
     }
 
     @Test
     func aLoadedSearchWithoutHitsNamesTheQuery() {
         let empty = state(phase: .loaded)
-        #expect(empty.statusText == L10n.Browse.searchNoMatchesInFolder("vacation"))
+        #expect(empty.statusText == L10n.Browse.searchNoMatchesInFolder(Constants.query))
         #expect(empty.hasBody)
     }
 

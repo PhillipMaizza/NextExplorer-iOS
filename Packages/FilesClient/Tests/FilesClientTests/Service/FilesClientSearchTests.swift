@@ -71,7 +71,7 @@ extension FilesClientLiveTests {
             let body = try FilesClientFixture.searchMixedMatches.string()
             stub(statusCode: 200, body: Data(body.utf8))
             let page = try await makeClient().search(serverURL, "", "zeta", 2)
-            #expect(page.items.map(\.name) == ["zeta.txt", "alpha.txt"])
+            #expect(page.items.map(\.name) == ["zeta.txt", TestFile.alphaText])
             #expect(page.items.map(\.matchKind) == [.name, .contents])
             #expect(!page.isTruncated)
             #expect(!page.isComplete)

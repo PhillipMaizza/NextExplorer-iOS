@@ -17,9 +17,9 @@ struct LoginFormFeatureAddressTests {
         LoginFormFeature.State(
             currentPage: .secondFactor,
             connectionPhase: .success,
-            host: Support.host,
+            host: TestHost.nextExplorer,
             secondFactor: SecondFactorFeature.State(
-                serverURL: URL(string: Support.serverURL),
+                serverURL: URL(string: TestHost.nextExplorerURLString),
                 code: TestAccount.totpCode,
                 codeMode: .recovery
             ),
@@ -43,7 +43,7 @@ struct LoginFormFeatureAddressTests {
         await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) { $0.host = LoginFormConstants.nasHost }
         await store.receive(\.certificate.lookUpRequested)
         await store
-            .send(.binding(.set(\.host, LoginFormConstants.nasLocalHost))) { $0.host = LoginFormConstants.nasLocalHost }
+            .send(.binding(.set(\.host, TestHost.nasLocal))) { $0.host = TestHost.nasLocal }
         await store.receive(\.certificate.lookUpRequested)
 
         await store.send(.binding(.set(\.host, ""))) {
@@ -128,7 +128,7 @@ struct LoginFormFeatureAddressTests {
     func unchangedHostKeepsTestRunning() async {
         let clock = TestClock()
         let gate = AsyncGate()
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in
                 try await gate.wait()
                 return Support.passwordOnly
@@ -136,7 +136,7 @@ struct LoginFormFeatureAddressTests {
         }
 
         await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
-        await store.send(.binding(.set(\.host, Support.host)))
+        await store.send(.binding(.set(\.host, TestHost.nextExplorer)))
 
         gate.open()
         await clock.advance(by: .seconds(0.25))

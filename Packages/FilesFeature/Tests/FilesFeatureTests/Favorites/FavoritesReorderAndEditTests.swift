@@ -120,7 +120,7 @@ struct FavoritesReorderAndEditTests: FavoritesTestSupport {
         }
 
         let updated = Favorite(
-            id: "f1", path: SampleName.documents, label: TestFolder.projects, icon: "solid:BriefcaseIcon",
+            id: "f1", path: SampleName.documents, label: SampleName.projects, icon: TestValue.briefcaseIcon,
             color: TestValue.accentHex,
             position: 0, createdAt: favorite.createdAt, updatedAt: MockDate.date
         )

@@ -84,7 +84,7 @@ import TestUtils
             #expect(try String(contentsOf: folder.appendingPathComponent(TestFile.aText), encoding: .utf8) == TestValue
                 .mine)
             #expect(contained.deletingLastPathComponent().standardizedFileURL == folder.standardizedFileURL)
-            #expect(contained.lastPathComponent == "escape.txt")
+            #expect(contained.lastPathComponent == TestFile.escapeText)
         }
 
         @Test("A folder is recreated as a real folder tree with byte progress")

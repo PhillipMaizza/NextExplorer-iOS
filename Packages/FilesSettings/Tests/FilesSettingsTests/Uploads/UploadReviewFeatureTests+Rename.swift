@@ -37,7 +37,7 @@ extension UploadReviewFeatureTests {
         let store = makeStore(state(files: [only]))
 
         await store.send(.renameChanged(only)) { $0.renamingFile = only }
-        await store.send(.renameConfirmed("   ")) { $0.renamingFile = nil }
+        await store.send(.renameConfirmed(TestValue.blank)) { $0.renamingFile = nil }
     }
 
     @Test

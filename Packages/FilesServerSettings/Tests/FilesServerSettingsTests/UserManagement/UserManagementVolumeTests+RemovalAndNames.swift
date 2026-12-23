@@ -141,7 +141,7 @@ extension UserManagementVolumeTests {
         let sheet = UserVolumesFeature.VolumeSheetState(
             userID: "2",
             editingVolumeID: TestETag.first,
-            label: TestFolder.projects,
+            label: SampleName.projects,
             selectedPath: TestPath.srvProjects,
             accessMode: .readwrite
         )

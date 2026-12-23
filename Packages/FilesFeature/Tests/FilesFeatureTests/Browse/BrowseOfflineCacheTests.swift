@@ -14,7 +14,7 @@ import TestUtils
 struct BrowseOfflineCacheTests {
     private let access = BrowseTestSupport.readOnlyAccess
     private let fetchedAt = MockDate.date.addingTimeInterval(1_000)
-    private let cachedItem = BrowseFixtures.file("Saved.txt", in: TestPath.docsLowercase, size: 1)
+    private let cachedItem = BrowseFixtures.file(TestFile.savedText, in: TestPath.docsLowercase, size: 1)
 
     private func docsStore(
         state: BrowseFeature.State = BrowseFixtures.state(TestPath.docsLowercase, title: TestFolder.docs),

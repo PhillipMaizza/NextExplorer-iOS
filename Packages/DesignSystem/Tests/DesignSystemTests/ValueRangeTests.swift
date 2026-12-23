@@ -17,19 +17,33 @@ struct ValueRangeTests {
         #expect(range.snapped(fraction: fraction) == expected)
     }
 
-    @Test("fraction is zero for an empty span and proportional otherwise")
-    func fractions() {
-        #expect(ValueRange(bounds: 5 ... 5, step: 1).fraction(of: 5) == 0)
-        #expect(range.fraction(of: 64) == 0)
-        #expect(range.fraction(of: 2048) == 1)
-        #expect(range.fraction(of: 5000) == 1)
+    @Test("fraction is proportional and stays inside zero to one", arguments: [(0, 0.0), (64, 0), (2048, 1), (5000, 1)])
+    func fractions(value: Int, expected: Double) {
+        #expect(range.fraction(of: value) == expected)
     }
 
-    @Test("stepping stops at the bounds")
-    func stepping() {
-        #expect(range.stepped(from: 70, direction: -1) == 64)
-        #expect(range.stepped(from: 2045, direction: 1) == 2048)
-        #expect(range.stepped(from: 100, direction: 1) == 108)
+    @Test("fraction is zero for an empty span")
+    func emptySpanFraction() {
+        #expect(ValueRange(bounds: 5 ... 5, step: 1).fraction(of: 5) == 0)
+    }
+
+    private struct StepCase: Sendable, CustomTestStringConvertible {
+        let value: Int
+        let direction: Int
+        let expected: Int
+
+        var testDescription: String {
+            "\(value) by \(direction)"
+        }
+    }
+
+    @Test("stepping stops at the bounds", arguments: [
+        StepCase(value: 70, direction: -1, expected: 64),
+        StepCase(value: 2045, direction: 1, expected: 2048),
+        StepCase(value: 100, direction: 1, expected: 108),
+    ])
+    private func stepping(testCase: StepCase) {
+        #expect(range.stepped(from: testCase.value, direction: testCase.direction) == testCase.expected)
     }
 
     @Test("typed text keeps ASCII digits only, at most six", arguments: [
@@ -39,9 +53,8 @@ struct ValueRangeTests {
         #expect(ValueRange.typedDigits(typed) == expected)
     }
 
-    @Test("slider positions round to the nearest whole value")
-    func sliderRounding() {
-        #expect(ValueRange.sliderValue(2.5) == 3)
-        #expect(ValueRange.sliderValue(2.4) == 2)
+    @Test("slider positions round to the nearest whole value", arguments: [(2.5, 3), (2.4, 2)])
+    func sliderRounding(position: Double, expected: Int) {
+        #expect(ValueRange.sliderValue(position) == expected)
     }
 }

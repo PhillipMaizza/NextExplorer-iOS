@@ -11,10 +11,6 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct FavoritesOfflineToggleTests: FavoritesTestSupport {
-    private enum Constants {
-        static let nestedPath = TestPath.docsReports
-    }
-
     private var pinnedFolder: FileItem {
         FileItem(
             name: TestFolder.reports,
@@ -35,7 +31,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test
     func togglingAFavoriteThatIsNotOfflinePinsItsFolder() async {
-        let favorite = makeFavorite(id: "A", path: Constants.nestedPath)
+        let favorite = makeFavorite(id: "A", path: TestPath.docsReports)
         let store = store()
 
         await store.send(.offlineToggleButtonTapped(favorite)) {
@@ -47,13 +43,13 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test
     func togglingAPinnedFavoriteAsksThenUnpinsOnConfirm() async {
-        let favorite = makeFavorite(id: "A", path: Constants.nestedPath)
+        let favorite = makeFavorite(id: "A", path: TestPath.docsReports)
         let store = store {
             $0.favorites = [favorite]
             $0.offlineFavoriteIDs = ["A"]
             $0.offlinePinnedFavoriteIDs = ["A"]
         }
-        let request = OfflineRemovalRequest(paths: [Constants.nestedPath], names: [favorite.displayName])
+        let request = OfflineRemovalRequest(paths: [TestPath.docsReports], names: [favorite.displayName])
 
         await store.send(.offlineToggleButtonTapped(favorite)) { $0.offlineRemoval = request }
         await store.send(.offlineRemovalCancelled) { $0.offlineRemoval = nil }
@@ -63,14 +59,14 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFavoriteIDs = []
             $0.offlinePinnedFavoriteIDs = []
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: Constants.nestedPath)))
+        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsReports)))
     }
 
     @Test("Taking a favorite folder off clears the mark on a favorite inside it, not one pinned on its own")
     func removingAFavoriteClearsTheFavoritesInsideIt() async {
         let docs = makeFavorite(id: "A", path: TestFolder.docs)
-        let reports = makeFavorite(id: "B", path: Constants.nestedPath)
-        let pinnedReports = makeFavorite(id: "C", path: "\(Constants.nestedPath)/\(TestFolder.reports)")
+        let reports = makeFavorite(id: "B", path: TestPath.docsReports)
+        let pinnedReports = makeFavorite(id: "C", path: "\(TestPath.docsReports)/\(TestFolder.reports)")
         let store = store {
             $0.favorites = [docs, reports, pinnedReports]
             $0.offlineFavoriteIDs = ["A", "B", "C"]
@@ -88,7 +84,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test
     func bulkOfflinePinsTheSelectedFavoritesThatAreNotOfflineYet() async {
-        let first = makeFavorite(id: "A", path: Constants.nestedPath)
+        let first = makeFavorite(id: "A", path: TestPath.docsReports)
         let second = makeFavorite(id: "B", path: SampleName.photos, position: 1)
         let store = store {
             $0.favorites = [first, second]
@@ -109,7 +105,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test
     func bulkOfflineAsksBeforeUnpinningWhenEverySelectedFavoriteIsPinned() async {
-        let first = makeFavorite(id: "A", path: Constants.nestedPath)
+        let first = makeFavorite(id: "A", path: TestPath.docsReports)
         let store = store {
             $0.favorites = [first]
             $0.isSelecting = true
@@ -121,7 +117,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
         await store.send(.bulkOfflineButtonTapped) {
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
-            $0.offlineRemoval = OfflineRemovalRequest(paths: [Constants.nestedPath], names: [first.displayName])
+            $0.offlineRemoval = OfflineRemovalRequest(paths: [TestPath.docsReports], names: [first.displayName])
         }
     }
 
@@ -134,7 +130,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test("A favorite kept only through a pinned parent comes off on its own, under its own name")
     func aFavoriteOfflineThroughAParentComesOffItself() async {
-        let favorite = makeFavorite(id: "B", path: Constants.nestedPath)
+        let favorite = makeFavorite(id: "B", path: TestPath.docsReports)
         let offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
         var state = FavoritesFeature.State(serverURL: serverURL)
@@ -150,7 +146,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
 
     @Test("A favorite offline with no pinned parent found asks nothing")
     func aFavoriteOfflineWithNoPinnedParentAsksNothing() async {
-        let favorite = makeFavorite(id: "B", path: Constants.nestedPath)
+        let favorite = makeFavorite(id: "B", path: TestPath.docsReports)
         let store = store { $0.offlineFavoriteIDs = ["B"] }
 
         await store.send(.offlineToggleButtonTapped(favorite))

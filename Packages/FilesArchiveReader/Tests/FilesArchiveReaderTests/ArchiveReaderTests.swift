@@ -12,8 +12,6 @@ struct ArchiveReaderTests {
         static let nestedBytes = Data("hello archive".utf8)
         static let rootBytes = Data(repeating: 0x7A, count: 4_096)
         static let directoryPrefix = "archive-reader-"
-        static let zipKind = "zip"
-        static let rarKind = "rar"
         static let extractedName = "extracted.bin"
         static let localHeaderSize = 30
         static let nameLengthOffset = 26
@@ -54,7 +52,7 @@ struct ArchiveReaderTests {
     func aZipListsEveryEntryWithItsKindAndUncompressedSize() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
 
         let entries = try ArchiveReader.entries(from: source)
 
@@ -63,7 +61,7 @@ struct ArchiveReaderTests {
         #expect(entries.map(\.size) == [0, UInt64(Constants.nestedBytes.count), UInt64(Constants.rootBytes.count)])
     }
 
-    @Test(arguments: [Constants.zipKind, "ZIP", "Zip"])
+    @Test(arguments: [TestKind.archive, "ZIP", "Zip"])
     func theFormatIsMatchedWithoutRegardToCase(_ kind: String) throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -73,7 +71,7 @@ struct ArchiveReaderTests {
         #expect(try ArchiveReader.entries(from: source).count == 3)
     }
 
-    @Test(arguments: ["7z", "tar", "", "rarr"])
+    @Test(arguments: [TestKind.sevenZip, TestKind.tar, "", "rarr"])
     func anUnsupportedFormatIsRefusedBeforeTheFileIsTouched(_ kind: String) {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
 
@@ -82,7 +80,7 @@ struct ArchiveReaderTests {
         }
     }
 
-    @Test(arguments: [Constants.zipKind, Constants.rarKind])
+    @Test(arguments: [TestKind.archive, TestKind.rar])
     func aMissingArchiveFileFailsToOpen(_ kind: String) {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
 
@@ -95,7 +93,7 @@ struct ArchiveReaderTests {
     func anEntryIsExtractedByteForByteByItsFullPath() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
         let nested = directory.appendingPathComponent("nested.out")
         let root = directory.appendingPathComponent("root.out")
 
@@ -110,7 +108,7 @@ struct ArchiveReaderTests {
     func extractingAgainOverwritesTheEarlierFile() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
         let destination = directory.appendingPathComponent("out.bin")
         try Data(repeating: 0x01, count: 10_000).write(to: destination)
 
@@ -123,7 +121,7 @@ struct ArchiveReaderTests {
     func anEntryThatIsNotInTheArchiveIsNotFoundAndLeavesNoFile() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
         let destination = directory.appendingPathComponent("missing.out")
 
         #expect(throws: ArchiveReaderError.entryNotFound) {
@@ -136,7 +134,7 @@ struct ArchiveReaderTests {
     func anUnwritableDestinationReportsTheWriteFailureNotAMissingEntry() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
         let destination = directory.appendingPathComponent("absent").appendingPathComponent("out.bin")
 
         #expect(throws: CocoaError.self) {
@@ -159,7 +157,7 @@ struct ArchiveReaderTests {
             Constants.rootBytes.subdata(in: Int(position) ..< Int(position) + size)
         }
         try corruptFirstEntryData(of: url)
-        let source = try ArchiveReader.open(fileURL: url, kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: url, kind: TestKind.archive)
         let destination = directory.appendingPathComponent(Constants.extractedName)
 
         #expect(throws: (any Error).self) {
@@ -183,7 +181,7 @@ struct ArchiveReaderTests {
     func theEntryPathMustMatchExactlyNotByItsFileName() throws {
         let directory = try makeDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: Constants.zipKind)
+        let source = try ArchiveReader.open(fileURL: makeZip(in: directory), kind: TestKind.archive)
 
         #expect(throws: ArchiveReaderError.entryNotFound) {
             try ArchiveReader.extract(TestFile.readmeText, from: source, to: directory.appendingPathComponent("x.out"))

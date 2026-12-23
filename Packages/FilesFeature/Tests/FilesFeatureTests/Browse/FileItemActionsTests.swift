@@ -7,10 +7,9 @@ import TestUtils
 
 @MainActor
 struct FileItemActionsTests {
-    private static let folderPath = TestPath.shareToken
-    private static let file = BrowseFixtures.file(SampleName.notesText, in: folderPath)
-    private static let subfolder = BrowseFixtures.folder("Sub", in: folderPath)
-    private static let archive = BrowseFixtures.file(TestFile.bundleZip, in: folderPath)
+    private static let file = BrowseFixtures.file(SampleName.notesText, in: TestPath.shareToken)
+    private static let subfolder = BrowseFixtures.folder("Sub", in: TestPath.shareToken)
+    private static let archive = BrowseFixtures.file(TestFile.bundleZip, in: TestPath.shareToken)
 
     private func access(
         write: Bool = false, upload: Bool = false, delete: Bool = false, share: Bool = false,
@@ -24,7 +23,7 @@ struct FileItemActionsTests {
 
     private func screen(_ access: FileAccess, isKeptOffline: Bool = false) -> BrowseFeature.State {
         var state = BrowseFixtures.state(
-            Self.folderPath, items: [Self.file, Self.subfolder, Self.archive], access: access
+            TestPath.shareToken, items: [Self.file, Self.subfolder, Self.archive], access: access
         )
         state.isKeptOffline = isKeptOffline
         return state
@@ -93,13 +92,13 @@ struct FileItemActionsTests {
             ExtractCase(
                 name: "data.7z",
                 isServerTooOld: false,
-                serverFormats: ["7z"],
+                serverFormats: [TestKind.sevenZip],
                 canExtract: true,
                 needsServer: nil
             ),
             ExtractCase(name: "data.zip", isServerTooOld: true, serverFormats: [], canExtract: true, needsServer: nil),
             ExtractCase(
-                name: "notes.txt",
+                name: SampleName.notesText,
                 isServerTooOld: true,
                 serverFormats: [],
                 canExtract: false,
@@ -125,7 +124,7 @@ struct FileItemActionsTests {
         var state = screen(access(
             write: true, upload: true, delete: true, share: true, download: true, folder: true, file: true
         ))
-        let item = BrowseFixtures.file(testCase.name, in: Self.folderPath)
+        let item = BrowseFixtures.file(testCase.name, in: TestPath.shareToken)
         state.items = [item]
         state.featuresNeedingNewerServer = testCase.isServerTooOld ? [.archives] : []
         state.archiveExtensions = testCase.serverFormats

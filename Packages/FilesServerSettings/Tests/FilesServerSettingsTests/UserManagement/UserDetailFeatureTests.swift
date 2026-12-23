@@ -13,8 +13,14 @@ import TestUtils
 struct UserDetailFeatureTests {
     typealias Store = TestStoreOf<UserDetailFeature>
 
-    let user = User(id: "2", username: "jane", email: "jane@example.com", displayName: "Jane", roles: [])
-    let other = User(id: "3", username: "joe", email: "joe@example.com", displayName: "Joe", roles: [])
+    let user = User(
+        id: "2",
+        username: TestUser.jane,
+        email: TestUser.janeEmail,
+        displayName: TestUser.janeName,
+        roles: []
+    )
+    let other = User(id: "3", username: "joe", email: TestUser.joeEmail, displayName: "Joe", roles: [])
     let failure = FilesClientError.serverMessage(statusCode: 409, message: "Nope")
 
     func makeState(
@@ -44,7 +50,7 @@ struct UserDetailFeatureTests {
     func theFormIsSeededFromTheUserAndTracksUnsavedEdits() async {
         let store = makeStore(makeState())
 
-        #expect(store.state.editDisplayName == "Jane")
+        #expect(store.state.editDisplayName == TestUser.janeName)
         #expect(!store.state.isProfileDirty)
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
         #expect(store.state.isProfileDirty)
@@ -57,7 +63,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editUsername, "JOE"))) { $0.editUsername = "JOE" }
         #expect(store.state.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
-        await store.send(.binding(.set(\.editEmail, "joe@example.com"))) { $0.editEmail = "joe@example.com" }
+        await store.send(.binding(.set(\.editEmail, TestUser.joeEmail))) { $0.editEmail = TestUser.joeEmail }
         #expect(store.state.profileEmailError == L10n.UserManagement.errorEmailTaken)
         await store.send(.binding(.set(\.editEmail, "bad"))) { $0.editEmail = "bad" }
         #expect(store.state.profileEmailError == L10n.UserManagement.errorEmailInvalid)
@@ -72,7 +78,7 @@ struct UserDetailFeatureTests {
     @Test
     func savingTheProfileSendsTrimmedFieldsAndReportsTheUser() async {
         let calls = LockIsolated<[UpdateUserRequest]>([])
-        let saved = User(id: "2", username: "jane2", email: "new@example.com", displayName: "Jay", roles: [])
+        let saved = User(id: "2", username: "jane2", email: TestUser.newEmail, displayName: "Jay", roles: [])
         let store = makeStore(makeState()) { client in
             client.updateUser = { _, _, request in
                 calls.withValue { $0.append(request) }
@@ -82,7 +88,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editDisplayName, " Jay "))) { $0.editDisplayName = " Jay " }
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
-        await store.send(.binding(.set(\.editEmail, "new@example.com"))) { $0.editEmail = "new@example.com" }
+        await store.send(.binding(.set(\.editEmail, TestUser.newEmail))) { $0.editEmail = TestUser.newEmail }
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.success) {
             $0.running.remove(.savingProfile)
@@ -91,7 +97,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.delegate.updated)
         await store.receive(\.delegate.toast)
-        #expect(calls.value == [UpdateUserRequest(email: "new@example.com", username: "jane2", displayName: "Jay")])
+        #expect(calls.value == [UpdateUserRequest(email: TestUser.newEmail, username: "jane2", displayName: "Jay")])
     }
 
     @Test
@@ -111,7 +117,7 @@ struct UserDetailFeatureTests {
     @Test
     func grantingAdminAsksFirstThenSendsTheRoles() async {
         let calls = LockIsolated<[UpdateUserRequest]>([])
-        let promoted = User(id: "2", username: "jane", email: "jane@example.com", roles: [TestRole.admin])
+        let promoted = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, roles: [TestRole.admin])
         let store = makeStore(makeState()) { client in
             client.updateUser = { _, _, request in
                 calls.withValue { $0.append(request) }
@@ -138,7 +144,7 @@ struct UserDetailFeatureTests {
 
     @Test
     func grantingAdminIsIgnoredForAnAdminOrWhileRunning() async {
-        let admin = User(id: "2", username: "jane", email: "jane@example.com", roles: [TestRole.admin])
+        let admin = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, roles: [TestRole.admin])
         let adminStore = makeStore(makeState(user: admin))
         await adminStore.send(.grantAdminButtonTapped)
 
@@ -169,7 +175,7 @@ struct UserDetailFeatureTests {
     @Test
     func releasingALockRunsAtOnce() async {
         let calls = LockIsolated<[UserSecurityReset]>([])
-        let locked = User(id: "2", username: "jane", email: "jane@example.com", lockedUntil: MockDate.date)
+        let locked = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, lockedUntil: MockDate.date)
         let store = makeStore(makeState(user: locked)) { client in
             client.resetUserSecurity = { _, _, reset in calls.withValue { $0.append(reset) } }
         }
@@ -305,7 +311,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.discardProfileButtonTapped) {
             $0.failure = nil
-            $0.editDisplayName = "Jane"
+            $0.editDisplayName = TestUser.janeName
         }
     }
 
@@ -320,7 +326,7 @@ struct UserDetailFeatureTests {
         await store.send(.reopened) {
             $0.tab = .profile
             $0.failure = nil
-            $0.editDisplayName = "Jane"
+            $0.editDisplayName = TestUser.janeName
         }
     }
 
@@ -337,7 +343,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
-        await store.send(.reopened) { $0.editUsername = "jane" }
+        await store.send(.reopened) { $0.editUsername = TestUser.jane }
         gate.open()
         await store.receive(\.profileResponse.success) { $0.running.remove(.savingProfile) }
         await store.receive(\.delegate.updated)

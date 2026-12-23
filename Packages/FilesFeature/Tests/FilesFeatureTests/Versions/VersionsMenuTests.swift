@@ -63,7 +63,7 @@ struct VersionsMenuTests {
         let item = Self.file(TestFile.aText)
         let other = Self.file(TestFile.bText)
 
-        await load(model, item: item, account: Constants.account)
+        await load(model, item: item, account: TestUser.demo)
 
         #expect(model.state.menuPhase(for: item) == .loaded(Self.history(for: item.id)))
         #expect(model.state.menuPhase(for: other) == .unloaded)
@@ -82,8 +82,8 @@ struct VersionsMenuTests {
         let off = model(versionsEnabled: false)
         let hidden = model(canSee: false)
 
-        await load(off, item: item, account: Constants.account)
-        await load(hidden, item: item, account: Constants.account)
+        await load(off, item: item, account: TestUser.demo)
+        await load(hidden, item: item, account: TestUser.demo)
 
         #expect(off.state.menuPhase(for: item) == .hidden)
         #expect(off.state.menuPhase(for: folder) == .hidden)
@@ -100,13 +100,13 @@ struct VersionsMenuTests {
         let first = Self.file(TestFile.aText)
         let second = Self.file(TestFile.bText)
 
-        await load(model, item: first, account: Constants.account)
+        await load(model, item: first, account: TestUser.demo)
         isEnabled.setValue(false)
-        await load(model, item: second, account: Constants.account)
+        await load(model, item: second, account: TestUser.demo)
         #expect(model.state.menuPhase(for: second) == .hidden)
 
         isEnabled.setValue(true)
-        await load(model, item: first, account: Constants.account)
+        await load(model, item: first, account: TestUser.demo)
         #expect(model.state.menuPhase(for: first) != .hidden)
     }
 
@@ -115,8 +115,8 @@ struct VersionsMenuTests {
         let model = model()
         let other = Self.file(TestFile.bText)
         let selected = Self.file(TestFile.aText)
-        await load(model, item: other, account: Constants.account)
-        await load(model, item: selected, account: Constants.account)
+        await load(model, item: other, account: TestUser.demo)
+        await load(model, item: selected, account: TestUser.demo)
         let version = try #require(model.state.history(for: other)?.versions.first)
 
         model.send(.restoreButtonTapped(version, of: other))
@@ -140,7 +140,7 @@ struct VersionsMenuTests {
             }
         }
         let item = Self.file(TestFile.aText)
-        await load(model, item: item, account: Constants.account)
+        await load(model, item: item, account: TestUser.demo)
         let version = try #require(model.state.history?.versions.first)
 
         await model.send(.saveCopyButtonTapped(version, of: item)).finish()
@@ -154,7 +154,7 @@ struct VersionsMenuTests {
     func switchingAccountForgetsHistories() async {
         let model = model()
         let item = Self.file(TestFile.aText)
-        await load(model, item: item, account: Constants.account)
+        await load(model, item: item, account: TestUser.demo)
 
         await load(model, item: Self.file(TestFile.bText), account: Constants.otherAccount)
 
@@ -165,13 +165,13 @@ struct VersionsMenuTests {
     func switchingServerForgetsHistories() async {
         let model = model()
         let item = Self.file(TestFile.aText)
-        await load(model, item: item, account: Constants.account)
+        await load(model, item: item, account: TestUser.demo)
 
         await load(
             model,
             item: Self.file(TestFile.bText),
             serverURL: Constants.otherServer,
-            account: Constants.account
+            account: TestUser.demo
         )
 
         #expect(model.state.history(for: item) == nil)
@@ -180,8 +180,7 @@ struct VersionsMenuTests {
 
 private enum Constants {
     static let refusal = "Downloading versions is not allowed."
-    static let otherServer = URL(string: "https://other.example.com")!
-    static let account = "demo"
+    static let otherServer = URL(string: TestHost.otherServerURLString)!
     static let otherAccount = "demo_user"
 }
 
@@ -194,7 +193,7 @@ extension VersionsMenuTests {
         }
         let item = Self.file(TestFile.aText)
 
-        await load(model, item: item, account: Constants.account)
+        await load(model, item: item, account: TestUser.demo)
 
         #expect(model.state.menuPhase(for: item) == .unloaded)
     }

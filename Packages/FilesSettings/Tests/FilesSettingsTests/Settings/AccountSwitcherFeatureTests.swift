@@ -4,6 +4,7 @@ import CoreModels
 import FilesSupportTestSupport
 import Foundation
 import Testing
+import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
@@ -17,8 +18,8 @@ struct AccountSwitcherFeatureTests {
         isActive: true
     )
     private let other = AccountSummary(
-        id: "other",
-        username: "other",
+        id: TestValue.other,
+        username: TestValue.other,
         serverURL: SettingsTestSupport.serverURL,
         isActive: false
     )
@@ -118,22 +119,22 @@ struct AccountSwitcherFeatureTests {
     func tappingAnotherAccountAsksTheRootToSwitch() async {
         let store = makeStore()
 
-        await store.send(.switchAccountButtonTapped("other"))
-        await store.receive(\.delegate, .switchRequested("other"))
+        await store.send(.switchAccountButtonTapped(TestValue.other))
+        await store.receive(\.delegate, .switchRequested(TestValue.other))
     }
 
     @Test
     func discardingAndSwitchingHandsTheHeldAccountUp() async {
-        let store = makeStore(pendingSwitch: "other")
+        let store = makeStore(pendingSwitch: TestValue.other)
 
         await store.send(.switchDiscardingChangesConfirmed) { $0.accountPendingSwitch = nil }
-        await store.receive(\.delegate, .switchAccount("other"))
+        await store.receive(\.delegate, .switchAccount(TestValue.other))
         await store.send(.switchDiscardingChangesConfirmed)
     }
 
     @Test
     func keepingTheEditsDropsTheHeldAccount() async {
-        let store = makeStore(pendingSwitch: "other")
+        let store = makeStore(pendingSwitch: TestValue.other)
 
         await store.send(.switchDiscardingChangesCancelled) { $0.accountPendingSwitch = nil }
     }
@@ -147,7 +148,7 @@ struct AccountSwitcherFeatureTests {
         await store.send(.removeAccountCancelled) { $0.accountPendingRemoval = nil }
         await store.send(.removeAccountButtonTapped(other)) { $0.accountPendingRemoval = other }
         await store.send(.removeAccountConfirmed) { $0.accountPendingRemoval = nil }
-        await store.receive(\.delegate, .removeAccount("other"))
+        await store.receive(\.delegate, .removeAccount(TestValue.other))
     }
 
     @Test
@@ -231,7 +232,7 @@ struct AccountSwitcherFeatureTests {
     func theSettingsScreenHoldsAnAccountToSwitchToUntilTheEditsAreDecided() async {
         let store = makeStore()
 
-        await store.send(.switchDiscardPrompted("other")) { $0.accountPendingSwitch = "other" }
+        await store.send(.switchDiscardPrompted(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
     }
 
     @Test("The Accounts cell opens and closes, and Add Account shows the card and leaves the cell open")

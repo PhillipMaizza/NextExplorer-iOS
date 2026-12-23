@@ -72,7 +72,7 @@ struct SharedItemLoaderStagingTests {
         )
         #expect(paired == Constants.lowercaseMovieName)
         #expect(SharedItemLoader.pairedMovieName(
-            stillName: ShareUploadsTestValue.imageBaseName,
+            stillName: TestFile.cameraRollName,
             movieType: .mpeg4Movie
         ) == "IMG_0042.mp4")
         #expect(SharedItemLoader.pairedMovieName(stillName: "a.b.heic", movieType: .quickTimeMovie) == "a.b.mov")
@@ -84,7 +84,7 @@ struct SharedItemLoaderStagingTests {
     func stagesTheRealFile() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
-        let source = root.appendingPathComponent(ShareUploadsTestValue.reportName)
+        let source = root.appendingPathComponent(TestFile.capitalReportPDF)
         try Data(Constants.fileBytes.utf8).write(to: source)
         let provider = NSItemProvider()
         provider.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in
@@ -94,7 +94,7 @@ struct SharedItemLoaderStagingTests {
 
         let staged = try await SharedItemLoader.stageAll(provider, in: batch(in: root))
 
-        #expect(staged.map(\.fileName) == [ShareUploadsTestValue.reportName])
+        #expect(staged.map(\.fileName) == [TestFile.capitalReportPDF])
         let text = try envelopeText(#require(staged.first))
         #expect(text.contains(Constants.fileBytes))
         #expect(!text.contains("file:///"), "the URL's text is not what is uploaded")
@@ -131,7 +131,10 @@ struct SharedItemLoaderStagingTests {
         let batch = try batch(in: root)
 
         await #expect(throws: CocoaError(.fileNoSuchFile)) {
-            try await SharedItemLoader.stageAll(fileURLProvider(root.appendingPathComponent("missing.txt")), in: batch)
+            try await SharedItemLoader.stageAll(
+                fileURLProvider(root.appendingPathComponent(TestFile.missingText)),
+                in: batch
+            )
         }
         #expect(try envelopes(in: batch).isEmpty)
     }
@@ -230,7 +233,7 @@ struct SharedItemLoaderStagingTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let still = root.appendingPathComponent(ShareUploadsTestValue.heicName)
-        let movie = root.appendingPathComponent("0F3A.mov")
+        let movie = root.appendingPathComponent(TestFile.hashedClip)
         try Data(Constants.stillBytes.utf8).write(to: still)
         try Data(Constants.movieBytes.utf8).write(to: movie)
         let provider = livePhotoProvider(still: still, movie: movie)

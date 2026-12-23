@@ -54,7 +54,7 @@ struct SharedItemsClientLiveTests {
         let providers = try [
             readableProvider(named: "first.pdf"),
             failingProvider(named: Constants.brokenName),
-            readableProvider(named: "third.pdf"),
+            readableProvider(named: TestFile.thirdPDF),
         ]
         let client = client(providers)
 
@@ -265,7 +265,7 @@ struct SharedItemsClientLiveTests {
     func aFolderIsReportedNotSkipped() async throws {
         let folder = try temporaryFolder()
         let folderProvider = NSItemProvider()
-        folderProvider.suggestedName = Constants.holidayFolder
+        folderProvider.suggestedName = TestFolder.holiday
         folderProvider.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in
             completion?(folder as NSURL, nil)
         }
@@ -274,7 +274,7 @@ struct SharedItemsClientLiveTests {
         let report = try await client.prepare(credentials, SampleName.photos, nil, [:]) { _ in }
 
         #expect(report.stagedCount == 1)
-        #expect(report.failures == [ItemFailure(index: 1, name: Constants.holidayFolder, cause: .folder)])
+        #expect(report.failures == [ItemFailure(index: 1, name: TestFolder.holiday, cause: .folder)])
         client.discard()
     }
 
@@ -282,7 +282,7 @@ struct SharedItemsClientLiveTests {
     func aMissingFileIsReported() async throws {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent("\(TestID.name()).txt")
         let provider = NSItemProvider()
-        provider.suggestedName = Constants.goneName
+        provider.suggestedName = TestFile.goneText
         provider.registerItem(forTypeIdentifier: UTType.fileURL.identifier) { completion, _, _ in
             completion?(missing as NSURL, nil)
         }
@@ -291,7 +291,7 @@ struct SharedItemsClientLiveTests {
         let report = try await client.prepare(credentials, SampleName.photos, nil, [:]) { _ in }
 
         #expect(report.stagedCount == 0)
-        #expect(report.failures == [ItemFailure(index: 0, name: Constants.goneName, cause: .cannotRead)])
+        #expect(report.failures == [ItemFailure(index: 0, name: TestFile.goneText, cause: .cannotRead)])
         client.discard()
     }
 
@@ -341,49 +341,53 @@ struct SharedItemsClientLiveTests {
     }
 }
 
+private func posixError(_ code: Int32) -> NSError {
+    NSError(domain: NSPOSIXErrorDomain, code: Int(code))
+}
+
 struct ProviderStagerTests {
+    struct Cause: CustomTestStringConvertible {
+        let testDescription: String
+        let error: any Error
+        let expected: ItemFailureCause
+    }
+
+    private struct UnknownError: Error {}
+
     @Test(arguments: [
-        (CocoaError(.fileWriteOutOfSpace), ItemFailureCause.notEnoughSpace),
-        (CocoaError(.fileReadNoSuchFile), .cannotRead),
-        (CocoaError(.fileReadNoPermission), .cannotRead),
-        (CocoaError(.fileReadCorruptFile), .cannotRead),
-        (CocoaError(.userCancelled), .other),
+        Cause(
+            testDescription: "write out of space",
+            error: CocoaError(.fileWriteOutOfSpace),
+            expected: .notEnoughSpace
+        ),
+        Cause(testDescription: "read no such file", error: CocoaError(.fileReadNoSuchFile), expected: .cannotRead),
+        Cause(testDescription: "no such file", error: CocoaError(.fileNoSuchFile), expected: .cannotRead),
+        Cause(testDescription: "no permission", error: CocoaError(.fileReadNoPermission), expected: .cannotRead),
+        Cause(testDescription: "read unknown", error: CocoaError(.fileReadUnknown), expected: .cannotRead),
+        Cause(testDescription: "corrupt file", error: CocoaError(.fileReadCorruptFile), expected: .cannotRead),
+        Cause(testDescription: "user cancelled", error: CocoaError(.userCancelled), expected: .other),
+        Cause(testDescription: "POSIX no space", error: posixError(ENOSPC), expected: .notEnoughSpace),
+        Cause(testDescription: "POSIX quota", error: posixError(EDQUOT), expected: .notEnoughSpace),
+        Cause(
+            testDescription: "wrapped POSIX no space",
+            error: NSError(domain: "test.wrapper", code: -1, userInfo: [NSUnderlyingErrorKey: posixError(ENOSPC)]),
+            expected: .notEnoughSpace
+        ),
+        Cause(testDescription: "POSIX access denied", error: posixError(EACCES), expected: .other),
+        Cause(
+            testDescription: "uploader out of space",
+            error: ShareUploadError.insufficientSpace,
+            expected: .notEnoughSpace
+        ),
+        Cause(testDescription: "shared folder", error: ShareUploadError.isFolder, expected: .folder),
+        Cause(testDescription: "unknown error", error: UnknownError(), expected: .other),
     ])
-    func causesFromCocoaErrors(error: CocoaError, expected: ItemFailureCause) {
-        #expect(ProviderStager.cause(of: error) == expected)
-    }
-
-    @Test("a full disk reported as a POSIX error, directly or underneath another error, is not enough space")
-    func posixSpaceFailures() {
-        let posix = NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))
-        let quota = NSError(domain: NSPOSIXErrorDomain, code: Int(EDQUOT))
-        let wrapped = NSError(domain: "test.wrapper", code: -1, userInfo: [NSUnderlyingErrorKey: posix])
-        #expect(ProviderStager.cause(of: posix) == .notEnoughSpace)
-        #expect(ProviderStager.cause(of: quota) == .notEnoughSpace)
-        #expect(ProviderStager.cause(of: wrapped) == .notEnoughSpace)
-        #expect(ProviderStager.cause(of: NSError(domain: NSPOSIXErrorDomain, code: Int(EACCES))) == .other)
-    }
-
-    @Test("a space failure from the uploader maps to not enough space")
-    func uploaderSpaceFailure() {
-        #expect(ProviderStager.cause(of: ShareUploadError.insufficientSpace) == .notEnoughSpace)
-    }
-
-    @Test("a shared folder maps to the folder cause")
-    func folderCause() {
-        #expect(ProviderStager.cause(of: ShareUploadError.isFolder) == .folder)
-    }
-
-    @Test("an unknown error is reported as other, never with its raw description")
-    func unknownErrorIsOther() {
-        struct Odd: Error {}
-        #expect(ProviderStager.cause(of: Odd()) == .other)
+    func causeOfAnError(_ cause: Cause) {
+        #expect(ProviderStager.cause(of: cause.error) == cause.expected)
     }
 }
 
 private enum Constants {
     static let brokenName = "broken.pdf"
     static let flakyName = "flaky.pdf"
-    static let goneName = TestFile.goneText
-    static let holidayFolder = "Holiday"
 }

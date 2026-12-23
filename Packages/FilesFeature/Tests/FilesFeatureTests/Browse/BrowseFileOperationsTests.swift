@@ -318,7 +318,7 @@ struct BrowseFileOperationsTests {
             $0.filesClient.createFile = { _, _, _ in throw FilesClientError.forbidden(message: nil) }
         }
 
-        await store.send(.newFileConfirmed("notes.md"))
+        await store.send(.newFileConfirmed(SampleName.notesMarkdown))
         await store.receive(\.newItem.createFile) {
             $0.isPerformingFileAction = true
             $0.newItem.isCreating = true

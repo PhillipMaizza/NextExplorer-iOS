@@ -22,7 +22,7 @@ extension BrowseClipboardTests {
                     return value
                 }
                 if attempt == 1 {
-                    throw FilesClientError.serverMessage(statusCode: 500, message: "Nope.")
+                    throw FilesClientError.serverMessage(statusCode: 500, message: TestFailure.nopeSentence)
                 }
                 try await gate.wait()
                 return BrowseFixtures.transferResult(items, to: destination)
@@ -37,8 +37,8 @@ extension BrowseClipboardTests {
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .failed(pasteRetry(shouldClearClipboard: true))
-            $0.transfer.transferErrorMessage = "Nope."
-            $0.toast.raise(.transferFailed("Nope."))
+            $0.transfer.transferErrorMessage = TestFailure.nopeSentence
+            $0.toast.raise(.transferFailed(TestFailure.nopeSentence))
         }
         await store.receive(\.transfer.delegate.failed)
         await store.send(.retryTransferButtonTapped)
@@ -54,18 +54,15 @@ extension BrowseClipboardTests {
         #expect(attempts.value == 2)
     }
 
-    @Test("Paste does nothing at the volume root")
-    func pasteIsANoOpAtTheVolumeRoot() async {
-        let state = makeState("")
-        state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.pasteButtonTapped(keepItemsAfterCopy: false))
-    }
-
-    @Test("Paste does nothing in a folder that is not writable")
-    func pasteIsANoOpWhenTheFolderIsNotWritable() async {
-        let state = makeState(access: BrowseTestSupport.readOnlyAccess)
+    @Test(
+        "Paste does nothing at the volume root or in a folder that is not writable",
+        arguments: [
+            (TestPath.root, BrowseFixtures.writableAccess),
+            (SampleName.documents, BrowseTestSupport.readOnlyAccess)
+        ]
+    )
+    func pasteIsANoOpWhereNothingCanBeWritten(path: String, access: FileAccess) async {
+        let state = makeState(path, access: access)
         state.$clipboard.withLock { $0 = FileClipboard(items: [incoming], operation: .copy) }
         let store = BrowseFixtures.store(state)
 

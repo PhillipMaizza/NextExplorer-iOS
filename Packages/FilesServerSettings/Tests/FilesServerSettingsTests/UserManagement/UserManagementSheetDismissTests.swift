@@ -25,7 +25,7 @@ struct UserManagementSheetDismissTests: UserManagementTestSupport {
     func dismissingThePasswordSheetClearsIt() async {
         var state = loadedState([makeUser(id: "2")])
         state.passwordSheet = .init(userID: "2", userLabel: TestUser.user2Name, hasExistingPassword: false)
-        state.passwordSheet?.password = "secret1"
+        state.passwordSheet?.password = TestAccount.validPassword
         let store = makeStore(state)
 
         await store.send(.passwordSheetDismissed) { $0.passwordSheet = nil }

@@ -15,18 +15,17 @@ import TestUtils
 struct SearchMyFilesAndVolumesTests {
     private enum Constants {
         static let query = "plan"
-        static let myFilesFolder = TestPath.personalDocs
         static let volumeFolder = "Files/Docs"
     }
 
     private let myHit = SearchResultItem(
-        name: "Trip plan.txt",
+        name: TestFile.tripPlanText,
         path: TestPath.personalSpace,
         kind: "file",
         isNameMatch: true
     )
     private let volumeHit = SearchResultItem(
-        name: "Project plan.pdf",
+        name: TestFile.projectPlanPDF,
         path: TestFolder.files,
         kind: "file",
         isNameMatch: true
@@ -83,7 +82,7 @@ struct SearchMyFilesAndVolumesTests {
         let asked = LockIsolated<[Asked]>([])
         let gate = AsyncGate()
         let volumes = [volumeHit]
-        let store = store(Constants.myFilesFolder, clock: clock, asked: asked, volumesGate: gate) {
+        let store = store(TestPath.personalDocs, clock: clock, asked: asked, volumesGate: gate) {
             SearchPage(items: volumes)
         }
 
@@ -125,7 +124,7 @@ struct SearchMyFilesAndVolumesTests {
     func clearingCancelsBothLanes() async {
         let clock = TestClock()
         let asked = LockIsolated<[Asked]>([])
-        let store = store(Constants.myFilesFolder, clock: clock, asked: asked) { [] }
+        let store = store(TestPath.personalDocs, clock: clock, asked: asked) { [] }
 
         await typeQuery(store, splits: true)
         await store.send(.search(.searchQueryChanged(""))) {
@@ -162,7 +161,7 @@ struct SearchMyFilesAndVolumesTests {
         let asked = LockIsolated<[Asked]>([])
         let gate = AsyncGate()
         let error = testCase.error
-        let store = store(Constants.myFilesFolder, clock: clock, asked: asked, volumesGate: gate) {
+        let store = store(TestPath.personalDocs, clock: clock, asked: asked, volumesGate: gate) {
             throw error
         }
 
@@ -184,7 +183,7 @@ struct SearchMyFilesAndVolumesTests {
         let clock = TestClock()
         let asked = LockIsolated<[Asked]>([])
         let more = [volumeHit, volumeFolderHit]
-        var state = BrowseFixtures.state(Constants.myFilesFolder)
+        var state = BrowseFixtures.state(TestPath.personalDocs)
         state.search.searchScope = .everywhere
         state.search.searchQuery = Constants.query
         state.search.searchResults = [myHit]
@@ -218,7 +217,7 @@ struct SearchMyFilesAndVolumesTests {
 
     @Test("An answer for an older term never lands in Volumes")
     func staleVolumesAnswerIsIgnored() async {
-        var state = BrowseFixtures.state(Constants.myFilesFolder)
+        var state = BrowseFixtures.state(TestPath.personalDocs)
         state.search.searchScope = .everywhere
         state.search.searchQuery = Constants.query
         state.search.volumeSearch.phase = .loading
@@ -229,7 +228,7 @@ struct SearchMyFilesAndVolumesTests {
 
     @Test("Kind chips filter both sections and count both")
     func kindChipsFilterBothSections() {
-        var state = BrowseFixtures.state(Constants.myFilesFolder)
+        var state = BrowseFixtures.state(TestPath.personalDocs)
         state.search.searchScope = .everywhere
         state.search.searchQuery = Constants.query
         state.search.searchResults = [myHit]

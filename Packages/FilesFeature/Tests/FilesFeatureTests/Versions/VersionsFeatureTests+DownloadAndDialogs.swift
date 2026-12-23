@@ -13,7 +13,7 @@ extension VersionsFeatureTests {
         func aDownloadedVersionGoesToTheShareSheetAndIsDroppedAfter() async throws {
             let written = LockIsolated<URL?>(nil)
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, destination in
                     try Data().write(to: destination)
                     written.setValue(destination)
@@ -36,7 +36,7 @@ extension VersionsFeatureTests {
         func aDownloadedVersionOfAFileNamedWithParentFoldersStaysInItsOwnFolder() async throws {
             let destination = LockIsolated<URL?>(nil)
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, url in destination.setValue(url) }
             }
             await load(store, Self.file(Constants.climbingName))
@@ -54,7 +54,7 @@ extension VersionsFeatureTests {
         @Test
         func aTappedVersionOpensAndClosingItDropsTheCopy() async throws {
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, destination in try Data().write(to: destination) }
             }
             await load(store, Self.file(TestFile.aText))
@@ -89,7 +89,7 @@ extension VersionsFeatureTests {
             let (gate, release) = AsyncStream<Void>.makeStream()
             let written = LockIsolated<URL?>(nil)
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, destination in
                     for await _ in gate {}
                     try Data().write(to: destination)
@@ -113,7 +113,7 @@ extension VersionsFeatureTests {
         @Test
         func aVersionThatCannotBeOpenedSaysSoAndCanBeTappedAgain() async throws {
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, _ in throw FilesClientError.offline }
             }
             await load(store, Self.file(TestFile.aText))

@@ -22,7 +22,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func aPreviewOpensFromARowAndClosesThroughItsBinding() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
         await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
@@ -31,7 +31,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func renameAndDeleteFromThePreviewCloseItFirst() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         var initial = OfflineTabFeature.State()
         initial.savedFile.previewedDownload = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -57,7 +57,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func closingTheRenameSheetThroughItsBindingClearsTheItem() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         var initial = OfflineTabFeature.State()
         initial.savedFile.renameItem = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -67,17 +67,17 @@ struct OfflineTabPresentationTests {
 
     @Test
     func theDeleteTitlesNameTheFileOrCountTheSelection() {
-        let first = download("a.pdf")
-        let second = download("b.pdf")
+        let first = download(TestFile.aPDF)
+        let second = download(TestFile.bPDF)
         var state = OfflineTabFeature.State()
         state.downloads = [first, second]
         state.savedFile.deleteConfirmationItem = first
-        #expect(state.deleteConfirmationTitle == OfflineRemovalRequest.title(names: ["a.pdf"]))
+        #expect(state.deleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.aPDF]))
 
         state.selectedDownloadIDs = [second.id]
-        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: ["b.pdf"]))
+        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.bPDF]))
         state.selectedDownloadIDs = [first.id, second.id]
-        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: ["a.pdf", "b.pdf"]))
+        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.aPDF, TestFile.bPDF]))
     }
 
     @Test
@@ -102,7 +102,7 @@ struct OfflineTabPresentationTests {
     @Test
     func sharingHandsTheKeptAndSavedFilesToTheShareSheet() async {
         let kept = URL(fileURLWithPath: "\(TestPath.tmpDownloads)kept.pdf")
-        let saved = download("a.pdf")
+        let saved = download(TestFile.aPDF)
         var initial = OfflineTabFeature.State()
         initial.downloads = [saved]
         initial.isSelecting = true

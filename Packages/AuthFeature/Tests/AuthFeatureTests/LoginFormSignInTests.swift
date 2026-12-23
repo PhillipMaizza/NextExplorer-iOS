@@ -106,7 +106,7 @@ struct LoginFormSignInTests {
             LoginCase(
                 identifier: "  phillip@example.com  ",
                 password: TestAccount.password,
-                sentIdentifier: LoginFormConstants.phillipEmail,
+                sentIdentifier: TestAccount.email,
                 sentPassword: TestAccount.password
             ),
             LoginCase(
@@ -117,9 +117,9 @@ struct LoginFormSignInTests {
             ),
             // The reducer has no client side password check: the server decides what a valid password is.
             LoginCase(
-                identifier: LoginFormConstants.phillipEmail,
+                identifier: TestAccount.email,
                 password: TestValue.blank,
-                sentIdentifier: LoginFormConstants.phillipEmail,
+                sentIdentifier: TestAccount.email,
                 sentPassword: TestValue.blank
             ),
         ]
@@ -145,7 +145,7 @@ struct LoginFormSignInTests {
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: Support.user)
 
         #expect(calls.value == [LoginCall(
-            url: Support.serverURL,
+            url: TestHost.nextExplorerURLString,
             identifier: testCase.sentIdentifier,
             password: testCase.sentPassword
         )])
@@ -231,7 +231,7 @@ struct LoginFormSignInTests {
     func loginFailureShowsMessage(_ testCase: LoginFailureCase) async {
         let clock = TestClock()
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { [error = testCase.error] _, _, _ in throw error }
@@ -261,7 +261,7 @@ struct LoginFormSignInTests {
     func sessionCookieMissingDoesNotAutoDismiss() async {
         let clock = TestClock()
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { _, _, _ in throw AuthClientError.sessionCookieMissing }
@@ -289,7 +289,7 @@ struct LoginFormSignInTests {
 
     @Test("Continue during the hand off after a successful sign in sends nothing")
     func continueDuringTheHandOffIsIgnored() async {
-        var state = Support.credentialsState(identifier: LoginFormConstants.phillipEmail)
+        var state = Support.credentialsState(identifier: TestAccount.email)
         state.submitPhase = .success
         let store = Support.makeStore(state, clock: TestClock()) {
             $0.authClient.login = { _, _, _ in
@@ -308,7 +308,7 @@ struct LoginFormSignInTests {
         let startedCalls = LockIsolated(0)
         let completedCalls = LockIsolated<[Int]>([])
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { _, _, _ in

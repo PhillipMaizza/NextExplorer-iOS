@@ -13,13 +13,12 @@ import TestUtils
 @MainActor
 struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
     private enum Constants {
-        static let other = TestFolder.capitalOther
         static let nested = "Nested"
     }
 
     private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs)
     private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
-    private let other = BrowseFixtures.folder(Constants.other, in: TestFolder.docs)
+    private let other = BrowseFixtures.folder(TestFolder.capitalOther, in: TestFolder.docs)
     private let tripsPhoto = BrowseFixtures.file(SampleName.vacationJPG, in: TestPath.docsTrips)
     private let nested = BrowseFixtures.folder(Constants.nested, in: TestPath.docsTrips)
 

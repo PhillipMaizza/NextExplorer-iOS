@@ -19,7 +19,7 @@ private final class AdjustableNow: Sendable {
 }
 
 struct PinnedServerTrustTests {
-    private let origin = ClientCertificateOrigin(host: "nas.local", port: 8443)
+    private let origin = ClientCertificateOrigin(host: TestHost.nasLocal, port: 8443)
     private let url = URL(string: "https://nas.local:8443/api/features")!
     private let clock = AdjustableNow()
 
@@ -42,7 +42,7 @@ struct PinnedServerTrustTests {
         #expect(decision(store, SelfSignedCertificates.first) == .performDefaultHandling)
         let failure = try #require(store.recentFailure(for: url))
         #expect(try failure == .untrusted(presented(SelfSignedCertificates.first)))
-        #expect(failure.certificate.subject == "nas.local")
+        #expect(failure.certificate.subject == TestHost.nasLocal)
         #expect(failure.certificate.fingerprint.split(separator: ":").count == 32)
     }
 
@@ -67,7 +67,7 @@ struct PinnedServerTrustTests {
     func trustStaysWithItsOrigin() throws {
         let store = makeStore()
         try store.trust(presented(SelfSignedCertificates.first))
-        let elsewhere = ClientCertificateOrigin(host: "nas.local", port: 9443)
+        let elsewhere = ClientCertificateOrigin(host: TestHost.nasLocal, port: 9443)
         let disposition = PinnedServerTrustEvaluator(store: store)
             .decide(trust: SelfSignedCertificates.trust(SelfSignedCertificates.first), origin: elsewhere).0
         #expect(disposition == .performDefaultHandling)

@@ -13,9 +13,14 @@ import TestUtils
 struct OfflineUnpinManifestTests: OfflineDownloadsTestSupport {
     private let tripsPhoto = BrowseFixtures.file(SampleName.vacationJPG, in: TestPath.docsTrips)
 
-    @Test
-    func unpinningDropsTheRootFromTheManifest() async {
-        let offline = pinnedStore([TestPath.docsTrips, TestFolder.docs])
+    @Test("Unpinning drops only that root from the manifest", arguments: [
+        ([TestPath.docsTrips, TestFolder.docs], [TestFolder.docs]),
+        ([TestFolder.docs], [TestFolder.docs]),
+        ([TestPath.docsTrips], []),
+        ([], []),
+    ])
+    func unpinningDropsOnlyThatRoot(pinned: [String], remaining: [String]) async {
+        let offline = pinnedStore(pinned)
         let store = makeStore(
             freshState(),
             hold: BrowseHold(),
@@ -26,23 +31,7 @@ struct OfflineUnpinManifestTests: OfflineDownloadsTestSupport {
         await store.send(.unpinButtonTapped(path: TestPath.docsTrips))
         await store.receive(\.unpinFinished)
         await store.receive(\.delegate.runChanged)
-        #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
-    }
-
-    @Test
-    func unpinningAPathThatIsNotPinnedChangesNothing() async {
-        let offline = pinnedStore([TestFolder.docs])
-        let store = makeStore(
-            freshState(),
-            hold: BrowseHold(),
-            offline: offline,
-            browse: { _ in BrowseResult(items: [], access: BrowseTestSupport.fullAccess, path: "") }
-        )
-
-        await store.send(.unpinButtonTapped(path: TestPath.docsTrips))
-        await store.receive(\.unpinFinished)
-        await store.receive(\.delegate.runChanged)
-        #expect(offline.pinnedRoots().map(\.path) == [TestFolder.docs])
+        #expect(offline.pinnedRoots().map(\.path) == remaining)
     }
 
     @Test("Taking off a file inside a pinned folder leaves it out of the folder, which stays pinned")

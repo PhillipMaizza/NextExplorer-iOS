@@ -123,7 +123,7 @@ extension APITokensFeatureTests {
     @Test
     func renameStartsFromTheCurrentNameAndReplacesTheTokenInPlace() async {
         let renamed = APIToken(
-            id: APITokensFeatureConstants.id,
+            id: TestAPIToken.id,
             name: "weekly",
             scope: .read,
             createdAt: backup.createdAt
@@ -131,7 +131,7 @@ extension APITokensFeatureTests {
         let store = makeStore(tokens: [backup, nightly], rename: { renamed })
 
         await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
-            id: APITokensFeatureConstants.id,
+            id: TestAPIToken.id,
             name: "backup"
         ) }
         await store.send(.binding(.set(\.renameName, "  weekly "))) { $0.rename?.name = "  weekly " }
@@ -142,7 +142,7 @@ extension APITokensFeatureTests {
             $0.tokens = [renamed, nightly]
         }
 
-        #expect(renameCalls.value == [RenameCall(id: APITokensFeatureConstants.id, name: "weekly")])
+        #expect(renameCalls.value == [RenameCall(id: TestAPIToken.id, name: "weekly")])
     }
 
     @Test
@@ -158,7 +158,7 @@ extension APITokensFeatureTests {
         let store = makeStore()
 
         await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
-            id: APITokensFeatureConstants.id,
+            id: TestAPIToken.id,
             name: "backup"
         ) }
         await store.send(.binding(.set(\.renameName, "  "))) { $0.rename?.name = "  " }
@@ -175,7 +175,7 @@ extension APITokensFeatureTests {
         ) })
 
         await store.send(.renameButtonTapped(backup)) { $0.rename = .init(
-            id: APITokensFeatureConstants.id,
+            id: TestAPIToken.id,
             name: "backup"
         ) }
         await store.send(.binding(.set(\.renameName, "x"))) { $0.rename?.name = "x" }
@@ -192,7 +192,7 @@ extension APITokensFeatureTests {
     @Test
     func cancellingARenameClearsItAndTheError() async {
         let store = makeStore(initial: {
-            $0.rename = .init(id: APITokensFeatureConstants.id, name: "x")
+            $0.rename = .init(id: TestAPIToken.id, name: "x")
             $0.errorMessage = TestValue.outdated
         })
 
@@ -235,7 +235,7 @@ extension APITokensFeatureTests {
             $0.tokens = [nightly]
         }
 
-        #expect(revokeCalls.value == [APITokensFeatureConstants.id])
+        #expect(revokeCalls.value == [TestAPIToken.id])
     }
 
     @Test

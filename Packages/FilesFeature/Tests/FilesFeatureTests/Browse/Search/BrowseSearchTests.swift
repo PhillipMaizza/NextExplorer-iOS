@@ -12,8 +12,6 @@ import TestUtils
 @MainActor
 struct BrowseSearchTests {
     enum Constants {
-        static let reportTerm = TestValue.report
-        static let payslips = "Payslips"
         static let vacation2024 = "Vacation 2024"
         static let zeta = "zeta"
         static let zetas = "zetas"
@@ -68,7 +66,7 @@ struct BrowseSearchTests {
         let calls = LockIsolated(0)
         let store = BrowseFixtures.store(BrowseFixtures.state(
             title: TestFolder.files,
-            items: [BrowseFixtures.folder(Constants.payslips)]
+            items: [BrowseFixtures.folder(TestFolder.payslips)]
         )) {
             $0.continuousClock = clock
             $0.filesClient.search = { _, _, _, _ in
@@ -83,7 +81,7 @@ struct BrowseSearchTests {
         }
         await store.receiveSearchStart {
             $0.search.searchResults = [SearchResultItem(
-                name: Constants.payslips,
+                name: TestFolder.payslips,
                 path: "",
                 kind: SearchResultItem.directoryKind
             )]
@@ -131,7 +129,7 @@ struct BrowseSearchTests {
                 ),
                 SearchResultItem(
                     name: "Vacation Plans",
-                    path: FilesFeatureTestValue.workFolder,
+                    path: TestFolder.work,
                     kind: SearchResultItem.directoryKind
                 ),
             ]
@@ -270,7 +268,11 @@ struct BrowseSearchTests {
     @Test("Retyping before the debounce ends searches only for the latest text")
     func rapidRetypingOnlyDeliversResultsForTheLatestQuery() async {
         // Regression: cancelling the previous keystroke's debounced request must leave only the latest one.
-        let result = SearchResultItem(name: "vacation-2.jpg", path: TestFolder.trips, kind: SearchResultItem.fileKind)
+        let result = SearchResultItem(
+            name: TestSearch.deepHitName,
+            path: TestFolder.trips,
+            kind: SearchResultItem.fileKind
+        )
         let clock = TestClock()
         let queries = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [BrowseFixtures.file(SampleName.vacationJPG)])) {

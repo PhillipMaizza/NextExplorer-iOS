@@ -185,22 +185,6 @@ struct ChangePasswordFeatureTests {
         }
         await store.receive(.delegate(.passwordChanged))
         #expect(changeCalls.value == [ChangeCall(current: "old-pass", new: "the-new-one")])
-    }
-
-    @Test
-    func changeModeNeverReportsAnAddedPassword() async {
-        let store = makeStore(change: {})
-        await fillChange(store)
-
-        await store.send(.submitButtonTapped) { $0.phase = .submitting }
-        await store.receive(\.response.success) {
-            $0.currentPassword = ""
-            $0.newPassword = ""
-            $0.confirmPassword = ""
-            $0.phase = .succeeded
-        }
-        await store.receive(.delegate(.passwordChanged))
-        await store.finish()
         #expect(addCalls.value.isEmpty)
     }
 

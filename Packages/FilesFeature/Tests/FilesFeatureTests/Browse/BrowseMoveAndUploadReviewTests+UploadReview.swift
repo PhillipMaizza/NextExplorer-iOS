@@ -54,7 +54,7 @@ extension BrowseMoveAndUploadReviewTests {
             .enabled(if: !BrowseUploadsFeature.shouldUploadDirectlyIntoFolder)
         )
         func beginningUploadOpensTheReviewSheetAndStartsStaging() async {
-            let urls = [URL(fileURLWithPath: TestPath.tmpAPhoto), URL(fileURLWithPath: "/tmp/b.jpg")]
+            let urls = [URL(fileURLWithPath: TestPath.tmpAPhoto), URL(fileURLWithPath: TestPath.tmpBPhoto)]
             let first = picked(TestFile.aPhoto, id: UUID(0))
             let second = picked(TestFile.bPhoto, id: UUID(1))
             let store = BrowseFixtures.store(makeState()) {

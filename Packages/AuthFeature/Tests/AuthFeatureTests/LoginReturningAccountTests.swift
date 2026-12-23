@@ -38,7 +38,7 @@ struct LoginReturningAccountTests {
 
     @Test("Switch account asks for the account that was already added")
     func switchAccountNamesTheAddedAccount() async throws {
-        let added = try account(on: Support.serverURL)
+        let added = try account(on: TestHost.nextExplorerURLString)
         let clock = TestClock()
         let store = Support.makeStore(Support.credentialsState(), clock: clock)
         let message = L10n.Login.errorAccountAlreadyAdded(added.displayName)

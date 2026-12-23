@@ -35,7 +35,7 @@ extension UserDetailFeatureTests {
             $0.running = []
             $0.editDisplayName = "Joe"
             $0.editUsername = "joe"
-            $0.editEmail = "joe@example.com"
+            $0.editEmail = TestUser.joeEmail
             $0.volumes.userID = "3"
             $0.volumes.volumes = []
             $0.volumes.phase = .idle
@@ -44,12 +44,18 @@ extension UserDetailFeatureTests {
 
     @Test
     func aListAnswerNeverOverwritesTheForm() async {
-        let renamed = User(id: "2", username: "janet", email: "jane@example.com", displayName: "Jane", roles: [])
+        let renamed = User(
+            id: "2",
+            username: "janet",
+            email: TestUser.janeEmail,
+            displayName: TestUser.janeName,
+            roles: []
+        )
         let store = makeStore(makeState())
 
         await store.send(.listAnswered(user, otherUsers: [])) { $0.otherUsers = [] }
         await store.send(.listAnswered(renamed, otherUsers: [])) { $0.user = renamed }
-        #expect(store.state.editUsername == "jane")
+        #expect(store.state.editUsername == TestUser.jane)
         await store.send(.binding(.set(\.editDisplayName, "Draft"))) { $0.editDisplayName = "Draft" }
         await store.send(.listAnswered(user, otherUsers: [other])) {
             $0.user = user

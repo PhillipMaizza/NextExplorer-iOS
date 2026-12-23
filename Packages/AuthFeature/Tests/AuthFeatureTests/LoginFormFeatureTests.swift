@@ -191,7 +191,7 @@ struct LoginFormFeatureTests {
     func noAuthMethodsEnabled() async {
         let clock = TestClock()
         let noMethods = AuthStatus(localEnabled: false, oidcEnabled: false)
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in noMethods }
         }
 
@@ -209,7 +209,7 @@ struct LoginFormFeatureTests {
     @Test("A failed connection test keeps the unreachable message until the address changes")
     func connectionErrorStaysUntilTheAddressChanges() async {
         let clock = TestClock()
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in throw AuthClientError.network(TestFailure.offline) }
         }
 
@@ -226,8 +226,8 @@ struct LoginFormFeatureTests {
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
         await clock.advance(by: .seconds(60))
-        await store.send(.binding(.set(\.host, Support.host + "x"))) {
-            $0.host = Support.host + "x"
+        await store.send(.binding(.set(\.host, TestHost.nextExplorer + "x"))) {
+            $0.host = TestHost.nextExplorer + "x"
             $0.errorMessage = nil
             $0.invalidFieldsScope = nil
             $0.errorReveal = .hidden

@@ -13,7 +13,6 @@ import TestUtils
 struct TrashFeatureTests {
     enum Constants {
         static let retentionDays = 30
-        static let destination = TestPath.filesRestored
     }
 
     let report = TrashItem(id: "t1", name: SampleName.reportPDF, openPath: "personal/Reports", shareCount: 2)
@@ -190,7 +189,7 @@ struct TrashFeatureTests {
                         key: "t1",
                         status: .restored,
                         name: SampleName.reportPDF,
-                        restoredName: "report (1).pdf",
+                        restoredName: TestFile.numberedReportPDF,
                         isRenamed: true,
                         sharesRestored: 2
                     ),
@@ -212,7 +211,7 @@ struct TrashFeatureTests {
             $0.restore.notice = TrashNotice(
                 title: L10n.Trash.restored(1),
                 reason: [
-                    L10n.Trash.renamed(SampleName.reportPDF, "report (1).pdf"),
+                    L10n.Trash.renamed(SampleName.reportPDF, TestFile.numberedReportPDF),
                     L10n.Trash.sharesRestored(2),
                 ]
                 .joined(separator: "\n"),
@@ -238,7 +237,7 @@ struct TrashFeatureTests {
     func restoreTo() async {
         let store = store(loadedState([notes])) {
             $0.filesClient.restoreTrash = { _, _, destination, _, _ in
-                #expect(destination == Constants.destination)
+                #expect(destination == TestPath.filesRestored)
                 return TrashActionResult(items: [.init(
                     key: "t3",
                     status: .destinationForbidden,
@@ -256,12 +255,12 @@ struct TrashFeatureTests {
                 restoringFrom: ""
             )
         }
-        await store
-            .send(.restore(.destinationPicker(.presented(.delegate(.confirmed(destination: Constants.destination)))))) {
-                $0.restore.destinationPicker = nil
-                $0.restore.awaitingDestination = nil
-                $0.restore.phase = .toFolder(progress: nil)
-            }
+        let confirmed = DestinationPickerFeature.Action.delegate(.confirmed(destination: TestPath.filesRestored))
+        await store.send(.restore(.destinationPicker(.presented(confirmed)))) {
+            $0.restore.destinationPicker = nil
+            $0.restore.awaitingDestination = nil
+            $0.restore.phase = .toFolder(progress: nil)
+        }
         await store.receive(\.restore.response.success) {
             $0.restore.phase = .idle
             $0.restore.notice = TrashNotice(
@@ -292,12 +291,12 @@ struct TrashFeatureTests {
             $0.filesClient.fetchTrash = { _ in Self.listing([notes]) }
         }
 
-        await store
-            .send(.restore(.destinationPicker(.presented(.delegate(.confirmed(destination: Constants.destination)))))) {
-                $0.restore.destinationPicker = nil
-                $0.restore.awaitingDestination = nil
-                $0.restore.phase = .toFolder(progress: nil)
-            }
+        let confirmed = DestinationPickerFeature.Action.delegate(.confirmed(destination: TestPath.filesRestored))
+        await store.send(.restore(.destinationPicker(.presented(confirmed)))) {
+            $0.restore.destinationPicker = nil
+            $0.restore.awaitingDestination = nil
+            $0.restore.phase = .toFolder(progress: nil)
+        }
         await store.send(.restore(.cancelButtonTapped)) {
             $0.restore.phase = .idle
         }

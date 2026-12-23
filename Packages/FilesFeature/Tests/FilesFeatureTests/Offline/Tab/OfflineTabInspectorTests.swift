@@ -41,7 +41,7 @@ struct OfflineTabInspectorTests {
         let kept = URL(fileURLWithPath: "/kept/a.jpg")
         let row = pinnedFile
         let store = TestStore(initialState: inspectedState(row)) { OfflineTabFeature() } withDependencies: {
-            $0.offlineFileStore.localURLIgnoringStaleness = { $0.name == "a.jpg" ? kept : nil }
+            $0.offlineFileStore.localURLIgnoringStaleness = { $0.name == TestFile.aPhoto ? kept : nil }
         }
 
         #expect(store.state.inspectedLocalFileURL == nil)
@@ -107,7 +107,7 @@ struct OfflineTabInspectorTests {
     func theKeptCopyLookupAsksTheStoreItWasMadeWith() {
         let kept = URL(fileURLWithPath: "/kept/a.jpg")
         let state = withDependencies {
-            $0.offlineFileStore.localURLIgnoringStaleness = { $0.name == "a.jpg" ? kept : nil }
+            $0.offlineFileStore.localURLIgnoringStaleness = { $0.name == TestFile.aPhoto ? kept : nil }
         } operation: {
             OfflineTabFeature.State()
         }
