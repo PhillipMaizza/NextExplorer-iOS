@@ -16,7 +16,6 @@
         let account: String
         let store: StoreOf<VersionsFeature>
 
-        @State private var phase: DataPhase = .loading
         @Environment(\.screen) private var screen
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
@@ -42,7 +41,7 @@
                 .fullScreenCover(item: .presented(store.viewedVersion) { store.send(.viewedVersionClosed) }) {
                     viewedPage($0)
                 }
-                .task(id: item.id) { await load() }
+                .task(id: item.id) { await store.send(loadRequest).finish() }
         }
 
         private var notice: DSToastMessage? {
@@ -64,18 +63,20 @@
 
         @ViewBuilder
         private var content: some View {
-            if let history = store.state.history(for: item), history.rights.canSee {
-                list(history)
-            } else if let failure = phase.errorMessage {
-                EmptyStateView(icon: IconKit.error, message: failure) {
-                    Task { await load() }
+            if let history = store.state.history(for: item) {
+                if history.rights.canSee {
+                    list(history)
+                } else {
+                    EmptyStateView(icon: IconKit.versions, message: L10n.FileInfo.versionsNone)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                }
+            } else if store.failedLoads.contains(item.id) {
+                EmptyStateView(icon: IconKit.error, message: L10n.FileInfo.versionsLoadFailed) {
+                    store.send(loadRequest)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-            } else if phase == .loading {
-                DSSpinner()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                EmptyStateView(icon: IconKit.versions, message: L10n.FileInfo.versionsNone)
+                DSSpinner()
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -110,7 +111,7 @@
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .refreshable { await load() }
+            .refreshable { await store.send(loadRequest).finish() }
         }
 
         private func row(_ version: FileVersion, rights: FileVersionHistory.Rights) -> some View {
@@ -153,11 +154,8 @@
             }
         }
 
-        private func load() async {
-            phase = .loading
-            await store.send(.loadRequested(item: item, serverURL: serverURL, account: account)).finish()
-            guard !Task.isCancelled else { return }
-            phase = store.state.history(for: item) == nil ? .failed(L10n.FileInfo.versionsLoadFailed) : .loaded
+        private var loadRequest: VersionsFeature.Action {
+            .loadRequested(item: item, serverURL: serverURL, account: account)
         }
 
         static func days(_ versions: [FileVersion]) -> [(day: Date, versions: [FileVersion])] {
