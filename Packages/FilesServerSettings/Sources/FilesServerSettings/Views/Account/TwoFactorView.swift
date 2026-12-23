@@ -128,16 +128,18 @@ public struct TwoFactorView: View {
     private func onSection(recoveryCodesLeft: Int) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             let isLow = recoveryCodesLeft <= Metrics.lowRecoveryCodes
-            DSNote(
-                isLow ? L10n.TwoFactor.navigationTitle : L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
-                kind: .success,
-                title: L10n.TwoFactor.onTitle
-            )
             if isLow {
+                DSNote(L10n.TwoFactor.onTitle, kind: .success)
                 DSNote(
                     L10n.TwoFactor.lowCodesHint,
                     kind: .warning,
                     title: L10n.TwoFactor.lowCodes(recoveryCodesLeft)
+                )
+            } else {
+                DSNote(
+                    L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft),
+                    kind: .success,
+                    title: L10n.TwoFactor.onTitle
                 )
             }
             if let prompt = store.passwordPrompt {
