@@ -57,6 +57,7 @@ public struct FileRowView: View {
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
     @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
     @AppStorage(AppStorageKeys.showFilenameExtensions) private var shouldShowFilenameExtensions = true
+    private let isIconDimmed: Bool
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.areSelectionIndicatorsShown) private var areSelectionIndicatorsShown
 
@@ -84,8 +85,10 @@ public struct FileRowView: View {
         isAvailableOffline: Bool = false,
         dateModified: Date? = nil,
         size: Int64? = nil,
-        shouldWrapText: Bool = false
+        shouldWrapText: Bool = false,
+        isIconDimmed: Bool = false
     ) {
+        self.isIconDimmed = isIconDimmed
         self.shouldWrapText = shouldWrapText
         self.name = name
         self.isDirectory = isDirectory
@@ -123,6 +126,7 @@ public struct FileRowView: View {
         folderSize: Int64? = nil
     ) {
         name = item.name
+        isIconDimmed = false
         self.isAvailableOffline = isAvailableOffline
         self.isLaunchFolder = isLaunchFolder
         isDirectory = item.isDirectory
@@ -192,34 +196,36 @@ public struct FileRowView: View {
     public var body: some View {
         HStack(spacing: .space12) {
             leadingIcon
-                .opacity(isHidden ? .opacityHalf : Constants.fullOpacity)
+                .opacity(isHidden || isIconDimmed ? .opacityHalf : Constants.fullOpacity)
                 .previewMatchedSource(matchedSource)
 
             VStack(alignment: .leading, spacing: .space2) {
                 HStack(spacing: Constants.badgeSpacing) {
                     Text(displayName)
-                        .type(.body2(.semibold), style: isHidden ? .tertiary : .primaryOnSurface)
+                        .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
+                        .type(.body2(.semibold), style: .primaryOnSurface)
                         .lineLimit(shouldWrapText ? nil : Constants.nameLineLimit)
                         .truncationMode(.middle)
                     FileRowBadges(
                         isLaunchFolder: isLaunchFolder,
-                        isAvailableOffline: isAvailableOffline,
                         isFavorite: isFavorite
                     )
+                    if isAvailableOffline, subtitle == nil {
+                        OfflineRowBadge()
+                    }
                 }
                 if let subtitle {
-                    if let wrappedSubtitle {
-                        ViewThatFits(in: .horizontal) {
-                            subtitleText(subtitle, lineLimit: 1)
-                            subtitleText(wrappedSubtitle, lineLimit: Constants.nameLineLimit)
-                        }
-                    } else {
-                        subtitleText(subtitle, lineLimit: shouldWrapText ? nil : 1)
-                    }
+                    FileRowSubtitle(
+                        text: subtitle,
+                        wrapped: wrappedSubtitle,
+                        warning: subtitleWarning,
+                        isAvailableOffline: isAvailableOffline,
+                        shouldWrapText: shouldWrapText
+                    )
                 }
                 if let lineLabel {
                     Text(lineLabel)
-                        .type(.body3(.semibold), style: isHidden ? .tertiary : .secondary)
+                        .type(.body3(.semibold), style: .secondary)
                         .lineLimit(1)
                 }
             }
@@ -253,20 +259,6 @@ public struct FileRowView: View {
             DSMotion.pop,
             value: isLaunchFolder
         )
-    }
-
-    private func marked(_ text: String) -> AttributedString {
-        guard let subtitleWarning else { return AttributedString(text) }
-        var warning = AttributedString(subtitleWarning)
-        warning.foregroundColor = Color.negativeText
-        return AttributedString(text + InspectorMetrics.separator) + warning
-    }
-
-    private func subtitleText(_ text: String, lineLimit: Int?) -> some View {
-        Text(marked(text))
-            .type(.body3(.regular), style: isHidden ? .tertiary : .secondary)
-            .lineLimit(lineLimit)
-            .lineSpacing(shouldWrapText ? .space4 : 0)
     }
 
     @ViewBuilder

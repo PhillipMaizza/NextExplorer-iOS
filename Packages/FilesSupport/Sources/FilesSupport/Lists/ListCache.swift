@@ -13,6 +13,10 @@ public enum CachedListSource: Equatable, Sendable {
 /// `BrowseContentView` already uses.
 @MainActor
 public enum OfflineRelativeTime {
+    private enum Constants {
+        static let smallestStep: TimeInterval = 60
+    }
+
     private static let formatter: RelativeDateTimeFormatter = {
         let formatter = RelativeDateTimeFormatter()
         formatter.unitsStyle = .full
@@ -26,7 +30,7 @@ public enum OfflineRelativeTime {
     }()
 
     public static func string(from date: Date) -> String {
-        formatter.localizedString(for: date, relativeTo: Date())
+        formatter.localizedString(for: min(date, .now.addingTimeInterval(-Constants.smallestStep)), relativeTo: .now)
     }
 
     public static func shortString(from date: Date) -> String {

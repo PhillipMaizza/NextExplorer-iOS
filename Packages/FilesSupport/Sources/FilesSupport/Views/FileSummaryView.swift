@@ -19,6 +19,7 @@ private enum Constants {
 /// gallery's archive page use it.
 public struct FileSummaryView<Action: View>: View {
     let item: FileItem
+    var caption: String?
     var message: String?
     var messageKind: DSNote.Kind
     var messageAction: (title: String, run: () -> Void)?
@@ -28,6 +29,7 @@ public struct FileSummaryView<Action: View>: View {
 
     public init(
         item: FileItem,
+        caption: String? = nil,
         message: String? = nil,
         messageKind: DSNote.Kind = .error,
         messageAction: (title: String, run: () -> Void)? = nil,
@@ -35,6 +37,7 @@ public struct FileSummaryView<Action: View>: View {
         @ViewBuilder action: @escaping () -> Action
     ) {
         self.item = item
+        self.caption = caption
         self.message = message
         self.messageKind = messageKind
         self.messageAction = messageAction
@@ -56,6 +59,7 @@ public struct FileSummaryView<Action: View>: View {
                 maxPixelDimension: Constants.artworkSize * 3
             )
             .frame(maxWidth: Constants.artworkSize, maxHeight: Constants.artworkSize)
+            .fixedSize(horizontal: false, vertical: true)
             .clipShape(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
         } else {
             FileTypeIcon(kind: item.kind)
@@ -83,6 +87,11 @@ public struct FileSummaryView<Action: View>: View {
                         .joined(separator: InspectorMetrics.separator)
                 )
                 .type(.body2(.regular), style: .secondary)
+                if let caption {
+                    Text(caption)
+                        .type(.body2(.regular), style: .secondary)
+                        .multilineTextAlignment(.center)
+                }
             }
 
             if let message {

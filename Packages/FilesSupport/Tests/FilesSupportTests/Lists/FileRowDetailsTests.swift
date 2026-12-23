@@ -5,7 +5,7 @@ struct FileRowDetailsTests {
     @Test("Size and date share a line, or take one each")
     func bothValues() {
         let details = FileRowDetails(size: "48 MB", date: "22 Dec")
-        #expect(details.onOneLine == "48 MB • 22 Dec")
+        #expect(details.onOneLine == "48 MB\u{00A0}· 22 Dec")
         #expect(details.onTwoLines == "48 MB\n22 Dec")
     }
 

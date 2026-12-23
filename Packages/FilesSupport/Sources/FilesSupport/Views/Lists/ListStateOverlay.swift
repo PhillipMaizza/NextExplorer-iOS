@@ -24,6 +24,10 @@ public enum ListPhase: Equatable, Sendable {
         self != .empty
     }
 
+    public var showsSearch: Bool {
+        self != .empty && self != .error
+    }
+
     /// The one screen state precedence every listing tab shares: a first load error wins, then
     /// the skeleton until the first response lands, then the empty state, then a search that
     /// matched nothing, else the list. Callers pass the four predicates their store derives, so
@@ -64,6 +68,7 @@ public struct ListStateOverlay: View {
         guide: ListGuide? = nil,
         failureDetails: FailureDetails = .hidden,
         onFailureDetailsTapped: @escaping () -> Void = {},
+        onClearSearch: (() -> Void)? = nil,
         onRetry: @escaping () -> Void
     ) {
         self.phase = phase
@@ -75,6 +80,7 @@ public struct ListStateOverlay: View {
         self.guide = guide
         self.failureDetails = failureDetails
         self.onFailureDetailsTapped = onFailureDetailsTapped
+        self.onClearSearch = onClearSearch
         self.onRetry = onRetry
     }
 
@@ -88,6 +94,7 @@ public struct ListStateOverlay: View {
     var guide: ListGuide?
     let failureDetails: FailureDetails
     let onFailureDetailsTapped: () -> Void
+    let onClearSearch: (() -> Void)?
     let onRetry: () -> Void
 
     public var body: some View {
@@ -106,7 +113,7 @@ public struct ListStateOverlay: View {
             emptyState
                 .shown(phase == .empty)
 
-            EmptyStateView(icon: IconKit.search, message: noResultsMessage)
+            SearchMissGuide(message: noResultsMessage, onClear: onClearSearch)
                 .shown(phase == .noResults)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

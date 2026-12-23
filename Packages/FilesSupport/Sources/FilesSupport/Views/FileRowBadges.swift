@@ -4,7 +4,6 @@ import SwiftUI
 
 struct FileRowBadges: View {
     let isLaunchFolder: Bool
-    let isAvailableOffline: Bool
     let isFavorite: Bool
 
     var body: some View {
@@ -17,18 +16,6 @@ struct FileRowBadges: View {
                 .symbolEffect(.bounce, value: isLaunchFolder)
                 .transition(.scale.combined(with: .opacity))
                 .accessibilityLabel(L10n.Settings.rowOpensAtLaunch)
-        }
-
-        if isAvailableOffline {
-            IconKit.downloadFill
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(Color.tertiaryDS)
-                .opacity(.opacityHalf)
-                .frame(width: .iconXSmall, height: .iconXSmall)
-                .symbolEffect(.bounce, value: isAvailableOffline)
-                .transition(.scale.combined(with: .opacity))
-                .accessibilityLabel(L10n.Offline.badgeAvailable)
         }
 
         if isFavorite {
@@ -44,9 +31,22 @@ struct FileRowBadges: View {
     }
 }
 
+struct OfflineRowBadge: View {
+    var body: some View {
+        IconKit.downloadFill
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(Color.secondaryDS)
+            .frame(width: .iconXSmall, height: .iconXSmall)
+            .transition(.scale.combined(with: .opacity))
+            .accessibilityLabel(L10n.Offline.badgeAvailable)
+    }
+}
+
 #Preview {
     HStack {
-        FileRowBadges(isLaunchFolder: true, isAvailableOffline: true, isFavorite: true)
+        FileRowBadges(isLaunchFolder: true, isFavorite: true)
+        OfflineRowBadge()
     }
     .padding()
 }

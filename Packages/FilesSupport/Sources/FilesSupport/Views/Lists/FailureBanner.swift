@@ -54,14 +54,31 @@ public struct SavedCopyBanner: View {
     var inset: CGFloat = PaneInset.sectionHeader
     let onRetry: () -> Void
     @Environment(\.deviceNetwork) private var network
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var title: String {
+        ListingFailedVariant(reason, network: network).title
+    }
+
+    private var detail: String {
+        L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt))
+    }
 
     public var body: some View {
-        FailureBanner(
-            title: ListingFailedVariant(reason, network: network).title,
-            detail: L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)),
-            inset: inset,
-            onRetry: onRetry
-        )
+        Group {
+            if isRegularLayout {
+                FailureBanner(title: title, detail: detail, inset: inset, onRetry: onRetry)
+            } else {
+                DSNote(
+                    detail,
+                    kind: .warning,
+                    title: title,
+                    actionTitle: L10n.Common.retry,
+                    actionStyle: .link,
+                    action: onRetry
+                )
+            }
+        }
         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.savedCopyBanner)
     }
 }

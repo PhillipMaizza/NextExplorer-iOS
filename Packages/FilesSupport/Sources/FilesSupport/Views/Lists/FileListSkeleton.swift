@@ -1,4 +1,5 @@
 import DesignSystem
+import Localization
 import SwiftUI
 
 public struct SkeletonEntry: Hashable, Sendable {
@@ -30,7 +31,7 @@ public struct SkeletonFileRows: View {
     let entries: [SkeletonEntry]
 
     public var body: some View {
-        ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+        ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
             FileRowView(
                 name: entry.name,
                 isDirectory: entry.isDirectory,
@@ -39,6 +40,7 @@ public struct SkeletonFileRows: View {
             )
             .redacted(reason: .placeholder)
             .shimmering()
+            .spokenAsLoading(isFirst: index == 0)
             .listRowBackground(Color.backgroundSecondary)
         }
     }
@@ -52,12 +54,22 @@ public struct SkeletonGridCells: View {
     let entries: [SkeletonEntry]
 
     public var body: some View {
-        ForEach(Array(entries.enumerated()), id: \.offset) { _, entry in
+        ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
             GridCellView(name: entry.name, isDirectory: entry.isDirectory, kind: entry.isDirectory ? nil : "")
                 .dsGridTile()
                 .redacted(reason: .placeholder)
                 .shimmering()
+                .spokenAsLoading(isFirst: index == 0)
         }
+    }
+}
+
+extension View {
+    func spokenAsLoading(isFirst: Bool = true) -> some View {
+        accessibilityElement(children: .ignore)
+            .accessibilityLabel(L10n.Common.loading)
+            .accessibilityAddTraits(.updatesFrequently)
+            .accessibilityHidden(!isFirst)
     }
 }
 

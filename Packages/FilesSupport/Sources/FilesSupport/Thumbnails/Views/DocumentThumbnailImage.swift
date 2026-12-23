@@ -11,7 +11,7 @@ private enum Constants {
     static let cornerRadius: CGFloat = .size4
     /// The reveal when a render lands: the page springs up from a slight shrink while the
     /// type icon fades out under it.
-    static let revealAnimation: Animation = DSMotion.pop
+    @MainActor static var revealAnimation: Animation { DSMotion.pop }
     static let revealInitialScale: CGFloat = 0.86
 }
 

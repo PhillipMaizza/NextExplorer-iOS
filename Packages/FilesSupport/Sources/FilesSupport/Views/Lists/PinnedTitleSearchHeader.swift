@@ -43,7 +43,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
     /// already on screen still says a newer answer is coming.
     var isSearchPending: Bool = false
     var inspector: InspectorToggle?
-    var titleBadge: TitleBadge?
+    var titleBadges: [TitleBadge]
     /// Rendered below the search field, e.g. a search scope segmented control plus type filter
     /// chips while searching.
     @ViewBuilder var accessory: () -> Accessory
@@ -61,7 +61,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         shouldFadeIntoContent: Bool = true,
         isSearchPending: Bool = false,
         inspector: InspectorToggle? = nil,
-        titleBadge: TitleBadge? = nil,
+        titleBadges: [TitleBadge] = [],
         @ViewBuilder accessory: @escaping () -> Accessory
     ) {
         self.title = title
@@ -76,7 +76,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         self.shouldFadeIntoContent = shouldFadeIntoContent
         self.isSearchPending = isSearchPending
         self.inspector = inspector
-        self.titleBadge = titleBadge
+        self.titleBadges = titleBadges
         self.accessory = accessory
     }
 
@@ -157,8 +157,8 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
                 #endif
                     .truncationMode(.tail)
                     .accessibilityAddTraits(.isHeader)
-                if let titleBadge, selectionTitle == nil {
-                    TitleBadgeButton(badge: titleBadge)
+                if selectionTitle == nil {
+                    ForEach(titleBadges, id: \.label, content: TitleBadgeButton.init)
                 }
                 Spacer(minLength: 0)
             }

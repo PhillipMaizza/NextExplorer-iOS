@@ -104,8 +104,6 @@
                     miniGrid(columns: size.columnCount, isSelected: isSelected)
                     Text(size.title)
                         .type(.body3(.semibold), style: isSelected ? .link : .primaryOnSurface)
-                    Text(L10n.Grid.perRow(size.columnCount))
-                        .type(.caption(.regular), style: .secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Constants.cardPadding)

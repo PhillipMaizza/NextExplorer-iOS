@@ -48,7 +48,7 @@ public struct BrowseSkeletonView: View {
             .clipped()
             .backgroundGradient()
             .allowsHitTesting(false)
-            .accessibilityHidden(true)
+            .spokenAsLoading()
     }
 
     /// `.redacted` + `.shimmering()` is applied per row/cell, not to the whole container:

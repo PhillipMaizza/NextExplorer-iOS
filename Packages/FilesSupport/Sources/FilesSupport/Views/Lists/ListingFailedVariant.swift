@@ -1,0 +1,69 @@
+import CoreModels
+import DesignSystem
+import Localization
+import SwiftUI
+
+enum ListingFailedVariant {
+    case offline, unreachable, serverProblem, noAccess, folderMissing, other
+
+    init(_ reason: LoadFailure, network: DeviceNetwork) {
+        switch reason {
+        case .unreachable: self = network == .disconnected ? .offline : .unreachable
+        case .serverProblem: self = .serverProblem
+        case .noAccess: self = .noAccess
+        case .other: self = .other
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .offline: IconKit.availableOffline
+        case .noAccess: IconKit.lock
+        case .folderMissing: IconKit.folder
+        case .unreachable, .serverProblem, .other: IconKit.error
+        }
+    }
+
+    var tone: EmptyGuideTile.Tone {
+        .negative
+    }
+
+    var title: String {
+        switch self {
+        case .offline: L10n.EmptyGuide.listFailedOfflineTitle
+        case .unreachable: L10n.EmptyGuide.listFailedTitle
+        case .serverProblem: L10n.EmptyGuide.serverProblemTitle
+        case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
+        case .folderMissing: L10n.EmptyGuide.folderMissingTitle
+        case .other: L10n.EmptyGuide.listFailedOtherTitle
+        }
+    }
+
+    var body: String {
+        switch self {
+        case .offline: L10n.EmptyGuide.listFailedOfflineBody
+        case .unreachable: L10n.EmptyGuide.listFailedChecks
+        case .serverProblem: L10n.EmptyGuide.listFailedServerBody
+        case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
+        case .folderMissing: L10n.EmptyGuide.folderMissingBody
+        case .other: L10n.EmptyGuide.listFailedOtherBody
+        }
+    }
+
+    func checks(serverHost: String?) -> [String] {
+        [L10n.EmptyGuide.listFailedNetwork, L10n.EmptyGuide.listFailedVPN]
+            + (serverHost.map { [L10n.EmptyGuide.listFailedServer($0)] } ?? [])
+    }
+
+    var hasChecks: Bool {
+        self == .unreachable
+    }
+
+    var needsGoingBack: Bool {
+        self == .folderMissing || self == .noAccess
+    }
+
+    var shouldOfferOffline: Bool {
+        self == .offline || self == .unreachable || self == .serverProblem
+    }
+}
