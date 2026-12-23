@@ -167,7 +167,7 @@ struct LoginDiagnosticsSheet: View {
             } footer: {
                 DSSheetFooter {
                     VStack(spacing: .space12) {
-                        ShareLink(item: text) { Text(L10n.Common.share) }
+                        ShareLink(item: text) { DSButtonLabel(L10n.Common.share, icon: IconKit.share) }
                             .buttonStyle(.ds(.primary, width: .full))
                         Button {
                             PlatformPasteboard.copy(text)
