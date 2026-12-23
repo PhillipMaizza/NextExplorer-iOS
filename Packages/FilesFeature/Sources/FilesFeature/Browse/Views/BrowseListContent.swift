@@ -28,7 +28,7 @@ struct BrowseListContent<Menu: View>: View {
                         PersonalSpaceRow { store.send(.personalSpaceButtonTapped) }
                             .listRowBackground(Color.backgroundSecondary)
                     } header: {
-                        BrowseRootSectionHeader(title: L10n.Browse.sectionPersonal)
+                        BrowseRootSectionHeader(title: L10n.Browse.sectionPersonal).listTitleEdge()
                     }
                 }
                 if store.isSearching {
@@ -40,7 +40,7 @@ struct BrowseListContent<Menu: View>: View {
                                 BrowseSearchResultRows(store: store, results: lane.rows, source: source)
                             } header: {
                                 if !isFailureBannerShown {
-                                    BrowseSearchLaneHeader(lane: lane)
+                                    BrowseSearchLaneHeader(lane: lane).listTitleEdge()
                                 }
                             }
                         }
@@ -49,14 +49,14 @@ struct BrowseListContent<Menu: View>: View {
                             BrowseSearchResultRows(store: store, results: sections.onDevice, source: source)
                         } header: {
                             if !isFailureBannerShown {
-                                BrowseRootSectionHeader(title: L10n.Search.onDevice)
+                                BrowseRootSectionHeader(title: L10n.Search.onDevice).listTitleEdge()
                             }
                         }
                         if !sections.remote.isEmpty {
                             Section {
                                 BrowseSearchResultRows(store: store, results: sections.remote, source: source)
                             } header: {
-                                BrowseRootSectionHeader(title: L10n.Search.remote)
+                                BrowseRootSectionHeader(title: L10n.Search.remote).listTitleEdge()
                             }
                         }
                     } else {
@@ -67,7 +67,7 @@ struct BrowseListContent<Menu: View>: View {
                         BrowseFolderRows(store: store, source: source, onTap: onTap, menu: menu)
                     } header: {
                         if store.shouldShowPersonalSpace {
-                            BrowseRootSectionHeader(title: L10n.Browse.locations)
+                            BrowseRootSectionHeader(title: L10n.Browse.locations).listTitleEdge()
                         }
                     }
                 }
