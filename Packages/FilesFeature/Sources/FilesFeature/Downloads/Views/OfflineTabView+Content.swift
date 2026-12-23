@@ -52,7 +52,7 @@ extension OfflineTabView {
                     )
                 }
                 if isShowingPinned, !store.downloads.isEmpty {
-                    Section { downloadRows } header: { DSFieldLabel(L10n.Offline.sectionSavedEarlier) }
+                    Section { downloadRows } header: { DSFieldLabel(L10n.Offline.sectionSavedEarlier).listTitleEdge() }
                 } else {
                     downloadRows
                 }

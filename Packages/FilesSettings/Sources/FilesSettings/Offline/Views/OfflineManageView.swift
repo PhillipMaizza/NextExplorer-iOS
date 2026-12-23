@@ -41,6 +41,7 @@ struct OfflineManageView: View {
                     } footer: {
                         Text(L10n.Offline.available(FileSizeFormat.string(store.totalBytes)))
                             .type(.body3(.regular), style: .tertiary)
+                            .listFooterEdge()
                     }
                     .listRowBackground(Color.backgroundSecondary)
                 }

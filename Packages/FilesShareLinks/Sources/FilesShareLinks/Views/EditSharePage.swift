@@ -131,7 +131,7 @@
                     peopleRow
                 }
             } header: {
-                ShareSectionLabel(L10n.CreateShare.sectionWhoCanAccess)
+                DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()
             }
         }
 
@@ -181,7 +181,7 @@
                         permissions: $store.permissions.sending(\.permissionsChanged)
                     )
                 } header: {
-                    ShareSectionLabel(L10n.CreateShare.peopleCan)
+                    DSFieldLabel(L10n.CreateShare.peopleCan).listTitleEdge()
                 }
                 Section {
                     ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
@@ -210,7 +210,7 @@
                     .onSubmit { store.send(.saveButtonTapped) }
                 }
             } header: {
-                ShareSectionLabel(L10n.Common.password)
+                DSFieldLabel(L10n.Common.password).listTitleEdge()
             }
         }
     }

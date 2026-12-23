@@ -137,6 +137,7 @@ struct GeneralSettingsSection: View {
                 if !filter.isActive {
                     Text(L10n.Settings.toggleOpenInOnlyOfficeFooter)
                         .type(.body3(.regular), style: .tertiary)
+                        .listFooterEdge()
                 }
             }
             .listRowBackground(Color.backgroundSecondary)
@@ -295,6 +296,7 @@ struct StorageSettingsSection: View {
                 if !filter.isActive {
                     Text(Platform.isMac ? L10n.Settings.storageFootnoteMac : L10n.Settings.storageFootnote)
                         .type(.body3(.regular), style: .tertiary)
+                        .listFooterEdge()
                 }
             }
             .listRowBackground(Color.backgroundSecondary)

@@ -31,7 +31,9 @@ struct FoldersSettingsSection: View {
                 }
                 .navigationLinkIndicatorVisibility(.hidden)
             } footer: {
-                Text(L10n.Settings.defaultSortFooter).type(.body3(.regular), style: .secondary)
+                Text(L10n.Settings.defaultSortFooter)
+                    .type(.body3(.regular), style: .secondary)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -56,6 +58,7 @@ struct FoldersSettingsSection: View {
             } footer: {
                 Text(L10n.Settings.launchFolderFooter(store.user.username))
                     .type(.body3(.regular), style: .secondary)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -67,6 +70,7 @@ private struct FoldersSectionHeader: View {
 
     var body: some View {
         DSFieldLabel(title)
+            .listTitleEdge()
             .accessibilityAddTraits(.isHeader)
     }
 }

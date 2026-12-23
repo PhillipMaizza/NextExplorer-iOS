@@ -122,6 +122,7 @@ struct SettingsSectionHeader: View {
     var body: some View {
         if !isSettingsSubpage {
             DSFieldLabel(title)
+                .listTitleEdge()
                 .accessibilityAddTraits(.isHeader)
         }
     }

@@ -11,6 +11,7 @@ struct BrowseRootSectionHeader: View {
     var body: some View {
         DSFieldLabel(title)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .listTitleEdge()
             .accessibilityAddTraits(.isHeader)
     }
 }

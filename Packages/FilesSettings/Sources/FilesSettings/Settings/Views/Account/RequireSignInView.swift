@@ -23,6 +23,7 @@ struct RequireSignInView: View {
             } footer: {
                 Text(L10n.RequireSignIn.footer)
                     .type(.body3(.regular), style: .tertiary)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
 
@@ -47,6 +48,7 @@ struct RequireSignInView: View {
                 } footer: {
                     Text(L10n.RequireSignIn.keepOfflineFilesFooter)
                         .type(.body3(.regular), style: .tertiary)
+                        .listFooterEdge()
                 }
                 .listRowBackground(Color.backgroundSecondary)
             }

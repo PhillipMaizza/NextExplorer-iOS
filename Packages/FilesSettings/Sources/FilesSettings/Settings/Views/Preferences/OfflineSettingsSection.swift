@@ -105,6 +105,7 @@ struct OfflineSettingsSection: View {
                         Text(L10n.Offline.tunnelSpeedNote)
                     }
                     .type(.body3(.regular), style: .tertiary)
+                    .listFooterEdge()
                 }
             }
             .listRowBackground(Color.backgroundSecondary)

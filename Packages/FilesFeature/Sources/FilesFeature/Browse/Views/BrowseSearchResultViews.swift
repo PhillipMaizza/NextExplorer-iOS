@@ -202,5 +202,6 @@ struct BrowseSearchLaneHeader: View {
                     .buttonStyle(.borderless)
             }
         }
+        .listTitleEdge()
     }
 }

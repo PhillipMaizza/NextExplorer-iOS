@@ -171,7 +171,7 @@ public struct DestinationPickerView: View {
                             }
                         } header: {
                             if let title = store.phoneFoldersTitle {
-                                DSFieldLabel(title)
+                                DSFieldLabel(title).listTitleEdge()
                             }
                         }
                     }
@@ -181,7 +181,7 @@ public struct DestinationPickerView: View {
                                 Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         } header: {
-                            DSFieldLabel(L10n.Browse.destinationPickerRecent)
+                            DSFieldLabel(L10n.Browse.destinationPickerRecent).listTitleEdge()
                         }
                     }
                     if store.showsLocationsSection {
@@ -190,7 +190,7 @@ public struct DestinationPickerView: View {
                                 Button { store.send(.locationButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         } header: {
-                            DSFieldLabel(L10n.Browse.destinationPickerLocations)
+                            DSFieldLabel(L10n.Browse.destinationPickerLocations).listTitleEdge()
                         }
                     }
                 }

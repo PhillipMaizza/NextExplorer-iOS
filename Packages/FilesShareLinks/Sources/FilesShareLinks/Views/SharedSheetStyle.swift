@@ -3,22 +3,6 @@ import DesignSystem
 import Localization
 import SwiftUI
 
-public enum SharedSheetMetrics {
-    public static let headerInset: CGFloat = .space16 + .space4
-}
-
-public struct ShareSectionLabel: View {
-    private let text: String
-
-    public init(_ text: String) {
-        self.text = text
-    }
-
-    public var body: some View {
-        DSFieldLabel(text).padding(.leading, -SharedSheetMetrics.headerInset)
-    }
-}
-
 struct ShareFieldSection<Field: View>: View {
     let label: String
     @ViewBuilder let field: Field
@@ -30,7 +14,7 @@ struct ShareFieldSection<Field: View>: View {
                 field.environment(\.hasOuterFieldLabel, true)
             }
             .textCase(nil)
-            .padding(.horizontal, -SharedSheetMetrics.headerInset)
+            .padding(.horizontal, -ListSectionMetrics.headerInset)
         }
     }
 }
@@ -59,7 +43,7 @@ public extension View {
         Section {
             Text(L10n.Shared.anyoneWithLink)
         } header: {
-            ShareSectionLabel(L10n.CreateShare.sectionWhoCanAccess)
+            DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()
         }
     }
     .sharedSheetList()

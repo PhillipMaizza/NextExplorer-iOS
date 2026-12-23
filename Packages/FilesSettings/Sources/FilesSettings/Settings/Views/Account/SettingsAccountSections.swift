@@ -278,6 +278,7 @@ struct SettingsServerInfoSection: View {
                 SettingsSectionHeader(L10n.Settings.serverNotAvailableHeader)
             } footer: {
                 Text(L10n.Settings.serverNotAvailableFooter)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -289,6 +290,7 @@ private struct AdminGroupHeader: View {
 
     var body: some View {
         DSFieldLabel(title)
+            .listTitleEdge()
             .accessibilityAddTraits(.isHeader)
     }
 }
@@ -322,6 +324,7 @@ struct SettingsServerStorageSection: View {
                 }
             } header: {
                 DSFieldLabel(L10n.Settings.sectionServerStorage)
+                    .listTitleEdge()
                     .accessibilityAddTraits(.isHeader)
             }
             .listRowBackground(Color.backgroundSecondary)
