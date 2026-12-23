@@ -155,6 +155,9 @@ public struct TextFilePreviewView: View {
                 guard wasSaving, !nowSaving, errorMessage == nil, saveFailureMessage == nil else { return }
                 mode = .reading
             }
+        #if os(iOS)
+            .interactiveDismissDisabled(hasUnsavedChanges)
+        #endif
     }
 
     private var chrome: some View {
