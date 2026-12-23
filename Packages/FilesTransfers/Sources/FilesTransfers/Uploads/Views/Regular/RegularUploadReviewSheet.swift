@@ -42,6 +42,10 @@ struct RegularUploadReviewSheet: View {
             destinationCard
             filesBox
         } below: {
+            if !store.duplicateFileIDs.isEmpty {
+                DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning, surface: .plain)
+                    .regularDialogReveal()
+            }
             if store.isServerConnectionInsecure {
                 DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning, surface: .plain)
                     .regularDialogReveal()
@@ -133,16 +137,25 @@ struct RegularUploadReviewSheet: View {
     }
 
     private func fileRow(_ file: PickedFile) -> some View {
-        HStack(spacing: .space8) {
+        let isDuplicate = store.duplicateFileIDs.contains(file.id)
+        return HStack(spacing: .space8) {
             ItemTile(name: file.fileName, isDirectory: false, size: Metrics.tileSize)
             Text(file.fileName)
                 .type(.body2(.regular))
                 .lineLimit(1)
                 .truncationMode(.middle)
+            if isDuplicate {
+                DSChip(text: L10n.Uploads.reviewSameName, tone: .amber, size: .small)
+            }
             Spacer(minLength: .space8)
             Text(FileSizeFormat.string(file.size))
                 .type(.body3(.regular), style: .secondary)
                 .monospacedDigit()
+            if isDuplicate {
+                DSIconButton(IconKit.rename, label: L10n.Browse.actionRename, size: .tiny, tint: .secondaryDS) {
+                    store.send(.renameChanged(file))
+                }
+            }
             DSIconButton(IconKit.close, label: L10n.Common.remove, size: .tiny, tint: .secondaryDS) {
                 store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff)
             }
@@ -197,6 +210,20 @@ private func uploadReviewPreview(_ state: UploadReviewFeature.State) -> some Vie
             fileName: SampleName.notesText,
             size: 1_200
         )],
+        startingDestination: SampleName.documents
+    ))
+}
+
+#Preview("Same names") {
+    uploadReviewPreview(UploadReviewFeature.State(
+        serverURL: SampleServer.cloudURL,
+        files: [1_200, 3_400].map {
+            PickedFile(
+                fileURL: URL(fileURLWithPath: "/tmp/notes.txt"),
+                fileName: SampleName.notesText,
+                size: $0
+            )
+        },
         startingDestination: SampleName.documents
     ))
 }
