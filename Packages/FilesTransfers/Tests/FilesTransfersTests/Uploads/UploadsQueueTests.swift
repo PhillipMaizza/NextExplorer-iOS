@@ -257,7 +257,7 @@ struct UploadsQueueTests: UploadsTestSupport {
     }
 
     @Test
-    func queueLineCountsFinishedFilesAndTheOneInFlight() {
+    func queueTotalCountsFinishedFilesAndTheOneInFlight() {
         let locale = Locale(identifier: "en_US")
         var done = job(TestFile.aText, 0, .completed)
         done.size = 1_000_000
@@ -265,14 +265,14 @@ struct UploadsQueueTests: UploadsTestSupport {
         inFlight.size = 1_000_000
         inFlight.progress = 0.5
 
-        #expect(state([done]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
-            "1",
-            DownloadProgressText.bytes(1_000_000, locale: locale)
+        #expect(state([done]).queueTotal(locale: locale) == TransferQueueTotal(
+            text: L10n.DownloadQueue.bytesOf("1", DownloadProgressText.bytes(1_000_000, locale: locale)),
+            fraction: 1
         ))
-        #expect(state([done, inFlight]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
-            "1.5",
-            DownloadProgressText.bytes(2_000_000, locale: locale)
+        #expect(state([done, inFlight]).queueTotal(locale: locale) == TransferQueueTotal(
+            text: L10n.DownloadQueue.bytesOf("1.5", DownloadProgressText.bytes(2_000_000, locale: locale)),
+            fraction: 0.75
         ))
-        #expect(state([job(TestFile.cText, 2, .queued)]).queueLine(locale: locale) == nil)
+        #expect(state([job(TestFile.cText, 2, .queued)]).queueTotal(locale: locale) == nil)
     }
 }

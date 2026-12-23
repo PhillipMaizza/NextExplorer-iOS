@@ -42,7 +42,7 @@
         private func sheet(_ queue: Queue) -> some View {
             PhoneTransferQueueSheet(
                 selected: selected,
-                summary: queue.summary,
+                total: queue.total,
                 rows: queue.rows,
                 emptyIcon: selected.icon,
                 emptyMessage: queue.emptyMessage,
@@ -81,7 +81,7 @@
 
         private var uploadsQueue: Queue {
             Queue(
-                summary: uploads.state.queueLine(locale: locale),
+                total: uploads.state.queueTotal(locale: locale),
                 rows: uploads.state.jobs.map { job in
                     TransferQueueRow(
                         id: job.id,
@@ -118,7 +118,7 @@
 
         private var downloadsQueue: Queue {
             Queue(
-                summary: downloads.state.queueLine(locale: locale),
+                total: downloads.state.queueTotal(locale: locale),
                 rows: downloads.state.queueRows(locale: locale),
                 emptyMessage: L10n.DownloadQueue.emptyList,
                 emptyTitle: L10n.DownloadQueue.emptyTitle,
@@ -138,7 +138,7 @@
     }
 
     private struct Queue {
-        let summary: String?
+        let total: TransferQueueTotal?
         let rows: [TransferQueueRow]
         let emptyMessage: String
         let emptyTitle: String

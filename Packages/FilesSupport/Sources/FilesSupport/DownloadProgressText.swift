@@ -2,18 +2,36 @@ import DesignSystem
 import Foundation
 import Localization
 
+public struct TransferQueueTotal: Equatable, Sendable {
+    public let text: String
+    public let fraction: Double
+
+    public init(text: String, fraction: Double) {
+        self.text = text
+        self.fraction = fraction
+    }
+}
+
 public enum DownloadProgressText {
     public static func timeLeft(_ seconds: Double?, locale: Locale) -> String? {
         seconds.map { L10n.DownloadQueue.timeLeft(duration($0, locale: locale)) }
     }
 
-    public static func queueLine(received: Int64, total: Int64, secondsLeft: Double?, locale: Locale) -> String? {
+    public static func queueTotal(
+        received: Int64,
+        total: Int64,
+        secondsLeft: Double?,
+        locale: Locale
+    ) -> TransferQueueTotal? {
         guard total > 0 else { return nil }
         let parts = [
             progress(received: received, total: total, locale: locale),
             timeLeft(secondsLeft, locale: locale),
         ]
-        return parts.compactMap { $0 }.joined(separator: InspectorMetrics.separator)
+        return TransferQueueTotal(
+            text: parts.compactMap { $0 }.joined(separator: InspectorMetrics.separator),
+            fraction: Double(received) / Double(total)
+        )
     }
 
     public static func progress(received: Int64, total: Int64, locale: Locale) -> String {

@@ -15,7 +15,7 @@
 
     struct PhoneTransferQueueSheet: View {
         let selected: TransferQueue
-        let summary: String?
+        let total: TransferQueueTotal?
         let rows: [TransferQueueRow]
         let emptyIcon: Image
         let emptyMessage: String
@@ -80,6 +80,9 @@
             let hasRunning = rows.contains { $0.status.isPending }
             if hasRunning || canRetryFailed {
                 VStack(spacing: .space8) {
+                    if hasRunning, let total {
+                        totalProgress(total)
+                    }
                     if canRetryFailed {
                         Button(L10n.Transfers.retryAllFailed, action: onRetryFailed)
                             .buttonStyle(.ds(.primary, width: .full))
@@ -99,6 +102,18 @@
                     }
                 }
             }
+        }
+
+        private func totalProgress(_ total: TransferQueueTotal) -> some View {
+            VStack(alignment: .leading, spacing: .space8) {
+                Text(total.text)
+                    .type(.body3(.regular), style: .secondary)
+                    .monospacedDigit()
+                DSProgressBar(value: total.fraction)
+            }
+            .padding(.horizontal, .space4)
+            .padding(.bottom, .space8)
+            .accessibilityElement(children: .combine)
         }
 
         private var notes: some View {
@@ -121,13 +136,6 @@
                 DSGroupedList {
                     Section {
                         ForEach(rows) { row($0) }
-                    } footer: {
-                        if let summary {
-                            Text(summary)
-                                .type(.body3(.regular), style: .secondary)
-                                .monospacedDigit()
-                                .frame(maxWidth: .infinity)
-                        }
                     }
                 }
                 .listStyle(.insetGrouped)
@@ -271,7 +279,10 @@
     private func queuePreview(_ rows: [TransferQueueRow]) -> some View {
         PhoneTransferQueueSheet(
             selected: .uploads,
-            summary: "1,2 MB of 5,4 GB" + InspectorMetrics.separator + "3h 57m left",
+            total: TransferQueueTotal(
+                text: "1,2 MB of 5,4 GB" + InspectorMetrics.separator + "3h 57m left",
+                fraction: 0.3
+            ),
             rows: rows,
             emptyIcon: IconKit.upload,
             emptyMessage: L10n.Uploads.emptyList,
