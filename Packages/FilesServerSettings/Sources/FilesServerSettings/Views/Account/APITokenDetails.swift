@@ -26,19 +26,15 @@ struct APITokenDetails: View {
                 if let errorMessage {
                     DSNote(errorMessage, kind: .error)
                 }
-                Card {
-                    row(L10n.ApiTokens.fieldStatus) {
+                DSFactCard {
+                    DSFactRow(L10n.ApiTokens.fieldStatus) {
                         let status = token.status(now: now)
                         DSChip(text: status.title, tone: status.tone, size: .small)
                     }
-                    Divider()
-                    row(L10n.ApiTokens.fieldAccess, token.scope.title)
-                    Divider()
-                    row(L10n.ApiTokens.fieldExpiry, token.expiresValue)
-                    Divider()
-                    row(L10n.ApiTokens.fieldCreated, token.createdValue)
-                    Divider()
-                    row(L10n.ApiTokens.fieldLastUsed, token.lastUsedOrigin)
+                    DSFactRow(L10n.ApiTokens.fieldAccess, token.scope.title)
+                    DSFactRow(L10n.ApiTokens.fieldExpiry, token.expiresValue)
+                    DSFactRow(L10n.ApiTokens.fieldCreated, token.createdValue)
+                    DSFactRow(L10n.ApiTokens.fieldLastUsed, token.lastUsedOrigin)
                 }
             }
             .padding(.space24)
@@ -48,19 +44,6 @@ struct APITokenDetails: View {
                     .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking))
             }
         }
-    }
-
-    private func row(_ title: String, _ value: String) -> some View {
-        row(title) { Text(value).type(.body2(.regular), style: .secondary) }
-    }
-
-    private func row(_ title: String, @ViewBuilder value: () -> some View) -> some View {
-        DSTitleValueStack {
-            Text(title).type(.body2(.regular), style: .primaryOnSurface)
-        } value: {
-            value()
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 

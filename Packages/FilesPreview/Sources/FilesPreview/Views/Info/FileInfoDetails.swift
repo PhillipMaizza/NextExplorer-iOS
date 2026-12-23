@@ -10,7 +10,6 @@ private enum Constants {
     static let valueLines = 2
     static let cardSpacing: CGFloat = .space12
     static let cardPadding: CGFloat = .space16
-    static let firstColumnShare: CGFloat = 0.4
     static let cardVerticalPadding: CGFloat = .space16
     static let rowVerticalPadding: CGFloat = .space8
     static let rowMinimumGap: CGFloat = .space32
@@ -52,13 +51,12 @@ struct FileInfoDetails: View {
                     card { row(L10n.FileInfo.rowLocation, location) }
                 }
             case .phone:
-                card {
-                    if metadata.isDirectory {
-                        stackedValue(L10n.FileInfo.rowKind, kindTitle(for: metadata))
-                    } else {
-                        stackedPair((L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation)
+                factsCard {
+                    row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+                    if !metadata.isDirectory {
+                        row(sizeOrLocation.0, sizeOrLocation.1)
                     }
-                    phoneDates
+                    ForEach(metadata.knownDates, id: \.title) { row($0.title, formatted($0.date)) }
                 }
             case .rows:
                 card {
@@ -72,7 +70,7 @@ struct FileInfoDetails: View {
             }
 
             if let directory = metadata.directory {
-                card {
+                factsCard {
                     row(L10n.FileInfo.rowFiles, atLeast(directory.fileCount.formatted(), in: directory))
                     row(L10n.FileInfo.rowFolders, atLeast(directory.dirCount.formatted(), in: directory))
                     row(
@@ -101,7 +99,7 @@ struct FileInfoDetails: View {
             }
 
             if let image = metadata.image {
-                card {
+                factsCard {
                     if let width = image.width, let height = image.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -126,7 +124,7 @@ struct FileInfoDetails: View {
             }
 
             if let video = metadata.video {
-                card {
+                factsCard {
                     if let width = video.width, let height = video.height {
                         row(L10n.FileInfo.rowDimensions, "\(width) × \(height)")
                     }
@@ -140,19 +138,6 @@ struct FileInfoDetails: View {
 
     private func atLeast(_ value: String, in directory: FileMetadata.DirectorySummary) -> String {
         directory.isTruncated ? value + "+" : value
-    }
-
-    @ViewBuilder
-    private var phoneDates: some View {
-        let dates = metadata.knownDates
-        if let first = dates.first, let last = dates.last {
-            Divider()
-            if dates.count == 1 {
-                stackedValue(first.title, formatted(first.date))
-            } else {
-                stackedPair((first.title, formatted(first.date)), (last.title, formatted(last.date)))
-            }
-        }
     }
 
     @ViewBuilder
@@ -186,14 +171,6 @@ struct FileInfoDetails: View {
         #else
             return .rows
         #endif
-    }
-
-    private func stackedPair(_ first: (String, String), _ second: (String, String)) -> some View {
-        InfoColumnsLayout(firstShare: Constants.firstColumnShare, spacing: Constants.cardPadding) {
-            stackedValue(first.0, first.1)
-            Color.secondaryDS.opacity(.opacityFaint).frame(width: .borderWidthHairline)
-            stackedValue(second.0, second.1)
-        }
     }
 
     private func stackedValue(
@@ -240,6 +217,15 @@ struct FileInfoDetails: View {
         .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
     }
 
+    @ViewBuilder
+    private func factsCard(@ViewBuilder _ content: () -> some View) -> some View {
+        if layout == .phone {
+            DSFactCard(content: content)
+        } else {
+            card(content)
+        }
+    }
+
     /// A grouped card; in the stacked Mac panel, a plain group flush with the panel's header,
     /// since the panel already has the card's fill.
     @ViewBuilder
@@ -271,6 +257,8 @@ struct FileInfoDetails: View {
     private func row(_ label: String, _ value: String, valueColor: Color = .primaryDS) -> some View {
         if shouldStackValues {
             stackedValue(label, value, labelTrait: .semibold)
+        } else if layout == .phone {
+            DSFactRow(label, value, style: .custom(valueColor))
         } else {
             sideBySideRow(label, value, valueColor: valueColor)
         }
