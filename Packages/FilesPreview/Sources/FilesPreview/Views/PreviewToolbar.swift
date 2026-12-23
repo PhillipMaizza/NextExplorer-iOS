@@ -147,11 +147,9 @@ private struct PreviewChrome: ViewModifier {
                 )
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .hidden, for: .navigationBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .automatic, for: .bottomBar)
-                .toolbarTitleMenu {
-                    if screen.usesPadDesign {
-                        fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
-                    }
-                }
+                .modifier(PadTitleMenu(isShown: screen.usesPadDesign) {
+                    fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
+                })
                 .tint(Color.primaryDS)
                 .toolbar { navigationToolbar }
                 .systemShareSheet(shareModel)
@@ -318,6 +316,8 @@ private struct PreviewChrome: ViewModifier {
 
 #if os(iOS)
     private struct PhoneTitle: View {
+        private static let maxWidth: CGFloat = 220
+
         let title: String
         let subtitle: String?
 
@@ -338,6 +338,20 @@ private struct PreviewChrome: ViewModifier {
                     .frame(width: .iconXSmall, height: .iconXSmall)
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
+            }
+            .frame(maxWidth: Self.maxWidth)
+        }
+    }
+
+    private struct PadTitleMenu<Actions: View>: ViewModifier {
+        let isShown: Bool
+        @ViewBuilder let actions: Actions
+
+        func body(content: Content) -> some View {
+            if isShown {
+                content.toolbarTitleMenu { actions }
+            } else {
+                content
             }
         }
     }

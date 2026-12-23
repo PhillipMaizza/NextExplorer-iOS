@@ -9,22 +9,17 @@
         var isOpening = false
 
         var body: some View {
-            HStack(spacing: .space8) {
-                FileRowView(
-                    name: entry.name,
-                    isDirectory: entry.isDirectory,
-                    subtitle: undatedSize,
-                    kind: entry.kind,
-                    customIcon: entry.isEncrypted ? IconKit.lock : nil,
-                    customIconTint: entry.isEncrypted ? Color.secondaryDS : nil,
-                    isOpening: isOpening,
-                    dateModified: entry.dateModified,
-                    size: entry.size
-                )
-                if entry.isDirectory {
-                    DSChevron()
-                }
-            }
+            FileRowView(
+                name: entry.name,
+                isDirectory: entry.isDirectory,
+                subtitle: undatedSize,
+                kind: entry.kind,
+                customIcon: entry.isEncrypted ? IconKit.lock : nil,
+                customIconTint: entry.isEncrypted ? Color.secondaryDS : nil,
+                isOpening: isOpening,
+                dateModified: entry.dateModified,
+                size: entry.size
+            )
             .contentShape(Rectangle())
             .accessibilityElement(children: .combine)
         }

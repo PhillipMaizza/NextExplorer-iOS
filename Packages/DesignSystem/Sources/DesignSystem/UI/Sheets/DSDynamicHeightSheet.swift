@@ -181,7 +181,9 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         Group {
             if hasHeader {
                 footedContent.safeAreaInset(edge: .top, spacing: 0) {
-                    header.measuredHeight { headerHeight = $0 }
+                    header
+                        .measuredHeight { headerHeight = $0 }
+                        .background(Self.surface)
                 }
             } else {
                 footedContent

@@ -276,4 +276,15 @@ struct ArchiveBrowserFeatureTests {
         state.entry = .init(path: inPhotos.path, phase: .loading)
         #expect(state.crumbs == [TestFile.bundleZip, SampleName.photos, TestFile.aPhoto])
     }
+
+    @Test("The page of an archive that won't open names the problem once, then the reason", arguments: [
+        (DataPhase.failed(L10n.Archive.openArchiveFailed), L10n.Archive.openArchiveFailed),
+        (.failed(L10n.Archive.unreadable), L10n.Archive.openArchiveFailed + " " + L10n.Archive.unreadable),
+        (.loaded, nil),
+    ] as [(DataPhase, String?)])
+    func openingFailureNamesTheProblemOnce(phase: DataPhase, expected: String?) {
+        var state = ArchiveBrowserFeature.State(archive: archive, serverURL: TestHost.serverURL)
+        state.phase = phase
+        #expect(state.openingFailure == expected)
+    }
 }

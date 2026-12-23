@@ -14,7 +14,7 @@ struct LoginSecondFactorPage: View {
     /// The Verify button's rect in the sign in space, so the accent flood after a successful code
     /// grows out of this button's center, as it does from "Log In" on the password page.
     @Binding var submitButtonRect: CGRect
-    var isEmbedded = false
+    var locked: LockedSignIn?
     var presentation = LoginPresentation.firstLaunch
     @FocusState private var isCodeFocused: Bool
     @Environment(\.screen) private var screen
@@ -43,7 +43,7 @@ struct LoginSecondFactorPage: View {
     }
 
     var body: some View {
-        LoginPageScroll(isEmbedded: isEmbedded || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
+        LoginPageScroll(isEmbedded: locked != nil || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
             VStack(alignment: .leading, spacing: dialogCancel == nil ? Constants.spacing : FormSheetMetrics.spacing) {
                 heading
                 codeInput
@@ -111,7 +111,7 @@ struct LoginSecondFactorPage: View {
     }
 
     private var dialogCancel: (() -> Void)? {
-        isEmbedded ? nil : presentation.dialogCancel(horizontalSizeClass)
+        locked == nil ? presentation.dialogCancel(horizontalSizeClass) : nil
     }
 
     @ViewBuilder
@@ -130,6 +130,11 @@ struct LoginSecondFactorPage: View {
         #if os(iOS)
             if screen.usesPadDesign {
                 serverHeading
+                intro
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: .infinity)
+            } else if let locked {
+                LockSignInHeader(locked: locked)
                 intro
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)

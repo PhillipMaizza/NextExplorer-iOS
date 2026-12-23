@@ -142,7 +142,7 @@ public struct LoginFormView: View {
                 horizontalSizeClass: horizontalSizeClass,
                 displayedErrorMessage: store.displayedErrorMessage,
                 submitButtonRect: $submitButtonRect,
-                isEmbedded: true
+                locked: locked
             )
         }
     }

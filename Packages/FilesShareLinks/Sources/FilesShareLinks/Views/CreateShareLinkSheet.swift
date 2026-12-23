@@ -153,6 +153,7 @@ public struct CreateShareLinkSheet: View {
                             }
                             .labelsHidden()
                             .pickerStyle(.menu)
+                            .fixedSize()
                             .tint(Color.secondaryDS)
                         }
                     }
