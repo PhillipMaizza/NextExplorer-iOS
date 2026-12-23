@@ -150,7 +150,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
-      # CI stays on Xcode 27.1 (27A9275); 27.2 locally only adds device symbols for iOS 27.2.
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       # Build output from the latest main run: only what changed recompiles. Keyed on the Xcode
       # build and the resolved dependencies; restore keys fall back to the closest older entry.
       - name: Restore DerivedData
@@ -160,15 +165,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Show toolchain
         run: |
@@ -252,7 +252,7 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
 
   # The Mac side of every change, beside the iPhone checks rather than after them.
   mac-build-and-test:
@@ -286,6 +286,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       # The Mac build output has its own cache: the iPhone one holds simulator products only.
       - name: Restore DerivedData
         uses: actions/cache/restore@v6
@@ -294,15 +300,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-mac-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Trust Swift package macros
         run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
@@ -361,4 +362,4 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}

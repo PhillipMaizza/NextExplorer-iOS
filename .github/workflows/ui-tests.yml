@@ -49,6 +49,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       - name: Restore DerivedData
         uses: actions/cache/restore@v6
         with:
@@ -56,15 +62,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Trust Swift package macros
         run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
@@ -123,7 +124,7 @@ jobs:
       - name: Select Xcode
         uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
         with:
-          xcode-version: '27.1'
+          xcode-version: latest-stable
 
       - name: Download UI test build
         uses: actions/download-artifact@v7
@@ -230,6 +231,12 @@ jobs:
           key: spm-${{ runner.os }}-${{ hashFiles('**/Package.resolved') }}
           restore-keys: spm-${{ runner.os }}-
 
+      - name: Select Xcode
+        id: xcode
+        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: latest-stable
+
       - name: Restore DerivedData
         uses: actions/cache/restore@v6
         with:
@@ -237,15 +244,10 @@ jobs:
             ${{ env.DERIVED_DATA }}
             !${{ env.DERIVED_DATA }}/Logs
             !${{ env.DERIVED_DATA }}/Index.noindex
-          key: deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
+          key: deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-${{ github.sha }}
           restore-keys: |
-            deriveddata-mac-xcode27.1-${{ hashFiles('**/Package.resolved') }}-
-            deriveddata-mac-xcode27.1-
-
-      - name: Select Xcode
-        uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
-        with:
-          xcode-version: '27.1'
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-${{ hashFiles('**/Package.resolved') }}-
+            deriveddata-mac-xcode${{ steps.xcode.outputs.version }}-
 
       - name: Trust Swift package macros
         run: defaults write com.apple.dt.Xcode IDESkipMacroFingerprintValidation -bool YES
