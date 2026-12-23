@@ -50,7 +50,6 @@ struct Card<Accessory: View, Content: View>: View {
                     DSFieldLabel(title)
                     accessory
                 }
-                .padding(.leading, Metrics.cardPadding - .space4)
             }
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
                 content
