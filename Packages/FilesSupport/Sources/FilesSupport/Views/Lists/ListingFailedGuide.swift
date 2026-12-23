@@ -97,20 +97,20 @@ public struct ListingFailedGuide: View {
         ScrollOrCentreGuide { column(isCard: false) }
     }
 
-    private var columnAlignment: HorizontalAlignment {
+    private func columnAlignment(isCard: Bool) -> HorizontalAlignment {
         #if os(iOS)
-            .center
+            isCard && variant.hasChecks ? .leading : .center
         #else
             .leading
         #endif
     }
 
-    private var guideTextAlignment: TextAlignment {
-        columnAlignment == .center ? .center : .leading
+    private func textAlignment(isCard: Bool) -> TextAlignment {
+        columnAlignment(isCard: isCard) == .center ? .center : .leading
     }
 
     private func column(isCard: Bool) -> some View {
-        VStack(alignment: columnAlignment, spacing: Metrics.spacing) {
+        VStack(alignment: columnAlignment(isCard: isCard), spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
             #if os(iOS)
                 .overlay(alignment: .topTrailing) {
@@ -141,7 +141,7 @@ public struct ListingFailedGuide: View {
                 #endif
             }
         }
-        .multilineTextAlignment(guideTextAlignment)
+        .multilineTextAlignment(textAlignment(isCard: isCard))
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: isCard ? nil : Metrics.maxWidth)
         .padding(.horizontal, isCard ? .zero : .space32)
@@ -152,18 +152,14 @@ public struct ListingFailedGuide: View {
     }
 
     private func explanation(isCard: Bool) -> some View {
-        VStack(alignment: columnAlignment, spacing: .space8) {
+        VStack(alignment: columnAlignment(isCard: isCard), spacing: .space8) {
             Text(variant.title)
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
             Text(variant.body)
                 .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-                .multilineTextAlignment(isCard && variant.hasChecks ? .leading : guideTextAlignment)
                 .frame(
                     maxWidth: isCard ? (variant.hasChecks ? .infinity : nil) : Metrics.bodyMaxWidth,
-                    alignment: Alignment(
-                        horizontal: isCard && variant.hasChecks ? .leading : columnAlignment,
-                        vertical: .center
-                    )
+                    alignment: Alignment(horizontal: columnAlignment(isCard: isCard), vertical: .center)
                 )
             if variant.hasChecks {
                 checkList(isCard: isCard)
