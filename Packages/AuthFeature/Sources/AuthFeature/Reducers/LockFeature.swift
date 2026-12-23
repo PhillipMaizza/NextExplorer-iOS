@@ -273,16 +273,12 @@ public struct LockFeature {
         guard !state.isBusy else { return .none }
         state.problem = nil
         state.signInHost = host
-        var signIn = LoginFormFeature.State(
+        state.signIn = LoginFormFeature.State(
             knownServer: state.account.serverURL,
             identifier: [state.account.email, state.account.username]
                 .compactMap(\.self)
                 .first { !$0.isEmpty } ?? ""
         )
-        if host == .sheet {
-            signIn.currentPage = .credentials
-        }
-        state.signIn = signIn
         return .send(.signIn(.presented(.testConnectionButtonTapped)))
     }
 }

@@ -70,8 +70,13 @@ public extension LoginFormFeature {
     }
 
     enum InvalidFieldScope: Equatable, Sendable {
+        case address
         case identifierAndPassword
         case password
+    }
+
+    enum Notice: Equatable, Sendable {
+        case sessionEnded
     }
 
     enum Presented: Equatable, Hashable, Sendable {
@@ -87,9 +92,14 @@ public extension LoginFormFeature {
 
     enum InvalidFieldHighlight: Equatable, Sendable {
         case none
+        case address
         case identifier
         case password
         case identifierAndPassword
+
+        var isAddressInvalid: Bool {
+            self == .address
+        }
 
         var isIdentifierInvalid: Bool {
             self == .identifier || self == .identifierAndPassword
@@ -101,6 +111,7 @@ public extension LoginFormFeature {
 
         init(scope: InvalidFieldScope?) {
             switch scope {
+            case .address: self = .address
             case .identifierAndPassword: self = .identifierAndPassword
             case .password: self = .password
             case nil: self = .none
@@ -212,6 +223,8 @@ public extension LoginFormFeature {
         var branding: Branding?
         var certificate: LoginCertificateFeature.State
         var browserSession: OIDCBrowserSession = .shared
+        var notice: Notice?
+        var alreadyAdded: AccountSummary?
 
         public init(
             currentPage: Page = .server,
@@ -254,6 +267,12 @@ public extension LoginFormFeature {
                 identifier: identifier
             )
             browserSession = .ephemeral
+        }
+
+        public init(endedSessionOf account: AccountSummary) {
+            self.init(knownServer: account.serverURL, identifier: account.username)
+            browserSession = .shared
+            notice = .sessionEnded
         }
 
         var serverHost: String? {
@@ -299,6 +318,7 @@ public extension LoginFormFeature {
         mutating func clearError() {
             errorMessage = nil
             invalidFieldsScope = nil
+            alreadyAdded = nil
         }
     }
 }

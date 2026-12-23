@@ -68,7 +68,7 @@ public struct AppFeature {
         var splashPhase = SplashPhase.covering
         @Shared(.appStorage(AppStorageKeys.hasSeenSplash)) var hasSeenSplash = false
         var leftAt: Date?
-        var expiredAccountNames: [String] = []
+        var expiredAccounts: [AccountSummary] = []
         var returnAccountID: String?
 
         public init(destination: Destination.State = .loading) {
@@ -126,7 +126,7 @@ public struct AppFeature {
         /// The server confirmed the session of this account is rejected, so it is torn down unless
         /// the active account changed in the meantime.
         case sessionExpiryConfirmed(accountID: String)
-        case activeAccountTornDown(SessionCredentials?, expiredName: String?)
+        case activeAccountTornDown(SessionCredentials?, expired: AccountSummary?)
         case activateAccount(SessionCredentials)
         case accountsRefreshed([AccountSummary])
         case addAccount(PresentationAction<LoginFormFeature.Action>)
@@ -258,11 +258,11 @@ public struct AppFeature {
                 guard accountID == state.currentAccountID else { return .none }
                 return tearDownExpired(state, accountID: accountID)
 
-            case let .activeAccountTornDown(next, expiredName):
+            case let .activeAccountTornDown(next, expired):
                 state.clearAccountSharedState()
                 if let next {
-                    if let expiredName {
-                        state.expiredAccountNames.append(expiredName)
+                    if let expired {
+                        state.expiredAccounts.append(expired)
                     }
                     // Another account is still signed in: switch to it rather than dropping the
                     // user out to the login screen.
@@ -271,7 +271,7 @@ public struct AppFeature {
                 // Last account gone: full teardown to the login screen.
                 // The session ran out; nobody chose to leave, so the client certificate the user
                 // installed stays and the login screen can still reach the server.
-                return teardownToLogin(&state, removesClientCertificates: false)
+                return teardownToLogin(&state, removesClientCertificates: false, endedSession: expired)
 
             case let .activateAccount(credentials):
                 return activate(&state, credentials: credentials)
@@ -325,6 +325,9 @@ public struct AppFeature {
             case .appLeft, .appReturned, .lockShown, .accountsLocked, .lockedAccountSignedOut,
                  .destination(.locked(.delegate)):
                 return reduceLock(into: &state, action: action)
+
+            case let .addAccount(.presented(.delegate(.switchAccountRequested(accountID)))):
+                return switchFromAddAccount(to: accountID, state: &state)
 
             case let .addAccount(.presented(.delegate(.authenticated(user, serverURL)))):
                 let accountID = SessionCredentials.accountID(serverURL: serverURL, username: user.username)

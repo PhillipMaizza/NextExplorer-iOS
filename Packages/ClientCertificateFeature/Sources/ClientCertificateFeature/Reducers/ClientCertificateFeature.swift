@@ -88,6 +88,10 @@ public struct ClientCertificateFeature {
             return summary
         }
 
+        var isDirty: Bool {
+            pendingFile != nil || !passphrase.isEmpty
+        }
+
         var isImporting: Bool {
             importPhase == .importing
         }

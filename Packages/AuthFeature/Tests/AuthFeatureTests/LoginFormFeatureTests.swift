@@ -179,8 +179,9 @@ struct LoginFormFeatureTests {
         await store.send(.testConnectionButtonTapped) {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorInvalidServer
+            $0.invalidFieldsScope = .address
         }
-        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer)
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer, highlighting: .address)
         await expireConnectionError(store, clock: clock)
 
         #expect(calls.value == 0)
@@ -217,9 +218,10 @@ struct LoginFormFeatureTests {
         await store.receive(\.testConnectionResponse.failure) {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorUnreachable
+            $0.invalidFieldsScope = .address
         }
         await store.receive(\.certificate.lookUpRequested)
-        await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable, highlighting: .address)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
 
@@ -227,6 +229,7 @@ struct LoginFormFeatureTests {
         await store.send(.binding(.set(\.host, Support.host + "x"))) {
             $0.host = Support.host + "x"
             $0.errorMessage = nil
+            $0.invalidFieldsScope = nil
             $0.errorReveal = .hidden
         }
         await store.receive(\.certificate.lookUpRequested)

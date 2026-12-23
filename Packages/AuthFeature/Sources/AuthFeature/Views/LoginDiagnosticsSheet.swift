@@ -140,7 +140,7 @@ struct LoginDiagnosticsSheet: View {
 
     #if os(iOS)
         private var iosBody: some View {
-            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
+            DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction, isResizable: false) {
                 VStack(alignment: .leading, spacing: .space24) {
                     DSSheetHeader(
                         icon: IconKit.document,
@@ -152,6 +152,9 @@ struct LoginDiagnosticsSheet: View {
                         .type(.body2(.regular), style: .secondary)
                         .fixedSize(horizontal: false, vertical: true)
                         .frame(maxWidth: .infinity, alignment: .leading)
+                    if entries.isEmpty {
+                        DSNote(L10n.Login.diagnosticsEmpty, kind: .info)
+                    }
                     Text(verbatim: text)
                         .font(.system(.footnote, design: .monospaced))
                         .foregroundStyle(Color.primaryDS)
@@ -164,14 +167,14 @@ struct LoginDiagnosticsSheet: View {
             } footer: {
                 DSSheetFooter {
                     VStack(spacing: .space12) {
+                        ShareLink(item: text) { Text(L10n.Common.share) }
+                            .buttonStyle(.ds(.primary, width: .full))
                         Button {
                             PlatformPasteboard.copy(text)
                         } label: {
                             DSButtonLabel(L10n.Common.copy, icon: IconKit.copy)
                         }
-                        .buttonStyle(.ds(.primary, width: .full))
-                        ShareLink(item: text) { Text(L10n.Common.share) }
-                            .buttonStyle(.ds(.ghost, size: .large, width: .full))
+                        .buttonStyle(.ds(.secondary, width: .full))
                     }
                 }
             }

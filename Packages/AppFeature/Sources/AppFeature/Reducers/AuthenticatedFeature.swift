@@ -91,7 +91,7 @@ public struct AuthenticatedFeature {
 
             case let .mainTab(.delegate(.switchAccount(accountID))):
                 let authClient = authClient
-                return .merge(.send(.mainTab(.settings(.account(.failureCleared)))), .run { send in
+                return .merge(.send(.mainTab(.settings(.account(.switchStarted)))), .run { send in
                     // An unknown account switches nothing: it does not mean the last account is
                     // gone, which is what `nil` tells `accountChangeResolved`.
                     let switched: SessionCredentials?
@@ -101,7 +101,10 @@ public struct AuthenticatedFeature {
                         await send(.accountChangeFailed)
                         return
                     }
-                    guard let switched else { return }
+                    guard let switched else {
+                        await send(.mainTab(.settings(.account(.failureCleared))))
+                        return
+                    }
                     await send(.accountChangeResolved(switched))
                 })
 

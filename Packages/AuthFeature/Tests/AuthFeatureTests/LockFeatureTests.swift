@@ -93,7 +93,6 @@ struct LockFeatureTests {
                 identifier: TestAccount.email
             )
             login.browserSession = .ephemeral
-            login.currentPage = .credentials
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -124,7 +123,6 @@ struct LockFeatureTests {
                 identifier: TestAccount.username
             )
             login.browserSession = .ephemeral
-            login.currentPage = .credentials
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {

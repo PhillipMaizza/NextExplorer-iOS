@@ -10,6 +10,7 @@ extension LoginFormFeature {
         let text = String(editedText.prefix(LoginFormConstants.maxHostInputLength))
         state.host = text
         guard text != previous else { return .none }
+        state.notice = nil
         let trimmed = text.trimmed.lowercased()
         if trimmed.isEmpty {
             state.schemeChoice = .inferred(state.scheme)
@@ -148,15 +149,8 @@ extension LoginFormFeature {
     }
 
     func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {
-        guard state.currentPage == .credentials else {
-            state.errorReveal = .shown(message: message, highlight: state.invalidFieldHighlight)
-            return .none
-        }
         state.errorReveal = .shown(message: message, highlight: InvalidFieldHighlight(scope: state.invalidFieldsScope))
-        let clock = clock
-        return Self.after(
-            clock, LoginFormConstants.invalidFieldsDuration, send: .invalidFieldHighlightExpired, id: .errorReveal
-        )
+        return .none
     }
 
     func credentialsPageAppeared(_ state: State, isLocked: Bool) -> Effect<Action> {

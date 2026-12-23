@@ -13,7 +13,7 @@ struct LoginSSOButton: View {
     let action: () -> Void
 
     var body: some View {
-        let isCollapsed = phase != .idle
+        let isCollapsed = phase == .success
         DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,

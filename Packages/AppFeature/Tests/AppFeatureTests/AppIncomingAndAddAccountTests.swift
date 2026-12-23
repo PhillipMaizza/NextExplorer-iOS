@@ -179,6 +179,7 @@ extension AppSuites {
             await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
             await store.receive(\.addAccount.presented.accountAlreadyAdded) {
                 $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.alreadyAdded = summaryB
                 $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
             }
             await store.receive(\.accountsRefreshed)
@@ -189,8 +190,6 @@ extension AppSuites {
                     highlight: .none
                 )
             }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired)
 
             #expect(switchedTo.value == [AppFixtures.accountA])
             #expect(recorder.events.value.isEmpty)
@@ -214,6 +213,7 @@ extension AppSuites {
             await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
             await store.receive(\.addAccount.presented.accountAlreadyAdded) {
                 $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.alreadyAdded = summaryB
                 $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
             }
             await store.receive(\.destination.authenticated.mainTab.saveFailed) {
@@ -229,8 +229,6 @@ extension AppSuites {
                     highlight: .none
                 )
             }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired)
         }
     }
 }

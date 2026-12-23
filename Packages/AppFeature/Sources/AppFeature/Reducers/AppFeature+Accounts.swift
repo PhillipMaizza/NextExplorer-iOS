@@ -28,6 +28,14 @@ extension AppFeature.State {
 }
 
 extension AppFeature {
+    func switchFromAddAccount(to accountID: String, state: inout State) -> Effect<Action> {
+        state.addAccount = nil
+        if case .locked = state.destination {
+            return .send(.destination(.locked(.delegate(.switchAccount(accountID)))))
+        }
+        return .send(.destination(.authenticated(.mainTab(.delegate(.switchAccount(accountID))))))
+    }
+
     func enterAccountScope(_ accountID: String) {
         cacheScope.set(accountID)
         pendingAccountWipes.remove(accountID)
@@ -81,7 +89,7 @@ extension AppFeature {
     }
 
     func tearDownExpired(_ state: State, accountID: String) -> Effect<Action> {
-        let expiredName = state.accounts.first { $0.id == accountID }?.displayName
+        let expired = state.accounts.first { $0.id == accountID }
         let returnAccountID = state.returnAccountID.flatMap { $0 == accountID ? nil : $0 }
         let authClient = authClient
         let accountCacheWipe = accountCacheWipe
@@ -99,15 +107,15 @@ extension AppFeature {
             if next != nil, let returnAccountID, let back = try? await authClient.switchAccount(returnAccountID) {
                 next = back
             }
-            await send(.activeAccountTornDown(next, expiredName: expiredName))
+            await send(.activeAccountTornDown(next, expired: expired))
         }
     }
 
     func announceExpiredAccounts(_ state: inout State) -> Effect<Action> {
-        guard !state.expiredAccountNames.isEmpty else { return .none }
-        let names = state.expiredAccountNames
-        state.expiredAccountNames = []
-        return .send(.destination(.authenticated(.mainTab(.accountsSignedOut(names)))))
+        guard !state.expiredAccounts.isEmpty else { return .none }
+        let accounts = state.expiredAccounts
+        state.expiredAccounts = []
+        return .send(.destination(.authenticated(.mainTab(.accountsSignedOut(accounts)))))
     }
 
     struct AccountWork: Hashable {
@@ -166,7 +174,7 @@ extension AppFeature {
                         isRestored = false
                     }
                 }
-                await send(.addAccount(.presented(.accountAlreadyAdded(existing.displayName))))
+                await send(.addAccount(.presented(.accountAlreadyAdded(existing))))
                 if !isRestored {
                     await send(.destination(.authenticated(.mainTab(.saveFailed))))
                 }
@@ -187,8 +195,12 @@ extension AppFeature {
         sessions.map { AccountSummary($0, isActive: $0.accountID == activeID) }
     }
 
-    func teardownToLogin(_ state: inout State, removesClientCertificates: Bool) -> Effect<Action> {
-        state.expiredAccountNames = []
+    func teardownToLogin(
+        _ state: inout State,
+        removesClientCertificates: Bool,
+        endedSession: AccountSummary? = nil
+    ) -> Effect<Action> {
+        state.expiredAccounts = []
         state.returnAccountID = nil
         state.clearAccountSharedState()
         state.$downloadScope.withLock { $0 = "" }
@@ -197,7 +209,7 @@ extension AppFeature {
         state.didAuthenticateFromLogin = false
         state.addAccount = nil
         state.pendingAddedAccount = nil
-        state.show(.unauthenticated(.init()))
+        state.show(.unauthenticated(endedSession.map(LoginFormFeature.State.init(endedSessionOf:)) ?? .init()))
         return wipeEverything(removesClientCertificates: removesClientCertificates)
     }
 

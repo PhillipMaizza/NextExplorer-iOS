@@ -95,7 +95,7 @@ struct LoginSecondFactorPage: View {
                 Spacer(minLength: .zero)
                 if store.isSignInLogOffered {
                     LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
-                        .transition(.opacity.combined(with: .move(edge: .bottom)))
+                        .transition(.dsSlide(from: .bottom))
                 }
             }
         #endif
@@ -117,7 +117,7 @@ struct LoginSecondFactorPage: View {
     @ViewBuilder
     private var heading: some View {
         if dialogCancel != nil {
-            DialogHeading(title: L10n.Login.codeTitle, message: nil)
+            DialogHeading(title: secondFactor.codeMode.title, message: nil)
             serverHeading
             intro
         } else {
@@ -133,8 +133,6 @@ struct LoginSecondFactorPage: View {
                 intro
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: .infinity)
-            } else if presentation.isLock {
-                DSNote(secondFactor.codeMode.intro, kind: .info)
             }
         #else
             serverHeading
@@ -165,10 +163,11 @@ struct LoginSecondFactorPage: View {
     private var errorNote: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
             DSNote(errorMessage, kind: .error)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                .transition(.dsSlide(from: .top))
         }
     }
 
+    @ViewBuilder
     private var codeModeButton: some View {
         #if os(macOS)
             Button(secondFactor.codeMode.switchTitle) { store.send(.secondFactor(.toggleCodeModeButtonTapped)) }
@@ -181,6 +180,12 @@ struct LoginSecondFactorPage: View {
             }
             .frame(maxWidth: .infinity)
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
+            .disabled(secondFactor.phase != .idle)
+            if secondFactor.codeMode == .recovery {
+                Text(L10n.Login.lostCodesHint)
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         #endif
     }
 
@@ -224,7 +229,7 @@ struct LoginSecondFactorPage: View {
 
     private var verifyButton: some View {
         let phase = secondFactor.phase
-        let isCollapsed = phase != .idle
+        let isCollapsed = phase == .success
         return DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,

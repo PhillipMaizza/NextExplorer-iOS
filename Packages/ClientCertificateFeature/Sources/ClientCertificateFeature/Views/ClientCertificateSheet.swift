@@ -19,6 +19,7 @@ private enum Metrics {
 /// the Mac and iPad, a sheet as tall as its content on iPhone.
 public struct ClientCertificateSheet: View {
     @Bindable var store: StoreOf<ClientCertificateFeature>
+    @FocusState private var isPasswordFocused: Bool
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -79,6 +80,7 @@ public struct ClientCertificateSheet: View {
             DSSheetHeader(
                 icon: IconKit.certificate,
                 title: L10n.ClientCertificate.title,
+                message: store.serverName,
                 closeAccessibilityLabel: L10n.Common.close
             ) {
                 store.send(.closeButtonTapped)
@@ -92,10 +94,12 @@ public struct ClientCertificateSheet: View {
                 }
             }
         }
+        .dsDiscardGuard(isDirty: store.isDirty)
     }
 
     private func showPasswordField(_ proxy: ScrollViewProxy) {
         guard store.pendingFile != nil else { return }
+        isPasswordFocused = store.failure?.isDeadFile != true
         withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID, anchor: .center) }
     }
 
@@ -109,12 +113,6 @@ public struct ClientCertificateSheet: View {
                 DSNote(failure.message, kind: .error)
             }
 
-            DSFieldSection(L10n.ClientCertificate.serverLabel) {
-                Text(store.serverName)
-                    .type(.body2(.regular))
-                    .dsCard()
-            }
-
             if let summary = store.installedSummary {
                 DSFieldSection(L10n.ClientCertificate.certificateLabel) {
                     VStack(alignment: .leading, spacing: .space8) {
@@ -126,23 +124,21 @@ public struct ClientCertificateSheet: View {
             }
 
             if let file = store.pendingFile {
-                DSFieldSection(L10n.ClientCertificate.fileLabel) {
-                    Label {
-                        Text(file.name).type(.body2(.regular)).lineLimit(1).truncationMode(.middle)
-                    } icon: {
-                        IconKit.document.iconFrame(.iconSmall).foregroundStyle(Color.accent)
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .dsCard()
+                HStack(spacing: .space12) {
+                    EmptyGuideTile(icon: IconKit.document, size: .size32)
+                    Text(file.name).type(.body2(.semibold)).lineLimit(1).truncationMode(.middle)
                 }
-                if store.failure != .invalidFile {
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                if store.failure?.isDeadFile != true {
                     DSFieldSection(L10n.ClientCertificate.passwordLabel) {
                         DSSecureField(
                             L10n.ClientCertificate.passwordLabel,
                             text: $store.passphrase.sending(\.passphraseChanged),
                             error: store.failure == .wrongPassword ? store.failure?.message : nil
                         )
-                        .submitLabel(.done)
+                        .focused($isPasswordFocused)
+                        .submitLabel(.go)
                         .onSubmit { store.send(.installButtonTapped) }
                     }
                     .id(Metrics.passwordFieldID)
@@ -156,7 +152,7 @@ public struct ClientCertificateSheet: View {
 
     @ViewBuilder
     private var footerButtons: some View {
-        if store.failure == .invalidFile {
+        if store.failure?.isDeadFile == true {
             Button(L10n.ClientCertificate.chooseAnother) {
                 store.send(.chooseFileButtonTapped)
             }
@@ -170,19 +166,19 @@ public struct ClientCertificateSheet: View {
             Button(L10n.ClientCertificate.chooseAnother) {
                 store.send(.chooseFileButtonTapped)
             }
-            .buttonStyle(.ds(.tertiary, width: .full))
+            .buttonStyle(.ds(.secondary, width: .full))
             .disabled(store.isImporting)
         } else {
             Button(store.confirmButton.title) {
                 store.send(.chooseFileButtonTapped)
             }
-            .buttonStyle(.ds(.primary, width: .full))
+            .buttonStyle(.ds(.primary, width: .full, isLoading: store.status == .loading))
             .disabled(!store.isConfirmButtonEnabled)
             if store.installedSummary != nil {
-                Button(L10n.ClientCertificate.remove) {
+                Button(L10n.ClientCertificate.remove, role: .destructive) {
                     store.send(.removeButtonTapped)
                 }
-                .buttonStyle(.ds(.destructiveText, width: .full))
+                .buttonStyle(.ds(.secondary, width: .full))
             }
         }
     }

@@ -216,7 +216,6 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
             highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
             Support.entry(testCase.sendingLog),

@@ -194,7 +194,6 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             highlighting: .identifierAndPassword
         )
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
             Support.entry("sign in: sending, name username shaped, 6 characters, password set"),
@@ -254,11 +253,18 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     }
 
     @Test("an account already added after the code returns to the credentials page with the error")
-    func accountAlreadyAddedAfterCodeReturnsToCredentials() async {
+    func accountAlreadyAddedAfterCodeReturnsToCredentials() async throws {
         let clock = TestClock()
         let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock)
 
-        await store.send(.accountAlreadyAdded(Self.identifier)) {
+        let added = try AccountSummary(
+            id: Self.identifier,
+            username: Self.identifier,
+            serverURL: #require(URL(string: Support.serverURL)),
+            isActive: false
+        )
+        await store.send(.accountAlreadyAdded(added)) {
+            $0.alreadyAdded = added
             $0.currentPage = .credentials
             $0.secondFactor = SecondFactorFeature.State()
             $0.errorMessage = L10n.Login.errorAccountAlreadyAdded(Self.identifier)
@@ -270,6 +276,5 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             message: L10n.Login.errorAccountAlreadyAdded(Self.identifier),
             highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
-        await Support.expireFieldHighlight(store, clock: clock)
     }
 }

@@ -81,6 +81,7 @@ extension AppSuites.AuthenticatedFeatureTests {
     struct AccountChangeCase: Sendable {
         let from: SettingsFeature.State.AccountChange
         let expected: SettingsFeature.State.AccountChange
+        let switched: SettingsFeature.State.AccountChange
         let failed: SettingsFeature.State.AccountChange
     }
 
@@ -100,12 +101,22 @@ extension AppSuites.AuthenticatedFeatureTests {
         "Switching or removing an account clears only an earlier failure, never a sign out under way",
         arguments: AccountIntent.allCases,
         [
-            AccountChangeCase(from: .idle, expected: .idle, failed: .failed),
-            AccountChangeCase(from: .confirmingSignOut, expected: .confirmingSignOut, failed: .failed),
-            AccountChangeCase(from: .signingOut, expected: .signingOut, failed: .signOutFailed),
-            AccountChangeCase(from: .leaving, expected: .leaving, failed: .failed),
-            AccountChangeCase(from: .failed, expected: .idle, failed: .failed),
-            AccountChangeCase(from: .signOutFailed, expected: .confirmingSignOut, failed: .failed),
+            AccountChangeCase(from: .idle, expected: .idle, switched: .switching, failed: .failed),
+            AccountChangeCase(
+                from: .confirmingSignOut,
+                expected: .confirmingSignOut,
+                switched: .confirmingSignOut,
+                failed: .failed
+            ),
+            AccountChangeCase(from: .signingOut, expected: .signingOut, switched: .signingOut, failed: .signOutFailed),
+            AccountChangeCase(from: .leaving, expected: .leaving, switched: .leaving, failed: .failed),
+            AccountChangeCase(from: .failed, expected: .idle, switched: .switching, failed: .failed),
+            AccountChangeCase(
+                from: .signOutFailed,
+                expected: .confirmingSignOut,
+                switched: .confirmingSignOut,
+                failed: .failed
+            ),
         ]
     )
     func switchOrRemoveClearsOnlyAFailure(intent: AccountIntent, change: AccountChangeCase) async {
@@ -117,7 +128,16 @@ extension AppSuites.AuthenticatedFeatureTests {
         }
 
         await store.send(intent.action)
-        if change.from == change.expected {
+        if intent == .switchTo {
+            await store.receive(
+                \.mainTab.settings.account.switchStarted,
+                assert: change.from == change.switched
+                    ? nil
+                    : {
+                        $0.mainTab.settings.account.accountChange = change.switched
+                    }
+            )
+        } else if change.from == change.expected {
             await store.receive(\.mainTab.settings.account.failureCleared)
         } else {
             await store

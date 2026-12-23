@@ -57,6 +57,7 @@ struct LoginServerPage: View {
     private func dialog(onCancel: @escaping () -> Void) -> some View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             DialogHeading(title: L10n.Settings.addAccount, message: L10n.Login.serverSubtitle)
+            notice
             addressField()
             if store.scheme == .http {
                 DSNote(L10n.Login.plaintextWarning, kind: .warning)
@@ -96,7 +97,7 @@ struct LoginServerPage: View {
             menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
             isSchemeMenuOpen: isSchemeMenuOpen,
             isFocused: isHostFocused,
-            isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false,
+            isInvalid: store.invalidFieldHighlight.isAddressInvalid,
             shakeTrigger: shakeTrigger
         ) {
             hostTextField()
@@ -140,13 +141,19 @@ struct LoginServerPage: View {
     #if os(iOS)
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .space16) {
+                notice
                 addressField { store.send(.serverInfoButtonTapped) }
                 message
-                if store.certificate.prompt != nil {
-                    certificate
+                if let prompt = store.certificate.prompt {
+                    Button(prompt.kind.title) {
+                        isHostFocused = false
+                        store.send(.certificate(.buttonTapped))
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
+                } else {
+                    testConnectionButton
+                        .disabled(store.host.isEmpty)
                 }
-                testConnectionButton
-                    .disabled(store.host.isEmpty)
                 if store.certificate.prompt == nil,
                    store.connectionPhase == .idle || store.connectionPhase == .failure
                 {
@@ -170,17 +177,9 @@ struct LoginServerPage: View {
         @ViewBuilder
         private var phoneCertificateRow: some View {
             if let summary = store.certificate.inUse {
-                VStack(alignment: .leading, spacing: .space8) {
-                    DSLinkRow(
-                        L10n.Login.usingClientCertificate(summary.subject),
-                        subtitle: L10n.Login.changeClientCertificate,
-                        icon: IconKit.certificate,
-                        style: .outlined
-                    ) {
-                        isHostFocused = false
-                        store.send(.changeClientCertificateButtonTapped)
-                    }
-                    ClientCertificateExpiryWarning(summary: summary)
+                LoginCertificateStatus(summary: summary) {
+                    isHostFocused = false
+                    store.send(.changeClientCertificateButtonTapped)
                 }
                 .transition(.opacity)
             } else {
@@ -197,6 +196,7 @@ struct LoginServerPage: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            notice
             DSSegmentedControl(
                 L10n.Login.serverQuestion,
                 options: LoginFormFeature.URLScheme.allCases,
@@ -207,7 +207,7 @@ struct LoginServerPage: View {
             hostTextField()
                 .regularLargeField(
                     isFocused: isHostFocused,
-                    isInvalid: errorKind == .error && displayedErrorMessage?.isEmpty == false
+                    isInvalid: store.invalidFieldHighlight.isAddressInvalid
                 )
                 .shake(trigger: shakeTrigger)
             message
@@ -281,6 +281,14 @@ struct LoginServerPage: View {
         }
     }
 
+    @ViewBuilder
+    private var notice: some View {
+        switch store.notice {
+        case .sessionEnded: DSNote(L10n.Login.sessionEndedNotice, kind: .warning)
+        case nil: EmptyView()
+        }
+    }
+
     private var errorKind: DSNote.Kind {
         store.certificate.prompt?.kind.noteKind ?? .error
     }
@@ -303,7 +311,7 @@ struct LoginServerPage: View {
     }
 
     private var testConnectionButton: some View {
-        let isCollapsed = store.connectionPhase != .idle
+        let isCollapsed = store.connectionPhase == .success
         return DSAnimatedButton(
             phase: store.connectionPhase,
             isCollapsed: isCollapsed,

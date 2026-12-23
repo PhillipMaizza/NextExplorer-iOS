@@ -13,7 +13,6 @@ enum LoginFormConstants {
     static let minimumSpinnerDuration: Duration = .seconds(0.25)
     static let successDisplayDuration: Duration = .seconds(0.5)
     static let keyboardDismissDuration: Duration = .seconds(0.25)
-    static let invalidFieldsDuration: Duration = .seconds(2)
     static let failureDisplayDuration: Duration = .seconds(1)
     /// How long an error message stays on screen before it clears itself.
     /// Upper bounds on what the fields accept, so a pathological paste (a whole document
@@ -56,7 +55,6 @@ public struct LoginFormFeature {
         case credentialsFocusDelayElapsed(isLocked: Bool)
         case submitAfterKeyboardDismissed(KeyboardSubmission)
         case errorRevealed(String)
-        case invalidFieldHighlightExpired
         case logoLoaded(Data)
         case togglePasswordVisibility
         case testConnectionButtonTapped
@@ -75,7 +73,8 @@ public struct LoginFormFeature {
         case submitFailed(AuthClientError)
         case ssoButtonTapped
         case oidcResponse(Result<User, AuthClientError>, URL)
-        case accountAlreadyAdded(String)
+        case accountAlreadyAdded(AccountSummary)
+        case switchAccountButtonTapped
         case changeClientCertificateButtonTapped
         case secondFactor(SecondFactorFeature.Action)
         case certificate(LoginCertificateFeature.Action)
@@ -83,6 +82,7 @@ public struct LoginFormFeature {
 
         public enum Delegate: Equatable, Sendable {
             case authenticated(User, URL)
+            case switchAccountRequested(String)
         }
     }
 
@@ -176,12 +176,6 @@ public struct LoginFormFeature {
             case let .errorRevealed(message):
                 return errorRevealed(&state, message: message)
 
-            case .invalidFieldHighlightExpired:
-                if let message = state.displayedErrorMessage {
-                    state.errorReveal = .shown(message: message, highlight: .none)
-                }
-                return .none
-
             case let .logoLoaded(imageData):
                 state.logoImageData = imageData
                 return .none
@@ -215,10 +209,11 @@ public struct LoginFormFeature {
                 guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else {
                     state.connectionPhase = .failure
                     state.errorMessage = L10n.Login.errorInvalidServer
+                    state.invalidFieldsScope = .address
                     return Self.scheduleRevertToIdle(self.clock)
                 }
                 state.connectionPhase = .testing
-                state.errorMessage = nil
+                state.clearError()
                 state.diagnostics.record("connecting: \(LoginDiagnostics.describe(server: url))", at: now)
                 let authClient = authClient
                 let clock = clock
@@ -240,6 +235,7 @@ public struct LoginFormFeature {
                 state.authStatus = nil
                 state.logError("server status", error, at: now)
                 state.errorMessage = Self.message(for: error)
+                state.invalidFieldsScope = error.isUnreachable ? .address : nil
                 state.certificate.prompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
                 return .merge(
                     Self.scheduleRevertToIdle(clock),
@@ -327,13 +323,18 @@ public struct LoginFormFeature {
                 state.errorMessage = Self.message(for: error)
                 return .none
 
-            case let .accountAlreadyAdded(name):
+            case .switchAccountButtonTapped:
+                guard let account = state.alreadyAdded else { return .none }
+                return .send(.delegate(.switchAccountRequested(account.id)))
+
+            case let .accountAlreadyAdded(account):
                 let closesCodePage = closeSecondFactor(&state)
                 state.currentPage = .credentials
                 state.submitPhase = .idle
                 state.oidcPhase = .idle
                 state.invalidFieldsScope = nil
-                state.errorMessage = L10n.Login.errorAccountAlreadyAdded(name)
+                state.alreadyAdded = account
+                state.errorMessage = L10n.Login.errorAccountAlreadyAdded(account.displayName)
                 return closesCodePage
 
             case .changeClientCertificateButtonTapped:

@@ -81,7 +81,6 @@ struct LoginFormSignInTests {
                 message: message,
                 highlighting: LoginFormFeature.InvalidFieldHighlight.none
             )
-            await Support.expireFieldHighlight(store, clock: clock)
         }
         await store.finish()
     }
@@ -247,7 +246,6 @@ struct LoginFormSignInTests {
         }
         await Support.revealError(store, clock: clock, message: testCase.message, highlighting: testCase.highlight)
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
         await clock.advance(by: .seconds(60))
         await store.send(.binding(.set(\.password, TestAccount.password + "x"))) {
             $0.password = TestAccount.password + "x"
@@ -284,7 +282,6 @@ struct LoginFormSignInTests {
         // The button still reexpands so the user can retry: only the message is sticky.
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
-        await Support.expireFieldHighlight(store, clock: clock)
 
         await clock.advance(by: .seconds(30))
         await store.finish()

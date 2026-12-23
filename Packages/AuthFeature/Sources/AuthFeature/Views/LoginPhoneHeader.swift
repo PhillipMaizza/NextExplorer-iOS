@@ -47,7 +47,7 @@
                 monogramType: .body1(.semibold)
             )
             .frame(maxWidth: .infinity, alignment: isOnServerPage ? .leading : .trailing)
-            .opacity(isOnServerPage && onClose != nil ? 0 : 1)
+            .opacity(onClose == nil ? 1 : 0)
         }
 
         @ViewBuilder
@@ -69,8 +69,8 @@
         private var title: String {
             switch page {
             case .server: onClose == nil ? L10n.Login.serverQuestion : L10n.Login.otherServerQuestion
-            case .credentials: isAddingToKnownServer ? L10n.Settings.addAccount : L10n.Login.welcomeBack
-            case .secondFactor: L10n.Login.codeTitle
+            case .credentials: isAddingToKnownServer ? L10n.Settings.addAccount : L10n.Login.submit
+            case .secondFactor: codeMode.title
             }
         }
 
@@ -103,6 +103,11 @@
                 .accessibilityElement(children: .combine)
             }
             .padding(.trailing, .size40 + .space12)
+            .overlay(alignment: .trailing) {
+                if !isAddingToKnownServer || page != .credentials {
+                    closeButton
+                }
+            }
         }
 
         @ViewBuilder

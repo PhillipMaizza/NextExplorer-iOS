@@ -228,12 +228,17 @@ extension AppSuites {
             }
 
             await store.send(.mainTab(.delegate(.switchAccount(AppFixtures.accountB))))
-            await store.receive(\.mainTab.settings.account.failureCleared)
+            await store.receive(\.mainTab.settings.account.switchStarted) {
+                $0.mainTab.settings.account.accountChange = .switching
+            }
             await store.receive(\.accountChangeFailed)
             await store.receive(\.mainTab.settings.account.changeFailed) {
                 $0.mainTab.settings.account.accountChange = .failed
             }
             await store.send(.mainTab(.delegate(.switchAccount(Constants.unknownAccountID))))
+            await store.receive(\.mainTab.settings.account.switchStarted) {
+                $0.mainTab.settings.account.accountChange = .switching
+            }
             await store.receive(\.mainTab.settings.account.failureCleared) {
                 $0.mainTab.settings.account.accountChange = .idle
             }
@@ -255,9 +260,13 @@ extension AppSuites {
             }
 
             await store.send(.mainTab(.delegate(.switchAccount(AppFixtures.accountB))))
-            await store.receive(\.mainTab.settings.account.failureCleared)
+            await store.receive(\.mainTab.settings.account.switchStarted) {
+                $0.mainTab.settings.account.accountChange = .switching
+            }
             await store.receive(\.accountChangeResolved, credentialsB)
-            await store.receive(\.mainTab.settings.account.changeResolved)
+            await store.receive(\.mainTab.settings.account.changeResolved) {
+                $0.mainTab.settings.account.accountChange = .idle
+            }
             await store.receive(\.delegate.activeAccountChanged, credentialsB)
 
             #expect(requestedID.value == TestAccountID.secondServerBob)

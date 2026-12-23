@@ -6,7 +6,6 @@ import CoreModels
 @testable import FilesServerSettings
 @testable import FilesSettings
 import Foundation
-import Localization
 import Testing
 import TestUtils
 
@@ -30,9 +29,9 @@ extension AppSuites {
             }
         }
 
-        private func announcedState(droppedName: String) -> AuthenticatedFeature.State {
+        private func announcedState(dropped: AccountSummary) -> AuthenticatedFeature.State {
             var announced = AuthenticatedFeature.State(serverURL: AppFixtures.serverB, user: AppFixtures.userB)
-            announced.mainTab.signedOutNotice = L10n.Error.accountsSignedOut(droppedName)
+            announced.mainTab.signedOutAccounts = [dropped]
             return announced
         }
 
@@ -50,13 +49,13 @@ extension AppSuites {
             await store.receive(\.sessionValidationResponse) {
                 $0.returnAccountID = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
-                $0.expiredAccountNames = []
+                $0.expiredAccounts = []
                 $0.destination = AppFixtures.validated(AppFixtures.serverB, AppFixtures.userB)
             }
             await store.receive(\.destination.authenticated.mainTab.userChanged)
             await store.receive(\.destination.authenticated.mainTab.accountsSignedOut) {
                 guard case var .authenticated(current) = $0.destination else { return }
-                current.mainTab.signedOutNotice = announced.mainTab.signedOutNotice
+                current.mainTab.signedOutAccounts = announced.mainTab.signedOutAccounts
                 $0.destination = .authenticated(current)
             }
             await store.receiveSettingsUserApplied(AppFixtures.serverB, AppFixtures.userB, announced: announced)
@@ -118,12 +117,12 @@ extension AppSuites {
                 }
             }
 
-            let droppedName = AccountSummary(credentialsA, isActive: true).displayName
-            let announced = announcedState(droppedName: droppedName)
+            let dropped = AccountSummary(credentialsA, isActive: true)
+            let announced = announcedState(dropped: dropped)
 
             await store.send(.sessionValidationResponse(.failure(.sessionExpired), credentialsA))
             await store.receive(\.activeAccountTornDown) {
-                $0.expiredAccountNames = [droppedName]
+                $0.expiredAccounts = [dropped]
             }
             await store.receive(\.activateAccount) {
                 $0.returnAccountID = AppFixtures.accountA
@@ -162,12 +161,12 @@ extension AppSuites {
                     return userB
                 }
             }
-            let droppedName = AccountSummary(credentialsA, isActive: true).displayName
-            let announced = announcedState(droppedName: droppedName)
+            let dropped = AccountSummary(credentialsA, isActive: true)
+            let announced = announcedState(dropped: dropped)
 
             await store.send(.sessionValidationResponse(.failure(.sessionExpired), credentialsA))
             await store.receive(\.activeAccountTornDown) {
-                $0.expiredAccountNames = [droppedName]
+                $0.expiredAccounts = [dropped]
             }
             await store.receive(\.activateAccount) {
                 $0.destination = AppFixtures.optimistic(AppFixtures.serverB, username: TestUser.bob)

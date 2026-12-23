@@ -19,14 +19,10 @@ struct ClientCertificateSummaryLines: View {
                     Text(L10n.ClientCertificate.issuedBy(issuer))
                         .type(.body3(.regular), style: .secondary)
                 }
-                if let expiresAt = summary.expiresAt {
+                if let expiresAt = summary.expiresAt, summary.expiry(now: now) == .valid {
                     let formatted = expiresAt.formatted(date: .abbreviated, time: .omitted)
-                    if summary.isExpired(now: now) {
-                        DSNote(L10n.ClientCertificate.expired(formatted), kind: .error, surface: .text)
-                    } else {
-                        Text(L10n.ClientCertificate.expires(formatted))
-                            .type(.body3(.regular), style: .secondary)
-                    }
+                    Text(L10n.ClientCertificate.expires(formatted))
+                        .type(.body3(.regular), style: .secondary)
                 }
             } else {
                 Text(L10n.ClientCertificate.none)
@@ -75,6 +71,13 @@ public struct ClientCertificateExpiryWarning: View {
 }
 
 extension ClientCertificateFeature.Failure {
+    var isDeadFile: Bool {
+        switch self {
+        case .invalidFile, .noIdentity, .unreadable: true
+        case .wrongPassword, .storage, .removal: false
+        }
+    }
+
     var message: String {
         switch self {
         case .wrongPassword: L10n.ClientCertificate.errorWrongPassword
