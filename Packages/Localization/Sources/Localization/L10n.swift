@@ -154,6 +154,7 @@ public enum L10n {
         public static var actionClearClipboard: String { tr("browse.actionClearClipboard") }  // "Clear clipboard"
         public static var actionCompress: String { tr("browse.actionCompress") }  // "Compress"
         public static var actionCopy: String { tr("browse.actionCopy") }  // "Copy"
+        public static var actionCopyPath: String { tr("browse.actionCopyPath") }  // "Copy path"
         public static var actionCopyTo: String { tr("browse.actionCopyTo") }  // "Copy to folder"
         public static var actionCut: String { tr("browse.actionCut") }  // "Cut"
         public static var actionDelete: String { tr("browse.actionDelete") }  // "Delete"

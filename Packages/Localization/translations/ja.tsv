@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	パスワードが正しくないか、アーカ�
 browse.progressCompressing	圧縮中…
 browse.offlineBannerDetail	%@ の保存済みコピーを表示中
 browse.actionCopy	コピー
+browse.actionCopyPath	パスをコピー
 browse.destinationPickerMoveTitle	移動先
 browse.destinationPickerConfirmMove	ここに移動
 browse.destinationPickerCopyTitle	コピー先

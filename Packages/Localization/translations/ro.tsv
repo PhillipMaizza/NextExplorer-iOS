@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Parolă incorectă sau arhivă deteriorată.
 browse.progressCompressing	Se comprimă…
 browse.offlineBannerDetail	Se afișează o copie salvată din %@
 browse.actionCopy	Copiază
+browse.actionCopyPath	Copiază calea
 browse.destinationPickerMoveTitle	Mută în
 browse.destinationPickerConfirmMove	Mută aici
 browse.destinationPickerCopyTitle	Copiază în

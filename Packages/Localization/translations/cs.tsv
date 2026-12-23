@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Nesprávné heslo, nebo je archiv poškozený.
 browse.progressCompressing	Komprimace…
 browse.offlineBannerDetail	Zobrazuje se uložená kopie z %@
 browse.actionCopy	Kopírovat
+browse.actionCopyPath	Kopírovat cestu
 browse.destinationPickerMoveTitle	Přesunout do
 browse.destinationPickerConfirmMove	Přesunout sem
 browse.destinationPickerCopyTitle	Kopírovat do

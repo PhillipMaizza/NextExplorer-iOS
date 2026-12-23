@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Falsches Passwort oder das Archiv ist beschädigt.
 browse.progressCompressing	Wird komprimiert…
 browse.offlineBannerDetail	Gesicherte Kopie von %@ wird angezeigt
 browse.actionCopy	Kopieren
+browse.actionCopyPath	Pfad kopieren
 browse.destinationPickerMoveTitle	Bewegen nach
 browse.destinationPickerConfirmMove	Hierher bewegen
 browse.destinationPickerCopyTitle	Kopieren nach

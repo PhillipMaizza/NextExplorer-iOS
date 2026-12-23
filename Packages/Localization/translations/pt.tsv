@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Palavra-passe incorreta, ou o arquivo está danifi
 browse.progressCompressing	A comprimir…
 browse.offlineBannerDetail	A mostrar uma cópia guardada de %@
 browse.actionCopy	Copiar
+browse.actionCopyPath	Copiar caminho
 browse.destinationPickerMoveTitle	Mover para
 browse.destinationPickerConfirmMove	Mover para aqui
 browse.destinationPickerCopyTitle	Copiar para

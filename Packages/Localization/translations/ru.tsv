@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Неверный пароль или архив п
 browse.progressCompressing	Сжатие…
 browse.offlineBannerDetail	Показана сохранённая копия от %@
 browse.actionCopy	Скопировать
+browse.actionCopyPath	Скопировать путь
 browse.destinationPickerMoveTitle	Переместить в
 browse.destinationPickerConfirmMove	Переместить сюда
 browse.destinationPickerCopyTitle	Скопировать в

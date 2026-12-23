@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Contraseña incorrecta o el archivo comprimido est
 browse.progressCompressing	Comprimiendo…
 browse.offlineBannerDetail	Mostrando una copia guardada de %@
 browse.actionCopy	Copiar
+browse.actionCopyPath	Copiar ruta
 browse.destinationPickerMoveTitle	Mover a
 browse.destinationPickerConfirmMove	Mover aquí
 browse.destinationPickerCopyTitle	Copiar a

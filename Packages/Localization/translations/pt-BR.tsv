@@ -115,6 +115,7 @@ browse.archivePasswordInvalid	Senha incorreta, ou o arquivo está danificado.
 browse.progressCompressing	Comprimindo…
 browse.offlineBannerDetail	Mostrando uma cópia salva de %@
 browse.actionCopy	Copiar
+browse.actionCopyPath	Copiar caminho
 browse.destinationPickerMoveTitle	Mover para
 browse.destinationPickerConfirmMove	Mover para cá
 browse.destinationPickerCopyTitle	Copiar para

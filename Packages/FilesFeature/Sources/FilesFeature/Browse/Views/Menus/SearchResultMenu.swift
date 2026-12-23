@@ -32,7 +32,7 @@ struct SearchResultLocationMenu: View {
             )
         }
         MenuAction(L10n.Browse.showInEnclosingFolder, MenuIcon.openLocation.image, action: onShowInFolder)
-        MenuAction(L10n.Menu.copyPath, IconKit.textformat) { PlatformPasteboard.copy(result.id) }
+        MenuAction(L10n.Browse.actionCopyPath, IconKit.textformat) { PlatformPasteboard.copy(result.id) }
     }
 }
 

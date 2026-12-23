@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	كلمة المرور غير صحيحة، أو ا�
 browse.progressCompressing	جارٍ الضغط…
 browse.offlineBannerDetail	يتم عرض نسخة محفوظة من %@
 browse.actionCopy	نسخ
+browse.actionCopyPath	نسخ المسار
 browse.destinationPickerMoveTitle	نقل إلى
 browse.destinationPickerConfirmMove	النقل إلى هنا
 browse.destinationPickerCopyTitle	نسخ إلى

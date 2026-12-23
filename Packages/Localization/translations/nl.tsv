@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Onjuist wachtwoord, of het archief is beschadigd.
 browse.progressCompressing	Comprimeren…
 browse.offlineBannerDetail	Bewaarde kopie van %@ wordt getoond
 browse.actionCopy	Kopiëren
+browse.actionCopyPath	Kopieer pad
 browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
 browse.destinationPickerCopyTitle	Kopiëren naar

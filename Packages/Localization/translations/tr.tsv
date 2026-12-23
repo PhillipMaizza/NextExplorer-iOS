@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Parola yanlış ya da arşiv hasarlı.
 browse.progressCompressing	Sıkıştırılıyor…
 browse.offlineBannerDetail	%@ tarihli kayıtlı bir kopya gösteriliyor
 browse.actionCopy	Kopyala
+browse.actionCopyPath	Yolu kopyala
 browse.destinationPickerMoveTitle	Şuraya taşı
 browse.destinationPickerConfirmMove	Buraya Taşı
 browse.destinationPickerCopyTitle	Şuraya kopyala

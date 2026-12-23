@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Kata sandi salah, atau arsip rusak.
 browse.progressCompressing	Mengompres…
 browse.offlineBannerDetail	Menampilkan salinan tersimpan dari %@
 browse.actionCopy	Salin
+browse.actionCopyPath	Salin jalur
 browse.destinationPickerMoveTitle	Pindahkan ke
 browse.destinationPickerConfirmMove	Pindahkan ke Sini
 browse.destinationPickerCopyTitle	Salin ke

@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	รหัสผ่านไม่ถูกต้�
 browse.progressCompressing	กำลังบีบอัด…
 browse.offlineBannerDetail	กำลังแสดงสำเนาที่บันทึกไว้จาก %@
 browse.actionCopy	คัดลอก
+browse.actionCopyPath	คัดลอกพาธ
 browse.destinationPickerMoveTitle	ย้ายไปที่
 browse.destinationPickerConfirmMove	ย้ายมาที่นี่
 browse.destinationPickerCopyTitle	คัดลอกไปที่

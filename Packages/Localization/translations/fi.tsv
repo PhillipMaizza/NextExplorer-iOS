@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Väärä salasana, tai arkisto on vioittunut.
 browse.progressCompressing	Pakataan…
 browse.offlineBannerDetail	Näytetään tallennettu kopio ajalta %@
 browse.actionCopy	Kopioi
+browse.actionCopyPath	Kopioi polku
 browse.destinationPickerMoveTitle	Siirrä kohteeseen
 browse.destinationPickerConfirmMove	Siirrä tänne
 browse.destinationPickerCopyTitle	Kopioi kohteeseen

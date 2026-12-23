@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Felaktigt lösenord, eller så är arkivet skadat.
 browse.progressCompressing	Komprimerar…
 browse.offlineBannerDetail	Visar en sparad kopia från %@
 browse.actionCopy	Kopiera
+browse.actionCopyPath	Kopiera sökväg
 browse.destinationPickerMoveTitle	Flytta till
 browse.destinationPickerConfirmMove	Flytta hit
 browse.destinationPickerCopyTitle	Kopiera till

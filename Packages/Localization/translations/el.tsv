@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Λάθος κωδικός ή το αρχείο σ�
 browse.progressCompressing	Συμπίεση…
 browse.offlineBannerDetail	Εμφάνιση αποθηκευμένου αντιγράφου από %@
 browse.actionCopy	Αντιγραφή
+browse.actionCopyPath	Αντιγραφή διαδρομής
 browse.destinationPickerMoveTitle	Μετακίνηση σε
 browse.destinationPickerConfirmMove	Μετακίνηση εδώ
 browse.destinationPickerCopyTitle	Αντιγραφή σε

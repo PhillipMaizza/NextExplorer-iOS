@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Hibás jelszó, vagy az archívum sérült.
 browse.progressCompressing	Tömörítés…
 browse.offlineBannerDetail	Mentett másolat megjelenítése innen: %@
 browse.actionCopy	Másolás
+browse.actionCopyPath	Elérési út másolása
 browse.destinationPickerMoveTitle	Áthelyezés ide
 browse.destinationPickerConfirmMove	Áthelyezés ide
 browse.destinationPickerCopyTitle	Másolás ide

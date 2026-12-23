@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	הסיסמה שגויה, או שהארכיון פ�
 browse.progressCompressing	דוחס…
 browse.offlineBannerDetail	מוצג עותק שמור מ-%@
 browse.actionCopy	העתקה
+browse.actionCopyPath	העתקת נתיב
 browse.destinationPickerMoveTitle	העברה אל
 browse.destinationPickerConfirmMove	העבר לכאן
 browse.destinationPickerCopyTitle	העתקה אל

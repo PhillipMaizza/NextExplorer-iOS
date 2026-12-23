@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Mot de passe incorrect ou archive endommagée.
 browse.progressCompressing	Compression…
 browse.offlineBannerDetail	Affichage d'une copie enregistrée du %@
 browse.actionCopy	Copier
+browse.actionCopyPath	Copier le chemin
 browse.destinationPickerMoveTitle	Déplacer vers
 browse.destinationPickerConfirmMove	Déplacer ici
 browse.destinationPickerCopyTitle	Copier vers

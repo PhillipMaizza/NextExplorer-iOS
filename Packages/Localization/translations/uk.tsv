@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Неправильний пароль або ар�
 browse.progressCompressing	Стиснення…
 browse.offlineBannerDetail	Показано збережену копію від %@
 browse.actionCopy	Копіювати
+browse.actionCopyPath	Копіювати шлях
 browse.destinationPickerMoveTitle	Перемістити до
 browse.destinationPickerConfirmMove	Перемістити сюди
 browse.destinationPickerCopyTitle	Копіювати до

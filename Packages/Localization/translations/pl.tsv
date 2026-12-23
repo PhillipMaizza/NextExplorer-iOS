@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Nieprawidłowe hasło lub archiwum jest uszkodzone
 browse.progressCompressing	Kompresowanie…
 browse.offlineBannerDetail	Wyświetlanie zapisanej kopii z %@
 browse.actionCopy	Kopiuj
+browse.actionCopyPath	Kopiuj ścieżkę
 browse.destinationPickerMoveTitle	Przenieś do
 browse.destinationPickerConfirmMove	Przenieś tutaj
 browse.destinationPickerCopyTitle	Kopiuj do

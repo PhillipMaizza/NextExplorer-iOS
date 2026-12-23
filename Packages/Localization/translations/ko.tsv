@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	비밀번호가 올바르지 않거나 압축 파�
 browse.progressCompressing	압축하는 중…
 browse.offlineBannerDetail	%@의 저장된 사본을 표시하는 중
 browse.actionCopy	복사
+browse.actionCopyPath	경로 복사
 browse.destinationPickerMoveTitle	이동할 위치
 browse.destinationPickerConfirmMove	여기로 이동
 browse.destinationPickerCopyTitle	복사할 위치

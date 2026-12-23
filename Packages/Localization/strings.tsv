@@ -146,6 +146,7 @@ browse.progressCompressing	Compressing…
 browse.offlineBannerDetail	Showing a saved copy from %@
 
 browse.actionCopy	Copy
+browse.actionCopyPath	Copy path
 browse.destinationPickerMoveTitle	Move to
 browse.destinationPickerConfirmMove	Move here
 browse.destinationPickerCopyTitle	Copy to

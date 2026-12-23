@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Feil passord, eller arkivet er skadet.
 browse.progressCompressing	Komprimerer…
 browse.offlineBannerDetail	Viser en lagret kopi fra %@
 browse.actionCopy	Kopier
+browse.actionCopyPath	Kopier sti
 browse.destinationPickerMoveTitle	Flytt til
 browse.destinationPickerConfirmMove	Flytt hit
 browse.destinationPickerCopyTitle	Kopier til

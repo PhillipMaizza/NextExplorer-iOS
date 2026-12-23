@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Password errata o archivio danneggiato.
 browse.progressCompressing	Compressione…
 browse.offlineBannerDetail	Visualizzazione di una copia salvata da %@
 browse.actionCopy	Copia
+browse.actionCopyPath	Copia percorso
 browse.destinationPickerMoveTitle	Sposta in
 browse.destinationPickerConfirmMove	Sposta qui
 browse.destinationPickerCopyTitle	Copia in

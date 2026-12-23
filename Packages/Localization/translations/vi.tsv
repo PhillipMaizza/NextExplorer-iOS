@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Mật khẩu không đúng, hoặc tệp nén bị
 browse.progressCompressing	Đang nén…
 browse.offlineBannerDetail	Đang hiển thị bản sao đã lưu từ %@
 browse.actionCopy	Sao chép
+browse.actionCopyPath	Sao chép đường dẫn
 browse.destinationPickerMoveTitle	Di chuyển đến
 browse.destinationPickerConfirmMove	Di chuyển vào đây
 browse.destinationPickerCopyTitle	Sao chép đến

@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	密碼不正確，或壓縮檔已損毀。
 browse.progressCompressing	正在壓縮…
 browse.offlineBannerDetail	正在顯示來自 %@ 的已儲存副本
 browse.actionCopy	拷貝
+browse.actionCopyPath	拷貝路徑
 browse.destinationPickerMoveTitle	移動到
 browse.destinationPickerConfirmMove	移動到此處
 browse.destinationPickerCopyTitle	拷貝到

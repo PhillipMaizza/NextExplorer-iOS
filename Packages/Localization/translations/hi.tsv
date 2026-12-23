@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	पासवर्ड गलत है, या स
 browse.progressCompressing	संपीड़ित किया जा रहा है…
 browse.offlineBannerDetail	%@ से सहेजी गई प्रति दिखाई जा रही है
 browse.actionCopy	कॉपी करें
+browse.actionCopyPath	पथ कॉपी करें
 browse.destinationPickerMoveTitle	यहां ले जाएं
 browse.destinationPickerConfirmMove	यहां ले जाएं
 browse.destinationPickerCopyTitle	यहां कॉपी करें
