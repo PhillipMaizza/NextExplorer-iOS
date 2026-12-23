@@ -21,8 +21,10 @@ struct OfflineManageView: View {
                     ),
                     title: L10n.Offline.manageEmptyTitle,
                     message: ListGuide.offline.touchInstruction
-                )
-                .padding(.horizontal, .space16)
+                ) {
+                    Button(L10n.Offline.chooseFiles) { store.send(.chooseFilesButtonTapped) }
+                        .buttonStyle(.ds(.primary, width: .full))
+                }
             } else {
                 DSGroupedList {
                     Section {
@@ -30,10 +32,11 @@ struct OfflineManageView: View {
                             OfflineManageRow(
                                 usage: usage,
                                 isFirst: index == 0,
-                                isLast: index == store.usages.count - 1
-                            ) {
-                                store.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
-                            }
+                                isLast: index == store.usages.count - 1,
+                                actions: OfflinePinnedActions(onRemove: { path in
+                                    store.send(.removeButtonTapped(path: path), animation: DSMotion.listDiff)
+                                })
+                            )
                         }
                     } footer: {
                         Text(L10n.Offline.available(FileSizeFormat.string(store.totalBytes)))
@@ -72,21 +75,19 @@ struct OfflineManageRow: View {
     var isSelected = false
     /// Where the row's file grows into its preview from, on the Offline tab.
     var matchedSource: PreviewMatchedSource?
-    var onRename: (() -> Void)?
-    var launchFolder: LaunchFolderOption?
-    let onRemove: () -> Void
+    let actions: OfflinePinnedActions
 
     private var subtitle: String {
         let size = FileSizeFormat.string(usage.sizeBytes)
         let parent = usage.parentPath
         let parts = [size, parent.isEmpty ? nil : parent, syncState.title].compactMap(\.self)
-        return parts.joined(separator: " \u{2022} ")
+        return parts.joined(separator: InspectorMetrics.separator)
     }
 
     private var removeButton: some View {
         // No destructive role: it animates the row away on swipe, before the confirmation is answered.
-        Button(action: onRemove) {
-            Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+        Button { actions.onRemove(usage.root.path) } label: {
+            Label { Text(OfflineBulkAction.remove.title) } icon: { OfflineBulkAction.remove.icon }
         }
         .tint(.negative)
     }
@@ -113,8 +114,7 @@ struct OfflineManageRow: View {
                 customIcon: favorite.map { FavoriteIcon.symbol(for: $0.icon) },
                 customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                 isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                matchedSource: matchedSource,
-                isAvailableOffline: true
+                matchedSource: matchedSource
             )
         } trailingSwipe: {
             if !isSelecting {
@@ -122,23 +122,7 @@ struct OfflineManageRow: View {
             }
         } contextMenu: {
             if !isSelecting {
-                if let onRename {
-                    RemovableMenuButton(
-                        title: L10n.Browse.actionRename,
-                        icon: IconKit.rename,
-                        isRemoval: false,
-                        action: onRename
-                    )
-                }
-                if let launchFolder {
-                    RemovableMenuButton(
-                        title: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).title,
-                        icon: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).icon,
-                        isRemoval: false,
-                        action: launchFolder.onToggle
-                    )
-                }
-                RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true, action: onRemove)
+                OfflinePinnedMenu(root: usage.root, actions: actions)
             }
         }
     }

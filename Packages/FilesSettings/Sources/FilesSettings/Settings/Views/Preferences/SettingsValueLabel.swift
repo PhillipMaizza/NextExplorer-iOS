@@ -9,10 +9,13 @@ struct SettingsValueLabel: View {
 
     var body: some View {
         Label {
-            DSTitleValueStack {
-                Text(title).type(.body2(.regular), style: .primaryOnSurface)
-            } value: {
-                Text(value).type(.body2(.regular), style: .secondary)
+            HStack(spacing: .space8) {
+                DSTitleValueStack {
+                    Text(title).type(.body2(.regular), style: .primaryOnSurface)
+                } value: {
+                    Text(value).type(.body2(.regular), style: .secondary)
+                }
+                DSChevron()
             }
         } icon: {
             icon

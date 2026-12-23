@@ -25,8 +25,20 @@ public struct ServerInfoFeature {
     public struct State: Equatable {
         var serverURL: URL
         var features: ServerFeatures?
+        var certificate: ServerCertificateFeature.State
         var serverUsage: IdentifiedArrayOf<SettingsFeature.VolumeUsage> = []
         @Shared(.inMemory(Branding.sharedKey)) var branding = Branding()
+
+        init(
+            serverURL: URL,
+            features: ServerFeatures? = nil,
+            serverUsage: IdentifiedArrayOf<SettingsFeature.VolumeUsage> = []
+        ) {
+            self.serverURL = serverURL
+            self.features = features
+            self.serverUsage = serverUsage
+            certificate = ServerCertificateFeature.State(serverURL: serverURL)
+        }
 
         var isVolumeUsageEnabled: Bool {
             features?.isVolumeUsageEnabled ?? false
@@ -38,12 +50,15 @@ public struct ServerInfoFeature {
 
         var reportedFeatures: [ReportedFeature] {
             guard let features else { return [] }
-            return [
+            let reported = [
                 ReportedFeature(kind: .office, isOn: !features.officeExtensions.isEmpty),
                 ReportedFeature(kind: .trash, isOn: features.trash?.isEnabled ?? false),
                 ReportedFeature(kind: .versions, isOn: features.isVersionsEnabled),
                 ReportedFeature(kind: .searchIndex, isOn: features.isSearchIndexEnabled),
             ]
+            return reported.filter { feature in
+                feature.kind.requirement.map { !missingFeatures.contains($0) } ?? true
+            }
         }
 
         var serverAddress: String {
@@ -56,6 +71,10 @@ public struct ServerInfoFeature {
 
         var missingFeatures: [ServerFeatureRequirement] {
             features?.featuresNeedingNewerServer ?? []
+        }
+
+        var neededVersion: String {
+            missingFeatures.neededVersion
         }
 
         var availability: ServerAvailability {
@@ -87,6 +106,7 @@ public struct ServerInfoFeature {
         case serverFeaturesResponse(ServerFeatures)
         case volumesResponse([Volume])
         case serverUsageResponse(path: String, Result<StorageUsage, FilesClientError>)
+        case certificate(ServerCertificateFeature.Action)
     }
 
     @Dependency(\.filesClient) var filesClient
@@ -94,6 +114,9 @@ public struct ServerInfoFeature {
     enum CancelID: Hashable { case serverUsage, volumeUsage }
 
     public var body: some ReducerOf<Self> {
+        Scope(state: \.certificate, action: \.certificate) {
+            ServerCertificateFeature()
+        }
         Reduce(reduceServerInfo)
     }
 
@@ -154,7 +177,7 @@ public struct ServerInfoFeature {
             state.serverUsage[id: path]?.usage = usage
             return .none
 
-        case .serverUsageResponse(_, .failure):
+        case .serverUsageResponse(_, .failure), .certificate:
             return .none
         }
     }

@@ -18,11 +18,19 @@ public struct OfflineRemovalRequest: Equatable, Sendable {
     }
 
     var title: String {
+        Self.title(names: names)
+    }
+
+    public static func title(names: [String]) -> String {
         names.count == 1 ? L10n.Offline.removeItemTitle(names[0]) : L10n.Offline.removeItemsTitle(names.count)
     }
 
+    public static func message(count: Int) -> String {
+        count == 1 ? L10n.Offline.removeItemMessage : L10n.Offline.removeItemsMessage
+    }
+
     var message: String {
-        emptiedFolderName.map { L10n.Offline.removeEmptiesFolderMessage($0) } ?? L10n.Offline.removeItemMessage
+        emptiedFolderName.map { L10n.Offline.removeEmptiesFolderMessage($0) } ?? Self.message(count: names.count)
     }
 }
 

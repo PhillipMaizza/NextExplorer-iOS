@@ -28,11 +28,12 @@ struct SettingsAccountsSection: View {
                     account: store.activeAccount,
                     badge: store.accountBadge,
                     disclosure: store.account.disclosure,
+                    isSwitching: store.account.isSwitching,
                     onToggle: toggleDisclosure,
                     onServer: { store.send(.pagesChanged(store.pages + [.serverInfo])) },
                     showsOlderServerDot: store.serverInfo.showsOlderServerDot(on: .serverInfo)
                 )
-                .disabled(store.account.isSigningOut)
+                .disabled(store.account.isBusy)
                 .dsSheet(
                     isPresented: .shown(store.account.card.isShown) {
                         store.send(.account(.accountCardSheetDismissed))
@@ -54,6 +55,7 @@ struct SettingsAccountsSection: View {
                         }
                     }
                     AddAccountRow { store.send(.account(.accountCardAddAccountTapped)) }
+                        .disabled(store.account.isBusy)
                 }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionAccounts)
@@ -194,12 +196,14 @@ private extension SettingsServerAdminSection {
         let note = store.serverInfo.serverNote(for: category)
         return DSNavigationRow(
             title: category.title,
+            subtitle: note,
             icon: icon,
-            accessory: note.map { .detail($0) } ?? .chevron
+            accessory: note == nil ? .chevron : .none
         ) {
             store.send(.admin(.paneOpened(pane)))
         }
         .disabled(note != nil)
+        .settingsDimmed(note != nil)
     }
 }
 
@@ -210,7 +214,7 @@ struct SettingsServerInfoSection: View {
         let info = store.serverInfo
         if !info.missingFeatures.isEmpty {
             Section {
-                DSNote(L10n.Settings.serverOlderNote, kind: .warning)
+                DSNote(L10n.Settings.serverOlderNote(info.neededVersion), kind: .warning)
                     .listRowInsets(EdgeInsets())
             }
             .listRowBackground(Color.clear)
@@ -239,8 +243,12 @@ struct SettingsServerInfoSection: View {
                 detail: store.security.clientCertificateDetail,
                 isDisabled: store.account.isSigningOut
             ) { store.send(.security(.clientCertificateButtonTapped)) }
-        } header: {
-            AdminGroupHeader(title: L10n.Settings.rowServer)
+            if info.certificate.isAvailable {
+                ServerCertificateRow(
+                    phase: info.certificate.phase,
+                    actions: store.scope(state: \.serverInfo.certificate, action: \.serverInfo.certificate).actions
+                )
+            }
         }
         .listRowBackground(Color.backgroundSecondary)
         if !info.reportedFeatures.isEmpty {
@@ -312,6 +320,9 @@ struct SettingsServerStorageSection: View {
                     }
                     .padding(.vertical, .space4)
                 }
+            } header: {
+                DSFieldLabel(L10n.Settings.sectionServerStorage)
+                    .accessibilityAddTraits(.isHeader)
             }
             .listRowBackground(Color.backgroundSecondary)
         }

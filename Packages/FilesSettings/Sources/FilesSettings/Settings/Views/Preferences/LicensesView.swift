@@ -217,7 +217,6 @@ struct LicenseDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Constants.detailSpacing) {
-                Text(license.name).type(.headline3, style: .primaryOnSurface)
                 Text(license.licenseName).type(.body2(.regular), style: .secondary)
                 Text(license.reflowedText)
                     .type(.body3(.regular), style: .secondary)

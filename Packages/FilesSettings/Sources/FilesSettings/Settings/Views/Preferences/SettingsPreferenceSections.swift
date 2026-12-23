@@ -38,6 +38,7 @@ struct GeneralSettingsSection: View {
     @AppStorage(AppStorageKeys.openOfficeInEditor) private var shouldOpenOfficeInEditor = true
     @AppStorage(AppStorageKeys.hapticsEnabled) private var isHapticsEnabled = true
     @AppStorage(AppStorageKeys.appLanguage) private var appLanguage = ""
+    @AppStorage(AppStorageKeys.keepClipboardAfterCopy) private var shouldKeepClipboardAfterCopy = false
 
     private var currentLanguageLabel: String {
         appLanguage.isEmpty ? L10n.Language.systemDefault : LocalizationOverride.displayName(for: appLanguage)
@@ -87,6 +88,7 @@ struct GeneralSettingsSection: View {
                             icon: IconKit.calendar
                         )
                     }
+                    .navigationLinkIndicatorVisibility(.hidden)
                 }
                 if filter.matches(L10n.Settings.rowLanguage) {
                     NavigationLink {
@@ -99,6 +101,7 @@ struct GeneralSettingsSection: View {
                         )
                         .fullRowHitArea()
                     }
+                    .navigationLinkIndicatorVisibility(.hidden)
                 }
                 #if os(iOS)
                     if filter.matches(L10n.Settings.toggleHaptics) {
@@ -107,6 +110,17 @@ struct GeneralSettingsSection: View {
                 #endif
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionGeneral)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
+        if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
+            Section {
+                DSToggleRow(
+                    title: L10n.Settings.toggleKeepClipboard,
+                    subtitle: L10n.Settings.toggleKeepClipboardSubtitle,
+                    icon: IconKit.paste,
+                    isOn: $shouldKeepClipboardAfterCopy
+                )
             }
             .listRowBackground(Color.backgroundSecondary)
         }
@@ -245,25 +259,11 @@ struct StorageSettingsSection: View {
     let store: StoreOf<SettingsFeature>
     let filter: SettingsSearchFilter
 
-    @AppStorage(AppStorageKeys.keepClipboardAfterCopy) private var shouldKeepClipboardAfterCopy = false
-
     var body: some View {
         if filter.anyMatch([
-            L10n.Settings.toggleKeepClipboard,
             L10n.Settings.rowRemoveAllDownloads,
             L10n.Settings.rowClearCache,
         ]) {
-            if !Platform.isMac, filter.matches(L10n.Settings.toggleKeepClipboard) {
-                Section {
-                    DSToggleRow(
-                        title: L10n.Settings.toggleKeepClipboard,
-                        subtitle: L10n.Settings.toggleKeepClipboardSubtitle,
-                        icon: IconKit.paste,
-                        isOn: $shouldKeepClipboardAfterCopy
-                    )
-                }
-                .listRowBackground(Color.backgroundSecondary)
-            }
             Section {
                 if !Platform.isMac, filter.matches(L10n.Settings.rowRemoveAllDownloads) {
                     DSNavigationRow(

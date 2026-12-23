@@ -9,23 +9,28 @@ struct SettingsSecuritySection: View {
 
     var body: some View {
         Section {
-            if store.security.shouldShowPasswordRow {
+            if store.security.shouldShowPasswordRow || store.security.isPasswordRowLoading {
                 DSNavigationRow(
                     title: store.security.passwordStatus == .absent
                         ? L10n.Settings.rowAddPassword
                         : L10n.Settings.rowChangePassword,
-                    icon: IconKit.lock
+                    icon: IconKit.lock,
+                    isLoading: store.security.isPasswordRowLoading
                 ) {
                     store.send(.security(.changePasswordButtonTapped))
                 }
-                .disabled(store.account.isSigningOut)
+                .disabled(store.account.isBusy)
             }
-            if store.security.shouldShowTwoFactorRow {
-                DSNavigationRow(title: L10n.TwoFactor.navigationTitle, icon: IconKit.twoFactor) {
+            if store.security.shouldShowTwoFactorRow || store.security.isTwoFactorRowLoading {
+                DSNavigationRow(
+                    title: L10n.TwoFactor.navigationTitle,
+                    icon: IconKit.twoFactor,
+                    isLoading: store.security.isTwoFactorRowLoading
+                ) {
                     store.send(.security(.twoFactorButtonTapped))
                 }
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.twoFactorRow)
-                .disabled(store.account.isSigningOut)
+                .disabled(store.account.isBusy)
             }
             NavigationLink {
                 RequireSignInView(store: store)
@@ -37,8 +42,9 @@ struct SettingsSecuritySection: View {
                 )
                 .fullRowHitArea()
             }
+            .navigationLinkIndicatorVisibility(.hidden)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.requireSignInRow)
-            .disabled(store.account.isSigningOut)
+            .disabled(store.account.isBusy)
         } header: {
             SettingsSectionHeader(L10n.Settings.sectionSecurity)
         }

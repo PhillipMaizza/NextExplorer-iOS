@@ -16,8 +16,6 @@ public enum SettingsPage: Hashable, Sendable {
     case offline
     case administration
     case serverInfo
-    case support
-    case legal
     case licenses
 }
 
@@ -32,8 +30,6 @@ extension SettingsPage {
         case .offline: SettingsMenuEntry.offline.title
         case .administration: SettingsMenuEntry.administration.title
         case .serverInfo: L10n.Settings.rowServer
-        case .support: SettingsMenuEntry.support.title
-        case .legal: SettingsMenuEntry.legal.title
         case .licenses: L10n.Settings.rowOpenSourceLicenses
         }
     }
@@ -51,8 +47,6 @@ enum SettingsMenuEntry: CaseIterable {
     case administration
     case users
     case developers
-    case support
-    case legal
     case licenses
 
     var title: String {
@@ -66,8 +60,6 @@ enum SettingsMenuEntry: CaseIterable {
         case .administration: L10n.Settings.sectionAdmin
         case .users: L10n.Settings.rowUserManagement
         case .developers: L10n.ApiTokens.navigationTitle
-        case .support: L10n.Settings.sectionSupport
-        case .legal: L10n.Settings.sectionLegal
         case .licenses: L10n.Settings.sectionLicenses
         }
     }
@@ -77,14 +69,12 @@ enum SettingsMenuEntry: CaseIterable {
         case .general: IconKit.gearshape
         case .display: IconKit.paintbrush
         case .folders: IconKit.folder
-        case .sharedFiles: IconKit.upload
+        case .sharedFiles: IconKit.share
         case .storage: IconKit.drive
         case .offline: IconKit.availableOffline
         case .administration: IconKit.serverRack
         case .users: IconKit.people
         case .developers: IconKit.key
-        case .support: IconKit.help
-        case .legal: IconKit.handRaised
         case .licenses: IconKit.document
         }
     }
@@ -101,8 +91,6 @@ enum SettingsMenuEntry: CaseIterable {
         case .offline: AccessibilityIdentifiers.Settings.page(.offline)
         case .administration: AccessibilityIdentifiers.Settings.page(.administration)
         case .users: AccessibilityIdentifiers.Settings.page(.users)
-        case .support: AccessibilityIdentifiers.Settings.page(.support)
-        case .legal: AccessibilityIdentifiers.Settings.page(.legal)
         case .licenses: AccessibilityIdentifiers.Settings.page(.licenses)
         }
     }
@@ -111,9 +99,8 @@ enum SettingsMenuEntry: CaseIterable {
         self == .administration || self == .users
     }
 
-    /// Support, Legal and Licenses sit in a second, untitled group under the rest.
     var isAboutTheApp: Bool {
-        self == .support || self == .legal || self == .licenses
+        self == .licenses
     }
 }
 
@@ -140,8 +127,8 @@ struct SettingsSectionHeader: View {
     }
 }
 
-/// The Settings menu: every section as one row, the app's own (Support, Legal, Licenses) in a second
-/// untitled group with the footer under it. Admin only rows show for an admin.
+/// The Settings menu: every section as one row, then the app's own rows with the footer under them. Admin only rows
+/// show for an admin.
 struct SettingsMenuSection: View {
     let store: StoreOf<SettingsFeature>
     let onOpen: (SettingsPage) -> Void
@@ -155,6 +142,8 @@ struct SettingsMenuSection: View {
             rows(entries.filter { !$0.isAboutTheApp })
         }
         .listRowBackground(Color.backgroundSecondary)
+        SupportSettingsSection(filter: SettingsSearchFilter(query: ""))
+        LegalSettingsSection(filter: SettingsSearchFilter(query: ""))
         Section {
             rows(entries.filter(\.isAboutTheApp))
         }
@@ -186,8 +175,6 @@ struct SettingsMenuSection: View {
         case .administration: onOpen(.administration)
         case .users: store.send(.admin(.paneOpened(.users)))
         case .developers: store.send(.security(.apiTokensButtonTapped))
-        case .support: onOpen(.support)
-        case .legal: onOpen(.legal)
         case .licenses: onOpen(.licenses)
         }
     }

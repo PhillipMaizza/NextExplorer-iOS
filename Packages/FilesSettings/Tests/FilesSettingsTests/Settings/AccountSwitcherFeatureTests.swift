@@ -38,6 +38,22 @@ struct AccountSwitcherFeatureTests {
         return TestStore(initialState: state) { AccountSwitcherFeature() }
     }
 
+    @Test("A switch shows as running only from rest or after a failure, never over a sign out", arguments: [
+        (Change.idle, Change.switching),
+        (.failed, .switching),
+        (.signOutFailed, .confirmingSignOut),
+        (.confirmingSignOut, .confirmingSignOut),
+        (.signingOut, .signingOut),
+        (.leaving, .leaving),
+        (.switching, .switching),
+    ])
+    func switchStarted(from: Change, to: Change) async {
+        let store = makeStore(change: from)
+
+        await store.send(.switchStarted, assert: from == to ? nil : { $0.accountChange = to })
+        #expect(store.state.isBusy == [.switching, .signingOut, .leaving].contains(to))
+    }
+
     @Test("Sign Out asks only from rest or after a failure, never over a sign out already running", arguments: [
         (Change.idle, Change.confirmingSignOut),
         (.failed, .confirmingSignOut),

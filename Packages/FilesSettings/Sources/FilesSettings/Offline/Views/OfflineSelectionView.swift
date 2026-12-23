@@ -41,6 +41,11 @@ struct OfflineSelectionView: View {
                     }
                 }
             }
+            .searchable(
+                text: $store.searchQuery.sending(\.searchQueryChanged),
+                placement: .pinned,
+                prompt: L10n.Common.search
+            )
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 0) {
                     if !store.directoryPath.isEmpty {
@@ -85,9 +90,12 @@ struct OfflineSelectionView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if store.items.isEmpty {
             emptyGuide
+        } else if store.shownItems.isEmpty {
+            EmptyStateView(icon: IconKit.search, message: L10n.EmptyState.noSearchMatches(store.searchQuery))
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
             DSGroupedList {
-                ForEach(store.items) { item in
+                ForEach(store.shownItems) { item in
                     OfflineSelectionRow(
                         item: item,
                         isSelected: store.selection[item.id] != nil,
@@ -107,26 +115,26 @@ struct OfflineSelectionView: View {
     }
 
     private var selectionFooter: some View {
-        DSSheetFooter {
-            VStack(spacing: .space12) {
-                HStack {
-                    Text(L10n.Offline.selectionEstimate)
-                        .type(.body3(.regular), style: .secondary)
-                    Spacer()
-                    Text(estimateText)
-                        .type(.body2(.semibold), style: .primaryOnSurface)
-                        .monospacedDigit()
-                        .multilineTextAlignment(.trailing)
-                }
-                if store.isOverFreeSpace {
-                    DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                Button(L10n.Offline.selectionDownload, action: { store.send(.confirmButtonTapped) })
-                    .buttonStyle(.ds(.primary, width: .full))
-                    .disabled(!store.canConfirm || store.isOverFreeSpace)
+        VStack(spacing: .space12) {
+            HStack {
+                Text(L10n.Offline.selectionEstimate)
+                    .type(.body3(.regular), style: .secondary)
+                Spacer()
+                Text(estimateText)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .monospacedDigit()
+                    .multilineTextAlignment(.trailing)
             }
+            if store.isOverFreeSpace {
+                DSNote(L10n.Offline.selectionInsufficientSpace, kind: .error)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            Button(L10n.Offline.selectionDownload, action: { store.send(.confirmButtonTapped) })
+                .buttonStyle(.ds(.primary, width: .full))
+                .disabled(!store.canConfirm || store.isOverFreeSpace)
         }
+        .padding(.horizontal, .space16)
+        .padding(.vertical, .space8)
     }
 
     private var estimateText: String {
@@ -155,7 +163,9 @@ private struct OfflineSelectionRow: View {
             }
             .buttonStyle(.plain)
             .disabled(isAlreadyOffline)
-            .accessibilityLabel(isSelected ? L10n.Common.deselect : L10n.Common.select)
+            .accessibilityLabel(item.name)
+            .accessibilityValue(isAlreadyOffline ? L10n.Offline.badgeAvailable : "")
+            .accessibilityAddTraits(isSelected || isAlreadyOffline ? .isSelected : [])
 
             Button(action: onDrill) {
                 rowContent
@@ -174,7 +184,7 @@ private struct OfflineSelectionRow: View {
             FileTile(item: item, size: Constants.rowIconSize)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(item.name)
-                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
                     .lineLimit(1)
                 if !item.isDirectory {
                     Text(FileSizeFormat.string(item.size))
