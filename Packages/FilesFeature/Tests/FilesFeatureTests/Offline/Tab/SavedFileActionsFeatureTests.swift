@@ -26,7 +26,7 @@ struct SavedFileActionsFeatureTests {
     ) -> SavedFileActionsFeature.State {
         SavedFileActionsFeature.State(
             deleteConfirmationItem: confirming,
-            renameItem: renaming,
+            rename: renaming.map { SavedFileActionsFeature.State.Rename(item: $0) },
             previewedDownload: previewed,
             downloadScope: TestAccountID.alice
         )
@@ -48,11 +48,11 @@ struct SavedFileActionsFeatureTests {
         ),
         FailureCase(
             error: CocoaError(.fileNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileReadNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileWriteOutOfSpace),
@@ -221,7 +221,7 @@ struct SavedFileActionsFeatureTests {
     }
 
     @Test(arguments: storeFailures)
-    func aFailedRenameClosesThePromptAndReportsTheSpecificReason(_ testCase: FailureCase) async {
+    func aFailedRenameSaysWhyInThePromptAndOnlyAMissingFileClosesIt(_ testCase: FailureCase) async {
         let error = testCase.error
         let store = TestStore(initialState: state(renaming: download())) {
             SavedFileActionsFeature()
@@ -230,8 +230,13 @@ struct SavedFileActionsFeatureTests {
         }
 
         await store.send(.renameConfirmed(TestID.name()))
+        let message = testCase.expected.userMessage
+        guard message == L10n.Downloads.errorMissing else {
+            await store.receive(\.renameResponse.failure) { $0.renameError = message }
+            return
+        }
         await store.receive(\.renameResponse.failure) { $0.renameItem = nil }
-        await store.receive(.delegate(.failed(testCase.expected.userMessage)))
+        await store.receive(.delegate(.failed(message)))
     }
 
     @Test

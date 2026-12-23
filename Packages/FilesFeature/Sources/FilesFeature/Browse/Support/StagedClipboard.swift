@@ -1,5 +1,7 @@
+import CoreModels
+
 struct StagedClipboard: Equatable {
     let title: String
-    let isMove: Bool
-    let canPaste: Bool
+    let operation: TransferOperation
+    let refusal: FileClipboard.Refusal?
 }

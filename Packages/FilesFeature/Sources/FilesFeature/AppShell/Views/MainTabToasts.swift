@@ -1,4 +1,5 @@
 import ComposableArchitecture
+import CoreModels
 import DesignSystem
 import FilesSupport
 import FilesTransfers
@@ -67,7 +68,7 @@ struct MainTabToasts: ViewModifier {
                 uploadMessage = toast.map(uploadToastMessage)
             }
             .dsToast(dismissable($signedOutMessage) {
-                if store.signedOutNotice != nil {
+                if !store.signedOutAccounts.isEmpty {
                     store.send(.signedOutNoticeDismissed)
                 }
             }, extraBottomInset: extraBottomInset)
@@ -82,17 +83,12 @@ struct MainTabToasts: ViewModifier {
             .onChange(of: store.transfers.downloadToast, initial: true) { _, message in
                 downloadMessage = message.map(downloadToastMessage)
             }
-            .onChange(of: store.signedOutNotice, initial: true) { _, notice in
-                signedOutMessage = notice.map { text in
-                    .notice(
-                        text,
-                        reason: L10n.Error.accountsSignedOutHint,
-                        style: .warning,
-                        actionTitle: L10n.MacSettings.addAccount
-                    ) {
-                        store.send(.signedOutAddAccountButtonTapped)
+            .onChange(of: store.signedOutAccounts, initial: true) { _, accounts in
+                signedOutMessage = accounts.isEmpty
+                    ? nil
+                    : .signedOut(accounts) {
+                        store.send(.signedOutSignInButtonTapped)
                     }
-                }
             }
     }
 
@@ -188,5 +184,18 @@ struct MainTabToasts: ViewModifier {
             }
         #endif
         return .success(message)
+    }
+}
+
+private extension DSToastMessage {
+    static func signedOut(_ accounts: [AccountSummary], signIn: @escaping () -> Void) -> DSToastMessage {
+        let hosts = Set(accounts.map(\.serverHost)).sorted()
+        return .notice(
+            L10n.Error.accountsSignedOut(accounts.map(\.displayName).formatted(.list(type: .and))),
+            reason: L10n.Error.accountsSignedOutHint(hosts.formatted(.list(type: .and))),
+            style: .warning,
+            actionTitle: L10n.Lock.signIn,
+            action: signIn
+        )
     }
 }

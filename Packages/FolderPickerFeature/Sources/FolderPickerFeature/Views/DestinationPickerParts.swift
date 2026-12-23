@@ -41,7 +41,19 @@ extension DestinationPickerFeature.State {
     }
 
     var navigationTitle: String {
-        directoryPath.isEmpty ? purpose.title : (directoryPath as NSString).lastPathComponent
+        purpose.phoneTitle(itemNames: items.map(\.name))
+    }
+
+    var openFolderName: String? {
+        directoryPath.isEmpty ? nil : (directoryPath as NSString).lastPathComponent
+    }
+
+    var phoneRefusalMessage: String? {
+        if let refusalMessage {
+            return refusalMessage
+        }
+        let needsFolder = phase == .loaded && !purpose.isPickingFile && transferDestination.isEmpty
+        return needsFolder ? L10n.Browse.destinationPickerChooseFolder : nil
     }
 
     var showsItems: Bool {
@@ -124,7 +136,7 @@ extension DestinationPickerFeature.State {
     }
 
     var phoneFoldersTitle: String? {
-        showsShortcuts && !directoryPath.isEmpty ? L10n.Browse.destinationPickerInside(navigationTitle) : nil
+        showsShortcuts ? openFolderName.map { L10n.Browse.destinationPickerInside($0) } : nil
     }
 
     var phoneFolderRows: [PickerFolderRow] {
@@ -231,7 +243,7 @@ extension DestinationPickerFeature.State {
                 VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                     DSSheetHeader(
                         icon: IconKit.newFolder,
-                        title: L10n.Browse.newFolderTitle,
+                        title: L10n.Browse.actionNewFolder,
                         closeAccessibilityLabel: L10n.Common.close,
                         onClose: onCancel
                     )
@@ -259,6 +271,24 @@ extension DestinationPickerFeature.State {
                 .padding(Metrics.padding)
             }
             .task { isFocused = true }
+        }
+    }
+
+    struct PickerTitle: View {
+        let title: String
+        let folder: String?
+
+        var body: some View {
+            VStack(spacing: .zero) {
+                Text(title)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .truncationMode(.middle)
+                    .accessibilityAddTraits(.isHeader)
+                if let folder {
+                    Text(folder).type(.caption(.regular), style: .secondary)
+                }
+            }
+            .lineLimit(1)
         }
     }
 

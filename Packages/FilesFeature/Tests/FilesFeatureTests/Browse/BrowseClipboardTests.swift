@@ -42,18 +42,15 @@ struct BrowseClipboardTests {
         #expect(clipboard.cutItemPaths == (dims ? [landed.id] : []))
     }
 
-    @Test("The paste bar names what is staged and says whether it moves", arguments: [
-        (TransferOperation.move, true),
-        (.copy, false),
-    ])
-    func stagedClipboardNamesTheItem(operation: TransferOperation, isMove: Bool) {
-        var state = makeState()
+    @Test("The paste bar names what is staged and says whether it moves", arguments: [TransferOperation.move, .copy])
+    func stagedClipboardNamesTheItem(operation: TransferOperation) {
+        let state = makeState()
         #expect(state.stagedClipboard == nil)
 
         state.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: operation) }
         #expect(state.stagedClipboard?.title == landed.name)
-        #expect(state.stagedClipboard?.isMove == isMove)
-        #expect(state.stagedClipboard?.canPaste == state.canPasteHere)
+        #expect(state.stagedClipboard?.operation == operation)
+        #expect((state.stagedClipboard?.refusal == nil) == state.canPasteHere)
 
         state.$clipboard.withLock { $0 = FileClipboard(items: [landed, landed], operation: operation) }
         #expect(state.stagedClipboard?.title == L10n.Shared.itemCount(2))

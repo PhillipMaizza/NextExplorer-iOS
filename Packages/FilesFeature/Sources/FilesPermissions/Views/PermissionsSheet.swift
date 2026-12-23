@@ -43,7 +43,8 @@ package struct PermissionsSheet: View {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 DSSheetHeader(
                     icon: IconKit.lock,
-                    title: store.item.name,
+                    title: L10n.Permissions.title,
+                    message: store.item.name,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: { dismiss() }
                 )
@@ -56,6 +57,7 @@ package struct PermissionsSheet: View {
                 footer
             }
         }
+        .dsDiscardGuard(isDirty: store.isDirty)
         .task { store.send(.onAppear) }
     }
 
@@ -130,7 +132,7 @@ package struct PermissionsSheet: View {
     }
 
     private var grid: some View {
-        Grid(alignment: .center, horizontalSpacing: .space8, verticalSpacing: .space16) {
+        Grid(alignment: .center, horizontalSpacing: .space8, verticalSpacing: .zero) {
             GridRow {
                 Color.clear.frame(width: 0, height: 0).gridCellUnsizedAxes([.horizontal, .vertical])
                 ForEach(Self.rights, id: \.0) { _, title in
@@ -159,8 +161,9 @@ package struct PermissionsSheet: View {
         return Button {
             store.send(.toggle(scope, right))
         } label: {
-            DSSelectionIndicator(isSelected: isOn, size: Constants.checkboxSize)
+            DSSelectionIndicator(isSelected: isOn, mark: .square, size: Constants.checkboxSize)
                 .dsMinimumHitTarget()
+                .frame(minHeight: .size44)
         }
         .buttonStyle(DSPressableButtonStyle())
         .hapticFeedback(.selection, trigger: isOn)

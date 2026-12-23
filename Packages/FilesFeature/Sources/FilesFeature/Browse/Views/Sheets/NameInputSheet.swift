@@ -35,12 +35,14 @@ struct NameInputSheet: View {
     let hint: String?
     let shouldCapitalizeWords: Bool
     let rule: NameInputRule
+    let shouldEditEnding: Bool
     let onConfirm: (String) -> Void
     let onCancel: () -> Void
 
     private let isRenaming: Bool
     @State private var name: String
     @State private var refusal: Refusal?
+    @State private var selection: TextSelection?
     @FocusState private var isFieldFocused: Bool
     @Environment(\.isRegularLayout) private var isRegularLayout
 
@@ -57,6 +59,7 @@ struct NameInputSheet: View {
         hint: String? = nil,
         shouldCapitalizeWords: Bool = true,
         rule: NameInputRule = .fileName,
+        shouldEditEnding: Bool = false,
         onConfirm: @escaping (String) -> Void,
         onCancel: @escaping () -> Void
     ) {
@@ -71,6 +74,7 @@ struct NameInputSheet: View {
         self.hint = hint
         self.shouldCapitalizeWords = shouldCapitalizeWords
         self.rule = rule
+        self.shouldEditEnding = shouldEditEnding
         self.onConfirm = onConfirm
         self.onCancel = onCancel
         isRenaming = !initialName.isEmpty
@@ -98,12 +102,19 @@ struct NameInputSheet: View {
         if let refusal, refusal.name == trimmedName {
             return refusal.message
         }
-        return additionalRule?(trimmedName)
+        let error = additionalRule?(trimmedName)
+        return error == hint && !trimmedName.contains(".") ? nil : error
+    }
+
+    private var baseNameEnd: String.Index {
+        guard shouldEditEnding else { return name.endIndex }
+        return name.index(name.startIndex, offsetBy: (name as NSString).deletingPathExtension.count)
     }
 
     private var canSubmit: Bool {
         guard rule == .fileName else { return true }
         return FileNameValidation.isAcceptable(trimmed: trimmedName) && additionalRule?(trimmedName) == nil
+            && refusal?.name != trimmedName
     }
 
     private var nameBinding: Binding<String> {
@@ -165,13 +176,17 @@ struct NameInputSheet: View {
                     text: nameBinding,
                     prompt: Text(placeholder ?? ""),
                     error: validationError,
-                    focused: $isFieldFocused
+                    focused: $isFieldFocused,
+                    selection: $selection
                 )
                 .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
                 .onSubmit(submit)
                 .animation(DSMotion.quickFade, value: validationError)
+                if validationError == nil, let hint {
+                    DSNote(hint, kind: .info)
+                }
                 Button(confirmTitle, action: submit)
                     .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))
                     .disabled(!canSubmit)
@@ -179,7 +194,11 @@ struct NameInputSheet: View {
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.vertical, Constants.verticalPadding)
         }
-        .task { isFieldFocused = true }
+        .task {
+            isFieldFocused = true
+            guard isRenaming else { return }
+            selection = TextSelection(range: name.startIndex ..< baseNameEnd)
+        }
     }
 
     private func submit() {

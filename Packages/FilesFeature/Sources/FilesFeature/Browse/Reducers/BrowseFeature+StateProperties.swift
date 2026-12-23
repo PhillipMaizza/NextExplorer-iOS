@@ -63,6 +63,7 @@ public extension BrowseFeature {
         @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
         @Shared(.inMemory(FileUndoEntry.redoSharedKey)) var redoStack: [FileUndoEntry] = []
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
+        @Shared(.inMemory(AccountSummary.sharedKey)) var accounts: [AccountSummary] = []
         public var uploads: BrowseUploadsFeature.State
         @Presents var permissions: PermissionsFeature.State?
         @Presents var officeEditor: OfficeEditorFeature.State?

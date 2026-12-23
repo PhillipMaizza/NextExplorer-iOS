@@ -60,6 +60,9 @@ extension VersionsFeature {
             return .none
 
         case let .changeFailed(message, fileID, isFromMenu):
+            #if os(iOS)
+                state.openingVersionID = nil
+            #endif
             if isFromMenu {
                 state.menuNotice = state.menuNotice.next(.failure, message)
             } else if state.item?.id == fileID {
@@ -107,6 +110,9 @@ extension VersionsFeature {
         if state.item?.id != item.id {
             state.dialog = nil
             state.replacePicker = nil
+            #if os(iOS)
+                state.openingVersionID = nil
+            #endif
         }
         state.item = item
         state.serverURL = serverURL
@@ -159,6 +165,7 @@ extension VersionsFeature {
         on target: FileItem? = nil,
         changesFiles: Bool = false,
         success: String? = nil,
+        failure: String? = nil,
         operation: @escaping Operation
     ) -> Effect<Action> {
         guard let serverURL = state.serverURL, let account = state.account, let file = target ?? state.item else {
@@ -187,7 +194,11 @@ extension VersionsFeature {
             } catch {
                 noteSessionExpiry(error)
                 let message = (error as? FilesClientError)?.userMessage ?? error.localizedDescription
-                await send(.changeFailed(message, fileID: file.id, isFromMenu: isFromMenu))
+                await send(.changeFailed(
+                    [failure, message].compactMap(\.self).joined(separator: "\n"),
+                    fileID: file.id,
+                    isFromMenu: isFromMenu
+                ))
             }
         }
     }

@@ -135,8 +135,9 @@ public struct FavoritesFeature {
         }
 
         var noResultsMessage: String {
-            let headline = L10n.EmptyState.noSearchMatches(search.searchQuery)
-            return hasNoMatchingFavorites ? "\(headline). \(SearchHint.tooShort)" : headline
+            hasNoMatchingFavorites
+                ? "\(L10n.Search.typeOneMoreLetter). \(SearchHint.tooShort)"
+                : L10n.EmptyState.noSearchMatches(search.searchQuery)
         }
 
         /// File search results with hidden entries dropped unless the preference is on.

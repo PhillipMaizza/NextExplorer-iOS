@@ -29,7 +29,7 @@ private struct BrowseSearchResultCell: View {
                     shouldShowThumbnails: store.preferences.shouldShowThumbnails,
                     matchedSource: source.matched(row.id),
                     isOpening: source.isOpening(row.id, in: store),
-                    subtitle: known == nil ? searchResultLocation(row) : nil
+                    subtitle: searchResultPlace(row)
                 )
             } else {
                 SearchResultRow(
@@ -51,8 +51,10 @@ struct BrowseSearchResultActions: View {
     let store: StoreOf<BrowseFeature>
     let result: SearchResultItem
 
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
     var body: some View {
-        SearchResultMenu(
+        let menu = SearchResultMenu(
             result: result,
             onOpen: { store.send(.searchResultButtonTapped(result)) },
             onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped(result)) },
@@ -61,6 +63,25 @@ struct BrowseSearchResultActions: View {
                 onToggle: { store.send(.launchFolderToggled(result.actionItem)) }
             )
         )
+        #if os(iOS)
+            if isRegularLayout {
+                menu
+            } else {
+                Section { menu }
+                let actions = FileActionsMenu(
+                    store: store,
+                    item: store.items[id: result.id] ?? result.actionItem,
+                    onShare: { store.send(.shareTargetChanged($0)) }
+                )
+                if store.items[id: result.id] == nil {
+                    actions.readActions
+                } else {
+                    actions.shortActions
+                }
+            }
+        #else
+            menu
+        #endif
     }
 }
 
@@ -132,7 +153,7 @@ struct BrowseSearchFooter: View {
     }
 
     private static func failure(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> String? {
-        isRegular ? nil : store.searchFailureMessage
+        isRegular || store.isEverySearchLaneEmpty ? nil : store.searchFailureMessage
     }
 
     private static func message(_ store: StoreOf<BrowseFeature>, isRegular: Bool) -> String? {

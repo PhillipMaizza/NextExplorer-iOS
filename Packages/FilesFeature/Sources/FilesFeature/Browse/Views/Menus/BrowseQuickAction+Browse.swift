@@ -14,7 +14,7 @@ extension BrowseQuickAction {
         if store.shouldShowDeviceContent, store.offlineItemIDs.contains(item.id) {
             actions.append(BrowseQuickAction(
                 title: L10n.Browse.actionRemoveFromOffline,
-                icon: IconKit.delete,
+                icon: IconKit.availableOffline,
                 tint: .negative,
                 perform: { store.send(.offlineToggleButtonTapped(item)) }
             ))

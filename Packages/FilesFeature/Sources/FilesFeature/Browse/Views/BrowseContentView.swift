@@ -155,7 +155,9 @@ struct BrowseContentView: View {
                 shareTarget: shareTarget,
                 galleryCurrentItemID: $galleryCurrentItemID
             ))
-        #if os(macOS)
+        #if os(iOS)
+            .modifier(BrowseVersionsDestination(store: store))
+        #else
             .modifier(BrowsePanels(
                 store: store,
                 isPeeking: presentation.isPresenting(.peek),

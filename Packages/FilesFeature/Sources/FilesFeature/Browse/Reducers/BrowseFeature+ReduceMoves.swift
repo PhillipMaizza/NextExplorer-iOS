@@ -89,15 +89,14 @@ extension BrowseFeature {
 
     func reduceClipboard(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .bulkCopyButtonTapped:
+        case .bulkCopyButtonTapped, .copySelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
             state.clipboardStagedMessage = items.count == 1
                 ? L10n.Browse.clipboardCopiedOne(items[0].name)
                 : L10n.Browse.clipboardCopiedMany(items.count)
-            state.isSelecting = false
-            state.selectedItemIDs = []
+            leaveSelectMode(&state)
             return .none
 
         case .bulkMoveButtonTapped:
@@ -141,15 +140,6 @@ extension BrowseFeature {
             state.scrollTargetID = nil
             return .none
 
-        case .copySelectionButtonTapped:
-            let items = state.selectedItems
-            guard state.actions(for: items).canCopy else { return .none }
-            state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
-            state.clipboardStagedMessage = items.count == 1
-                ? L10n.Browse.clipboardCopiedOne(items[0].name)
-                : L10n.Browse.clipboardCopiedMany(items.count)
-            return .none
-
         case .cutSelectionButtonTapped:
             let items = state.selectedItems
             guard state.actions(for: items).canMove else { return .none }
@@ -157,6 +147,7 @@ extension BrowseFeature {
             state.clipboardStagedMessage = items.count == 1
                 ? L10n.Browse.clipboardCutOne(items[0].name)
                 : L10n.Browse.clipboardCutMany(items.count)
+            leaveSelectMode(&state)
             return .none
 
         case .undoButtonTapped:

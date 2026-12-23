@@ -1,4 +1,5 @@
 import CoreModels
+import FilesSupport
 import Foundation
 
 enum VersionsMenuPhase: Equatable {
@@ -46,6 +47,15 @@ public struct VersionTextPreview: Identifiable, Equatable, Sendable {
     let isTruncated: Bool
 }
 
+public struct ViewedVersion: Identifiable, Equatable, Sendable {
+    let version: FileVersion
+    let url: URL
+
+    public var id: FileVersion.ID {
+        version.id
+    }
+}
+
 struct VersionsMenuNotice: Equatable {
     enum Kind: Equatable {
         case success, failure
@@ -57,8 +67,10 @@ struct VersionsMenuNotice: Equatable {
 }
 
 enum VersionFormat {
-    static func date(_ date: Date) -> String {
-        date.formatted(date: .abbreviated, time: .shortened)
+    static func date(_ date: Date, format: DateDisplayFormat = .system) -> String {
+        format == .system
+            ? date.formatted(date: .abbreviated, time: .shortened)
+            : format.string(from: date, includeTime: true)
     }
 
     static func copyName(for rawName: String, version: FileVersion) -> String {

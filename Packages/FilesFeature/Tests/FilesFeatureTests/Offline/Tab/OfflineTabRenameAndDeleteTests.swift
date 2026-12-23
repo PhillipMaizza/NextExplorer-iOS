@@ -104,11 +104,11 @@ struct OfflineTabRenameAndDeleteTests {
         ),
         FailureCase(
             error: CocoaError(.fileNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileReadNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileWriteOutOfSpace),
@@ -122,7 +122,7 @@ struct OfflineTabRenameAndDeleteTests {
     ]
 
     @Test(arguments: renameFailures)
-    func aFailedRenameClosesThePromptAndShowsTheSpecificReason(_ testCase: FailureCase) async {
+    func aFailedRenameSaysWhyInThePromptAndOnlyAMissingFileClosesIt(_ testCase: FailureCase) async {
         let item = download(Constants.oldName)
         let error = testCase.error
         let store = TestStore(initialState: state(downloads: [item], renameItem: item)) {
@@ -132,8 +132,13 @@ struct OfflineTabRenameAndDeleteTests {
         }
 
         await store.send(.savedFile(.renameConfirmed(Constants.newName)))
-        await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
-        await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = testCase.expected.userMessage }
+        let message = testCase.expected.userMessage
+        if message == L10n.Downloads.errorMissing {
+            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
+            await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = message }
+        } else {
+            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameError = message }
+        }
 
         #expect(store.state.downloads == [item])
     }

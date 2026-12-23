@@ -28,6 +28,7 @@ private struct DownloadRenameSheet: ViewModifier {
                     confirmTitle: L10n.Common.save,
                     initialName: naming.initialName,
                     isBusy: false,
+                    serverError: saved.renameError,
                     onConfirm: { saved.send(.renameConfirmed(naming.saved($0))) },
                     onCancel: { saved.send(.renameCancelled) }
                 )
@@ -56,6 +57,8 @@ private struct PinnedRenameSheet: ViewModifier {
                     confirmTitle: L10n.Common.save,
                     initialName: naming.initialName,
                     isBusy: rename.phase == .loading,
+                    serverError: rename.phase.errorMessage,
+                    hint: L10n.Offline.renameOnServerHint,
                     onConfirm: { rename.send(.renameConfirmed(naming.saved($0))) },
                     onCancel: { rename.send(.renameCancelled) }
                 )
@@ -103,6 +106,7 @@ extension View {
     func downloadSavedFileSheets(store: StoreOf<OfflineTabFeature>, zoom: PreviewZoomContext) -> some View {
         downloadRenameSheet(store: store)
             .modifier(PinnedRenameSheet(store: store))
+            .offlineInfoSheet(store: store.scope(state: \.info, action: \.info))
             .modifier(OfflinePreviewHostCover(store: store, zoom: zoom))
             .modifier(SavedFilePreviewCover(store: store.scope(state: \.savedFile, action: \.savedFile), zoom: zoom))
     }

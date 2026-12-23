@@ -111,13 +111,14 @@ extension FavoritesFeature {
             return confirmBulkRemove(&state)
 
         case let .bulkRemoveResponse(removedPaths, attempted):
+            let failed = state.favorites.filter {
+                state.selectedFavoriteIDs.contains($0.id) && !removedPaths.contains($0.path)
+            }
             let search = replaceFavorites(state.favorites.filter { !removedPaths.contains($0.path) }, in: &state)
-            if removedPaths.isEmpty, attempted > 0 {
-                state.actionErrorMessage = attempted == 1
-                    ? L10n.Favorites.removeFailedOne
-                    : L10n.Favorites.removeFailedMany
-            } else if removedPaths.count < attempted {
-                state.actionErrorMessage = L10n.Favorites.removePartial(removedPaths.count, attempted)
+            if removedPaths.count < attempted {
+                state.actionErrorMessage = failed.count == 1 && attempted - removedPaths.count == 1
+                    ? L10n.Favorites.removeFailedNamed(failed[0].displayName)
+                    : L10n.Favorites.removeFailedCount(attempted - removedPaths.count)
             }
             state.isSelecting = false
             state.selectedFavoriteIDs = []

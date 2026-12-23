@@ -11,49 +11,55 @@
         let onClear: () -> Void
 
         var body: some View {
-            HStack(spacing: .space12) {
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(staged.title)
-                        .type(.body2(.semibold), style: .primaryOnSurface)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                    Text(staged.isMove ? L10n.Browse.readyToMove : L10n.Browse.readyToPaste)
-                        .type(.body3(.regular), style: .secondary)
-                        .lineLimit(1)
-                }
-                Spacer(minLength: .space8)
-                Button(L10n.Browse.actionPasteHere, action: onPaste)
-                    .buttonStyle(.ds(.primary))
-                    .disabled(!staged.canPaste)
-                DSCloseButton(size: .small, accessibilityLabel: L10n.Browse.actionClearClipboard, action: onClear)
-            }
-            .padding(.leading, .space16)
-            .padding(.trailing, .space12)
-            .padding(.vertical, .space4)
-            .background {
-                RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-                    .fill(Color.backgroundSecondary)
-                    .elevation(.level4)
-            }
+            DSNoticeCard(
+                .staged(
+                    staged.title,
+                    detail: staged.detail,
+                    icon: staged.operation == .move ? IconKit.cut : IconKit.copy,
+                    actionTitle: L10n.Browse.actionPasteHere,
+                    action: staged.refusal == nil ? onPaste : nil
+                ),
+                closeLabel: L10n.Browse.actionClearClipboard,
+                onAction: onPaste,
+                onClose: onClear
+            )
             .padding(.horizontal, .space16)
             .padding(.bottom, .space8)
+            .liftsToasts()
+        }
+    }
+
+    private extension StagedClipboard {
+        var detail: String {
+            switch refusal {
+            case .noFolder: L10n.Browse.pasteOpenFolder
+            case .noRights: L10n.Browse.destinationPickerNoRights
+            case .intoItself: L10n.Browse.destinationPickerIntoItself
+            case .alreadyThere: L10n.Browse.pasteAlreadyHere
+            case nil: operation == .move ? L10n.Browse.readyToMove : L10n.Browse.readyToPaste
+            }
         }
     }
 
     #Preview {
-        VStack {
-            BrowsePasteBar(
-                staged: StagedClipboard(title: SampleName.notesText, isMove: false, canPaste: true),
-                onPaste: {},
-                onClear: {}
-            )
-            BrowsePasteBar(
-                staged: StagedClipboard(title: SampleName.notesText, isMove: true, canPaste: false),
-                onPaste: {},
-                onClear: {}
-            )
+        TabView {
+            Color.backgroundPrimary
+                .safeAreaInset(edge: .bottom) {
+                    BrowsePasteBar(
+                        staged: StagedClipboard(title: SampleName.notesText, operation: .copy, refusal: nil),
+                        onPaste: {},
+                        onClear: {}
+                    )
+                }
+                .tabItem { IconKit.folder }
         }
-        .padding(.vertical)
-        .background(Color.backgroundPrimary)
+    }
+
+    #Preview("Can't paste") {
+        BrowsePasteBar(
+            staged: StagedClipboard(title: SampleName.notesText, operation: .move, refusal: .alreadyThere),
+            onPaste: {},
+            onClear: {}
+        )
     }
 #endif

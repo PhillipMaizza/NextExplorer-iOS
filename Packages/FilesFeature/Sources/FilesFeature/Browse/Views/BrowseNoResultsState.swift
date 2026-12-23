@@ -22,7 +22,7 @@ struct BrowseNoResultsState: View {
     }
 
     private var phoneGuide: some View {
-        EmptyGuide(title: L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery), isEmbedded: true) {
+        EmptyGuide(title: title, isEmbedded: true) {
             EmptyGuideTile(icon: IconKit.search, tone: .accent)
         } detail: {
             GuideBody(tip)
@@ -32,7 +32,16 @@ struct BrowseNoResultsState: View {
                 }
                 .padding(.top, .space4)
             }
+            GuideButton(L10n.EmptyGuide.clearSearch, role: .secondary) {
+                store.send(.search(.searchQueryChanged("")))
+            }
         }
+    }
+
+    private var title: String {
+        store.isSearchTermTooShort
+            ? L10n.Search.typeOneMoreLetter
+            : L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery)
     }
 
     private var canSearchEverywhere: Bool {
@@ -52,7 +61,7 @@ struct BrowseNoResultsState: View {
     private var guide: some View {
         SearchGuide(
             icon: IconKit.search,
-            title: L10n.EmptyGuide.searchNoMatchesTitle(store.searchQuery),
+            title: title,
             tip: tip
         ) {
             if canSearchEverywhere {

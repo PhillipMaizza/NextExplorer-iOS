@@ -37,7 +37,6 @@ struct BrowseActionSheets: ViewModifier {
             .dsAlert(isPresented: .shown(isTransferConflictShown)) { transferConflictAlert }
         #if os(iOS)
             .dsSheet(item: infoBinding) { infoSheet($0) }
-            .navigationDestination(item: versionsBinding) { versionsPage($0) }
             .dsSheet(isPresented: .shown(
                 store.bulkDownloadChoice != nil && isFrontmost,
                 onDismiss: cancelBulkDownload
@@ -102,15 +101,6 @@ struct BrowseActionSheets: ViewModifier {
     }
 
     #if os(iOS)
-        private func versionsPage(_ item: FileItem) -> some View {
-            VersionsPage(
-                item: item,
-                serverURL: store.serverURL,
-                account: store.cacheScope,
-                store: store.scope(state: \.infoSheetVersions, action: \.infoSheetVersions)
-            )
-        }
-
         private var bulkDownloadSheet: some View {
             BrowseDownloadChoiceSheet(
                 count: store.bulkDownloadChoice?.count ?? 0,
@@ -141,19 +131,6 @@ struct BrowseActionSheets: ViewModifier {
                 onConfirm: { store.send(.bulkDownloadChoiceMade(.oneArchive)) },
                 onNeutral: { store.send(.bulkDownloadChoiceMade(.separateFiles)) },
                 onDismiss: { store.send(.bulkDownloadChoiceMade(nil)) }
-            )
-        }
-    #endif
-
-    #if os(iOS)
-        private var versionsBinding: Binding<FileItem?> {
-            Binding(
-                get: { isInPreview ? nil : store.versionsItem },
-                set: { item in
-                    if item == nil, store.versionsItem != nil {
-                        store.send(.versionsClosed)
-                    }
-                }
             )
         }
     #endif
@@ -208,7 +185,7 @@ struct BrowseActionSheets: ViewModifier {
                 : .delete(.deleteConfirmed(permanent: permanent))
         }
         return BrowseDeleteCopy.alert(
-            title: BrowseDeleteCopy.title(confirming: store.deleteConfirmationItem),
+            title: BrowseDeleteCopy.title(confirming: store.deleteConfirmationItem, check: store.deleteImpactCheck),
             check: store.deleteImpactCheck,
             onConfirm: { store.send(confirmAction(permanent: false)) },
             onDeletePermanently: { store.send(confirmAction(permanent: true)) },
@@ -259,6 +236,7 @@ struct BrowseActionSheets: ViewModifier {
             additionalRule: { [items = store.items] name in
                 FileNameValidation.takenMessage(naming.saved(name), in: items, except: item.id)
             },
+            shouldEditEnding: !item.isDirectory && shouldShowExtensionWhenRenaming,
             onConfirm: { store.send(.renameConfirmed(naming.saved($0))) },
             onCancel: { store.send(.renameCancelled) }
         )
@@ -306,6 +284,7 @@ struct BrowseActionSheets: ViewModifier {
 struct BrowseListSheets: ViewModifier {
     @Bindable var store: StoreOf<BrowseFeature>
     @Binding var isSortSheetPresented: Bool
+    @Binding var isReadOnlyInfoPresented: Bool
 
     func body(content: Content) -> some View {
         content
@@ -313,6 +292,7 @@ struct BrowseListSheets: ViewModifier {
                 store.isConfirmingBulkDelete && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
             )) { bulkDeleteAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
+            .dsAlert(isPresented: $isReadOnlyInfoPresented) { readOnlyAlert }
             .dsSheet(isPresented: cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))) {
                 newFolderSheet
             }
@@ -331,11 +311,24 @@ struct BrowseListSheets: ViewModifier {
 
     private var bulkDeleteAlert: DSAlertSheet {
         BrowseDeleteCopy.alert(
-            title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems),
+            title: BrowseDeleteCopy.bulkTitle(selected: store.bulkDeleteItems, check: store.deleteImpactCheck),
             check: store.deleteImpactCheck,
             onConfirm: { store.send(.bulkDeleteConfirmed(permanent: false)) },
             onDeletePermanently: { store.send(.bulkDeleteConfirmed(permanent: true)) },
             onDismiss: { store.send(.delete(.deleteCancelled)) }
+        )
+    }
+
+    private var readOnlyAlert: DSAlertSheet {
+        DSAlertSheet(
+            icon: .lock,
+            title: L10n.EmptyGuide.readOnlyTitle,
+            message: L10n.EmptyGuide.readOnlyLocked + " " + L10n.EmptyGuide.listFailedNoAccessBody,
+            confirmTitle: L10n.Common.done,
+            dismissTitle: nil,
+            isDismissedByTappingOutside: true,
+            onConfirm: { isReadOnlyInfoPresented = false },
+            onDismiss: { isReadOnlyInfoPresented = false }
         )
     }
 
@@ -352,8 +345,8 @@ struct BrowseListSheets: ViewModifier {
 
     private var newFolderSheet: some View {
         NameInputSheet(
-            icon: IconKit.folder,
-            title: L10n.Browse.newFolderTitle,
+            icon: IconKit.newFolder,
+            title: L10n.Browse.actionNewFolder,
             label: L10n.Browse.newFolderPlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isBusy: store.isPerformingFileAction,
@@ -369,7 +362,7 @@ struct BrowseListSheets: ViewModifier {
     private var newFileSheet: some View {
         NameInputSheet(
             icon: IconKit.newFile,
-            title: L10n.Browse.newFileTitle,
+            title: L10n.Browse.actionNewFile,
             label: L10n.Browse.newFileLabel,
             placeholder: L10n.Browse.newFilePlaceholder,
             confirmTitle: L10n.Browse.newFolderConfirm,

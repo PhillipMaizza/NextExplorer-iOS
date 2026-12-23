@@ -34,6 +34,7 @@ public struct BrowseToastSlot: Equatable, Sendable {
 public enum BrowsePresentation: Hashable, Sendable {
     case sort
     case peek
+    case readOnlyInfo
     case upload(UploadReviewFeature.Picker)
 }
 
@@ -47,10 +48,6 @@ extension BrowseFeature.State {
     }
 
     var canUndoTrashing: Bool {
-        #if os(macOS)
-            undoStack.last?.isTrashing == true
-        #else
-            false
-        #endif
+        undoStack.last?.isTrashing == true
     }
 }

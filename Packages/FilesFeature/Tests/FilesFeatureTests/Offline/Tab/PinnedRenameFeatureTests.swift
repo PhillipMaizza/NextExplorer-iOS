@@ -69,17 +69,15 @@ struct PinnedRenameFeatureTests {
         await store.receive(.delegate(.renamed(from: root.path, to: renamed)))
     }
 
-    @Test("A failed rename closes the sheet and tells the tab why")
+    @Test("A failed rename keeps the sheet open with the reason, and typing on works")
     func failureIsReported() async {
         let store = makeStore { _, _, _ in throw FilesClientError.offline }
 
         await store.send(.renameButtonTapped(root)) { $0.target = root }
         await store.send(.renameConfirmed(SampleName.photos)) { $0.phase = .loading }
         await store.receive(\.renameResponse.failure) {
-            $0.target = nil
-            $0.phase = .idle
+            $0.phase = .failed(FilesClientError.offline.userMessage)
         }
-        await store.receive(.delegate(.failed(FilesClientError.offline.userMessage)))
     }
 
     @Test("A blank name, or the name it already has, closes the sheet without asking the server", arguments: [

@@ -97,8 +97,11 @@ extension BrowseFeature.State {
         guard let clipboard, let first = clipboard.items.first, !isSelecting else { return nil }
         return StagedClipboard(
             title: clipboard.items.count == 1 ? first.name : L10n.Shared.itemCount(clipboard.items.count),
-            isMove: clipboard.operation == .move,
-            canPaste: canPasteHere
+            operation: clipboard.operation,
+            refusal: clipboard.refusal(
+                into: directoryPath,
+                canReceive: access?.canReceive(clipboard.items) ?? false
+            )
         )
     }
 

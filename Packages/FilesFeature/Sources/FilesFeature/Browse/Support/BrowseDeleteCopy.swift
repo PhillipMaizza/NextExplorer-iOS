@@ -9,16 +9,22 @@ import SwiftUI
 /// One builder, so every surface says the same thing about where the items go.
 @MainActor
 enum BrowseDeleteCopy {
-    static func title(confirming item: FileItem?) -> String {
+    static func title(confirming item: FileItem?, check: BrowseFeature.DeleteImpactCheck) -> String {
         guard let item else { return L10n.Browse.deleteConfirmTitle }
-        return L10n.Browse.deleteConfirmOne(item.name)
+        return isTrashBound(check) ? L10n.Trash.moveOneTitle(item.name) : L10n.Browse.deleteConfirmOne(item.name)
     }
 
-    static func bulkTitle(selected: [FileItem]) -> String {
+    static func bulkTitle(selected: [FileItem], check: BrowseFeature.DeleteImpactCheck) -> String {
         if selected.count == 1, let item = selected.first {
-            return L10n.Browse.deleteConfirmOne(item.name)
+            return title(confirming: item, check: check)
         }
-        return L10n.Browse.deleteConfirmMany(selected.count)
+        return isTrashBound(check)
+            ? L10n.Trash.moveManyTitle(selected.count)
+            : L10n.Browse.deleteConfirmMany(selected.count)
+    }
+
+    private static func isTrashBound(_ check: BrowseFeature.DeleteImpactCheck) -> Bool {
+        impact(check)?.hasTrashBoundItems ?? false
     }
 
     /// Whether the confirmation can show. The Mac's native alert keeps the buttons it opened with,
@@ -51,7 +57,7 @@ enum BrowseDeleteCopy {
         onDeletePermanently: @escaping () -> Void,
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
-        let isTrashBound = impact(check)?.hasTrashBoundItems ?? false
+        let isTrashBound = isTrashBound(check)
         return DSAlertSheet(
             icon: .delete,
             title: title,
@@ -59,6 +65,7 @@ enum BrowseDeleteCopy {
             confirmTitle: isTrashBound ? L10n.Trash.moveToTrash : L10n.Common.delete,
             neutralTitle: isTrashBound ? L10n.Trash.deletePermanently : nil,
             role: role(check),
+            confirmState: check == .checking ? .preparing : .ready,
             onConfirm: onConfirm,
             onNeutral: isTrashBound ? onDeletePermanently : nil,
             onDismiss: onDismiss
@@ -66,8 +73,15 @@ enum BrowseDeleteCopy {
     }
 
     /// Where the items go, why some cannot go to the trash, and what happens to their share links.
-    /// A check still running or failed says what deleting for good says: the safe assumption.
     static func message(_ check: BrowseFeature.DeleteImpactCheck) -> String {
+        switch check {
+        case .checking: L10n.Browse.deleteChecking
+        case .unavailable: L10n.Browse.deleteUnchecked
+        case .idle, .loaded: checkedMessage(check)
+        }
+    }
+
+    private static func checkedMessage(_ check: BrowseFeature.DeleteImpactCheck) -> String {
         var lines: [String] = []
         let impact = impact(check)
         if let plan = impact?.trash, plan.trashCount > 0 {
@@ -94,9 +108,9 @@ enum BrowseDeleteCopy {
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
         DSAlertSheet(
-            icon: .warning,
+            icon: .failure,
             title: L10n.Trash.keptTitle,
-            message: kept.map(keptLine).joined(separator: "\n"),
+            message: (kept.map(keptLine) + [L10n.Trash.keptPermanentWarning]).joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.deletePermanently,
             role: .destructive,
             onConfirm: onDeletePermanently,
@@ -117,9 +131,7 @@ enum BrowseDeleteCopy {
             L10n.Browse.deleteLinkedSharesOne
         case let .loaded(impact) where impact.shareCount > 1:
             L10n.Browse.deleteLinkedSharesMany(impact.shareCount)
-        case .unavailable:
-            L10n.Browse.deleteLinkedSharesUnavailable
-        case .idle, .checking, .loaded:
+        case .idle, .checking, .unavailable, .loaded:
             nil
         }
     }

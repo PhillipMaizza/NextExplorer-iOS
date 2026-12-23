@@ -14,7 +14,7 @@ extension MainTabFeature {
                state.selectedTab != .downloads,
                state.offlineProgress.filesDone > 0
             {
-                state.hasUnseenOfflineFiles = true
+                state.unseenOfflineFiles += state.offlineProgress.filesDone
             }
             return .send(.offlineManage(.onAppear))
         case .offlineManage(.delegate(.changed)):
@@ -36,6 +36,8 @@ extension MainTabFeature {
              let .favorites(.delegate(.offlineUnpinRequested(path))),
              let .downloads(.delegate(.offlineUnpinRequested(path))):
             return .send(.offline(.unpinButtonTapped(path: path)))
+        case let .downloads(.delegate(.pinnedSelectionRemovalConfirmed(paths))):
+            return .send(.offlineManage(.selectionRemoved(paths: paths)))
         default:
             return .none
         }

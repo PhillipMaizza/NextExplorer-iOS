@@ -69,6 +69,7 @@ struct FavoritesView: FileListModeView {
             guide: .favorites,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+            onClearSearch: { store.send(.search(.searchQueryChanged(""))) },
             onRetry: { store.send(store.isSearching ? .search(.searchRetryButtonTapped) : .refreshButtonTapped) }
         )
     }
@@ -122,18 +123,18 @@ struct FavoritesView: FileListModeView {
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: L10n.Favorites.navigationTitle,
-                selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedFavoriteIDs.count) : nil,
+                selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedFavoriteIDs.count) : nil,
                 subtitle: store.displayedFavorites.isEmpty
                     ? nil
                     : L10n.Shared
                         .itemCount(store.displayedFavorites.count),
                 searchText: $store.search.searchQuery.sending(\.search.searchQueryChanged),
-                shouldShowSearchField: !store.favorites.isEmpty || !store.search.searchQuery.isEmpty,
+                shouldShowSearchField: listPhase.showsSearch,
                 shouldFadeIntoContent: !isTable,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle
             ) {
-                if isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+                if !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
                     SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshButtonTapped) }
                         .transition(.opacity)
                 }
@@ -156,13 +157,6 @@ struct FavoritesView: FileListModeView {
                     SearchStatusFooter(message: SearchStatusFooter.tooShortMessage, canShowMore: false, onShowMore: {})
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
                         .transition(.opacity)
-                }
-                if !isRegularLayout, case let .cached(fetchedAt) = store.dataSource {
-                    DSNote(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)), kind: .warning)
-                        .padding(.horizontal, .space16)
-                        .padding(.vertical, .space8)
-                        .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
         }

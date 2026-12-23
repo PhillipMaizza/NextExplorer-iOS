@@ -16,12 +16,10 @@ private struct DownloadDeleteAlerts: ViewModifier {
             // reducer, so the presentation never writes back.
             .dsAlert(isPresented: .constant(store.savedFile.deleteConfirmationItem != nil)) {
                 DSAlertSheet(
-                    icon: .delete,
+                    icon: .offline,
                     title: store.deleteConfirmationTitle,
-                    // Distinguishes this from every other delete confirmation in the app, which
-                    // deletes on the server: this one only ever touches the local copy.
-                    message: L10n.Downloads.deleteSingleMessage,
-                    confirmTitle: L10n.Common.delete,
+                    message: OfflineRemovalRequest.message(count: 1),
+                    confirmTitle: L10n.Offline.removeConfirm,
                     role: .destructive,
                     onConfirm: { store.send(.savedFile(.deleteConfirmed)) },
                     onDismiss: { store.send(.savedFile(.deleteCancelled)) }
@@ -29,10 +27,10 @@ private struct DownloadDeleteAlerts: ViewModifier {
             }
             .dsAlert(isPresented: .constant(store.bulkDeletePhase.isConfirming)) {
                 DSAlertSheet(
-                    icon: .delete,
+                    icon: .offline,
                     title: store.bulkDeleteConfirmationTitle,
-                    message: L10n.Downloads.deleteBulkMessage,
-                    confirmTitle: L10n.Common.delete,
+                    message: OfflineRemovalRequest.message(count: store.selectedCount),
+                    confirmTitle: L10n.Offline.removeConfirm,
                     role: .destructive,
                     onConfirm: { store.send(.bulkDeleteConfirmed) },
                     onDismiss: { store.send(.bulkDeleteCancelled) }

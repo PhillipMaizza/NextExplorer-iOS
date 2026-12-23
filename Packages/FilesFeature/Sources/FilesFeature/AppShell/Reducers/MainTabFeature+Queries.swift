@@ -18,10 +18,19 @@ extension MainTabFeature.State {
 extension MainTabFeature.State {
     var isTransferRingVisible: Bool {
         uploads.isBarVisible || downloadQueue.isBarVisible || offlineProgress.isActive
+            || offlineProgress.phase == .waitingForNetwork
     }
 
     var hasTransferFailures: Bool {
         uploads.failedCount + downloadQueue.failedCount > 0
+    }
+
+    var transferRingActivity: TransferRing.Activity {
+        if uploads.isActive || downloadQueue.isActive || offlineProgress.isActive {
+            return .running(transferRingProgress)
+        }
+        if hasTransferFailures { return .failed }
+        return offlineProgress.phase == .waitingForNetwork ? .paused : .running(transferRingProgress)
     }
 
     var transferRingProgress: Double? {

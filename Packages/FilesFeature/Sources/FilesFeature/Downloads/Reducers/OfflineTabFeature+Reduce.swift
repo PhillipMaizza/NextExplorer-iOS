@@ -79,24 +79,34 @@ extension OfflineTabFeature {
             state.downloads = IdentifiedArrayOf.firstWins(downloads)
             return .none
 
-        case let .savedFile(.delegate(.failed(message))):
-            state.actionErrorMessage = message
-            return .none
-
-        case .savedFile:
-            return .none
-
         case let .pinnedRename(.delegate(.renamed(from, renamed))):
             return .merge(
                 .send(.delegate(.offlineUnpinRequested(path: from))),
                 .send(.delegate(.offlinePinRequested([renamed])))
             )
 
-        case let .pinnedRename(.delegate(.failed(message))):
+        case let .savedFile(.delegate(.failed(message))), let .pinnedRename(.delegate(.failed(message))):
             state.actionErrorMessage = message
             return .none
 
-        case .pinnedRename:
+        case .savedFile, .pinnedRename, .info:
+            return .none
+
+        case let .shareButtonTapped(pinnedPaths, saved):
+            return resolveSharedFiles(pinnedPaths: pinnedPaths, saved: saved, cacheScope: state.cacheScope)
+
+        case let .shareResolved(urls):
+            guard !urls.isEmpty else {
+                state.actionErrorMessage = L10n.Offline.shareNotKept
+                return .none
+            }
+            state.isSelecting = false
+            state.clearSelection()
+            state.keptShare = KeptFilesShare(urls: urls)
+            return .none
+
+        case .shareDismissed:
+            state.keptShare = nil
             return .none
 
         default:
@@ -166,7 +176,7 @@ extension OfflineTabFeature {
             return .none
 
         case .bulkDeleteButtonTapped:
-            guard !state.selectedDownloadIDs.isEmpty else { return .none }
+            guard state.selectedCount > 0 else { return .none }
             state.bulkDeletePhase = .confirming
             return .none
 

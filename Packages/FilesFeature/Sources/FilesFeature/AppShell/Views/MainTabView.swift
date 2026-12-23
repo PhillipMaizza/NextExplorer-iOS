@@ -79,7 +79,7 @@ public struct MainTabView: View {
                             (horizontalSizeClass == .regular ? .space16 : Constants.barBottomClearance) +
                                 breadcrumbClearance
                         )
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .transition(.dsSlide(from: .bottom))
                 }
             }
             .animation(DSMotion.stateFade, value: offlinePhase.isFailure)
@@ -105,6 +105,7 @@ public struct MainTabView: View {
                     downloads: store.scope(state: \.downloadQueue, action: \.downloadQueue),
                     selected: store.transfers.transferSheet ?? store.transferSheetEntry,
                     onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
+                    onSignIn: { store.send(.transferSignInButtonTapped) },
                     close: { store.send(.transfers(.transferSheetPresented(nil))) }
                 )
             }
@@ -184,7 +185,7 @@ public struct MainTabView: View {
     private var transferRing: TransferRing? {
         guard horizontalSizeClass != .regular, store.isTransferRingVisible else { return nil }
         return TransferRing(
-            progress: store.transferRingProgress,
+            activity: store.transferRingActivity,
             hasFailures: store.hasTransferFailures,
             open: { store.send(.transfers(.transferSheetPresented(store.transferSheetEntry))) }
         )
@@ -244,10 +245,9 @@ public struct MainTabView: View {
                 }
             } label: {
                 label(.downloads)
-                    .accessibilityValue(store.hasUnseenOfflineFiles ? L10n.Offline.newFilesBadge : "")
+                    .accessibilityValue(store.unseenOfflineFiles > 0 ? L10n.Offline.newFilesBadge : "")
             }
-            // An empty badge is the tab bar's dot: new files were kept since Offline was last opened.
-            .badge(store.hasUnseenOfflineFiles ? Text(verbatim: "") : nil)
+            .badge(store.unseenOfflineFiles)
 
             Tab(value: MainTabFeature.Tab.settings) {
                 if visitedTabs.contains(.settings) {

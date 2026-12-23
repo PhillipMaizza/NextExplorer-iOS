@@ -1,4 +1,5 @@
 #if os(iOS)
+    import AppStorageKeys
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
@@ -6,15 +7,11 @@
     import Localization
     import SwiftUI
 
-    private enum Metrics {
-        static let badgeHorizontalPadding: CGFloat = .space8
-        static let badgeVerticalPadding: CGFloat = .space2
-    }
-
     struct VersionRow: View {
         let title: String
         let subtitle: String
         var badge: String?
+        var badgeTone = DSChip.Tone.gray
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space2) {
@@ -23,11 +20,7 @@
                         .type(.body2(.regular), style: .primaryOnSurface)
                         .lineLimit(1)
                     if let badge {
-                        Text(badge)
-                            .type(.caption(.semibold), style: .link)
-                            .padding(.horizontal, Metrics.badgeHorizontalPadding)
-                            .padding(.vertical, Metrics.badgeVerticalPadding)
-                            .background(Capsule().fill(Color.accent.opacity(.opacityWash)))
+                        DSChip(text: badge, tone: badgeTone, size: .small)
                     }
                 }
                 Text(subtitle)
@@ -91,6 +84,7 @@
 
     struct VersionsDialogs: ViewModifier {
         let store: StoreOf<VersionsFeature>
+        @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
         func body(content: Content) -> some View {
             content
@@ -105,7 +99,9 @@
             return DSAlertSheet(
                 icon: .restore,
                 title: L10n.FileInfo.restoreTitle,
-                message: version.map { L10n.FileInfo.restoreMessage(VersionFormat.date($0.modifiedAt)) },
+                message: version.map { L10n.FileInfo.restoreMessage(
+                    VersionFormat.date($0.modifiedAt, format: DateDisplayFormat(rawValue: dateFormatRaw) ?? .system)
+                ) },
                 confirmTitle: L10n.FileInfo.restoreConfirm,
                 onConfirm: {
                     if let version {

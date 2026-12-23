@@ -31,8 +31,8 @@ struct SearchResultLocationMenu: View {
                 onToggle: launchFolder.onToggle
             )
         }
-        MenuAction(L10n.Browse.showInEnclosingFolder, IconKit.folder, action: onShowInFolder)
-        MenuAction(L10n.Menu.copyPath, IconKit.copy) { PlatformPasteboard.copy(result.id) }
+        MenuAction(L10n.Browse.showInEnclosingFolder, MenuIcon.openLocation.image, action: onShowInFolder)
+        MenuAction(L10n.Menu.copyPath, IconKit.textformat) { PlatformPasteboard.copy(result.id) }
     }
 }
 

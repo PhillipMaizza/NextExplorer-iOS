@@ -61,7 +61,7 @@ struct BrowseToasts: ViewModifier {
             isRegularLayout || isStagedInPreview ? .success(text, id: id) : nil
         case let .failure(text): .failure(text, id: id)
         case let .downloaded(text, isInPreview):
-            .downloading(text, actionTitle: L10n.Browse.open, id: id) {
+            .downloading(text, actionTitle: L10n.Browse.showDownloads, id: id) {
                 // From a preview, close the cover first, then switch tabs after a settle.
                 store.send(isInPreview ? .previewDownloadsToastButtonTapped : .delegate(.openDownloadsButtonTapped))
             }
@@ -75,7 +75,7 @@ struct BrowseToasts: ViewModifier {
             if canUndo {
                 .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Menu.undo, id: id, action: undo)
             } else {
-                .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Browse.open, id: id) {
+                .success(L10n.Trash.movedToTrash(count), actionTitle: L10n.Browse.openTrash, id: id) {
                     store.send(.delegate(.openTrashButtonTapped))
                 }
             }

@@ -49,6 +49,21 @@ struct FavoriteEditSheet: View {
             .padding(.vertical, Metrics.verticalPadding)
             .animation(DSMotion.quickFade, value: store.page)
         }
+        .dsDiscardGuard(isDirty: store.isDirty)
+    }
+
+    private var iconTile: some View {
+        FavoriteIcon.symbol(for: store.iconDraft)
+            .resizable()
+            .scaledToFit()
+            .foregroundStyle(store.tint)
+            .frame(width: .size20, height: .size20)
+            .frame(width: EmptyGuideTile.cardSize, height: EmptyGuideTile.cardSize)
+            .background(
+                store.tint.opacity(.opacityWash),
+                in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+            )
+            .accessibilityHidden(true)
     }
 
     @ViewBuilder
@@ -57,6 +72,7 @@ struct FavoriteEditSheet: View {
             icon: FavoriteIcon.symbol(for: store.iconDraft),
             title: L10n.Favorites.editTitle,
             closeAccessibilityLabel: L10n.Common.close,
+            leading: AnyView(iconTile),
             onClose: onClose
         )
         .environment(\.symbolVariants, store.iconVariant)
@@ -134,10 +150,7 @@ struct FavoriteEditSheet: View {
     }
 
     private var defaultSwatchFill: AnyShapeStyle {
-        AnyShapeStyle(LinearGradient(
-            colors: [Color.secondaryDS.opacity(.opacityHalf), Color.secondaryDS.opacity(0.2)],
-            startPoint: .topLeading, endPoint: .bottomTrailing
-        ))
+        AnyShapeStyle(FavoriteColor.resolve(nil) ?? Color.accent)
     }
 
     private func swatchButton(
@@ -165,11 +178,12 @@ struct FavoriteEditSheet: View {
             .dsMinimumHitTarget()
         }
         .buttonStyle(DSPressableButtonStyle())
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var iconGrid: some View {
         LazyVGrid(columns: iconColumns, spacing: .space8) {
-            ForEach(FavoriteIcon.names, id: \.self) { name in
+            ForEach(Array(FavoriteIcon.names.enumerated()), id: \.element) { index, name in
                 Button {
                     store.send(.iconSelected(name))
                 } label: {
@@ -190,6 +204,8 @@ struct FavoriteEditSheet: View {
                         )
                 }
                 .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.Favorites.iconPosition(index + 1, FavoriteIcon.names.count))
+                .accessibilityAddTraits(store.iconDraft == name ? .isSelected : [])
             }
         }
     }

@@ -229,10 +229,12 @@ struct BrowsePreviewRouter: View {
             DSAlertSheet(
                 icon: .warning,
                 title: L10n.TextPreview.conflictTitle(item.name),
-                message: L10n.TextPreview.conflictMessage,
+                message: store.isVersionsEnabled
+                    ? L10n.TextPreview.conflictMessage
+                    : L10n.TextPreview.conflictMessageNoVersions,
                 confirmTitle: L10n.TextPreview.conflictOverwrite,
                 neutralTitle: L10n.TextPreview.conflictReload,
-                role: .reversible,
+                role: store.isVersionsEnabled ? .standard : .destructiveEitherWay,
                 onConfirm: { store.send(.preview(.textSaveOverwriteButtonTapped)) },
                 onNeutral: { store.send(.preview(.textSaveReloadButtonTapped)) },
                 onDismiss: { store.send(.preview(.textSaveConflictDismissed)) }

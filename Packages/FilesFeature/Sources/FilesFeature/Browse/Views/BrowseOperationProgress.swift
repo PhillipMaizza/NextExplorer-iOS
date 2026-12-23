@@ -22,9 +22,10 @@ struct BrowseRunningOperation {
                 cancelAction: .bulkDeleteCancelButtonTapped
             )
         } else if let progress = state.transferProgress {
-            let operation = state.pendingTransferRetry?.operation ?? .copy
+            let retry = state.pendingTransferRetry
+            let operation = retry?.operation ?? .copy
             self.init(
-                title: operation.progressTitle,
+                title: operation.progressTitle(for: retry?.items ?? []),
                 icon: operation.progressIcon,
                 progress: progress,
                 cancelAction: .transfer(.transferCancelButtonTapped)

@@ -36,7 +36,7 @@ extension FavoritesSelectionAndRemovalTests {
         gate.open()
         await store.receive(\.bulkRemoveResponse) {
             $0.favorites = [b, c]
-            $0.actionErrorMessage = L10n.Favorites.removePartial(1, 2)
+            $0.actionErrorMessage = L10n.Favorites.removeFailedCount(1)
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
         }

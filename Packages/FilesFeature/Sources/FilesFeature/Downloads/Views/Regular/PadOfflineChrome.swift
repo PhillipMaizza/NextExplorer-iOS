@@ -2,6 +2,7 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesClient
     import FilesSettings
     import FilesSupport
     import Localization
@@ -10,11 +11,11 @@
     struct PadOfflineChrome: ViewModifier {
         let store: StoreOf<OfflineTabFeature>
         let offlineStore: StoreOf<OfflineManageFeature>
-        let pinnedPaths: [String]
+        let pinned: [OfflinePinnedRootUsage]
         let isGrid: Bool
 
         private var isAllSelected: Bool {
-            store.state.isAllSelected(pinnedCount: pinnedPaths.count)
+            store.state.isAllSelected(pinnedCount: pinned.count)
         }
 
         func body(content: Content) -> some View {
@@ -28,7 +29,7 @@
                     store.send(
                         isAllSelected
                             ? .deselectAllButtonTapped
-                            : .selectAllButtonTapped(pinnedPaths: pinnedPaths)
+                            : .selectAllButtonTapped(pinnedPaths: pinned.map(\.root.path))
                     )
                 },
                 grid: PadGridControls(
@@ -57,25 +58,16 @@
 
         @ViewBuilder
         private var selectionBar: some View {
-            let selectedPinned = store.state.selectedPinnedPaths(among: pinnedPaths)
-            let urls = store.selectedDownloadURLs
-            if !selectedPinned.isEmpty {
-                PadSelectionBarItem(
-                    OfflineBulkAction.remove.title,
-                    OfflineBulkAction.remove.icon
-                ) {
-                    offlineStore.send(.removeSelectionButtonTapped(paths: selectedPinned))
+            if store.state.canShareSelection(pinned) {
+                PadSelectionBarItem(L10n.Common.share, IconKit.share) {
+                    store.send(store.state.selectionShare(pinned))
                 }
-                .accessibilityIdentifier(AccessibilityIdentifiers.Offline.removeSelection)
             }
-            if !urls.isEmpty {
-                ShareLink(items: urls) {
-                    PadSelectionBarLabel(title: L10n.Common.share, icon: IconKit.share)
-                }
-                .buttonStyle(.plain)
-                PadSelectionBarItem(L10n.Common.delete, IconKit.delete, role: .destructive) {
+            if store.selectedCount > 0 {
+                PadSelectionBarItem(L10n.Common.remove, OfflineBulkAction.remove.icon, role: .destructive) {
                     store.send(.bulkDeleteButtonTapped)
                 }
+                .accessibilityIdentifier(AccessibilityIdentifiers.Offline.removeSelection)
             }
         }
     }

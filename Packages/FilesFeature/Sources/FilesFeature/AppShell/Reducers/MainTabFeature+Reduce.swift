@@ -256,12 +256,12 @@ extension MainTabFeature {
 
     func reduceNotices(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .accountsSignedOut(names):
-            state.signedOutNotice = L10n.Error.accountsSignedOut(names.formatted(.list(type: .and)))
+        case let .accountsSignedOut(accounts):
+            state.signedOutAccounts = accounts
             return .none
 
         case .signedOutNoticeDismissed:
-            state.signedOutNotice = nil
+            state.signedOutAccounts = []
             return .none
 
         case .saveFailed:
@@ -279,9 +279,16 @@ extension MainTabFeature {
 
     func reduceSignedOutAddAccountTappedAndUploads(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .signedOutAddAccountButtonTapped:
-            state.signedOutNotice = nil
-            return .send(.delegate(.addAccountRequested(on: nil)))
+        case .transferSignInButtonTapped:
+            return .concatenate(
+                .send(.transfers(.transferSheetPresented(nil))),
+                .send(.delegate(.addAccountRequested(on: state.settings.activeAccount.serverURL)))
+            )
+
+        case .signedOutSignInButtonTapped:
+            let serverURL = state.signedOutAccounts.first?.serverURL
+            state.signedOutAccounts = []
+            return .send(.delegate(.addAccountRequested(on: serverURL)))
 
         case let .uploads(.delegate(.queueFinished(summary))):
             var effects: [Effect<Action>] = [

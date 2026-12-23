@@ -33,6 +33,7 @@ struct FavoriteListRow<Menu: View>: View {
             FileRowView(
                 name: favorite.displayName,
                 isDirectory: true,
+                subtitle: favorite.parentText,
                 customIcon: FavoriteIcon.symbol(for: favorite.icon),
                 customIconTint: FavoriteColor.resolve(favorite.color),
                 isCustomIconFilled: FavoriteIcon.isFilled(favorite.icon),
@@ -43,17 +44,15 @@ struct FavoriteListRow<Menu: View>: View {
                 Button(action: onEdit) {
                     IconKit.rename
                 }
-                .tint(.accent)
+                .tint(.positive)
                 .accessibilityLabel(L10n.Favorites.actionEdit)
             }
         } trailingSwipe: {
             if !isSelecting {
-                // Unfavoriting doesn't touch the folder itself, so the swipe reads in
-                // accent rather than destructive red.
                 Button(action: onRemove) {
                     IconKit.unfavorite
                 }
-                .tint(.accent)
+                .tint(.negative)
                 .accessibilityLabel(L10n.Favorites.actionRemoveFromFavorites)
             }
         } contextMenu: {
@@ -87,7 +86,7 @@ struct FavoriteGridCell<Menu: View>: View {
                 customIconTint: FavoriteColor.resolve(favorite.color),
                 isCustomIconFilled: FavoriteIcon.isFilled(favorite.icon),
                 isAvailableOffline: isKept,
-                subtitle: favorite.locationText
+                subtitle: favorite.parentText
             )
         } contextMenu: {
             if !isSelecting {
@@ -98,6 +97,10 @@ struct FavoriteGridCell<Menu: View>: View {
 }
 
 extension Favorite {
+    var parentText: String? {
+        path.split(separator: "/").count > 1 ? locationText : nil
+    }
+
     var locationText: String {
         let path = String(path.drop { $0 == "/" }) as NSString
         return InspectorLocation.trail(parent: path.deletingLastPathComponent)

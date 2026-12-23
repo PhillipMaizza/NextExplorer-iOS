@@ -7,23 +7,28 @@
 
     extension OfflineTabView {
         var selectionPanelActions: [DSPanelAction] {
-            guard store.isSelecting else { return [] }
-            let pinned = store.state.selectedPinnedPaths(among: displayedPinned.map(\.root.path))
-            let urls = store.selectedDownloadURLs
-            let removal = DSPanelAction(
-                OfflineBulkAction.remove.title,
-                icon: OfflineBulkAction.remove.icon,
-                identifier: AccessibilityIdentifiers.Offline.removeSelection,
-                trigger: .run { offlineStore.send(.removeSelectionButtonTapped(paths: pinned)) }
+            guard store.isSelecting, store.selectedCount > 0 else { return [] }
+            let share = DSPanelAction(
+                L10n.Common.share,
+                icon: IconKit.share,
+                trigger: .run { store.send(selectionShare) }
             )
-            let share = DSPanelAction(L10n.Common.share, icon: IconKit.share, trigger: .share(urls))
-            let delete = DSPanelAction(
-                L10n.Common.delete,
-                icon: IconKit.delete,
+            let removal = DSPanelAction(
+                L10n.Common.remove,
+                icon: OfflineBulkAction.remove.icon,
                 role: .destructive,
+                identifier: AccessibilityIdentifiers.Offline.removeSelection,
                 trigger: .run { store.send(.bulkDeleteButtonTapped) }
             )
-            return (pinned.isEmpty ? [] : [removal]) + (urls.isEmpty ? [] : [share, delete])
+            return canShareSelection ? [share, removal] : [removal]
+        }
+
+        var canShareSelection: Bool {
+            store.state.canShareSelection(displayedPinned)
+        }
+
+        var selectionShare: OfflineTabFeature.Action {
+            store.state.selectionShare(displayedPinned)
         }
     }
 #endif

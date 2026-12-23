@@ -82,6 +82,10 @@ public struct PinnedRenameFeature {
                 return .send(.delegate(.renamed(from: renamed.from, to: renamed.item)))
 
             case let .renameResponse(.failure(error)):
+                guard error.isNotFound else {
+                    state.phase = .failed(error.userMessage)
+                    return .none
+                }
                 state.target = nil
                 state.phase = .idle
                 return .send(.delegate(.failed(error.userMessage)))

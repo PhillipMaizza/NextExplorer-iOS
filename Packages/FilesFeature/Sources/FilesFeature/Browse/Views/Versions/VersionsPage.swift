@@ -1,9 +1,11 @@
 #if os(iOS)
+    import AppStorageKeys
     import ComposableArchitecture
     import CoreModels
     import Dependencies
     import DesignSystem
     import FilesClient
+    import FilesPreview
     import FilesSupport
     import Localization
     import SwiftUI
@@ -16,6 +18,11 @@
 
         @State private var phase: DataPhase = .loading
         @Environment(\.screen) private var screen
+        @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
+
+        private var dateFormat: DateDisplayFormat {
+            DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
+        }
 
         private var pageFill: Color {
             screen.usesPadDesign ? .backgroundSecondary : .backgroundPrimary
@@ -31,7 +38,28 @@
                 .navigationTitle(L10n.FileInfo.sectionVersions)
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(VersionsDialogs(store: store))
+                .dsToast(.presented(notice) { store.send(.noticeDismissed) })
+                .fullScreenCover(item: .presented(store.viewedVersion) { store.send(.viewedVersionClosed) }) {
+                    viewedPage($0)
+                }
                 .task(id: item.id) { await load() }
+        }
+
+        private var notice: DSToastMessage? {
+            store.errorMessage.map { .failure($0) } ?? store.statusMessage.map { .success($0) }
+        }
+
+        private func viewedPage(_ viewed: ViewedVersion) -> some View {
+            FilePreviewContainerView(fileURL: viewed.url, errorMessage: nil) { store.send(.viewedVersionClosed) }
+                .safeAreaInset(edge: .bottom, spacing: .zero) {
+                    if store.state.history(for: item)?.rights.canRestore == true {
+                        DSSheetFooter {
+                            Button(L10n.FileInfo.restoreConfirm) { store.send(.viewedVersionRestoreTapped) }
+                                .buttonStyle(.ds(.primary, width: .full))
+                        }
+                        .dsBottomBarBackground()
+                    }
+                }
         }
 
         @ViewBuilder
@@ -56,20 +84,16 @@
             List {
                 Section {
                     VersionRow(
-                        title: item.dateModified.formatted(date: .abbreviated, time: .shortened),
+                        title: VersionFormat.date(item.dateModified, format: dateFormat),
                         subtitle: FileSizeFormat.string(item.size),
-                        badge: L10n.FileInfo.versionCurrent
+                        badge: L10n.FileInfo.versionCurrent,
+                        badgeTone: .amber
                     )
                     .listRowBackground(rowFill)
                 } header: {
                     DSFieldLabel(item.name)
                 } footer: {
-                    if let message = store.errorMessage {
-                        DSNote(message, kind: .error)
-                            .padding(.horizontal, -.space16)
-                    } else if let message = store.statusMessage {
-                        Text(message).type(.body3(.regular), style: .secondary)
-                    } else if history.versions.isEmpty {
+                    if history.versions.isEmpty {
                         Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
                     }
                 }
@@ -80,7 +104,7 @@
                                 .listRowBackground(rowFill)
                         }
                     } header: {
-                        DSFieldLabel(group.day.formatted(date: .complete, time: .omitted))
+                        DSFieldLabel(dateFormat.string(from: group.day))
                     }
                 }
             }
@@ -91,11 +115,21 @@
 
         private func row(_ version: FileVersion, rights: FileVersionHistory.Rights) -> some View {
             HStack(spacing: .space8) {
-                VersionRow(
-                    title: version.rowTitle,
-                    subtitle: version.rowSubtitle,
-                    badge: version.keptBadge
-                )
+                Button { store.send(.versionTapped(version)) } label: {
+                    HStack(spacing: .space8) {
+                        VersionRow(
+                            title: version.rowTitle,
+                            subtitle: version.rowSubtitle,
+                            badge: version.keptBadge
+                        )
+                        if store.openingVersionID == version.id {
+                            DSSpinner().controlSize(.small)
+                        }
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .disabled(!rights.canDownload || version.isAvailable == false)
                 if rights.hasVersionActions {
                     Menu {
                         VersionActions(store: store, rights: rights, version: version)

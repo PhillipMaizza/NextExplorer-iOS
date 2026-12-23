@@ -169,7 +169,7 @@ struct PickerNewFolderDialog: View {
 
     var body: some View {
         FormSheet(
-            title: L10n.Browse.newFolderTitle,
+            title: L10n.Browse.actionNewFolder,
             confirmTitle: L10n.Browse.newFolderConfirm,
             isConfirmEnabled: folder.canCreate,
             phase: FormSheetPhase(isWorking: folder.phase == .loading),

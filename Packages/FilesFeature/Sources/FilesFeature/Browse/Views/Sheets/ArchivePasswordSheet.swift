@@ -23,7 +23,7 @@
                     DSSheetHeader(
                         icon: IconKit.lock,
                         title: L10n.Browse.archivePasswordTitle,
-                        message: L10n.Browse.archivePasswordMessage,
+                        message: L10n.Browse.archivePasswordMessageNamed(prompt.item.name),
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: { onCancel() }
                     )

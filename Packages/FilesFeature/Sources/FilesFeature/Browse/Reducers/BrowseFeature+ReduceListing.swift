@@ -222,6 +222,9 @@ extension BrowseFeature {
             return .send(.delegate(.openPath(path: PersonalSpace.rootPath, title: L10n.Browse.myFiles)))
 
         case .trashButtonTapped:
+            if case .movedToTrash = state.toast.kind {
+                state.toast.dismiss()
+            }
             return .send(.delegate(.openTrashButtonTapped))
 
         case let .favoritesResponse(favorites):

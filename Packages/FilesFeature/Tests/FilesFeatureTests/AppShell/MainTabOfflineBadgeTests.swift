@@ -24,12 +24,12 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
         }
     }
 
-    private func finish(_ store: TestStoreOf<MainTabFeature>, showsDot: Bool) async {
+    private func finish(_ store: TestStoreOf<MainTabFeature>, newFiles: Int) async {
         await store.send(.offline(.completed)) {
             $0.$offlineProgress.withLock { $0.phase = .completed }
         }
-        if showsDot {
-            await store.receive(\.offline.delegate.runChanged) { $0.hasUnseenOfflineFiles = true }
+        if newFiles > 0 {
+            await store.receive(\.offline.delegate.runChanged) { $0.unseenOfflineFiles = newFiles }
         } else {
             await store.receive(\.offline.delegate.runChanged)
         }
@@ -39,41 +39,41 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
     }
 
     @Test(
-        "Only a run that kept files while another section was open puts a dot on Offline",
+        "Only a run that kept files while another section was open puts their number on Offline",
         arguments: [
-            (MainTabFeature.Tab.browse, 2, true),
-            (.downloads, 2, false),
-            (.browse, 0, false),
+            (MainTabFeature.Tab.browse, 2, 2),
+            (.downloads, 2, 0),
+            (.browse, 0, 0),
         ]
     )
-    func aFinishedRunShowsTheDotOnlyWhenNewFilesLandedElsewhere(
+    func aFinishedRunCountsTheNewFilesOnlyWhenTheyLandedElsewhere(
         tab: MainTabFeature.Tab,
         filesDone: Int,
-        showsDot: Bool
+        newFiles: Int
     ) async {
         let store = makeStore(downloadingState(on: tab, filesDone: filesDone))
 
-        await finish(store, showsDot: showsDot)
+        await finish(store, newFiles: newFiles)
     }
 
-    @Test("Opening Offline clears the dot")
-    func openingOfflineClearsTheDot() async {
+    @Test("Opening Offline clears the number")
+    func openingOfflineClearsTheNumber() async {
         var state = downloadingState(on: .browse, filesDone: 2)
-        state.hasUnseenOfflineFiles = true
+        state.unseenOfflineFiles = 2
         let store = makeStore(state)
 
         await store.send(.tabSelected(.downloads)) {
             $0.selectedTab = .downloads
-            $0.hasUnseenOfflineFiles = false
+            $0.unseenOfflineFiles = 0
         }
         await store.receive(\.offlineManage.onAppear)
         await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
     }
 
-    @Test("Another section keeps the dot")
-    func anotherSectionKeepsTheDot() async {
+    @Test("Another section keeps the number")
+    func anotherSectionKeepsTheNumber() async {
         var state = downloadingState(on: .browse, filesDone: 2)
-        state.hasUnseenOfflineFiles = true
+        state.unseenOfflineFiles = 2
         let store = makeStore(state)
 
         await store.send(.tabSelected(.favorites)) {

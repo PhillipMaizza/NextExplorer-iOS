@@ -16,7 +16,7 @@
                 renameAction
                 if actions.canCopy {
                     moveAction
-                    copyAction
+                    copyToAction
                 }
                 if store.state.hasMoreActions(for: item) {
                     Menu {
@@ -33,6 +33,15 @@
             }
         }
 
+        var readActions: some View {
+            Section {
+                getInfoAction
+                sendActions
+                offlineAction(removals: false)
+                offlineAction(removals: true)
+            }
+        }
+
         @ViewBuilder
         private var moreActions: some View {
             Section {
@@ -44,7 +53,7 @@
             }
             Section {
                 if actions.canCopy {
-                    copyToAction
+                    copyAction
                 }
                 if actions.canCompress {
                     archiveActions
