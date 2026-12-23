@@ -11,30 +11,25 @@ private enum Metrics {
 }
 
 struct ShareFactTile: View {
-    let icon: Image
     let label: String
     let value: String
     let detail: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: .space4) {
-            HStack(spacing: .space4) {
-                icon
-                    .resizable().scaledToFit()
-                    .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                Text(label).type(.caption(.regular), style: .secondary)
+        VStack(alignment: .leading, spacing: .space8) {
+            DSFieldLabel(label)
+            VStack(alignment: .leading, spacing: .space4) {
+                Text(value)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .lineLimit(1)
+                if let detail {
+                    Text(detail).type(.caption(.regular), style: .secondary).lineLimit(2)
+                }
             }
-            .foregroundStyle(Color.secondaryDS)
-            Text(value)
-                .type(.body2(.semibold), style: .primaryOnSurface)
-                .lineLimit(1)
-            if let detail {
-                Text(detail).type(.caption(.regular), style: .secondary).lineLimit(2)
-            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(Metrics.padding)
+            .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Metrics.padding)
-        .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
         .accessibilityElement(children: .combine)
     }
 }
@@ -83,8 +78,8 @@ struct ShareRecipientList: View {
     VStack(spacing: .space12) {
         CopyField("https://files.example.com/share/abc123") {}
         HStack(spacing: .space12) {
-            ShareFactTile(icon: IconKit.calendar, label: "Expires", value: "24 Dec 2026", detail: "18:01, in 7 days")
-            ShareFactTile(icon: IconKit.lock, label: "Access", value: "Can download", detail: "Open and download.")
+            ShareFactTile(label: "Expires", value: "24 Dec 2026", detail: "18:01, in 7 days")
+            ShareFactTile(label: "Access", value: "Can download", detail: "Open and download.")
         }
         ShareRecipientList(
             title: "Shared with",

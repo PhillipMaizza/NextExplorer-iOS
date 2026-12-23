@@ -18,29 +18,16 @@ struct SharedDetailHero: View {
     var onClose: (() -> Void)?
 
     var body: some View {
-        if let onClose {
-            DSSheetHeader(
-                icon: IconKit.folder,
-                title: title,
-                titleLineLimit: nil,
-                message: subtitle,
-                closeAccessibilityLabel: L10n.Common.close,
-                leading: AnyView(tile),
-                onClose: onClose
-            )
-        } else {
-            VStack(alignment: .leading, spacing: .space8) {
-                tile.padding(.bottom, .space8)
-                Text(title)
-                    .type(.headline3, style: .primaryOnSurface)
-                    .fixedSize(horizontal: false, vertical: true)
-                if let subtitle {
-                    Text(subtitle).type(.body2(.regular), style: .secondary)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityElement(children: .combine)
+        DSItemSheetHeader(
+            title: title,
+            subtitle: subtitle,
+            closeAccessibilityLabel: L10n.Common.close,
+            onClose: onClose
+        ) {
+            tile
         }
+        .padding(.top, onClose == nil ? .zero : .space16)
+        .padding(.bottom, .space8)
     }
 
     private var tile: some View {

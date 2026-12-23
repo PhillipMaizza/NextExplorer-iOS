@@ -52,7 +52,7 @@ struct SharedShareList: View {
                         onClose: { store.send(.detailDismissed) }
                     )
                     .padding(.horizontal, -SharedSheetMetrics.headerInset)
-                    DSFieldLabel(L10n.Shared.shareCount(item.shares.count))
+                    ShareSectionLabel(L10n.Shared.shareCount(item.shares.count))
                 }
                 .textCase(nil)
             }

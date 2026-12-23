@@ -37,19 +37,15 @@
         }
 
         private var labelSection: some View {
-            Section {
-                TextField(
+            ShareFieldSection(label: L10n.CreateShare.sectionLabel) {
+                DSTextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
                     prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
-                .type(.body2(.regular))
-                .tint(Color.accent)
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.createButtonTapped) }
                 .submitLabel(.done)
-            } header: {
-                DSFieldLabel(L10n.CreateShare.sectionLabel)
             }
         }
 
@@ -67,7 +63,7 @@
                     ShareUserPicker(store: store)
                 }
             } header: {
-                DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess)
+                ShareSectionLabel(L10n.CreateShare.sectionWhoCanAccess)
             }
         }
 
@@ -81,7 +77,7 @@
                         permissions: $store.permissions.sending(\.permissionsChanged)
                     )
                 } header: {
-                    DSFieldLabel(L10n.CreateShare.peopleCan)
+                    ShareSectionLabel(L10n.CreateShare.peopleCan)
                 }
                 Section {
                     ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
@@ -110,7 +106,7 @@
                     .onSubmit { store.send(.createButtonTapped) }
                 }
             } header: {
-                DSFieldLabel(L10n.Common.password)
+                ShareSectionLabel(L10n.Common.password)
             }
         }
 
@@ -131,7 +127,7 @@
                     .tint(Color.accent)
                 }
             } header: {
-                DSFieldLabel(L10n.CreateShare.summaryExpires)
+                ShareSectionLabel(L10n.CreateShare.summaryExpires)
             } footer: {
                 if let error = store.fieldError, error == .pastExpiration {
                     DSNote(error.message, kind: .error)

@@ -8,14 +8,14 @@ public struct DSItemSheetHeader<Tile: View>: View {
     private let title: String
     private let subtitle: String?
     private let closeAccessibilityLabel: String
-    private let onClose: () -> Void
+    private let onClose: (() -> Void)?
     private let tile: Tile
 
     public init(
         title: String,
         subtitle: String?,
         closeAccessibilityLabel: String,
-        onClose: @escaping () -> Void,
+        onClose: (() -> Void)?,
         @ViewBuilder tile: () -> Tile
     ) {
         self.title = title
@@ -42,7 +42,9 @@ public struct DSItemSheetHeader<Tile: View>: View {
             .frame(maxWidth: .infinity, minHeight: EmptyGuideTile.cardSize, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
-            DSCloseButton(accessibilityLabel: closeAccessibilityLabel, action: onClose)
+            if let onClose {
+                DSCloseButton(accessibilityLabel: closeAccessibilityLabel, action: onClose)
+            }
         }
     }
 }

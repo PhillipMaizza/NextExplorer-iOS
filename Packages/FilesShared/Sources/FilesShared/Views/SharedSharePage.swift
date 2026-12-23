@@ -87,7 +87,6 @@ struct SharedSharePage: View {
                     onClose: isPushed ? nil : { store.send(.detailDismissed) }
                 )
                 .padding(.horizontal, -SharedSheetMetrics.headerInset)
-                .padding(.bottom, .space4)
                 .textCase(nil)
             }
 
@@ -96,7 +95,7 @@ struct SharedSharePage: View {
                     SharedPeopleCircles(badge: badge)
                         .padding(.vertical, .space4)
                 } header: {
-                    DSFieldLabel(segment.peopleTitle)
+                    ShareSectionLabel(segment.peopleTitle)
                 }
             }
 

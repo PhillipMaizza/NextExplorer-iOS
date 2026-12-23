@@ -104,20 +104,16 @@
         }
 
         private var labelSection: some View {
-            Section {
-                TextField(
+            ShareFieldSection(label: L10n.CreateShare.sectionLabel) {
+                DSTextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
                     prompt: Text(verbatim: store.share.displayName).foregroundStyle(Color.tertiaryText)
                 )
-                .type(.body2(.regular))
-                .tint(Color.accent)
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.saveButtonTapped) }
                 .submitLabel(.done)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editLabel)
-            } header: {
-                DSFieldLabel(L10n.CreateShare.sectionLabel)
             }
         }
 
@@ -135,7 +131,7 @@
                     peopleRow
                 }
             } header: {
-                DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess)
+                ShareSectionLabel(L10n.CreateShare.sectionWhoCanAccess)
             }
         }
 
@@ -185,7 +181,7 @@
                         permissions: $store.permissions.sending(\.permissionsChanged)
                     )
                 } header: {
-                    DSFieldLabel(L10n.CreateShare.peopleCan)
+                    ShareSectionLabel(L10n.CreateShare.peopleCan)
                 }
                 Section {
                     ShareVersionsToggles(permissions: $store.permissions.sending(\.permissionsChanged))
@@ -214,7 +210,7 @@
                     .onSubmit { store.send(.saveButtonTapped) }
                 }
             } header: {
-                DSFieldLabel(L10n.Common.password)
+                ShareSectionLabel(L10n.Common.password)
             }
         }
     }

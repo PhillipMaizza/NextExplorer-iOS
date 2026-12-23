@@ -2,7 +2,35 @@ import DesignSystem
 import SwiftUI
 
 public enum SharedSheetMetrics {
-    public static let headerInset: CGFloat = .space16
+    public static let headerInset: CGFloat = .space16 + .space4
+}
+
+public struct ShareSectionLabel: View {
+    private let text: String
+
+    public init(_ text: String) {
+        self.text = text
+    }
+
+    public var body: some View {
+        DSFieldLabel(text).padding(.leading, -SharedSheetMetrics.headerInset)
+    }
+}
+
+struct ShareFieldSection<Field: View>: View {
+    let label: String
+    @ViewBuilder let field: Field
+
+    var body: some View {
+        Section {} header: {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(label)
+                field.environment(\.hasOuterFieldLabel, true)
+            }
+            .textCase(nil)
+            .padding(.horizontal, -SharedSheetMetrics.headerInset)
+        }
+    }
 }
 
 public extension View {
