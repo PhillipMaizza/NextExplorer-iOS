@@ -108,6 +108,17 @@ public struct DSNote: View {
     }
 
     private func content(placement: ActionPlacement) -> some View {
+        HStack(spacing: .space8) {
+            message(placement: placement)
+            if let action, placement == .trailing {
+                Spacer(minLength: .space8)
+                actionButton(action).fixedSize()
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
+    }
+
+    private func message(placement: ActionPlacement) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
@@ -132,12 +143,7 @@ public struct DSNote: View {
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
-            if let action, placement == .trailing {
-                Spacer(minLength: .space8)
-                actionButton(action).fixedSize()
-            }
         }
-        .frame(maxWidth: .infinity, alignment: alignment == .center ? .center : .leading)
     }
 
     private var textStyle: Typography.TextStyle {
@@ -167,7 +173,7 @@ extension DSNote.Kind {
     var icon: Image {
         switch self {
         case .error: IconKit.errorFill
-        case .warning: IconKit.warningFill
+        case .warning: IconKit.warning
         case .info: IconKit.infoFill
         case .success: IconKit.checkmarkCircleFill
         }
