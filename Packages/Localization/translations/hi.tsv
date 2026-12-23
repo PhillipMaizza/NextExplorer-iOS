@@ -44,10 +44,10 @@ emptyState.noSearchMatches	“%@” के लिए कोई परिणा�
 accessMode.readonly	केवल पढ़ने के लिए
 accessMode.readwrite	पढ़ें और लिखें
 shareTarget.anyone	लिंक वाला कोई भी व्यक्ति
-shareTarget.users	विशिष्ट उपयोगकर्ता
+shareTarget.users	विशिष्ट लोग
 directLinkMode.auto	स्वचालित
-directLinkMode.inline	देखें
-directLinkMode.raw	रॉ
+directLinkMode.inline	पूर्वावलोकन
+directLinkMode.raw	सादी फ़ाइल
 directLinkMode.download	डाउनलोड
 thumbnailSize.small	छोटा
 thumbnailSize.medium	मध्यम
@@ -57,7 +57,6 @@ grid.sectionFiles	फ़ाइलें
 grid.settingsTitle	ग्रिड
 grid.settingsButton	ग्रिड सेटिंग्स
 grid.sizeTitle	आकार
-grid.perRow	प्रति पंक्ति %lld
 dateFormat.automatic	स्वचालित
 browse.navigationTitle	ब्राउज़ करें
 browse.scopeThisFolder	यह फ़ोल्डर
@@ -76,7 +75,7 @@ browse.downloadAsTitle	%lld आइटम इस रूप में डाउन
 browse.downloadOneArchive	एक संग्रह
 browse.downloadSeparateFiles	अलग फ़ाइलें
 browse.downloadSeparateFilesHint	हर फ़ोल्डर अपनी अलग ZIP के रूप में आता है।
-browse.downloadSaveTo	यहाँ सहेजें
+browse.downloadSaveTo	यहाँ भेजें
 browse.downloadToFilesApp	फ़ाइलें
 browse.downloadToShareSheet	साझा करें
 browse.actionCompress	संपीड़ित करें
@@ -90,7 +89,6 @@ browse.renameTitle	नाम बदलें
 browse.renameNamePlaceholder	नाम
 browse.renameLabel	नया नाम
 browse.actionNewFolder	फ़ोल्डर बनाएं
-browse.newFolderTitle	नया फ़ोल्डर
 browse.newFolderPlaceholder	फ़ोल्डर का नाम
 browse.newFolderConfirm	बनाएं
 browse.deleteConfirmTitle	हटाएं?
@@ -99,7 +97,6 @@ browse.deleteConfirmMany	%lld आइटम हटाएं?
 browse.deleteMessage	इसे पूर्ववत नहीं किया जा सकता।
 browse.deleteLinkedSharesOne	इससे यहां इंगित करने वाला 1 साझा लिंक भी हट जाता है।
 browse.deleteLinkedSharesMany	इससे यहां इंगित करने वाले %lld साझा लिंक भी हट जाते हैं।
-browse.deleteLinkedSharesUnavailable	यहां इंगित करने वाले लिंक जांच नहीं सके। जो मौजूद हैं वे काम करना बंद कर देंगे।
 browse.searchNoMatchesInFolder	“%@” के लिए कोई परिणाम नहीं
 browse.searchEverywhere	हर जगह खोजें
 browse.searchFailed	खोज नहीं सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
@@ -184,25 +181,19 @@ favorites.reorderFailed	नया क्रम सहेज नहीं सक�
 favorites.removeConfirm#one	%lld पसंदीदा निकालें?
 favorites.removeConfirm#other	%lld पसंदीदा निकालें?
 favorites.removeMessage	यह उन्हें केवल पसंदीदा से निकालता है।
-favorites.removeFailedOne	वह पसंदीदा निकाल नहीं सके।
-favorites.removeFailedMany	वे पसंदीदा निकाल नहीं सके।
-favorites.removePartial	%2$lld में से %1$lld निकाले गए।
-downloads.deleteConfirmTitle	हटाएं?
-downloads.deleteConfirmOne	“%@” हटाएं?
-downloads.deleteConfirmMany	%lld फ़ाइलें हटाएं?
-downloads.deleteSingleMessage	यह केवल स्थानीय प्रति हटाता है। फ़ाइल सर्वर पर बनी रहती है।
-downloads.deleteBulkMessage	यह केवल स्थानीय प्रतियां हटाता है। फ़ाइलें सर्वर पर बनी रहती हैं।
 downloads.errorNameExists	उस नाम की फ़ाइल पहले से मौजूद है।
 downloads.errorInvalidName	वह नाम अनुमत नहीं है।
 downloads.errorMissing	वह फ़ाइल अब नहीं मिल सकी।
 downloads.errorGeneric	वह क्रिया पूरी नहीं कर सके।
+downloads.shareNamed	%@ साझा करें
+downloads.removeNamed	%@ को ऑफ़लाइन से हटाएं
 unsupportedPreview.genericType	फ़ाइल
 unsupportedPreview.cannotOpen	यह ऐप इस प्रकार की फ़ाइल नहीं खोल सकता।
 unsupportedPreview.downloadInstead	इसके बजाय डाउनलोड करें
 uploads.navigationTitle	अपलोड
 uploads.menuTitle	अपलोड करें
 uploads.actionUploadFromFiles	फ़ाइल्स से अपलोड करें
-uploads.actionUploadFromPhotos	गैलरी से अपलोड करें
+uploads.actionUploadFromPhotos	फ़ोटो से अपलोड करें
 uploads.actionTakePhoto	फ़ोटो या वीडियो लें
 uploads.cameraDeniedTitle	कैमरा एक्सेस आवश्यक
 uploads.cameraDeniedMessage	फ़ोटो या वीडियो लेने के लिए सेटिंग्स में कैमरा एक्सेस की अनुमति दें।
@@ -222,7 +213,7 @@ uploads.reviewPreparing	%lld तैयार हो रहा है…
 uploads.reviewAddMore	और फ़ाइलें जोड़ें
 uploads.reviewPreviewFile	%@ का पूर्वावलोकन
 uploads.reviewInsecureNetworkNotice	http के माध्यम से कनेक्ट किया गया। यदि यह सर्वर केवल आपके होम नेटवर्क पर है, तो उससे दूर रहने पर अपलोड काम नहीं करेंगे।
-uploads.stagingFailed	वे फ़ाइलें जोड़ नहीं सके। पुनः प्रयास करें।
+uploads.stagingFailed	वे फ़ाइलें पढ़ी नहीं जा सकीं।
 uploads.stagingSkipped#one	%lld आइटम तैयार नहीं हो सका और छोड़ दिया गया।
 uploads.stagingSkipped#other	%lld आइटम तैयार नहीं हो सके और छोड़ दिए गए।
 uploads.discardTitle	अपलोड छोड़ें?
@@ -274,7 +265,6 @@ shared.metaDownloads	डाउनलोड
 shared.metaReceived	प्राप्त
 shared.expiredFooter	यह लिंक %@ को काम करना बंद कर चुका है। इसे वापस लाने के लिए नई तारीख सेट करें।
 shared.controlsShare	%@ इस शेयर को नियंत्रित करते हैं।
-shared.listFooter	सब कुछ देखने के लिए किसी शेयर पर टैप करें।\nलिंक बटन बिना खोले कॉपी करता है।
 shared.publicLink	सार्वजनिक लिंक
 shared.people	लोग
 shared.canEdit	संपादित कर सकते हैं
@@ -284,8 +274,8 @@ shared.neverExpires	कभी समाप्त नहीं
 shared.expiresUntil	%@ तक
 shared.fromSharer	%@ से
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld शेयर
-shared.shareCount#other	%lld शेयर
+shared.shareCount#one	%lld लिंक
+shared.shareCount#other	%lld लिंक
 shared.peopleCount#one	%lld व्यक्ति
 shared.peopleCount#other	%lld लोग
 shared.downloadCount#one	%lld डाउनलोड
@@ -295,9 +285,9 @@ shared.showLess	कम दिखाएं
 shared.badgeExpired	समाप्त
 shared.emptyByMe	इसका लिंक यहां देखने के लिए कोई फ़ाइल या फ़ोल्डर साझा करें।
 shared.emptyWithMe	अन्य लोग आपके साथ जो लिंक साझा करते हैं वे यहां दिखते हैं।
-shared.noSearchMatches	“%@” से कोई साझा मेल नहीं खाता।
+shared.noSearchMatches	“%@” से मेल खाने वाला कोई साझा लिंक नहीं है।
 shared.noSearchMatchesFiltered	यहाँ “%@” से कुछ मेल नहीं खाता। सभी लिंक में खोजने के लिए सभी चुनें।
-shared.searchPrompt	शेयर खोजें
+shared.searchPrompt	साझा लिंक खोजें
 shared.deleteLink	लिंक हटाएँ
 shared.links	लिंक
 shared.quotedLabel	“%@”
@@ -318,7 +308,6 @@ shared.inSevenDays	7 दिनों में
 shared.inThirtyDays	30 दिनों में
 shared.inSixtyDays	60 दिनों में
 shared.endsOn	%@ को समाप्त
-shared.deleteTitle	साझा लिंक हटाएं?
 shared.deleteMessage	लिंक तुरंत काम करना बंद कर देता है। फ़ाइल या फ़ोल्डर स्वयं प्रभावित नहीं होता।
 shared.sharedByUnknown	कोई
 shared.metaAccess	एक्सेस
@@ -330,6 +319,9 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	साझा लिंक कॉपी किया गया
 shared.copiedFolderZip	फ़ोल्डर ZIP लिंक कॉपी किया गया
 shared.copiedDirectFile	सीधा फ़ाइल लिंक कॉपी किया गया
+shared.filteredByPeople#one	%lld व्यक्ति के अनुसार फ़िल्टर किया गया
+shared.filteredByPeople#other	%lld लोगों के अनुसार फ़िल्टर किया गया
+shared.deleteNamedTitle	“%@” हटाएं?
 createShare.title	साझा लिंक बनाएं
 createShare.titleCreated	साझा बनाया गया
 createShare.sectionLabel	लेबल
@@ -344,7 +336,7 @@ createShare.loadingUsers	उपयोगकर्ता लोड हो रह�
 createShare.noOtherUsers	साझा करने के लिए कोई अन्य उपयोगकर्ता नहीं।
 createShare.createdBanner	साझा लिंक सफलतापूर्वक बनाया गया!
 createShare.viewInShared	साझा में देखें
-createShare.directLinkMode	सीधा लिंक मोड
+createShare.directLinkMode	इस रूप में खुलता है
 createShare.directFolderLink	सीधा फ़ोल्डर ZIP लिंक
 createShare.directFileLink	सीधा फ़ाइल लिंक
 createShare.summaryAccess	एक्सेस
@@ -355,7 +347,7 @@ createShare.summarySpecificPeople	विशिष्ट लोग
 createShare.errorPastExpiration	भविष्य की समाप्ति तिथि चुनें।
 createShare.peopleCan	लोग कर सकते हैं
 createShare.accessViewOnly	केवल देखें
-createShare.accessViewOnlyHint	खोलें और पढ़ें। कोई प्रति नहीं।
+createShare.accessViewOnlyHint	खोलें और पढ़ें। कोई डाउनलोड नहीं।
 createShare.accessCanDownload	डाउनलोड करें
 createShare.accessCanDownloadHint	खोलें और डाउनलोड करें।
 createShare.accessCanEdit	संपादित करें
@@ -396,8 +388,8 @@ thumbnailSettings.saveButton	परिवर्तन सहेजें
 accessRules.navigationTitle	फ़ोल्डर एक्सेस नियम
 accessRules.subtitle	विशिष्ट पथों के लिए पढ़ने और लिखने के एक्सेस को ओवरराइड करें।
 accessRules.addRule	नियम जोड़ें
-accessRules.errorPath	“%@” किसी वॉल्यूम के अंदर के फ़ोल्डर का पथ नहीं है।
-accessRules.empty	कोई एक्सेस नियम कॉन्फ़िगर नहीं किया गया।
+accessRules.errorPath	“%@” वॉल्यूम के अंदर किसी फ़ोल्डर का पथ नहीं है।
+accessRules.empty	कोई एक्सेस नियम कॉन्फ़िगर नहीं किया गया
 accessRules.emptyHint	किसी पथ के एक्सेस को ओवरराइड करने के लिए एक नियम जोड़ें।
 accessRules.pathLabel	पथ
 accessRules.pathPlaceholder	दस्तावेज़/रिपोर्ट
@@ -422,8 +414,8 @@ settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	सामान्य
 settings.sectionDisplay	प्रदर्शन
 settings.sectionStorage	संग्रहण
-settings.sectionServerStorage	सर्वर संग्रहण
-settings.serverStorageUsed	%2$@ में से %1$@
+settings.sectionServerStorage	सर्वर पर
+settings.serverStorageUsed	%2$@ में से %1$@ उपयोग किया गया
 settings.sectionLicenses	लाइसेंस
 settings.sectionLegal	कानूनी
 settings.sectionAdmin	व्यवस्थापन
@@ -453,16 +445,16 @@ settings.rowUserManagement	उपयोगकर्ता प्रबंधन
 settings.rowChangePassword	पासवर्ड बदलें
 settings.rowServer	सर्वर
 settings.rowBranding	ब्रांडिंग
-settings.storageFootnote	फ़ोल्डर ZIP के रूप में डाउनलोड होते हैं, सर्वर पर कुछ भी नहीं छूटता। डाउनलोड हटाने या कैश साफ़ करने से केवल यह डिवाइस प्रभावित होता है; सर्वर पर कुछ नहीं बदलता।
+settings.storageFootnote	ये केवल इस डिवाइस को प्रभावित करते हैं। सर्वर पर कुछ भी नहीं हटाया जाता।
 settings.storageFootnoteMac	कैश साफ़ करने से केवल यह Mac प्रभावित होता है; सर्वर पर कुछ नहीं बदलता।
 settings.removeAllDownloadsTitle	सभी डाउनलोड हटाएं?
 settings.removeAllDownloadsConfirm	सभी हटाएं
-settings.removeAllDownloadsMessage	यह इस डिवाइस से हर डाउनलोड की गई फ़ाइल हटा देता है। वे सर्वर पर बनी रहती हैं।
+settings.removeAllDownloadsMessage	इससे इस डिवाइस पर ऐप में रखे डाउनलोड हट जाते हैं। ऑफ़लाइन फ़ाइलें बनी रहती हैं और सर्वर पर सब कुछ बना रहता है।
 settings.clearCacheTitle	कैश साफ़ करें?
 settings.clearCacheConfirm	साफ़ करें
 settings.clearCacheMessage	यह इस खाते के ऑफ़लाइन उपयोग किए गए कैश किए गए पूर्वावलोकन, थंबनेल और सहेजी गई फ़ोल्डर सूचियां साफ़ करता है। अन्य खाते और सर्वर प्रभावित नहीं होते।
 settings.signOutAlertTitle	साइन आउट करें?
-settings.signOutMessage	अपनी फ़ाइलों तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।
+settings.signOutMessage	आपको फिर से साइन इन करना होगा। इस खाते की ऑफ़लाइन फ़ाइलें और डाउनलोड इस डिवाइस से हटा दिए जाते हैं। सर्वर की फ़ाइलें बनी रहती हैं।
 settings.signOutButton	साइन आउट करें
 settings.switchAccountButton	बदलें
 settings.signingOut	साइन आउट हो रहा है…
@@ -470,13 +462,13 @@ settings.dateFormatNavigationTitle	तिथि प्रारूप
 settings.dateFormatShowTime	समय दिखाएं
 serverDetails.changeLogo	आइकन बदलें
 serverDetails.takePhoto	फ़ोटो लें
-serverDetails.chooseFromGallery	गैलरी से अपलोड करें
+serverDetails.chooseFromGallery	फ़ोटो से चुनें
 serverDetails.nameLabel	सर्वर नाम
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	सर्वर का नाम खाली नहीं हो सकता।
-serverDetails.urlLabel	सर्वर URL
-serverDetails.urlFootnote	वह पता जहां आपका NextExplorer इंस्टेंस स्थापित है। इसे बदलने के लिए, साइन आउट करें और सर्वर फिर से जोड़ें।
-serverDetails.updateButton	सर्वर अपडेट करें
+serverDetails.urlLabel	सर्वर का पता
+serverDetails.urlFootnote	दूसरे पते का उपयोग करने के लिए उसे नए खाते के रूप में जोड़ें।
+serverDetails.updateButton	परिवर्तन सहेजें
 serverDetails.logoErrorTooLarge	वह छवि बहुत बड़ी है। 2 MB से कम की चुनें।
 serverDetails.cameraDeniedTitle	कैमरा एक्सेस बंद
 serverDetails.cameraDeniedMessage	फ़ोटो लेने के लिए सेटिंग्स में कैमरा एक्सेस चालू करें।
@@ -502,7 +494,7 @@ fileInfo.rowCamera	कैमरा
 fileInfo.rowLens	लेंस
 fileInfo.rowDateTaken	लिए जाने की तिथि
 fileInfo.rowDuration	अवधि
-fileInfo.partialScan	आंशिक स्कैन गिना गया: यह फ़ोल्डर बहुत बड़ा है।
+fileInfo.partialScan	बहुत बड़ा फ़ोल्डर, इसका केवल एक भाग गिना गया।
 permissions.title	अनुमतियां
 permissions.errorAccountName	केवल अक्षर, अंक, “.”, “-” और “_” का उपयोग करें, और किसी अक्षर, अंक या “_” से शुरू करें।
 permissions.titleFor	“%@” की अनुमतियां
@@ -524,7 +516,7 @@ permissions.rightOpen	खोलें
 permissions.rightRun	चलाएँ
 permissions.scopeEveryone	सभी
 archive.emptyFolder	यह फ़ोल्डर खाली है
-archive.emptyArchive	यह आर्काइव खाली है।
+archive.emptyArchive	यह आर्काइव खाली है
 archive.unreadable	यह आर्काइव खाली है या पढ़ा नहीं जा सकता।
 archive.openFailed	यह फ़ाइल नहीं खोल सके।
 archive.openArchiveFailed	यह संग्रह नहीं खोल सके।
@@ -533,8 +525,7 @@ archive.passwordProtected	यह आर्काइव पासवर्ड स
 archive.tooManyEntries	इस आर्काइव में खोलने के लिए बहुत अधिक आइटम हैं।
 archive.entryEncrypted	यह फ़ाइल एन्क्रिप्टेड है और इसका पूर्वावलोकन नहीं किया जा सकता।
 gallery.loadFailed	यह छवि लोड नहीं कर सके।
-gallery.passwordProtected	यह दस्तावेज़ पासवर्ड से सुरक्षित है।
-gallery.passwordPlaceholder	पासवर्ड
+gallery.passwordProtected	यह दस्तावेज़ पासवर्ड से सुरक्षित है
 gallery.passwordInvalid	गलत पासवर्ड।
 gallery.loadFailedTitle	%@ लोड नहीं हो सका
 gallery.decodeFailed	फ़ाइल खराब हो सकती है या ऐसे फ़ॉर्मैट में हो सकती है जिसे यह Mac नहीं पढ़ सकता।
@@ -560,8 +551,8 @@ userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	उपयोगकर्ता नाम (वैकल्पिक)
 userManagement.createUsernamePlaceholder	ईमेल से व्युत्पन्न
 userManagement.createPasswordPlaceholder	कम से कम %lld अक्षर
-userManagement.createGrantAdminToggle	व्यवस्थापक एक्सेस दें
-userManagement.createGrantAdminSubtitle	फ़ाइलों, साझाकरण और उपयोगकर्ताओं पर पूर्ण नियंत्रण।
+userManagement.createGrantAdminToggle	व्यवस्थापक बनाएं
+userManagement.createGrantAdminSubtitle	फ़ाइलों, साझाकरण और उपयोगकर्ताओं पर पूरा नियंत्रण। ऐप से व्यवस्थापक का अधिकार वापस नहीं लिया जा सकता।
 userManagement.createSubmit	उपयोगकर्ता बनाएं
 userManagement.setPasswordNavigationTitle	पासवर्ड
 userManagement.setPasswordNewField	नया पासवर्ड
@@ -569,12 +560,12 @@ userManagement.setPasswordPlaceholder	कम से कम %lld अक्षर
 userManagement.setPasswordResetTitle	पासवर्ड रीसेट करें
 userManagement.setPasswordSetTitle	पासवर्ड सेट करें
 userManagement.setPasswordResetIntro	%@ के लिए नया स्थानीय पासवर्ड सेट करें। उनका वर्तमान पासवर्ड काम करना बंद कर देगा।
-userManagement.setPasswordSetIntro	%@ को स्थानीय पासवर्ड दें ताकि वे SSO के बिना साइन इन कर सकें।
+userManagement.setPasswordSetIntro	%@ के लिए स्थानीय पासवर्ड सेट करें ताकि सिंगल साइन-ऑन के बिना साइन इन हो सके।
 userManagement.toastProfileUpdated	प्रोफ़ाइल अपडेट की गई
-userManagement.toastAdminGranted	व्यवस्थापक अनुदत्त
+userManagement.toastAdminGranted	अब व्यवस्थापक है
 userManagement.toastUserRemoved	उपयोगकर्ता निकाला गया
 userManagement.toastUnlocked	खाता अनलॉक हो गया
-userManagement.toastTwoFactorReset	दो चरणीय प्रमाणीकरण रीसेट हुआ
+userManagement.toastTwoFactorReset	दो चरणीय प्रमाणीकरण रीसेट किया गया
 userManagement.toastPasskeysRemoved	पासकी हटा दी गईं
 userManagement.toastUserCreated	उपयोगकर्ता बनाया गया
 userManagement.toastPasswordUpdated	पासवर्ड अपडेट किया गया
@@ -606,56 +597,61 @@ userDetail.roleMember	सदस्य
 userDetail.roleMemberSubtitle	जिन फ़ाइलों तक पहुँच है, उनका उपयोग कर सकता है.
 userDetail.roleGrantAdmin	व्यवस्थापक बनाएं
 userDetail.passwordHasLocal	यह उपयोगकर्ता ईमेल और पासवर्ड से साइन इन करता है।
-userDetail.passwordSSOOnly	इस उपयोगकर्ता का कोई स्थानीय पासवर्ड नहीं है: केवल SSO।
+userDetail.passwordSSOOnly	इस उपयोगकर्ता का कोई स्थानीय पासवर्ड नहीं है और साइन इन केवल सिंगल साइन-ऑन से होता है।
 userDetail.passwordReset	पासवर्ड रीसेट करें
 userDetail.passwordSet	पासवर्ड सेट करें
-userDetail.ssoNone	कोई लिंक किया गया SSO प्रदाता नहीं।
+userDetail.ssoNone	कोई लिंक किया गया सिंगल साइन-ऑन प्रदाता नहीं है।
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	लिंक किया गया
 userDetail.dangerZoneTitle	खतरा क्षेत्र
 userDetail.dangerZoneSubtitle	किसी उपयोगकर्ता को निकालने से उसका एक्सेस तुरंत रद्द हो जाता है। सर्वर पर उसके स्वामित्व वाली फ़ाइलें नहीं हटाई जातीं।
 userDetail.dangerZoneRemoveUser	उपयोगकर्ता निकालें
-userDetail.volumesNone	कोई वॉल्यूम निर्दिष्ट नहीं।
-userDetail.volumesNoneSubtitle	यह उपयोगकर्ता केवल डिफ़ॉल्ट साझा स्थान देखता है।
+userDetail.volumesNone	कोई वॉल्यूम निर्दिष्ट नहीं
+userDetail.volumesNoneSubtitle	वॉल्यूम के बिना यह उपयोगकर्ता केवल सर्वर के साझा फ़ोल्डर देखता है।
 userDetail.volumesAssign	वॉल्यूम निर्दिष्ट करें
 userDetail.volumeErrorLabelTaken	इस उपयोगकर्ता के पास इस नाम का वॉल्यूम पहले से है।
 userDetail.volumeErrorPathTaken	यह फ़ोल्डर इस उपयोगकर्ता को पहले से असाइन है।
 userDetail.volumeErrorReservedLabel	सर्वर “%@” को अपने लिए रखता है। कोई दूसरा नाम चुनें।
-userDetail.volumesFootnote	वॉल्यूम किसी उपयोगकर्ता को डिफ़ॉल्ट साझा स्थान के बाहर की निर्देशिका तक एक्सेस देते हैं। वॉल्यूम निकालने से कभी फ़ाइलें नहीं हटतीं।
+userDetail.volumesFootnote	वॉल्यूम उपयोगकर्ता को डिफ़ॉल्ट साझा स्थान से बाहर के फ़ोल्डर तक पहुँच देते हैं। वॉल्यूम हटाने से फ़ाइलें कभी नहीं हटतीं।
 userDetail.volumeEditAccessibility	%@ संपादित करें
 userDetail.volumeRemoveAccessibility	%@ निकालें
 userDetail.removeVolumeTitle	वॉल्यूम निकालें?
-userDetail.removeVolumeMessage	%@ इस उपयोगकर्ता से अनिर्दिष्ट किया जाता है। निर्देशिका स्वयं अछूती रहती है।
+userDetail.removeVolumeMessage	%@ अब इस उपयोगकर्ता को असाइन नहीं रहेगा। फ़ोल्डर में कोई बदलाव नहीं होता।
 userDetail.removeUserTitle	उपयोगकर्ता निकालें?
 userDetail.removeUserMessage	%@ तुरंत एक्सेस खो देता है। सर्वर पर उसकी फ़ाइलें नहीं हटाई जातीं।
 userDetail.sectionAccountRecovery	खाता पुनर्प्राप्ति
 userDetail.lockTitle	साइन इन लॉक
 userDetail.lockedUntil	साइन इन के बहुत अधिक असफल प्रयासों के कारण %@ तक लॉक।
 userDetail.lockRelease	अनलॉक करें
-userDetail.twoFactorTitle	दो चरणीय प्रमाणीकरण
+userDetail.twoFactorTitle	दो-चरणीय प्रमाणीकरण
 userDetail.twoFactorOn	चालू। यदि उपयोगकर्ता ने अपना डिवाइस और रिकवरी कोड खो दिए हैं तो इसे रीसेट करें।
-userDetail.twoFactorReset	रीसेट करें
+userDetail.twoFactorReset	दो चरणीय प्रमाणीकरण रीसेट करें
 userDetail.passkeysTitle	पासकी
-userDetail.passkeysSubtitle	सभी पासकी हटाता है। उपयोगकर्ता पासवर्ड से साइन इन करता है और बाद में नई पासकी जोड़ सकता है।
-userDetail.passkeysRemove	सभी हटाएँ
+userDetail.passkeysSubtitle	सभी पासकी हटाता है। दूसरे तरीके से साइन इन करने के बाद उपयोगकर्ता नई पासकी जोड़ सकता है।
+userDetail.passkeysRemove	पासकी हटाएं
 userDetail.resetTwoFactorTitle	दो चरणीय प्रमाणीकरण रीसेट करें?
 userDetail.resetTwoFactorMessage	दोबारा सेट करने तक %@ दूसरे चरण के बिना साइन इन कर सकेगा।
 userDetail.resetPasskeysTitle	पासकी हटाएँ?
-userDetail.resetPasskeysMessage	%@ की सभी पासकी हटा दी जाएँगी। वे पासवर्ड से साइन इन करेंगे।
-userDetail.grantAdminTitle	एडमिन अधिकार दें?
+userDetail.resetPasskeysMessage	%@ की सभी पासकी हटा दी जाती हैं। साइन इन पासवर्ड या सिंगल साइन-ऑन से होगा।
+userDetail.grantAdminTitle	व्यवस्थापक बनाएं?
 userDetail.grantAdminMessage	%@ फ़ाइलों, शेयर और उपयोगकर्ताओं पर पूर्ण नियंत्रण के साथ एडमिन बन जाएगा। ऐप से किसी एडमिन की भूमिका घटाई नहीं जा सकती।
 userDetail.volumeSheetLabelField	लेबल
 userDetail.volumeSheetLabelPlaceholder	वॉल्यूम लेबल
 userDetail.volumeSheetAccessMode	एक्सेस मोड
-userDetail.volumeSheetDirectory	निर्देशिका
+userDetail.volumeSheetDirectory	फ़ोल्डर
 userDetail.volumeSheetSaveEdit	वॉल्यूम सहेजें
 userDetail.volumeSheetSaveNew	वॉल्यूम निर्दिष्ट करें
 userDetail.volumeSheetTitleEdit	वॉल्यूम संपादित करें
 userDetail.volumeSheetTitleNew	वॉल्यूम निर्दिष्ट करें
-userDetail.directoryPickerGoUp	एक निर्देशिका ऊपर जाएं
-userDetail.directoryPickerUseThis	इस निर्देशिका का उपयोग करें
+userDetail.directoryPickerGoUp	एक फ़ोल्डर ऊपर
+userDetail.directoryPickerUseThis	इस फ़ोल्डर का उपयोग करें
 userDetail.directoryPickerOpen	%@ खोलें
-userDetail.directoryPickerFailed	निर्देशिकाएं सूचीबद्ध नहीं कर सके।
+userDetail.directoryPickerFailed	फ़ोल्डर लोड नहीं कर सके।
+userDetail.volumeEditFolderHint	दूसरे फ़ोल्डर का उपयोग करने के लिए यह वॉल्यूम हटाएं और नया असाइन करें।
+userDetail.failedGrantAdmin	%@ को व्यवस्थापक नहीं बनाया जा सका
+userDetail.failedRemoveUser	%@ को हटाया नहीं जा सका
+userDetail.failedRecovery	खाता पुनर्प्राप्ति अपडेट नहीं हो सकी
+userDetail.failedVolume	वॉल्यूम हटाया नहीं जा सका
 previewToolbar.close	बंद करें
 previewToolbar.createShareLink	साझा लिंक बनाएं
 previewToolbar.download	डाउनलोड करें
@@ -666,16 +662,14 @@ login.serverQuestion	आपका NextExplorer इंस्टेंस कह�
 login.otherServerQuestion	दूसरा सर्वर कहाँ है?
 login.checkingServer	सर्वर की जाँच हो रही है
 login.testConnection	कनेक्शन जांचें
-login.emailField	ईमेल
 login.passwordField	पासवर्ड
 login.submit	साइन इन करें
-login.plaintextWarning	यह कनेक्शन एन्क्रिप्टेड नहीं है। आपका पासवर्ड और सत्र स्थानीय नेटवर्क पर सादे रूप में भेजे जाते हैं।
+login.plaintextWarning	यह कनेक्शन एन्क्रिप्टेड नहीं है। दूसरे लोग आपका पासवर्ड पढ़ सकते हैं।
 error.sessionExpired	आपका सत्र समाप्त हो गया। फिर से साइन इन करें।
-error.accountsSignedOut	%@ से साइन आउट हो गया।
-error.accountsSignedOutHint	खाता जोड़ें से फिर से साइन इन करें।
+error.accountsSignedOut	%@ से साइन आउट हो गया
 error.rateLimited	बहुत अधिक अनुरोध। थोड़ी देर में पुनः प्रयास करें।
 error.network	सर्वर तक नहीं पहुंच सके।
-error.offline	सर्वर तक नहीं पहुंच सके। अपना कनेक्शन जांचें और पुनः प्रयास करें।
+error.offline	सर्वर तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।
 error.decoding	सर्वर ने अप्रत्याशित रूप से प्रतिक्रिया दी।
 error.server	सर्वर त्रुटि (%lld)।
 error.forbidden	आपके पास यह करने की अनुमति नहीं है।
@@ -692,16 +686,15 @@ changePassword.errorMinLength	कम से कम %lld अक्षर उप�
 changePassword.errorMismatch	पासवर्ड मेल नहीं खाते।
 login.portHint	एक पोर्ट जोड़ें (उदा. :3000)। अधिकांश होमलैब सर्वर सादे पोर्ट 80 पर नहीं सुनते।
 login.errorInvalidServer	एक मान्य सर्वर पता दर्ज करें।
-login.errorInvalidEmail	एक मान्य ईमेल पता दर्ज करें।
 login.errorInvalidCredentials	गलत उपयोगकर्ता नाम या पासवर्ड।
 login.errorSessionExpired	आपका सत्र समाप्त हो गया। कृपया फिर से साइन इन करें।
-login.errorIncomplete	साइन-इन पूरा नहीं हुआ। कृपया पुनः प्रयास करें।
+login.errorIncomplete	साइन इन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
 login.errorUnreachable	उस सर्वर तक नहीं पहुंच सके। पता जांचें और पुनः प्रयास करें।
-login.errorUnexpectedResponse	सर्वर से अप्रत्याशित प्रतिक्रिया।
+login.errorUnexpectedResponse	यह NextExplorer सर्वर नहीं है। पता जाँचें।
 login.errorKeychain	इस डिवाइस पर आपका सत्र सहेज नहीं सके।
 login.errorRateLimited	बहुत अधिक प्रयास। कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।
 login.errorServer	सर्वर में समस्या आई (त्रुटि %lld)। कृपया बाद में पुनः प्रयास करें।
-browse.nameErrorReserved	वह नाम अनुमत नहीं है।
+browse.nameErrorReserved	सर्वर इस नाम का उपयोग करता है। कोई दूसरा चुनें।
 browse.nameErrorSeparators	नाम में / या \ नहीं हो सकता।
 browse.searchMatchLineLabel	पंक्ति %lld
 browse.searchTooShort	सबफ़ोल्डर में खोजने के लिए कम से कम %lld अक्षर लिखें।
@@ -714,6 +707,8 @@ browse.searchMatchedByBoth	नाम और सामग्री
 browse.searchInFolder	%@ में
 browse.searchLineSnippet	लाइन %1$lld: “%2$@”
 createShare.errorPasswordRequired	एक पासवर्ड दर्ज करें या पासवर्ड सुरक्षा बंद करें।
+createShare.accessCustom	कस्टम
+createShare.fieldDate	तारीख
 filter.all	सभी प्रकार
 filter.folders	फ़ोल्डर
 filter.images	छवियां
@@ -728,6 +723,11 @@ language.systemDefaultSubtitle	अपने डिवाइस की भाष�
 common.copy	कॉपी करें
 common.copied	कॉपी किया गया
 favorites.accessibilityBadge	पसंदीदा
+favorites.removeFailedCount#one	%lld पसंदीदा हटाया नहीं जा सका
+favorites.removeFailedCount#other	%lld पसंदीदा हटाए नहीं जा सके
+favorites.unfavorite	पसंदीदा हटाएं
+favorites.removeFailedNamed	“%@” को पसंदीदा से हटाया नहीं जा सका
+favorites.iconPosition	आइकॉन %lld/%lld
 login.showPassword	पासवर्ड दिखाएँ
 login.hidePassword	पासवर्ड छिपाएँ
 browse.breadcrumbHint	यह फ़ोल्डर खोलता है
@@ -752,7 +752,7 @@ login.ssoOnlyNote	यह सर्वर सिंगल साइन-ऑन क
 login.errorSso	सिंगल साइन-ऑन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
 settings.toggleShowTabLabels	टैब लेबल दिखाएं
 login.orDivider	या
-login.errorNoAuthMethods	इस सर्वर पर कोई साइन-इन विधि सक्षम नहीं है।
+login.errorNoAuthMethods	इस सर्वर पर साइन इन का कोई तरीका चालू नहीं है। इसके व्यवस्थापक से कोई एक चालू करने को कहें।
 # Credits + tip jar
 settings.creditsMadeBy	Phillip Maizza द्वारा ❤️ से बनाया गया
 settings.creditsLikeApp	क्या आपको ऐप पसंद है?
@@ -771,7 +771,7 @@ settings.sectionAccounts	खाते
 settings.addAccount	खाता जोड़ें
 settings.accountSignOut	साइन आउट
 settings.accountSignOutTitle	साइन आउट करें?
-settings.accountSignOutMessage	इस डिवाइस पर %@ को साइन आउट करें? इस खाते का उपयोग करने के लिए आपको फिर से साइन इन करना होगा.
+settings.accountSignOutMessage	%@ को साइन आउट करें? इस खाते की ऑफ़लाइन फ़ाइलें और डाउनलोड इस डिवाइस से हटा दिए जाते हैं। सर्वर की फ़ाइलें बनी रहती हैं।
 settings.accountChangeFailed	अभी आपके खाते नहीं बदले जा सके. कृपया फिर से कोशिश करें.
 settings.signOutFailed	अभी साइन आउट नहीं हो सका. कृपया फिर से कोशिश करें.
 settings.switchFailed	अभी खाता नहीं बदला जा सका. कृपया फिर से कोशिश करें.
@@ -830,6 +830,7 @@ common.more	और
 openWith.print	प्रिंट करें
 select.slideTipTitle	चुनने के लिए स्लाइड करें
 select.slideTipMessage	एक साथ कई आइटम चुनने के लिए उन पर उंगली को बगल की ओर स्लाइड करें।
+select.selectItems	आइटम चुनें
 settings.rowAppearance	रूप-रंग
 appearance.system	सिस्टम
 appearance.light	लाइट
@@ -881,6 +882,9 @@ uploads.notifyBody#one	%lld फ़ाइल अपलोड हुई
 uploads.notifyBody#other	%lld फ़ाइलें अपलोड हुईं
 uploads.summary	%2$lld में से %1$lld अपलोड हुए
 uploads.uploadMore	और फ़ाइलें अपलोड करें
+uploads.reviewReady	%2$lld में से %1$lld तैयार
+uploads.uploadedTo	%@ में अपलोड किया गया
+uploads.reviewNothing	अपलोड करने के लिए कुछ नहीं
 downloadQueue.notifyDone	डाउनलोड पूरे हुए
 fileInfo.rowSoftware	सॉफ़्टवेयर
 fileInfo.sectionVersions	संस्करण
@@ -976,17 +980,15 @@ clientCertificate.errorRemove	इस डिवाइस से सर्टि�
 login.clientCertificateAdded	प्रमाणपत्र जोड़ा गया
 login.usingClientCertificate	क्लाइंट सर्टिफ़िकेट %@ इस्तेमाल हो रहा है
 login.changeClientCertificate	बदलें
-login.ssoClientCertificateNote	सिंगल साइन-ऑन Safari में खुलता है, जो इस ऐप का क्लाइंट सर्टिफ़िकेट इस्तेमाल नहीं कर सकता। अपने पासवर्ड से साइन इन करें, या सिंगल साइन-ऑन के लिए इस डिवाइस पर सर्टिफ़िकेट इंस्टॉल करें।
+login.ssoClientCertificateNote	सिंगल साइन-ऑन Safari खोलता है। इसका उपयोग करने के लिए इस डिवाइस की सेटिंग्स में भी सर्टिफ़िकेट इंस्टॉल करें।
 settings.clientCertificateExpired	समाप्त
 settings.clientCertificateExpiresSoon	जल्द समाप्त होगा
 clientCertificate.expiringSoonWarning	यह सर्टिफ़िकेट %@ को समाप्त होगा। उससे पहले नया माँग लें।
 browse.actionNewFile	फ़ाइल बनाएँ
-browse.newFileTitle	नई फ़ाइल
 browse.newFileTypeHint	ऐसा फ़ाइल प्रकार इस्तेमाल करें जिसे एडिटर खोल सके, जैसे .txt, .md या .js।
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	फ़ाइल का नाम
 shareUpload.title	NextExplorer पर अपलोड करें
-shareUpload.itemCount	अपलोड करने के लिए फ़ाइलें: %lld
 shareUpload.accountLabel	खाता
 shareUpload.folderLabel	फ़ोल्डर
 shareUpload.folderChoose	फ़ोल्डर चुनें
@@ -1002,22 +1004,22 @@ shareUpload.notificationFailedTitle	कुछ फ़ाइलें अपलो
 shareUpload.notificationDoneBody#one	%lld फ़ाइल “%@” में अपलोड हुई।
 shareUpload.notificationDoneBody#other	%lld फ़ाइलें “%@” में अपलोड हुईं।
 shareUpload.notificationAllFailedTitle	अपलोड विफल रहा
-shareUpload.failureUnauthorized#one	%lld फ़ाइल अपलोड नहीं हुई। दोबारा साइन इन करें, फिर पुनः प्रयास करें।
-shareUpload.failureUnauthorized#other	%lld फ़ाइलें अपलोड नहीं हुईं। दोबारा साइन इन करें, फिर पुनः प्रयास करें।
+shareUpload.failureUnauthorized#one	%lld फ़ाइल अपलोड नहीं हुई। साइन इन करें, फिर से प्रयास करें।
+shareUpload.failureUnauthorized#other	%lld फ़ाइलें अपलोड नहीं हुईं। साइन इन करें, फिर से प्रयास करें।
 shareUpload.failureForbidden#one	%lld फ़ाइल अपलोड नहीं हुई। इस फ़ोल्डर में फ़ाइलें जोड़ने की आपके पास अनुमति नहीं है।
 shareUpload.failureForbidden#other	%lld फ़ाइलें अपलोड नहीं हुईं। इस फ़ोल्डर में फ़ाइलें जोड़ने की आपके पास अनुमति नहीं है।
 shareUpload.failureServerFull#one	%lld फ़ाइल अपलोड नहीं हुई। सर्वर में स्टोरेज की जगह खत्म हो गई है।
 shareUpload.failureServerFull#other	%lld फ़ाइलें अपलोड नहीं हुईं। सर्वर में स्टोरेज की जगह खत्म हो गई है।
-shareUpload.failureNetwork#one	%lld फ़ाइल अपलोड नहीं हुई। कनेक्शन विफल रहा। ऑनलाइन होने पर पुनः प्रयास करें।
-shareUpload.failureNetwork#other	%lld फ़ाइलें अपलोड नहीं हुईं। कनेक्शन विफल रहा। ऑनलाइन होने पर पुनः प्रयास करें।
+shareUpload.failureNetwork#one	%lld फ़ाइल अपलोड नहीं हुई। कनेक्शन विफल रहा। फिर से ऑनलाइन होने पर प्रयास करें।
+shareUpload.failureNetwork#other	%lld फ़ाइलें अपलोड नहीं हुईं। कनेक्शन विफल रहा। फिर से ऑनलाइन होने पर प्रयास करें।
 shareUpload.failureOther#one	%lld फ़ाइल अपलोड नहीं की जा सकी।
 shareUpload.failureOther#other	%lld फ़ाइलें अपलोड नहीं की जा सकीं।
 shareUpload.notificationRetry	पुनः प्रयास करें
 shareUpload.notificationHiddenPreview	अपलोड का नतीजा देखने के लिए NextExplorer खोलें।
-shareUpload.retryFailedTitle	दोबारा कोशिश नहीं हो सकी
+shareUpload.retryFailedTitle	फिर से प्रयास नहीं हो सका
 shareUpload.retryFailedBody	NextExplorer खोलें और फ़ाइलें फिर से शेयर करें।
 shareUpload.insufficientSpace	इन फ़ाइलों को अपलोड के लिए तैयार करने के लिए इस डिवाइस पर पर्याप्त खाली जगह नहीं है।
-settings.uploadDefaultsRow	शेयर की गई फ़ाइलें
+settings.uploadDefaultsRow	NextExplorer में साझा करना
 settings.uploadDefaultsFolder	डिफ़ॉल्ट फ़ोल्डर
 settings.uploadDefaultsFolderNone	हर बार पूछें
 settings.uploadDefaultsWithoutAsking	बिना पूछे अपलोड करें
@@ -1034,9 +1036,8 @@ shareUpload.certificateRejected	सर्वर ने आपका क्ला
 shareUpload.defaultFolderUnavailable	आपका डिफ़ॉल्ट फ़ोल्डर अब उपलब्ध नहीं है। कोई दूसरा फ़ोल्डर चुनें।
 shareUpload.failedItemsHeader	ये फ़ाइलें तैयार नहीं हो सकीं:
 shareUpload.failedItemLine	%1$@: %2$@
-shareUpload.readyCount	अपलोड के लिए तैयार: %lld
 shareUpload.uploadReady	तैयार फ़ाइलें अपलोड करें
-shareUpload.retryFailed	विफल फ़ाइलें दोबारा आज़माएँ
+shareUpload.retryFailed	विफल फ़ाइलें फिर से आज़माएं
 shareUpload.fallbackItemName	फ़ाइल %lld
 shareUpload.causeCannotRead	इसे पढ़ा नहीं जा सका।
 shareUpload.causeNotEnoughSpace	इस डिवाइस पर पर्याप्त खाली जगह नहीं है।
@@ -1046,17 +1047,18 @@ shareUpload.accountHint	चुनें कि फ़ाइलें कौन-�
 error.timedOut	सर्वर ने जवाब देने में बहुत देर लगा दी। कार्रवाई फिर भी पूरी हो सकती है।
 error.changedOnServer	आपके इस फ़ाइल को खोलने के बाद सर्वर पर यह बदल दी गई है।
 textPreview.conflictTitle	“%@” सर्वर पर बदल गई
-textPreview.conflictMessage	इसे अपने संस्करण से ओवरराइट करें, या फ़ाइल को फिर से लोड करें और अपने बदलाव छोड़ दें। बदला गया संस्करण फ़ाइल के संस्करण इतिहास में रहेगा।
+textPreview.conflictMessage	अपना संस्करण रखें, या फ़ाइल फिर से लोड करें और अपने संपादन छोड़ दें। बदला गया संस्करण संस्करण इतिहास में रहता है।
 textPreview.conflictOverwrite	मेरा संस्करण रखें
 textPreview.conflictReload	मेरे बदलाव हटाकर फिर से लोड करें
 offline.waitingForNetwork	ऑनलाइन लौटने पर डाउनलोड होगा
-browse.bulkFavoriteFailed	%2$lld में से %1$lld विफल रहे
+browse.bulkFavoriteFailed	%2$lld में से %1$lld पसंदीदा अपडेट नहीं हो सके
 shareUpload.livePhotoNote	Live Photos अपने मोशन वीडियो के साथ अपलोड होती हैं।
-shareUpload.retrySignInBody	NextExplorer में साइन इन करें, फिर दोबारा “पुनः प्रयास करें” पर टैप करें।
+shareUpload.retrySignInBody	NextExplorer में साइन इन करें, फिर “पुनः प्रयास करें” पर टैप करें।
 shareUpload.causeFolder	फ़ोल्डर शेयर नहीं किए जा सकते। इसके बजाय उनके अंदर की फ़ाइलें शेयर करें।
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	%lld अन्य
 unsupportedPreview.noPreview	%@ फ़ाइलों के लिए कोई प्रीव्यू नहीं
+unsupportedPreview.noPreviewForType	इस प्रकार के लिए कोई पूर्वावलोकन नहीं
 uploadSettings.navigationTitle	अपलोड
 uploadSettings.subtitle	कॉन्फ़िगर करें कि फ़ाइलें सर्वर पर कैसे भेजी जाती हैं।.
 uploadSettings.chunkedEnable	चंक्ड अपलोड सक्षम करें
@@ -1082,9 +1084,9 @@ searchIndexSettings.navigationTitle	खोज सूचकांक
 searchIndexSettings.subtitle	सामग्री अनुक्रमण से पथ बाहर रखें।.
 searchIndexSettings.running	खोज अनुक्रमणिका बनाए रखें
 searchIndexSettings.runningHelp	वॉल्यूम के दस्तावेज़ पृष्ठभूमि में पढ़ता है, ताकि उनकी सामग्री में खोज तुरंत उत्तर दे।.
-searchIndexSettings.locked	पर्यावरण में %@ द्वारा सेट है — इसका निर्णय वहीं होता है, यहाँ नहीं।.
-searchIndexSettings.environment	एनवायरनमेंट द्वारा परिभाषित बहिष्करण
-searchIndexSettings.additional	अतिरिक्त बहिष्करण
+searchIndexSettings.locked	पर्यावरण में %@ द्वारा सेट है। इसका निर्णय वहीं होता है, यहाँ नहीं।
+searchIndexSettings.environment	सर्वर द्वारा सेट
+searchIndexSettings.additional	आपके द्वारा जोड़ा गया
 searchIndexSettings.none	कोई पथ कॉन्फ़िगर नहीं
 searchIndexSettings.addButton	जोड़ें
 searchIndexSettings.unavailable	खोज इंडेक्स सेटिंग केवल एडमिनिस्ट्रेटर के लिए उपलब्ध हैं।
@@ -1097,9 +1099,9 @@ folderSizeSettings.runningHelp	फ़ोल्डरों को पृष्�
 folderSizeSettings.modeOff	बंद
 folderSizeSettings.modeShallow	केवल उनकी अपनी फ़ाइलें
 folderSizeSettings.modeFull	उनके अंदर का सब कुछ
-folderSizeSettings.locked	पर्यावरण में %@ द्वारा सेट है — इसका निर्णय वहीं होता है, यहाँ नहीं।.
-folderSizeSettings.environment	एनवायरनमेंट द्वारा परिभाषित बहिष्करण
-folderSizeSettings.additional	अतिरिक्त बहिष्करण
+folderSizeSettings.locked	पर्यावरण में %@ द्वारा सेट है। इसका निर्णय वहीं होता है, यहाँ नहीं।
+folderSizeSettings.environment	सर्वर द्वारा सेट
+folderSizeSettings.additional	आपके द्वारा जोड़ा गया
 folderSizeSettings.none	कोई पथ कॉन्फ़िगर नहीं किया गया
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	जोड़ें
@@ -1117,7 +1119,7 @@ activityLog.retention	कितने दिन रखें
 activityLog.retentionInvalid	1 से 3650 दिनों के बीच।
 activityLog.saveButton	बदलाव सहेजें
 activityLog.off	लॉग बंद है, कुछ भी दर्ज नहीं हो रहा।.
-activityLog.none	अभी तक कुछ दर्ज नहीं हुआ।.
+activityLog.none	अभी तक कुछ दर्ज नहीं हुआ
 activityLog.noMatches	इन फ़िल्टर से कुछ भी मेल नहीं खाता।
 activityLog.filterAction	प्रकार
 activityLog.anyAction	कोई भी प्रकार
@@ -1135,22 +1137,22 @@ activityLog.more	और दिखाएँ
 activityLog.refusedSuffix	अस्वीकृत
 activityLog.fromAddress	%@ से
 activityLog.unavailable	गतिविधि लॉग केवल एडमिनिस्ट्रेटर के लिए उपलब्ध है।
-activityLog.action.signIn	साइन इन
-activityLog.action.signOut	साइन आउट
+activityLog.action.signIn	साइन इन करें
+activityLog.action.signOut	साइन आउट करें
 activityLog.action.accountPassword	पासवर्ड बदला
-activityLog.action.accountTwoFactor	दूसरा कारक बदला
+activityLog.action.accountTwoFactor	दो चरणीय प्रमाणीकरण बदला गया
 activityLog.action.accountPasskey	पासकी बदली
 activityLog.action.accountToken	API टोकन बदला
 activityLog.action.adminUser	खाता बदला
 activityLog.action.adminSettings	सेटिंग्स बदलीं
 activityLog.action.adminActivityClear	लॉग साफ़ किया
-activityLog.action.shareCreate	साझा लिंक बना
-activityLog.action.shareDelete	साझा लिंक हटाया
+activityLog.action.shareCreate	साझा लिंक बनाया गया
+activityLog.action.shareDelete	साझा लिंक हटाया गया
 activityLog.action.shareDownload	लिंक से डाउनलोड
 activityLog.action.shareUpload	लिंक से अपलोड
 activityLog.action.fileDownload	डाउनलोड
 activityLog.action.fileUpload	अपलोड
-activityLog.action.fileDelete	ट्रैश में भेजा
+activityLog.action.fileDelete	रीसायकल बिन में ले जाएँ
 activityLog.action.fileRestore	पुनर्स्थापित
 activityLog.action.filePurge	स्थायी रूप से हटाया
 activityLog.action.versionsPurge	संस्करण हटाए गए
@@ -1245,14 +1247,13 @@ versionedFiles.deleteSelectedNone	चुने हुए हटाएँ
 versionedFiles.deleteSelected	चुने हुए हटाएँ (%lld)
 versionedFiles.deleteAll	सभी संस्करण हटाएँ
 versionedFiles.confirmAllTitle	“%@” के सभी संस्करण हटाएँ?
-versionedFiles.confirmSomeTitle	चुने हुए संस्करण (%lld) हटाएँ?
 versionedFiles.confirmMessage	हटाए गए संस्करण वापस नहीं पाए जा सकते।
 versionedFiles.confirmDelete	हटाएँ
 versionedFiles.previous	पिछला
 versionedFiles.next	अगला
 versionedFiles.pageRange	%3$lld में से %1$lld से %2$lld
 versionedFiles.deleteFailed	कुछ संस्करण हटाए नहीं जा सके। उन्हें जाँचें और फिर से कोशिश करें।
-serverSettings.featureOffTitle	यह सुविधा चालू नहीं है
+serverSettings.featureOffTitle	यह सुविधा बंद है
 serverSettings.featureOffKept	यहाँ आप जो भी कॉन्फ़िगर करते हैं वह सहेजा जाता है और चालू होते ही लागू हो जाता है।
 serverSettings.featureOffUseSwitch	ऊपर दिए स्विच से इसे चालू करें।
 serverSettings.featureOffHowTo	इसे चालू करने के लिए %@ सेट करें और कंटेनर को रीस्टार्ट करें।
@@ -1309,6 +1310,7 @@ apiTokens.scopeWriteWarning	पढ़ने और लिखने वाला 
 changePassword.addIntro	यह खाता सिंगल साइन-ऑन से साइन इन करता है और इसमें अभी तक पासवर्ड नहीं है। अपने ईमेल पते या उपयोगकर्ता नाम से भी साइन इन करने के लिए एक जोड़ें।
 changePassword.addNavigationTitle	पासवर्ड जोड़ें
 changePassword.addSubmitButton	पासवर्ड जोड़ें
+changePassword.wrongCurrent	मौजूदा पासवर्ड गलत है।
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
@@ -1319,11 +1321,11 @@ login.codeSubmit	सत्यापित करें
 login.codeUseAuthenticator	इसके बजाय ऑथेंटिकेटर कोड इस्तेमाल करें
 login.codeUseRecovery	इसके बजाय रिकवरी कोड इस्तेमाल करें
 login.diagnosticsButton	साइन इन लॉग साझा करें
-login.diagnosticsIntro	यह लॉग दिखाता है कि सर्वर ने हर चरण पर क्या जवाब दिया, ताकि साइन इन विफल होने का कारण खोजने में मदद मिले। इसमें आपका पासवर्ड, आपका दर्ज किया गया पता या आपका उपयोगकर्ता नाम कभी शामिल नहीं होता। इसे डेवलपर को भेजें।
+login.diagnosticsIntro	यह लॉग दिखाता है कि सर्वर ने हर चरण पर क्या उत्तर दिया, ताकि साइन इन विफल होने का कारण पता चल सके। इसमें आपका पासवर्ड, आपका टाइप किया पता या आपका उपयोगकर्ता नाम कभी नहीं होता। इसे अपने सर्वर के व्यवस्थापक या डेवलपर को भेजें।
 login.diagnosticsTitle	साइन इन लॉग
-login.errorInvalidCode	यह कोड सही नहीं है।
+login.errorInvalidCode	यह कोड सही नहीं है। नए कोड की प्रतीक्षा करें।
 login.errorSecondFactorExpired	वह साइन इन समाप्त हो गया। अपना पासवर्ड फिर से दर्ज करें।
-login.identifierField	ईमेल या उपयोगकर्ता नाम
+login.identifierField	नाम या ईमेल
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	पासवर्ड जोड़ें
@@ -1346,7 +1348,7 @@ twoFactor.newCodesButton	नए रिकवरी कोड पाएं
 twoFactor.offIntro	साइन इन में दूसरा चरण जोड़ें। पासवर्ड के बाद आप ऑथेंटिकेटर ऐप से एक कोड दर्ज करेंगे।
 twoFactor.offTitle	दो-चरणीय प्रमाणीकरण बंद है
 twoFactor.onTitle	दो-चरणीय प्रमाणीकरण चालू है
-twoFactor.passwordConfirmButton	पुष्टि करें
+twoFactor.passwordConfirmButton	नए कोड पाएं
 twoFactor.passwordField	पासवर्ड
 twoFactor.passwordNewCodesIntro	अपने रिकवरी कोड बदलने के लिए अपना पासवर्ड दर्ज करें। पुराने कोड काम करना बंद कर देंगे।
 twoFactor.passwordTurnOffIntro	दो-चरणीय प्रमाणीकरण बंद करने के लिए अपना पासवर्ड दर्ज करें।
@@ -1358,7 +1360,14 @@ twoFactor.recoveryTitle	अपने रिकवरी कोड सहेज�
 twoFactor.shareCodesButton	कोड साझा करें
 twoFactor.turnOffButton	बंद करें
 twoFactor.turnOnButton	चालू करें
-browse.actionAvailableOffline	ऑफ़लाइन उपलब्ध
+twoFactor.lowCodes#one	केवल %lld पुनर्प्राप्ति कोड बचा है
+twoFactor.lowCodes#other	केवल %lld पुनर्प्राप्ति कोड बचे हैं
+twoFactor.leaveCodesTitle	अपने कोड सहेजे बिना छोड़ें?
+twoFactor.leaveCodesMessage	वे फिर से नहीं दिखाए जाएंगे। उनके बिना, प्रमाणक ऐप खो जाने पर आप साइन इन नहीं कर सकेंगे।
+twoFactor.leaveCodesConfirm	छोड़ें
+twoFactor.addStepTitle	दूसरा चरण जोड़ें
+twoFactor.lowCodesHint	कोड खत्म होने से पहले नए कोड पाएं।
+browse.actionAvailableOffline	ऑफ़लाइन उपलब्ध करें
 browse.actionKeepOffline	ऑफ़लाइन रखें
 browse.actionSaveToDevice	डिवाइस में सहेजें
 previewToolbar.saveToDevice	डिवाइस में सहेजें
@@ -1376,9 +1385,12 @@ search.inOtherFolders	अन्य फ़ोल्डरों में
 search.volumes	वॉल्यूम
 search.nothingInThisFolder	इस फ़ोल्डर में “%@” नाम वाला या उसे शामिल करने वाला कुछ नहीं है।
 search.showAllEverywhere	हर जगह के सभी परिणाम दिखाएँ
-offline.tabEmpty	अभी कुछ भी ऑफ़लाइन उपलब्ध नहीं है। किसी फ़ाइल या फ़ोल्डर पर “ऑफ़लाइन उपलब्ध” चुनें।
-offline.removeItemTitle	“%@” को ऑफ़लाइन उपलब्ध से हटाएँ?
-offline.removeItemsTitle	%lld आइटम को ऑफ़लाइन उपलब्ध से हटाएँ?
+search.fromAllFolders	सभी फ़ोल्डरों से परिणाम
+search.onlyFolder	केवल %@
+search.typeOneMoreLetter	एक और अक्षर टाइप करें
+offline.tabEmpty	अभी कुछ भी ऑफ़लाइन उपलब्ध नहीं है। किसी फ़ाइल या फ़ोल्डर पर “ऑफ़लाइन उपलब्ध करें” चुनें।
+offline.removeItemTitle	“%@” को इस डिवाइस से हटाएँ?
+offline.removeItemsTitle	%lld आइटम को इस डिवाइस से हटाएँ?
 offline.removeItemMessage	इससे इस डिवाइस पर ऑफ़लाइन उपयोग के लिए सहेजी गई फ़ाइलें हट जाती हैं। सर्वर पर आपकी फ़ाइलें प्रभावित नहीं होतीं।
 offline.shareNotKept	ये फ़ाइलें अभी इस डिवाइस पर नहीं हैं।
 browse.actionRemoveFromOffline	ऑफ़लाइन से हटाएँ
@@ -1388,7 +1400,13 @@ offline.rowUpdateFailed	अपडेट नहीं हो सका
 pdfPreview.pageIndicator	%2$lld में से %1$lld
 previewToolbar.savePhoto	फ़ोटो सहेजें
 previewToolbar.saveVideo	वीडियो सहेजें
-offline.removeEmptiesFolderMessage	“%@” में से इस डिवाइस पर और कुछ नहीं बचेगा, इसलिए फ़ोल्डर भी ऑफ़लाइन उपलब्ध से हट जाएगा। सर्वर पर आपकी फ़ाइलें प्रभावित नहीं होतीं।
+previewToolbar.shareFailed	यह फ़ाइल साझा नहीं की जा सकी
+offline.removeEmptiesFolderMessage	“%@” का और कुछ भी इस डिवाइस पर नहीं रहता, इसलिए फ़ोल्डर भी ऑफ़लाइन से हटाया जाता है। सर्वर पर आपकी फ़ाइलें प्रभावित नहीं होतीं।
+offline.renameOnServerHint	इससे सर्वर पर भी फ़ाइल का नाम बदलता है।
+offline.keepOffline	ऑफ़लाइन रखें
+offline.removeItemsMessage	इस डिवाइस की प्रतियाँ हटा दी जाती हैं। सर्वर पर आपकी फ़ाइलें प्रभावित नहीं होतीं।
+offline.added	%@ जोड़ा गया
+offline.chooseFiles	फ़ाइलें चुनें
 shareUpload.nameLabel	फ़ाइल का नाम
 shareUpload.namesLabel	फ़ाइलों के नाम
 shareUpload.nameHint	वह नाम जिससे फ़ाइल अपलोड होगी। एक्सटेंशन वही रहता है।
@@ -1399,28 +1417,28 @@ trash.title	रीसायकल बिन
 trash.searchPrompt	ट्रैश में खोजें
 trash.moveToTrash	रीसायकल बिन में ले जाएँ
 trash.deletePermanently	स्थायी रूप से हटाएँ
-trash.deleteMessage#one	रीसायकल बिन हटाए गए आइटम %lld दिन तक रखता है ताकि उन्हें पुनर्स्थापित किया जा सके।
-trash.deleteMessage#other	रीसायकल बिन हटाए गए आइटम %lld दिनों तक रखता है ताकि उन्हें पुनर्स्थापित किया जा सके।
+trash.deleteMessage#one	रीसायकल बिन हटाए गए आइटम को %lld दिन तक रखता है ताकि उन्हें पुनर्स्थापित किया जा सके।
+trash.deleteMessage#other	रीसायकल बिन हटाए गए आइटम को %lld दिनों तक रखता है ताकि उन्हें पुनर्स्थापित किया जा सके।
 trash.deleteMessageGeneric	हटाए गए आइटम रीसायकल बिन से पुनर्स्थापित किए जा सकते हैं।
 trash.deleteSomePermanent#one	इनमें से %lld रीसायकल बिन में नहीं जा सकता और स्थायी रूप से हटा दिया जाएगा।
 trash.deleteSomePermanent#other	इनमें से %lld रीसायकल बिन में नहीं जा सकते और स्थायी रूप से हटा दिए जाएँगे।
 trash.reasonDisabled	रीसायकल बिन बंद है।
-trash.reasonOtherDevice	यह अपने वॉल्यूम के रीसायकल बिन से अलग डिस्क पर है।
+trash.reasonOtherDevice	यह रीसायकल बिन से अलग डिस्क पर है।
 trash.reasonTooLarge	यह अपने वॉल्यूम के पूरे रीसायकल बिन से बड़ा है।
 trash.reasonZoneRoot	पूरा वॉल्यूम अपने ही रीसायकल बिन में नहीं जा सकता।
 trash.reasonZoneUnwritable	इसके वॉल्यूम के रीसायकल बिन में लिखा नहीं जा सकता।
-trash.reasonNoZone	यह ऐसी जगह पर नहीं है जहाँ रीसायकल बिन हो।
+trash.reasonNoZone	यह ऐसी जगह नहीं है जहाँ रीसायकल बिन हो।
 trash.reasonUnknown	सर्वर ने कारण नहीं बताया।
 trash.deleteLinkedShares#one	इस सामग्री का %lld साझा लिंक है। सामग्री रीसायकल बिन में रहने तक यह काम नहीं करेगा, और पुनर्स्थापना पर इसे वापस लाया जा सकता है।
 trash.deleteLinkedShares#other	इस सामग्री के %lld साझा लिंक हैं। सामग्री रीसायकल बिन में रहने तक ये काम नहीं करेंगे, और पुनर्स्थापना पर इन्हें वापस लाया जा सकता है।
-trash.keptTitle	रीसायकल बिन में नहीं ले जाया जा सका
+trash.keptTitle	रीसायकल बिन में नहीं ले जाया जा सकता
 trash.keptTooLarge	“%1$@” %2$@ का है, जो इसके वॉल्यूम के रीसायकल बिन की %3$@ सीमा से अधिक है।
-trash.keptReason	“%1$@”: %2$@
+trash.keptReason	“%1$@” अब भी अपने फ़ोल्डर में है। %2$@
 trash.movedToTrash#one	%lld आइटम रीसायकल बिन में भेजा गया
 trash.movedToTrash#other	%lld आइटम रीसायकल बिन में भेजे गए
-trash.replaceKept	“%@” रीसायकल बिन में नहीं जा सका, इसलिए कुछ भी बदला नहीं गया।
-trash.subtitle#one	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।
-trash.subtitle#other	आइटम हटाए जाने के %lld दिन बाद स्थायी रूप से हटा दिए जाते हैं।
+trash.replaceKept	कुछ भी बदला नहीं गया, क्योंकि “%@” को रीसायकल बिन में नहीं ले जाया जा सका।
+trash.subtitle#one	हटाने के बाद आइटम %lld दिन तक रहते हैं, रीसायकल बिन में जगह कम होने पर उससे कम।
+trash.subtitle#other	हटाने के बाद आइटम %lld दिनों तक रहते हैं, रीसायकल बिन में जगह कम होने पर उससे कम।
 trash.emptyState	रीसायकल बिन खाली है।
 trash.disabledNotice	रीसायकल बिन बंद है: हटाने से आइटम स्थायी रूप से हट जाते हैं। जो अभी यहाँ है उसे पुनर्स्थापित किया जा सकता है।
 trash.unavailable	वॉल्यूम उपलब्ध नहीं
@@ -1449,23 +1467,22 @@ trash.confirmDeleteTitle	स्थायी रूप से हटाएँ?
 trash.confirmDeleteMessage#one	%lld आइटम स्थायी रूप से हटा दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।
 trash.confirmDeleteMessage#other	ये %lld आइटम स्थायी रूप से हटा दिए जाएँगे। यह क्रिया वापस नहीं की जा सकती।
 trash.confirmEmptyTitle	रीसायकल बिन खाली करें?
-trash.confirmEmptyMessage	आपके रीसायकल बिन में सब कुछ स्थायी रूप से हटा दिया जाएगा। यह क्रिया वापस नहीं की जा सकती।
 trash.restored#one	%lld आइटम पुनर्स्थापित हुआ
 trash.restored#other	%lld आइटम पुनर्स्थापित हुए
 trash.renamed	“%1$@” को “%2$@” नाम से पुनर्स्थापित किया गया: नाम पहले से इस्तेमाल में था।
-trash.notRestored#one	%lld आइटम पुनर्स्थापित नहीं हो सका.
-trash.notRestored#other	%lld आइटम पुनर्स्थापित नहीं हो सके.
+trash.notRestored#one	%lld आइटम पुनर्स्थापित नहीं हो सका
+trash.notRestored#other	%lld आइटम पुनर्स्थापित नहीं हो सके
 trash.deletedPermanently#one	%lld आइटम स्थायी रूप से हटाया गया
 trash.deletedPermanently#other	%lld आइटम स्थायी रूप से हटाए गए
-trash.notDeleted#one	%lld आइटम हटाया नहीं जा सका.
-trash.notDeleted#other	%lld आइटम हटाए नहीं जा सके.
+trash.notDeleted#one	%lld आइटम हटाया नहीं जा सका
+trash.notDeleted#other	%lld आइटम हटाए नहीं जा सके
 trash.emptied#one	रीसायकल बिन खाली किया गया: %lld आइटम हटाया गया
 trash.emptied#other	रीसायकल बिन खाली किया गया: %lld आइटम हटाए गए
 trash.leftBehind#one	%lld आइटम हटाया नहीं जा सका और अभी भी वहीं है।
 trash.leftBehind#other	%lld आइटम हटाए नहीं जा सके और अभी भी वहीं हैं।
 trash.failureForbidden	आप अब उसके मूल स्थान पर लिख नहीं सकते।
 trash.failureBlocked	उसके फ़ोल्डर की जगह अब कुछ और है।
-trash.failureUnavailable	उसका वॉल्यूम उपलब्ध नहीं है।
+trash.failureUnavailable	इसका वॉल्यूम उपलब्ध नहीं है।
 trash.failureBusy	उस पर पहले से काम चल रहा है।
 trash.failureLost	उसकी सामग्री गायब हो गई थी।
 trash.failureNotFound	वह अब रीसायकल बिन में नहीं है।
@@ -1474,12 +1491,12 @@ trash.failureInvalidDestination	वह फ़ोल्डर इसे नही
 trash.failureCancelled	पुनर्स्थापना इस तक पहुँचने से पहले रुक गई।
 trash.failureUnknown	उसे संसाधित नहीं किया जा सका।
 trash.sharesBadge	इसके शेयर लिंक थे
-trash.sharesChooseTitle	साझा लिंक का क्या करें?
+trash.sharesChooseTitle	साझा लिंक भी पुनर्स्थापित करें?
 trash.sharesChooseMessage#one	आप जो पुनर्स्थापित कर रहे हैं उसका %lld साझा लिंक था। हटाए जाने के बाद से यह काम नहीं करता।
 trash.sharesChooseMessage#other	आप जो पुनर्स्थापित कर रहे हैं उसके %lld साझा लिंक थे। हटाए जाने के बाद से ये काम नहीं करते।
 trash.sharesChooseElsewhere	वापस लाए जाने पर ये नए स्थान की ओर इशारा करेंगे।
-trash.sharesKeep	साझा लिंक पुनर्स्थापित करें
-trash.sharesDrop	साझा लिंक हटाएँ
+trash.sharesKeep	लिंक सहित पुनर्स्थापित करें
+trash.sharesDrop	लिंक हटाएं
 trash.sharesRestored#one	%lld साझा लिंक वापस लाया गया
 trash.sharesRestored#other	%lld साझा लिंक वापस लाए गए
 trash.sharesDropped#one	%lld साझा लिंक हटाया गया
@@ -1492,6 +1509,28 @@ trash.columnOriginalLocation	मूल स्थान
 trash.columnDeletedBy	किसने हटाया
 trash.columnDeletedOn	हटाने की तारीख
 trash.columnRemoved	स्थायी रूप से हटना
+trash.stayedUnavailable#one	%lld आइटम रह गया: इसका वॉल्यूम उपलब्ध नहीं है।
+trash.stayedUnavailable#other	%lld आइटम रह गए: उनका वॉल्यूम उपलब्ध नहीं है।
+trash.confirmDeleteSomeUnavailable#one	उनमें से %lld ऐसे वॉल्यूम पर है जो उपलब्ध नहीं है, इसलिए उसकी फ़ाइल वहीं रहती है।
+trash.confirmDeleteSomeUnavailable#other	उनमें से %lld ऐसे वॉल्यूम पर हैं जो उपलब्ध नहीं है, इसलिए उनकी फ़ाइलें वहीं रहती हैं।
+trash.moveManyTitle#one	%lld आइटम रीसायकल बिन में ले जाएं?
+trash.moveManyTitle#other	%lld आइटम रीसायकल बिन में ले जाएं?
+trash.confirmEmptyCount#one	%lld आइटम स्थायी रूप से हटा दिया जाएगा।
+trash.confirmEmptyCount#other	%lld आइटम स्थायी रूप से हटा दिए जाएंगे।
+trash.moveOneTitle	“%@” को रीसायकल बिन में ले जाएं?
+trash.keptPermanentWarning	स्थायी रूप से हटाना पूर्ववत नहीं किया जा सकता।
+trash.openFailedNamed	“%@” को खोला नहीं जा सका
+trash.notDeletedNamed	“%@” को हटाया नहीं जा सका
+trash.notRestoredNamed	“%@” को पुनर्स्थापित नहीं किया जा सका
+trash.emptyFile	यह फ़ाइल खाली है
+trash.inTrash	रीसायकल बिन में
+trash.inTrashFor	रीसायकल बिन में, %@ शेष
+trash.staysFor	इतने समय तक रहता है
+trash.restoreToFolder	किसी फ़ोल्डर में पुनर्स्थापित करें
+trash.unavailableNote	इसका वॉल्यूम उपलब्ध नहीं है, इसलिए इसे अभी पुनर्स्थापित नहीं किया जा सकता।
+trash.offTitle	रीसायकल बिन बंद है
+trash.offBody	हटाने पर आइटम तुरंत मिट जाते हैं।
+trash.deletedOnDate	%@ हटाया गया
 media.audioTrack	ऑडियो ट्रैक
 media.subtitles	उपशीर्षक
 media.tracks	ऑडियो और उपशीर्षक
@@ -1537,11 +1576,15 @@ apiTokens.badgeActive	सक्रिय
 common.decrease	घटाएँ
 common.increase	बढ़ाएँ
 common.moreInfo	अधिक जानकारी
-common.retryFailed	विफल फिर से आज़माएँ
+common.retryFailed	विफल फ़ाइलें फिर से आज़माएं
 common.filters	फ़िल्टर
 common.clearFinished	पूर्ण साफ़ करें
 versionedFiles.pathHeader	पथ
 versionedFiles.versionsHeader	संस्करण
+versionedFiles.versionCount#one	%lld संस्करण
+versionedFiles.versionCount#other	%lld संस्करण
+versionedFiles.confirmDeleteCount#one	%lld संस्करण हटाएं?
+versionedFiles.confirmDeleteCount#other	%lld संस्करण हटाएं?
 fileInfo.sectionSelected	चयनित
 fileInfo.selectionFootnote	साझाकरण, संस्करण और अनुमतियाँ एक आइटम चुनने पर दिखाई देती हैं।
 fileInfo.moreSelected	%lld अन्य
@@ -1562,12 +1605,13 @@ lock.signIn	साइन इन करें
 lock.otherAccount	यह कोई दूसरा खाता है। अनलॉक करने के लिए %@ के रूप में साइन इन करें, या साइन आउट करें।
 lock.status	लॉक है
 lock.selectOrAddAccount	खाता चुनें या जोड़ें
+lock.errorUnreachable	%@ तक नहीं पहुँचा जा सका। अपना कनेक्शन जाँचें और फिर से प्रयास करें।
 lockedSettings.note	%@ लॉक है। फिर से साइन इन करने के बाद खाते और सर्वर की सेटिंग्स वापस आ जाएँगी।
 lockedSettings.showLockScreen	लॉक स्क्रीन दिखाएँ
 lockedSettings.accountFooter	यह खाता लॉक है और इसका सत्र समाप्त हो गया है। इसकी और सर्वर की सेटिंग्स देखने के लिए लॉक स्क्रीन से फिर से साइन इन करें।
-requireSignIn.footer	ऐप छोड़ने पर यह खाता लॉक हो जाता है और इसका सत्र खत्म हो जाता है। अनलॉक करने के लिए फिर से साइन इन करना होगा, और अगर आपका साइन इन माँगे तो सुरक्षा कुंजी के साथ।
-requireSignIn.sectionLock	लॉक
-requireSignIn.appStart	ऐप शुरू होने पर
+requireSignIn.footer	लॉक किए गए खाते के लिए फिर से साइन इन करना ज़रूरी है, और माँगे जाने पर सुरक्षा कुंजी भी।
+requireSignIn.sectionLock	ऐप छोड़ने के बाद लॉक करें
+requireSignIn.appStart	केवल ऐप के फिर से शुरू होने पर
 requireSignIn.immediately	तुरंत
 requireSignIn.thirtySeconds	30 सेकंड बाद
 requireSignIn.oneMinute	1 मिनट बाद
@@ -1575,6 +1619,9 @@ requireSignIn.fiveMinutes	5 मिनट बाद
 requireSignIn.keepOfflineFiles	ऑफ़लाइन फ़ाइलें रखें
 requireSignIn.keepOfflineFilesFooter	बंद होने पर, लॉक करने से इस खाते की ऑफ़लाइन फ़ाइलें और कैश किए गए फ़ोल्डर भी इस डिवाइस से हट जाते हैं।
 shareUpload.locked	NextExplorer लॉक है। इसे खोलें, फिर से साइन इन करें, फिर दोबारा शेयर करें।
+shareUpload.readyCount	%2$lld में से %1$lld फ़ाइलें तैयार
+shareUpload.unreachable	%@ तक नहीं पहुँचा जा सका। सर्वर के उत्तर देने पर अपलोड शुरू होगा।
+shareUpload.startedTitle	आपका अपलोड शुरू हो गया है
 requireSignIn.navigationTitle	साइन इन ज़रूरी करें
 requireSignIn.toggle	साइन इन ज़रूरी करें
 
@@ -1589,7 +1636,7 @@ emptyGuide.sharedTitle	लिंक से शेयर करें
 emptyGuide.sharedTitleCard	अभी तक कुछ भी शेयर नहीं किया गया
 emptyGuide.sharedBody	ब्राउज़ करें में किसी फ़ाइल या फ़ोल्डर पर राइट क्लिक करें और “%@” चुनें।\nउसका लिंक यहाँ दिखेगा, साथ में कौन उसे खोल सकता है और कब तक।
 emptyGuide.sharedBodyTouch	ब्राउज़ करें में किसी फ़ाइल या फ़ोल्डर को दबाकर रखें और “%@” चुनें।\nउसका लिंक यहाँ दिखेगा, साथ में कौन उसे खोल सकता है और कब तक।
-emptyGuide.sharedBodyCard	ब्राउज़ करें में आपके बनाए लिंक यहाँ दिखते हैं, साथ में यह भी कि उन्हें कौन खोल सकता है।
+emptyGuide.sharedBodyCard	“ब्राउज़ करें” में किसी फ़ाइल या फ़ोल्डर को दबाकर रखें और “साझा लिंक बनाएं” चुनें।
 emptyGuide.sharedWithMeTitle	अभी तक आपके साथ कुछ शेयर नहीं किया गया
 emptyGuide.offlineTitle	फ़ाइलें इस Mac पर रखें
 emptyGuide.offlineTitleDevice	फ़ाइलें इस डिवाइस पर रखें
@@ -1611,11 +1658,11 @@ emptyGuide.trashTitle	ट्रैश खाली है
 emptyGuide.trashRestore	रीस्टोर किसी आइटम को उसकी जगह पर, या आपके चुने किसी भी फ़ोल्डर में वापस रखता है।
 emptyGuide.trashShareLinks	फ़ाइल यहाँ रहने तक शेयर लिंक काम नहीं करते।\nरीस्टोर उन्हें वापस ला सकता है।
 emptyGuide.browseDropTitle	अपलोड करने के लिए फ़ाइलें यहाँ छोड़ें
-emptyGuide.browseRootUnassignedTitle	कोई वॉल्यूम निर्दिष्ट नहीं।
-emptyGuide.browseRootUnassignedBody	व्यवस्थापक आपको वॉल्यूम निर्दिष्ट करता है।\nदूसरे लोग आपके साथ जो लिंक साझा करते हैं, वे साझा किए गए में हैं।
+emptyGuide.browseRootUnassignedTitle	कोई वॉल्यूम निर्दिष्ट नहीं
+emptyGuide.browseRootUnassignedBody	व्यवस्थापक आपको वॉल्यूम असाइन करता है।\nदूसरों द्वारा आपके साथ साझा किए गए लिंक “साझा किए गए” में हैं।
 emptyGuide.goToShared	साझा किए गए पर जाएँ
 emptyGuide.browseRootNoVolumesTitle	सर्वर पर कोई वॉल्यूम नहीं है
-emptyGuide.browseRootVolumeFolders	सर्वर की वॉल्यूम डायरेक्टरी का हर फ़ोल्डर यहाँ एक वॉल्यूम के रूप में दिखता है।
+emptyGuide.browseRootVolumeFolders	सर्वर के वॉल्यूम फ़ोल्डर का हर फ़ोल्डर यहाँ वॉल्यूम के रूप में दिखता है।
 emptyGuide.browseRootAddFolder	वहाँ सर्वर पर एक फ़ोल्डर जोड़ें, फिर रीफ़्रेश करें चुनें।
 common.minimize	छोटा करें
 emptyGuide.folderMissingTitle	यह फ़ोल्डर यहाँ नहीं है
@@ -1629,7 +1676,7 @@ emptyGuide.searchNoMatchesTip	वर्तनी जाँचें, या स�
 emptyGuide.searchNoMatchesAnywhereTip	वर्तनी जाँचें, या नाम का कोई हिस्सा आज़माएँ।
 emptyGuide.searchFailedTitle	खोज पूरी नहीं हुई
 emptyGuide.clearSearch	खोज साफ़ करें
-emptyGuide.searchFailedBanner	सर्वर पर खोज पूरी नहीं हुई।
+emptyGuide.searchFailedBanner	सर्वर पर खोज पूरी नहीं हुई
 settings.sectionFolders	फ़ोल्डर
 browse.actionOpenAtLaunch	लॉन्च पर खोलें
 browse.actionStopOpeningAtLaunch	लॉन्च पर खोलना बंद करें
@@ -1637,8 +1684,8 @@ browse.launchFolderSet	%@ लॉन्च पर खुलेगा
 browse.launchFolderMissing	%@ अब मौजूद नहीं है, इसलिए उसके ऊपर का सबसे पास का फ़ोल्डर खुला।
 settings.rowOpensAtLaunch	लॉन्च पर खुलता है
 settings.launchFolderTopLevel	सबसे ऊपरी स्तर
-settings.launchFolderClear	साफ़ करें
-settings.launchFolderFooter	बदलने के लिए किसी फ़ोल्डर को देर तक दबाएँ और लॉन्च पर खोलें चुनें, या ऊपर के फ़ोल्डर पर टैप करें। इस सर्वर पर सिर्फ़ %@ के लिए।
+settings.launchFolderClear	लॉन्च फ़ोल्डर हटाएँ
+settings.launchFolderFooter	किसी भी फ़ोल्डर को दबाकर रखें, “और” चुनें, फिर “लॉन्च पर खोलें”, या ऊपर दिए फ़ोल्डर पर टैप करें। केवल इस सर्वर पर %@ के लिए।
 settings.launchFolderFooterMac	बदलने के लिए किसी फ़ोल्डर पर राइट क्लिक करें और लॉन्च पर खोलें चुनें, या चुनें पर क्लिक करें।
 settings.launchFolderFooterTouch	बदलने के लिए किसी फ़ोल्डर को दबाकर रखें और लॉन्च पर खोलें चुनें, या चुनें पर टैप करें।
 settings.launchFolderAccount	इस सर्वर पर %@ के लिए
@@ -1649,12 +1696,15 @@ media.skipForward	10 सेकंड आगे
 officeEditor.saving	सहेजा जा रहा है…
 officeEditor.saved	सभी बदलाव सहेजे गए
 officeEditor.viewOnly	केवल देखने के लिए
+officeEditor.openFailedTitle	संपादक खोला नहीं जा सका
+officeEditor.offlineCopy	ऑफ़लाइन संपादन नहीं हो सकता। सहेजी गई प्रति दिखाई जा रही है।
 browse.actionPreview	पूर्वावलोकन
 browse.searchInspectorTitle	कोई परिणाम नहीं चुना गया
 browse.searchInspectorTip	कोई परिणाम चुनें ताकि देख सकें कि वह कहाँ है और कैसे मेल खाया।
 fileInfo.rowMatched	मिलान
 fileInfo.rowLine	पंक्ति
 fileInfo.quickShowInFolder	फ़ोल्डर में दिखाएँ
+fileInfo.versionDeleteFailed	संस्करण “%@” हटाया नहीं जा सका
 emptyGuide.listFailedTitle	सर्वर तक नहीं पहुँच सके
 emptyGuide.listFailedChecks	इन्हें जाँचें, फिर दोबारा कोशिश करें:
 emptyGuide.listFailedNetwork	वाई-फ़ाई या कोई अन्य नेटवर्क चालू है
@@ -1665,9 +1715,9 @@ emptyGuide.openOffline	ऑफ़लाइन खोलें
 emptyGuide.listFailedOfflineTitle	आप ऑफ़लाइन हैं
 emptyGuide.listFailedServerBody	हो सकता है वह व्यस्त हो या रीस्टार्ट हो रहा हो, इसलिए दोबारा कोशिश करना आमतौर पर काम करता है।
 emptyGuide.listFailedNoAccessTitle	आपके पास ऐक्सेस नहीं है
-emptyGuide.listFailedNoAccessBody	सर्वर के एडमिन से अपने खाते को ऐक्सेस देने को कहें।
+emptyGuide.listFailedNoAccessBody	सर्वर के व्यवस्थापक से अपने खाते को पहुँच देने को कहें।
 emptyGuide.listFailedOtherTitle	यह सूची लोड नहीं हो सकी
-emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से कोशिश करें। अगर यह बार-बार हो, तो नीचे दिए विवरण सर्वर के एडमिन की मदद करते हैं।
+emptyGuide.listFailedOtherBody	थोड़ी देर में फिर से प्रयास करें। अगर ऐसा होता रहे, तो नीचे दिए विवरण सर्वर के व्यवस्थापक की मदद करेंगे।
 emptyGuide.listFailedOtherBodyShort	थोड़ी देर में फिर से कोशिश करें।
 emptyGuide.showDetails	विवरण दिखाएं
 emptyGuide.hideDetails	विवरण छिपाएं
@@ -1679,6 +1729,9 @@ emptyGuide.status500	आंतरिक सर्वर त्रुटि
 emptyGuide.status502	खराब गेटवे
 emptyGuide.status503	सेवा उपलब्ध नहीं
 emptyGuide.status504	गेटवे टाइमआउट
+emptyGuide.listFailedOfflineBody	इंटरनेट से कनेक्ट करें, या अपनी ऑफ़लाइन फ़ाइलें खोलें।
+emptyGuide.localNetworkBlocked	हो सकता है कि NextExplorer को स्थानीय नेटवर्क के उपयोग की अनुमति न हो।
+emptyGuide.favoritesBodyCard	“ब्राउज़ करें” में किसी फ़ोल्डर को दबाकर रखें, “और” चुनें, फिर %@।
 macSettings.addAccountOnHeader	इस पर खाता जोड़ें
 macSettings.anotherServer	दूसरा सर्वर
 macSettings.anotherServerDetail	सर्वर पता दर्ज करें
@@ -1686,16 +1739,22 @@ login.errorAccountAlreadyAdded	आप पहले से %@ के रूप �
 common.saveFailed	सहेजा नहीं जा सका। फिर से कोशिश करें।
 common.saveFailedTitle	सहेजा नहीं जा सका
 common.loadFailedTitle	लोड नहीं हो सका
-common.unavailableTitle	अनुमति अस्वीकृत
+common.unavailableTitle	केवल व्यवस्थापकों के लिए
 dialog.keepFiles	फ़ाइलें रखें
 dialog.staySignedIn	साइन इन रहें
-error.serverCertificateNotTrusted	इस सर्वर का प्रमाणपत्र भरोसेमंद नहीं है। इसे जाँचने के लिए साइन आउट करें और फिर से साइन इन करें।
-error.serverCertificateChanged	इस सर्वर का प्रमाणपत्र उस समय से बदल गया है जब आपने उस पर भरोसा किया था। यदि आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें।
-login.errorServerCertificateNotTrusted	इस सर्वर का प्रमाणपत्र भरोसेमंद नहीं है।
-login.errorServerCertificateChanged	इस सर्वर का प्रमाणपत्र उस समय से बदल गया है जब आपने उस पर भरोसा किया था। यदि आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें।
+error.serverCertificateNotTrusted	इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें।
+error.serverCertificateChanged	आपके भरोसा करने के बाद से इस सर्वर का सर्टिफ़िकेट बदल गया है। अगर आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें। NextExplorer की सेटिंग्स में, सर्वर के अंतर्गत इसकी समीक्षा करें।
+error.accountsSignedOutHint	%@ पर आपका सत्र समाप्त हो गया
+login.errorServerCertificateNotTrusted	इस सर्वर का सर्टिफ़िकेट विश्वसनीय नहीं है।
+login.errorServerCertificateChanged	आपके भरोसा करने के बाद से इस सर्वर का सर्टिफ़िकेट बदल गया है। अगर आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें।
 login.trustCertificateTitle	इस सर्वर पर भरोसा करें?
-login.trustCertificateMessage	“%1$@” एक ऐसा प्रमाणपत्र प्रस्तुत करता है जिसे आपका डिवाइस सत्यापित नहीं कर सकता। केवल तभी आगे बढ़ें जब यह फ़िंगरप्रिंट आपके सर्वर से मेल खाता हो:\n\n%2$@
+login.trustCertificateMessage	“%1$@” ऐसा सर्टिफ़िकेट दिखाता है जिसे आपका डिवाइस सत्यापित नहीं कर सकता। केवल तभी आगे बढ़ें जब यह फ़िंगरप्रिंट आपके सर्वर से मेल खाए:\n\n%2$@
 login.trustCertificateButton	भरोसा करें और जारी रखें
+login.sessionEndedNotice	आपका सत्र समाप्त हो गया, इसलिए इस डिवाइस की ऑफ़लाइन फ़ाइलें हटा दी गईं। सर्वर पर आपकी फ़ाइलें सुरक्षित हैं।
+login.forgotPasswordHint	भूल गए? आपके सर्वर का व्यवस्थापक नया पासवर्ड सेट कर सकता है।
+login.lostCodesHint	कोड खो गए? अपने सर्वर के व्यवस्थापक से दो चरणीय प्रमाणीकरण रीसेट करने को कहें।
+login.recoveryTitle	पुनर्प्राप्ति कोड दर्ज करें
+login.diagnosticsEmpty	अभी तक साइन इन का कोई प्रयास नहीं
 settings.serverNeedsVersion	सर्वर %@ चाहिए
 settings.serverNeeds	%@ चाहिए
 settings.serverVersionRow	सर्वर संस्करण
@@ -1707,26 +1766,41 @@ settings.serverFeatureArchives	निकालें
 settings.serverFeatureVersions	फ़ाइल संस्करण
 settings.serverFeatureActivity	गतिविधि लॉग
 settings.serverFeatureFolderSizes	फ़ोल्डर आकार
-settings.serverOlderNote	यह सर्वर ऐप की अपेक्षा से पुराना है।
 excludedPaths.newPath	नया पथ जोड़ें
 common.defaultValue	डिफ़ॉल्ट: %@
+common.expanded	विस्तृत
+common.collapsed	संक्षिप्त
 settings.otherAccounts#one	%lld अन्य खाता
 settings.otherAccounts#other	%lld अन्य खाते
 browse.searchEverywhereTitle	यहाँ नहीं है?
 browse.searchEverywhereSubtitle	सभी फ़ोल्डर में “%@” खोजें
 transfers.title	ट्रांसफ़र
-transfers.cancelAllQuestion	जो पूरा नहीं हुआ, वह सब रद्द करें?
+transfers.cancelAllQuestion	जो भी पूरा नहीं हुआ, वह सब रद्द करें?
 transfers.keepGoing	जारी रखें
 transfers.downloads	डाउनलोड
-transfers.retryAllFailed	सभी विफल दोबारा आज़माएँ
+transfers.retryAllFailed	सभी विफल फिर से आज़माएं
 textPreview.saveFailedTitle	सहेजा नहीं जा सका
 textPreview.saveFailedMessage	आपके बदलाव अभी भी यहीं हैं।
-browse.launchFolderChangeTitle	होम फ़ोल्डर बदलें?
-browse.launchFolderChangeMessage	होम फ़ोल्डर %@ है। इसे %@ पर सेट किया जाएगा।
-browse.launchFolderChangeConfirm	होम फ़ोल्डर बदलें
+textPreview.conflictMessageNoVersions	अपना संस्करण रखने पर सर्वर के बदलाव खो जाएंगे। या अपने संपादन छोड़ें और सर्वर की फ़ाइल लोड करें।
+browse.launchFolderChangeTitle	लॉन्च पर क्या खुले, यह बदलें?
+browse.launchFolderChangeMessage	लॉन्च पर %1$@ की जगह %2$@ खुलेगा।
+browse.launchFolderChangeConfirm	फ़ोल्डर बदलें
 browse.launchFolderChangeKeep	पुराना रखें
-browse.launchFolderInfoTitle	होम फ़ोल्डर
-browse.launchFolderInfoMessage	ऐप शुरू होने पर यह फ़ोल्डर खुलता है। इसे बदलने के लिए किसी दूसरे फ़ोल्डर के अधिक मेनू में शुरू होने पर खोलें चुनें।
+browse.launchFolderInfoTitle	लॉन्च पर खुलता है
+browse.launchFolderInfoMessage	ऐप शुरू करने पर यह फ़ोल्डर खुलता है। इसे बदलने के लिए दूसरे फ़ोल्डर के “और” मेनू में “लॉन्च पर खोलें” चुनें।
+browse.actionMoveToFolder	फ़ोल्डर में ले जाएं
+browse.destinationPickerMoveNamed	“%@” ले जाएं
+browse.destinationPickerCopyNamed	“%@” कॉपी करें
+browse.pasteOpenFolder	पेस्ट करने के लिए कोई फ़ोल्डर खोलें
+browse.pasteAlreadyHere	पहले से इस फ़ोल्डर में है
+browse.openFolderAtLaunch	यह फ़ोल्डर लॉन्च पर खोलें
+browse.archivePasswordMessageNamed	“%@” को एक्सट्रैक्ट करने के लिए पासवर्ड दर्ज करें।
+browse.deleteChecking	जाँच हो रही है कि यह रीसायकल बिन में जा सकता है या नहीं।
+browse.deleteUnchecked	रीसायकल बिन या साझा लिंक जाँचे नहीं जा सके। अगर इस सर्वर पर रीसायकल बिन है, तो आपका हटाया हुआ वहाँ जाता है। अगर नहीं, तो इसे पूर्ववत नहीं किया जा सकता।
+browse.progressMovingNamed	%@ ले जाया जा रहा है
+browse.progressCopyingNamed	%@ कॉपी किया जा रहा है
+browse.showDownloads	डाउनलोड दिखाएं
+browse.openTrash	रीसायकल बिन खोलें
 settings.toggleShowExtensionWhenRenaming	नाम बदलते समय एक्सटेंशन दिखाएँ
 settings.toggleShowExtensionWhenRenamingInfo	नाम बदलने वाले फ़ील्ड फ़ाइल का एक्सटेंशन, जैसे .pdf, छिपा देते हैं और सहेजते समय वापस जोड़ देते हैं, ताकि नाम बदलने से फ़ाइल का प्रकार गलती से न बदले। एक्सटेंशन देखने और बदलने के लिए इसे चालू करें।
 settings.toggleShowExtensionWhenRenamingHint	बंद होने पर, नाम बदलने से फ़ाइल का प्रकार गलती से नहीं बदल सकता।
@@ -1736,4 +1810,15 @@ settings.storageFootnoteDevice	कैश साफ़ करने का अस
 settings.sectionPasting	पेस्ट करना
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	खाता बदलें?
+serverCertificate.header	कनेक्शन
+serverCertificate.title	सर्वर सर्टिफ़िकेट
+serverCertificate.check	जाँचें
+serverCertificate.trusted	विश्वसनीय
+serverCertificate.unreachable	सर्वर तक नहीं पहुँच सके
+serverCertificate.notSaved	आपकी पसंद इस डिवाइस पर सहेजी नहीं जा सकी
+serverCertificate.changedTitle	इस सर्वर का सर्टिफ़िकेट बदल गया
+serverCertificate.changedMessage	“%1$@” उस सर्टिफ़िकेट से अलग सर्टिफ़िकेट दिखाता है जिस पर आपने भरोसा किया था। हो सकता है कोई निगरानी कर रहा हो। केवल तभी भरोसा करें जब आपको पता हो कि इसे बदला गया है और यह फ़िंगरप्रिंट आपके सर्वर से मेल खाता हो:\n\n%2$@
+serverCertificate.trustNew	नए पर भरोसा करें
 settings.switchAccountMessage	%2$@ पर %1$@ पर जाएँ?
+settings.serverOlderNote	सभी सुविधाओं का उपयोग करने के लिए सर्वर को %@ या बाद के संस्करण पर अपडेट करें।
+settings.switchAccount	खाता बदलें
