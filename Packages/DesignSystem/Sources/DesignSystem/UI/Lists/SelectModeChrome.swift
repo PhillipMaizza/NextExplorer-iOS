@@ -97,6 +97,7 @@ private struct SelectModeChrome: ViewModifier {
     func body(content: Content) -> some View {
         content
             .hidesTabBar(step.isTabBarHidden)
+            .navigationBarBackButtonHidden(isSelecting && Device.isPhone)
             .environment(\.areSelectionIndicatorsShown, step.areIndicatorsShown)
             .environment(\.leaveSelectMode, exit)
             .onAppear {

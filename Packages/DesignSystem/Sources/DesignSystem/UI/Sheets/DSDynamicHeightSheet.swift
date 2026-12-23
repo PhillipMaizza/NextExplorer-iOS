@@ -33,6 +33,14 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         1
     }
 
+    private static var surface: Color {
+        #if os(iOS)
+            .sheetBackground
+        #else
+            .backgroundPrimary
+        #endif
+    }
+
     private let maxHeightFraction: CGFloat?
     private let dragIndicator: Visibility?
     private let isResizable: Bool
@@ -159,7 +167,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
                 measuredContent
                     .overlay(alignment: .bottom) {
                         if isScrollable {
-                            DSBottomFade()
+                            DSBottomFade(color: Self.surface)
                         }
                     }
                 footer.measuredHeight { footerHeight = $0 }
@@ -185,10 +193,10 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: { bottomInset = $0 }
         #if os(iOS)
             // Down under the home indicator too, or the bottom edge shows a lighter band.
-            .background(Color.backgroundPrimary.ignoresSafeArea())
-            .presentationBackground(Color.backgroundPrimary)
+            .background(Self.surface.ignoresSafeArea())
+            .presentationBackground(Self.surface)
         #elseif os(macOS)
-            .background(Color.backgroundPrimary)
+            .background(Self.surface)
         #endif
             .presentationDetents(detents)
             .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))

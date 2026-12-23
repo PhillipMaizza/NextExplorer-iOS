@@ -109,7 +109,7 @@
                     .offset(y: -lift(rank: rank))
                     .allowsHitTesting(!isCollapsedBehind)
                     .zIndex(Double(index))
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(.dsSlide(from: .bottom))
                 }
             }
             .frame(height: stackHeight, alignment: .bottom)

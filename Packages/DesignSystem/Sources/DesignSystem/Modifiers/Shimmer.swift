@@ -4,6 +4,7 @@ private enum Constants {
     static let sweepDuration: Double = 1.5
     static let bandWidthFraction: CGFloat = 0.7
     static let shineOpacity: Double = 0.75
+    static let restingOpacity: Double = 0.75
 }
 
 public extension View {
@@ -21,7 +22,7 @@ private struct ShimmerModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .opacity(.opacityDim)
+            .opacity(Constants.restingOpacity)
             .overlay {
                 if !reduceMotion {
                     TimelineView(.animation) { context in

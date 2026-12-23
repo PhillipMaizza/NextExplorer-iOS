@@ -31,6 +31,7 @@ public extension Color {
     static let positiveText = Color("SuccessText", bundle: .module)
     static let backgroundPrimary = Color("Background", bundle: .module)
     static let backgroundSecondary = Color("Surface", bundle: .module)
+    static let sheetBackground = Color("SheetBackground", bundle: .module)
     /// Default element divider/border.
     static let borderPrimary = Color("Border", bundle: .module)
     static let fieldBorder = Color("FieldBorder", bundle: .module)

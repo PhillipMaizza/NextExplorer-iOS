@@ -55,7 +55,7 @@
                     shape: Rectangle(),
                     isPressed: configuration.isPressed,
                     scalesOnPress: false,
-                    disabledOpacity: DSButtonStyle.primary.disabledOpacity
+                    disabledOpacity: 1
                 ))
         }
     }

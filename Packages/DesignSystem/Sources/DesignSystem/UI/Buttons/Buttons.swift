@@ -14,30 +14,33 @@ public enum DSButtonStyle: CaseIterable, Hashable, Sendable {
     case success
     /// Filled negative background: flags a failed action.
     case failure
-    case destructiveText
-
-    var disabledOpacity: Double {
-        self == .primary ? 1 : .opacityDim
-    }
 
     func backgroundColor(isEnabled: Bool = true) -> Color {
         switch self {
         case .primary: isEnabled ? .accent : .unavailableFill
         case .secondary: .buttonFill
-        case .tertiary, .ghost, .destructiveText: .clear
-        case .success: .positiveFill
-        case .failure: .negativeFill
+        case .tertiary, .ghost: .clear
+        case .success: isEnabled ? .positiveFill : .positive.opacity(.opacityTint)
+        case .failure: isEnabled ? .negativeFill : .negative.opacity(.opacityTint)
         }
     }
 
     func labelColor(isEnabled: Bool = true, isDestructive: Bool = false, tone: ButtonTone = .neutral) -> Color {
         switch self {
         case .primary: isEnabled ? .onAccent : .unavailableText
-        case .success, .failure: .white
-        case .secondary: isDestructive ? .negativeText : tone.labelColor
-        case .ghost: isDestructive ? .negativeText : .regularChromeText
-        case .tertiary: isDestructive ? .negativeText : .accentText
-        case .destructiveText: .negativeText
+        case .success: isEnabled ? .white : .positiveText
+        case .failure: isEnabled ? .white : .negativeText
+        case .secondary, .ghost, .tertiary:
+            isEnabled ? quietLabelColor(isDestructive: isDestructive, tone: tone) : .regularChromeTertiary
+        }
+    }
+
+    private func quietLabelColor(isDestructive: Bool, tone: ButtonTone) -> Color {
+        guard !isDestructive else { return .negativeText }
+        return switch self {
+        case .tertiary: .accentText
+        case .secondary: tone.labelColor
+        default: .regularChromeText
         }
     }
 }
@@ -208,7 +211,7 @@ private struct FilledButtonBody<Label: View>: View {
             .modifier(ButtonInteraction(
                 shape: ButtonShape.pill,
                 isPressed: isPressed,
-                disabledOpacity: chrome.isLoading ? 1 : chrome.style.disabledOpacity
+                disabledOpacity: 1
             ))
             .opacity(chrome.isLoading ? Constants.loadingOpacity : 1)
             .dsMinimumHitTarget()
@@ -308,7 +311,6 @@ public struct DSAnimatedButton<Content: View, Phase: Equatable>: View {
             }
             .buttonStyle(DSPressableButtonStyle())
             .allowsHitTesting(!isCollapsed && isEnabled)
-            .opacity(isEnabled ? 1 : style.disabledOpacity)
             .animation(DSMotion.quickFade, value: isEnabled)
             .modifier(
                 MorphingButtonChrome(

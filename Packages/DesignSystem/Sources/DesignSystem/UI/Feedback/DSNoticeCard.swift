@@ -4,12 +4,21 @@ import SwiftUI
 
 public struct DSNoticeCard: View {
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
     let message: DSToastMessage
+    let closeLabel: String
     let onAction: () -> Void
     let onClose: () -> Void
 
-    public init(_ message: DSToastMessage, onAction: @escaping () -> Void, onClose: @escaping () -> Void) {
+    public init(
+        _ message: DSToastMessage,
+        closeLabel: String = L10n.Common.close,
+        onAction: @escaping () -> Void,
+        onClose: @escaping () -> Void
+    ) {
         self.message = message
+        self.closeLabel = closeLabel
         self.onAction = onAction
         self.onClose = onClose
     }
@@ -33,20 +42,24 @@ public struct DSNoticeCard: View {
             }
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, minHeight: .size40, alignment: .leading)
-            DSCloseButton(size: .small, action: onClose)
-                .frame(height: .size40)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
+            if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
+                DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
+                    .frame(height: .size40)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
+            }
         }
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
-        .background {
-            let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
-            shape.fill(Color.regularRaisedSurface)
-                .overlay(shape.fill(message.cardTint.opacity(.opacityFaint)))
-                .overlay(shape.strokeBorder(message.cardTint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
-                .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
-        }
+        .background { surface }
         .accessibilityElement(children: .contain)
+    }
+
+    private var surface: some View {
+        let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
+        return shape.fill(Color.regularRaisedSurface)
+            .overlay(shape.fill(message.cardTint.opacity(.opacityFaint)))
+            .overlay(shape.strokeBorder(message.cardTint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
+            .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
     }
 
     private var halo: some View {

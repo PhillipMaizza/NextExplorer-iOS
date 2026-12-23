@@ -73,6 +73,7 @@ private struct DSSheetModifier<SheetContent: View>: ViewModifier {
                 .sheet(isPresented: $isPresented, onDismiss: onDismiss) {
                     sheetContent()
                         .environment(\.routesToastsToPane, false)
+                        .environment(\.askBeforeClosing, nil)
                 }
         }
     }
@@ -113,6 +114,7 @@ private struct DSItemSheetModifier<Item: Identifiable, SheetContent: View>: View
                 .sheet(item: $item, onDismiss: onDismiss) { item in
                     sheetContent(item)
                         .environment(\.routesToastsToPane, false)
+                        .environment(\.askBeforeClosing, nil)
                 }
         }
     }
@@ -183,28 +185,37 @@ private struct DSCardSheetHost<CardContent: View>: View {
     @Binding var isCardShown: Bool
     let onBackgroundTap: () -> Void
     @ViewBuilder let content: () -> CardContent
+    @State private var keepsOpen = false
 
     var body: some View {
         ZStack(alignment: .bottom) {
             backdrop
                 .ignoresSafeArea()
                 .contentShape(Rectangle())
-                .onTapGesture(perform: onBackgroundTap)
+                .onTapGesture(perform: closeFromOutside)
                 .accessibilityHidden(true)
 
             if isCardShown {
                 content()
                     .environment(\.isDSCardSheet, true)
+                    .environment(\.askBeforeClosing, nil)
                     .frame(maxWidth: .sheetCardMaxWidth)
                     .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
                     .padding(.space8)
                     .transition(.move(edge: .bottom))
             }
         }
-        .accessibilityAction(.escape, onBackgroundTap)
+        .accessibilityAction(.escape, closeFromOutside)
+        .onPreferenceChange(DSKeepsSheetOpen.self) { [$keepsOpen] in $keepsOpen.wrappedValue = $0 }
         .presentationBackground(.clear)
         .onAppear {
             withAnimation(Constants.presentAnimation) { isCardShown = true }
+        }
+    }
+
+    private func closeFromOutside() {
+        if !keepsOpen {
+            onBackgroundTap()
         }
     }
 

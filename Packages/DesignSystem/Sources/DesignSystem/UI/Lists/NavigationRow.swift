@@ -32,6 +32,7 @@ public struct DSNavigationRow: View {
     }
 
     private let title: String
+    private let subtitle: String?
     private let icon: Image
     private let accessory: Accessory
     private let role: Role
@@ -41,6 +42,7 @@ public struct DSNavigationRow: View {
 
     public init(
         title: String,
+        subtitle: String? = nil,
         icon: Image,
         accessory: Accessory = .chevron,
         role: Role = .standard,
@@ -48,6 +50,7 @@ public struct DSNavigationRow: View {
         action: (() -> Void)? = nil
     ) {
         self.title = title
+        self.subtitle = subtitle
         self.icon = icon
         self.accessory = accessory
         self.role = role
@@ -68,7 +71,12 @@ public struct DSNavigationRow: View {
     }
 
     private var titleText: some View {
-        Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
+        VStack(alignment: .leading, spacing: .space2) {
+            Text(title).type(.body2(role.titleTrait), style: role.titleStyle)
+            if let subtitle {
+                Text(subtitle).type(.body3(.regular), style: .secondary)
+            }
+        }
     }
 
     private var rowLabel: some View {

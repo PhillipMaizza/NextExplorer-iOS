@@ -62,8 +62,9 @@ public enum DSMotion {
     }
 
     /// A badge, a checkmark or a chip popping in on a change of its own.
+    @MainActor
     public static var pop: Animation {
-        .spring(response: 0.3, dampingFraction: 0.75)
+        isReduceMotionEnabled ? contentReveal : .spring(response: 0.3, dampingFraction: 0.75)
     }
 
     public static var paneResize: Animation {
@@ -73,8 +74,9 @@ public enum DSMotion {
     static let toastDuration: Double = 0.3
 
     /// A toast sliding in or out.
+    @MainActor
     static var toast: Animation {
-        .spring(duration: toastDuration)
+        isReduceMotionEnabled ? contentReveal : .spring(duration: toastDuration)
     }
 
     /// A card sheet or alert rising over the screen.
@@ -161,12 +163,19 @@ public enum DSMotion {
     }
 
     @MainActor
-    private static var isReduceMotionEnabled: Bool {
+    static var isReduceMotionEnabled: Bool {
         #if os(iOS)
             UIAccessibility.isReduceMotionEnabled
         #elseif os(macOS)
             NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
         #endif
+    }
+}
+
+@MainActor
+public extension AnyTransition {
+    static func dsSlide(from edge: Edge) -> AnyTransition {
+        DSMotion.isReduceMotionEnabled ? .opacity : .move(edge: edge).combined(with: .opacity)
     }
 }
 

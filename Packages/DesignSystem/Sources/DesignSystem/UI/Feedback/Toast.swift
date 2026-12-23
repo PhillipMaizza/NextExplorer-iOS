@@ -17,6 +17,7 @@ final class DSToastPresenter {
     private(set) var visibleInset: CGFloat = 0
     private(set) var host = Host.absent
     var panelHeight: CGFloat = 0
+    var accessoryHeight: CGFloat = 0
     private(set) var touch = Touch.free
     @ObservationIgnored private var requests: [Request] = []
     @ObservationIgnored private var appeared: [UUID] = []
@@ -134,7 +135,7 @@ final class DSToastPresenter {
         dismissTask?.cancel()
         dismissTask = nil
         guard let message = visibleMessage, let delay = message.dismissDelay, !isHeld,
-              !(UITestEnvironment.isActive && message.action != nil) else { return }
+              message.action == nil || !(UITestEnvironment.isActive || AssistiveReading.isRunning) else { return }
         dismissTask = Task { [weak self] in
             try? await Task.sleep(for: delay)
             guard !Task.isCancelled, let self else { return }
@@ -153,10 +154,12 @@ private final class DSToastOwner {
 }
 
 /// Where a toast is drawn. `screen`: by the screen that raised it. `host`: once, by the `dsToastHost` above
-/// the navigation stacks, so it keeps its place while folders are pushed and popped.
+/// the navigation stacks, so it keeps its place while folders are pushed and popped. `top`: under the
+/// navigation bar, clear of the buttons that raised it.
 public enum DSToastPlacement: Sendable {
     case screen
     case host
+    case top
 }
 
 public struct DSToastNotice: Equatable, Sendable {
@@ -218,12 +221,16 @@ private struct DSToastOverlay: View {
     }
 
     var body: some View {
-        ZStack(alignment: .bottom) {
+        ZStack(alignment: presenter.visiblePlacement == .top ? .top : .bottom) {
             // Keeps the overlay alive (and its lifecycle hooks firing) while nothing shows.
             Color.clear
                 .allowsHitTesting(false)
             if isDrawingHere, let message = presenter.visibleMessage {
-                DSToastCardView(message: message, extraBottomInset: extraBottomInset)
+                DSToastCardView(
+                    message: message,
+                    extraBottomInset: extraBottomInset,
+                    edge: presenter.visiblePlacement == .top ? .top : .bottom
+                )
             }
         }
         .animation(DSMotion.toast, value: presenter.visibleID)
@@ -292,34 +299,12 @@ private struct DSToastHostOverlay: View {
     }
 }
 
-private struct DSToastCardView: View {
-    let message: DSToastMessage
-    let extraBottomInset: CGFloat
-    private let presenter = DSToastPresenter.shared
-
-    var body: some View {
-        DSNoticeCard(
-            message,
-            onAction: {
-                presenter.dismissVisible()
-                message.action?()
-            },
-            onClose: { presenter.dismissVisible() }
-        )
-        .padding(.horizontal, .space16)
-        .padding(.bottom, .space16 + extraBottomInset)
-        .transition(.move(edge: .bottom).combined(with: .opacity))
-        .accessibilityElement(children: message.action == nil ? .combine : .contain)
-        .accessibilityAddTraits(message.action == nil ? .isStaticText : [])
-        .simultaneousGesture(
-            DragGesture(minimumDistance: 0)
-                .onChanged { _ in presenter.hold(true) }
-                .onEnded { _ in presenter.hold(false) }
-        )
-    }
-}
-
 public extension View {
+    func liftsToasts() -> some View {
+        onGeometryChange(for: CGFloat.self, of: \.size.height) { DSToastPresenter.shared.accessoryHeight = $0 }
+            .onDisappear { DSToastPresenter.shared.accessoryHeight = .zero }
+    }
+
     /// Shows `message` as a bottom toast while not `nil`, auto clearing the binding after a
     /// few seconds. Set `message` to `nil` yourself to dismiss early. `extraBottomInset` lifts
     /// the toast above any of the screen's own bottom chrome (e.g. a breadcrumb bar) that a
@@ -341,7 +326,8 @@ public extension View {
     func dsToast(
         _ notice: DSToastNotice?,
         onDismiss: @escaping () -> Void,
-        extraBottomInset: CGFloat = 0
+        extraBottomInset: CGFloat = 0,
+        placement: DSToastPlacement = .screen
     ) -> some View {
         dsToast(
             Binding(
@@ -352,7 +338,8 @@ public extension View {
                     }
                 }
             ),
-            extraBottomInset: extraBottomInset
+            extraBottomInset: extraBottomInset,
+            placement: placement
         )
     }
 

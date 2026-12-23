@@ -71,7 +71,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     var cardTint: Color {
-        tint == .attention ? .accent : tint
+        tint == .attention || tint == .accentText ? .accent : tint
     }
 
     var isSuccess: Bool {
@@ -206,6 +206,25 @@ public struct DSToastMessage: Equatable, Identifiable {
             text: text,
             detail: detail,
             tint: .negativeText,
+            actionTitle: actionTitle,
+            action: action
+        )
+    }
+
+    public static func staged(
+        _ text: String,
+        detail: String,
+        icon: Image,
+        actionTitle: String,
+        action: (() -> Void)?
+    ) -> DSToastMessage {
+        DSToastMessage(
+            .success,
+            id: text,
+            icon: icon,
+            text: text,
+            detail: detail,
+            tint: .accentText,
             actionTitle: actionTitle,
             action: action
         )

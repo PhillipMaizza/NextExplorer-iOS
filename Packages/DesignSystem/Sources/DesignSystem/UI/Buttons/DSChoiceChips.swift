@@ -19,13 +19,24 @@ public struct DSChoiceChips<Option: Hashable>: View {
     }
 
     public var body: some View {
-        ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: .space8) {
-                ForEach(options, id: \.self) { chip($0) }
+        ViewThatFits(in: .horizontal) {
+            rows(of: options.count)
+            rows(of: (options.count + 1) / 2)
+            VStack(spacing: .space8) { chips(options) }
+        }
+        .hapticFeedback(.selection, trigger: selected)
+    }
+
+    private func rows(of length: Int) -> some View {
+        Grid(horizontalSpacing: .space8, verticalSpacing: .space8) {
+            ForEach(Array(stride(from: 0, to: options.count, by: max(length, 1))), id: \.self) { start in
+                GridRow { chips(Array(options[start ..< min(start + length, options.count)])) }
             }
         }
-        .scrollClipDisabled()
-        .hapticFeedback(.selection, trigger: selected)
+    }
+
+    private func chips(_ options: [Option]) -> some View {
+        ForEach(options, id: \.self) { chip($0) }
     }
 
     private func chip(_ option: Option) -> some View {
@@ -35,11 +46,11 @@ public struct DSChoiceChips<Option: Hashable>: View {
                 .type(.body2(.semibold), style: isSelected ? .custom(Color.onAccent) : .primaryOnSurface)
                 .lineLimit(1)
                 .fixedSize()
-                .padding(.horizontal, .space16)
-                .frame(minHeight: .size44)
+                .padding(.horizontal, .space12)
+                .frame(maxWidth: .infinity, minHeight: .size44)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                        .fill(isSelected ? Color.accent : Color.backgroundPrimary)
+                        .fill(isSelected ? Color.accent : Color.buttonFill)
                 )
                 .contentShape(Rectangle())
         }

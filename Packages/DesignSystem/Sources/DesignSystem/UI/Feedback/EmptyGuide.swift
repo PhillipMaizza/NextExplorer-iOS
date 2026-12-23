@@ -61,6 +61,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
                     VStack(spacing: .space8) {
                         Text(title)
                             .type(RegularGuideMetrics.titleType, style: .primaryOnSurface)
+                            .accessibilityAddTraits(.isHeader)
                         detail()
                             .frame(maxWidth: RegularGuideMetrics.bodyMaxWidth)
                     }
@@ -103,6 +104,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
             Text(title)
                 .type(titleType)
                 .foregroundStyle(Color.primaryDS)
+                .accessibilityAddTraits(.isHeader)
             detail()
         }
         .fixedSize(horizontal: false, vertical: true)

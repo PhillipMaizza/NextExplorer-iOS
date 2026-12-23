@@ -69,7 +69,7 @@ public struct EmptyStateView: View {
 
     private static let embeddedWidth: CGFloat = 420
 
-    nonisolated static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
+    public nonisolated static func headlineAndDetail(_ message: String) -> (headline: String, detail: String?) {
         guard let end = message.range(of: ". ") else {
             return (message.hasSuffix(".") ? String(message.dropLast()) : message, nil)
         }
