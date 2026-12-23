@@ -67,8 +67,7 @@ struct FileInfoDetails: View {
                         row(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))
                     }
                     row(L10n.FileInfo.rowLocation, location)
-                    row(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
-                    row(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+                    ForEach(metadata.knownDates, id: \.title) { row($0.title, formatted($0.date)) }
                 }
             }
 
@@ -145,16 +144,13 @@ struct FileInfoDetails: View {
 
     @ViewBuilder
     private var phoneDates: some View {
-        let dates = [
-            (L10n.FileInfo.rowDateModified, metadata.dateModified),
-            (L10n.FileInfo.rowDateCreated, metadata.dateCreated),
-        ].filter { $0.1 != FileItem.unknownDate }
+        let dates = metadata.knownDates
         if let first = dates.first, let last = dates.last {
             Divider()
             if dates.count == 1 {
-                stackedValue(first.0, formatted(first.1))
+                stackedValue(first.title, formatted(first.date))
             } else {
-                stackedPair((first.0, formatted(first.1)), (last.0, formatted(last.1)))
+                stackedPair((first.title, formatted(first.date)), (last.title, formatted(last.date)))
             }
         }
     }
@@ -227,8 +223,7 @@ struct FileInfoDetails: View {
         ) {
             fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
             fact(sizeOrLocation.0, sizeOrLocation.1)
-            fact(L10n.FileInfo.rowDateModified, formatted(metadata.dateModified))
-            fact(L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
+            ForEach(metadata.knownDates, id: \.title) { fact($0.title, formatted($0.date)) }
         }
     }
 

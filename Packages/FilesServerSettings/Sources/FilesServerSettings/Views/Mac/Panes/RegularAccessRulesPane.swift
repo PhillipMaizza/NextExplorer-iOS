@@ -20,11 +20,12 @@ public struct RegularAccessRulesPane: View {
     @FocusState private var focusedRuleID: AccessRule.ID?
 
     private var errorMessage: String? {
-        store.errorMessage ?? store.pathError ?? store.phase.errorMessage
+        store.errorMessage ?? store.pathError
     }
 
     private var showsEmptyGuide: Bool {
         !store.isUnavailable && store.loaded != nil && store.drafts.isEmpty && errorMessage == nil
+            && store.phase.errorMessage == nil
     }
 
     public var body: some View {
@@ -48,6 +49,8 @@ public struct RegularAccessRulesPane: View {
                         }
                         if let errorMessage {
                             DSNote(errorMessage, kind: .error)
+                        } else if let failure = store.phase.errorMessage {
+                            DSNote(failure, kind: .error, actionTitle: L10n.Common.retry) { store.send(.onAppear) }
                         }
                     }
                 }

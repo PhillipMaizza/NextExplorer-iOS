@@ -193,8 +193,7 @@ struct FileInspector<More: View>: View {
         InspectorGroup {
             infoRows(metadata)
             matchRows
-            InspectorRow(L10n.FileInfo.rowModified, date(metadata.dateModified))
-            InspectorRow(L10n.FileInfo.rowCreated, date(metadata.dateCreated))
+            ForEach(metadata.knownDates, id: \.title) { InspectorRow($0.shortTitle, date($0.date)) }
         }
         if metadata.directory?.isTruncated == true {
             Text(L10n.FileInfo.partialScan).type(.caption(.regular), style: .secondary)

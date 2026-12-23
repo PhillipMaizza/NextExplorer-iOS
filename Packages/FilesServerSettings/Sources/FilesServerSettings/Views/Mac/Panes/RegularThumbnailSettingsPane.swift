@@ -18,21 +18,19 @@ public struct RegularThumbnailSettingsPane: View {
     }
 
     public var body: some View {
-        FormPage {
-            if store.form.isUnavailable {
-                DSNote(L10n.ThumbnailSettings.unavailable, kind: .info)
-            } else if store.form.isLoadingFirstTime {
-                DSSpinner(size: .small)
-                    .frame(maxWidth: .infinity)
-            } else {
-                settingsGroup
-                if let error = store.form.errorMessage ?? store.form.phase.errorMessage {
-                    DSNote(error, kind: .error)
-                }
+        RegularAdminPane(
+            isUnavailable: store.form.isUnavailable,
+            unavailableMessage: L10n.ThumbnailSettings.unavailable,
+            failureMessage: store.form.phase.errorMessage,
+            isLoadingFirstTime: store.form.isLoadingFirstTime,
+            onAppear: { store.send(.onAppear) }
+        ) {
+            settingsGroup
+            if let error = store.form.errorMessage {
+                DSNote(error, kind: .error)
             }
         }
         .disabled(store.form.isSaving)
-        .onAppear { store.send(.onAppear) }
     }
 
     private var settingsGroup: some View {

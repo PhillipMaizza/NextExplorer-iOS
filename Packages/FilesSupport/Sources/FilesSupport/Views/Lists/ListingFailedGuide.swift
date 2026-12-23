@@ -152,7 +152,10 @@ public struct ListingFailedGuide: View {
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
             Text(variant.body)
                 .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-                .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
+                .frame(
+                    maxWidth: isCard ? nil : Metrics.bodyMaxWidth,
+                    alignment: Alignment(horizontal: columnAlignment(isCard: isCard), vertical: .center)
+                )
             if variant.hasChecks {
                 checkList(isCard: isCard)
             }
