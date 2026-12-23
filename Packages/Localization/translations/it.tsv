@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	Salvato in Foto
 downloadQueue.savedToDevice	Salvato sul tuo dispositivo
 downloadQueue.photosAccessDenied	Consenti l’accesso a Foto in Impostazioni per salvare immagini e video.
 downloadQueue.photosSaveFailed	Impossibile aggiungere questo elemento a Foto.
+downloadQueue.failedGeneric	Impossibile scaricare questo file.
 downloadQueue.summary	%1$lld di %2$lld salvati
 tab.offline	Offline
 offline.sectionSavedEarlier	Salvati in precedenza
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	Il certificato di questo server è cambiato 
 login.trustCertificateTitle	Considerare attendibile questo server?
 login.trustCertificateMessage	“%1$@” presenta un certificato che il tuo dispositivo non può verificare. Continua solo se questa impronta corrisponde al tuo server:\n\n%2$@
 login.trustCertificateButton	Considera attendibile e continua
-login.sessionEndedNotice	La sessione è terminata, quindi i file offline su questo dispositivo sono stati rimossi. I tuoi file sul server sono al sicuro.
+login.sessionEndedNotice	La sessione è terminata, quindi i file offline su questo dispositivo sono stati rimossi.\nI tuoi file sul server sono al sicuro.
 login.forgotPasswordHint	L’hai dimenticata? L’amministratore del server può impostarne una nuova.
 login.lostCodesHint	Hai perso i codici? Chiedi all’amministratore del server di reimpostare l’autenticazione a due fattori.
 login.recoveryTitle	Inserisci un codice di recupero

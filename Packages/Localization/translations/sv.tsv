@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	Sparad i Bilder
 downloadQueue.savedToDevice	Sparad på din enhet
 downloadQueue.photosAccessDenied	Tillåt åtkomst till Bilder i Inställningar för att spara bilder och videor.
 downloadQueue.photosSaveFailed	Det gick inte att lägga till i Bilder.
+downloadQueue.failedGeneric	Det gick inte att ladda ned den här filen.
 downloadQueue.summary	%1$lld av %2$lld sparade
 tab.offline	Offline
 offline.sectionSavedEarlier	Sparat tidigare
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	Serverns certifikat har ändrats sedan du li
 login.trustCertificateTitle	Lita på den här servern?
 login.trustCertificateMessage	”%1$@” visar ett certifikat som din enhet inte kan verifiera. Fortsätt bara om fingeravtrycket stämmer med din server:\n\n%2$@
 login.trustCertificateButton	Lita på och fortsätt
-login.sessionEndedNotice	Din session avslutades, så offlinefilerna på den här enheten togs bort. Dina filer på servern är säkra.
+login.sessionEndedNotice	Din session avslutades, så offlinefilerna på den här enheten togs bort.\nDina filer på servern är säkra.
 login.forgotPasswordHint	Glömt det? Serverns administratör kan ange ett nytt.
 login.lostCodesHint	Tappat bort koderna? Be serverns administratör att återställa tvåfaktorsautentiseringen.
 login.recoveryTitle	Ange en återställningskod

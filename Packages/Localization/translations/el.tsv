@@ -1366,6 +1366,7 @@ downloadQueue.savedToPhotos	Αποθηκεύτηκε στις Φωτογραφί
 downloadQueue.savedToDevice	Αποθηκεύτηκε στη συσκευή σας
 downloadQueue.photosAccessDenied	Επιτρέψτε την πρόσβαση στις Φωτογραφίες από τις Ρυθμίσεις για να αποθηκεύετε εικόνες και βίντεο.
 downloadQueue.photosSaveFailed	Δεν ήταν δυνατή η προσθήκη στις Φωτογραφίες.
+downloadQueue.failedGeneric	Δεν ήταν δυνατή η λήψη αυτού του αρχείου.
 downloadQueue.summary	Αποθηκεύτηκαν %1$lld από %2$lld
 tab.offline	Εκτός σύνδεσης
 offline.sectionSavedEarlier	Αποθηκεύτηκαν παλαιότερα
@@ -1730,7 +1731,7 @@ login.errorServerCertificateChanged	Το πιστοποιητικό αυτού �
 login.trustCertificateTitle	Εμπιστοσύνη σε αυτόν τον διακομιστή;
 login.trustCertificateMessage	Το «%1$@» παρουσιάζει ένα πιστοποιητικό που η συσκευή σας δεν μπορεί να επαληθεύσει. Συνεχίστε μόνο αν αυτό το αποτύπωμα ταιριάζει με τον διακομιστή σας:\n\n%2$@
 login.trustCertificateButton	Εμπιστοσύνη και συνέχεια
-login.sessionEndedNotice	Η συνεδρία σας έληξε, οπότε τα αρχεία εκτός σύνδεσης σε αυτήν τη συσκευή αφαιρέθηκαν. Τα αρχεία σας στον διακομιστή είναι ασφαλή.
+login.sessionEndedNotice	Η συνεδρία σας έληξε, οπότε τα αρχεία εκτός σύνδεσης σε αυτήν τη συσκευή αφαιρέθηκαν.\nΤα αρχεία σας στον διακομιστή είναι ασφαλή.
 login.forgotPasswordHint	Τον ξεχάσατε; Ο διαχειριστής του διακομιστή σας μπορεί να ορίσει νέο.
 login.lostCodesHint	Χάσατε τους κωδικούς σας; Ζητήστε από τον διαχειριστή του διακομιστή σας να επαναφέρει τον έλεγχο ταυτότητας δύο βημάτων.
 login.recoveryTitle	Εισαγάγετε έναν κωδικό ανάκτησης

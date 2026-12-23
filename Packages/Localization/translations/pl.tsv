@@ -1417,6 +1417,7 @@ downloadQueue.savedToPhotos	Zapisano w Zdjęciach
 downloadQueue.savedToDevice	Zapisano na urządzeniu
 downloadQueue.photosAccessDenied	Zezwól na dostęp do Zdjęć w Ustawieniach, aby zapisywać obrazy i filmy.
 downloadQueue.photosSaveFailed	Nie udało się dodać tego do Zdjęć.
+downloadQueue.failedGeneric	Nie można pobrać tego pliku.
 downloadQueue.summary	Zapisano %1$lld z %2$lld
 tab.offline	Offline
 offline.sectionSavedEarlier	Zapisane wcześniej
@@ -1844,7 +1845,7 @@ login.errorServerCertificateChanged	Certyfikat tego serwera zmienił się od cza
 login.trustCertificateTitle	Zaufać temu serwerowi?
 login.trustCertificateMessage	„%1$@” przedstawia certyfikat, którego Twoje urządzenie nie może zweryfikować. Kontynuuj tylko wtedy, gdy ten odcisk pasuje do Twojego serwera:\n\n%2$@
 login.trustCertificateButton	Zaufaj i kontynuuj
-login.sessionEndedNotice	Twoja sesja się zakończyła, więc pliki offline na tym urządzeniu zostały usunięte. Twoje pliki na serwerze są bezpieczne.
+login.sessionEndedNotice	Twoja sesja się zakończyła, więc pliki offline na tym urządzeniu zostały usunięte.\nTwoje pliki na serwerze są bezpieczne.
 login.forgotPasswordHint	Nie pamiętasz? Administrator serwera może ustawić nowe.
 login.lostCodesHint	Nie masz już kodów? Poproś administratora serwera o zresetowanie uwierzytelniania dwuskładnikowego.
 login.recoveryTitle	Wprowadź kod odzyskiwania

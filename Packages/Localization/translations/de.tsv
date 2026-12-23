@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	In Fotos gesichert
 downloadQueue.savedToDevice	Auf deinem Gerät gesichert
 downloadQueue.photosAccessDenied	Erlaube in den Einstellungen den Zugriff auf Fotos, um Bilder und Videos zu sichern.
 downloadQueue.photosSaveFailed	Das konnte nicht zu Fotos hinzugefügt werden.
+downloadQueue.failedGeneric	Diese Datei konnte nicht heruntergeladen werden.
 downloadQueue.summary	%1$lld von %2$lld gespeichert
 tab.offline	Offline
 offline.sectionSavedEarlier	Früher gesichert
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	Das Zertifikat dieses Servers hat sich geän
 login.trustCertificateTitle	Diesem Server vertrauen?
 login.trustCertificateMessage	„%1$@“ zeigt ein Zertifikat, das dein Gerät nicht prüfen kann. Fahre nur fort, wenn dieser Fingerabdruck zu deinem Server passt:\n\n%2$@
 login.trustCertificateButton	Vertrauen und fortfahren
-login.sessionEndedNotice	Deine Sitzung ist abgelaufen, daher wurden die Offline-Dateien auf diesem Gerät entfernt. Deine Dateien auf dem Server sind sicher.
+login.sessionEndedNotice	Deine Sitzung ist abgelaufen, daher wurden die Offline-Dateien auf diesem Gerät entfernt.\nDeine Dateien auf dem Server sind sicher.
 login.forgotPasswordHint	Vergessen? Der Administrator deines Servers kann ein neues festlegen.
 login.lostCodesHint	Codes verloren? Bitte den Administrator deines Servers, die Zwei-Faktor-Authentifizierung zurückzusetzen.
 login.recoveryTitle	Wiederherstellungscode eingeben

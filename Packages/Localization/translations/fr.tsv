@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	Enregistré dans Photos
 downloadQueue.savedToDevice	Enregistré sur votre appareil
 downloadQueue.photosAccessDenied	Autorisez l’accès à Photos dans Réglages pour enregistrer des images et des vidéos.
 downloadQueue.photosSaveFailed	Impossible d’ajouter ceci à Photos.
+downloadQueue.failedGeneric	Impossible de télécharger ce fichier.
 downloadQueue.summary	%1$lld sur %2$lld enregistrés
 tab.offline	Hors ligne
 offline.sectionSavedEarlier	Enregistrés précédemment
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	Le certificat de ce serveur a changé depuis
 login.trustCertificateTitle	Faire confiance à ce serveur ?
 login.trustCertificateMessage	« %1$@ » présente un certificat que votre appareil ne peut pas vérifier. Ne continuez que si cette empreinte correspond à votre serveur :\n\n%2$@
 login.trustCertificateButton	Approuver et continuer
-login.sessionEndedNotice	Votre session a pris fin, les fichiers hors ligne de cet appareil ont donc été retirés. Vos fichiers sur le serveur sont intacts.
+login.sessionEndedNotice	Votre session a pris fin, les fichiers hors ligne de cet appareil ont donc été retirés.\nVos fichiers sur le serveur sont intacts.
 login.forgotPasswordHint	Oublié ? L’administrateur de votre serveur peut en définir un nouveau.
 login.lostCodesHint	Codes perdus ? Demandez à l’administrateur de votre serveur de réinitialiser l’authentification à deux facteurs.
 login.recoveryTitle	Saisir un code de récupération

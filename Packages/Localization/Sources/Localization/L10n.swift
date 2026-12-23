@@ -471,6 +471,7 @@ public enum L10n {
         public static var emptyHint: String { tr("downloadQueue.emptyHint") }  // "Files you download show up here with live progress."
         public static var emptyList: String { tr("downloadQueue.emptyList") }  // "No downloads in progress."
         public static var emptyTitle: String { tr("downloadQueue.emptyTitle") }  // "No downloads yet"
+        public static var failedGeneric: String { tr("downloadQueue.failedGeneric") }  // "Couldn't download this file."
         public static var navigationTitle: String { tr("downloadQueue.navigationTitle") }  // "Download queue"
         public static var notifyDone: String { tr("downloadQueue.notifyDone") }  // "Downloads finished"
         public static var photosAccessDenied: String { tr("downloadQueue.photosAccessDenied") }  // "Allow Photos access in Settings to save pictures and videos."

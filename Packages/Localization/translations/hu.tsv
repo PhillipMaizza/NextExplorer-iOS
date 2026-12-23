@@ -1366,6 +1366,7 @@ downloadQueue.savedToPhotos	Mentve a Fotókba
 downloadQueue.savedToDevice	Mentve az eszközre
 downloadQueue.photosAccessDenied	Engedélyezze a Fotók elérését a Beállításokban a képek és videók mentéséhez.
 downloadQueue.photosSaveFailed	Nem sikerült hozzáadni a Fotókhoz.
+downloadQueue.failedGeneric	Ezt a fájlt nem sikerült letölteni.
 downloadQueue.summary	%1$lld / %2$lld mentve
 tab.offline	Offline
 offline.sectionSavedEarlier	Korábban mentett
@@ -1730,7 +1731,7 @@ login.errorServerCertificateChanged	A kiszolgáló tanúsítványa megváltozott
 login.trustCertificateTitle	Megbízol ebben a kiszolgálóban?
 login.trustCertificateMessage	A(z) „%1$@” olyan tanúsítványt mutat, amelyet az eszköz nem tud ellenőrizni. Csak akkor folytassa, ha ez az ujjlenyomat megegyezik a kiszolgálójáéval:\n\n%2$@
 login.trustCertificateButton	Megbízom és folytatom
-login.sessionEndedNotice	A munkamenete véget ért, ezért az eszközön lévő offline fájlok törlődtek. A kiszolgálón lévő fájljai biztonságban vannak.
+login.sessionEndedNotice	A munkamenete véget ért, ezért az eszközön lévő offline fájlok törlődtek.\nA kiszolgálón lévő fájljai biztonságban vannak.
 login.forgotPasswordHint	Elfelejtette? A kiszolgáló rendszergazdája beállíthat egy újat.
 login.lostCodesHint	Elveszítette a kódjait? Kérje meg a kiszolgáló rendszergazdáját, hogy állítsa vissza a kétlépcsős azonosítást.
 login.recoveryTitle	Adjon meg egy helyreállítási kódot

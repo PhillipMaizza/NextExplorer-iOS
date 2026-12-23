@@ -53,6 +53,7 @@
                         onSelect: onSelect
                     ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
                         .padding(.horizontal, .space16)
+                    notes
                     content
                 }
                 .safeAreaInset(edge: .bottom) { bulkButtons }
@@ -100,6 +101,13 @@
             }
         }
 
+        private var notes: some View {
+            ForEach(rows.notes, id: \.self) { note in
+                DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
+                    .padding(.horizontal, .space16)
+            }
+        }
+
         @ViewBuilder
         private var content: some View {
             if rows.isEmpty {
@@ -118,6 +126,7 @@
                             Text(summary)
                                 .type(.body3(.regular), style: .secondary)
                                 .monospacedDigit()
+                                .frame(maxWidth: .infinity, alignment: .trailing)
                         }
                     }
                 }
@@ -191,7 +200,7 @@
         private func subtitle(_ row: TransferQueueRow) -> some View {
             switch row.status {
             case .waiting, .done, .failed, .blocked, .rejected:
-                if let text = row.phoneCaption {
+                if let text = row.shownCaption(in: selected) {
                     Text(text)
                         .type(.body3(.regular), style: textStyle(row.status))
                         .fixedSize(horizontal: false, vertical: true)
@@ -213,7 +222,7 @@
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
-            if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
+            if row.note == nil, case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
                 Button(title) { onRemedy(remedy) }
                     .buttonStyle(.ds(.secondary, size: .small))
                     .fixedSize()
@@ -293,6 +302,21 @@
             TransferQueueRow(id: UUID(), name: "itinerary.pdf", status: .waiting),
             TransferQueueRow(id: UUID(), name: SampleName.notesText, status: .done("Uploaded")),
             TransferQueueRow(id: UUID(), name: "movie.mkv", status: .failed("The connection was lost.")),
+        ])
+    }
+
+    #Preview("Blocked") {
+        queuePreview([
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.beachJPG,
+                status: .blocked(L10n.EmptyGuide.localNetworkBlocked, .openSettings)
+            ),
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.photos,
+                status: .blocked(L10n.Error.clientCertificateRejected, .fixCertificate)
+            ),
         ])
     }
 

@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	फ़ोटो में सहेजा गया
 downloadQueue.savedToDevice	आपके डिवाइस में सहेजा गया
 downloadQueue.photosAccessDenied	चित्र और वीडियो सहेजने के लिए सेटिंग में फ़ोटो की अनुमति दें।
 downloadQueue.photosSaveFailed	इसे फ़ोटो में जोड़ा नहीं जा सका।
+downloadQueue.failedGeneric	यह फ़ाइल डाउनलोड नहीं कर सके।
 downloadQueue.summary	%2$lld में से %1$lld सहेजे गए
 tab.offline	ऑफ़लाइन
 offline.sectionSavedEarlier	पहले सहेजे गए
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	आपके भरोसा करने �
 login.trustCertificateTitle	इस सर्वर पर भरोसा करें?
 login.trustCertificateMessage	“%1$@” ऐसा सर्टिफ़िकेट दिखाता है जिसे आपका डिवाइस सत्यापित नहीं कर सकता। केवल तभी आगे बढ़ें जब यह फ़िंगरप्रिंट आपके सर्वर से मेल खाए:\n\n%2$@
 login.trustCertificateButton	भरोसा करें और जारी रखें
-login.sessionEndedNotice	आपका सत्र समाप्त हो गया, इसलिए इस डिवाइस की ऑफ़लाइन फ़ाइलें हटा दी गईं। सर्वर पर आपकी फ़ाइलें सुरक्षित हैं।
+login.sessionEndedNotice	आपका सत्र समाप्त हो गया, इसलिए इस डिवाइस की ऑफ़लाइन फ़ाइलें हटा दी गईं।\nसर्वर पर आपकी फ़ाइलें सुरक्षित हैं।
 login.forgotPasswordHint	भूल गए? आपके सर्वर का व्यवस्थापक नया पासवर्ड सेट कर सकता है।
 login.lostCodesHint	कोड खो गए? अपने सर्वर के व्यवस्थापक से दो चरणीय प्रमाणीकरण रीसेट करने को कहें।
 login.recoveryTitle	पुनर्प्राप्ति कोड दर्ज करें

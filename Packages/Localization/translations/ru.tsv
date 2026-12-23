@@ -1417,6 +1417,7 @@ downloadQueue.savedToPhotos	Сохранено в Фото
 downloadQueue.savedToDevice	Сохранено на устройство
 downloadQueue.photosAccessDenied	Разрешите доступ к Фото в настройках, чтобы сохранять изображения и видео.
 downloadQueue.photosSaveFailed	Не удалось добавить это в Фото.
+downloadQueue.failedGeneric	Не удалось скачать этот файл.
 downloadQueue.summary	Сохранено %1$lld из %2$lld
 tab.offline	Офлайн
 offline.sectionSavedEarlier	Сохранено ранее
@@ -1844,7 +1845,7 @@ login.errorServerCertificateChanged	Сертификат этого сервер
 login.trustCertificateTitle	Доверять этому серверу?
 login.trustCertificateMessage	«%1$@» предъявляет сертификат, который ваше устройство не может проверить. Продолжайте, только если этот отпечаток совпадает с отпечатком вашего сервера:\n\n%2$@
 login.trustCertificateButton	Доверять и продолжить
-login.sessionEndedNotice	Ваш сеанс завершён, поэтому офлайн-файлы на этом устройстве удалены. Ваши файлы на сервере в безопасности.
+login.sessionEndedNotice	Ваш сеанс завершён, поэтому офлайн-файлы на этом устройстве удалены.\nВаши файлы на сервере в безопасности.
 login.forgotPasswordHint	Забыли пароль? Администратор сервера может задать новый.
 login.lostCodesHint	Потеряли коды? Попросите администратора сервера сбросить двухфакторную аутентификацию.
 login.recoveryTitle	Введите код восстановления

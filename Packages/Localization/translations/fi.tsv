@@ -1366,6 +1366,7 @@ downloadQueue.savedToPhotos	Tallennettu Kuviin
 downloadQueue.savedToDevice	Tallennettu laitteellesi
 downloadQueue.photosAccessDenied	Salli pääsy Kuviin Asetuksissa, jotta voit tallentaa kuvia ja videoita.
 downloadQueue.photosSaveFailed	Tätä ei voitu lisätä Kuviin.
+downloadQueue.failedGeneric	Tätä tiedostoa ei voitu ladata.
 downloadQueue.summary	%1$lld/%2$lld tallennettu
 tab.offline	Offline
 offline.sectionSavedEarlier	Aiemmin tallennetut
@@ -1730,7 +1731,7 @@ login.errorServerCertificateChanged	Tämän palvelimen varmenne on muuttunut sen
 login.trustCertificateTitle	Luotetaanko tähän palvelimeen?
 login.trustCertificateMessage	”%1$@” esittää varmenteen, jota laitteesi ei voi vahvistaa. Jatka vain, jos tämä sormenjälki vastaa palvelintasi:\n\n%2$@
 login.trustCertificateButton	Luota ja jatka
-login.sessionEndedNotice	Istuntosi päättyi, joten tämän laitteen offline-tiedostot poistettiin. Palvelimella olevat tiedostosi ovat turvassa.
+login.sessionEndedNotice	Istuntosi päättyi, joten tämän laitteen offline-tiedostot poistettiin.\nPalvelimella olevat tiedostosi ovat turvassa.
 login.forgotPasswordHint	Unohditko sen? Palvelimen ylläpitäjä voi asettaa uuden.
 login.lostCodesHint	Katosivatko koodit? Pyydä palvelimen ylläpitäjää nollaamaan kaksivaiheinen todennus.
 login.recoveryTitle	Anna palautuskoodi

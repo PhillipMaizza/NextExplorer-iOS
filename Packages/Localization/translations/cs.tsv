@@ -1411,6 +1411,7 @@ downloadQueue.savedToPhotos	Uloženo do Fotek
 downloadQueue.savedToDevice	Uloženo do zařízení
 downloadQueue.photosAccessDenied	Povolte v Nastavení přístup k Fotkám, abyste mohli ukládat obrázky a videa.
 downloadQueue.photosSaveFailed	Nepodařilo se přidat do Fotek.
+downloadQueue.failedGeneric	Tento soubor se nepodařilo stáhnout.
 downloadQueue.summary	Uloženo %1$lld z %2$lld
 tab.offline	Offline
 offline.sectionSavedEarlier	Uloženo dříve
@@ -1827,7 +1828,7 @@ login.errorServerCertificateChanged	Certifikát tohoto serveru se od chvíle, kd
 login.trustCertificateTitle	Důvěřovat tomuto serveru?
 login.trustCertificateMessage	„%1$@“ předkládá certifikát, který vaše zařízení nedokáže ověřit. Pokračujte, jen pokud tento otisk odpovídá vašemu serveru:\n\n%2$@
 login.trustCertificateButton	Důvěřovat a pokračovat
-login.sessionEndedNotice	Vaše relace skončila, proto byly offline soubory z tohoto zařízení odebrány. Vaše soubory na serveru jsou v bezpečí.
+login.sessionEndedNotice	Vaše relace skončila, proto byly offline soubory z tohoto zařízení odebrány.\nVaše soubory na serveru jsou v bezpečí.
 login.forgotPasswordHint	Zapomněli jste ho? Správce serveru může nastavit nové.
 login.lostCodesHint	Ztratili jste kódy? Požádejte správce serveru o resetování dvoufázového ověření.
 login.recoveryTitle	Zadejte kód pro obnovení

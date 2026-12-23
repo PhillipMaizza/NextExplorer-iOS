@@ -85032,6 +85032,191 @@
         }
       }
     },
+    "downloadQueue.failedGeneric": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't download this file."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تنزيل هذا الملف."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tento soubor se nepodařilo stáhnout."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filen kunne ikke downloades."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Datei konnte nicht heruntergeladen werden."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Δεν ήταν δυνατή η λήψη αυτού του αρχείου."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo descargar este archivo."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tätä tiedostoa ei voitu ladata."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de télécharger ce fichier."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן היה להוריד את הקובץ הזה."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "यह फ़ाइल डाउनलोड नहीं कर सके।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezt a fájlt nem sikerült letölteni."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidak dapat mengunduh file ini."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossibile scaricare questo file."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このファイルをダウンロードできませんでした。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 파일을 다운로드할 수 없습니다."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunne ikke laste ned denne filen."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kan dit bestand niet downloaden."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nie można pobrać tego pliku."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível descarregar este ficheiro."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível baixar este arquivo."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nu s-a putut descărca acest fișier."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось скачать этот файл."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Det gick inte att ladda ned den här filen."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ไม่สามารถดาวน์โหลดไฟล์นี้ได้"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya indirilemedi."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не вдалося завантажити цей файл."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể tải tệp này xuống."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法下载此文件。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法下載此檔案。"
+          }
+        }
+      }
+    },
     "downloadQueue.navigationTitle": {
       "extractionState": "manual",
       "localizations": {
@@ -149112,181 +149297,181 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your session ended, so the offline files on this device were removed. Your files on the server are safe."
+            "value": "Your session ended, so the offline files on this device were removed.\nYour files on the server are safe."
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "انتهت جلستك، لذا أُزيلت الملفات المتاحة دون اتصال من هذا الجهاز. ملفاتك على الخادم بأمان."
+            "value": "انتهت جلستك، لذا أُزيلت الملفات المتاحة دون اتصال من هذا الجهاز.\nملفاتك على الخادم بأمان."
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vaše relace skončila, proto byly offline soubory z tohoto zařízení odebrány. Vaše soubory na serveru jsou v bezpečí."
+            "value": "Vaše relace skončila, proto byly offline soubory z tohoto zařízení odebrány.\nVaše soubory na serveru jsou v bezpečí."
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din session er afsluttet, så offlinefilerne på denne enhed er fjernet. Dine filer på serveren er i sikkerhed."
+            "value": "Din session er afsluttet, så offlinefilerne på denne enhed er fjernet.\nDine filer på serveren er i sikkerhed."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deine Sitzung ist abgelaufen, daher wurden die Offline-Dateien auf diesem Gerät entfernt. Deine Dateien auf dem Server sind sicher."
+            "value": "Deine Sitzung ist abgelaufen, daher wurden die Offline-Dateien auf diesem Gerät entfernt.\nDeine Dateien auf dem Server sind sicher."
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Η συνεδρία σας έληξε, οπότε τα αρχεία εκτός σύνδεσης σε αυτήν τη συσκευή αφαιρέθηκαν. Τα αρχεία σας στον διακομιστή είναι ασφαλή."
+            "value": "Η συνεδρία σας έληξε, οπότε τα αρχεία εκτός σύνδεσης σε αυτήν τη συσκευή αφαιρέθηκαν.\nΤα αρχεία σας στον διακομιστή είναι ασφαλή."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tu sesión terminó, así que se quitaron los archivos sin conexión de este dispositivo. Tus archivos en el servidor están a salvo."
+            "value": "Tu sesión terminó, así que se quitaron los archivos sin conexión de este dispositivo.\nTus archivos en el servidor están a salvo."
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Istuntosi päättyi, joten tämän laitteen offline-tiedostot poistettiin. Palvelimella olevat tiedostosi ovat turvassa."
+            "value": "Istuntosi päättyi, joten tämän laitteen offline-tiedostot poistettiin.\nPalvelimella olevat tiedostosi ovat turvassa."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Votre session a pris fin, les fichiers hors ligne de cet appareil ont donc été retirés. Vos fichiers sur le serveur sont intacts."
+            "value": "Votre session a pris fin, les fichiers hors ligne de cet appareil ont donc été retirés.\nVos fichiers sur le serveur sont intacts."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הסשן שלכם הסתיים, ולכן הקבצים הלא מקוונים במכשיר הזה הוסרו. הקבצים שלכם בשרת בטוחים."
+            "value": "הסשן שלכם הסתיים, ולכן הקבצים הלא מקוונים במכשיר הזה הוסרו.\nהקבצים שלכם בשרת בטוחים."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "आपका सत्र समाप्त हो गया, इसलिए इस डिवाइस की ऑफ़लाइन फ़ाइलें हटा दी गईं। सर्वर पर आपकी फ़ाइलें सुरक्षित हैं।"
+            "value": "आपका सत्र समाप्त हो गया, इसलिए इस डिवाइस की ऑफ़लाइन फ़ाइलें हटा दी गईं।\nसर्वर पर आपकी फ़ाइलें सुरक्षित हैं।"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "A munkamenete véget ért, ezért az eszközön lévő offline fájlok törlődtek. A kiszolgálón lévő fájljai biztonságban vannak."
+            "value": "A munkamenete véget ért, ezért az eszközön lévő offline fájlok törlődtek.\nA kiszolgálón lévő fájljai biztonságban vannak."
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesi Anda berakhir, jadi file offline di perangkat ini dihapus. File Anda di server aman."
+            "value": "Sesi Anda berakhir, jadi file offline di perangkat ini dihapus.\nFile Anda di server aman."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "La sessione è terminata, quindi i file offline su questo dispositivo sono stati rimossi. I tuoi file sul server sono al sicuro."
+            "value": "La sessione è terminata, quindi i file offline su questo dispositivo sono stati rimossi.\nI tuoi file sul server sono al sicuro."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "セッションが終了したため、このデバイスのオフラインファイルは削除されました。サーバ上のファイルは安全です。"
+            "value": "セッションが終了したため、このデバイスのオフラインファイルは削除されました。\nサーバ上のファイルは安全です。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "세션이 종료되어 이 기기의 오프라인 파일이 제거되었습니다. 서버의 파일은 안전합니다."
+            "value": "세션이 종료되어 이 기기의 오프라인 파일이 제거되었습니다.\n서버의 파일은 안전합니다."
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Økten din er avsluttet, så de frakoblede filene på denne enheten ble fjernet. Filene dine på serveren er trygge."
+            "value": "Økten din er avsluttet, så de frakoblede filene på denne enheten ble fjernet.\nFilene dine på serveren er trygge."
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Je sessie is beëindigd, dus de offlinebestanden op dit apparaat zijn verwijderd. Je bestanden op de server zijn veilig."
+            "value": "Je sessie is beëindigd, dus de offlinebestanden op dit apparaat zijn verwijderd.\nJe bestanden op de server zijn veilig."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Twoja sesja się zakończyła, więc pliki offline na tym urządzeniu zostały usunięte. Twoje pliki na serwerze są bezpieczne."
+            "value": "Twoja sesja się zakończyła, więc pliki offline na tym urządzeniu zostały usunięte.\nTwoje pliki na serwerze są bezpieczne."
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "A sua sessão terminou, por isso os ficheiros offline deste dispositivo foram removidos. Os seus ficheiros no servidor estão seguros."
+            "value": "A sua sessão terminou, por isso os ficheiros offline deste dispositivo foram removidos.\nOs seus ficheiros no servidor estão seguros."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sua sessão terminou, então os arquivos offline deste dispositivo foram removidos. Seus arquivos no servidor estão seguros."
+            "value": "Sua sessão terminou, então os arquivos offline deste dispositivo foram removidos.\nSeus arquivos no servidor estão seguros."
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesiunea ta s-a încheiat, așa că fișierele offline de pe acest dispozitiv au fost eliminate. Fișierele tale de pe server sunt în siguranță."
+            "value": "Sesiunea ta s-a încheiat, așa că fișierele offline de pe acest dispozitiv au fost eliminate.\nFișierele tale de pe server sunt în siguranță."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш сеанс завершён, поэтому офлайн-файлы на этом устройстве удалены. Ваши файлы на сервере в безопасности."
+            "value": "Ваш сеанс завершён, поэтому офлайн-файлы на этом устройстве удалены.\nВаши файлы на сервере в безопасности."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Din session avslutades, så offlinefilerna på den här enheten togs bort. Dina filer på servern är säkra."
+            "value": "Din session avslutades, så offlinefilerna på den här enheten togs bort.\nDina filer på servern är säkra."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เซสชันของคุณสิ้นสุดแล้ว ไฟล์ออฟไลน์บนอุปกรณ์นี้จึงถูกนำออก ไฟล์ของคุณบนเซิร์ฟเวอร์ปลอดภัย"
+            "value": "เซสชันของคุณสิ้นสุดแล้ว ไฟล์ออฟไลน์บนอุปกรณ์นี้จึงถูกนำออก\nไฟล์ของคุณบนเซิร์ฟเวอร์ปลอดภัย"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oturumunuz sona erdiği için bu cihazdaki çevrimdışı dosyalar kaldırıldı. Sunucudaki dosyalarınız güvende."
+            "value": "Oturumunuz sona erdiği için bu cihazdaki çevrimdışı dosyalar kaldırıldı.\nSunucudaki dosyalarınız güvende."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ваш сеанс завершено, тому офлайн-файли на цьому пристрої видалено. Ваші файли на сервері в безпеці."
+            "value": "Ваш сеанс завершено, тому офлайн-файли на цьому пристрої видалено.\nВаші файли на сервері в безпеці."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phiên của bạn đã kết thúc nên các tệp ngoại tuyến trên thiết bị này đã bị xóa. Các tệp của bạn trên máy chủ vẫn an toàn."
+            "value": "Phiên của bạn đã kết thúc nên các tệp ngoại tuyến trên thiết bị này đã bị xóa.\nCác tệp của bạn trên máy chủ vẫn an toàn."
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的会话已结束，因此此设备上的离线文件已移除。服务器上的文件是安全的。"
+            "value": "你的会话已结束，因此此设备上的离线文件已移除。\n服务器上的文件是安全的。"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "你的工作階段已結束，因此已移除此裝置上的離線檔案。伺服器上的檔案安全無虞。"
+            "value": "你的工作階段已結束，因此已移除此裝置上的離線檔案。\n伺服器上的檔案安全無虞。"
           }
         }
       }

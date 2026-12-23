@@ -1343,6 +1343,7 @@ downloadQueue.savedToPhotos	Disimpan ke Foto
 downloadQueue.savedToDevice	Disimpan ke perangkat Anda
 downloadQueue.photosAccessDenied	Izinkan akses ke Foto di Pengaturan untuk menyimpan gambar dan video.
 downloadQueue.photosSaveFailed	Tidak dapat menambahkan ini ke Foto.
+downloadQueue.failedGeneric	Tidak dapat mengunduh file ini.
 downloadQueue.summary	%1$lld dari %2$lld disimpan
 tab.offline	Offline
 offline.sectionSavedEarlier	Disimpan sebelumnya
@@ -1681,7 +1682,7 @@ login.errorServerCertificateChanged	Sertifikat server ini berubah sejak Anda mem
 login.trustCertificateTitle	Percayai Server Ini?
 login.trustCertificateMessage	“%1$@” menunjukkan sertifikat yang tidak dapat diverifikasi oleh perangkat Anda. Lanjutkan hanya jika sidik jari ini cocok dengan server Anda:\n\n%2$@
 login.trustCertificateButton	Percayai dan Lanjutkan
-login.sessionEndedNotice	Sesi Anda berakhir, jadi file offline di perangkat ini dihapus. File Anda di server aman.
+login.sessionEndedNotice	Sesi Anda berakhir, jadi file offline di perangkat ini dihapus.\nFile Anda di server aman.
 login.forgotPasswordHint	Lupa? Administrator server Anda dapat menetapkan yang baru.
 login.lostCodesHint	Kode Anda hilang? Minta administrator server mereset autentikasi dua faktor.
 login.recoveryTitle	Masukkan kode pemulihan

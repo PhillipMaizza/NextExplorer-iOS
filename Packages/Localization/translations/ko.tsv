@@ -1348,6 +1348,7 @@ downloadQueue.savedToPhotos	사진에 저장됨
 downloadQueue.savedToDevice	기기에 저장됨
 downloadQueue.photosAccessDenied	이미지와 비디오를 저장하려면 설정에서 사진 접근을 허용하세요.
 downloadQueue.photosSaveFailed	사진에 추가하지 못했습니다.
+downloadQueue.failedGeneric	이 파일을 다운로드할 수 없습니다.
 downloadQueue.summary	%2$lld개 중 %1$lld개 저장됨
 tab.offline	오프라인
 offline.sectionSavedEarlier	이전에 저장됨
@@ -1697,7 +1698,7 @@ login.errorServerCertificateChanged	신뢰한 이후 이 서버의 인증서가 
 login.trustCertificateTitle	이 서버를 신뢰하시겠습니까?
 login.trustCertificateMessage	‘%1$@’에서 기기가 확인할 수 없는 인증서를 제시합니다. 이 지문이 서버와 일치하는 경우에만 계속하세요.\n\n%2$@
 login.trustCertificateButton	신뢰하고 계속
-login.sessionEndedNotice	세션이 종료되어 이 기기의 오프라인 파일이 제거되었습니다. 서버의 파일은 안전합니다.
+login.sessionEndedNotice	세션이 종료되어 이 기기의 오프라인 파일이 제거되었습니다.\n서버의 파일은 안전합니다.
 login.forgotPasswordHint	잊으셨나요? 서버 관리자가 새 암호를 설정할 수 있습니다.
 login.lostCodesHint	코드를 잃어버리셨나요? 서버 관리자에게 2단계 인증 재설정을 요청하세요.
 login.recoveryTitle	복구 코드 입력

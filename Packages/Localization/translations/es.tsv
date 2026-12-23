@@ -1371,6 +1371,7 @@ downloadQueue.savedToPhotos	Guardado en Fotos
 downloadQueue.savedToDevice	Guardado en tu dispositivo
 downloadQueue.photosAccessDenied	Permite el acceso a Fotos en Ajustes para guardar imágenes y vídeos.
 downloadQueue.photosSaveFailed	No se pudo añadir a Fotos.
+downloadQueue.failedGeneric	No se pudo descargar este archivo.
 downloadQueue.summary	%1$lld de %2$lld guardados
 tab.offline	Sin conexión
 offline.sectionSavedEarlier	Guardado antes
@@ -1746,7 +1747,7 @@ login.errorServerCertificateChanged	El certificado de este servidor ha cambiado 
 login.trustCertificateTitle	¿Confiar en este servidor?
 login.trustCertificateMessage	“%1$@” presenta un certificado que tu dispositivo no puede verificar. Continúa solo si esta huella coincide con tu servidor:\n\n%2$@
 login.trustCertificateButton	Confiar y continuar
-login.sessionEndedNotice	Tu sesión terminó, así que se quitaron los archivos sin conexión de este dispositivo. Tus archivos en el servidor están a salvo.
+login.sessionEndedNotice	Tu sesión terminó, así que se quitaron los archivos sin conexión de este dispositivo.\nTus archivos en el servidor están a salvo.
 login.forgotPasswordHint	¿La has olvidado? El administrador de tu servidor puede establecer una nueva.
 login.lostCodesHint	¿Has perdido tus códigos? Pide al administrador de tu servidor que restablezca la autenticación en dos pasos.
 login.recoveryTitle	Introduce un código de recuperación

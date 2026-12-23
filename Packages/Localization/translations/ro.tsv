@@ -1394,6 +1394,7 @@ downloadQueue.savedToPhotos	Salvat în Fotografii
 downloadQueue.savedToDevice	Salvat pe dispozitivul tău
 downloadQueue.photosAccessDenied	Permite accesul la Fotografii în Setări pentru a salva imagini și videoclipuri.
 downloadQueue.photosSaveFailed	Nu s-a putut adăuga în Fotografii.
+downloadQueue.failedGeneric	Nu s-a putut descărca acest fișier.
 downloadQueue.summary	%1$lld din %2$lld salvate
 tab.offline	Offline
 offline.sectionSavedEarlier	Salvate anterior
@@ -1795,7 +1796,7 @@ login.errorServerCertificateChanged	Certificatul acestui server s-a schimbat de 
 login.trustCertificateTitle	Ai încredere în acest server?
 login.trustCertificateMessage	„%1$@” prezintă un certificat pe care dispozitivul tău nu îl poate verifica. Continuă doar dacă această amprentă corespunde serverului tău:\n\n%2$@
 login.trustCertificateButton	Am încredere și continui
-login.sessionEndedNotice	Sesiunea ta s-a încheiat, așa că fișierele offline de pe acest dispozitiv au fost eliminate. Fișierele tale de pe server sunt în siguranță.
+login.sessionEndedNotice	Sesiunea ta s-a încheiat, așa că fișierele offline de pe acest dispozitiv au fost eliminate.\nFișierele tale de pe server sunt în siguranță.
 login.forgotPasswordHint	Ai uitat-o? Administratorul serverului poate seta una nouă.
 login.lostCodesHint	Ți-ai pierdut codurile? Cere-i administratorului serverului să reseteze autentificarea în doi pași.
 login.recoveryTitle	Introdu un cod de recuperare

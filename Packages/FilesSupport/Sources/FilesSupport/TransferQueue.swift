@@ -24,6 +24,13 @@ public enum TransferQueue: String, CaseIterable, Equatable, Sendable, Identifiab
         }
     }
 
+    public var failedText: String {
+        switch self {
+        case .uploads: L10n.Uploads.failedGeneric
+        case .downloads: L10n.DownloadQueue.failedGeneric
+        }
+    }
+
     public func finishedToast(
         _ title: String,
         clear: @escaping () -> Void,

@@ -1388,6 +1388,7 @@ downloadQueue.savedToPhotos	נשמר בתמונות
 downloadQueue.savedToDevice	נשמר במכשיר שלך
 downloadQueue.photosAccessDenied	אפשרו גישה לתמונות בהגדרות כדי לשמור תמונות וסרטונים.
 downloadQueue.photosSaveFailed	לא ניתן היה להוסיף לתמונות.
+downloadQueue.failedGeneric	לא ניתן היה להוריד את הקובץ הזה.
 downloadQueue.summary	נשמרו %1$lld מתוך %2$lld
 tab.offline	לא מקוון
 offline.sectionSavedEarlier	נשמרו קודם
@@ -1778,7 +1779,7 @@ login.errorServerCertificateChanged	האישור של השרת הזה השתנה
 login.trustCertificateTitle	לסמוך על השרת הזה?
 login.trustCertificateMessage	״%1$@״ מציג אישור שהמכשיר שלכם לא יכול לאמת. המשיכו רק אם טביעת האצבע הזאת תואמת לשרת שלכם:\n\n%2$@
 login.trustCertificateButton	סמוך והמשך
-login.sessionEndedNotice	הסשן שלכם הסתיים, ולכן הקבצים הלא מקוונים במכשיר הזה הוסרו. הקבצים שלכם בשרת בטוחים.
+login.sessionEndedNotice	הסשן שלכם הסתיים, ולכן הקבצים הלא מקוונים במכשיר הזה הוסרו.\nהקבצים שלכם בשרת בטוחים.
 login.forgotPasswordHint	שכחתם? מנהל המערכת של השרת יכול להגדיר סיסמה חדשה.
 login.lostCodesHint	איבדתם את הקודים? בקשו ממנהל המערכת של השרת לאפס את האימות הדו־שלבי.
 login.recoveryTitle	הזנת קוד שחזור
