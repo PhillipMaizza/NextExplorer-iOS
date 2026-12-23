@@ -35,6 +35,10 @@ public enum AuthClientError: Error, Equatable, Sendable {
 }
 
 public extension AuthClientError {
+    var isUnreachable: Bool {
+        if case .network = self { true } else { false }
+    }
+
     var isSessionRejection: Bool {
         switch self {
         case .sessionExpired, .sessionCookieMissing, .invalidCredentials,
