@@ -63,6 +63,8 @@ public struct APITokensFeature {
         var rename: Rename?
         var tokenPendingRevoke: APIToken?
         var openTokenID: APIToken.ID?
+        var openTokenName = ""
+        var nameBeingSaved: Rename?
 
         var openToken: APIToken? {
             tokens.first { $0.id == openTokenID }
@@ -94,9 +96,11 @@ public struct APITokensFeature {
         }
 
         var createNameError: String? {
-            APITokensFeature.fitsLimit(name: createName)
-                ? nil
-                : L10n.ApiTokens.nameTooLong(APITokenLimits.maxNameLength)
+            APITokensFeature.lengthError(name: createName)
+        }
+
+        var openTokenNameError: String? {
+            APITokensFeature.lengthError(name: openTokenName)
         }
 
         var createName: String {
@@ -163,14 +167,6 @@ public struct APITokensFeature {
     }
 
     init() {}
-
-    static func fitsLimit(name: String) -> Bool {
-        name.trimmed.utf16.count <= APITokenLimits.maxNameLength
-    }
-
-    static func isValid(name: String) -> Bool {
-        !name.trimmed.isEmpty && fitsLimit(name: name)
-    }
 
     public var body: some ReducerOf<Self> {
         BindingReducer()
@@ -260,12 +256,18 @@ public struct APITokensFeature {
 
             case let .tokenTapped(token):
                 state.openTokenID = token.id
+                state.openTokenName = token.name
                 return .none
 
             case .tokenClosed:
+                let token = state.openToken
+                let name = state.openTokenName.trimmed
                 state.openTokenID = nil
                 state.errorMessage = nil
-                return .none
+                guard let token, name != token.name, Self.isValid(name: name), !state.isWorking else { return .none }
+                let rename = Rename(id: token.id, name: name)
+                state.nameBeingSaved = rename
+                return save(rename, state: &state)
 
             case let .renameButtonTapped(token):
                 guard !state.isWorking else { return .none }
@@ -280,23 +282,12 @@ public struct APITokensFeature {
 
             case .renameSubmitted:
                 guard let rename = state.rename, state.isRenameEnabled else { return .none }
-                state.isWorking = true
-                state.errorMessage = nil
-                let serverURL = state.serverURL
-                let name = rename.name.trimmed
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(.renameResponse(apiResult { try await filesClient.renameAPIToken(
-                        serverURL,
-                        rename.id,
-                        name
-                    ) }))
-                }
-                .cancellable(id: CancelID.action, cancelInFlight: true)
+                return save(rename, state: &state)
 
             case let .renameResponse(.success(token)):
                 state.isWorking = false
                 state.rename = nil
+                state.nameBeingSaved = nil
                 if let index = state.tokens.firstIndex(where: { $0.id == token.id }) {
                     state.tokens[index] = token
                 }
@@ -306,6 +297,11 @@ public struct APITokensFeature {
                 state.isWorking = false
                 state.rename = nil
                 state.errorMessage = error.userMessage
+                if let unsaved = state.nameBeingSaved, state.openTokenID == nil {
+                    state.openTokenID = unsaved.id
+                    state.openTokenName = unsaved.name
+                }
+                state.nameBeingSaved = nil
                 return .none
 
             case let .revokeButtonTapped(token):
@@ -348,5 +344,33 @@ public struct APITokensFeature {
                 return .none
             }
         }
+    }
+}
+
+extension APITokensFeature {
+    static func fitsLimit(name: String) -> Bool {
+        name.trimmed.utf16.count <= APITokenLimits.maxNameLength
+    }
+
+    static func lengthError(name: String) -> String? {
+        fitsLimit(name: name) ? nil : L10n.ApiTokens.nameTooLong(APITokenLimits.maxNameLength)
+    }
+
+    static func isValid(name: String) -> Bool {
+        !name.trimmed.isEmpty && fitsLimit(name: name)
+    }
+
+    private func save(_ rename: Rename, state: inout State) -> Effect<Action> {
+        state.isWorking = true
+        state.errorMessage = nil
+        let serverURL = state.serverURL
+        let name = rename.name.trimmed
+        let filesClient = filesClient
+        return .run { send in
+            try await send(.renameResponse(apiResult {
+                try await filesClient.renameAPIToken(serverURL, rename.id, name)
+            }))
+        }
+        .cancellable(id: CancelID.action, cancelInFlight: true)
     }
 }

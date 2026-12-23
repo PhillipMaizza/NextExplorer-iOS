@@ -31,27 +31,16 @@ struct APITokensPresentations: ViewModifier {
                 APITokenDetails(
                     token: token,
                     now: store.now,
+                    name: $store.openTokenName,
+                    nameError: store.openTokenNameError,
                     errorMessage: store.errorMessage,
                     isWorking: store.isWorking,
-                    onRename: { store.send(.renameButtonTapped(token)) },
                     onRevoke: { store.send(.revokeButtonTapped(token)) },
                     onClose: { store.send(.tokenClosed) }
                 )
-                .modifier(APITokenChanges(store: store))
-            }
-    }
-}
-
-struct APITokenChanges: ViewModifier {
-    @Bindable var store: StoreOf<APITokensFeature>
-
-    func body(content: Content) -> some View {
-        content
-            .dsSheet(isPresented: .shown(store.rename != nil, onDismiss: { store.send(.renameCancelled) })) {
-                APITokenRenameSheet(store: store)
-            }
-            .dsAlert(isPresented: .shown(store.tokenPendingRevoke != nil)) {
-                revokeSheet
+                .dsAlert(isPresented: .shown(store.tokenPendingRevoke != nil)) {
+                    revokeSheet
+                }
             }
     }
 

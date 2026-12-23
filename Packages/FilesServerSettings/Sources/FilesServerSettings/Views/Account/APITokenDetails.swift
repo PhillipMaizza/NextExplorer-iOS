@@ -6,9 +6,10 @@ import SwiftUI
 struct APITokenDetails: View {
     let token: APIToken
     let now: Date
+    @Binding var name: String
+    let nameError: String?
     let errorMessage: String?
     let isWorking: Bool
-    let onRename: () -> Void
     let onRevoke: () -> Void
     let onClose: () -> Void
 
@@ -17,10 +18,11 @@ struct APITokenDetails: View {
             VStack(alignment: .leading, spacing: .space16) {
                 DSSheetHeader(
                     icon: IconKit.key,
-                    title: token.name,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onClose
                 )
+                DSTextField(L10n.ApiTokens.fieldName, text: $name, prompt: Text(token.name), error: nameError)
+                    .submitLabel(.done)
                 if let errorMessage {
                     DSNote(errorMessage, kind: .error)
                 }
@@ -42,13 +44,8 @@ struct APITokenDetails: View {
             .padding(.space24)
         } footer: {
             DSSheetFooter {
-                VStack(spacing: .space8) {
-                    Button(L10n.ApiTokens.renameAction, action: onRename)
-                        .buttonStyle(.ds(.secondary, width: .full))
-                        .disabled(isWorking)
-                    Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
-                        .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking))
-                }
+                Button(L10n.ApiTokens.revokeAction, role: .destructive, action: onRevoke)
+                    .buttonStyle(.ds(.secondary, width: .full, isLoading: isWorking))
             }
         }
     }
@@ -71,9 +68,10 @@ struct APITokenDetails: View {
     APITokenDetails(
         token: APIToken(id: "t1", name: "backup script", scope: .read, createdAt: "2026-11-01T07:00:00.000Z"),
         now: Date(timeIntervalSince1970: 1_797_000_000),
+        name: .constant("backup script"),
+        nameError: nil,
         errorMessage: nil,
         isWorking: false,
-        onRename: {},
         onRevoke: {},
         onClose: {}
     )
@@ -89,9 +87,10 @@ struct APITokenDetails: View {
             expiresAt: "2025-06-01T00:00:00.000Z"
         ),
         now: Date(timeIntervalSince1970: 1_797_000_000),
+        name: .constant("old test"),
+        nameError: nil,
         errorMessage: "Couldn't reach the server.",
         isWorking: false,
-        onRename: {},
         onRevoke: {},
         onClose: {}
     )
