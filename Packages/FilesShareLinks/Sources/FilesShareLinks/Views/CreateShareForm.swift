@@ -38,13 +38,13 @@
 
         private var labelSection: some View {
             Section {
-                DSTextField(
+                TextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
                     prompt: Text(verbatim: store.itemName).foregroundStyle(Color.tertiaryText)
                 )
-                .environment(\.hasOuterFieldLabel, true)
-                .clearRow()
+                .type(.body2(.regular))
+                .tint(Color.accent)
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.createButtonTapped) }
                 .submitLabel(.done)

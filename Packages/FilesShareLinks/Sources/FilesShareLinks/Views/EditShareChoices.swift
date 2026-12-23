@@ -16,9 +16,9 @@
         /// The list's own side inset, so glyphs line up with the lock and the People row below.
         static let rowSideInset: CGFloat = .space16 + .space4
         static let rowInsets = EdgeInsets(
-            top: .space12,
+            top: .space16,
             leading: rowSideInset,
-            bottom: .space12,
+            bottom: .space16,
             trailing: rowSideInset
         )
     }
@@ -64,8 +64,6 @@
         }
     }
 
-    /// A described option as a list row: glyph, title and check on one line, what it means
-    /// underneath, lined up with the title.
     private struct EditShareChoiceRow: View {
         let title: String
         let hint: String
@@ -75,23 +73,19 @@
 
         var body: some View {
             Button(action: action) {
-                VStack(alignment: .leading, spacing: .space2) {
-                    HStack(spacing: Constants.rowSpacing) {
-                        icon
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
-                            .foregroundStyle(Color.tertiaryDS)
+                HStack(spacing: Constants.rowSpacing) {
+                    icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: Constants.glyphColumn, height: Constants.glyphHeight)
+                        .foregroundStyle(Color.tertiaryDS)
+                    VStack(alignment: .leading, spacing: .space2) {
                         Text(title).type(.body2(.semibold), style: .primaryOnSurface)
-                        Spacer(minLength: .space8)
-                        EditShareCheck(isSelected: isSelected)
+                        Text(hint).type(.body3(.regular), style: .secondary)
                     }
-                    Text(hint)
-                        .type(.body3(.regular), style: .secondary)
-                        .padding(.leading, Constants.textIndent)
-                        .padding(.trailing, Constants.indicatorSize + Constants.rowSpacing)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    EditShareCheck(isSelected: isSelected)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())

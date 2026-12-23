@@ -17,6 +17,8 @@ private enum Constants {
     static let compactIconSize: CGFloat = .iconSmall
     static let compactItemWidth: CGFloat = .size64
     static let dimmedOpacity: Double = .opacityDim
+    static let edgeShadowWidth: CGFloat = .size16
+    static let edgeSlack: CGFloat = 1
 }
 
 /// The filter row above the Shared list: All, Anyone, then each person with the number of
@@ -28,6 +30,9 @@ struct SharedPeopleRail: View {
     let onSelect: (SharedFeature.Filter) -> Void
     /// Smaller circles for the Mac strip above the table.
     var isCompact = false
+
+    @Environment(\.layoutDirection) private var layoutDirection
+    @State private var hasMoreAhead = false
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -44,6 +49,21 @@ struct SharedPeopleRail: View {
             .padding(.horizontal, .space16)
         }
         .scrollClipDisabled(!isCompact)
+        .onScrollGeometryChange(for: Bool.self) { [layoutDirection] geometry in
+            layoutDirection == .rightToLeft
+                ? geometry.visibleRect.minX > Constants.edgeSlack
+                : geometry.visibleRect.maxX < geometry.contentSize.width - Constants.edgeSlack
+        } action: { _, isMoreAhead in
+            hasMoreAhead = isMoreAhead
+        }
+        .overlay(alignment: .trailing) {
+            LinearGradient(colors: [.clear, .black.opacity(.opacityWash)], startPoint: .leading, endPoint: .trailing)
+                .frame(width: Constants.edgeShadowWidth)
+                .padding(.vertical, isCompact ? .zero : -.space12)
+                .opacity(hasMoreAhead ? 1 : 0)
+                .animation(DSMotion.quickFade, value: hasMoreAhead)
+                .allowsHitTesting(false)
+        }
         .scrollStartOnResize()
     }
 
