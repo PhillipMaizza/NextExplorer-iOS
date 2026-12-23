@@ -54,8 +54,12 @@
                         closeAccessibilityLabel: L10n.Common.close,
                         onClose: onClose
                     ) {
-                        FileTypeIcon(kind: TrashRowText.kind(item.name, isDirectory: item.isDirectory))
-                            .frame(width: EmptyGuideTile.cardSize, height: EmptyGuideTile.cardSize)
+                        if item.isDirectory {
+                            FolderTile(size: EmptyGuideTile.cardSize)
+                        } else {
+                            FileTypeIcon(kind: item.name.fileKind)
+                                .frame(width: EmptyGuideTile.cardSize, height: EmptyGuideTile.cardSize)
+                        }
                     }
                     if !item.isAvailable {
                         DSNote(L10n.Trash.unavailableNote, kind: .warning)
