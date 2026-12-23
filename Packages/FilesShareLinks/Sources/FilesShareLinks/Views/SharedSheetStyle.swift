@@ -1,4 +1,6 @@
+import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
 public enum SharedSheetMetrics {
@@ -47,4 +49,18 @@ public extension View {
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
     }
+}
+
+#Preview("Field and section") {
+    List {
+        ShareFieldSection(label: L10n.CreateShare.sectionLabel) {
+            DSTextField(L10n.CreateShare.sectionLabel, text: .constant(SampleName.photos))
+        }
+        Section {
+            Text(L10n.Shared.anyoneWithLink)
+        } header: {
+            ShareSectionLabel(L10n.CreateShare.sectionWhoCanAccess)
+        }
+    }
+    .sharedSheetList()
 }
