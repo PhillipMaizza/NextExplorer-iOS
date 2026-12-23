@@ -54,7 +54,15 @@ jobs:
       - name: Check the house rules on the branch
         run: |
           python3 Scripts/test_check_house_rules.py
+          python3 Scripts/test_written_rules.py
           python3 Scripts/check-house-rules.py --base origin/main
+
+      - name: Check the action coverage and the critical translations
+        run: |
+          python3 Scripts/test_check_action_coverage.py
+          python3 Scripts/check-action-coverage.py
+          python3 Scripts/test_check_critical_translations.py
+          python3 Scripts/check-critical-translations.py
 
       - name: Self check the platform filter
         run: python3 Scripts/test_ci_platforms.py
