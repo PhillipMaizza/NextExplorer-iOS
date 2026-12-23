@@ -117,9 +117,7 @@ public struct DSAlertSheet: View {
                 prompt
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, .space24)
-            .padding(.top, .space24)
-            .padding(.bottom, .space16)
+            .padding(.space24)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {

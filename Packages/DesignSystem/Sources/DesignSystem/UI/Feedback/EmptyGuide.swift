@@ -82,7 +82,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
     private var cardContent: some View {
         VStack(spacing: .space16) {
             art().padding(.top, .space8)
-            textBlock(alignment: .center, titleType: .headline3)
+            textBlock(alignment: .center, titleType: .headline3, titleSpacing: .space4)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -101,13 +101,17 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
         textBlock(alignment: .leading)
     }
 
-    private func textBlock(alignment: HorizontalAlignment, titleType: Typography.TextType = .headline2) -> some View {
-        VStack(alignment: alignment, spacing: .space12) {
+    private func textBlock(
+        alignment: HorizontalAlignment,
+        titleType: Typography.TextType = .headline2,
+        titleSpacing: CGFloat = .space12
+    ) -> some View {
+        VStack(alignment: alignment, spacing: titleSpacing) {
             Text(title)
                 .type(titleType)
                 .foregroundStyle(Color.primaryDS)
                 .accessibilityAddTraits(.isHeader)
-            detail()
+            VStack(alignment: alignment, spacing: .space12) { detail() }
         }
         .fixedSize(horizontal: false, vertical: true)
     }
