@@ -112,30 +112,35 @@ public struct FileGalleryView: View {
         /// underneath which took the bars as content insets, sized its pages wrong and now and then
         /// snapped back to the first page. A lazy stack also builds only the pages near the screen.
         private func pager(barInsets: EdgeInsets) -> some View {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 0) {
-                    ForEach(Array(pages.enumerated()), id: \.element.id) { index, item in
-                        FileGalleryPage(
-                            item: item,
-                            serverURL: serverURL,
-                            isNear: isNear(index),
-                            preload: preload,
-                            isPlaying: playingItemID == item.id,
-                            barInsets: barInsets,
-                            onPlay: { send(.playButtonTapped(item.id)) },
-                            onOpen: { send(.itemOpened(item)) },
-                            onDownload: actions.onDownload.map { download in { download(item) } },
-                            onToggleBars: toggleControls
-                        )
-                        .containerRelativeFrame([.horizontal, .vertical])
-                        .clipped()
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) {
+                    LazyHStack(spacing: 0) {
+                        ForEach(Array(pages.enumerated()), id: \.element.id) { index, item in
+                            FileGalleryPage(
+                                item: item,
+                                serverURL: serverURL,
+                                isNear: isNear(index),
+                                preload: preload,
+                                isPlaying: playingItemID == item.id,
+                                barInsets: barInsets,
+                                onPlay: { send(.playButtonTapped(item.id)) },
+                                onOpen: { send(.itemOpened(item)) },
+                                onDownload: actions.onDownload.map { download in { download(item) } },
+                                onToggleBars: toggleControls
+                            )
+                            .containerRelativeFrame([.horizontal, .vertical])
+                            .clipped()
+                        }
                     }
+                    .scrollTargetLayout()
                 }
-                .scrollTargetLayout()
+                .scrollTargetBehavior(.paging)
+                .scrollPosition(id: scrolledID)
+                .scrollIndicators(.hidden)
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { _ in
+                    proxy.scrollTo(selection, anchor: .center)
+                }
             }
-            .scrollTargetBehavior(.paging)
-            .scrollPosition(id: scrolledID)
-            .scrollIndicators(.hidden)
         }
 
         /// The page on screen as the scroll position wants it.
