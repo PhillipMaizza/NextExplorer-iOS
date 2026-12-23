@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
+export DEVELOPER_DIR="${DEVELOPER_DIR:-$(Scripts/latest-xcode.sh)}"
 
 IPHONE=27C72F4C-1B08-41C5-A210-25B924004124
 IPAD=26A95D81-0FA8-4A30-A562-12B58DBF0538

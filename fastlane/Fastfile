@@ -29,6 +29,8 @@ default_platform(:ios)
 # same release branch, submits both and tags once (`platforms:ios` or `platforms:mac` ships
 # only one; the other skips that version).
 
+ENV["DEVELOPER_DIR"] ||= `#{File.expand_path("../Scripts/latest-xcode.sh", __dir__)}`.strip
+
 PROJECT = "NextExplorer.xcodeproj".freeze
 # App Store Connect refuses a What's New longer than this.
 WHATS_NEW_LIMIT = 4000
@@ -38,7 +40,7 @@ COPYRIGHT_HOLDER = "Phillip Maizza".freeze
 # The Mac app's first App Store version: a platform's first version has no What's New.
 FIRST_MAC_VERSION = "1.1.0".freeze
 PLATFORMS = %w[ios mac].freeze
-DEFAULT_DEVICE = "iPhone 17 Pro".freeze
+DEFAULT_DEVICE = "iPhone 18 Pro".freeze
 # Every TestFlight upload goes to the external testers; an external group's first build of a version
 # goes through Beta App Review before testers get it. The internal group already receives every
 # build on its own, and App Store Connect refuses to assign one to it.
