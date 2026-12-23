@@ -66,6 +66,9 @@
                     }
                     VStack(alignment: .leading, spacing: .space16) {
                         ForEach(facts, id: \.label) { fact in
+                            if fact.label != facts.first?.label {
+                                Divider()
+                            }
                             DSTitleValueStack {
                                 Text(fact.label).type(.body2(.regular), style: .secondary)
                             } value: {
