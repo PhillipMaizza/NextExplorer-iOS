@@ -44,6 +44,8 @@ extension ShareUploadFeature {
                 check = .serverRefused(.notTrusted)
             } catch AuthClientError.serverCertificateChanged {
                 check = .serverRefused(.changed)
+            } catch let error as AuthClientError where error.isUnreachable {
+                check = .unreachable
             } catch {
                 check = .usable
             }

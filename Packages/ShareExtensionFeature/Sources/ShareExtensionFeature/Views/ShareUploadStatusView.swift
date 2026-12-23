@@ -41,23 +41,28 @@ struct ShareUploadStatus: View {
             case .signedOut, .locked, .sessionUnreadable, .nothingToUpload:
                 problemNote
             case .failed:
-                problemNote
+                if store.failures.isEmpty {
+                    problemNote
+                }
                 ShareUploadFailureList(failures: store.failures)
             case .partiallyPrepared:
-                Text(L10n.ShareUpload.readyCount(store.stagedCount)).type(.body2(.semibold))
+                Text(L10n.ShareUpload.readyCount(store.stagedCount, store.preparingTotal)).type(.body2(.semibold))
                 ShareUploadFailureList(failures: store.failures)
             case .certificateRequired, .certificateRejected, .serverRefused:
                 problemNote
             case .checking:
-                Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
+                Text(L10n.Browse.fileCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
                 HStack(spacing: Constants.progressSpacing) {
                     DSSpinner(size: .tiny).accessibilityHidden(true)
                     Text(L10n.ShareUpload.checking(store.serverName)).type(.body3(.regular), style: .secondary)
                 }
             case .ready:
-                Text(L10n.ShareUpload.itemCount(store.itemCount)).type(.body2(.regular), style: .secondary)
+                Text(L10n.Browse.fileCount(store.itemCount)).type(.body2(.regular), style: .secondary)
                 livePhotoNote
+                if let message = store.unreachableMessage {
+                    DSNote(message, kind: .warning)
+                }
                 if store.entry == .defaultFolderUnavailable {
                     DSNote(L10n.ShareUpload.defaultFolderUnavailable, kind: .warning)
                 }
@@ -74,7 +79,7 @@ struct ShareUploadStatus: View {
                 }
                 .accessibilityElement(children: .combine)
             case .started:
-                DSNote(store.startedMessage, kind: .info, icon: IconKit.checkmarkCircleFill)
+                ShareUploadStartedCard(message: store.startedMessage)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -94,6 +99,23 @@ private extension ShareUploadStatus {
         if store.livePhotoCount > 0 {
             Text(L10n.ShareUpload.livePhotoNote).type(.body3(.regular), style: .secondary)
         }
+    }
+}
+
+struct ShareUploadStartedCard: View {
+    let message: String
+
+    var body: some View {
+        EmptyCard(
+            icons: EmptyCardIcons(
+                leading: [IconKit.photo, IconKit.document],
+                highlighted: IconKit.checkmarkCircleFill,
+                trailing: [IconKit.film, IconKit.music]
+            ),
+            title: L10n.ShareUpload.startedTitle,
+            message: message
+        )
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -146,6 +168,10 @@ struct ShareUploadActions: View {
                 }
                 .buttonStyle(.ds(.primary, width: .full, isLoading: store.isWorking))
                 .disabled(!store.isConfirmControlEnabled)
+            }
+            if store.phase == .started {
+                Button(L10n.Common.done) { store.send(.cancelButtonTapped) }
+                    .buttonStyle(.ds(.primary, width: .full))
             }
             if let retryControl = store.retryControl {
                 Button(retryControl.title) { store.send(retryControl.action) }

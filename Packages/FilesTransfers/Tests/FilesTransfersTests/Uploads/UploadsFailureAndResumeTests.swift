@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 @testable import FilesTransfers
 import Foundation
 import Localization
@@ -128,18 +129,27 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
     struct FailureCase: Sendable {
         let error: FilesClientError
         let message: String
+        var remedy: TransferRemedy?
+
+        var status: TransferJobStatus {
+            remedy.map { .blocked(message, $0) } ?? .failed(message)
+        }
     }
 
     @Test(
         "A permanent failure keeps the server's words when it has them, never requeues on resume, and is not retried",
         arguments: [
             FailureCase(error: .serverMessage(statusCode: 507, message: "Quota exceeded"), message: "Quota exceeded"),
-            FailureCase(error: .forbidden(message: nil), message: L10n.Uploads.failedGeneric),
+            FailureCase(
+                error: .forbidden(message: nil),
+                message: FilesClientError.forbidden(message: nil).userMessage,
+                remedy: .retry
+            ),
             FailureCase(error: .server(statusCode: 400), message: L10n.Uploads.failedGeneric),
             FailureCase(error: .decoding("source missing"), message: L10n.Uploads.failedGeneric),
-            FailureCase(error: .sessionExpired, message: L10n.Error.sessionExpired),
+            FailureCase(error: .sessionExpired, message: L10n.Error.sessionExpired, remedy: .signIn),
             FailureCase(error: .rateLimited, message: L10n.Error.rateLimited),
-            FailureCase(error: .timedOut, message: L10n.Uploads.failedGeneric),
+            FailureCase(error: .timedOut, message: FilesClientError.timedOut.userMessage),
         ]
     )
     func appResumedNeverRequeuesPermanentFailures(_ testCase: FailureCase) async {
@@ -148,7 +158,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
 
         await store.send(.enqueue([pending(TestFile.aText, 0)])) { $0.jobs = [job(TestFile.aText, 0, .queued)] }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.receive(\.uploadResponse) { markFailed(&$0, 0, testCase.message) }
+        await store.receive(\.uploadResponse) { $0.jobs[id: UUID(0)]?.status = testCase.status }
         await store.receive(.delegate(.queueFinished(summary(
             uploaded: 0,
             failed: 1,
@@ -172,7 +182,9 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         )
 
         await store.send(.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.receive(\.uploadResponse) { markFailed(&$0, 0, L10n.Error.sessionExpired) }
+        await store.receive(\.uploadResponse) {
+            $0.jobs[id: UUID(0)]?.status = .blocked(L10n.Error.sessionExpired, .signIn)
+        }
         await store.receive(\.delegate)
         await store.finish()
         #expect(sessionDidExpire)
@@ -190,7 +202,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
         await store.send(.enqueue([pending(TestFile.aText, 0)])) { $0.jobs = [job(TestFile.aText, 0, .queued)] }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store
-            .receive(\.uploadResponse) { markFailed(&$0, 0, L10n.Uploads.failedGeneric, isTransportFailure: true) }
+            .receive(\.uploadResponse) { markFailed(&$0, 0, error.userMessage, isTransportFailure: true) }
         await store.receive(.delegate(.queueFinished(summary(
             uploaded: 0,
             failed: 1,
@@ -292,7 +304,7 @@ struct UploadsFailureAndResumeTests: UploadsTestSupport {
 
         await store.send(.enqueue([pending(TestFile.aText, 0)])) { $0.jobs = [job(TestFile.aText, 0, .queued)] }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.receive(\.uploadResponse) { markFailed(&$0, 0, L10n.Uploads.failedGeneric) }
+        await store.receive(\.uploadResponse) { markFailed(&$0, 0, FilesClientError.timedOut.userMessage) }
         await store.receive(\.delegate)
 
         await store.send(.appResumed)

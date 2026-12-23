@@ -30,7 +30,7 @@ struct UploadFileRow: View {
             .accessibilityLabel(L10n.Uploads.reviewPreviewFile(file.fileName))
             VStack(alignment: .leading, spacing: Metrics.rowTextSpacing) {
                 Text(file.fileName)
-                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
                     .lineLimit(1)
                     .truncationMode(.middle)
                 HStack(spacing: .space8) {
@@ -42,6 +42,16 @@ struct UploadFileRow: View {
                 }
             }
             Spacer(minLength: Metrics.rowSpacing)
+            if isDuplicate {
+                Button(action: onRename) {
+                    IconKit.rename
+                        .iconFrame(.iconSmall)
+                        .foregroundStyle(Color.primaryDS)
+                        .dsMinimumHitTarget()
+                }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(L10n.Browse.actionRename)
+            }
             DSCloseButton(size: .small, accessibilityLabel: L10n.Common.remove, action: onRemove)
         }
         .frame(minHeight: Metrics.rowHeight)

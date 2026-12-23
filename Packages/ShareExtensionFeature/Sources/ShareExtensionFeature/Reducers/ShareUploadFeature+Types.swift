@@ -31,6 +31,7 @@ public extension ShareUploadFeature {
 
     enum ConnectionCheck: Equatable, Sendable {
         case usable
+        case unreachable
         case signedOut
         case certificateRequired
         case certificateRejected

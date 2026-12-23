@@ -266,11 +266,11 @@ struct UploadsQueueTests: UploadsTestSupport {
         inFlight.progress = 0.5
 
         #expect(state([done]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
-            DownloadProgressText.bytes(1_000_000, locale: locale),
+            "1",
             DownloadProgressText.bytes(1_000_000, locale: locale)
         ))
         #expect(state([done, inFlight]).queueLine(locale: locale) == L10n.DownloadQueue.bytesOf(
-            DownloadProgressText.bytes(1_500_000, locale: locale),
+            "1.5",
             DownloadProgressText.bytes(2_000_000, locale: locale)
         ))
         #expect(state([job(TestFile.cText, 2, .queued)]).queueLine(locale: locale) == nil)

@@ -140,7 +140,7 @@ extension ShareUploadFeatureTests {
                 )])
                 $0.continuousClock = ImmediateClock()
             }
-            await startAutomatic(store, count: 1)
+            await startAutomatic(store, count: 1, connection: .unreachable)
             await store.receive(\.defaultFolderChecked) { $0.phase = .ready }
             await store.receive(\.uploadButtonTapped) {
                 $0.phase = .preparing

@@ -29,16 +29,17 @@
         let onRetryFailed: () -> Void
         let onCancel: (UUID) -> Void
         let onRetry: (UUID) -> Void
+        let onRemedy: (TransferRemedy) -> Void
         let onClear: () -> Void
         let onClose: () -> Void
         @Environment(\.isRegularLayout) private var isRegularLayout
 
         var body: some View {
-            if isRegularLayout {
-                stack.presentationBackground(Color.regularCard)
-            } else {
-                stack.presentationBackground(Color.backgroundPrimary)
-            }
+            stack.presentationBackground(surface)
+        }
+
+        private var surface: Color {
+            isRegularLayout ? .regularCard : .sheetBackground
         }
 
         private var stack: some View {
@@ -83,17 +84,17 @@
                             .buttonStyle(.ds(.primary, width: .full))
                     }
                     if hasRunning {
-                        Button(cancelAllTitle, action: onCancelAll)
-                            .buttonStyle(.ds(.destructiveText, width: .full))
+                        Button(cancelAllTitle, role: .destructive, action: onCancelAll)
+                            .buttonStyle(.ds(.secondary, width: .full))
                     }
                 }
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space8)
                 .frame(maxWidth: .infinity)
-                .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                .background(surface)
                 .overlay(alignment: .top) {
                     if !isRegularLayout {
-                        DSBottomFade().offset(y: -.space24)
+                        DSBottomFade(color: surface).offset(y: -.space24)
                     }
                 }
             }
@@ -121,8 +122,9 @@
                     }
                 }
                 .listStyle(.insetGrouped)
+                .contentMargins(.top, .space4, for: .scrollContent)
                 .scrollContentBackground(.hidden)
-                .background(isRegularLayout ? Color.regularCard : Color.backgroundPrimary)
+                .background(surface)
             }
         }
 
@@ -148,33 +150,50 @@
                     .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(row.name)
-                        .type(.body2(.regular), style: .primaryOnSurface)
+                        .type(.body2(.semibold), style: .primaryOnSurface)
                         .lineLimit(isRegularLayout ? 2 : 1)
                         .truncationMode(.middle)
-                    subtitle(row.status)
+                    subtitle(row)
                 }
                 Spacer(minLength: Constants.rowSpacing)
                 control(row)
             }
-            .accessibilityElement(children: .combine)
-            .listRowBackground(isRegularLayout ? Color.regularRow : nil)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(row.name)
+            .accessibilityValue(row.spokenStatus)
+            .accessibilityActions { spokenActions(row) }
+            .listRowBackground(isRegularLayout ? Color.regularRow : Color.backgroundSecondary)
+        }
+
+        @ViewBuilder
+        private func spokenActions(_ row: TransferQueueRow) -> some View {
+            if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
+                Button(title) { onRemedy(remedy) }
+            }
+            if let action = row.status.phoneAction {
+                Button(action.label) {
+                    switch action {
+                    case .cancel, .clear: onCancel(row.id)
+                    case .retry: onRetry(row.id)
+                    }
+                }
+            }
         }
 
         private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
             switch status {
-            case .failed, .rejected: .error
-            case .blocked: .link
+            case .failed, .rejected, .blocked: .error
             case .waiting, .running, .done: .secondary
             }
         }
 
         @ViewBuilder
-        private func subtitle(_ status: TransferQueueRow.Status) -> some View {
-            switch status {
+        private func subtitle(_ row: TransferQueueRow) -> some View {
+            switch row.status {
             case .waiting, .done, .failed, .blocked, .rejected:
-                if let text = status.captionText {
+                if let text = row.phoneCaption {
                     Text(text)
-                        .type(.body3(.regular), style: textStyle(status))
+                        .type(.body3(.regular), style: textStyle(row.status))
                         .fixedSize(horizontal: false, vertical: true)
                 }
             case let .running(progress, detail):
@@ -194,6 +213,17 @@
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
+            if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
+                Button(title) { onRemedy(remedy) }
+                    .buttonStyle(.ds(.secondary, size: .small))
+                    .fixedSize()
+            } else {
+                queueControl(row, glyph: glyph)
+            }
+        }
+
+        @ViewBuilder
+        private func queueControl(_ row: TransferQueueRow, glyph: some View) -> some View {
             switch row.status.phoneAction {
             case .cancel:
                 removeButton(.cancel, row: row)
@@ -203,10 +233,10 @@
                 Button { onRetry(row.id) } label: {
                     IconKit.retry
                         .resizable().scaledToFit()
-                        .foregroundStyle(Color.onAccent)
+                        .foregroundStyle(Color.accentText)
                         .padding(.space4)
                         .frame(width: Constants.controlSize + .space8, height: Constants.controlSize + .space8)
-                        .background(Circle().fill(Color.accent))
+                        .background(Circle().fill(Color.buttonFill))
                         .dsMinimumHitTarget()
                 }
                 .buttonStyle(DSPressableButtonStyle())
@@ -246,6 +276,7 @@
             onRetryFailed: {},
             onCancel: { _ in },
             onRetry: { _ in },
+            onRemedy: { _ in },
             onClear: {},
             onClose: {}
         )

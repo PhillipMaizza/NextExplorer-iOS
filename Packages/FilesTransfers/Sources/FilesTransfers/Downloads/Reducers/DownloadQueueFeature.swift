@@ -128,8 +128,8 @@ public struct DownloadQueueFeature {
                     #endif
                     saved = .send(.delegate(.itemSaved))
                 case let .failure(error):
-                    state.jobs[id: id]?.status = if case let .forbidden(message) = error {
-                        .blocked(message ?? error.userMessage)
+                    state.jobs[id: id]?.status = if let remedy = error.transferRemedy {
+                        .blocked(Self.message(for: error), remedy)
                     } else {
                         .failed(Self.message(for: error))
                     }

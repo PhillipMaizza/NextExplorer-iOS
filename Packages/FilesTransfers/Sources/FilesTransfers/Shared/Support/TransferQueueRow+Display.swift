@@ -82,7 +82,7 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: .cancel
         case .done: nil
-        case .rejected: .clear
+        case .rejected, .blocked(_, .fixCertificate): .clear
         case .failed, .blocked: .retry
         }
     }
@@ -106,8 +106,20 @@ extension TransferQueueRow.Status {
     var captionText: String? {
         switch self {
         case .waiting: L10n.Uploads.statusWaiting
-        case let .done(text), let .failed(text), let .blocked(text), let .rejected(text): text
+        case let .done(text), let .failed(text), let .blocked(text, _), let .rejected(text): text
         case .running: nil
         }
+    }
+}
+
+extension TransferQueueRow {
+    var spokenStatus: String {
+        guard case let .running(progress, detail) = status else { return phoneCaption ?? "" }
+        return detail ?? progress?.formatted(.percent.precision(.fractionLength(0))) ?? L10n.Common.loading
+    }
+
+    var phoneCaption: String? {
+        guard let caption = status.captionText, status.isWaiting, let subtitle else { return status.captionText }
+        return caption + InspectorMetrics.separator + subtitle
     }
 }

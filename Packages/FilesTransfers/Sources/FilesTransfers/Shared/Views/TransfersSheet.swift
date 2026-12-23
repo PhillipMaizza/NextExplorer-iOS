@@ -11,7 +11,9 @@
         let downloads: StoreOf<DownloadQueueFeature>
         let selected: TransferQueue
         let onSelect: (TransferQueue) -> Void
+        let onSignIn: () -> Void
         let close: () -> Void
+        @Environment(\.openURL) private var openURL
         @Environment(\.locale) private var locale
 
         public init(
@@ -19,12 +21,14 @@
             downloads: StoreOf<DownloadQueueFeature>,
             selected: TransferQueue,
             onSelect: @escaping (TransferQueue) -> Void,
+            onSignIn: @escaping () -> Void,
             close: @escaping () -> Void
         ) {
             self.uploads = uploads
             self.downloads = downloads
             self.selected = selected
             self.onSelect = onSelect
+            self.onSignIn = onSignIn
             self.close = close
         }
 
@@ -52,6 +56,13 @@
                 onRetryFailed: queue.retryFailed,
                 onCancel: queue.cancel,
                 onRetry: queue.retry,
+                onRemedy: { remedy in
+                    switch remedy {
+                    case .signIn: onSignIn()
+                    case .openSettings: URL(string: UIApplication.openSettingsURLString).map { openURL($0) }
+                    case .retry, .fixCertificate: break
+                    }
+                },
                 onClear: queue.clear,
                 onClose: close
             )
@@ -77,9 +88,16 @@
                         name: job.fileName,
                         status: job.status.queueStatus(
                             progress: job.progress,
-                            timeLeft: nil,
+                            detail: job.size.map {
+                                DownloadProgressText.progress(
+                                    received: Int64(Double($0) * job.progress),
+                                    total: $0,
+                                    locale: locale
+                                )
+                            },
                             destination: job.destination
-                        )
+                        ),
+                        subtitle: job.size.map { DownloadProgressText.bytes($0, locale: locale) }
                     )
                 },
                 emptyMessage: L10n.Uploads.emptyList,
@@ -145,6 +163,7 @@
             },
             selected: .uploads,
             onSelect: { _ in },
+            onSignIn: {},
             close: {}
         )
     }

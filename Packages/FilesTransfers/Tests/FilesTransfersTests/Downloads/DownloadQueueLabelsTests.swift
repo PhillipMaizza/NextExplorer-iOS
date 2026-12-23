@@ -63,10 +63,7 @@ struct DownloadQueueLabelsTests {
     func queueLineSumsBytes() {
         #expect(state([]).queueLine(locale: locale) == nil)
         let line = state([job(.completed, id: 1), job(.queued, id: 2)]).queueLine(locale: locale)
-        #expect(line == L10n.DownloadQueue.bytesOf(
-            DownloadProgressText.bytes(2_000_000, locale: locale),
-            DownloadProgressText.bytes(4_000_000, locale: locale)
-        ))
+        #expect(line == L10n.DownloadQueue.bytesOf("2", DownloadProgressText.bytes(4_000_000, locale: locale)))
     }
 
     @Test("Nothing received yet reads as a number, never as a spelled out zero")

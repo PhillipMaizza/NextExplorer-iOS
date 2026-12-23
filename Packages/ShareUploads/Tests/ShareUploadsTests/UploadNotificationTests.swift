@@ -48,7 +48,7 @@ struct UploadNotificationTests {
             let failures = (1 ... count).map { FailedUpload(name: "f\($0).jpg", cause: cause) }
             return english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).body }
         }
-        #expect(body(.unauthorized) == "1 file wasn't uploaded. Sign in again, then retry.\nf1.jpg")
+        #expect(body(.unauthorized) == "1 file wasn't uploaded. Sign in, then try again.\nf1.jpg")
         #expect(body(.forbidden).contains("permission"))
         #expect(body(.serverFull).contains("out of storage"))
         #expect(body(.network).contains("connection failed"))
@@ -68,7 +68,7 @@ struct UploadNotificationTests {
         let notification = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)) }
         let lines = notification.body.components(separatedBy: "\n")
         #expect(lines.count == 3)
-        #expect(lines[0].hasPrefix("1 file wasn't uploaded. Sign in again"))
+        #expect(lines[0].hasPrefix("1 file wasn't uploaded. Sign in, then try again."))
         #expect(lines[1].hasPrefix("4 files weren't uploaded."))
         #expect(lines[2] == "a.jpg, b.jpg, c.jpg, and 2 more")
     }
@@ -157,10 +157,10 @@ struct UploadNotificationTests {
             repeating: UploadNotificationIdentifier.retryFailureNotification,
             count: 2
         ))
-        #expect(requests.map(\.content.title) == ["Couldn't retry", "Couldn't retry"])
+        #expect(requests.map(\.content.title) == ["Couldn't try again", "Couldn't try again"])
         #expect(requests.map(\.content.body) == [
             "Open NextExplorer and share the files again.",
-            "Sign in to NextExplorer, then tap Retry again.",
+            "Sign in to NextExplorer, then tap Try again.",
         ])
     }
 

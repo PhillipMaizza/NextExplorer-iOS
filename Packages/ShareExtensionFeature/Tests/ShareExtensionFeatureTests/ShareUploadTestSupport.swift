@@ -140,7 +140,8 @@ extension ShareUploadHarness {
     func startAutomatic(
         _ store: ShareUploadFeatureTests.Store,
         count: Int = 3,
-        folder: String = SampleName.photos
+        folder: String = SampleName.photos,
+        connection: ShareUploadFeature.ConnectionCheck? = nil
     ) async {
         await store.send(.onAppear) { $0.itemCount = count }
         await store.receive(\.accountsLoaded) { $0.accounts = [credentials] }
@@ -150,7 +151,10 @@ extension ShareUploadHarness {
             $0.entry = .direct
             $0.phase = .checking
         }
-        await store.receive(\.connectionChecked)
+        await store.receive(
+            \.connectionChecked,
+            assert: connection.map { connection in { $0.connection = connection } }
+        )
     }
 
     /// Taps Upload on a ready sheet and lets a clean pass hand off, ending started.

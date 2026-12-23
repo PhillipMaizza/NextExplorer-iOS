@@ -161,6 +161,8 @@ public struct UploadsFeature {
                         .interrupted(message)
                     } else if error.isPayloadTooLarge {
                         .rejected(message)
+                    } else if let remedy = error.transferRemedy {
+                        .blocked(message, remedy)
                     } else {
                         .failed(message)
                     }
@@ -296,9 +298,10 @@ public struct UploadsFeature {
     private static func message(for error: FilesClientError) -> String {
         switch error {
         case let .serverMessage(_, message): message
-        case .sessionExpired, .rateLimited, .clientCertificateRequired, .clientCertificateRejected,
-             .serverCertificateNotTrusted, .serverCertificateChanged: error.userMessage
-        default: L10n.Uploads.failedGeneric
+        case .sessionExpired, .rateLimited, .forbidden, .network, .offline, .timedOut, .clientCertificateRequired,
+             .clientCertificateRejected, .serverCertificateNotTrusted, .serverCertificateChanged: error.userMessage
+        case .changedOnServer, .decoding, .server, .archivePasswordRequired, .archiveInvalidPassword:
+            L10n.Uploads.failedGeneric
         }
     }
 }

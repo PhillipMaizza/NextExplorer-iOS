@@ -8,9 +8,8 @@ import Localization
 extension DownloadProgressText {
     public static func detail(for job: DownloadQueueFeature.DownloadJob, locale: Locale) -> String? {
         guard job.status == .running, job.receivedBytes > 0 || job.expectedBytes != nil else { return nil }
-        let received = bytes(job.receivedBytes, locale: locale)
-        guard let expected = job.expectedBytes else { return received }
-        var parts = [L10n.DownloadQueue.bytesOf(received, bytes(expected, locale: locale))]
+        guard let expected = job.expectedBytes else { return bytes(job.receivedBytes, locale: locale) }
+        var parts = [progress(received: job.receivedBytes, total: expected, locale: locale)]
         if let seconds = job.estimatedSecondsRemaining {
             parts.append(L10n.DownloadQueue.timeLeft(duration(seconds, locale: locale)))
         }
