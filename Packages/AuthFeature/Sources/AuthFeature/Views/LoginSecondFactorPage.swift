@@ -93,7 +93,7 @@ struct LoginSecondFactorPage: View {
             codeModeButton
             if horizontalSizeClass == .compact {
                 Spacer(minLength: .zero)
-                if store.isSignInLogOffered {
+                if store.isSignInLogOffered, secondFactor.codeMode == .authenticator {
                     LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
                         .transition(.dsSlide(from: .bottom))
                 }
@@ -187,9 +187,7 @@ struct LoginSecondFactorPage: View {
             .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeModeButton)
             .disabled(secondFactor.phase != .idle)
             if secondFactor.codeMode == .recovery {
-                Text(L10n.Login.lostCodesHint)
-                    .type(.body3(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                DSNote(L10n.Login.lostCodesHint, kind: .info)
             }
         #endif
     }

@@ -7,9 +7,8 @@ import Foundation
 
 private enum Constants {
     static let navTitleSize: CGFloat = 17
-    static let navTitleWeight: CGFloat = 800
     static let largeTitleSize: CGFloat = 34
-    static let largeTitleWeight: CGFloat = 800
+    static let titleWeight: CGFloat = 600
     static let tabItemSize: CGFloat = 12
     static let tabItemNormalWeight: CGFloat = 400
     static let tabItemSelectedWeight: CGFloat = 600
@@ -58,14 +57,14 @@ public enum DesignSystemFonts {
     public static func applyGlobalAppearance() {
         #if os(iOS)
             let navBarAppearance = UINavigationBarAppearance()
-            navBarAppearance.titleTextAttributes = [.font: weightedFont(
-                size: Constants.navTitleSize,
-                weight: Constants.navTitleWeight
-            )]
-            navBarAppearance.largeTitleTextAttributes = [.font: weightedFont(
-                size: Constants.largeTitleSize,
-                weight: Constants.largeTitleWeight
-            )]
+            navBarAppearance.titleTextAttributes = [
+                .font: weightedFont(size: Constants.navTitleSize, weight: Constants.titleWeight),
+                .foregroundColor: UIColor(Color.primaryDS),
+            ]
+            navBarAppearance.largeTitleTextAttributes = [
+                .font: weightedFont(size: Constants.largeTitleSize, weight: Constants.titleWeight),
+                .foregroundColor: UIColor(Color.primaryDS),
+            ]
             UINavigationBar.appearance().standardAppearance = navBarAppearance
             UINavigationBar.appearance().scrollEdgeAppearance = navBarAppearance
             UINavigationBar.appearance().compactAppearance = navBarAppearance

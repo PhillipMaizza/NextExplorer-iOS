@@ -73,7 +73,7 @@ public struct DestinationPickerView: View {
                     if store.canCreateFolder {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { store.send(.newFolderButtonTapped) } label: {
-                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS)
+                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS, size: .iconMedium)
                             }
                             .accessibilityLabel(L10n.Browse.actionNewFolder)
                         }
@@ -202,12 +202,16 @@ public struct DestinationPickerView: View {
             Button { store.send(.rowOpened(row.id)) } label: { folderRow(row) }
         }
 
-        private func toolbarIcon(_ icon: Image, color: Color) -> some View {
+        private func toolbarIcon(
+            _ icon: Image,
+            color: Color,
+            size: CGFloat = Constants.chevronSize
+        ) -> some View {
             icon
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(color)
-                .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                .frame(width: size, height: size)
         }
 
         private func folderRow(_ row: PickerFolderRow) -> some View {

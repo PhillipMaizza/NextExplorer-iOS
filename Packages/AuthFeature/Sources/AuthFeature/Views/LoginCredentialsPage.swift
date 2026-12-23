@@ -196,7 +196,7 @@ struct LoginCredentialsPage: View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
             DSNote(
                 store.invalidFieldsScope == .identifierAndPassword
-                    ? errorMessage + " " + L10n.Login.forgotPasswordHint
+                    ? errorMessage + "\n" + L10n.Login.forgotPasswordHint
                     : errorMessage,
                 kind: .error
             )
@@ -302,24 +302,20 @@ struct LoginCredentialsPage: View {
                         submit(.signIn)
                     }
 
-                if focusedField == .password || store.passwordReveal.isRevealed {
-                    Button {
-                        store.send(.togglePasswordVisibility)
-                    } label: {
-                        store.passwordReveal.icon
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: .size20, height: .size20)
-                            .foregroundStyle(Color.secondaryText)
-                            .frame(minWidth: .size44, minHeight: .size44)
-                            .contentShape(Rectangle())
-                    }
-                    .buttonStyle(DSPressableButtonStyle())
-                    .accessibilityLabel(store.passwordReveal.toggleLabel)
-                    .transition(.opacity)
+                Button {
+                    store.send(.togglePasswordVisibility)
+                } label: {
+                    store.passwordReveal.icon
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: .size20, height: .size20)
+                        .foregroundStyle(Color.secondaryText)
+                        .frame(minWidth: .size44, minHeight: .size44)
+                        .contentShape(Rectangle())
                 }
+                .buttonStyle(DSPressableButtonStyle())
+                .accessibilityLabel(store.passwordReveal.toggleLabel)
             }
-            .animation(DSMotion.quickFade, value: focusedField)
         }
     }
 

@@ -70,7 +70,7 @@ public enum Typography {
             case let .body1(trait), let .body2(trait),
                  let .body3(trait), let .caption(trait):
                 trait.weight
-            case .badge: .heavy
+            case .badge: .bold
             }
         }
 
