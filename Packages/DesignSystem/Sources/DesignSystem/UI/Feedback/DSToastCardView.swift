@@ -7,8 +7,12 @@ struct DSToastCardView: View {
     var edge = Edge.bottom
     private let presenter = DSToastPresenter.shared
 
+    private var gap: CGFloat {
+        presenter.accessoryHeight == .zero ? .space16 : .zero
+    }
+
     private var clearance: CGFloat {
-        edge == .top ? .size56 : .space16 + extraBottomInset + presenter.accessoryHeight
+        edge == .top ? .size56 : gap + extraBottomInset + presenter.accessoryHeight
     }
 
     var body: some View {

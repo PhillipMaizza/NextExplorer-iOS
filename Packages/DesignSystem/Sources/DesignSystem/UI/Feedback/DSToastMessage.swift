@@ -242,7 +242,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: icon,
             text: text,
-            tint: .accent,
+            tint: .accentText,
             actionTitle: action?.title,
             action: action?.run,
             transfer: transfer
