@@ -23,7 +23,6 @@
                 onAction: onPaste,
                 onClose: onClear
             )
-            .environment(\.colorScheme, .dark)
             .padding(.horizontal, .space16)
             .padding(.bottom, .space8)
             .liftsToasts()

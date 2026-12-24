@@ -4,6 +4,7 @@ import SwiftUI
 
 public struct DSNoticeCard: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.colorScheme) private var colorScheme
 
     let message: DSToastMessage
     let closeLabel: String
@@ -50,6 +51,7 @@ public struct DSNoticeCard: View {
         .padding(.horizontal, .space16)
         .padding(.vertical, .space12)
         .background { surface }
+        .environment(\.colorScheme, isRegularLayout ? colorScheme : .dark)
         .accessibilityElement(children: .contain)
     }
 
