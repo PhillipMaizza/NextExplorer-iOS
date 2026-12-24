@@ -50,6 +50,30 @@ struct DSToastPresenterTests {
         #expect(presenter.visibleMessage == toast)
     }
 
+    @Test("a control that raises a toast leaves the drawing to the screen around it")
+    func controlLeavesDrawingToItsScreen() {
+        let presenter = DSToastPresenter()
+        let screen = TestID.uuid()
+        let toast = DSToastMessage.success(TestToast.copied)
+        presenter.didAppear(screen)
+        presenter.set(toast, owner: TestID.uuid())
+        #expect(presenter.topOwner == screen)
+        #expect(presenter.visibleMessage == toast)
+    }
+
+    @Test("a page that leaves does not take the clearance of the card on the page that follows")
+    func leavingPageKeepsTheNextClearance() {
+        let presenter = DSToastPresenter()
+        let list = TestID.uuid()
+        let folder = TestID.uuid()
+        presenter.setAccessory(list, height: 80)
+        presenter.setAccessory(folder, height: 60)
+        presenter.setAccessory(list, height: nil)
+        #expect(presenter.accessoryHeight == 60)
+        presenter.setAccessory(folder, height: nil)
+        #expect(presenter.accessoryHeight == .zero)
+    }
+
     @Test("a toast that asks for the host is drawn there only while a host is mounted, so it stays put across pushes")
     func hostDrawsItsToastsOnly() {
         let presenter = DSToastPresenter()

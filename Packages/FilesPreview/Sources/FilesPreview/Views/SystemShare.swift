@@ -60,7 +60,7 @@ struct SystemShareButton: View {
             if model.isPreparing {
                 DSSpinner()
             } else {
-                IconKit.share.foregroundStyle(model.phase.tint)
+                IconKit.share.foregroundStyle(Color.primaryDS)
             }
         }
     #endif
@@ -104,7 +104,7 @@ struct SystemShareButton: View {
             .accessibilityLabelWithTooltip(L10n.PreviewToolbar.share)
             .accessibilityValue(model.phase.accessibilityValue)
             .systemShareSheet(model)
-            .systemShareFailureToast(model)
+            .raisesToast(model.failureToast)
             .onDisappear { model.cancel() }
             .onChange(of: source.fileID) { model.cancel() }
         #endif
@@ -117,6 +117,16 @@ struct IdentifiedURL: Identifiable {
 }
 
 #if os(iOS)
+    private extension SystemShareModel {
+        static let failureID = "share-failed"
+
+        var failureToast: Binding<DSToastMessage?> {
+            .presented(hasFailed ? .failure(L10n.PreviewToolbar.shareFailed, id: SystemShareModel.failureID) : nil) {
+                self.clearFailure()
+            }
+        }
+    }
+
     extension View {
         /// Presents the system share sheet once `model` has the file on disk.
         func systemShareSheet(_ model: SystemShareModel) -> some View {
@@ -129,9 +139,7 @@ struct IdentifiedURL: Identifiable {
         }
 
         func systemShareFailureToast(_ model: SystemShareModel) -> some View {
-            dsToast(.presented(model.hasFailed ? .failure(L10n.PreviewToolbar.shareFailed) : nil) {
-                model.clearFailure()
-            })
+            dsToast(model.failureToast)
         }
 
         public func keptFilesShareSheet(

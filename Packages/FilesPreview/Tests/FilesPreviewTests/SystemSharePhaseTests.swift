@@ -7,10 +7,9 @@ import Testing
 @MainActor
 struct SystemSharePhaseTests {
     @Test(arguments: SystemSharePhase.allCases)
-    func failureAloneTurnsTheShareRedAndAnnounced(phase: SystemSharePhase) {
+    func failureAloneTurnsTheMacShareRedAndIsAnnounced(phase: SystemSharePhase) {
         let isFailed = phase == .failed
 
-        #expect(phase.tint == (isFailed ? Color.negative : Color.primaryDS))
         #expect(phase.glyphTint == (isFailed ? Color.negativeText : Color.primaryDS))
         #expect(phase.accessibilityValue == (isFailed ? L10n.OpenWith.failed : ""))
     }
