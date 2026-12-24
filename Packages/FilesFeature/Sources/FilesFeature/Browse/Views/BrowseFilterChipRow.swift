@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Foundation
 import SampleData
 import SwiftUI
@@ -33,16 +34,30 @@ struct BrowseFilterChipRow: View {
         } else if !isRegularLayout, !store.isListingKnown, store.phase.errorMessage == nil,
                   !store.directoryPath.isEmpty
         {
-            SearchFilterChips(
-                availableCategories: [.image, .document],
-                selectedCategories: [],
-                onToggle: { _ in },
-                onSelectAll: {}
-            )
-            .redacted(reason: .placeholder)
-            .shimmering()
-            .allowsHitTesting(false)
+            FilterChipsPlaceholder()
         }
+    }
+}
+
+private struct FilterChipsPlaceholder: View {
+    @State private var stage = LoadingStage.initial
+
+    var body: some View {
+        ZStack {
+            Color.clear.frame(height: .zero)
+            if stage == .due {
+                SearchFilterChips(
+                    availableCategories: [.image, .document],
+                    selectedCategories: [],
+                    onToggle: { _ in },
+                    onSelectAll: {}
+                )
+                .redacted(reason: .placeholder)
+                .shimmering()
+                .allowsHitTesting(false)
+            }
+        }
+        .trackingLoading($stage, isLoading: true)
     }
 }
 

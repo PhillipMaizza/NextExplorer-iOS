@@ -37,6 +37,7 @@ struct OfflineTabView: FileListModeView {
 
     @Namespace var previewTransition
     @State var sourceVisibility = PreviewSourceVisibility()
+    @State var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) var isRegularLayout
 
     /// The pinned items to show: filtered by the search text and ordered like the downloads.
@@ -89,7 +90,10 @@ struct OfflineTabView: FileListModeView {
                     selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedCount) : nil,
                     subtitle: isTable && !listPhase.showsChrome ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: listPhase.showsSearch,
+                    shouldShowSearchField: loadingStage.showsSearch(
+                        listPhase.showsSearch,
+                        isLoading: listPhase == .loading
+                    ),
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )
@@ -113,6 +117,7 @@ struct OfflineTabView: FileListModeView {
                 }
             }
             .animation(DSMotion.contentReveal, value: listPhase)
+            .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
             .featureToast(error: store.actionErrorMessage)
             #if os(iOS)
                 .modifier(PadOfflineChrome(

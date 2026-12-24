@@ -46,6 +46,7 @@ struct SharedSegmentList: View {
     /// a row itself, so it scrolls with the items yet runs edge to edge past the inset cards.
     @State private var scrollOffset: CGFloat = 0
     @State private var railHeight: CGFloat = 0
+    @State private var loadingStage = LoadingStage.initial
 
     private var isRailShown: Bool {
         listPhase != .loading && store.state.isFilterRowVisible(for: segment)
@@ -54,6 +55,7 @@ struct SharedSegmentList: View {
     var body: some View {
         let showsRail = isRailShown
         list(showsRail: showsRail)
+            .trackingLoading($loadingStage, isLoading: listPhase == .loading)
             .overlay(alignment: .top) {
                 if showsRail {
                     SharedScrollFollower(offset: $scrollOffset) {
@@ -67,7 +69,9 @@ struct SharedSegmentList: View {
         let sections = store.state.itemSections(for: segment)
         return DSGroupedList {
             if listPhase == .loading {
-                skeletonRows
+                if loadingStage == .due {
+                    skeletonRows
+                }
             } else {
                 section(for: sections.active, header: nil)
                 if !sections.expired.isEmpty {

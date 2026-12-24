@@ -49,12 +49,17 @@ public struct AccountSecurityFeature {
             shouldShowPasswordRow && (passwordStatus == .present || passwordStatus == .unconfirmed)
         }
 
+        private var isSignedInWithPassword: Bool {
+            accounts.first { $0.id == accountID }?.authMode != .oidc
+        }
+
         public var isPasswordRowLoading: Bool {
-            localSignInStatus == .unknown
+            isSignedInWithPassword && localSignInStatus == .unknown
         }
 
         public var isTwoFactorRowLoading: Bool {
-            localSignInStatus == .unknown || (shouldShowPasswordRow && passwordStatus == .unknown)
+            isSignedInWithPassword
+                && (localSignInStatus == .unknown || (shouldShowPasswordRow && passwordStatus == .unknown))
         }
 
         public var clientCertificateName: String? {

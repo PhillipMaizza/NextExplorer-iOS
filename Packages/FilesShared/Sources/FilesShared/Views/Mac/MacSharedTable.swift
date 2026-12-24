@@ -28,7 +28,7 @@ import FilesShareLinks
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         @FocusState private var isFocused: Bool
         @State private var width: CGFloat = .zero
-        @State private var isSkeletonDue = false
+        @State private var loadingStage = LoadingStage.initial
 
         init(
             store: StoreOf<SharedFeature>,
@@ -62,7 +62,7 @@ import FilesShareLinks
         }
 
         var body: some View {
-            let placeholders = isSkeletonDue ? SharedSegmentList.placeholderItems : []
+            let placeholders = loadingStage == .due ? SharedSegmentList.placeholderItems : []
             let rows = model.rows(placeholders: placeholders, sortOrder: sortOrder)
             table(rows)
                 .id(placeholders.isEmpty)
@@ -71,13 +71,7 @@ import FilesShareLinks
                 // The table's scroll view otherwise draws its header material up under the pinned title.
                 .clipped()
                 .allowsHitTesting(!isLoading)
-                .task(id: isLoading) {
-                    isSkeletonDue = false
-                    guard isLoading else { return }
-                    try? await DSMotion.waitForStep(DSMotion.skeletonGraceDuration)
-                    guard !Task.isCancelled else { return }
-                    isSkeletonDue = true
-                }
+                .trackingLoading($loadingStage, isLoading: isLoading, animation: nil)
                 // The placeholder rows carry made up names; VoiceOver skips them.
                 .accessibilityHidden(isLoading)
                 .focusedWhenOnTop($isFocused)

@@ -29,6 +29,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
     private let peek: @MainActor (SharedPeekRequest) -> Peek
     @State private var toastMessage: DSToastMessage?
     @State private var isSortSheetPresented = false
+    @State private var loadingStage = LoadingStage.initial
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(
@@ -62,8 +63,17 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
         )
     }
 
+    private var isLoading: Bool {
+        !store.phase.hasLoaded && store.isCurrentSegmentEmpty
+    }
+
+    private var showsSearch: Bool {
+        !store.isCurrentSegmentEmpty || !store.searchQuery.isEmpty || isLoading
+    }
+
     public var body: some View {
         page
+            .trackingLoading($loadingStage, isLoading: isLoading, showsSearch: showsSearch)
             .paneContentInset()
             .modifier(folderStack)
         #if os(iOS)
@@ -135,8 +145,7 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                     PinnedTitleSearchHeader(
                         title: L10n.Shared.navigationTitle,
                         searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                        shouldShowSearchField: !store.isCurrentSegmentEmpty || !store.searchQuery.isEmpty
-                            || (!store.phase.hasLoaded && store.phase.errorMessage == nil)
+                        shouldShowSearchField: loadingStage.showsSearch(showsSearch, isLoading: isLoading)
                     ) {
                         if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
                             SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
