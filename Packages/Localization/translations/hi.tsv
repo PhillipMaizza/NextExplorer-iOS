@@ -547,7 +547,6 @@ userManagement.tabSecurity	सुरक्षा
 userManagement.tabVolumes	वॉल्यूम
 userManagement.createNavigationTitle	उपयोगकर्ता बनाएं
 userManagement.createEmailField	ईमेल
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	उपयोगकर्ता नाम (वैकल्पिक)
 userManagement.createUsernamePlaceholder	ईमेल से व्युत्पन्न
 userManagement.createPasswordPlaceholder	कम से कम %lld अक्षर
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	प्रदर्शन नाम
 userDetail.profileUsernameField	उपयोगकर्ता नाम
 userDetail.profileUsernamePlaceholder	उपयोगकर्ता नाम
 userDetail.profileEmailField	ईमेल
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	परिवर्तन सहेजें
 userDetail.roleAdmin	व्यवस्थापक
 userDetail.roleAdminSubtitle	फ़ाइलों, साझाकरण और उपयोगकर्ताओं पर पूर्ण नियंत्रण।
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	एक फ़ोल्डर ऊपर
 userDetail.directoryPickerUseThis	इस फ़ोल्डर का उपयोग करें
 userDetail.directoryPickerOpen	%@ खोलें
 userDetail.directoryPickerFailed	फ़ोल्डर लोड नहीं कर सके।
-userDetail.volumeEditFolderHint	दूसरे फ़ोल्डर का उपयोग करने के लिए यह वॉल्यूम हटाएं और नया असाइन करें।
 userDetail.failedGrantAdmin	%@ को व्यवस्थापक नहीं बनाया जा सका
 userDetail.failedRemoveUser	%@ को हटाया नहीं जा सका
 userDetail.failedRecovery	खाता पुनर्प्राप्ति अपडेट नहीं हो सकी
@@ -1767,6 +1764,7 @@ excludedPaths.newPath	नया पथ जोड़ें
 common.defaultValue	डिफ़ॉल्ट: %@
 common.expanded	विस्तृत
 common.collapsed	संक्षिप्त
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld अन्य खाता
 settings.otherAccounts#other	%lld अन्य खाते
 browse.searchEverywhereTitle	यहाँ नहीं है?

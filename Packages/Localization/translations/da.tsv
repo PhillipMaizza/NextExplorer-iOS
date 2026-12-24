@@ -770,7 +770,6 @@ userManagement.tabSecurity	Sikkerhed
 userManagement.tabVolumes	Drev
 userManagement.createNavigationTitle	Opret bruger
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Brugernavn (valgfrit)
 userManagement.createUsernamePlaceholder	Udledt af e-mail
 userManagement.createPasswordPlaceholder	Mindst %lld tegn
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Visningsnavn
 userDetail.profileUsernameField	Brugernavn
 userDetail.profileUsernamePlaceholder	Brugernavn
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Gem ændringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Fuld kontrol over filer, delinger og brugere.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Én mappe op
 userDetail.directoryPickerUseThis	Brug denne mappe
 userDetail.directoryPickerOpen	Åbn %@
 userDetail.directoryPickerFailed	Mapperne kunne ikke indlæses.
-userDetail.volumeEditFolderHint	Fjern dette drev, og tildel et nyt for at bruge en anden mappe.
 userDetail.failedGrantAdmin	Kunne ikke gøre %@ til administrator
 userDetail.failedRemoveUser	Kunne ikke fjerne %@
 userDetail.failedRecovery	Kunne ikke opdatere kontogendannelsen
@@ -1752,6 +1749,7 @@ common.defaultValue	Standard: %@
 common.pair	%1$@, %2$@
 common.expanded	Udvidet
 common.collapsed	Skjult
+common.emailPlaceholder	navn@eksempel.com
 settings.otherAccounts#one	%lld anden konto
 settings.otherAccounts#other	%lld andre konti
 browse.searchEverywhereTitle	Ikke her?

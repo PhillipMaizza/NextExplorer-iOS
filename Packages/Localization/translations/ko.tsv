@@ -533,7 +533,6 @@ userManagement.tabSecurity	보안
 userManagement.tabVolumes	볼륨
 userManagement.createNavigationTitle	사용자 만들기
 userManagement.createEmailField	이메일
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	사용자 이름 (선택 사항)
 userManagement.createUsernamePlaceholder	이메일에서 파생됨
 userManagement.createPasswordPlaceholder	최소 %lld자
@@ -574,7 +573,6 @@ userDetail.profileDisplayNamePlaceholder	표시 이름
 userDetail.profileUsernameField	사용자 이름
 userDetail.profileUsernamePlaceholder	사용자 이름
 userDetail.profileEmailField	이메일
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	변경 사항 저장
 userDetail.roleAdmin	관리자
 userDetail.roleAdminSubtitle	파일, 공유 및 사용자에 대한 전체 제어.
@@ -633,7 +631,6 @@ userDetail.directoryPickerGoUp	상위 폴더로
 userDetail.directoryPickerUseThis	이 폴더 사용
 userDetail.directoryPickerOpen	%@ 열기
 userDetail.directoryPickerFailed	폴더를 불러올 수 없습니다.
-userDetail.volumeEditFolderHint	다른 폴더를 사용하려면 이 볼륨을 제거하고 새 볼륨을 할당하세요.
 userDetail.failedGrantAdmin	%@을(를) 관리자로 지정할 수 없음
 userDetail.failedRemoveUser	%@을(를) 제거할 수 없음
 userDetail.failedRecovery	계정 복구를 업데이트할 수 없음
@@ -1718,6 +1715,7 @@ excludedPaths.newPath	새 경로 추가
 common.defaultValue	기본값: %@
 common.expanded	펼쳐짐
 common.collapsed	접힘
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#other	다른 계정 %lld개
 browse.searchEverywhereTitle	여기에 없나요?
 browse.searchEverywhereSubtitle	모든 폴더에서 “%@” 검색

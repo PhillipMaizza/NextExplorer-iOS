@@ -755,7 +755,6 @@ userManagement.tabSecurity	Bảo mật
 userManagement.tabVolumes	Volume
 userManagement.createNavigationTitle	Tạo người dùng
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Tên người dùng (không bắt buộc)
 userManagement.createUsernamePlaceholder	Lấy từ email
 userManagement.createPasswordPlaceholder	Ít nhất %lld ký tự
@@ -796,7 +795,6 @@ userDetail.profileDisplayNamePlaceholder	Tên hiển thị
 userDetail.profileUsernameField	Tên người dùng
 userDetail.profileUsernamePlaceholder	Tên người dùng
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Lưu thay đổi
 userDetail.roleAdmin	Quản trị viên
 userDetail.roleAdminSubtitle	Toàn quyền kiểm soát tệp, chia sẻ và người dùng.
@@ -855,7 +853,6 @@ userDetail.directoryPickerGoUp	Lên một thư mục
 userDetail.directoryPickerUseThis	Dùng thư mục này
 userDetail.directoryPickerOpen	Mở %@
 userDetail.directoryPickerFailed	Không thể tải các thư mục.
-userDetail.volumeEditFolderHint	Để dùng thư mục khác, hãy gỡ volume này và gán volume mới.
 userDetail.failedGrantAdmin	Không thể đặt %@ làm quản trị viên
 userDetail.failedRemoveUser	Không thể xóa %@
 userDetail.failedRecovery	Không thể cập nhật khôi phục tài khoản
@@ -1703,6 +1700,7 @@ common.defaultValue	Mặc định: %@
 common.pair	%1$@, %2$@
 common.expanded	Đã mở rộng
 common.collapsed	Đã thu gọn
+common.emailPlaceholder	ten@vidu.com
 settings.otherAccounts#other	%lld tài khoản khác
 browse.searchEverywhereTitle	Không có ở đây?
 browse.searchEverywhereSubtitle	Tìm “%@” trong mọi thư mục

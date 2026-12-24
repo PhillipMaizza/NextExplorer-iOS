@@ -375,6 +375,7 @@ public enum L10n {
         public static var done: String { tr("common.done") }  // "Done"
         public static var download: String { tr("common.download") }  // "Download"
         public static var edit: String { tr("common.edit") }  // "Edit"
+        public static var emailPlaceholder: String { tr("common.emailPlaceholder") }  // "name@example.com"
         public static var expanded: String { tr("common.expanded") }  // "Expanded"
         public static var filters: String { tr("common.filters") }  // "Filters"
         public static var increase: String { tr("common.increase") }  // "Increase"
@@ -1770,7 +1771,6 @@ public enum L10n {
         public static var profileDisplayNameField: String { tr("userDetail.profileDisplayNameField") }  // "Display name"
         public static var profileDisplayNamePlaceholder: String { tr("userDetail.profileDisplayNamePlaceholder") }  // "Display name"
         public static var profileEmailField: String { tr("userDetail.profileEmailField") }  // "Email"
-        public static var profileEmailPlaceholder: String { tr("userDetail.profileEmailPlaceholder") }  // "name@example.com"
         public static var profileSave: String { tr("userDetail.profileSave") }  // "Save changes"
         public static var profileUsernameField: String { tr("userDetail.profileUsernameField") }  // "Username"
         public static var profileUsernamePlaceholder: String { tr("userDetail.profileUsernamePlaceholder") }  // "Username"
@@ -1801,7 +1801,6 @@ public enum L10n {
         public static var twoFactorReset: String { tr("userDetail.twoFactorReset") }  // "Reset two-factor"
         public static var twoFactorTitle: String { tr("userDetail.twoFactorTitle") }  // "Two-factor authentication"
         public static func volumeEditAccessibility(_ a0: CVarArg) -> String { tr("userDetail.volumeEditAccessibility", a0) }
-        public static var volumeEditFolderHint: String { tr("userDetail.volumeEditFolderHint") }
         public static var volumeErrorLabelTaken: String { tr("userDetail.volumeErrorLabelTaken") }  // "This user already has a volume with this name."
         public static var volumeErrorPathTaken: String { tr("userDetail.volumeErrorPathTaken") }  // "This folder is already assigned to this user."
         public static func volumeErrorReservedLabel(_ a0: CVarArg) -> String { tr("userDetail.volumeErrorReservedLabel", a0) }
@@ -1823,7 +1822,6 @@ public enum L10n {
         public static var badgeAdmin: String { tr("userManagement.badgeAdmin") }  // "Admin"
         public static var clearSearch: String { tr("userManagement.clearSearch") }  // "Clear search"
         public static var createEmailField: String { tr("userManagement.createEmailField") }  // "Email"
-        public static var createEmailPlaceholder: String { tr("userManagement.createEmailPlaceholder") }  // "name@example.com"
         public static var createGrantAdminSubtitle: String { tr("userManagement.createGrantAdminSubtitle") }
         public static var createGrantAdminToggle: String { tr("userManagement.createGrantAdminToggle") }  // "Make administrator"
         public static var createNavigationTitle: String { tr("userManagement.createNavigationTitle") }  // "Create user"

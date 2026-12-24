@@ -533,7 +533,6 @@ userManagement.tabSecurity	セキュリティ
 userManagement.tabVolumes	ボリューム
 userManagement.createNavigationTitle	ユーザを作成
 userManagement.createEmailField	メール
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	ユーザ名（任意）
 userManagement.createUsernamePlaceholder	メールから生成
 userManagement.createPasswordPlaceholder	%lld 文字以上
@@ -574,7 +573,6 @@ userDetail.profileDisplayNamePlaceholder	表示名
 userDetail.profileUsernameField	ユーザ名
 userDetail.profileUsernamePlaceholder	ユーザ名
 userDetail.profileEmailField	メール
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	変更を保存
 userDetail.roleAdmin	管理者
 userDetail.roleAdminSubtitle	ファイル、共有、ユーザを完全に制御できます。
@@ -633,7 +631,6 @@ userDetail.directoryPickerGoUp	1つ上のフォルダへ
 userDetail.directoryPickerUseThis	このフォルダを使用
 userDetail.directoryPickerOpen	%@ を開く
 userDetail.directoryPickerFailed	フォルダを読み込めませんでした。
-userDetail.volumeEditFolderHint	別のフォルダを使うには、このボリュームを外して新しく割り当ててください。
 userDetail.failedGrantAdmin	%@を管理者にできませんでした
 userDetail.failedRemoveUser	%@を削除できませんでした
 userDetail.failedRecovery	アカウントの復旧を更新できませんでした
@@ -1718,6 +1715,7 @@ excludedPaths.newPath	新しいパスを追加
 common.defaultValue	デフォルト: %@
 common.expanded	展開済み
 common.collapsed	折りたたみ済み
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#other	他の%lld件のアカウント
 browse.searchEverywhereTitle	見つかりませんか?
 browse.searchEverywhereSubtitle	すべてのフォルダで「%@」を検索

@@ -770,7 +770,6 @@ userManagement.tabSecurity	Biztonság
 userManagement.tabVolumes	Kötetek
 userManagement.createNavigationTitle	Felhasználó létrehozása
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Felhasználónév (nem kötelező)
 userManagement.createUsernamePlaceholder	Az e-mailből származtatva
 userManagement.createPasswordPlaceholder	Legalább %lld karakter
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Megjelenített név
 userDetail.profileUsernameField	Felhasználónév
 userDetail.profileUsernamePlaceholder	Felhasználónév
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Módosítások mentése
 userDetail.roleAdmin	Rendszergazda
 userDetail.roleAdminSubtitle	Teljes irányítás a fájlok, megosztások és felhasználók felett.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Egy mappával feljebb
 userDetail.directoryPickerUseThis	Mappa használata
 userDetail.directoryPickerOpen	%@ megnyitása
 userDetail.directoryPickerFailed	A mappákat nem sikerült betölteni.
-userDetail.volumeEditFolderHint	Másik mappa használatához távolítsa el ezt a kötetet, és rendeljen hozzá egy újat.
 userDetail.failedGrantAdmin	Nem sikerült rendszergazdává tenni: %@
 userDetail.failedRemoveUser	Nem sikerült eltávolítani: %@
 userDetail.failedRecovery	Nem sikerült frissíteni a fiók-helyreállítást
@@ -1752,6 +1749,7 @@ common.defaultValue	Alapértelmezett: %@
 common.pair	%1$@, %2$@
 common.expanded	Kibontva
 common.collapsed	Összecsukva
+common.emailPlaceholder	nev@pelda.com
 settings.otherAccounts#one	%lld másik fiók
 settings.otherAccounts#other	%lld másik fiók
 browse.searchEverywhereTitle	Nincs itt?

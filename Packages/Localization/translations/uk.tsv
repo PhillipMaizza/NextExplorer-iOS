@@ -795,7 +795,6 @@ userManagement.tabSecurity	Безпека
 userManagement.tabVolumes	Томи
 userManagement.createNavigationTitle	Створити користувача
 userManagement.createEmailField	Електронна пошта
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Ім’я користувача (необов’язково)
 userManagement.createUsernamePlaceholder	Походить з електронної пошти
 userManagement.createPasswordPlaceholder	Щонайменше символів: %lld
@@ -836,7 +835,6 @@ userDetail.profileDisplayNamePlaceholder	Відображуване ім’я
 userDetail.profileUsernameField	Ім’я користувача
 userDetail.profileUsernamePlaceholder	Ім’я користувача
 userDetail.profileEmailField	Електронна пошта
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Зберегти зміни
 userDetail.roleAdmin	Адміністратор
 userDetail.roleAdminSubtitle	Повний контроль над файлами, спільним доступом і користувачами.
@@ -895,7 +893,6 @@ userDetail.directoryPickerGoUp	На папку вище
 userDetail.directoryPickerUseThis	Використати цю папку
 userDetail.directoryPickerOpen	Відкрити %@
 userDetail.directoryPickerFailed	Не вдалося завантажити папки.
-userDetail.volumeEditFolderHint	Щоб використовувати іншу папку, вилучіть цей том і призначте новий.
 userDetail.failedGrantAdmin	Не вдалося зробити %@ адміністратором
 userDetail.failedRemoveUser	Не вдалося вилучити %@
 userDetail.failedRecovery	Не вдалося оновити відновлення облікового запису
@@ -1849,6 +1846,7 @@ common.defaultValue	Типово: %@
 common.pair	%1$@, %2$@
 common.expanded	Розгорнуто
 common.collapsed	Згорнуто
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld інший обліковий запис
 settings.otherAccounts#few	%lld інші облікові записи
 settings.otherAccounts#many	%lld інших облікових записів

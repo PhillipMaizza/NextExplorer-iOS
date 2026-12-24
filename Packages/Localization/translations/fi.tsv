@@ -770,7 +770,6 @@ userManagement.tabSecurity	Suojaus
 userManagement.tabVolumes	Taltiot
 userManagement.createNavigationTitle	Luo käyttäjä
 userManagement.createEmailField	Sähköposti
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Käyttäjänimi (valinnainen)
 userManagement.createUsernamePlaceholder	Johdettu sähköpostista
 userManagement.createPasswordPlaceholder	Vähintään %lld merkkiä
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Näyttönimi
 userDetail.profileUsernameField	Käyttäjänimi
 userDetail.profileUsernamePlaceholder	Käyttäjänimi
 userDetail.profileEmailField	Sähköposti
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Tallenna muutokset
 userDetail.roleAdmin	Ylläpitäjä
 userDetail.roleAdminSubtitle	Täysi hallinta tiedostoihin, jakoihin ja käyttäjiin.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Yksi kansio ylöspäin
 userDetail.directoryPickerUseThis	Käytä tätä kansiota
 userDetail.directoryPickerOpen	Avaa %@
 userDetail.directoryPickerFailed	Kansioita ei voitu ladata.
-userDetail.volumeEditFolderHint	Jos haluat käyttää toista kansiota, poista tämä taltio ja määritä uusi.
 userDetail.failedGrantAdmin	Käyttäjää %@ ei voitu tehdä ylläpitäjäksi
 userDetail.failedRemoveUser	Käyttäjää %@ ei voitu poistaa
 userDetail.failedRecovery	Tilin palautusta ei voitu päivittää
@@ -1752,6 +1749,7 @@ common.defaultValue	Oletus: %@
 common.pair	%1$@, %2$@
 common.expanded	Laajennettu
 common.collapsed	Tiivistetty
+common.emailPlaceholder	nimi@esimerkki.com
 settings.otherAccounts#one	%lld toinen tili
 settings.otherAccounts#other	%lld muuta tiliä
 browse.searchEverywhereTitle	Ei täällä?

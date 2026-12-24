@@ -780,7 +780,6 @@ userManagement.tabSecurity	אבטחה
 userManagement.tabVolumes	כרכים
 userManagement.createNavigationTitle	יצירת משתמש
 userManagement.createEmailField	אימייל
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	שם משתמש (אופציונלי)
 userManagement.createUsernamePlaceholder	נגזר מהאימייל
 userManagement.createPasswordPlaceholder	לפחות %lld תווים
@@ -821,7 +820,6 @@ userDetail.profileDisplayNamePlaceholder	שם תצוגה
 userDetail.profileUsernameField	שם משתמש
 userDetail.profileUsernamePlaceholder	שם משתמש
 userDetail.profileEmailField	אימייל
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	שמירת שינויים
 userDetail.roleAdmin	מנהל מערכת
 userDetail.roleAdminSubtitle	שליטה מלאה בקבצים, בשיתופים ובמשתמשים.
@@ -880,7 +878,6 @@ userDetail.directoryPickerGoUp	תיקייה אחת למעלה
 userDetail.directoryPickerUseThis	שימוש בתיקייה הזאת
 userDetail.directoryPickerOpen	פתיחת %@
 userDetail.directoryPickerFailed	לא ניתן היה לטעון את התיקיות.
-userDetail.volumeEditFolderHint	כדי להשתמש בתיקייה אחרת, הסירו את הכרך הזה ושייכו כרך חדש.
 userDetail.failedGrantAdmin	לא ניתן היה להפוך את %@ למנהל מערכת
 userDetail.failedRemoveUser	לא ניתן היה להסיר את %@
 userDetail.failedRecovery	לא ניתן היה לעדכן את שחזור החשבון
@@ -1800,6 +1797,7 @@ common.defaultValue	ברירת מחדל: %@
 common.pair	%1$@, %2$@
 common.expanded	מורחב
 common.collapsed	מכווץ
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld חשבון נוסף
 settings.otherAccounts#two	%lld חשבונות נוספים
 settings.appVersion	v. %1$@ (b. %2$@)

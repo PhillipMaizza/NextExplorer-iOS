@@ -571,7 +571,6 @@ userManagement.tabSecurity	Безопасность
 userManagement.tabVolumes	Тома
 userManagement.createNavigationTitle	Создать пользователя
 userManagement.createEmailField	Эл. почта
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Имя пользователя (необязательно)
 userManagement.createUsernamePlaceholder	Из адреса эл. почты
 userManagement.createPasswordPlaceholder	Не менее %lld символов
@@ -612,7 +611,6 @@ userDetail.profileDisplayNamePlaceholder	Отображаемое имя
 userDetail.profileUsernameField	Имя пользователя
 userDetail.profileUsernamePlaceholder	Имя пользователя
 userDetail.profileEmailField	Эл. почта
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Сохранить изменения
 userDetail.roleAdmin	Администратор
 userDetail.roleAdminSubtitle	Полный контроль над файлами, ссылками и пользователями.
@@ -671,7 +669,6 @@ userDetail.directoryPickerGoUp	На папку выше
 userDetail.directoryPickerUseThis	Использовать эту папку
 userDetail.directoryPickerOpen	Открыть %@
 userDetail.directoryPickerFailed	Не удалось загрузить папки.
-userDetail.volumeEditFolderHint	Чтобы использовать другую папку, удалите этот том и назначьте новый.
 userDetail.failedGrantAdmin	Не удалось сделать %@ администратором
 userDetail.failedRemoveUser	Не удалось удалить %@
 userDetail.failedRecovery	Не удалось обновить восстановление аккаунта
@@ -1865,6 +1862,7 @@ excludedPaths.newPath	Добавить новый путь
 common.defaultValue	По умолчанию: %@
 common.expanded	Развёрнуто
 common.collapsed	Свёрнуто
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld другой аккаунт
 settings.otherAccounts#few	%lld других аккаунта
 settings.otherAccounts#many	%lld других аккаунтов

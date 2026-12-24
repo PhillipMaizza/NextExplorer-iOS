@@ -547,7 +547,6 @@ userManagement.tabSecurity	Säkerhet
 userManagement.tabVolumes	Volymer
 userManagement.createNavigationTitle	Skapa användare
 userManagement.createEmailField	E-post
-userManagement.createEmailPlaceholder	namn@exempel.com
 userManagement.createUsernameField	Användarnamn (valfritt)
 userManagement.createUsernamePlaceholder	Härledd från e-post
 userManagement.createPasswordPlaceholder	Minst %lld tecken
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	Visningsnamn
 userDetail.profileUsernameField	Användarnamn
 userDetail.profileUsernamePlaceholder	Användarnamn
 userDetail.profileEmailField	E-post
-userDetail.profileEmailPlaceholder	namn@exempel.com
 userDetail.profileSave	Spara ändringar
 userDetail.roleAdmin	Administratör
 userDetail.roleAdminSubtitle	Full kontroll över filer, delningar och användare.
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	Upp en mapp
 userDetail.directoryPickerUseThis	Använd den här mappen
 userDetail.directoryPickerOpen	Öppna %@
 userDetail.directoryPickerFailed	Det gick inte att läsa in mapparna.
-userDetail.volumeEditFolderHint	Ta bort volymen och tilldela en ny för att använda en annan mapp.
 userDetail.failedGrantAdmin	Det gick inte att göra %@ till administratör
 userDetail.failedRemoveUser	Det gick inte att ta bort %@
 userDetail.failedRecovery	Det gick inte att uppdatera kontoåterställningen
@@ -1767,6 +1764,7 @@ excludedPaths.newPath	Lägg till en ny sökväg
 common.defaultValue	Standard: %@
 common.expanded	Expanderad
 common.collapsed	Hopfälld
+common.emailPlaceholder	namn@exempel.com
 settings.otherAccounts#one	%lld annat konto
 settings.otherAccounts#other	%lld andra konton
 browse.searchEverywhereTitle	Inte här?

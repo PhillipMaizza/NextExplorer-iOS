@@ -547,7 +547,6 @@ userManagement.tabSecurity	Sicherheit
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Benutzer erstellen
 userManagement.createEmailField	E-Mail
-userManagement.createEmailPlaceholder	name@beispiel.com
 userManagement.createUsernameField	Benutzername (optional)
 userManagement.createUsernamePlaceholder	Aus E-Mail abgeleitet
 userManagement.createPasswordPlaceholder	Mindestens %lld Zeichen
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	Anzeigename
 userDetail.profileUsernameField	Benutzername
 userDetail.profileUsernamePlaceholder	Benutzername
 userDetail.profileEmailField	E-Mail
-userDetail.profileEmailPlaceholder	name@beispiel.com
 userDetail.profileSave	Änderungen sichern
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Vollständige Kontrolle über Dateien, Freigaben und Benutzer.
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	Einen Ordner nach oben
 userDetail.directoryPickerUseThis	Diesen Ordner verwenden
 userDetail.directoryPickerOpen	%@ öffnen
 userDetail.directoryPickerFailed	Ordner konnten nicht geladen werden.
-userDetail.volumeEditFolderHint	Um einen anderen Ordner zu nutzen, entferne dieses Volume und weise ein neues zu.
 userDetail.failedGrantAdmin	%@ konnte nicht zum Administrator gemacht werden
 userDetail.failedRemoveUser	%@ konnte nicht entfernt werden
 userDetail.failedRecovery	Kontowiederherstellung konnte nicht geändert werden
@@ -1767,6 +1764,7 @@ excludedPaths.newPath	Neuen Pfad hinzufügen
 common.defaultValue	Standard: %@
 common.expanded	Ausgeklappt
 common.collapsed	Eingeklappt
+common.emailPlaceholder	name@beispiel.com
 settings.otherAccounts#one	%lld weiteres Konto
 settings.otherAccounts#other	%lld weitere Konten
 browse.searchEverywhereTitle	Nicht hier?

@@ -37,7 +37,7 @@ struct ProfileTabView: View {
                 }
                 LabeledField(L10n.UserDetail.profileEmailField) {
                     DSTextField(
-                        L10n.UserDetail.profileEmailPlaceholder,
+                        L10n.Common.emailPlaceholder,
                         text: $store.editEmail,
                         error: store.isProfileDirty ? store.profileEmailError : nil
                     )
@@ -136,7 +136,7 @@ struct SecurityTabView: View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionLocalPassword) {
                 HStack(alignment: .top, spacing: .space8) {
-                    IconKit.key
+                    IconKit.lock
                         .resizable().scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
                         .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -287,8 +287,9 @@ struct VolumesTabView: View {
                 .tint(Color.red)
             } label: {
                 IconKit.ellipsis
+                    .iconFrame(.iconXSmall)
                     .foregroundStyle(Color.primaryDS)
-                    .frame(width: .size32, height: .size32)
+                    .frame(width: .size24, height: .size24)
                     .background(Color.buttonFill, in: Circle())
                     .frame(width: .size44, height: .size44)
                     .contentShape(Rectangle())

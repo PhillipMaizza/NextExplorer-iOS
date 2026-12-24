@@ -533,7 +533,6 @@ userManagement.tabSecurity	安全
 userManagement.tabVolumes	卷
 userManagement.createNavigationTitle	创建用户
 userManagement.createEmailField	电子邮件
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	用户名（可选）
 userManagement.createUsernamePlaceholder	由电子邮件推导
 userManagement.createPasswordPlaceholder	至少 %lld 个字符
@@ -574,7 +573,6 @@ userDetail.profileDisplayNamePlaceholder	显示名称
 userDetail.profileUsernameField	用户名
 userDetail.profileUsernamePlaceholder	用户名
 userDetail.profileEmailField	电子邮件
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	保存更改
 userDetail.roleAdmin	管理员
 userDetail.roleAdminSubtitle	对文件、共享和用户的完全控制。
@@ -633,7 +631,6 @@ userDetail.directoryPickerGoUp	上一级文件夹
 userDetail.directoryPickerUseThis	使用此文件夹
 userDetail.directoryPickerOpen	打开 %@
 userDetail.directoryPickerFailed	无法加载文件夹。
-userDetail.volumeEditFolderHint	要使用其他文件夹，请移除此卷并分配新卷。
 userDetail.failedGrantAdmin	无法将 %@ 设为管理员
 userDetail.failedRemoveUser	无法移除 %@
 userDetail.failedRecovery	无法更新账户恢复
@@ -1718,6 +1715,7 @@ excludedPaths.newPath	添加新路径
 common.defaultValue	默认值：%@
 common.expanded	已展开
 common.collapsed	已折叠
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#other	另外 %lld 个账户
 browse.searchEverywhereTitle	这里没有?
 browse.searchEverywhereSubtitle	在所有文件夹中搜索“%@”

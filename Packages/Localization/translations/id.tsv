@@ -755,7 +755,6 @@ userManagement.tabSecurity	Keamanan
 userManagement.tabVolumes	Volume
 userManagement.createNavigationTitle	Buat Pengguna
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Nama pengguna (opsional)
 userManagement.createUsernamePlaceholder	Diturunkan dari email
 userManagement.createPasswordPlaceholder	Minimal %lld karakter
@@ -796,7 +795,6 @@ userDetail.profileDisplayNamePlaceholder	Nama tampilan
 userDetail.profileUsernameField	Nama pengguna
 userDetail.profileUsernamePlaceholder	Nama pengguna
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Simpan Perubahan
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Kendali penuh atas file, berbagi, dan pengguna.
@@ -855,7 +853,6 @@ userDetail.directoryPickerGoUp	Naik satu folder
 userDetail.directoryPickerUseThis	Gunakan folder ini
 userDetail.directoryPickerOpen	Buka %@
 userDetail.directoryPickerFailed	Tidak dapat memuat folder.
-userDetail.volumeEditFolderHint	Untuk menggunakan folder lain, hapus volume ini dan tetapkan yang baru.
 userDetail.failedGrantAdmin	Tidak dapat menjadikan %@ administrator
 userDetail.failedRemoveUser	Tidak dapat menghapus %@
 userDetail.failedRecovery	Tidak dapat memperbarui pemulihan akun
@@ -1703,6 +1700,7 @@ common.defaultValue	Bawaan: %@
 common.pair	%1$@, %2$@
 common.expanded	Diperluas
 common.collapsed	Diciutkan
+common.emailPlaceholder	nama@contoh.com
 settings.otherAccounts#other	%lld akun lain
 browse.searchEverywhereTitle	Tidak ada di sini?
 browse.searchEverywhereSubtitle	Cari “%@” di semua folder

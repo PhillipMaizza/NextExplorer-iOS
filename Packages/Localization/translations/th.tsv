@@ -755,7 +755,6 @@ userManagement.tabSecurity	ความปลอดภัย
 userManagement.tabVolumes	วอลุ่ม
 userManagement.createNavigationTitle	สร้างผู้ใช้
 userManagement.createEmailField	อีเมล
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	ชื่อผู้ใช้ (ไม่บังคับ)
 userManagement.createUsernamePlaceholder	สร้างจากอีเมล
 userManagement.createPasswordPlaceholder	อย่างน้อย %lld อักขระ
@@ -796,7 +795,6 @@ userDetail.profileDisplayNamePlaceholder	ชื่อที่แสดง
 userDetail.profileUsernameField	ชื่อผู้ใช้
 userDetail.profileUsernamePlaceholder	ชื่อผู้ใช้
 userDetail.profileEmailField	อีเมล
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	บันทึกการเปลี่ยนแปลง
 userDetail.roleAdmin	ผู้ดูแลระบบ
 userDetail.roleAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่
@@ -855,7 +853,6 @@ userDetail.directoryPickerGoUp	ขึ้นไปหนึ่งโฟลเด�
 userDetail.directoryPickerUseThis	ใช้โฟลเดอร์นี้
 userDetail.directoryPickerOpen	เปิด %@
 userDetail.directoryPickerFailed	ไม่สามารถโหลดโฟลเดอร์ได้
-userDetail.volumeEditFolderHint	หากต้องการใช้โฟลเดอร์อื่น ให้นำวอลุ่มนี้ออกแล้วกำหนดวอลุ่มใหม่
 userDetail.failedGrantAdmin	ตั้ง %@ เป็นผู้ดูแลระบบไม่ได้
 userDetail.failedRemoveUser	นำ %@ ออกไม่ได้
 userDetail.failedRecovery	อัปเดตการกู้คืนบัญชีไม่ได้
@@ -1703,6 +1700,7 @@ common.defaultValue	ค่าเริ่มต้น: %@
 common.pair	%1$@, %2$@
 common.expanded	ขยายอยู่
 common.collapsed	ยุบอยู่
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#other	อีก %lld บัญชี
 browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
 browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์

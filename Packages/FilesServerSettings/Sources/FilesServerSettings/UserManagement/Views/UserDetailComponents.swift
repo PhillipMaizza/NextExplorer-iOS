@@ -16,7 +16,7 @@ enum UserDetailMetrics {
     static let dangerFillOpacity: Double = .opacityTint
     static let dangerBorderOpacity = 0.3
     static let horizontalPadding: CGFloat = .space16
-    static let rowIconSize: CGFloat = .size20
+    static let rowIconSize: CGFloat = .iconSmall
     static let lockedInfoIconSize: CGFloat = .iconXSmall
     static let volumeSheetSpacing: CGFloat = .space24
     static let badgeHorizontalPadding: CGFloat = .space8
@@ -30,15 +30,18 @@ private typealias Metrics = UserDetailMetrics
 /// nested titled cards. Pass no title for a plain card (an intro blurb, a single note).
 struct Card<Accessory: View, Content: View>: View {
     let title: String?
+    let footer: String?
     let accessory: Accessory
     @ViewBuilder let content: Content
 
     init(
         _ title: String? = nil,
+        footer: String? = nil,
         @ViewBuilder accessory: () -> Accessory = { EmptyView() },
         @ViewBuilder content: () -> Content
     ) {
         self.title = title
+        self.footer = footer
         self.accessory = accessory()
         self.content = content()
     }
@@ -57,6 +60,11 @@ struct Card<Accessory: View, Content: View>: View {
             .padding(Metrics.cardPadding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Metrics.cardCornerRadius).fill(Color.backgroundSecondary))
+            if let footer {
+                Text(footer)
+                    .type(.body3(.regular), style: .secondary)
+                    .padding(.horizontal, .space4)
+            }
         }
     }
 }

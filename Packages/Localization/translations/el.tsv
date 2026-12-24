@@ -770,7 +770,6 @@ userManagement.tabSecurity	Ασφάλεια
 userManagement.tabVolumes	Τόμοι
 userManagement.createNavigationTitle	Δημιουργία χρήστη
 userManagement.createEmailField	Email
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Όνομα χρήστη (προαιρετικό)
 userManagement.createUsernamePlaceholder	Προκύπτει από το email
 userManagement.createPasswordPlaceholder	Τουλάχιστον %lld χαρακτήρες
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Εμφανιζόμενο όνομα
 userDetail.profileUsernameField	Όνομα χρήστη
 userDetail.profileUsernamePlaceholder	Όνομα χρήστη
 userDetail.profileEmailField	Email
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Αποθήκευση αλλαγών
 userDetail.roleAdmin	Διαχειριστής
 userDetail.roleAdminSubtitle	Πλήρης έλεγχος αρχείων, κοινοποιήσεων και χρηστών.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Ένας φάκελος επάνω
 userDetail.directoryPickerUseThis	Χρήση αυτού του φακέλου
 userDetail.directoryPickerOpen	Άνοιγμα του %@
 userDetail.directoryPickerFailed	Δεν ήταν δυνατή η φόρτωση των φακέλων.
-userDetail.volumeEditFolderHint	Για να χρησιμοποιήσετε άλλον φάκελο, αφαιρέστε αυτόν τον τόμο και εκχωρήστε νέο.
 userDetail.failedGrantAdmin	Δεν ήταν δυνατός ο ορισμός του %@ ως διαχειριστή
 userDetail.failedRemoveUser	Δεν ήταν δυνατή η αφαίρεση του %@
 userDetail.failedRecovery	Δεν ήταν δυνατή η ενημέρωση της ανάκτησης λογαριασμού
@@ -1752,6 +1749,7 @@ common.defaultValue	Προεπιλογή: %@
 common.pair	%1$@, %2$@
 common.expanded	Αναπτυγμένο
 common.collapsed	Συμπτυγμένο
+common.emailPlaceholder	name@example.com
 settings.otherAccounts#one	%lld άλλος λογαριασμός
 settings.otherAccounts#other	%lld άλλοι λογαριασμοί
 browse.searchEverywhereTitle	Δεν είναι εδώ;

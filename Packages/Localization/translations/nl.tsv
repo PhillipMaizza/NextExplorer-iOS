@@ -547,7 +547,6 @@ userManagement.tabSecurity	Beveiliging
 userManagement.tabVolumes	Volumes
 userManagement.createNavigationTitle	Gebruiker aanmaken
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	naam@voorbeeld.com
 userManagement.createUsernameField	Gebruikersnaam (optioneel)
 userManagement.createUsernamePlaceholder	Afgeleid van e-mail
 userManagement.createPasswordPlaceholder	Minstens %lld tekens
@@ -588,7 +587,6 @@ userDetail.profileDisplayNamePlaceholder	Weergavenaam
 userDetail.profileUsernameField	Gebruikersnaam
 userDetail.profileUsernamePlaceholder	Gebruikersnaam
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	naam@voorbeeld.com
 userDetail.profileSave	Wijzigingen bewaren
 userDetail.roleAdmin	Beheerder
 userDetail.roleAdminSubtitle	Volledige controle over bestanden, deellinks en gebruikers.
@@ -647,7 +645,6 @@ userDetail.directoryPickerGoUp	Eén map omhoog
 userDetail.directoryPickerUseThis	Deze map gebruiken
 userDetail.directoryPickerOpen	%@ openen
 userDetail.directoryPickerFailed	Kan de mappen niet laden.
-userDetail.volumeEditFolderHint	Verwijder dit volume en wijs een nieuw toe om een andere map te gebruiken.
 userDetail.failedGrantAdmin	Kan %@ geen beheerder maken
 userDetail.failedRemoveUser	Kan %@ niet verwijderen
 userDetail.failedRecovery	Kan accountherstel niet bijwerken
@@ -1767,6 +1764,7 @@ excludedPaths.newPath	Een nieuw pad toevoegen
 common.defaultValue	Standaard: %@
 common.expanded	Uitgevouwen
 common.collapsed	Samengevouwen
+common.emailPlaceholder	naam@voorbeeld.com
 settings.otherAccounts#one	%lld ander account
 settings.otherAccounts#other	%lld andere accounts
 browse.searchEverywhereTitle	Niet hier?

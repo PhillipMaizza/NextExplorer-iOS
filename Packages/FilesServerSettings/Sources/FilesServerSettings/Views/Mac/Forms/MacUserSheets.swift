@@ -25,7 +25,7 @@ struct RegularCreateUserSheet: View {
                 DSTextField(
                     L10n.UserManagement.createEmailField,
                     text: $store.createEmail,
-                    prompt: L10n.UserManagement.createEmailPlaceholder,
+                    prompt: L10n.Common.emailPlaceholder,
                     error: sheet?.emailError
                 )
                 .textContentType(.emailAddress)

@@ -770,7 +770,6 @@ userManagement.tabSecurity	Sikkerhet
 userManagement.tabVolumes	Volumer
 userManagement.createNavigationTitle	Opprett bruker
 userManagement.createEmailField	E-post
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Brukernavn (valgfritt)
 userManagement.createUsernamePlaceholder	Utledet fra e-post
 userManagement.createPasswordPlaceholder	Minst %lld tegn
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Visningsnavn
 userDetail.profileUsernameField	Brukernavn
 userDetail.profileUsernamePlaceholder	Brukernavn
 userDetail.profileEmailField	E-post
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Lagre endringer
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Full kontroll over filer, delinger og brukere.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Opp én mappe
 userDetail.directoryPickerUseThis	Bruk denne mappen
 userDetail.directoryPickerOpen	Åpne %@
 userDetail.directoryPickerFailed	Kunne ikke laste mappene.
-userDetail.volumeEditFolderHint	Fjern dette volumet og tildel et nytt for å bruke en annen mappe.
 userDetail.failedGrantAdmin	Kunne ikke gjøre %@ til administrator
 userDetail.failedRemoveUser	Kunne ikke fjerne %@
 userDetail.failedRecovery	Kunne ikke oppdatere kontogjenopprettingen
@@ -1752,6 +1749,7 @@ common.defaultValue	Standard: %@
 common.pair	%1$@, %2$@
 common.expanded	Utvidet
 common.collapsed	Skjult
+common.emailPlaceholder	navn@eksempel.com
 settings.otherAccounts#one	%lld annen konto
 settings.otherAccounts#other	%lld andre kontoer
 browse.searchEverywhereTitle	Ikke her?

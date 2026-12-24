@@ -571,7 +571,6 @@ userManagement.tabSecurity	Bezpieczeństwo
 userManagement.tabVolumes	Woluminy
 userManagement.createNavigationTitle	Utwórz użytkownika
 userManagement.createEmailField	E-mail
-userManagement.createEmailPlaceholder	imie@przyklad.com
 userManagement.createUsernameField	Nazwa użytkownika (opcjonalnie)
 userManagement.createUsernamePlaceholder	Wywnioskowana z e-maila
 userManagement.createPasswordPlaceholder	Co najmniej %lld znaków
@@ -612,7 +611,6 @@ userDetail.profileDisplayNamePlaceholder	Wyświetlana nazwa
 userDetail.profileUsernameField	Nazwa użytkownika
 userDetail.profileUsernamePlaceholder	Nazwa użytkownika
 userDetail.profileEmailField	E-mail
-userDetail.profileEmailPlaceholder	imie@przyklad.com
 userDetail.profileSave	Zapisz zmiany
 userDetail.roleAdmin	Administrator
 userDetail.roleAdminSubtitle	Pełna kontrola nad plikami, udostępnieniami i użytkownikami.
@@ -671,7 +669,6 @@ userDetail.directoryPickerGoUp	Folder wyżej
 userDetail.directoryPickerUseThis	Użyj tego folderu
 userDetail.directoryPickerOpen	Otwórz %@
 userDetail.directoryPickerFailed	Nie można wczytać folderów.
-userDetail.volumeEditFolderHint	Aby użyć innego folderu, usuń ten wolumin i przypisz nowy.
 userDetail.failedGrantAdmin	Nie udało się ustawić %@ jako administratora
 userDetail.failedRemoveUser	Nie udało się usunąć %@
 userDetail.failedRecovery	Nie udało się zaktualizować odzyskiwania konta
@@ -1865,6 +1862,7 @@ excludedPaths.newPath	Dodaj nową ścieżkę
 common.defaultValue	Domyślnie: %@
 common.expanded	Rozwinięte
 common.collapsed	Zwinięte
+common.emailPlaceholder	imie@przyklad.com
 settings.otherAccounts#one	%lld inne konto
 settings.otherAccounts#few	%lld inne konta
 settings.otherAccounts#many	%lld innych kont

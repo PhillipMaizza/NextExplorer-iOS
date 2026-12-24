@@ -770,7 +770,6 @@ userManagement.tabSecurity	Güvenlik
 userManagement.tabVolumes	Birimler
 userManagement.createNavigationTitle	Kullanıcı Oluştur
 userManagement.createEmailField	E-posta
-userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Kullanıcı adı (isteğe bağlı)
 userManagement.createUsernamePlaceholder	E-postadan türetilir
 userManagement.createPasswordPlaceholder	En az %lld karakter
@@ -811,7 +810,6 @@ userDetail.profileDisplayNamePlaceholder	Görünen ad
 userDetail.profileUsernameField	Kullanıcı adı
 userDetail.profileUsernamePlaceholder	Kullanıcı adı
 userDetail.profileEmailField	E-posta
-userDetail.profileEmailPlaceholder	name@example.com
 userDetail.profileSave	Değişiklikleri Kaydet
 userDetail.roleAdmin	Yönetici
 userDetail.roleAdminSubtitle	Dosyalar, paylaşımlar ve kullanıcılar üzerinde tam denetim.
@@ -870,7 +868,6 @@ userDetail.directoryPickerGoUp	Bir üst klasör
 userDetail.directoryPickerUseThis	Bu klasörü kullan
 userDetail.directoryPickerOpen	%@ öğesini aç
 userDetail.directoryPickerFailed	Klasörler yüklenemedi.
-userDetail.volumeEditFolderHint	Başka bir klasör kullanmak için bu birimi kaldırıp yenisini atayın.
 userDetail.failedGrantAdmin	%@ yönetici yapılamadı
 userDetail.failedRemoveUser	%@ kaldırılamadı
 userDetail.failedRecovery	Hesap kurtarma güncellenemedi
@@ -1752,6 +1749,7 @@ common.defaultValue	Varsayılan: %@
 common.pair	%1$@, %2$@
 common.expanded	Genişletildi
 common.collapsed	Daraltıldı
+common.emailPlaceholder	ad@ornek.com
 settings.otherAccounts#one	%lld diğer hesap
 settings.otherAccounts#other	%lld diğer hesap
 browse.searchEverywhereTitle	Burada yok mu?

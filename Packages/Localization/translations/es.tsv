@@ -546,7 +546,6 @@ userManagement.tabSecurity	Seguridad
 userManagement.tabVolumes	Volúmenes
 userManagement.createNavigationTitle	Crear usuario
 userManagement.createEmailField	Correo
-userManagement.createEmailPlaceholder	nombre@ejemplo.com
 userManagement.createUsernameField	Nombre de usuario (opcional)
 userManagement.createUsernamePlaceholder	Derivado del correo
 userManagement.createPasswordPlaceholder	Al menos %lld caracteres
@@ -587,7 +586,6 @@ userDetail.profileDisplayNamePlaceholder	Nombre visible
 userDetail.profileUsernameField	Nombre de usuario
 userDetail.profileUsernamePlaceholder	Nombre de usuario
 userDetail.profileEmailField	Correo
-userDetail.profileEmailPlaceholder	nombre@ejemplo.com
 userDetail.profileSave	Guardar cambios
 userDetail.roleAdmin	Administrador
 userDetail.roleAdminSubtitle	Control total sobre archivos, comparticiones y usuarios.
@@ -646,7 +644,6 @@ userDetail.directoryPickerGoUp	Subir una carpeta
 userDetail.directoryPickerUseThis	Usar esta carpeta
 userDetail.directoryPickerOpen	Abrir %@
 userDetail.directoryPickerFailed	No se pudieron cargar las carpetas.
-userDetail.volumeEditFolderHint	Para usar otra carpeta, quita este volumen y asigna uno nuevo.
 userDetail.failedGrantAdmin	No se pudo hacer administrador a %@
 userDetail.failedRemoveUser	No se pudo eliminar a %@
 userDetail.failedRecovery	No se pudo actualizar la recuperación de la cuenta
@@ -1767,6 +1764,7 @@ excludedPaths.newPath	Añadir una ruta nueva
 common.defaultValue	Predeterminado: %@
 common.expanded	Expandido
 common.collapsed	Contraído
+common.emailPlaceholder	nombre@ejemplo.com
 settings.otherAccounts#one	%lld otra cuenta
 settings.otherAccounts#other	%lld otras cuentas
 browse.searchEverywhereTitle	¿No está aquí?
