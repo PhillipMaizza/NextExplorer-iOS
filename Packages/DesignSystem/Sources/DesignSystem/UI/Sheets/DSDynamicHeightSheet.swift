@@ -33,6 +33,11 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         1
     }
 
+    private enum Stop {
+        case content
+        case large
+    }
+
     private static var surface: Color {
         #if os(iOS)
             .sheetBackground
@@ -52,7 +57,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @State private var footerHeight: CGFloat = 0
     @State private var bottomInset: CGFloat = 0
     @State private var viewportHeight: CGFloat = 0
-    @State private var selectedDetent = PresentationDetent.medium
+    @State private var stop = Stop.content
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
     /// so SwiftUI's own keyboard inset can scroll the field back into view.
@@ -125,6 +130,11 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     private var detents: Set<PresentationDetent> {
         guard resolvedHeight > 0 else { return [.medium] }
         return hasLargeDetent ? [.height(resolvedHeight), .large] : [.height(resolvedHeight)]
+    }
+
+    private var selectedDetent: PresentationDetent {
+        guard resolvedHeight > 0 else { return .medium }
+        return stop == .large && hasLargeDetent ? .large : .height(resolvedHeight)
     }
 
     /// A bare `GeometryReader` in the bottom `safeAreaInset` reports the whole inset region
@@ -201,11 +211,10 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         #elseif os(macOS)
             .background(Self.surface)
         #endif
-            .presentationDetents(detents, selection: $selectedDetent)
-            .onChange(of: resolvedHeight, initial: true) { _, height in
-                guard height > 0, selectedDetent != .large else { return }
-                selectedDetent = .height(height)
-            }
+            .presentationDetents(
+                detents,
+                selection: Binding(get: { selectedDetent }, set: { stop = $0 == .large ? .large : .content })
+            )
             .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))
     }
 
