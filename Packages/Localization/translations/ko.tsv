@@ -1527,6 +1527,7 @@ common.increase	증가
 common.moreInfo	추가 정보
 common.retryFailed	실패한 파일 다시 시도
 common.filters	필터
+common.resetFilters	필터 재설정
 common.clearFinished	완료된 항목 지우기
 versionedFiles.pathHeader	경로
 versionedFiles.versionsHeader	버전

@@ -1500,6 +1500,7 @@ common.increase	เพิ่ม
 common.moreInfo	ข้อมูลเพิ่มเติม
 common.retryFailed	ลองไฟล์ที่ไม่สำเร็จอีกครั้ง
 common.filters	ตัวกรอง
+common.resetFilters	รีเซ็ตตัวกรอง
 common.clearFinished	ล้างรายการที่เสร็จแล้ว
 versionedFiles.pathHeader	เส้นทาง
 versionedFiles.versionsHeader	เวอร์ชัน

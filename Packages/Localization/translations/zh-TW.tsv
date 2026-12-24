@@ -1527,6 +1527,7 @@ common.increase	增加
 common.moreInfo	更多資訊
 common.retryFailed	重試失敗的檔案
 common.filters	篩選
+common.resetFilters	重置篩選
 common.clearFinished	清除已完成
 versionedFiles.pathHeader	路徑
 versionedFiles.versionsHeader	版本

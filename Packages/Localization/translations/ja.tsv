@@ -1527,6 +1527,7 @@ common.increase	増やす
 common.moreInfo	詳細情報
 common.retryFailed	失敗したファイルを再試行
 common.filters	フィルタ
+common.resetFilters	フィルタをリセット
 common.clearFinished	完了した項目を消去
 versionedFiles.pathHeader	パス
 versionedFiles.versionsHeader	バージョン

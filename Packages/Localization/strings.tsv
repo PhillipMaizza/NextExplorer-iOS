@@ -1542,6 +1542,7 @@ common.add	Add
 common.moreInfo	More info
 common.retryFailed	Try failed files again
 common.filters	Filters
+common.resetFilters	Reset filters
 common.minimize	Minimize
 common.clearFinished	Clear finished
 common.expanded	Expanded

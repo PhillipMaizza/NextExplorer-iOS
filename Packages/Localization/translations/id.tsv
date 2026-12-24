@@ -1500,6 +1500,7 @@ common.increase	Tambah
 common.moreInfo	Info Lainnya
 common.retryFailed	Coba lagi file yang gagal
 common.filters	Filter
+common.resetFilters	Atur Ulang Filter
 common.clearFinished	Hapus yang Selesai
 versionedFiles.pathHeader	Jalur
 versionedFiles.versionsHeader	Versi

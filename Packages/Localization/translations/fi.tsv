@@ -1543,6 +1543,7 @@ common.increase	Lisää
 common.moreInfo	Lisätietoja
 common.retryFailed	Yritä epäonnistuneita tiedostoja uudelleen
 common.filters	Suodattimet
+common.resetFilters	Nollaa suodattimet
 common.clearFinished	Tyhjennä valmiit
 versionedFiles.pathHeader	Polku
 versionedFiles.versionsHeader	Versiot

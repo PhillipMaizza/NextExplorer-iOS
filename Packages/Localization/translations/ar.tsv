@@ -1752,6 +1752,7 @@ common.increase	زيادة
 common.moreInfo	مزيد من المعلومات
 common.retryFailed	إعادة محاولة الملفات الفاشلة
 common.filters	عوامل التصفية
+common.resetFilters	إعادة تعيين عوامل التصفية
 common.clearFinished	مسح المكتملة
 versionedFiles.pathHeader	المسار
 versionedFiles.versionsHeader	الإصدارات

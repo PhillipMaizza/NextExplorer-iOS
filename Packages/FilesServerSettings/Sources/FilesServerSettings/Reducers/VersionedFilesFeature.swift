@@ -81,6 +81,7 @@ public struct VersionedFilesFeature {
         case zoneFilterChanged(String?)
         case stateFilterChanged(VersionedFileState?)
         case sortChanged(VersionedFileSort)
+        case filtersReset
         case previousPageButtonTapped
         case nextPageButtonTapped
         case fileToggled(String)
@@ -204,6 +205,10 @@ public struct VersionedFilesFeature {
 
             case let .sortChanged(sort):
                 state.filter.sort = sort
+                return refilter(&state)
+
+            case .filtersReset:
+                state.filter = VersionedFilesFilter(query: state.filter.query)
                 return refilter(&state)
 
             case .previousPageButtonTapped:

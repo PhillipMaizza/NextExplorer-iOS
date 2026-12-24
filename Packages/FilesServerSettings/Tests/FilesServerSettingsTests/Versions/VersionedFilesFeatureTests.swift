@@ -138,6 +138,25 @@ struct VersionedFilesFeatureTests: VersionedFilesTestSupport {
         #expect(pageCalls.value == [VersionedFilesPageCall(filter: testCase.expected, offset: 0, limit: 25)])
     }
 
+    @Test("Resetting the filters goes back to the first page and keeps the typed search")
+    func resettingTheFiltersKeepsTheSearch() async {
+        var state = loadedState(files: [file("f1")], total: 80, offset: 50)
+        state.expanded = ["f1"]
+        state.filter = VersionedFilesFilter(query: TestValue.report, zoneID: "z1", state: .orphaned, sort: .path)
+        let page = VersionedFilesPage()
+        let store = makeStore(state, page: { _, _ in page })
+        let expected = VersionedFilesFilter(query: TestValue.report)
+
+        await store.send(.filtersReset) {
+            $0.filter = expected
+            $0.offset = 0
+            $0.expanded = []
+            $0.running.insert(.reloading)
+        }
+        await receivePage(store, page)
+        #expect(pageCalls.value == [VersionedFilesPageCall(filter: expected, offset: 0, limit: 25)])
+    }
+
     @Test
     func submittingTheSearchSendsTheQuery() async {
         let page = VersionedFilesPage()

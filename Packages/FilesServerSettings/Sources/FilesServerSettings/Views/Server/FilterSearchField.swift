@@ -8,6 +8,7 @@ struct FilterSearchField<Filters: View>: View {
     @Binding var query: String
     let isNarrowed: Bool
     let onSubmit: () -> Void
+    let onReset: () -> Void
     @ViewBuilder let filters: () -> Filters
     @State private var isShowingFilters = false
     @FocusState private var isFocused: Bool
@@ -38,20 +39,38 @@ struct FilterSearchField<Filters: View>: View {
                     filters()
                 }
                 .padding(.space24)
+            } footer: {
+                DSSheetFooter {
+                    Button(L10n.Common.resetFilters, action: onReset)
+                        .buttonStyle(.ds(.secondary, width: .full))
+                        .disabled(!isNarrowed)
+                }
             }
         }
     }
 }
 
 #Preview("No filter") {
-    FilterSearchField(prompt: "A name or a path", query: .constant(""), isNarrowed: false, onSubmit: {}) {
+    FilterSearchField(
+        prompt: "A name or a path",
+        query: .constant(""),
+        isNarrowed: false,
+        onSubmit: {},
+        onReset: {}
+    ) {
         Text("Filters")
     }
     .padding()
 }
 
 #Preview("Narrowed, dark") {
-    FilterSearchField(prompt: "A name or a path", query: .constant("notes"), isNarrowed: true, onSubmit: {}) {
+    FilterSearchField(
+        prompt: "A name or a path",
+        query: .constant("notes"),
+        isNarrowed: true,
+        onSubmit: {},
+        onReset: {}
+    ) {
         Text("Filters")
     }
     .padding()

@@ -1572,6 +1572,7 @@ common.increase	Verhogen
 common.moreInfo	Meer info
 common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
+common.resetFilters	Herstel filters
 common.clearFinished	Voltooide wissen
 versionedFiles.pathHeader	Pad
 versionedFiles.versionsHeader	Versies

@@ -50,10 +50,10 @@ public struct AccessRulesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
+            }
             if !store.drafts.isEmpty {
-                ToolbarItem(placement: .topBarTrailing) {
-                    InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { store.send(.newRuleButtonTapped) } label: {
                         IconKit.plus.foregroundStyle(Color.primaryDS)
@@ -79,7 +79,6 @@ public struct AccessRulesView: View {
             EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             GuideBody(L10n.AccessRules.emptyHint)
-            DSNote(L10n.AccessRules.subtitle, kind: .info)
             GuideButton(L10n.AccessRules.addRule) {
                 store.send(.newRuleButtonTapped)
             }

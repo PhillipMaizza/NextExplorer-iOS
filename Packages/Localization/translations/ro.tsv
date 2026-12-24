@@ -1617,6 +1617,7 @@ common.increase	Mărește
 common.moreInfo	Mai multe informații
 common.retryFailed	Reîncearcă fișierele eșuate
 common.filters	Filtre
+common.resetFilters	Resetează filtrele
 common.clearFinished	Șterge finalizatele
 versionedFiles.pathHeader	Cale
 versionedFiles.versionsHeader	Versiuni

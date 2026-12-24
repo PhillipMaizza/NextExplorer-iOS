@@ -1543,6 +1543,7 @@ common.increase	Artır
 common.moreInfo	Daha Fazla Bilgi
 common.retryFailed	Başarısız dosyaları yeniden dene
 common.filters	Filtreler
+common.resetFilters	Filtreleri Sıfırla
 common.clearFinished	Bitenleri Temizle
 versionedFiles.pathHeader	Yol
 versionedFiles.versionsHeader	Sürümler

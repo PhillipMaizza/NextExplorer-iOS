@@ -1636,6 +1636,7 @@ common.increase	Збільшити
 common.moreInfo	Докладніше
 common.retryFailed	Повторити невдалі файли
 common.filters	Фільтри
+common.resetFilters	Скинути фільтри
 common.clearFinished	Очистити завершені
 versionedFiles.pathHeader	Шлях
 versionedFiles.versionsHeader	Версії

@@ -392,6 +392,7 @@ public enum L10n {
         public static func pair(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("common.pair", a0, a1) }
         public static var password: String { tr("common.password") }  // "Password"
         public static var remove: String { tr("common.remove") }  // "Remove"
+        public static var resetFilters: String { tr("common.resetFilters") }  // "Reset filters"
         public static var retry: String { tr("common.retry") }  // "Try again"
         public static var retryFailed: String { tr("common.retryFailed") }  // "Try failed files again"
         public static var save: String { tr("common.save") }  // "Save"

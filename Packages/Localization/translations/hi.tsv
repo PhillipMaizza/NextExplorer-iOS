@@ -1572,6 +1572,7 @@ common.increase	बढ़ाएँ
 common.moreInfo	अधिक जानकारी
 common.retryFailed	विफल फ़ाइलें फिर से आज़माएं
 common.filters	फ़िल्टर
+common.resetFilters	फ़िल्टर रीसेट करें
 common.clearFinished	पूर्ण साफ़ करें
 versionedFiles.pathHeader	पथ
 versionedFiles.versionsHeader	संस्करण

@@ -35,9 +35,6 @@ public struct ServerDetailsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 detailsCard
-                Text(L10n.ServerDetails.urlFootnote)
-                    .type(.body3(.regular), style: .secondary)
-                    .padding(.horizontal, .space4)
                 if let errorMessage = store.errorMessage {
                     DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
                 }
@@ -105,15 +102,17 @@ public struct ServerDetailsView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, Metrics.logoSize / 2)
                 .padding(.bottom, .space12)
-            DSTextField(
-                L10n.ServerDetails.nameLabel,
-                text: $store.nameDraft.sending(\.nameChanged),
-                prompt: Text(L10n.ServerDetails.namePlaceholder),
-                error: store.nameError
-            )
-            .textInputAutocapitalization(.words)
-            .autocorrectionDisabled()
-            .onSubmit { store.send(.updateButtonTapped) }
+            LabeledField(L10n.ServerDetails.nameLabel, help: L10n.ServerDetails.urlFootnote) {
+                DSTextField(
+                    L10n.ServerDetails.nameLabel,
+                    text: $store.nameDraft.sending(\.nameChanged),
+                    prompt: Text(L10n.ServerDetails.namePlaceholder),
+                    error: store.nameError
+                )
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .onSubmit { store.send(.updateButtonTapped) }
+            }
         }
         .overlay(alignment: .top) {
             logoPicker

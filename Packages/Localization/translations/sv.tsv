@@ -1572,6 +1572,7 @@ common.increase	Öka
 common.moreInfo	Mer information
 common.retryFailed	Försök igen med misslyckade filer
 common.filters	Filter
+common.resetFilters	Återställ filter
 common.clearFinished	Rensa färdiga
 versionedFiles.pathHeader	Sökväg
 versionedFiles.versionsHeader	Versioner

@@ -1543,6 +1543,7 @@ common.increase	Øk
 common.moreInfo	Mer informasjon
 common.retryFailed	Prøv mislykkede filer igjen
 common.filters	Filtre
+common.resetFilters	Tilbakestill filtre
 common.clearFinished	Fjern fullførte
 versionedFiles.pathHeader	Bane
 versionedFiles.versionsHeader	Versjoner

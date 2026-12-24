@@ -1572,6 +1572,7 @@ common.increase	Erhöhen
 common.moreInfo	Weitere Infos
 common.retryFailed	Fehlgeschlagene Dateien erneut versuchen
 common.filters	Filter
+common.resetFilters	Filter zurücksetzen
 common.clearFinished	Abgeschlossene entfernen
 versionedFiles.pathHeader	Pfad
 versionedFiles.versionsHeader	Versionen

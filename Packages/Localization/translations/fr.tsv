@@ -1572,6 +1572,7 @@ common.increase	Augmenter
 common.moreInfo	Plus d’infos
 common.retryFailed	Réessayer les fichiers en échec
 common.filters	Filtres
+common.resetFilters	Réinitialiser les filtres
 common.clearFinished	Effacer les terminés
 versionedFiles.pathHeader	Chemin
 versionedFiles.versionsHeader	Versions

@@ -1543,6 +1543,7 @@ common.increase	Αύξηση
 common.moreInfo	Περισσότερες πληροφορίες
 common.retryFailed	Νέα προσπάθεια για τα αποτυχημένα αρχεία
 common.filters	Φίλτρα
+common.resetFilters	Επαναφορά φίλτρων
 common.clearFinished	Εκκαθάριση ολοκληρωμένων
 versionedFiles.pathHeader	Διαδρομή
 versionedFiles.versionsHeader	Εκδόσεις

@@ -74,6 +74,23 @@ extension ActivityLogFeatureTests {
         #expect(pageCalls.value == [PageCall(filter: ActivityFilter(outcome: .ok), before: nil)])
     }
 
+    @Test("Resetting the filters shows every kind of event again and keeps the typed search")
+    func resettingTheFiltersKeepsTheSearch() async {
+        var state = loadedState()
+        state.filter = ActivityFilter(action: TestActivity.fileDelete, outcome: .ok, query: TestValue.report)
+        state.submittedFilter = state.filter
+        let page = ActivityPage(isEnabled: true)
+        let store = makeStore(state, page: { _, _ in page })
+        let expected = ActivityFilter(query: TestValue.report)
+
+        await store.send(.filtersReset) {
+            $0.filter = expected
+            $0.submittedFilter = expected
+        }
+        await store.receive(.pageResponse(.success(page), isMore: false)) { $0.isLogEnabled = true }
+        #expect(pageCalls.value == [PageCall(filter: expected, before: nil)])
+    }
+
     @Test
     func typingASearchAsksTheServerOnceTheTypingPauses() async {
         let page = ActivityPage(isEnabled: true)

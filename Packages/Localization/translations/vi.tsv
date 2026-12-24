@@ -1500,6 +1500,7 @@ common.increase	Tăng
 common.moreInfo	Thêm thông tin
 common.retryFailed	Thử lại các tệp bị lỗi
 common.filters	Bộ lọc
+common.resetFilters	Đặt lại bộ lọc
 common.clearFinished	Xóa mục đã xong
 versionedFiles.pathHeader	Đường dẫn
 versionedFiles.versionsHeader	Phiên bản

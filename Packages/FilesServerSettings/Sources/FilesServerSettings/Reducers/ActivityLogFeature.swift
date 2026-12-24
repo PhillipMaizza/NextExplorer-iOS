@@ -113,6 +113,7 @@ public struct ActivityLogFeature {
         case saveSettingsResponse(Result<ActivitySettings, FilesClientError>)
         case actionFilterChanged(String?)
         case outcomeFilterChanged(ActivityOutcome?)
+        case filtersReset
         case queryChanged(String)
         case searchSubmitted
         case refreshButtonTapped
@@ -271,6 +272,10 @@ public struct ActivityLogFeature {
 
             case let .outcomeFilterChanged(outcome):
                 state.filter.outcome = outcome
+                return loadPage(&state, more: false)
+
+            case .filtersReset:
+                state.filter = ActivityFilter(query: state.filter.query)
                 return loadPage(&state, more: false)
 
             case let .queryChanged(query):

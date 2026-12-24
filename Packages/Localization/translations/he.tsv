@@ -1591,6 +1591,7 @@ common.increase	הגדלה
 common.moreInfo	מידע נוסף
 common.retryFailed	ניסיון חוזר לקבצים שנכשלו
 common.filters	מסננים
+common.resetFilters	איפוס המסננים
 common.clearFinished	נקה שהסתיימו
 versionedFiles.pathHeader	נתיב
 versionedFiles.versionsHeader	גרסאות

@@ -1543,6 +1543,7 @@ common.increase	Növelés
 common.moreInfo	További információ
 common.retryFailed	Sikertelen fájlok újrapróbálása
 common.filters	Szűrők
+common.resetFilters	Szűrők visszaállítása
 common.clearFinished	Befejezettek törlése
 versionedFiles.pathHeader	Útvonal
 versionedFiles.versionsHeader	Verziók
