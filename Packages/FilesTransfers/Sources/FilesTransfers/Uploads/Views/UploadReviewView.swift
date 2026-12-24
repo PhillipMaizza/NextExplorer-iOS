@@ -176,7 +176,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                         Text(L10n.Uploads.reviewPreparing(store.preparingCount))
                             .type(.body3(.regular), style: .secondary)
                     }
-                    .frame(minHeight: .size64)
+                    .frame(minHeight: .size72)
                 }
             }
             .padding(.horizontal, Constants.cellHorizontalPadding)

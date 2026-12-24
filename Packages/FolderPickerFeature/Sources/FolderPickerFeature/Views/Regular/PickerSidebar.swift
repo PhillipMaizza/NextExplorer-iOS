@@ -12,7 +12,13 @@ struct PickerFolderRow: Identifiable {
     let glyph: Image
     let isActive: Bool
 
-    init(id: String, title: String, subtitle: String? = nil, glyph: Image = IconKit.folder, isActive: Bool = false) {
+    init(
+        id: String,
+        title: String,
+        subtitle: String? = nil,
+        glyph: Image = IconKit.folderFill,
+        isActive: Bool = false
+    ) {
         self.id = id
         self.title = title
         self.subtitle = subtitle

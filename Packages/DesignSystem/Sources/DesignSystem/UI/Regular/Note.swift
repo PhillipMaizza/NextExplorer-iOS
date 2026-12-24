@@ -1,3 +1,4 @@
+import Localization
 import SwiftUI
 
 public extension EnvironmentValues {
@@ -15,7 +16,27 @@ public extension View {
     }
 }
 
+private extension VerticalAlignment {
+    enum NoteIcon: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat {
+            context[VerticalAlignment.center]
+        }
+    }
+
+    static let noteIcon = VerticalAlignment(NoteIcon.self)
+}
+
+private extension ViewDimensions {
+    var iconCenter: CGFloat {
+        let baselines = self[.lastTextBaseline] - self[.firstTextBaseline]
+        let lineHeight = height - baselines
+        let isTall = baselines > lineHeight * DSGlyphAlignment.centredLineGaps
+        return isTall ? self[.firstTextBaseline] - DSGlyphAlignment.baselineDrop : self[VerticalAlignment.center]
+    }
+}
+
 enum DSGlyphAlignment {
+    static let centredLineGaps: CGFloat = 1.5
     static let baselineDrop: CGFloat = 5
 }
 
@@ -119,11 +140,12 @@ public struct DSNote: View {
     }
 
     private func message(placement: ActionPlacement) -> some View {
-        HStack(spacing: .space8) {
+        HStack(alignment: .noteIcon, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(surface == .plain ? .iconXSmall : .size14)
                     .foregroundStyle(kind.tint)
+                    .alignmentGuide(.noteIcon) { $0[VerticalAlignment.center] }
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: .space4) {
@@ -142,6 +164,7 @@ public struct DSNote: View {
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
+            .alignmentGuide(.noteIcon) { $0.iconCenter }
         }
     }
 
@@ -211,6 +234,11 @@ extension DSNote.Kind {
         DSNote("Add a port (e.g. :3000).", kind: .info)
     }
     .padding(.space24)
+}
+
+#Preview("Long note, icon on the first line") {
+    DSNote(L10n.TwoFactor.recoveryIntro, kind: .info, title: L10n.TwoFactor.recoveryTitle)
+        .padding(.space24)
 }
 
 #Preview("Note with an action") {

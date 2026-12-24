@@ -154,7 +154,6 @@ struct AddAccountRow: View {
 struct AccountBadgeView: View {
     let badge: AccountBadge
     let isShown: Bool
-    @Environment(\.colorScheme) private var colorScheme
 
     private var width: CGFloat {
         Constants.badgeSize
@@ -173,7 +172,7 @@ struct AccountBadgeView: View {
                     .frame(minWidth: Constants.badgeSize, minHeight: Constants.badgeSize)
                     .background {
                         Capsule().fill(Color.backgroundSecondary)
-                        Capsule().fill(colorScheme == .dark ? Color.primaryDS : Color.tertiaryDS)
+                        Capsule().fill(Color.primaryDS)
                     }
                     .overlay(Capsule().stroke(Color.backgroundSecondary, lineWidth: Constants.stackRing))
             }

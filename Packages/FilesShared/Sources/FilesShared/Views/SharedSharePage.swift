@@ -104,7 +104,16 @@ struct SharedSharePage: View {
                 fact(L10n.Common.password, facts.password)
                 if isByMe, let note = facts.expiredNote {
                     VStack(alignment: .leading, spacing: 0) {
-                        fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
+                        HStack(spacing: .space8) {
+                            Text(facts.expiresTitle).type(.body2(.regular), style: .primaryOnSurface)
+                            IconKit.errorFill
+                                .iconFrame(.iconSmall)
+                                .foregroundStyle(Color.negativeText)
+                                .accessibilityHidden(true)
+                            Spacer(minLength: .space8)
+                            Text(facts.expires).type(.body2(.regular), style: .secondary)
+                        }
+                        .accessibilityElement(children: .combine)
                         DSNote(note, kind: .error, surface: .text)
                             .padding(.top, .space8)
                     }

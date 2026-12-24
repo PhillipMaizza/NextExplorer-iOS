@@ -240,11 +240,10 @@
             Button(action: action) {
                 LockPhoneRow(name: L10n.Lock.selectOrAddAccount, detail: nil) {
                     HStack(spacing: Constants.stackOverlap) {
-                        ForEach(Array(accounts.enumerated()), id: \.element.id) { index, account in
+                        ForEach(accounts) { account in
                             AvatarView.person(account.displayName, size: Constants.stackAvatarSize)
                                 .padding(.space2)
                                 .background(Circle().fill(Color.backgroundPrimary))
-                                .zIndex(Double(-index))
                         }
                     }
                 } trailing: {
