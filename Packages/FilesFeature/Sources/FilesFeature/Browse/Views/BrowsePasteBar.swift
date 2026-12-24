@@ -24,7 +24,7 @@
                 onClose: onClear
             )
             .padding(.horizontal, .space16)
-            .padding(.bottom, .space8)
+            .padding(.bottom, .space16)
             .liftsToasts()
         }
     }
