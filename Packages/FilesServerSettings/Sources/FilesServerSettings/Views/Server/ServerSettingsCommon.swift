@@ -294,8 +294,12 @@ struct SettingsNumberField: View {
     var keyboard: UIKeyboardType = .numberPad
 
     var hint: String? {
-        let parts = [help, defaultValue.map { L10n.Common.defaultValue(String($0)) }].compactMap(\.self)
-        return parts.isEmpty ? nil : parts.joined(separator: " ")
+        let text = Self.hint(help, defaultValue: defaultValue)
+        return text.isEmpty ? nil : text
+    }
+
+    static func hint(_ help: String?, defaultValue: Int?) -> String {
+        [help, defaultValue.map { L10n.Common.defaultValue(String($0)) }].compactMap(\.self).joined(separator: " ")
     }
 
     var body: some View {

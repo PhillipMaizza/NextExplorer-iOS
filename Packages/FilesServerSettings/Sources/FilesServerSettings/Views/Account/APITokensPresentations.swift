@@ -127,18 +127,23 @@ private struct APITokenIssuedSheet: View {
                 DSSheetHeader(
                     icon: IconKit.key,
                     title: L10n.ApiTokens.issuedTitle,
+                    message: L10n.ApiTokens.issuedIntro,
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onDone
                 )
-                Text(L10n.ApiTokens.issuedIntro).type(.body3(.regular), style: .secondary)
                 CopyField(issued.secret, isCopied: hasCopied, onCopy: copy)
             }
             .padding(.space24)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space8) {
-                    Button(hasCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken, action: copy)
-                        .buttonStyle(.ds(.primary, width: .full))
+                    Button(action: copy) {
+                        DSButtonLabel(
+                            hasCopied ? L10n.ApiTokens.copiedToken : L10n.ApiTokens.copyToken,
+                            icon: hasCopied ? IconKit.checkmark : IconKit.copy
+                        )
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
                     Button(L10n.Common.done, action: onDone)
                         .buttonStyle(.ds(.ghost, width: .full))
                 }

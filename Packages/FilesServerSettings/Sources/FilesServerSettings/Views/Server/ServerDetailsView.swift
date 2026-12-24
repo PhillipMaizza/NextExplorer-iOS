@@ -16,8 +16,6 @@ import SwiftUI
 private enum Metrics {
     static let contentSpacing: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space16
-    static let sectionSpacing: CGFloat = .space32
-    static let fieldSpacing: CGFloat = .space4
     static let logoSize: CGFloat = .size96
     static let logoBadgeSize: CGFloat = .size32
     static let logoBadgeIcon: CGFloat = .iconXSmall
@@ -37,10 +35,17 @@ public struct ServerDetailsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 detailsCard
+                Text(L10n.ServerDetails.urlFootnote)
+                    .type(.body3(.regular), style: .secondary)
+                    .padding(.horizontal, .space4)
+                if let errorMessage = store.errorMessage {
+                    DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
+                }
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
             .padding(.bottom, Metrics.contentSpacing)
+            .animation(DSMotion.stateFade, value: store.errorMessage)
         }
         .backgroundGradient(bottomEdge: .faded)
         .settingsSaveBar(SettingsSaveBar(
@@ -48,7 +53,6 @@ public struct ServerDetailsView: View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
-            errorMessage: store.errorMessage,
             onSave: { store.send(.updateButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))
@@ -91,45 +95,30 @@ public struct ServerDetailsView: View {
 
     private var detailsCard: some View {
         Card {
-            VStack(spacing: Metrics.sectionSpacing) {
-                section(L10n.ServerDetails.nameLabel) {
-                    DSTextField(
-                        L10n.ServerDetails.nameLabel,
-                        text: $store.nameDraft.sending(\.nameChanged),
-                        prompt: Text(L10n.ServerDetails.namePlaceholder),
-                        error: store.nameError
-                    )
-                    .textInputAutocapitalization(.words)
-                    .autocorrectionDisabled()
-                    .environment(\.hasOuterFieldLabel, true)
-                    .onSubmit { store.send(.updateButtonTapped) }
-                }
-
-                section(L10n.ServerDetails.urlLabel) {
-                    Text(store.serverURL.absoluteString)
-                        .type(.body2(.regular), style: .secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                        .textSelection(.enabled)
-                    Text(L10n.ServerDetails.urlFootnote)
-                        .type(.body3(.regular), style: .tertiary)
-                }
-            }
-            .padding(.top, Metrics.logoSize / 2)
-            .padding(.vertical, .space8)
+            Text(store.serverURL.serverHost)
+                .type(.body2(.regular), style: .secondary)
+                .lineLimit(1)
+                .truncationMode(.middle)
+                .leftToRightText()
+                .textSelection(.enabled)
+                .accessibilityLabel(L10n.Common.pair(L10n.ServerDetails.urlLabel, store.serverURL.serverHost))
+                .frame(maxWidth: .infinity)
+                .padding(.top, Metrics.logoSize / 2)
+                .padding(.bottom, .space12)
+            DSTextField(
+                L10n.ServerDetails.nameLabel,
+                text: $store.nameDraft.sending(\.nameChanged),
+                prompt: Text(L10n.ServerDetails.namePlaceholder),
+                error: store.nameError
+            )
+            .textInputAutocapitalization(.words)
+            .autocorrectionDisabled()
+            .onSubmit { store.send(.updateButtonTapped) }
         }
         .overlay(alignment: .top) {
             logoPicker
                 .alignmentGuide(.top) { dimension in dimension[VerticalAlignment.center] }
         }
-    }
-
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
-        VStack(alignment: .leading, spacing: Metrics.fieldSpacing) {
-            DSFieldLabel(title)
-            content()
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Tapping the logo opens the source menu directly: no separate button.

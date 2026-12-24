@@ -154,7 +154,7 @@ private struct APITokenRow: View {
                     .resizable()
                     .scaledToFit()
                     .regularSquare(.iconSmall)
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.accentText)
                     .frame(width: .size36, height: .size36)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl)
@@ -177,7 +177,8 @@ private struct APITokenRow: View {
                 Spacer(minLength: .zero)
                 DSChevron()
             }
-            .padding(.vertical, .space12)
+            .padding(.vertical, .space16)
+            .opacity(token.status(now: now) == .expired ? .opacityMuted : 1)
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())

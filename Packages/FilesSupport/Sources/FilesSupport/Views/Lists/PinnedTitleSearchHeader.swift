@@ -193,46 +193,7 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
     }
 
     private var searchField: some View {
-        HStack(spacing: .space8) {
-            // The magnifier keeps its slot while hidden, so the spinner swaps in without moving
-            // the text.
-            IconKit.search
-                .foregroundStyle(Color.secondaryDS)
-                .opacity(isSearchPending ? 0 : 1)
-                .accessibilityHidden(true)
-                .overlay {
-                    if isSearchPending {
-                        DSSpinner(size: .tiny)
-                    }
-                }
-            TextField(
-                text: $searchText,
-                prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
-            ) { EmptyView() }
-                .focused($isFocused)
-                .type(.body1(.regular))
-                .tint(Color.accent)
-                .autocorrectionDisabled()
-                .textInputAutocapitalization(.never)
-                .submitLabel(.search)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Search.field)
-            if !searchText.isEmpty {
-                Button {
-                    searchText = ""
-                } label: {
-                    IconKit.closeCircle
-                        .foregroundStyle(Color.secondaryDS)
-                        .frame(minWidth: .size44, minHeight: .size44)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(L10n.Common.clear)
-                .transition(.opacity)
-            }
-        }
-        .animation(DSMotion.quickFade, value: searchText.isEmpty)
-        .animation(DSMotion.quickFade, value: isSearchPending)
-        .roundedFieldStyle(isFocused: isFocused, isBordered: false, cornerRadius: .radiusSearchField)
+        SearchPill(text: $searchText, prompt: prompt, isPending: isSearchPending, isFocused: $isFocused)
     }
 }
 

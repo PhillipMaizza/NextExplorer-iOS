@@ -58,8 +58,8 @@ public struct ActivityLogView: View {
             isRefreshing: store.phase == .loading,
             onAppear: { store.send(.onAppear) }
         ) {
-            recordingRow
             searchField
+            recordingRow
             eventsCard
             clearButton
         }

@@ -40,6 +40,10 @@ public struct TrashSettingsView: View {
 
     // MARK: Trash
 
+    private var defaults: TrashSettings {
+        TrashSettings()
+    }
+
     @ViewBuilder
     private var trashCard: some View {
         Card(L10n.TrashSettings.trashHeader) {
@@ -50,29 +54,26 @@ public struct TrashSettingsView: View {
                 isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
             )
         }
-        Card(L10n.TrashSettings.retention) {
-            SettingsNumberField(
+        Card(footer: SettingsNumberField.hint(L10n.TrashSettings.retentionHelp, defaultValue: defaults.retentionDays)) {
+            SettingsStepperRow(
                 title: L10n.TrashSettings.retention,
-                showsTitle: false,
-                help: L10n.TrashSettings.retentionHelp,
-                defaultValue: TrashSettings().retentionDays,
-                text: $store.trashDraft.retentionText.sending(\.retentionChanged)
-            )
+                icon: IconKit.time,
+                range: TrashSettings.retentionRange,
+                value: Int(store.trashDraft.retentionText) ?? TrashSettings.retentionRange.lowerBound
+            ) { store.send(.retentionChanged(String($0))) }
         }
-        Card(L10n.TrashSettings.maxPercent) {
-            SettingsNumberField(
+        Card(footer: SettingsNumberField.hint(L10n.TrashSettings.maxPercentHelp, defaultValue: defaults.maxPercent)) {
+            SettingsStepperRow(
                 title: L10n.TrashSettings.maxPercent,
-                showsTitle: false,
-                help: L10n.TrashSettings.maxPercentHelp,
-                defaultValue: TrashSettings().maxPercent,
-                text: $store.trashDraft.maxPercentText.sending(\.maxPercentChanged)
-            )
+                icon: IconKit.drive,
+                range: TrashSettings.maxPercentRange,
+                value: Int(store.trashDraft.maxPercentText) ?? TrashSettings.maxPercentRange.lowerBound
+            ) { store.send(.maxPercentChanged(String($0))) }
         }
-        Card(L10n.TrashSettings.maxSize) {
+        Card(L10n.TrashSettings.maxSize, footer: L10n.TrashSettings.maxSizeHelp) {
             SettingsNumberField(
                 title: L10n.TrashSettings.maxSize,
                 showsTitle: false,
-                help: L10n.TrashSettings.maxSizeHelp,
                 placeholder: L10n.TrashSettings.maxSizeNone,
                 text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
                 keyboard: .decimalPad
@@ -81,7 +82,7 @@ public struct TrashSettingsView: View {
         if store.isTrashInvalid {
             DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
         }
-        Text(L10n.TrashSettings.environmentNote).type(.body3(.regular), style: .tertiary)
+        DSNote(L10n.TrashSettings.environmentNote, kind: .info)
     }
 
     // MARK: Versions
