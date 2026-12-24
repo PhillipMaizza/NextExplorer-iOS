@@ -129,13 +129,27 @@ public struct APITokensView: View {
                     .padding(.top, .space4)
             }
         } else {
-            DividedCardList(items: store.tokens, dividerInset: APITokenRow.textInset) { token in
-                APITokenRow(token: token, now: store.now) { store.send(.tokenTapped(token)) }
+            let sections = store.tokenSections
+            if !sections.usable.isEmpty {
+                tokenList(sections.usable)
+            }
+            if !sections.expired.isEmpty {
+                VStack(alignment: .leading, spacing: UserDetailMetrics.cardTitleSpacing) {
+                    DSFieldLabel(L10n.ApiTokens.badgeExpired)
+                        .accessibilityAddTraits(.isHeader)
+                    tokenList(sections.expired)
+                }
             }
         }
         if store.hasReachedLimit {
             Text(L10n.ApiTokens.limitReached(APITokenLimits.maxTokensPerAccount))
                 .type(.body3(.regular), style: .secondary)
+        }
+    }
+
+    private func tokenList(_ tokens: [APIToken]) -> some View {
+        DividedCardList(items: tokens, dividerInset: APITokenRow.textInset) { token in
+            APITokenRow(token: token, now: store.now) { store.send(.tokenTapped(token)) }
         }
     }
 }
@@ -146,6 +160,10 @@ private struct APITokenRow: View {
     let token: APIToken
     let now: Date
     let onTap: () -> Void
+
+    private var status: APITokenDates.Status {
+        token.status(now: now)
+    }
 
     var body: some View {
         Button(action: onTap) {
@@ -164,8 +182,7 @@ private struct APITokenRow: View {
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: .space8) {
                         Text(token.name).type(.body2(.semibold), style: .primaryOnSurface)
-                        let status = token.status(now: now)
-                        if status != .active {
+                        if status == .expiresSoon {
                             DSChip(text: status.title, tone: status.tone, size: .small)
                         }
                     }
@@ -178,7 +195,7 @@ private struct APITokenRow: View {
                 DSChevron()
             }
             .padding(.vertical, .space16)
-            .opacity(token.status(now: now) == .expired ? .opacityMuted : 1)
+            .opacity(status == .expired ? .opacityMuted : 1)
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
