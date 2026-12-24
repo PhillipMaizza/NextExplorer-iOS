@@ -19,7 +19,7 @@ private enum Metrics {
     static let logoSize: CGFloat = .size96
     static let logoBadgeSize: CGFloat = .size32
     static let logoBadgeIcon: CGFloat = .iconXSmall
-    static let logoBadgeBorder: CGFloat = 2
+    static let logoBadgeBorder: CGFloat = .borderWidthFocused
 }
 
 /// Admin only editor for the server's app name and logo, pushed from the Settings Branding row.
