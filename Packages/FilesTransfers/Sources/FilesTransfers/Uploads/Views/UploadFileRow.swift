@@ -15,7 +15,7 @@ struct UploadFileRow: View {
     let onRemove: () -> Void
 
     private enum Metrics {
-        static let rowHeight: CGFloat = .size56
+        static let rowHeight: CGFloat = .size64
         static let thumbnailSize: CGFloat = .size40
         static let rowSpacing: CGFloat = .space12
         static let rowTextSpacing: CGFloat = .space2
