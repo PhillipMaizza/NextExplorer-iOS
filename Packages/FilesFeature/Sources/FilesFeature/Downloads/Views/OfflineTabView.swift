@@ -61,6 +61,12 @@ struct OfflineTabView: FileListModeView {
         )
     }
 
+    private var inspectorPane: OfflineInspectorPane {
+        OfflineInspectorPane(store: store, offlineStore: offlineStore, pinned: displayedPinned) {
+            store.send(.savedFile(.downloadPreviewButtonTapped($0)))
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $store.scope(state: \.stack.path, action: \.stack.path)) {
             Group {
@@ -99,13 +105,9 @@ struct OfflineTabView: FileListModeView {
                 )
                 .animation(nil, value: listPhase)
             }
-            .modifier(
-                OfflineInspectorPane(
-                    store: store,
-                    offlineStore: offlineStore,
-                    pinned: displayedPinned
-                ) { store.send(.savedFile(.downloadPreviewButtonTapped($0))) }
-            )
+            #if os(macOS)
+            .modifier(inspectorPane)
+            #endif
             // No refresh control: the tab lists what is on the device, read again on appear and
             // whenever an offline run finishes; there is nothing on the server to sync.
             // Skeleton rows live inside the List/grid (see `listContent`/`gridContent`); the
@@ -192,6 +194,7 @@ struct OfflineTabView: FileListModeView {
         }
         .tint(Color.accent)
         #if os(iOS)
+            .modifier(inspectorPane)
             .modifier(PadFolderInspector(screen: store.visibleFolder))
         #endif
             .instantPushOnMac(depth: store.stack.path.count)
