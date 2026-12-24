@@ -18,18 +18,16 @@ private enum Constants {
     static let frameTime = CMTime(seconds: 0, preferredTimescale: 60)
 }
 
-/// A first frame thumbnail for a locally staged video, generated once with
-/// `AVAssetImageGenerator` and marked with a play glyph so a row of picked media reads which
-/// items are footage. Mirrors how `AsyncImage` renders picked photos: a pure view concern with
-/// a neutral placeholder until the frame is ready.
-public struct VideoThumbnailView: View {
-    public init(url: URL, size: CGFloat) {
+public struct LocalThumbnailView: View {
+    public init(url: URL, size: CGFloat, isVideo: Bool) {
         self.url = url
         self.size = size
+        self.isVideo = isVideo
     }
 
     let url: URL
     let size: CGFloat
+    let isVideo: Bool
 
     private enum FramePhase {
         case loading
@@ -59,18 +57,21 @@ public struct VideoThumbnailView: View {
             case .loading:
                 ThumbnailLoadingPlaceholder()
             }
-            IconKit.playCircle
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(.white)
-                .frame(width: size * Constants.playBadgeFraction, height: size * Constants.playBadgeFraction)
-                .shadow(radius: Constants.playBadgeShadowRadius)
-                .opacity(frame == nil ? Constants.hiddenOpacity : Constants.shownOpacity)
+            if isVideo {
+                IconKit.playCircle
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(.white)
+                    .frame(width: size * Constants.playBadgeFraction, height: size * Constants.playBadgeFraction)
+                    .shadow(radius: Constants.playBadgeShadowRadius)
+                    .opacity(frame == nil ? Constants.hiddenOpacity : Constants.shownOpacity)
+            }
         }
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
         .task(id: url) {
-            if let image = await thumbnailLoader.videoFrame(url, size * Constants.renderScale) {
+            let load = isVideo ? thumbnailLoader.videoFrame : thumbnailLoader.localImage
+            if let image = await load(url, size * Constants.renderScale) {
                 phase = .loaded(image)
             } else if !Task.isCancelled {
                 // A cancelled generate (row scrolled away) is not a failure; leave the

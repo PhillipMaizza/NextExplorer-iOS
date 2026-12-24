@@ -30,8 +30,15 @@ public struct FileTile: View {
         BrowseTableMetrics.tileRadius * size / BrowseTableMetrics.tileSize
     }
 
+    private var hasPicture: Bool {
+        !item.isDirectory && ThumbnailImage.canPicture(
+            kind: item.kind,
+            hasServerThumbnail: FileItem.isServerThumbnailKind(item.kind)
+        )
+    }
+
     public var body: some View {
-        if let serverURL, !item.isDirectory, item.isImage || item.isVideo || item.isAudio {
+        if let serverURL, hasPicture {
             ThumbnailImage(
                 serverURL: serverURL,
                 path: item.id,

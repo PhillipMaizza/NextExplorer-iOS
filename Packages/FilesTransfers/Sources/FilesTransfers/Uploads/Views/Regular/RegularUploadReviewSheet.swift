@@ -139,7 +139,9 @@ struct RegularUploadReviewSheet: View {
     private func fileRow(_ file: PickedFile) -> some View {
         let isDuplicate = store.duplicateFileIDs.contains(file.id)
         return HStack(spacing: .space8) {
-            ItemTile(name: file.fileName, isDirectory: false, size: Metrics.tileSize)
+            PickedFilePicture(file: file, size: Metrics.tileSize) { _ in
+                ItemTile(name: file.fileName, isDirectory: false, size: Metrics.tileSize)
+            }
             Text(file.fileName)
                 .type(.body2(.regular))
                 .lineLimit(1)

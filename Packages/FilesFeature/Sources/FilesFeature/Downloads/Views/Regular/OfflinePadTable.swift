@@ -48,6 +48,7 @@
                     row: row,
                     phase: store.offlineRunPhase,
                     favorites: favorites,
+                    serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
                     matchedSource: matchedSource(for: row)
                 )
             } menu: { row in

@@ -27,6 +27,7 @@ struct ThumbnailLoader: Sendable {
     var serverLogo: @Sendable (_ url: URL) async -> Data?
     var decoded: @Sendable (_ data: Data, _ maxPixel: CGFloat) async -> PlatformImage?
     var videoFrame: @Sendable (_ url: URL, _ maxPixel: CGFloat) async -> PlatformImage?
+    var localImage: @Sendable (_ url: URL, _ maxPixel: CGFloat) async -> PlatformImage?
 }
 
 private enum Constants {
@@ -74,7 +75,8 @@ extension ThumbnailLoader: DependencyKey {
             return data
         },
         decoded: { data, maxPixel in await decode(data, maxPixel: maxPixel) },
-        videoFrame: { url, maxPixel in await VideoThumbnailView.firstFrame(of: url, maxPixelSize: maxPixel) }
+        videoFrame: { url, maxPixel in await LocalThumbnailView.firstFrame(of: url, maxPixelSize: maxPixel) },
+        localImage: { url, maxPixel in await downsampled(url, maxPixel: maxPixel) }
     )
 
     static let previewValue = ThumbnailLoader(
@@ -84,10 +86,17 @@ extension ThumbnailLoader: DependencyKey {
         loadDocumentPage: { _, _, _, _ in },
         serverLogo: { _ in nil },
         decoded: { _, _ in nil },
-        videoFrame: { _, _ in nil }
+        videoFrame: { _, _ in nil },
+        localImage: { _, _ in nil }
     )
 
     static let testValue = previewValue
+
+    private static func downsampled(_ url: URL, maxPixel: CGFloat) async -> PlatformImage? {
+        await Task.detached(priority: .userInitiated) {
+            ImageDownsampling.image(from: url, maxPixelDimension: maxPixel)
+        }.value
+    }
 
     private static func decode(_ data: Data, maxPixel: CGFloat) async -> PlatformImage? {
         await Task.detached(priority: .utility) {
@@ -221,11 +230,9 @@ extension ThumbnailLoader: DependencyKey {
             return cached
         }
         let image: PlatformImage? = if item.isVideo {
-            await VideoThumbnailView.firstFrame(of: local, maxPixelSize: target)
+            await LocalThumbnailView.firstFrame(of: local, maxPixelSize: target)
         } else {
-            await Task.detached(priority: .userInitiated) {
-                ImageDownsampling.image(from: local, maxPixelDimension: target)
-            }.value
+            await downsampled(local, maxPixel: target)
         }
         if let image {
             ThumbnailMemoryCache.shared.setObject(

@@ -24,7 +24,9 @@ struct UploadFileRow: View {
     var body: some View {
         HStack(spacing: Metrics.rowSpacing) {
             Button(action: onPreview) {
-                thumbnail
+                PickedFilePicture(file: file, size: Metrics.thumbnailSize) { kind in
+                    FileTypeIcon(kind: kind)
+                }
             }
             .buttonStyle(.plain)
             .accessibilityLabel(L10n.Uploads.reviewPreviewFile(file.fileName))
@@ -58,30 +60,6 @@ struct UploadFileRow: View {
         .contextMenu {
             MenuAction(L10n.Browse.actionRename, IconKit.rename, action: onRename)
             Button(role: .destructive, action: onRemove) { Label { Text(L10n.Common.remove) } icon: { IconKit.delete } }
-        }
-    }
-
-    @ViewBuilder
-    private var thumbnail: some View {
-        let kind = (file.fileName as NSString).pathExtension.lowercased()
-        if FileItem.isImageKind(kind), kind != "svg" {
-            AsyncImage(url: file.fileURL) { phase in
-                switch phase {
-                case let .success(image):
-                    image.resizable().scaledToFill()
-                case .failure:
-                    FileTypeIcon(kind: kind)
-                default:
-                    ThumbnailLoadingPlaceholder()
-                }
-            }
-            .frame(width: Metrics.thumbnailSize, height: Metrics.thumbnailSize)
-            .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
-        } else if FileItem.isVideoKind(kind) {
-            VideoThumbnailView(url: file.fileURL, size: Metrics.thumbnailSize)
-        } else {
-            FileTypeIcon(kind: kind)
-                .frame(width: Metrics.thumbnailSize, height: Metrics.thumbnailSize)
         }
     }
 }
