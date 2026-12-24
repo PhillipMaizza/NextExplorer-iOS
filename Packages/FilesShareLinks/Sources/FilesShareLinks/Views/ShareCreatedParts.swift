@@ -27,7 +27,8 @@ struct ShareFactTile: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Metrics.padding)
+            .padding(.horizontal, Metrics.padding)
+            .padding(.vertical, .space16)
             .background(RoundedRectangle(cornerRadius: .radiusCard).fill(Color.backgroundSecondary))
         }
         .accessibilityElement(children: .combine)

@@ -123,7 +123,7 @@ struct SharedSharePage: View {
             }
 
             Section {
-                if isByMe || facts.label != title {
+                if facts.label != title {
                     fact(L10n.Shared.metaLabel, facts.label)
                 }
                 fact(segment.dateLabel, facts.created)
