@@ -119,12 +119,11 @@ public struct DSNote: View {
     }
 
     private func message(placement: ActionPlacement) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: .space8) {
+        HStack(spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
                     .iconFrame(surface == .plain ? .iconXSmall : .size14)
                     .foregroundStyle(kind.tint)
-                    .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: .space4) {
@@ -182,7 +181,8 @@ extension DSNote.Kind {
     var fill: Color {
         switch self {
         case .warning: .accent.opacity(.opacityWash)
-        case .error, .info, .success: tint.opacity(.opacityTint)
+        case .error: .negative.opacity(.opacityTint)
+        case .info, .success: tint.opacity(.opacityTint)
         }
     }
 
@@ -196,7 +196,7 @@ extension DSNote.Kind {
 
     var tint: Color {
         switch self {
-        case .error: .negative
+        case .error: .negativeText
         case .warning: .attention
         case .info: .regularTagBlue
         case .success: .positive
