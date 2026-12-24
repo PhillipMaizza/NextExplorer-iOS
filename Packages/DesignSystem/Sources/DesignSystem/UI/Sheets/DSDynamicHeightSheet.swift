@@ -52,6 +52,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @State private var footerHeight: CGFloat = 0
     @State private var bottomInset: CGFloat = 0
     @State private var viewportHeight: CGFloat = 0
+    @State private var selectedDetent = PresentationDetent.medium
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
     /// so SwiftUI's own keyboard inset can scroll the field back into view.
@@ -200,7 +201,11 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
         #elseif os(macOS)
             .background(Self.surface)
         #endif
-            .presentationDetents(detents)
+            .presentationDetents(detents, selection: $selectedDetent)
+            .onChange(of: resolvedHeight, initial: true) { _, height in
+                guard height > 0, selectedDetent != .large else { return }
+                selectedDetent = .height(height)
+            }
             .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))
     }
 
