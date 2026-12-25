@@ -56,7 +56,7 @@ struct BrowseToasts: ViewModifier {
         let id = store.toast.id
         return switch store.toast.kind {
         case nil: nil
-        case let .warning(text): .briefFailure(text, id: id)
+        case let .warning(text): .briefFailure(message: text, id: id)
         case let .success(text): .success(text, id: id)
         case let .clipboardStaged(text, isStagedInPreview):
             isRegularLayout || isStagedInPreview ? .success(text, id: id) : nil

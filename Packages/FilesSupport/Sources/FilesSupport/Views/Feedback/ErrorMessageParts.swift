@@ -40,4 +40,9 @@ public extension DSToastMessage {
         let parts = ErrorMessageParts(message)
         return .failure(parts.title, detail: parts.advice, actionTitle: actionTitle, id: id, action: action)
     }
+
+    static func briefFailure(message: String, id: String = UUID().uuidString) -> DSToastMessage {
+        let parts = ErrorMessageParts(message)
+        return .briefFailure(parts.title, detail: parts.advice, id: id)
+    }
 }

@@ -118,8 +118,12 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
-    public static func briefFailure(_ text: String, id: String = UUID().uuidString) -> DSToastMessage {
-        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, tint: .negativeText)
+    public static func briefFailure(
+        _ text: String,
+        detail: String? = nil,
+        id: String = UUID().uuidString
+    ) -> DSToastMessage {
+        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
