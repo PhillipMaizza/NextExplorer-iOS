@@ -72,9 +72,12 @@ extension OfflineTabView {
         ScrollView {
             VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
                 if listPhase == .loading {
-                    FileGrid {
-                        if loadingStage == .due {
-                            SkeletonGridCells(entries: OfflineTabSkeleton.entries)
+                    if loadingStage == .due {
+                        FileGrid(.folders) {
+                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFolders)
+                        }
+                        FileGrid {
+                            SkeletonGridCells(entries: OfflineTabSkeleton.gridFiles)
                         }
                     }
                 } else {

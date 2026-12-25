@@ -173,7 +173,7 @@ struct AccountBadgeView: View {
                 Text(L10n.Settings.moreAccountsBadge(count))
                     .type(.caption(.bold), style: .custom(Color.backgroundPrimary))
                     .scaleEffect(Constants.badgeTextScale)
-                    .frame(width: width, height: width)
+                    .frame(minWidth: width, minHeight: width)
                     .background {
                         Capsule().fill(Color.backgroundSecondary)
                         Capsule().fill(Color.primaryDS)

@@ -25,6 +25,7 @@
                 ) { preset in
                     store.send(.expiryPresetButtonTapped(preset), animation: DSMotion.stateFade)
                 }
+                .dimmedWhenDisabled()
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     DatePicker(

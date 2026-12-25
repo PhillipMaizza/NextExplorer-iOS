@@ -97,6 +97,7 @@
                     icon: IconKit.lock,
                     isOn: $store.isPasswordEnabled.sending(\.passwordEnabledChanged)
                 )
+                .dimmedWhenDisabled()
                 if store.isPasswordEnabled {
                     DSSecureField(
                         L10n.Common.password,
@@ -120,6 +121,7 @@
                 DSChoiceChips(EditShareFeature.ExpiryPreset.allCases, selected: store.expiryPreset, title: \.title) {
                     store.send(.expiryPresetButtonTapped($0), animation: DSMotion.stateFade)
                 }
+                .dimmedWhenDisabled()
                 .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
                 if store.isExpiryEnabled {
                     DatePicker(
