@@ -115,7 +115,7 @@ public struct TrashTableView: View {
             phase: store.phase,
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
-            showsTableSkeleton: true,
+            skeleton: .table,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onRetry: { store.send(.retryButtonTapped) }

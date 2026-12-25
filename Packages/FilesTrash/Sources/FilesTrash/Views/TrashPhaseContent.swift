@@ -4,13 +4,43 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+enum TrashSkeleton {
+    case table
+    case files
+    case trashedItems
+}
+
+private struct TrashedItemsSkeleton: View {
+    private static let entries = [(8, 6), (12, 9), (7, 8), (14, 7), (10, 9), (6, 6), (11, 8), (9, 7)]
+        .map { name, location in
+            SkeletonEntry(
+                name: SkeletonEntry.text(name),
+                subtitle: [SkeletonEntry.text(14), SkeletonEntry.text(location), SkeletonEntry.text(8)]
+                    .joined(separator: InspectorMetrics.separator)
+            )
+        }
+
+    var body: some View {
+        DSGroupedList {
+            Section {
+                SkeletonFileRows(entries: Self.entries, shouldWrapText: true)
+            }
+        }
+        .listStyle(.insetGrouped)
+        .contentMargins(.top, .space4, for: .scrollContent)
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .allowsHitTesting(false)
+    }
+}
+
 /// What a trash screen shows around its list: a spinner while nothing is listed yet, the failure with
 /// Retry, the screen's own empty state, a search that matched nothing, or the list. A reload keeps the list on screen.
 struct TrashPhaseContent<Empty: View, Loaded: View>: View {
     let phase: DataPhase
     let isEmpty: Bool
     var searchMiss: String?
-    var showsTableSkeleton = false
+    var skeleton = TrashSkeleton.files
     var failureDetails = FailureDetails.hidden
     var onFailureDetailsTapped: () -> Void = {}
     var onClearSearch: (() -> Void)?
@@ -22,10 +52,12 @@ struct TrashPhaseContent<Empty: View, Loaded: View>: View {
         if isEmpty {
             switch phase {
             case .idle, .loading:
-                if showsTableSkeleton {
-                    BrowseDelayedSkeleton { ColumnsTableSkeleton(columns: SkeletonColumn.trash) }
-                } else {
-                    BrowseDelayedSkeleton { BrowseSkeletonView(isGridView: false) }
+                BrowseDelayedSkeleton {
+                    switch skeleton {
+                    case .table: ColumnsTableSkeleton(columns: SkeletonColumn.trash)
+                    case .files: BrowseSkeletonView(isGridView: false)
+                    case .trashedItems: TrashedItemsSkeleton()
+                    }
                 }
             case let .failed(message, reason):
                 ListingFailedGuide(

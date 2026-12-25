@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
 private enum Constants {
@@ -62,6 +63,13 @@ public struct BrowseSkeletonView: View {
             .shimmering()
     }
 
+    private func section(_ title: String, @ViewBuilder grid: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
+            placeholderRow(DSFieldLabel(title))
+            grid()
+        }
+    }
+
     @ViewBuilder
     private var content: some View {
         if isGridView {
@@ -69,33 +77,37 @@ public struct BrowseSkeletonView: View {
             // nothing jumps when it arrives. A blank well claims no file type.
             ScrollView {
                 VStack(alignment: .leading, spacing: FileGridMetrics.sectionSpacing) {
-                    FileGrid(.folders) {
-                        ForEach(Self.placeholderItems.prefix(Constants.placeholderFolderCount)) { item in
-                            placeholderRow(
-                                FolderGridTile(
-                                    name: item.name,
-                                    isHidden: false,
-                                    sizeText: Constants.placeholderSizeText
-                                ) {
-                                    IconKit.folderFill
-                                        .resizable()
-                                        .scaledToFit()
-                                        .foregroundStyle(Color.tertiaryDS)
-                                }
-                            )
+                    section(L10n.Grid.sectionFolders) {
+                        FileGrid(.folders) {
+                            ForEach(Self.placeholderItems.prefix(Constants.placeholderFolderCount)) { item in
+                                placeholderRow(
+                                    FolderGridTile(
+                                        name: item.name,
+                                        isHidden: false,
+                                        sizeText: Constants.placeholderSizeText
+                                    ) {
+                                        IconKit.folderFill
+                                            .resizable()
+                                            .scaledToFit()
+                                            .foregroundStyle(Color.tertiaryDS)
+                                    }
+                                )
+                            }
                         }
                     }
-                    FileGrid {
-                        ForEach(Self.placeholderItems) { item in
-                            placeholderRow(
-                                FileGridTile(
-                                    name: item.name,
-                                    isHidden: false,
-                                    sizeText: FileSizeFormat.string(item.size)
-                                ) {
-                                    Color.clear
-                                }
-                            )
+                    section(L10n.Grid.sectionFiles) {
+                        FileGrid {
+                            ForEach(Self.placeholderItems) { item in
+                                placeholderRow(
+                                    FileGridTile(
+                                        name: item.name,
+                                        isHidden: false,
+                                        sizeText: FileSizeFormat.string(item.size)
+                                    ) {
+                                        Color.clear
+                                    }
+                                )
+                            }
                         }
                     }
                 }

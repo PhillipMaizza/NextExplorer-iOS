@@ -144,7 +144,8 @@ enum FavoritesSkeleton {
 
     static let entries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
         name: SkeletonEntry.text($0),
-        isDirectory: true
+        isDirectory: true,
+        subtitle: SkeletonEntry.text(7)
     ) }
 }
 

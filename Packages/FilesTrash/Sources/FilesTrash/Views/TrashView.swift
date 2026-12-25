@@ -94,6 +94,7 @@ public struct TrashView: View {
             phase: store.phase,
             isEmpty: store.items.isEmpty,
             searchMiss: store.searchMiss,
+            skeleton: .trashedItems,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
             onClearSearch: { store.send(.searchQueryChanged("")) },
