@@ -87,7 +87,6 @@
                     EditShareCheck(isSelected: isSelected)
                 }
                 .contentShape(Rectangle())
-                .dimmedWhenDisabled()
             }
             .buttonStyle(DSPressableButtonStyle())
             .listRowInsets(Constants.rowInsets)

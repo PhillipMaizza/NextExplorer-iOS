@@ -51,6 +51,7 @@ public struct CreateShareLinkSheet: View {
                         .padding(.vertical, Constants.verticalPadding)
                     CreateShareForm(store: store)
                         .disabled(store.isCreating)
+                        .opacity(store.isCreating ? .opacityHalf : 1)
                     footerButtons
                 }
                 .background(Color.backgroundPrimary)

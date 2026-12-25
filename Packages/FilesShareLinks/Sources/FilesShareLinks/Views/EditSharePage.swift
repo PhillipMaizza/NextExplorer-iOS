@@ -143,7 +143,6 @@
                     peopleSummary
                     DSChevron()
                 }
-                .dimmedWhenDisabled()
                 .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())
@@ -197,7 +196,6 @@
                     icon: IconKit.lock,
                     isOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged).animation(DSMotion.stateFade)
                 )
-                .dimmedWhenDisabled()
                 if store.isPasswordEnabled {
                     VStack(alignment: .leading, spacing: .space12) {
                         DSSecureField(

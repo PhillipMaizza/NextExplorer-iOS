@@ -26,7 +26,6 @@
             if choice.wrappedValue == .custom {
                 ForEach(SharePermissionSwitch.options(isDirectory: isDirectory), id: \.self) { item in
                     DSToggleRow(title: item.title, icon: item.icon, isOn: permissions[dynamicMember: item.keyPath])
-                        .dimmedWhenDisabled()
                 }
             }
         }
@@ -42,14 +41,13 @@
                 icon: IconKit.versions,
                 isOn: permissions.showsVersions
             )
-            .dimmedWhenDisabled()
             DSToggleRow(
                 title: L10n.CreateShare.versionsDownload,
                 icon: IconKit.download,
                 isOn: permissions.canDownloadVersions
             )
-            .dimmedWhenDisabled()
             .disabled(!permissions.wrappedValue.showsVersions)
+            .opacity(permissions.wrappedValue.showsVersions ? 1 : .opacityHalf)
         }
     }
 
