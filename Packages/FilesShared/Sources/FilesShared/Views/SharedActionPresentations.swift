@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import DesignSystem
 import FilesShareLinks
+import FilesSupport
 import Localization
 import NXTSwiftUI
 import SwiftUI
@@ -68,7 +69,7 @@ extension View {
     ) -> some View {
         onChange(of: store.actionErrorMessage) { _, message in
             guard isActive, let message else { return }
-            toast.wrappedValue = .failure(message)
+            toast.wrappedValue = .failure(message: message)
             store.send(.actionToastShown)
         }
         .onChange(of: store.actionSuccessMessage) { _, message in

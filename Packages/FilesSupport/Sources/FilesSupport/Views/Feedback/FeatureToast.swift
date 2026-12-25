@@ -13,7 +13,8 @@ private struct FeatureToastModifier: ViewModifier {
             .dsToast($message, extraBottomInset: extraBottomInset)
             .onChange(of: error) { _, newValue in
                 if let newValue {
-                    message = .notice(newValue, reason: nil, style: .failure)
+                    let parts = ErrorMessageParts(newValue)
+                    message = .notice(parts.title, reason: parts.advice, style: .failure)
                 }
             }
             .onChange(of: success) { _, newValue in

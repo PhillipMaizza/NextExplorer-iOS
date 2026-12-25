@@ -123,6 +123,7 @@ package struct PermissionsSheet: View {
                         title: L10n.Permissions.applyToEnclosed,
                         isOn: $store.recursive.sending(\.recursiveChanged)
                     )
+                    .padding(.top, .space8)
                 }
             }
             .padding(Constants.cardPadding)

@@ -45,7 +45,7 @@
         }
 
         private var notice: DSToastMessage? {
-            store.errorMessage.map { .failure($0) } ?? store.statusMessage.map { .success($0) }
+            store.errorMessage.map { .failure(message: $0) } ?? store.statusMessage.map { .success($0) }
         }
 
         private func viewedPage(_ viewed: ViewedVersion) -> some View {
