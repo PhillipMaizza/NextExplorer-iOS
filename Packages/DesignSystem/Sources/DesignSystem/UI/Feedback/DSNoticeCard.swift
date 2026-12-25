@@ -2,6 +2,11 @@ import CoreModels
 import Localization
 import SwiftUI
 
+private enum Metrics {
+    static let regularHalo: CGFloat = .size40
+    static let phoneHalo: CGFloat = .size32
+}
+
 public struct DSNoticeCard: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.colorScheme) private var colorScheme
@@ -23,28 +28,23 @@ public struct DSNoticeCard: View {
         self.onClose = onClose
     }
 
+    private var haloSize: CGFloat {
+        isRegularLayout ? Metrics.regularHalo : Metrics.phoneHalo
+    }
+
+    private var icon: Image? {
+        isRegularLayout ? message.icon : message.phoneIcon
+    }
+
     public var body: some View {
         HStack(alignment: .top, spacing: .space12) {
-            halo
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(message.text)
-                    .type(.body2(.semibold))
-                    .foregroundStyle(Color.primaryDS)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
-                if let transfer = message.transfer {
-                    transferProgress(transfer)
-                } else if let detail = message.detail {
-                    Text(detail)
-                        .type(.body3(.regular))
-                        .foregroundStyle(Color.secondaryDS)
-                }
-                actionButton
+            HStack(alignment: isRegularLayout ? .top : .center, spacing: .space12) {
+                halo
+                texts
             }
-            .fixedSize(horizontal: false, vertical: true)
-            .frame(maxWidth: .infinity, minHeight: .size40, alignment: .leading)
             if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
                 DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
-                    .frame(height: .size40)
+                    .frame(height: haloSize)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
             }
         }
@@ -53,6 +53,25 @@ public struct DSNoticeCard: View {
         .background { surface }
         .environment(\.colorScheme, isRegularLayout ? colorScheme : .dark)
         .accessibilityElement(children: .contain)
+    }
+
+    private var texts: some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            Text(message.text)
+                .type(.body2(.semibold))
+                .foregroundStyle(Color.primaryDS)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Toast.message)
+            if let transfer = message.transfer {
+                transferProgress(transfer)
+            } else if let detail = message.detail {
+                Text(detail)
+                    .type(.body3(.regular))
+                    .foregroundStyle(Color.secondaryDS)
+            }
+            actionButton
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, minHeight: haloSize, alignment: .leading)
     }
 
     private var surface: some View {
@@ -67,9 +86,9 @@ public struct DSNoticeCard: View {
     private var halo: some View {
         Circle()
             .fill(message.cardTint.opacity(.opacityFaint))
-            .regularSquare(.size40)
+            .regularSquare(haloSize)
             .overlay {
-                if let icon = message.icon {
+                if let icon {
                     icon
                         .iconFrame(.iconSmall)
                         .foregroundStyle(message.tint)

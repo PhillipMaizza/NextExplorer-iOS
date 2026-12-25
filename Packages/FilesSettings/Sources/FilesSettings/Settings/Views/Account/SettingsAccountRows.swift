@@ -13,7 +13,8 @@ private enum Constants {
     static let badgeReach: CGFloat = .size4
     static let rowLeadingInset: CGFloat = .size20
     static let expandedRowPadding: CGFloat = .space12
-    static let badgeTextScale: CGFloat = 0.85
+    static let countBadgeSize: CGFloat = .size16
+    static let badgeTextScale: CGFloat = 0.7
     static let stackRing: CGFloat = .size2
     static let rowSpacing: CGFloat = .space12
     static let gearSize: CGFloat = .size32
@@ -156,20 +157,23 @@ struct AccountBadgeView: View {
     let isShown: Bool
 
     private var width: CGFloat {
-        Constants.badgeSize
+        switch badge {
+        case .account: Constants.badgeSize
+        case .others: Constants.countBadgeSize
+        }
     }
 
     var body: some View {
         Group {
             switch badge {
             case let .account(account):
-                AvatarView.person(account.displayName, size: Constants.badgeSize)
+                AvatarView.person(account.displayName, size: width)
                     .overlay(Circle().stroke(Color.backgroundSecondary, lineWidth: Constants.stackRing))
             case let .others(count):
                 Text(L10n.Settings.moreAccountsBadge(count))
                     .type(.caption(.bold), style: .custom(Color.backgroundPrimary))
                     .scaleEffect(Constants.badgeTextScale)
-                    .frame(minWidth: Constants.badgeSize, minHeight: Constants.badgeSize)
+                    .frame(width: width, height: width)
                     .background {
                         Capsule().fill(Color.backgroundSecondary)
                         Capsule().fill(Color.primaryDS)

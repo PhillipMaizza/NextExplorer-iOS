@@ -75,7 +75,7 @@ struct UserRecoveryRow: Identifiable {
         }
         rows.append(UserRecoveryRow(
             reset: .passkeys,
-            icon: IconKit.key,
+            icon: IconKit.singleSignOn,
             title: L10n.UserDetail.passkeysTitle,
             subtitle: L10n.UserDetail.passkeysSubtitle
         ))

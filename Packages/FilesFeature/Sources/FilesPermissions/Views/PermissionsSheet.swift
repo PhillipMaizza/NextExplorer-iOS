@@ -81,6 +81,9 @@ package struct PermissionsSheet: View {
             } else if store.permissions != nil {
                 ownershipSection
                 modeSection
+                if store.item.isDirectory {
+                    enclosedItemsSection
+                }
             }
         }
     }
@@ -118,18 +121,17 @@ package struct PermissionsSheet: View {
                         .type(.body2(.bold), style: .primaryOnSurface)
                         .monospaced()
                 }
-                if store.item.isDirectory {
-                    DSToggleRow(
-                        title: L10n.Permissions.applyToEnclosed,
-                        isOn: $store.recursive.sending(\.recursiveChanged)
-                    )
-                    .padding(.vertical, .space8)
-                }
             }
-            .padding(Constants.cardPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: Constants.cardCornerRadius).fill(Color.backgroundSecondary))
+            .modeCard()
         }
+    }
+
+    private var enclosedItemsSection: some View {
+        DSToggleRow(
+            title: L10n.Permissions.applyToEnclosed,
+            isOn: $store.recursive.sending(\.recursiveChanged)
+        )
+        .modeCard()
     }
 
     private var grid: some View {
@@ -278,6 +280,14 @@ private let filePermissions = FilePermissions(
 private let folderPermissions = FilePermissions(
     path: SampleName.projects, mode: 0o40_755, owner: "phillip", group: "staff", uid: 501, gid: 20, isDirectory: true
 )
+
+private extension View {
+    func modeCard() -> some View {
+        padding(Constants.cardPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: Constants.cardCornerRadius).fill(Color.backgroundSecondary))
+    }
+}
 
 #Preview("File") {
     permissionsPreview(previewState(permissions: filePermissions)) {

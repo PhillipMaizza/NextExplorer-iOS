@@ -131,7 +131,7 @@ private struct APITokenIssuedSheet: View {
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onDone
                 )
-                CopyField(issued.secret, isCopied: hasCopied, onCopy: copy)
+                CopyField(issued.secret, isCopied: hasCopied, lines: .single, onCopy: copy)
             }
             .padding(.space24)
         } footer: {

@@ -191,7 +191,7 @@ struct SecurityTabView: View {
             Card(L10n.UserDetail.sectionSSO) {
                 if user.oidcMethods.isEmpty {
                     HStack(spacing: .space8) {
-                        IconKit.singleSignOn
+                        IconKit.web
                             .resizable().scaledToFit()
                             .foregroundStyle(Color.tertiaryDS)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -199,9 +199,12 @@ struct SecurityTabView: View {
                         Text(L10n.UserDetail.ssoNone).type(.body3(.regular), style: .secondary)
                     }
                 } else {
-                    ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { _, method in
+                    ForEach(Array(user.oidcMethods.enumerated()), id: \.offset) { index, method in
+                        if index > 0 {
+                            Divider().padding(.vertical, .space4)
+                        }
                         HStack(spacing: .space8) {
-                            IconKit.singleSignOn
+                            IconKit.web
                                 .resizable().scaledToFit()
                                 .foregroundStyle(Color.secondaryDS)
                                 .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
@@ -230,6 +233,12 @@ struct VolumesTabView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
+                InfoSheetButton(
+                    title: L10n.UserDetail.sectionAssignedVolumes,
+                    message: L10n.UserDetail.volumesFootnote,
+                    placement: .label
+                )
+            } content: {
                 if store.phase == .loading {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
                 } else if let message = store.phase.errorMessage, store.volumes.isEmpty {

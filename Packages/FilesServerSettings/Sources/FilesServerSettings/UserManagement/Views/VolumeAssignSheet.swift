@@ -41,8 +41,8 @@ struct VolumeAssignSheet: View {
                         VStack(alignment: .leading, spacing: .space4) {
                             DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
                             directoryBrowser(selectedPath: sheet.selectedPath)
-                            if let error = sheet.pathError {
-                                DSNote(error, kind: .error, surface: .text)
+                            if !isSelectionListed {
+                                pathErrorNote
                             }
                         }
                     }
@@ -82,6 +82,19 @@ struct VolumeAssignSheet: View {
         }
         .dsDiscardGuard(isDirty: store.isSheetDirty)
         .task { store.send(.volumeBrowseRequested(nil)) }
+    }
+
+    private var isSelectionListed: Bool {
+        guard let sheet, let listing = sheet.listing else { return false }
+        return listing.current == sheet.selectedPath
+            || listing.directories.contains { $0.path == sheet.selectedPath }
+    }
+
+    @ViewBuilder
+    private var pathErrorNote: some View {
+        if let error = sheet?.pathError {
+            DSNote(error, kind: .error, surface: .text)
+        }
     }
 
     private func listingHeader(_ listing: AdminDirectoryListing) -> some View {
@@ -137,6 +150,9 @@ struct VolumeAssignSheet: View {
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
             }
+            if selectedPath == directory.path {
+                pathErrorNote
+            }
         }
     }
 
@@ -167,6 +183,9 @@ struct VolumeAssignSheet: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
+                if selectedPath == listing.current {
+                    pathErrorNote
+                }
 
                 directoryRows(listing, selectedPath: selectedPath)
             } else if sheet?.browsePhase == .loading {

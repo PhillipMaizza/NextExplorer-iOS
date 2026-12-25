@@ -47,8 +47,10 @@ struct UploadFileRow: View {
             if isDuplicate {
                 Button(action: onRename) {
                     IconKit.rename
-                        .iconFrame(.iconSmall)
+                        .iconFrame(.iconXSmall)
                         .foregroundStyle(Color.primaryDS)
+                        .regularSquare(.size24)
+                        .background(Color.buttonFill, in: Circle())
                         .dsMinimumHitTarget()
                 }
                 .buttonStyle(DSPressableButtonStyle())

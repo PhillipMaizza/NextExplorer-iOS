@@ -62,7 +62,8 @@ public struct OfflinePinnedGridCells: View {
                     customIcon: usage.root.isDirectory ? favorite.map { FavoriteIcon.symbol(for: $0.icon) } : nil,
                     customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                     isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
+                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
+                    subtitle: usage.sizeBytes == nil ? L10n.Common.loading : nil
                 )
             } contextMenu: {
                 if !isSelecting {

@@ -52,6 +52,7 @@ struct Card<Accessory: View, Content: View>: View {
                 HStack {
                     DSFieldLabel(title)
                     accessory
+                    Spacer(minLength: .zero)
                 }
             }
             VStack(alignment: .leading, spacing: Metrics.cardSpacing) {

@@ -74,6 +74,13 @@ public struct DSToastMessage: Equatable, Identifiable {
         tint == .attention || tint == .accentText ? .accent : tint
     }
 
+    var phoneIcon: Image? {
+        switch kind {
+        case .warning, .failure: IconKit.error
+        case .success, .progress, .transfer: icon
+        }
+    }
+
     var isSuccess: Bool {
         kind == .success
     }

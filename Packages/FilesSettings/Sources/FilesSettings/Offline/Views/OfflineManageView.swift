@@ -81,10 +81,10 @@ struct OfflineManageRow: View {
     let actions: OfflinePinnedActions
 
     private var subtitle: String {
-        let size = usage.sizeBytes.map(FileSizeFormat.string)
+        let size = usage.sizeBytes.map(FileSizeFormat.string) ?? L10n.Common.loading
         let parent = usage.parentPath
         let parts = [size, parent.isEmpty ? nil : parent, syncState.title].compactMap(\.self)
-        return parts.isEmpty ? " " : parts.joined(separator: InspectorMetrics.separator)
+        return parts.joined(separator: InspectorMetrics.separator)
     }
 
     private var removeButton: some View {

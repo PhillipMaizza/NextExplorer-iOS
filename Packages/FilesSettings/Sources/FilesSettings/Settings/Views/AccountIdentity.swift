@@ -66,6 +66,8 @@ public struct AccountIdentity: View {
             IconKit.shield
                 .iconFrame(.iconXSmall)
                 .foregroundStyle(Color.accentText)
+                .regularSquare(.size20)
+                .background(Color.accent.opacity(.opacityWash), in: Circle())
                 .accessibilityLabel(L10n.UserManagement.badgeAdmin)
         }
     }

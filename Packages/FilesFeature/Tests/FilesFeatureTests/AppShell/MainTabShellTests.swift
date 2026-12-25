@@ -318,5 +318,12 @@ struct MainTabShellTests: MainTabTestSupport {
         #expect(failed.isTransferRingVisible)
         #expect(failed.hasTransferFailures)
         #expect(failed.transferSheetEntry == .uploads)
+
+        let offlineFailed = makeState { state in
+            state.$offlineProgress.withLock { $0.phase = .failed("x") }
+        }
+        #expect(offlineFailed.isTransferRingVisible)
+        #expect(offlineFailed.transferRingActivity == .failed)
+        #expect(offlineFailed.transferSheetEntry == .downloads)
     }
 }

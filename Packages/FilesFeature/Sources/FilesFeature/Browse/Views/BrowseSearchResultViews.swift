@@ -183,10 +183,6 @@ struct BrowseSearchLaneHeader: View {
             HStack(spacing: .space8) {
                 DSFieldLabel(lane.title)
                     .accessibilityAddTraits(.isHeader)
-                if !lane.rows.isEmpty {
-                    Text(lane.rows.count.formatted())
-                        .type(.body3(.semibold), style: .secondary)
-                }
                 Spacer(minLength: .space8)
                 if lane.phase == .loading {
                     DSSpinner(size: .small)
@@ -194,6 +190,10 @@ struct BrowseSearchLaneHeader: View {
                     Button(L10n.Browse.searchShowMore, action: onShowMore)
                         .type(.body3(.semibold), style: .link)
                         .buttonStyle(.borderless)
+                }
+                if !lane.rows.isEmpty {
+                    Text(lane.rows.count.formatted())
+                        .type(.body3(.semibold), style: .secondary)
                 }
             }
             if isListHeader {

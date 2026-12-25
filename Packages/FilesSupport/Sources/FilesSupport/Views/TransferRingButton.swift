@@ -1,3 +1,4 @@
+import Localization
 import SwiftUI
 
 public struct TransferRing {
@@ -9,11 +10,18 @@ public struct TransferRing {
 
     let activity: Activity
     let hasFailures: Bool
+    let failureLabel: String
     let open: () -> Void
 
-    public init(activity: Activity, hasFailures: Bool, open: @escaping () -> Void) {
+    public init(
+        activity: Activity,
+        hasFailures: Bool,
+        failureLabel: String = L10n.ShareUpload.notificationAllFailedTitle,
+        open: @escaping () -> Void
+    ) {
         self.activity = activity
         self.hasFailures = hasFailures
+        self.failureLabel = failureLabel
         self.open = open
     }
 }
@@ -24,7 +32,6 @@ public extension EnvironmentValues {
 
 #if os(iOS)
     import DesignSystem
-    import Localization
 
     private enum Metrics {
         static let size: CGFloat = .size32
@@ -92,7 +99,7 @@ public extension EnvironmentValues {
         private var accessibilityValue: String {
             switch ring.activity {
             case .paused: L10n.Uploads.statusWaiting
-            case .failed: L10n.ShareUpload.notificationAllFailedTitle
+            case .failed: ring.failureLabel
             case .running: progress?.formatted(.percent.precision(.fractionLength(0))) ?? ""
             }
         }

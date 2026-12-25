@@ -115,7 +115,7 @@ struct SetPasswordSheet: View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
             VStack(alignment: .leading, spacing: Metrics.sheetContentSpacing) {
                 DSSheetHeader(
-                    icon: IconKit.key,
+                    icon: IconKit.lock,
                     title: L10n.UserManagement.setPasswordNavigationTitle,
                     message: store.passwordSheet.map(intro),
                     closeAccessibilityLabel: L10n.Common.close,
