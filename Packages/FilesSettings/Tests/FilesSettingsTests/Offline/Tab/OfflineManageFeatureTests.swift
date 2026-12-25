@@ -16,14 +16,19 @@ struct OfflineManageFeatureTests {
     }
 
     private func offlineStore() -> OfflineFileStore {
-        let offline = OfflineFileStore.inMemory()
+        var offline = OfflineFileStore.inMemory()
         offline.setPinnedRoots([docs, photo])
+        let measured = usages()
+        let roots = offline.pinnedRoots
+        offline.pinnedRootUsages = { measured.filter { roots().contains($0.root) } }
         return offline
     }
 
     @Test
-    func onAppearLoadsThePinnedRootsWithTheirSizes() async {
-        var offline = offlineStore()
+    func onAppearListsWhatIsKeptAtOnceAndMeasuresTheFoldersAfter() async {
+        let copy = OfflineCopyMetadata(dateModified: MockDate.date, size: 50)
+        var offline = OfflineFileStore.inMemory(copyMetadata: [photo.path: copy])
+        offline.setPinnedRoots([docs, photo])
         let seeded = usages()
         offline.pinnedRootUsages = { seeded }
         let store = TestStore(initialState: OfflineManageFeature.State()) {
@@ -32,22 +37,29 @@ struct OfflineManageFeatureTests {
             $0.offlineFileStore = offline
         }
 
-        await store.send(.onAppear)
-        await store.receive(\.usagesLoaded) {
+        await store.send(.onAppear) {
             $0.phase = .loaded
             $0.usages = [
-                OfflinePinnedRootUsage(
-                    root: OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true),
-                    sizeBytes: 100
-                ),
-                OfflinePinnedRootUsage(
-                    root: OfflinePinnedRoot(path: TestFile.aPhoto, isDirectory: false),
-                    sizeBytes: 50
-                ),
+                OfflinePinnedRootUsage(root: docs, sizeBytes: nil),
+                OfflinePinnedRootUsage(root: photo, sizeBytes: 50, copy: copy),
             ]
+            #expect($0.totalBytes == nil)
         }
+        await store.receive(\.usagesLoaded) { $0.usages = IdentifiedArray(uniqueElements: seeded) }
         #expect(store.state.totalBytes == 150)
-        #expect(store.state.isEmpty == false)
+    }
+
+    @Test
+    func appearingAgainKeepsTheSizesAlreadyKnownAndDropsWhatIsNoLongerKept() async {
+        let offline = offlineStore()
+        offline.setPinnedRoots([photo])
+        let store = loadedStore(offline: offline)
+
+        await store.send(.onAppear) {
+            $0.phase = .loaded
+            $0.usages = [OfflinePinnedRootUsage(root: photo, sizeBytes: 50)]
+        }
+        await store.receive(\.usagesLoaded)
     }
 
     @Test
@@ -93,8 +105,8 @@ struct OfflineManageFeatureTests {
             $0.offlineFileStore = .inMemory()
         }
 
-        await store.send(.onAppear)
-        await store.receive(\.usagesLoaded) { $0.phase = .loaded }
+        await store.send(.onAppear) { $0.phase = .loaded }
+        await store.receive(\.usagesLoaded)
         #expect(store.state.isEmpty)
         #expect(store.state.totalBytes == 0)
     }
@@ -135,6 +147,7 @@ struct OfflineManageFeatureTests {
             $0.usages.remove(id: TestFolder.docs)
         }
         await store.receive(.delegate(.changed))
+        await store.receive(\.usagesLoaded) { $0.phase = .loaded }
         await store.finish()
 
         #expect(offline.pinnedRoots() == [OfflinePinnedRoot(path: TestFile.aPhoto, isDirectory: false)])
@@ -169,6 +182,7 @@ struct OfflineManageFeatureTests {
             $0.usages = []
         }
         await store.receive(.delegate(.changed))
+        await store.receive(\.usagesLoaded) { $0.phase = .loaded }
         await store.finish()
 
         #expect(offline.pinnedRoots().isEmpty)
@@ -195,6 +209,7 @@ struct OfflineManageFeatureTests {
 
         await store.send(.selectionRemoved(paths: [docs.path])) { $0.usages.remove(id: docs.path) }
         await store.receive(.delegate(.changed))
+        await store.receive(\.usagesLoaded) { $0.phase = .loaded }
         #expect(offline.pinnedRoots() == [photo])
     }
 

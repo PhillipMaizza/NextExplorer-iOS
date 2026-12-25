@@ -75,8 +75,8 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         await store.receive(\.offline.unpinButtonTapped)
         await store.receive(\.offline.unpinFinished)
         await store.receive(\.offline.delegate.runChanged)
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
         await store.finish()
         #expect(offline.pinnedRoots().isEmpty)
     }
@@ -84,19 +84,17 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
     @Test
     func openingTheOfflineTabReadsWhatIsPinned() async {
         let offline = OfflineFileStore.inMemory()
-        offline.setPinnedRoots([OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)])
+        let docs = OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true)
+        offline.setPinnedRoots([docs])
         let store = makeStore { $0.offlineFileStore = offline }
 
         await store.send(.tabSelected(.downloads)) { $0.selectedTab = .downloads }
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) {
+        await store.receive(\.offlineManage.onAppear) {
             $0.offlineManage.phase = .loaded
-            $0.offlineManage.usages = [
-                OfflinePinnedRootUsage(
-                    root: OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true),
-                    sizeBytes: 0
-                ),
-            ]
+            $0.offlineManage.usages = [OfflinePinnedRootUsage(root: docs, sizeBytes: nil)]
+        }
+        await store.receive(\.offlineManage.usagesLoaded) {
+            $0.offlineManage.usages = [OfflinePinnedRootUsage(root: docs, sizeBytes: 0)]
         }
     }
 

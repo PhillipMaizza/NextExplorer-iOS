@@ -37,11 +37,15 @@ public enum OfflineTableRow: Identifiable, Equatable, Sendable {
         }
     }
 
-    var sortSize: Int64 {
+    var size: Int64? {
         switch self {
         case let .pinned(usage): usage.sizeBytes
         case let .saved(download): download.size
         }
+    }
+
+    var sortSize: Int64 {
+        size ?? 0
     }
 
     static func rows(pinned: [OfflinePinnedRootUsage], saved: [LocalDownload]) -> [Self] {
@@ -58,7 +62,7 @@ extension OfflineTableRow {
                 name: usage.displayName,
                 path: usage.parentPath,
                 dateModified: usage.copy?.dateModified ?? FileItem.unknownDate,
-                size: usage.sizeBytes,
+                size: usage.sizeBytes ?? 0,
                 kind: usage.root.isDirectory ? FileItem.directoryKind : path.pathExtension.lowercased()
             )
         case let .saved(download):

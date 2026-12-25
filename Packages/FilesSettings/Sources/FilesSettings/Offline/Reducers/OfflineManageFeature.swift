@@ -16,8 +16,9 @@ public struct OfflineManageFeature {
 
         public init() {}
 
-        var totalBytes: Int64 {
-            usages.reduce(Int64(0)) { $0 + $1.sizeBytes }
+        var totalBytes: Int64? {
+            let measured = usages.compactMap(\.sizeBytes)
+            return measured.count == usages.count ? measured.reduce(0, +) : nil
         }
 
         public var isEmpty: Bool {
@@ -67,6 +68,11 @@ public struct OfflineManageFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
+                let known = state.usages
+                state.usages = IdentifiedArray(uniqueElements: offlineFileStore.pinnedRoots().map { root in
+                    known[id: root.path] ?? offlineFileStore.unmeasuredUsage(of: root)
+                })
+                state.phase = .loaded
                 return load()
 
             case let .offlineRunPhaseChanged(phase):
@@ -112,17 +118,21 @@ public struct OfflineManageFeature {
         }
         let offlineFileStore = offlineFileStore
         // The change is announced once the roots are gone, so what refreshes reads the final state.
-        return .run { send in
-            paths.forEach(offlineFileStore.removeRoot)
-            await send(.delegate(.changed))
-        }
+        return .concatenate(
+            .cancel(id: CancelID.load),
+            .run { send in
+                paths.forEach(offlineFileStore.removeRoot)
+                await send(.delegate(.changed))
+            },
+            load()
+        )
     }
 
     private func load() -> Effect<Action> {
         let offlineFileStore = offlineFileStore
         return .run { send in
             // Sizing walks the slot directory, so keep it off the main actor.
-            let usages = await Task.detached(priority: .utility) { offlineFileStore.pinnedRootUsages() }.value
+            let usages = await Task.detached(priority: .userInitiated) { offlineFileStore.pinnedRootUsages() }.value
             await send(.usagesLoaded(usages))
         }
         .cancellable(id: CancelID.load, cancelInFlight: true)

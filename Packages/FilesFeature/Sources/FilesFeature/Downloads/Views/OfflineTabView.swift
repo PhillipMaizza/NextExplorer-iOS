@@ -167,11 +167,11 @@ struct OfflineTabView: FileListModeView {
             #endif
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationHistoryTitle(L10n.Tab.offline)
-                .task {
+                .onAppear {
+                    sourceVisibility.isScreenVisible = true
                     store.send(.onAppear)
                     offlineStore.send(.onAppear)
                 }
-                .onAppear { sourceVisibility.isScreenVisible = true }
                 .onDisappear { sourceVisibility.isScreenVisible = false }
                 // The account's folder can become known after the first listing (`me` answering, or the
                 // recorded one read at an offline launch): list it again so its files show.

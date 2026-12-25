@@ -29,7 +29,7 @@ public extension OfflinePinnedRootUsage {
             name: displayName,
             path: parentPath,
             dateModified: copy?.dateModified ?? .distantPast,
-            size: copy?.size ?? sizeBytes,
+            size: copy?.size ?? sizeBytes ?? 0,
             kind: kind,
             supportsThumbnail: FileItem.isServerThumbnailKind(kind)
         )

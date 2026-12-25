@@ -34,8 +34,8 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
             await store.receive(\.offline.delegate.runChanged)
         }
         await store.receive(\.transfers.queueActivityChanged)
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
     }
 
     @Test(
@@ -66,8 +66,8 @@ struct MainTabOfflineBadgeTests: MainTabTestSupport {
             $0.selectedTab = .downloads
             $0.unseenOfflineFiles = 0
         }
-        await store.receive(\.offlineManage.onAppear)
-        await store.receive(\.offlineManage.usagesLoaded) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.onAppear) { $0.offlineManage.phase = .loaded }
+        await store.receive(\.offlineManage.usagesLoaded)
     }
 
     @Test("Another section keeps the number")

@@ -92,7 +92,7 @@ struct OfflineCell: View {
                 .truncationMode(.head)
                 .foregroundStyle(.secondary)
         case .size:
-            Text(FileSizeFormat.string(row.sortSize))
+            Text(row.size.map(FileSizeFormat.string) ?? "")
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
         }
