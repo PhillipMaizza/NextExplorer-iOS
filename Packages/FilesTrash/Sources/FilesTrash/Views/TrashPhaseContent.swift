@@ -15,7 +15,7 @@ private struct TrashedItemsSkeleton: View {
         .map { name, location in
             SkeletonEntry(
                 name: SkeletonEntry.text(name),
-                subtitle: [SkeletonEntry.text(14), SkeletonEntry.text(location), SkeletonEntry.text(8)]
+                subtitle: [SkeletonEntry.text(14), SkeletonEntry.text(location), SkeletonEntry.text(14)]
                     .joined(separator: InspectorMetrics.separator)
             )
         }

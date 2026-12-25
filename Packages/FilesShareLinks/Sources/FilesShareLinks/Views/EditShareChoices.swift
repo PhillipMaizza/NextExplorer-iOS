@@ -70,6 +70,7 @@
         let icon: Image
         let isSelected: Bool
         let action: () -> Void
+        @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
             Button(action: action) {
@@ -87,6 +88,7 @@
                     EditShareCheck(isSelected: isSelected)
                 }
                 .contentShape(Rectangle())
+                .opacity(isEnabled ? 1 : .opacityDim)
             }
             .buttonStyle(DSPressableButtonStyle())
             .listRowInsets(Constants.rowInsets)
