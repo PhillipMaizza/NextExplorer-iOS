@@ -283,45 +283,6 @@ struct ChoiceRowList<Item: Hashable>: View {
     }
 }
 
-/// A labelled number field with its help line, for the admin forms that take a count or a size.
-struct SettingsNumberField: View {
-    let title: String
-    var showsTitle = true
-    var help: String?
-    var placeholder: String?
-    var defaultValue: Int?
-    @Binding var text: String
-    var keyboard: UIKeyboardType = .numberPad
-
-    var hint: String? {
-        let text = Self.hint(help, defaultValue: defaultValue)
-        return text.isEmpty ? nil : text
-    }
-
-    static func hint(_ help: String?, defaultValue: Int?) -> String {
-        [help, defaultValue.map { L10n.Common.defaultValue(String($0)) }].compactMap(\.self).joined(separator: " ")
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-            if showsTitle {
-                DSFieldLabel(title)
-            }
-            DSTextField(
-                title,
-                text: $text,
-                prompt: (defaultValue.map { String($0) } ?? placeholder).map { Text($0) }
-            )
-            .keyboardType(keyboard)
-            .autocorrectionDisabled()
-            .environment(\.hasOuterFieldLabel, true)
-            if let hint {
-                Text(hint).type(.body3(.regular), style: .tertiary)
-            }
-        }
-    }
-}
-
 #Preview("Settings page") {
     NavigationStack {
         ServerSettingsPage(

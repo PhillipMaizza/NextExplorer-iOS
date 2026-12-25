@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	Garder toutes les versions (heures)
 trashSettings.hourlyDays	Puis une par heure (jours)
 trashSettings.dailyDays	Puis une par jour (jours)
 trashSettings.maxPerFile	Versions par fichier au plus
+trashSettings.maxPerFileSummary	Versions par fichier au plus : %lld
 trashSettings.checkpointMinutes	Point d'étape bureautique (minutes)
 trashSettings.tiersHelp	Au-delà de ces paliers, une version par semaine est gardée. Une session d'édition bureautique laisse une version, plus un point d'étape au plus à cette fréquence. Les versions épinglées échappent à l'espacement et à la limite par fichier.
 trashSettings.versionsInvalid	Vérifiez les valeurs : 1 à 720 heures, 1 à 365 jours par heure, 1 à 3650 jours par jour, 1 à 1000 versions par fichier, un point d'étape de 1 à 1440 minutes.

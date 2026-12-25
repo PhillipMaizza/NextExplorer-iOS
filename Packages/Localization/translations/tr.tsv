@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Her sürümü tut (saat)
 trashSettings.hourlyDays	Sonra saatte bir (gün)
 trashSettings.dailyDays	Sonra günde bir (gün)
 trashSettings.maxPerFile	Dosya başına en fazla sürüm
+trashSettings.maxPerFileSummary	Dosya başına en fazla sürüm: %lld
 trashSettings.checkpointMinutes	Office kontrol noktası (dakika)
 trashSettings.tiersHelp	Bu kademelerden sonra haftada bir sürüm tutulur. Bir Office düzenleme oturumu bir sürüm bırakır, ayrıca en fazla bu sıklıkta bir kontrol noktası. Sabitlenmiş sürümler seyreltmeden ve dosya başına sınırdan muaftır.
 trashSettings.versionsInvalid	Değerleri kontrol edin: 1 ile 720 saat, saat başına 1 ile 365 gün, gün başına 1 ile 3650 gün, dosya başına 1 ile 1000 sürüm, 1 ile 1440 dakika arası bir kontrol noktası.

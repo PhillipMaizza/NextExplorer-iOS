@@ -59,6 +59,7 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
     @State private var viewportHeight: CGFloat = 0
     @State private var stop = Stop.content
     @State private var detentHeight: CGFloat = 0
+    @State private var settledHeight: CGFloat = 0
     /// A focused text field can sit under the keyboard once it covers the lower part of the
     /// sheet. While the keyboard is up, unlock scrolling (even if the content otherwise fits)
     /// so SwiftUI's own keyboard inset can scroll the field back into view.
@@ -211,14 +212,22 @@ public struct DSDynamicHeightSheet<Content: View, Header: View, Footer: View>: V
             .background(Self.surface)
         #endif
             .onChange(of: resolvedHeight, initial: true) { _, height in
-                // Set during layout, the new height is ignored while the sheet has an alert attached.
-                DispatchQueue.main.async { detentHeight = height }
+                // Set during layout or while content animates, the new height is ignored.
+                DispatchQueue.main.async { resize(to: height) }
             }
             .presentationDetents(
                 detents,
                 selection: Binding(get: { selectedDetent }, set: { stop = $0 == .large ? .large : .content })
             )
             .presentationDragIndicator(dragIndicator ?? (hasLargeDetent ? .visible : .hidden))
+    }
+
+    private func resize(to height: CGFloat) {
+        guard detentHeight > 0 else {
+            detentHeight = height
+            return
+        }
+        withAnimation(DSMotion.stateFade) { settledHeight = height } completion: { detentHeight = settledHeight }
     }
 
     /// Fixed mode locks `contentHeight` on the first non zero reading and ignores every later

@@ -1148,6 +1148,7 @@ trashSettings.keepAllHours	모든 버전 보관 (시간)
 trashSettings.hourlyDays	이후 시간당 하나 (일)
 trashSettings.dailyDays	이후 하루에 하나 (일)
 trashSettings.maxPerFile	파일당 최대 버전 수
+trashSettings.maxPerFileSummary	파일당 최대 버전 수: %lld
 trashSettings.checkpointMinutes	오피스 체크포인트 (분)
 trashSettings.tiersHelp	이 단계 이후에는 주당 하나의 버전이 보관됩니다. 오피스 편집 세션은 하나의 버전을 남기며, 이 간격보다 자주 체크포인트를 만들지 않습니다. 고정된 버전은 간격 정리와 파일당 한도에서 제외됩니다.
 trashSettings.versionsInvalid	값을 확인하세요: 1~720시간, 시간 단위 1~365일, 일 단위 1~3650일, 파일당 1~1000개 버전, 체크포인트 1~1440분.

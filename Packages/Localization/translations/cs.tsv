@@ -541,6 +541,7 @@ trashSettings.keepAllHours	Uchovávat každou verzi (hodin)
 trashSettings.hourlyDays	Poté jednu za hodinu (dnů)
 trashSettings.dailyDays	Poté jednu za den (dnů)
 trashSettings.maxPerFile	Nejvýše verzí na soubor
+trashSettings.maxPerFileSummary	Nejvýše verzí na soubor: %lld
 trashSettings.checkpointMinutes	Kontrolní bod Office (minut)
 trashSettings.tiersHelp	Po těchto stupních se uchovává jedna verze týdně. Editační relace v Office zanechá jednu verzi a kontrolní bod nejvýše takto často. Připnuté verze se neprořeďují a nepočítají se do limitu na soubor.
 trashSettings.versionsInvalid	Zkontrolujte hodnoty: 1 až 720 hodin, 1 až 365 dnů na hodinu, 1 až 3650 dnů na den, 1 až 1000 verzí na soubor, kontrolní bod od 1 do 1440 minut.

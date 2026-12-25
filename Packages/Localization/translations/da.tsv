@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Behold hver version (timer)
 trashSettings.hourlyDays	Derefter én i timen (dage)
 trashSettings.dailyDays	Derefter én om dagen (dage)
 trashSettings.maxPerFile	Højst så mange versioner pr. fil
+trashSettings.maxPerFileSummary	Højst så mange versioner pr. fil: %lld
 trashSettings.checkpointMinutes	Office-kontrolpunkt (minutter)
 trashSettings.tiersHelp	Efter disse trin beholdes én version om ugen. En redigeringssession i Office efterlader én version plus et kontrolpunkt højst så ofte. Fastgjorte versioner undgår udtyndingen og grænsen pr. fil.
 trashSettings.versionsInvalid	Tjek værdierne: 1 til 720 timer, 1 til 365 dage pr. time, 1 til 3650 dage pr. dag, 1 til 1000 versioner pr. fil, et kontrolpunkt fra 1 til 1440 minutter.

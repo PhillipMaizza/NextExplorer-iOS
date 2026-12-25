@@ -526,6 +526,7 @@ trashSettings.keepAllHours	שמירת כל גרסה (שעות)
 trashSettings.hourlyDays	לאחר מכן אחת לשעה (ימים)
 trashSettings.dailyDays	לאחר מכן אחת ליום (ימים)
 trashSettings.maxPerFile	מספר גרסאות מרבי לקובץ
+trashSettings.maxPerFileSummary	מספר גרסאות מרבי לקובץ: %lld
 trashSettings.checkpointMinutes	נקודת ביקורת של Office (דקות)
 trashSettings.tiersHelp	אחרי השלבים האלה נשמרת גרסה אחת בשבוע. מפגש עריכה ב-Office משאיר גרסה אחת, ובנוסף נקודת ביקורת לכל היותר בתדירות הזו. גרסאות מוצמדות פטורות מהדילול ומהמגבלה לכל קובץ.
 trashSettings.versionsInvalid	בדקו את הערכים: 1 עד 720 שעות, 1 עד 365 ימים לשעה, 1 עד 3650 ימים ליום, 1 עד 1000 גרסאות לקובץ, נקודת ביקורת מ-1 עד 1440 דקות.

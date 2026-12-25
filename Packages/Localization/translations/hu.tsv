@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Minden verzió megtartása (óra)
 trashSettings.hourlyDays	Utána óránként egy (nap)
 trashSettings.dailyDays	Utána naponta egy (nap)
 trashSettings.maxPerFile	Legfeljebb ennyi verzió fájlonként
+trashSettings.maxPerFileSummary	Legfeljebb ennyi verzió fájlonként: %lld
 trashSettings.checkpointMinutes	Office-ellenőrzőpont (perc)
 trashSettings.tiersHelp	Ezek a szintek után hetente egy verzió marad meg. Egy Office-szerkesztési munkamenet egy verziót hagy hátra, plusz egy ellenőrzőpontot legfeljebb ilyen gyakran. A kitűzött verziókra nem vonatkozik a ritkítás és a fájlonkénti korlát.
 trashSettings.versionsInvalid	Ellenőrizze az értékeket: 1–720 óra, 1–365 nap óránként, 1–3650 nap naponta, 1–1000 verzió fájlonként, ellenőrzőpont 1–1440 perc.

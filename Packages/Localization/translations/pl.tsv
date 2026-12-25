@@ -1214,6 +1214,7 @@ trashSettings.keepAllHours	Zachowuj wszystkie wersje (godziny)
 trashSettings.hourlyDays	Potem jedna na godzinę (dni)
 trashSettings.dailyDays	Potem jedna na dzień (dni)
 trashSettings.maxPerFile	Maksimum wersji na plik
+trashSettings.maxPerFileSummary	Maksimum wersji na plik: %lld
 trashSettings.checkpointMinutes	Punkt kontrolny biurowy (minuty)
 trashSettings.tiersHelp	Po tych progach zachowywana jest jedna wersja na tydzień. Sesja edycji biurowej zostawia jedną wersję i najwyżej jeden punkt kontrolny w tym odstępie. Przypięte wersje nie podlegają przerzedzaniu ani limitowi na plik.
 trashSettings.versionsInvalid	Sprawdź wartości: 1–720 godzin, 1–365 dni godzinowych, 1–3650 dni dziennych, 1–1000 wersji na plik, punkt kontrolny 1–1440 minut.

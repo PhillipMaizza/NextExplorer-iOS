@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Διατήρηση κάθε έκδοσης (ώρες)
 trashSettings.hourlyDays	Έπειτα μία ανά ώρα (ημέρες)
 trashSettings.dailyDays	Έπειτα μία ανά ημέρα (ημέρες)
 trashSettings.maxPerFile	Μέγιστος αριθμός εκδόσεων ανά αρχείο
+trashSettings.maxPerFileSummary	Μέγιστος αριθμός εκδόσεων ανά αρχείο: %lld
 trashSettings.checkpointMinutes	Σημείο ελέγχου Office (λεπτά)
 trashSettings.tiersHelp	Μετά από αυτά τα επίπεδα, διατηρείται μία έκδοση ανά εβδομάδα. Μια συνεδρία επεξεργασίας Office αφήνει μία έκδοση, συν ένα σημείο ελέγχου το πολύ τόσο συχνά. Οι καρφιτσωμένες εκδόσεις ξεφεύγουν από την αραίωση και το όριο ανά αρχείο.
 trashSettings.versionsInvalid	Ελέγξτε τις τιμές: 1 έως 720 ώρες, 1 έως 365 ημέρες ανά ώρα, 1 έως 3650 ημέρες ανά ημέρα, 1 έως 1000 εκδόσεις ανά αρχείο, σημείο ελέγχου από 1 έως 1440 λεπτά.

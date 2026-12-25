@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	Manter todas as versões (horas)
 trashSettings.hourlyDays	Depois uma por hora (dias)
 trashSettings.dailyDays	Depois uma por dia (dias)
 trashSettings.maxPerFile	Máximo de versões por ficheiro
+trashSettings.maxPerFileSummary	Máximo de versões por ficheiro: %lld
 trashSettings.checkpointMinutes	Ponto de controlo do Office (minutos)
 trashSettings.tiersHelp	Depois destes escalões, mantém-se uma versão por semana. Uma sessão de edição do Office deixa uma versão, mais um ponto de controlo no máximo com esta frequência. As versões afixadas escapam à redução e ao limite por ficheiro.
 trashSettings.versionsInvalid	Verifique os valores: 1 a 720 horas, 1 a 365 dias por hora, 1 a 3650 dias por dia, 1 a 1000 versões por ficheiro, um ponto de controlo de 1 a 1440 minutos.

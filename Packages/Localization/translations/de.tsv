@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	Alle Versionen behalten (Stunden)
 trashSettings.hourlyDays	Dann eine pro Stunde (Tage)
 trashSettings.dailyDays	Dann eine pro Tag (Tage)
 trashSettings.maxPerFile	Höchstens Versionen pro Datei
+trashSettings.maxPerFileSummary	Höchstens Versionen pro Datei: %lld
 trashSettings.checkpointMinutes	Office-Zwischenstand (Minuten)
 trashSettings.tiersHelp	Nach diesen Stufen wird eine Version pro Woche behalten. Eine Office-Bearbeitungssitzung hinterlässt eine Version, dazu höchstens in diesem Abstand einen Zwischenstand. Angeheftete Versionen sind von der Ausdünnung und der Grenze pro Datei ausgenommen.
 trashSettings.versionsInvalid	Prüfe die Werte: 1 bis 720 Stunden, 1 bis 365 Tage pro Stunde, 1 bis 3650 Tage pro Tag, 1 bis 1000 Versionen pro Datei, ein Zwischenstand von 1 bis 1440 Minuten.

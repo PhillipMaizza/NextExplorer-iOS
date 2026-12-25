@@ -586,6 +586,7 @@ trashSettings.keepAllHours	Keep every version (hours)
 trashSettings.hourlyDays	Then one per hour (days)
 trashSettings.dailyDays	Then one per day (days)
 trashSettings.maxPerFile	Versions per file at most
+trashSettings.maxPerFileSummary	Versions per file at most: %lld
 trashSettings.checkpointMinutes	Office checkpoint (minutes)
 trashSettings.tiersHelp	After these tiers, one version per week is kept. An office editing session leaves one version, plus a checkpoint at most this often. Pinned versions escape the thinning and the per-file limit.
 trashSettings.versionsInvalid	Check the values: 1 to 720 hours, 1 to 365 days per hour, 1 to 3650 days per day, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.

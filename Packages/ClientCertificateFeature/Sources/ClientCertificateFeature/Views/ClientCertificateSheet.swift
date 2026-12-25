@@ -100,7 +100,7 @@ public struct ClientCertificateSheet: View {
     private func showPasswordField(_ proxy: ScrollViewProxy) {
         guard store.pendingFile != nil else { return }
         isPasswordFocused = store.failure?.isDeadFile != true
-        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID, anchor: .center) }
+        withAnimation(DSMotion.stateFade) { proxy.scrollTo(Metrics.passwordFieldID) }
     }
 
     private var phoneForm: some View {

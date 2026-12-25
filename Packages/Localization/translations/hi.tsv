@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	सभी संस्करण रखें (घं�
 trashSettings.hourlyDays	फिर हर घंटे एक (दिन)
 trashSettings.dailyDays	फिर हर दिन एक (दिन)
 trashSettings.maxPerFile	प्रति फ़ाइल अधिकतम संस्करण
+trashSettings.maxPerFileSummary	प्रति फ़ाइल अधिकतम संस्करण: %lld
 trashSettings.checkpointMinutes	ऑफ़िस चेकपॉइंट (मिनट)
 trashSettings.tiersHelp	इन स्तरों के बाद हर सप्ताह एक संस्करण रखा जाता है। ऑफ़िस संपादन का एक सत्र एक संस्करण छोड़ता है, और इस अंतराल से अधिक बार नहीं एक चेकपॉइंट। पिन किए गए संस्करण छँटाई और प्रति फ़ाइल सीमा से मुक्त रहते हैं।.
 trashSettings.versionsInvalid	मान जाँचें: 1 से 720 घंटे, प्रति घंटा 1 से 365 दिन, प्रति दिन 1 से 3650 दिन, प्रति फ़ाइल 1 से 1000 संस्करण, 1 से 1440 मिनट का चेकपॉइंट।.

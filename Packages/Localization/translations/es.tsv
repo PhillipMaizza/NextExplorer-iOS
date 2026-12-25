@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	Conservar todas las versiones (horas)
 trashSettings.hourlyDays	Después una por hora (días)
 trashSettings.dailyDays	Después una por día (días)
 trashSettings.maxPerFile	Máximo de versiones por archivo
+trashSettings.maxPerFileSummary	Máximo de versiones por archivo: %lld
 trashSettings.checkpointMinutes	Punto de control de ofimática (minutos)
 trashSettings.tiersHelp	Tras estos niveles se conserva una versión por semana. Una sesión de edición de ofimática deja una versión, más un punto de control como mucho con esta frecuencia. Las versiones fijadas escapan al espaciado y al límite por archivo.
 trashSettings.versionsInvalid	Revisa los valores: de 1 a 720 horas, de 1 a 365 días por hora, de 1 a 3650 días por día, de 1 a 1000 versiones por archivo, un punto de control de 1 a 1440 minutos.

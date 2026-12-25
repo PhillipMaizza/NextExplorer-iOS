@@ -1148,6 +1148,7 @@ trashSettings.keepAllHours	保留所有版本（小時）
 trashSettings.hourlyDays	之後每小時一個（天）
 trashSettings.dailyDays	之後每天一個（天）
 trashSettings.maxPerFile	每個檔案最多版本數
+trashSettings.maxPerFileSummary	每個檔案最多版本數：%lld
 trashSettings.checkpointMinutes	Office 檢查點（分鐘）
 trashSettings.tiersHelp	超過這些階段後，每週保留一個版本。一次 Office 編輯工作階段保留一個版本，檢查點不會比此間隔更頻繁。已釘選的版本不受稀疏與每檔案上限影響。
 trashSettings.versionsInvalid	請檢查數值：1–720 小時、每小時 1–365 天、每天 1–3650 天、每個檔案 1–1000 個版本、檢查點 1–1440 分鐘。

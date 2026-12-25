@@ -1148,6 +1148,7 @@ trashSettings.keepAllHours	保留所有版本（小时）
 trashSettings.hourlyDays	然后每小时一个（天）
 trashSettings.dailyDays	然后每天一个（天）
 trashSettings.maxPerFile	每个文件最多版本数
+trashSettings.maxPerFileSummary	每个文件最多版本数：%lld
 trashSettings.checkpointMinutes	办公文档检查点（分钟）
 trashSettings.tiersHelp	超过这些阶段后，每周保留一个版本。一次办公文档编辑会话保留一个版本，检查点不会比此间隔更频繁。已固定的版本不受稀疏和每文件上限影响。
 trashSettings.versionsInvalid	请检查数值：1–720 小时，每小时 1–365 天，每天 1–3650 天，每个文件 1–1000 个版本，检查点 1–1440 分钟。

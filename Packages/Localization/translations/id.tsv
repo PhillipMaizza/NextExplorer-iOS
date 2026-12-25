@@ -500,6 +500,7 @@ trashSettings.keepAllHours	Pertahankan setiap versi (jam)
 trashSettings.hourlyDays	Lalu satu per jam (hari)
 trashSettings.dailyDays	Lalu satu per hari (hari)
 trashSettings.maxPerFile	Versi per file paling banyak
+trashSettings.maxPerFileSummary	Versi per file paling banyak: %lld
 trashSettings.checkpointMinutes	Titik pemeriksaan Office (menit)
 trashSettings.tiersHelp	Setelah tingkatan ini, satu versi per minggu dipertahankan. Satu sesi pengeditan Office meninggalkan satu versi, ditambah titik pemeriksaan paling sering sekian. Versi yang disematkan lolos dari pengurangan dan batas per file.
 trashSettings.versionsInvalid	Periksa nilainya: 1 sampai 720 jam, 1 sampai 365 hari per jam, 1 sampai 3650 hari per hari, 1 sampai 1000 versi per file, titik pemeriksaan 1 sampai 1440 menit.

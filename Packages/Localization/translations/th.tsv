@@ -500,6 +500,7 @@ trashSettings.keepAllHours	เก็บทุกเวอร์ชัน (ชั
 trashSettings.hourlyDays	จากนั้นหนึ่งเวอร์ชันต่อชั่วโมง (วัน)
 trashSettings.dailyDays	จากนั้นหนึ่งเวอร์ชันต่อวัน (วัน)
 trashSettings.maxPerFile	จำนวนเวอร์ชันสูงสุดต่อไฟล์
+trashSettings.maxPerFileSummary	จำนวนเวอร์ชันสูงสุดต่อไฟล์: %lld
 trashSettings.checkpointMinutes	จุดตรวจสอบของ Office (นาที)
 trashSettings.tiersHelp	หลังจากขั้นเหล่านี้ จะเก็บหนึ่งเวอร์ชันต่อสัปดาห์ เซสชันแก้ไขของ Office จะทิ้งหนึ่งเวอร์ชัน บวกจุดตรวจสอบอย่างถี่ที่สุดเท่านี้ เวอร์ชันที่ปักหมุดไว้จะไม่ถูกลดทอนและไม่นับรวมในขีดจำกัดต่อไฟล์
 trashSettings.versionsInvalid	ตรวจสอบค่า: 1 ถึง 720 ชั่วโมง 1 ถึง 365 วันต่อชั่วโมง 1 ถึง 3650 วันต่อวัน 1 ถึง 1000 เวอร์ชันต่อไฟล์ จุดตรวจสอบ 1 ถึง 1440 นาที

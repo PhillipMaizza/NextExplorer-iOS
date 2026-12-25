@@ -1170,6 +1170,7 @@ trashSettings.keepAllHours	Elke versie bewaren (uren)
 trashSettings.hourlyDays	Daarna één per uur (dagen)
 trashSettings.dailyDays	Daarna één per dag (dagen)
 trashSettings.maxPerFile	Maximaal aantal versies per bestand
+trashSettings.maxPerFileSummary	Maximaal aantal versies per bestand: %lld
 trashSettings.checkpointMinutes	Office-tussenstand (minuten)
 trashSettings.tiersHelp	Na deze stappen wordt één versie per week bewaard. Een Office-bewerksessie laat één versie achter, plus hooguit zo vaak een tussenstand. Vastgezette versies ontsnappen aan het uitdunnen en aan de limiet per bestand.
 trashSettings.versionsInvalid	Controleer de waarden: 1 tot 720 uur, 1 tot 365 dagen per uur, 1 tot 3650 dagen per dag, 1 tot 1000 versies per bestand, een tussenstand van 1 tot 1440 minuten.

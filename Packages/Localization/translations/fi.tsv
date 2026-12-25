@@ -515,6 +515,7 @@ trashSettings.keepAllHours	Säilytä jokainen versio (tuntia)
 trashSettings.hourlyDays	Sen jälkeen yksi tunnissa (päivää)
 trashSettings.dailyDays	Sen jälkeen yksi päivässä (päivää)
 trashSettings.maxPerFile	Versioita tiedostoa kohti enintään
+trashSettings.maxPerFileSummary	Versioita tiedostoa kohti enintään: %lld
 trashSettings.checkpointMinutes	Officen tarkistuspiste (minuuttia)
 trashSettings.tiersHelp	Näiden portaiden jälkeen säilytetään yksi versio viikossa. Officen muokkausistunto jättää yhden version sekä tarkistuspisteen enintään tällä tiheydellä. Kiinnitetyt versiot välttävät harvennuksen ja tiedostokohtaisen rajan.
 trashSettings.versionsInvalid	Tarkista arvot: 1–720 tuntia, 1–365 päivää tunnissa, 1–3650 päivää päivässä, 1–1000 versiota tiedostoa kohti, tarkistuspiste 1–1440 minuuttia.

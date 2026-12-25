@@ -541,6 +541,7 @@ trashSettings.keepAllHours	Зберігати кожну версію (годи�
 trashSettings.hourlyDays	Потім по одній на годину (днів)
 trashSettings.dailyDays	Потім по одній на день (днів)
 trashSettings.maxPerFile	Найбільше версій на файл
+trashSettings.maxPerFileSummary	Найбільше версій на файл: %lld
 trashSettings.checkpointMinutes	Контрольна точка Office (хвилин)
 trashSettings.tiersHelp	Після цих ступенів зберігається одна версія на тиждень. Сеанс редагування в Office залишає одну версію, плюс контрольну точку не частіше ніж зазначено. Закріплені версії не проріджуються й не враховуються в обмеженні на файл.
 trashSettings.versionsInvalid	Перевірте значення: від 1 до 720 годин, від 1 до 365 днів на годину, від 1 до 3650 днів на день, від 1 до 1000 версій на файл, контрольна точка від 1 до 1440 хвилин.

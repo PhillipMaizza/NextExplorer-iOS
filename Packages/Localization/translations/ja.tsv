@@ -1148,6 +1148,7 @@ trashSettings.keepAllHours	すべてのバージョンを保持（時間）
 trashSettings.hourlyDays	その後は1時間に1つ（日）
 trashSettings.dailyDays	その後は1日に1つ（日）
 trashSettings.maxPerFile	ファイルあたりの最大バージョン数
+trashSettings.maxPerFileSummary	ファイルあたりの最大バージョン数：%lld
 trashSettings.checkpointMinutes	Officeのチェックポイント（分）
 trashSettings.tiersHelp	これらの段階の後は週に1バージョンが保持されます。Officeの編集セッションは1バージョンを残し、さらにこの間隔以上の頻度でチェックポイントを残します。ピン留めしたバージョンは間引きとファイルごとの上限の対象外です。
 trashSettings.versionsInvalid	値を確認してください。1〜720時間、1時間あたり1〜365日、1日あたり1〜3650日、ファイルあたり1〜1000バージョン、チェックポイントは1〜1440分です。

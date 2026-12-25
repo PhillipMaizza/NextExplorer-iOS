@@ -1192,6 +1192,7 @@ trashSettings.keepAllHours	Păstrați toate versiunile (ore)
 trashSettings.hourlyDays	Apoi una pe oră (zile)
 trashSettings.dailyDays	Apoi una pe zi (zile)
 trashSettings.maxPerFile	Cel mult versiuni per fișier
+trashSettings.maxPerFileSummary	Cel mult versiuni per fișier: %lld
 trashSettings.checkpointMinutes	Punct de control Office (minute)
 trashSettings.tiersHelp	După aceste trepte se păstrează o versiune pe săptămână. O sesiune de editare office lasă o versiune, plus un punct de control cel mult la acest interval. Versiunile fixate scapă de rărire și de limita per fișier.
 trashSettings.versionsInvalid	Verificați valorile: 1–720 ore, 1–365 zile orare, 1–3650 zile zilnice, 1–1000 versiuni per fișier, un punct de control de 1–1440 minute.

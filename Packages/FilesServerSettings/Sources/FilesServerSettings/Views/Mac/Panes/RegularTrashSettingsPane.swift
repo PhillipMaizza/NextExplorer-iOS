@@ -147,7 +147,7 @@ public struct RegularTrashSettingsPane: View {
                 ForEach(store.zones) { zone in
                     RegularTrashZoneRow(
                         zone: zone,
-                        problems: store.verification?.first { $0.zoneID == zone.id }?.violationCount ?? 0
+                        problems: store.state.violations(in: zone).count
                     )
                 }
             }

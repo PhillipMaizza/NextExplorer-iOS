@@ -1595,6 +1595,7 @@ public enum L10n {
         public static func lastPass(_ a0: CVarArg) -> String { tr("trashSettings.lastPass", a0) }
         public static func lastPassPurged(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("trashSettings.lastPassPurged", a0, a1) }
         public static var maxPerFile: String { tr("trashSettings.maxPerFile") }  // "Versions per file at most"
+        public static func maxPerFileSummary(_ a0: CVarArg) -> String { tr("trashSettings.maxPerFileSummary", a0) }
         public static var maxPercent: String { tr("trashSettings.maxPercent") }  // "Share of each volume (%)"
         public static var maxPercentHelp: String { tr("trashSettings.maxPercentHelp") }  // "The most the trash may hold on a volume, from 1 to 90%."
         public static var maxSize: String { tr("trashSettings.maxSize") }  // "Size cap per volume (GiB)"

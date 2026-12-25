@@ -11,7 +11,7 @@ private enum Metrics {
 struct SettingsStepperRow: View {
     let title: String
     var footer: String?
-    let icon: Image
+    var icon: Image?
     var unit: String?
     let range: ClosedRange<Int>
     var step = 1
@@ -22,10 +22,12 @@ struct SettingsStepperRow: View {
         VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
             LargeTextStepper(value: .forwarding(value, to: onChange), range: range, step: step) {
                 HStack(spacing: Metrics.iconSpacing) {
-                    icon
-                        .resizable().scaledToFit()
-                        .foregroundStyle(Color.secondaryDS)
-                        .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                    if let icon {
+                        icon
+                            .resizable().scaledToFit()
+                            .foregroundStyle(Color.secondaryDS)
+                            .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                    }
                     Text(title).type(.body2(.regular), style: .primaryOnSurface)
                     Spacer(minLength: Metrics.iconSpacing)
                     Text(unit.map { "\(value) \($0)" } ?? "\(value)")

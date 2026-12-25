@@ -500,6 +500,7 @@ trashSettings.keepAllHours	Giữ mọi phiên bản (giờ)
 trashSettings.hourlyDays	Sau đó mỗi giờ một bản (ngày)
 trashSettings.dailyDays	Sau đó mỗi ngày một bản (ngày)
 trashSettings.maxPerFile	Tối đa số phiên bản mỗi tệp
+trashSettings.maxPerFileSummary	Tối đa số phiên bản mỗi tệp: %lld
 trashSettings.checkpointMinutes	Điểm kiểm tra Office (phút)
 trashSettings.tiersHelp	Sau các mức này, mỗi tuần giữ một phiên bản. Một phiên chỉnh sửa Office để lại một phiên bản, cộng một điểm kiểm tra với tần suất tối đa như vậy. Các phiên bản được ghim không bị thưa dần và không tính vào giới hạn mỗi tệp.
 trashSettings.versionsInvalid	Hãy kiểm tra các giá trị: 1 đến 720 giờ, 1 đến 365 ngày mỗi giờ, 1 đến 3650 ngày mỗi ngày, 1 đến 1000 phiên bản mỗi tệp, điểm kiểm tra từ 1 đến 1440 phút.
