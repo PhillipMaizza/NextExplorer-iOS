@@ -10,7 +10,7 @@ import SwiftUI
 
 private enum Constants {
     static let playBadgeFraction: CGFloat = 0.4
-    static let playBadgeShadowRadius: CGFloat = 2
+    static let playBadgeShadowRadius: CGFloat = .space2
     static let renderScale: CGFloat = 3
     static let hiddenOpacity: Double = 0
     static let shownOpacity: Double = 1
@@ -87,4 +87,11 @@ public struct LocalThumbnailView<Fallback: View>: View {
             }
         }
     }
+}
+
+#Preview("Nothing can draw it") {
+    LocalThumbnailView(url: URL(fileURLWithPath: "/nonexistent/report.pdf"), size: .size40, kind: .document) {
+        FileTypeIcon(kind: "pdf")
+    }
+    .padding(.space16)
 }

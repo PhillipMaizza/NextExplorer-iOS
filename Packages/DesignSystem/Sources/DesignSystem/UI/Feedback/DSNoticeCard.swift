@@ -85,12 +85,19 @@ public struct DSNoticeCard: View {
             DSProgressBar(value: transfer.fraction)
                 .padding(.vertical, .space4)
             if let fraction = transfer.fraction {
-                Text(fraction.formatted(.percent.precision(.fractionLength(0))))
-                    .type(.caption(.regular))
-                    .foregroundStyle(Color.secondaryDS)
-                    .monospacedDigit()
+                percentLabel(1)
+                    .hidden()
+                    .overlay(alignment: .trailing) { percentLabel(fraction) }
             }
         }
+    }
+
+    private func percentLabel(_ fraction: Double) -> some View {
+        Text(fraction.formatted(.percent.precision(.fractionLength(0))))
+            .type(.caption(.regular))
+            .foregroundStyle(Color.secondaryDS)
+            .monospacedDigit()
+            .fixedSize()
     }
 
     @ViewBuilder
