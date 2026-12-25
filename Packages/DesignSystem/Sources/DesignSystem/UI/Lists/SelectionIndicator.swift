@@ -43,7 +43,7 @@ public struct DSSelectionIndicator: View {
             .resizable()
             .scaledToFit()
             .symbolRenderingMode(mark == .radio ? .monochrome : .palette)
-            .foregroundStyle(isSelected ? mark == .radio ? .accent : Color.onAccent : Color.secondaryDS, Color.accent)
+            .foregroundStyle(isSelected ? mark == .radio ? .accent : Color.onAccent : Color.fieldBorder, Color.accent)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))

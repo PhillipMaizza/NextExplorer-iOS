@@ -106,7 +106,7 @@ struct SharedSharePage: View {
                     VStack(alignment: .leading, spacing: 0) {
                         HStack(spacing: .space8) {
                             Text(facts.expiresTitle).type(.body2(.regular), style: .primaryOnSurface)
-                            IconKit.errorFill
+                            IconKit.error
                                 .iconFrame(.iconSmall)
                                 .foregroundStyle(Color.negativeText)
                                 .accessibilityHidden(true)
@@ -129,9 +129,6 @@ struct SharedSharePage: View {
                     }
                     .tint(Color.secondaryDS)
                 }
-            }
-
-            Section {
                 if facts.label != title {
                     fact(L10n.Shared.metaLabel, facts.label)
                 }

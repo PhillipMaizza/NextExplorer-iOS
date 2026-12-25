@@ -60,7 +60,7 @@ public struct ActivityLogView: View {
         ) {
             searchField
             recordingRow
-            eventsCard
+            eventCards
             clearButton
         }
         .activityLogClearAlert(store)
@@ -124,7 +124,7 @@ public struct ActivityLogView: View {
     }
 
     @ViewBuilder
-    private var eventsCard: some View {
+    private var eventCards: some View {
         if !store.isLogEnabled, store.phase == .loaded {
             DSNote(L10n.ActivityLog.off, kind: .warning)
         }
@@ -133,22 +133,24 @@ public struct ActivityLogView: View {
                 DSNote(L10n.ActivityLog.none, kind: .info)
             }
         } else {
-            Card {
-                FlushRows(edges: store.canLoadMore ? .top : .both) {
-                    ForEach(Array(store.events.enumerated()), id: \.element.id) { index, event in
-                        if index > 0 {
-                            Divider()
+            ForEach(store.eventDays) { day in
+                Card(day.title) {
+                    FlushRows(edges: .both) {
+                        ForEach(Array(day.events.enumerated()), id: \.element.id) { index, event in
+                            if index > 0 {
+                                Divider()
+                            }
+                            eventRow(event)
                         }
-                        eventRow(event)
                     }
                 }
-                if store.canLoadMore {
-                    Button(L10n.ActivityLog.more) {
-                        store.send(.loadMoreButtonTapped)
-                    }
-                    .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isLoadingMore))
-                    .formActionAlignment()
+            }
+            if store.canLoadMore {
+                Button(L10n.ActivityLog.more) {
+                    store.send(.loadMoreButtonTapped)
                 }
+                .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isLoadingMore))
+                .formActionAlignment()
             }
         }
     }
@@ -164,9 +166,9 @@ public struct ActivityLogView: View {
     }
 
     @ViewBuilder
-    private func eventDate(_ event: ActivityEvent) -> some View {
-        if let date = event.date {
-            Text(ServerSettingsFormat.dateAndTime(date))
+    private func eventTime(_ event: ActivityEvent) -> some View {
+        if let timeLine = event.timeLine {
+            Text(timeLine)
                 .type(.body3(.regular), style: .tertiary)
         }
     }
@@ -177,11 +179,11 @@ public struct ActivityLogView: View {
                 HStack(alignment: .firstTextBaseline) {
                     eventTitle(event)
                     Spacer(minLength: ServerSettingsMetrics.rowSpacing)
-                    eventDate(event)
+                    eventTime(event)
                 }
                 VStack(alignment: .leading, spacing: .space4) {
                     eventTitle(event)
-                    eventDate(event)
+                    eventTime(event)
                 }
             }
             if let actor = event.actor {

@@ -211,7 +211,7 @@
             let seed = Action.allCases.enumerated().flatMap { index, action in
                 [ActivityOutcome.ok, .refused].map { outcome in
                     let person = actors[index % actors.count]
-                    let age = Double(index * 2 + (outcome == .ok ? 0 : 1)) * TimeInterval.hour
+                    let age = Double(index * 8 + (outcome == .ok ? 0 : 1)) * TimeInterval.hour
                     return ActivityEvent(
                         id: "activity-\(action)-\(outcome.rawValue)",
                         at: ServerTimestamp.string(from: now.addingTimeInterval(-age)),

@@ -68,7 +68,7 @@ public struct CreateShareLinkSheet: View {
     private var sheetHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: store.createdShare == nil ? L10n.CreateShare.title : nil,
+            title: L10n.CreateShare.title,
             closeAccessibilityLabel: L10n.Common.close,
             onClose: { dismiss() }
         )

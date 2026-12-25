@@ -1,4 +1,3 @@
-import AVFoundation
 import ComposableArchitecture
 import DesignSystem
 import SwiftUI
@@ -15,19 +14,26 @@ private enum Constants {
     static let renderScale: CGFloat = 3
     static let hiddenOpacity: Double = 0
     static let shownOpacity: Double = 1
-    static let frameTime = CMTime(seconds: 0, preferredTimescale: 60)
 }
 
-public struct LocalThumbnailView: View {
-    public init(url: URL, size: CGFloat, isVideo: Bool) {
+public enum LocalThumbnailKind: Sendable {
+    case image
+    case video
+    case document
+}
+
+public struct LocalThumbnailView<Fallback: View>: View {
+    private let url: URL
+    private let size: CGFloat
+    private let kind: LocalThumbnailKind
+    private let fallback: Fallback
+
+    public init(url: URL, size: CGFloat, kind: LocalThumbnailKind, @ViewBuilder fallback: () -> Fallback) {
         self.url = url
         self.size = size
-        self.isVideo = isVideo
+        self.kind = kind
+        self.fallback = fallback()
     }
-
-    let url: URL
-    let size: CGFloat
-    let isVideo: Bool
 
     private enum FramePhase {
         case loading
@@ -48,16 +54,18 @@ public struct LocalThumbnailView: View {
     public var body: some View {
         ZStack {
             switch phase {
+            case let .loaded(frame) where kind == .document:
+                DocumentPagePicture(image: frame)
             case let .loaded(frame):
                 Image(platformImage: frame)
                     .resizable()
                     .scaledToFill()
             case .failed:
-                FileTypeIcon(kind: url.pathExtension)
+                fallback
             case .loading:
                 ThumbnailLoadingPlaceholder()
             }
-            if isVideo {
+            if kind == .video {
                 IconKit.playCircle
                     .resizable()
                     .scaledToFit()
@@ -70,8 +78,7 @@ public struct LocalThumbnailView: View {
         .frame(width: size, height: size)
         .clipShape(RoundedRectangle(cornerRadius: .radiusSmall))
         .task(id: url) {
-            let load = isVideo ? thumbnailLoader.videoFrame : thumbnailLoader.localImage
-            if let image = await load(url, size * Constants.renderScale) {
+            if let image = await thumbnailLoader.localPicture(url, kind, size * Constants.renderScale) {
                 phase = .loaded(image)
             } else if !Task.isCancelled {
                 // A cancelled generate (row scrolled away) is not a failure; leave the
@@ -79,13 +86,5 @@ public struct LocalThumbnailView: View {
                 phase = .failed
             }
         }
-    }
-
-    static func firstFrame(of url: URL, maxPixelSize: CGFloat) async -> PlatformImage? {
-        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
-        generator.appliesPreferredTrackTransform = true
-        generator.maximumSize = CGSize(width: maxPixelSize, height: maxPixelSize)
-        guard let cgImage = try? await generator.image(at: Constants.frameTime).image else { return nil }
-        return PlatformImage(cgImage: cgImage)
     }
 }

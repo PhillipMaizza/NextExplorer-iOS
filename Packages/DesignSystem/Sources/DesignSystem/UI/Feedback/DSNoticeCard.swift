@@ -80,15 +80,16 @@ public struct DSNoticeCard: View {
             .accessibilityHidden(true)
     }
 
-    @ViewBuilder
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
-        DSProgressBar(value: transfer.fraction)
-            .padding(.vertical, .space4)
-        if let fraction = transfer.fraction {
-            Text(fraction.formatted(.percent.precision(.fractionLength(0))))
-                .type(.caption(.regular))
-                .foregroundStyle(Color.secondaryDS)
-                .monospacedDigit()
+        HStack(spacing: .space8) {
+            DSProgressBar(value: transfer.fraction)
+                .padding(.vertical, .space4)
+            if let fraction = transfer.fraction {
+                Text(fraction.formatted(.percent.precision(.fractionLength(0))))
+                    .type(.caption(.regular))
+                    .foregroundStyle(Color.secondaryDS)
+                    .monospacedDigit()
+            }
         }
     }
 

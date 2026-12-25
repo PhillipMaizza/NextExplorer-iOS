@@ -60,7 +60,12 @@
                     onSelect: { store.send(.targetChanged($0), animation: DSMotion.stateFade) }
                 )
                 if store.target == .users {
-                    ShareUserPicker(store: store)
+                    ShareUserSearch(
+                        users: Array(store.shareableUsers),
+                        selectedUserIDs: store.selectedUserIDs,
+                        usersPhase: store.usersPhase,
+                        onToggleUser: { store.send(.userToggled($0)) }
+                    )
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()

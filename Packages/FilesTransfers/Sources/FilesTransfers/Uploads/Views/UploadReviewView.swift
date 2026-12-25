@@ -130,16 +130,18 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
         Button { store.send(.pathButtonTapped) } label: {
             infoRow {
                 rowIcon(IconKit.folder)
-                Text(L10n.Uploads.reviewSectionPath)
-                    .type(.body2(.regular), style: .primaryOnSurface)
-                Spacer()
                 Text(
                     store.hasDestination
                         ? (store.destination as NSString).lastPathComponent
-                        : L10n.Uploads.reviewChooseFolder
+                        : L10n.Uploads.reviewSectionPath
                 )
-                .type(.body2(.regular), style: .secondary)
+                .type(.body2(.regular), style: .primaryOnSurface)
                 .lineLimit(1)
+                .truncationMode(.middle)
+                Spacer(minLength: Constants.rowSpacing)
+                Text(store.hasDestination ? L10n.Common.change : L10n.Uploads.reviewChooseFolder)
+                    .type(.body2(.regular), style: .secondary)
+                    .fixedSize()
                 DSChevron()
             }
         }

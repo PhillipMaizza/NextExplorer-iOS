@@ -252,7 +252,7 @@ public struct SortSheet<Option: Hashable, Direction: Hashable>: View {
                 ZStack {
                     IconKit.radioUnselected
                         .resizable()
-                        .foregroundStyle(Color.secondaryDS)
+                        .foregroundStyle(Color.fieldBorder)
                         .opacity(isSelected ? Constants.zeroOpacity : Constants.fullOpacity)
                     IconKit.radioSelected
                         .resizable()

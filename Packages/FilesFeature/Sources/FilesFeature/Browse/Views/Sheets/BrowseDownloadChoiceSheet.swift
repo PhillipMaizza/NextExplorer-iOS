@@ -142,7 +142,7 @@
                     Spacer()
                     (isSelected ? IconKit.radioSelected : IconKit.radioUnselected)
                         .resizable()
-                        .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
+                        .foregroundStyle(isSelected ? Color.accent : Color.fieldBorder)
                         .frame(width: Metrics.radioSize, height: Metrics.radioSize)
                 }
                 .padding(.vertical, Metrics.rowVerticalPadding)

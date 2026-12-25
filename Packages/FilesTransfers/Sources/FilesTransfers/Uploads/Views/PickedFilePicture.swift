@@ -9,11 +9,10 @@ struct PickedFilePicture<Fallback: View>: View {
     @ViewBuilder let fallback: (_ kind: String) -> Fallback
 
     var body: some View {
-        let kind = (file.fileName as NSString).pathExtension.lowercased()
-        if FileItem.isServerThumbnailKind(kind), kind != "svg" {
-            LocalThumbnailView(url: file.fileURL, size: size, isVideo: FileItem.isVideoKind(kind))
+        if let picture = file.thumbnailKind {
+            LocalThumbnailView(url: file.fileURL, size: size, kind: picture) { fallback(file.kind) }
         } else {
-            fallback(kind)
+            fallback(file.kind)
                 .frame(width: size, height: size)
         }
     }

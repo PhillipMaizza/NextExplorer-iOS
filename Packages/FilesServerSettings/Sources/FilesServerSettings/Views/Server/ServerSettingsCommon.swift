@@ -173,7 +173,7 @@ struct ChoiceRow: View {
         ZStack {
             IconKit.radioUnselected
                 .resizable()
-                .foregroundStyle(Color.secondaryDS)
+                .foregroundStyle(Color.fieldBorder)
                 .opacity(isSelected ? 0 : 1)
             (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
                 .resizable()

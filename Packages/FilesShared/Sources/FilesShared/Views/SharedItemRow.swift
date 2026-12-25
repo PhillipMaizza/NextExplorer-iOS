@@ -78,19 +78,29 @@ struct SharedItemRow: View {
                 AvatarView.person(sharer.name, size: Constants.sharerAvatarSize)
                     .dimmedWhenExpired(item.isExpired)
                     .accessibilityHidden(true)
-                Text(sharer.name)
-                    .type(.body3(.regular), style: .secondary)
-                    .lineLimit(1)
-                    .dimmedWhenExpired(item.isExpired)
-                if daysLeft != nil {
-                    Text(verbatim: InspectorMetrics.separator)
+                HStack(spacing: .zero) {
+                    Text(sharer.name)
                         .type(.body3(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .dimmedWhenExpired(item.isExpired)
+                    if daysLeft != nil {
+                        Text(verbatim: InspectorMetrics.separator)
+                            .type(.body3(.regular), style: .secondary)
+                    }
+                    countdown
                 }
+            } else {
+                countdown
             }
-            if let daysLeft {
-                Text(L10n.Shared.daysLeft(daysLeft))
-                    .type(.caption(.semibold), style: .warning)
-            }
+        }
+    }
+
+    @ViewBuilder
+    private var countdown: some View {
+        if let daysLeft {
+            Text(L10n.Shared.daysLeft(daysLeft))
+                .type(.caption(.semibold), style: .warning)
+                .fixedSize()
         }
     }
 

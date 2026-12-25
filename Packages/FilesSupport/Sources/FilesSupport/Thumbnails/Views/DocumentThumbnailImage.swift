@@ -68,14 +68,7 @@ public struct DocumentThumbnailImage<Fallback: View>: View {
         switch state {
         case let .ready(image):
             inWell {
-                Image(platformImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: Constants.cornerRadius)
-                            .strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
-                    }
+                DocumentPagePicture(image: image)
             }
             .transition(.asymmetric(
                 insertion: .scale(scale: Constants.revealInitialScale).combined(with: .opacity),
@@ -95,6 +88,21 @@ public struct DocumentThumbnailImage<Fallback: View>: View {
         } else {
             page()
         }
+    }
+}
+
+struct DocumentPagePicture: View {
+    let image: PlatformImage
+
+    var body: some View {
+        Image(platformImage: image)
+            .resizable()
+            .scaledToFit()
+            .clipShape(RoundedRectangle(cornerRadius: Constants.cornerRadius))
+            .overlay {
+                RoundedRectangle(cornerRadius: Constants.cornerRadius)
+                    .strokeBorder(Color.borderPrimary, lineWidth: .borderWidthHairline)
+            }
     }
 }
 

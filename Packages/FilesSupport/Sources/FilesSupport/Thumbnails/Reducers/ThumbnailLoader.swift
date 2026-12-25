@@ -1,3 +1,4 @@
+import AVFoundation
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
@@ -26,12 +27,12 @@ struct ThumbnailLoader: Sendable {
     ) -> Void
     var serverLogo: @Sendable (_ url: URL) async -> Data?
     var decoded: @Sendable (_ data: Data, _ maxPixel: CGFloat) async -> PlatformImage?
-    var videoFrame: @Sendable (_ url: URL, _ maxPixel: CGFloat) async -> PlatformImage?
-    var localImage: @Sendable (_ url: URL, _ maxPixel: CGFloat) async -> PlatformImage?
+    var localPicture: @Sendable (_ url: URL, _ kind: LocalThumbnailKind, _ maxPixel: CGFloat) async -> PlatformImage?
 }
 
 private enum Constants {
     static let pendingAttempts = 20
+    static let frameTime = CMTime(seconds: 0, preferredTimescale: 60)
 }
 
 extension ThumbnailLoader: DependencyKey {
@@ -75,8 +76,13 @@ extension ThumbnailLoader: DependencyKey {
             return data
         },
         decoded: { data, maxPixel in await decode(data, maxPixel: maxPixel) },
-        videoFrame: { url, maxPixel in await LocalThumbnailView.firstFrame(of: url, maxPixelSize: maxPixel) },
-        localImage: { url, maxPixel in await downsampled(url, maxPixel: maxPixel) }
+        localPicture: { url, kind, maxPixel in
+            switch kind {
+            case .image: await downsampled(url, maxPixel: maxPixel)
+            case .video: await firstFrame(of: url, maxPixelSize: maxPixel)
+            case .document: await DocumentThumbnailCache.renderPage(of: url, maxPixel: maxPixel)
+            }
+        }
     )
 
     static let previewValue = ThumbnailLoader(
@@ -86,11 +92,18 @@ extension ThumbnailLoader: DependencyKey {
         loadDocumentPage: { _, _, _, _ in },
         serverLogo: { _ in nil },
         decoded: { _, _ in nil },
-        videoFrame: { _, _ in nil },
-        localImage: { _, _ in nil }
+        localPicture: { _, _, _ in nil }
     )
 
     static let testValue = previewValue
+
+    private static func firstFrame(of url: URL, maxPixelSize: CGFloat) async -> PlatformImage? {
+        let generator = AVAssetImageGenerator(asset: AVURLAsset(url: url))
+        generator.appliesPreferredTrackTransform = true
+        generator.maximumSize = CGSize(width: maxPixelSize, height: maxPixelSize)
+        guard let cgImage = try? await generator.image(at: Constants.frameTime).image else { return nil }
+        return PlatformImage(cgImage: cgImage)
+    }
 
     private static func downsampled(_ url: URL, maxPixel: CGFloat) async -> PlatformImage? {
         await Task.detached(priority: .userInitiated) {
@@ -230,7 +243,7 @@ extension ThumbnailLoader: DependencyKey {
             return cached
         }
         let image: PlatformImage? = if item.isVideo {
-            await LocalThumbnailView.firstFrame(of: local, maxPixelSize: target)
+            await firstFrame(of: local, maxPixelSize: target)
         } else {
             await downsampled(local, maxPixel: target)
         }

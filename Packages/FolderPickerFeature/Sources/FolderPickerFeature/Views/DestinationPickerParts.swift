@@ -49,11 +49,7 @@ extension DestinationPickerFeature.State {
     }
 
     var phoneRefusalMessage: String? {
-        if let refusalMessage {
-            return refusalMessage
-        }
-        let needsFolder = phase == .loaded && !purpose.isPickingFile && transferDestination.isEmpty
-        return needsFolder ? L10n.Browse.destinationPickerChooseFolder : nil
+        refusal == .noFolder ? nil : refusalMessage
     }
 
     var showsItems: Bool {

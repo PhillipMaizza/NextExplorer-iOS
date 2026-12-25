@@ -105,7 +105,7 @@
             ZStack {
                 IconKit.radioUnselected
                     .resizable()
-                    .foregroundStyle(Color.secondaryDS)
+                    .foregroundStyle(Color.fieldBorder)
                     .opacity(isSelected ? 0 : 1)
                 IconKit.radioSelected
                     .resizable()
