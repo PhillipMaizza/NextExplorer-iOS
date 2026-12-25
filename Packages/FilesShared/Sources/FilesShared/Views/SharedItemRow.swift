@@ -93,6 +93,7 @@ struct SharedItemRow: View {
                 countdown
             }
         }
+        .padding(.top, isByMe ? .zero : .space4)
     }
 
     @ViewBuilder

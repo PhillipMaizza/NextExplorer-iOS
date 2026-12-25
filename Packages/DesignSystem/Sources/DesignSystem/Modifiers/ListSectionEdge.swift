@@ -10,6 +10,10 @@ public extension View {
         padding(.leading, Device.isPhone ? -ListSectionMetrics.headerInset : .zero)
     }
 
+    func listCardWidth() -> some View {
+        padding(.trailing, Device.isPhone ? -ListSectionMetrics.headerInset : .zero)
+    }
+
     func listFooterEdge() -> some View {
         padding(.leading, Device.isPhone ? .space4 - ListSectionMetrics.headerInset : .zero)
     }

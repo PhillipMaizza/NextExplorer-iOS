@@ -197,24 +197,25 @@
                     isOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged).animation(DSMotion.stateFade)
                 )
                 if store.isPasswordEnabled {
-                    DSSecureField(
-                        L10n.Common.password,
-                        text: $store.newPassword.sending(\.newPasswordChanged),
-                        prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText),
-                        error: store.fieldError == .passwordRequired
-                            ? EditShareFeature.FieldError.passwordRequired.message
-                            : nil
-                    )
-                    .environment(\.hasOuterFieldLabel, true)
-                    .textContentType(.newPassword)
-                    .onSubmit { store.send(.saveButtonTapped) }
+                    VStack(alignment: .leading, spacing: .space12) {
+                        DSSecureField(
+                            L10n.Common.password,
+                            text: $store.newPassword.sending(\.newPasswordChanged),
+                            prompt: Text(L10n.Common.password).foregroundStyle(Color.tertiaryText),
+                            error: store.fieldError == .passwordRequired
+                                ? EditShareFeature.FieldError.passwordRequired.message
+                                : nil
+                        )
+                        .environment(\.hasOuterFieldLabel, true)
+                        .textContentType(.newPassword)
+                        .onSubmit { store.send(.saveButtonTapped) }
+                        if store.share.hasPassword {
+                            DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
+                        }
+                    }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password).listTitleEdge()
-            } footer: {
-                if store.isPasswordEnabled, store.share.hasPassword {
-                    DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
-                }
             }
         }
     }

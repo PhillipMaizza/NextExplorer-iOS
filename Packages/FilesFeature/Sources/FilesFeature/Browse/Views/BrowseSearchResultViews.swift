@@ -176,31 +176,43 @@ struct BrowseSearchFooter: View {
 
 struct BrowseSearchLaneHeader: View {
     let lane: SearchLane
+    var isListHeader = false
 
     var body: some View {
-        HStack(spacing: .space8) {
-            DSFieldLabel(lane.title)
-                .accessibilityAddTraits(.isHeader)
-            if !lane.rows.isEmpty {
-                Text(lane.rows.count.formatted())
-                    .type(.body3(.semibold), style: .secondary)
-            }
-            Spacer(minLength: .space8)
-            if let failure = lane.phase.errorMessage {
-                DSNote(failure, kind: .error)
-                    .lineLimit(1)
-                if let onRetry = lane.onRetry {
-                    Button(L10n.Common.retry, action: onRetry)
+        VStack(alignment: .leading, spacing: .space12) {
+            HStack(spacing: .space8) {
+                DSFieldLabel(lane.title)
+                    .accessibilityAddTraits(.isHeader)
+                if !lane.rows.isEmpty {
+                    Text(lane.rows.count.formatted())
+                        .type(.body3(.semibold), style: .secondary)
+                }
+                Spacer(minLength: .space8)
+                if lane.phase == .loading {
+                    DSSpinner(size: .small)
+                } else if lane.phase.errorMessage == nil, let onShowMore = lane.onShowMore {
+                    Button(L10n.Browse.searchShowMore, action: onShowMore)
                         .type(.body3(.semibold), style: .link)
                         .buttonStyle(.borderless)
                 }
-            } else if lane.phase == .loading {
-                DSSpinner(size: .small)
-            } else if let onShowMore = lane.onShowMore {
-                Button(L10n.Browse.searchShowMore, action: onShowMore)
-                    .type(.body3(.semibold), style: .link)
-                    .buttonStyle(.borderless)
             }
+            if isListHeader {
+                failureNote.listCardWidth()
+            } else {
+                failureNote
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var failureNote: some View {
+        if let failure = lane.phase.errorMessage {
+            DSNote(
+                failure,
+                kind: .error,
+                actionTitle: lane.onRetry == nil ? nil : L10n.Common.retry,
+                actionStyle: .link
+            ) { lane.onRetry?() }
         }
     }
 }

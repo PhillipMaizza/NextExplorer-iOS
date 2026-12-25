@@ -44,7 +44,6 @@
             let isSelected = selectedUserIDs.contains(user.id)
             return Button { onToggleUser(user.id) } label: {
                 HStack(spacing: .space12) {
-                    DSSelectionIndicator(isSelected: isSelected)
                     SharePersonLabel(
                         name: user.displayLabel,
                         email: user.email,
@@ -53,6 +52,7 @@
                         nameLineLimit: 2
                     )
                     Spacer(minLength: .zero)
+                    DSSelectionIndicator(isSelected: isSelected)
                 }
                 .padding(.horizontal, .space8)
                 .padding(.vertical, .space8)
