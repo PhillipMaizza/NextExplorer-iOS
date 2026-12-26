@@ -52,12 +52,14 @@ private struct DSDiscardGuard: ViewModifier {
 
 #Preview {
     @Previewable @State var text = "Holiday photos"
-    Color.clear.sheet(isPresented: .constant(true)) {
-        VStack {
-            DSSheetHeader(icon: IconKit.link, title: "Create share link", onClose: {})
-            DSTextField("Name", text: $text)
+    Color.clear.dsSheet(isPresented: .constant(true)) {
+        DSDynamicHeightSheet {
+            VStack(spacing: .space24) {
+                DSSheetHeader(icon: IconKit.link, title: "Create share link", onClose: {})
+                DSTextField("Name", text: $text)
+            }
+            .padding(.space24)
         }
-        .padding(.space24)
         .dsDiscardGuard(isDirty: !text.isEmpty)
     }
 }

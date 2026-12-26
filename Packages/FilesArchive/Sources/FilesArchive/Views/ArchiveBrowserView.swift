@@ -136,7 +136,7 @@
 
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
                 Button { onDismiss() } label: {
                     IconKit.close.foregroundStyle(Color.primaryDS)
                 }

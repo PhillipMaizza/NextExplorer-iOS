@@ -51,8 +51,7 @@
                         detail: timeLeft(job),
                         destination: job.destination
                     ),
-                    subtitle: size(job),
-                    file: PickedFile(id: job.id, fileURL: job.fileURL, fileName: job.fileName, size: job.size ?? .zero)
+                    subtitle: size(job)
                 )
             }
         }
