@@ -218,6 +218,7 @@ struct FileInfoDetails: View {
             Text(value)
                 .type(.body2(.semibold), style: .primaryOnSurface)
                 .lineLimit(1)
+                .truncationMode(.middle)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Constants.cardPadding)
@@ -313,6 +314,18 @@ struct FileInfoDetails: View {
         ))
         .padding()
     }
+}
+
+#Preview("Location in the grid") {
+    FileInfoDetails(metadata: FileMetadata(
+        path: "Projects/Website/Assets/Images/Header/report.pdf",
+        name: SampleName.reportPDF,
+        kind: "pdf",
+        size: 2_400_000,
+        dateModified: Date(),
+        dateCreated: FileItem.unknownDate
+    ))
+    .padding()
 }
 
 #Preview("Folder with disk usage") {

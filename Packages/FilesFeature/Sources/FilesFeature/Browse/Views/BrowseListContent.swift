@@ -159,6 +159,7 @@ struct BrowseGridContent<Menu: View>: View {
                 )
                 if store.isSearching, BrowseSearchFooter.isShown(store, isRegular: isRegularLayout) {
                     BrowseSearchFooter(store: store, isRegular: isRegularLayout)
+                        .padding(.horizontal, isRegularLayout ? .space8 : .zero)
                 }
                 BrowsePasteTarget(store: store, shouldKeepClipboard: shouldKeepClipboard)
             }
