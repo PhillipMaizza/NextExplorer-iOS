@@ -245,11 +245,14 @@ struct VolumesTabView: View {
                         action: { store.send(.load) }
                     )
                 } else if store.volumes.isEmpty {
-                    VStack(spacing: .space4) {
-                        Text(L10n.UserDetail.volumesNone).type(.body3(.regular), style: .secondary)
-                        Text(L10n.UserDetail.volumesNoneSubtitle).type(.caption(.regular), style: .tertiary)
+                    HStack(alignment: .top, spacing: .space12) {
+                        FolderTile(size: .size32, glyph: IconKit.drive, tint: .secondaryDS)
+                        VStack(alignment: .leading, spacing: .space2) {
+                            Text(L10n.UserDetail.volumesNone).type(.body2(.semibold), style: .primaryOnSurface)
+                            Text(L10n.UserDetail.volumesNoneSubtitle).type(.body3(.regular), style: .secondary)
+                        }
                     }
-                    .frame(maxWidth: .infinity)
+                    .accessibilityElement(children: .combine)
                     .padding(.vertical, .space8)
                 } else {
                     ForEach(store.volumes) { volume in
@@ -322,6 +325,13 @@ struct VolumesTabView: View {
         $0.volumes.volumes = IdentifiedArray(uniqueElements: UserVolume.previewVolumes(userID: "u2"))
         $0.volumes.phase = .loaded
     }
+    ScrollView {
+        VolumesTabView(store: Store(initialState: state.volumes) { UserVolumesFeature() })
+    }
+}
+
+#Preview("Tabs: no volumes") {
+    let state = previewDetailState(userID: "u2", tab: .volumes) { $0.volumes.phase = .loaded }
     ScrollView {
         VolumesTabView(store: Store(initialState: state.volumes) { UserVolumesFeature() })
     }
