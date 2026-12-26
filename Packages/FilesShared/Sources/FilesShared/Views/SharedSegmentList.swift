@@ -17,6 +17,7 @@ struct SharedSegmentList: View {
         /// Redacted skeleton rows, keyed by the placeholder name length. Uneven so the skeleton
         /// doesn't line up as flat columns.
         static let skeletonNameLengths = [9, 14, 6, 11, 8, 13, 7, 10]
+        static let skeletonSharerLengths = [10, 13, 7, 12, 9, 14, 8, 11]
         static let skeletonPersonLength = 8
         static let skeletonPeopleCount = 5
     }
@@ -167,7 +168,10 @@ struct SharedSegmentList: View {
         )
     }
 
-    static let receivedPlaceholderItems: [SharedFeature.Item] = placeholderShares.map { share in
+    static let receivedPlaceholderItems: [SharedFeature.Item] = zip(
+        placeholderShares,
+        Constants.skeletonSharerLengths
+    ).map { share, sharerLength in
         SharedFeature.Item(
             id: share.id,
             name: share.displayName,
@@ -176,7 +180,7 @@ struct SharedSegmentList: View {
             badges: [ShareBadge(
                 id: share.id,
                 isAnyone: false,
-                people: [SharePerson(id: share.id, name: SkeletonEntry.text(Constants.skeletonPersonLength))],
+                people: [SharePerson(id: share.id, name: SkeletonEntry.text(sharerLength))],
                 unnamedCount: 0,
                 expiry: nil
             )],

@@ -6,8 +6,16 @@ public struct ErrorMessageParts: Equatable {
     public let title: String
     public let advice: String?
 
+    private static let messagesWithAdvice = [
+        L10n.Error.offline,
+        L10n.Error.timedOut,
+        L10n.Settings.accountChangeFailed,
+        L10n.Settings.signOutFailed,
+        L10n.Settings.switchFailed,
+    ]
+
     public init(_ message: String) {
-        guard [L10n.Error.offline, L10n.Error.timedOut].contains(message),
+        guard Self.messagesWithAdvice.contains(message),
               let sentence = message.rangeOfFirstSentence, sentence.upperBound < message.endIndex
         else {
             title = message

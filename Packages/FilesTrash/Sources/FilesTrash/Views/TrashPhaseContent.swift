@@ -11,14 +11,14 @@ enum TrashSkeleton {
 }
 
 private struct TrashedItemsSkeleton: View {
-    private static let entries = [(8, 6), (12, 9), (7, 8), (14, 7), (10, 9), (6, 6), (11, 8), (9, 7)]
-        .map { name, location in
-            SkeletonEntry(
-                name: SkeletonEntry.text(name),
-                subtitle: [SkeletonEntry.text(14), SkeletonEntry.text(location), SkeletonEntry.text(14)]
-                    .joined(separator: InspectorMetrics.separator)
-            )
-        }
+    private static let entries = [
+        (8, 24, 6), (12, 20, 11), (7, 26, 8), (14, 22, 5), (10, 19, 12), (6, 25, 7), (11, 21, 9), (9, 23, 10),
+    ].map { name, firstLine, secondLine in
+        SkeletonEntry(
+            name: SkeletonEntry.text(name),
+            subtitle: [firstLine, secondLine].map(SkeletonEntry.text).joined(separator: "\n")
+        )
+    }
 
     var body: some View {
         DSGroupedList {

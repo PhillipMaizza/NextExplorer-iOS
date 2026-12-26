@@ -152,7 +152,6 @@ public enum IconKit {
     public static let minus = Image(systemName: "minus")
     public static let removeCircle = Image(systemName: "minus.circle.fill")
     public static let error = Image("error", bundle: .module).renderingMode(.template)
-    public static let exclamation = Image(systemName: "exclamationmark")
     public static let errorFill = Image(systemName: "exclamationmark.circle.fill")
     static let infoFill = Image(systemName: "info.circle.fill")
     public static let photoLibrary = Image("photoLibrary", bundle: .module).renderingMode(.template)

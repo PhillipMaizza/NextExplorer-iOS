@@ -32,53 +32,32 @@ public struct DSInfoSheet: View {
 }
 
 public struct DSInfoButton: View {
-    public enum Placement {
-        case toolbar
-        case label
-    }
-
-    private let placement: Placement
     private let action: () -> Void
 
-    public init(placement: Placement = .toolbar, action: @escaping () -> Void) {
-        self.placement = placement
+    public init(action: @escaping () -> Void) {
         self.action = action
     }
 
     public var body: some View {
-        switch placement {
-        case .toolbar:
-            Button(action: action) {
-                IconKit.info.foregroundStyle(Color.primaryDS)
-            }
-            .accessibilityLabel(L10n.Common.moreInfo)
-        case .label:
-            Button(action: action) {
-                IconKit.help
-                    .iconFrame(.iconSmall)
-                    .foregroundStyle(Color.secondaryDS)
-                    .dsMinimumHitTarget()
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityLabel(L10n.Common.moreInfo)
+        Button(action: action) {
+            IconKit.info.foregroundStyle(Color.primaryDS)
         }
+        .accessibilityLabel(L10n.Common.moreInfo)
     }
 }
 
 public struct InfoSheetButton: View {
     private let title: String
     private let message: String
-    private let placement: DSInfoButton.Placement
     @State private var isPresented = false
 
-    public init(title: String, message: String, placement: DSInfoButton.Placement = .toolbar) {
+    public init(title: String, message: String) {
         self.title = title
         self.message = message
-        self.placement = placement
     }
 
     public var body: some View {
-        DSInfoButton(placement: placement) { isPresented = true }
+        DSInfoButton { isPresented = true }
             .dsSheet(isPresented: $isPresented) {
                 DSInfoSheet(title: title, message: message) { isPresented = false }
             }

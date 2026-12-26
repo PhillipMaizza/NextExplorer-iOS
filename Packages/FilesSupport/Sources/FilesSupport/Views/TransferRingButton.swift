@@ -37,6 +37,7 @@ public extension EnvironmentValues {
         static let size: CGFloat = .size32
         static let lineWidth: CGFloat = 3
         static let glyph: CGFloat = .size12
+        static let failureGlyph: CGFloat = .size24
         static let trackOpacity: Double = 0.25
         static let minArcFraction = 0.03
         static let percentScale: CGFloat = 0.5
@@ -60,13 +61,14 @@ public extension EnvironmentValues {
         var body: some View {
             Button(action: ring.open) {
                 ZStack {
-                    Circle().stroke(tint.opacity(Metrics.trackOpacity), lineWidth: Metrics.lineWidth)
+                    if ring.activity != .failed {
+                        Circle().stroke(tint.opacity(Metrics.trackOpacity), lineWidth: Metrics.lineWidth)
+                    }
                     switch ring.activity {
                     case .paused:
-                        glyph(IconKit.pause)
+                        glyph(IconKit.pause, size: Metrics.glyph)
                     case .failed:
-                        Circle().stroke(tint, lineWidth: Metrics.lineWidth)
-                        glyph(IconKit.exclamation)
+                        glyph(IconKit.error, size: Metrics.failureGlyph)
                     case .running(nil):
                         DSSpinner(size: .small, color: tint)
                     case let .running(progress?):
@@ -92,8 +94,8 @@ public extension EnvironmentValues {
             .accessibilityValue(accessibilityValue)
         }
 
-        private func glyph(_ icon: Image) -> some View {
-            icon.resizable().scaledToFit().foregroundStyle(tint).frame(width: Metrics.glyph, height: Metrics.glyph)
+        private func glyph(_ icon: Image, size: CGFloat) -> some View {
+            icon.resizable().scaledToFit().foregroundStyle(tint).frame(width: size, height: size)
         }
 
         private var accessibilityValue: String {

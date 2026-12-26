@@ -93,7 +93,7 @@ struct VolumeAssignSheet: View {
     @ViewBuilder
     private var pathErrorNote: some View {
         if let error = sheet?.pathError {
-            DSNote(error, kind: .error, surface: .text)
+            DSNote(error, kind: .error)
         }
     }
 

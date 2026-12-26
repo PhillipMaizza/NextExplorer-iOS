@@ -3,8 +3,14 @@ import Localization
 import Testing
 
 struct ErrorMessagePartsTests {
-    @Test(arguments: [L10n.Error.offline, L10n.Error.timedOut])
-    func anUnreachableServerSaysWhatToDoOnItsOwnLine(message: String) {
+    @Test(arguments: [
+        L10n.Error.offline,
+        L10n.Error.timedOut,
+        L10n.Settings.accountChangeFailed,
+        L10n.Settings.signOutFailed,
+        L10n.Settings.switchFailed,
+    ])
+    func adviceGoesOnItsOwnLine(message: String) {
         let parts = ErrorMessageParts(message)
 
         #expect(parts.advice?.isEmpty == false)

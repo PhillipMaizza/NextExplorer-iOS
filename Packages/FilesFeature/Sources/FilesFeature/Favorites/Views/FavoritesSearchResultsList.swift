@@ -137,16 +137,17 @@ struct FavoritesSearchResultsList: View {
 }
 
 enum FavoritesSkeleton {
-    static let searchEntries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
-        name: SkeletonEntry.text($0),
-        subtitle: SkeletonEntry.text(18)
-    ) }
+    static let searchEntries = [
+        (6, 18), (12, 22), (4, 15), (9, 20), (15, 17), (7, 23), (11, 16), (5, 19), (13, 21), (8, 14),
+    ].map { name, location in
+        SkeletonEntry(name: SkeletonEntry.text(name), subtitle: SkeletonEntry.text(location))
+    }
 
-    static let entries = [6, 12, 4, 9, 15, 7, 11, 5, 13, 8].map { SkeletonEntry(
-        name: SkeletonEntry.text($0),
-        isDirectory: true,
-        subtitle: SkeletonEntry.text(7)
-    ) }
+    static let entries = [
+        (6, 7), (12, 5), (4, 8), (9, 6), (15, 7), (7, 5), (11, 8), (5, 6), (13, 7), (8, 5),
+    ].map { name, size in
+        SkeletonEntry(name: SkeletonEntry.text(name), isDirectory: true, subtitle: SkeletonEntry.text(size))
+    }
 }
 
 @MainActor

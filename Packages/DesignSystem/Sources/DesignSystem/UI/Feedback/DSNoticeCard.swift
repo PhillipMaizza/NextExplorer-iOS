@@ -38,10 +38,8 @@ public struct DSNoticeCard: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: .space12) {
-            HStack(alignment: isRegularLayout ? .top : .center, spacing: .space12) {
-                halo
-                texts
-            }
+            halo
+            texts
             if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
                 DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
                     .frame(height: haloSize)

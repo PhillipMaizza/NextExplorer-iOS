@@ -233,12 +233,6 @@ struct VolumesTabView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
-                InfoSheetButton(
-                    title: L10n.UserDetail.sectionAssignedVolumes,
-                    message: L10n.UserDetail.volumesFootnote,
-                    placement: .label
-                )
-            } content: {
                 if store.phase == .loading {
                     DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
                 } else if let message = store.phase.errorMessage, store.volumes.isEmpty {

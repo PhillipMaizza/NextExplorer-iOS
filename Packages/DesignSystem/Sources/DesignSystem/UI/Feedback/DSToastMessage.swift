@@ -20,7 +20,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     let presentation: Presentation
 
     enum Kind {
-        case warning, success, failure, progress, transfer
+        case warning, success, failure, briefFailure, progress, transfer
     }
 
     var isPersistent: Bool {
@@ -30,7 +30,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     var dismissDelay: Duration? {
         switch kind {
         case .progress, .transfer, .failure: nil
-        case .success, .warning: hasAction ? Self.actionDelay : Self.confirmationDelay
+        case .success, .warning, .briefFailure: hasAction ? Self.actionDelay : Self.confirmationDelay
         }
     }
 
@@ -76,8 +76,8 @@ public struct DSToastMessage: Equatable, Identifiable {
 
     var phoneIcon: Image? {
         switch kind {
-        case .warning, .failure: IconKit.error
-        case .success, .progress, .transfer: icon
+        case .failure, .briefFailure: IconKit.error
+        case .success, .warning, .progress, .transfer: icon
         }
     }
 
@@ -130,7 +130,7 @@ public struct DSToastMessage: Equatable, Identifiable {
         detail: String? = nil,
         id: String = UUID().uuidString
     ) -> DSToastMessage {
-        DSToastMessage(.warning, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
+        DSToastMessage(.briefFailure, id: id, icon: IconKit.errorFill, text: text, detail: detail, tint: .negativeText)
     }
 
     /// A persistent progress toast: no auto dismiss timer at all, since there's no fixed
