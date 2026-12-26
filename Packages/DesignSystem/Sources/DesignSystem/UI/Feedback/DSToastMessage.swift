@@ -81,6 +81,10 @@ public struct DSToastMessage: Equatable, Identifiable {
         }
     }
 
+    var hasSeveralLines: Bool {
+        transfer != nil || (detail != nil && hasAction) || detail?.contains(where: \.isNewline) == true
+    }
+
     var isSuccess: Bool {
         kind == .success
     }

@@ -157,17 +157,15 @@ struct LabeledField<Content: View>: View {
                         IconKit.help
                             .iconFrame(.iconXSmall)
                             .foregroundStyle(Color.secondaryText)
+                            .infoPopover(
+                                isPresented: $isHelpShown,
+                                attachmentAnchor: .point(.leading),
+                                text: help
+                            )
                     }
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityHint(help)
-                .popover(isPresented: $isHelpShown) {
-                    Text(help)
-                        .type(.body3(.regular), style: .primaryOnSurface)
-                        .padding(.space16)
-                        .presentationCompactAdaptation(.popover)
-                        .presentationBackground(Color.regularRaisedSurface)
-                }
             } else {
                 DSFieldLabel(title)
             }

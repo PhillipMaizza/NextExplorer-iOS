@@ -38,8 +38,14 @@ public struct DSNoticeCard: View {
 
     public var body: some View {
         HStack(alignment: .top, spacing: .space12) {
-            halo
-            texts
+            if isRegularLayout || message.hasSeveralLines {
+                iconAndTexts(alignment: .top)
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    iconAndTexts(alignment: .center)
+                    iconAndTexts(alignment: .top)
+                }
+            }
             if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
                 DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
                     .frame(height: haloSize)
@@ -51,6 +57,13 @@ public struct DSNoticeCard: View {
         .background { surface }
         .environment(\.colorScheme, isRegularLayout ? colorScheme : .dark)
         .accessibilityElement(children: .contain)
+    }
+
+    private func iconAndTexts(alignment: VerticalAlignment) -> some View {
+        HStack(alignment: alignment, spacing: .space12) {
+            halo
+            texts
+        }
     }
 
     private var texts: some View {

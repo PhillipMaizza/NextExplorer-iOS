@@ -32,17 +32,27 @@ public struct InfoButton: View {
         .buttonStyle(DSPressableButtonStyle())
         .accessibilityLabel(L10n.Common.moreInfo)
         .help(text)
-        .dsPopover(isPresented: $isPresented, arrowEdge: .bottom) {
+        .infoPopover(isPresented: $isPresented, text: text)
+    }
+
+    private var text: String {
+        lines.joined(separator: "\n\n")
+    }
+}
+
+public extension View {
+    func infoPopover(
+        isPresented: Binding<Bool>,
+        attachmentAnchor: PopoverAttachmentAnchor = .rect(.bounds),
+        text: String
+    ) -> some View {
+        dsPopover(isPresented: isPresented, attachmentAnchor: attachmentAnchor, arrowEdge: .bottom) {
             Text(text)
                 .type(.body3(.regular))
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(width: Constants.popoverWidth, alignment: .leading)
                 .padding(.space12)
         }
-    }
-
-    private var text: String {
-        lines.joined(separator: "\n\n")
     }
 }
 
