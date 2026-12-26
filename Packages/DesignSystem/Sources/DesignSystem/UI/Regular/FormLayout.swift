@@ -201,24 +201,36 @@ public struct FormRowTitle: View {
 
 public struct FormSheetRow<Content: View>: View {
     private let title: String
+    private let help: String?
     private let content: () -> Content
     @Environment(\.formSheetLayout) private var layout
 
-    public init(_ title: String, @ViewBuilder content: @escaping () -> Content) {
+    public init(_ title: String, help: String? = nil, @ViewBuilder content: @escaping () -> Content) {
         self.title = title
+        self.help = help
         self.content = content
     }
 
     public var body: some View {
         switch layout {
         case .columns:
-            LabeledContent(title) {
+            LabeledContent {
                 fields
+            } label: {
+                if let help {
+                    DSHelpLabel(title, help: help)
+                } else {
+                    Text(title)
+                }
             }
             .padding(.bottom, .space8)
         case .stacked:
             VStack(alignment: .leading, spacing: .space8) {
-                Text(title).type(.body3(.semibold), style: .secondary)
+                if let help {
+                    DSHelpLabel(title, help: help)
+                } else {
+                    Text(title).type(.body3(.semibold), style: .secondary)
+                }
                 fields.environment(\.hasOuterFieldLabel, true)
             }
         }

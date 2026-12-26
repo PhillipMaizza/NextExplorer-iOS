@@ -233,6 +233,14 @@ public struct InspectorQuickActions<More: View>: View {
         }
     }
 
+    private var tileTitleFont: Typography.TextType {
+        #if os(macOS)
+            .caption(.semibold)
+        #else
+            .body3(.semibold)
+        #endif
+    }
+
     private func tile(icon: Image, title: String, isOn: Bool) -> some View {
         VStack(spacing: .space8) {
             icon
@@ -241,10 +249,11 @@ public struct InspectorQuickActions<More: View>: View {
                 .regularSquare(.iconSmall)
                 .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
             Text(title)
-                .type(.body3(.semibold))
+                .type(tileTitleFont)
                 .multilineTextAlignment(.center)
                 .lineLimit(1)
                 .minimumScaleFactor(InspectorMetrics.tileTitleMinScale)
+                .padding(.horizontal, .space2)
         }
         .frame(maxWidth: .infinity)
         .regularMinHeight(points: InspectorMetrics.tileHeight)

@@ -140,7 +140,6 @@ struct LabeledField<Content: View>: View {
     let title: String
     let help: String?
     @ViewBuilder let content: Content
-    @State private var isHelpShown = false
 
     init(_ title: String, help: String? = nil, @ViewBuilder content: () -> Content) {
         self.title = title
@@ -151,21 +150,7 @@ struct LabeledField<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space4) {
             if let help {
-                Button { isHelpShown = true } label: {
-                    HStack(spacing: .space4) {
-                        DSFieldLabel(title)
-                        IconKit.help
-                            .iconFrame(.iconXSmall)
-                            .foregroundStyle(Color.secondaryText)
-                            .infoPopover(
-                                isPresented: $isHelpShown,
-                                attachmentAnchor: .point(.leading),
-                                text: help
-                            )
-                    }
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityHint(help)
+                DSHelpLabel(title, help: help)
             } else {
                 DSFieldLabel(title)
             }

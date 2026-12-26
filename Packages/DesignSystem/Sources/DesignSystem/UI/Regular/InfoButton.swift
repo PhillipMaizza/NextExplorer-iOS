@@ -56,6 +56,31 @@ public extension View {
     }
 }
 
+public struct DSHelpLabel: View {
+    private let title: String
+    private let help: String
+    @State private var isPresented = false
+
+    public init(_ title: String, help: String) {
+        self.title = title
+        self.help = help
+    }
+
+    public var body: some View {
+        Button { isPresented = true } label: {
+            HStack(spacing: .space4) {
+                DSFieldLabel(title)
+                IconKit.help
+                    .iconFrame(.iconXSmall)
+                    .foregroundStyle(Color.secondaryText)
+                    .infoPopover(isPresented: $isPresented, attachmentAnchor: .point(.leading), text: help)
+            }
+        }
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityHint(help)
+    }
+}
+
 public struct InfoLabel: View {
     private let title: String
     private let info: [String]
@@ -71,6 +96,13 @@ public struct InfoLabel: View {
             InfoButton(lines: info)
         }
     }
+}
+
+#Preview("Help label") {
+    DSHelpLabel("Password", help: "Enter your password to create a token.")
+        .padding()
+        .previewCanvas(.control)
+        .background(Color.regularCard)
 }
 
 #Preview("Info button") {

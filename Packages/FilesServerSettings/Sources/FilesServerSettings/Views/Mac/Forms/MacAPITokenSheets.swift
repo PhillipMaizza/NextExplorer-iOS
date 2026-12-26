@@ -58,14 +58,13 @@ struct RegularAPITokenCreateSheet: View {
                 .popupsMatchFields()
             }
             if store.isPasswordRequired {
-                FormSheetRow(L10n.Common.password) {
+                FormSheetRow(L10n.Common.password, help: L10n.ApiTokens.passwordHint) {
                     DSSecureField(
                         L10n.Common.password,
                         text: $store.createPassword,
                         prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword),
                         error: store.createForm?.passwordError
                     )
-                    DSNote(L10n.ApiTokens.passwordHint, kind: .info)
                 }
             }
         }

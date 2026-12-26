@@ -21,12 +21,14 @@ public struct TransferQueueRow: Identifiable {
     public let name: String
     public let status: Status
     public var subtitle: String?
+    public var file: PickedFile?
 
-    public init(id: UUID, name: String, status: Status, subtitle: String? = nil) {
+    public init(id: UUID, name: String, status: Status, subtitle: String? = nil, file: PickedFile? = nil) {
         self.id = id
         self.name = name
         self.status = status
         self.subtitle = subtitle
+        self.file = file
     }
 }
 

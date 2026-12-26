@@ -27,11 +27,13 @@ private extension VerticalAlignment {
 }
 
 private extension ViewDimensions {
-    var iconCenter: CGFloat {
+    func iconCenter(isBesideTitle: Bool) -> CGFloat {
         let baselines = self[.lastTextBaseline] - self[.firstTextBaseline]
         let lineHeight = height - baselines
         let isTall = baselines > lineHeight * DSGlyphAlignment.centredLineGaps
-        return isTall ? self[.firstTextBaseline] - DSGlyphAlignment.baselineDrop : self[VerticalAlignment.center]
+        return isBesideTitle || isTall
+            ? self[.firstTextBaseline] - DSGlyphAlignment.baselineDrop
+            : self[VerticalAlignment.center]
     }
 }
 
@@ -164,7 +166,7 @@ public struct DSNote: View {
                 }
             }
             .frame(maxWidth: placement == .trailing || alignment == .center ? nil : .infinity, alignment: .leading)
-            .alignmentGuide(.noteIcon) { $0.iconCenter }
+            .alignmentGuide(.noteIcon) { $0.iconCenter(isBesideTitle: title != nil) }
         }
     }
 

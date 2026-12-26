@@ -68,13 +68,15 @@
                             onToggle: { store.send(.pinnedLaunchFolderToggleButtonTapped(usage.root)) }
                         )
                     }
-                    removeButton(usage)
+                    Button(role: .destructive) { remove(usage) } label: { removeLabel }
+                        .tint(Color.red)
                 case let .saved(download): store.contextMenu(for: download)
                 }
             } swipeActions: { row in
                 switch row {
                 case let .pinned(usage):
-                    removeButton(usage)
+                    Button { remove(usage) } label: { removeLabel }
+                        .tint(.negative)
                 case let .saved(download):
                     Button { store.send(.savedFile(.deleteButtonTapped(download))) } label: {
                         Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
@@ -98,13 +100,12 @@
             }
         }
 
-        private func removeButton(_ usage: OfflinePinnedRootUsage) -> some View {
-            Button {
-                offlineStore.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
-            } label: {
-                Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
-            }
-            .tint(.negative)
+        private var removeLabel: some View {
+            Label { Text(L10n.Common.remove) } icon: { IconKit.delete }
+        }
+
+        private func remove(_ usage: OfflinePinnedRootUsage) {
+            offlineStore.send(.removeButtonTapped(path: usage.root.path), animation: DSMotion.listDiff)
         }
 
         private static func width(of column: OfflineColumn) -> RegularTableWidth {

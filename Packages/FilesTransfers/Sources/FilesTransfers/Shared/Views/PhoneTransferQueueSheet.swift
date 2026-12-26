@@ -7,7 +7,7 @@
     import SwiftUI
 
     private enum Constants {
-        static let rowIconSize: CGFloat = .iconMedium
+        static let rowIconSize: CGFloat = .size32
         static let rowSpacing: CGFloat = .space12
         static let textSpacing: CGFloat = .space4
         static let controlSize: CGFloat = .iconSmall
@@ -163,8 +163,7 @@
 
         private func row(_ row: TransferQueueRow) -> some View {
             HStack(spacing: Constants.rowSpacing) {
-                FileTypeIcon(kind: (row.name as NSString).pathExtension)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+                picture(row)
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(row.name)
                         .type(.body2(.semibold), style: .primaryOnSurface)
@@ -180,6 +179,16 @@
             .accessibilityValue(row.spokenStatus)
             .accessibilityActions { spokenActions(row) }
             .listRowBackground(isRegularLayout ? Color.regularRow : Color.backgroundSecondary)
+        }
+
+        @ViewBuilder
+        private func picture(_ row: TransferQueueRow) -> some View {
+            if let file = row.file {
+                PickedFilePicture(file: file, size: Constants.rowIconSize) { FileTypeIcon(kind: $0) }
+            } else {
+                FileTypeIcon(kind: (row.name as NSString).pathExtension)
+                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
+            }
         }
 
         @ViewBuilder
