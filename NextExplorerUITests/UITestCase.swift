@@ -299,6 +299,7 @@ class UITestCase: XCTestCase {
         legacyDownloads: Bool = false,
         searchOffline: Bool = false,
         offlineLaunch: Bool = false,
+        noConnection: Bool = false,
         failing: Set<UITestArea> = [],
         failure: UITestFailure = .network,
         empty: Set<UITestArea> = []
@@ -311,14 +312,14 @@ class UITestCase: XCTestCase {
         if !empty.isEmpty {
             app.launchEnvironment[UITestLaunchKey.emptyAreas.rawValue] = UITestArea.launchValue(empty)
         }
-        if legacyDownloads {
-            app.launchEnvironment[UITestLaunchKey.legacyDownloads.rawValue] = UITestLaunchKey.on
-        }
-        if searchOffline {
-            app.launchEnvironment[UITestLaunchKey.searchOffline.rawValue] = UITestLaunchKey.on
-        }
-        if offlineLaunch {
-            app.launchEnvironment[UITestLaunchKey.offlineLaunch.rawValue] = UITestLaunchKey.on
+        let switches: [(UITestLaunchKey, Bool)] = [
+            (.legacyDownloads, legacyDownloads),
+            (.searchOffline, searchOffline),
+            (.offlineLaunch, offlineLaunch),
+            (.noConnection, noConnection),
+        ]
+        for (key, isOn) in switches where isOn {
+            app.launchEnvironment[key.rawValue] = UITestLaunchKey.on
         }
         app.launchEnvironment[UITestLaunchKey.mock.rawValue] = UITestLaunchKey.on
         app.launchEnvironment[UITestLaunchKey.auth.rawValue] = auth.rawValue
