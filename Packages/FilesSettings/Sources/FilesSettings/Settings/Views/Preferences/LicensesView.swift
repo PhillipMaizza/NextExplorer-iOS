@@ -200,8 +200,10 @@ struct LicensesView: View {
                     Text(license.name).type(.body2(.regular), style: .primaryOnSurface)
                     Spacer()
                     Text(license.licenseName).type(.body2(.regular), style: .secondary)
+                    DSChevron()
                 }
             }
+            .navigationLinkIndicatorVisibility(.hidden)
             .listRowBackground(Color.backgroundSecondary)
         }
         .scrollContentBackground(.hidden)

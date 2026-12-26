@@ -40,7 +40,7 @@ public struct DSInfoButton: View {
 
     public var body: some View {
         Button(action: action) {
-            IconKit.info.foregroundStyle(Color.primaryDS)
+            IconKit.info.foregroundStyle(Color.primaryDS).regularDisabledDim()
         }
         .accessibilityLabel(L10n.Common.moreInfo)
     }

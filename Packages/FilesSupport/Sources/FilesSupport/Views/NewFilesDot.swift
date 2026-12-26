@@ -22,7 +22,7 @@ public struct NewFilesDot: View {
 
 #Preview("Dot") {
     HStack {
-        Label { Text(L10n.Tab.offline) } icon: { IconKit.availableOffline.iconFrame(.iconSmall) }
+        Label { Text(L10n.Tab.offline) } icon: { IconKit.availableOffline.iconFrame(.size16) }
         Spacer()
         NewFilesDot()
     }

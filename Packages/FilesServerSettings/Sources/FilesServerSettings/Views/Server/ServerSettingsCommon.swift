@@ -163,7 +163,7 @@ struct ChoiceRow: View {
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(isDisabled)
-        .settingsDimmed(isDisabled)
+        .dsDimmed(isDisabled)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
         .animation(DSMotion.stateFade, value: isSelected)
         .hapticFeedback(.selection, trigger: isSelected)

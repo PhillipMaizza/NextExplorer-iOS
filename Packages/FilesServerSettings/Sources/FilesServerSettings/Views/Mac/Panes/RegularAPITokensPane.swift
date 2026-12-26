@@ -113,7 +113,7 @@ private struct RegularAPITokenRow: View {
                     .scaledToFit()
                     .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)
                     .rotationEffect(.degrees(Metrics.keyAngle))
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
             }
             .accessibilityHidden(true)
     }
@@ -127,7 +127,7 @@ private struct RegularAPITokenRow: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.menuGlyph, height: Metrics.menuGlyph)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .frame(width: Metrics.menuSize, height: Metrics.menuSize)
                 .background(Circle().fill(Color.regularSegment))
                 .contentShape(Circle())

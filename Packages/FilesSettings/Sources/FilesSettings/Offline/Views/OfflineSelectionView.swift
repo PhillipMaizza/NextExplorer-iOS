@@ -8,8 +8,8 @@ import SwiftUI
 
 private enum Constants {
     static let rowIconSize: CGFloat = .size32
-    static let chevronSize: CGFloat = .iconSmall
-    static let selectionSize: CGFloat = .iconMedium
+    static let chevronSize: CGFloat = .size16
+    static let selectionSize: CGFloat = .size24
 }
 
 /// Multi select browser for choosing what to keep available offline. Drills the same tree as

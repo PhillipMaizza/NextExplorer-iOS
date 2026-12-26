@@ -10,7 +10,7 @@
 
     private enum Constants {
         static let avatarSize: CGFloat = .size32
-        static let indicatorSize: CGFloat = .iconMedium
+        static let indicatorSize: CGFloat = .size24
     }
 
     /// Everyone the server lets this share reach, searchable, ticked in place. Picks write straight

@@ -119,6 +119,6 @@ struct DocumentPagePicture: View {
     ) {
         FileTypeIcon(kind: "pdf")
     }
-    .frame(width: .iconLarge, height: .iconLarge)
+    .frame(width: .size40, height: .size40)
     .padding(.space16)
 }

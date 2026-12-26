@@ -143,7 +143,7 @@ struct VolumeAssignSheet: View {
                     store.send(.volumeBrowseRequested(directory.path))
                 } label: {
                     IconKit.chevronRight.resizable().scaledToFit()
-                        .foregroundStyle(Color.tertiaryDS)
+                        .foregroundStyle(Color.tertiaryText)
                         .frame(width: .size12, height: .size12)
                         .dsMinimumHitTarget()
                 }

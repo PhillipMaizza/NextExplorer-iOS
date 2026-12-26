@@ -187,7 +187,7 @@ public struct ListingFailedGuide: View {
             .type(.body3(.semibold), style: .custom(.white))
             .padding(.horizontal, .space8)
             .padding(.vertical, .space2)
-            .background(Color.negative, in: Capsule())
+            .background(Color.negativeFill, in: Capsule())
     }
 
     @ViewBuilder

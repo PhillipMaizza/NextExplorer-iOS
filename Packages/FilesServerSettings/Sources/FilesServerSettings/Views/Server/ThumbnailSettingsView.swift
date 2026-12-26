@@ -75,7 +75,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.concurrency
                 ) { store.send(.concurrencyChanged($0)) }
             }
-            .settingsDimmed(!store.form.draft.isEnabled)
+            .dsDimmed(!store.form.draft.isEnabled)
             .disabled(!store.form.draft.isEnabled)
         }
     }

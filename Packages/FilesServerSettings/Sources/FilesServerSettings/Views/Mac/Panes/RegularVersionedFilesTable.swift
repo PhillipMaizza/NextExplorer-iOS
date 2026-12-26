@@ -83,7 +83,7 @@ private struct RegularVersionedFileRow: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 Text(L10n.VersionedFiles.rowSummary(file.versions, ServerSettingsFormat.bytes(file.bytes)))
                     .type(.body2(.regular))
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .frame(width: Metrics.versionsWidth, alignment: .leading)
                 DSChip(text: VersionedFileWords.state(file.state), tone: file.state.tone)
                     .frame(width: Metrics.stateWidth, alignment: .trailing)

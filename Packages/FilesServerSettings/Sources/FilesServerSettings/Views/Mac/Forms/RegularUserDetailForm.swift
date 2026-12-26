@@ -212,7 +212,7 @@ struct RegularUserDetailForm: View {
                     }
                 } else if store.volumes.volumes.isEmpty {
                     FormRow {
-                        Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.regularChromeSecondary)
+                        Text(L10n.UserDetail.volumesNone).foregroundStyle(Color.secondaryDS)
                     } control: {
                         EmptyView()
                     }

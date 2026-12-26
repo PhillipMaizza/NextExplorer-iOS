@@ -44,7 +44,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             .resizable()
             .scaledToFit()
             .foregroundStyle(Color.secondaryDS)
-            .frame(width: .iconSmall, height: .iconSmall)
+            .frame(width: .size16, height: .size16)
     }
 
     /// "Add more files": opens the same camera / Photos / Files menu the browse `+` uses,

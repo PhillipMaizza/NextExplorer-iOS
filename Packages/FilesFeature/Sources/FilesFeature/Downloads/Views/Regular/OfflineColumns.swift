@@ -85,7 +85,7 @@ struct OfflineCell: View {
                             TableBadge(
                                 image: IconKit.downloadFill,
                                 label: L10n.Offline.badgeAvailable,
-                                tint: .tertiaryDS
+                                tint: .tertiaryText
                             )
                         }
                     }

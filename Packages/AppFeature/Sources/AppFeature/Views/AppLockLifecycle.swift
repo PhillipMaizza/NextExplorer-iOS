@@ -40,7 +40,7 @@ struct PrivacyCover: View {
         IconKit.lock
             .resizable()
             .scaledToFit()
-            .frame(width: .iconLarge, height: .iconLarge)
+            .frame(width: .size40, height: .size40)
             .foregroundStyle(Color.secondaryDS)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .backgroundGradient()

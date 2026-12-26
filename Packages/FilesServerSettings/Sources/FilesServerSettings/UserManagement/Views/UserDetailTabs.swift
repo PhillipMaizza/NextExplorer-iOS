@@ -73,7 +73,7 @@ struct ProfileTabView: View {
                     HStack(alignment: .firstTextBaseline, spacing: .space4) {
                         IconKit.info
                             .resizable().scaledToFit()
-                            .foregroundStyle(Color.tertiaryDS)
+                            .foregroundStyle(Color.tertiaryText)
                             .frame(width: Metrics.lockedInfoIconSize, height: Metrics.lockedInfoIconSize)
                         Text(L10n.UserDetail.roleAdminLocked)
                             .type(.body3(.regular), style: .secondary)
@@ -193,7 +193,7 @@ struct SecurityTabView: View {
                     HStack(spacing: .space8) {
                         IconKit.web
                             .resizable().scaledToFit()
-                            .foregroundStyle(Color.tertiaryDS)
+                            .foregroundStyle(Color.tertiaryText)
                             .frame(width: Metrics.rowIconSize, height: Metrics.rowIconSize)
                             .accessibilityHidden(true)
                         Text(L10n.UserDetail.ssoNone).type(.body3(.regular), style: .secondary)
@@ -293,7 +293,7 @@ struct VolumesTabView: View {
                 .tint(Color.red)
             } label: {
                 IconKit.ellipsis
-                    .iconFrame(.iconXSmall)
+                    .iconFrame(.size12)
                     .foregroundStyle(Color.primaryDS)
                     .frame(width: .size24, height: .size24)
                     .background(Color.buttonFill, in: Circle())

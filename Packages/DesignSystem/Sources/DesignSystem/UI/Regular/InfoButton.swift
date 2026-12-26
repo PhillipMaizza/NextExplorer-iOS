@@ -24,7 +24,7 @@ public struct InfoButton: View {
                 .resizable()
                 .scaledToFit()
                 .regularSquare(Constants.iconSize)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .padding(.space2)
                 .contentShape(Rectangle())
                 .dsMinimumHitTarget()
@@ -71,8 +71,8 @@ public struct DSHelpLabel: View {
             HStack(spacing: .space4) {
                 DSFieldLabel(title)
                 IconKit.help
-                    .iconFrame(.iconXSmall)
-                    .foregroundStyle(Color.secondaryText)
+                    .iconFrame(.size12)
+                    .foregroundStyle(Color.secondaryDS)
                     .infoPopover(isPresented: $isPresented, attachmentAnchor: .point(.leading), text: help)
             }
         }

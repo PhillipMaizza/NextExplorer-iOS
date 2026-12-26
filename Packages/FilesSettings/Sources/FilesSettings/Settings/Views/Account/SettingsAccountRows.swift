@@ -136,7 +136,7 @@ struct AddAccountRow: View {
         Button(action: action) {
             HStack(spacing: Constants.rowSpacing) {
                 IconKit.plus
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.accentText)
                     .frame(width: Constants.avatarSize)
                     .accessibilityHidden(true)

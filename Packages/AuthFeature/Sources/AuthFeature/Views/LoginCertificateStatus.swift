@@ -17,7 +17,7 @@ struct LoginCertificateStatus: View {
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space12) {
                     IconKit.certificate
-                        .foregroundStyle(Color.accent)
+                        .foregroundStyle(Color.accentText)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(L10n.Login.clientCertificateAdded)
@@ -49,7 +49,7 @@ struct LoginCertificateStatus: View {
             VStack(alignment: .leading, spacing: .space8) {
                 HStack(spacing: .space8) {
                     IconKit.certificate
-                        .foregroundStyle(Color.accent)
+                        .foregroundStyle(Color.accentText)
                         .accessibilityHidden(true)
                     Text(L10n.Login.usingClientCertificate(summary.subject))
                         .type(.body3(.regular), style: .primaryOnSurface)

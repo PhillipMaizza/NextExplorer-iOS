@@ -62,7 +62,7 @@
         private var header: some View {
             VStack(alignment: .leading, spacing: .space24) {
                 IconKit.lock
-                    .iconFrame(.iconLarge)
+                    .iconFrame(.size40)
                     .foregroundStyle(Color.onAccent)
                     .accessibilityHidden(true)
                 LoginBandTitle(title: L10n.Lock.title, message: L10n.Lock.subtitle)
@@ -219,7 +219,7 @@
             Button(action: action) {
                 LockPhoneRow(name: L10n.Settings.addAccount, detail: nil) {
                     IconKit.plus
-                        .iconFrame(.iconSmall)
+                        .iconFrame(.size16)
                         .foregroundStyle(Color.accentText)
                         .frame(width: Constants.rowAvatarSize, height: Constants.rowAvatarSize)
                         .background(Circle().fill(Color.accent.opacity(.opacityWash)))

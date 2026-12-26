@@ -5,7 +5,7 @@ import SwiftUI
 private enum Metrics {
     static let rowRadius: CGFloat = .radiusControl
     static let avatarSize: CGFloat = .size32
-    static let chevronSize: CGFloat = .iconSmall
+    static let chevronSize: CGFloat = .size16
     static let railAvatarSize: CGFloat = .size36
     static let serverMinimumScale: CGFloat = 0.65
 }
@@ -40,7 +40,7 @@ struct SidebarAccountLabel: View {
                 if let server {
                     Text(server)
                         .type(.body3(.regular))
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                         .lineLimit(1)
                         .minimumScaleFactor(Metrics.serverMinimumScale)
                         .truncationMode(.middle)
@@ -51,7 +51,7 @@ struct SidebarAccountLabel: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: Metrics.chevronSize, height: Metrics.chevronSize)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, .space12)

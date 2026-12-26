@@ -17,7 +17,7 @@ struct RegularSettingsHeaderTools: View {
                 HStack(spacing: .space4) {
                     Text(L10n.MacSettings.addAccount)
                     IconKit.chevronDown
-                        .iconFrame(.iconXSmall)
+                        .iconFrame(.size12)
                         .accessibilityHidden(true)
                 }
             }

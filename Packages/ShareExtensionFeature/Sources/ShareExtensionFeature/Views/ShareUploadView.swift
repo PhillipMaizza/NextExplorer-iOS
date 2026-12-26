@@ -132,7 +132,7 @@ struct ShareUploadAccountRow<Accessory: View>: View {
 
     var body: some View {
         HStack(spacing: .space12) {
-            AvatarView.person(name, size: .iconLarge)
+            AvatarView.person(name, size: .size40)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: .space2) {
                 Text(name).type(.body2(.semibold), style: .primaryOnSurface)
@@ -183,7 +183,6 @@ struct ShareUploadFolderButton: View {
                 }
             }
             .dsCard()
-            .opacity(store.isWorking ? .opacityHalf : 1)
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.phase != .ready)

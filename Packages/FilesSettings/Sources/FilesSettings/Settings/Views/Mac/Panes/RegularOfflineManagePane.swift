@@ -29,7 +29,7 @@ struct RegularOfflineManagePane: View {
                 FormGroup {
                     if store.isEmpty {
                         FormRow {
-                            Text(L10n.Offline.manageEmpty).foregroundStyle(Color.regularChromeSecondary)
+                            Text(L10n.Offline.manageEmpty).foregroundStyle(Color.secondaryDS)
                         } control: {
                             EmptyView()
                         }
@@ -72,7 +72,7 @@ struct RegularOfflineManagePane: View {
         } control: {
             HStack(spacing: .space16) {
                 Text(usage.sizeBytes.map(FileSizeFormat.string) ?? "")
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .monospacedDigit()
                 Button(L10n.Common.remove, role: .destructive) {
                     store.send(.removeButtonTapped(path: usage.root.path))

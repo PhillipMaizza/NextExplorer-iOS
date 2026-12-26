@@ -5,7 +5,7 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let iconSize: CGFloat = .iconSmall
+    static let iconSize: CGFloat = .size16
     static let avatarSize: CGFloat = .size32
     static let padding: CGFloat = .space12
 }
@@ -61,7 +61,7 @@ struct ShareRecipientList: View {
         HStack(spacing: .space12) {
             audienceIcon
                 .resizable().scaledToFit()
-                .foregroundStyle(Color.accent)
+                .foregroundStyle(Color.accentText)
                 .frame(width: Metrics.iconSize, height: Metrics.iconSize)
                 .frame(width: Metrics.avatarSize, height: Metrics.avatarSize)
                 .background(Circle().fill(Color.accent.opacity(.opacityFaint)))

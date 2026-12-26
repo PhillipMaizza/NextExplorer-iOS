@@ -103,8 +103,8 @@ struct TipJarSheet: View {
             )
         }
         .buttonStyle(DSPressableButtonStyle())
-        .disabled(store.purchasingID != nil)
-        .opacity(store.purchasingID == nil || store.purchasingID == product.id ? 1 : .opacityHalf)
+        .disabled(store.purchasingID != nil && store.purchasingID != product.id)
+        .allowsHitTesting(store.purchasingID == nil)
         .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
         .accessibilityValue(store.purchasingID == product.id ? L10n.Common.loading : "")
     }

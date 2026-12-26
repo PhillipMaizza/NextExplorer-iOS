@@ -57,7 +57,7 @@ private struct PreviewTile: View {
                 .foregroundStyle(Color.accent)
                 .frame(width: Constants.previewIconSize, height: Constants.previewIconSize)
             Text(name)
-                .type(.body2(.semibold), style: selection.isHighlighted ? .link : .primaryOnSurface)
+                .type(.body2(.semibold), style: .primaryOnSurface)
                 .lineLimit(1)
                 .frame(maxWidth: .infinity)
         }

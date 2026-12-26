@@ -203,7 +203,7 @@ private extension SettingsServerAdminSection {
             store.send(.admin(.paneOpened(pane)))
         }
         .disabled(note != nil)
-        .settingsDimmed(note != nil)
+        .dsDimmed(note != nil)
     }
 }
 

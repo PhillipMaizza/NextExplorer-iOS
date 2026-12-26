@@ -101,7 +101,7 @@ public struct DSNoticeCard: View {
             .overlay {
                 if let icon {
                     icon
-                        .iconFrame(.iconSmall)
+                        .iconFrame(.size16)
                         .foregroundStyle(message.tint)
                 } else {
                     DSSpinner(size: .small)

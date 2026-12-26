@@ -187,7 +187,7 @@ public struct ThumbnailImage: View {
                 fileSize: 2048,
                 modified: Date()
             )
-            .frame(width: .iconMedium, height: .iconMedium)
+            .frame(width: .size24, height: .size24)
             .padding(.space16)
         }
     }
@@ -201,6 +201,6 @@ public struct ThumbnailImage: View {
         fallbackIcon: IconKit.document,
         iconTint: .secondaryDS
     )
-    .frame(width: .iconMedium, height: .iconMedium)
+    .frame(width: .size24, height: .size24)
     .padding(.space16)
 }

@@ -59,7 +59,7 @@ private struct ShimmerModifier: ViewModifier {
         ForEach(0 ..< 5, id: \.self) { _ in
             HStack(spacing: .space12) {
                 RoundedRectangle(cornerRadius: .radiusSmall)
-                    .frame(width: .iconMedium, height: .iconMedium)
+                    .frame(width: .size24, height: .size24)
                 VStack(alignment: .leading, spacing: .space8) {
                     RoundedRectangle(cornerRadius: .radiusXSmall).frame(width: .size96, height: .size12)
                     RoundedRectangle(cornerRadius: .radiusXSmall).frame(width: .size64, height: .size12)

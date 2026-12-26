@@ -1,12 +1,6 @@
 import CoreGraphics
 
 public extension CGFloat {
-    static let iconXSmall: CGFloat = 12.0
-    static let iconSmall: CGFloat = 16.0
-    static let iconMedium: CGFloat = 24.0
-    static let iconLarge: CGFloat = 40.0
-    static let superIcon: CGFloat = 56.0
-
     static let size2: CGFloat = 2.0
     static let size4: CGFloat = 4.0
     static let size6: CGFloat = 6.0

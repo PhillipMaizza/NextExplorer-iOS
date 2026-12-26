@@ -234,7 +234,7 @@ public struct SidebarRow<Trailing: View>: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: size.iconSize, height: size.iconSize)
-                    .foregroundStyle(isSelected ? Color.accent : Color.regularChromeSecondary)
+                    .foregroundStyle(isSelected ? Color.accent : Color.secondaryDS)
                     .accessibilityHidden(true)
                 if !isRail {
                     Text(title)

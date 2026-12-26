@@ -92,7 +92,7 @@ public struct InspectorRow: View {
                 .fixedSize()
             Spacer(minLength: .space8)
             if let icon {
-                icon.iconFrame(.iconSmall).foregroundStyle(Color.accent).accessibilityHidden(true)
+                icon.iconFrame(.size16).foregroundStyle(Color.accent).accessibilityHidden(true)
             }
             Text(value)
                 .type(.body3(.regular))
@@ -246,7 +246,7 @@ public struct InspectorQuickActions<More: View>: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .regularSquare(.iconSmall)
+                .regularSquare(.size16)
                 .foregroundStyle(isOn ? Color.accent : Color.primaryDS)
             Text(title)
                 .type(tileTitleFont)

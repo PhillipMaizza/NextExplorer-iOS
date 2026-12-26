@@ -10,7 +10,7 @@
         static let rowIconSize: CGFloat = .size32
         static let rowSpacing: CGFloat = .space12
         static let textSpacing: CGFloat = .space4
-        static let controlSize: CGFloat = .iconSmall
+        static let controlSize: CGFloat = .size16
     }
 
     struct PhoneTransferQueueSheet: View {

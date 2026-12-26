@@ -71,7 +71,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     }
 
     var cardTint: Color {
-        tint == .attention || tint == .accentText ? .accent : tint
+        tint == .accentText || tint == .accentText ? .accent : tint
     }
 
     var phoneIcon: Image? {
@@ -143,7 +143,7 @@ public struct DSToastMessage: Equatable, Identifiable {
     public static func progress(_ text: String) -> DSToastMessage {
         // Keyed by its text, not a fresh id: callers rebuild it from state on every render, and a new
         // id each time would restart the presenter swap forever. With no timer, reuse is harmless.
-        DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryDS)
+        DSToastMessage(.progress, id: progressIDPrefix + text, icon: nil, text: text, tint: .tertiaryText)
     }
 
     public static func downloading(
@@ -157,7 +157,7 @@ public struct DSToastMessage: Equatable, Identifiable {
             id: id,
             icon: IconKit.download,
             text: text,
-            tint: .tertiaryDS,
+            tint: .tertiaryText,
             actionTitle: actionTitle,
             action: action
         )

@@ -7,7 +7,7 @@ import SwiftUI
 private enum Metrics {
     static let chipAvatar: CGFloat = .size20
     static let chipHeight: CGFloat = .size24
-    static let addIcon: CGFloat = .iconXSmall
+    static let addIcon: CGFloat = .size12
     static let removeGlyph: CGFloat = 9
     static let visibleRows: CGFloat = 2.5
     static let overflowFade: CGFloat = .space16
@@ -87,7 +87,7 @@ struct ShareUserTokenField: View {
                     .scaledToFit()
                     .frame(width: Metrics.addIcon, height: Metrics.addIcon)
             }
-            .foregroundStyle(Color.regularChromeSecondary)
+            .foregroundStyle(Color.secondaryDS)
             .padding(.horizontal, .space8)
             .regularMinHeight(points: Metrics.chipHeight)
             .contentShape(Rectangle())
@@ -108,7 +108,7 @@ struct ShareUserTokenField: View {
                     .scaledToFit()
                     .fontWeight(.semibold)
                     .frame(width: Metrics.removeGlyph, height: Metrics.removeGlyph)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .frame(width: Metrics.chipAvatar, height: Metrics.chipAvatar)
                     .contentShape(Circle())
             }

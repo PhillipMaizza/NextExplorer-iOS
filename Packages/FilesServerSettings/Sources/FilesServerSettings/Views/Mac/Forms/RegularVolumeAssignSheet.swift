@@ -48,7 +48,7 @@ struct RegularVolumeAssignSheet: View {
                 if isEditing {
                     Text(sheet?.selectedPath ?? "")
                         .monospaced()
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                         .textSelection(.enabled)
                 } else {
                     browser(selectedPath: sheet?.selectedPath ?? "")
@@ -65,7 +65,7 @@ struct RegularVolumeAssignSheet: View {
     private var browserHeader: some View {
         HStack(spacing: .space8) {
             Button { store.send(.volumeBrowseRequested(listing?.parent)) } label: {
-                IconKit.back.foregroundStyle(Color.regularChromeSecondary)
+                IconKit.back.foregroundStyle(Color.secondaryDS)
             }
             .buttonStyle(.plain)
             .disabled(listing?.parent == nil)

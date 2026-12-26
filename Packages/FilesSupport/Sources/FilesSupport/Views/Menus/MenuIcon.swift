@@ -96,6 +96,6 @@ public struct MenuAction: View {
                 Label { Text(title) } icon: { icon }
             }
         }
-        .tint(isEnabled ? .primaryDS : .tertiaryDS)
+        .tint(isEnabled ? .primaryDS : .regularChromeDisabled)
     }
 }

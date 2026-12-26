@@ -46,7 +46,7 @@
                 }
                 AddAccountChooser(servers: accounts.servers, arrowEdge: .leading, add: onAddAccountTapped) {
                     IconKit.plus
-                        .iconFrame(.iconSmall)
+                        .iconFrame(.size16)
                         .foregroundStyle(Color.secondaryDS)
                         .frame(width: Constants.tileSize, height: Constants.tileSize)
                         .background(Circle().strokeBorder(Color.secondaryDS, style: .addAccountRing))

@@ -153,7 +153,7 @@ private struct RegularRefreshButton: View {
                     DSSpinner(size: .small)
                 case .done:
                     IconKit.checkmark
-                        .iconFrame(.iconXSmall)
+                        .iconFrame(.size12)
                         .bold()
                 }
             }

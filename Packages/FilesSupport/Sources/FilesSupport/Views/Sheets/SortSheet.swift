@@ -9,12 +9,12 @@ private enum Constants {
     static let horizontalPadding: CGFloat = .space24
     static let topPadding: CGFloat = .space24
     static let bottomPadding: CGFloat = .space24
-    static let rowIconSize: CGFloat = .iconSmall
-    static let radioSize: CGFloat = .iconSmall
+    static let rowIconSize: CGFloat = .size16
+    static let radioSize: CGFloat = .size16
     static let fullOpacity: Double = 1.0
     static let zeroOpacity: Double = 0.0
-    static let toolbarButtonWidth: CGFloat = .iconMedium
-    static let toolbarButtonHeight: CGFloat = .iconSmall
+    static let toolbarButtonWidth: CGFloat = .size24
+    static let toolbarButtonHeight: CGFloat = .size16
 }
 
 /// The single toolbar button that opens a screen's `SortSheet`. One look everywhere it

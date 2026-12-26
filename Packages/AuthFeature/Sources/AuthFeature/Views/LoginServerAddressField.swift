@@ -60,8 +60,8 @@ struct LoginServerAddressField<HostField: View>: View {
                 HStack(spacing: .space4) {
                     label
                     IconKit.help
-                        .iconFrame(.iconXSmall)
-                        .foregroundStyle(Color.secondaryText)
+                        .iconFrame(.size12)
+                        .foregroundStyle(Color.secondaryDS)
                 }
                 .dsMinimumHitTarget()
             }

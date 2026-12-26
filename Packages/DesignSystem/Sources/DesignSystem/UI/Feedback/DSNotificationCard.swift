@@ -128,14 +128,14 @@
         private var badge: some View {
             if let icon = message.icon {
                 icon
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(message.tint)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
                     .accessibilityHidden(true)
             } else {
                 DSSpinner(size: .small)
                     .scaleEffect(Constants.spinnerScale)
-                    .frame(width: .iconSmall * Constants.spinnerScale, height: .iconSmall * Constants.spinnerScale)
+                    .frame(width: .size16 * Constants.spinnerScale, height: .size16 * Constants.spinnerScale)
                     .alignmentGuide(.firstTextBaseline) { $0[VerticalAlignment.center] + DSGlyphAlignment.baselineDrop }
             }
         }

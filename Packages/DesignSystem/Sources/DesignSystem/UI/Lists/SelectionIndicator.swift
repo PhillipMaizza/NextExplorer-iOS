@@ -101,7 +101,7 @@ private struct ListSelectionModifier: ViewModifier {
     HStack(spacing: .space16) {
         DSSelectionIndicator(isSelected: true)
         DSSelectionIndicator(isSelected: false)
-        DSSelectionIndicator(isSelected: true, size: .iconSmall)
+        DSSelectionIndicator(isSelected: true, size: .size16)
     }
     .padding()
     .background(Color.backgroundPrimary)

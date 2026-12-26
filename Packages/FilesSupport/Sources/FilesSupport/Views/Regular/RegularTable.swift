@@ -18,7 +18,7 @@ public enum RegularTableMetrics {
         static let headerHeight: CGFloat = .size40
         static let rowHeight: CGFloat = .size64
         static let dividerHeight: CGFloat = .space16
-        static let sortGlyph: CGFloat = .iconXSmall
+        static let sortGlyph: CGFloat = .size12
         static let selectionIndicator: CGFloat = .size20
         static let rowShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
     }
@@ -283,7 +283,7 @@ public enum RegularTableMetrics {
                 if let icon = indicator.icon {
                     icon
                         .iconFrame(Metrics.sortGlyph)
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                         .accessibilityHidden(true)
                 }
             }
@@ -353,8 +353,8 @@ public enum RegularTableMetrics {
         ) { column, row in
             switch column {
             case .name: Text(verbatim: row.name)
-            case .place: Text(verbatim: row.place).foregroundStyle(Color.regularChromeSecondary)
-            case .size: Text(verbatim: row.size).foregroundStyle(Color.regularChromeSecondary)
+            case .place: Text(verbatim: row.place).foregroundStyle(Color.secondaryDS)
+            case .size: Text(verbatim: row.size).foregroundStyle(Color.secondaryDS)
             }
         } menu: { _ in
             Button(action: {}) { Text(verbatim: "Restore") }

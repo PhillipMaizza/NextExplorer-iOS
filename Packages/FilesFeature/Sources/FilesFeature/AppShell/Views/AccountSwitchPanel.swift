@@ -108,7 +108,7 @@ struct AccountSwitchPanel: View {
                 Button { store.send(.account(.accountPanelChanged(.accounts))) } label: {
                     HStack(spacing: .space8) {
                         IconKit.back
-                            .iconFrame(.iconXSmall)
+                            .iconFrame(.size12)
                             .accessibilityHidden(true)
                         Text(L10n.MacSettings.addAccount)
                             .type(.body2(.semibold))

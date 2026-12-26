@@ -32,7 +32,7 @@ private struct ToolbarButtonBody<Label: View>: View {
         label
             .labelStyle(.iconOnly)
             .type(.body2(.regular))
-            .regularSquare(.iconSmall)
+            .regularSquare(.size16)
             .foregroundStyle(isAccent ? Color.onAccent : Color.regularChromeText)
             .regularSquare(ControlHeight.large.points)
             .background(Circle().fill(isAccent ? Color.accent : Color.regularChromeButton))

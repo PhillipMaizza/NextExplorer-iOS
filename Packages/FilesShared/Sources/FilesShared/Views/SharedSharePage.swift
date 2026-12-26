@@ -107,7 +107,7 @@ struct SharedSharePage: View {
                         HStack(spacing: .space8) {
                             Text(facts.expiresTitle).type(.body2(.regular), style: .primaryOnSurface)
                             IconKit.error
-                                .iconFrame(.iconSmall)
+                                .iconFrame(.size16)
                                 .foregroundStyle(Color.negativeText)
                                 .accessibilityHidden(true)
                             Spacer(minLength: .space8)
@@ -151,7 +151,7 @@ struct SharedSharePage: View {
             }
         }
         .sharedSheetList()
-        .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
+        .dsDimmed(store.state.isDeleting(share))
         .disabled(store.state.isDeleting(share))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)

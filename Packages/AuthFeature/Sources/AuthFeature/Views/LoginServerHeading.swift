@@ -97,7 +97,7 @@ private extension LoginServerHeading {
                     .truncationMode(.middle)
             } icon: {
                 (isWarned ? IconKit.warning : IconKit.lock)
-                    .foregroundStyle(isWarned ? Color.attention : Color.accent)
+                    .foregroundStyle(isWarned ? Color.accentText : Color.accent)
                     .swapInPlace(isWarned)
             }
             .type(.body3(.regular), style: .secondary)

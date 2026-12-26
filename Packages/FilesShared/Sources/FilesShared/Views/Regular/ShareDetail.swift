@@ -65,7 +65,7 @@ struct ShareDetail: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
+        .dsDimmed(store.state.isDeleting(share))
         .disabled(store.state.isDeleting(share))
     }
 

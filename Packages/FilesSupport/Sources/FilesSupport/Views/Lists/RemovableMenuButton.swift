@@ -23,7 +23,7 @@ public struct RemovableMenuButton: View {
         Button(role: isRemoval ? .destructive : nil, action: action) {
             Label { titleText } icon: { iconView }
         }
-        .tint(isRemoval ? Color.red : isEnabled ? Color.primaryDS : Color.tertiaryDS)
+        .tint(isRemoval ? Color.red : isEnabled ? Color.primaryDS : Color.regularChromeDisabled)
     }
 
     @ViewBuilder

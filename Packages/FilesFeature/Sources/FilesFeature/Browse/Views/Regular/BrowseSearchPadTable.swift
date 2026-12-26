@@ -62,7 +62,7 @@
                 case .location:
                     Text(InspectorLocation.trail(parent: result.path, shareNames: shareNames))
                         .truncationMode(.head)
-                        .foregroundStyle(Color.regularChromeSecondary)
+                        .foregroundStyle(Color.secondaryDS)
                 }
             } menu: { result in
                 MacSearchHitMenu(

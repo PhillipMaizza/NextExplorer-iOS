@@ -188,7 +188,7 @@ public struct FormRowTitle: View {
     public var body: some View {
         HStack(spacing: .space12) {
             if let icon {
-                icon.iconFrame(.iconSmall)
+                icon.iconFrame(.size16)
                     .accessibilityHidden(true)
             }
             VStack(alignment: .leading, spacing: .space2) {
@@ -251,7 +251,7 @@ public struct FormSheetRow<Content: View>: View {
                 Toggle(SampleName.showHiddenFiles, isOn: .constant(true)).labelsHidden()
             }
             FormRow("Language") {
-                Text(verbatim: "System Default").foregroundStyle(Color.regularChromeSecondary)
+                Text(verbatim: "System Default").foregroundStyle(Color.secondaryDS)
             }
         }
         FormFootnote("Applies to every window.", "Changes take effect at once.")

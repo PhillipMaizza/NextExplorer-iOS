@@ -6,7 +6,7 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let audienceGlyphSize: CGFloat = .iconXSmall
+    static let audienceGlyphSize: CGFloat = .size12
     static let sharerAvatarSize: CGFloat = .size20
 }
 

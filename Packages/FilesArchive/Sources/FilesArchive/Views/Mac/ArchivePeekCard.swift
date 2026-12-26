@@ -221,8 +221,8 @@
                 ForEach(Array(names.enumerated()), id: \.offset) { index, name in
                     if index > 0 {
                         IconKit.chevronRight
-                            .font(.system(size: .iconXSmall))
-                            .foregroundStyle(Color.secondaryText)
+                            .font(.system(size: .size12))
+                            .foregroundStyle(Color.secondaryDS)
                             .accessibilityHidden(true)
                     }
                     if index == names.count - 1 {

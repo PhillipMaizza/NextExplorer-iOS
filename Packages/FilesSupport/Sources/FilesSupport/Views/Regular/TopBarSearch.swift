@@ -82,7 +82,7 @@ public struct TopBarSearch: View {
                 }
             ),
             prompt: Text(prompt).foregroundStyle(Color.tertiaryText)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
         )
         .textFieldStyle(.plain)
         .type(.body1(.regular))
@@ -143,7 +143,7 @@ public struct TopBarSearch: View {
                 onDismiss?()
             } label: {
                 IconKit.closeCircle
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
                     .frame(width: Metrics.clearSize, height: Metrics.clearSize)
                     .contentShape(Rectangle())
             }
@@ -167,7 +167,7 @@ public struct TopBarSearch: View {
             content()
             trailing
         }
-        .foregroundStyle(Color.regularChromeSecondary)
+        .foregroundStyle(Color.secondaryDS)
         .padding(.leading, .space16)
         .padding(.trailing, .space8)
         .frame(maxWidth: .infinity, minHeight: Metrics.height)

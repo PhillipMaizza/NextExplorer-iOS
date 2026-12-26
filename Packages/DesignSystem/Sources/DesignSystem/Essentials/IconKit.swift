@@ -61,6 +61,7 @@ public enum IconKit {
     public static let chevronUpDown = Image(systemName: "chevron.up.chevron.down")
     public static let externalLink = Image("externalLink", bundle: .module).renderingMode(.template)
     public static let warning = Image("warning", bundle: .module).renderingMode(.template)
+    public static let warningOutline = Image("warningOutline", bundle: .module).renderingMode(.template)
     public static let darkMode = Image("darkMode", bundle: .module).renderingMode(.template)
     public static let signOut = Image("signOut", bundle: .module).renderingMode(.template)
     public static let photo = Image("photo", bundle: .module).renderingMode(.template)

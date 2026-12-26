@@ -3,7 +3,7 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let glyphSize: CGFloat = .iconSmall
+    static let glyphSize: CGFloat = .size16
 }
 
 enum LoginButtonGlyph: CaseIterable {

@@ -104,7 +104,7 @@ extension View {
             self
             if isShown {
                 IconKit.errorFill
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.negativeText)
                     .padding(.trailing, trailing)
                     .accessibilityHidden(true)
@@ -286,7 +286,7 @@ private struct PopupLabel: View {
                 .frame(maxWidth: shouldFillWidth ? .infinity : nil, alignment: .leading)
             IconKit.chevronUpDown
                 .imageScale(.small)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .accessibilityHidden(true)
         }
         .padding(.leading, isRegularLayout ? .space16 : .space12)

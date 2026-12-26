@@ -276,7 +276,7 @@ struct StorageSettingsSection: View {
                         store.send(.storage(.removeAllDownloadsButtonTapped))
                     }
                     .disabled(store.storage.removeAllDownloadsPhase.isRunning || !store.storage.hasDownloads)
-                    .settingsDimmed(!store.storage.hasDownloads)
+                    .dsDimmed(!store.storage.hasDownloads)
                 }
                 if filter.matches(L10n.Settings.rowClearCache) {
                     DSNavigationRow(
@@ -288,7 +288,7 @@ struct StorageSettingsSection: View {
                         store.send(.storage(.clearCacheButtonTapped))
                     }
                     .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
-                    .settingsDimmed(store.storage.cacheSize <= 0)
+                    .dsDimmed(store.storage.cacheSize <= 0)
                 }
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionStorage)
@@ -339,7 +339,7 @@ struct LegalSettingsSection: View {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
-                        .frame(width: .iconXSmall, height: .iconXSmall)
+                        .frame(width: .size12, height: .size12)
                 }
             } icon: {
                 icon

@@ -101,7 +101,7 @@ struct RegularLaunchFolderRow: View {
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.accent)
-                        .frame(width: .iconSmall, height: .iconSmall)
+                        .frame(width: .size16, height: .size16)
                     Text(path.map(LaunchFolder.foldedCrumbs(of:)) ?? L10n.Settings.launchFolderTopLevel)
                         .type(.body2(.regular), style: .primaryOnSurface)
                         .lineLimit(1)

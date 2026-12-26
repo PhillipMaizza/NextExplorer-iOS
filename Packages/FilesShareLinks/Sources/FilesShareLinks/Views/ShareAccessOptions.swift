@@ -47,7 +47,7 @@
                 isOn: permissions.canDownloadVersions
             )
             .disabled(!permissions.wrappedValue.showsVersions)
-            .opacity(permissions.wrappedValue.showsVersions ? 1 : .opacityHalf)
+            .dsDimmed(!permissions.wrappedValue.showsVersions)
         }
     }
 

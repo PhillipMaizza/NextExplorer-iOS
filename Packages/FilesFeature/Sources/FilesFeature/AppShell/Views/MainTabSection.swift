@@ -11,6 +11,11 @@ struct MainTabSection: View {
     let tab: MainTabFeature.Tab
 
     var body: some View {
+        screen.tint(Color.accent)
+    }
+
+    @ViewBuilder
+    private var screen: some View {
         switch tab {
         case .browse:
             BrowseTabView(store: store.scope(state: \.browse, action: \.browse))

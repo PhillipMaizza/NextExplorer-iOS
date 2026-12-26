@@ -5,7 +5,7 @@ public struct DSChevron: View {
 
     public var body: some View {
         IconKit.chevronRight
-            .iconFrame(.iconXSmall)
+            .iconFrame(.size12)
             .foregroundStyle(Color.secondaryDS)
             .accessibilityHidden(true)
     }

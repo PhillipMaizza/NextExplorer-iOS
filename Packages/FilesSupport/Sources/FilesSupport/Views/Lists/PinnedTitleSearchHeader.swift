@@ -176,11 +176,11 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
         // tail sits just below the header edge to melt into the list gradient instead of ending
         // on a hard band. The tail's height is reserved as bottom padding, so at rest the content
         // starts below the fade and only rows scrolled up pass under it.
-        .background(Color.backgroundGradientTop.ignoresSafeArea(edges: .top))
+        .background(Color.backgroundPrimary.ignoresSafeArea(edges: .top))
         .background(alignment: .bottom) {
             if shouldFadeIntoContent {
                 LinearGradient(
-                    colors: [Color.backgroundGradientTop, Color.backgroundGradientTop.opacity(0)],
+                    colors: [Color.backgroundPrimary, Color.backgroundPrimary.opacity(0)],
                     startPoint: .top,
                     endPoint: .bottom
                 )

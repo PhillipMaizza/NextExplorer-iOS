@@ -66,7 +66,7 @@ struct RegularExcludedPathsGroups: View {
         FormGroup(environmentTitle) {
             if environmentPaths.isEmpty {
                 FormRow {
-                    Text(emptyTitle).foregroundStyle(Color.regularChromeSecondary)
+                    Text(emptyTitle).foregroundStyle(Color.secondaryDS)
                 } control: {
                     EmptyView()
                 }
@@ -101,7 +101,7 @@ struct RegularExcludedPathsGroups: View {
             Text(path)
                 .monospaced()
                 .strikethrough(!isExcluded)
-                .foregroundStyle(isExcluded ? Color.regularChromeText : .regularChromeSecondary)
+                .foregroundStyle(isExcluded ? Color.regularChromeText : .secondaryDS)
         } control: {
             if isExcluded {
                 Button(L10n.Common.remove, role: .destructive) { onToggle(path) }

@@ -21,13 +21,13 @@ public enum DSAlertIcon: Sendable {
     var image: Image {
         switch self {
         case .delete: IconKit.delete
-        case .warning: IconKit.warning
-        case .failure: IconKit.errorFill
+        case .warning: IconKit.warningOutline
+        case .failure: IconKit.error
         case .signOut: IconKit.signOut
         case .switchAccount: IconKit.people
         case .shield: IconKit.shield
         case .drive: IconKit.drive
-        case .home: IconKit.homeFill
+        case .home: IconKit.home
         case .unfavorite: IconKit.unfavorite
         case .shareLink: IconKit.link
         case .restore: IconKit.restore

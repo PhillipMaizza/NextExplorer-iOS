@@ -71,7 +71,7 @@ public struct DSCloseButton: View {
 
         var glyph: CGFloat {
             switch self {
-            case .regular: .iconXSmall
+            case .regular: .size12
             case .small: Constants.smallGlyph
             }
         }
@@ -105,7 +105,7 @@ public struct DSCloseButton: View {
                 .scaledToFit()
                 .fontWeight(size == .small ? .bold : .regular)
                 .regularSquare(size.glyph)
-                .foregroundStyle(Color.regularChromeSecondary)
+                .foregroundStyle(Color.secondaryDS)
                 .regularSquare(size.side)
                 .background(Circle().fill(Color.buttonFill))
                 .contentShape(Circle())

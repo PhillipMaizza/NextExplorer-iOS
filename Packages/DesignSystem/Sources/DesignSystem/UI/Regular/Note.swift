@@ -145,7 +145,7 @@ public struct DSNote: View {
         HStack(alignment: .noteIcon, spacing: .space8) {
             if alignment == .leading, surface != .text {
                 (icon ?? kind.icon)
-                    .iconFrame(surface == .plain ? .iconXSmall : .size14)
+                    .iconFrame(surface == .plain ? .size12 : .size14)
                     .foregroundStyle(kind.tint)
                     .alignmentGuide(.noteIcon) { $0[VerticalAlignment.center] }
                     .accessibilityHidden(true)
@@ -222,7 +222,7 @@ extension DSNote.Kind {
     var tint: Color {
         switch self {
         case .error: .negativeText
-        case .warning: .attention
+        case .warning: .accentText
         case .info: .regularTagBlue
         case .success: .positive
         }

@@ -121,7 +121,7 @@
                     if let shortcut {
                         Text(shortcut.glyphs)
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.regularChromeSecondary)
+                            .foregroundStyle(Color.secondaryDS)
                     }
                 }
                 .foregroundStyle(configuration.role.menuTextColor)
@@ -241,7 +241,7 @@
                 Spacer(minLength: .space12)
                 IconKit.chevronRight
                     .iconFrame(Metrics.chevronSize)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .foregroundStyle(Color.secondaryDS)
             }
             .foregroundStyle(Color.primaryDS)
         }

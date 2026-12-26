@@ -14,7 +14,7 @@ public struct RegularFormIconLabel: View {
             icon
                 .resizable()
                 .scaledToFit()
-                .regularSquare(.iconSmall)
+                .regularSquare(.size16)
                 .foregroundStyle(Color.primaryDS)
                 .accessibilityHidden(true)
             Text(title)
@@ -60,8 +60,8 @@ public struct RegularFormLinkRow: View {
                 destination.accessory
                     .resizable()
                     .scaledToFit()
-                    .regularSquare(.iconXSmall)
-                    .foregroundStyle(Color.regularChromeSecondary)
+                    .regularSquare(.size12)
+                    .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }
             .foregroundStyle(Color.regularChromeText)

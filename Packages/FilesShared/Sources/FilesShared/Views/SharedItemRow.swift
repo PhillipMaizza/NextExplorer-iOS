@@ -68,7 +68,6 @@ struct SharedItemRow: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(DSPressableButtonStyle())
-        .opacity(isDeleting ? SharedRowMetrics.deletingOpacity : 1)
         .disabled(isDeleting)
     }
 

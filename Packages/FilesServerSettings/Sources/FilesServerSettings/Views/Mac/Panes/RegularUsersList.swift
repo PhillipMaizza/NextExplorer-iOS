@@ -159,7 +159,7 @@ private struct RegularUserListRow: View {
                         DSChip.admin(size: .regular)
                     } else {
                         IconKit.shield
-                            .iconFrame(.iconXSmall)
+                            .iconFrame(.size12)
                             .foregroundStyle(Color.accentText)
                             .accessibilityLabel(L10n.UserManagement.badgeAdmin)
                     }

@@ -85,13 +85,13 @@
             HStack(spacing: .space12) {
                 if store.phase == .loading {
                     DSSpinner()
-                        .frame(width: .iconMedium, height: .iconMedium)
+                        .frame(width: .size24, height: .size24)
                 } else {
                     IconKit.search
                         .resizable()
                         .scaledToFit()
                         .foregroundStyle(Color.secondaryDS)
-                        .frame(width: .iconMedium, height: .iconMedium)
+                        .frame(width: .size24, height: .size24)
                         .accessibilityHidden(true)
                 }
                 TextField(

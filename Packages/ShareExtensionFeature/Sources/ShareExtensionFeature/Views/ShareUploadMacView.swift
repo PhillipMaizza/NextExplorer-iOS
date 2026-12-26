@@ -190,7 +190,7 @@
         var body: some View {
             HStack(spacing: .space8) {
                 icon
-                    .iconFrame(.iconSmall)
+                    .iconFrame(.size16)
                     .foregroundStyle(Color.accent)
                     .frame(width: Metrics.iconWidth)
                 Text(label).foregroundStyle(.secondary).fixedSize()

@@ -8,7 +8,7 @@ public enum BrowseTableMetrics {
     static let thumbnailMaxPixels: CGFloat = .size96
     static let playGlyphSize: CGFloat = 10
     static let playGlyphShadow: CGFloat = 1
-    public static let badgeSize: CGFloat = .iconXSmall
+    public static let badgeSize: CGFloat = .size12
     public static let cutRowOpacity: Double = .opacityHalf
     public static let nameColumnMinWidth: CGFloat = 220
     public static let nameColumnCompactWidth: CGFloat = 120

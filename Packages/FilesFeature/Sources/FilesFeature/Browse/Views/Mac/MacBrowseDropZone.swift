@@ -65,7 +65,7 @@
                     icon
                         .resizable()
                         .scaledToFit()
-                        .regularSquare(.iconMedium)
+                        .regularSquare(.size24)
                     Text(title)
                         .type(.body2(.semibold))
                         .multilineTextAlignment(.center)

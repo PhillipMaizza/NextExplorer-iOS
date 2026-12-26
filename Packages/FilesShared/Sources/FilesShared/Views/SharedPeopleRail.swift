@@ -14,7 +14,7 @@ private enum Constants {
     static let badgeOffset = CGSize(width: 3, height: 2)
     static let allFillOpacity: Double = 0.2
     static let compactCircleSize: CGFloat = .size40
-    static let compactIconSize: CGFloat = .iconSmall
+    static let compactIconSize: CGFloat = .size16
     static let compactItemWidth: CGFloat = .size64
     static let dimmedOpacity: Double = .opacityDim
 }

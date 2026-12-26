@@ -3,7 +3,7 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let iconSize: CGFloat = .iconSmall
+    static let iconSize: CGFloat = .size16
 }
 
 struct LoginSSOButton: View {

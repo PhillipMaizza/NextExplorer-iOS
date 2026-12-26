@@ -16,7 +16,7 @@ struct LoginOrDivider: View {
 
     private var line: some View {
         Rectangle()
-            .fill(Color.secondaryText.opacity(.opacityDim))
+            .fill(Color.secondaryDS.opacity(.opacityDim))
             .frame(height: .borderWidthHairline)
     }
 }

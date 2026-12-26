@@ -49,7 +49,7 @@ public struct FileTypeIcon: View {
     }
 
     private var tint: Color {
-        guard !isPlainText else { return .tertiaryDS }
+        guard !isPlainText else { return .tertiaryText }
         let own = Self.color(forKind: kind)
         return colorScheme == .dark ? own.mix(with: .white, by: Constants.darkLift) : own
     }
@@ -168,7 +168,7 @@ public struct FileTypeIcon: View {
         FileTypeIcon(kind: "zip")
         FileTypeIcon(kind: "pdf")
     }
-    .frame(height: .iconLarge)
+    .frame(height: .size40)
     .padding(.space16)
 }
 
@@ -198,7 +198,7 @@ public struct FileTypeIcon: View {
             FileTypeIcon(kind: kind)
         }
     }
-    .frame(height: .iconLarge)
+    .frame(height: .size40)
     .padding(.space16)
 }
 
@@ -210,7 +210,7 @@ public struct FileTypeIcon: View {
         FileTypeIcon(kind: "xyz123")
         FileTypeIcon(kind: FileItem.unknownKind)
     }
-    .frame(height: .iconLarge)
+    .frame(height: .size40)
     .padding(.space16)
 }
 
@@ -221,7 +221,7 @@ public struct FileTypeIcon: View {
         FileTypeIcon(kind: "pdf")
         FileTypeIcon(kind: "mp3")
     }
-    .frame(height: .iconLarge)
+    .frame(height: .size40)
     .padding(.space16)
     .background(Color.backgroundPrimary)
     .preferredColorScheme(.dark)
