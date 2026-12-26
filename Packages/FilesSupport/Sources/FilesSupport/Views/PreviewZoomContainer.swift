@@ -67,6 +67,13 @@ public extension View {
             proxy.scrollTo(newID, anchor: .center)
         }
     }
+
+    func scrollHighlightIntoView(_ proxy: ScrollViewProxy, id: (some Hashable)?) -> some View {
+        onChange(of: id, initial: true) { _, newID in
+            guard let newID else { return }
+            proxy.scrollTo(newID, anchor: .center)
+        }
+    }
 }
 
 /// Wraps a full screen file preview presented in a `.fullScreenCover` so its native `.zoom`

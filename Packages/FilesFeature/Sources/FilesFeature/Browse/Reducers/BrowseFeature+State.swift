@@ -167,6 +167,10 @@ extension BrowseFeature.State {
         isSearching ? searchPhase.errorMessage : nil
     }
 
+    var isTooShortHintOverResults: Bool {
+        isSearching && isSearchTermTooShort && displayedSearchResults?.isEmpty == false
+    }
+
     var isSearchTermTooShort: Bool {
         SearchTerm(searchQuery).isTooShort
     }

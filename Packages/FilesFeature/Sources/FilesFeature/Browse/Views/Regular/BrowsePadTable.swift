@@ -32,6 +32,7 @@
                 onSort: sort,
                 selectedIDs: store.isSelecting ? store.selectedItemIDs : nil,
                 inspectedID: store.infoItem?.id,
+                highlightedID: store.highlightedItemID,
                 onOpen: open
             ) { column, item in
                 Group {
@@ -104,11 +105,18 @@
 
     private struct PadTablePreview: View {
         let width: CGFloat
+        var highlightedItemID: FileItem.ID?
         @Namespace private var namespace
+
+        private var state: BrowseFeature.State {
+            var state = BrowseFeature.State.preview(items: browsePreviewItems)
+            state.highlightedItemID = highlightedItemID
+            return state
+        }
 
         var body: some View {
             BrowsePadTable(
-                store: Store(initialState: .preview(items: browsePreviewItems)) { BrowseFeature() },
+                store: Store(initialState: state) { BrowseFeature() },
                 source: BrowsePreviewSource(namespace: namespace, visibility: PreviewSourceVisibility()),
                 onOpen: { _ in },
                 fileActions: { _ in EmptyView() }
@@ -121,6 +129,10 @@
 
     #Preview("iPad table") {
         PadTablePreview(width: 1000)
+    }
+
+    #Preview("iPad table, shown from its enclosing folder") {
+        PadTablePreview(width: 1000, highlightedItemID: browsePreviewItems[1].id)
     }
 
     #Preview("iPad table, portrait, dark") {

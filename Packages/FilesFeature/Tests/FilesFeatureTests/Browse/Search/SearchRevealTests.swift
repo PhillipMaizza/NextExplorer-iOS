@@ -13,35 +13,60 @@ import TestUtils
 struct SearchRevealTests {
     private let folder = BrowseFixtures.folder(SampleName.photos)
 
-    @Test("Show in Enclosing Folder selects and scrolls to the item without opening it")
-    func selectRevealSelectsWithoutOpening() async {
+    @Test("Show in Enclosing Folder selects, scrolls to and briefly highlights the item without opening it")
+    func selectRevealSelectsAndHighlightsWithoutOpening() async {
         var state = BrowseFixtures.loadedState(items: [folder])
         state.reveal = .select(folder.id)
-        let store = BrowseFixtures.store(state)
+        let clock = TestClock()
+        let store = BrowseFixtures.store(state) { $0.continuousClock = clock }
 
         await store.send(.revealItemShown(folder.id)) {
             $0.reveal = nil
             $0.scrollTargetID = folder.id
-        }
-        await store.receive(.tableSelectionChanged([folder.id])) {
-            $0.selectedItemIDs = [folder.id]
-        }
-    }
-
-    @Test("Showing the revealed row selects it, and the scroll target clears once scrolled")
-    func revealShownSelectsAndTheScrollTargetClears() async {
-        var state = BrowseFixtures.loadedState(items: [folder])
-        state.reveal = .select(folder.id)
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.revealItemShown(folder.id)) {
-            $0.reveal = nil
-            $0.scrollTargetID = folder.id
+            $0.highlightedItemID = folder.id
         }
         await store.receive(.tableSelectionChanged([folder.id])) {
             $0.selectedItemIDs = [folder.id]
         }
         await store.send(.scrollTargetShown) { $0.scrollTargetID = nil }
+        await clock.advance(by: BrowseFeature.Constants.revealHighlightDuration)
+        await store.receive(.revealHighlightEnded) { $0.highlightedItemID = nil }
+    }
+
+    @Test("A search and a filter that would hide the item are cleared to show it")
+    func selectRevealClearsTheSearchAndFilterHidingTheItem() async {
+        let image = BrowseFixtures.file(SampleName.beachJPG)
+        var state = BrowseFixtures.loadedState(items: [folder, image])
+        state.reveal = .select(folder.id)
+        state.search.searchQuery = TestValue.report
+        state.selectedFolderCategories = [BrowseFeature.State.category(of: image)]
+        let store = BrowseFixtures.store(state) { $0.continuousClock = ImmediateClock() }
+
+        await store.send(.revealItemShown(folder.id)) {
+            $0.reveal = nil
+            $0.scrollTargetID = folder.id
+            $0.highlightedItemID = folder.id
+            $0.selectedFolderCategories = []
+        }
+        await store.receive(\.search.queryCleared) { $0.search.searchQuery = "" }
+        await store.receive(.tableSelectionChanged([folder.id])) {
+            $0.selectedItemIDs = [folder.id]
+        }
+        await store.receive(.revealHighlightEnded) { $0.highlightedItemID = nil }
+    }
+
+    @Test("Forward reopens a folder without the highlight it was left with")
+    func forwardDropsTheHighlight() {
+        var state = BrowseTabFeature.State(serverURL: BrowseTestSupport.serverURL)
+        var screen = BrowseFixtures.loadedState(SampleName.photos, items: [folder])
+        screen.highlightedItemID = folder.id
+        state.path.append(screen)
+
+        state.goBack()
+        state.goForward()
+
+        #expect(state.path.last?.directoryPath == SampleName.photos)
+        #expect(state.path.last?.highlightedItemID == nil)
     }
 
     @Test("Opening a search hit selects it, then opens it")

@@ -291,7 +291,7 @@ private struct PopupLabel: View {
         }
         .padding(.leading, isRegularLayout ? .space16 : .space12)
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
-        .frame(maxWidth: isBesideField ? Constants.besideFieldMaxWidth : nil)
+        .frame(maxWidth: isBesideField && !shouldFillWidth ? Constants.besideFieldMaxWidth : nil)
         .regularMinHeight(isBesideField ? fieldSize.height ?? .regular : .regular)
         .background(shape.fill(Color.regularField))
         .overlay(shape.strokeBorder(Color.fieldBorder, lineWidth: .borderWidthHairline))

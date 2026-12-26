@@ -159,12 +159,17 @@ struct FavoritesView: FileListModeView {
                         )
                         .padding(.bottom, isRegularLayout ? .space12 : .zero)
                     }
+                    if isRegularLayout, store.isTooShortHintOverResults {
+                        SearchTooShortHeaderNote()
+                    }
                 #endif
             }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
-                if store.isSearchTermTooShort, !store.hasNoMatchingFavorites {
+                if !SearchStatusFooter.isTooShortNoteInHeader(isRegular: isRegularLayout),
+                   store.isTooShortHintOverResults
+                {
                     SearchStatusFooter(message: SearchStatusFooter.tooShortMessage, canShowMore: false, onShowMore: {})
                         .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
                         .transition(.opacity)

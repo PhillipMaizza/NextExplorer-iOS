@@ -141,6 +141,7 @@ public struct BrowseFeature {
         /// The listing now holds the file a search sent the user to: select it, scroll to it, open it.
         case revealItemShown(FileItem.ID)
         case scrollTargetShown
+        case revealHighlightEnded
         case copySelectionButtonTapped
         case cutSelectionButtonTapped
         /// Copies the selection into its own folder; the server names the copies "Name (2)".

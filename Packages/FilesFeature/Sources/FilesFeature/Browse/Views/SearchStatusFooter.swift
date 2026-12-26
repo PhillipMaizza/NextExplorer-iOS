@@ -59,10 +59,7 @@ struct SearchStatusFooter: View {
                     )
                 } else if let message {
                     if isRegularLayout {
-                        ViewThatFits(in: .horizontal) {
-                            DSNote(message, kind: .info).fixedSize()
-                            DSNote(message, kind: .info)
-                        }
+                        HuggingNote(message: message)
                     } else {
                         DSNote(message, kind: .info)
                     }
@@ -119,9 +116,43 @@ struct SearchStatusFooter: View {
         return shortfall?.message
     }
 
+    static func isTooShortNoteInHeader(isRegular: Bool) -> Bool {
+        #if os(iOS)
+            isRegular
+        #else
+            false
+        #endif
+    }
+
     static var tooShortMessage: String {
         SearchHint.tooShort
     }
+}
+
+struct HuggingNote: View {
+    let message: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            DSNote(message, kind: .info).fixedSize()
+            DSNote(message, kind: .info)
+        }
+    }
+}
+
+struct SearchTooShortHeaderNote: View {
+    var body: some View {
+        HuggingNote(message: SearchStatusFooter.tooShortMessage)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, PaneInset.sectionHeader)
+            .padding(.bottom, .space12)
+            .transition(.opacity)
+    }
+}
+
+#Preview("Too short, under the chips") {
+    SearchTooShortHeaderNote()
+        .previewCanvasWidth(.sheet)
 }
 
 #Preview("Too short") {

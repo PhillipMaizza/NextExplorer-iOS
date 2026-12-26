@@ -106,7 +106,8 @@ extension BrowseHistoryState {
 
     /// Forward (⌘]): reopens the folder last left by going back.
     mutating func goForward() {
-        guard let screen = forwardStack.popLast() else { return }
+        guard var screen = forwardStack.popLast() else { return }
+        screen.highlightedItemID = nil
         path.append(screen)
     }
 

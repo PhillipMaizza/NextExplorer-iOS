@@ -96,6 +96,7 @@ struct BrowseListContent<Menu: View>: View {
             .backgroundGradient(bottomEdge: .faded)
             .safeAreaPadding(.bottom, bottomClearance)
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
+            .scrollHighlightIntoView(proxy, id: store.highlightedItemID)
         }
     }
 }
@@ -174,6 +175,7 @@ struct BrowseGridContent<Menu: View>: View {
             .safeAreaPadding(.bottom, bottomClearance)
             .dismissKeyboardOnTap()
             .scrollGalleryPageIntoView(proxy, id: scrollTargetID)
+            .scrollHighlightIntoView(proxy, id: store.highlightedItemID)
         }
     }
 

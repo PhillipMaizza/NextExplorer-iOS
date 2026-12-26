@@ -119,6 +119,7 @@ public enum RegularTableMetrics {
         var onMove: ((IndexSet, Int) -> Void)?
         var selectedIDs: Set<Item.ID>?
         var inspectedID: Item.ID?
+        var highlightedID: Item.ID?
         var sections: [RegularTableSection<Item>]?
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
@@ -134,6 +135,7 @@ public enum RegularTableMetrics {
             onMove: ((IndexSet, Int) -> Void)? = nil,
             selectedIDs: Set<Item.ID>? = nil,
             inspectedID: Item.ID? = nil,
+            highlightedID: Item.ID? = nil,
             sections: [RegularTableSection<Item>]? = nil,
             onOpen: @escaping (Item) -> Void,
             @ViewBuilder cell: @escaping (Column, Item) -> Cell,
@@ -148,6 +150,7 @@ public enum RegularTableMetrics {
             self.onMove = onMove
             self.selectedIDs = selectedIDs
             self.inspectedID = inspectedID
+            self.highlightedID = highlightedID
             self.sections = sections
             self.onOpen = onOpen
             self.cell = cell
@@ -164,19 +167,22 @@ public enum RegularTableMetrics {
         }
 
         public var body: some View {
-            List {
-                if let sections {
-                    ForEach(sections) { section in
-                        Section {
-                            rows(section.items)
-                        } header: {
-                            section.header
-                                .padding(.horizontal, Metrics.rowInset)
+            ScrollViewReader { proxy in
+                List {
+                    if let sections {
+                        ForEach(sections) { section in
+                            Section {
+                                rows(section.items)
+                            } header: {
+                                section.header
+                                    .padding(.horizontal, Metrics.rowInset)
+                            }
                         }
+                    } else {
+                        rows(items)
                     }
-                } else {
-                    rows(items)
                 }
+                .scrollHighlightIntoView(proxy, id: highlightedID)
             }
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
@@ -213,7 +219,10 @@ public enum RegularTableMetrics {
                     .padding(.horizontal, Metrics.rowInset)
                     .contentShape(Metrics.rowShape)
                 }
-                .buttonStyle(RegularTableRowStyle(isInspected: item.id == inspectedID))
+                .buttonStyle(RegularTableRowStyle(
+                    isInspected: item.id == inspectedID,
+                    isHighlighted: item.id == highlightedID
+                ))
                 .contextMenu { menu(item).labelStyle(.titleAndIcon) }
                 .swipeActions(edge: .trailing) { swipeActions(item) }
                 .listRowInsets(EdgeInsets())
@@ -293,6 +302,7 @@ public enum RegularTableMetrics {
 
     private struct RegularTableRowStyle: ButtonStyle {
         let isInspected: Bool
+        let isHighlighted: Bool
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
@@ -301,6 +311,9 @@ public enum RegularTableMetrics {
         }
 
         private func fill(isPressed: Bool) -> Color {
+            if isHighlighted {
+                return .accent.opacity(.opacityWash)
+            }
             if isInspected {
                 return .regularSelection
             }
