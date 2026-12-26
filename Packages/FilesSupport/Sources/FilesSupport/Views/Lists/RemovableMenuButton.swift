@@ -17,12 +17,13 @@ public struct RemovableMenuButton: View {
     let icon: Image
     let isRemoval: Bool
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     public var body: some View {
         Button(role: isRemoval ? .destructive : nil, action: action) {
             Label { titleText } icon: { iconView }
         }
-        .tint(isRemoval ? Color.red : Color.primaryDS)
+        .tint(isRemoval ? Color.red : isEnabled ? Color.primaryDS : Color.tertiaryDS)
     }
 
     @ViewBuilder

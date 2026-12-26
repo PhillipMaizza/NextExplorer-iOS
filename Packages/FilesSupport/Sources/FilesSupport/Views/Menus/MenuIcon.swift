@@ -77,6 +77,7 @@ public struct MenuAction: View {
     let subtitle: String?
     let icon: Image
     let action: () -> Void
+    @Environment(\.isEnabled) private var isEnabled
 
     public init(_ title: String, subtitle: String? = nil, _ icon: Image, action: @escaping () -> Void) {
         self.title = title
@@ -95,6 +96,6 @@ public struct MenuAction: View {
                 Label { Text(title) } icon: { icon }
             }
         }
-        .tint(.primaryDS)
+        .tint(isEnabled ? .primaryDS : .tertiaryDS)
     }
 }
