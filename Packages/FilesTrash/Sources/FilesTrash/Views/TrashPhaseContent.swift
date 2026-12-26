@@ -12,18 +12,19 @@ enum TrashSkeleton {
 
 private struct TrashedItemsSkeleton: View {
     private static let entries = [
-        (8, 24, 6), (12, 20, 11), (7, 26, 8), (14, 22, 5), (10, 19, 12), (6, 25, 7), (11, 21, 9), (9, 23, 10),
+        (8, 30, 8), (12, 25, 17), (7, 31, 9), (14, 28, 12), (10, 24, 18), (6, 29, 7), (11, 26, 15), (9, 31, 10),
     ].map { name, firstLine, secondLine in
         SkeletonEntry(
             name: SkeletonEntry.text(name),
-            subtitle: [firstLine, secondLine].map(SkeletonEntry.text).joined(separator: "\n")
+            subtitle: SkeletonEntry.text(firstLine),
+            secondLine: SkeletonEntry.text(secondLine)
         )
     }
 
     var body: some View {
         DSGroupedList {
             Section {
-                SkeletonFileRows(entries: Self.entries, shouldWrapText: true)
+                SkeletonFileRows(entries: Self.entries)
             }
         }
         .listStyle(.insetGrouped)

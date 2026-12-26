@@ -3,17 +3,20 @@ import Localization
 import SwiftUI
 
 public struct SkeletonEntry: Hashable, Sendable {
-    public init(name: String, isDirectory: Bool = false, subtitle: String? = nil) {
+    public init(name: String, isDirectory: Bool = false, subtitle: String? = nil, secondLine: String? = nil) {
         self.name = name
 
         self.isDirectory = isDirectory
 
         self.subtitle = subtitle
+
+        self.secondLine = secondLine
     }
 
     let name: String
     var isDirectory = false
     var subtitle: String?
+    var secondLine: String?
 
     public static func text(_ count: Int) -> String {
         String(repeating: "M", count: count)
@@ -24,13 +27,11 @@ public struct SkeletonEntry: Hashable, Sendable {
 /// scroll container, which fights the navigation bar's large title. The shine is suppressed under
 /// Reduce Motion.
 public struct SkeletonFileRows: View {
-    public init(entries: [SkeletonEntry], shouldWrapText: Bool = false) {
+    public init(entries: [SkeletonEntry]) {
         self.entries = entries
-        self.shouldWrapText = shouldWrapText
     }
 
     let entries: [SkeletonEntry]
-    let shouldWrapText: Bool
 
     public var body: some View {
         ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
@@ -38,8 +39,8 @@ public struct SkeletonFileRows: View {
                 name: entry.name,
                 isDirectory: entry.isDirectory,
                 subtitle: entry.subtitle,
-                kind: entry.isDirectory ? nil : "",
-                shouldWrapText: shouldWrapText
+                lineLabel: entry.secondLine,
+                kind: entry.isDirectory ? nil : ""
             )
             .redacted(reason: .placeholder)
             .shimmering()
