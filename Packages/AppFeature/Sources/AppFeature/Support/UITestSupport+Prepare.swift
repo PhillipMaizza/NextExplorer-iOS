@@ -8,6 +8,7 @@ import FilesSupport
     import FilesClient
     import Foundation
     import Keychain
+    import NetworkClient
     import SwiftUI
     #if os(iOS)
         import UIKit
@@ -71,6 +72,15 @@ import FilesSupport
             }
             if environment[UITestLaunchKey.offlineLaunch.rawValue] == UITestLaunchKey.on {
                 startOffline(&dependencies)
+            }
+            if environment[UITestLaunchKey.noConnection.rawValue] == UITestLaunchKey.on {
+                dependencies.connectivity.isOnline = { false }
+                dependencies.connectivity.events = {
+                    AsyncStream { continuation in
+                        continuation.yield(false)
+                        continuation.finish()
+                    }
+                }
             }
         }
     }

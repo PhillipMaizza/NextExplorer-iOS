@@ -167,7 +167,7 @@
                 VStack(alignment: .leading, spacing: Constants.textSpacing) {
                     Text(row.name)
                         .type(.body2(.semibold), style: .primaryOnSurface)
-                        .lineLimit(isRegularLayout ? 2 : 1)
+                        .lineLimit(isRegularLayout ? 2 : 3)
                         .truncationMode(.middle)
                     subtitle(row)
                 }

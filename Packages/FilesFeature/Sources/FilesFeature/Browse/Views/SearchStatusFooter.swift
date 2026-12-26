@@ -18,6 +18,10 @@ struct SearchStatusFooter: View {
     /// Set when the search could not answer: asks again.
     var onRetry: (() -> Void)?
 
+    #if os(iOS)
+        @Environment(\.isRegularLayout) private var isRegularLayout
+    #endif
+
     var body: some View {
         #if os(macOS)
             HStack(spacing: .space8) {
@@ -54,7 +58,14 @@ struct SearchStatusFooter: View {
                         action: onRetry
                     )
                 } else if let message {
-                    DSNote(message, kind: .info)
+                    if isRegularLayout {
+                        ViewThatFits(in: .horizontal) {
+                            DSNote(message, kind: .info).fixedSize()
+                            DSNote(message, kind: .info)
+                        }
+                    } else {
+                        DSNote(message, kind: .info)
+                    }
                 }
                 if canShowMore {
                     GuideButton(L10n.Browse.searchShowMore, role: .secondary, action: onShowMore)
@@ -63,7 +74,8 @@ struct SearchStatusFooter: View {
                     searchEverywhereCard(action: onSearchEverywhere)
                 }
             }
-            .padding(.horizontal, .space16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, isRegularLayout ? .space8 : .space16)
             .padding(.vertical, .space12)
         #endif
     }

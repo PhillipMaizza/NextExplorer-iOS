@@ -114,7 +114,7 @@ public struct ListingFailedGuide: View {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
             #if os(iOS)
                 .overlay(alignment: .topTrailing) {
-                    if !isCard {
+                    if !isCard, variant != .unreachable {
                         statusChip
                     }
                 }

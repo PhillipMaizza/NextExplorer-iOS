@@ -47,7 +47,7 @@ struct FileInfoDetails: View {
             switch layout {
             case .facts:
                 facts
-                if metadata.directory == nil {
+                if metadata.directory == nil, !isLocationInGrid {
                     card { row(L10n.FileInfo.rowLocation, location) }
                 }
             case .phone:
@@ -201,7 +201,14 @@ struct FileInfoDetails: View {
             fact(L10n.FileInfo.rowKind, kindTitle(for: metadata))
             fact(sizeOrLocation.0, sizeOrLocation.1)
             ForEach(metadata.knownDates, id: \.title) { fact($0.title, formatted($0.date)) }
+            if isLocationInGrid {
+                fact(L10n.FileInfo.rowLocation, location)
+            }
         }
+    }
+
+    private var isLocationInGrid: Bool {
+        metadata.directory == nil && !metadata.knownDates.count.isMultiple(of: 2)
     }
 
     private func fact(_ label: String, _ value: String) -> some View {

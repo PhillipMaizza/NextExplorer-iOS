@@ -17,6 +17,7 @@
         let onPreview: (LocalDownload) -> Void
         var zoom: PreviewZoomContext?
 
+        @Environment(\.deviceNetwork) private var network
         @State private var width = CGFloat.infinity
 
         private var columns: [RegularTableColumn<OfflineColumn>] {
@@ -52,11 +53,20 @@
                     matchedSource: matchedSource(for: row)
                 )
             } menu: { row in
+                if let root = row.pinned?.root, !root.isDirectory {
+                    MenuAction(L10n.Common.share, MenuIcon.systemShare.image) {
+                        store.send(.shareButtonTapped(pinnedPaths: [root.path], saved: []))
+                    }
+                }
                 Button { store.send(.tableSelectionChanged([row.id])) } label: {
                     Label { Text(L10n.Browse.actionGetInfo) } icon: { MenuIcon.getInfo.image }
                 }
                 switch row {
                 case let .pinned(usage):
+                    MenuAction(L10n.Browse.showInEnclosingFolder, MenuIcon.openLocation.image) {
+                        store.send(.enclosingFolderButtonTapped(usage.root))
+                    }
+                    .disabled(network == .disconnected)
                     if !usage.root.isDirectory {
                         Button { store.send(.pinnedRename(.renameButtonTapped(usage.root))) } label: {
                             Label { Text(L10n.Browse.actionRename) } icon: { MenuIcon.rename.image }

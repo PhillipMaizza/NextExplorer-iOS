@@ -76,11 +76,4 @@ extension ActivityEvent {
     var timeLine: String? {
         date?.formatted(date: .omitted, time: .shortened)
     }
-
-    var timeColumnLine: String {
-        guard let date, let timeLine else { return "" }
-        return Calendar.current.isDateInToday(date)
-            ? timeLine
-            : date.formatted(Date.FormatStyle.dateTime.day().month(.abbreviated).hour().minute())
-    }
 }

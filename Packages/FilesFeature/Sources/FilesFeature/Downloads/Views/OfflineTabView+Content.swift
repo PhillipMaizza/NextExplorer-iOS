@@ -125,6 +125,7 @@ extension OfflineTabView {
                 ? { store.send(.shareButtonTapped(pinnedPaths: [$0.path], saved: [])) }
                 : nil,
             onInfo: { store.send(.info(.infoButtonTapped($0))) },
+            onShowInFolder: { store.send(.enclosingFolderButtonTapped($0)) },
             onRename: { store.send(.pinnedRename(.renameButtonTapped($0))) },
             launchFolder: pinnedLaunchFolder,
             onRemove: { offlineStore.send(.removeButtonTapped(path: $0), animation: DSMotion.listDiff) }

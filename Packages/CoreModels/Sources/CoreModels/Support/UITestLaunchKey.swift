@@ -11,6 +11,7 @@ public enum UITestLaunchKey: String, CaseIterable, Sendable {
     case searchOffline = "UITEST_SEARCH_OFFLINE"
     case offlineSeed = "UITEST_OFFLINE_SEED"
     case offlineLaunch = "UITEST_OFFLINE_LAUNCH"
+    case noConnection = "UITEST_NO_CONNECTION"
     /// A comma list of `UITestArea`s whose routes fail, as a server error would.
     case failingAreas = "UITEST_FAIL"
     case failure = "UITEST_FAILURE"

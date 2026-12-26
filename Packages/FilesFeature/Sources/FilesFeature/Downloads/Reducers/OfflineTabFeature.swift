@@ -135,6 +135,7 @@ public struct OfflineTabFeature {
         case bulkDeleteResponse([LocalDownload.ID])
         case pinnedItemButtonTapped(OfflinePinnedRoot)
         case pinnedLaunchFolderToggleButtonTapped(OfflinePinnedRoot)
+        case enclosingFolderButtonTapped(OfflinePinnedRoot)
         case openFolderButtonTapped(path: String)
         /// A pinned file row was tapped: it opens from its kept copy, with or without a connection.
         case pinnedFileButtonTapped(path: String)
@@ -153,6 +154,7 @@ public struct OfflineTabFeature {
             case favoritesChanged
             case launchFolderToggleRequested(path: String)
             case launchFolderInfoRequested
+            case showInEnclosingFolder(path: String)
             case goToSharedTab
         }
     }

@@ -116,6 +116,9 @@ extension MainTabFeature {
              let .browse(.delegate(.openOutsideShare(path, title))):
             return Self.open(path, title: title, in: &state)
 
+        case let .downloads(.delegate(.showInEnclosingFolder(path))):
+            return Self.showInEnclosingFolder(path, in: &state)
+
         case .browse(.delegate(.launchFolderInfoRequested)),
              .sharedBrowse(.delegate(.launchFolderInfoRequested)),
              .favorites(.delegate(.launchFolderInfoRequested)),

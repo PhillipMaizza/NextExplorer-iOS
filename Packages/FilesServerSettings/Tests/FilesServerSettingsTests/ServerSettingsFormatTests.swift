@@ -76,13 +76,12 @@ struct ServerSettingsFormatTests {
     }
 
     @Test func anEventWithoutATimestampHasNoTimeLine() {
-        #expect(ActivityEvent(id: "e1", at: "never", action: "login").timeColumnLine.isEmpty)
+        #expect(ActivityEvent(id: "e1", at: "never", action: "login").timeLine == nil)
     }
 
-    @Test func anOlderEventTimeLineNamesTheDay() throws {
+    @Test func anEventTimeLineIsItsTimeAsTheGroupNamesTheDay() throws {
         let event = ActivityEvent(id: "e1", at: TestValue.iso, action: "login")
         let date = try #require(event.date)
-        #expect(event.timeColumnLine == date
-            .formatted(Date.FormatStyle.dateTime.day().month(.abbreviated).hour().minute()))
+        #expect(event.timeLine == date.formatted(date: .omitted, time: .shortened))
     }
 }

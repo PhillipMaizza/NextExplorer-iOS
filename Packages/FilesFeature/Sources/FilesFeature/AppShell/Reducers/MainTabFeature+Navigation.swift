@@ -32,6 +32,23 @@ extension MainTabFeature {
         return .send(.sharedBrowse(.directoryOpenRequested(path: path, title: title)))
     }
 
+    static func showInEnclosingFolder(_ path: String, in state: inout State) -> Effect<Action> {
+        let shareRoot = PersonalSpace.receivedShareRoot(of: path)
+        guard path != shareRoot else { return .send(.sharedWithMeRequested) }
+        let folder = (path as NSString).deletingLastPathComponent
+        let reveal = BrowseTabFeature.Action.itemRevealRequested(
+            folder: folder,
+            title: PersonalSpace.folderTitle(folder),
+            itemID: path
+        )
+        guard shareRoot != nil else {
+            state.selectedTab = .browse
+            return .send(.browse(reveal))
+        }
+        state.selectedTab = .shared
+        return .send(.sharedBrowse(reveal))
+    }
+
     static let recentFoldersLimit = 10
 
     static func goToFolderPath(_ rawPath: String) -> String? {

@@ -219,6 +219,9 @@ extension OfflineTabFeature {
         case let .pinnedLaunchFolderToggleButtonTapped(root):
             return .send(.delegate(.launchFolderToggleRequested(path: root.path)))
 
+        case let .enclosingFolderButtonTapped(root):
+            return .send(.delegate(.showInEnclosingFolder(path: root.path)))
+
         case let .openFolderButtonTapped(path):
             let name = (path as NSString).lastPathComponent
             return .send(.stack(.folderJumped(path: path, title: name.isEmpty ? path : name)))
