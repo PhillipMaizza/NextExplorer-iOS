@@ -26,6 +26,7 @@ let package = Package(
             name: "FilesTransfers",
             dependencies: [
                 "SampleData",
+                .product(name: "NXTFoundation", package: "NXTUtils"),
                 .product(name: "NXTSwiftUI", package: "NXTUtils"),
                 "CoreModels",
                 "DesignSystem",

@@ -4,6 +4,7 @@ import FilesSettings
 import FilesSupport
 import Foundation
 import NetworkClient
+import NXTFoundation
 
 /// A download with a chosen place: on the Mac where the user put it in Finder, on iPhone and iPad
 /// the Save to Files panel or the share sheet. It runs in the app wide download queue, so it keeps
@@ -33,14 +34,18 @@ public struct DownloadSaveRequest: Equatable, Sendable {
 
 #if os(macOS)
     extension MacDownloadSaving {
-        /// Where `item` lands for `target`. A server name is untrusted, so only its last
-        /// component is used inside a picked folder.
-        static func destination(for item: FileItem, target: DownloadSaveRequest.Target) -> URL {
-            switch target {
+        /// Puts `source` where `target` says and returns where it landed. A server name is untrusted,
+        /// so only its last component is used inside a picked folder.
+        private static func place(_ source: URL, for request: DownloadSaveRequest) throws -> URL {
+            switch request.target {
             case let .replacing(url):
-                url
+                try move(source, to: url)
+                return url
             case let .into(folder):
-                uniqueDestination(in: folder, fileName: SafeFileName.component(item.name))
+                let fileName = SafeFileName.component(request.item.name)
+                return try FileManager.default.placeAtFreeName({ uniqueDestination(in: folder, fileName: fileName) }) {
+                    try FileManager.default.moveItem(at: source, to: $0)
+                }
             }
         }
 
@@ -56,19 +61,16 @@ public struct DownloadSaveRequest: Equatable, Sendable {
             onProgress: @escaping @Sendable (TransferProgress) -> Void
         ) async throws -> URL {
             let item = request.item
-            let destination = destination(for: item, target: request.target)
             guard request.archiveOf.isEmpty, item.isDirectory else {
                 let temporary = try await request.archiveOf.isEmpty
                     ? filesClient.downloadItem(serverURL, item, onProgress)
                     : filesClient.downloadArchive(serverURL, request.archiveOf, item.path, onProgress)
                 defer { try? FileManager.default.removeItem(at: temporary) }
                 try Task.checkCancellation()
-                try local { try move(temporary, to: destination) }
-                return destination
+                return try local { try place(temporary, for: request) }
             }
             return try await saveFolder(
-                item,
-                to: destination,
+                request,
                 serverURL: serverURL,
                 filesClient: filesClient,
                 onProgress: onProgress
@@ -76,12 +78,12 @@ public struct DownloadSaveRequest: Equatable, Sendable {
         }
 
         private static func saveFolder(
-            _ item: FileItem,
-            to destination: URL,
+            _ request: DownloadSaveRequest,
             serverURL: URL,
             filesClient: FilesClient,
             onProgress: @escaping @Sendable (TransferProgress) -> Void
         ) async throws -> URL {
+            let item = request.item
             // Strict: a subfolder that can't be listed fails the save instead of leaving it out.
             let files = try await OfflineDownloadsFeature.enumerate(
                 roots: [item], serverURL: serverURL, filesClient: filesClient, skipsUnreadableFolders: false
@@ -122,15 +124,14 @@ public struct DownloadSaveRequest: Equatable, Sendable {
                 onProgress(TransferProgress(receivedBytes: completedBytes, expectedBytes: expectedBytes))
             }
             try Task.checkCancellation()
-            try local { try move(staging, to: destination) }
-            return destination
+            return try local { try place(staging, for: request) }
         }
 
         /// A disk failure (full, no permission) reads as a local problem, the way the iOS
         /// Downloads tab reports one, never as a network error.
-        private static func local(_ work: () throws -> Void) throws {
+        private static func local<Value>(_ work: () throws -> Value) throws -> Value {
             do {
-                try work()
+                return try work()
             } catch {
                 throw FilesClientError.decoding(error.localizedDescription)
             }

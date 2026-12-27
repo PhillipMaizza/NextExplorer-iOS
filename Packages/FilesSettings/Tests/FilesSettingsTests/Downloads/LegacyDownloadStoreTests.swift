@@ -262,6 +262,24 @@ struct LegacyDownloadStoreTests {
         #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
     }
 
+    @Test("A file that cannot be moved stays where it was, and moves on the next run")
+    func aFileThatCannotBeMovedStays() throws {
+        let sandbox = Sandbox()
+        defer { sandbox.cleanUp() }
+        let file = try sandbox.sharedFile(SampleName.reportPDF, in: sandbox.documents, folder: Constants.scopeA)
+        try Data().write(to: sandbox.privateRoot)
+
+        sandbox.store.moveSharedFilesToPrivateStorage()
+
+        #expect(try String(contentsOf: file, encoding: .utf8) == TestValue.hello)
+
+        try FileManager.default.removeItem(at: sandbox.privateRoot)
+        sandbox.store.moveSharedFilesToPrivateStorage()
+
+        #expect(try sandbox.store.list(Constants.scopeA).map(\.fileName) == [SampleName.reportPDF])
+        #expect(!sandbox.exists(sandbox.documents))
+    }
+
     // MARK: Removal with the account
 
     @Test("Removing an account removes its files and only its files")

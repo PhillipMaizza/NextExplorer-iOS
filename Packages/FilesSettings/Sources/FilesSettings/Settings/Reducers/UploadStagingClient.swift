@@ -46,6 +46,24 @@ public enum UploadStagingLocation {
         return files
     }
 
+    public static func stageRecording(_ movieURL: URL, at date: Date) -> URL? {
+        let ext = movieURL.pathExtension.isEmpty ? "mov" : movieURL.pathExtension
+        return stage("Video_\(Int(date.timeIntervalSince1970)).\(ext)") {
+            try FileManager.default.moveItem(at: movieURL, to: $0)
+        }
+    }
+
+    public static func stagePhoto(_ data: Data, at date: Date) -> URL? {
+        stage("Photo_\(Int(date.timeIntervalSince1970)).jpg") { try data.write(to: $0, options: .withoutOverwriting) }
+    }
+
+    private static func stage(_ fileName: String, place: (URL) throws -> Void) -> URL? {
+        let directory = directory
+        return try? FileManager.default.placeAtFreeName({
+            SavedEarlierDisk.availableDestination(in: directory, fileName: fileName)
+        }, place: place)
+    }
+
     /// Removes every entry of `directories` last modified before `cutoff`.
     static func sweepStale(in directories: [URL], olderThan cutoff: Date) {
         for directory in directories {

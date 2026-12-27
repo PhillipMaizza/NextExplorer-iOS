@@ -154,39 +154,51 @@ struct SavedEarlierDisk: Sendable {
     func moveSharedFilesToPrivateStorage() {
         let fileManager = FileManager.default
         for sharedRoot in sharedRoots where fileManager.fileExists(atPath: sharedRoot.path) {
-            let entries = (try? fileManager.contentsOfDirectory(
+            guard let entries = try? fileManager.contentsOfDirectory(
                 at: sharedRoot,
                 includingPropertiesForKeys: [.isDirectoryKey],
                 options: []
-            )) ?? []
+            ) else { continue }
+            var hasLeftovers = false
             for entry in entries {
                 let isDirectory = (try? entry.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
                 // An account's folder is named by its scope; anything else has no known owner.
                 if isDirectory, Self.isScope(entry.lastPathComponent),
-                   let folder = folder(for: entry.lastPathComponent)
+                   let folder = folder(for: entry.lastPathComponent),
+                   !moveFiles(from: entry, into: folder)
                 {
-                    moveFiles(from: entry, into: folder)
+                    hasLeftovers = true
+                } else {
+                    entry.removeQuietly()
                 }
-                try? fileManager.removeItem(at: entry)
             }
-            try? fileManager.removeItem(at: sharedRoot)
+            if !hasLeftovers {
+                sharedRoot.removeQuietly()
+            }
         }
     }
 
-    private func moveFiles(from source: URL, into folder: URL) {
+    private func moveFiles(from source: URL, into folder: URL) -> Bool {
         let fileManager = FileManager.default
-        let files = (try? fileManager.contentsOfDirectory(
+        guard fileManager.fileExists(atPath: source.path) else { return true }
+        guard let entries = try? fileManager.contentsOfDirectory(
             at: source,
             includingPropertiesForKeys: [.isRegularFileKey],
             options: [.skipsHiddenFiles]
-        )) ?? []
-        guard !files.isEmpty, (try? createPrivateFolder(folder)) != nil else { return }
-        for file in files where (try? file.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true {
-            try? fileManager.moveItem(
-                at: file,
-                to: Self.availableDestination(in: folder, fileName: file.lastPathComponent)
-            )
+        ) else { return false }
+        let files = entries.filter {
+            (try? $0.resourceValues(forKeys: [.isRegularFileKey]))?.isRegularFile == true
         }
+        guard !files.isEmpty else { return true }
+        guard (try? createPrivateFolder(folder)) != nil else { return false }
+        for file in files {
+            _ = try? fileManager.placeAtFreeName {
+                Self.availableDestination(in: folder, fileName: file.lastPathComponent)
+            } place: {
+                try fileManager.moveItem(at: file, to: $0)
+            }
+        }
+        return !files.contains { fileManager.fileExists(atPath: $0.path) }
     }
 
     /// `DownloadAccountScope.identifier`: 32 lowercase hex characters.
