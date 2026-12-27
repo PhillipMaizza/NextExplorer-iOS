@@ -211,6 +211,10 @@ public extension LoginFormFeature {
             submitPhase == .success || secondFactor.phase == .success
         }
 
+        var isSigningIn: Bool {
+            submitPhase == .submitting || oidcPhase != .idle || secondFactor.phase == .submitting || hasSignedIn
+        }
+
         var showsMissingPortHint: Bool {
             guard scheme == .http else { return false }
             let trimmed = host.trimmed
