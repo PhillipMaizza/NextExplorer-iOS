@@ -68,6 +68,7 @@ public struct AppFeature {
         var splashPhase = SplashPhase.covering
         @Shared(.appStorage(AppStorageKeys.hasSeenSplash)) var hasSeenSplash = false
         var leftAt: Date?
+        var unsavedLocks: Set<String> = []
         var expiredAccounts: [AccountSummary] = []
         var returnAccountID: String?
 
@@ -140,6 +141,7 @@ public struct AppFeature {
         case appReturned
         case lockShown(AccountSummary)
         case accountsLocked([SessionCredentials])
+        case lockFailed(Set<String>)
         case lockedAccountSignedOut(SessionCredentials?)
         case destination(Destination.Action)
     }
@@ -189,20 +191,9 @@ public struct AppFeature {
         Reduce { state, action in
             switch action {
             case .onAppear:
-                let authClient = authClient
-                let localDownloadStore = localDownloadStore
-                let accountCacheWipe = accountCacheWipe
                 let observers = backgroundObservers
                 return .merge(
-                    .run { send in
-                        let locked = await (try? authClient.lockSessions { $0.requireSignIn != nil }) ?? []
-                        let credentials = await authClient.restoreSession().map { restored in
-                            restored.requireSignIn == nil ? restored : restored.locked
-                        }
-                        let scope = credentials.flatMap { localDownloadStore.ownerScope($0.accountID) }
-                        await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
-                        await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
-                    },
+                    lockAndRestore,
                     .run { _ in await observers.tipTransactions() }
                         .cancellable(id: ObserverID.tipTransactions, cancelInFlight: true),
                     .run { send in
@@ -322,7 +313,7 @@ public struct AppFeature {
                     refreshAccounts
                 )
 
-            case .appLeft, .appReturned, .lockShown, .accountsLocked, .lockedAccountSignedOut,
+            case .appLeft, .appReturned, .lockShown, .accountsLocked, .lockFailed, .lockedAccountSignedOut,
                  .destination(.locked(.delegate)):
                 return reduceLock(into: &state, action: action)
 
@@ -387,9 +378,12 @@ public struct AppFeature {
         .ifLet(\.$tipJar, action: \.tipJar) {
             TipJarFeature()
         }
-        .onChange(of: \.currentAccountID) { leftAccountID, _ in
-            Reduce { _, _ in
-                leftAccountID.map { .cancel(id: AccountWork(accountID: $0)) } ?? .none
+        .onChange(of: \.currentAccountID) { leftAccountID, openedAccountID in
+            Reduce { state, _ in
+                if let openedAccountID {
+                    state.unsavedLocks.remove(openedAccountID)
+                }
+                return leftAccountID.map { .cancel(id: AccountWork(accountID: $0)) } ?? .none
             }
         }
 
