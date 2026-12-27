@@ -18,7 +18,7 @@ extension OfflineDownloadsRunTests {
         state.pendingPinPaths = ["New"]
         let run = makeRun(state, offline: offline, browse: { [self] path in listing([], path: path) })
 
-        await run.store.send(.insufficientSpace).finish()
+        await run.store.send(.insufficientSpace(newPins: ["New"])).finish()
 
         #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
         #expect(run.store.state.pendingPinPaths.isEmpty)

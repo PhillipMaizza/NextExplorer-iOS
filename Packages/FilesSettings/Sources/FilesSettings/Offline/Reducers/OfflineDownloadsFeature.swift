@@ -50,7 +50,7 @@ public struct OfflineDownloadsFeature {
         /// downloaded yet and the next sync will pick them up.
         case waitingForNetwork
         case failed(String)
-        case insufficientSpace
+        case insufficientSpace(newPins: Set<String>)
         case cancelButtonTapped
         /// Closes a failed run's pill without rolling anything back.
         case dismissStatusButtonTapped

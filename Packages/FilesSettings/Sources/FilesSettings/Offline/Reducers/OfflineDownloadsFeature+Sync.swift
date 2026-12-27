@@ -10,11 +10,20 @@ extension OfflineDownloadsFeature {
     func syncPinnedRoots(
         state: inout State,
         shouldAnnounceWhenNothingPending: Bool,
-        limitedTo rootPaths: Set<String>? = nil
+        limitedTo rootPaths: Set<String>? = nil,
+        newPins: Set<String> = []
     ) -> Effect<Action> {
         let offlineFileStore = offlineFileStore.pinned(to: state.scope)
         let roots = offlineFileStore.pinnedRoots()
-        guard !roots.isEmpty else { return .run { _ in offlineFileStore.reconcile() } }
+        guard !roots.isEmpty else {
+            return .run { send in
+                offlineFileStore.reconcile()
+                if shouldAnnounceWhenNothingPending {
+                    await send(.autoSyncFailed)
+                }
+            }
+            .cancellable(id: CancelID(scope: state.scope), cancelInFlight: true)
+        }
         let walkedRoots = rootPaths.map { paths in roots.filter { paths.contains($0.path) } } ?? roots
         let isFullSync = rootPaths == nil
         let rootItems = walkedRoots.map { Self.fileItem(from: $0) }
@@ -32,7 +41,8 @@ extension OfflineDownloadsFeature {
             filesClient: filesClient,
             deviceStorage: deviceStorage,
             now: now,
-            offlineFileStore: offlineFileStore
+            offlineFileStore: offlineFileStore,
+            newPins: newPins
         )
         return .run { send in
             try await CacheAccountScope.withPinned(scope) {
@@ -55,6 +65,7 @@ extension OfflineDownloadsFeature {
         let deviceStorage: DeviceStorageClient
         let now: Date
         let offlineFileStore: OfflineFileStore
+        let newPins: Set<String>
 
         func run(send: Send<Action>) async throws {
             let walk = try await OfflineDownloadsFeature.walk(
@@ -78,7 +89,7 @@ extension OfflineDownloadsFeature {
                 return
             }
             guard OfflineDownloadsFeature.fits(pending, freeBytes: deviceStorage.freeBytes()) else {
-                await send(.failed(L10n.Offline.selectionInsufficientSpace))
+                await send(.insufficientSpace(newPins: newPins))
                 return
             }
             await download(pending, send: send)

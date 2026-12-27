@@ -5,6 +5,7 @@ import FilesClient
 import FilesSettingsTestSupport
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import NetworkClient
 import Testing
 import TestUtils
@@ -210,5 +211,114 @@ struct OfflineDownloadsUnpinTests: OfflineDownloadsTestSupport {
         let adding = [OfflinePinnedRoot(path: Constants.rootA, isDirectory: true)]
 
         #expect(OfflineDownloadsFeature.mergedRoots(existing: existing, adding: adding) == adding)
+    }
+
+    @Test("Taking the only folder off while it downloads ends the run and forgets the interruption")
+    func unpinningTheOnlyRootWhileItDownloadsEndsTheRun() async {
+        let gate = AsyncGate()
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let offline = OfflineFileStore.inMemory()
+        let run = makeRun(
+            offline: offline,
+            browse: { [self] path in listing([file(TestFile.aText, path: path)], path: path) },
+            download: { _ in
+                startedContinuation.yield()
+                try await gate.wait()
+                return URL(fileURLWithPath: "/")
+            },
+            configure: { [self] in $0.connectivity = online }
+        )
+
+        let task = run.store.send(.startDownload([folder(Constants.rootA)]))
+        var iterator = started.makeAsyncIterator()
+        _ = await iterator.next()
+        await run.store.send(.unpinButtonTapped(path: Constants.rootA)).finish()
+        await task.finish()
+
+        #expect(offline.pinnedRoots().isEmpty)
+        #expect(run.phase == .idle)
+        #expect(!offline.wasInterrupted())
+    }
+
+    @Test("Retrying after the only folder did not fit ends the run instead of preparing for good")
+    func retryingWithNothingPinnedEndsTheRun() async {
+        let run = makeRun(
+            browse: { [self] path in listing([file(TestFile.aText, path: path)], path: path) },
+            configure: { [self] in
+                $0.connectivity = online
+                $0.deviceStorage.freeBytes = { 0 }
+            }
+        )
+
+        await run.store.send(.startDownload([folder(Constants.rootA)])).finish()
+        #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
+        await run.store.send(.resyncButtonTapped).finish()
+
+        #expect(run.phase == .idle)
+    }
+
+    @Test("Keeping a second folder while the first downloads finishes both")
+    func startingASecondDownloadKeepsTheFirst() async {
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let offline = OfflineFileStore.inMemory()
+        let calls = LockIsolated(0)
+        let downloaded = LockIsolated<[String]>([])
+        let run = makeRun(
+            offline: offline,
+            browse: { [self] path in listing([file(TestFile.aText, path: path)], path: path) },
+            download: { item in
+                let call = calls.withValue { value -> Int in
+                    value += 1
+                    return value
+                }
+                if call == 1 {
+                    startedContinuation.yield()
+                    try await suspendUntilCancelled()
+                }
+                downloaded.withValue { $0.append(item.path) }
+                return URL(fileURLWithPath: "/")
+            },
+            configure: { [self] in $0.connectivity = online }
+        )
+
+        let task = run.store.send(.startDownload([folder(Constants.rootA)]))
+        var iterator = started.makeAsyncIterator()
+        _ = await iterator.next()
+        await run.store.send(.startDownload([folder(Constants.rootB)])).finish()
+        await task.finish()
+
+        #expect(run.phase == .completed)
+        #expect(offline.pinnedRoots().map(\.path) == [Constants.rootA, Constants.rootB])
+        #expect(downloaded.value.sorted() == [Constants.rootA, Constants.rootB])
+    }
+
+    @Test("A second folder that does not fit is let go, and the first stays kept")
+    func aSecondFolderThatDoesNotFitKeepsTheFirst() async {
+        let (started, startedContinuation) = AsyncStream<Void>.makeStream()
+        let offline = OfflineFileStore.inMemory()
+        let freeBytes = LockIsolated<Int64>(.max)
+        let run = makeRun(
+            offline: offline,
+            browse: { [self] path in listing([file(TestFile.aText, path: path)], path: path) },
+            download: { _ in
+                startedContinuation.yield()
+                try await suspendUntilCancelled()
+                return URL(fileURLWithPath: "/")
+            },
+            configure: { [self] in
+                $0.connectivity = online
+                $0.deviceStorage.freeBytes = { freeBytes.value }
+            }
+        )
+
+        let task = run.store.send(.startDownload([folder(Constants.rootA)]))
+        var iterator = started.makeAsyncIterator()
+        _ = await iterator.next()
+        freeBytes.setValue(0)
+        await run.store.send(.startDownload([folder(Constants.rootB)])).finish()
+        await task.finish()
+
+        #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
+        #expect(offline.pinnedRoots().map(\.path) == [Constants.rootA])
     }
 }
