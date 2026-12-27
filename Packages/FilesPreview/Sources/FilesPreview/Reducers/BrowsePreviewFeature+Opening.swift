@@ -35,6 +35,7 @@ extension BrowsePreviewFeature {
         case let .itemRenamed(originalID, renamed):
             if state.previewItem?.id == originalID {
                 state.previewItem = renamed
+                state.textETag = nil
             }
             return .none
 
@@ -77,6 +78,7 @@ extension BrowsePreviewFeature {
 
     func loadTextContent(_ state: inout State, item: FileItem) -> Effect<Action> {
         state.textContent = nil
+        state.textETag = nil
         state.textSaveError = nil
         state.textSaveConflict = nil
         state.textPhase = .loading
@@ -98,7 +100,7 @@ extension BrowsePreviewFeature {
         let path = item.id
         return .run { send in
             try await send(.googleDocsPointerResponse(item: item, apiResult {
-                let contents = try await filesClient.fetchTextContent(serverURL, path)
+                let contents = try await filesClient.fetchTextContent(serverURL, path).content
                 guard let url = GoogleDocsPointer.targetURL(fromContents: contents) else {
                     throw FilesClientError.decoding("Google Drive stub has no link")
                 }

@@ -21,7 +21,7 @@ extension FilesService {
         password: String?
     ) async throws -> IssuedAPIToken {
         let url = serverURL.appendingPathComponent(APIPath.apiTokens)
-        let request = try Self.jsonRequest(url: url, method: .post, body: NewAPITokenBody(
+        let request = try Self.jsonRequest(url: url, method: .post, isMutation: true, body: NewAPITokenBody(
             name: name,
             scope: scope,
             expiresInDays: expiresInDays,

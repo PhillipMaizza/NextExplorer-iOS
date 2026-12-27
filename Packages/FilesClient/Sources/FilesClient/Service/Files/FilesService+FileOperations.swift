@@ -13,7 +13,6 @@ extension FilesService {
     /// `path` is the item's *parent* directory, `name` its current name: matching `FileItem`'s
     /// own `path`/`name` fields exactly, so the whole item can be forwarded unchanged.
     func renameItem(serverURL: URL, item: FileItem, newName: String) async throws -> FileItem {
-        let scope = activeScope()
         let url = serverURL.appendingPathComponent(APIPath.filesRename)
         let request = try Self.jsonRequest(
             url: url,
@@ -22,7 +21,6 @@ extension FilesService {
             body: RenameItemBody(path: item.path, name: item.name, newName: newName)
         )
         let envelope = try await sendReportingMessage(request, decoding: RenameItemEnvelope.self)
-        textEditorETags.forget(scope: scope, serverURL: serverURL, path: item.id)
         return envelope.item
     }
 
@@ -61,7 +59,7 @@ extension FilesService {
     /// everything outside images/RAW/video/audio/pdf): plain text, markdown, code, config
     /// files. The server itself enforces a size cap (1MB default) and sniffs for binary
     /// content, surfacing either as a plain validation error this maps to `.server(statusCode:)`.
-    func fetchTextContent(serverURL: URL, path: String) async throws -> String {
+    func fetchTextContent(serverURL: URL, path: String) async throws -> EditorText {
         let scope = activeScope()
         do {
             return try await fetchTextContentFromServer(serverURL: serverURL, path: path)
@@ -72,8 +70,7 @@ extension FilesService {
                 // The pinned copy can be older than the server's file and carries no version, so its
                 // first save must ask before overwriting: a tag the server can never match makes the
                 // save's check report a conflict, with Overwrite and Reload to choose from.
-                textEditorETags.set(Self.offlineCopyETag, for: Self.editorKey(scope, serverURL, path))
-                return text
+                return EditorText(text, etag: Self.offlineCopyETag)
             }
             throw error
         }
@@ -93,15 +90,13 @@ extension FilesService {
         )
     }
 
-    private func fetchTextContentFromServer(serverURL: URL, path: String) async throws -> String {
-        let key = Self.editorKey(activeScope(), serverURL, path)
+    private func fetchTextContentFromServer(serverURL: URL, path: String) async throws -> EditorText {
         let url = serverURL.appendingPathComponent(APIPath.editor)
         let request = try Self.jsonRequest(url: url, method: .post, body: EditorPathBody(path: path))
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
         let envelope = try Self.decode(EditorContentEnvelope.self, from: data)
-        textEditorETags.set(response.value(forHTTPHeaderField: HTTPHeaderField.etag), for: key)
-        return envelope.content
+        return EditorText(envelope.content, etag: response.value(forHTTPHeaderField: HTTPHeaderField.etag))
     }
 
     /// `PUT /api/editor` has no `If Match` precondition (`backend/src/routes/editor.js` writes
@@ -109,16 +104,14 @@ extension FilesService {
     /// the same ETag (`textFileEtag` through `sendTextFile`) and a GET or HEAD answers 304 to
     /// `If None Match`, so just before the write a HEAD revalidates the file against the ETag the editor
     /// opened it with, without downloading the body. A change, a missing file or an answer that cannot
-    /// confirm the file is unchanged throws `.changedOnServer` once and forgets the ETag, so the next
-    /// save of the same text is the user's deliberate overwrite. A successful save stores the ETag the
+    /// confirm the file is unchanged throws `.changedOnServer`; a save without an ETag is the user's
+    /// deliberate overwrite. A successful save returns the text with the ETag the
     /// PUT answers with (only present when the file at the path is the one just written), which
     /// protects the following save; without one the next save is unprotected.
-    func saveTextContent(serverURL: URL, path: String, content: String) async throws {
-        let key = Self.editorKey(activeScope(), serverURL, path)
-        if let knownETag = textEditorETags.etag(for: key),
+    func saveTextContent(serverURL: URL, path: String, text: EditorText) async throws -> EditorText {
+        if let knownETag = text.etag,
            try await hasChangedOnServer(serverURL: serverURL, path: path, knownETag: knownETag)
         {
-            textEditorETags.set(nil, for: key)
             throw FilesClientError.changedOnServer
         }
         let url = serverURL.appendingPathComponent(APIPath.editor)
@@ -126,11 +119,11 @@ extension FilesService {
             url: url,
             method: .put,
             isMutation: true,
-            body: EditorSaveBody(path: path, content: content)
+            body: EditorSaveBody(path: path, content: text.content)
         )
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
-        textEditorETags.set(response.value(forHTTPHeaderField: HTTPHeaderField.etag), for: key)
+        return EditorText(text.content, etag: response.value(forHTTPHeaderField: HTTPHeaderField.etag))
     }
 
     /// Whether the file may no longer be the one the editor opened. The conditional HEAD answers 304
@@ -160,10 +153,6 @@ extension FilesService {
         }
         try Self.validate(response)
         return true
-    }
-
-    private static func editorKey(_ scope: String, _ serverURL: URL, _ path: String) -> String {
-        TextEditorETagStore.key(scope: scope, serverURL: serverURL, path: path)
     }
 
     /// `POST /api/files/zip/extract`, confirmed against `backend/src/routes/zip.js`: unpacks
@@ -246,7 +235,6 @@ extension FilesService {
     func deleteItems(
         serverURL: URL, items: [FileItem], permanent: Bool, onProgress: (@Sendable (Double) -> Void)? = nil
     ) async throws -> DeleteOutcome {
-        let scope = activeScope()
         let streamed = onProgress != nil
         let url = serverURL.appendingPathComponent(streamed ? APIPath.filesDeleteStream : APIPath.files)
         let body = DeleteItemsBody(
@@ -274,10 +262,6 @@ extension FilesService {
             try Self.validate(response)
             outcome = (try? Self.makeDecoder().decode(DeleteOutcome.self, from: data)) ?? DeleteOutcome()
         }
-        let kept = Set(outcome.kept(of: items).map(\.id))
-        for item in items where !kept.contains(item.id) {
-            textEditorETags.forget(scope: scope, serverURL: serverURL, path: item.id)
-        }
         return outcome
     }
 
@@ -292,7 +276,6 @@ extension FilesService {
         serverURL: URL, items: [FileItem], destination: String, operation: TransferOperation,
         onProgress: (@Sendable (Double) -> Void)? = nil
     ) async throws -> TransferResult {
-        let scope = activeScope()
         let endpoint = operation == .copy ? APIPath.filesCopy : APIPath.filesMove
         let url = serverURL.appendingPathComponent(endpoint)
         let body = TransferItemsBody(
@@ -300,13 +283,7 @@ extension FilesService {
             destination: destination
         )
         let request = try Self.jsonRequest(url: url, method: .post, isMutation: true, body: body)
-        let result = try await sendStreamedOperation(request, decoding: TransferResult.self, onProgress: onProgress)
-        if operation == .move {
-            for item in items {
-                textEditorETags.forget(scope: scope, serverURL: serverURL, path: item.id)
-            }
-        }
-        return result
+        return try await sendStreamedOperation(request, decoding: TransferResult.self, onProgress: onProgress)
     }
 
     /// `GET /api/files/recent-destinations`: the folders this user last moved or copied into,

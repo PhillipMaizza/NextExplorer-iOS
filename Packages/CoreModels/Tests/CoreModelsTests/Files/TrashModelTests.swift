@@ -166,11 +166,4 @@ struct TrashListingTests {
         #expect(result.sharesRestored == 2)
         #expect(result.sharesDropped == 1)
     }
-
-    @Test("an empty trash summary counts what stayed behind")
-    func emptySummary() throws {
-        let summary = try CoreModelsFixture.trashEmptySummary.decode(TrashEmptySummary.self)
-        #expect(summary.purged == 4)
-        #expect(summary.leftBehind == 3)
-    }
 }

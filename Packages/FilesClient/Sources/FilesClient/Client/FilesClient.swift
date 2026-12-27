@@ -143,9 +143,8 @@ public struct FilesClient: Sendable {
     public var updateVersion: @Sendable (
         _ serverURL: URL, _ path: String, _ versionID: String, _ label: String?, _ pinned: Bool?
     ) async throws -> FileVersion
-    /// `POST /api/versions/delete`: the given versions, or every one when `all`. The file stays.
-    public var deleteVersions: @Sendable (_ serverURL: URL, _ path: String, _ ids: [String], _ all: Bool) async throws
-        -> Void
+    /// `POST /api/versions/delete`: the given versions. The file stays.
+    public var deleteVersions: @Sendable (_ serverURL: URL, _ path: String, _ ids: [String]) async throws -> Void
     public var thumbnailURL: @Sendable (_ serverURL: URL, _ path: String) async throws -> URL?
     public var previewFile: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> URL
     /// `previewFile` served over a low priority session with a capped connection pool, for
@@ -153,8 +152,10 @@ public struct FilesClient: Sendable {
     /// with interactive traffic. Same cache slot as `previewFile`: a hit returns with no
     /// network, and a later tap-to-open reuses whatever this downloaded.
     public var previewFileLowPriority: @Sendable (_ serverURL: URL, _ item: FileItem) async throws -> URL
-    public var fetchTextContent: @Sendable (_ serverURL: URL, _ path: String) async throws -> String
-    public var saveTextContent: @Sendable (_ serverURL: URL, _ path: String, _ content: String) async throws -> Void
+    public var fetchTextContent: @Sendable (_ serverURL: URL, _ path: String) async throws -> EditorText
+    public var saveTextContent: @Sendable (
+        _ serverURL: URL, _ path: String, _ text: EditorText
+    ) async throws -> EditorText
     public var openOfficeDocument: @Sendable (
         _ serverURL: URL,
         _ path: String,
@@ -308,10 +309,9 @@ public struct FilesClient: Sendable {
     ) async throws -> VersionedFilesPage
     /// `GET /api/versions/admin/files/:id` (admin only): one history and its versions.
     public var fetchVersionedFile: @Sendable (_ serverURL: URL, _ id: String) async throws -> VersionedFileDetail
-    /// `POST /api/versions/admin/files/:id/delete` (admin only): the named versions, or every one
-    /// when `ids` is nil.
+    /// `POST /api/versions/admin/files/:id/delete` (admin only): the named versions.
     public var deleteVersionsOfFile: @Sendable (
-        _ serverURL: URL, _ id: String, _ ids: [String]?
+        _ serverURL: URL, _ id: String, _ ids: [String]
     ) async throws -> VersionsDeletion
     /// `GET /api/trash/zones` (admin only): each volume's trash and versions space.
     public var fetchTrashZones: @Sendable (_ serverURL: URL) async throws -> [TrashZone]
@@ -342,8 +342,6 @@ public struct FilesClient: Sendable {
     public var purgeTrash: @Sendable (
         _ serverURL: URL, _ ids: [String], _ forgetUnavailable: Bool
     ) async throws -> TrashActionResult
-    /// `POST /api/trash/empty`: everything the person can see in the trash, for good.
-    public var emptyTrash: @Sendable (_ serverURL: URL) async throws -> TrashEmptySummary
     /// `PATCH /api/settings` with only the sections set on the patch (admin only). The server merges
     /// each one and echoes the settings back, which is returned so the caller keeps what it saved.
     public var updateSystemSettings: @Sendable (

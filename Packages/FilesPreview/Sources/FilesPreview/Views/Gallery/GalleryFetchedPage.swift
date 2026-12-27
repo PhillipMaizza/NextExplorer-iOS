@@ -84,7 +84,7 @@ public struct RemoteTextPreview: View {
             isNear: isNear,
             failureMessage: L10n.TextPreview.loadFailed,
             fetch: { [filesClient, serverURL, path = item.id] in
-                try await filesClient.fetchTextContent(serverURL, path)
+                try await filesClient.fetchTextContent(serverURL, path).content
             },
             content: { text in
                 TextDocumentBody(

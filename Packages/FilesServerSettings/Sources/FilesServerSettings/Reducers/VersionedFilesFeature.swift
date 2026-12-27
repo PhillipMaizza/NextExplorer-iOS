@@ -15,11 +15,17 @@ public struct VersionedFilesFeature {
     /// What the admin asked to delete and has not yet confirmed.
     enum Confirmation: Equatable, Sendable {
         case selected(fileID: String, versionIDs: [String])
-        case all(fileID: String)
+        case all(fileID: String, versionIDs: [String])
 
         var fileID: String {
             switch self {
-            case let .selected(fileID, _), let .all(fileID): fileID
+            case let .selected(fileID, _), let .all(fileID, _): fileID
+            }
+        }
+
+        var versionIDs: [String] {
+            switch self {
+            case let .selected(_, versionIDs), let .all(_, versionIDs): versionIDs
             }
         }
     }
@@ -259,7 +265,8 @@ public struct VersionedFilesFeature {
                 return .none
 
             case let .deleteAllButtonTapped(fileID):
-                state.confirmation = .all(fileID: fileID)
+                guard let versions = state.details[fileID]?.versions, !versions.isEmpty else { return .none }
+                state.confirmation = .all(fileID: fileID, versionIDs: versions.map(\.id))
                 return .none
 
             case .confirmationCancelled:
@@ -272,10 +279,7 @@ public struct VersionedFilesFeature {
                 state.running.insert(.writing)
                 state.listError = nil
                 let fileID = confirmation.fileID
-                let ids: [String]? = switch confirmation {
-                case let .selected(_, versionIDs): versionIDs
-                case .all: nil
-                }
+                let ids = confirmation.versionIDs
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 return .api(

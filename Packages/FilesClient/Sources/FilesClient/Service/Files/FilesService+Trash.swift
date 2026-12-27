@@ -106,15 +106,6 @@ extension FilesService {
         return TrashActionResult(items: entries)
     }
 
-    func emptyTrash(serverURL: URL) async throws -> TrashEmptySummary {
-        let request = Self.makeRequest(
-            url: serverURL.appendingPathComponent(APIPath.trashEmpty),
-            method: .post,
-            isMutation: true
-        )
-        return try await sendReportingMessage(request, decoding: TrashEmptySummary.self)
-    }
-
     static func trashBatches(_ target: TrashTarget) -> [TrashTarget] {
         switch target {
         case let .items(ids):

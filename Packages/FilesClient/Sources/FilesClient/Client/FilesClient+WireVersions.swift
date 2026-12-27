@@ -13,8 +13,8 @@ extension FilesClient {
         versionText = { serverURL, path, versionID in
             try await service.versionText(serverURL: serverURL, path: path, versionID: versionID)
         }
-        deleteVersions = { serverURL, path, ids, all in
-            try await service.deleteVersions(serverURL: serverURL, path: path, ids: ids, all: all)
+        deleteVersions = { serverURL, path, ids in
+            try await service.deleteVersions(serverURL: serverURL, path: path, ids: ids)
         }
     }
 }

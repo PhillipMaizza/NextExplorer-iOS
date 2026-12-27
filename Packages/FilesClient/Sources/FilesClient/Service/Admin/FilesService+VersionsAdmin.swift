@@ -8,13 +8,7 @@ import NXTFoundation
 /// exist.
 extension FilesService {
     private struct DeleteVersionsBody: Encodable {
-        let ids: [String]?
-        let isAll: Bool?
-
-        private enum CodingKeys: String, CodingKey {
-            case ids
-            case isAll = "all"
-        }
+        let ids: [String]
     }
 
     /// One history's address. The id is encoded as a single segment, so one holding a slash
@@ -58,14 +52,11 @@ extension FilesService {
     }
 
     /// `POST /api/versions/admin/files/:id/delete` with `{ ids }`, or `{ all: true }` when `ids` is nil.
-    func deleteVersionsOfFile(serverURL: URL, id: String, ids: [String]?) async throws -> VersionsDeletion {
+    func deleteVersionsOfFile(serverURL: URL, id: String, ids: [String]) async throws -> VersionsDeletion {
         let url = Self.versionsAdminURL(serverURL, id: id).appendingPathComponent("delete")
         var request = Self.makeRequest(url: url, method: .post, isMutation: true)
         request.setJSONContentType()
-        request.httpBody = try Self.encode(ids.map { DeleteVersionsBody(ids: $0, isAll: nil) } ?? DeleteVersionsBody(
-            ids: nil,
-            isAll: true
-        ))
+        request.httpBody = try Self.encode(DeleteVersionsBody(ids: ids))
         return try await sendReportingMessage(request, decoding: VersionsDeletion.self)
     }
 }

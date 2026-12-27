@@ -105,7 +105,7 @@
                 isNear: isNear,
                 preloaded: preload.text(for: item),
                 failureMessage: L10n.TextPreview.loadFailed,
-                fetch: { try await filesClient.fetchTextContent(serverURL, path) },
+                fetch: { try await filesClient.fetchTextContent(serverURL, path).content },
                 content: { text in
                     TextDocumentBody(
                         item: item,

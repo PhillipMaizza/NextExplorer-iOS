@@ -27,7 +27,7 @@ struct BrowsePreviewFeatureTests {
         let size = Int64(edited.utf8.count)
         let store = TestStore(initialState: previewing()) { BrowsePreviewFeature() } withDependencies: {
             $0.date = .constant(MockDate.date)
-            $0.filesClient.saveTextContent = { _, _, _ in }
+            $0.filesClient.saveTextContent = { _, _, text in text }
         }
 
         await store.send(.textSaveButtonTapped(edited))
@@ -105,7 +105,7 @@ extension BrowsePreviewFeatureTests {
         let store = TestStore(initialState: initial) {
             BrowsePreviewFeature()
         } withDependencies: {
-            $0.filesClient.fetchTextContent = { _, _ in TestValue.helloWorld }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(TestValue.helloWorld) }
         }
 
         await store.send(.textContentRetryButtonTapped) { $0.textPhase = .loading }
@@ -169,7 +169,7 @@ extension BrowsePreviewFeatureTests {
         state.textPreview.draft = "typed"
         let store = TestStore(initialState: state) { BrowsePreviewFeature() }
 
-        await store.send(.textContentResponse(.success(TestValue.fresh))) {
+        await store.send(.textContentResponse(.success(EditorText(TestValue.fresh)))) {
             $0.textContent = TestValue.fresh
             $0.textPreview.draft = nil
         }

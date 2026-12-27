@@ -34,8 +34,5 @@ extension FilesClient {
         purgeTrash = { serverURL, ids, forgetUnavailable in
             try await service.purgeTrash(serverURL: serverURL, ids: ids, forgetUnavailable: forgetUnavailable)
         }
-        emptyTrash = { serverURL in
-            try await service.emptyTrash(serverURL: serverURL)
-        }
     }
 }

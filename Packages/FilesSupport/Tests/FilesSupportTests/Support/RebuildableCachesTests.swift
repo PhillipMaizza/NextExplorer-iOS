@@ -25,27 +25,18 @@ struct RebuildableCachesTests {
         uploadThumbnails.clearAll = { record(.uploadThumbnails) }
         var thumbnails = ThumbnailCache.testValue
         thumbnails.clearMemory = { record(.thumbnailMemory) }
-        let etags = TextEditorETagStore()
-        let etagKey = TextEditorETagStore.key(
-            scope: TestAccountID.alice,
-            serverURL: TestHost.serverURL,
-            path: TestFolder.docs
-        )
-        etags.set(TestETag.first, for: etagKey)
 
         RebuildableCaches(
             directoryCacheStore: directories,
             jsonCacheStore: lists,
             previewCacheStore: PreviewCacheStore(size: { _ in 0 }, clear: { record(.previews) }),
             thumbnailCache: thumbnails,
-            textEditorETagStore: etags,
             localThumbnailStore: uploadThumbnails,
             forgetUploadResumes: { record(.uploadResumes) }
         ).clearAll()
 
         #expect(Set(cleared.value) == Set(Store.allCases))
         #expect(cleared.value.count == Store.allCases.count)
-        #expect(etags.etag(for: etagKey) == nil)
     }
 
     @Test("Clearing one account's cache leaves the other accounts' stores alone")
@@ -68,28 +59,17 @@ struct RebuildableCachesTests {
         )
         var thumbnails = ThumbnailCache.testValue
         thumbnails.clearMemory = {}
-        let etags = TextEditorETagStore()
-        let key = { (scope: String) in
-            TextEditorETagStore.key(scope: scope, serverURL: TestHost.serverURL, path: TestFolder.docs)
-        }
-        let aliceKey = key(TestAccountID.alice)
-        let bobKey = key(TestAccountID.bob)
-        etags.set(TestETag.first, for: aliceKey)
-        etags.set(TestETag.first, for: bobKey)
 
         RebuildableCaches(
             directoryCacheStore: directories,
             jsonCacheStore: lists,
             previewCacheStore: previews,
             thumbnailCache: thumbnails,
-            textEditorETagStore: etags,
             localThumbnailStore: uploadThumbnails,
             forgetUploadResumes: { wholeStores.withValue { $0 += 1 } }
         ).clearAccount(TestAccountID.alice)
 
         #expect(scopes.value == Array(repeating: TestAccountID.alice, count: 4))
         #expect(wholeStores.value == 0)
-        #expect(etags.etag(for: aliceKey) == nil)
-        #expect(etags.etag(for: bobKey) == TestETag.first)
     }
 }

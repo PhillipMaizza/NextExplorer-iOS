@@ -156,7 +156,7 @@ extension VersionsFeatureTests {
             DialogCase(name: "restore", dialog: .restore(sampleVersion, target: nil)),
             DialogCase(name: "rename", dialog: .rename(sampleVersion, draft: "draft")),
             DialogCase(name: "delete", dialog: .delete(sampleVersion)),
-            DialogCase(name: "delete all", dialog: .deleteAll),
+            DialogCase(name: "delete all", dialog: .deleteAll([sampleVersion.id])),
         ]
     )
     func presettingADialogOpensOnlyThatDialog(_ testCase: DialogCase) async {
@@ -256,7 +256,7 @@ extension VersionsFeatureTests {
                 replacement: true,
                 deleteAll: false
             ))
-        #expect(projection(of: .deleteAll) == Projection(
+        #expect(projection(of: .deleteAll([Self.sampleVersion.id])) == Projection(
             restore: false, delete: false, rename: nil, text: false, replacement: false, deleteAll: true
         ))
     }

@@ -66,7 +66,10 @@ extension TrashFeatureTests {
     @Test("Empty Trash asks, empties, and says what stayed behind")
     func empty() async {
         let store = store(loadedState([report, notes])) {
-            $0.filesClient.emptyTrash = { _ in TrashEmptySummary(purged: 1, unavailable: 1) }
+            $0.filesClient.purgeTrash = { _, ids, forget in
+                #expect(!forget)
+                return TrashActionResult(items: zip(ids, [.purged, .unavailable]).map { .init(key: $0, status: $1) })
+            }
             $0.filesClient.fetchTrash = { _ in Self.listing([]) }
         }
 
@@ -87,6 +90,33 @@ extension TrashFeatureTests {
             )
         }
         await store.receive(\.loadResponse.success) { $0.items = [] }
+    }
+
+    @Test("An item that reaches the trash while Empty Trash asks is not deleted")
+    func emptyLeavesWhatWasNotShown() async {
+        let server = LockIsolated([report, notes])
+        let store = store(loadedState([report, notes])) {
+            $0.filesClient.purgeTrash = { _, ids, _ in
+                server.withValue { items in items.removeAll { ids.contains($0.id) } }
+                return TrashActionResult(items: ids.map { .init(key: $0, status: .purged) })
+            }
+            $0.filesClient.fetchTrash = { _ in Self.listing(server.value) }
+        }
+
+        await store.send(.emptyTrashButtonTapped) {
+            $0.confirmation = .empty([report, notes])
+            $0.confirmPhase = .confirming
+        }
+        server.withValue { $0.append(photos) }
+        await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
+        await store.receive(\.emptyResponse.success) {
+            $0.confirmPhase = .idle
+            $0.confirmation = nil
+            $0.notice = TrashNotice(title: L10n.Trash.emptied(2), reason: nil, kind: .success, sequence: 1)
+        }
+        await store.receive(\.loadResponse.success) { $0.items = [photos] }
+
+        #expect(server.value == [photos])
     }
 
     @Test("Cancelling the confirmation runs nothing")

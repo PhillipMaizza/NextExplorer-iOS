@@ -16,8 +16,8 @@ extension FilesClient {
         fetchTextContent = { serverURL, path in
             try await service.fetchTextContent(serverURL: serverURL, path: path)
         }
-        saveTextContent = { serverURL, path, content in
-            try await service.saveTextContent(serverURL: serverURL, path: path, content: content)
+        saveTextContent = { serverURL, path, text in
+            try await service.saveTextContent(serverURL: serverURL, path: path, text: text)
         }
         openOfficeDocument = { serverURL, path, mode, theme in
             try await service.openOfficeDocument(serverURL: serverURL, path: path, mode: mode, theme: theme)

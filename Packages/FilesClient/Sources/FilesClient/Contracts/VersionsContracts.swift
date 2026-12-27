@@ -37,13 +37,7 @@ extension FilesService {
 
     struct VersionDeleteBody: Encodable {
         let path: String
-        let ids: [String]?
-        let isAll: Bool
-
-        private enum CodingKeys: String, CodingKey {
-            case path, ids
-            case isAll = "all"
-        }
+        let ids: [String]
     }
 
     struct VersionCopyResponse: Decodable {

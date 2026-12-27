@@ -161,17 +161,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func emptyPostsAndReadsTheSummary() async throws {
-            try prepare(statusCode: 200, fixture: .trashEmptySummary)
-
-            let summary = try await makeClient().emptyTrash(serverURL)
-
-            #expect(summary == TrashEmptySummary(purged: 4, unavailable: 1, failed: 2))
-            try expectRequest(.post, "/api/trash/empty")
-            expectNoBody()
-        }
-
-        @Test
         func anExpiredSessionIsReported() async {
             prepareEmpty(statusCode: 401)
 

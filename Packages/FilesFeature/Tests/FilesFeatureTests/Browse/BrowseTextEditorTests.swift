@@ -75,7 +75,10 @@ struct BrowseTextEditorTests {
     func aSaveFinishingAfterThePreviewClosedNeverWritesTheEditorContent() async {
         let gate = AsyncGate()
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, _, _ in try await gate.wait() }
+            $0.filesClient.saveTextContent = { _, _, text in
+                try await gate.wait()
+                return text
+            }
         }
         await tapSave(store, "new") { $0.preview.savingTexts[notes.id] = "new" }
         #expect(store.state.isSavingTextContent)
@@ -122,11 +125,12 @@ struct BrowseTextEditorTests {
         let gate = AsyncGate()
         let saves = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, _, content in
-                saves.withValue { $0.append(content) }
+            $0.filesClient.saveTextContent = { _, _, text in
+                saves.withValue { $0.append(text.content) }
                 try await gate.wait()
+                return text
             }
-            $0.filesClient.fetchTextContent = { _, _ in "on the server" }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText("on the server") }
         }
 
         await tapSave(store, "one") { $0.preview.savingTexts[notes.id] = "one" }
@@ -159,13 +163,14 @@ struct BrowseTextEditorTests {
 
     func installGatedNotesSave(_ deps: inout DependencyValues, saved: LockIsolated<[String]>, gate: AsyncGate) {
         let notesID = notes.id
-        deps.filesClient.saveTextContent = { _, path, _ in
+        deps.filesClient.saveTextContent = { _, path, text in
             saved.withValue { $0.append(path) }
             if path == notesID {
                 try await gate.wait()
             }
+            return text
         }
-        deps.filesClient.fetchTextContent = { _, _ in TestValue.other }
+        deps.filesClient.fetchTextContent = { _, _ in EditorText(TestValue.other) }
     }
 
     @Test("A second file can be saved while the first save is still answering")
@@ -211,11 +216,12 @@ struct BrowseTextEditorTests {
         let gate = AsyncGate()
         let finished = LockIsolated(false)
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, _, _ in
+            $0.filesClient.saveTextContent = { _, _, text in
                 try await gate.wait()
                 finished.setValue(true)
+                return text
             }
-            $0.filesClient.fetchTextContent = { _, _ in TestValue.other }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText(TestValue.other) }
         }
         await tapSave(store, "one") { $0.preview.savingTexts[notes.id] = "one" }
         await store.send(.rowButtonTapped(other))
@@ -254,8 +260,8 @@ struct BrowseTextEditorTests {
         let attempts = LockIsolated(0)
         let sent = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(editingState()) {
-            $0.filesClient.saveTextContent = { _, _, content in
-                sent.withValue { $0.append(content) }
+            $0.filesClient.saveTextContent = { _, _, text in
+                sent.withValue { $0.append(text.content) }
                 let attempt = attempts.withValue { value -> Int in
                     value += 1
                     return value
@@ -263,6 +269,7 @@ struct BrowseTextEditorTests {
                 if attempt == 1 {
                     throw FilesClientError.changedOnServer
                 }
+                return text
             }
         }
 
@@ -309,7 +316,7 @@ struct BrowseTextEditorTests {
     @Test("Reload fetches the server copy and drops the conflict")
     func reloadFetchesTheServerCopyAndDropsTheConflict() async {
         let store = conflictStore {
-            $0.filesClient.fetchTextContent = { _, _ in "theirs" }
+            $0.filesClient.fetchTextContent = { _, _ in EditorText("theirs") }
         }
 
         await saveIntoAConflict(store)

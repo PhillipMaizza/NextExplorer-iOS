@@ -7,15 +7,10 @@ public extension FilesClient {
     static func live(
         networkClient: NetworkClient,
         directoryCacheStore: DirectoryCacheStore = .liveValue,
-        textEditorETags: TextEditorETagStore = TextEditorETagStore(),
         now: @escaping @Sendable () -> Date = { Date() },
         activeScope: @escaping @Sendable () -> String = { CacheAccountScope.current }
     ) -> FilesClient {
-        let service = FilesService(
-            networkClient: networkClient,
-            textEditorETags: textEditorETags,
-            activeScope: activeScope
-        )
+        let service = FilesService(networkClient: networkClient, activeScope: activeScope)
         let resolver = BrowseResolver(
             service: service, directoryCacheStore: directoryCacheStore, now: now, activeScope: activeScope
         )
@@ -52,12 +47,7 @@ extension FilesClient: DependencyKey {
     public static var liveValue: FilesClient {
         @Dependency(\.networkClient) var networkClient
         @Dependency(\.directoryCacheStore) var directoryCacheStore
-        @Dependency(\.textEditorETagStore) var textEditorETags
-        return .live(
-            networkClient: networkClient,
-            directoryCacheStore: directoryCacheStore,
-            textEditorETags: textEditorETags
-        )
+        return .live(networkClient: networkClient, directoryCacheStore: directoryCacheStore)
     }
 }
 

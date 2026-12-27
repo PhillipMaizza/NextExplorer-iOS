@@ -192,7 +192,6 @@ enum FilesClientFixture: String, FixtureFile {
 
     // MARK: trash
 
-    case trashEmptySummary = "trash/empty-summary"
     case trashFolderEntries = "trash/folder-entries"
     case trashListing = "trash/listing"
     case trashRestoreRenamed = "trash/restore-renamed"
@@ -231,7 +230,6 @@ enum FilesClientFixture: String, FixtureFile {
     // MARK: versions
 
     case versionsDeletionRemainingOne = "versions/deletion-remaining-one"
-    case versionsDeletionRemainingZero = "versions/deletion-remaining-zero"
     case versionsDeletionResult = "versions/deletion-result"
     case versionsEmptyWithTotals = "versions/empty-with-totals"
     case versionsErrorHistoryMissing = "versions/error-history-missing"

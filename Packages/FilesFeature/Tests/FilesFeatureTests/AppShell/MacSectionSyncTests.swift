@@ -96,7 +96,10 @@ import TestUtils
                 ),
                 ChangeCase(
                     name: "text save",
-                    action: .preview(.textSaveResponse(path: TestPath.docsAText, result: .success("etag"))),
+                    action: .preview(.textSaveResponse(
+                        path: TestPath.docsAText,
+                        result: .success(EditorText(TestValue.hello))
+                    )),
                     expected: .folders([TestFolder.docs])
                 ),
                 ChangeCase(

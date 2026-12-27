@@ -142,7 +142,7 @@ struct RegularVersionedFileDetail: View {
                         store.send(.deleteAllButtonTapped(fileID: file.id))
                     }
                     .buttonStyle(.ds(.secondary, size: .small))
-                    .disabled(store.isWorking)
+                    .disabled(store.details[file.id] == nil || store.isWorking)
                 }
                 .fixedSize()
             }

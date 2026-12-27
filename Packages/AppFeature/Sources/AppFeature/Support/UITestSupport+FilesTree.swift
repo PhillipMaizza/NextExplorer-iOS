@@ -108,7 +108,6 @@
                 }
             }
             client.purgeTrash = { _, ids, _ in store.purge(ids) }
-            client.emptyTrash = { _ in store.emptyTrash() }
         }
 
         private static func installTreeTransferMocks(

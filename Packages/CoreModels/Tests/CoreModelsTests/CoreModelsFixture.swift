@@ -135,7 +135,6 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: trash
 
     case trashActionResultStatuses = "trash/action-result-statuses"
-    case trashEmptySummary = "trash/empty-summary"
     case trashFolderEntries = "trash/folder-entries"
     case trashListing = "trash/listing"
 

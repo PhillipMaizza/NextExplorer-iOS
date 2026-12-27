@@ -323,23 +323,6 @@ public struct TrashActionResult: Decodable, Equatable, Sendable {
     }
 }
 
-/// `POST /api/trash/empty`: how many items went, and how many could not.
-public struct TrashEmptySummary: Decodable, Equatable, Sendable {
-    public let purged: Int
-    let unavailable: Int
-    let failed: Int
-
-    public init(purged: Int, unavailable: Int = 0, failed: Int = 0) {
-        self.purged = purged
-        self.unavailable = unavailable
-        self.failed = failed
-    }
-
-    public var leftBehind: Int {
-        unavailable + failed
-    }
-}
-
 /// `GET /api/trash/items/:id/text`: a text file in the trash, read only.
 public struct TrashText: Decodable, Equatable, Sendable {
     public let name: String
