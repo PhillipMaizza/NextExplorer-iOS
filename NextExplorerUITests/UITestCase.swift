@@ -45,21 +45,8 @@ class UITestCase: XCTestCase {
         static let otherServerHost = UITestFixture.Host.other.rawValue
     }
 
-    enum Auth: String {
-        case loggedOut
-        case loggedIn
-        case expired
-        case locked
-    }
-
-    enum Scenario: String {
-        case normal
-        case empty
-        case error
-        case sessionExpired
-        case gallery
-        case slowOperations
-    }
+    typealias Auth = UITestFixture.Auth
+    typealias Scenario = UITestFixture.Scenario
 
     #if os(macOS)
         private var restoreKeyboardLayout: (() -> Void)?

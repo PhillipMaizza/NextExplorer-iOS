@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import XCTest
 
     /// Critical path: the authentication lifecycle against the mocked auth client. Cold launch

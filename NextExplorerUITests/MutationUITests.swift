@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import XCTest
 
     /// Critical path: a write action. Creating a folder from the browse toolbar, driven against the

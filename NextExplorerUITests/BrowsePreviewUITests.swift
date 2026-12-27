@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import XCTest
 
     /// Critical path: the Browse area's empty and error states. Opening files and folders is in

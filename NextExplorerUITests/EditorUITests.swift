@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import XCTest
 
     /// Critical path: opening a text file, entering edit mode and saving. Runestone's text view is a

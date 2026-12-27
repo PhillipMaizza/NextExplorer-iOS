@@ -1,4 +1,5 @@
 #if os(iOS)
+    import CoreModels
     import XCTest
 
     /// Critical path: the Browse toolbar's list/grid view toggle, sort, and pull to refresh. Driven
