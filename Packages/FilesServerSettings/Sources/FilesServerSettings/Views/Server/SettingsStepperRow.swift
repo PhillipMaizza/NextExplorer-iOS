@@ -4,7 +4,7 @@ import SwiftUI
 
 private enum Metrics {
     static let iconSize: CGFloat = .size20
-    static let fieldWidth: CGFloat = .size56
+    static let fieldWidth: CGFloat = .size64
 }
 
 struct SettingsStepperRow: View {

@@ -10,8 +10,8 @@ import SwiftUI
 
 #if os(iOS)
     private enum TitleMetrics {
-        static let buttonRoom: CGFloat = .size44 + .space32
-        static let minWidth: CGFloat = 160
+        static let buttonRoom: CGFloat = .size44 + .space12
+        static let edgeRoom: CGFloat = .space40
     }
 #endif
 
@@ -97,6 +97,7 @@ private struct PreviewChrome: ViewModifier {
     @State private var shareModel = SystemShareModel()
     #if os(iOS)
         @Environment(\.screen) private var screen
+        @State private var pageWidth: CGFloat = .zero
     #endif
 
     private var offlineAction: PreviewOfflineAction? {
@@ -142,6 +143,7 @@ private struct PreviewChrome: ViewModifier {
                 .environment(\.macPreviewDownload, onDownload.map(MacPreviewDownload.init))
         #else
             content
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { pageWidth = $0 }
                 .navigationTitle(title ?? "")
                 .navigationBarTitleDisplayMode(.inline)
                 .modifier(PreviewSubtitle(text: screen.usesPadDesign ? subtitle : nil))
@@ -169,8 +171,7 @@ private struct PreviewChrome: ViewModifier {
     #if os(iOS)
         private var titleWidth: CGFloat {
             let buttons = [true, onEdit != nil, playbackSpeed != nil, shareModel.isPreparing].count(where: \.self)
-            let sideRoom = CGFloat(buttons) * TitleMetrics.buttonRoom
-            return max(PlatformScreen.bounds.width - sideRoom * 2, TitleMetrics.minWidth)
+            return max(pageWidth - CGFloat(buttons) * TitleMetrics.buttonRoom - TitleMetrics.edgeRoom, .zero)
         }
 
         @ToolbarContentBuilder

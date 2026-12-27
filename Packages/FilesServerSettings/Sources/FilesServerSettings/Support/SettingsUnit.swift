@@ -33,6 +33,6 @@ enum SettingsUnit {
         formatter.calendar = calendar
         formatter.allowedUnits = unit
         formatter.unitsStyle = .full
-        return (formatter.string(from: amount) ?? "").filter { !$0.isNumber }.trimmed
+        return String((formatter.string(from: amount) ?? "").drop { !$0.isLetter })
     }
 }
