@@ -88,12 +88,8 @@
                     }
                 }
                 if let transfer = runningTransfer {
-                    RegularTransferStatus(
-                        fileName: transfer.fileName,
-                        timeLeft: transfer.timeLeft,
-                        fraction: transfer.fraction
-                    )
-                    .padding(.top, .space16)
+                    RegularTransferStatus(progress: transfer.progress)
+                        .padding(.top, .space16)
                     actions
                 }
             }

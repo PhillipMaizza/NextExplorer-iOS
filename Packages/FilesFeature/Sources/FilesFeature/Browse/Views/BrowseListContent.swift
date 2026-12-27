@@ -8,7 +8,7 @@ import SwiftUI
 
 struct BrowseListContent<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
     let shouldKeepClipboard: Bool
     let bottomClearance: CGFloat
     let scrollTargetID: String?
@@ -105,7 +105,7 @@ struct BrowseListContent<Menu: View>: View {
 /// at the grid size the user picked. Folders always sort first, so the split keeps the sort order.
 struct BrowseGridContent<Menu: View>: View {
     let store: StoreOf<BrowseFeature>
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
     let shouldKeepClipboard: Bool
     let bottomClearance: CGFloat
     let scrollTargetID: String?

@@ -9,17 +9,7 @@ extension FilesService {
     /// The 201 body is the share row flattened together with `shareUrl` / `directFileUrl`.
     func createShareLink(serverURL: URL, request: CreateShareLinkRequest) async throws -> CreatedShare {
         let url = serverURL.appendingPathComponent(APIPath.shares)
-        let body = CreateShareBody(
-            sourcePath: request.sourcePath,
-            label: request.label,
-            accessMode: request.accessMode.rawValue,
-            sharingType: request.target.rawValue,
-            password: request.password,
-            userIds: request.target == .users ? request.userIds : [],
-            expiresAt: request.expiresAt.map(Self.formatShareExpiry),
-            permissions: request.permissions
-        )
-        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: body)
+        let httpRequest = try Self.jsonRequest(url: url, method: .post, body: CreateShareBody(request: request))
         return try await sendReportingMessage(httpRequest, decoding: CreatedShare.self)
     }
 
@@ -59,16 +49,7 @@ extension FilesService {
     /// updated share unwrapped.
     func updateShareLink(serverURL: URL, shareID: String, request: UpdateShareRequest) async throws -> Share {
         let url = serverURL.appendingPathComponent(APIPath.shares).appendingPathComponent(shareID)
-        let body = UpdateShareBody(
-            label: request.label,
-            accessMode: request.accessMode.rawValue,
-            sharingType: request.target.rawValue,
-            expiresAt: request.expiresAt.map(Self.formatShareExpiry),
-            userIds: request.target == .users ? request.userIds : nil,
-            password: request.password,
-            permissions: request.permissions
-        )
-        let httpRequest = try Self.jsonRequest(url: url, method: .put, body: body)
+        let httpRequest = try Self.jsonRequest(url: url, method: .put, body: UpdateShareBody(request: request))
         return try await sendReportingMessage(httpRequest, decoding: Share.self)
     }
 

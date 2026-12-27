@@ -3,14 +3,7 @@ import Foundation
 
 extension FilesService {
     struct CreateShareBody: Encodable {
-        let sourcePath: String
-        let label: String?
-        let accessMode: String
-        let sharingType: String
-        let password: String?
-        let userIds: [String]
-        let expiresAt: String?
-        let permissions: SharePermissions?
+        let request: CreateShareLinkRequest
 
         enum CodingKeys: String, CodingKey {
             case sourcePath, label, accessMode, sharingType, password, userIds, expiresAt
@@ -18,14 +11,14 @@ extension FilesService {
 
         func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(sourcePath, forKey: .sourcePath)
-            try container.encodeIfPresent(label, forKey: .label)
-            try container.encode(accessMode, forKey: .accessMode)
-            try container.encode(sharingType, forKey: .sharingType)
-            try container.encodeIfPresent(password, forKey: .password)
-            try container.encode(userIds, forKey: .userIds)
-            try container.encodeIfPresent(expiresAt, forKey: .expiresAt)
-            try permissions?.encode(to: encoder)
+            try container.encode(request.sourcePath, forKey: .sourcePath)
+            try container.encodeIfPresent(request.label, forKey: .label)
+            try container.encode(request.accessMode, forKey: .accessMode)
+            try container.encode(request.target, forKey: .sharingType)
+            try container.encodeIfPresent(request.password, forKey: .password)
+            try container.encode(request.target == .users ? request.userIds : [], forKey: .userIds)
+            try container.encodeIfPresent(request.expiresAt.map(FilesService.formatShareExpiry), forKey: .expiresAt)
+            try request.permissions?.encode(to: encoder)
         }
     }
 
@@ -33,13 +26,7 @@ extension FilesService {
     /// included: that's how the server clears them); `userIds` only when it's a users share;
     /// `password` only when the caller is actually changing or removing it.
     struct UpdateShareBody: Encodable {
-        let label: String?
-        let accessMode: String
-        let sharingType: String
-        let expiresAt: String?
-        let userIds: [String]?
-        let password: UpdateShareRequest.PasswordChange
-        let permissions: SharePermissions?
+        let request: UpdateShareRequest
 
         enum CodingKeys: String, CodingKey {
             case label, accessMode, sharingType, expiresAt, userIds, password
@@ -47,12 +34,14 @@ extension FilesService {
 
         func encode(to encoder: Encoder) throws {
             var container = encoder.container(keyedBy: CodingKeys.self)
-            try container.encode(label, forKey: .label)
-            try container.encode(accessMode, forKey: .accessMode)
-            try container.encode(sharingType, forKey: .sharingType)
-            try container.encode(expiresAt, forKey: .expiresAt)
-            try container.encodeIfPresent(userIds, forKey: .userIds)
-            switch password {
+            try container.encode(request.label, forKey: .label)
+            try container.encode(request.accessMode, forKey: .accessMode)
+            try container.encode(request.target, forKey: .sharingType)
+            try container.encode(request.expiresAt.map(FilesService.formatShareExpiry), forKey: .expiresAt)
+            if request.target == .users {
+                try container.encode(request.userIds, forKey: .userIds)
+            }
+            switch request.password {
             case .keep:
                 break
             case .remove:
@@ -60,7 +49,7 @@ extension FilesService {
             case let .set(value):
                 try container.encode(value, forKey: .password)
             }
-            try permissions?.encode(to: encoder)
+            try request.permissions?.encode(to: encoder)
         }
     }
 

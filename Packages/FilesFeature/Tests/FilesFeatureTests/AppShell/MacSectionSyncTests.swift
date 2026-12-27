@@ -275,7 +275,7 @@ import TestUtils
             })
 
             let request = DownloadSaveRequest(item: item, target: .into(target))
-            await store.send(.browse(.delegate(.saveRequested([request]))))
+            await store.send(.browse(.delegate(.tab(.saveRequested([request])))))
             await store.receive(\.downloadQueue.enqueueSaves) {
                 $0.downloadQueue.jobs = [DownloadQueueFeature.DownloadJob(
                     id: UUID(0), item: item, status: .queued, saveTarget: .into(target)

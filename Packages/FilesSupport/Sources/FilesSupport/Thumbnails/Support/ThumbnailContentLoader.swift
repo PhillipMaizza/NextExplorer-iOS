@@ -15,16 +15,13 @@ struct ThumbnailContentLoader {
         static let versionQueryName = "v"
     }
 
-    let serverURL: URL
-    let path: String
-    let signature: String
-    let maxPixel: CGFloat
+    let request: ThumbnailRequest
     let thumbnailCache: ThumbnailCache
     let offlineFileStore: OfflineFileStore
 
     /// The file as far as its path says, enough to look up a kept copy or build its stream address.
     var item: FileItem {
-        Self.item(path: path)
+        Self.item(path: request.path)
     }
 
     static func item(path: String) -> FileItem {
@@ -36,10 +33,6 @@ struct ThumbnailContentLoader {
             size: 0,
             kind: (name as NSString).pathExtension.lowercased()
         )
-    }
-
-    var cacheKey: String {
-        DocumentThumbnailCache.cacheKey(id: path, signature: signature)
     }
 
     /// The kept copy of the file, when it has one: nothing is fetched for it.
@@ -55,14 +48,14 @@ struct ThumbnailContentLoader {
     func audioArtwork() async -> PlatformImage? {
         let item = item
         let local = await keptCopy()
-        guard let url = local ?? FilesClient.previewURL(serverURL: serverURL, item: item) else { return nil }
-        return await AudioArtwork.image(url: url, fileExtension: item.kind, maxPixel: maxPixel)
+        guard let url = local ?? FilesClient.previewURL(serverURL: request.serverURL, item: item) else { return nil }
+        return await AudioArtwork.image(url: url, fileExtension: item.kind, maxPixel: request.maxPixel)
     }
 
     /// The first lines of a text file, from its kept copy when it has one, else the server's raw text (which
     /// it refuses above its editor limit). Cached for the session.
     func textSnippet() async -> String? {
-        let key = cacheKey
+        let key = request.cacheKey
         if let cached = TextSnippetCache.shared.object(forKey: key as NSString) {
             return cached as String
         }
@@ -76,7 +69,7 @@ struct ThumbnailContentLoader {
             }.value
             guard let head else { return nil }
             bytes = head
-        } else if let url = FilesClient.rawFileURL(serverURL: serverURL, item: item).map(versioned),
+        } else if let url = FilesClient.rawFileURL(serverURL: request.serverURL, item: item).map(versioned),
                   let downloaded = try? await thumbnailCache.data(url)
         {
             bytes = downloaded
@@ -100,16 +93,16 @@ struct ThumbnailContentLoader {
     func deviceDecodedImage() async -> PlatformImage? {
         let item = item
         guard item.isImage || item.isRawImage, !item.isSVG else { return nil }
-        let key = cacheKey
+        let key = request.cacheKey
         if ThumbnailMisses.contains(key) {
             return nil
         }
-        guard let url = FilesClient.previewURL(serverURL: serverURL, item: item),
+        guard let url = FilesClient.previewURL(serverURL: request.serverURL, item: item),
               let data = try? await thumbnailCache.data(url)
         else {
             return nil
         }
-        let target = maxPixel
+        let target = request.maxPixel
         let image = await Task.detached(priority: .utility) { () -> PlatformImage? in
             guard let pixels = Self.sourcePixelCount(of: data), pixels <= Constants.maxSourcePixels else { return nil }
             return ImageDownsampling.image(from: data, maxPixelDimension: target)
@@ -137,7 +130,7 @@ struct ThumbnailContentLoader {
         guard var components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return url }
         components.queryItems = (components.queryItems ?? []) + [URLQueryItem(
             name: Constants.versionQueryName,
-            value: signature
+            value: request.signature
         )]
         return components.url ?? url
     }

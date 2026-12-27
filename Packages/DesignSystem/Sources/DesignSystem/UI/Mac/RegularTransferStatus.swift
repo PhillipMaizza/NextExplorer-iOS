@@ -5,13 +5,11 @@ private enum Metrics {
 }
 
 struct RegularTransferStatus: View {
-    let fileName: String?
-    let timeLeft: String?
-    let fraction: Double?
+    let progress: DSToastMessage.Transfer.Progress
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            if let fileName {
+            if let fileName = progress.fileName {
                 HStack(alignment: .lastTextBaseline, spacing: .space12) {
                     Text(fileName)
                         .type(.body3(.regular))
@@ -19,20 +17,20 @@ struct RegularTransferStatus: View {
                         .lineLimit(Metrics.messageLines)
                         .truncationMode(.middle)
                     Spacer(minLength: .zero)
-                    if let fraction {
+                    if let fraction = progress.fraction {
                         RegularTransferPercent(fraction: fraction)
                     }
                 }
-            } else if let fraction {
+            } else if let fraction = progress.fraction {
                 RegularTransferPercent(fraction: fraction, type: .caption(.bold))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-            DSProgressBar(value: fraction)
-            if let timeLeft {
+            DSProgressBar(value: progress.fraction)
+            if let timeLeft = progress.timeLeft {
                 Text(timeLeft)
                     .type(.caption(.regular), style: .secondary)
                     .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: fileName == nil ? .leading : .trailing)
+                    .frame(maxWidth: .infinity, alignment: progress.fileName == nil ? .leading : .trailing)
             }
         }
     }
@@ -82,25 +80,25 @@ public struct RegularTransferProgressLabel: View {
 }
 
 #Preview("Uploading") {
-    RegularTransferStatus(fileName: "brief-v2.pdf", timeLeft: "12s left", fraction: 0.45)
+    RegularTransferStatus(progress: .init(fraction: 0.45, fileName: "brief-v2.pdf", timeLeft: "12s left"))
         .frame(width: 300)
         .padding(.space40)
         .background(Color.regularChrome)
 }
 
 #Preview("Long name, no estimate yet") {
-    RegularTransferStatus(
+    RegularTransferStatus(progress: .init(
+        fraction: 0.02,
         fileName: "quarterly-report-final-version-with-appendix.pdf",
-        timeLeft: nil,
-        fraction: 0.02
-    )
+        timeLeft: nil
+    ))
     .frame(width: 300)
     .padding(.space40)
     .background(Color.regularChrome)
 }
 
 #Preview("Preparing") {
-    RegularTransferStatus(fileName: nil, timeLeft: nil, fraction: nil)
+    RegularTransferStatus(progress: .init(fraction: nil, fileName: nil, timeLeft: nil))
         .frame(width: 300)
         .padding(.space40)
         .background(Color.regularChrome)

@@ -50,7 +50,7 @@ public extension BrowseFeature {
         var phase: DataPhase = .idle
         var failureDetails = FailureDetails.hidden
         var listingFailure: ListingFailure?
-        var dataSource: DataSource = .live
+        var dataSource: CachedListSource = .live
         var createdFolderIDs: Set<FileItem.ID> = []
         var search: BrowseSearchFeature.State
         var selectedFolderCategories: Set<FileCategory> = []
@@ -85,7 +85,7 @@ public extension BrowseFeature {
         var bulkDownloadChoice: [FileItem]?
         var trashNotice: MovedToTrashNotice?
         var downloadSuccessMessage: String?
-        var inspector: BrowseInspectorFeature.State
+        var inspector: ItemInspectorFeature.State
         @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
 
         var preview: BrowsePreviewFeature.State
@@ -104,7 +104,7 @@ public extension BrowseFeature {
             uploads = BrowseUploadsFeature.State(serverURL: serverURL, directoryPath: directoryPath)
             search = .init(serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath)
             preview = BrowsePreviewFeature.State(serverURL: serverURL, directoryPath: directoryPath)
-            inspector = BrowseInspectorFeature.State(serverURL: serverURL, directoryPath: directoryPath)
+            inspector = ItemInspectorFeature.State(serverURL: serverURL, screen: .folder(directoryPath))
             folderSizing = BrowseFolderSizesFeature.State(
                 serverURL: serverURL, cacheScope: cacheScope, directoryPath: directoryPath
             )

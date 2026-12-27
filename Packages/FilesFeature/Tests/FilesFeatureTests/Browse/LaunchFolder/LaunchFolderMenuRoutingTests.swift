@@ -16,7 +16,7 @@ struct LaunchFolderMenuRoutingTests: FavoritesTestSupport {
             FavoritesFeature()
         }
         await store.send(.launchFolderToggleButtonTapped(path: TestPath.mediaPhotos))
-        await store.receive(.delegate(.launchFolderToggleRequested(path: TestPath.mediaPhotos)))
+        await store.receive(.delegate(.tab(.launchFolderToggleRequested(path: TestPath.mediaPhotos))))
     }
 
     @Test("A kept folder's menu hands its path up as the home folder request")
@@ -26,7 +26,7 @@ struct LaunchFolderMenuRoutingTests: FavoritesTestSupport {
         }
         let root = OfflinePinnedRoot(path: TestPath.mediaPhotos, isDirectory: true)
         await store.send(.pinnedLaunchFolderToggleButtonTapped(root))
-        await store.receive(.delegate(.launchFolderToggleRequested(path: TestPath.mediaPhotos)))
+        await store.receive(.delegate(.tab(.launchFolderToggleRequested(path: TestPath.mediaPhotos))))
     }
 
     @Test("The Main tab turns a request from any tab into the one home folder question")
@@ -41,7 +41,7 @@ struct LaunchFolderMenuRoutingTests: FavoritesTestSupport {
             $0.launchFolders = .inMemory()
         }
 
-        await store.send(.favorites(.delegate(.launchFolderToggleRequested(path: TestPath.mediaPhotos)))) {
+        await store.send(.favorites(.delegate(.tab(.launchFolderToggleRequested(path: TestPath.mediaPhotos))))) {
             $0.$launchFolder.withLock { $0 = TestPath.mediaPhotos }
         }
         await store.receive(\.launchFolderChoice.toggleRequested) {

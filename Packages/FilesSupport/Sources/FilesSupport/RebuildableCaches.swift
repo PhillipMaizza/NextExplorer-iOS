@@ -39,6 +39,7 @@ public struct RebuildableCaches: Sendable {
     }
 
     public func clearAccount(_ scope: String) {
+        // One cache for every account, so it is dropped whole: the active account refills it.
         thumbnailCache.clearMemory()
         directoryCacheStore.clearScope(scope)
         jsonCacheStore.clearScope(scope)

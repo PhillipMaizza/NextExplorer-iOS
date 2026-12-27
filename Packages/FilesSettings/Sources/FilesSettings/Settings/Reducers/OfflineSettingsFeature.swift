@@ -36,6 +36,7 @@ public struct OfflineSettingsFeature {
             case openDownloadQueue
             case resyncOffline
             case removeOfflineFiles
+            /// Pinned roots were removed from the manage list: the engine drops a run that still holds them.
             case offlineRootsRemoved
         }
     }

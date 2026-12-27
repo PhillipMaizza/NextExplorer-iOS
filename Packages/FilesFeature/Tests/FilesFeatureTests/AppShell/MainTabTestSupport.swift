@@ -2,7 +2,9 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 @testable import FilesFeature
+import FilesSupport
 import FilesSupportTestSupport
+@testable import FilesTransfers
 import Foundation
 import Localization
 import Testing
@@ -70,5 +72,21 @@ enum GoToPathFixture {
 
     static func file(_ path: String) -> FileMetadata {
         metadata(path, kind: TestKind.pdf)
+    }
+}
+
+extension UploadsFeature.UploadJob {
+    static func inInbox(
+        _ id: UUID,
+        fileURL: URL = URL(fileURLWithPath: TestPath.tmpAText),
+        fileName: String = TestFile.aText,
+        progress: Double,
+        status: TransferJobStatus
+    ) -> Self {
+        Self(
+            upload: PendingUpload(id: id, fileURL: fileURL, fileName: fileName, destination: TestFolder.inbox),
+            progress: progress,
+            status: status
+        )
     }
 }

@@ -112,9 +112,9 @@ public struct DSNoticeCard: View {
 
     private func transferProgress(_ transfer: DSToastMessage.Transfer) -> some View {
         HStack(spacing: .space8) {
-            DSProgressBar(value: transfer.fraction)
+            DSProgressBar(value: transfer.progress.fraction)
                 .padding(.vertical, .space4)
-            if let fraction = transfer.fraction {
+            if let fraction = transfer.progress.fraction {
                 percentLabel(1)
                     .hidden()
                     .overlay(alignment: .trailing) { percentLabel(fraction) }

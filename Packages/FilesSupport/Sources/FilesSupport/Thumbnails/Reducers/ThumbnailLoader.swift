@@ -122,10 +122,7 @@ extension ThumbnailLoader: DependencyKey {
         @Dependency(\.offlineFileStore) var offlineFileStore
         @Dependency(\.localThumbnailStore) var localThumbnailStore
         let loader = ThumbnailContentLoader(
-            serverURL: request.serverURL,
-            path: request.path,
-            signature: request.signature,
-            maxPixel: request.maxPixel,
+            request: request,
             thumbnailCache: thumbnailCache,
             offlineFileStore: offlineFileStore
         )
@@ -235,7 +232,7 @@ extension ThumbnailLoader: DependencyKey {
     }
 
     private static func offlineImage(_ loader: ThumbnailContentLoader) async -> PlatformImage? {
-        let target = loader.maxPixel
+        let target = loader.request.maxPixel
         let item = loader.item
         guard let local = await loader.keptCopy() else { return nil }
         let key = local.appendingPathComponent(String(Int(target))) as NSURL

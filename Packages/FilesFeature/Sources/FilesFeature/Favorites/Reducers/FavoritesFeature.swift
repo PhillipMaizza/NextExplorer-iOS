@@ -76,6 +76,7 @@ public struct FavoritesFeature {
 
         init(serverURL: URL) {
             self.serverURL = serverURL
+            inspector = ItemInspectorFeature.State(serverURL: serverURL, screen: .favorites)
             stack = BrowseStackFeature.State(serverURL: serverURL, origin: .favorites)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
@@ -173,25 +174,17 @@ public struct FavoritesFeature {
         }
 
         var tableSelection: Set<Favorite.ID> = []
-        var infoItem: FileItem?
-        var infoMetadata: FileMetadata?
-        var infoUsage: StorageUsage?
-        var infoPhase: DataPhase = .idle
-        /// Owner, group and mode of the inspected favorite; nil until the permissions endpoint answers or when it
-        /// fails.
-        var infoPermissions: FilePermissions?
-        /// The links the user shares, for the inspector's rows; nil until they load or when they fail.
-        var sharedLinks: [Share]?
+        var inspector: ItemInspectorFeature.State
         /// Bumped when a link is created or changed anywhere, so the inspector reads them again.
         @Shared(.inMemory(ShareLinksRevision.key)) var shareLinksRevision = 0
         @Presents var shareLink: CreateShareLinkFeature.State?
 
         var infoErrorMessage: String? {
-            infoPhase.errorMessage
+            inspector.infoPhase.errorMessage
         }
 
         var infoFavorite: Favorite? {
-            infoItem.flatMap { item in favorites.first { $0.path == item.id } }
+            inspector.infoItem.flatMap { item in favorites.first { $0.path == item.id } }
         }
     }
 
@@ -242,30 +235,17 @@ public struct FavoritesFeature {
         case tableSelectionChanged(Set<Favorite.ID>)
         case infoSelectionButtonTapped
         case infoButtonTapped(Favorite)
-        case infoDismissed
         case closeInspectorRequested
-        case infoPermissionsRequested
-        case infoPermissionsLoaded(FilePermissions?)
         case sharedLinksRequested
-        case sharedLinksLoaded([Share]?)
         case infoShareButtonTapped
         case shareLink(PresentationAction<CreateShareLinkFeature.Action>)
-        case infoMetadataResponse(Result<FileMetadata, FilesClientError>)
-        case infoUsageResponse(Result<StorageUsage, FilesClientError>)
+        case inspector(ItemInspectorFeature.Action)
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
+            case tab(TabRequest)
             case openTrashButtonTapped
-            case favoritesChanged
-            case launchFolderToggleRequested(path: String)
-            case launchFolderInfoRequested
             case openDownloadsButtonTapped
-            case goToSharedTab
-            case uploadRequested([PendingUpload])
-            case downloadRequested([FileItem])
-            case offlinePinRequested([FileItem])
-            case offlineUnpinRequested(path: String)
-            case saveRequested([DownloadSaveRequest])
         }
     }
 
@@ -278,9 +258,7 @@ public struct FavoritesFeature {
 
     static let cacheNamespace = "favorites"
 
-    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), offlineAvailability,
-                                   info, infoPermissions, sharedLinks
-    }
+    enum CancelID: Hashable { case reorder, load, remove(Favorite.ID), offlineAvailability }
 
     init() {}
 
@@ -288,6 +266,7 @@ public struct FavoritesFeature {
         Scope(state: \.search, action: \.search) { FavoriteSearchFeature() }
         Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
         Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
+        Scope(state: \.inspector, action: \.inspector) { ItemInspectorFeature() }
         Reduce(reduceFavorites)
             .ifLet(\.$editSheet, action: \.editSheet) {
                 FavoriteEditFeature()

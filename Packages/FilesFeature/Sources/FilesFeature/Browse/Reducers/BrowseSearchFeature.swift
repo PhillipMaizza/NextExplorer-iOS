@@ -104,8 +104,8 @@ public struct BrowseSearchFeature {
             return .merge(.cancel(id: state.cancelID(.searchSavedItems)), .send(.delegate(.inputsWanted(.decided))))
 
         case .searchShowMoreButtonTapped:
-            guard state.canShowMoreSearchResults else { return .none }
-            state.searchLimit = FilesClient.searchLimitSteps.first { $0 > state.searchLimit } ?? state.searchLimit
+            guard let limit = state.searchShortfall.widerLimit(than: state.searchLimit) else { return .none }
+            state.searchLimit = limit
             state.searchPhase = .loading
             return fetchSearchResults(state, isDebounced: false)
 
@@ -164,9 +164,10 @@ public struct BrowseSearchFeature {
     func reduceVolumes(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .searchVolumesShowMoreButtonTapped:
-            guard state.volumeSearch.canShowMore, state.volumeSearch.phase != .loading else { return .none }
-            let steps = FilesClient.searchLimitSteps
-            state.volumeSearch.limit = steps.first { $0 > state.volumeSearch.limit } ?? state.volumeSearch.limit
+            guard state.volumeSearch.phase != .loading,
+                  let limit = state.volumeSearch.shortfall.widerLimit(than: state.volumeSearch.limit)
+            else { return .none }
+            state.volumeSearch.limit = limit
             state.volumeSearch.phase = .loading
             return fetchVolumeResults(state, isDebounced: false)
 
@@ -316,8 +317,7 @@ extension BrowseSearchFeature.State {
     }
 
     var canShowMoreSearchResults: Bool {
-        guard case .firstOnly = searchShortfall else { return false }
-        return searchLimit < (FilesClient.searchLimitSteps.last ?? searchLimit)
+        searchShortfall.widerLimit(than: searchLimit) != nil
     }
 
     var isSearchingMyFilesAndVolumes: Bool {

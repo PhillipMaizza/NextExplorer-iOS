@@ -279,7 +279,7 @@ struct BrowseDropReducerTests {
         await store.receive(\.uploads.folderDropAllowed)
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
-        await store.receive(.delegate(.uploadRequested([
+        await store.receive(.delegate(.tab(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
                 fileURL: URL(fileURLWithPath: TestPath.tmpAPhoto),
@@ -287,7 +287,7 @@ struct BrowseDropReducerTests {
                 destination: TestPath.docsArchive,
                 size: stagedFile(TestFile.aPhoto).size
             ),
-        ])))
+        ]))))
     }
 
     @Test("Dropped files without upload rights are ignored and their staged copies deleted")

@@ -21,11 +21,6 @@
         let launchFolder: (SearchResultItem) -> LaunchFolderOption
         @ViewBuilder let footer: () -> Footer
 
-        private enum Column: Hashable {
-            case name
-            case location
-        }
-
         var body: some View {
             VStack(spacing: .zero) {
                 table
@@ -36,18 +31,7 @@
         private var table: some View {
             RegularTable(
                 items: [SearchResultItem](),
-                columns: [
-                    RegularTableColumn(
-                        id: Column.name,
-                        title: L10n.Sort.name,
-                        width: .flexible(min: BrowseTableMetrics.searchNameColumnMinWidth)
-                    ),
-                    RegularTableColumn(
-                        id: Column.location,
-                        title: L10n.FileInfo.rowLocation,
-                        width: .flexible(min: BrowseTableMetrics.searchLocationColumnMinWidth)
-                    ),
-                ],
+                columns: SearchPadColumn.tableColumns,
                 inspectedID: inspectedID,
                 sections: sections,
                 onOpen: open

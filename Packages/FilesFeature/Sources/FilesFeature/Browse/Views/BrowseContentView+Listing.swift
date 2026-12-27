@@ -136,7 +136,7 @@ extension BrowseContentView {
                 store: store,
                 shareTarget: shareTarget,
                 uploads: uploadPicker,
-                isGrid: viewModeRaw == BrowseViewMode.grid.rawValue
+                isGrid: viewModeRaw == FileListViewMode.grid.rawValue
             ))
             .transferRingToolbar()
             .toolbar {
@@ -148,7 +148,7 @@ extension BrowseContentView {
                     uploads: uploadPicker,
                     onToggleViewMode: {
                         withAnimation(DSMotion.contentReveal) {
-                            viewModeRaw = (viewMode == .grid ? BrowseViewMode.list : .grid).rawValue
+                            viewModeRaw = (viewMode == .grid ? FileListViewMode.list : .grid).rawValue
                         }
                     },
                     onSort: { store.send(.presentedChanged(.sort)) }

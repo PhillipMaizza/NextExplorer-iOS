@@ -134,7 +134,7 @@ struct DirectUploadTests {
         await store.receive(\.uploads.directUploadStaged)
         let names = ["\(trip) (1)/a.jpg", "\(trip) (1)/Day 1/b.jpg", TestFile.bText]
         await store.receive(\.uploads.delegate.uploadRequested)
-        await store.receive(.delegate(.uploadRequested(zip(files, names).map { file, name in
+        await store.receive(.delegate(.tab(.uploadRequested(zip(files, names).map { file, name in
             PendingUpload(
                 id: file.id,
                 fileURL: file.fileURL,
@@ -142,7 +142,7 @@ struct DirectUploadTests {
                 destination: TestFolder.inbox,
                 size: 10
             )
-        })))
+        }))))
         #expect(reserved.value == [[TestFolder.inbox, trip]])
     }
 

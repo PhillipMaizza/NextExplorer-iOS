@@ -32,7 +32,7 @@ extension BrowseFeature {
             } else {
                 state.favoritePaths.remove(result.path)
             }
-            return .send(.delegate(.favoritesChanged))
+            return .send(.delegate(.tab(.favoritesChanged)))
 
         case let .favoriteToggleResponse(.failure(error)):
             state.fileActionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
@@ -101,7 +101,7 @@ extension BrowseFeature {
             return .none
 
         case .goToSharedTabFromPreview:
-            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.goToSharedTab)))
+            return .merge(.send(.previewDismissed), sendAfterSettle(state, .delegate(.tab(.goToSharedTab))))
 
         default:
             return reduceRenameResponse(&state, action)
@@ -130,7 +130,7 @@ extension BrowseFeature {
                 &state,
                 from: result.originalID,
                 to: result.renamed.id
-            ) ? .send(.delegate(.favoritesChanged)) : .none
+            ) ? .send(.delegate(.tab(.favoritesChanged))) : .none
             // The Mac inspector follows the rename instead of showing the old path.
             let searchRename: Effect<Action> = state.hasSearchState
                 ? .send(.search(.hitRenamed(from: result.originalID, to: result.renamed)))

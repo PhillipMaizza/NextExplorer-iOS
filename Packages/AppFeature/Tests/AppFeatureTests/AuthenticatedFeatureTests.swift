@@ -176,8 +176,8 @@ extension AppSuites {
                     .accountRemoved(AppFixtures.accountA),
                     .thumbnailMemoryCleared,
                     .previewAccountCleared(AppFixtures.accountA),
-                    .offlineAccountCleared(AppFixtures.accountA),
                     .uploadThumbnailsAccountCleared(AppFixtures.accountA),
+                    .offlineAccountCleared(AppFixtures.accountA),
                 ],
                 "the account is removed from the keychain before its caches go, and the next account's stay"
             )

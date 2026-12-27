@@ -8,10 +8,10 @@ extension BrowseFeature {
     func reduceLaunchFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .launchFolderToggled(item):
-            .send(.delegate(.launchFolderToggleRequested(path: item.id)))
+            .send(.delegate(.tab(.launchFolderToggleRequested(path: item.id))))
 
         case .launchFolderBadgeTapped:
-            .send(.delegate(.launchFolderInfoRequested))
+            .send(.delegate(.tab(.launchFolderInfoRequested)))
 
         case let .renameResponse(.success(result)) where result.renamed.isDirectory:
             followLaunchFolder(&state, moves: [(result.originalID, result.renamed.id)])

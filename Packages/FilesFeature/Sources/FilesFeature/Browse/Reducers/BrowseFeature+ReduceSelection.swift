@@ -124,7 +124,7 @@ extension BrowseFeature {
                 state.fileActionErrorMessage = L10n.Browse.bulkFavoriteFailed(result.failedCount, result.totalCount)
             }
             let didChangeAnything = !result.added.isEmpty || !result.removed.isEmpty
-            return didChangeAnything ? .send(.delegate(.favoritesChanged)) : .none
+            return didChangeAnything ? .send(.delegate(.tab(.favoritesChanged))) : .none
 
         case .bulkOfflineButtonTapped:
             let targets = state.selectedItems
@@ -136,7 +136,7 @@ extension BrowseFeature {
             if !toPin.isEmpty {
                 return .concatenate(
                     .send(.offline(.kept(Set(toPin.map(\.id)), isPinned: true))),
-                    .send(.delegate(.offlinePinRequested(Array(toPin))))
+                    .send(.delegate(.tab(.offlinePinRequested(Array(toPin)))))
                 )
             }
             return .send(.offline(.removalRequested(offlineRemoval(of: Array(targets), state: state))))
@@ -153,7 +153,7 @@ extension BrowseFeature {
             if targets.allSatisfy(\.isDirectory) {
                 return startDeviceDownload(state, targets: targets, choice: .separateFiles, destination: .files)
             }
-            return .send(.delegate(.downloadRequested(targets)))
+            return .send(.delegate(.tab(.downloadRequested(targets))))
         #endif
     }
 

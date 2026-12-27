@@ -339,7 +339,7 @@ struct BrowsePreviewTests {
         "An action taken from the preview closes the cover first, then reaches the tab after the settle delay",
         arguments: [
             Handoff(action: .previewDownloadsToastButtonTapped, delegate: .openDownloadsButtonTapped),
-            Handoff(action: .goToSharedTabFromPreview, delegate: .goToSharedTab),
+            Handoff(action: .goToSharedTabFromPreview, delegate: .tab(.goToSharedTab)),
         ]
     )
     func anActionFromThePreviewDismissesTheCoverThenSwitchesTabsAfterASettle(_ handoff: Handoff) async {

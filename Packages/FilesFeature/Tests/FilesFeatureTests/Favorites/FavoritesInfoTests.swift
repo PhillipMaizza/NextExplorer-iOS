@@ -71,23 +71,26 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         let usageGate = AsyncGate()
         let store = store(state(selecting: ["1"]), usageGate: usageGate) { metadata(of: $0) }
 
-        await store.send(.infoSelectionButtonTapped) {
-            $0.infoItem = documents
-            $0.infoPhase = .loading
+        await store.send(.infoSelectionButtonTapped)
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = documents
+            $0.inspector.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: SampleName.documents)
+        await store.receive(\.inspector.delegate.loadStarted)
+        await store.receive(\.inspector.infoMetadataResponse) {
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata(of: SampleName.documents)
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse) {
-            $0.infoUsage = usage
+        await store.receive(\.inspector.infoUsageResponse) {
+            $0.inspector.infoUsage = usage
         }
-        await store.send(.infoSelectionButtonTapped) {
-            $0.infoItem = nil
-            $0.infoMetadata = nil
-            $0.infoUsage = nil
-            $0.infoPhase = .idle
+        await store.send(.infoSelectionButtonTapped)
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoUsage = nil
+            $0.inspector.infoPhase = .idle
         }
     }
 
@@ -106,22 +109,24 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             throw FilesClientError.offline
         }
 
-        await store.send(.infoButtonTapped(makeFavorite(id: "1", path: SampleName.documents))) {
-            $0.infoItem = documents
-            $0.infoPhase = .loading
+        await store.send(.infoButtonTapped(makeFavorite(id: "1", path: SampleName.documents)))
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = documents
+            $0.inspector.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse) {
-            $0.infoPhase = .failed(FilesClientError.offline.userMessage)
+        await store.receive(\.inspector.delegate.loadStarted)
+        await store.receive(\.inspector.infoMetadataResponse) {
+            $0.inspector.infoPhase = .failed(FilesClientError.offline.userMessage)
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse)
+        await store.receive(\.inspector.infoUsageResponse)
     }
 
     @Test("Removing the favorite the inspector shows, in bulk, closes the inspector")
     func bulkRemoveClosesTheInspectorOfARemovedFavorite() async {
         var initial = state(selecting: ["1"])
-        initial.infoItem = documents
-        initial.infoPhase = .loaded
+        initial.inspector.infoItem = documents
+        initial.inspector.infoPhase = .loaded
         initial.isSelecting = true
         let store = store(initial) { metadata(of: $0) }
 
@@ -130,18 +135,20 @@ struct FavoritesInfoTests: FavoritesTestSupport {
             $0.favorites = [remaining]
             $0.isSelecting = false
             $0.selectedFavoriteIDs = []
-            $0.infoItem = nil
-            $0.infoPhase = .idle
         }
         await receiveSearchPaths(store, [remaining])
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
+        }
     }
 
     @Test("The open inspector follows a new single selection and ignores a multiple one")
     func theOpenInspectorFollowsTheSelection() async {
         var initial = state(selecting: ["1"])
-        initial.infoItem = documents
-        initial.infoMetadata = metadata(of: SampleName.documents)
-        initial.infoPhase = .loaded
+        initial.inspector.infoItem = documents
+        initial.inspector.infoMetadata = metadata(of: SampleName.documents)
+        initial.inspector.infoPhase = .loaded
         let usageGate = AsyncGate()
         let store = store(initial, usageGate: usageGate) { metadata(of: $0) }
 
@@ -150,17 +157,20 @@ struct FavoritesInfoTests: FavoritesTestSupport {
         }
         await store.send(.tableSelectionChanged(["2"])) {
             $0.tableSelection = ["2"]
-            $0.infoItem = photos
-            $0.infoMetadata = nil
-            $0.infoPhase = .loading
         }
-        await store.receive(\.infoMetadataResponse) {
-            $0.infoPhase = .loaded
-            $0.infoMetadata = metadata(of: SampleName.photos)
+        await store.receive(\.inspector.infoLoadRequested) {
+            $0.inspector.infoItem = photos
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoPhase = .loading
+        }
+        await store.receive(\.inspector.delegate.loadStarted)
+        await store.receive(\.inspector.infoMetadataResponse) {
+            $0.inspector.infoPhase = .loaded
+            $0.inspector.infoMetadata = metadata(of: SampleName.photos)
         }
         usageGate.open()
-        await store.receive(\.infoUsageResponse) {
-            $0.infoUsage = usage
+        await store.receive(\.inspector.infoUsageResponse) {
+            $0.inspector.infoUsage = usage
         }
     }
 
@@ -168,19 +178,21 @@ struct FavoritesInfoTests: FavoritesTestSupport {
     func removingTheShownFavoriteClosesTheInspector() async {
         let favorite = makeFavorite(id: "1", path: SampleName.documents)
         var initial = state(selecting: ["1"])
-        initial.infoItem = documents
-        initial.infoMetadata = metadata(of: SampleName.documents)
-        initial.infoPhase = .loaded
+        initial.inspector.infoItem = documents
+        initial.inspector.infoMetadata = metadata(of: SampleName.documents)
+        initial.inspector.infoPhase = .loaded
         let store = store(initial) { metadata(of: $0) }
 
         await store.send(.removeButtonTapped(favorite)) { $0.removingIDs = [favorite.id] }
         await store.receive(\.removeResponse) {
             $0.removingIDs = []
             $0.favorites.remove(id: favorite.id)
-            $0.infoItem = nil
-            $0.infoMetadata = nil
-            $0.infoPhase = .idle
         }
         await store.receive(\.search.favoritesChanged) { $0.search.favoritePaths = [SampleName.photos] }
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoMetadata = nil
+            $0.inspector.infoPhase = .idle
+        }
     }
 }

@@ -81,15 +81,15 @@ struct OfflineTabFolderTests {
         let store = TestStore(initialState: state) { OfflineTabFeature() }
         let child = BrowseFixtures.folder(Constants.childName, in: TestPath.docsTrips)
 
-        await store.send(.stack(.path(.element(id: 0, action: .delegate(.offlinePinRequested([child]))))))
-        await store.receive(.stack(.delegate(.browse(.offlinePinRequested([child])))))
-        await store.receive(.delegate(.offlinePinRequested([child])))
+        await store.send(.stack(.path(.element(id: 0, action: .delegate(.tab(.offlinePinRequested([child])))))))
+        await store.receive(.stack(.delegate(.browse(.tab(.offlinePinRequested([child]))))))
+        await store.receive(.delegate(.tab(.offlinePinRequested([child]))))
         await store.send(.stack(.path(.element(
             id: 0,
-            action: .delegate(.offlineUnpinRequested(path: Constants.childPath))
+            action: .delegate(.tab(.offlineUnpinRequested(path: Constants.childPath)))
         ))))
-        await store.receive(.stack(.delegate(.browse(.offlineUnpinRequested(path: Constants.childPath)))))
-        await store.receive(.delegate(.offlineUnpinRequested(path: Constants.childPath)))
+        await store.receive(.stack(.delegate(.browse(.tab(.offlineUnpinRequested(path: Constants.childPath))))))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: Constants.childPath))))
     }
 
     struct Request: Sendable, CustomTestStringConvertible {
@@ -105,19 +105,19 @@ struct OfflineTabFolderTests {
         "A folder opened from the Offline tab can upload, download, save, star and share like one in Browse",
         arguments: [
             Request(
-                fromScreen: .uploadRequested([BrowseFixtures.upload]),
-                upward: .uploadRequested([BrowseFixtures.upload])
+                fromScreen: .tab(.uploadRequested([BrowseFixtures.upload])),
+                upward: .tab(.uploadRequested([BrowseFixtures.upload]))
             ),
             Request(
-                fromScreen: .downloadRequested([BrowseFixtures.textFile]),
-                upward: .downloadRequested([BrowseFixtures.textFile])
+                fromScreen: .tab(.downloadRequested([BrowseFixtures.textFile])),
+                upward: .tab(.downloadRequested([BrowseFixtures.textFile]))
             ),
             Request(
-                fromScreen: .saveRequested([BrowseFixtures.saveRequest]),
-                upward: .saveRequested([BrowseFixtures.saveRequest])
+                fromScreen: .tab(.saveRequested([BrowseFixtures.saveRequest])),
+                upward: .tab(.saveRequested([BrowseFixtures.saveRequest]))
             ),
-            Request(fromScreen: .favoritesChanged, upward: .favoritesChanged),
-            Request(fromScreen: .goToSharedTab, upward: .goToSharedTab),
+            Request(fromScreen: .tab(.favoritesChanged), upward: .tab(.favoritesChanged)),
+            Request(fromScreen: .tab(.goToSharedTab), upward: .tab(.goToSharedTab)),
         ]
     )
     func requestsFromAPushedFolderGoUpToTheShell(_ request: Request) async {

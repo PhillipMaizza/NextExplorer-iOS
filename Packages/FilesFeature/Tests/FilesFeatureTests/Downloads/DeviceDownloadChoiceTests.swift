@@ -56,11 +56,11 @@ import TestUtils
             await store.send(.bulkDownloadSaved(.oneArchive, to: .files)) {
                 $0.bulkDownloadChoice = nil
             }
-            await store.receive(.delegate(.saveRequested([DownloadSaveRequest(
+            await store.receive(.delegate(.tab(.saveRequested([DownloadSaveRequest(
                 item: archive,
                 target: .device(.files),
                 archiveOf: [folder, file]
-            )])))
+            )]))))
         }
 
         @Test("Separate Files to the share sheet saves each item on its own")
@@ -75,10 +75,10 @@ import TestUtils
             await store.send(.bulkDownloadSaved(.separateFiles, to: .share)) {
                 $0.bulkDownloadChoice = nil
             }
-            await store.receive(.delegate(.saveRequested([
+            await store.receive(.delegate(.tab(.saveRequested([
                 DownloadSaveRequest(item: folder, target: .device(.share)),
                 DownloadSaveRequest(item: file, target: .device(.share)),
-            ])))
+            ]))))
         }
 
         @Test("Only folders skip the question and each comes as its own zip")
@@ -89,7 +89,10 @@ import TestUtils
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
-            await store.receive(.delegate(.saveRequested([DownloadSaveRequest(item: folder, target: .device(.files))])))
+            await store.receive(.delegate(.tab(.saveRequested([DownloadSaveRequest(
+                item: folder,
+                target: .device(.files)
+            )]))))
         }
 
         @Test("A folder saved to the device is named as the zip it comes down as")

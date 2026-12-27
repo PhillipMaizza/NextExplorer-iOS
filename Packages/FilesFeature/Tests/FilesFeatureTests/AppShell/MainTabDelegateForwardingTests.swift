@@ -50,7 +50,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
     func settingsCancelReachesTheOfflineChild() async {
         let store = makeStore()
 
-        await store.send(.settings(.delegate(.cancelOfflineDownload)))
+        await store.send(.settings(.delegate(.offline(.cancelOfflineDownload))))
         await store.receive(\.offline.cancelButtonTapped)
     }
 
@@ -58,7 +58,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
     func settingsRemoveReachesTheOfflineChild() async {
         let store = makeStore()
 
-        await store.send(.settings(.delegate(.removeOfflineFiles)))
+        await store.send(.settings(.delegate(.offline(.removeOfflineFiles))))
         await store.receive(\.offline.removeAllOfflineButtonTapped)
     }
 
@@ -66,7 +66,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
     func settingsRootsRemovedReachTheOfflineChild() async {
         let store = makeStore()
 
-        await store.send(.settings(.delegate(.offlineRootsRemoved)))
+        await store.send(.settings(.delegate(.offline(.offlineRootsRemoved))))
         await store.receive(\.offline.pinnedRootsRemoved)
     }
 
@@ -75,7 +75,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
         let state = makeState { $0.offline.$progress.withLock { $0.phase = .downloading } }
         let store = makeStore(state)
 
-        await store.send(.settings(.delegate(.resyncOffline)))
+        await store.send(.settings(.delegate(.offline(.resyncOffline))))
         await store.receive(\.offline.resyncButtonTapped)
     }
 
@@ -83,7 +83,7 @@ struct MainTabDelegateForwardingTests: MainTabTestSupport {
     func settingsOpensTheDownloadQueue() async {
         let store = makeStore()
 
-        await store.send(.settings(.delegate(.openDownloadQueue)))
+        await store.send(.settings(.delegate(.offline(.openDownloadQueue))))
         await store.receive(\.transfers.transferSheetPresented) {
             $0.transfers.transferSheet = .downloads
         }

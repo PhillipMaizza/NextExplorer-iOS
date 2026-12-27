@@ -10,7 +10,7 @@ import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
-struct BrowseInspectorFeatureTests {
+struct ItemInspectorFeatureTests {
     private let report = BrowseFixtures.file(SampleName.reportPDF, in: TestFolder.docs, size: TestFile.byteCount)
     private let photos = BrowseFixtures.folder(SampleName.photos, in: TestFolder.docs)
     private let hit = SearchResultItem(
@@ -19,8 +19,8 @@ struct BrowseInspectorFeatureTests {
         kind: SearchResultItem.fileKind
     )
 
-    private func state() -> BrowseInspectorFeature.State {
-        BrowseInspectorFeature.State(serverURL: BrowseTestSupport.serverURL, directoryPath: TestFolder.docs)
+    private func state() -> ItemInspectorFeature.State {
+        ItemInspectorFeature.State(serverURL: BrowseTestSupport.serverURL, screen: .folder(TestFolder.docs))
     }
 
     private func metadata(of item: FileItem, size: Int64) -> FileMetadata {
@@ -38,7 +38,7 @@ struct BrowseInspectorFeatureTests {
     func infoOnASearchHitFollowsTheServerSize() async {
         let fresh = metadata(of: report, size: TestFile.byteCount + 1)
         let gate = AsyncGate()
-        let store = TestStore(initialState: state()) { BrowseInspectorFeature() } withDependencies: {
+        let store = TestStore(initialState: state()) { ItemInspectorFeature() } withDependencies: {
             $0.filesClient.fetchMetadata = { _, _ in
                 try await gate.wait()
                 return fresh
@@ -64,7 +64,7 @@ struct BrowseInspectorFeatureTests {
     @Test("Info the screen marks as the preview's is cleared by closing")
     func infoOverAPreviewThenClosed() async {
         let gate = AsyncGate()
-        let store = TestStore(initialState: state()) { BrowseInspectorFeature() } withDependencies: {
+        let store = TestStore(initialState: state()) { ItemInspectorFeature() } withDependencies: {
             $0.filesClient.fetchMetadata = { _, _ in
                 try await gate.wait()
                 throw FilesClientError.offline
@@ -96,7 +96,7 @@ struct BrowseInspectorFeatureTests {
         var initial = state()
         initial.infoItem = report
         initial.infoPhase = .failed(FilesClientError.offline.userMessage)
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
+        let store = TestStore(initialState: initial) { ItemInspectorFeature() } withDependencies: {
             $0.filesClient.fetchMetadata = { _, _ in loaded }
         }
 
@@ -107,7 +107,7 @@ struct BrowseInspectorFeatureTests {
             $0.infoItem = report.changing(dateModified: loaded.dateModified, size: loaded.size)
         }
 
-        let closed = TestStore(initialState: state()) { BrowseInspectorFeature() }
+        let closed = TestStore(initialState: state()) { ItemInspectorFeature() }
         await closed.send(.infoRetryButtonTapped)
     }
 
@@ -116,7 +116,7 @@ struct BrowseInspectorFeatureTests {
         var initial = state()
         initial.infoItem = photos
         initial.infoUsage = StorageUsage(path: photos.id, size: 30, free: 70, total: 100)
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() }
+        let store = TestStore(initialState: initial) { ItemInspectorFeature() }
 
         await store.send(.infoUsageResponse(.success(StorageUsage(path: photos.id, size: 0, free: 0, total: 0)))) {
             $0.infoUsage = nil
@@ -128,7 +128,7 @@ struct BrowseInspectorFeatureTests {
         var initial = state()
         initial.infoItem = photos
         initial.infoPhase = .loaded
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() } withDependencies: {
+        let store = TestStore(initialState: initial) { ItemInspectorFeature() } withDependencies: {
             $0.filesClient.fetchMetadata = { _, _ in throw FilesClientError.offline }
         }
 
@@ -155,12 +155,54 @@ struct BrowseInspectorFeatureTests {
         var initial = state()
         initial.infoItem = report
         initial.infoPhase = .loaded
-        let store = TestStore(initialState: initial) { BrowseInspectorFeature() }
+        let store = TestStore(initialState: initial) { ItemInspectorFeature() }
 
         await store.send(.infoItemRemoved(photos.id))
         await store.send(.infoItemRemoved(report.id)) {
             $0.infoItem = nil
             $0.infoPhase = .idle
         }
+    }
+
+    @Test("Info in Favorites and at the root of Browse load side by side, and neither cancels the other")
+    func favoritesAndTheBrowseRootLoadSideBySide() async {
+        let fresh = metadata(of: report, size: report.size)
+        let gate = AsyncGate()
+        let store = TestStore(initialState: InspectorPair.State()) { InspectorPair() } withDependencies: {
+            $0.filesClient.fetchMetadata = { _, _ in
+                try await gate.wait()
+                return fresh
+            }
+        }
+
+        await store.send(.favorites(.infoLoadRequested(report, settle: nil))) {
+            $0.favorites.infoItem = report
+            $0.favorites.infoPhase = .loading
+        }
+        await store.receive(\.favorites.delegate.loadStarted)
+        await store.send(.root(.infoDismissed))
+        gate.open()
+        await store.receive(\.favorites.infoMetadataResponse.success) {
+            $0.favorites.infoPhase = .loaded
+            $0.favorites.infoMetadata = fresh
+        }
+    }
+}
+
+@Reducer
+private struct InspectorPair {
+    struct State: Equatable {
+        var root = ItemInspectorFeature.State(serverURL: BrowseTestSupport.serverURL, screen: .folder(""))
+        var favorites = ItemInspectorFeature.State(serverURL: BrowseTestSupport.serverURL, screen: .favorites)
+    }
+
+    enum Action {
+        case root(ItemInspectorFeature.Action)
+        case favorites(ItemInspectorFeature.Action)
+    }
+
+    var body: some ReducerOf<Self> {
+        Scope(state: \.root, action: \.root) { ItemInspectorFeature() }
+        Scope(state: \.favorites, action: \.favorites) { ItemInspectorFeature() }
     }
 }

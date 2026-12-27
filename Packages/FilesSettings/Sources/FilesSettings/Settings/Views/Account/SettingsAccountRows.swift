@@ -23,7 +23,7 @@ private enum Constants {
 struct AccountHeroRow: View {
     let account: AccountSummary
     let badge: AccountBadge?
-    let disclosure: AccountsDisclosure?
+    let disclosure: DisclosureState?
     var isSwitching = false
     let onToggle: () -> Void
     let onServer: () -> Void

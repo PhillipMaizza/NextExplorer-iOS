@@ -160,7 +160,7 @@ struct BrowseOfficeEditorTests {
         await store.send(.previewCover(.viewSharesButtonTapped))
         await store.receive(.previewCover(.delegate(.goToSharedTab)))
         await store.receive(.previewCover(.host(.presented(.previewDismissed))))
-        await store.receive(.delegate(.goToSharedTab))
+        await store.receive(.delegate(.tab(.goToSharedTab)))
         await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
         await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeButtonTapped)))))) {
             $0.previewCover.host?.officeEditor?.isClosing = true

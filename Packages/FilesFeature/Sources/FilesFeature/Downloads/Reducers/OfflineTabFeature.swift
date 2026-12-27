@@ -144,18 +144,10 @@ public struct OfflineTabFeature {
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
+            case tab(TabRequest)
             case openTrashButtonTapped
-            case offlinePinRequested([FileItem])
-            case offlineUnpinRequested(path: String)
             case pinnedSelectionRemovalConfirmed(paths: [String])
-            case uploadRequested([PendingUpload])
-            case downloadRequested([FileItem])
-            case saveRequested([DownloadSaveRequest])
-            case favoritesChanged
-            case launchFolderToggleRequested(path: String)
-            case launchFolderInfoRequested
             case showInEnclosingFolder(path: String)
-            case goToSharedTab
         }
     }
 

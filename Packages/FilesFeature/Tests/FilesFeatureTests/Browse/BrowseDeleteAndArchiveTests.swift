@@ -84,7 +84,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.items = []
             $0.favoritePaths = []
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
         #expect(deleted.value == [[photo.id]])

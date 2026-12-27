@@ -38,12 +38,15 @@ extension UploadsTestSupport {
         MockDate.date
     }
 
-    nonisolated func pending(_ name: String, _ id: Int, destination: String = TestFolder.inbox) -> PendingUpload {
+    nonisolated func pending(
+        _ name: String, _ id: Int, destination: String = TestFolder.inbox, size: Int64? = nil
+    ) -> PendingUpload {
         PendingUpload(
             id: UUID(id),
             fileURL: URL(fileURLWithPath: "/staging/\(name)"),
             fileName: name,
-            destination: destination
+            destination: destination,
+            size: size
         )
     }
 
@@ -54,12 +57,14 @@ extension UploadsTestSupport {
     nonisolated func job(
         _ name: String, _ id: Int, _ status: TransferJobStatus,
         destination: String = TestFolder.inbox, autoRetryCount: Int = 0,
-        startedAt: Date? = nil
+        startedAt: Date? = nil, size: Int64? = nil
     ) -> Job {
         Job(
-            id: UUID(id), fileURL: URL(fileURLWithPath: "/staging/\(name)"), fileName: name,
-            destination: destination, progress: status == .completed ? 1 : 0, status: status,
-            startedAt: startedAt, autoRetryCount: autoRetryCount
+            upload: pending(name, id, destination: destination, size: size),
+            progress: status == .completed ? 1 : 0,
+            status: status,
+            startedAt: startedAt,
+            autoRetryCount: autoRetryCount
         )
     }
 

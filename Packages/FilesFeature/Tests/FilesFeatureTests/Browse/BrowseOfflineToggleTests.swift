@@ -31,7 +31,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlineItemIDs = [photo.id]
             $0.offline.offlinePinnedItemIDs = [photo.id]
         }
-        await store.receive(.delegate(.offlinePinRequested([photo])))
+        await store.receive(.delegate(.tab(.offlinePinRequested([photo]))))
     }
 
     @Test
@@ -66,7 +66,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlinePinnedItemIDs = []
         }
         await store.receive(\.offline.delegate.takenOff)
-        await store.receive(.delegate(.offlineUnpinRequested(path: trips.id)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: trips.id))))
     }
 
     @Test
@@ -92,7 +92,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlineItemIDs = [nested.id]
         }
         await store.receive(\.offline.delegate.takenOff)
-        await store.receive(.delegate(.offlineUnpinRequested(path: tripsPhoto.id)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: tripsPhoto.id))))
     }
 
     @Test("On a screen listing the device, what comes off leaves the list")
@@ -110,7 +110,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
         await store.receive(\.offline.delegate.takenOff) {
             $0.items = [nested]
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: tripsPhoto.id)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: tripsPhoto.id))))
     }
 
     @Test("Taking a folder off keeps the mark on a file inside it that is pinned on its own")
@@ -126,7 +126,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlineItemIDs = [tripsPhoto.id]
         }
         await store.receive(\.offline.delegate.takenOff)
-        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsTrips)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: TestPath.docsTrips))))
     }
 
     @Test("A file offline with no pinned folder found asks nothing")
@@ -205,7 +205,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlineItemIDs = [photo.id, trips.id]
             $0.offline.offlinePinnedItemIDs = [photo.id, trips.id]
         }
-        await store.receive(.delegate(.offlinePinRequested([photo])))
+        await store.receive(.delegate(.tab(.offlinePinRequested([photo]))))
     }
 
     @Test
@@ -230,7 +230,7 @@ struct BrowseOfflineToggleTests: PinnedStoreTestSupport {
             $0.offline.offlinePinnedItemIDs = []
         }
         await store.receive(\.offline.delegate.takenOff)
-        await store.receive(.delegate(.offlineUnpinRequested(path: trips.id)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: trips.id))))
     }
 
     @Test("Items kept only through a pinned folder come off on their own, each named")

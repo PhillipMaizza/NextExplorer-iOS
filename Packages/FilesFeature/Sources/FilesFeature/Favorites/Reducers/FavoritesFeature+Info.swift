@@ -10,82 +10,30 @@ extension FavoritesFeature {
         switch action {
         case let .tableSelectionChanged(ids):
             state.tableSelection = ids
-            guard state.infoItem != nil, ids.count == 1, let favorite = state.favorite(id: ids.first),
-                  favorite.path != state.infoItem?.id
+            guard state.inspector.infoItem != nil, ids.count == 1, let favorite = state.favorite(id: ids.first),
+                  favorite.path != state.inspector.infoItem?.id
             else { return .none }
-            return loadInfo(&state, favorite: favorite)
+            return showInfo(favorite)
 
         case .infoSelectionButtonTapped:
             guard state.tableSelection.count == 1, let favorite = state.favorite(id: state.tableSelection.first)
             else { return .none }
-            guard favorite.path != state.infoItem?.id else { return closeInfo(&state) }
-            return loadInfo(&state, favorite: favorite)
+            guard favorite.path != state.inspector.infoItem?.id else { return .send(.inspector(.infoDismissed)) }
+            return showInfo(favorite)
 
         case let .infoButtonTapped(favorite):
-            return loadInfo(&state, favorite: favorite)
-
-        case .infoDismissed:
-            return closeInfo(&state)
+            return showInfo(favorite)
 
         case .closeInspectorRequested:
-            guard let id = state.stack.path.ids.last else { return closeInfo(&state) }
+            guard let id = state.stack.path.ids.last else { return .send(.inspector(.infoDismissed)) }
             return .send(.stack(.path(.element(id: id, action: .inspector(.infoDismissed)))))
 
-        case .infoPermissionsRequested:
-            state.infoPermissions = nil
-            guard let item = state.infoItem else { return .cancel(id: CancelID.infoPermissions) }
-            return FileInfoLoad.permissionsEffect(
-                path: item.id,
-                serverURL: state.serverURL,
-                response: Action.infoPermissionsLoaded
-            )
-            .cancellable(id: CancelID.infoPermissions, cancelInFlight: true)
-
-        case let .infoPermissionsLoaded(permissions):
-            state.infoPermissions = permissions
-            return .none
-
-        default:
-            return reduceInfoResponses(&state, action)
-        }
-    }
-
-    func reduceInfoResponses(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
-        case let .infoMetadataResponse(.success(metadata)):
-            state.infoPhase = .loaded
-            state.infoMetadata = metadata
-            return .none
-
-        case let .infoMetadataResponse(.failure(error)):
-            state.infoPhase = .failed(error.userMessage)
-            return .none
-
-        case let .infoUsageResponse(.success(usage)):
-            state.infoUsage = usage.isMeaningful ? usage : nil
-            return .none
-
-        case .infoUsageResponse(.failure):
-            return .none
-
-        default:
-            return .none
-        }
-    }
-
-    func reduceSharing(_ state: inout State, _ action: Action) -> Effect<Action> {
-        switch action {
         case .sharedLinksRequested:
             guard state.isInspectorShown else { return .none }
-            return FileInfoLoad.sharedLinksEffect(serverURL: state.serverURL, response: Action.sharedLinksLoaded)
-                .cancellable(id: CancelID.sharedLinks, cancelInFlight: true)
-
-        case let .sharedLinksLoaded(links):
-            state.sharedLinks = links
-            return .none
+            return .send(.inspector(.sharedLinksRequested))
 
         case .infoShareButtonTapped:
-            guard let item = state.infoItem else { return .none }
+            guard let item = state.inspector.infoItem else { return .none }
             state.shareLink = CreateShareLinkFeature.State(
                 serverURL: state.serverURL,
                 itemName: item.name,
@@ -102,28 +50,8 @@ extension FavoritesFeature {
         }
     }
 
-    private func loadInfo(_ state: inout State, favorite: Favorite) -> Effect<Action> {
-        let item = favorite.fileItem(modified: date.now)
-        state.infoItem = item
-        state.infoMetadata = nil
-        state.infoUsage = nil
-        state.infoPhase = .loading
-        return FileInfoLoad.effect(
-            for: item,
-            serverURL: state.serverURL,
-            metadata: Action.infoMetadataResponse,
-            usage: Action.infoUsageResponse
-        )
-        .cancellable(id: CancelID.info, cancelInFlight: true)
-    }
-
-    func closeInfo(_ state: inout State) -> Effect<Action> {
-        state.infoItem = nil
-        state.infoMetadata = nil
-        state.infoUsage = nil
-        state.infoPhase = .idle
-        state.infoPermissions = nil
-        return .merge(.cancel(id: CancelID.info), .cancel(id: CancelID.infoPermissions))
+    private func showInfo(_ favorite: Favorite) -> Effect<Action> {
+        .send(.inspector(.infoLoadRequested(favorite.fileItem(modified: date.now), settle: nil)))
     }
 }
 
@@ -133,12 +61,12 @@ extension FavoritesFeature.State {
     }
 
     var isInspectorShown: Bool {
-        infoItem != nil && stack.path.isEmpty
+        inspector.infoItem != nil && stack.path.isEmpty
     }
 
     var infoSharedLinks: [Share]? {
-        guard let infoItem else { return nil }
-        return FileInfoLoad.links(sharedLinks, at: infoItem.id)
+        guard let infoItem = inspector.infoItem else { return nil }
+        return FileInfoLoad.links(inspector.sharedLinks, at: infoItem.id)
     }
 }
 

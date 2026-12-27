@@ -38,7 +38,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFavoriteIDs = ["A"]
             $0.offlinePinnedFavoriteIDs = ["A"]
         }
-        await store.receive(.delegate(.offlinePinRequested([pinnedFolder])))
+        await store.receive(.delegate(.tab(.offlinePinRequested([pinnedFolder]))))
     }
 
     @Test
@@ -59,7 +59,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFavoriteIDs = []
             $0.offlinePinnedFavoriteIDs = []
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsReports)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: TestPath.docsReports))))
     }
 
     @Test("Taking a favorite folder off clears the mark on a favorite inside it, not one pinned on its own")
@@ -79,7 +79,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFavoriteIDs = ["C"]
             $0.offlinePinnedFavoriteIDs = ["C"]
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: TestFolder.docs)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: TestFolder.docs))))
     }
 
     @Test
@@ -100,7 +100,7 @@ struct FavoritesOfflineToggleTests: FavoritesTestSupport {
             $0.offlineFavoriteIDs = ["A", "B"]
             $0.offlinePinnedFavoriteIDs = ["A", "B"]
         }
-        await store.receive(.delegate(.offlinePinRequested([second.folderItem])))
+        await store.receive(.delegate(.tab(.offlinePinRequested([second.folderItem]))))
     }
 
     @Test

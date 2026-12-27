@@ -160,8 +160,6 @@ public struct SettingsFeature {
 
         public enum Delegate: Equatable, Sendable {
             case signOutButtonTapped
-            /// Pinned roots were removed from the manage list: the engine drops a run that still holds them.
-            case offlineRootsRemoved
             /// Every local download was just deleted: `MainTabFeature` clears the
             /// Downloads tab's list without waiting for it to rescan the (now empty) disk.
             case allDownloadsRemoved
@@ -173,11 +171,7 @@ public struct SettingsFeature {
             /// Offline download intent, handled by the session lifetime `OfflineDownloadsFeature`
             /// engine that `MainTabFeature` owns (Settings is torn down on a tab switch; the engine
             /// is not).
-            case startOfflineDownload([FileItem])
-            case cancelOfflineDownload
-            case openDownloadQueue
-            case resyncOffline
-            case removeOfflineFiles
+            case offline(OfflineSettingsFeature.Action.Delegate)
         }
     }
 

@@ -9,7 +9,7 @@
 
     struct BrowsePadTable<FileActions: View>: View {
         let store: StoreOf<BrowseFeature>
-        let source: BrowsePreviewSource
+        let source: PreviewZoomContext
         let onOpen: (FileItem) -> Void
         @ViewBuilder let fileActions: (FileItem) -> FileActions
 
@@ -71,7 +71,7 @@
                 isLaunchFolder: item.id == store.launchFolder,
                 isOffline: store.offlineItemIDs.contains(item.id),
                 isFavorite: store.favoritePaths.contains(item.id),
-                matchedSource: source.matched(item.id)
+                matchedSource: source.source(for: item.id)
             )
         }
 
@@ -117,7 +117,7 @@
         var body: some View {
             BrowsePadTable(
                 store: Store(initialState: state) { BrowseFeature() },
-                source: BrowsePreviewSource(namespace: namespace, visibility: PreviewSourceVisibility()),
+                source: PreviewZoomContext(namespace: namespace, visibility: PreviewSourceVisibility()),
                 onOpen: { _ in },
                 fileActions: { _ in EmptyView() }
             )

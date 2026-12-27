@@ -76,15 +76,12 @@ public struct UploadsFeature {
                 // kept files each time it comes forward.
                 let pending = requested.filter { state.jobs[id: $0.id] == nil }
                 let failed = state.jobs.filter(\.status.isFailed)
-                guard state.enqueue(pending.map { item in
-                    UploadJob(
-                        id: item.id, fileURL: item.fileURL, fileName: item.fileName,
-                        destination: item.destination, progress: 0, status: .queued, size: item.size
-                    )
-                }) else { return .none }
+                guard state.enqueue(pending.map { UploadJob(upload: $0, progress: 0, status: .queued) })
+                else { return .none }
                 let scratch = FileManager.default.temporaryDirectory.path
-                let dropped = failed.filter { state.jobs[id: $0.id] == nil && $0.fileURL.path.hasPrefix(scratch) }
-                return .merge(discard(dropped.map(\.fileURL)), .send(.startNextIfIdle))
+                let dropped = failed
+                    .filter { state.jobs[id: $0.id] == nil && $0.upload.fileURL.path.hasPrefix(scratch) }
+                return .merge(discard(dropped.map(\.upload.fileURL)), .send(.startNextIfIdle))
 
             case .appResumed:
                 // Sweep any temp files a cancelled or crashed staging run left behind.
@@ -102,7 +99,9 @@ public struct UploadsFeature {
                 var hasNewlyFailed = false
                 for job in stalled {
                     effects.append(.cancel(id: CancelID.job(job.id)))
-                    guard job.autoRetryCount < Constants.maxAutoRetries, uploadStaging.sourceExists(job.fileURL) else {
+                    guard job.autoRetryCount < Constants.maxAutoRetries,
+                          uploadStaging.sourceExists(job.upload.fileURL)
+                    else {
                         // A failed job keeps the error it really failed with; only a wedged upload, which
                         // never produced one, gets the generic message.
                         switch job.status {
@@ -154,7 +153,7 @@ public struct UploadsFeature {
                 case .success:
                     state.jobs[id: id]?.status = .completed
                     state.jobs[id: id]?.progress = 1
-                    discardEffect = discard([job.fileURL])
+                    discardEffect = discard([job.upload.fileURL])
                 case let .failure(error):
                     let message = Self.message(for: error)
                     state.jobs[id: id]?.status = if Self.isTransportFailure(error) {
@@ -174,7 +173,7 @@ public struct UploadsFeature {
                 return .merge(discardEffect, .send(.delegate(.queueFinished(state.finishSummary))))
 
             case let .cancelJobButtonTapped(id):
-                let stagedURL = state.jobs[id: id]?.fileURL
+                let stagedURL = state.jobs[id: id]?.upload.fileURL
                 let drained = state.removeJob(id: id)
                 // Cancelling the last pending job means no upload response will announce the
                 // drain, so files that already landed still need their folder refresh and toast.
@@ -199,7 +198,7 @@ public struct UploadsFeature {
 
             case .cancelAllButtonTapped:
                 state.question = nil
-                let stagedURLs = state.jobs.map(\.fileURL)
+                let stagedURLs = state.jobs.map(\.upload.fileURL)
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.hasLandedWhileActive
                     ? .send(.delegate(.queueFinished(state.finishSummary)))
@@ -230,7 +229,7 @@ public struct UploadsFeature {
     /// Best effort delete of staged temp files once their jobs finish or are removed. Binds the
     /// dependency locally so the `@Sendable` effect closure doesn't capture `self`.
     private func clear(_ state: inout State, where shouldClear: (TransferJobStatus) -> Bool) -> Effect<Action> {
-        let stagedURLs = state.removeJobs(where: shouldClear).map(\.fileURL)
+        let stagedURLs = state.removeJobs(where: shouldClear).map(\.upload.fileURL)
         return .merge(discard(stagedURLs), emptied(state))
     }
 
@@ -266,7 +265,12 @@ public struct UploadsFeature {
                 ) { report in
                     try await apiResult {
                         try await filesClient
-                            .uploadFile(serverURL, job.fileURL, job.fileName, job.destination) { fraction in
+                            .uploadFile(
+                                serverURL,
+                                job.upload.fileURL,
+                                job.upload.fileName,
+                                job.upload.destination
+                            ) { fraction in
                                 let shouldForward = lastReported.withValue { last -> Bool in
                                     guard fraction >= 1 || fraction - last >= 0.02 else { return false }
                                     last = fraction
@@ -312,8 +316,8 @@ private extension UploadsFeature.State {
         return UploadsFeature.FinishSummary(
             uploadedCount: completed.count,
             failedCount: jobs.filter(\.status.isFailed).count,
-            lastDestination: completed.last?.destination,
-            changedPaths: Set(completed.map(\.destination))
+            lastDestination: completed.last?.upload.destination,
+            changedPaths: Set(completed.map(\.upload.destination))
         )
     }
 }

@@ -62,8 +62,7 @@ public extension BrowseFeature {
         var shortfall: SearchShortfall?
 
         var canShowMore: Bool {
-            guard case .firstOnly = shortfall else { return false }
-            return limit < (FilesClient.searchLimitSteps.last ?? limit)
+            shortfall.widerLimit(than: limit) != nil
         }
     }
 
@@ -256,12 +255,6 @@ public extension BrowseFeature {
 
     /// The answer to a name collision prompt. `nil` (in the action payload) is "Cancel".
     enum TransferConflictChoice: Equatable, Sendable { case replace, keepBoth }
-
-    enum DataSource: Equatable, Sendable {
-        case live
-        /// Served from the offline cache, stamped with when it was last fetched from the server.
-        case cached(fetchedAt: Date)
-    }
 
     enum ListingFailure: Equatable, Sendable {
         case folderMissing

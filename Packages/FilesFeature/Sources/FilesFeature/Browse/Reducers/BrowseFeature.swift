@@ -157,7 +157,7 @@ public struct BrowseFeature {
         case itemsDroppedOnFolder(ids: [FileItem.ID], folder: FileItem)
         case transfer(BrowseTransferFeature.Action)
         case retryTransferButtonTapped
-        case inspector(BrowseInspectorFeature.Action)
+        case inspector(ItemInspectorFeature.Action)
         #if os(iOS)
             case versionsButtonTapped(FileItem)
             case versionsClosed
@@ -174,22 +174,10 @@ public struct BrowseFeature {
 
         @CasePathable
         public enum Delegate: Equatable, Sendable {
+            case tab(TabRequest)
             case openFolder(FileItem)
             case openPath(path: String, title: String)
             case revealInFolder(path: String, title: String, itemID: FileItem.ID)
-            case favoritesChanged
-            case launchFolderToggleRequested(path: String)
-            case launchFolderInfoRequested
-            /// Files the user picked from the `+` menu, each already carrying its destination
-            /// folder: bubbled up to `MainTabFeature`'s app wide upload queue.
-            case uploadRequested([PendingUpload])
-            /// Items handed to `MainTabFeature`'s app wide download queue.
-            case downloadRequested([FileItem])
-            /// Items pinned for offline use, handed to the offline engine in `MainTabFeature`.
-            case offlinePinRequested([FileItem])
-            case offlineUnpinRequested(path: String)
-            /// Mac: items placed in Finder through the save panel, for the same queue.
-            case saveRequested([DownloadSaveRequest])
             /// A copy/move just changed what's on the server. `BrowseTabFeature` refetches
             /// the whole live navigation stack so both the source and destination listings
             /// reflect the new state.
@@ -199,8 +187,6 @@ public struct BrowseFeature {
             case openDownloadsButtonTapped
             /// "Open Trash" on the toast after a delete moved items to the trash.
             case openTrashButtonTapped
-            /// "View in Shared" on the created share link sheet: switches to the Shared tab.
-            case goToSharedTab
             /// An Offline tab screen took its own folder off the device with its last items: the
             /// parent closes it and drops `removedPaths` from the screens below.
             case keptFolderEmptied(removedPaths: [String])

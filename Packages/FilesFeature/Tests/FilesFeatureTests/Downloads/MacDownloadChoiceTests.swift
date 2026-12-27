@@ -70,9 +70,9 @@ import TestUtils
             await store.send(.bulkDownloadChoiceMade(.oneArchive)) {
                 $0.bulkDownloadChoice = nil
             }
-            await store.receive(.delegate(.saveRequested([
+            await store.receive(.delegate(.tab(.saveRequested([
                 DownloadSaveRequest(item: archive, target: .replacing(target), archiveOf: [folder, file]),
-            ])))
+            ]))))
             #expect(asked.value == archive.name)
         }
 
@@ -89,10 +89,10 @@ import TestUtils
             await store.send(.bulkDownloadChoiceMade(.separateFiles)) {
                 $0.bulkDownloadChoice = nil
             }
-            await store.receive(.delegate(.saveRequested([
+            await store.receive(.delegate(.tab(.saveRequested([
                 DownloadSaveRequest(item: folder, target: .into(picked)),
                 DownloadSaveRequest(item: file, target: .into(picked)),
-            ])))
+            ]))))
         }
 
         @Test("Only files skip the question")
@@ -111,10 +111,10 @@ import TestUtils
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
-            await store.receive(.delegate(.saveRequested([
+            await store.receive(.delegate(.tab(.saveRequested([
                 DownloadSaveRequest(item: file, target: .into(picked)),
                 DownloadSaveRequest(item: other, target: .into(picked)),
-            ])))
+            ]))))
         }
 
         @Test("The archive is asked for by its items and their folder, and lands where chosen")

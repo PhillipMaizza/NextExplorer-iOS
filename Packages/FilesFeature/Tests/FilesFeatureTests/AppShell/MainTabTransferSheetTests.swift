@@ -61,10 +61,7 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         _ mutate: (inout MainTabFeature.State) -> Void = { _ in }
     ) -> MainTabFeature.State {
         makeState {
-            $0.uploads.jobs = [UploadsFeature.UploadJob(
-                id: UUID(0), fileURL: URL(fileURLWithPath: TestPath.tmpAText), fileName: TestFile.aText,
-                destination: TestFolder.inbox, progress: 1, status: .completed
-            )]
+            $0.uploads.jobs = [UploadsFeature.UploadJob.inInbox(UUID(0), progress: 1, status: .completed)]
             $0.downloadQueue.jobs = [DownloadQueueFeature.DownloadJob(
                 id: UUID(0),
                 item: FileItem(
@@ -151,9 +148,12 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
 
     @Test(arguments: [TransferQueue.uploads, .downloads])
     func clearingFinishedJobsWhileOneStillRunsKeepsThePanelOpen(queue: TransferQueue) async {
-        let running = UploadsFeature.UploadJob(
-            id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpBText), fileName: TestFile.bText,
-            destination: TestFolder.inbox, progress: 0.5, status: .running
+        let running = UploadsFeature.UploadJob.inInbox(
+            UUID(1),
+            fileURL: URL(fileURLWithPath: TestPath.tmpBText),
+            fileName: TestFile.bText,
+            progress: 0.5,
+            status: .running
         )
         let downloading = DownloadQueueFeature.DownloadJob(
             id: UUID(1),
@@ -181,9 +181,12 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
 
     @Test(arguments: [TransferQueue.uploads, .downloads])
     func cancellingOneOfTwoJobsKeepsThePanelOpen(queue: TransferQueue) async {
-        let second = UploadsFeature.UploadJob(
-            id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpBText), fileName: TestFile.bText,
-            destination: TestFolder.inbox, progress: 0, status: .failed(TestAccount.rejectedPassword)
+        let second = UploadsFeature.UploadJob.inInbox(
+            UUID(1),
+            fileURL: URL(fileURLWithPath: TestPath.tmpBText),
+            fileName: TestFile.bText,
+            progress: 0,
+            status: .failed(TestAccount.rejectedPassword)
         )
         let secondDownload = DownloadQueueFeature.DownloadJob(
             id: UUID(1),
@@ -215,9 +218,12 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
 
     @Test(arguments: [TransferQueue.uploads, .downloads])
     func clearingCompletedJobsKeepsFailedOnesAndThePanelOpen(queue: TransferQueue) async {
-        let failed = UploadsFeature.UploadJob(
-            id: UUID(1), fileURL: URL(fileURLWithPath: TestPath.tmpBText), fileName: TestFile.bText,
-            destination: TestFolder.inbox, progress: 0, status: .failed(TestAccount.rejectedPassword)
+        let failed = UploadsFeature.UploadJob.inInbox(
+            UUID(1),
+            fileURL: URL(fileURLWithPath: TestPath.tmpBText),
+            fileName: TestFile.bText,
+            progress: 0,
+            status: .failed(TestAccount.rejectedPassword)
         )
         let failedDownload = DownloadQueueFeature.DownloadJob(
             id: UUID(1),

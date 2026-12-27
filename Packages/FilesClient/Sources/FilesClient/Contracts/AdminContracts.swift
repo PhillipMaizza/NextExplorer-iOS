@@ -15,13 +15,6 @@ extension FilesService {
         let roles: [String]
     }
 
-    struct UpdateUserBody: Encodable {
-        let email: String?
-        let username: String?
-        let displayName: String?
-        let roles: [String]?
-    }
-
     struct NewPasswordBody: Encodable {
         let newPassword: String
     }
@@ -76,12 +69,6 @@ extension FilesService {
     /// `GET /api/auth/methods` answers `{ "methods": [...] }`.
     struct SignInMethodsEnvelope: Decodable {
         let methods: [SignInMethod]
-    }
-
-    struct AddUserVolumeBody: Encodable {
-        let label: String
-        let path: String
-        let accessMode: String
     }
 
     struct UpdateUserVolumeBody: Encodable {

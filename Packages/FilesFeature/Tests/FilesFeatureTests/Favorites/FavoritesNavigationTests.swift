@@ -56,9 +56,9 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     }
 
     @Test("A pushed screen's favorites, downloads and Shared requests bubble up as delegates", arguments: [
-        (BrowseFeature.Action.Delegate.favoritesChanged, FavoritesFeature.Action.Delegate.favoritesChanged),
+        (BrowseFeature.Action.Delegate.tab(.favoritesChanged), FavoritesFeature.Action.Delegate.tab(.favoritesChanged)),
         (.openDownloadsButtonTapped, .openDownloadsButtonTapped),
-        (.goToSharedTab, .goToSharedTab),
+        (.tab(.goToSharedTab), .tab(.goToSharedTab)),
     ])
     func aPushedScreensRequestBubblesUpAsADelegate(
         pushed: BrowseFeature.Action.Delegate,

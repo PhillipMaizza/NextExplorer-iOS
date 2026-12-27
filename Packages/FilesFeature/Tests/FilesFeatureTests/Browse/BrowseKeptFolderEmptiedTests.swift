@@ -49,7 +49,7 @@ struct BrowseKeptFolderEmptiedTests {
             $0.offline.offlineItemIDs = []
         }
         await store.receive(\.offline.delegate.keptFolderEmptied)
-        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.docsLowercase)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: TestPath.docsLowercase))))
         await store.receive(.delegate(.keptFolderEmptied(removedPaths: [TestPath.docsLowercase])))
     }
 
@@ -82,7 +82,7 @@ struct BrowseKeptFolderEmptiedTests {
         await store.receive(\.offline.delegate.takenOff) {
             $0.items = [notes]
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: photo.id)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: photo.id))))
     }
 
     @Test("A Browse screen never takes its folder off, even with every item picked")

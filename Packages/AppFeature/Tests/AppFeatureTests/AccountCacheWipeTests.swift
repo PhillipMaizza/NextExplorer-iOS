@@ -6,7 +6,7 @@ import Dependencies
 @testable import FilesClient
 import FilesFeature
 import FilesSettings
-import FilesSupport
+@testable import FilesSupport
 import FilesTransfers
 import Foundation
 import ShareUploads
@@ -31,30 +31,19 @@ struct AccountCacheWipeTests {
         let markedWiped = LockIsolated<[String]>([])
     }
 
-    private func makeWipe(
-        directory: DirectoryCacheStore = .inMemory(),
-        lists: JSONCacheStore = .inMemory(),
-        etags: TextEditorETagStore = TextEditorETagStore(),
-        pending: PendingAccountWipes = .inMemory(),
-        counters: Counters = Counters()
-    ) -> AccountCacheWipe {
-        AccountCacheWipe(
+    private func caches(
+        directory: DirectoryCacheStore,
+        lists: JSONCacheStore,
+        etags: TextEditorETagStore,
+        counters: Counters
+    ) -> RebuildableCaches {
+        RebuildableCaches(
             directoryCacheStore: directory,
             jsonCacheStore: lists,
             previewCacheStore: PreviewCacheStore(
                 size: { _ in 0 }, clear: {},
                 clearAccount: { scope in counters.previewClears.withValue { $0.append(scope) } }
             ),
-            offlineFileStore: {
-                var store = OfflineFileStore.inMemory()
-                store.removeAccount = { scope in counters.offlineRemovals.withValue { $0.append(scope) } }
-                return store
-            }(),
-            localDownloadStore: {
-                var store = LegacyDownloadStore.testValue
-                store.removeAccount = { account in counters.savedEarlierRemovals.withValue { $0.append(account) } }
-                return store
-            }(),
             thumbnailCache: ThumbnailCache(
                 data: { _ in Data() }, resolvedURL: { _, _, _ in nil },
                 clearMemory: { counters.thumbnailClears.withValue { $0 += 1 } }
@@ -63,6 +52,28 @@ struct AccountCacheWipeTests {
             localThumbnailStore: {
                 var store = LocalThumbnailStore.testValue
                 store.clearScope = { scope in counters.uploadThumbnailClears.withValue { $0.append(scope) } }
+                return store
+            }()
+        )
+    }
+
+    private func makeWipe(
+        directory: DirectoryCacheStore = .inMemory(),
+        lists: JSONCacheStore = .inMemory(),
+        etags: TextEditorETagStore = TextEditorETagStore(),
+        pending: PendingAccountWipes = .inMemory(),
+        counters: Counters = Counters()
+    ) -> AccountCacheWipe {
+        AccountCacheWipe(
+            rebuildableCaches: caches(directory: directory, lists: lists, etags: etags, counters: counters),
+            offlineFileStore: {
+                var store = OfflineFileStore.inMemory()
+                store.removeAccount = { scope in counters.offlineRemovals.withValue { $0.append(scope) } }
+                return store
+            }(),
+            localDownloadStore: {
+                var store = LegacyDownloadStore.testValue
+                store.removeAccount = { account in counters.savedEarlierRemovals.withValue { $0.append(account) } }
                 return store
             }(),
             deviceSaver: {

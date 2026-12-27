@@ -260,7 +260,7 @@ struct SharedFileInboxTests {
         await store.send(.uploads(.receiveSharedFiles([scan])))
         await store.receive(\.uploads.directUploadStaged)
         await store.receive(\.uploads.delegate.uploadRequested)
-        await store.receive(.delegate(.uploadRequested([
+        await store.receive(.delegate(.tab(.uploadRequested([
             PendingUpload(
                 id: file.id,
                 fileURL: file.fileURL,
@@ -268,7 +268,7 @@ struct SharedFileInboxTests {
                 destination: Constants.scansFolder,
                 size: file.size
             ),
-        ])))
+        ]))))
         #expect(store.state.uploads.uploadReview == nil)
     }
 

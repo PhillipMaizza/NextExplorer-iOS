@@ -105,7 +105,7 @@ extension BrowseFeature {
             awaitArrivals(&state, from: outcome.result)
             return .merge(
                 .send(.delegate(.directoryContentsChanged)),
-                movedFavorites ? .send(.delegate(.favoritesChanged)) : .none
+                movedFavorites ? .send(.delegate(.tab(.favoritesChanged))) : .none
             )
 
         case let .transfer(.delegate(.failed(error))):

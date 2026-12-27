@@ -45,11 +45,11 @@
             store.jobs.map { job in
                 TransferQueueRow(
                     id: job.id,
-                    name: job.fileName,
+                    name: job.upload.fileName,
                     status: job.status.queueStatus(
                         progress: job.progress,
                         detail: timeLeft(job),
-                        destination: job.destination
+                        destination: job.upload.destination
                     ),
                     subtitle: size(job)
                 )
@@ -65,7 +65,7 @@
         }
 
         private func size(_ job: UploadsFeature.UploadJob) -> String? {
-            job.size.map { DownloadProgressText.bytes($0, locale: locale) }
+            job.upload.size.map { DownloadProgressText.bytes($0, locale: locale) }
         }
 
         private func timeLeft(_ job: UploadsFeature.UploadJob) -> String? {

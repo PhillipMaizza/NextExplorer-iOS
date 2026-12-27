@@ -33,14 +33,14 @@ struct SettingsChildForwardingTests: SettingsFeatureTestSupport {
         let store = store()
 
         await store.send(.offline(.delegate(.startOfflineDownload([item]))))
-        await store.receive(\.delegate, .startOfflineDownload([item]))
+        await store.receive(\.delegate, .offline(.startOfflineDownload([item])))
         await store.send(.offline(.delegate(.cancelOfflineDownload)))
-        await store.receive(\.delegate, .cancelOfflineDownload)
+        await store.receive(\.delegate, .offline(.cancelOfflineDownload))
         await store.send(.offline(.delegate(.resyncOffline)))
-        await store.receive(\.delegate, .resyncOffline)
+        await store.receive(\.delegate, .offline(.resyncOffline))
         await store.send(.offline(.delegate(.removeOfflineFiles)))
-        await store.receive(\.delegate, .removeOfflineFiles)
+        await store.receive(\.delegate, .offline(.removeOfflineFiles))
         await store.send(.offline(.delegate(.offlineRootsRemoved)))
-        await store.receive(\.delegate, .offlineRootsRemoved)
+        await store.receive(\.delegate, .offline(.offlineRootsRemoved))
     }
 }

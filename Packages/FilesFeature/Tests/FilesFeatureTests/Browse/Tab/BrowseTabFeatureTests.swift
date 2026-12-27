@@ -192,20 +192,20 @@ struct BrowseTabFeatureTests {
     @Test(
         "What a screen asks of the app shell bubbles up, from the root and from a pushed screen alike",
         arguments: [
-            Bubble(fromScreen: .favoritesChanged, upward: .favoritesChanged),
+            Bubble(fromScreen: .tab(.favoritesChanged), upward: .tab(.favoritesChanged)),
             Bubble(fromScreen: .openDownloadsButtonTapped, upward: .openDownloadsButtonTapped),
-            Bubble(fromScreen: .goToSharedTab, upward: .goToSharedTab),
+            Bubble(fromScreen: .tab(.goToSharedTab), upward: .tab(.goToSharedTab)),
             Bubble(
-                fromScreen: .uploadRequested([BrowseFixtures.upload]),
-                upward: .uploadRequested([BrowseFixtures.upload])
+                fromScreen: .tab(.uploadRequested([BrowseFixtures.upload])),
+                upward: .tab(.uploadRequested([BrowseFixtures.upload]))
             ),
             Bubble(
-                fromScreen: .downloadRequested([BrowseFixtures.textFile]),
-                upward: .downloadRequested([BrowseFixtures.textFile])
+                fromScreen: .tab(.downloadRequested([BrowseFixtures.textFile])),
+                upward: .tab(.downloadRequested([BrowseFixtures.textFile]))
             ),
             Bubble(
-                fromScreen: .saveRequested([BrowseFixtures.saveRequest]),
-                upward: .saveRequested([BrowseFixtures.saveRequest])
+                fromScreen: .tab(.saveRequested([BrowseFixtures.saveRequest])),
+                upward: .tab(.saveRequested([BrowseFixtures.saveRequest]))
             ),
         ]
     )

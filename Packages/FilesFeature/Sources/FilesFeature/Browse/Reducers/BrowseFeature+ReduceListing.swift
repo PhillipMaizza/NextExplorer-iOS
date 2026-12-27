@@ -34,7 +34,7 @@ extension BrowseFeature {
     }
 
     private func unpins(_ paths: [String], _ state: inout State) -> Effect<Action> {
-        let unpinRequests = paths.map { Effect<Action>.send(.delegate(.offlineUnpinRequested(path: $0))) }
+        let unpinRequests = paths.map { Effect<Action>.send(.delegate(.tab(.offlineUnpinRequested(path: $0)))) }
         let search: [Effect<Action>] = state.searchOnDeviceIDs.isEmpty
             ? []
             : [.send(.search(.onDeviceTakenOff(paths: paths)))]
@@ -85,7 +85,7 @@ extension BrowseFeature {
             return .concatenate(
                 markOnDevice,
                 .send(.offline(.kept([item.id], isPinned: true))),
-                .send(.delegate(.offlinePinRequested([item])))
+                .send(.delegate(.tab(.offlinePinRequested([item]))))
             )
 
         default:

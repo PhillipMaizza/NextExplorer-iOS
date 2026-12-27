@@ -49,14 +49,14 @@ struct BrowseLaunchFolderTests {
     func handsTheToggleUp() async {
         let store = makeStore()
         await store.send(.launchFolderToggled(folder))
-        await store.receive(.delegate(.launchFolderToggleRequested(path: folder.id)))
+        await store.receive(.delegate(.tab(.launchFolderToggleRequested(path: folder.id))))
     }
 
     @Test("The home mark in the title asks for its explanation")
     func asksForTheHomeMarkExplanation() async {
         let store = makeStore()
         await store.send(.launchFolderBadgeTapped)
-        await store.receive(.delegate(.launchFolderInfoRequested))
+        await store.receive(.delegate(.tab(.launchFolderInfoRequested)))
     }
 
     @Test("Only the folder that is the home folder shows the mark")
@@ -95,7 +95,7 @@ struct BrowseLaunchFolderTests {
             $0.reveal = .select(folder.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(TestAccountID.opaque) == folder.id)
 
@@ -105,7 +105,7 @@ struct BrowseLaunchFolderTests {
             $0.reveal = .select(renamed.id)
         }
         await store.receive(.delegate(.directoryContentsChanged))
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(TestAccountID.opaque) == renamed.id)
     }

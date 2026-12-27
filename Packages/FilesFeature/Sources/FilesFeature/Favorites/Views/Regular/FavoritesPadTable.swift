@@ -35,7 +35,7 @@
                     ? { store.send(.favoritesMoved($0, $1)) }
                     : nil,
                 selectedIDs: store.isSelecting ? store.selectedFavoriteIDs : nil,
-                inspectedID: favorites.first { $0.path == store.infoItem?.id }?.id,
+                inspectedID: favorites.first { $0.path == store.inspector.infoItem?.id }?.id,
                 onOpen: open
             ) { column, favorite in
                 FavoriteCell(
@@ -64,7 +64,7 @@
         private func open(_ favorite: Favorite) {
             if store.isSelecting {
                 store.send(.itemSelectionToggled(favorite.id))
-            } else if store.infoItem != nil, store.infoItem?.id != favorite.path {
+            } else if store.inspector.infoItem != nil, store.inspector.infoItem?.id != favorite.path {
                 store.send(.tableSelectionChanged([favorite.id]))
             } else {
                 store.send(.rowButtonTapped(favorite))

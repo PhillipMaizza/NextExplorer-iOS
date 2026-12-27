@@ -110,7 +110,7 @@ struct OfflineTabPinnedFileTests {
             $0.previewCover.host = nil
         }
         await store.receive(.previewCover(.delegate(.goToSharedTab)))
-        await store.receive(.delegate(.goToSharedTab))
+        await store.receive(.delegate(.tab(.goToSharedTab)))
     }
 
     @Test("The preview knows its file is pinned, so it offers Remove from Offline")
@@ -136,12 +136,12 @@ struct OfflineTabPinnedFileTests {
             )
         }
         await store
-            .send(.previewCover(.host(.presented(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto))))))
+            .send(.previewCover(.host(.presented(.delegate(.tab(.offlineUnpinRequested(path: TestPath.photosPhoto)))))))
         await store.receive(.previewCover(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto))))
         await store.receive(.previewCover(.closeRequested)) {
             $0.previewCover.host = nil
         }
-        await store.receive(.delegate(.offlineUnpinRequested(path: TestPath.photosPhoto)))
+        await store.receive(.delegate(.tab(.offlineUnpinRequested(path: TestPath.photosPhoto))))
     }
 
     @Test("Downloading or saving it from the preview goes up to the shell")
@@ -149,12 +149,13 @@ struct OfflineTabPinnedFileTests {
         let store = makeStore()
         await openPhoto(store)
 
-        await store.send(.previewCover(.host(.presented(.delegate(.downloadRequested([keptPhoto]))))))
+        await store.send(.previewCover(.host(.presented(.delegate(.tab(.downloadRequested([keptPhoto])))))))
         await store.receive(.previewCover(.delegate(.downloadRequested([keptPhoto]))))
-        await store.receive(.delegate(.downloadRequested([keptPhoto])))
-        await store.send(.previewCover(.host(.presented(.delegate(.saveRequested([BrowseFixtures.saveRequest]))))))
+        await store.receive(.delegate(.tab(.downloadRequested([keptPhoto]))))
+        await store
+            .send(.previewCover(.host(.presented(.delegate(.tab(.saveRequested([BrowseFixtures.saveRequest])))))))
         await store.receive(.previewCover(.delegate(.saveRequested([BrowseFixtures.saveRequest]))))
-        await store.receive(.delegate(.saveRequested([BrowseFixtures.saveRequest])))
+        await store.receive(.delegate(.tab(.saveRequested([BrowseFixtures.saveRequest]))))
     }
 
     @Test("Without a server nothing opens")

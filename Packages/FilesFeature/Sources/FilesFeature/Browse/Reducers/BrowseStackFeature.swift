@@ -135,10 +135,7 @@ public struct BrowseStackFeature {
             guard !state.origin.isKeptOffline else { return .none }
             return .send(.delegate(.browse(delegate)))
 
-        case .favoritesChanged, .launchFolderToggleRequested, .launchFolderInfoRequested, .uploadRequested,
-             .downloadRequested,
-             .offlinePinRequested,
-             .offlineUnpinRequested, .saveRequested, .openTrashButtonTapped, .goToSharedTab:
+        case .tab, .openTrashButtonTapped:
             return .send(.delegate(.browse(delegate)))
 
         case .previewClosed, .renamed, .removed, .contentsChanged, .listingAnswered:

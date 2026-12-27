@@ -45,13 +45,7 @@ extension FilesService {
         }
         let url = try Self.url(serverURL: serverURL, path: APIPath.search, items: items)
         let request = Self.makeRequest(url: url, method: .get)
-        let envelope = try await send(request, decoding: SearchEnvelope.self)
-        return SearchPage(
-            items: envelope.items,
-            isTruncated: envelope.isTruncated ?? false,
-            isComplete: envelope.isComplete ?? true,
-            limit: envelope.limit
-        )
+        return try await send(request, decoding: SearchPage.self)
     }
 
     /// `GET /api/thumbnails/*`, confirmed against `backend/src/routes/thumbnails.js`: returns

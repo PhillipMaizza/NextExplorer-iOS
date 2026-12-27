@@ -187,9 +187,9 @@ import TestUtils
             let request = DownloadSaveRequest(item: item, target: .into(URL(fileURLWithPath: TestPath.tmp)))
             let store = TestStore(initialState: searchPreview()) { FavoritesFeature() }
 
-            await store.send(.previewCover(.host(.presented(.delegate(.saveRequested([request]))))))
+            await store.send(.previewCover(.host(.presented(.delegate(.tab(.saveRequested([request])))))))
             await store.receive(.previewCover(.delegate(.saveRequested([request]))))
-            await store.receive(.delegate(.saveRequested([request])))
+            await store.receive(.delegate(.tab(.saveRequested([request]))))
         }
     }
 #endif

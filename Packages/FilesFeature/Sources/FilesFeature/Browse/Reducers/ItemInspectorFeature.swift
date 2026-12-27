@@ -5,8 +5,23 @@ import FilesSupport
 import Foundation
 
 @Reducer
-public struct BrowseInspectorFeature {
-    public struct State: Equatable, Sendable, BrowseScreenScoped {
+public struct ItemInspectorFeature {
+    enum Screen: Hashable, Sendable {
+        case folder(String)
+        case favorites
+    }
+
+    fileprivate enum Request: Hashable {
+        case info, permissions, sharedLinks
+    }
+
+    fileprivate struct CancelID: Hashable {
+        let screen: Screen
+        let request: Request
+    }
+
+    @ObservableState
+    public struct State: Equatable, Sendable {
         var infoItem: FileItem?
         var infoMetadata: FileMetadata?
         var infoUsage: StorageUsage?
@@ -15,11 +30,15 @@ public struct BrowseInspectorFeature {
         var sharedLinks: [Share]?
         var infoSource = BrowseFeature.InfoSource.browse
         let serverURL: URL
-        let directoryPath: String
+        let screen: Screen
 
-        init(serverURL: URL, directoryPath: String) {
+        init(serverURL: URL, screen: Screen) {
             self.serverURL = serverURL
-            self.directoryPath = directoryPath
+            self.screen = screen
+        }
+
+        fileprivate func cancelID(_ request: Request) -> CancelID {
+            CancelID(screen: screen, request: request)
         }
     }
 
@@ -61,7 +80,7 @@ public struct BrowseInspectorFeature {
         state.infoPhase = .idle
         state.infoPermissions = nil
         state.infoSource = .browse
-        return .merge(.cancel(id: state.cancelID(.info)), .cancel(id: state.cancelID(.infoPermissions)))
+        return .merge(.cancel(id: state.cancelID(.info)), .cancel(id: state.cancelID(.permissions)))
     }
 
     /// `settle` holds the requests back a moment, for an inspector following the selection: arrow
@@ -84,13 +103,13 @@ public struct BrowseInspectorFeature {
 
     func loadPermissions(_ state: inout State) -> Effect<Action> {
         state.infoPermissions = nil
-        guard let item = state.infoItem else { return .cancel(id: state.cancelID(.infoPermissions)) }
+        guard let item = state.infoItem else { return .cancel(id: state.cancelID(.permissions)) }
         return FileInfoLoad.permissionsEffect(
             path: item.id,
             serverURL: state.serverURL,
             response: Action.infoPermissionsLoaded
         )
-        .cancellable(id: state.cancelID(.infoPermissions), cancelInFlight: true)
+        .cancellable(id: state.cancelID(.permissions), cancelInFlight: true)
     }
 
     func reduceInfoSource(_ state: inout State, _ action: Action) -> Effect<Action> {

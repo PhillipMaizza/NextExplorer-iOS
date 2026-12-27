@@ -4,23 +4,12 @@ import DesignSystem
 import FilesSupport
 import SwiftUI
 
-/// What a row or cell needs to take part in the preview's zoom morph.
-struct BrowsePreviewSource {
-    let namespace: Namespace.ID
-    let visibility: PreviewSourceVisibility
-
-    func matched(_ id: String) -> PreviewMatchedSource {
-        PreviewMatchedSource(id: id, namespace: namespace, visibility: visibility)
-    }
-
-    /// The row whose file is still being fetched for the preview, so it shows its spinner.
-    @MainActor
-    func isOpening(_ id: String, in store: StoreOf<BrowseFeature>) -> Bool {
-        store.previewItem?.id == id && !store.isPreviewContentReady
-    }
-}
-
 extension BrowseFeature.State {
+    /// The row whose file is still being fetched for the preview, so it shows its spinner.
+    func isOpening(_ id: String) -> Bool {
+        previewItem?.id == id && !isPreviewContentReady
+    }
+
     var isSearchFailedBannerShown: Bool {
         searchFailureMessage != nil && !isEverySearchLaneEmpty
     }

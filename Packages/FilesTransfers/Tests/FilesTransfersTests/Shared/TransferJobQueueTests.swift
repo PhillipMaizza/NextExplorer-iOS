@@ -31,8 +31,14 @@ struct TransferJobQueueTests {
     static var uploads: Fixture<UploadsFeature.State> {
         Fixture(empty: UploadsFeature.State(serverURL: URL(fileURLWithPath: "/"))) { index, status in
             UploadsFeature.UploadJob(
-                id: UUID(index), fileURL: URL(fileURLWithPath: "/staging/f\(index)"), fileName: "f\(index)",
-                destination: TestFolder.inbox, progress: 0, status: status
+                upload: PendingUpload(
+                    id: UUID(index),
+                    fileURL: URL(fileURLWithPath: "/staging/f\(index)"),
+                    fileName: "f\(index)",
+                    destination: TestFolder.inbox
+                ),
+                progress: 0,
+                status: status
             )
         }
     }

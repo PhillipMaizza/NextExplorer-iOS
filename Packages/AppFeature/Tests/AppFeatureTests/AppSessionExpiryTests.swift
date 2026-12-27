@@ -38,8 +38,8 @@ extension AppSuites {
                 .thumbnailMemoryCleared,
                 .directoryAccountCleared(AppFixtures.accountA),
                 .previewAccountCleared(AppFixtures.accountA),
-                .offlineAccountCleared(AppFixtures.accountA),
                 .uploadThumbnailsAccountCleared(AppFixtures.accountA),
+                .offlineAccountCleared(AppFixtures.accountA),
             ]
             #expect(
                 recorder.events

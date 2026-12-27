@@ -62,8 +62,12 @@ struct MainTabHistoryTests {
     func inspectorFollowsTheVisibleTab() async {
         var state = MainTabFeature.State(serverURL: TestHost.serverURL, user: User.preview)
         state.selectedTab = .favorites
-        state.favorites.infoItem = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
-        state.favorites.infoPhase = .loaded
+        state.favorites.inspector.infoItem = BrowseFixtures.file(
+            SampleName.notesText,
+            in: TestPath.docsLowercase,
+            size: 1
+        )
+        state.favorites.inspector.infoPhase = .loaded
         #expect(state.isInspectorOpen)
 
         state.selectedTab = .browse
@@ -72,9 +76,10 @@ struct MainTabHistoryTests {
         state.selectedTab = .favorites
         let store = TestStore(initialState: state) { MainTabFeature() }
         await store.send(.closeInspectorRequested)
-        await store.receive(\.favorites.closeInspectorRequested) {
-            $0.favorites.infoItem = nil
-            $0.favorites.infoPhase = .idle
+        await store.receive(\.favorites.closeInspectorRequested)
+        await store.receive(\.favorites.inspector.infoDismissed) {
+            $0.favorites.inspector.infoItem = nil
+            $0.favorites.inspector.infoPhase = .idle
         }
         #expect(!store.state.isInspectorOpen)
     }

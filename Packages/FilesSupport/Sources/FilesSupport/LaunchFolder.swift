@@ -18,15 +18,10 @@ public enum LaunchFolder {
         static let unfoldedCount = 3
     }
 
-    public struct Folder: Equatable {
-        public let path: String
-        public let title: String
-    }
-
-    public static func folders(for path: String) -> [Folder] {
+    public static func folders(for path: String) -> [PathCrumb] {
         let segments = segments(of: path)
         return zip(segments.indices, displayNames(of: segments)).map { index, title in
-            Folder(path: segments[...index].joined(separator: String(Constants.separator)), title: title)
+            PathCrumb(title: title, path: segments[...index].joined(separator: String(Constants.separator)))
         }
     }
 

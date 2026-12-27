@@ -49,12 +49,7 @@ extension FilesService {
     /// each field and echoes `getSettingsForUser`, out of which `thumbnails` is read.
     func updateThumbnailSettings(serverURL: URL, settings: ThumbnailSettings) async throws -> ThumbnailSettings {
         let url = serverURL.appendingPathComponent(APIPath.settings)
-        let body = PatchThumbnailsBody(thumbnails: .init(
-            isEnabled: settings.isEnabled,
-            size: settings.size,
-            quality: settings.quality,
-            concurrency: settings.concurrency
-        ))
+        let body = PatchThumbnailsBody(thumbnails: settings)
         let request = try Self.jsonRequest(url: url, method: .patch, body: body)
         let echoed = try await sendReportingMessage(request, decoding: SystemSettings.self)
         guard let thumbnails = echoed.thumbnails else {

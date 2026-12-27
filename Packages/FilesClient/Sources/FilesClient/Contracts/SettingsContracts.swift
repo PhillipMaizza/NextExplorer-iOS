@@ -32,28 +32,11 @@ extension FilesService {
     }
 
     struct PatchBrandingBody: Encodable {
-        struct Branding: Encodable {
-            let appName: String
-            let appLogoUrl: String
-        }
-
         let branding: Branding
     }
 
     struct PatchThumbnailsBody: Encodable {
-        let thumbnails: ThumbnailsPatch
-    }
-
-    struct ThumbnailsPatch: Encodable {
-        let isEnabled: Bool
-        let size: Int
-        let quality: Int
-        let concurrency: Int
-
-        private enum CodingKeys: String, CodingKey {
-            case size, quality, concurrency
-            case isEnabled = "enabled"
-        }
+        let thumbnails: ThumbnailSettings
     }
 
     struct PatchAccessBody: Encodable {

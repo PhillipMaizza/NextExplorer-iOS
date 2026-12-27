@@ -116,7 +116,7 @@ extension BrowseFeature {
 
     @ReducerBuilder<State, Action>
     var browsing: some ReducerOf<Self> {
-        Scope(state: \.inspector, action: \.inspector) { BrowseInspectorFeature() }
+        Scope(state: \.inspector, action: \.inspector) { ItemInspectorFeature() }
         Scope(state: \.preview, action: \.preview) { BrowsePreviewFeature() }
         Scope(state: \.inspectorVersions, action: \.inspectorVersions) { VersionsFeature() }
         #if os(iOS)

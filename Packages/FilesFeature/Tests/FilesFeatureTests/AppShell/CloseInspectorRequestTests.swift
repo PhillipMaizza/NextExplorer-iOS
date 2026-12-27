@@ -25,22 +25,24 @@ struct CloseInspectorRequestTests {
     @Test("Favorites closes its own inspector when no folder is pushed")
     func favoritesClosesItsOwnInspector() async {
         var state = FavoritesFeature.State(serverURL: TestHost.serverURL)
-        state.infoItem = notes
-        state.infoPhase = .loaded
+        state.inspector.infoItem = notes
+        state.inspector.infoPhase = .loaded
         let store = TestStore(initialState: state) { FavoritesFeature() }
 
-        await store.send(.closeInspectorRequested) {
-            $0.infoItem = nil
-            $0.infoPhase = .idle
+        await store.send(.closeInspectorRequested)
+        await store.receive(\.inspector.infoDismissed) {
+            $0.inspector.infoItem = nil
+            $0.inspector.infoPhase = .idle
         }
         await store.send(.closeInspectorRequested)
+        await store.receive(\.inspector.infoDismissed)
     }
 
     @Test("Favorites closes the inspector of the folder on top when one is pushed, and keeps its own")
     func favoritesClosesThePushedFoldersInspector() async {
         var state = FavoritesFeature.State(serverURL: TestHost.serverURL)
-        state.infoItem = notes
-        state.infoPhase = .loaded
+        state.inspector.infoItem = notes
+        state.inspector.infoPhase = .loaded
         state.stack.path.append(pushed())
         let store = TestStore(initialState: state) { FavoritesFeature() }
 

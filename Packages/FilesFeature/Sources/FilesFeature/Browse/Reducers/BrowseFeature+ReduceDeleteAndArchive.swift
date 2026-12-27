@@ -113,7 +113,7 @@ extension BrowseFeature {
                 if state.previewItem != nil {
                     state.downloadSuccessMessage = L10n.DownloadQueue.barTitleOne(item.name)
                 }
-                return .send(.delegate(.downloadRequested([item])))
+                return .send(.delegate(.tab(.downloadRequested([item]))))
             #endif
 
         default:

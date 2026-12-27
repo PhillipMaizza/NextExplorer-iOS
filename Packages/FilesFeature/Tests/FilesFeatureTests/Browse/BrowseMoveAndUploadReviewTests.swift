@@ -311,7 +311,7 @@ struct BrowseMoveAndUploadReviewTests {
             $0.uploads.uploadReview = nil
         }
         await store.receive(\.uploads.delegate.uploadRequested)
-        await store.receive(.delegate(.uploadRequested([
+        await store.receive(.delegate(.tab(.uploadRequested([
             PendingUpload(
                 id: UUID(0),
                 fileURL: URL(fileURLWithPath: TestPath.tmpAPhoto),
@@ -326,6 +326,6 @@ struct BrowseMoveAndUploadReviewTests {
                 destination: "Documents/Trips",
                 size: files[1].size
             ),
-        ])))
+        ]))))
     }
 }

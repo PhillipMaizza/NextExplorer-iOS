@@ -6,7 +6,7 @@ import Localization
 
 public extension UploadsFeature.State {
     var barTitle: String {
-        if remainingCount <= 1, let name = currentJob?.fileName {
+        if remainingCount <= 1, let name = currentJob?.upload.fileName {
             return L10n.Uploads.barTitleOne(name)
         }
         return L10n.Uploads.barTitleMany(remainingCount)
@@ -20,7 +20,7 @@ public extension UploadsFeature.State {
 
     func queueTotal(locale: Locale) -> TransferQueueTotal? {
         let sizes = jobs.map { job -> (received: Int64, total: Int64) in
-            let total = job.size ?? 0
+            let total = job.upload.size ?? 0
             return (job.status == .completed ? total : Int64(Double(total) * job.progress), total)
         }
         return DownloadProgressText.queueTotal(

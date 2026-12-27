@@ -12,7 +12,7 @@ private struct BrowseSearchResultCell: View {
     let store: StoreOf<BrowseFeature>
     let row: SearchResultItem
     let isGrid: Bool
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
 
     var body: some View {
         Group {
@@ -27,8 +27,8 @@ private struct BrowseSearchResultCell: View {
                     thumbnailFile: row.thumbnailFile,
                     serverURL: store.serverURL,
                     shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                    matchedSource: source.matched(row.id),
-                    isOpening: source.isOpening(row.id, in: store),
+                    matchedSource: source.source(for: row.id),
+                    isOpening: store.state.isOpening(row.id),
                     subtitle: searchResultPlace(row)
                 )
             } else {
@@ -39,8 +39,8 @@ private struct BrowseSearchResultCell: View {
                     isFavorite: store.favoritePaths.contains(row.id),
                     serverURL: store.serverURL,
                     shouldShowThumbnails: store.preferences.shouldShowThumbnails,
-                    matchedSource: source.matched(row.id),
-                    isOpening: source.isOpening(row.id, in: store)
+                    matchedSource: source.source(for: row.id),
+                    isOpening: store.state.isOpening(row.id)
                 )
             }
         }
@@ -88,7 +88,7 @@ struct BrowseSearchResultActions: View {
 struct BrowseSearchResultCells: View {
     let store: StoreOf<BrowseFeature>
     let results: [SearchResultItem]
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
 
     var body: some View {
         ForEach(results) { result in
@@ -108,7 +108,7 @@ struct BrowseSearchResultCells: View {
 struct BrowseSearchResultRows: View {
     let store: StoreOf<BrowseFeature>
     let results: [SearchResultItem]
-    let source: BrowsePreviewSource
+    let source: PreviewZoomContext
 
     var body: some View {
         ForEach(results) { result in

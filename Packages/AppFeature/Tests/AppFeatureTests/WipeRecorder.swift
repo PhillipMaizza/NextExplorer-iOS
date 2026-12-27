@@ -51,8 +51,8 @@ final class WipeRecorder: Sendable {
             .directoryAccountCleared(accountID),
             .jsonAccountCleared(accountID),
             .previewAccountCleared(accountID),
-            .offlineAccountCleared(accountID),
             .uploadThumbnailsAccountCleared(accountID),
+            .offlineAccountCleared(accountID),
         ]
     }
 

@@ -62,7 +62,7 @@ struct FavoritesFollowFolderTests {
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.renamed(renamedDocs, previousName: TestFolder.docs))] }
             $0.favoritePaths = [renamedDocs.id, "\(renamedDocs.id)/\(SampleName.photos)", documents.id]
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.renamed))
     }
@@ -91,7 +91,7 @@ struct FavoritesFollowFolderTests {
             $0.items = [documents]
             $0.favoritePaths = [documents.id]
         }
-        await store.receive(.delegate(.favoritesChanged))
+        await store.receive(.delegate(.tab(.favoritesChanged)))
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
     }

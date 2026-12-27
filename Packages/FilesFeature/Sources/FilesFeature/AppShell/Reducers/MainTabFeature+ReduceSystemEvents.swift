@@ -72,12 +72,6 @@ extension MainTabFeature {
                 .send(.trash(.refreshIfLoaded))
             )
 
-        case .browse(.delegate(.favoritesChanged)),
-             .sharedBrowse(.delegate(.favoritesChanged)),
-             .favorites(.delegate(.favoritesChanged)),
-             .downloads(.delegate(.favoritesChanged)):
-            return .send(.favorites(.refreshButtonTapped))
-
         case .browse(.delegate(.openDownloadsButtonTapped)),
              .sharedBrowse(.delegate(.openDownloadsButtonTapped)),
              .favorites(.delegate(.openDownloadsButtonTapped)):
@@ -109,55 +103,36 @@ extension MainTabFeature {
     func reduceBrowseAndShared(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .browse(.delegate(.openSharedWithMe)), .sharedBrowse(.delegate(.openSharedWithMe)):
-            return .send(.sharedWithMeRequested)
+            .send(.sharedWithMeRequested)
 
         case let .shared(.delegate(.openFolder(path, title))),
              let .sharedBrowse(.delegate(.openOutsideShare(path, title))),
              let .browse(.delegate(.openOutsideShare(path, title))):
-            return Self.open(path, title: title, in: &state)
+            Self.open(path, title: title, in: &state)
 
         case let .downloads(.delegate(.showInEnclosingFolder(path))):
-            return Self.showInEnclosingFolder(path, in: &state)
-
-        case .browse(.delegate(.launchFolderInfoRequested)),
-             .sharedBrowse(.delegate(.launchFolderInfoRequested)),
-             .favorites(.delegate(.launchFolderInfoRequested)),
-             .downloads(.delegate(.launchFolderInfoRequested)):
-            return .send(.launchFolderChoice(.infoRequested))
+            Self.showInEnclosingFolder(path, in: &state)
 
         case .browse(.delegate(.launchFolderMissing)):
-            return .send(.launchFolderChoice(.missingReported))
-
-        case let .browse(.delegate(.launchFolderToggleRequested(path))),
-             let .sharedBrowse(.delegate(.launchFolderToggleRequested(path))),
-             let .favorites(.delegate(.launchFolderToggleRequested(path))),
-             let .downloads(.delegate(.launchFolderToggleRequested(path))):
-            return .send(.launchFolderChoice(.toggleRequested(path: path)))
-
-        case .browse(.delegate(.goToSharedTab)),
-             .sharedBrowse(.delegate(.goToSharedTab)),
-             .favorites(.delegate(.goToSharedTab)),
-             .downloads(.delegate(.goToSharedTab)):
-            state.selectedTab = .shared
-            return .send(.shared(.byMeRefreshRequested))
+            .send(.launchFolderChoice(.missingReported))
 
         case .settings(.delegate(.signOutButtonTapped)):
-            return .send(.delegate(.signOutButtonTapped))
+            .send(.delegate(.signOutButtonTapped))
 
         case let .settings(.delegate(.switchAccount(id))):
-            return .send(.delegate(.switchAccount(id)))
+            .send(.delegate(.switchAccount(id)))
 
         case let .settings(.delegate(.removeAccount(id))):
-            return .send(.delegate(.removeAccount(id)))
+            .send(.delegate(.removeAccount(id)))
 
         case let .settings(.delegate(.requireSignInChanged(accountID, requireSignIn))):
-            return .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
+            .send(.delegate(.requireSignInChanged(accountID: accountID, requireSignIn)))
 
         case let .settings(.delegate(.addAccountRequested(serverURL))):
-            return .send(.delegate(.addAccountRequested(on: serverURL)))
+            .send(.delegate(.addAccountRequested(on: serverURL)))
 
         default:
-            return reduceSettings(&state, action)
+            reduceSettings(&state, action)
         }
     }
 
@@ -166,22 +141,22 @@ extension MainTabFeature {
         case .settings(.delegate(.allDownloadsRemoved)):
             return .send(.downloads(.allDownloadsRemoved))
 
-        case let .settings(.delegate(.startOfflineDownload(items))):
+        case let .settings(.delegate(.offline(.startOfflineDownload(items)))):
             return .send(.offline(.startDownload(items)))
 
-        case .settings(.delegate(.cancelOfflineDownload)):
+        case .settings(.delegate(.offline(.cancelOfflineDownload))):
             return .send(.offline(.cancelButtonTapped))
 
-        case .settings(.delegate(.openDownloadQueue)):
+        case .settings(.delegate(.offline(.openDownloadQueue))):
             return .send(.transfers(.transferSheetPresented(.downloads)))
 
-        case .settings(.delegate(.resyncOffline)):
+        case .settings(.delegate(.offline(.resyncOffline))):
             return .send(.offline(.resyncButtonTapped))
 
-        case .settings(.delegate(.removeOfflineFiles)):
+        case .settings(.delegate(.offline(.removeOfflineFiles))):
             return .send(.offline(.removeAllOfflineButtonTapped))
 
-        case .settings(.delegate(.offlineRootsRemoved)):
+        case .settings(.delegate(.offline(.offlineRootsRemoved))):
             return .send(.offline(.pinnedRootsRemoved))
 
         case .recentFoldersCleared:

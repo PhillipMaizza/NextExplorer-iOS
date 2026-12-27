@@ -47,8 +47,16 @@ struct UploadsQueueTests: UploadsTestSupport {
     func aNewRunDiscardsStagedCopiesOfDroppedFailuresAndLeavesKeptShares() async {
         let staged = FileManager.default.temporaryDirectory.appendingPathComponent(TestFile.aText)
         let failed = Job(
-            id: UUID(0), fileURL: staged, fileName: TestFile.aText, destination: TestFolder.inbox,
-            progress: 0, status: .failed(TestFile.aText), startedAt: nil, autoRetryCount: 0
+            upload: PendingUpload(
+                id: UUID(0),
+                fileURL: staged,
+                fileName: TestFile.aText,
+                destination: TestFolder.inbox
+            ),
+            progress: 0,
+            status: .failed(TestFile.aText),
+            startedAt: nil,
+            autoRetryCount: 0
         )
         let store = makeStore(state([failed, job(TestFile.bText, 1, .failed(TestFile.bText))]))
 
@@ -66,18 +74,10 @@ struct UploadsQueueTests: UploadsTestSupport {
     @Test
     func aQueuedFileKeepsItsSizeForTheList() async {
         let store = makeStore(state())
-        let picked = pending(TestFile.aText, 0)
-        var queued = job(TestFile.aText, 0, .queued)
-        queued.size = TestFile.byteCount
+        let picked = pending(TestFile.aText, 0, size: TestFile.byteCount)
 
-        await store.send(.enqueue([PendingUpload(
-            id: picked.id,
-            fileURL: picked.fileURL,
-            fileName: picked.fileName,
-            destination: picked.destination,
-            size: TestFile.byteCount
-        )])) {
-            $0.jobs = [queued]
+        await store.send(.enqueue([picked])) {
+            $0.jobs = [job(TestFile.aText, 0, .queued, size: TestFile.byteCount)]
         }
         await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
         await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
@@ -85,7 +85,7 @@ struct UploadsQueueTests: UploadsTestSupport {
             summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
         )))
         await store.finish()
-        #expect(store.state.jobs[id: picked.id]?.size == TestFile.byteCount)
+        #expect(store.state.jobs[id: picked.id]?.upload.size == TestFile.byteCount)
     }
 
     @Test
@@ -229,7 +229,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         #expect(queue.overallProgress == 0.375)
         #expect(queue.remainingCount == 3)
         #expect(queue.completedCount == 1)
-        #expect(queue.currentJob?.fileName == TestFile.bText)
+        #expect(queue.currentJob?.upload.fileName == TestFile.bText)
         #expect(queue.hasClearableJobs)
     }
 
@@ -259,10 +259,8 @@ struct UploadsQueueTests: UploadsTestSupport {
     @Test
     func queueTotalCountsFinishedFilesAndTheOneInFlight() {
         let locale = Locale(identifier: "en_US")
-        var done = job(TestFile.aText, 0, .completed)
-        done.size = 1_000_000
-        var inFlight = job(TestFile.bText, 1, .running)
-        inFlight.size = 1_000_000
+        let done = job(TestFile.aText, 0, .completed, size: 1_000_000)
+        var inFlight = job(TestFile.bText, 1, .running, size: 1_000_000)
         inFlight.progress = 0.5
 
         #expect(state([done]).queueTotal(locale: locale) == TransferQueueTotal(

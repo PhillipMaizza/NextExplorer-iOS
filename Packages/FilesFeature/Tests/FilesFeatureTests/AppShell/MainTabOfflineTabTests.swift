@@ -18,15 +18,15 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
         arguments: [
             Source(
                 name: TestValue.fromBrowse,
-                action: .browse(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
+                action: .browse(.delegate(.tab(.downloadRequested([MainTabOfflineTabTests.movie]))))
             ),
             Source(
                 name: TestValue.fromFavorites,
-                action: .favorites(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
+                action: .favorites(.delegate(.tab(.downloadRequested([MainTabOfflineTabTests.movie]))))
             ),
             Source(
                 name: "from a folder opened in Offline",
-                action: .downloads(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
+                action: .downloads(.delegate(.tab(.downloadRequested([MainTabOfflineTabTests.movie]))))
             ),
             Source(
                 name: "from a file shared with me",
@@ -34,7 +34,7 @@ struct MainTabOfflineTabTests: MainTabTestSupport {
             ),
             Source(
                 name: "from inside a folder shared with me",
-                action: .sharedBrowse(.delegate(.downloadRequested([MainTabOfflineTabTests.movie])))
+                action: .sharedBrowse(.delegate(.tab(.downloadRequested([MainTabOfflineTabTests.movie]))))
             ),
         ]
     )

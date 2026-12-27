@@ -175,12 +175,6 @@ extension MainTabFeature {
         case .sharedFilesReceived:
             return Self.drainSharedFileInbox(&state)
 
-        case let .browse(.delegate(.uploadRequested(files))),
-             let .sharedBrowse(.delegate(.uploadRequested(files))),
-             let .favorites(.delegate(.uploadRequested(files))),
-             let .downloads(.delegate(.uploadRequested(files))):
-            return .send(.uploads(.enqueue(files)))
-
         default:
             return reduceBrowse(&state, action)
         }
@@ -188,18 +182,14 @@ extension MainTabFeature {
 
     func reduceBrowse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case let .browse(.delegate(.downloadRequested(items))),
-             let .shared(.delegate(.downloadRequested(items))),
-             let .sharedBrowse(.delegate(.downloadRequested(items))),
-             let .favorites(.delegate(.downloadRequested(items))),
-             let .downloads(.delegate(.downloadRequested(items))):
-            .send(.downloadQueue(.enqueue(items)))
+        case let .browse(.delegate(.tab(request))),
+             let .sharedBrowse(.delegate(.tab(request))),
+             let .favorites(.delegate(.tab(request))),
+             let .downloads(.delegate(.tab(request))):
+            reduceTabRequest(&state, request)
 
-        case let .browse(.delegate(.saveRequested(requests))),
-             let .sharedBrowse(.delegate(.saveRequested(requests))),
-             let .favorites(.delegate(.saveRequested(requests))),
-             let .downloads(.delegate(.saveRequested(requests))):
-            .send(.downloadQueue(.enqueueSaves(requests)))
+        case let .shared(.delegate(.downloadRequested(items))):
+            .send(.downloadQueue(.enqueue(items)))
 
         case .downloadQueue(.delegate(.itemSaved)):
             .merge(

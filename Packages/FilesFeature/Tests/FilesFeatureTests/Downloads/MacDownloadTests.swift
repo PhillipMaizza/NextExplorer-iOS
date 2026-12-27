@@ -66,10 +66,10 @@ import TestUtils
             }
 
             await store.send(.downloadButtonTapped(item))
-            await store.receive(.delegate(.saveRequested([DownloadSaveRequest(
+            await store.receive(.delegate(.tab(.saveRequested([DownloadSaveRequest(
                 item: item,
                 target: .replacing(target)
-            )])))
+            )]))))
         }
 
         @Test("Several items go into the picked folder")
@@ -103,10 +103,10 @@ import TestUtils
                 $0.isSelecting = false
                 $0.selectedItemIDs = []
             }
-            await store.receive(.delegate(.saveRequested([
+            await store.receive(.delegate(.tab(.saveRequested([
                 DownloadSaveRequest(item: first, target: .into(folder)),
                 DownloadSaveRequest(item: second, target: .into(folder)),
-            ])))
+            ]))))
         }
     }
 

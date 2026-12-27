@@ -33,21 +33,17 @@ extension FavoritesFeature {
                 itemID: result.id
             )))
 
-        case let .stack(.delegate(.browse(.downloadRequested(items)))),
-             let .previewCover(.delegate(.downloadRequested(items))):
-            return .send(.delegate(.downloadRequested(items)))
+        case let .previewCover(.delegate(.downloadRequested(items))):
+            return .send(.delegate(.tab(.downloadRequested(items))))
 
-        case let .stack(.delegate(.browse(.offlinePinRequested(items)))),
-             let .previewCover(.delegate(.offlinePinRequested(items))):
-            return .send(.delegate(.offlinePinRequested(items)))
+        case let .previewCover(.delegate(.offlinePinRequested(items))):
+            return .send(.delegate(.tab(.offlinePinRequested(items))))
 
-        case let .stack(.delegate(.browse(.offlineUnpinRequested(path)))),
-             let .previewCover(.delegate(.offlineUnpinRequested(path))):
-            return .send(.delegate(.offlineUnpinRequested(path: path)))
+        case let .previewCover(.delegate(.offlineUnpinRequested(path))):
+            return .send(.delegate(.tab(.offlineUnpinRequested(path: path))))
 
-        case let .stack(.delegate(.browse(.saveRequested(requests)))),
-             let .previewCover(.delegate(.saveRequested(requests))):
-            return .send(.delegate(.saveRequested(requests)))
+        case let .previewCover(.delegate(.saveRequested(requests))):
+            return .send(.delegate(.tab(.saveRequested(requests))))
 
         default:
             return reduceViewSharesFromPreviewTappedAndPreviewHost(&state, action)
@@ -57,7 +53,7 @@ extension FavoritesFeature {
     func reduceViewSharesFromPreviewTappedAndPreviewHost(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .previewCover(.delegate(.goToSharedTab)):
-            return .send(.delegate(.goToSharedTab))
+            return .send(.delegate(.tab(.goToSharedTab)))
 
         case .previewCover(.delegate(.renamed)), .previewCover(.delegate(.removed)):
             return .send(.search(.searchRetryButtonTapped))
@@ -123,8 +119,8 @@ extension FavoritesFeature {
             state.isSelecting = false
             state.selectedFavoriteIDs = []
             syncCache(state)
-            guard let infoID = state.infoItem?.id, removedPaths.contains(infoID) else { return search }
-            return .merge(search, closeInfo(&state))
+            guard let infoID = state.inspector.infoItem?.id, removedPaths.contains(infoID) else { return search }
+            return .merge(search, .send(.inspector(.infoDismissed)))
 
         default:
             return reduceStackDelegates(&state, action)
