@@ -1009,6 +1009,7 @@ login.errorSessionExpired	Istuntosi on vanhentunut. Kirjaudu uudelleen sisään.
 login.errorIncomplete	Kirjautumista ei suoritettu loppuun. Yritä uudelleen.
 login.errorUnreachable	Tähän palvelimeen ei saatu yhteyttä. Tarkista osoite ja yritä uudelleen.
 login.errorUnexpectedResponse	Tämä ei ole NextExplorer-palvelin. Tarkista osoite.
+login.errorAccountNameInUse	Toinen henkilö samalla käyttäjänimellä on jo kirjautunut tälle palvelimelle. Kirjaa se tili ensin ulos.
 login.errorKeychain	Istuntoasi ei voitu tallentaa tälle laitteelle.
 login.errorRateLimited	Liian monta yritystä. Odota muutama minuutti ja yritä uudelleen.
 login.ssoButton	Kirjaudu sisään SSO:lla

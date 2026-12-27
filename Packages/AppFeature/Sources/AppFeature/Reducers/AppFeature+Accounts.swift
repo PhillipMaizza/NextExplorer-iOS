@@ -184,10 +184,12 @@ extension AppFeature {
     }
 
     func storeProfile(_ credentials: SessionCredentials, of user: User) -> Effect<Action> {
-        guard credentials.displayName != user.displayName || credentials.isAdmin != user.isAdmin else { return .none }
+        guard credentials.displayName != user.displayName || credentials.isAdmin != user.isAdmin
+            || credentials.userID != user.id
+        else { return .none }
         let authClient = authClient
         return .run { _ in
-            try? await authClient.setProfile(credentials.accountID, user.displayName, user.isAdmin)
+            try? await authClient.setProfile(credentials.accountID, user)
         }
     }
 

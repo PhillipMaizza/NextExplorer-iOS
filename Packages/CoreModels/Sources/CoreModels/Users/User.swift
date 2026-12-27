@@ -74,6 +74,23 @@ public struct User: Codable, Equatable, Hashable, Identifiable, Sendable {
         return user
     }
 
+    public func named(_ username: String?) -> User {
+        guard let username, username != self.username else { return self }
+        return User(
+            id: id,
+            username: username,
+            email: email,
+            displayName: displayName,
+            roles: roles,
+            isEmailVerified: isEmailVerified,
+            createdAt: createdAt,
+            updatedAt: updatedAt,
+            authMethods: authMethods,
+            lockedUntil: lockedUntil,
+            isTwoFactorEnabled: isTwoFactorEnabled
+        )
+    }
+
     public func withListFields(from listed: User?) -> User {
         guard let listed else { return self }
         var user = self

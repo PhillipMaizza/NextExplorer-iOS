@@ -693,6 +693,7 @@ login.errorSessionExpired	Sesiunea ta a expirat. Te rugăm să te conectezi din 
 login.errorIncomplete	Conectarea nu s-a finalizat. Încearcă din nou.
 login.errorUnreachable	Nu s-a putut contacta acel server. Verifică adresa și încearcă din nou.
 login.errorUnexpectedResponse	Acesta nu este un server NextExplorer. Verifică adresa.
+login.errorAccountNameInUse	O altă persoană cu același nume de utilizator este deja conectată la acest server. Deconectează mai întâi acel cont.
 login.errorKeychain	Nu s-a putut salva sesiunea pe acest dispozitiv.
 login.errorRateLimited	Prea multe încercări. Așteaptă câteva minute și încearcă din nou.
 login.errorServer	Serverul a întâmpinat o problemă (eroare %lld). Încearcă din nou mai târziu.

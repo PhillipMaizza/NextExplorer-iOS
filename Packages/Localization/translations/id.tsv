@@ -993,6 +993,7 @@ login.errorSessionExpired	Sesi Anda berakhir. Silakan masuk lagi.
 login.errorIncomplete	Proses masuk tidak selesai. Coba lagi.
 login.errorUnreachable	Tidak dapat menjangkau server itu. Periksa alamat dan coba lagi.
 login.errorUnexpectedResponse	Itu bukan server NextExplorer. Periksa alamatnya.
+login.errorAccountNameInUse	Orang lain dengan nama pengguna yang sama sudah masuk di server ini. Keluarkan akun itu terlebih dahulu.
 login.errorKeychain	Tidak dapat menyimpan sesi Anda di perangkat ini.
 login.errorRateLimited	Terlalu banyak percobaan. Harap tunggu beberapa menit dan coba lagi.
 login.ssoButton	Masuk dengan SSO

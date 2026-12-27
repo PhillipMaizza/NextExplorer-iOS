@@ -993,6 +993,7 @@ login.errorSessionExpired	เซสชันของคุณหมดอาย
 login.errorIncomplete	การเข้าสู่ระบบไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง
 login.errorUnreachable	ไม่สามารถติดต่อเซิร์ฟเวอร์นั้นได้ ตรวจสอบที่อยู่แล้วลองอีกครั้ง
 login.errorUnexpectedResponse	นี่ไม่ใช่เซิร์ฟเวอร์ NextExplorer ตรวจสอบที่อยู่
+login.errorAccountNameInUse	มีบุคคลอื่นที่ใช้ชื่อผู้ใช้เดียวกันลงชื่อเข้าใช้เซิร์ฟเวอร์นี้อยู่แล้ว ออกจากระบบบัญชีนั้นก่อน
 login.errorKeychain	ไม่สามารถบันทึกเซสชันของคุณบนอุปกรณ์เครื่องนี้ได้
 login.errorRateLimited	ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง
 login.ssoButton	เข้าสู่ระบบด้วย SSO

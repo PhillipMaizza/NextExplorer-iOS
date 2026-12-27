@@ -146516,6 +146516,191 @@
         }
       }
     },
+    "login.errorAccountNameInUse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another person with this username is already signed in on this server. Sign that account out first."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شخص آخر يحمل اسم المستخدم نفسه مسجّل الدخول بالفعل على هذا الخادم. سجّل خروج ذلك الحساب أولًا."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Na tomto serveru je už přihlášená jiná osoba se stejným uživatelským jménem. Nejprve ten účet odhlaste."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En anden person med samme brugernavn er allerede logget ind på denne server. Log den konto ud først."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine andere Person mit demselben Benutzernamen ist auf diesem Server bereits angemeldet. Melde dieses Konto zuerst ab."
+          }
+        },
+        "el": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ένα άλλο άτομο με το ίδιο όνομα χρήστη είναι ήδη συνδεδεμένο σε αυτόν τον διακομιστή. Αποσύνδεσε πρώτα εκείνον τον λογαριασμό."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otra persona con el mismo nombre de usuario ya ha iniciado sesión en este servidor. Cierra primero la sesión de esa cuenta."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toinen henkilö samalla käyttäjänimellä on jo kirjautunut tälle palvelimelle. Kirjaa se tili ensin ulos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une autre personne avec le même nom d’utilisateur est déjà connectée à ce serveur. Déconnectez d’abord ce compte."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אדם אחר עם אותו שם משתמש כבר מחובר לשרת הזה. יש להתנתק קודם מהחשבון ההוא."
+          }
+        },
+        "hi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "इसी यूज़रनेम वाला कोई और व्यक्ति इस सर्वर पर पहले से साइन इन है। पहले उस खाते से साइन आउट करें।"
+          }
+        },
+        "hu": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ezen a kiszolgálón már be van jelentkezve egy másik személy ugyanezzel a felhasználónévvel. Előbb jelentkeztesd ki azt a fiókot."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Orang lain dengan nama pengguna yang sama sudah masuk di server ini. Keluarkan akun itu terlebih dahulu."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un’altra persona con lo stesso nome utente ha già effettuato l’accesso a questo server. Esci prima da quell’account."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同じユーザー名の別の人が、このサーバーにすでにサインインしています。先にそのアカウントからサインアウトしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "같은 사용자 이름을 쓰는 다른 사람이 이미 이 서버에 로그인되어 있습니다. 먼저 그 계정에서 로그아웃하세요."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En annen person med samme brukernavn er allerede logget på denne serveren. Logg ut den kontoen først."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Iemand anders met dezelfde gebruikersnaam is al ingelogd op deze server. Log dat account eerst uit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inna osoba o tej samej nazwie użytkownika jest już zalogowana na tym serwerze. Najpierw wyloguj tamto konto."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outra pessoa com o mesmo nome de utilizador já tem sessão iniciada neste servidor. Termine primeiro a sessão dessa conta."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Outra pessoa com o mesmo nome de usuário já está conectada a este servidor. Saia dessa conta primeiro."
+          }
+        },
+        "ro": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O altă persoană cu același nume de utilizator este deja conectată la acest server. Deconectează mai întâi acel cont."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из той учётной записи."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En annan person med samma användarnamn är redan inloggad på den här servern. Logga ut det kontot först."
+          }
+        },
+        "th": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "มีบุคคลอื่นที่ใช้ชื่อผู้ใช้เดียวกันลงชื่อเข้าใช้เซิร์ฟเวอร์นี้อยู่แล้ว ออกจากระบบบัญชีนั้นก่อน"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı kullanıcı adına sahip başka biri bu sunucuda zaten oturum açmış. Önce o hesabın oturumunu kapatın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Інша людина з таким самим іменем користувача вже ввійшла на цей сервер. Спершу вийдіть із того облікового запису."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Một người khác có cùng tên người dùng đã đăng nhập vào máy chủ này. Hãy đăng xuất tài khoản đó trước."
+          }
+        },
+        "zh-CN": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一位使用相同用户名的人已登录此服务器。请先退出该账户。"
+          }
+        },
+        "zh-TW": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一位使用相同使用者名稱的人已登入此伺服器。請先登出該帳號。"
+          }
+        }
+      }
+    },
     "login.errorClientCertificateRejected": {
       "extractionState": "manual",
       "localizations": {

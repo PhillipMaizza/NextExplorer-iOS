@@ -669,6 +669,7 @@ login.errorSessionExpired	세션이 만료되었습니다. 다시 로그인하�
 login.errorIncomplete	로그인이 완료되지 않았습니다. 다시 시도하세요.
 login.errorUnreachable	해당 서버에 연결할 수 없습니다. 주소를 확인하고 다시 시도하세요.
 login.errorUnexpectedResponse	NextExplorer 서버가 아닙니다. 주소를 확인하세요.
+login.errorAccountNameInUse	같은 사용자 이름을 쓰는 다른 사람이 이미 이 서버에 로그인되어 있습니다. 먼저 그 계정에서 로그아웃하세요.
 login.errorKeychain	이 기기에 세션을 저장할 수 없습니다.
 login.errorRateLimited	시도가 너무 많습니다. 몇 분 기다린 후 다시 시도하세요.
 login.errorServer	서버에 문제가 발생했습니다 (오류 %lld). 나중에 다시 시도하세요.

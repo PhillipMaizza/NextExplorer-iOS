@@ -707,6 +707,7 @@ login.errorSessionExpired	Ваша сессия истекла. Войдите �
 login.errorIncomplete	Вход не завершён. Повторите попытку.
 login.errorUnreachable	Не удалось связаться с этим сервером. Проверьте адрес и повторите попытку.
 login.errorUnexpectedResponse	Это не сервер NextExplorer. Проверьте адрес.
+login.errorAccountNameInUse	Другой человек с таким же именем пользователя уже вошёл на этот сервер. Сначала выйдите из той учётной записи.
 login.errorKeychain	Не удалось сохранить вашу сессию на этом устройстве.
 login.errorRateLimited	Слишком много попыток. Подождите несколько минут и повторите попытку.
 login.errorServer	На сервере возникла проблема (ошибка %lld). Повторите попытку позже.

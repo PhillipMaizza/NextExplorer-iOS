@@ -22,6 +22,7 @@ struct SessionCookieStore: Sendable {
         authMode: AuthMode,
         cookieName: String,
         username: String?,
+        userID: String? = nil,
         email: String? = nil,
         displayName: String? = nil
     ) -> SessionCredentials? {
@@ -39,6 +40,7 @@ struct SessionCookieStore: Sendable {
             isCookieSecure: cookie.isSecure,
             expiresAt: cookie.expiresDate,
             username: username,
+            userID: userID,
             email: email,
             displayName: displayName
         )
@@ -104,11 +106,19 @@ struct SessionCookieStore: Sendable {
     // MARK: Mutations
 
     /// Adds or replaces one account, marks it active, persists, and installs its cookie.
-    func persist(_ credentials: SessionCredentials) throws {
+    @discardableResult
+    func persist(_ credentials: SessionCredentials) throws -> SessionCredentials {
         var stored = try loadForChange()
+        var credentials = credentials
+        if let known = stored.session(of: credentials.userID, on: credentials.serverBaseURL) {
+            credentials.username = known.username
+        } else if credentials.userID != nil, stored.session(id: credentials.accountID)?.userID != nil {
+            throw AuthClientError.accountNameInUse
+        }
         stored.upsert(credentials)
         try saveStored(stored)
         install(credentials)
+        return credentials
     }
 
     func allSessions() -> [SessionCredentials] {
@@ -174,9 +184,9 @@ struct SessionCookieStore: Sendable {
         try saveStored(stored)
     }
 
-    func setProfile(displayName: String?, isAdmin: Bool, id: String) throws {
+    func setProfile(of user: User, id: String) throws {
         var stored = try loadForChange()
-        stored.setProfile(displayName: displayName, isAdmin: isAdmin, id: id)
+        stored.setProfile(of: user, id: id)
         try saveStored(stored)
     }
 

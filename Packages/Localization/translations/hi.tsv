@@ -683,6 +683,7 @@ login.errorSessionExpired	आपका सत्र समाप्त हो �
 login.errorIncomplete	साइन इन पूरा नहीं हुआ। कृपया फिर से प्रयास करें।
 login.errorUnreachable	उस सर्वर तक नहीं पहुंच सके। पता जांचें और पुनः प्रयास करें।
 login.errorUnexpectedResponse	यह NextExplorer सर्वर नहीं है। पता जाँचें।
+login.errorAccountNameInUse	इसी यूज़रनेम वाला कोई और व्यक्ति इस सर्वर पर पहले से साइन इन है। पहले उस खाते से साइन आउट करें।
 login.errorKeychain	इस डिवाइस पर आपका सत्र सहेज नहीं सके।
 login.errorRateLimited	बहुत अधिक प्रयास। कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।
 login.errorServer	सर्वर में समस्या आई (त्रुटि %lld)। कृपया बाद में पुनः प्रयास करें।

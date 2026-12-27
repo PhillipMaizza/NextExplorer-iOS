@@ -924,6 +924,7 @@ login.errorSessionExpired	Sua sessão expirou. Entre novamente.
 login.errorIncomplete	A entrada não foi concluída. Tente novamente.
 login.errorUnreachable	Não foi possível entrar em contato com esse servidor. Verifique o endereço e tente novamente.
 login.errorUnexpectedResponse	Este não é um servidor NextExplorer. Verifique o endereço.
+login.errorAccountNameInUse	Outra pessoa com o mesmo nome de usuário já está conectada a este servidor. Saia dessa conta primeiro.
 login.errorKeychain	Não foi possível salvar sua sessão neste dispositivo.
 login.errorRateLimited	Muitas tentativas. Aguarde alguns minutos e tente novamente.
 login.ssoButton	Entrar com SSO

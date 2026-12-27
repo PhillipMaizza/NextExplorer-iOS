@@ -172,4 +172,58 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
         #expect(request.httpShouldHandleCookies == false)
         #expect(request.value(forHTTPHeaderField: TestHTTP.cookie) == nil)
     }
+
+    @Test("Another person with the same username never takes over the stored account")
+    func sameUsernameOfAnotherPersonIsRefused() async throws {
+        let keychainClient = KeychainClient.inMemory()
+        let cookieStorage = makeCookieStorage()
+        let first = User(id: "1", username: TestUser.alice, email: nil)
+        let second = User(id: "2", username: TestUser.alice, email: nil)
+        try await signIn(first, cookieValue: TestSession.cookieValue, keychainClient, cookieStorage)
+
+        await #expect(throws: AuthClientError.accountNameInUse) {
+            try await signIn(second, cookieValue: TestSession.refreshedCookieValue, keychainClient, cookieStorage)
+        }
+
+        let sessions = try storedSessions(keychainClient).sessions
+        #expect(sessions.map(\.cookieValue) == [TestSession.cookieValue])
+        #expect(cookieStorage.cookies(for: serverURL)?.map(\.value) == [TestSession.cookieValue])
+    }
+
+    @Test("A person renamed on the server signs in to the account already stored")
+    func renamedPersonKeepsTheAccount() async throws {
+        let keychainClient = KeychainClient.inMemory()
+        let cookieStorage = makeCookieStorage()
+        let before = User(id: "1", username: TestUser.alice, email: nil)
+        let after = User(id: "1", username: TestUser.bob, email: nil)
+        try await signIn(before, cookieValue: TestSession.cookieValue, keychainClient, cookieStorage)
+
+        let user = try await signIn(
+            after, cookieValue: TestSession.refreshedCookieValue, keychainClient, cookieStorage
+        )
+
+        #expect(user == before)
+        let sessions = try storedSessions(keychainClient).sessions
+        #expect(sessions.map(\.username) == [TestUser.alice])
+        #expect(sessions.map(\.cookieValue) == [TestSession.refreshedCookieValue])
+    }
+
+    @discardableResult
+    private func signIn(
+        _ user: User,
+        cookieValue: String,
+        _ keychainClient: KeychainClient,
+        _ cookieStorage: HTTPCookieStorage
+    ) async throws -> User {
+        let client = makeClient(cookieStorage: cookieStorage, keychainClient: keychainClient) { request in
+            let url = try #require(request.url)
+            return try (JSONEncoder().encode(["user": user]), signInResponse(url: url, cookieValue: cookieValue))
+        }
+        return try await client.login(serverURL, user.username, TestAccount.password)
+    }
+
+    private func storedSessions(_ keychainClient: KeychainClient) throws -> StoredSessions {
+        let data = try #require(try keychainClient.load(TestStorageKey.storedSessions))
+        return try JSONDecoder().decode(StoredSessions.self, from: data)
+    }
 }

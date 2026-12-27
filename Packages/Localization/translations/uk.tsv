@@ -1036,6 +1036,7 @@ login.errorSessionExpired	Ваш сеанс завершився. Увійдіт
 login.errorIncomplete	Вхід не завершено. Спробуйте ще раз.
 login.errorUnreachable	Не вдалося зв’язатися із цим сервером. Перевірте адресу й спробуйте ще раз.
 login.errorUnexpectedResponse	Це не сервер NextExplorer. Перевірте адресу.
+login.errorAccountNameInUse	Інша людина з таким самим іменем користувача вже ввійшла на цей сервер. Спершу вийдіть із того облікового запису.
 login.errorKeychain	Не вдалося зберегти ваш сеанс на цьому пристрої.
 login.errorRateLimited	Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз.
 login.ssoButton	Увійти через SSO

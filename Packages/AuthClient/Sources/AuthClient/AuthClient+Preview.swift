@@ -22,7 +22,7 @@ public extension AuthClient {
         lockSessions: { _ in [] },
         endSession: { _ in },
         setRequireSignIn: { _, _ in },
-        setProfile: { _, _, _ in },
+        setProfile: { _, _ in },
         fetchLogo: { _ in Data() },
         useSession: { _ in }
     )

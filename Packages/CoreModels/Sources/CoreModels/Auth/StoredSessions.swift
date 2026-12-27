@@ -23,6 +23,11 @@ public struct StoredSessions: Codable, Equatable, Sendable {
         sessions.first { $0.accountID == id }
     }
 
+    public func session(of userID: String?, on serverURL: URL) -> SessionCredentials? {
+        guard let userID else { return nil }
+        return sessions.first { $0.userID == userID && $0.serverBaseURL == serverURL }
+    }
+
     /// Adds a new account or replaces an existing one with the same identity, then makes it active.
     public mutating func upsert(_ credentials: SessionCredentials) {
         if let index = sessions.firstIndex(where: { $0.accountID == credentials.accountID }) {
@@ -49,10 +54,11 @@ public struct StoredSessions: Codable, Equatable, Sendable {
         sessions[index].requireSignIn = requireSignIn
     }
 
-    public mutating func setProfile(displayName: String?, isAdmin: Bool, id: String) {
+    public mutating func setProfile(of user: User, id: String) {
         guard let index = sessions.firstIndex(where: { $0.accountID == id }) else { return }
-        sessions[index].displayName = displayName
-        sessions[index].isAdmin = isAdmin
+        sessions[index].displayName = user.displayName
+        sessions[index].isAdmin = user.isAdmin
+        sessions[index].userID = user.id
     }
 
     /// Removes an account. If it was active, the first remaining account becomes active (or `nil`

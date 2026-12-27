@@ -225,6 +225,7 @@ extension LoginFormFeature {
         case .network: page == .server ? L10n.Login.errorUnreachable : L10n.Error.offline
         case .decoding: page == .server ? L10n.Login.errorUnexpectedResponse : L10n.Error.decoding
         case .keychain: L10n.Login.errorKeychain
+        case .accountNameInUse: L10n.Login.errorAccountNameInUse
         case let .server(statusCode): L10n.Login.errorServer(statusCode)
         case .noAuthMethodsEnabled: L10n.Login.errorNoAuthMethods
         case .rateLimited: L10n.Login.errorRateLimited

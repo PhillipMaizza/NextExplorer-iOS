@@ -682,6 +682,7 @@ login.errorSessionExpired	A sua sessão expirou. Inicie sessão novamente.
 login.errorIncomplete	O início de sessão não foi concluído. Tente novamente.
 login.errorUnreachable	Não foi possível contactar esse servidor. Verifique o endereço e tente novamente.
 login.errorUnexpectedResponse	Este não é um servidor NextExplorer. Verifique o endereço.
+login.errorAccountNameInUse	Outra pessoa com o mesmo nome de utilizador já tem sessão iniciada neste servidor. Termine primeiro a sessão dessa conta.
 login.errorKeychain	Não foi possível guardar a sua sessão neste dispositivo.
 login.errorRateLimited	Demasiadas tentativas. Aguarde alguns minutos e tente novamente.
 login.errorServer	O servidor teve um problema (erro %lld). Tente novamente mais tarde.

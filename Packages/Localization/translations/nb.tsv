@@ -1009,6 +1009,7 @@ login.errorSessionExpired	Økten din har utløpt. Logg inn igjen.
 login.errorIncomplete	Innloggingen ble ikke fullført. Prøv igjen.
 login.errorUnreachable	Fikk ikke kontakt med serveren. Sjekk adressen og prøv igjen.
 login.errorUnexpectedResponse	Det er ikke en NextExplorer-server. Kontroller adressen.
+login.errorAccountNameInUse	En annen person med samme brukernavn er allerede logget på denne serveren. Logg ut den kontoen først.
 login.errorKeychain	Kunne ikke lagre økten din på denne enheten.
 login.errorRateLimited	For mange forsøk. Vent noen minutter og prøv igjen.
 login.ssoButton	Logg inn med SSO

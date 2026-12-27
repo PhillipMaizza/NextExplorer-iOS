@@ -669,6 +669,7 @@ login.errorSessionExpired	您的工作階段已過期。請重新登入。
 login.errorIncomplete	登入未完成。請再試一次。
 login.errorUnreachable	無法連線到該伺服器。請檢查位址後重試。
 login.errorUnexpectedResponse	這不是 NextExplorer 伺服器。請檢查位址。
+login.errorAccountNameInUse	另一位使用相同使用者名稱的人已登入此伺服器。請先登出該帳號。
 login.errorKeychain	無法在此裝置上儲存您的工作階段。
 login.errorRateLimited	嘗試次數過多。請等待幾分鐘後重試。
 login.errorServer	伺服器遇到問題（錯誤 %lld）。請稍後重試。

@@ -993,6 +993,7 @@ login.errorSessionExpired	Phiên của bạn đã hết hạn. Vui lòng đăng 
 login.errorIncomplete	Chưa hoàn tất đăng nhập. Vui lòng thử lại.
 login.errorUnreachable	Không thể kết nối đến máy chủ đó. Hãy kiểm tra địa chỉ và thử lại.
 login.errorUnexpectedResponse	Đó không phải là máy chủ NextExplorer. Hãy kiểm tra địa chỉ.
+login.errorAccountNameInUse	Một người khác có cùng tên người dùng đã đăng nhập vào máy chủ này. Hãy đăng xuất tài khoản đó trước.
 login.errorKeychain	Không thể lưu phiên của bạn trên thiết bị này.
 login.errorRateLimited	Quá nhiều lần thử. Vui lòng đợi vài phút rồi thử lại.
 login.ssoButton	Đăng nhập bằng SSO

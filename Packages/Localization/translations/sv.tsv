@@ -683,6 +683,7 @@ login.errorSessionExpired	Din session har gått ut. Logga in igen.
 login.errorIncomplete	Inloggningen slutfördes inte. Försök igen.
 login.errorUnreachable	Det gick inte att nå den servern. Kontrollera adressen och försök igen.
 login.errorUnexpectedResponse	Det är inte en NextExplorer-server. Kontrollera adressen.
+login.errorAccountNameInUse	En annan person med samma användarnamn är redan inloggad på den här servern. Logga ut det kontot först.
 login.errorKeychain	Det gick inte att spara din session på den här enheten.
 login.errorRateLimited	För många försök. Vänta några minuter och försök igen.
 login.errorServer	Servern stötte på ett problem (fel %lld). Försök igen senare.

@@ -347,8 +347,8 @@ import FilesSettings
             client.setRequireSignIn = { id, requireSignIn in
                 sessions.withValue { $0.setRequireSignIn(requireSignIn, id: id) }
             }
-            client.setProfile = { id, displayName, isAdmin in
-                sessions.withValue { $0.setProfile(displayName: displayName, isAdmin: isAdmin, id: id) }
+            client.setProfile = { id, user in
+                sessions.withValue { $0.setProfile(of: user, id: id) }
             }
         }
 

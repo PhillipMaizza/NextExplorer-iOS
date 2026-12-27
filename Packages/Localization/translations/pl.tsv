@@ -707,6 +707,7 @@ login.errorSessionExpired	Twoja sesja wygasła. Zaloguj się ponownie.
 login.errorIncomplete	Logowanie nie zostało ukończone. Spróbuj ponownie.
 login.errorUnreachable	Nie można połączyć się z tym serwerem. Sprawdź adres i spróbuj ponownie.
 login.errorUnexpectedResponse	To nie jest serwer NextExplorer. Sprawdź adres.
+login.errorAccountNameInUse	Inna osoba o tej samej nazwie użytkownika jest już zalogowana na tym serwerze. Najpierw wyloguj tamto konto.
 login.errorKeychain	Nie można zapisać sesji na tym urządzeniu.
 login.errorRateLimited	Zbyt wiele prób. Odczekaj kilka minut i spróbuj ponownie.
 login.errorServer	Serwer napotkał problem (błąd %lld). Spróbuj ponownie później.

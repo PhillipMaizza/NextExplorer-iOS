@@ -14,6 +14,7 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
     /// liveness is then determined solely by calling `/api/auth/me`, never by local clock math.
     public var expiresAt: Date?
     public var username: String?
+    public var userID: String?
     /// Shown for the account when the server has no username for it, as with some single sign on users.
     public var email: String?
     public var displayName: String?
@@ -23,7 +24,8 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
 
     /// The Keychain blob keeps the names earlier releases wrote, so stored sessions still read.
     private enum CodingKeys: String, CodingKey {
-        case serverBaseURL, authMode, cookieName, cookieValue, cookieDomain, cookiePath, expiresAt, username, email
+        case serverBaseURL, authMode, cookieName, cookieValue, cookieDomain, cookiePath, expiresAt, username, userID,
+             email
         case displayName, isAdmin
         case requireSignIn, isLocked
         case isCookieSecure = "cookieIsSecure"
@@ -39,6 +41,7 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
         isCookieSecure: Bool,
         expiresAt: Date?,
         username: String?,
+        userID: String? = nil,
         email: String? = nil,
         displayName: String? = nil,
         isAdmin: Bool = false,
@@ -54,6 +57,7 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
         self.isCookieSecure = isCookieSecure
         self.expiresAt = expiresAt
         self.username = username
+        self.userID = userID
         self.email = email
         self.displayName = displayName
         self.isAdmin = isAdmin
@@ -72,11 +76,19 @@ public struct SessionCredentials: Codable, Equatable, Sendable {
         isCookieSecure = try container.decode(Bool.self, forKey: .isCookieSecure)
         expiresAt = try container.decodeIfPresent(Date.self, forKey: .expiresAt)
         username = try container.decodeIfPresent(String.self, forKey: .username)
+        userID = try container.decodeIfPresent(String.self, forKey: .userID)
         email = try container.decodeIfPresent(String.self, forKey: .email)
         displayName = try? container.decodeIfPresent(String.self, forKey: .displayName)
         isAdmin = (try? container.decodeIfPresent(Bool.self, forKey: .isAdmin)) ?? false
         requireSignIn = try? container.decodeIfPresent(RequireSignIn.self, forKey: .requireSignIn)
         isLocked = (try? container.decodeIfPresent(Bool.self, forKey: .isLocked)) ?? false
+    }
+
+    public func belongs(to user: User) -> Bool {
+        if let userID {
+            return userID == user.id
+        }
+        return username == nil || username == user.username
     }
 
     public var locked: SessionCredentials {

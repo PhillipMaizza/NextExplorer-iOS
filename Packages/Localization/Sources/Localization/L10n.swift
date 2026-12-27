@@ -835,6 +835,7 @@ public enum L10n {
         public static var diagnosticsIntro: String { tr("login.diagnosticsIntro") }
         public static var diagnosticsTitle: String { tr("login.diagnosticsTitle") }  // "Sign in log"
         public static func errorAccountAlreadyAdded(_ a0: CVarArg) -> String { tr("login.errorAccountAlreadyAdded", a0) }
+        public static var errorAccountNameInUse: String { tr("login.errorAccountNameInUse") }
         public static var errorClientCertificateRejected: String { tr("login.errorClientCertificateRejected") }  // "The server refused this client certificate."
         public static var errorClientCertificateRequired: String { tr("login.errorClientCertificateRequired") }  // "This server asks for a client certificate."
         public static var errorIncomplete: String { tr("login.errorIncomplete") }  // "Sign in didn’t complete. Try again."

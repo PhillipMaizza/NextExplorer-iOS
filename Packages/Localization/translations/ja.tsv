@@ -669,6 +669,7 @@ login.errorSessionExpired	セッションの有効期限が切れました。再
 login.errorIncomplete	サインインが完了しませんでした。もう一度お試しください。
 login.errorUnreachable	そのサーバーに接続できませんでした。アドレスを確認して再試行してください。
 login.errorUnexpectedResponse	NextExplorerサーバではありません。アドレスを確認してください。
+login.errorAccountNameInUse	同じユーザー名の別の人が、このサーバーにすでにサインインしています。先にそのアカウントからサインアウトしてください。
 login.errorKeychain	このデバイスにセッションを保存できませんでした。
 login.errorRateLimited	試行回数が多すぎます。数分待ってから再試行してください。
 login.errorServer	サーバーで問題が発生しました（エラー %lld）。後で再試行してください。

@@ -1037,6 +1037,7 @@ login.errorSessionExpired	Platnost vaší relace vypršela. Přihlaste se prosí
 login.errorIncomplete	Přihlášení se nedokončilo. Zkuste to znovu.
 login.errorUnreachable	K tomuto serveru se nepodařilo připojit. Zkontrolujte adresu a zkuste to znovu.
 login.errorUnexpectedResponse	Toto není server NextExplorer. Zkontrolujte adresu.
+login.errorAccountNameInUse	Na tomto serveru je už přihlášená jiná osoba se stejným uživatelským jménem. Nejprve ten účet odhlaste.
 login.errorKeychain	Relaci se nepodařilo uložit na tomto zařízení.
 login.errorRateLimited	Příliš mnoho pokusů. Počkejte prosím několik minut a zkuste to znovu.
 login.ssoButton	Přihlásit se přes SSO

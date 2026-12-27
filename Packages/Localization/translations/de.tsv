@@ -683,6 +683,7 @@ login.errorSessionExpired	Deine Sitzung ist abgelaufen. Bitte melde dich erneut 
 login.errorIncomplete	Die Anmeldung wurde nicht abgeschlossen. Bitte versuche es erneut.
 login.errorUnreachable	Dieser Server konnte nicht erreicht werden. Prüfe die Adresse und versuche es erneut.
 login.errorUnexpectedResponse	Das ist kein NextExplorer-Server. Prüfe die Adresse.
+login.errorAccountNameInUse	Eine andere Person mit demselben Benutzernamen ist auf diesem Server bereits angemeldet. Melde dieses Konto zuerst ab.
 login.errorKeychain	Deine Sitzung konnte auf diesem Gerät nicht gesichert werden.
 login.errorRateLimited	Zu viele Versuche. Bitte warte einige Minuten und versuche es erneut.
 login.errorServer	Auf dem Server ist ein Problem aufgetreten (Fehler %lld). Bitte versuche es später erneut.

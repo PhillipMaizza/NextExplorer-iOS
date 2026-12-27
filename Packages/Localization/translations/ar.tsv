@@ -735,6 +735,7 @@ login.errorSessionExpired	انتهت صلاحية جلستك. يُرجى تسج�
 login.errorIncomplete	لم يكتمل تسجيل الدخول. حاول مرة أخرى.
 login.errorUnreachable	تعذّر الوصول إلى ذلك الخادم. تحقق من العنوان وأعد المحاولة.
 login.errorUnexpectedResponse	هذا ليس خادم NextExplorer. تحقق من العنوان.
+login.errorAccountNameInUse	شخص آخر يحمل اسم المستخدم نفسه مسجّل الدخول بالفعل على هذا الخادم. سجّل خروج ذلك الحساب أولًا.
 login.errorKeychain	تعذّر حفظ جلستك على هذا الجهاز.
 login.errorRateLimited	محاولات كثيرة جدًا. يُرجى الانتظار بضع دقائق وإعادة المحاولة.
 login.errorServer	واجه الخادم مشكلة (خطأ %lld). يُرجى إعادة المحاولة لاحقًا.

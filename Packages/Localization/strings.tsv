@@ -1174,6 +1174,7 @@ login.errorSessionExpired	Your session expired. Sign in again.
 login.errorIncomplete	Sign in didn’t complete. Try again.
 login.errorUnreachable	Couldn’t reach that server. Check the address and try again.
 login.errorUnexpectedResponse	That isn’t a NextExplorer server. Check the address.
+login.errorAccountNameInUse	Another person with this username is already signed in on this server. Sign that account out first.
 login.errorKeychain	Couldn’t save your session on this device.
 login.errorRateLimited	Too many attempts. Wait a few minutes and try again.
 login.ssoButton	Sign in with SSO

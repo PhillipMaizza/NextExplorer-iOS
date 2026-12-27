@@ -1009,6 +1009,7 @@ login.errorSessionExpired	Oturumunuzun süresi doldu. Lütfen yeniden oturum aç
 login.errorIncomplete	Oturum açma tamamlanmadı. Lütfen yeniden deneyin.
 login.errorUnreachable	Bu sunucuya ulaşılamadı. Adresi kontrol edip tekrar deneyin.
 login.errorUnexpectedResponse	Bu bir NextExplorer sunucusu değil. Adresi denetleyin.
+login.errorAccountNameInUse	Aynı kullanıcı adına sahip başka biri bu sunucuda zaten oturum açmış. Önce o hesabın oturumunu kapatın.
 login.errorKeychain	Oturumunuz bu cihaza kaydedilemedi.
 login.errorRateLimited	Çok fazla deneme. Lütfen birkaç dakika bekleyip tekrar deneyin.
 login.ssoButton	SSO ile oturum aç

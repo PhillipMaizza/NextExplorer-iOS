@@ -49,9 +49,10 @@ extension AppFeature {
 
     func validated(_ state: inout State, user: User, credentials: SessionCredentials) -> Effect<Action> {
         guard credentials.accountID == state.currentAccountID else { return .none }
-        guard credentials.username == nil || credentials.username == user.username else {
+        guard credentials.belongs(to: user) else {
             return tearDownExpired(state, accountID: credentials.accountID)
         }
+        let user = user.named(credentials.username)
         state.clearSessionExpiry()
         state.returnAccountID = nil
         let recordOwner = beginDownloadScope(

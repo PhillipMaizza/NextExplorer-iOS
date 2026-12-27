@@ -669,6 +669,7 @@ login.errorSessionExpired	您的会话已过期。请重新登录。
 login.errorIncomplete	登录未完成。请重试。
 login.errorUnreachable	无法连接到该服务器。请检查地址后重试。
 login.errorUnexpectedResponse	这不是 NextExplorer 服务器。请检查地址。
+login.errorAccountNameInUse	另一位使用相同用户名的人已登录此服务器。请先退出该账户。
 login.errorKeychain	无法在此设备上保存您的会话。
 login.errorRateLimited	尝试次数过多。请等待几分钟后重试。
 login.errorServer	服务器遇到问题（错误 %lld）。请稍后重试。

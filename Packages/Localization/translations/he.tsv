@@ -1020,6 +1020,7 @@ login.errorSessionExpired	תוקף הסשן שלכם פג. אנא התחברו �
 login.errorIncomplete	ההתחברות לא הושלמה. נסו שוב.
 login.errorUnreachable	לא ניתן היה להגיע לשרת הזה. בדקו את הכתובת ונסו שוב.
 login.errorUnexpectedResponse	זה אינו שרת NextExplorer. בדקו את הכתובת.
+login.errorAccountNameInUse	אדם אחר עם אותו שם משתמש כבר מחובר לשרת הזה. יש להתנתק קודם מהחשבון ההוא.
 login.errorKeychain	לא ניתן היה לשמור את הסשן שלכם במכשיר הזה.
 login.errorRateLimited	יותר מדי ניסיונות. אנא המתינו כמה דקות ונסו שוב.
 login.ssoButton	התחברות באמצעות SSO

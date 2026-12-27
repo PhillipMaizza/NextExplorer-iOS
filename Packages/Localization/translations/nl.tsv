@@ -683,6 +683,7 @@ login.errorSessionExpired	Je sessie is verlopen. Meld je opnieuw aan.
 login.errorIncomplete	Het aanmelden is niet voltooid. Probeer het opnieuw.
 login.errorUnreachable	Kan die server niet bereiken. Controleer het adres en probeer het opnieuw.
 login.errorUnexpectedResponse	Dit is geen NextExplorer-server. Controleer het adres.
+login.errorAccountNameInUse	Iemand anders met dezelfde gebruikersnaam is al ingelogd op deze server. Log dat account eerst uit.
 login.errorKeychain	Kan je sessie niet op dit apparaat bewaren.
 login.errorRateLimited	Te veel pogingen. Wacht enkele minuten en probeer het opnieuw.
 login.errorServer	De server heeft een probleem ondervonden (fout %lld). Probeer het later opnieuw.

@@ -1009,6 +1009,7 @@ login.errorSessionExpired	Din session er udløbet. Log ind igen.
 login.errorIncomplete	Login blev ikke gennemført. Prøv igen.
 login.errorUnreachable	Serveren kunne ikke nås. Tjek adressen, og prøv igen.
 login.errorUnexpectedResponse	Det er ikke en NextExplorer-server. Kontrollér adressen.
+login.errorAccountNameInUse	En anden person med samme brugernavn er allerede logget ind på denne server. Log den konto ud først.
 login.errorKeychain	Din session kunne ikke gemmes på denne enhed.
 login.errorRateLimited	For mange forsøg. Vent et par minutter, og prøv igen.
 login.ssoButton	Log ind med SSO

@@ -34,6 +34,8 @@ struct LiveAuth: Sendable {
     private func keychainErrors<T>(_ work: () throws -> T) throws -> T {
         do {
             return try work()
+        } catch let error as AuthClientError {
+            throw error
         } catch {
             throw AuthClientError.keychain(String(describing: error))
         }
@@ -45,30 +47,32 @@ struct LiveAuth: Sendable {
         authMode: AuthMode = .local
     ) async throws -> User {
         let username = signedIn.user.username
+        let userID = signedIn.user.id
         let email = signedIn.user.email
         let displayName = signedIn.user.displayName
         let sessionCookies = signedIn.sessionCookies
         try Task.checkCancellation()
-        try await onCookieQueue {
+        let stored = try await onCookieQueue {
             cookieStore.adopt(sessionCookies, serverURL: serverURL)
             guard let credentials = cookieStore.capture(
                 serverURL: serverURL,
                 authMode: authMode,
                 cookieName: AuthClientConfiguration.CookieName.local,
                 username: username,
+                userID: userID,
                 email: email,
                 displayName: displayName
             ) else {
                 throw AuthClientError.sessionCookieMissing
             }
             do {
-                try keychainErrors { try cookieStore.persist(credentials) }
+                return try keychainErrors { try cookieStore.persist(credentials) }
             } catch {
                 cookieStore.discardUnstoredSession(serverURL: serverURL)
                 throw error
             }
         }
-        return signedIn.user
+        return signedIn.user.named(stored.username)
     }
 
     func login(_ serverURL: URL, _ identifier: String, _ password: String) async throws -> User {
@@ -181,13 +185,9 @@ struct LiveAuth: Sendable {
         }
     }
 
-    func setProfile(_ accountID: String, _ displayName: String?, _ isAdmin: Bool) async throws {
+    func setProfile(_ accountID: String, _ user: User) async throws {
         try await onCookieQueue {
-            try keychainErrors { try cookieStore.setProfile(
-                displayName: displayName,
-                isAdmin: isAdmin,
-                id: accountID
-            ) }
+            try keychainErrors { try cookieStore.setProfile(of: user, id: accountID) }
         }
     }
 }
