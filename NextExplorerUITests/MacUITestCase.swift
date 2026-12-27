@@ -74,7 +74,7 @@
         /// `waitsForRun: false` for a folder.
         func pinForOffline(_ name: String, in app: XCUIApplication, waitsForRun: Bool = true) {
             XCTAssertTrue(text(name, in: app).waitToAppear())
-            let pin = contextMenuItem(L10n.Browse.actionAvailableOffline, in: app)
+            let pin = contextMenuItem(L10n.Browse.actionKeepOffline, in: app)
             openContextMenu(on: text(name, in: app), in: app, until: pin)
             pin.click()
             if waitsForRun {

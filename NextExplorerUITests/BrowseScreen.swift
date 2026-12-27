@@ -143,11 +143,11 @@ struct BrowseScreen {
     }
 
     var availableOfflineAction: XCUIElement {
-        app.labeledButton(L10n.Browse.actionAvailableOffline)
+        app.labeledButton(L10n.Browse.actionKeepOffline)
     }
 
     var saveToDeviceAction: XCUIElement {
-        app.labeledButton(L10n.Browse.actionSaveToDevice)
+        app.labeledButton(L10n.Browse.actionDownload)
     }
 
     var downloadAction: XCUIElement {
@@ -159,11 +159,11 @@ struct BrowseScreen {
     }
 
     var offlineSelectionButton: XCUIElement {
-        app.buttons[L10n.Browse.actionAvailableOffline].firstMatch
+        app.buttons[L10n.Browse.actionKeepOffline].firstMatch
     }
 
     var removeOfflineConfirmButton: XCUIElement {
-        app.labeledButton(L10n.Offline.removeConfirm)
+        app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
     var renameNameField: XCUIElement {

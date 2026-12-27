@@ -41,9 +41,9 @@
                 in: app,
                 until: contextMenuItem(L10n.Browse.actionDownload, in: app)
             )
-            XCTAssertTrue(contextMenuItem(L10n.Browse.actionAvailableOffline, in: app).exists)
+            XCTAssertTrue(contextMenuItem(L10n.Browse.actionKeepOffline, in: app).exists)
             XCTAssertFalse(
-                contextMenuItem(L10n.Browse.actionSaveToDevice, in: app).exists,
+                contextMenuItem(L10n.Browse.actionDownload, in: app).exists,
                 "Save to Device is the phone's action"
             )
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
@@ -71,7 +71,7 @@
 
         private func removePinnedFile(in app: XCUIApplication) {
             let remove = contextMenuItem(L10n.Common.remove, in: app)
-            let confirm = app.sheets.buttons.labeled(L10n.Offline.removeConfirm)
+            let confirm = app.sheets.buttons.labeled(L10n.Browse.actionRemoveFromOffline)
             openContextMenu(on: offlineRow(Fixture.file, in: app), in: app, until: remove)
             remove.click()
             XCTAssertTrue(confirm.waitToAppear(), "Removing asks first")

@@ -165,7 +165,7 @@ struct OfflineTabScreen {
     }
 
     var removeConfirmButton: XCUIElement {
-        app.labeledButton(L10n.Offline.removeConfirm)
+        app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
 
     var removeFromOfflineSelectionButton: XCUIElement {

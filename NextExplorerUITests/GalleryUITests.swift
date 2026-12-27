@@ -27,7 +27,7 @@
             static let saveTitles = [
                 L10n.PreviewToolbar.savePhoto,
                 L10n.PreviewToolbar.saveVideo,
-                L10n.PreviewToolbar.saveToDevice,
+                L10n.Browse.actionDownload,
             ]
         }
 
@@ -156,7 +156,7 @@
                     L10n.Browse.actionCopy,
                     L10n.PreviewToolbar.createShareLink,
                     L10n.PreviewToolbar.share,
-                    L10n.Browse.actionAvailableOffline,
+                    L10n.Browse.actionKeepOffline,
                     L10n.PreviewToolbar.delete,
                 ] {
                     XCTAssertTrue(
@@ -187,7 +187,7 @@
         func testOfflineSheetsAndConfirmationsOpenOverTheGallery() {
             let app = openGallery(at: Fixture.document)
             let browse = BrowseScreen(app: app)
-            choose(L10n.Browse.actionAvailableOffline, from: Fixture.document, in: app)
+            choose(L10n.Browse.actionKeepOffline, from: Fixture.document, in: app)
             // The mocked download finishes at once, so the menu offers the removal next time.
             openMenu({ title(Fixture.document, in: app).tap() }, until: browse.removeFromOfflineAction)
             XCTAssertFalse(browse.availableOfflineAction.exists, "A pinned file no longer offers Available Offline")
@@ -198,7 +198,7 @@
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToVanish())
             openMenu({ title(Fixture.document, in: app).tap() }, until: browse.availableOfflineAction)
             XCTAssertFalse(browse.removeFromOfflineAction.exists, "A removed file offers Available Offline again")
-            dismissMenu(showing: L10n.Browse.actionAvailableOffline, in: app)
+            dismissMenu(showing: L10n.Browse.actionKeepOffline, in: app)
 
             choose(L10n.Browse.actionGetInfo, from: Fixture.document, in: app)
             XCTAssertTrue(
@@ -320,7 +320,7 @@
             switch name {
             case Fixture.image, Fixture.sunset: L10n.PreviewToolbar.savePhoto
             case Fixture.video: L10n.PreviewToolbar.saveVideo
-            default: L10n.PreviewToolbar.saveToDevice
+            default: L10n.Browse.actionDownload
             }
         }
 
