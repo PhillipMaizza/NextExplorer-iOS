@@ -79,7 +79,7 @@ struct VersionOptionsPage: View {
         _ field: TrashSettingsFeature.VersionField,
         _ range: ClosedRange<Int>
     ) -> some View {
-        SettingsStepperRow(title: title, unit: unit, range: range, value: Int(text) ?? range.lowerBound) {
+        SettingsNumberRow(title: title, unit: unit, range: range, value: Int(text) ?? range.lowerBound) {
             store.send(.versionFieldChanged(field, String($0)))
         }
     }

@@ -1554,6 +1554,7 @@ apiTokens.badgeExpiresSoon	Expire bientôt
 apiTokens.badgeActive	Actif
 common.decrease	Diminuer
 common.increase	Augmenter
+common.valueRange	De %1$@ à %2$@
 common.moreInfo	Plus d’infos
 common.retryFailed	Réessayer les fichiers en échec
 common.filters	Filtres
@@ -1800,6 +1801,9 @@ transfers.retryAllFailed	Réessayer tous les échecs
 transfers.cancelUploadsQuestion	Annuler tous les envois ?
 transfers.cancelDownloadsQuestion	Annuler tous les téléchargements ?
 transfers.cancelAllMessage	Les fichiers terminés sont conservés.
+transfers.uploadProblems	%lld problèmes bloquent vos envois
+transfers.downloadProblems	%lld problèmes bloquent vos téléchargements
+transfers.reviewCertificate	Vérifier le certificat
 textPreview.saveFailedMessage	Vos modifications sont toujours là.
 textPreview.conflictMessageNoVersions	Si vous gardez votre version, les modifications du serveur sont perdues. Ou abandonnez les vôtres et chargez le fichier du serveur.
 browse.launchFolderChangeTitle	Changer ce qui s’ouvre au lancement ?

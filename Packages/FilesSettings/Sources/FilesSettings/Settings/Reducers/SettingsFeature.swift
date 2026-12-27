@@ -131,6 +131,7 @@ public struct SettingsFeature {
         case onAppear
         case pagesChanged([SettingsPage])
         case clientCertificateRequested
+        case serverCertificateRequested
         case accountSettingsButtonTapped
         case categoryPathChanged([SettingsCategory])
         case macCategorySelected(SettingsCategory)

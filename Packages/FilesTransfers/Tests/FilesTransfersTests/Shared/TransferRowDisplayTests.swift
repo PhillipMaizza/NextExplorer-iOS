@@ -16,7 +16,7 @@ struct TransferRowDisplayTests {
         (.done(SampleName.notesText), []),
         (.failed(TestFailure.offline), [.retry, .clear]),
         (.rejected(TestFailure.offline), [.clear]),
-        (.blocked(TestFailure.offline, .fixCertificate), [.clear]),
+        (.blocked(TestFailure.offline, .fixCertificate), [.retry, .clear]),
         (.blocked(TestFailure.offline, .addCertificate), [.retry, .clear]),
     ])
     func phoneActionsFollowTheStatus(status: TransferQueueRow.Status, actions: [TransferRowAction]) {

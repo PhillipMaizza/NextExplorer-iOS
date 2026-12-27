@@ -1572,6 +1572,7 @@ apiTokens.badgeExpiresSoon	יפוג בקרוב
 apiTokens.badgeActive	פעיל
 common.decrease	הקטנה
 common.increase	הגדלה
+common.valueRange	מ-%1$@ עד %2$@
 common.moreInfo	מידע נוסף
 common.retryFailed	ניסיון חוזר לקבצים שנכשלו
 common.filters	מסננים
@@ -1833,6 +1834,9 @@ transfers.retryAllFailed	ניסיון חוזר לכל מה שנכשל
 transfers.cancelUploadsQuestion	לבטל את כל ההעלאות?
 transfers.cancelDownloadsQuestion	לבטל את כל ההורדות?
 transfers.cancelAllMessage	הקבצים שהושלמו נשארים.
+transfers.uploadProblems	בעיות שעוצרות את ההעלאות: %lld
+transfers.downloadProblems	בעיות שעוצרות את ההורדות: %lld
+transfers.reviewCertificate	בדיקת האישור
 textPreview.saveFailedMessage	השינויים שלך עדיין כאן.
 textPreview.conflictMessageNoVersions	אם תשמרו את הגרסה שלכם, השינויים בשרת יאבדו. לחלופין, בטלו את העריכות שלכם וטענו את הקובץ מהשרת.
 browse.launchFolderChangeTitle	לשנות מה נפתח בהפעלה?

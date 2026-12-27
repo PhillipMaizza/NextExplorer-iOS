@@ -1642,6 +1642,7 @@ apiTokens.badgeExpiresSoon	Скоро истекает
 apiTokens.badgeActive	Активен
 common.decrease	Уменьшить
 common.increase	Увеличить
+common.valueRange	От %1$@ до %2$@
 common.moreInfo	Подробнее
 common.retryFailed	Повторить неудавшиеся файлы
 common.filters	Фильтры
@@ -1896,6 +1897,9 @@ transfers.retryAllFailed	Повторить все неудавшиеся
 transfers.cancelUploadsQuestion	Отменить все отправки?
 transfers.cancelDownloadsQuestion	Отменить все скачивания?
 transfers.cancelAllMessage	Готовые файлы останутся.
+transfers.uploadProblems	Проблемы с отправкой: %lld
+transfers.downloadProblems	Проблемы с загрузкой: %lld
+transfers.reviewCertificate	Проверить сертификат
 textPreview.saveFailedMessage	Ваши изменения всё ещё здесь.
 textPreview.conflictMessageNoVersions	Если оставить свою версию, изменения на сервере будут потеряны. Или отмените свои правки и загрузите файл с сервера.
 browse.launchFolderChangeTitle	Изменить то, что открывается при запуске?

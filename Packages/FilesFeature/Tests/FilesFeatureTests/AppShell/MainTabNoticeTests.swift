@@ -67,6 +67,28 @@ struct MainTabNoticeTests: MainTabTestSupport {
         }
     }
 
+    @Test("Review certificate from an error closes the queue and checks the certificate in Settings")
+    func reviewCertificateFromAnError() async {
+        var state = makeState()
+        state.transfers.transferSheet = .uploads
+        let store = makeStore(state)
+        store.dependencies.clientCertificateClient.inspectServer = { _ in .unreachable }
+
+        await store.send(.certificateReviewRequested) {
+            $0.selectedTab = .settings
+            $0.settings.$macCategory.withLock { $0 = .accounts }
+        }
+        await store.receive(\.transfers.transferSheetPresented) { $0.transfers.transferSheet = nil }
+        await store.receive(\.settings.serverCertificateRequested) { $0.settings.pages = [.serverInfo] }
+        await store.receive(\.settings.macCategorySelected)
+        await store.receive(\.settings.serverInfo.certificate.checkButtonTapped) {
+            $0.settings.serverInfo.certificate.phase = .checking
+        }
+        await store.receive(\.settings.serverInfo.certificate.reviewed) {
+            $0.settings.serverInfo.certificate.phase = .unreachable
+        }
+    }
+
     @Test("Sign in from a blocked transfer closes the queue and opens sign in for this server")
     func signInFromTheQueue() async {
         var state = makeState()

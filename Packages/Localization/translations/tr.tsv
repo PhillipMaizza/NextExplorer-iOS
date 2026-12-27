@@ -1525,6 +1525,7 @@ apiTokens.badgeExpiresSoon	Yakında sona erecek
 apiTokens.badgeActive	Etkin
 common.decrease	Azalt
 common.increase	Artır
+common.valueRange	En az %1$@, en çok %2$@
 common.moreInfo	Daha Fazla Bilgi
 common.retryFailed	Başarısız dosyaları yeniden dene
 common.filters	Filtreler
@@ -1785,6 +1786,9 @@ transfers.retryAllFailed	Tüm başarısızları yeniden dene
 transfers.cancelUploadsQuestion	Tüm yüklemeler iptal edilsin mi?
 transfers.cancelDownloadsQuestion	Tüm indirmeler iptal edilsin mi?
 transfers.cancelAllMessage	Tamamlanan dosyalar kalır.
+transfers.uploadProblems	%lld sorun yüklemelerinizi durduruyor
+transfers.downloadProblems	%lld sorun indirmelerinizi durduruyor
+transfers.reviewCertificate	Sertifikayı İncele
 textPreview.saveFailedMessage	Değişiklikleriniz hâlâ burada.
 textPreview.conflictMessageNoVersions	Kendi sürümünüzü korursanız sunucudaki değişiklikler kaybolur. Ya da düzenlemelerinizi silip sunucudaki dosyayı yükleyin.
 browse.launchFolderChangeTitle	Açılışta açılan değiştirilsin mi?

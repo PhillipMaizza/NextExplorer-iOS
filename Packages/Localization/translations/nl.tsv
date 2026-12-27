@@ -1554,6 +1554,7 @@ apiTokens.badgeExpiresSoon	Verloopt binnenkort
 apiTokens.badgeActive	Actief
 common.decrease	Verlagen
 common.increase	Verhogen
+common.valueRange	%1$@ tot %2$@
 common.moreInfo	Meer info
 common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
@@ -1800,6 +1801,9 @@ transfers.retryAllFailed	Alle mislukte opnieuw proberen
 transfers.cancelUploadsQuestion	Alle uploads annuleren?
 transfers.cancelDownloadsQuestion	Alle downloads annuleren?
 transfers.cancelAllMessage	Voltooide bestanden blijven staan.
+transfers.uploadProblems	%lld problemen houden je uploads tegen
+transfers.downloadProblems	%lld problemen houden je downloads tegen
+transfers.reviewCertificate	Certificaat controleren
 textPreview.saveFailedMessage	Je wijzigingen staan er nog.
 textPreview.conflictMessageNoVersions	Behoud je je versie, dan gaan de wijzigingen op de server verloren. Of verwerp je wijzigingen en laad het bestand van de server.
 browse.launchFolderChangeTitle	Wijzigen wat bij starten opent?

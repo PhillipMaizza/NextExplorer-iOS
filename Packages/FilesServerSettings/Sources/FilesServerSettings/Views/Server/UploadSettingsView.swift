@@ -33,23 +33,13 @@ public struct UploadSettingsView: View {
             }
 
             Card {
-                VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
-                    LargeTextStepper(
-                        value: $store.chunkSizeMiB.sending(\.chunkSizeChanged),
-                        range: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB
-                    ) {
-                        HStack {
-                            Text(L10n.UploadSettings.chunkSize).type(.body2(.regular), style: .primaryOnSurface)
-                            Spacer(minLength: ServerSettingsMetrics.rowSpacing)
-                            Text(L10n.UploadSettings.chunkSizeValue(store.chunkSizeMiB))
-                                .type(.body2(.semibold), style: .primaryOnSurface)
-                                .monospacedDigit()
-                                .rollingNumber(store.chunkSizeMiB)
-                        }
-                    }
-                    Text(L10n.UploadSettings.chunkSizeHelp)
-                        .type(.body3(.regular), style: .tertiary)
-                }
+                SettingsNumberRow(
+                    title: L10n.UploadSettings.chunkSize,
+                    footer: L10n.UploadSettings.chunkSizeHelp,
+                    unit: .megabytes,
+                    range: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB,
+                    value: store.chunkSizeMiB
+                ) { store.send(.chunkSizeChanged($0)) }
             }
             .dsDimmed(!store.form.draft.isChunkedEnabled)
             .disabled(!store.form.draft.isChunkedEnabled)

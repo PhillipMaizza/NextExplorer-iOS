@@ -110,11 +110,17 @@
             .accessibilityElement(children: .combine)
         }
 
+        @ViewBuilder
         private var notes: some View {
-            ForEach(rows.notes, id: \.self) { note in
-                DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
-                    .padding(.horizontal, .space16)
+            let notes = rows.notes
+            Group {
+                if notes.count > 1 {
+                    TransferNotesCard(title: selected.problemsTitle(notes.count), notes: notes, onRemedy: onRemedy)
+                } else if let note = notes.first {
+                    DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
+                }
             }
+            .padding(.horizontal, .space16)
         }
 
         @ViewBuilder
@@ -329,7 +335,7 @@
             TransferQueueRow(
                 id: UUID(),
                 name: SampleName.photos,
-                status: .blocked(L10n.Error.clientCertificateRejected, .addCertificate)
+                status: .blocked(L10n.Error.serverCertificateNotTrusted, .fixCertificate)
             ),
         ])
     }

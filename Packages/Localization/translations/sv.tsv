@@ -1554,6 +1554,7 @@ apiTokens.badgeExpiresSoon	Går snart ut
 apiTokens.badgeActive	Aktiv
 common.decrease	Minska
 common.increase	Öka
+common.valueRange	%1$@ till %2$@
 common.moreInfo	Mer information
 common.retryFailed	Försök igen med misslyckade filer
 common.filters	Filter
@@ -1800,6 +1801,9 @@ transfers.retryAllFailed	Försök igen med alla misslyckade
 transfers.cancelUploadsQuestion	Avbryt alla uppladdningar?
 transfers.cancelDownloadsQuestion	Avbryt alla hämtningar?
 transfers.cancelAllMessage	Färdiga filer finns kvar.
+transfers.uploadProblems	%lld problem stoppar dina uppladdningar
+transfers.downloadProblems	%lld problem stoppar dina nedladdningar
+transfers.reviewCertificate	Granska certifikat
 textPreview.saveFailedMessage	Dina ändringar finns kvar.
 textPreview.conflictMessageNoVersions	Behåller du din version går ändringarna på servern förlorade. Eller kasta dina ändringar och läs in serverns fil.
 browse.launchFolderChangeTitle	Ändra vad som öppnas vid start?

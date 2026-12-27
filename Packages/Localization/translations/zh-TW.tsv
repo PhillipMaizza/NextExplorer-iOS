@@ -1510,6 +1510,7 @@ apiTokens.badgeExpiresSoon	即將到期
 apiTokens.badgeActive	有效
 common.decrease	減少
 common.increase	增加
+common.valueRange	%1$@ 至 %2$@
 common.moreInfo	更多資訊
 common.retryFailed	重試失敗的檔案
 common.filters	篩選
@@ -1752,6 +1753,9 @@ transfers.retryAllFailed	重試所有失敗項目
 transfers.cancelUploadsQuestion	要取消所有上傳嗎？
 transfers.cancelDownloadsQuestion	要取消所有下載嗎？
 transfers.cancelAllMessage	已完成的檔案會保留。
+transfers.uploadProblems	%lld 個問題導致上傳停止
+transfers.downloadProblems	%lld 個問題導致下載停止
+transfers.reviewCertificate	檢查憑證
 textPreview.saveFailedMessage	你的變更仍在這裡。
 textPreview.conflictMessageNoVersions	保留你的版本會遺失伺服器上的更改。或者捨棄你的編輯，載入伺服器上的檔案。
 browse.launchFolderChangeTitle	要變更啟動時打開的內容嗎？

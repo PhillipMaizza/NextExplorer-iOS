@@ -5,6 +5,7 @@
 common.cancel	Cancel
 common.decrease	Decrease
 common.increase	Increase
+common.valueRange	%1$@ to %2$@
 common.save	Save
 common.saveFailed	Couldn’t save. Try again.
 common.saveFailedTitle	Couldn’t save
@@ -1945,5 +1946,8 @@ transfers.retryAllFailed	Try all failed again
 transfers.cancelUploadsQuestion	Cancel all uploads?
 transfers.cancelDownloadsQuestion	Cancel all downloads?
 transfers.cancelAllMessage	Finished files stay.
+transfers.uploadProblems	%lld problems stop your uploads
+transfers.downloadProblems	%lld problems stop your downloads
+transfers.reviewCertificate	Review certificate
 textPreview.saveFailedMessage	Your changes are still here.
 textPreview.conflictMessageNoVersions	Keep your version and the changes on the server are lost. Or discard your edits and load the server’s file.

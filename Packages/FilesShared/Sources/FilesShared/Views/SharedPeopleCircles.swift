@@ -7,20 +7,13 @@ import SwiftUI
 
 private enum Constants {
     static let circleSize: CGFloat = .size40
-    static let rowSpacing: CGFloat = .space12
-    /// Past this many people the rest wait behind the Show More circle.
-    static let collapsedLimit = 10
-    static let toggleGlyphSize: CGFloat = .size16
-    static let toggleFillOpacity: Double = 0.2
 }
 
 /// Who a share reaches, in the item sheet: a globe and a line for a public link, otherwise each
-/// person as a circle with their name under it, the last name on its own line. A recipient whose
-/// name has not resolved shows as Someone. Past ten, an accent circle shows everyone or folds back.
+/// person as a circle in a row that scrolls sideways. A recipient whose name has not resolved
+/// shows as Someone.
 struct SharedPeopleCircles: View {
     let badge: ShareBadge
-
-    @State private var disclosure = DisclosureState.collapsed
 
     /// Named people first, then one entry per unresolved recipient.
     private var entries: [SharePerson?] {
@@ -36,6 +29,7 @@ struct SharedPeopleCircles: View {
                     Text(L10n.Shared.noAccountNeeded).type(.body3(.regular), style: .secondary)
                 }
             }
+            .padding(.space16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
         } else if badge.hasSingleRecipient {
@@ -57,16 +51,14 @@ struct SharedPeopleCircles: View {
                 Text(L10n.Shared.sharedByUnknown).type(.body2(.semibold), style: .primaryOnSurface)
             }
         }
+        .padding(.space16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)
     }
 
     private var people: some View {
-        let entries = entries
-        let canCollapse = entries.count > Constants.collapsedLimit
-        let shown = canCollapse && !disclosure.isExpanded ? Array(entries.prefix(Constants.collapsedLimit)) : entries
-        return DSFlowLayout(horizontalSpacing: .space12, verticalSpacing: Constants.rowSpacing) {
-            ForEach(Array(shown.enumerated()), id: \.offset) { _, person in
+        SharePeopleStrip {
+            ForEach(Array(entries.enumerated()), id: \.offset) { _, person in
                 if let person {
                     SharePersonTile(name: person.name)
                         .accessibilityElement(children: .ignore)
@@ -76,46 +68,13 @@ struct SharedPeopleCircles: View {
                         .accessibilityElement(children: .combine)
                 }
             }
-            if canCollapse {
-                toggle(hiddenCount: entries.count - shown.count)
-            }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    /// `+N` with Show More while folded, a chevron with Show Less once everyone shows.
-    private func toggle(hiddenCount: Int) -> some View {
-        Button {
-            withAnimation(DSMotion.disclosure) { disclosure.toggle() }
-        } label: {
-            SharePersonTile(caption: disclosure.toggleTitle, isCaptionBold: true) {
-                Circle()
-                    .fill(Color.accent.opacity(Constants.toggleFillOpacity))
-                    .overlay {
-                        if disclosure.isExpanded {
-                            IconKit.chevronUp
-                                .resizable().scaledToFit()
-                                .fontWeight(.semibold)
-                                .frame(width: Constants.toggleGlyphSize, height: Constants.toggleGlyphSize)
-                        } else {
-                            Text(L10n.Shared.moreRecipients(hiddenCount)).type(.body3(.bold))
-                        }
-                    }
-                    .foregroundStyle(Color.accentText)
-            }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(disclosure.toggleTitle)
-        .accessibilityAddTraits(.isButton)
     }
 }
 
 @MainActor
 private func peoplePreview(_ badge: ShareBadge) -> some View {
     SharedPeopleCircles(badge: badge)
-        .padding()
         .background(Color.backgroundSecondary)
         .padding()
         .background(Color.backgroundPrimary)

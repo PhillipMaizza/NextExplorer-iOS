@@ -1598,6 +1598,7 @@ apiTokens.badgeExpiresSoon	Expiră curând
 apiTokens.badgeActive	Activ
 common.decrease	Micșorează
 common.increase	Mărește
+common.valueRange	De la %1$@ la %2$@
 common.moreInfo	Mai multe informații
 common.retryFailed	Reîncearcă fișierele eșuate
 common.filters	Filtre
@@ -1848,6 +1849,9 @@ transfers.retryAllFailed	Reîncearcă toate cele eșuate
 transfers.cancelUploadsQuestion	Anulezi toate încărcările?
 transfers.cancelDownloadsQuestion	Anulezi toate descărcările?
 transfers.cancelAllMessage	Fișierele terminate rămân.
+transfers.uploadProblems	Probleme care opresc încărcările: %lld
+transfers.downloadProblems	Probleme care opresc descărcările: %lld
+transfers.reviewCertificate	Verifică certificatul
 textPreview.saveFailedMessage	Modificările tale sunt încă aici.
 textPreview.conflictMessageNoVersions	Dacă păstrezi versiunea ta, modificările de pe server se pierd. Sau renunță la modificările tale și încarcă fișierul de pe server.
 browse.launchFolderChangeTitle	Schimbi ce se deschide la pornire?

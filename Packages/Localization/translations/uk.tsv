@@ -1616,6 +1616,7 @@ apiTokens.badgeExpiresSoon	Незабаром спливає
 apiTokens.badgeActive	Активний
 common.decrease	Зменшити
 common.increase	Збільшити
+common.valueRange	Від %1$@ до %2$@
 common.moreInfo	Докладніше
 common.retryFailed	Повторити невдалі файли
 common.filters	Фільтри
@@ -1881,6 +1882,9 @@ transfers.retryAllFailed	Повторити всі невдалі
 transfers.cancelUploadsQuestion	Скасувати всі вивантаження?
 transfers.cancelDownloadsQuestion	Скасувати всі завантаження?
 transfers.cancelAllMessage	Готові файли залишаться.
+transfers.uploadProblems	Проблеми з вивантаженням: %lld
+transfers.downloadProblems	Проблеми із завантаженням: %lld
+transfers.reviewCertificate	Перевірити сертифікат
 textPreview.saveFailedMessage	Ваші зміни все ще тут.
 textPreview.conflictMessageNoVersions	Якщо залишити свою версію, зміни на сервері буде втрачено. Або відхиліть свої зміни й завантажте файл із сервера.
 browse.launchFolderChangeTitle	Змінити те, що відкривається під час запуску?

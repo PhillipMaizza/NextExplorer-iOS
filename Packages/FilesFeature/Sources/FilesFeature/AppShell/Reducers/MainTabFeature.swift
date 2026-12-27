@@ -173,6 +173,7 @@ public struct MainTabFeature {
         case signedOutSignInButtonTapped
         case transferSignInButtonTapped
         case addCertificateRequested
+        case certificateReviewRequested
         case delegate(Delegate)
 
         @CasePathable

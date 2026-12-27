@@ -109,6 +109,7 @@ public struct MainTabView: View {
                     onSelect: { store.send(.transfers(.transferSheetPresented($0))) },
                     onSignIn: { store.send(.transferSignInButtonTapped) },
                     onAddCertificate: { store.send(.addCertificateRequested) },
+                    onReviewCertificate: { store.send(.certificateReviewRequested) },
                     close: { store.send(.transfers(.transferSheetPresented(nil))) }
                 )
             }

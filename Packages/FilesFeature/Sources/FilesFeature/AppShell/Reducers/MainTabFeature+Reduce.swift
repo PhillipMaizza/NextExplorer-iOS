@@ -277,6 +277,11 @@ extension MainTabFeature {
         }
     }
 
+    private func leaveTransfers(_ state: inout State, for request: SettingsFeature.Action) -> Effect<Action> {
+        state.selectedTab = .settings
+        return .concatenate(.send(.transfers(.transferSheetPresented(nil))), .send(.settings(request)))
+    }
+
     func reduceSignedOutAddAccountTappedAndUploads(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .transferSignInButtonTapped:
@@ -286,11 +291,10 @@ extension MainTabFeature {
             )
 
         case .addCertificateRequested:
-            state.selectedTab = .settings
-            return .concatenate(
-                .send(.transfers(.transferSheetPresented(nil))),
-                .send(.settings(.clientCertificateRequested))
-            )
+            return leaveTransfers(&state, for: .clientCertificateRequested)
+
+        case .certificateReviewRequested:
+            return leaveTransfers(&state, for: .serverCertificateRequested)
 
         case .signedOutSignInButtonTapped:
             let serverURL = state.signedOutAccounts.first?.serverURL

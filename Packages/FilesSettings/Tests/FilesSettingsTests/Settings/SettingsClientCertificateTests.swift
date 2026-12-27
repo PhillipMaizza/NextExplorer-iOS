@@ -92,6 +92,24 @@ struct SettingsClientCertificateTests {
         }
     }
 
+    @Test("A server certificate that is not trusted opens the server page and checks it")
+    func checksTheServerCertificateFromAnError() async {
+        let store = makeStore(state(status: .empty))
+        store.dependencies.clientCertificateClient.inspectServer = { _ in .trusted }
+
+        await store.send(.serverCertificateRequested) {
+            $0.pages = [.serverInfo]
+            $0.$macCategory.withLock { $0 = .accounts }
+        }
+        await store.receive(\.macCategorySelected)
+        await store.receive(\.serverInfo.certificate.checkButtonTapped) {
+            $0.serverInfo.certificate.phase = .checking
+        }
+        await store.receive(\.serverInfo.certificate.reviewed) {
+            $0.serverInfo.certificate.phase = .trusted
+        }
+    }
+
     @Test("Installing and removing in the sheet keep the row in step")
     func delegateUpdatesRow() async {
         let store = makeStore(state(sheet: ClientCertificateFeature.State(origin: origin, status: .empty)))

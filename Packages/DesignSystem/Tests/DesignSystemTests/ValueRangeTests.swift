@@ -17,6 +17,13 @@ struct ValueRangeTests {
         #expect(range.snapped(fraction: fraction) == expected)
     }
 
+    @Test("typed text commits inside the bounds and an empty field keeps the value", arguments: [
+        ("9999", 2048), ("5", 64), ("500", 500), ("", 100),
+    ])
+    func commits(typed: String, expected: Int) {
+        #expect(range.committed(typed, from: 100) == expected)
+    }
+
     @Test("fraction is proportional and stays inside zero to one", arguments: [(0, 0.0), (64, 0), (2048, 1), (5000, 1)])
     func fractions(value: Int, expected: Double) {
         #expect(range.fraction(of: value) == expected)

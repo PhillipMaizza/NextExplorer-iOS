@@ -13,6 +13,7 @@
         let onSelect: (TransferQueue) -> Void
         let onSignIn: () -> Void
         let onAddCertificate: () -> Void
+        let onReviewCertificate: () -> Void
         let close: () -> Void
         @Environment(\.openURL) private var openURL
         @Environment(\.locale) private var locale
@@ -24,6 +25,7 @@
             onSelect: @escaping (TransferQueue) -> Void,
             onSignIn: @escaping () -> Void,
             onAddCertificate: @escaping () -> Void,
+            onReviewCertificate: @escaping () -> Void,
             close: @escaping () -> Void
         ) {
             self.uploads = uploads
@@ -32,6 +34,7 @@
             self.onSelect = onSelect
             self.onSignIn = onSignIn
             self.onAddCertificate = onAddCertificate
+            self.onReviewCertificate = onReviewCertificate
             self.close = close
         }
 
@@ -63,7 +66,8 @@
                     case .signIn: onSignIn()
                     case .addCertificate: onAddCertificate()
                     case .openSettings: URL(string: UIApplication.openSettingsURLString).map { openURL($0) }
-                    case .retry, .fixCertificate: break
+                    case .fixCertificate: onReviewCertificate()
+                    case .retry: break
                     }
                 },
                 onClear: queue.clear,
@@ -172,6 +176,7 @@
             onSelect: { _ in },
             onSignIn: {},
             onAddCertificate: {},
+            onReviewCertificate: {},
             close: {}
         )
     }

@@ -167,7 +167,7 @@ public struct CreateShareLinkSheet: View {
         if let created = store.createdShare {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                 section(L10n.CreateShare.sectionShareLink) {
-                    CopyField(store.shareLinkText)
+                    linkField(value: store.shareLinkText, field: .shareLink)
                 }
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

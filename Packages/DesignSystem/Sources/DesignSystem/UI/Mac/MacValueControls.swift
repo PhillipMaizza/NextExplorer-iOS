@@ -164,14 +164,10 @@ public struct RegularStepper: View {
     }
 
     private func commit() {
-        guard let typed = Int(text) else {
-            text = String(value)
-            return
-        }
-        let clamped = valueRange.clamped(typed)
-        text = String(clamped)
-        if clamped != value {
-            onChange(clamped)
+        let committed = valueRange.committed(text, from: value)
+        text = String(committed)
+        if committed != value {
+            onChange(committed)
         }
     }
 

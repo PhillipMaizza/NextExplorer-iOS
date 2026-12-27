@@ -1642,6 +1642,7 @@ apiTokens.badgeExpiresSoon	Wkrótce wygaśnie
 apiTokens.badgeActive	Aktywny
 common.decrease	Zmniejsz
 common.increase	Zwiększ
+common.valueRange	Od %1$@ do %2$@
 common.moreInfo	Więcej informacji
 common.retryFailed	Ponów nieudane pliki
 common.filters	Filtry
@@ -1896,6 +1897,9 @@ transfers.retryAllFailed	Ponów wszystkie nieudane
 transfers.cancelUploadsQuestion	Anulować wszystkie przesyłania?
 transfers.cancelDownloadsQuestion	Anulować wszystkie pobierania?
 transfers.cancelAllMessage	Ukończone pliki zostaną.
+transfers.uploadProblems	Problemy z przesyłaniem: %lld
+transfers.downloadProblems	Problemy z pobieraniem: %lld
+transfers.reviewCertificate	Sprawdź certyfikat
 textPreview.saveFailedMessage	Twoje zmiany nadal tu są.
 textPreview.conflictMessageNoVersions	Jeśli zachowasz swoją wersję, zmiany na serwerze przepadną. Możesz też odrzucić swoje zmiany i wczytać plik z serwera.
 browse.launchFolderChangeTitle	Zmienić to, co otwiera się przy uruchomieniu?

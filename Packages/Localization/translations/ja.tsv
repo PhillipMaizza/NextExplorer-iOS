@@ -1510,6 +1510,7 @@ apiTokens.badgeExpiresSoon	まもなく期限切れ
 apiTokens.badgeActive	有効
 common.decrease	減らす
 common.increase	増やす
+common.valueRange	%1$@〜%2$@
 common.moreInfo	詳細情報
 common.retryFailed	失敗したファイルを再試行
 common.filters	フィルタ
@@ -1752,6 +1753,9 @@ transfers.retryAllFailed	失敗したものをすべて再試行
 transfers.cancelUploadsQuestion	すべてのアップロードをキャンセルしますか？
 transfers.cancelDownloadsQuestion	すべてのダウンロードをキャンセルしますか？
 transfers.cancelAllMessage	完了したファイルは残ります。
+transfers.uploadProblems	%lld件の問題でアップロードが止まっています
+transfers.downloadProblems	%lld件の問題でダウンロードが止まっています
+transfers.reviewCertificate	証明書を確認
 textPreview.saveFailedMessage	変更内容はまだここに残っています。
 textPreview.conflictMessageNoVersions	自分のバージョンを残すと、サーバ上の変更は失われます。または、編集内容を破棄してサーバのファイルを読み込みます。
 browse.launchFolderChangeTitle	起動時に開く場所を変更しますか？

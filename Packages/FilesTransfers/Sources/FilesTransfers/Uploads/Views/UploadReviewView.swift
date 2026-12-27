@@ -125,26 +125,30 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             .contentShape(Rectangle())
     }
 
+    private var destinationName: String {
+        store.hasDestination ? (store.destination as NSString).lastPathComponent : L10n.Uploads.reviewChooseFolder
+    }
+
     private var pathRow: some View {
         Button { store.send(.pathButtonTapped) } label: {
             infoRow {
                 rowIcon(IconKit.folder)
-                Text(L10n.Uploads.reviewSectionPath)
-                    .type(.body2(.regular), style: .primaryOnSurface)
-                    .fixedSize()
+                Text(destinationName)
+                    .type(.body2(.semibold), style: store.hasDestination ? .primaryOnSurface : .secondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
                 Spacer(minLength: Constants.rowSpacing)
-                Text(
-                    store.hasDestination
-                        ? (store.destination as NSString).lastPathComponent
-                        : L10n.Uploads.reviewChooseFolder
-                )
-                .type(.body2(.regular), style: .secondary)
-                .lineLimit(1)
-                .truncationMode(.middle)
+                if store.hasDestination {
+                    Text(L10n.Common.change)
+                        .type(.body2(.regular), style: .secondary)
+                        .fixedSize()
+                }
                 DSChevron()
             }
         }
         .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabel(L10n.Uploads.reviewSectionPath)
+        .accessibilityValue(destinationName)
         .tint(.primaryDS)
         .padding(.vertical, Constants.cellVerticalPadding)
         .padding(.horizontal, Constants.cellHorizontalPadding)

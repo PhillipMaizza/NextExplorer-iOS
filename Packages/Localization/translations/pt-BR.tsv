@@ -1551,6 +1551,7 @@ apiTokens.badgeExpiresSoon	Expira em breve
 apiTokens.badgeActive	Ativo
 common.decrease	Diminuir
 common.increase	Aumentar
+common.valueRange	De %1$@ a %2$@
 common.moreInfo	Mais informações
 common.retryFailed	Tentar os arquivos com falha novamente
 common.filters	Filtros
@@ -1797,6 +1798,9 @@ transfers.retryAllFailed	Tentar tudo o que falhou novamente
 transfers.cancelUploadsQuestion	Cancelar todos os envios?
 transfers.cancelDownloadsQuestion	Cancelar todos os downloads?
 transfers.cancelAllMessage	Os arquivos concluídos são mantidos.
+transfers.uploadProblems	%lld problemas impedem seus envios
+transfers.downloadProblems	%lld problemas impedem seus downloads
+transfers.reviewCertificate	Revisar certificado
 textPreview.saveFailedMessage	Suas alterações ainda estão aqui.
 textPreview.conflictMessageNoVersions	Se você mantiver sua versão, as alterações no servidor serão perdidas. Ou descarte suas edições e carregue o arquivo do servidor.
 browse.launchFolderChangeTitle	Alterar o que abre ao iniciar?

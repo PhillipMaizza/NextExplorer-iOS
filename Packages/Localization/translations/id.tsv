@@ -1483,6 +1483,7 @@ apiTokens.badgeExpiresSoon	Segera kedaluwarsa
 apiTokens.badgeActive	Aktif
 common.decrease	Kurangi
 common.increase	Tambah
+common.valueRange	%1$@ sampai %2$@
 common.moreInfo	Info Lainnya
 common.retryFailed	Coba lagi file yang gagal
 common.filters	Filter
@@ -1737,6 +1738,9 @@ transfers.retryAllFailed	Coba lagi semua yang gagal
 transfers.cancelUploadsQuestion	Batalkan semua unggahan?
 transfers.cancelDownloadsQuestion	Batalkan semua unduhan?
 transfers.cancelAllMessage	File yang selesai tetap ada.
+transfers.uploadProblems	%lld masalah menghentikan unggahan Anda
+transfers.downloadProblems	%lld masalah menghentikan unduhan Anda
+transfers.reviewCertificate	Tinjau Sertifikat
 textPreview.saveFailedMessage	Perubahan Anda masih ada di sini.
 textPreview.conflictMessageNoVersions	Jika versi Anda dipertahankan, perubahan di server hilang. Atau buang suntingan Anda dan muat file dari server.
 browse.launchFolderChangeTitle	Ganti yang dibuka saat diluncurkan?

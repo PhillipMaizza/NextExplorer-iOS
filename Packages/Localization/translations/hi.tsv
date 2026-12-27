@@ -1554,6 +1554,7 @@ apiTokens.badgeExpiresSoon	जल्द समाप्त होगा
 apiTokens.badgeActive	सक्रिय
 common.decrease	घटाएँ
 common.increase	बढ़ाएँ
+common.valueRange	%1$@ से %2$@
 common.moreInfo	अधिक जानकारी
 common.retryFailed	विफल फ़ाइलें फिर से आज़माएं
 common.filters	फ़िल्टर
@@ -1800,6 +1801,9 @@ transfers.retryAllFailed	सभी विफल फिर से आज़मा
 transfers.cancelUploadsQuestion	सभी अपलोड रद्द करें?
 transfers.cancelDownloadsQuestion	सभी डाउनलोड रद्द करें?
 transfers.cancelAllMessage	पूरी हो चुकी फ़ाइलें बनी रहती हैं।
+transfers.uploadProblems	%lld समस्याएँ आपके अपलोड रोक रही हैं
+transfers.downloadProblems	%lld समस्याएँ आपके डाउनलोड रोक रही हैं
+transfers.reviewCertificate	सर्टिफ़िकेट जाँचें
 textPreview.saveFailedMessage	आपके बदलाव अभी भी यहीं हैं।
 textPreview.conflictMessageNoVersions	अपना संस्करण रखने पर सर्वर के बदलाव खो जाएंगे। या अपने संपादन छोड़ें और सर्वर की फ़ाइल लोड करें।
 browse.launchFolderChangeTitle	लॉन्च पर क्या खुले, यह बदलें?

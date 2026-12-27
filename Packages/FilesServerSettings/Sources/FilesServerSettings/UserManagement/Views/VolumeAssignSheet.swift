@@ -134,23 +134,19 @@ struct VolumeAssignSheet: View {
                     store.send(.volumePathSelected(directory.path))
                 } label: {
                     HStack(spacing: .space8) {
+                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                         rowLabel(directory.name)
                         Spacer(minLength: .space8)
-                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityAddTraits(selectedPath == directory.path ? .isSelected : [])
-                Button {
+                Button(L10n.Browse.open) {
                     store.send(.volumeBrowseRequested(directory.path))
-                } label: {
-                    IconKit.chevronRight.resizable().scaledToFit()
-                        .foregroundStyle(Color.tertiaryText)
-                        .frame(width: .size12, height: .size12)
-                        .dsMinimumHitTarget()
                 }
-                .buttonStyle(DSPressableButtonStyle())
+                .buttonStyle(.ds(.secondary, size: .small))
+                .fixedSize()
                 .accessibilityLabel(L10n.UserDetail.directoryPickerOpen(directory.name))
             }
             if selectedPath == directory.path {
@@ -179,9 +175,9 @@ struct VolumeAssignSheet: View {
                 } label: {
                     let isSelected = selectedPath == listing.current
                     HStack(spacing: .space8) {
+                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                         rowLabel(L10n.UserDetail.directoryPickerUseThis)
                         Spacer(minLength: .space8)
-                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }

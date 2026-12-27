@@ -1616,6 +1616,7 @@ apiTokens.badgeExpiresSoon	Brzy vyprší
 apiTokens.badgeActive	Aktivní
 common.decrease	Snížit
 common.increase	Zvýšit
+common.valueRange	%1$@ až %2$@
 common.moreInfo	Další informace
 common.retryFailed	Zkusit neúspěšné soubory znovu
 common.filters	Filtry
@@ -1881,6 +1882,9 @@ transfers.retryAllFailed	Zkusit všechny neúspěšné znovu
 transfers.cancelUploadsQuestion	Zrušit všechna nahrávání?
 transfers.cancelDownloadsQuestion	Zrušit všechna stahování?
 transfers.cancelAllMessage	Dokončené soubory zůstanou.
+transfers.uploadProblems	Problémy s nahráváním: %lld
+transfers.downloadProblems	Problémy se stahováním: %lld
+transfers.reviewCertificate	Zkontrolovat certifikát
 textPreview.saveFailedMessage	Vaše změny tu stále jsou.
 textPreview.conflictMessageNoVersions	Pokud si ponecháte svou verzi, změny na serveru se ztratí. Nebo zahoďte své úpravy a načtěte soubor ze serveru.
 browse.launchFolderChangeTitle	Změnit, co se otevírá při spuštění?

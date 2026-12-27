@@ -1510,6 +1510,7 @@ apiTokens.badgeExpiresSoon	곧 만료
 apiTokens.badgeActive	활성
 common.decrease	감소
 common.increase	증가
+common.valueRange	%1$@~%2$@
 common.moreInfo	추가 정보
 common.retryFailed	실패한 파일 다시 시도
 common.filters	필터
@@ -1752,6 +1753,9 @@ transfers.retryAllFailed	실패한 항목 모두 다시 시도
 transfers.cancelUploadsQuestion	모든 업로드를 취소할까요?
 transfers.cancelDownloadsQuestion	모든 다운로드를 취소할까요?
 transfers.cancelAllMessage	완료된 파일은 유지됩니다.
+transfers.uploadProblems	문제 %lld개로 업로드가 중단됨
+transfers.downloadProblems	문제 %lld개로 다운로드가 중단됨
+transfers.reviewCertificate	인증서 검토
 textPreview.saveFailedMessage	변경 사항이 아직 여기에 있습니다.
 textPreview.conflictMessageNoVersions	내 버전을 유지하면 서버의 변경 사항이 사라집니다. 또는 편집 내용을 버리고 서버의 파일을 불러오세요.
 browse.launchFolderChangeTitle	실행 시 열리는 폴더를 변경할까요?

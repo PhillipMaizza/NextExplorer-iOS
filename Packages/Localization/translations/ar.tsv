@@ -1730,6 +1730,7 @@ apiTokens.badgeExpiresSoon	ينتهي قريبًا
 apiTokens.badgeActive	نشط
 common.decrease	تقليل
 common.increase	زيادة
+common.valueRange	من %1$@ إلى %2$@
 common.moreInfo	مزيد من المعلومات
 common.retryFailed	إعادة محاولة الملفات الفاشلة
 common.filters	عوامل التصفية
@@ -1992,6 +1993,9 @@ transfers.retryAllFailed	إعادة محاولة كل ما فشل
 transfers.cancelUploadsQuestion	هل تريد إلغاء جميع عمليات الرفع؟
 transfers.cancelDownloadsQuestion	هل تريد إلغاء جميع التنزيلات؟
 transfers.cancelAllMessage	تبقى الملفات المكتملة.
+transfers.uploadProblems	مشكلات توقف الرفع: %lld
+transfers.downloadProblems	مشكلات توقف التنزيل: %lld
+transfers.reviewCertificate	مراجعة الشهادة
 textPreview.saveFailedMessage	تغييراتك ما زالت هنا.
 textPreview.conflictMessageNoVersions	إذا احتفظت بنسختك، فستُفقد التغييرات على الخادم. أو تجاهل تعديلاتك وحمّل ملف الخادم.
 browse.launchFolderChangeTitle	تغيير ما يُفتح عند التشغيل؟

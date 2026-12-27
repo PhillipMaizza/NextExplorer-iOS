@@ -1525,6 +1525,7 @@ apiTokens.badgeExpiresSoon	Hamarosan lejár
 apiTokens.badgeActive	Aktív
 common.decrease	Csökkentés
 common.increase	Növelés
+common.valueRange	Legalább %1$@, legfeljebb %2$@
 common.moreInfo	További információ
 common.retryFailed	Sikertelen fájlok újrapróbálása
 common.filters	Szűrők
@@ -1785,6 +1786,9 @@ transfers.retryAllFailed	Összes sikertelen újrapróbálása
 transfers.cancelUploadsQuestion	Megszakítja az összes feltöltést?
 transfers.cancelDownloadsQuestion	Megszakítja az összes letöltést?
 transfers.cancelAllMessage	A kész fájlok megmaradnak.
+transfers.uploadProblems	%lld probléma akadályozza a feltöltéseket
+transfers.downloadProblems	%lld probléma akadályozza a letöltéseket
+transfers.reviewCertificate	Tanúsítvány ellenőrzése
 textPreview.saveFailedMessage	A módosításaid még itt vannak.
 textPreview.conflictMessageNoVersions	Ha megtartja a saját verzióját, a kiszolgálón lévő módosítások elvesznek. Vagy vesse el a módosításait, és töltse be a kiszolgáló fájlját.
 browse.launchFolderChangeTitle	Módosítja, mi nyíljon meg indításkor?

@@ -1525,6 +1525,7 @@ apiTokens.badgeExpiresSoon	Λήγει σύντομα
 apiTokens.badgeActive	Ενεργό
 common.decrease	Μείωση
 common.increase	Αύξηση
+common.valueRange	%1$@ έως %2$@
 common.moreInfo	Περισσότερες πληροφορίες
 common.retryFailed	Νέα προσπάθεια για τα αποτυχημένα αρχεία
 common.filters	Φίλτρα
@@ -1785,6 +1786,9 @@ transfers.retryAllFailed	Νέα προσπάθεια για όλα τα αποτ
 transfers.cancelUploadsQuestion	Ακύρωση όλων των μεταφορτώσεων;
 transfers.cancelDownloadsQuestion	Ακύρωση όλων των λήψεων;
 transfers.cancelAllMessage	Τα ολοκληρωμένα αρχεία παραμένουν.
+transfers.uploadProblems	%lld προβλήματα σταματούν τις μεταφορτώσεις
+transfers.downloadProblems	%lld προβλήματα σταματούν τις λήψεις
+transfers.reviewCertificate	Έλεγχος πιστοποιητικού
 textPreview.saveFailedMessage	Οι αλλαγές σας είναι ακόμα εδώ.
 textPreview.conflictMessageNoVersions	Αν κρατήσετε τη δική σας έκδοση, οι αλλαγές στον διακομιστή χάνονται. Ή απορρίψτε τις αλλαγές σας και φορτώστε το αρχείο του διακομιστή.
 browse.launchFolderChangeTitle	Αλλαγή του τι ανοίγει κατά την εκκίνηση;

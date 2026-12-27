@@ -1483,6 +1483,7 @@ apiTokens.badgeExpiresSoon	ใกล้หมดอายุ
 apiTokens.badgeActive	ใช้งานอยู่
 common.decrease	ลด
 common.increase	เพิ่ม
+common.valueRange	%1$@ ถึง %2$@
 common.moreInfo	ข้อมูลเพิ่มเติม
 common.retryFailed	ลองไฟล์ที่ไม่สำเร็จอีกครั้ง
 common.filters	ตัวกรอง
@@ -1737,6 +1738,9 @@ transfers.retryAllFailed	ลองรายการที่ไม่สำเ�
 transfers.cancelUploadsQuestion	ยกเลิกการอัปโหลดทั้งหมดหรือไม่
 transfers.cancelDownloadsQuestion	ยกเลิกการดาวน์โหลดทั้งหมดหรือไม่
 transfers.cancelAllMessage	ไฟล์ที่เสร็จแล้วจะยังอยู่
+transfers.uploadProblems	ปัญหา %lld รายการทำให้การอัปโหลดหยุด
+transfers.downloadProblems	ปัญหา %lld รายการทำให้การดาวน์โหลดหยุด
+transfers.reviewCertificate	ตรวจสอบใบรับรอง
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
 textPreview.conflictMessageNoVersions	หากเก็บเวอร์ชันของคุณไว้ การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะหายไป หรือทิ้งการแก้ไขของคุณแล้วโหลดไฟล์จากเซิร์ฟเวอร์
 browse.launchFolderChangeTitle	เปลี่ยนสิ่งที่เปิดเมื่อเริ่มแอปไหม

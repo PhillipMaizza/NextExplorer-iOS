@@ -91,7 +91,7 @@ struct SharedSharePage: View {
             if let badge {
                 Section {
                     SharedPeopleCircles(badge: badge)
-                        .padding(.vertical, .space4)
+                        .listRowInsets(EdgeInsets())
                 } header: {
                     DSFieldLabel(segment.peopleTitle).listTitleEdge()
                 }

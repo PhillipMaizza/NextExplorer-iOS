@@ -403,6 +403,7 @@ public enum L10n {
         public static var share: String { tr("common.share") }  // "Share"
         public static var sort: String { tr("common.sort") }  // "Sort"
         public static var unavailableTitle: String { tr("common.unavailableTitle") }  // "For administrators only"
+        public static func valueRange(_ a0: CVarArg, _ a1: CVarArg) -> String { tr("common.valueRange", a0, a1) }
     }
     public enum CreateShare {
         public static var accessCanDownload: String { tr("createShare.accessCanDownload") }  // "Can download"
@@ -1493,10 +1494,13 @@ public enum L10n {
         public static var cancelAllMessage: String { tr("transfers.cancelAllMessage") }  // "Finished files stay."
         public static var cancelDownloadsQuestion: String { tr("transfers.cancelDownloadsQuestion") }  // "Cancel all downloads?"
         public static var cancelUploadsQuestion: String { tr("transfers.cancelUploadsQuestion") }  // "Cancel all uploads?"
+        public static func downloadProblems(_ a0: CVarArg) -> String { tr("transfers.downloadProblems", a0) }
         public static var downloads: String { tr("transfers.downloads") }  // "Downloads"
         public static var keepGoing: String { tr("transfers.keepGoing") }  // "Keep going"
         public static var retryAllFailed: String { tr("transfers.retryAllFailed") }  // "Try all failed again"
+        public static var reviewCertificate: String { tr("transfers.reviewCertificate") }  // "Review certificate"
         public static var title: String { tr("transfers.title") }  // "Transfers"
+        public static func uploadProblems(_ a0: CVarArg) -> String { tr("transfers.uploadProblems", a0) }
     }
     public enum Trash {
         public static var columnDeletedBy: String { tr("trash.columnDeletedBy") }  // "Deleted by"

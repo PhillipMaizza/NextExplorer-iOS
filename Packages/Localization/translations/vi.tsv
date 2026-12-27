@@ -1483,6 +1483,7 @@ apiTokens.badgeExpiresSoon	Sắp hết hạn
 apiTokens.badgeActive	Đang hoạt động
 common.decrease	Giảm
 common.increase	Tăng
+common.valueRange	Từ %1$@ đến %2$@
 common.moreInfo	Thêm thông tin
 common.retryFailed	Thử lại các tệp bị lỗi
 common.filters	Bộ lọc
@@ -1737,6 +1738,9 @@ transfers.retryAllFailed	Thử lại tất cả mục bị lỗi
 transfers.cancelUploadsQuestion	Hủy tất cả lượt tải lên?
 transfers.cancelDownloadsQuestion	Hủy tất cả lượt tải xuống?
 transfers.cancelAllMessage	Các tệp đã xong vẫn được giữ.
+transfers.uploadProblems	%lld sự cố đang chặn các tệp tải lên
+transfers.downloadProblems	%lld sự cố đang chặn các tệp tải xuống
+transfers.reviewCertificate	Xem lại chứng chỉ
 textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.
 textPreview.conflictMessageNoVersions	Nếu giữ phiên bản của bạn, các thay đổi trên máy chủ sẽ mất. Hoặc hủy các chỉnh sửa của bạn và tải tệp trên máy chủ.
 browse.launchFolderChangeTitle	Đổi mục mở khi khởi chạy?

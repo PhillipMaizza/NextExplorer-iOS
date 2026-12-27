@@ -11,10 +11,11 @@ public enum TransferRemedy: Equatable, Sendable {
 
     public var buttonTitle: String? {
         switch self {
-        case .retry, .fixCertificate: nil
+        case .retry: nil
         case .signIn: L10n.Lock.signIn
         case .openSettings: L10n.Common.openSettings
         case .addCertificate: L10n.Login.addClientCertificate
+        case .fixCertificate: L10n.Transfers.reviewCertificate
         }
     }
 

@@ -31,14 +31,14 @@ struct TrashOptionsPage: View {
 
     private var limitsCard: some View {
         Card {
-            SettingsStepperRow(
+            SettingsNumberRow(
                 title: L10n.TrashSettings.retention,
                 unit: .days,
                 range: TrashSettings.retentionRange,
                 value: Int(store.trashDraft.retentionText) ?? TrashSettings.retentionRange.lowerBound
             ) { store.send(.retentionChanged(String($0))) }
             Divider()
-            SettingsStepperRow(
+            SettingsNumberRow(
                 title: L10n.TrashSettings.maxPercent,
                 unit: .percent,
                 range: TrashSettings.maxPercentRange,

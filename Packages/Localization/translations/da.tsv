@@ -1525,6 +1525,7 @@ apiTokens.badgeExpiresSoon	Udløber snart
 apiTokens.badgeActive	Aktiv
 common.decrease	Formindsk
 common.increase	Forøg
+common.valueRange	%1$@ til %2$@
 common.moreInfo	Flere oplysninger
 common.retryFailed	Prøv mislykkede filer igen
 common.filters	Filtre
@@ -1785,6 +1786,9 @@ transfers.retryAllFailed	Prøv alle mislykkede igen
 transfers.cancelUploadsQuestion	Annuller alle uploads?
 transfers.cancelDownloadsQuestion	Annuller alle downloads?
 transfers.cancelAllMessage	Færdige filer bliver.
+transfers.uploadProblems	%lld problemer stopper dine uploads
+transfers.downloadProblems	%lld problemer stopper dine downloads
+transfers.reviewCertificate	Gennemse certifikat
 textPreview.saveFailedMessage	Dine ændringer er der stadig.
 textPreview.conflictMessageNoVersions	Hvis du beholder din version, går ændringerne på serveren tabt. Eller kassér dine ændringer, og indlæs serverens fil.
 browse.launchFolderChangeTitle	Skift, hvad der åbner ved start?

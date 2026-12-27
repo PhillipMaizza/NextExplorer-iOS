@@ -47,7 +47,7 @@ public struct ThumbnailSettingsView: View {
             }
 
             Card {
-                SettingsStepperRow(
+                SettingsNumberRow(
                     title: L10n.ThumbnailSettings.quality,
                     footer: L10n.ThumbnailSettings.qualityHelp,
                     icon: IconKit.sparkle,
@@ -56,7 +56,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.quality
                 ) { store.send(.qualityChanged($0)) }
                 Divider()
-                SettingsStepperRow(
+                SettingsNumberRow(
                     title: L10n.ThumbnailSettings.maxDimension,
                     footer: L10n.ThumbnailSettings.maxDimensionHelp,
                     icon: IconKit.resize,
@@ -66,7 +66,7 @@ public struct ThumbnailSettingsView: View {
                     value: store.form.draft.size
                 ) { store.send(.sizeChanged($0)) }
                 Divider()
-                SettingsStepperRow(
+                SettingsNumberRow(
                     title: L10n.ThumbnailSettings.concurrency,
                     footer: L10n.ThumbnailSettings.concurrencyHelp,
                     icon: IconKit.speed,

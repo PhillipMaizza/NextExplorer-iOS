@@ -82,7 +82,7 @@ extension TransferQueueRow.Status {
         switch self {
         case .waiting, .running: [.cancel]
         case .done: []
-        case .rejected, .blocked(_, .fixCertificate): [.clear]
+        case .rejected: [.clear]
         case .failed, .blocked: [.retry, .clear]
         }
     }

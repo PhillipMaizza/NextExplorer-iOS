@@ -1525,6 +1525,7 @@ apiTokens.badgeExpiresSoon	Vanhenee pian
 apiTokens.badgeActive	Aktiivinen
 common.decrease	Vähennä
 common.increase	Lisää
+common.valueRange	Vähintään %1$@, enintään %2$@
 common.moreInfo	Lisätietoja
 common.retryFailed	Yritä epäonnistuneita tiedostoja uudelleen
 common.filters	Suodattimet
@@ -1785,6 +1786,9 @@ transfers.retryAllFailed	Yritä kaikkia epäonnistuneita uudelleen
 transfers.cancelUploadsQuestion	Perutaanko kaikki lähetykset?
 transfers.cancelDownloadsQuestion	Perutaanko kaikki lataukset?
 transfers.cancelAllMessage	Valmiit tiedostot säilyvät.
+transfers.uploadProblems	%lld ongelmaa estää lähetykset
+transfers.downloadProblems	%lld ongelmaa estää lataukset
+transfers.reviewCertificate	Tarkista varmenne
 textPreview.saveFailedMessage	Muutoksesi ovat yhä tallessa tässä.
 textPreview.conflictMessageNoVersions	Jos pidät oman versiosi, palvelimella olevat muutokset menetetään. Voit myös hylätä muokkauksesi ja ladata palvelimen tiedoston.
 browse.launchFolderChangeTitle	Vaihdetaanko käynnistyksessä avautuva kansio?
