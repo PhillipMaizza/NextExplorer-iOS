@@ -13,6 +13,7 @@ struct TransferNotesCard: View {
     let notes: [TransferQueueNote]
     let onRemedy: (TransferRemedy) -> Void
     @State private var disclosure = DisclosureState.collapsed
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
@@ -33,6 +34,7 @@ struct TransferNotesCard: View {
                         .accessibilityHidden(true)
                 }
                 .padding(.horizontal, .space12)
+                .padding(.vertical, .space8)
                 .frame(minHeight: .size48)
                 .contentShape(Rectangle())
             }
@@ -47,10 +49,14 @@ struct TransferNotesCard: View {
         }
         .background(Metrics.shape.fill(Color.negative.opacity(.opacityTint)))
         .clipShape(Metrics.shape)
+        .announcesError(title)
     }
 
     private func reason(_ note: TransferQueueNote) -> some View {
-        HStack(spacing: .space12) {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: .space12))
+            : AnyLayout(HStackLayout(spacing: .space12))
+        return layout {
             Text(note.message)
                 .type(.body3(.regular), style: .primaryOnSurface)
                 .fixedSize(horizontal: false, vertical: true)

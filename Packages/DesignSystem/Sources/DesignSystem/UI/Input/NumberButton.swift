@@ -107,6 +107,7 @@ private struct NumberCard: View {
     let onChange: (Int) -> Void
     @State private var selection: TextSelection?
     @FocusState private var isFocused: Bool
+    @ScaledMetric(relativeTo: .title2) private var numberWidth = Metrics.numberWidth
 
     var body: some View {
         VStack(spacing: .space8) {
@@ -127,7 +128,7 @@ private struct NumberCard: View {
                         }
                     }
                     .accessibilityLabel(label)
-                    .frame(width: Metrics.numberWidth)
+                    .frame(width: numberWidth)
                     .onChange(of: text) { _, typed in
                         let digits = ValueRange.typedDigits(typed)
                         if digits != typed {
@@ -142,6 +143,7 @@ private struct NumberCard: View {
                 .type(.body3(.regular), style: .secondary)
         }
         .padding(.space16)
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func stepped(_ direction: Int) -> Int {

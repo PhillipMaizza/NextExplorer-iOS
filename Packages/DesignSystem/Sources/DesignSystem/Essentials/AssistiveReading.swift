@@ -16,7 +16,7 @@ enum AssistiveReading {
     }
 }
 
-extension View {
+public extension View {
     func announcesError(_ error: String?) -> some View {
         task(id: error) {
             guard let error else { return }

@@ -79,16 +79,7 @@ public struct DSNoticeCard: View {
                     .type(.body3(.regular))
                     .foregroundStyle(Color.secondaryDS)
             }
-            if !isRegularLayout, let fraction = message.transfer?.fraction {
-                HStack(alignment: .firstTextBaseline, spacing: .space8) {
-                    actionButton
-                    Spacer(minLength: .space8)
-                    percentText(fraction)
-                        .type(.body3(.semibold), style: .primaryOnSurface)
-                }
-            } else {
-                actionButton
-            }
+            actionButton
         }
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: .infinity, minHeight: haloSize, alignment: .leading)
@@ -123,7 +114,7 @@ public struct DSNoticeCard: View {
         HStack(spacing: .space8) {
             DSProgressBar(value: transfer.fraction)
                 .padding(.vertical, .space4)
-            if isRegularLayout, let fraction = transfer.fraction {
+            if let fraction = transfer.fraction {
                 percentLabel(1)
                     .hidden()
                     .overlay(alignment: .trailing) { percentLabel(fraction) }
@@ -132,13 +123,9 @@ public struct DSNoticeCard: View {
     }
 
     private func percentLabel(_ fraction: Double) -> some View {
-        percentText(fraction)
+        Text(fraction.formatted(.percent.precision(.fractionLength(0))))
             .type(.caption(.regular))
             .foregroundStyle(Color.secondaryDS)
-    }
-
-    private func percentText(_ fraction: Double) -> some View {
-        Text(fraction.formatted(.percent.precision(.fractionLength(0))))
             .monospacedDigit()
             .fixedSize()
     }
