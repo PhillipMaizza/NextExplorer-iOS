@@ -532,9 +532,9 @@ userManagement.navigationTitle	Gestion des utilisateurs
 userManagement.searchPrompt	Rechercher des utilisateurs
 userManagement.createUser	Créer un utilisateur
 userManagement.badgeAdmin	Admin
-userManagement.emptyList	Aucun utilisateur pour l'instant.
+userManagement.emptyList	Aucun utilisateur pour l'instant
 userManagement.clearSearch	Effacer la recherche
-userManagement.noSearchMatches	Aucun utilisateur ne correspond à « %@ ».
+userManagement.noSearchMatches	Aucun utilisateur ne correspond à « %@ »
 userManagement.sortType	Rôle
 userManagement.sortName	Nom
 userManagement.sortEmail	E-mail

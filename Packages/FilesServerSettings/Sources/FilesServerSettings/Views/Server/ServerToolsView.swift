@@ -114,8 +114,10 @@ public struct ServerToolsView: View {
         .navigationTitle(L10n.ServerTools.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
+            if !store.isUnavailable {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(title: L10n.ServerTools.navigationTitle, message: L10n.ServerTools.subtitle)
+                }
             }
         }
         .onAppear { store.send(.onAppear) }

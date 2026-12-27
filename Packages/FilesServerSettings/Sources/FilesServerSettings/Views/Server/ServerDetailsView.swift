@@ -33,16 +33,10 @@ public struct ServerDetailsView: View {
 
     public var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-                detailsCard
-                if let errorMessage = store.errorMessage {
-                    DSNote(errorMessage, kind: .error, title: L10n.Common.saveFailedTitle)
-                }
-            }
-            .padding(.horizontal, Metrics.horizontalPadding)
-            .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
-            .padding(.bottom, Metrics.contentSpacing)
-            .animation(DSMotion.stateFade, value: store.errorMessage)
+            detailsCard
+                .padding(.horizontal, Metrics.horizontalPadding)
+                .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
+                .padding(.bottom, Metrics.contentSpacing)
         }
         .backgroundGradient(bottomEdge: .faded)
         .settingsSaveBar(SettingsSaveBar(
@@ -50,6 +44,7 @@ public struct ServerDetailsView: View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.errorMessage,
             onSave: { store.send(.updateButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))

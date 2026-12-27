@@ -734,9 +734,9 @@ userManagement.navigationTitle	Quản lý người dùng
 userManagement.searchPrompt	Tìm người dùng
 userManagement.createUser	Tạo người dùng
 userManagement.badgeAdmin	Quản trị viên
-userManagement.emptyList	Chưa có người dùng nào.
+userManagement.emptyList	Chưa có người dùng nào
 userManagement.clearSearch	Xóa tìm kiếm
-userManagement.noSearchMatches	Không có người dùng nào khớp với “%@”.
+userManagement.noSearchMatches	Không có người dùng nào khớp với “%@”
 userManagement.sortType	Vai trò
 userManagement.sortName	Tên
 userManagement.sortEmail	Email

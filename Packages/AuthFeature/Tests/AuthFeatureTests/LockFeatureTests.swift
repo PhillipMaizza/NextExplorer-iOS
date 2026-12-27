@@ -93,6 +93,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.email
             )
             login.browserSession = .ephemeral
+            login.address = .fixed
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -123,6 +124,7 @@ struct LockFeatureTests {
                 identifier: TestAccount.username
             )
             login.browserSession = .ephemeral
+            login.address = .fixed
             $0.signIn = login
         }
         await store.receive(\.signIn.presented.testConnectionButtonTapped) {
@@ -192,6 +194,7 @@ struct LockFeatureTests {
             identifier: TestAccount.username
         )
         login.browserSession = .ephemeral
+        login.address = .fixed
 
         await store.send(.inlineSignInStarted) { [login] in
             $0.signInHost = .inline

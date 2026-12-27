@@ -8,6 +8,13 @@ import FilesSupport
 import Localization
 import SwiftUI
 
+#if os(iOS)
+    private enum TitleMetrics {
+        static let buttonRoom: CGFloat = .size44 + .space32
+        static let minWidth: CGFloat = 160
+    }
+#endif
+
 /// The chrome every full screen media preview shares: an inline title whose menu holds the file
 /// actions, a top leading close, and a bottom bar with system share and delete (or those two in
 /// the title menu too, `hasBottomBar: false`). These are
@@ -160,6 +167,12 @@ private struct PreviewChrome: ViewModifier {
     }
 
     #if os(iOS)
+        private var titleWidth: CGFloat {
+            let buttons = [true, onEdit != nil, playbackSpeed != nil, shareModel.isPreparing].count(where: \.self)
+            let sideRoom = CGFloat(buttons) * TitleMetrics.buttonRoom
+            return max(PlatformScreen.bounds.width - sideRoom * 2, TitleMetrics.minWidth)
+        }
+
         @ToolbarContentBuilder
         private var navigationToolbar: some ToolbarContent {
             if !screen.usesPadDesign {
@@ -168,6 +181,7 @@ private struct PreviewChrome: ViewModifier {
                         fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
                     } label: {
                         PhoneTitle(title: title ?? "", subtitle: subtitle)
+                            .frame(maxWidth: titleWidth)
                     }
                     .tint(Color.primaryDS)
                 }

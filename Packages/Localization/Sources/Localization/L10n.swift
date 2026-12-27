@@ -1862,7 +1862,7 @@ public enum L10n {
         public static var createUser: String { tr("userManagement.createUser") }  // "Create user"
         public static var createUsernameField: String { tr("userManagement.createUsernameField") }  // "Username (optional)"
         public static var createUsernamePlaceholder: String { tr("userManagement.createUsernamePlaceholder") }  // "Derived from email"
-        public static var emptyList: String { tr("userManagement.emptyList") }  // "No users yet."
+        public static var emptyList: String { tr("userManagement.emptyList") }  // "No users yet"
         public static var emptyListHint: String { tr("userManagement.emptyListHint") }  // "Create a user to give someone access to this server."
         public static var errorEmailInvalid: String { tr("userManagement.errorEmailInvalid") }  // "Enter a valid email address."
         public static var errorEmailRequired: String { tr("userManagement.errorEmailRequired") }  // "Email is required."

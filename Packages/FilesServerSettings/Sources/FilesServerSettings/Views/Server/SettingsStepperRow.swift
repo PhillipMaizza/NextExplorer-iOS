@@ -4,6 +4,7 @@ import SwiftUI
 
 private enum Metrics {
     static let iconSize: CGFloat = .size20
+    static let fieldWidth: CGFloat = .size56
 }
 
 struct SettingsStepperRow: View {
@@ -16,7 +17,22 @@ struct SettingsStepperRow: View {
     let value: Int
     let onChange: @MainActor (Int) -> Void
 
+    private var footerInset: CGFloat {
+        icon == nil ? .zero : RowMetrics.iconColumn + RowMetrics.iconSpacing
+    }
+
     var body: some View {
+        VStack(alignment: .leading, spacing: .space4) {
+            stepper
+            if let footer {
+                Text(footer)
+                    .type(.body3(.regular), style: .secondary)
+                    .padding(.leading, footerInset)
+            }
+        }
+    }
+
+    private var stepper: some View {
         LargeTextStepper(value: .forwarding(value, to: onChange), range: range, step: step) {
             HStack(spacing: RowMetrics.iconSpacing) {
                 if let icon {
@@ -26,12 +42,7 @@ struct SettingsStepperRow: View {
                         .frame(width: Metrics.iconSize, height: Metrics.iconSize)
                         .frame(minWidth: RowMetrics.iconColumn)
                 }
-                VStack(alignment: .leading, spacing: .space2) {
-                    Text(title).type(.body2(.regular), style: .primaryOnSurface)
-                    if let footer {
-                        Text(footer).type(.body3(.regular), style: .secondary)
-                    }
-                }
+                Text(title).type(.body2(.regular), style: .primaryOnSurface)
                 Spacer(minLength: RowMetrics.iconSpacing)
                 SettingsNumberField(title: title, unit: unit, range: range, value: value, onChange: onChange)
             }
@@ -48,6 +59,7 @@ private struct SettingsNumberField: View {
     @State private var text = ""
     @FocusState private var isFocused: Bool
     @Environment(\.locale) private var locale
+    @ScaledMetric(relativeTo: .body) private var fieldWidth = Metrics.fieldWidth
 
     var body: some View {
         HStack(spacing: .space4) {
@@ -58,17 +70,19 @@ private struct SettingsNumberField: View {
                 .multilineTextAlignment(.trailing)
                 .type(.body2(.semibold), style: .primaryOnSurface)
                 .monospacedDigit()
-                .fixedSize()
                 .focused($isFocused)
                 .padding(.horizontal, .space8)
                 .padding(.vertical, .space4)
+                .frame(width: fieldWidth)
                 .background(Color.regularField, in: RoundedRectangle(cornerRadius: .radiusSmall))
                 .overlay(
                     RoundedRectangle(cornerRadius: .radiusSmall)
                         .strokeBorder(isFocused ? Color.accent : Color.fieldBorder, lineWidth: .borderWidthHairline)
                 )
             if let unit {
-                Text(unit.text(for: value, locale: locale)).type(.body3(.regular), style: .secondary)
+                Text(unit.text(for: value, locale: locale))
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize()
             }
         }
         .onAppear { text = String(value) }

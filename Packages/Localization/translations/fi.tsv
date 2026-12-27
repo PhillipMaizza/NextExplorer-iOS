@@ -749,9 +749,9 @@ userManagement.navigationTitle	Käyttäjähallinta
 userManagement.searchPrompt	Hae käyttäjiä
 userManagement.createUser	Luo käyttäjä
 userManagement.badgeAdmin	Ylläpitäjä
-userManagement.emptyList	Ei vielä käyttäjiä.
+userManagement.emptyList	Ei vielä käyttäjiä
 userManagement.clearSearch	Tyhjennä haku
-userManagement.noSearchMatches	Mikään käyttäjä ei vastaa hakua “%@”.
+userManagement.noSearchMatches	Mikään käyttäjä ei vastaa hakua “%@”
 userManagement.sortType	Rooli
 userManagement.sortName	Nimi
 userManagement.sortEmail	Sähköposti

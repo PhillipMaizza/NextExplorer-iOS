@@ -542,9 +542,9 @@ userManagement.navigationTitle	Gestionarea utilizatorilor
 userManagement.searchPrompt	Caută utilizatori
 userManagement.createUser	Creează utilizator
 userManagement.badgeAdmin	Administrator
-userManagement.emptyList	Niciun utilizator încă.
+userManagement.emptyList	Niciun utilizator încă
 userManagement.clearSearch	Ștergeți căutarea
-userManagement.noSearchMatches	Niciun utilizator nu corespunde cu „%@”.
+userManagement.noSearchMatches	Niciun utilizator nu corespunde cu „%@”
 userManagement.sortType	Rol
 userManagement.sortName	Nume
 userManagement.sortEmail	E-mail

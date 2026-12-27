@@ -532,9 +532,9 @@ userManagement.navigationTitle	Användarhantering
 userManagement.searchPrompt	Sök användare
 userManagement.createUser	Skapa användare
 userManagement.badgeAdmin	Administratör
-userManagement.emptyList	Inga användare än.
+userManagement.emptyList	Inga användare än
 userManagement.clearSearch	Rensa sökning
-userManagement.noSearchMatches	Inga användare matchar ”%@”.
+userManagement.noSearchMatches	Inga användare matchar ”%@”
 userManagement.sortType	Roll
 userManagement.sortName	Namn
 userManagement.sortEmail	E-post

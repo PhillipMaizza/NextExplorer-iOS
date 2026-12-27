@@ -870,9 +870,9 @@ userManagement.navigationTitle	User management
 userManagement.searchPrompt	Search users
 userManagement.createUser	Create user
 userManagement.badgeAdmin	Admin
-userManagement.emptyList	No users yet.
+userManagement.emptyList	No users yet
 userManagement.clearSearch	Clear search
-userManagement.noSearchMatches	No users match “%@”.
+userManagement.noSearchMatches	No users match “%@”
 userManagement.sortType	Role
 userManagement.sortName	Name
 userManagement.sortEmail	Email

@@ -23,13 +23,14 @@ struct LoginStepTests {
 
 @Suite("LoginPhase display")
 struct LoginPhaseDisplayTests {
-    @Test("SSO button is outlined unless it is the only way in or has succeeded", arguments: [
-        (LoginFormFeature.OIDCPhase.idle, false, false),
-        (.idle, true, true),
-        (.authenticating, false, false),
-        (.success, false, true),
+    @Test("SSO button is outlined unless it is the only way in, and turns green once it has succeeded", arguments: [
+        (LoginFormFeature.OIDCPhase.idle, false, DSButtonStyle.secondary),
+        (.idle, true, .primary),
+        (.authenticating, false, .secondary),
+        (.success, false, .success),
+        (.success, true, .success),
     ])
-    func ssoStyle(phase: LoginFormFeature.OIDCPhase, isSSOOnly: Bool, isPrimary: Bool) {
-        #expect((phase.buttonStyle(isSSOOnly: isSSOOnly) == .primary) == isPrimary)
+    func ssoStyle(phase: LoginFormFeature.OIDCPhase, isSSOOnly: Bool, style: DSButtonStyle) {
+        #expect(phase.buttonStyle(isSSOOnly: isSSOOnly) == style)
     }
 }

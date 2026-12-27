@@ -774,9 +774,9 @@ userManagement.navigationTitle	Керування користувачами
 userManagement.searchPrompt	Пошук користувачів
 userManagement.createUser	Створити користувача
 userManagement.badgeAdmin	Адмін
-userManagement.emptyList	Користувачів ще немає.
+userManagement.emptyList	Користувачів ще немає
 userManagement.clearSearch	Очистити пошук
-userManagement.noSearchMatches	Немає користувачів, що відповідають “%@”.
+userManagement.noSearchMatches	Немає користувачів, що відповідають “%@”
 userManagement.sortType	Роль
 userManagement.sortName	Ім’я
 userManagement.sortEmail	Електронна пошта

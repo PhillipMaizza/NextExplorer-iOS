@@ -42,7 +42,7 @@ extension LoginFormFeature {
         let clock = clock
         guard status.isLocalEnabled || status.isOIDCEnabled else {
             state.connectionPhase = .failure
-            state.errorMessage = Self.message(for: .noAuthMethodsEnabled, on: state.currentPage)
+            state.errorMessage = Self.message(for: .noAuthMethodsEnabled, on: state.messagePage)
             return Self.scheduleRevertToIdle(clock)
         }
         state.connectionPhase = .success
@@ -110,7 +110,7 @@ extension LoginFormFeature {
 
     private func showFailure(_ state: inout State, _ error: AuthClientError, step: String) {
         state.logError(step, error, at: now)
-        state.errorMessage = Self.message(for: error, on: state.currentPage)
+        state.errorMessage = Self.message(for: error, on: state.messagePage)
         switch error {
         case .invalidCredentials: state.invalidFieldsScope = .identifierAndPassword
         case .sessionExpired: state.invalidFieldsScope = .password

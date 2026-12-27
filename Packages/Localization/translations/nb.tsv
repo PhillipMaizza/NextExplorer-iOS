@@ -749,9 +749,9 @@ userManagement.navigationTitle	Brukeradministrasjon
 userManagement.searchPrompt	Søk etter brukere
 userManagement.createUser	Opprett bruker
 userManagement.badgeAdmin	Administrator
-userManagement.emptyList	Ingen brukere ennå.
+userManagement.emptyList	Ingen brukere ennå
 userManagement.clearSearch	Tøm søk
-userManagement.noSearchMatches	Ingen brukere samsvarer med «%@».
+userManagement.noSearchMatches	Ingen brukere samsvarer med «%@»
 userManagement.sortType	Rolle
 userManagement.sortName	Navn
 userManagement.sortEmail	E-post

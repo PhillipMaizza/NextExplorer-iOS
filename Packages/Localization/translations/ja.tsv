@@ -518,9 +518,9 @@ userManagement.navigationTitle	ユーザ管理
 userManagement.searchPrompt	ユーザを検索
 userManagement.createUser	ユーザを作成
 userManagement.badgeAdmin	管理者
-userManagement.emptyList	まだユーザはいません。
+userManagement.emptyList	まだユーザはいません
 userManagement.clearSearch	検索を消去
-userManagement.noSearchMatches	「%@」に一致するユーザはいません。
+userManagement.noSearchMatches	「%@」に一致するユーザはいません
 userManagement.sortType	役割
 userManagement.sortName	名前
 userManagement.sortEmail	メール

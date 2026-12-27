@@ -584,9 +584,9 @@ userManagement.navigationTitle	إدارة المستخدمين
 userManagement.searchPrompt	البحث عن مستخدمين
 userManagement.createUser	إنشاء مستخدم
 userManagement.badgeAdmin	مسؤول
-userManagement.emptyList	لا مستخدمين بعد.
+userManagement.emptyList	لا مستخدمين بعد
 userManagement.clearSearch	مسح البحث
-userManagement.noSearchMatches	لا مستخدمين يطابقون ‏«%@».
+userManagement.noSearchMatches	لا مستخدمين يطابقون ‏«%@»
 userManagement.sortType	الدور
 userManagement.sortName	الاسم
 userManagement.sortEmail	البريد الإلكتروني

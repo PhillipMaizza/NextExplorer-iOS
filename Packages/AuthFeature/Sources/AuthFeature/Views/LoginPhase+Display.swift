@@ -23,7 +23,10 @@ extension LoginFormFeature.ConnectionPhase {
 
 extension LoginFormFeature.OIDCPhase {
     func buttonStyle(isSSOOnly: Bool) -> DSButtonStyle {
-        self == .success || isSSOOnly ? .primary : .secondary
+        switch self {
+        case .success: .success
+        case .idle, .authenticating: isSSOOnly ? .primary : .secondary
+        }
     }
 }
 

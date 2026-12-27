@@ -775,9 +775,9 @@ userManagement.navigationTitle	Správa uživatelů
 userManagement.searchPrompt	Hledat uživatele
 userManagement.createUser	Vytvořit uživatele
 userManagement.badgeAdmin	Správce
-userManagement.emptyList	Zatím žádní uživatelé.
+userManagement.emptyList	Zatím žádní uživatelé
 userManagement.clearSearch	Vymazat hledání
-userManagement.noSearchMatches	Žádní uživatelé neodpovídají „%@“.
+userManagement.noSearchMatches	Žádní uživatelé neodpovídají „%@“
 userManagement.sortType	Role
 userManagement.sortName	Název
 userManagement.sortEmail	E-mail

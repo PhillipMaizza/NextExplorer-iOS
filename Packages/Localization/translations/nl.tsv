@@ -532,9 +532,9 @@ userManagement.navigationTitle	Gebruikersbeheer
 userManagement.searchPrompt	Gebruikers zoeken
 userManagement.createUser	Gebruiker aanmaken
 userManagement.badgeAdmin	Beheerder
-userManagement.emptyList	Nog geen gebruikers.
+userManagement.emptyList	Nog geen gebruikers
 userManagement.clearSearch	Zoekopdracht wissen
-userManagement.noSearchMatches	Geen gebruikers komen overeen met “%@”.
+userManagement.noSearchMatches	Geen gebruikers komen overeen met “%@”
 userManagement.sortType	Rol
 userManagement.sortName	Naam
 userManagement.sortEmail	E-mail

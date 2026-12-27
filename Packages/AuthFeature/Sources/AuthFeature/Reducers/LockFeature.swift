@@ -274,7 +274,7 @@ public struct LockFeature {
         state.problem = nil
         state.signInHost = host
         state.signIn = LoginFormFeature.State(
-            knownServer: state.account.serverURL,
+            unlocking: state.account.serverURL,
             identifier: [state.account.email, state.account.username]
                 .compactMap(\.self)
                 .first { !$0.isEmpty } ?? ""

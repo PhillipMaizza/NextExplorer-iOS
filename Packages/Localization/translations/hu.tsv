@@ -749,9 +749,9 @@ userManagement.navigationTitle	Felhasználókezelés
 userManagement.searchPrompt	Felhasználók keresése
 userManagement.createUser	Felhasználó létrehozása
 userManagement.badgeAdmin	Rendszergazda
-userManagement.emptyList	Még nincsenek felhasználók.
+userManagement.emptyList	Még nincsenek felhasználók
 userManagement.clearSearch	Keresés törlése
-userManagement.noSearchMatches	Egy felhasználó sem felel meg a következőnek: „%@”.
+userManagement.noSearchMatches	Egy felhasználó sem felel meg a következőnek: „%@”
 userManagement.sortType	Szerepkör
 userManagement.sortName	Név
 userManagement.sortEmail	E-mail

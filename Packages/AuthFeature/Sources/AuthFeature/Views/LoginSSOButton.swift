@@ -38,7 +38,7 @@ struct LoginSSOButton: View {
                     IconKit.checkmark
                         .resizable()
                         .frame(width: Constants.iconSize, height: Constants.iconSize)
-                        .foregroundStyle(Color.onAccent)
+                        .foregroundStyle(Color.white)
                         .bold()
                 }
             }

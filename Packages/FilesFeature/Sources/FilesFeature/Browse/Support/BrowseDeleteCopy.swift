@@ -11,6 +11,7 @@ import SwiftUI
 enum BrowseDeleteCopy {
     static func title(confirming item: FileItem?, check: BrowseFeature.DeleteImpactCheck) -> String {
         guard let item else { return L10n.Browse.deleteConfirmTitle }
+        if let mixedTitle = mixedTitle(check) { return mixedTitle }
         return isTrashBound(check) ? L10n.Trash.moveOneTitle(item.name) : L10n.Browse.deleteConfirmOne(item.name)
     }
 
@@ -18,12 +19,14 @@ enum BrowseDeleteCopy {
         if selected.count == 1, let item = selected.first {
             return title(confirming: item, check: check)
         }
-        if let plan = mixedPlan(check) {
-            return L10n.Trash.moveMixedTitle(plan.trashCount, plan.permanentCount)
-        }
+        if let mixedTitle = mixedTitle(check) { return mixedTitle }
         return isTrashBound(check)
             ? L10n.Trash.moveManyTitle(selected.count)
             : L10n.Browse.deleteConfirmMany(selected.count)
+    }
+
+    private static func mixedTitle(_ check: BrowseFeature.DeleteImpactCheck) -> String? {
+        mixedPlan(check).map { L10n.Trash.moveMixedTitle($0.trashCount, $0.permanentCount) }
     }
 
     private static func mixedPlan(_ check: BrowseFeature.DeleteImpactCheck) -> DeleteImpact.TrashPlan? {

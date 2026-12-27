@@ -1,10 +1,11 @@
 import CoreModels
+import FilesSupport
 import Foundation
 import Localization
 
 enum ServerSettingsFormat {
     static func bytes(_ count: Int) -> String {
-        ByteCountFormatter.string(fromByteCount: Int64(count), countStyle: .file)
+        DownloadProgressText.bytes(Int64(count), locale: .current)
     }
 
     static func dateAndTime(_ date: Date) -> String {

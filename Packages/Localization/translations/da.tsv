@@ -749,9 +749,9 @@ userManagement.navigationTitle	Brugeradministration
 userManagement.searchPrompt	Søg efter brugere
 userManagement.createUser	Opret bruger
 userManagement.badgeAdmin	Administrator
-userManagement.emptyList	Ingen brugere endnu.
+userManagement.emptyList	Ingen brugere endnu
 userManagement.clearSearch	Ryd søgning
-userManagement.noSearchMatches	Ingen brugere matcher “%@”.
+userManagement.noSearchMatches	Ingen brugere matcher “%@”
 userManagement.sortType	Rolle
 userManagement.sortName	Navn
 userManagement.sortEmail	E-mail

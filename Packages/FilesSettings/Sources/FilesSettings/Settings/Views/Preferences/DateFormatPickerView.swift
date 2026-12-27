@@ -23,6 +23,7 @@ struct DateFormatPickerView: View {
                     DSRadioRow(
                         title: format.title,
                         subtitle: format.example(includeTime: shouldIncludeTime),
+                        verticalPadding: .space4,
                         isSelected: format == selection
                     ) {
                         selection = format

@@ -337299,145 +337299,145 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No users yet."
+            "value": "No users yet"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا مستخدمين بعد."
+            "value": "لا مستخدمين بعد"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zatím žádní uživatelé."
+            "value": "Zatím žádní uživatelé"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen brugere endnu."
+            "value": "Ingen brugere endnu"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Noch keine Benutzer."
+            "value": "Noch keine Benutzer"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Δεν υπάρχουν ακόμη χρήστες."
+            "value": "Δεν υπάρχουν ακόμη χρήστες"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay usuarios."
+            "value": "Aún no hay usuarios"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ei vielä käyttäjiä."
+            "value": "Ei vielä käyttäjiä"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun utilisateur pour l'instant."
+            "value": "Aucun utilisateur pour l'instant"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "עדיין אין משתמשים."
+            "value": "עדיין אין משתמשים"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "अभी तक कोई उपयोगकर्ता नहीं।"
+            "value": "अभी तक कोई उपयोगकर्ता नहीं"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Még nincsenek felhasználók."
+            "value": "Még nincsenek felhasználók"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Belum ada pengguna."
+            "value": "Belum ada pengguna"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ancora nessun utente."
+            "value": "Ancora nessun utente"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "まだユーザはいません。"
+            "value": "まだユーザはいません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "아직 사용자가 없습니다."
+            "value": "아직 사용자가 없습니다"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen brukere ennå."
+            "value": "Ingen brukere ennå"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nog geen gebruikers."
+            "value": "Nog geen gebruikers"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Brak użytkowników."
+            "value": "Brak użytkowników"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda não há utilizadores."
+            "value": "Ainda não há utilizadores"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ainda não há usuários."
+            "value": "Ainda não há usuários"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niciun utilizator încă."
+            "value": "Niciun utilizator încă"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Пока нет пользователей."
+            "value": "Пока нет пользователей"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inga användare än."
+            "value": "Inga användare än"
           }
         },
         "th": {
@@ -337449,31 +337449,31 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz kullanıcı yok."
+            "value": "Henüz kullanıcı yok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Користувачів ще немає."
+            "value": "Користувачів ще немає"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chưa có người dùng nào."
+            "value": "Chưa có người dùng nào"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂无用户。"
+            "value": "暂无用户"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "尚無使用者。"
+            "value": "尚無使用者"
           }
         }
       }
@@ -338964,145 +338964,145 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No users match “%@”."
+            "value": "No users match “%@”"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا مستخدمين يطابقون ‏«%@»."
+            "value": "لا مستخدمين يطابقون ‏«%@»"
           }
         },
         "cs": {
           "stringUnit": {
             "state": "translated",
-            "value": "Žádní uživatelé neodpovídají „%@“."
+            "value": "Žádní uživatelé neodpovídají „%@“"
           }
         },
         "da": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen brugere matcher “%@”."
+            "value": "Ingen brugere matcher “%@”"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keine Benutzer passen zu „%@“."
+            "value": "Keine Benutzer passen zu „%@“"
           }
         },
         "el": {
           "stringUnit": {
             "state": "translated",
-            "value": "Κανένας χρήστης δεν ταιριάζει με «%@»."
+            "value": "Κανένας χρήστης δεν ταιριάζει με «%@»"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ningún usuario coincide con “%@”."
+            "value": "Ningún usuario coincide con “%@”"
           }
         },
         "fi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mikään käyttäjä ei vastaa hakua “%@”."
+            "value": "Mikään käyttäjä ei vastaa hakua “%@”"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun utilisateur ne correspond à « %@ »."
+            "value": "Aucun utilisateur ne correspond à « %@ »"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "אין משתמשים התואמים ל-“%@”."
+            "value": "אין משתמשים התואמים ל-“%@”"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” से कोई उपयोगकर्ता मेल नहीं खाता।"
+            "value": "“%@” से कोई उपयोगकर्ता मेल नहीं खाता"
           }
         },
         "hu": {
           "stringUnit": {
             "state": "translated",
-            "value": "Egy felhasználó sem felel meg a következőnek: „%@”."
+            "value": "Egy felhasználó sem felel meg a következőnek: „%@”"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tidak ada pengguna yang cocok dengan “%@”."
+            "value": "Tidak ada pengguna yang cocok dengan “%@”"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nessun utente corrisponde a “%@”."
+            "value": "Nessun utente corrisponde a “%@”"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "「%@」に一致するユーザはいません。"
+            "value": "「%@」に一致するユーザはいません"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@”과(와) 일치하는 사용자가 없습니다."
+            "value": "“%@”과(와) 일치하는 사용자가 없습니다"
           }
         },
         "nb": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ingen brukere samsvarer med «%@»."
+            "value": "Ingen brukere samsvarer med «%@»"
           }
         },
         "nl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Geen gebruikers komen overeen met “%@”."
+            "value": "Geen gebruikers komen overeen met “%@”"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Żaden użytkownik nie pasuje do „%@”."
+            "value": "Żaden użytkownik nie pasuje do „%@”"
           }
         },
         "pt": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum utilizador corresponde a “%@”."
+            "value": "Nenhum utilizador corresponde a “%@”"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nenhum usuário corresponde a “%@”."
+            "value": "Nenhum usuário corresponde a “%@”"
           }
         },
         "ro": {
           "stringUnit": {
             "state": "translated",
-            "value": "Niciun utilizator nu corespunde cu „%@”."
+            "value": "Niciun utilizator nu corespunde cu „%@”"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Нет пользователей, соответствующих «%@»."
+            "value": "Нет пользователей, соответствующих «%@»"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inga användare matchar ”%@”."
+            "value": "Inga användare matchar ”%@”"
           }
         },
         "th": {
@@ -339114,31 +339114,31 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%@” ile eşleşen kullanıcı yok."
+            "value": "“%@” ile eşleşen kullanıcı yok"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Немає користувачів, що відповідають “%@”."
+            "value": "Немає користувачів, що відповідають “%@”"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Không có người dùng nào khớp với “%@”."
+            "value": "Không có người dùng nào khớp với “%@”"
           }
         },
         "zh-CN": {
           "stringUnit": {
             "state": "translated",
-            "value": "没有与“%@”匹配的用户。"
+            "value": "没有与“%@”匹配的用户"
           }
         },
         "zh-TW": {
           "stringUnit": {
             "state": "translated",
-            "value": "沒有與「%@」相符的使用者。"
+            "value": "沒有與「%@」相符的使用者"
           }
         }
       }

@@ -734,9 +734,9 @@ userManagement.navigationTitle	Manajemen Pengguna
 userManagement.searchPrompt	Cari pengguna
 userManagement.createUser	Buat Pengguna
 userManagement.badgeAdmin	Admin
-userManagement.emptyList	Belum ada pengguna.
+userManagement.emptyList	Belum ada pengguna
 userManagement.clearSearch	Hapus pencarian
-userManagement.noSearchMatches	Tidak ada pengguna yang cocok dengan “%@”.
+userManagement.noSearchMatches	Tidak ada pengguna yang cocok dengan “%@”
 userManagement.sortType	Peran
 userManagement.sortName	Nama
 userManagement.sortEmail	Email

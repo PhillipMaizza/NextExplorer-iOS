@@ -79,10 +79,6 @@ struct FavoriteEditSheet: View {
         )
         .environment(\.symbolVariants, store.iconVariant)
 
-        if let error = store.errorMessage {
-            DSNote(error, kind: .error)
-        }
-
         DSFieldSection(L10n.Favorites.editNameLabel) {
             DSTextField(
                 store.favorite.folderName,
@@ -105,6 +101,10 @@ struct FavoriteEditSheet: View {
             }
             .environment(\.symbolVariants, store.iconVariant)
             .dsCard()
+        }
+
+        if let error = store.errorMessage {
+            DSNote(error, kind: .error)
         }
 
         Button(L10n.Favorites.editSave) {

@@ -749,9 +749,9 @@ userManagement.navigationTitle	Διαχείριση χρηστών
 userManagement.searchPrompt	Αναζήτηση χρηστών
 userManagement.createUser	Δημιουργία χρήστη
 userManagement.badgeAdmin	Διαχειριστής
-userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες.
+userManagement.emptyList	Δεν υπάρχουν ακόμη χρήστες
 userManagement.clearSearch	Απαλοιφή αναζήτησης
-userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@».
+userManagement.noSearchMatches	Κανένας χρήστης δεν ταιριάζει με «%@»
 userManagement.sortType	Ρόλος
 userManagement.sortName	Όνομα
 userManagement.sortEmail	Email

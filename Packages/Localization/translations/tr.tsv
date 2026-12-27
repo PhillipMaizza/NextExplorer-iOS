@@ -749,9 +749,9 @@ userManagement.navigationTitle	Kullanıcı Yönetimi
 userManagement.searchPrompt	Kullanıcı ara
 userManagement.createUser	Kullanıcı Oluştur
 userManagement.badgeAdmin	Yönetici
-userManagement.emptyList	Henüz kullanıcı yok.
+userManagement.emptyList	Henüz kullanıcı yok
 userManagement.clearSearch	Aramayı temizle
-userManagement.noSearchMatches	“%@” ile eşleşen kullanıcı yok.
+userManagement.noSearchMatches	“%@” ile eşleşen kullanıcı yok
 userManagement.sortType	Rol
 userManagement.sortName	Ad
 userManagement.sortEmail	E-posta

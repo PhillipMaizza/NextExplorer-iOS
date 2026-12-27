@@ -50,8 +50,10 @@ public struct AccessRulesView: View {
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
+            if !store.isUnavailable {
+                ToolbarItem(placement: .topBarTrailing) {
+                    InfoSheetButton(title: L10n.AccessRules.navigationTitle, message: L10n.AccessRules.subtitle)
+                }
             }
             if !store.drafts.isEmpty {
                 ToolbarItem(placement: .topBarTrailing) {

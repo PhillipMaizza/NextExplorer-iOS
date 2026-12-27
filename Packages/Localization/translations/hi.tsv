@@ -532,9 +532,9 @@ userManagement.navigationTitle	उपयोगकर्ता प्रबंध
 userManagement.searchPrompt	उपयोगकर्ता खोजें
 userManagement.createUser	उपयोगकर्ता बनाएं
 userManagement.badgeAdmin	व्यवस्थापक
-userManagement.emptyList	अभी तक कोई उपयोगकर्ता नहीं।
+userManagement.emptyList	अभी तक कोई उपयोगकर्ता नहीं
 userManagement.clearSearch	खोज साफ़ करें
-userManagement.noSearchMatches	“%@” से कोई उपयोगकर्ता मेल नहीं खाता।
+userManagement.noSearchMatches	“%@” से कोई उपयोगकर्ता मेल नहीं खाता
 userManagement.sortType	भूमिका
 userManagement.sortName	नाम
 userManagement.sortEmail	ईमेल

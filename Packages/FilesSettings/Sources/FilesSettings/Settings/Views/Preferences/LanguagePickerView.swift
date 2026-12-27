@@ -32,7 +32,12 @@ struct LanguagePickerView: View {
     }
 
     private func row(code: String, title: String, subtitle: String?) -> some View {
-        DSRadioRow(title: title, subtitle: subtitle, isSelected: code == appLanguage) {
+        DSRadioRow(
+            title: title,
+            subtitle: subtitle,
+            verticalPadding: .space4,
+            isSelected: code == appLanguage
+        ) {
             // Point the bundle at the new language BEFORE writing `appLanguage`, so the rebuild the
             // write triggers (the app root re ids on this value) already resolves `tr()` through the
             // new `.lproj`. Applying only in the root's `onChange` fires after that rebuild has

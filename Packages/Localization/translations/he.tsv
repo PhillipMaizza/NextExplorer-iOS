@@ -759,9 +759,9 @@ userManagement.navigationTitle	ניהול משתמשים
 userManagement.searchPrompt	חיפוש משתמשים
 userManagement.createUser	יצירת משתמש
 userManagement.badgeAdmin	מנהל
-userManagement.emptyList	עדיין אין משתמשים.
+userManagement.emptyList	עדיין אין משתמשים
 userManagement.clearSearch	ניקוי החיפוש
-userManagement.noSearchMatches	אין משתמשים התואמים ל-“%@”.
+userManagement.noSearchMatches	אין משתמשים התואמים ל-“%@”
 userManagement.sortType	תפקיד
 userManagement.sortName	שם
 userManagement.sortEmail	אימייל

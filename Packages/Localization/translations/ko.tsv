@@ -518,9 +518,9 @@ userManagement.navigationTitle	사용자 관리
 userManagement.searchPrompt	사용자 검색
 userManagement.createUser	사용자 만들기
 userManagement.badgeAdmin	관리자
-userManagement.emptyList	아직 사용자가 없습니다.
+userManagement.emptyList	아직 사용자가 없습니다
 userManagement.clearSearch	검색 지우기
-userManagement.noSearchMatches	“%@”과(와) 일치하는 사용자가 없습니다.
+userManagement.noSearchMatches	“%@”과(와) 일치하는 사용자가 없습니다
 userManagement.sortType	역할
 userManagement.sortName	이름
 userManagement.sortEmail	이메일

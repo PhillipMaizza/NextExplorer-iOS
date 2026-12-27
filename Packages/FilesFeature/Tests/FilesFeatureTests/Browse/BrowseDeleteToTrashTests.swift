@@ -69,6 +69,7 @@ struct BrowseDeleteToTrashTests {
             == L10n.Browse.deleteConfirmOne(photo.name))
         #expect(BrowseDeleteCopy.title(confirming: photo, check: .loaded(allToTrash))
             == L10n.Trash.moveOneTitle(photo.name))
+        #expect(BrowseDeleteCopy.title(confirming: photo, check: .loaded(mixed)) == L10n.Trash.moveMixedTitle(1, 1))
         #expect(BrowseDeleteCopy.bulkTitle(selected: [photo, photo], check: .loaded(allToTrash))
             == L10n.Trash.moveManyTitle(2))
         #expect(BrowseDeleteCopy.bulkTitle(selected: [photo, photo], check: .checking)

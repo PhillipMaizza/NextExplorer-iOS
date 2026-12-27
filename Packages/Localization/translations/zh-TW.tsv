@@ -518,9 +518,9 @@ userManagement.navigationTitle	使用者管理
 userManagement.searchPrompt	搜尋使用者
 userManagement.createUser	建立使用者
 userManagement.badgeAdmin	管理員
-userManagement.emptyList	尚無使用者。
+userManagement.emptyList	尚無使用者
 userManagement.clearSearch	清除搜尋
-userManagement.noSearchMatches	沒有與「%@」相符的使用者。
+userManagement.noSearchMatches	沒有與「%@」相符的使用者
 userManagement.sortType	角色
 userManagement.sortName	名稱
 userManagement.sortEmail	電子郵件
