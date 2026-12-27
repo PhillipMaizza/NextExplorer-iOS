@@ -96,8 +96,7 @@ extension FilesClientLiveTests {
             #expect(request.httpMethod == HTTPMethod.patch.rawValue)
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let json = try #require(try JSONSerialization.jsonObject(with: body) as? [String: [String: Int]])
-            #expect(json["thumbnails"]?["size"] == 128)
-            #expect(json["thumbnails"]?["quality"] == 50)
+            #expect(json == ["thumbnails": ["enabled": 0, "size": 128, "quality": 50, "concurrency": 2]])
         }
 
         @Test

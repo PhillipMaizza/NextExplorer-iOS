@@ -63,6 +63,17 @@ extension FilesClientLiveTests {
         }
 
         @Test
+        func updateShareLinkWritesNullForAClearedLabelAndExpiry() async throws {
+            let cleared = try await updateBody(UpdateShareRequest(userIds: ["u2"]))
+            let expiring = try await updateBody(UpdateShareRequest(expiresAt: MockDate.date.addingTimeInterval(0.75)))
+
+            #expect(Set(cleared.keys) == ["label", "accessMode", "sharingType", "expiresAt"])
+            #expect(cleared["label"] is NSNull)
+            #expect(cleared["expiresAt"] is NSNull)
+            #expect(expiring["expiresAt"] as? String == "2023-11-14T22:13:20Z")
+        }
+
+        @Test
         func updateShareLinkSendsNullToRemoveThePassword() async throws {
             let body = try await updateBody(UpdateShareRequest(password: .remove))
             #expect(body["password"] is NSNull)

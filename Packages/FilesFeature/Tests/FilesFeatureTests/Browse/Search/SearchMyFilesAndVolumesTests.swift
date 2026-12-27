@@ -215,6 +215,26 @@ struct SearchMyFilesAndVolumesTests {
         #expect(asked.value == [Asked(path: "", limit: FilesClient.searchLimitSteps[1])])
     }
 
+    @Test("Show more does nothing in either section once the last step was asked")
+    func showMoreStopsAtTheLastStep() async throws {
+        let last = try #require(FilesClient.searchLimitSteps.last)
+        var state = BrowseFixtures.state(TestPath.personalDocs)
+        state.search.searchScope = .everywhere
+        state.search.searchQuery = Constants.query
+        state.search.searchPhase = .loaded
+        state.search.searchLimit = last
+        state.search.searchShortfall = .firstOnly(count: last)
+        state.search.volumeSearch = BrowseFeature.VolumeSearch(
+            phase: .loaded,
+            limit: last,
+            shortfall: .firstOnly(count: last)
+        )
+        let store = BrowseFixtures.store(state)
+
+        await store.send(.search(.searchShowMoreButtonTapped))
+        await store.send(.search(.searchVolumesShowMoreButtonTapped))
+    }
+
     @Test("An answer for an older term never lands in Volumes")
     func staleVolumesAnswerIsIgnored() async {
         var state = BrowseFixtures.state(TestPath.personalDocs)

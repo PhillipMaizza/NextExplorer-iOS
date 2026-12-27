@@ -3,7 +3,7 @@ import AuthClient
 import ComposableArchitecture
 import CoreModels
 import Dependencies
-import FilesClient
+@testable import FilesClient
 import FilesFeature
 import FilesSettings
 import FilesSupport
@@ -33,12 +33,14 @@ struct AccountCacheWipeTests {
 
     private func makeWipe(
         directory: DirectoryCacheStore = .inMemory(),
+        lists: JSONCacheStore = .inMemory(),
+        etags: TextEditorETagStore = TextEditorETagStore(),
         pending: PendingAccountWipes = .inMemory(),
         counters: Counters = Counters()
     ) -> AccountCacheWipe {
         AccountCacheWipe(
             directoryCacheStore: directory,
-            jsonCacheStore: .inMemory(),
+            jsonCacheStore: lists,
             previewCacheStore: PreviewCacheStore(
                 size: { _ in 0 }, clear: {},
                 clearAccount: { scope in counters.previewClears.withValue { $0.append(scope) } }
@@ -57,7 +59,7 @@ struct AccountCacheWipeTests {
                 data: { _ in Data() }, resolvedURL: { _, _, _ in nil },
                 clearMemory: { counters.thumbnailClears.withValue { $0 += 1 } }
             ),
-            textEditorETagStore: TextEditorETagStore(),
+            textEditorETagStore: etags,
             localThumbnailStore: {
                 var store = LocalThumbnailStore.testValue
                 store.clearScope = { scope in counters.uploadThumbnailClears.withValue { $0.append(scope) } }
@@ -109,6 +111,26 @@ struct AccountCacheWipeTests {
         #expect(counters.stagedDiscards.value == 1)
         #expect(counters.markedWiped.value == [TestAccountID.alice])
         #expect(pending.accounts() == [TestAccountID.alice])
+    }
+
+    @Test("wiping an account clears its saved lists and text editor tags, and leaves another account's")
+    func wipeClearsListsAndEditorTagsOfOneAccount() {
+        let lists = JSONCacheStore.inMemory()
+        let etags = TextEditorETagStore()
+        let etagKey = { (scope: String) in
+            TextEditorETagStore.key(scope: scope, serverURL: Fixture.server, path: TestFolder.docs)
+        }
+        for scope in [TestAccountID.alice, TestAccountID.bob] {
+            lists.bound(to: scope).write(key: TestFolder.docs, data: Data())
+            etags.set(TestETag.first, for: etagKey(scope))
+        }
+
+        makeWipe(lists: lists, etags: etags)(TestAccountID.alice)
+
+        #expect(lists.bound(to: TestAccountID.alice).read(key: TestFolder.docs) == nil)
+        #expect(lists.bound(to: TestAccountID.bob).read(key: TestFolder.docs)?.data == Data())
+        #expect(etags.etag(for: etagKey(TestAccountID.alice)) == nil)
+        #expect(etags.etag(for: etagKey(TestAccountID.bob)) == TestETag.first)
     }
 
     @Test("an account left pending by a killed run is wiped by the next launch's pass")
