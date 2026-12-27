@@ -53,13 +53,15 @@ extension FilesService {
 
     private func runTusUpload(_ job: TusJob, onProgress: @Sendable @escaping (Double) -> Void) async throws {
         let size = try Self.fileSize(of: job.fileURL)
-        let resume = try TusResumeMemory(
+        let memory = try TusResumeMemory(
             serverURL: job.serverURL, scope: activeScope(), destination: job.destination, fileName: job.fileName,
             fingerprint: TusResumeMemory.fingerprint(of: job.fileURL, size: size)
         )
+        let resume = memory.claim() ? memory : nil
+        defer { resume?.release() }
         var offset = 0
         let uploadURL: URL
-        if let saved = resume.uploadURL, let savedOffset = try await resumableOffset(of: saved, within: size) {
+        if let saved = resume?.uploadURL, let savedOffset = try await resumableOffset(of: saved, within: size) {
             uploadURL = saved
             offset = savedOffset
         } else {
@@ -67,15 +69,15 @@ extension FilesService {
             uploadURL = try await createTusUpload(
                 serverURL: job.serverURL, size: size, fileName: job.fileName, destination: job.destination
             )
-            resume.uploadURL = uploadURL
+            resume?.uploadURL = uploadURL
         }
         do {
             try await sendTusPieces(job, uploadURL: uploadURL, from: offset, size: size, onProgress: onProgress)
-            resume.uploadURL = nil
+            resume?.uploadURL = nil
             onProgress(1)
         } catch {
             if !Self.isTransient(error) {
-                resume.uploadURL = nil
+                resume?.uploadURL = nil
             }
             if Task.isCancelled || error is CancellationError {
                 let request = TusUpload.deleteRequest(uploadURL: uploadURL)

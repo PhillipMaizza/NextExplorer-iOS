@@ -2,6 +2,7 @@ import CoreModels
 import CryptoKit
 import Foundation
 import NXTFoundation
+import Synchronization
 
 public enum UploadResumeLinks {
     public static func forgetAll(in defaults: UserDefaults = .standard) {
@@ -16,6 +17,7 @@ struct TusResumeMemory {
     private static let sampleBytes = ByteSize.mebibyte
     private let key: String
     private let defaults: UserDefaults
+    private static let running = Mutex<Set<String>>([])
 
     init(
         serverURL: URL,
@@ -33,6 +35,14 @@ struct TusResumeMemory {
     var uploadURL: URL? {
         get { defaults.string(forKey: key).flatMap(URL.init(string:)) }
         nonmutating set { defaults.set(newValue?.absoluteString, forKey: key) }
+    }
+
+    func claim() -> Bool {
+        Self.running.withLock { $0.insert(key).inserted }
+    }
+
+    func release() {
+        Self.running.withLock { _ = $0.remove(key) }
     }
 
     static func fingerprint(of fileURL: URL, size: Int) throws -> String {

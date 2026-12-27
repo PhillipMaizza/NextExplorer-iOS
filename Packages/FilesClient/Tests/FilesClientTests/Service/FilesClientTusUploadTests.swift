@@ -265,6 +265,48 @@ extension FilesClientLiveTests {
             #expect(delays == [.milliseconds(500), .seconds(1), .seconds(2), .seconds(4), .seconds(4)])
         }
 
+        @Test("Cancelling one of two uploads of the same file leaves the other's data on the server")
+        func cancellingOneUploadKeepsTheOther() async throws {
+            resetStubs()
+            try stubForcedChunking()
+            let secondPath = "\(tusPath)/second"
+            StubURLProtocol.methodSequences["POST \(tusPath)"] = [uploadPath, secondPath].map {
+                tusStub(201, headers: [TusUpload.Header.location: "\(TestHost.exampleURLString)\($0)"])
+            }
+            StubURLProtocol.methodStubs["HEAD \(uploadPath)"] = tusStub(
+                200,
+                headers: [TusUpload.Header.uploadOffset: "0"]
+            )
+            StubURLProtocol.heldMethodKeys = ["PATCH \(uploadPath)", "PATCH \(secondPath)"]
+            StubURLProtocol.pathStubs = [uploadPath: tusStub(204), secondPath: tusStub(204)]
+            let (arrivals, arrived) = AsyncStream<Void>.makeStream()
+            StubURLProtocol.onRequest = { arrived.yield() }
+            let sent = { (method: HTTPMethod) in
+                StubURLProtocol.requests.filter { $0.httpMethod == method.rawValue }.compactMap(\.url?.path)
+            }
+            let fileURL = try makeTempFile(contents: "abcd")
+            defer { try? FileManager.default.removeItem(at: fileURL) }
+            let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let job = FilesService.TusJob(
+                serverURL: serverURL, fileURL: fileURL, fileName: SampleName.notesText,
+                destination: TestFolder.inbox, chunkSizeBytes: 4
+            )
+
+            let first = Task { try await service.uploadChunked(job) { _ in } }
+            for await _ in arrivals where sent(.patch).count == 1 { break }
+            let second = Task { try await service.uploadChunked(job) { _ in } }
+            for await _ in arrivals where sent(.patch).count == 2 { break }
+            second.cancel()
+            _ = await second.result
+            for await _ in arrivals where !sent(.delete).isEmpty { break }
+
+            #expect(!sent(.delete).contains(uploadPath))
+            first.cancel()
+            _ = await first.result
+            for await _ in arrivals where sent(.delete).count == 2 { break }
+            resetStubs()
+        }
+
         @Test
         func anUploadForgottenTwiceFails() async throws {
             resetStubs()
