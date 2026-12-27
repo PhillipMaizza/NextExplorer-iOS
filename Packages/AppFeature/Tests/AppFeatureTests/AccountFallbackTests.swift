@@ -63,6 +63,27 @@ extension AppSuites {
             await store.finish()
         }
 
+        @Test("An account stored without a user id gets it from the first answer")
+        func validationFillsInTheUserID() async {
+            var stored = credentialsA
+            stored.userID = nil
+            let saved = LockIsolated<[User]>([])
+            let store = makeStore(AppFeature.State(
+                destination: AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA)
+            )) {
+                $0.authClient.setProfile = { _, user in saved.withValue { $0.append(user) } }
+                $0.authClient.listSessions = { [] }
+            }
+
+            await store.send(.sessionValidationResponse(.success(AppFixtures.userA), stored)) {
+                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeA }
+            }
+            await store.receive(\.accountsRefreshed)
+            await store.finish()
+
+            #expect(saved.value == [AppFixtures.userA])
+        }
+
         @Test("Confirming the signed in user keeps what the account already loaded")
         func validationKeepsTheLoadedTree() async {
             var state = AppFeature.State(destination: AppFixtures.confirmed(AppFixtures.serverA, AppFixtures.userA))

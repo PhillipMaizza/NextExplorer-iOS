@@ -82,6 +82,19 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(cookie?.value == TestSession.cookieValue)
     }
 
+    @Test("the server's answer about a user is stored with that account alone")
+    func setProfileStoresTheUser() async throws {
+        let fixture = try makeFixture()
+        let user = User(id: "1", username: TestUser.alice, email: nil, displayName: TestUser.jane)
+
+        try await fixture.client.setProfile(fixture.first.accountID, user)
+
+        var expected = fixture.first
+        expected.userID = user.id
+        expected.displayName = user.displayName
+        #expect(try storedSessions(fixture.keychain).sessions == [expected, fixture.second])
+    }
+
     @Test("switching to an account that is not stored changes nothing")
     func switchToUnknownAccount() async throws {
         let fixture = try makeFixture()

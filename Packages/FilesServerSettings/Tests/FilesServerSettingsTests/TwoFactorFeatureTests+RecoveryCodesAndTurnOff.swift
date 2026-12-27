@@ -163,6 +163,27 @@ extension TwoFactorFeatureTests {
         await store.finish()
     }
 
+    @Test("Turning on with a lost answer offers new recovery codes, since the first ones were never shown")
+    func aLostTurnOnAnswerOffersNewCodes() async {
+        let store = makeStore(
+            phase: .enrolling(setup),
+            status: { TwoFactorStatus(isEnabled: true, recoveryCodesLeft: 10) },
+            confirm: { throw FilesClientError.timedOut },
+            initial: { $0.code = TestAccount.totpCode }
+        )
+
+        await store.send(.confirmButtonTapped) { $0.isWorking = true }
+        await store.receive(\.confirmResponse.failure) {
+            $0.isWorking = false
+            $0.errorMessage = FilesClientError.timedOut.userMessage
+        }
+        await store.receive(\.statusResponse.success) {
+            $0.errorMessage = nil
+            $0.passwordPrompt = .init(action: .newRecoveryCodes)
+            $0.phase = .on(recoveryCodesLeft: 10)
+        }
+    }
+
     @Test("Coming back to the page never replaces codes, an enrolment or a running request", arguments: [
         (TwoFactorFeature.Phase.showingRecoveryCodes(["a"]), false),
         (.enrolling(TwoFactorSetup(secret: "ABC", uri: "")), false),

@@ -134,7 +134,9 @@ public struct TwoFactorFeature {
 
             case let .statusResponse(.success(status)):
                 state.errorMessage = nil
-                state.passwordPrompt = nil
+                state.passwordPrompt = status.isEnabled && state.isEnrolling
+                    ? PasswordPrompt(action: .newRecoveryCodes)
+                    : nil
                 state.phase = status.isEnabled ? .on(recoveryCodesLeft: status.recoveryCodesLeft) : .off
                 return .none
 
