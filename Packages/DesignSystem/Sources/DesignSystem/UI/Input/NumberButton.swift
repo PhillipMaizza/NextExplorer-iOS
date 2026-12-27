@@ -107,10 +107,17 @@ private struct NumberCard: View {
     let onChange: (Int) -> Void
     @State private var selection: TextSelection?
     @FocusState private var isFocused: Bool
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @ScaledMetric(relativeTo: .title2) private var numberWidth = Metrics.numberWidth
 
     var body: some View {
         VStack(spacing: .space8) {
+            if dynamicTypeSize.isAccessibilitySize {
+                Text(label)
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             HStack(spacing: .zero) {
                 stepButton(IconKit.minus, label: L10n.Common.decrease, direction: -1)
                 TextField(label, text: $text, selection: $selection)
