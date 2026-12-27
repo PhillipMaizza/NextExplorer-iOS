@@ -216,6 +216,10 @@ extension FavoritesFeature {
             state.actionErrorMessage = message
             return .none
 
+        case .search(.searchQueryChanged):
+            state.selectedFavoriteIDs.formIntersection(state.visibleFavoriteIDs)
+            return .none
+
         case .search:
             return .none
 

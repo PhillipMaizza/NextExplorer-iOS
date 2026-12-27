@@ -83,7 +83,7 @@ extension FavoritesFeature {
             return .none
 
         case .selectAllButtonTapped:
-            state.selectedFavoriteIDs = Set(state.displayedFavorites.map(\.id))
+            state.selectedFavoriteIDs = state.visibleFavoriteIDs
             return .none
 
         default:

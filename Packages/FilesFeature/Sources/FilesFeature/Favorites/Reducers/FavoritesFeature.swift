@@ -47,6 +47,10 @@ public struct FavoritesFeature {
             )
         }
 
+        var visibleFavoriteIDs: Set<Favorite.ID> {
+            isSearching ? [] : Set(displayedFavorites.map(\.id))
+        }
+
         var isAllSelected: Bool {
             !displayedFavorites.isEmpty && selectedFavoriteIDs.count == displayedFavorites.count
         }

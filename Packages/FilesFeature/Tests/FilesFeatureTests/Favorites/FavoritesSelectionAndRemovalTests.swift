@@ -63,6 +63,49 @@ struct FavoritesSelectionAndRemovalTests: FavoritesTestSupport {
         #expect(!state.canActOnSelection)
     }
 
+    private func selectingStore() -> TestStoreOf<FavoritesFeature> {
+        var state = FavoritesFeature.State(serverURL: serverURL)
+        state.favorites = [
+            makeFavorite(id: "1", path: SampleName.documents),
+            makeFavorite(id: "2", path: SampleName.photos),
+        ]
+        state.syncSearchPaths()
+        state.isSelecting = true
+        state.selectedFavoriteIDs = ["1", "2"]
+        return TestStore(initialState: state) {
+            FavoritesFeature()
+        } withDependencies: {
+            $0.continuousClock = TestClock()
+            $0.filesClient.search = { _, _, _, _ in [] }
+        }
+    }
+
+    @Test("A search that filters the favorites drops the hidden ones from the selection")
+    func searchDropsHiddenFavoritesFromTheSelection() async {
+        let store = selectingStore()
+
+        await store.send(.search(.searchQueryChanged("P"))) {
+            $0.search.searchQuery = "P"
+            $0.selectedFavoriteIDs = ["2"]
+        }
+    }
+
+    @Test("While file results replace the favorites, none is selected and Select All picks none")
+    func fileResultsLeaveNoFavoriteSelected() async {
+        let store = selectingStore()
+
+        await store.send(.search(.searchQueryChanged(SampleName.photos))) {
+            $0.search.searchQuery = SampleName.photos
+            $0.search.searchPhase = .loading
+            $0.selectedFavoriteIDs = []
+        }
+        await store.send(.selectAllButtonTapped)
+        await store.send(.search(.searchQueryChanged(""))) {
+            $0.search.searchQuery = ""
+            $0.search.searchPhase = .idle
+        }
+    }
+
     @Test
     func selectModeTogglesAndClearsSelection() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
