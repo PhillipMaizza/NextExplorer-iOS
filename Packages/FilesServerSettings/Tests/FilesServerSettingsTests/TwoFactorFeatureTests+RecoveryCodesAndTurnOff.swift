@@ -117,7 +117,7 @@ extension TwoFactorFeatureTests {
     }
 
     @Test
-    func cancellingThePromptWhileTurningOffDropsTheAnswer() async {
+    func cancellingThePromptWhileTurningOffWaitsForTheAnswer() async {
         let gate = AsyncGate()
         let store = makeStore(phase: .on(recoveryCodesLeft: 4), disable: { try await gate.wait() })
 
@@ -127,12 +127,51 @@ extension TwoFactorFeatureTests {
                 $0.passwordPrompt?.password = TestAccount.password
             }
         await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
-        await store.send(.passwordPromptCancelled) {
-            $0.passwordPrompt = nil
+        await store.send(.passwordPromptCancelled)
+        gate.open()
+        await store.receive(\.disableResponse.success) {
             $0.isWorking = false
+            $0.passwordPrompt = nil
+            $0.phase = .off
+        }
+    }
+
+    @Test("A turn off whose answer got lost shows what the server holds", arguments: [true, false])
+    func aLostTurnOffAnswerAsksTheServer(isStillEnabled: Bool) async {
+        let store = makeStore(
+            phase: .on(recoveryCodesLeft: 4),
+            status: { TwoFactorStatus(isEnabled: isStillEnabled, recoveryCodesLeft: 4) },
+            disable: { throw FilesClientError.timedOut },
+            initial: {
+                $0.passwordPrompt = .init(action: .turnOff)
+                $0.passwordPrompt?.password = TestAccount.password
+            }
+        )
+
+        await store.send(.passwordPromptConfirmed) { $0.isWorking = true }
+        await store.receive(\.disableResponse.failure) {
+            $0.isWorking = false
+            $0.errorMessage = FilesClientError.timedOut.userMessage
+        }
+        if !isStillEnabled {
+            await store.receive(\.statusResponse.success) {
+                $0.errorMessage = nil
+                $0.passwordPrompt = nil
+                $0.phase = .off
+            }
         }
         await store.finish()
-        #expect(store.state.phase == .on(recoveryCodesLeft: 4))
+    }
+
+    @Test("Coming back to the page never replaces codes, an enrolment or a running request", arguments: [
+        (TwoFactorFeature.Phase.showingRecoveryCodes(["a"]), false),
+        (.enrolling(TwoFactorSetup(secret: "ABC", uri: "")), false),
+        (.on(recoveryCodesLeft: 1), true),
+    ])
+    func comingBackKeepsTheStep(phase: TwoFactorFeature.Phase, isWorking: Bool) async {
+        let store = makeStore(phase: phase, initial: { $0.isWorking = isWorking })
+
+        await store.send(.task)
     }
 
     @Test

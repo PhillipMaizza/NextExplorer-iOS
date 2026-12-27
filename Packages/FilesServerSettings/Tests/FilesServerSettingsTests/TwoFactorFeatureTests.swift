@@ -291,7 +291,7 @@ struct TwoFactorFeatureTests {
     }
 
     @Test
-    func cancellingSetupWhileAConfirmationIsInFlightDropsItsAnswer() async {
+    func cancellingSetupWhileAConfirmationIsInFlightWaitsForItsAnswer() async {
         let gate = AsyncGate()
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in
             try await gate.wait()
@@ -300,12 +300,13 @@ struct TwoFactorFeatureTests {
 
         await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
         await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
-        await store.send(.cancelSetupButtonTapped) {
-            $0.phase = .off
+        await store.send(.cancelSetupButtonTapped)
+        gate.open()
+        await store.receive(\.confirmResponse.success) {
+            $0.phase = .showingRecoveryCodes(codes)
             $0.code = ""
             $0.isWorking = false
         }
-        await store.finish()
         #expect(confirmCalls.value == [TestAccount.totpCode])
     }
 

@@ -81,7 +81,7 @@ public struct TwoFactorView: View {
         .navigationTitle(L10n.TwoFactor.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .scrollDismissesKeyboard(.interactively)
-        .navigationBarBackButtonHidden(store.isShowingRecoveryCodes)
+        .navigationBarBackButtonHidden(store.isShowingRecoveryCodes || store.isWorking)
         .toolbar {
             if store.isShowingRecoveryCodes {
                 ToolbarItem(placement: .topBarLeading) {
@@ -198,6 +198,7 @@ public struct TwoFactorView: View {
                 store.send(.cancelSetupButtonTapped)
             }
             .buttonStyle(.ds(.ghost, width: .full))
+            .disabled(store.isWorking)
             .formActionAlignment()
         }
     }
@@ -296,6 +297,7 @@ public struct TwoFactorView: View {
                 store.send(.passwordPromptCancelled)
             }
             .buttonStyle(.ds(.ghost, width: .full))
+            .disabled(store.isWorking)
             .formActionAlignment()
         }
     }

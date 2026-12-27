@@ -48,6 +48,7 @@ public struct RegularTwoFactorSheet: View {
         .fittedSheetHeight()
         .regularSheetSurface()
         .presentationSizing(.fitted)
+        .interactiveDismissDisabled(store.isWorking)
         .animation(DSMotion.stateFade, value: store.phase)
         .animation(DSMotion.stateFade, value: store.passwordPrompt?.action)
         .task { store.send(.task) }
@@ -122,6 +123,7 @@ public struct RegularTwoFactorSheet: View {
                 confirmTitle: L10n.TwoFactor.confirmButton,
                 isConfirmEnabled: store.code.count == CredentialRules.authenticatorCodeLength,
                 isWorking: store.isWorking,
+                isCancelEnabled: !store.isWorking,
                 onCancel: { store.send(.cancelSetupButtonTapped) }
             ) { store.send(.confirmButtonTapped) }
         case let .showingRecoveryCodes(codes):
@@ -249,6 +251,7 @@ public struct RegularTwoFactorSheet: View {
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
                 .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
+                .disabled(store.isWorking)
             Button(prompt.action.confirmTitle) { store.send(.passwordPromptConfirmed) }
                 .buttonStyle(.ds(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)

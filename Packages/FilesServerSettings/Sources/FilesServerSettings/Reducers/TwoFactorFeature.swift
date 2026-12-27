@@ -64,6 +64,10 @@ public struct TwoFactorFeature {
             self.phase = phase
         }
 
+        var isEnrolling: Bool {
+            if case .enrolling = phase { true } else { false }
+        }
+
         var isShowingRecoveryCodes: Bool {
             if case .showingRecoveryCodes = phase { true } else { false }
         }
@@ -120,12 +124,17 @@ public struct TwoFactorFeature {
             case .binding:
                 return .none
 
+            case .task where state.isWorking || state.isShowingRecoveryCodes || state.isEnrolling:
+                return .none
+
             case .task, .retryButtonTapped:
                 state.phase = .loading
                 state.errorMessage = nil
                 return loadStatus(serverURL: state.serverURL)
 
             case let .statusResponse(.success(status)):
+                state.errorMessage = nil
+                state.passwordPrompt = nil
                 state.phase = status.isEnabled ? .on(recoveryCodesLeft: status.recoveryCodesLeft) : .off
                 return .none
 
@@ -205,19 +214,19 @@ public struct TwoFactorFeature {
                 if case .serverMessage(401, _) = error {
                     state.code = ""
                 }
-                return .none
+                return settle(after: error, isEnabled: true, serverURL: state.serverURL)
 
             case .qrCodeToggled:
                 state.qrCodeDisplay = state.qrCodeDisplay == .shown ? .hidden : .shown
                 return .none
 
             case .cancelSetupButtonTapped:
+                guard !state.isWorking else { return .none }
                 state.phase = .off
                 state.qrCodePNG = nil
                 state.code = ""
                 state.errorMessage = nil
-                state.isWorking = false
-                return .cancel(id: CancelID.action)
+                return .none
 
             case .leaveCodesButtonTapped:
                 guard state.isShowingRecoveryCodes else { return .none }
@@ -247,10 +256,10 @@ public struct TwoFactorFeature {
                 return .none
 
             case .passwordPromptCancelled:
+                guard !state.isWorking else { return .none }
                 state.passwordPrompt = nil
                 state.errorMessage = nil
-                state.isWorking = false
-                return .cancel(id: CancelID.action)
+                return .none
 
             case .passwordPromptConfirmed:
                 guard let prompt = state.passwordPrompt, state.isPasswordPromptConfirmEnabled else { return .none }
@@ -298,9 +307,20 @@ public struct TwoFactorFeature {
             case let .disableResponse(.failure(error)):
                 state.isWorking = false
                 state.errorMessage = error.userMessage
-                return .none
+                return settle(after: error, isEnabled: false, serverURL: state.serverURL)
             }
         }
+    }
+
+    private func settle(after error: FilesClientError, isEnabled: Bool, serverURL: URL) -> Effect<Action> {
+        guard error.loadFailure == .unreachable else { return .none }
+        let filesClient = filesClient
+        return .run { send in
+            guard let status = try? await filesClient.fetchTwoFactorStatus(serverURL),
+                  status.isEnabled == isEnabled else { return }
+            await send(.statusResponse(.success(status)))
+        }
+        .cancellable(id: CancelID.load, cancelInFlight: true)
     }
 
     private func loadStatus(serverURL: URL) -> Effect<Action> {
