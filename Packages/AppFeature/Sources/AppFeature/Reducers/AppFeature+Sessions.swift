@@ -132,12 +132,17 @@ extension AppFeature {
         let authClient = authClient
         return .merge(
             refreshAccounts,
-            .run { _ in
+            .run { send in
                 let sessions = try? await authClient.listSessionsOrThrow()
-                if let sessions, sessions.allSatisfy({ $0.accountID == accountID }) {
+                let others = sessions?.filter { $0.accountID != accountID }
+                if others?.isEmpty == true {
                     purge()
-                } else {
-                    await accountCacheWipe.finishPending(authClient: authClient)
+                    return
+                }
+                await accountCacheWipe.finishPending(authClient: authClient)
+                let unlockedIDs = Self.unlockedIDs(in: others ?? [])
+                if !unlockedIDs.isEmpty {
+                    await send(.lockFailed(unlockedIDs))
                 }
             }
             .concatenate(with: recordOwner),

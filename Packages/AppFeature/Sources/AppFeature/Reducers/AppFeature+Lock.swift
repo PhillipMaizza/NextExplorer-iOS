@@ -59,11 +59,15 @@ extension AppFeature {
             await send(.sessionRestoreResponse(credentials, recordedDownloadScope: scope))
             guard let locked else {
                 let sessions = await (try? authClient.listSessionsOrThrow()) ?? []
-                await send(.lockFailed(Set(sessions.filter { $0.requireSignIn != nil }.map(\.accountID))))
+                await send(.lockFailed(Self.unlockedIDs(in: sessions)))
                 return
             }
             await Self.endLockedSessions(locked, authClient: authClient, accountCacheWipe: accountCacheWipe)
         }
+    }
+
+    static func unlockedIDs(in sessions: [SessionCredentials]) -> Set<String> {
+        Set(sessions.filter { $0.requireSignIn != nil && !$0.isLocked }.map(\.accountID))
     }
 
     private func lockDue(_ state: inout State, away: Duration) -> Effect<Action> {

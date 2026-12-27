@@ -120,5 +120,30 @@ extension AppSuites {
             await store.receive(\.accountsRefreshed)
             await store.finish()
         }
+
+        @Test("A sign in after a launch that could not read the accounts locks the others that require it")
+        func signInLocksTheAccountsTheLaunchMissed() async {
+            let store = makeStore(AppFeature.State(destination: .unauthenticated(.init())), sessions: [policyA]) {
+                [policyA] in
+                $0.authClient.listSessionsOrThrow = {
+                    [policyA, AppFixtures.credentials(AppFixtures.serverB, TestUser.bob)]
+                }
+            }
+
+            await store.send(.destination(.unauthenticated(.delegate(.authenticated(
+                AppFixtures.userB,
+                AppFixtures.serverB
+            ))))) {
+                $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
+                $0.didAuthenticateFromLogin = true
+                $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
+            }
+            await store.receive(\.lockFailed) { $0.unsavedLocks = [AppFixtures.accountA] }
+            accountList.open()
+            await store.receive(\.accountsRefreshed) { [policyA] in
+                $0.$accounts.withLock { $0 = [AccountSummary(policyA, isActive: true)] }
+            }
+            await store.finish()
+        }
     }
 }
