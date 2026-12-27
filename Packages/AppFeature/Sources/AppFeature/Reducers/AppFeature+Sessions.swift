@@ -128,10 +128,19 @@ extension AppFeature {
         state.didAuthenticateFromLogin = true
         state.destination = authenticatedDestination(serverURL: serverURL, user: user, accountID: accountID)
         let purge = purgeLocalData(.keepingActiveTransfers)
+        let accountCacheWipe = accountCacheWipe
+        let authClient = authClient
         return .merge(
             refreshAccounts,
-            .run { _ in purge() }
-                .concatenate(with: recordOwner),
+            .run { _ in
+                let sessions = try? await authClient.listSessionsOrThrow()
+                if let sessions, sessions.allSatisfy({ $0.accountID == accountID }) {
+                    purge()
+                } else {
+                    await accountCacheWipe.finishPending(authClient: authClient)
+                }
+            }
+            .concatenate(with: recordOwner),
             pruneClientCertificates(keeping: serverURL)
         )
     }
