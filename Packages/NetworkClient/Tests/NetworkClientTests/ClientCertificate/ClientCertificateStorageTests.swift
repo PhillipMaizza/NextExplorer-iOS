@@ -2,6 +2,7 @@ import CoreModels
 import Foundation
 import Keychain
 @testable import NetworkClient
+import Synchronization
 import Testing
 import TestUtils
 
@@ -72,6 +73,50 @@ struct ClientCertificateStorageTests {
         #expect(relaunched.installedOrigins().isEmpty)
         #expect(relaunched.summary(for: kept) == nil)
         #expect(try keychain.load(kept.keychainKey) == nil)
+    }
+
+    enum Overlap: CaseIterable {
+        case failedInstall, removal
+    }
+
+    @Test("A certificate installed while another call for its server runs stays listed", arguments: Overlap.allCases)
+    func anInstallBesideAnotherCallStaysListed(overlap: Overlap) throws {
+        let origin = ClientCertificateOrigin(host: TestHost.server, port: 443)
+        let stored = KeychainClient.inMemory()
+        let duringCall = Mutex<(@Sendable () -> Void)?>(nil)
+        let keychain = KeychainClient(
+            save: { key, data in
+                if overlap == .failedInstall, key == origin.keychainKey, let work = duringCall.withLock({ $0.take() }) {
+                    work()
+                    throw KeychainError.unexpectedStatus(errSecInteractionNotAllowed)
+                }
+                try stored.save(key, data)
+            },
+            load: stored.load,
+            delete: { key in
+                try stored.delete(key)
+                if key == origin.keychainKey {
+                    duringCall.withLock { $0.take() }?()
+                }
+            }
+        )
+        let store = ClientIdentityStore(keychain: keychain)
+        let install: @Sendable () -> Void = {
+            _ = try? store.install(
+                pkcs12: MutualTLSFixtures.data(.clientIdentity),
+                passphrase: MutualTLSFixtures.passphrase,
+                for: origin
+            )
+        }
+        duringCall.withLock { $0 = install }
+
+        switch overlap {
+        case .failedInstall: install()
+        case .removal: store.remove(for: origin)
+        }
+
+        #expect(try stored.load(origin.keychainKey) != nil)
+        #expect(ClientIdentityStore(keychain: stored).installedOrigins() == [origin])
     }
 
     @Test("A dropped connection is only blamed on the certificate right after a challenge")

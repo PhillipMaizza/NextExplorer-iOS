@@ -44,14 +44,11 @@ public final class ClientIdentityStore: @unchecked Sendable {
     ) throws(ClientCertificateImportError) -> ClientCertificateSummary {
         let decoded = try PKCS12Identity.decode(pkcs12, passphrase: passphrase)
         let record = Record(pkcs12: pkcs12, passphrase: passphrase, summary: decoded.summary)
-        let wasListed = lock.withLock { ((try? loadIndex()) ?? []).contains(origin) }
         do {
             try updateIndex { $0.insert(origin) }
+            defer { listIfStored(origin) }
             try keychain.save(origin.keychainKey, JSONEncoder().encode(record))
         } catch {
-            if !wasListed {
-                try? updateIndex { $0.remove(origin) }
-            }
             throw .storage
         }
         setEntry(.stored(record, decoded), for: origin)
@@ -93,7 +90,7 @@ public final class ClientIdentityStore: @unchecked Sendable {
     /// back sees the truth instead of a "None" that would come back on the next launch.
     func remove(for origin: ClientCertificateOrigin) {
         guard (try? keychain.delete(origin.keychainKey)) != nil else { return }
-        try? updateIndex { $0.remove(origin) }
+        listIfStored(origin)
         setEntry(.missing, for: origin)
         notifyChange(.changed)
     }
@@ -115,6 +112,17 @@ public final class ClientIdentityStore: @unchecked Sendable {
                 try keychain.delete(Self.indexKey)
             } else {
                 try keychain.save(Self.indexKey, JSONEncoder().encode(origins))
+            }
+        }
+    }
+
+    private func listIfStored(_ origin: ClientCertificateOrigin) {
+        try? updateIndex { origins in
+            guard let isStored = try? keychain.load(origin.keychainKey) != nil else { return }
+            if isStored {
+                origins.insert(origin)
+            } else {
+                origins.remove(origin)
             }
         }
     }
