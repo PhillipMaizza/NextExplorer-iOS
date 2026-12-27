@@ -189,23 +189,7 @@ See the [Privacy Policy](https://phillipmaizza.com/nextexplorer/privacy) and [Te
 
 <br/>
 
-Native iOS 18+ and macOS 15+, SwiftUI, and [The Composable Architecture](https://github.com/pointfreeco/swift-composable-architecture). One multiplatform target for iPhone, iPad and Mac, no storyboards driving the app, no third party analytics. The app is split into focused Swift packages under `Packages/`:
-
-| Package | Responsibility |
-|---|---|
-| `AppFeature` | App root, tab and window composition, session lifecycle, app lock |
-| `AuthFeature` / `AuthClient` | Sign in, single sign on, passkeys, two factor, sessions |
-| `ClientCertificateFeature` | Importing and managing client certificates per server |
-| `FilesFeature` / `FilesClient` | Browse, preview, editing, search, favorites, sharing, versions, archives, transfers, offline copies, admin settings |
-| `FolderPickerFeature` | The folder picker behind Move To, Copy To and uploads |
-| `ShareExtensionFeature` / `ShareUploads` | The share extension and background uploads |
-| `NetworkClient` | HTTP layer, ETag revalidation, client certificate handshakes, connectivity |
-| `CoreModels` | Shared domain models and the rules that validate them |
-| `SampleData` | The sample hosts and secrets that previews and tests share |
-| `DesignSystem` | Colours, typography and reusable components for iOS and the Mac |
-| `Localization` | 30 language string catalog and live in app language switch |
-| `Keychain` / `AppStorageKeys` | Credential storage and device preferences |
-| `TestUtils` | Deterministic clocks, dates, ids and fixtures for the test suites |
+Native iOS 18+ and macOS 15+, SwiftUI, and [The Composable Architecture](https://github.com/pointfreeco/swift-composable-architecture). One multiplatform target for iPhone, iPad and Mac, no storyboards driving the app, no third party analytics. The app is split into focused Swift packages under `Packages/`; [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) says what each one owns and how they fit together.
 
 Some choices worth calling out:
 

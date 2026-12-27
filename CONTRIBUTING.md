@@ -23,7 +23,7 @@ The backend contract is authoritative. Never invent an API shape, a limit or a v
 ## Architecture
 
 - Native iOS 18+ and macOS 15+ from one target, SwiftUI, and [The Composable Architecture](https://github.com/pointfreeco/swift-composable-architecture) (`@Reducer`, `@ObservableState`, `TestStore`).
-- Follow the existing architecture and preserve dependency direction. Reuse existing infrastructure and TCA dependencies rather than adding parallel ones. No unrelated refactors in a feature PR.
+- Follow the existing architecture and preserve dependency direction, both described in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). A new package needs a row there. Reuse existing infrastructure and TCA dependencies rather than adding parallel ones. No unrelated refactors in a feature PR.
 
 ### State modelling
 
