@@ -23,10 +23,14 @@ struct AccessRulesFeatureTests {
         AccessRule(id: id, path: path, isRecursive: true, permission: permission)
     }
 
+    private var sharedID: [AccessRule] {
+        [rule("1", TestFolder.docs), rule("1", TestFolder.capitalOther, .hidden)]
+    }
+
     private func loadedState(_ rules: [AccessRule] = [], drafts: [AccessRule]? = nil) -> AccessRulesFeature.State {
         var state = AccessRulesFeature.State(serverURL: serverURL)
         state.phase = .loaded
-        state.loaded = rules
+        state.loaded = IdentifiedArray(uniqueElements: rules)
         state.drafts = IdentifiedArray(uniqueElements: drafts ?? rules)
         return state
     }
@@ -58,7 +62,7 @@ struct AccessRulesFeatureTests {
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
             $0.phase = .loaded
-            $0.loaded = rules
+            $0.loaded = IdentifiedArray(uniqueElements: rules)
             $0.drafts = IdentifiedArray(uniqueElements: rules)
         }
         #expect(!store.state.isDirty)
@@ -76,20 +80,52 @@ struct AccessRulesFeatureTests {
     }
 
     @Test
-    func aServerAnswerWithDuplicateIdsKeepsTheFirstOfEach() async {
-        let first = rule("1", TestFolder.docs)
-        let duplicate = rule("1", TestFolder.capitalOther, .hidden)
+    func rulesThatShareAnIdAreAllKeptAndTheFormIsNotDirty() async {
         let store = makeStore(
             AccessRulesFeature.State(serverURL: serverURL),
-            fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [first, duplicate]) }
+            fetch: { [sharedID] in SystemSettings(thumbnails: ThumbnailSettings(), accessRules: sharedID) }
         )
 
         await store.send(.onAppear) { $0.phase = .loading }
         await store.receive(\.settingsResponse.success) {
             $0.phase = .loaded
-            $0.loaded = [first, duplicate]
-            $0.drafts = [first]
+            $0.loaded = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
+            $0.drafts = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
         }
+        #expect(!store.state.isDirty)
+    }
+
+    @Test
+    func discardAfterLoadingRulesThatShareAnIdBringsThemAllBack() async {
+        let store = makeStore(
+            AccessRulesFeature.State(serverURL: serverURL),
+            fetch: { [sharedID] in SystemSettings(thumbnails: ThumbnailSettings(), accessRules: sharedID) }
+        )
+        let both = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.settingsResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = IdentifiedArray(uniqueElements: both)
+            $0.drafts = IdentifiedArray(uniqueElements: both)
+        }
+        await store.send(.removeRule(id: "1")) { $0.drafts = [both[1]] }
+        await store.send(.discardButtonTapped) { $0.drafts = IdentifiedArray(uniqueElements: both) }
+    }
+
+    @Test
+    func aSaveAnsweredWithRulesThatShareAnIdKeepsThemAll() async {
+        let original = rule("1", TestFolder.docs)
+        let edited = rule("1", TestFolder.capitalOther)
+        let store = makeStore(loadedState([original], drafts: [edited]), update: { [sharedID] _ in sharedID })
+
+        await store.send(.saveButtonTapped) { $0.phase = .saving }
+        await store.receive(\.saveResponse.success) {
+            $0.phase = .loaded
+            $0.loaded = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
+            $0.drafts = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
+        }
+        await store.receive(.delegate(.saved))
     }
 
     @Test
@@ -170,7 +206,7 @@ struct AccessRulesFeatureTests {
         await store.send(.saveButtonTapped) { $0.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.phase = .loaded
-            $0.loaded = echoed
+            $0.loaded = IdentifiedArray(uniqueElements: echoed)
             $0.drafts = IdentifiedArray(uniqueElements: echoed)
         }
         await store.receive(.delegate(.saved))

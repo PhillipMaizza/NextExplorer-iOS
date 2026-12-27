@@ -15,7 +15,7 @@ public struct AccessRulesFeature {
         let serverURL: URL
         /// Last known from the server; the baseline `isDirty` compares against. `nil` until
         /// the first load succeeds.
-        var loaded: [AccessRule]?
+        var loaded: IdentifiedArrayOf<AccessRule>?
         var drafts: IdentifiedArrayOf<AccessRule> = []
         public var phase: SettingsFormPhase = .idle
         /// Save failures only; a load failure lives in `phase`.
@@ -46,7 +46,7 @@ public struct AccessRulesFeature {
 
         public var isDirty: Bool {
             guard let loaded else { return false }
-            return Array(drafts) != loaded
+            return drafts != loaded
         }
 
         public var isSaveEnabled: Bool {
@@ -114,12 +114,11 @@ public struct AccessRulesFeature {
                     state.phase = .unavailable
                     return .none
                 }
+                let rules = Self.withUniqueIDs(settings.accessRules)
                 if !state.isDirty {
-                    state.loaded = settings.accessRules
-                    state.drafts = IdentifiedArrayOf.firstWins(settings.accessRules)
-                } else {
-                    state.loaded = settings.accessRules
+                    state.drafts = rules
                 }
+                state.loaded = rules
                 return .none
 
             case let .settingsResponse(.failure(error)):
@@ -146,7 +145,7 @@ public struct AccessRulesFeature {
                 return .none
 
             case .discardButtonTapped:
-                state.drafts = IdentifiedArray(uniqueElements: state.loaded ?? [])
+                state.drafts = state.loaded ?? []
                 state.errorMessage = nil
                 return .none
 
@@ -179,8 +178,9 @@ public struct AccessRulesFeature {
 
             case let .saveResponse(.success(rules)):
                 state.phase = .loaded
+                let rules = Self.withUniqueIDs(rules)
                 state.loaded = rules
-                state.drafts = IdentifiedArrayOf.firstWins(rules)
+                state.drafts = rules
                 state.editor = nil
                 return .send(.delegate(.saved))
 
@@ -198,6 +198,16 @@ public struct AccessRulesFeature {
         }
         .ifLet(\.$editor, action: \.editor) {
             AccessRuleEditorFeature()
+        }
+    }
+
+    private static func withUniqueIDs(_ rules: [AccessRule]) -> IdentifiedArrayOf<AccessRule> {
+        rules.reduce(into: []) { unique, rule in
+            var rule = rule
+            while unique[id: rule.id] != nil {
+                rule.id += "-copy"
+            }
+            unique.append(rule)
         }
     }
 

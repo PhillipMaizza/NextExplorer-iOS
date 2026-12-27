@@ -96,11 +96,11 @@ private extension AccessRulesFeature.State {
         error: String? = nil
     ) -> Self {
         var state = AccessRulesFeature.State(serverURL: ServerSettingsPreview.serverURL)
+        state.drafts = IdentifiedArray(uniqueElements: rules)
         if loaded {
-            state.loaded = rules
+            state.loaded = state.drafts
         }
         state.phase = loaded ? .loaded : .idle
-        state.drafts = IdentifiedArray(uniqueElements: rules)
         state.errorMessage = error
         return state
     }
