@@ -141,6 +141,7 @@ public struct APITokensView: View {
             if !sections.expired.isEmpty {
                 VStack(alignment: .leading, spacing: UserDetailMetrics.cardTitleSpacing) {
                     DSFieldLabel(L10n.ApiTokens.badgeExpired)
+                        .cardTitleEdge()
                         .accessibilityAddTraits(.isHeader)
                     tokenList(sections.expired)
                 }

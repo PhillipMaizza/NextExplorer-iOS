@@ -40,6 +40,8 @@ public extension EnvironmentValues {
         static let failureGlyph: CGFloat = .size24
         static let trackOpacity: Double = 0.25
         static let minArcFraction = 0.03
+        static let percentScale: CGFloat = 0.5
+        static let percent = FloatingPointFormatStyle<Double>.Percent.percent.precision(.fractionLength(0))
     }
 
     private struct TransferRingButton: View {
@@ -79,6 +81,12 @@ public extension EnvironmentValues {
                             IconKit.error
                                 .iconFrame(Metrics.glyph)
                                 .foregroundStyle(Color.negative)
+                        } else {
+                            Text(progress, format: Metrics.percent)
+                                .type(.badge, style: .primaryOnSurface)
+                                .minimumScaleFactor(Metrics.percentScale)
+                                .lineLimit(1)
+                                .padding(.space4)
                         }
                     }
                 }
@@ -96,7 +104,7 @@ public extension EnvironmentValues {
             switch ring.activity {
             case .paused: L10n.Uploads.statusWaiting
             case .failed: ring.failureLabel
-            case .running: progress?.formatted(.percent.precision(.fractionLength(0))) ?? ""
+            case .running: progress?.formatted(Metrics.percent) ?? ""
             }
         }
     }

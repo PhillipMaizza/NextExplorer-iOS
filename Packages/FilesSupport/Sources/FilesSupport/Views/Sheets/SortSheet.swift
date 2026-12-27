@@ -7,8 +7,7 @@ private enum Constants {
     static let horizontalPadding: CGFloat = .space24
     static let topPadding: CGFloat = .space24
     static let bottomPadding: CGFloat = .space24
-    static let toolbarButtonWidth: CGFloat = .size24
-    static let toolbarButtonHeight: CGFloat = .size16
+    static let toolbarIconSize: CGFloat = .size24
 }
 
 /// The single toolbar button that opens a screen's `SortSheet`. One look everywhere it
@@ -37,9 +36,7 @@ public struct SortToolbarButton: View {
         #else
             Button(action: action) {
                 IconKit.sort
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Constants.toolbarButtonWidth, height: Constants.toolbarButtonHeight)
+                    .iconFrame(Constants.toolbarIconSize)
                     .foregroundStyle(Color.primaryDS)
             }
             .buttonStyle(DSPressableButtonStyle())

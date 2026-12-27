@@ -49,7 +49,7 @@ struct TrashZonePage: View {
 
     private var journal: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(L10n.TrashSettings.journalHeader)
+            DSFieldLabel(L10n.TrashSettings.journalHeader).cardTitleEdge()
             DividedCardList(items: zone.events, dividerInset: .zero) { event in
                 Text(TrashEventLabel.text(for: event))
                     .type(.body2(.regular), style: .primaryOnSurface)

@@ -31,6 +31,11 @@ public struct DSRadioRow: View {
         self.action = action
     }
 
+    private var titleType: Typography.TextType {
+        let weight: Typography.Trait = isSelected && mark == .radio ? .semibold : .regular
+        return isMonospaced ? .body3(weight) : .body2(weight)
+    }
+
     public var body: some View {
         Button(action: action) {
             HStack(spacing: RowMetrics.iconSpacing) {
@@ -45,7 +50,7 @@ public struct DSRadioRow: View {
                 }
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(title)
-                        .type(isMonospaced ? .body3(.regular) : .body2(.regular), style: .primaryOnSurface)
+                        .type(titleType, style: .primaryOnSurface)
                         .monospaced(isMonospaced)
                     if let subtitle {
                         Text(subtitle).type(.body3(.regular), style: .secondary)

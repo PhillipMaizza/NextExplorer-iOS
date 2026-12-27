@@ -245,6 +245,7 @@ struct FileInfoDetails: View {
         if layout == .phone {
             VStack(alignment: .leading, spacing: .space8) {
                 DSFieldLabel(title)
+                    .cardTitleEdge()
                     .accessibilityAddTraits(.isHeader)
                 factsCard(content)
             }

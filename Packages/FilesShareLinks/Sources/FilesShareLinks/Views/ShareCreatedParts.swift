@@ -43,7 +43,7 @@ struct ShareRecipientList: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
-            DSFieldLabel(title)
+            DSFieldLabel(title).cardTitleEdge()
             Group {
                 if recipients.isEmpty {
                     audienceRow

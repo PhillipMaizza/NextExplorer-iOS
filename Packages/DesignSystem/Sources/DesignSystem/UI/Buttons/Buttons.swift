@@ -203,7 +203,7 @@ private struct FilledButtonBody<Label: View>: View {
             .opacity(chrome.isLoading ? 0 : 1)
             .overlay {
                 if chrome.isLoading {
-                    DSSpinner(size: .small, color: labelColor)
+                    DSSpinner(size: .small, color: chrome.style == .ghost ? .accent : labelColor)
                 }
             }
             .foregroundStyle(labelColor)

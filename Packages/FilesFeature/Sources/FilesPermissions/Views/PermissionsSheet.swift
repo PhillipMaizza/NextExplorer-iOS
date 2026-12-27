@@ -111,7 +111,7 @@ package struct PermissionsSheet: View {
 
     private var modeSection: some View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-            DSFieldLabel(L10n.Permissions.sectionMode)
+            DSFieldLabel(L10n.Permissions.sectionMode).cardTitleEdge()
 
             VStack(alignment: .leading, spacing: .space12) {
                 grid

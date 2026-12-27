@@ -10,7 +10,7 @@ struct ShareFieldSection<Field: View>: View {
     var body: some View {
         Section {} header: {
             VStack(alignment: .leading, spacing: .space8) {
-                DSFieldLabel(label)
+                DSFieldLabel(label).cardTitleEdge()
                 field.environment(\.hasOuterFieldLabel, true)
             }
             .textCase(nil)

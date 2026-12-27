@@ -256,7 +256,7 @@ public struct ListingFailedGuide: View {
                 }
             }
         }
-        .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .primaryOnSurface)
+        .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
         .multilineTextAlignment(.leading)
     }
 

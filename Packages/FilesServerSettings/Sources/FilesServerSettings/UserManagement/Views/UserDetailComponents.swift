@@ -47,7 +47,7 @@ struct Card<Accessory: View, Content: View>: View {
         VStack(alignment: .leading, spacing: Metrics.cardTitleSpacing) {
             if let title {
                 HStack {
-                    DSFieldLabel(title)
+                    DSFieldLabel(title).cardTitleEdge()
                     accessory
                 }
             }

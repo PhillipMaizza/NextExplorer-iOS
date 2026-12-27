@@ -50,7 +50,7 @@ public struct TrashSettingsView: View {
     private var zonesSection: some View {
         VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
             VStack(alignment: .leading, spacing: .space8) {
-                DSFieldLabel(L10n.TrashSettings.zonesHeader)
+                DSFieldLabel(L10n.TrashSettings.zonesHeader).cardTitleEdge()
                 if !store.zones.isEmpty {
                     zoneRows(store.zonesByUrgency)
                 } else if store.zonesPhase == .loading {
