@@ -131,6 +131,10 @@ private struct KeyListingUnsupportedStore: KeychainStore {
 
     func save(key _: String, data _: Data) throws {}
 
+    func add(key _: String, data _: Data) throws -> Bool {
+        false
+    }
+
     func load(key: String) throws -> Data? {
         items[key]
     }

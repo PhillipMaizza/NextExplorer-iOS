@@ -1,5 +1,6 @@
 import Foundation
 @testable import Keychain
+import Synchronization
 import Testing
 import TestUtils
 
@@ -31,6 +32,25 @@ struct SecurityKeychainStoreTests {
         #expect(try makeStore().allKeys() == [])
     }
 
+    @Test("first saves of one key that arrive together all succeed")
+    func firstSavesTogetherAllSucceed() {
+        let store = makeStore()
+        let failures = Mutex<[String]>([])
+        for round in 0 ..< Constants.rounds {
+            let key = "\(TestValue.first)-\(round)"
+            defer { try? store.delete(key: key) }
+            DispatchQueue.concurrentPerform(iterations: Constants.savesAtOnce) { _ in
+                do {
+                    try store.save(key: key, data: Constants.firstPayload)
+                } catch {
+                    failures.withLock { $0.append("\(error)") }
+                }
+            }
+        }
+
+        #expect(failures.withLock { $0 } == [])
+    }
+
     @Test("a deleted key is no longer listed")
     func deletedKeyLeavesListing() throws {
         let store = makeStore()
@@ -44,6 +64,8 @@ struct SecurityKeychainStoreTests {
 }
 
 private enum Constants {
+    static let rounds = 20
+    static let savesAtOnce = 4
     static let firstPayload = Data("1".utf8)
     static let secondPayload = Data("2".utf8)
     static let otherPayload = Data("3".utf8)

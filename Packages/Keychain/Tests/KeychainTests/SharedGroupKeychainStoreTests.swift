@@ -34,6 +34,16 @@ struct SharedGroupKeychainStoreTests {
             keychain.lock.withLock { keychain.groups[group ?? Constants.appGroup, default: [:]][key] = data }
         }
 
+        func add(key: String, data: Data) throws -> Bool {
+            try check()
+            return keychain.lock.withLock {
+                let name = group ?? Constants.appGroup
+                guard keychain.groups[name]?[key] == nil else { return false }
+                keychain.groups[name, default: [:]][key] = data
+                return true
+            }
+        }
+
         func load(key: String) throws -> Data? {
             try check()
             return keychain.lock.withLock {

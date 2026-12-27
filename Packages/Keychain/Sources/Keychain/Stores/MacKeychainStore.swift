@@ -15,6 +15,16 @@ struct MacKeychainStore: KeychainStore {
         try? legacy.delete(key: key)
     }
 
+    func add(key: String, data: Data) throws -> Bool {
+        do {
+            guard try modern.add(key: key, data: data) else { return false }
+        } catch let error where Self.isMissingEntitlement(error) {
+            return try legacy.add(key: key, data: data)
+        }
+        try? legacy.delete(key: key)
+        return true
+    }
+
     func load(key: String) throws -> Data? {
         do {
             if let data = try modern.load(key: key) {
@@ -26,10 +36,9 @@ struct MacKeychainStore: KeychainStore {
         guard let data = try legacy.load(key: key) else { return nil }
         // The legacy copy only goes once the new one is safely written; a failed move keeps the
         // session readable and tries again on the next read.
-        if (try? modern.save(key: key, data: data)) != nil {
-            try? legacy.delete(key: key)
-        }
-        return data
+        guard let didAdd = try? modern.add(key: key, data: data) else { return data }
+        try? legacy.delete(key: key)
+        return didAdd ? data : try modern.load(key: key)
     }
 
     func delete(key: String) throws {
@@ -57,8 +66,7 @@ struct MacKeychainStore: KeychainStore {
         for key in keys {
             guard let data = try? legacy.load(key: key) else { continue }
             do {
-                if try modern.load(key: key) == nil {
-                    try modern.save(key: key, data: data)
+                if try modern.load(key: key) == nil, try modern.add(key: key, data: data) {
                     moved += 1
                 }
             } catch let error where Self.isMissingEntitlement(error) {

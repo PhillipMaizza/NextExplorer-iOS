@@ -58,6 +58,15 @@ final class FakeKeychainStore: KeychainStore, @unchecked Sendable {
         lock.withLock { items[key] = data }
     }
 
+    func add(key: String, data: Data) throws -> Bool {
+        try check(.save, key: key)
+        return lock.withLock {
+            guard items[key] == nil else { return false }
+            items[key] = data
+            return true
+        }
+    }
+
     func load(key: String) throws -> Data? {
         try check(.load, key: key)
         return lock.withLock { items[key] }
