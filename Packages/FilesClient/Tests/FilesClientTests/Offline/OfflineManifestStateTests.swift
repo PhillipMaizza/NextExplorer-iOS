@@ -10,6 +10,7 @@ import TestUtils
 struct OfflineManifestStateTests {
     private enum Constants {
         static let scopePrefix = "offline-manifest-"
+        static let overlappingRemovals = 100
     }
 
     private let store = OfflineFileStore.liveValue
@@ -41,6 +42,19 @@ struct OfflineManifestStateTests {
         #expect(!FileManager.default.fileExists(atPath: interrupted.path))
         let lastSync = try String(contentsOf: fileURL(OfflineCache.lastSyncFileName, scope: scope), encoding: .utf8)
         #expect(Double(lastSync) == MockDate.date.timeIntervalSince1970)
+    }
+
+    @Test("Pins that come off at the same moment all come off")
+    func removalsThatOverlapAllCount() {
+        let scope = makeScope()
+        defer { store.removeAccount(scope) }
+        let pinned = store.pinned(to: scope)
+        let paths = (0 ..< Constants.overlappingRemovals).map(String.init)
+        pinned.setPinnedRoots(paths.map { OfflinePinnedRoot(path: $0, isDirectory: true) })
+
+        DispatchQueue.concurrentPerform(iterations: paths.count) { pinned.removeRoot(paths[$0]) }
+
+        #expect(pinned.pinnedRoots().isEmpty)
     }
 
     @Test

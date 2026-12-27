@@ -2,6 +2,7 @@ import CoreModels
 import Dependencies
 import Foundation
 import NXTFoundation
+import Synchronization
 
 /// Filesystem layout for the durable offline store, shared by `OfflineFileStore` (the feature
 /// facing dependency) and `FilesService` (the offline first read path + the download writer). Unlike
@@ -108,29 +109,33 @@ enum OfflineCache {
         guard let slot = slot(for: item, create: true, scope: scope) else {
             throw FilesClientError.decoding(openFailureMessage)
         }
-        try FileManager.default.createDirectory(at: slot.directory, withIntermediateDirectories: true)
-        let pathURL = slot.directory.appendingPathComponent(pathSidecarName)
-        let hadCopy = FileManager.default.fileExists(atPath: slot.fileURL.path)
-        do {
-            try item.id.write(to: pathURL, atomically: true, encoding: .utf8)
-            if hadCopy {
-                _ = try FileManager.default.replaceItemAt(slot.fileURL, withItemAt: downloadedURL)
-            } else {
-                try FileManager.default.moveItem(at: downloadedURL, to: slot.fileURL)
+        return try storeLock.withLock { _ in
+            try FileManager.default.createDirectory(at: slot.directory, withIntermediateDirectories: true)
+            let pathURL = slot.directory.appendingPathComponent(pathSidecarName)
+            let hadCopy = FileManager.default.fileExists(atPath: slot.fileURL.path)
+            do {
+                try item.id.write(to: pathURL, atomically: true, encoding: .utf8)
+                if hadCopy {
+                    _ = try FileManager.default.replaceItemAt(slot.fileURL, withItemAt: downloadedURL)
+                } else {
+                    try FileManager.default.moveItem(at: downloadedURL, to: slot.fileURL)
+                }
+                try metaValue(dateModified: item.dateModified, size: item.size)
+                    .write(to: slot.metaURL, atomically: true, encoding: .utf8)
+            } catch {
+                // A new slot without its files could never be listed, sized or removed; an earlier copy
+                // stays, so a failed refresh never costs the file already kept.
+                if !hadCopy {
+                    slot.directory.removeQuietly()
+                }
+                throw error
             }
-            try metaValue(dateModified: item.dateModified, size: item.size)
-                .write(to: slot.metaURL, atomically: true, encoding: .utf8)
-        } catch {
-            // A new slot without its files could never be listed, sized or removed; an earlier copy
-            // stays, so a failed refresh never costs the file already kept.
-            if !hadCopy {
-                slot.directory.removeQuietly()
-            }
-            throw error
+            FileProtection.apply(to: [slot.directory, slot.fileURL, slot.metaURL, pathURL])
+            return slot.fileURL
         }
-        FileProtection.apply(to: [slot.directory, slot.fileURL, slot.metaURL, pathURL])
-        return slot.fileURL
     }
+
+    private static let storeLock = Mutex(())
 
     /// Total bytes of the actual downloaded files, from the slot data files only. Deliberately not a
     /// walk of the whole scope directory, which would also count the manifest, the per-slot `.meta` /
@@ -173,9 +178,16 @@ enum OfflineCache {
         return []
     }
 
-    static func setPinnedRoots(_ roots: [OfflinePinnedRoot]) {
+    @discardableResult
+    static func updatePinnedRoots(_ change: ([OfflinePinnedRoot]) -> [OfflinePinnedRoot]) -> [OfflinePinnedRoot] {
         let scope = CacheAccountScope.current
-        OfflineManifestState.shared.set(\.roots, roots, scope: scope) { writePinnedRoots(roots, scope: scope) }
+        return OfflineManifestState.shared.update(
+            \.roots,
+            scope: scope,
+            load: { readPinnedRoots(scope: scope) },
+            change: change,
+            persist: { writePinnedRoots($0, scope: scope) }
+        )
     }
 
     private static func writePinnedRoots(_ roots: [OfflinePinnedRoot], scope: String) {
@@ -294,16 +306,10 @@ enum OfflineCache {
     /// Takes one path off the device: unpins it, or leaves it out of the pinned folder keeping it,
     /// then deletes any slots no pin keeps any more (freeing its disk unless another pin still keeps
     /// those files).
-    /// Removals run at once when several items come off together, and each rewrites the same
-    /// manifest; one at a time, none loses another's change.
     static func removeRoot(path: String) {
-        removalLock.withLock {
-            setPinnedRoots(pinnedRoots().takingOff(path))
-            reconcile()
-        }
+        updatePinnedRoots { $0.takingOff(path) }
+        reconcile()
     }
-
-    private static let removalLock = NSLock()
 
     /// The server size and modified date the pinned copy of `path` was saved with, read from its
     /// staleness key; nil when none is stored or the key is unreadable.

@@ -8,12 +8,10 @@ import NetworkClient
 
 extension OfflineDownloadsFeature {
     func pinRoots(_ roots: [FileItem], in state: inout State, store: OfflineFileStore) -> Set<String> {
-        let existingRoots = store.pinnedRoots()
-        let existingPaths = Set(existingRoots.map(\.path))
         let newRoots = roots.map { OfflinePinnedRoot(path: $0.id, isDirectory: $0.isDirectory) }
-        let newPins = Set(newRoots.map(\.path)).subtracting(existingPaths)
+        let existingRoots = store.updatePinnedRoots { Self.mergedRoots(existing: $0, adding: newRoots) }
+        let newPins = Set(newRoots.map(\.path)).subtracting(existingRoots.map(\.path))
         state.pendingPinPaths.formUnion(newPins)
-        store.setPinnedRoots(Self.mergedRoots(existing: existingRoots, adding: newRoots))
         return newPins
     }
 
@@ -221,7 +219,7 @@ extension OfflineDownloadsFeature {
         state.pendingPinPaths = []
         guard !rolledBack.isEmpty else { return .none }
         return .run { _ in
-            offlineFileStore.setPinnedRoots(offlineFileStore.pinnedRoots().filter { !rolledBack.contains($0.path) })
+            _ = offlineFileStore.updatePinnedRoots { $0.filter { !rolledBack.contains($0.path) } }
             offlineFileStore.reconcile()
         }
     }

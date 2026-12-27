@@ -25,7 +25,7 @@ struct OfflineDownloadsAccountTests: OfflineDownloadsTestSupport {
         let mark: @Sendable () -> Void = { seen.withValue { _ = $0.insert(CacheAccountScope.current) } }
         var store = base
         store.pinnedRoots = { mark(); return base.pinnedRoots() }
-        store.setPinnedRoots = { roots in mark(); base.setPinnedRoots(roots) }
+        store.updatePinnedRoots = { change in mark(); return base.updatePinnedRoots(change) }
         store.reconcile = { mark(); base.reconcile() }
         store.localURL = { item in mark(); return base.localURL(item) }
         store.setInterrupted = { value in mark(); base.setInterrupted(value) }

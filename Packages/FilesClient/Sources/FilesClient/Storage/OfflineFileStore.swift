@@ -15,7 +15,9 @@ public struct OfflineFileStore: Sendable {
     /// user's intended offline file, so it's served over streaming rather than failing offline.
     public var localURLIgnoringStaleness: @Sendable (_ item: FileItem) -> URL?
     public var pinnedRoots: @Sendable () -> [OfflinePinnedRoot]
-    public var setPinnedRoots: @Sendable (_ roots: [OfflinePinnedRoot]) -> Void
+    public var updatePinnedRoots: @Sendable (
+        _ change: ([OfflinePinnedRoot]) -> [OfflinePinnedRoot]
+    ) -> [OfflinePinnedRoot]
     public var totalSizeBytes: @Sendable () -> Int64
     public var pinnedRootUsages: @Sendable () -> [OfflinePinnedRootUsage]
     /// Takes one path off the device (manifest + its slots): a pin comes off, and a file or folder kept
@@ -49,7 +51,9 @@ public struct OfflineFileStore: Sendable {
         localURL: @escaping @Sendable (FileItem) -> URL?,
         localURLIgnoringStaleness: @escaping @Sendable (FileItem) -> URL?,
         pinnedRoots: @escaping @Sendable () -> [OfflinePinnedRoot],
-        setPinnedRoots: @escaping @Sendable ([OfflinePinnedRoot]) -> Void,
+        updatePinnedRoots: @escaping @Sendable (
+            ([OfflinePinnedRoot]) -> [OfflinePinnedRoot]
+        ) -> [OfflinePinnedRoot],
         totalSizeBytes: @escaping @Sendable () -> Int64,
         pinnedRootUsages: @escaping @Sendable () -> [OfflinePinnedRootUsage],
         removeRoot: @escaping @Sendable (String) -> Void,
@@ -69,7 +73,7 @@ public struct OfflineFileStore: Sendable {
         self.localURL = localURL
         self.localURLIgnoringStaleness = localURLIgnoringStaleness
         self.pinnedRoots = pinnedRoots
-        self.setPinnedRoots = setPinnedRoots
+        self.updatePinnedRoots = updatePinnedRoots
         self.totalSizeBytes = totalSizeBytes
         self.pinnedRootUsages = pinnedRootUsages
         self.removeRoot = removeRoot
@@ -102,6 +106,10 @@ public extension OfflineFileStore {
         return OfflinePinnedRootUsage(root: root, sizeBytes: copy?.size, copy: copy)
     }
 
+    func setPinnedRoots(_ roots: [OfflinePinnedRoot]) {
+        _ = updatePinnedRoots { _ in roots }
+    }
+
     /// The pinned folder that keeps `path` on the device, the nearest one when folders nest; nil when
     /// no pinned folder covers it.
     func coveringRoot(of path: String) -> String? {
@@ -118,7 +126,7 @@ public extension OfflineFileStore {
                 CacheAccountScope.withPinned(scope) { store.localURLIgnoringStaleness(item) }
             },
             pinnedRoots: { CacheAccountScope.withPinned(scope) { store.pinnedRoots() } },
-            setPinnedRoots: { roots in CacheAccountScope.withPinned(scope) { store.setPinnedRoots(roots) } },
+            updatePinnedRoots: { change in CacheAccountScope.withPinned(scope) { store.updatePinnedRoots(change) } },
             totalSizeBytes: { CacheAccountScope.withPinned(scope) { store.totalSizeBytes() } },
             pinnedRootUsages: { CacheAccountScope.withPinned(scope) { store.pinnedRootUsages() } },
             removeRoot: { path in CacheAccountScope.withPinned(scope) { store.removeRoot(path) } },
@@ -143,7 +151,7 @@ extension OfflineFileStore: DependencyKey {
         localURL: { OfflineCache.localURL(for: $0) },
         localURLIgnoringStaleness: { OfflineCache.localURL(forPath: $0.id) },
         pinnedRoots: { OfflineCache.pinnedRoots() },
-        setPinnedRoots: { OfflineCache.setPinnedRoots($0) },
+        updatePinnedRoots: { OfflineCache.updatePinnedRoots($0) },
         totalSizeBytes: { OfflineCache.totalSizeBytes() },
         pinnedRootUsages: { OfflineCache.pinnedRootUsages() },
         removeRoot: { OfflineCache.removeRoot(path: $0) },
@@ -167,7 +175,7 @@ extension OfflineFileStore: DependencyKey {
         localURL: { _ in nil },
         localURLIgnoringStaleness: { _ in nil },
         pinnedRoots: { [] },
-        setPinnedRoots: { _ in },
+        updatePinnedRoots: { _ in [] },
         totalSizeBytes: { 0 },
         pinnedRootUsages: { [] },
         removeRoot: { _ in },
@@ -192,7 +200,7 @@ extension OfflineFileStore: DependencyKey {
             localURL: { box.localURL(for: $0.id) },
             localURLIgnoringStaleness: { box.localURL(for: $0.id) },
             pinnedRoots: { box.pinnedRoots() },
-            setPinnedRoots: { box.setPinnedRoots($0) },
+            updatePinnedRoots: { box.updatePinnedRoots($0) },
             totalSizeBytes: { 0 },
             pinnedRootUsages: {
                 box.pinnedRoots().map { OfflinePinnedRootUsage(root: $0, sizeBytes: 0, copy: copyMetadata[$0.path]) }
@@ -227,8 +235,12 @@ extension OfflineFileStore: DependencyKey {
             state.withLock { $0.roots }
         }
 
-        func setPinnedRoots(_ newRoots: [OfflinePinnedRoot]) {
-            state.withLock { $0.roots = newRoots }
+        func updatePinnedRoots(_ change: ([OfflinePinnedRoot]) -> [OfflinePinnedRoot]) -> [OfflinePinnedRoot] {
+            state.withLock { state in
+                let previous = state.roots
+                state.roots = change(previous)
+                return previous
+            }
         }
 
         func removeRoot(path: String) {

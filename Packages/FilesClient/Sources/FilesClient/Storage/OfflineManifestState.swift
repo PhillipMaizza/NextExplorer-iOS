@@ -41,6 +41,22 @@ final class OfflineManifestState: Sendable {
         }
     }
 
+    func update<Value: Sendable>(
+        _ key: WritableKeyPath<Entry, Value?>,
+        scope: String,
+        load: () -> Value,
+        change: (Value) -> Value,
+        persist: @escaping @Sendable (Value) -> Void
+    ) -> Value {
+        entries.withLock { entries in
+            let previous = entries[scope, default: Entry()][keyPath: key] ?? load()
+            let updated = change(previous)
+            entries[scope, default: Entry()][keyPath: key] = updated
+            writes.async { persist(updated) }
+            return previous
+        }
+    }
+
     /// Runs `remove` after every queued write, so none lands after it, and forgets the cached values
     /// of `scope`, or of every scope when nil, under the same lock so no read sees them in between.
     /// A queued `persist` must never take `entries`, or this would deadlock.
