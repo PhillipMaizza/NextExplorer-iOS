@@ -70,12 +70,13 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     // them). RTF in particular must land here: the text editor would otherwise show its raw
     // `\rtf1\ansi...` markup.
     private static let officeDocumentExtensions: Set<String> = [
-        "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf",
+        "doc", "docx", "xls", "xlsx", "ppt", "pptx", "odt", "ods", "odp", "rtf", "pages", "numbers",
     ]
+    private static let modelExtension = "usdz"
     public static let fontExtensions: Set<String> = ["ttf", "otf", "woff", "woff2"]
     private static let knownBinaryExtensions: Set<String> = fontExtensions.union([
         "exe", "msi", "apk", "dmg", "pkg", "deb", "rpm",
-        "psd", "ai", "fig", "sketch",
+        "psd", "ai", "fig", "sketch", "epub",
         "db", "sqlite", "sqlite3",
         "bin", "iso", "dll", "dylib", "so", "class", "jar", "a", "o",
     ])
@@ -133,6 +134,10 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// once already.
     public var isOfficeDocument: Bool {
         Self.officeDocumentExtensions.contains(lowercaseKind)
+    }
+
+    public var isDownloadedRawForPreview: Bool {
+        isOfficeDocument || lowercaseKind == Self.modelExtension
     }
 
     public var isPreviewedOnAppBackground: Bool {
@@ -210,7 +215,7 @@ public struct FileItem: Codable, Equatable, Identifiable, Sendable {
     /// `POST /api/files/download` (`FilesClient.downloadRawFile`) instead: see
     /// `isOfficeDocument`.
     public var isPreviewableViaDownload: Bool {
-        isImage || isRawImage || isPDF || isOfficeDocument
+        isImage || isRawImage || isPDF || isDownloadedRawForPreview
     }
 
     /// Whether tapping this file should attempt any preview/edit UI at all. `false` for

@@ -26,7 +26,7 @@ enum TextSnippet {
             return known
         }
         let item = FileItem(name: "file", path: "", dateModified: .distantPast, size: 0, kind: kind)
-        let isText = PreviewKind(item) == .text
+        let isText = PreviewKind(item) == .text && !item.isGoogleDocsPointer
         answers.withValue { $0[kind] = isText }
         return isText
     }

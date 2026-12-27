@@ -57,6 +57,11 @@ public enum TestKind {
     public static let ods = "ods"
     public static let odp = "odp"
     public static let rtf = "rtf"
+    public static let pages = "pages"
+    public static let numbers = "numbers"
+    public static let epub = "epub"
+    public static let usdz = "usdz"
+    public static let googleDocument = "gdoc"
     public static let csv = "csv"
 
     public static let markdown = "md"

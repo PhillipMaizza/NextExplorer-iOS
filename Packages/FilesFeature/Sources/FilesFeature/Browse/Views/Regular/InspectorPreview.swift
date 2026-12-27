@@ -31,7 +31,7 @@ struct InspectorPreview: View {
             switch PreviewKind(item) {
             case .media where item.isVideo:
                 self = .video
-            case .text where item.size > 0 && item.size <= PreviewKind.maxTextBytes:
+            case .text where !item.isGoogleDocsPointer && item.size > 0 && item.size <= PreviewKind.maxTextBytes:
                 self = .text
             case .document where DocumentThumbnailStore.isEligible(item):
                 self = .document

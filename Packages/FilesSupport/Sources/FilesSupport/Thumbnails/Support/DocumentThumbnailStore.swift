@@ -14,8 +14,8 @@ private enum Constants {
     static let maxPDFBytes: Int64 = .init(40 * ByteSize.mebibyte)
     /// Other documents are downloaded whole for Quick Look to draw, so they get a tighter cap.
     static let maxQuickLookBytes: Int64 = .init(10 * ByteSize.mebibyte)
-    /// Kinds Quick Look draws beside the Office documents the app opens.
-    static let quickLookKinds: Set<String> = ["pages", "numbers", "epub", "usdz", "ttf", "otf"]
+    /// Kinds Quick Look draws beside the documents the app opens.
+    static let quickLookKinds: Set<String> = ["epub", "ttf", "otf"]
     /// Longest side of the render, in pixels. Sized for the biggest grid cell at ~3x, no
     /// more: these are list thumbnails, and every extra pixel is ~4 bytes per image held.
     static let renderPixel: CGFloat = 320
@@ -78,7 +78,7 @@ public final class DocumentThumbnailStore {
     }
 
     public nonisolated static func isDocumentKind(_ item: FileItem) -> Bool {
-        item.isPDF || item.isOfficeDocument || Constants.quickLookKinds.contains(item.kind.lowercased())
+        item.isPDF || item.isDownloadedRawForPreview || Constants.quickLookKinds.contains(item.kind.lowercased())
     }
 
     /// Drops every entry and stops every load still running, so no drawn page outlives a session.

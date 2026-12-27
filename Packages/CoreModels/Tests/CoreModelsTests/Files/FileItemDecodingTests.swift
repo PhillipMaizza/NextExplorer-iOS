@@ -224,6 +224,7 @@ struct FileItemDecodingTests {
         "edge case: non-browsable archives and known binaries are unsupported",
         arguments: [
             TestKind.sevenZip, TestKind.tar, TestKind.gz, TestKind.exe, TestKind.dmg, TestKind.ttf,
+            TestKind.epub,
         ]
     )
     func unsupportedKindsAreFlaggedUnsupportedForPreview(kind: String) {
@@ -273,13 +274,23 @@ struct FileItemDecodingTests {
         arguments: [
             TestKind.doc, TestKind.word, TestKind.xls, TestKind.xlsx, TestKind.ppt, TestKind.pptx, TestKind.odt,
             TestKind.ods, TestKind.odp, TestKind.rtf, TestKind.word.uppercased(), TestKind.pptx.uppercased(),
-            TestKind.rtf.uppercased(),
+            TestKind.rtf.uppercased(), TestKind.pages, TestKind.numbers,
         ]
     )
     func officeDocumentKinds(kind: String) {
         let item = FileItem(name: "report.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
         #expect(item.isOfficeDocument)
+        #expect(item.isDownloadedRawForPreview)
         #expect(item.isPreviewableViaDownload)
+    }
+
+    @Test("A 3D model comes down raw for Quick Look and is never offered to the office editor")
+    func modelIsPreviewedButNotAnOfficeDocument() {
+        let kind = TestKind.usdz
+        let item = FileItem(name: "chair.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
+        #expect(item.isDownloadedRawForPreview)
+        #expect(item.isPreviewableViaDownload)
+        #expect(!item.isOfficeDocument)
     }
 
     @Test("Text, PDF, audio and office files sit on the page of the app, pictures and films on their own", arguments: [

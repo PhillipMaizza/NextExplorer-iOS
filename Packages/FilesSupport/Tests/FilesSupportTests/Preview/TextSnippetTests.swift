@@ -57,7 +57,8 @@ struct TextSnippetTests {
     @Test("Text and code kinds draw their own thumbnail, other files do not", arguments: [
         (TestKind.text, true), (TestKind.swift, true), (TestKind.markdown, true), (TestKind.json, true),
         (TestKind.photo, false), (TestKind.video, false), (TestKind.archive, false), (TestKind.pdf, false),
-        (TestKind.mp3, false),
+        (TestKind.mp3, false), (TestKind.pages, false), (TestKind.numbers, false), (TestKind.epub, false),
+        (TestKind.usdz, false), (TestKind.googleDocument, false),
     ])
     func recognisesTextKinds(kind: String, isText: Bool) {
         #expect(TextSnippet.isTextKind(kind) == isText)
