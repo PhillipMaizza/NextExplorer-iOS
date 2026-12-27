@@ -67,7 +67,7 @@ extension SelectionActionsMenu.Availability {
         case .move: L10n.Browse.actionMove
         case .copy: L10n.Browse.actionCopy
         case .save: SaveActionStyle.title
-        case .offline: offlineAction?.title ?? L10n.Browse.actionAvailableOffline
+        case .offline: offlineAction?.title ?? L10n.Browse.actionKeepOffline
         case .favorite: FavoriteToggle(isFavorite: isAllFavorite).title
         case .delete: L10n.Browse.actionDelete
         }
@@ -107,8 +107,7 @@ extension SelectionActionsMenu.Availability {
         private func shortTitle(_ action: SelectionAction) -> String {
             switch action {
             case .shareLink: L10n.CreateShare.sectionShareLink
-            case .save: L10n.Common.save
-            case .offline where offlineAction != .remove: L10n.Tab.offline
+            case .save: L10n.Common.download
             case .favorite where !isAllFavorite: L10n.FileInfo.quickFavorite
             case .getInfo, .rename, .shareKept, .move, .copy, .offline, .favorite, .delete: title(action)
             }

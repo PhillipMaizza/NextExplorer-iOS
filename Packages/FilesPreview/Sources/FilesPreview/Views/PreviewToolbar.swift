@@ -105,7 +105,7 @@ private struct PreviewChrome: ViewModifier {
             } else if let file, file.isVideo {
                 L10n.PreviewToolbar.saveVideo
             } else {
-                L10n.PreviewToolbar.saveToDevice
+                L10n.Browse.actionDownload
             }
         #endif
     }
@@ -162,10 +162,6 @@ private struct PreviewChrome: ViewModifier {
     #if os(iOS)
         @ToolbarContentBuilder
         private var navigationToolbar: some ToolbarContent {
-            ToolbarItem(placement: .topBarLeading) {
-                Button { onClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                    .accessibilityLabelWithTooltip(L10n.PreviewToolbar.close)
-            }
             if !screen.usesPadDesign {
                 ToolbarItem(placement: .principal) {
                     Menu {
@@ -194,6 +190,7 @@ private struct PreviewChrome: ViewModifier {
                         .accessibilityLabel(L10n.Common.loading)
                 }
             }
+            DismissToolbarItem(L10n.PreviewToolbar.close, action: onClose)
             if hasBottomBar {
                 ToolbarItemGroup(placement: .bottomBar) {
                     SystemShareButton(source: shareSource)
@@ -316,8 +313,6 @@ private struct PreviewChrome: ViewModifier {
 
 #if os(iOS)
     private struct PhoneTitle: View {
-        private static let maxWidth: CGFloat = 220
-
         let title: String
         let subtitle: String?
 
@@ -339,7 +334,6 @@ private struct PreviewChrome: ViewModifier {
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
             }
-            .frame(maxWidth: Self.maxWidth)
         }
     }
 

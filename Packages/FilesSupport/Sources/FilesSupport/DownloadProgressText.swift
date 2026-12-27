@@ -40,7 +40,7 @@ public enum DownloadProgressText {
             return L10n.DownloadQueue.bytesOf(bytes(received, locale: locale), bytes(total, locale: locale))
         }
         let amount = (Double(received) / pow(Constants.unitStep, Double(unit))).formatted(
-            .number.precision(.fractionLength(0 ... max(unit - 1, 0))).locale(locale)
+            .number.precision(.fractionLength(max(unit - 1, 0))).locale(locale)
         )
         return L10n.DownloadQueue.bytesOf(amount, bytes(total, locale: locale))
     }

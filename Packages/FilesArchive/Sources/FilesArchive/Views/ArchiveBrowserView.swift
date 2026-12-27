@@ -136,7 +136,7 @@
 
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
-            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button { onDismiss() } label: {
                     IconKit.close.foregroundStyle(Color.primaryDS)
                 }
@@ -170,7 +170,7 @@
                 EmptyGuide(title: L10n.Archive.emptyArchive) {
                     EmptyGuideTile(icon: IconKit.archiveDocument)
                 } detail: {
-                    EmptyView()
+                    GuideBody(L10n.Archive.emptyArchiveHint)
                 }
             } else {
                 switch FileListViewMode(rawValue: viewModeRaw) ?? .list {

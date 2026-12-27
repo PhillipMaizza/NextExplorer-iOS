@@ -7,6 +7,7 @@ import SwiftUI
 
 struct ActivityRecordingPage: View {
     @Bindable var store: StoreOf<ActivityLogFeature>
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ServerSettingsPage(
@@ -42,20 +43,18 @@ struct ActivityRecordingPage: View {
                 isOn: $store.draft.isEnabled.sending(\.enabledChanged)
             )
         }
-        Card(L10n.ActivityLog.retention) {
+        Card(SettingsUnit.days.labelled(L10n.ActivityLog.retention, locale: locale)) {
             VStack(alignment: .leading, spacing: ServerSettingsMetrics.rowSpacing) {
                 DSTextField(
                     L10n.ActivityLog.retention,
                     text: $store.draft.retentionText.sending(\.retentionChanged),
-                    prompt: Text(String(ActivitySettings.defaultRetentionDays))
+                    prompt: Text(String(ActivitySettings.defaultRetentionDays)),
+                    error: store.isRetentionValid ? nil : L10n.ActivityLog.retentionInvalid
                 )
                 .keyboardType(.numberPad)
                 .environment(\.hasOuterFieldLabel, true)
                 Text(L10n.Common.defaultValue(String(ActivitySettings.defaultRetentionDays)))
                     .type(.body3(.regular), style: .tertiary)
-                if !store.isRetentionValid {
-                    DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
-                }
             }
         }
     }

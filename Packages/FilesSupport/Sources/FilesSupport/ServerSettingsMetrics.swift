@@ -3,7 +3,6 @@ import Foundation
 import Localization
 
 public enum ServerSettingsMetrics {
-    public static let maskedPassword = "••••••"
     public static let contentSpacing: CGFloat = .space32
     public static let horizontalPadding: CGFloat = .space16
     public static let rowSpacing: CGFloat = .space8
@@ -19,7 +18,6 @@ public enum ServerSettingsMetrics {
     /// Between the fields of a form card, and the extra gap between a card's toggle and its first field.
     public static let fieldGroupSpacing: CGFloat = .space24
     public static let fieldGroupInset: CGFloat = .space12
-    public static let indicatorSize: CGFloat = .size16
     public static let choiceRowVerticalPadding: CGFloat = .space16
     public static let choiceRowSpacing: CGFloat = .space12
 }

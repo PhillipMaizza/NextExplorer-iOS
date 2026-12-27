@@ -33,10 +33,6 @@ struct VolumeAssignSheet: View {
                 )
 
                 if let sheet {
-                    if let error = sheet.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
-
                     if !sheet.isEditing {
                         VStack(alignment: .leading, spacing: .space4) {
                             DSFieldLabel(L10n.UserDetail.volumeSheetDirectory)
@@ -69,18 +65,25 @@ struct VolumeAssignSheet: View {
             .padding(.vertical, Metrics.volumeSheetSpacing)
         } footer: {
             DSSheetFooter {
-                Button(
-                    (sheet?.isEditing ?? false)
-                        ? L10n.UserDetail.volumeSheetSaveEdit
-                        : L10n.UserDetail.volumeSheetSaveNew
-                ) {
-                    store.send(.volumeSubmitButtonTapped)
+                VStack(spacing: .space12) {
+                    if let error = sheet?.errorMessage {
+                        DSNote(error, kind: .error)
+                    }
+                    Button(
+                        (sheet?.isEditing ?? false)
+                            ? L10n.EditShare.save
+                            : L10n.UserDetail.volumeSheetSaveNew
+                    ) {
+                        store.send(.volumeSubmitButtonTapped)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: sheet?.isSubmitting ?? false))
+                    .disabled(!store.isVolumeSaveEnabled)
                 }
-                .buttonStyle(.ds(.primary, width: .full, isLoading: sheet?.isSubmitting ?? false))
-                .disabled(!(sheet?.isSubmitEnabled ?? false))
             }
         }
-        .dsDiscardGuard(isDirty: store.isSheetDirty)
+        .dsDiscardGuard(isDirty: store.isSheetDirty, canSave: store.isVolumeSaveEnabled) {
+            store.send(.volumeSubmitButtonTapped)
+        }
         .task { store.send(.volumeBrowseRequested(nil)) }
     }
 
@@ -131,9 +134,9 @@ struct VolumeAssignSheet: View {
                     store.send(.volumePathSelected(directory.path))
                 } label: {
                     HStack(spacing: .space8) {
-                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                         rowLabel(directory.name)
                         Spacer(minLength: .space8)
+                        DSSelectionIndicator(isSelected: selectedPath == directory.path, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }
@@ -176,9 +179,9 @@ struct VolumeAssignSheet: View {
                 } label: {
                     let isSelected = selectedPath == listing.current
                     HStack(spacing: .space8) {
-                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                         rowLabel(L10n.UserDetail.directoryPickerUseThis)
                         Spacer(minLength: .space8)
+                        DSSelectionIndicator(isSelected: isSelected, mark: .radio)
                     }
                     .contentShape(Rectangle())
                 }

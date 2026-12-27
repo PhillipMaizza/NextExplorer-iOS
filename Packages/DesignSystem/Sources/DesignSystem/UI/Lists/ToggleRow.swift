@@ -61,7 +61,7 @@ public struct DSToggleRow: View {
         Toggle(isOn: $isOn) {
             label
             #if os(iOS)
-                .largeTextLabels()
+                .rowLabels()
             #elseif os(macOS)
                 // Stretch the label so the switch sits at the trailing edge, as on iOS, and let a
                 // click anywhere on it flip the switch: a Mac switch otherwise only takes clicks on

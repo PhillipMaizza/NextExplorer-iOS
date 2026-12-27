@@ -51,7 +51,6 @@ struct BrowseDeleteToTrashTests {
 
         #expect(message == [
             L10n.Trash.deleteMessage(Constants.retentionDays),
-            L10n.Trash.deleteSomePermanent(1),
             L10n.Trash.reasonOtherDevice,
         ].joined(separator: "\n\n"))
     }

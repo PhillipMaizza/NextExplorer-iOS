@@ -7,7 +7,6 @@ import SwiftUI
 private enum Constants {
     static let sectionSpacing: CGFloat = .space12
     static let progressSpacing: CGFloat = .space8
-    static let failureLineLimit = 3
 }
 
 extension ItemFailureCause {
@@ -124,20 +123,11 @@ struct ShareUploadFailureList: View {
 
     var body: some View {
         if !failures.isEmpty {
-            VStack(alignment: .leading, spacing: .space8) {
-                Text(L10n.ShareUpload.failedItemsHeader).type(.body3(.semibold))
-                LazyVStack(alignment: .leading, spacing: .space4) {
-                    ForEach(failures) { failure in
-                        Text(failure.line)
-                            .type(.body3(.regular), style: .secondary)
-                            .lineLimit(Constants.failureLineLimit)
-                            .truncationMode(.middle)
-                    }
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .dsCard()
-            .accessibilityElement(children: .contain)
+            DSNote(
+                failures.map(\.line).joined(separator: "\n"),
+                kind: .warning,
+                title: L10n.ShareUpload.failedItemsHeader
+            )
         }
     }
 }

@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -96,8 +97,8 @@ struct BrowseMutationFailureTests {
 
         await store.send(.delete(.deleteResponse(.failure(error))))
         await store.receive(\.delete.delegate.failed) {
-            $0.fileActionErrorMessage = error.userMessage
-            $0.toast.raise(.warning(error.userMessage))
+            $0.fileActionErrorMessage = error.message(titled: L10n.Error.deleteFailed)
+            $0.toast.raise(.warning(error.message(titled: L10n.Error.deleteFailed)))
             $0.phase = .loading
         }
         await receiveRefetch(store, listing: [], favorites: favorites)
@@ -122,8 +123,8 @@ struct BrowseMutationFailureTests {
         }
 
         await store.send(.transfer(.transferResponse(.failure(error)))) {
-            $0.transfer.transferErrorMessage = error.userMessage
-            $0.toast.raise(.transferFailed(error.userMessage))
+            $0.transfer.transferErrorMessage = error.message(titled: L10n.Error.transferFailed)
+            $0.toast.raise(.transferFailed(error.message(titled: L10n.Error.transferFailed)))
         }
         await store.receive(\.transfer.delegate.failed) {
             $0.phase = .loading
@@ -140,8 +141,9 @@ struct BrowseMutationFailureTests {
 
         await store.send(.delete(.deleteResponse(.failure(.server(statusCode: 500)))))
         await store.receive(\.delete.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500)
+                .message(titled: L10n.Error.deleteFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).message(titled: L10n.Error.deleteFailed)))
         }
     }
 

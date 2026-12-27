@@ -8,18 +8,6 @@ import NXTFoundation
 import SampleData
 import SwiftUI
 
-private enum Metrics {
-    static let spinnerPageShare: CGFloat = 0.8
-}
-
-struct PageSpinner: View {
-    var body: some View {
-        DSSpinner()
-            .frame(maxWidth: .infinity)
-            .containerRelativeFrame(.vertical) { height, _ in height * Metrics.spinnerPageShare }
-    }
-}
-
 struct AdminOnlyGuide: View {
     let message: String
 
@@ -55,28 +43,30 @@ struct ServerSettingsPage<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        FirstLoadGate(isLoading: isLoadingFirstTime) {
-            scrollingContent
-        }
-        .backgroundGradient(bottomEdge: .faded)
-        .navigationTitle(title)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
-                if let onRefresh {
-                    Button(action: onRefresh) {
-                        IconKit.retry.foregroundStyle(Color.primaryDS)
+        scrollingContent
+            .backgroundGradient(bottomEdge: .faded)
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if let onRefresh, !isUnavailable {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button(action: onRefresh) {
+                            IconKit.retry.foregroundStyle(Color.primaryDS)
+                        }
+                        .disabled(isRefreshing)
+                        .accessibilityLabel(L10n.VersionedFiles.refresh)
                     }
-                    .disabled(isRefreshing)
-                    .accessibilityLabel(L10n.VersionedFiles.refresh)
+                    if #available(iOS 26.0, macOS 26.0, *) {
+                        ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                    }
                 }
-                InfoSheetButton(
-                    title: title,
-                    message: subtitle
-                )
+                if !isUnavailable {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        InfoSheetButton(title: title, message: subtitle)
+                    }
+                }
             }
-        }
-        .onAppear(perform: onAppear)
+            .onAppear(perform: onAppear)
     }
 
     private var scrollingContent: some View {
@@ -89,8 +79,8 @@ struct ServerSettingsPage<Content: View>: View {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(failureMessage)
+                    } actions: {
                         GuideButton(L10n.Common.retry, action: onAppear)
-                            .padding(.top, .space4)
                     }
                 } else {
                     if let errorMessage {
@@ -100,8 +90,15 @@ struct ServerSettingsPage<Content: View>: View {
                             title: errorTitle
                         )
                     }
-                    content
-                        .disabled(isBusy)
+                    if isLoadingFirstTime {
+                        VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                            content
+                        }
+                        .skeletonPage()
+                    } else {
+                        content
+                            .disabled(isBusy)
+                    }
                 }
             }
             .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
@@ -115,73 +112,6 @@ struct RefusedTag: View {
     var body: some View {
         DSChip(text: L10n.ActivityLog.refusedSuffix.localizedCapitalized, tone: .red)
             .fixedSize()
-    }
-}
-
-/// How a choice row shows it is selected: a radio button when exactly one option applies (as in
-/// the sort sheet), a circled check when several can.
-enum ChoiceIndicator {
-    case radio
-    case check
-}
-
-/// A row with its title on the left and a selection indicator on the right, laid out like the sort
-/// sheet's rows.
-struct ChoiceRow: View {
-    let title: String
-    var subtitle: String?
-    var isMonospaced = false
-    let isSelected: Bool
-    var indicator: ChoiceIndicator = .radio
-    var isDisabled = false
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: ServerSettingsMetrics.choiceRowSpacing) {
-                VStack(alignment: .leading, spacing: .space2) {
-                    // A monospaced face reads larger than the proportional one at the same size, so
-                    // paths take the next size down to sit level with the rest of the screen.
-                    Text(title)
-                        .type(
-                            isMonospaced
-                                ? .body3(.regular)
-                                : .body2(.regular),
-                            style: .primaryOnSurface
-                        )
-                        .monospaced(isMonospaced)
-                    if let subtitle {
-                        Text(subtitle).type(.body3(.regular), style: .tertiary)
-                    }
-                }
-                Spacer(minLength: ServerSettingsMetrics.choiceRowSpacing)
-                indicatorView
-            }
-            .padding(.vertical, ServerSettingsMetrics.choiceRowVerticalPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .disabled(isDisabled)
-        .dsDimmed(isDisabled)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-        .animation(DSMotion.stateFade, value: isSelected)
-        .hapticFeedback(.selection, trigger: isSelected)
-    }
-
-    private var indicatorView: some View {
-        ZStack {
-            IconKit.radioUnselected
-                .resizable()
-                .foregroundStyle(Color.fieldBorder)
-                .opacity(isSelected ? 0 : 1)
-            (indicator == .radio ? IconKit.radioSelected : IconKit.checkmarkCircleFill)
-                .resizable()
-                .symbolRenderingMode(.palette)
-                .foregroundStyle(indicator == .radio ? Color.accent : Color.onAccent, Color.accent)
-                .opacity(isSelected ? 1 : 0)
-        }
-        .frame(width: ServerSettingsMetrics.indicatorSize, height: ServerSettingsMetrics.indicatorSize)
     }
 }
 
@@ -219,7 +149,7 @@ struct FlushRows<Content: View>: View {
 }
 
 /// A row that opens a menu of options, for a list too long to show as radio rows. Laid out like
-/// `ChoiceRow`, with the current value on the left and an up down chevron on the right, and meant to
+/// `DSRadioRow`, with the current value on the left and an up down chevron on the right, and meant to
 /// stand alone in its own card.
 struct ChoiceMenuRow<Selection: Hashable, Options: View>: View {
     @Binding var selection: Selection
@@ -258,7 +188,7 @@ struct ChoiceRowList<Item: Hashable>: View {
     var subtitle: (Item) -> String? = { _ in nil }
     var isMonospaced = false
     let isSelected: (Item) -> Bool
-    var indicator: ChoiceIndicator = .radio
+    var mark = DSSelectionIndicator.Mark.radio
     var isDisabled = false
     var edges: FlushEdges = .none
     let onSelect: (Item) -> Void
@@ -269,15 +199,15 @@ struct ChoiceRowList<Item: Hashable>: View {
                 if index > 0 {
                     Divider()
                 }
-                ChoiceRow(
+                DSRadioRow(
                     title: title(item),
                     subtitle: subtitle(item),
+                    mark: mark,
                     isMonospaced: isMonospaced,
                     isSelected: isSelected(item),
-                    indicator: indicator,
-                    isDisabled: isDisabled,
                     action: { onSelect(item) }
                 )
+                .disabled(isDisabled)
             }
         }
     }
@@ -300,25 +230,11 @@ struct ChoiceRowList<Item: Hashable>: View {
 }
 
 #Preview("Choice rows") {
-    VStack(spacing: 0) {
-        ChoiceRow(title: "Original", subtitle: "Keep every version", isSelected: true) {}
-        ChoiceRow(title: "Compressed", isSelected: false, indicator: .check) {}
-        ChoiceRow(title: "Unavailable", isSelected: false, isDisabled: true) {}
-        RefusedTag()
-    }
+    ChoiceRowList(
+        items: ["Original", "Compressed"],
+        title: \.self,
+        isSelected: { $0 == "Original" },
+        onSelect: { _ in }
+    )
     .padding()
-}
-
-struct FirstLoadGate<Content: View>: View {
-    let isLoading: Bool
-    @ViewBuilder let content: Content
-
-    var body: some View {
-        if isLoading {
-            DSSpinner()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            content
-        }
-    }
 }

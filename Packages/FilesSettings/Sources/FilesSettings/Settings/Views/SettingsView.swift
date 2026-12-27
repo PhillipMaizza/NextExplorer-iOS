@@ -37,17 +37,13 @@ public struct SettingsView: View {
 
     /// Top padding for the pinned title, so it lines up with the other tabs. Those carry a
     /// toolbar button that reserves nav bar height; Settings has none, so it pads to match.
-    /// `.size44` aligns on iOS 18 through 25; iOS 26's taller glass nav bar reserves ~10pt more,
-    /// measured against the Downloads tab title. On iPad (the split view detail) there's no such
-    /// reserved nav bar, so the padding is just dead space above the title.
+    /// On iPad (the split view detail) there's no such reserved nav bar, so the padding is just dead
+    /// space above the title.
     private var titleTopPadding: CGFloat {
         if isSplitViewDetail || transferRing != nil {
             return 0
         }
-        if #available(iOS 26.0, macOS 26.0, *) {
-            return .size44 + .space8 + .space2
-        }
-        return .size44
+        return PinnedTitleMetrics.missingToolbar
     }
 
     // Each confirmation sheet is dismiss disabled and only closes through one
@@ -260,6 +256,7 @@ public struct SettingsView: View {
             title: L10n.Settings.removeAllDownloadsTitle,
             message: L10n.Settings.removeAllDownloadsMessage,
             confirmTitle: L10n.Settings.removeAllDownloadsConfirm,
+            dismissTitle: L10n.Dialog.keepDownloads,
             role: .destructive,
             onConfirm: { store.send(.storage(.removeAllDownloadsConfirmed)) },
             onDismiss: { store.send(.storage(.removeAllDownloadsCancelled)) }
@@ -272,6 +269,7 @@ public struct SettingsView: View {
             title: L10n.Settings.clearCacheTitle,
             message: L10n.Settings.clearCacheMessage,
             confirmTitle: L10n.Settings.clearCacheConfirm,
+            dismissTitle: L10n.Dialog.keepCache,
             role: .destructive,
             onConfirm: { store.send(.storage(.clearCacheConfirmed)) },
             onDismiss: { store.send(.storage(.clearCacheCancelled)) }
@@ -283,7 +281,8 @@ public struct SettingsView: View {
             icon: .delete,
             title: L10n.Offline.removeConfirmTitle,
             message: L10n.Offline.removeConfirmMessage,
-            confirmTitle: L10n.Offline.removeConfirm,
+            confirmTitle: L10n.Browse.actionRemoveFromOffline,
+            dismissTitle: L10n.Browse.actionKeepOffline,
             role: .destructive,
             onConfirm: { store.send(.offline(.removeOfflineConfirmed)) },
             onDismiss: { store.send(.offline(.removeOfflineCancelled)) }

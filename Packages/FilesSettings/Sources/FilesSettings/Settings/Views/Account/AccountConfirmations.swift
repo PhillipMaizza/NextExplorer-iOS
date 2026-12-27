@@ -84,8 +84,8 @@ public struct AccountConfirmations: ViewModifier {
     private var removeAccountSheet: DSAlertSheet {
         DSAlertSheet(
             icon: .signOut,
-            title: L10n.Settings.accountSignOutTitle,
-            message: L10n.Settings.accountSignOutMessage(store.account.accountPendingRemoval?.displayName ?? ""),
+            title: L10n.Settings.signOutNamedTitle(store.account.accountPendingRemoval?.displayName ?? ""),
+            message: L10n.Settings.accountSignOutMessage,
             confirmTitle: L10n.Settings.signOutButton,
             dismissTitle: L10n.Dialog.staySignedIn,
             role: .destructive,
@@ -101,7 +101,7 @@ public struct AccountConfirmations: ViewModifier {
             title: L10n.Settings.switchAccountTitle,
             message: L10n.Settings.switchAccountMessage(account?.displayName ?? "", account?.serverHost ?? ""),
             confirmTitle: L10n.Settings.switchAccountButton,
-            dismissTitle: L10n.Common.cancel,
+            dismissTitle: L10n.Dialog.stayOnAccount,
             role: .standard,
             onConfirm: { store.send(.account(.switchAccountConfirmed)) },
             onDismiss: { store.send(.account(.switchAccountCancelled)) }
@@ -109,15 +109,10 @@ public struct AccountConfirmations: ViewModifier {
     }
 
     private var discardSwitchSheet: DSAlertSheet {
-        DSAlertSheet(
-            icon: .warning,
-            title: L10n.EditShare.discardTitle,
-            message: L10n.TextPreview.unsavedMessage,
-            confirmTitle: L10n.EditShare.discard,
-            dismissTitle: L10n.EditShare.keepEditing,
-            role: .destructive,
-            onConfirm: { store.send(.account(.switchDiscardingChangesConfirmed)) },
-            onDismiss: { store.send(.account(.switchDiscardingChangesCancelled)) }
+        .unsavedChanges(
+            canSave: false,
+            onDiscard: { store.send(.account(.switchDiscardingChangesConfirmed)) },
+            onCancel: { store.send(.account(.switchDiscardingChangesCancelled)) }
         )
     }
 

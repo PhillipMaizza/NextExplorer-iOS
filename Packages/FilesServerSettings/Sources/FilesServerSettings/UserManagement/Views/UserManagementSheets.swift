@@ -34,9 +34,6 @@ struct CreateUserSheet: View {
                 )
 
                 if let sheet = store.createSheet {
-                    if let error = sheet.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
                     LabeledField(L10n.UserManagement.createEmailField) {
                         DSTextField(
                             L10n.UserManagement.createEmailField,
@@ -86,14 +83,24 @@ struct CreateUserSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                Button(L10n.UserManagement.createSubmit) {
-                    store.send(.createSubmitButtonTapped)
+                VStack(spacing: .space12) {
+                    if let error = store.createSheet?.errorMessage {
+                        DSNote(error, kind: .error)
+                    }
+                    Button(L10n.UserManagement.createSubmit) {
+                        store.send(.createSubmitButtonTapped)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.createSheet?.isSubmitting ?? false))
+                    .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
                 }
-                .buttonStyle(.ds(.primary, width: .full, isLoading: store.createSheet?.isSubmitting ?? false))
-                .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
         }
-        .dsDiscardGuard(isDirty: store.createSheet?.isDirty == true)
+        .dsDiscardGuard(
+            isDirty: store.createSheet?.isDirty == true,
+            canSave: store.createSheet?.isSubmitEnabled == true
+        ) {
+            store.send(.createSubmitButtonTapped)
+        }
         .onAppear { field = .email }
     }
 }
@@ -123,9 +130,6 @@ struct SetPasswordSheet: View {
                 )
 
                 if let sheet = store.passwordSheet {
-                    if let error = sheet.errorMessage {
-                        DSNote(error, kind: .error)
-                    }
                     LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
                             L10n.UserManagement.setPasswordNewField,
@@ -147,18 +151,28 @@ struct SetPasswordSheet: View {
             .padding(.vertical, Metrics.sheetContentSpacing)
         } footer: {
             DSSheetFooter {
-                Button(
-                    (store.passwordSheet?.hasExistingPassword ?? false)
-                        ? L10n.UserManagement.setPasswordResetTitle
-                        : L10n.UserManagement.setPasswordSetTitle
-                ) {
-                    store.send(.passwordSubmitButtonTapped)
+                VStack(spacing: .space12) {
+                    if let error = store.passwordSheet?.errorMessage {
+                        DSNote(error, kind: .error)
+                    }
+                    Button(
+                        (store.passwordSheet?.hasExistingPassword ?? false)
+                            ? L10n.UserManagement.setPasswordResetTitle
+                            : L10n.UserManagement.setPasswordSetTitle
+                    ) {
+                        store.send(.passwordSubmitButtonTapped)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full, isLoading: store.passwordSheet?.isSubmitting ?? false))
+                    .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
                 }
-                .buttonStyle(.ds(.primary, width: .full, isLoading: store.passwordSheet?.isSubmitting ?? false))
-                .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }
         }
-        .dsDiscardGuard(isDirty: store.passwordSheet?.password.isEmpty == false)
+        .dsDiscardGuard(
+            isDirty: store.passwordSheet?.password.isEmpty == false,
+            canSave: store.passwordSheet?.isSubmitEnabled == true
+        ) {
+            store.send(.passwordSubmitButtonTapped)
+        }
         .onAppear { isFieldFocused = true }
     }
 }

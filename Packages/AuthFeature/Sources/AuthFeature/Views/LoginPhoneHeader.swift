@@ -55,11 +55,11 @@
             if page == .server {
                 if onClose != nil {
                     HStack(spacing: .space12) {
-                        closeButton
                         Text(L10n.Settings.addAccount)
                             .type(.body1(.semibold), style: .custom(.onAccent))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        closeButton
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
                 serverRow
@@ -88,7 +88,9 @@
 
         private var serverRow: some View {
             HStack(spacing: .space12) {
-                leadingButton
+                if !isFirstPage {
+                    backButton
+                }
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(branding?.appName ?? host)
                         .type(.body1(.semibold), style: .custom(.onAccent))
@@ -103,29 +105,25 @@
                 .accessibilityElement(children: .combine)
             }
             .padding(.trailing, .size40 + .space12)
-            .overlay(alignment: .trailing) {
-                if !isAddingToKnownServer || page != .credentials {
-                    closeButton
-                }
-            }
+            .overlay(alignment: .trailing) { closeButton }
         }
 
         @ViewBuilder
         private var closeButton: some View {
             if let onClose {
                 bandButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                    .keyboardShortcut(isFirstPage ? .cancelAction : nil)
             }
         }
 
-        private var leadingButton: some View {
-            let closes = onClose != nil && isAddingToKnownServer && page == .credentials
-            return bandButton(
-                closes ? IconKit.close : IconKit.back,
-                label: closes ? L10n.Common.close : L10n.Common.back,
-                action: closes ? (onClose ?? onBack) : onBack
-            )
-            .accessibilityIdentifier(closes ? "" : AccessibilityIdentifiers.Login.backButton)
-            .keyboardShortcut(.cancelAction)
+        private var isFirstPage: Bool {
+            isAddingToKnownServer && page == .credentials
+        }
+
+        private var backButton: some View {
+            bandButton(IconKit.back, label: L10n.Common.back, action: onBack)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Login.backButton)
+                .keyboardShortcut(.cancelAction)
         }
 
         private func bandButton(_ icon: Image, label: String, action: @escaping () -> Void) -> some View {

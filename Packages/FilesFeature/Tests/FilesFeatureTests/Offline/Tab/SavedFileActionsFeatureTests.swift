@@ -39,12 +39,8 @@ struct SavedFileActionsFeatureTests {
 
     nonisolated static let storeFailures = [
         FailureCase(
-            error: CocoaError(.fileWriteFileExists),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorNameExists)
-        ),
-        FailureCase(
             error: CocoaError(.fileWriteInvalidFileName),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorInvalidName)
+            expected: .serverMessage(statusCode: 0, message: L10n.Browse.nameErrorSeparators)
         ),
         FailureCase(
             error: CocoaError(.fileNoSuchFile),
@@ -147,7 +143,7 @@ struct SavedFileActionsFeatureTests {
         }
 
         await store.send(.deleteConfirmed) { $0.deleteConfirmationItem = nil }
-        await store.receive(.delegate(.failed(testCase.expected.userMessage)))
+        await store.receive(.delegate(.failed(testCase.expected.message(titled: L10n.Error.deleteFailed))))
     }
 
     // MARK: rename
@@ -211,6 +207,20 @@ struct SavedFileActionsFeatureTests {
         let store = TestStore(initialState: state(renaming: item)) { SavedFileActionsFeature() }
 
         await store.send(.renameConfirmed("  \(item.fileName) ")) { $0.renameItem = nil }
+    }
+
+    @Test
+    func aTakenNameIsNamedInThePrompt() async {
+        let store = TestStore(initialState: state(renaming: download())) {
+            SavedFileActionsFeature()
+        } withDependencies: {
+            $0.localDownloadStore.rename = { _, _ in throw CocoaError(.fileWriteFileExists) }
+        }
+
+        await store.send(.renameConfirmed(TestFile.newPDF))
+        await store.receive(\.renameResponse.failure) {
+            $0.renameError = L10n.Browse.transferConflictMessageOne(TestFile.newPDF)
+        }
     }
 
     @Test

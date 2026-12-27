@@ -138,8 +138,9 @@ struct BrowseLoadingTests {
         }
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .loaded
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403)
+                .message(titled: L10n.Error.refreshFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).message(titled: L10n.Error.refreshFailed)))
         }
         await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))

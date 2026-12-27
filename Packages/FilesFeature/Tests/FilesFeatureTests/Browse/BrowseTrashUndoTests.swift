@@ -128,8 +128,8 @@ struct BrowseTrashUndoTests {
         await store.undo(holding: answers)
         await store.receive(\.undoResponse.failure) {
             $0.isPerformingFileAction = false
-            $0.fileActionErrorMessage = L10n.Trash.failureBlocked
-            $0.toast.raise(.warning(L10n.Trash.failureBlocked))
+            $0.fileActionErrorMessage = "\(L10n.Error.undoFailed)\n\(L10n.Trash.failureBlocked)"
+            $0.toast.raise(.warning("\(L10n.Error.undoFailed)\n\(L10n.Trash.failureBlocked)"))
         }
         await store.receive(.delegate(.directoryContentsChanged))
         #expect(store.state.redoStack.isEmpty)

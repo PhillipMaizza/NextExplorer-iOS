@@ -23,7 +23,7 @@ struct BrowseFilterChipRow: View {
                     onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
                 )
             }
-        } else if !store.availableFolderCategories.isEmpty, isRegularLayout || store.isFolderFilterUsable {
+        } else if !store.availableFolderCategories.isEmpty {
             SearchFilterChips(
                 availableCategories: store.availableFolderCategories,
                 selectedCategories: store.selectedFolderCategories,

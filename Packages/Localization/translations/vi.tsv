@@ -17,7 +17,6 @@ common.copied	Đã sao chép
 common.download	Tải xuống
 common.sort	Sắp xếp
 common.select	Chọn
-common.deselect	Bỏ chọn
 common.search	Tìm kiếm
 common.password	Mật khẩu
 common.never	Không bao giờ
@@ -57,9 +56,7 @@ thumbnailSize.medium	Vừa
 thumbnailSize.large	Lớn
 grid.sectionFolders	Thư mục
 grid.sectionFiles	Tệp
-grid.settingsTitle	Lưới
 grid.settingsButton	Cài đặt lưới
-grid.sizeTitle	Kích thước
 dateFormat.automatic	Tự động
 browse.navigationTitle	Duyệt
 browse.scopeThisFolder	Thư mục này
@@ -179,11 +176,8 @@ favorites.reorderFailed	Không thể lưu thứ tự mới.
 favorites.removeConfirm#other	Xóa %lld mục yêu thích?
 favorites.removeMessage	Thao tác này chỉ xóa chúng khỏi Yêu thích.
 favorites.removeFailedCount#other	Không thể xóa %lld mục yêu thích
-favorites.unfavorite	Bỏ yêu thích
 favorites.removeFailedNamed	Không thể xóa “%@” khỏi mục yêu thích
 favorites.iconPosition	Biểu tượng %lld/%lld
-downloads.errorNameExists	Đã có tệp với tên đó.
-downloads.errorInvalidName	Tên đó không được phép.
 downloads.errorMissing	Không còn tìm thấy tệp đó.
 downloads.errorGeneric	Không thể hoàn tất thao tác đó.
 downloads.shareNamed	Chia sẻ %@
@@ -243,7 +237,6 @@ shared.filterAll	Tất cả
 shared.filterAnyone	Bất kỳ ai
 shared.daysLeft#other	Còn %lld ngày
 shared.itemCount#other	%lld mục
-shared.pathStep	%1$@ › %2$@
 common.on	Bật
 common.off	Tắt
 common.none	Không có
@@ -318,6 +311,8 @@ shared.copiedFolderZip	Đã sao chép liên kết ZIP của thư mục
 shared.copiedDirectFile	Đã sao chép liên kết trực tiếp của tệp
 shared.filteredByPeople#other	Đã lọc theo %lld người
 shared.deleteNamedTitle	Xóa “%@”?
+shared.linksExpired	Liên kết đã hết hạn: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	Tạo liên kết chia sẻ
 createShare.titleCreated	Đã tạo chia sẻ
 createShare.sectionLabel	Nhãn
@@ -325,7 +320,6 @@ createShare.sectionWhoCanAccess	Ai có thể truy cập
 createShare.addPeople	Thêm người
 createShare.sectionShareLink	Liên kết chia sẻ
 createShare.togglePasswordProtect	Bảo vệ bằng mật khẩu
-createShare.toggleSetExpiration	Đặt ngày hết hạn
 createShare.fieldExpires	Hết hạn
 createShare.submit	Tạo liên kết chia sẻ
 createShare.loadingUsers	Đang tải người dùng…
@@ -366,7 +360,6 @@ editShare.custom	Tùy chỉnh
 editShare.neverFooter	Liên kết hoạt động cho đến khi bạn xóa.
 editShare.usersHint	Chỉ những người bạn chọn, sau khi đăng nhập.
 editShare.discardTitle	Bỏ thay đổi?
-editShare.discardMessage	Các chỉnh sửa liên kết này chưa được lưu.
 editShare.discard	Bỏ
 editShare.keepEditing	Tiếp tục sửa
 thumbnailSettings.navigationTitle	Ảnh thu nhỏ
@@ -377,19 +370,19 @@ thumbnailSettings.quality	Chất lượng
 thumbnailSettings.qualityHelp	Cao hơn trông đẹp hơn nhưng tốn nhiều dung lượng hơn.
 thumbnailSettings.maxDimension	Kích thước tối đa
 thumbnailSettings.maxDimensionHelp	Cạnh dài nhất của ảnh thu nhỏ được tạo, tính bằng pixel.
-thumbnailSettings.concurrency	Đồng thời
+thumbnailSettings.concurrency	Số hình thu nhỏ cùng lúc
 thumbnailSettings.concurrencyHelp	Số ảnh thu nhỏ máy chủ tạo cùng lúc.
 thumbnailSettings.unavailable	Cài đặt ảnh thu nhỏ chỉ dành cho quản trị viên.
 thumbnailSettings.saveButton	Lưu thay đổi
 uploadSettings.navigationTitle	Tải lên
 uploadSettings.subtitle	Cấu hình cách tệp được gửi đến máy chủ.
-uploadSettings.chunkedEnable	Bật tải lên theo từng phần
-uploadSettings.chunkedEnableHelp	Dùng TUS để gửi tệp lớn qua nhiều yêu cầu nhỏ hơn.
-uploadSettings.chunkSize	Kích thước phần
-uploadSettings.chunkSizeHelp	Kích thước tối đa của mỗi yêu cầu tải lên. Hãy giữ dưới giới hạn của reverse proxy. Phần nhỏ hơn cho tiến trình mượt hơn.
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	Tự động chuyển sang theo từng phần
-uploadSettings.autoFallbackHelp	Nếu tải lên trực tiếp thất bại vì reverse proxy từ chối kích thước nội dung, tự động chuyển sang tải lên theo từng phần.
+uploadSettings.chunkedEnable	Gửi tệp lớn theo từng phần
+uploadSettings.chunkedEnableHelp	Tệp lớn được gửi bằng nhiều yêu cầu nhỏ hơn (TUS).
+uploadSettings.chunkSize	Kích thước mỗi phần
+uploadSettings.chunkSizeHelp	Kích thước lớn nhất của một phần. Hãy giữ dưới giới hạn proxy của bạn. Phần nhỏ hơn cho tiến độ mượt hơn.
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	Chuyển sang từng phần khi cần
+uploadSettings.autoFallbackHelp	Nếu proxy phía trước máy chủ từ chối tệp vì kích thước, ứng dụng sẽ gửi lại theo từng phần.
 uploadSettings.unavailable	Cài đặt tải lên chỉ dành cho quản trị viên.
 uploadSettings.saveButton	Lưu thay đổi
 ffmpegSettings.subtitle	Chọn các tệp thực thi FFmpeg và FFprobe dùng cho bản xem trước và siêu dữ liệu phương tiện.
@@ -438,19 +431,19 @@ activityLog.enabledHelp	Đăng nhập, tải xuống, tải lên, xóa, khôi ph
 activityLog.recordingOn	Đang ghi
 activityLog.recordingOff	Đã tắt ghi
 activityLog.keptFor	Lưu trong %@
-activityLog.retention	Giữ trong (ngày)
+activityLog.retention	Giữ trong
 activityLog.retentionInvalid	Từ 1 đến 3650 ngày.
 activityLog.saveButton	Lưu thay đổi
 activityLog.off	Nhật ký đang tắt nên không có gì được ghi lại.
 activityLog.none	Chưa ghi lại gì
 activityLog.noMatches	Không có gì khớp với các bộ lọc này.
-activityLog.filterAction	Loại
-activityLog.anyAction	Mọi loại
+activityLog.filterAction	Hoạt động
+activityLog.anyAction	Mọi hoạt động
 activityLog.filterOutcome	Kết quả
 activityLog.anyOutcome	Mọi kết quả
 activityLog.outcomeOk	Thành công
 activityLog.outcomeRefused	Bị từ chối
-activityLog.searchPlaceholder	Tên hoặc đường dẫn
+activityLog.searchPlaceholder	Tìm hoạt động
 activityLog.refresh	Làm mới
 activityLog.clear	Xóa sạch nhật ký
 activityLog.clearTitle	Xóa sạch nhật ký?
@@ -479,16 +472,16 @@ activityLog.action.fileDelete	Chuyển vào thùng rác
 activityLog.action.fileRestore	Đã khôi phục
 activityLog.action.filePurge	Đã xóa vĩnh viễn
 activityLog.action.versionsPurge	Đã xóa các phiên bản
-trashSettings.navigationTitle	Thùng rác và phiên bản
+trashSettings.navigationTitle	Quy tắc thùng rác và phiên bản
 trashSettings.subtitle	Các mục đã xóa và phiên bản trước của tệp được giữ trong một vùng dành riêng trên volume của chúng, và bị loại bỏ sau thời gian lưu giữ hoặc khi cần vùng đó.
 trashSettings.trashHeader	Thùng rác
 trashSettings.enabled	Chuyển các mục đã xóa vào thùng rác
 trashSettings.enabledHelp	Khi tắt, việc xóa sẽ loại bỏ mục vĩnh viễn. Các mục đã có trong thùng rác vẫn hết hạn.
-trashSettings.retention	Thời gian lưu giữ (ngày)
+trashSettings.retention	Thời gian lưu giữ
 trashSettings.retentionHelp	Từ 1 đến 3650 ngày.
-trashSettings.maxPercent	Phần của mỗi volume (%)
+trashSettings.maxPercent	Phần của mỗi volume
 trashSettings.maxPercentHelp	Mức tối đa thùng rác được chiếm trên một volume, từ 1 đến 90%.
-trashSettings.maxSize	Giới hạn dung lượng mỗi volume (GiB)
+trashSettings.maxSize	Giới hạn dung lượng mỗi volume
 trashSettings.maxSizeHelp	Tùy chọn. Áp dụng giá trị nhỏ hơn giữa phần và giới hạn.
 trashSettings.maxSizeNone	Không giới hạn
 trashSettings.trashInvalid	Hãy kiểm tra các giá trị: thời gian lưu giữ từ 1 đến 3650 ngày, phần từ 1 đến 90%, dung lượng dương hoặc để trống.
@@ -496,12 +489,12 @@ trashSettings.versionsHeader	Phiên bản tệp
 trashSettings.versionsSubtitle	Mỗi lần lưu giữ lại nội dung bị thay thế, không sao chép, trong cùng vùng dành riêng với thùng rác. Các phiên bản cũ được thưa dần theo thời gian.
 trashSettings.versionsEnabled	Giữ các phiên bản trước của tệp
 trashSettings.versionsEnabledHelp	Độc lập với thùng rác. Khi tắt, việc lưu không giữ thêm gì mới; các phiên bản hiện có vẫn còn đến khi hết hạn hoặc bị xóa.
-trashSettings.keepAllHours	Giữ mọi phiên bản (giờ)
-trashSettings.hourlyDays	Sau đó mỗi giờ một bản (ngày)
-trashSettings.dailyDays	Sau đó mỗi ngày một bản (ngày)
+trashSettings.keepAllHours	Giữ mọi phiên bản
+trashSettings.hourlyDays	Sau đó mỗi giờ một bản
+trashSettings.dailyDays	Sau đó mỗi ngày một bản
 trashSettings.maxPerFile	Tối đa số phiên bản mỗi tệp
 trashSettings.maxPerFileSummary	Tối đa số phiên bản mỗi tệp: %lld
-trashSettings.checkpointMinutes	Điểm kiểm tra Office (phút)
+trashSettings.checkpointMinutes	Thời gian giữa các phiên bản trong Office
 trashSettings.tiersHelp	Sau các mức này, mỗi tuần giữ một phiên bản. Một phiên chỉnh sửa Office để lại một phiên bản, cộng một điểm kiểm tra với tần suất tối đa như vậy. Các phiên bản được ghim không bị thưa dần và không tính vào giới hạn mỗi tệp.
 trashSettings.versionsInvalid	Hãy kiểm tra các giá trị: 1 đến 720 giờ, 1 đến 365 ngày mỗi giờ, 1 đến 3650 ngày mỗi ngày, 1 đến 1000 phiên bản mỗi tệp, điểm kiểm tra từ 1 đến 1440 phút.
 trashSettings.sharedSpace	Phiên bản và thùng rác dùng chung vùng dành riêng của mỗi volume. Khi thiếu chỗ, phiên bản cũ đi trước, rồi đến mục thùng rác, rồi phiên bản mới nhất của mỗi tệp, và cuối cùng là các phiên bản được ghim.
@@ -529,7 +522,7 @@ trashSettings.runMaintenance	Chạy bảo trì ngay
 trashSettings.verifyOk	Thùng rác của mọi volume đều nhất quán.
 trashSettings.verifyIssues	Số vấn đề tìm thấy: %lld
 trashSettings.zoneProblems	Số vấn đề: %lld
-trashSettings.journalHeader	Nhật ký sự kiện
+trashSettings.journalHeader	Lịch sử
 trashSettings.eventEvicted	“%@” bị loại bỏ trước khi hết thời gian lưu giữ để giải phóng dung lượng
 trashSettings.eventAdopted	“%@” đã được khôi phục sau một gián đoạn
 trashSettings.eventLost	“%@” bị thiếu nội dung
@@ -541,10 +534,10 @@ trashSettings.eventVersionFailed	Không thể loại bỏ một phiên bản
 trashSettings.eventVersionLost	Một phiên bản bị thiếu nội dung
 trashSettings.eventVersionTooLarge	“%@” lớn hơn toàn bộ dung lượng: nội dung bị nó thay thế không được giữ lại
 trashSettings.eventVersionsBreaker	Quá nhiều phiên bản bị thiếu cùng lúc: không có gì bị thay đổi
-versionedFiles.navigationTitle	Phiên bản tệp
+versionedFiles.navigationTitle	Phiên bản đã lưu
 versionedFiles.subtitle	Mọi tệp có lịch sử, ở bất cứ đâu. Hiển thị đường dẫn từ mọi không gian, kể cả thư mục cá nhân, nên chỉ dành cho quản trị viên.
 versionedFiles.summary	Tệp: %1$lld · Phiên bản: %2$lld · %3$@
-versionedFiles.searchPlaceholder	Tên hoặc đường dẫn
+versionedFiles.searchPlaceholder	Tìm phiên bản
 versionedFiles.zone	Volume
 versionedFiles.anyZone	Mọi volume
 versionedFiles.stateHeader	Trạng thái
@@ -552,7 +545,6 @@ versionedFiles.anyState	Mọi trạng thái
 versionedFiles.stateLive	Tệp vẫn còn
 versionedFiles.stateTrashed	Trong thùng rác
 versionedFiles.stateOrphaned	Tệp đã mất
-versionedFiles.sortHeader	Sắp xếp theo
 versionedFiles.sortBytes	Dung lượng đã dùng
 versionedFiles.sortVersions	Số phiên bản
 versionedFiles.sortNewest	Mới nhất
@@ -563,8 +555,6 @@ versionedFiles.zoneUnknown	Volume không xác định
 versionedFiles.zoneKindPersonal	Thư mục cá nhân của %@
 versionedFiles.zoneKindUserVolume	Volume được gán %@
 versionedFiles.rowSummary	Phiên bản: %1$lld · %2$@
-versionedFiles.newest	Mới nhất: %@
-versionedFiles.versionPinned	Đã ghim
 versionedFiles.versionUnavailable	Không khả dụng
 versionedFiles.versionBy	Bởi %@
 versionedFiles.deleteSelectedNone	Xóa mục đã chọn
@@ -577,7 +567,7 @@ versionedFiles.previous	Trước
 versionedFiles.next	Tiếp
 versionedFiles.pageRange	%1$lld đến %2$lld trong %3$lld
 accessRules.navigationTitle	Quy tắc truy cập thư mục
-accessRules.subtitle	Ghi đè quyền đọc và ghi cho các đường dẫn cụ thể.
+accessRules.subtitle	Quy tắc thay đổi những gì có thể làm trong một thư mục. Chỉ đọc ngăn thay đổi. Ẩn sẽ gỡ thư mục khỏi danh sách.
 accessRules.addRule	Thêm quy tắc
 accessRules.errorPath	“%@” không phải là đường dẫn của một thư mục trong volume.
 accessRules.empty	Chưa cấu hình quy tắc truy cập nào
@@ -597,6 +587,7 @@ accessRules.removeRule	Xóa quy tắc
 accessRules.newRule	Quy tắc mới
 accessRules.unavailable	Quy tắc truy cập chỉ dành cho quản trị viên.
 accessRules.saveButton	Lưu thay đổi
+accessRules.editRule	Sửa quy tắc
 settings.changesSaved	Đã lưu thay đổi
 settings.rowThumbnails	Ảnh thu nhỏ
 settings.rowAccessRules	Quy tắc truy cập thư mục
@@ -607,7 +598,6 @@ settings.sectionDisplay	Hiển thị
 settings.sectionStorage	Lưu trữ
 settings.sectionServerStorage	Trên máy chủ
 settings.serverStorageUsed	Đã dùng %1$@ trong %2$@
-settings.sectionLicenses	Giấy phép
 settings.sectionLegal	Pháp lý
 settings.sectionAdmin	Quản trị
 settings.adminGroupAccess	Truy cập và khôi phục
@@ -627,7 +617,7 @@ settings.toggleKeepClipboard	Giữ các mục sau khi dán
 settings.toggleKeepClipboardSubtitle	Các mục đã sao chép vẫn sẵn sàng để dán vào thư mục khác. Các mục đã di chuyển luôn bị xóa.
 settings.rowDateFormat	Định dạng ngày
 settings.rowLanguage	Ngôn ngữ
-settings.rowThumbnailSize	Kích thước ảnh thu nhỏ
+settings.rowThumbnailSize	Kích thước lưới
 settings.rowRemoveAllDownloads	Xóa tất cả tệp đã tải xuống
 settings.rowClearCache	Xóa bộ nhớ đệm
 settings.rowOpenSourceLicenses	Giấy phép mã nguồn mở
@@ -637,7 +627,7 @@ settings.rowUserManagement	Quản lý người dùng
 settings.rowChangePassword	Đổi mật khẩu
 settings.rowAddPassword	Thêm mật khẩu
 settings.rowServer	Máy chủ
-settings.rowBranding	Thương hiệu
+settings.rowBranding	Tên và logo
 settings.storageFootnote	Những mục này chỉ ảnh hưởng đến thiết bị này. Không có gì trên máy chủ bị xóa.
 settings.storageFootnoteMac	Xóa bộ nhớ đệm chỉ ảnh hưởng đến Mac này; không có gì trên máy chủ bị thay đổi.
 settings.removeAllDownloadsTitle	Xóa tất cả tệp đã tải xuống?
@@ -654,8 +644,7 @@ settings.signingOut	Đang đăng xuất…
 settings.sectionAccounts	Tài khoản
 settings.addAccount	Thêm tài khoản
 settings.accountSignOut	Đăng xuất
-settings.accountSignOutTitle	Đăng xuất?
-settings.accountSignOutMessage	Đăng xuất %@? Tệp ngoại tuyến và mục tải xuống của tài khoản này sẽ bị xóa khỏi thiết bị này. Các tệp trên máy chủ vẫn còn.
+settings.accountSignOutMessage	Tệp ngoại tuyến và mục tải xuống của tài khoản này sẽ bị xóa khỏi thiết bị này. Các tệp trên máy chủ vẫn còn.
 settings.accountChangeFailed	Không thể thay đổi tài khoản của bạn lúc này. Vui lòng thử lại.
 settings.signOutFailed	Không thể đăng xuất lúc này. Vui lòng thử lại.
 settings.switchFailed	Không thể chuyển tài khoản lúc này. Vui lòng thử lại.
@@ -678,6 +667,7 @@ serverDetails.updateButton	Lưu thay đổi
 serverDetails.logoErrorTooLarge	Ảnh đó quá lớn. Hãy chọn ảnh dưới 2 MB.
 serverDetails.cameraDeniedTitle	Truy cập camera đang tắt
 serverDetails.cameraDeniedMessage	Bật quyền truy cập camera trong Cài đặt để chụp ảnh.
+serverDetails.nameHelp	Hiển thị ở đầu ứng dụng web và trên trang đăng nhập. Mọi người đều thấy thay đổi này.
 licenses.navigationTitle	Giấy phép mã nguồn mở
 fileInfo.navigationTitleFolder	Thư mục
 fileInfo.rowKind	Loại
@@ -707,7 +697,6 @@ permissions.titleFor	Quyền của “%@”
 permissions.sectionMode	Chế độ
 permissions.numericLabel	Dạng số
 permissions.applyToEnclosed	Áp dụng cho các mục bên trong
-permissions.apply	Áp dụng
 permissions.fieldOwner	Chủ sở hữu
 permissions.fieldGroup	Nhóm
 permissions.ownershipNote	Đổi quyền sở hữu thường cần quyền root hoặc quản trị trên máy chủ.
@@ -730,6 +719,7 @@ archive.entryTooLarge	Mục này quá lớn để mở.
 archive.passwordProtected	Tệp nén này được bảo vệ bằng mật khẩu.
 archive.tooManyEntries	Tệp nén này chứa quá nhiều mục để mở.
 archive.entryEncrypted	Tệp này đã được mã hóa và không thể xem trước.
+archive.emptyArchiveHint	Không có gì bên trong để mở hoặc giải nén.
 gallery.loadFailed	Không thể tải ảnh này.
 gallery.passwordProtected	Tài liệu này được bảo vệ bằng mật khẩu
 gallery.passwordInvalid	Mật khẩu không đúng.
@@ -738,7 +728,6 @@ gallery.decodeFailed	Tệp có thể bị hỏng hoặc ở định dạng mà m
 gallery.checkConnection	Kiểm tra kết nối rồi thử lại.
 textPreview.saved	Đã lưu
 textPreview.loadFailed	Không thể tải tệp này. Hãy kiểm tra kết nối và thử lại.
-textPreview.unsavedTitle	Lưu thay đổi cho “%@”?
 textPreview.unsavedMessage	Các thay đổi sẽ mất nếu bạn không lưu.
 textPreview.dontSave	Không lưu
 userManagement.navigationTitle	Quản lý người dùng
@@ -748,7 +737,7 @@ userManagement.badgeAdmin	Quản trị viên
 userManagement.emptyList	Chưa có người dùng nào.
 userManagement.clearSearch	Xóa tìm kiếm
 userManagement.noSearchMatches	Không có người dùng nào khớp với “%@”.
-userManagement.sortType	Loại
+userManagement.sortType	Vai trò
 userManagement.sortName	Tên
 userManagement.sortEmail	Email
 userManagement.tabProfile	Hồ sơ
@@ -762,7 +751,7 @@ userManagement.createPasswordPlaceholder	Ít nhất %lld ký tự
 userManagement.createGrantAdminToggle	Đặt làm quản trị viên
 userManagement.createGrantAdminSubtitle	Toàn quyền kiểm soát tệp, chia sẻ và người dùng. Không thể hạ quyền quản trị viên từ ứng dụng.
 userManagement.createSubmit	Tạo người dùng
-userManagement.setPasswordNavigationTitle	Mật khẩu
+userManagement.setPasswordNavigationTitle	Đặt lại mật khẩu
 userManagement.setPasswordNewField	Mật khẩu mới
 userManagement.setPasswordPlaceholder	Ít nhất %lld ký tự
 userManagement.setPasswordResetTitle	Đặt lại mật khẩu
@@ -785,7 +774,7 @@ userManagement.errorUsernameRequired	Cần có tên người dùng.
 userManagement.errorUsernameTaken	Tên người dùng này đã được sử dụng.
 userManagement.errorEmailTaken	Email này đã được sử dụng.
 userManagement.errorPasswordTooShort	Hãy dùng ít nhất %lld ký tự.
-userDetail.fallbackName	Người dùng
+userManagement.emptyListHint	Tạo người dùng để cho ai đó quyền truy cập máy chủ này.
 userDetail.sectionGeneralInfo	Thông tin chung
 userDetail.sectionRoles	Vai trò và quyền
 userDetail.sectionLocalPassword	Mật khẩu cục bộ
@@ -846,7 +835,6 @@ userDetail.volumeSheetLabelField	Nhãn
 userDetail.volumeSheetLabelPlaceholder	Nhãn volume
 userDetail.volumeSheetAccessMode	Chế độ truy cập
 userDetail.volumeSheetDirectory	Thư mục
-userDetail.volumeSheetSaveEdit	Lưu volume
 userDetail.volumeSheetSaveNew	Gán volume
 userDetail.volumeSheetTitleEdit	Sửa volume
 userDetail.volumeSheetTitleNew	Gán volume
@@ -864,7 +852,7 @@ previewToolbar.download	Tải xuống
 previewToolbar.delete	Xóa
 previewToolbar.share	Chia sẻ
 previewToolbar.rename	Đổi tên
-login.serverQuestion	Phiên bản NextExplorer của bạn ở đâu?
+login.serverQuestion	Địa chỉ máy chủ của bạn là gì?
 login.otherServerQuestion	Máy chủ kia ở đâu?
 login.checkingServer	Đang kiểm tra máy chủ
 login.serverInfoAccessibility	Về việc kết nối với máy chủ
@@ -998,7 +986,7 @@ apiTokens.renameSave	Lưu
 apiTokens.revokeTitle	Thu hồi token?
 apiTokens.revokeMessage	Mọi thứ đang dùng “%@” sẽ ngừng hoạt động ngay. Không thể hoàn tác.
 apiTokens.revokeConfirm	Thu hồi
-login.portHint	Thêm một cổng (ví dụ :3000). Hầu hết máy chủ homelab không lắng nghe ở cổng 80 thông thường.
+login.portHint	Thêm cổng, ví dụ :3000. Nhiều máy chủ tại nhà không dùng cổng tiêu chuẩn.
 login.errorInvalidServer	Hãy nhập địa chỉ máy chủ hợp lệ.
 login.errorInvalidCredentials	Tên người dùng hoặc mật khẩu không đúng.
 login.errorSessionExpired	Phiên của bạn đã hết hạn. Vui lòng đăng nhập lại.
@@ -1030,7 +1018,7 @@ browse.nameErrorSeparators	Tên không được chứa / hoặc \.
 browse.searchMatchLineLabel	Dòng %lld
 browse.searchTooShort	Nhập ít nhất %lld ký tự để tìm trong thư mục con.
 browse.searchStoppedEarly	Tìm kiếm đã dừng ở giới hạn thời gian. Đây là các kết quả tìm được cho đến nay.
-browse.searchFirstOnly	%lld kết quả đầu tiên. Hãy thu hẹp tìm kiếm để xem thêm.
+browse.searchFirstOnly	Đang hiển thị %lld kết quả đầu tiên.
 browse.searchShowMore	Xem thêm
 browse.searchMatchedByName	Tên
 browse.searchMatchedByContent	Nội dung
@@ -1069,7 +1057,6 @@ offline.available	%@ có sẵn ngoại tuyến
 offline.removeRow	Xóa tệp ngoại tuyến
 offline.removeConfirmTitle	Xóa tệp ngoại tuyến?
 offline.removeConfirmMessage	Thao tác này xóa các tệp đã lưu để dùng ngoại tuyến trên thiết bị này. Các tệp của bạn trên máy chủ không bị ảnh hưởng.
-offline.removeConfirm	Xóa
 offline.preparing	Đang chuẩn bị…
 offline.downloadingName	Đang tải xuống %@
 offline.progressCount	%lld trong %lld tệp
@@ -1229,13 +1216,12 @@ media.audioTrack	Rãnh âm thanh
 media.subtitles	Phụ đề
 media.tracks	Âm thanh và phụ đề
 clientCertificate.title	Chứng chỉ máy khách
-clientCertificate.intro	Một số máy chủ chỉ cho phép các thiết bị xuất trình chứng chỉ máy khách (mTLS). Hãy chọn tệp .p12 hoặc .pfx bạn được cấp cho máy chủ này.
+clientCertificate.intro	Một số máy chủ chỉ cho phép các thiết bị xuất trình chứng chỉ máy khách. Hãy chọn tệp .p12 hoặc .pfx bạn được cấp cho máy chủ này.
 clientCertificate.serverLabel	Máy chủ
 clientCertificate.certificateLabel	Chứng chỉ
 clientCertificate.none	Chưa cài chứng chỉ nào
 clientCertificate.issuedBy	Cấp bởi %@
 clientCertificate.expires	Hết hạn %@
-clientCertificate.expired	Đã hết hạn %@
 clientCertificate.chooseFile	Chọn tệp
 clientCertificate.replace	Thay chứng chỉ
 clientCertificate.remove	Xóa chứng chỉ
@@ -1265,6 +1251,7 @@ login.ssoClientCertificateNote	Đăng nhập một lần sẽ mở Safari. Để
 settings.clientCertificateExpired	Đã hết hạn
 settings.clientCertificateExpiresSoon	Sắp hết hạn
 clientCertificate.expiringSoonWarning	Chứng chỉ này hết hạn vào %@. Hãy yêu cầu chứng chỉ mới trước thời điểm đó.
+clientCertificate.installedIntro	Thiết bị này đưa chứng chỉ này cho máy chủ khi kết nối.
 shareUpload.title	Tải lên NextExplorer
 shareUpload.accountLabel	Tài khoản
 shareUpload.folderLabel	Thư mục
@@ -1331,12 +1318,12 @@ serverSettings.featureOffUseSwitch	Hãy bật bằng công tắc ở trên.
 serverSettings.featureOffHowTo	Để bật, hãy đặt %@ và khởi động lại container.
 trashSettings.environmentNote	Giá trị mặc định lấy từ TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT và TRASH_MAX_SIZE.
 trashSettings.versionsEnvironmentNote	Giá trị mặc định lấy từ VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE và VERSIONS_SESSION_CHECKPOINT_MINUTES.
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	Mục
+trashSettings.lastCleanUp	Lần dọn dẹp gần nhất
+trashSettings.zoneMismatch	Thùng rác của volume này không khớp với bản ghi. Lần dọn dẹp tiếp theo sẽ sửa lỗi này.
+trashSettings.maxSizeInvalid	Nhập kích thước lớn hơn 0 hoặc để trống.
 versionedFiles.refresh	Làm mới
-browse.actionAvailableOffline	Cho phép dùng ngoại tuyến
 browse.actionKeepOffline	Giữ ngoại tuyến
-browse.actionSaveToDevice	Lưu vào thiết bị
-previewToolbar.saveToDevice	Lưu vào thiết bị
 downloadQueue.savedToPhotos	Đã lưu vào Ảnh
 downloadQueue.savedToDevice	Đã lưu vào thiết bị của bạn
 downloadQueue.photosAccessDenied	Cho phép truy cập Ảnh trong Cài đặt để lưu hình ảnh và video.
@@ -1354,8 +1341,7 @@ search.nothingInThisFolder	Không có gì trong thư mục này có tên hoặc 
 search.showAllEverywhere	Hiển thị tất cả kết quả ở mọi nơi
 search.fromAllFolders	Kết quả từ mọi thư mục
 search.onlyFolder	Chỉ %@
-search.typeOneMoreLetter	Nhập thêm một chữ cái
-offline.tabEmpty	Chưa có gì khả dụng ngoại tuyến. Chọn “Cho phép dùng ngoại tuyến” trên một tệp hoặc thư mục.
+offline.tabEmpty	Chưa có gì khả dụng ngoại tuyến. Chọn “Giữ ngoại tuyến” trên một tệp hoặc thư mục.
 offline.removeItemTitle	Xóa “%@” khỏi thiết bị này?
 offline.removeItemsTitle	Xóa %lld mục khỏi thiết bị này?
 offline.removeItemMessage	Thao tác này xóa các tệp đã lưu để dùng ngoại tuyến trên thiết bị này. Các tệp của bạn trên máy chủ không bị ảnh hưởng.
@@ -1370,7 +1356,6 @@ previewToolbar.saveVideo	Lưu video
 previewToolbar.shareFailed	Không thể chia sẻ tệp này
 offline.removeEmptiesFolderMessage	Không còn gì khác trong “%@” được giữ trên thiết bị này, nên thư mục cũng bị xóa khỏi mục Ngoại tuyến. Các tệp của bạn trên máy chủ không bị ảnh hưởng.
 offline.renameOnServerHint	Thao tác này cũng đổi tên tệp trên máy chủ.
-offline.keepOffline	Giữ ngoại tuyến
 offline.removeItemsMessage	Các bản sao trên thiết bị này sẽ bị xóa. Các tệp của bạn trên máy chủ không bị ảnh hưởng.
 offline.added	Đã thêm %@
 offline.chooseFiles	Chọn tệp
@@ -1386,7 +1371,6 @@ trash.moveToTrash	Chuyển vào thùng rác
 trash.deletePermanently	Xóa vĩnh viễn
 trash.deleteMessage#other	Thùng rác giữ các mục đã xóa tối đa %lld ngày để có thể khôi phục.
 trash.deleteMessageGeneric	Có thể khôi phục các mục đã xóa từ thùng rác.
-trash.deleteSomePermanent#other	%lld mục trong số đó không thể vào thùng rác và sẽ bị xóa vĩnh viễn.
 trash.reasonDisabled	Thùng rác đang tắt.
 trash.reasonOtherDevice	Mục này nằm trên ổ đĩa khác với thùng rác.
 trash.reasonTooLarge	Mục lớn hơn toàn bộ thùng rác của ổ chứa nó.
@@ -1416,7 +1400,7 @@ trash.deletedByUnknown	Không xác định
 trash.deletedBy	Người xóa: %@
 trash.deletedThroughShareLink	Đã xóa qua liên kết chia sẻ
 trash.restore	Khôi phục
-trash.restoreTo	Khôi phục vào
+trash.restoreTo	Khôi phục vào thư mục
 trash.restoreToTitle	Khôi phục vào
 trash.restoreHere	Khôi phục tại đây
 trash.restoreFolder	Khôi phục cả thư mục
@@ -1434,16 +1418,16 @@ trash.deletedPermanently#other	Đã xóa vĩnh viễn %lld mục
 trash.notDeleted#other	Không thể xóa %lld mục
 trash.emptied#other	Đã dọn thùng rác: xóa %lld mục
 trash.leftBehind#other	Không thể xóa %lld mục và chúng vẫn còn đó.
-trash.failureForbidden	Bạn không còn quyền ghi ở vị trí cũ.
-trash.failureBlocked	Hiện có thứ khác ở chỗ thư mục của nó.
+trash.failureForbidden	Bạn không còn quyền truy cập thư mục của mục này. Hãy khôi phục vào thư mục khác.
+trash.failureBlocked	Hiện có một tệp mang tên thư mục đó. Hãy khôi phục vào nơi khác.
 trash.failureUnavailable	Volume của mục này không khả dụng.
-trash.failureBusy	Mục đang được xử lý.
-trash.failureLost	Nội dung của nó đã biến mất.
+trash.failureBusy	Mục này đang được khôi phục hoặc xóa. Hãy thử lại sau giây lát.
+trash.failureLost	Tệp không còn trên máy chủ.
 trash.failureNotFound	Mục không còn trong thùng rác.
 trash.failureDestinationForbidden	Bạn không thể tạo mục trong thư mục đó.
-trash.failureInvalidDestination	Thư mục đó không thể nhận mục này.
+trash.failureInvalidDestination	Bạn không thể khôi phục vào thư mục đó. Hãy chọn thư mục khác.
 trash.failureCancelled	Việc khôi phục đã dừng trước khi tới mục này.
-trash.failureUnknown	Không thể xử lý mục này.
+trash.failureUnknown	Máy chủ không thể khôi phục mục này. Hãy thử lại.
 trash.sharesBadge	Từng có liên kết chia sẻ
 trash.sharesChooseTitle	Khôi phục cả liên kết chia sẻ?
 trash.sharesChooseMessage#other	Có %lld liên kết chia sẻ thuộc nội dung bạn đang khôi phục. Chúng ngừng hoạt động từ khi bị xóa.
@@ -1473,11 +1457,13 @@ trash.emptyFile	Tệp này trống
 trash.inTrash	Trong thùng rác
 trash.inTrashFor	Trong thùng rác, còn %@
 trash.staysFor	Được giữ trong
-trash.restoreToFolder	Khôi phục vào thư mục
 trash.unavailableNote	Volume của mục này không khả dụng nên hiện không thể khôi phục.
 trash.offTitle	Thùng rác đang tắt
 trash.offBody	Các mục bị xóa sẽ mất ngay.
 trash.deletedOnDate	Đã xóa %@
+trash.moveMixedTitle	Chuyển %1$lld vào thùng rác và xóa vĩnh viễn %2$lld?
+trash.moveAndDelete	Chuyển và xóa
+trash.openFolderToRestore	Mở một thư mục để khôi phục vào đó.
 emptyState.dropHintFiles	Bạn cũng có thể kéo tệp vào đây từ Tệp hoặc Ảnh.
 emptyState.dropHintFinder	Bạn cũng có thể kéo tệp vào đây từ Finder.
 login.stepServer	Máy chủ
@@ -1485,7 +1471,6 @@ login.stepLogIn	Đăng nhập
 login.stepCode	Mã
 login.serverAddressLabel	Địa chỉ máy chủ
 login.serverSubtitle	Địa chỉ bạn dùng để mở NextExplorer trong trình duyệt.
-login.welcomeBack	Chào mừng trở lại!
 login.codeTitle	Nhập mã
 login.addClientCertificateHint	Chỉ khi máy chủ yêu cầu
 login.troubleTitle	Gặp sự cố khi đăng nhập?
@@ -1507,6 +1492,7 @@ versionedFiles.pathHeader	Đường dẫn
 versionedFiles.versionsHeader	Phiên bản
 versionedFiles.versionCount#other	%lld phiên bản
 versionedFiles.confirmDeleteCount#other	Xóa %lld phiên bản?
+versionedFiles.filtersTitle	Sắp xếp và lọc
 fileInfo.sectionSelected	Đã chọn
 fileInfo.selectionFootnote	Chia sẻ, phiên bản và quyền được hiển thị khi chọn một mục.
 fileInfo.moreSelected	Thêm %lld
@@ -1516,7 +1502,7 @@ browse.fileCount#other	%lld tệp
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	Sắp xếp mặc định
 settings.rowSortOrder	Thứ tự
-settings.defaultSortFooter	Các thư mục bạn chưa sắp xếp sẽ mở theo thứ tự này.\nThư mục bạn sắp xếp giữ thứ tự riêng trên mọi thiết bị đăng nhập vào máy chủ này.
+settings.defaultSortFooter	Thư mục mới dùng thứ tự này.\nNếu bạn tự sắp xếp một thư mục, thư mục đó giữ thứ tự của bạn trên mọi thiết bị đã đăng nhập vào máy chủ này.
 settings.sectionSecurity	Bảo mật
 settings.rowRequireSignIn	Yêu cầu đăng nhập
 lock.title	NextExplorer đã khóa
@@ -1529,7 +1515,7 @@ lock.errorUnreachable	Không thể kết nối với %@. Hãy kiểm tra kết n
 lockedSettings.note	%@ đang bị khóa. Cài đặt tài khoản và máy chủ sẽ trở lại sau khi bạn đăng nhập lại.
 lockedSettings.showLockScreen	Hiện màn hình khóa
 lockedSettings.accountFooter	Tài khoản này đang bị khóa và phiên đã kết thúc. Đăng nhập lại từ màn hình khóa để xem cài đặt của tài khoản và máy chủ.
-requireSignIn.footer	Tài khoản bị khóa cần đăng nhập lại, kèm khóa bảo mật nếu được yêu cầu.
+requireSignIn.footer	Khi ứng dụng bị khóa, bạn đăng nhập vào máy chủ của mình để mở lại.
 requireSignIn.sectionLock	Khóa sau khi rời đi
 requireSignIn.appStart	Chỉ khi ứng dụng khởi động lại
 requireSignIn.immediately	Ngay lập tức
@@ -1568,7 +1554,6 @@ emptyGuide.offlineTitle	Giữ tệp trên máy Mac này
 emptyGuide.offlineTitleDevice	Giữ tệp trên thiết bị này
 emptyGuide.offlineBody	Nhấp chuột phải vào bất kỳ tệp hoặc thư mục nào trong Duyệt và chọn “%@”.\nThư mục nhận tệp mới mỗi lần ứng dụng đồng bộ.\n\nCác tệp đã tải xuống vẫn mở được khi không có kết nối.
 emptyGuide.offlineBodyTouch	Chạm và giữ bất kỳ tệp hoặc thư mục nào trong Duyệt và chọn “%@”.\nThư mục nhận tệp mới mỗi lần ứng dụng đồng bộ.\n\nCác tệp đã tải xuống vẫn mở được khi không có kết nối.
-emptyGuide.accessRulesTitle	Chưa có quy tắc thư mục
 emptyGuide.accessRulesReadOnly	%@ cho phép mở thư mục nhưng không thay đổi nội dung.
 emptyGuide.accessRulesHidden	%@ sẽ đưa thư mục ra khỏi mọi danh sách và tìm kiếm.
 emptyGuide.readOnlyTitle	Thư mục này chỉ đọc
@@ -1636,6 +1621,13 @@ fileInfo.rowMatched	Khớp
 fileInfo.rowLine	Dòng
 fileInfo.quickShowInFolder	Hiện trong thư mục
 fileInfo.versionDeleteFailed	Không thể xóa phiên bản “%@”
+fileInfo.versionsNoneHint	Khi tệp này được lưu lại, phiên bản bị thay thế sẽ xuất hiện ở đây.
+fileInfo.sectionPhoto	Chi tiết ảnh
+fileInfo.sectionVideo	Chi tiết video
+fileInfo.kindDocument	Tài liệu Word
+fileInfo.kindSpreadsheet	Bảng tính Excel
+fileInfo.kindPresentation	Bản trình bày PowerPoint
+fileInfo.kindText	Văn bản
 emptyGuide.listFailedTitle	Không thể kết nối tới máy chủ
 emptyGuide.listFailedChecks	Hãy kiểm tra các mục sau rồi thử lại:
 emptyGuide.listFailedNetwork	Wi-Fi hoặc mạng khác đang bật
@@ -1649,7 +1641,6 @@ emptyGuide.listFailedNoAccessTitle	Bạn không có quyền truy cập
 emptyGuide.listFailedNoAccessBody	Hãy nhờ quản trị viên máy chủ cấp quyền truy cập cho tài khoản của bạn.
 emptyGuide.listFailedOtherTitle	Không thể tải danh sách này
 emptyGuide.listFailedOtherBody	Hãy thử lại sau giây lát. Nếu vẫn tiếp diễn, thông tin bên dưới sẽ giúp quản trị viên máy chủ.
-emptyGuide.listFailedOtherBodyShort	Hãy thử lại sau giây lát.
 emptyGuide.showDetails	Hiện chi tiết
 emptyGuide.hideDetails	Ẩn chi tiết
 emptyGuide.noConnection	Không có kết nối
@@ -1663,6 +1654,7 @@ emptyGuide.status504	Hết thời gian chờ cổng
 emptyGuide.listFailedOfflineBody	Kết nối internet hoặc mở các tệp ngoại tuyến của bạn.
 emptyGuide.localNetworkBlocked	NextExplorer có thể chưa được phép dùng mạng cục bộ.
 emptyGuide.favoritesBodyCard	Chạm và giữ một thư mục trong Duyệt, chọn Thêm, rồi chọn %@.
+emptyGuide.listFailedCertificateTitle	Kiểm tra chứng chỉ máy khách của bạn
 macSettings.addAccountOnHeader	Thêm tài khoản trên
 macSettings.anotherServer	Máy chủ khác
 macSettings.anotherServerDetail	Nhập địa chỉ máy chủ
@@ -1673,9 +1665,43 @@ common.loadFailedTitle	Không thể tải
 common.unavailableTitle	Chỉ dành cho quản trị viên
 dialog.keepFiles	Giữ các tệp
 dialog.staySignedIn	Giữ trạng thái đăng nhập
+dialog.saveChangesTitle	Lưu các thay đổi của bạn?
+dialog.dontRestore	Không khôi phục
+dialog.keepInTrash	Giữ trong thùng rác
+dialog.keepVolume	Giữ volume
+dialog.keepUser	Giữ người dùng
+dialog.keepTwoFactor	Giữ ở trạng thái bật
+dialog.keepPasskeys	Giữ khóa truy cập
+dialog.keepAsMember	Giữ làm thành viên
+dialog.notNow	Để sau
+dialog.keepVersions	Giữ các phiên bản
+dialog.keepVersion	Giữ phiên bản
+dialog.keepRule	Giữ quy tắc
+dialog.keepLog	Giữ nhật ký
+dialog.keepToken	Giữ token
+dialog.stayHere	Ở lại đây
+dialog.keepDownloads	Giữ các mục tải xuống
+dialog.keepCache	Giữ bộ nhớ đệm
+dialog.dontTrust	Không tin cậy
+dialog.stayOnAccount	Ở lại tài khoản này
+dialog.keepLink	Giữ liên kết
+dialog.keepFavorites	Giữ mục yêu thích
+dialog.leaveAsIs	Để nguyên
+dialog.dontDownload	Không tải xuống
+dialog.keepCurrent	Giữ phiên bản hiện tại
+dialog.keepCertificate	Giữ chứng chỉ
 error.serverCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ.
 error.serverCertificateChanged	Chứng chỉ của máy chủ này đã thay đổi kể từ khi bạn tin cậy. Nếu bạn không lường trước điều đó, đừng tiếp tục. Hãy xem lại trong cài đặt của NextExplorer, mục Máy chủ.
 error.accountsSignedOutHint	Phiên của bạn trên %@ đã kết thúc
+error.refreshFailed	Không thể làm mới
+error.deleteFailed	Không thể xóa
+error.favoriteFailed	Không thể cập nhật mục yêu thích
+error.transferFailed	Không thể di chuyển hoặc sao chép
+error.undoFailed	Không thể hoàn tác
+error.redoFailed	Không thể làm lại
+error.archiveFailed	Không thể nén hoặc giải nén
+error.restoreFailed	Không thể khôi phục
+error.emptyTrashFailed	Không thể dọn sạch thùng rác
 login.errorServerCertificateNotTrusted	Chứng chỉ của máy chủ này không đáng tin cậy.
 login.errorServerCertificateChanged	Chứng chỉ của máy chủ này đã thay đổi kể từ khi bạn tin cậy. Nếu bạn không lường trước điều đó, đừng tiếp tục.
 login.trustCertificateTitle	Tin cậy máy chủ này?
@@ -1686,7 +1712,6 @@ login.forgotPasswordHint	Bạn quên mật khẩu? Quản trị viên máy chủ
 login.lostCodesHint	Bạn bị mất mã? Hãy nhờ quản trị viên máy chủ đặt lại xác thực hai yếu tố.
 login.recoveryTitle	Nhập mã khôi phục
 login.diagnosticsEmpty	Chưa có lần đăng nhập nào
-settings.serverNeedsVersion	Cần máy chủ %@
 settings.serverNeeds	cần %@
 settings.serverVersionRow	Phiên bản máy chủ
 settings.serverAddressRow	Địa chỉ
@@ -1703,14 +1728,15 @@ common.pair	%1$@, %2$@
 common.expanded	Đã mở rộng
 common.collapsed	Đã thu gọn
 common.emailPlaceholder	ten@vidu.com
-settings.otherAccounts#other	%lld tài khoản khác
 browse.searchEverywhereTitle	Không có ở đây?
 browse.searchEverywhereSubtitle	Tìm “%@” trong mọi thư mục
 transfers.title	Truyền tệp
-transfers.cancelAllQuestion	Hủy mọi thứ chưa hoàn tất?
 transfers.keepGoing	Tiếp tục
 transfers.downloads	Tải xuống
 transfers.retryAllFailed	Thử lại tất cả mục bị lỗi
+transfers.cancelUploadsQuestion	Hủy tất cả lượt tải lên?
+transfers.cancelDownloadsQuestion	Hủy tất cả lượt tải xuống?
+transfers.cancelAllMessage	Các tệp đã xong vẫn được giữ.
 textPreview.saveFailedMessage	Các thay đổi của bạn vẫn còn ở đây.
 textPreview.conflictMessageNoVersions	Nếu giữ phiên bản của bạn, các thay đổi trên máy chủ sẽ mất. Hoặc hủy các chỉnh sửa của bạn và tải tệp trên máy chủ.
 browse.launchFolderChangeTitle	Đổi mục mở khi khởi chạy?
@@ -1735,7 +1761,6 @@ browse.openTrash	Mở thùng rác
 settings.toggleShowExtensionWhenRenaming	Hiện phần mở rộng khi đổi tên
 settings.toggleShowExtensionWhenRenamingInfo	Ô đổi tên ẩn phần mở rộng của tệp, chẳng hạn .pdf, và thêm lại khi lưu, nên việc đổi tên không vô tình làm thay đổi loại tệp. Bật để xem và sửa phần mở rộng.
 settings.toggleShowExtensionWhenRenamingHint	Khi tắt, việc đổi tên không thể vô tình thay đổi loại tệp.
-settings.brandingNameAndLogo	Tên và logo
 settings.serverFeaturesHeader	Tính năng
 settings.storageFootnoteDevice	Xóa bộ nhớ đệm chỉ ảnh hưởng đến thiết bị này; không có gì trên máy chủ thay đổi.
 settings.sectionPasting	Dán
@@ -1744,6 +1769,10 @@ settings.switchAccountTitle	Chuyển tài khoản?
 settings.switchAccountMessage	Chuyển sang %1$@ trên %2$@?
 settings.serverOlderNote	Cập nhật máy chủ lên %@ trở lên để dùng mọi tính năng.
 settings.switchAccount	Chuyển tài khoản
+settings.uploadDefaultsNeedsFolder	Hãy chọn thư mục mặc định trước.
+settings.groupApp	Ứng dụng
+settings.groupAdministration	Quản trị
+settings.signOutNamedTitle	Đăng xuất %@?
 serverTools.unavailable	Công cụ máy chủ chỉ dành cho quản trị viên.
 serverTools.navigationTitle	Công cụ máy chủ
 serverTools.subtitle	Các chương trình tùy chọn mà máy chủ dùng cho hình thu nhỏ, tìm kiếm và tệp nén.

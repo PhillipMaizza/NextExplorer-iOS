@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesFeature
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -30,7 +31,7 @@ struct FavoritesFailurePathTests: FavoritesTestSupport {
 
         await store.send(.favoritesResponse(.failure(error))) {
             $0.phase = .loaded
-            $0.actionErrorMessage = error.userMessage
+            $0.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
         }
         #expect(store.state.favorites == [existing])
     }
@@ -45,7 +46,7 @@ struct FavoritesFailurePathTests: FavoritesTestSupport {
 
         await store.send(.removeResponse(existing.id, .failure(error))) {
             $0.removingIDs = []
-            $0.actionErrorMessage = error.userMessage
+            $0.actionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
         }
         #expect(store.state.favorites == [existing])
     }

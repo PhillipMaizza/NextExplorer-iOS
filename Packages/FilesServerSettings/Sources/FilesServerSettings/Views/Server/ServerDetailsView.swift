@@ -74,6 +74,7 @@ public struct ServerDetailsView: View {
                     title: L10n.ServerDetails.cameraDeniedTitle,
                     message: L10n.ServerDetails.cameraDeniedMessage,
                     confirmTitle: L10n.Common.openSettings,
+                    dismissTitle: L10n.Dialog.notNow,
                     onConfirm: {
                         store.send(.pickerClosed)
                         #if os(iOS)
@@ -102,7 +103,7 @@ public struct ServerDetailsView: View {
                 .frame(maxWidth: .infinity)
                 .padding(.top, Metrics.logoSize / 2)
                 .padding(.bottom, .space12)
-            LabeledField(L10n.ServerDetails.nameLabel, help: L10n.ServerDetails.urlFootnote) {
+            LabeledField(L10n.ServerDetails.nameLabel, help: L10n.ServerDetails.nameHelp) {
                 DSTextField(
                     L10n.ServerDetails.nameLabel,
                     text: $store.nameDraft.sending(\.nameChanged),

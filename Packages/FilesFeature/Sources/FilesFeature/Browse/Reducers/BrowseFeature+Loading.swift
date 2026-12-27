@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import Localization
 
 extension BrowseFeature {
     /// Fires a background prefetch of `paths` into the offline cache (subfolders of the folder
@@ -93,7 +94,7 @@ extension BrowseFeature {
         }
         if !state.items.isEmpty {
             state.phase = .loaded
-            state.fileActionErrorMessage = error.userMessage
+            state.fileActionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
             return offlineAvailabilityEffect(&state)
         }
         state.phase = .failure(error)

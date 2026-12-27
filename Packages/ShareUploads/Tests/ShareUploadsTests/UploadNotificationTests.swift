@@ -44,7 +44,7 @@ struct UploadNotificationTests {
         let failure = [FailedUpload(name: TestFile.aPhoto, cause: .network)]
         let some = english { UploadNotification(outcome: outcome(uploaded: 2, failures: failure)) }
         let none = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failure)) }
-        #expect(some.title == "Some files didn't upload")
+        #expect(some.title == "Some files didn’t upload")
         #expect(none.title == "Upload failed")
     }
 
@@ -54,12 +54,12 @@ struct UploadNotificationTests {
             let failures = (1 ... count).map { FailedUpload(name: "f\($0).jpg", cause: cause) }
             return english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).body }
         }
-        #expect(body(.unauthorized) == "1 file wasn't uploaded. Sign in, then try again.\nf1.jpg")
+        #expect(body(.unauthorized) == "1 file wasn’t uploaded. Sign in, then try again.\nf1.jpg")
         #expect(body(.forbidden).contains("permission"))
         #expect(body(.serverFull).contains("out of storage"))
         #expect(body(.network).contains("connection failed"))
-        #expect(body(.other) == "1 file couldn't be uploaded.\nf1.jpg")
-        #expect(body(.network, count: 2).hasPrefix("2 files weren't uploaded."))
+        #expect(body(.other) == "1 file couldn’t be uploaded.\nf1.jpg")
+        #expect(body(.network, count: 2).hasPrefix("2 files weren’t uploaded."))
     }
 
     @Test("Mixed causes get one line each and a long name list is cut with a count")
@@ -74,8 +74,8 @@ struct UploadNotificationTests {
         let notification = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)) }
         let lines = notification.body.components(separatedBy: "\n")
         #expect(lines.count == 3)
-        #expect(lines[0].hasPrefix("1 file wasn't uploaded. Sign in, then try again."))
-        #expect(lines[1].hasPrefix("4 files weren't uploaded."))
+        #expect(lines[0].hasPrefix("1 file wasn’t uploaded. Sign in, then try again."))
+        #expect(lines[1].hasPrefix("4 files weren’t uploaded."))
         #expect(lines[2] == "a.jpg, b.jpg, c.jpg, and 2 more")
     }
 
@@ -140,7 +140,7 @@ struct UploadNotificationTests {
 
         let requests = center.requests
         #expect(requests.map(\.identifier) == [TestUpload.batchID, TestUpload.batchID])
-        #expect(requests[0].content.title == "Some files didn't upload")
+        #expect(requests[0].content.title == "Some files didn’t upload")
         #expect(requests[0].content.categoryIdentifier == UploadNotificationIdentifier.failedCategory)
         #expect(requests[0].content.subtitle == TestHost.server)
         #expect(requests[0].content.threadIdentifier == TestUpload.accountID)
@@ -163,7 +163,7 @@ struct UploadNotificationTests {
             repeating: UploadNotificationIdentifier.retryFailureNotification,
             count: 2
         ))
-        #expect(requests.map(\.content.title) == ["Couldn't try again", "Couldn't try again"])
+        #expect(requests.map(\.content.title) == ["Couldn’t try again", "Couldn’t try again"])
         #expect(requests.map(\.content.body) == [
             "Open NextExplorer and share the files again.",
             "Sign in to NextExplorer, then tap Try again.",

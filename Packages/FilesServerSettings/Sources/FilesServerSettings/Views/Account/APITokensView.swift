@@ -77,14 +77,14 @@ public struct APITokensView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    PageSpinner()
+                    tokenList(ServerSettingsPlaceholder.tokens).skeletonPage()
                 case let .failed(message):
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
+                    } actions: {
                         GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
-                            .padding(.top, .space4)
                     }
                 case .loaded:
                     loadedContent
@@ -93,14 +93,19 @@ public struct APITokensView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.sectionSpacing)
         }
-        .guideAlignment(isGuideShown: store.phase != .loaded || store.tokens.isEmpty)
+        .guideAlignment(isGuideShown: store.isGuideShown)
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItemGroup(placement: .topBarTrailing) {
+            ToolbarItem(placement: .topBarTrailing) {
                 InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
-                if !store.tokens.isEmpty {
+            }
+            if !store.tokens.isEmpty {
+                if #available(iOS 26.0, macOS 26.0, *) {
+                    ToolbarSpacer(.fixed, placement: .topBarTrailing)
+                }
+                ToolbarItem(placement: .topBarTrailing) {
                     Button { store.send(.newTokenButtonTapped) } label: {
                         IconKit.plus.foregroundStyle(Color.primaryDS)
                     }
@@ -117,7 +122,7 @@ public struct APITokensView: View {
 
     @ViewBuilder
     private var loadedContent: some View {
-        if let message = store.errorMessage, store.createForm == nil {
+        if let message = store.errorMessage, store.createForm == nil, store.openToken == nil {
             DSNote(message, kind: .error)
         }
         if store.tokens.isEmpty {
@@ -125,8 +130,8 @@ public struct APITokensView: View {
                 EmptyGuideTile(icon: IconKit.key)
             } detail: {
                 GuideBody(L10n.ApiTokens.emptyMessage)
+            } actions: {
                 GuideButton(L10n.ApiTokens.newButton) { store.send(.newTokenButtonTapped) }
-                    .padding(.top, .space4)
             }
         } else {
             let sections = store.tokenSections

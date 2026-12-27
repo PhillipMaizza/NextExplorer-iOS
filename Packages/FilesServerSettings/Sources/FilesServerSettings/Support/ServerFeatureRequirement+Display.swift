@@ -1,5 +1,7 @@
 import CoreModels
+import DesignSystem
 import Localization
+import SwiftUI
 
 public extension ServerFeatureRequirement {
     var title: String {
@@ -9,6 +11,16 @@ public extension ServerFeatureRequirement {
         case .fileVersions: L10n.Settings.serverFeatureVersions
         case .archives: L10n.Settings.serverFeatureArchives
         case .activityLog: L10n.Settings.serverFeatureActivity
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .folderSizes: IconKit.folderSize
+        case .trash: IconKit.delete
+        case .fileVersions: IconKit.versions
+        case .archives: IconKit.archiveDocument
+        case .activityLog: IconKit.time
         }
     }
 

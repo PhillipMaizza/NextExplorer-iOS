@@ -62,7 +62,6 @@ struct RegularAPITokenCreateSheet: View {
                     DSSecureField(
                         L10n.Common.password,
                         text: $store.createPassword,
-                        prompt: Text(verbatim: ServerSettingsMetrics.maskedPassword),
                         error: store.createForm?.passwordError
                     )
                 }

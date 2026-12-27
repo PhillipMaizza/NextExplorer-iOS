@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -131,8 +132,9 @@ struct BrowseDeleteAndArchiveTests {
             $0.delete.inFlight.remove(.fileAction)
         }
         await store.receive(\.delete.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403)
+                .message(titled: L10n.Error.deleteFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).message(titled: L10n.Error.deleteFailed)))
         }
     }
 
@@ -289,8 +291,9 @@ struct BrowseDeleteAndArchiveTests {
             $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 415).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 415)
+                .message(titled: L10n.Error.archiveFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 415).message(titled: L10n.Error.archiveFailed)))
         }
     }
 }

@@ -33,6 +33,14 @@ extension UserSecurityReset {
         }
     }
 
+    var keepTitle: String? {
+        switch self {
+        case .lock: nil
+        case .twoFactor: L10n.Dialog.keepTwoFactor
+        case .passkeys: L10n.Dialog.keepPasskeys
+        }
+    }
+
     func confirmMessage(for name: String) -> String? {
         switch self {
         case .lock: nil
@@ -91,6 +99,7 @@ func removeVolumeAlert(store: StoreOf<UserVolumesFeature>) -> DSAlertSheet {
         title: L10n.UserDetail.removeVolumeTitle,
         message: store.volumeToRemove.map { L10n.UserDetail.removeVolumeMessage($0.label) },
         confirmTitle: L10n.Common.remove,
+        dismissTitle: L10n.Dialog.keepVolume,
         role: .destructive,
         onConfirm: { store.send(.removeVolumeConfirmed) },
         onDismiss: { store.send(.removeVolumeCancelled) }
@@ -104,6 +113,7 @@ func removeUserAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
         title: L10n.UserDetail.removeUserTitle,
         message: store.userToDelete.map { L10n.UserDetail.removeUserMessage($0.displayLabel) },
         confirmTitle: L10n.Common.remove,
+        dismissTitle: L10n.Dialog.keepUser,
         role: .destructive,
         onConfirm: { store.send(.deleteUserConfirmed) },
         onDismiss: { store.send(.deleteUserCancelled) }
@@ -118,7 +128,8 @@ func securityResetAlert(store: StoreOf<UserDetailFeature>) -> DSAlertSheet {
         title: reset?.confirmTitle ?? "",
         message: reset.flatMap { $0.confirmMessage(for: store.user.displayLabel) },
         confirmTitle: reset?.actionTitle ?? "",
-        role: reset == .passkeys ? .destructive : .standard,
+        dismissTitle: reset?.keepTitle,
+        role: .destructive,
         onConfirm: { store.send(.securityResetConfirmed) },
         onDismiss: { store.send(.securityResetCancelled) }
     )

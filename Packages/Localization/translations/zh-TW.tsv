@@ -54,9 +54,7 @@ thumbnailSize.medium	中
 thumbnailSize.large	大
 grid.sectionFolders	檔案夾
 grid.sectionFiles	檔案
-grid.settingsTitle	網格
 grid.settingsButton	網格設定
-grid.sizeTitle	大小
 dateFormat.automatic	自動
 browse.navigationTitle	瀏覽
 browse.scopeThisFolder	此檔案夾
@@ -174,8 +172,6 @@ favorites.editSave	儲存
 favorites.reorderFailed	無法儲存新順序。
 favorites.removeConfirm#other	移除 %lld 個喜好項目？
 favorites.removeMessage	這只會將它們從喜好項目移除。
-downloads.errorNameExists	同名檔案已存在。
-downloads.errorInvalidName	該名稱不允許使用。
 downloads.errorMissing	無法再找到該檔案。
 downloads.errorGeneric	無法完成該操作。
 downloads.shareNamed	共享 %@
@@ -233,7 +229,6 @@ shared.filterAll	全部
 shared.filterAnyone	任何人
 shared.daysLeft#other	剩餘 %lld 天
 shared.itemCount#other	%lld 個項目
-shared.pathStep	%1$@ › %2$@
 common.on	開
 common.off	關
 common.none	無
@@ -308,6 +303,8 @@ shared.copiedFolderZip	已拷貝檔案夾 ZIP 連結
 shared.copiedDirectFile	已拷貝直接檔案連結
 shared.filteredByPeople#other	已依 %lld 人過濾
 shared.deleteNamedTitle	刪除「%@」？
+shared.linksExpired	已過期的連結：%lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	建立共享連結
 createShare.titleCreated	已建立共享
 createShare.sectionLabel	標籤
@@ -315,7 +312,6 @@ createShare.sectionWhoCanAccess	誰可以取用
 createShare.addPeople	加入使用者
 createShare.sectionShareLink	共享連結
 createShare.togglePasswordProtect	密碼保護
-createShare.toggleSetExpiration	設定到期日期
 createShare.fieldExpires	到期
 createShare.submit	建立共享連結
 createShare.loadingUsers	正在載入使用者…
@@ -356,7 +352,6 @@ editShare.custom	自訂
 editShare.neverFooter	連結在你刪除前都有效。
 editShare.usersHint	僅限你選擇的人，登入後可用。
 editShare.discardTitle	放棄變更？
-editShare.discardMessage	你對此連結的修改尚未儲存。
 editShare.discard	放棄
 editShare.keepEditing	繼續編輯
 thumbnailSettings.navigationTitle	縮覽圖
@@ -367,12 +362,12 @@ thumbnailSettings.quality	品質
 thumbnailSettings.qualityHelp	越高看起來越好，佔用空間也越多。
 thumbnailSettings.maxDimension	最大尺寸
 thumbnailSettings.maxDimensionHelp	生成的縮覽圖最長邊，以像素為單位。
-thumbnailSettings.concurrency	並行數
+thumbnailSettings.concurrency	同時產生的縮圖
 thumbnailSettings.concurrencyHelp	伺服器一次生成多少個縮覽圖。
 thumbnailSettings.unavailable	縮覽圖設定僅對管理員可用。
 thumbnailSettings.saveButton	儲存更改
 accessRules.navigationTitle	檔案夾取用規則
-accessRules.subtitle	覆寫特定路徑的讀寫取用權限。
+accessRules.subtitle	規則會更改可在某個檔案夾中執行的操作。「唯讀」會阻止變更。「隱藏」會將檔案夾從列表中移除。
 accessRules.addRule	加入規則
 accessRules.errorPath	「%@」不是卷宗內檔案夾的路徑。
 accessRules.empty	未設定取用規則
@@ -392,6 +387,7 @@ accessRules.removeRule	移除規則
 accessRules.newRule	新規則
 accessRules.unavailable	取用規則僅對管理員可用。
 accessRules.saveButton	儲存更改
+accessRules.editRule	編輯規則
 settings.changesSaved	已儲存變更
 settings.rowThumbnails	縮覽圖
 settings.rowAccessRules	檔案夾取用規則
@@ -402,7 +398,6 @@ settings.sectionDisplay	顯示
 settings.sectionStorage	儲存空間
 settings.sectionServerStorage	在伺服器上
 settings.serverStorageUsed	已使用 %1$@，共 %2$@
-settings.sectionLicenses	授權
 settings.sectionLegal	法律
 settings.sectionAdmin	管理
 settings.adminGroupAccess	存取與復原
@@ -421,7 +416,7 @@ settings.toggleKeepClipboard	貼上後保留項目
 settings.toggleKeepClipboardSubtitle	拷貝的項目會保持可貼上到其他檔案夾的狀態。移動的項目一律會被清除。
 settings.rowDateFormat	日期格式
 settings.rowLanguage	語言
-settings.rowThumbnailSize	縮覽圖大小
+settings.rowThumbnailSize	格狀大小
 settings.rowRemoveAllDownloads	移除所有下載
 settings.rowClearCache	清除快取
 settings.rowOpenSourceLicenses	開放原始碼授權
@@ -430,7 +425,7 @@ settings.rowTermsOfUse	使用條款
 settings.rowUserManagement	使用者管理
 settings.rowChangePassword	更改密碼
 settings.rowServer	伺服器
-settings.rowBranding	品牌設定
+settings.rowBranding	名稱與標誌
 settings.storageFootnote	這些只會影響此裝置，不會刪除伺服器上的任何內容。
 settings.storageFootnoteMac	清除快取只會影響此 Mac，不會更動伺服器上的任何內容。
 settings.removeAllDownloadsTitle	移除所有下載？
@@ -458,6 +453,7 @@ serverDetails.updateButton	儲存更改
 serverDetails.logoErrorTooLarge	該圖像過大。請選擇小於 2 MB 的圖像。
 serverDetails.cameraDeniedTitle	相機取用已關閉
 serverDetails.cameraDeniedMessage	請在「設定」中開啟相機取用以便拍照。
+serverDetails.nameHelp	顯示在網頁版頂端和登入頁面上。所有人都會看到變更。
 licenses.navigationTitle	開放原始碼授權
 fileInfo.navigationTitleFolder	檔案夾
 fileInfo.rowKind	種類
@@ -487,7 +483,6 @@ permissions.titleFor	「%@」的權限
 permissions.sectionMode	模式
 permissions.numericLabel	數字
 permissions.applyToEnclosed	套用至所含項目
-permissions.apply	套用
 permissions.fieldOwner	擁有者
 permissions.fieldGroup	群組
 permissions.ownershipNote	更改擁有權通常需要伺服器上的 root 或管理員權限。
@@ -510,6 +505,7 @@ archive.entryTooLarge	此項目過大，無法打開。
 archive.passwordProtected	此壓縮檔受密碼保護。
 archive.tooManyEntries	此壓縮檔包含的項目過多，無法開啟。
 archive.entryEncrypted	此檔案已加密，無法預覽。
+archive.emptyArchiveHint	其中沒有可開啟或解壓縮的內容。
 gallery.loadFailed	無法載入此圖像。
 gallery.passwordProtected	此文件受密碼保護
 gallery.passwordInvalid	密碼不正確。
@@ -525,7 +521,7 @@ userManagement.badgeAdmin	管理員
 userManagement.emptyList	尚無使用者。
 userManagement.clearSearch	清除搜尋
 userManagement.noSearchMatches	沒有與「%@」相符的使用者。
-userManagement.sortType	類型
+userManagement.sortType	角色
 userManagement.sortName	名稱
 userManagement.sortEmail	電子郵件
 userManagement.tabProfile	個人資料
@@ -539,7 +535,7 @@ userManagement.createPasswordPlaceholder	至少 %lld 個字元
 userManagement.createGrantAdminToggle	設為管理員
 userManagement.createGrantAdminSubtitle	完整控制檔案、共享和使用者。無法從 App 取消管理員權限。
 userManagement.createSubmit	建立使用者
-userManagement.setPasswordNavigationTitle	密碼
+userManagement.setPasswordNavigationTitle	重置密碼
 userManagement.setPasswordNewField	新密碼
 userManagement.setPasswordPlaceholder	至少 %lld 個字元
 userManagement.setPasswordResetTitle	重置密碼
@@ -562,7 +558,7 @@ userManagement.errorUsernameRequired	使用者名稱為必填項。
 userManagement.errorUsernameTaken	此使用者名稱已被使用。
 userManagement.errorEmailTaken	此電子郵件已被使用。
 userManagement.errorPasswordTooShort	請至少使用 %lld 個字元。
-userDetail.fallbackName	使用者
+userManagement.emptyListHint	建立使用者，讓其他人可以取用此伺服器。
 userDetail.sectionGeneralInfo	一般資訊
 userDetail.sectionRoles	角色與權限
 userDetail.sectionLocalPassword	本機密碼
@@ -623,7 +619,6 @@ userDetail.volumeSheetLabelField	標籤
 userDetail.volumeSheetLabelPlaceholder	卷宗標籤
 userDetail.volumeSheetAccessMode	取用模式
 userDetail.volumeSheetDirectory	資料夾
-userDetail.volumeSheetSaveEdit	儲存卷宗
 userDetail.volumeSheetSaveNew	指派卷宗
 userDetail.volumeSheetTitleEdit	編輯卷宗
 userDetail.volumeSheetTitleNew	指派卷宗
@@ -641,7 +636,7 @@ previewToolbar.download	下載
 previewToolbar.delete	刪除
 previewToolbar.share	分享
 previewToolbar.rename	重新命名
-login.serverQuestion	您的 NextExplorer 執行個體在哪裡？
+login.serverQuestion	你的伺服器位址是什麼？
 login.otherServerQuestion	另一台伺服器在哪裡？
 login.checkingServer	正在檢查伺服器
 login.testConnection	測試連線
@@ -667,7 +662,7 @@ changePassword.submitButton	更新密碼
 changePassword.success	您的密碼已更新。
 changePassword.errorMinLength	請至少使用 %lld 個字元。
 changePassword.errorMismatch	密碼不相符。
-login.portHint	加入通訊埠（例如 :3000）。大多數家用伺服器不會在預設的 80 通訊埠上接聽。
+login.portHint	請加入連接埠，例如 :3000。許多家用伺服器不使用標準連接埠。
 login.errorInvalidServer	請輸入有效的伺服器位址。
 login.errorInvalidCredentials	使用者名稱或密碼不正確。
 login.errorSessionExpired	您的工作階段已過期。請重新登入。
@@ -682,7 +677,7 @@ browse.nameErrorSeparators	名稱不能包含 / 或 \。
 browse.searchMatchLineLabel	第 %lld 行
 browse.searchTooShort	至少輸入 %lld 個字元以搜尋子資料夾。
 browse.searchStoppedEarly	搜尋已達到時間限制而停止。以下是目前找到的結果。
-browse.searchFirstOnly	前 %lld 個結果。縮小搜尋範圍以查看更多。
+browse.searchFirstOnly	正在顯示前 %lld 個結果。
 browse.searchShowMore	顯示更多
 browse.searchMatchedByName	名稱
 browse.searchMatchedByContent	內容
@@ -707,7 +702,6 @@ common.copy	複製
 common.copied	已複製
 favorites.accessibilityBadge	收藏
 favorites.removeFailedCount#other	無法移除 %lld 個喜好項目
-favorites.unfavorite	取消喜好項目
 favorites.removeFailedNamed	無法從喜好項目移除「%@」
 favorites.iconPosition	圖像 %lld/%lld
 login.showPassword	顯示密碼
@@ -752,8 +746,7 @@ tipJar.noteGenerous	讓 NextExplorer 對所有人免費
 settings.sectionAccounts	帳戶
 settings.addAccount	新增帳戶
 settings.accountSignOut	登出
-settings.accountSignOutTitle	登出？
-settings.accountSignOutMessage	要登出 %@ 嗎？此帳號的離線檔案和下載項目會從此裝置移除。伺服器上的檔案會保留。
+settings.accountSignOutMessage	此帳號的離線檔案和下載項目會從此裝置移除。伺服器上的檔案會保留。
 settings.accountChangeFailed	目前無法變更您的帳戶，請再試一次。
 settings.signOutFailed	目前無法登出，請再試一次。
 settings.switchFailed	目前無法切換帳戶，請再試一次。
@@ -762,7 +755,6 @@ settings.accountActiveLabel	%1$@, %2$@, 使用中的帳戶
 settings.badgeActive	使用中
 
 # ---- offline ----
-common.deselect	取消選取
 offline.sectionTitle	離線
 offline.settingsRow	下載檔案以供離線使用
 offline.footnote	已下載的檔案即使沒有連線也能開啟。
@@ -770,7 +762,6 @@ offline.available	%@ 可離線使用
 offline.removeRow	移除離線檔案
 offline.removeConfirmTitle	移除離線檔案？
 offline.removeConfirmMessage	這會刪除此裝置上為離線使用儲存的檔案。伺服器上的檔案不受影響。
-offline.removeConfirm	移除
 offline.preparing	正在準備…
 offline.downloadingName	正在下載 %@
 offline.progressCount	%lld/%lld 個檔案
@@ -917,7 +908,6 @@ media.positionValue	%1$@ / %2$@
 menu.quitTransfersTitle	要結束 NextExplorer 嗎？
 menu.quitTransfersMessage	上傳或下載仍在進行中。現在結束將會停止它們。
 menu.quitTransfersConfirm	結束
-textPreview.unsavedTitle	要儲存對「%@」的變更嗎？
 textPreview.unsavedMessage	如果不儲存，你的變更將會遺失。
 textPreview.dontSave	不要儲存
 browse.showInEnclosingFolder	在所在資料夾中顯示
@@ -931,13 +921,12 @@ settings.clientCertificate	用戶端憑證
 settings.clientCertificateNone	無
 media.clientCertificateUnsupported	無法從要求用戶端憑證的伺服器串流播放此格式。
 clientCertificate.title	用戶端憑證
-clientCertificate.intro	有些伺服器只允許出示用戶端憑證 (mTLS) 的裝置存取。請選擇為此伺服器提供給你的 .p12 或 .pfx 檔案。
+clientCertificate.intro	有些伺服器只允許出示用戶端憑證 的裝置存取。請選擇為此伺服器提供給你的 .p12 或 .pfx 檔案。
 clientCertificate.serverLabel	伺服器
 clientCertificate.certificateLabel	憑證
 clientCertificate.none	未安裝憑證
 clientCertificate.issuedBy	簽發者：%@
 clientCertificate.expires	到期：%@
-clientCertificate.expired	已於 %@ 過期
 clientCertificate.chooseFile	選擇檔案
 clientCertificate.replace	取代憑證
 clientCertificate.remove	移除憑證
@@ -963,6 +952,7 @@ login.ssoClientCertificateNote	單一登入會打開 Safari。若要使用，也
 settings.clientCertificateExpired	已過期
 settings.clientCertificateExpiresSoon	即將過期
 clientCertificate.expiringSoonWarning	此憑證將於 %@ 過期。請在此之前申請新的憑證。
+clientCertificate.installedIntro	此裝置連線時會向伺服器出示此憑證。
 browse.actionNewFile	建立檔案
 browse.newFileTypeHint	請使用編輯器可開啟的檔案類型，例如 .txt、.md 或 .js。
 browse.newFilePlaceholder	notes.txt
@@ -1032,13 +1022,13 @@ unsupportedPreview.noPreview	%@ 檔案無法預覽
 unsupportedPreview.noPreviewForType	此類型沒有預覽
 uploadSettings.navigationTitle	上傳
 uploadSettings.subtitle	設定檔案傳送到伺服器的方式。
-uploadSettings.chunkedEnable	啟用分塊上傳
-uploadSettings.chunkedEnableHelp	使用 TUS 透過多個較小的請求傳送大型檔案。
+uploadSettings.chunkedEnable	分塊傳送大型檔案
+uploadSettings.chunkedEnableHelp	大型檔案會透過多個較小的要求傳送（TUS）。
 uploadSettings.chunkSize	分塊大小
-uploadSettings.chunkSizeHelp	每個上傳請求的大小上限。請保持在反向代理的限制以下。分塊越小，進度越平順。
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	自動切換為分塊上傳
-uploadSettings.autoFallbackHelp	如果直接上傳因反向代理拒絕該大小而失敗，則自動切換為分塊上傳。
+uploadSettings.chunkSizeHelp	單一分塊的最大大小。請保持低於代理伺服器的限制。分塊越小，進度越平滑。
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	需要時改用分塊
+uploadSettings.autoFallbackHelp	如果伺服器前的代理伺服器因大小拒絕檔案，App 會分塊重新傳送。
 uploadSettings.unavailable	上傳設定僅限管理員使用。
 uploadSettings.saveButton	儲存變更
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1086,19 +1076,19 @@ activityLog.enabledHelp	開啟期間，登入、下載、上傳、刪除、還�
 activityLog.recordingOn	記錄已開啟
 activityLog.recordingOff	記錄已關閉
 activityLog.keptFor	保留 %@
-activityLog.retention	保留（天）
+activityLog.retention	保留
 activityLog.retentionInvalid	1 到 3650 天之間。
 activityLog.saveButton	儲存變更
 activityLog.off	記錄已關閉，沒有記錄任何內容。
 activityLog.none	尚未記錄任何內容
 activityLog.noMatches	沒有符合這些篩選條件的內容。
-activityLog.filterAction	類型
-activityLog.anyAction	所有類型
+activityLog.filterAction	活動
+activityLog.anyAction	所有活動
 activityLog.filterOutcome	結果
 activityLog.anyOutcome	任何結果
 activityLog.outcomeOk	成功
 activityLog.outcomeRefused	遭拒
-activityLog.searchPlaceholder	名稱或路徑
+activityLog.searchPlaceholder	搜尋活動
 activityLog.refresh	重新整理
 activityLog.clear	清空記錄
 activityLog.clearTitle	要清空記錄嗎？
@@ -1127,16 +1117,16 @@ activityLog.action.fileDelete	移至資源回收筒
 activityLog.action.fileRestore	還原
 activityLog.action.filePurge	永久刪除
 activityLog.action.versionsPurge	版本已刪除
-trashSettings.navigationTitle	資源回收筒和版本
+trashSettings.navigationTitle	資源回收筒和版本規則
 trashSettings.subtitle	已刪除的項目和檔案的先前版本保存在其所在卷宗的保留空間中，在保留期結束或需要該空間時移除。
 trashSettings.trashHeader	資源回收筒
 trashSettings.enabled	將刪除的項目移至資源回收筒
 trashSettings.enabledHelp	關閉後，刪除會永久移除項目。資源回收筒中已有的項目仍會到期。
-trashSettings.retention	保留期（天）
+trashSettings.retention	保留期
 trashSettings.retentionHelp	1 至 3650 天。
-trashSettings.maxPercent	每個卷宗的比例（%）
+trashSettings.maxPercent	每個卷宗的比例
 trashSettings.maxPercentHelp	資源回收筒在一個卷宗上最多可佔用的比例，1 至 90%。
-trashSettings.maxSize	每個卷宗的大小上限（GiB）
+trashSettings.maxSize	每個卷宗的大小上限
 trashSettings.maxSizeHelp	選填。比例與上限取較小者。
 trashSettings.maxSizeNone	無上限
 trashSettings.trashInvalid	請檢查數值：保留期 1 至 3650 天，比例 1 至 90%，正數大小或留空。
@@ -1144,12 +1134,12 @@ trashSettings.versionsHeader	檔案版本
 trashSettings.versionsSubtitle	每次儲存都會保留被取代的內容，不複製，存放在與資源回收筒相同的保留空間中。舊版本會隨時間逐步稀疏。
 trashSettings.versionsEnabled	保留檔案的先前版本
 trashSettings.versionsEnabledHelp	獨立於資源回收筒。關閉後儲存不再保留新內容；現有版本保留到過期或被刪除。
-trashSettings.keepAllHours	保留所有版本（小時）
-trashSettings.hourlyDays	之後每小時一個（天）
-trashSettings.dailyDays	之後每天一個（天）
+trashSettings.keepAllHours	保留所有版本
+trashSettings.hourlyDays	之後每小時一個
+trashSettings.dailyDays	之後每天一個
 trashSettings.maxPerFile	每個檔案最多版本數
 trashSettings.maxPerFileSummary	每個檔案最多版本數：%lld
-trashSettings.checkpointMinutes	Office 檢查點（分鐘）
+trashSettings.checkpointMinutes	Office 中的版本間隔
 trashSettings.tiersHelp	超過這些階段後，每週保留一個版本。一次 Office 編輯工作階段保留一個版本，檢查點不會比此間隔更頻繁。已釘選的版本不受稀疏與每檔案上限影響。
 trashSettings.versionsInvalid	請檢查數值：1–720 小時、每小時 1–365 天、每天 1–3650 天、每個檔案 1–1000 個版本、檢查點 1–1440 分鐘。
 trashSettings.sharedSpace	版本與資源回收筒共用每個卷宗的保留空間。空間不足時，依序移除舊版本、資源回收筒項目、每個檔案的最新版本，最後才是已釘選的版本。
@@ -1177,7 +1167,7 @@ trashSettings.runMaintenance	立即執行維護
 trashSettings.verifyOk	每個卷宗的資源回收筒皆一致。
 trashSettings.verifyIssues	發現的問題：%lld
 trashSettings.zoneProblems	問題：%lld
-trashSettings.journalHeader	紀錄
+trashSettings.journalHeader	歷程記錄
 trashSettings.eventEvicted	為釋放空間，「%@」 在保留期結束前被刪除
 trashSettings.eventAdopted	中斷後已復原 「%@」
 trashSettings.eventLost	「%@」 的內容遺失
@@ -1189,10 +1179,10 @@ trashSettings.eventVersionFailed	無法移除一個版本
 trashSettings.eventVersionLost	一個版本的內容遺失
 trashSettings.eventVersionTooLarge	「%@」大於整個空間：被取代的內容未保留
 trashSettings.eventVersionsBreaker	同時遺失的版本過多：未做任何變更
-versionedFiles.navigationTitle	檔案版本
+versionedFiles.navigationTitle	已儲存的版本
 versionedFiles.subtitle	所有有歷史記錄的檔案，無論在何處。這裡會顯示所有空間的路徑，包括個人資料夾，因此僅限管理員使用。
 versionedFiles.summary	檔案：%1$lld · 版本：%2$lld · %3$@
-versionedFiles.searchPlaceholder	名稱或路徑
+versionedFiles.searchPlaceholder	搜尋版本
 versionedFiles.zone	卷宗
 versionedFiles.anyZone	任何卷宗
 versionedFiles.stateHeader	狀態
@@ -1200,7 +1190,6 @@ versionedFiles.anyState	任何狀態
 versionedFiles.stateLive	檔案仍在
 versionedFiles.stateTrashed	在回收筒
 versionedFiles.stateOrphaned	檔案已遺失
-versionedFiles.sortHeader	排序方式
 versionedFiles.sortBytes	佔用空間
 versionedFiles.sortVersions	版本數量
 versionedFiles.sortNewest	最新
@@ -1211,8 +1200,6 @@ versionedFiles.zoneUnknown	未知的卷宗
 versionedFiles.zoneKindPersonal	%@ 的個人資料夾
 versionedFiles.zoneKindUserVolume	指派的卷宗 %@
 versionedFiles.rowSummary	版本：%1$lld · %2$@
-versionedFiles.newest	最新：%@
-versionedFiles.versionPinned	已釘選
 versionedFiles.versionUnavailable	無法使用
 versionedFiles.versionBy	作者：%@
 versionedFiles.deleteSelectedNone	刪除所選
@@ -1301,7 +1288,10 @@ login.identifierField	名稱或電子郵件
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	新增密碼
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	項目
+trashSettings.lastCleanUp	上次清理
+trashSettings.zoneMismatch	此卷宗的資源回收筒與其記錄不符。下次清理會修正此問題。
+trashSettings.maxSizeInvalid	請輸入大於 0 的大小，或留空。
 twoFactor.codeAccessibilityLabel	驗證器驗證碼
 twoFactor.confirmButton	驗證並開啟
 twoFactor.copyCodesButton	拷貝復原碼
@@ -1338,10 +1328,7 @@ twoFactor.leaveCodesMessage	代碼不會再次顯示。如果遺失驗證器 App
 twoFactor.leaveCodesConfirm	離開
 twoFactor.addStepTitle	加入第二個步驟
 twoFactor.lowCodesHint	請在用完前取得新代碼。
-browse.actionAvailableOffline	設為可離線使用
 browse.actionKeepOffline	保留離線副本
-browse.actionSaveToDevice	儲存到裝置
-previewToolbar.saveToDevice	儲存到裝置
 downloadQueue.savedToPhotos	已儲存到「照片」
 downloadQueue.savedToDevice	已儲存到你的裝置
 downloadQueue.photosAccessDenied	請在「設定」中允許存取「照片」，以儲存圖片和影片。
@@ -1359,8 +1346,7 @@ search.nothingInThisFolder	此資料夾中沒有名稱為或包含「%@」的項
 search.showAllEverywhere	顯示所有位置的結果
 search.fromAllFolders	來自所有檔案夾的結果
 search.onlyFolder	僅 %@
-search.typeOneMoreLetter	請再輸入一個字母
-offline.tabEmpty	目前還沒有可離線使用的項目。請在檔案或檔案夾上選擇「設為可離線使用」。
+offline.tabEmpty	目前還沒有可離線使用的項目。請在檔案或檔案夾上選擇「保留離線副本」。
 offline.removeItemTitle	要將「%@」從此裝置移除嗎？
 offline.removeItemsTitle	要從此裝置移除 %lld 個項目嗎？
 offline.removeItemMessage	這會刪除此裝置上為離線使用儲存的檔案。伺服器上的檔案不受影響。
@@ -1375,7 +1361,6 @@ previewToolbar.saveVideo	儲存影片
 previewToolbar.shareFailed	無法共享此檔案
 offline.removeEmptiesFolderMessage	「%@」中不會再有其他內容留在此裝置上，因此該檔案夾也會從離線檔案中移除。伺服器上的檔案不受影響。
 offline.renameOnServerHint	伺服器上的檔案也會重新命名。
-offline.keepOffline	保持可離線使用
 offline.removeItemsMessage	此裝置上的副本會被刪除。伺服器上的檔案不受影響。
 offline.added	加入於 %@
 offline.chooseFiles	選擇檔案
@@ -1391,7 +1376,6 @@ trash.moveToTrash	移至資源回收筒
 trash.deletePermanently	永久刪除
 trash.deleteMessage#other	資源回收筒最多保留已刪除的項目 %lld 天，以便還原。
 trash.deleteMessageGeneric	已刪除的項目可以從資源回收筒回復。
-trash.deleteSomePermanent#other	其中 %lld 個項目無法移至資源回收筒，將被永久刪除。
 trash.reasonDisabled	資源回收筒已關閉。
 trash.reasonOtherDevice	它與資源回收筒不在同一個磁碟上。
 trash.reasonTooLarge	它比所在磁碟區的整個資源回收筒還大。
@@ -1421,7 +1405,7 @@ trash.deletedByUnknown	未知
 trash.deletedBy	刪除者：%@
 trash.deletedThroughShareLink	透過共享連結刪除
 trash.restore	還原
-trash.restoreTo	還原到
+trash.restoreTo	還原到檔案夾
 trash.restoreToTitle	還原到
 trash.restoreHere	回復到這裡
 trash.restoreFolder	還原整個資料夾
@@ -1439,16 +1423,16 @@ trash.deletedPermanently#other	已永久刪除 %lld 個項目
 trash.notDeleted#other	%lld 個項目無法刪除
 trash.emptied#other	資源回收筒已清空：刪除了 %lld 個項目
 trash.leftBehind#other	%lld 個項目無法刪除，仍在資源回收筒中。
-trash.failureForbidden	你已無法寫入其原始位置。
-trash.failureBlocked	其資料夾的位置現在已被其他內容佔用。
+trash.failureForbidden	你已無法取用其檔案夾。請還原到其他檔案夾。
+trash.failureBlocked	現在有檔案使用了其檔案夾的名稱。請還原到其他位置。
 trash.failureUnavailable	其卷宗無法使用。
-trash.failureBusy	它正在處理中。
-trash.failureLost	其內容已消失。
+trash.failureBusy	正在還原或刪除。請稍後再試。
+trash.failureLost	伺服器上缺少該檔案。
 trash.failureNotFound	它已不在資源回收筒中。
 trash.failureDestinationForbidden	你無法在該檔案夾中建立項目。
-trash.failureInvalidDestination	該檔案夾無法接收它。
+trash.failureInvalidDestination	無法還原到該檔案夾。請選擇其他檔案夾。
 trash.failureCancelled	回復在處理到它之前已停止。
-trash.failureUnknown	無法處理。
+trash.failureUnknown	伺服器無法還原。請再試一次。
 trash.sharesBadge	曾有共享連結
 trash.sharesChooseTitle	也要還原共享連結嗎？
 trash.sharesChooseMessage#other	你要還原的內容有 %lld 個分享連結，自刪除起已失效。
@@ -1478,11 +1462,13 @@ trash.emptyFile	此檔案是空的
 trash.inTrash	在資源回收筒中
 trash.inTrashFor	在資源回收筒中，剩餘 %@
 trash.staysFor	保留時間
-trash.restoreToFolder	還原到檔案夾
 trash.unavailableNote	其卷宗無法使用，因此現在無法還原。
 trash.offTitle	資源回收筒已關閉
 trash.offBody	刪除的項目會立即移除。
 trash.deletedOnDate	刪除於 %@
+trash.moveMixedTitle	要將 %1$lld 個項目移到資源回收筒並永久刪除 %2$lld 個項目嗎？
+trash.moveAndDelete	移動並刪除
+trash.openFolderToRestore	打開要還原到的檔案夾。
 media.audioTrack	音軌
 media.subtitles	字幕
 media.tracks	音訊和字幕
@@ -1512,7 +1498,6 @@ login.stepLogIn	登入
 login.stepCode	驗證碼
 login.serverAddressLabel	伺服器位址
 login.serverSubtitle	你在瀏覽器中開啟 NextExplorer 的位址。
-login.welcomeBack	歡迎回來！
 login.codeTitle	輸入驗證碼
 login.addClientCertificateHint	僅在伺服器要求時
 login.troubleTitle	登入遇到問題？
@@ -1534,6 +1519,7 @@ versionedFiles.pathHeader	路徑
 versionedFiles.versionsHeader	版本
 versionedFiles.versionCount#other	%lld 個版本
 versionedFiles.confirmDeleteCount#other	要刪除 %lld 個版本嗎？
+versionedFiles.filtersTitle	排序和篩選
 fileInfo.sectionSelected	已選取
 fileInfo.selectionFootnote	選取單一項目時會顯示共享、版本和權限。
 fileInfo.moreSelected	另外 %lld 個
@@ -1543,7 +1529,7 @@ browse.fileCount#other	%lld 個檔案
 browse.contentSummary	%1$@，%2$@
 settings.rowDefaultSort	預設排序
 settings.rowSortOrder	順序
-settings.defaultSortFooter	未排序的資料夾會依此順序開啟。\n你排序過的資料夾會在登入此伺服器的每部裝置上保留自己的順序。
+settings.defaultSortFooter	新檔案夾使用此順序。\n如果你自行排序檔案夾，它會在登入此伺服器的每部裝置上保留你的順序。
 settings.sectionSecurity	安全性
 settings.rowRequireSignIn	要求登入
 lock.title	NextExplorer 已鎖定
@@ -1556,7 +1542,7 @@ lock.errorUnreachable	無法連接 %@。請檢查連線，然後再試一次。
 lockedSettings.note	%@ 已鎖定。重新登入後，帳號和伺服器設定會恢復。
 lockedSettings.showLockScreen	顯示鎖定畫面
 lockedSettings.accountFooter	此帳號已鎖定，工作階段已結束。請在鎖定畫面重新登入，以查看其設定和伺服器設定。
-requireSignIn.footer	鎖定的帳號需要重新登入；若登入時要求，還需使用安全密鑰。
+requireSignIn.footer	App 鎖定後，你需要登入伺服器才能再次打開。
 requireSignIn.sectionLock	離開後鎖定
 requireSignIn.appStart	僅在 App 重新啟動時
 requireSignIn.immediately	立即
@@ -1589,7 +1575,6 @@ emptyGuide.offlineTitle	將檔案保留在這台 Mac 上
 emptyGuide.offlineTitleDevice	將檔案保留在這台裝置上
 emptyGuide.offlineBody	在「瀏覽」中右鍵點按任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
 emptyGuide.offlineBodyTouch	在「瀏覽」中按住任何檔案或資料夾並選擇「%@」。\n每次 App 同步時，資料夾都會取得新檔案。\n\n已下載的檔案即使沒有連線也能開啟。
-emptyGuide.accessRulesTitle	還沒有檔案夾規則
 emptyGuide.accessRulesReadOnly	「%@」允許打開檔案夾，但不能更改其中的內容。
 emptyGuide.accessRulesHidden	「%@」會把檔案夾從所有列表和搜尋中移除。
 emptyGuide.readOnlyTitle	此資料夾為唯讀
@@ -1652,6 +1637,13 @@ fileInfo.rowMatched	符合
 fileInfo.rowLine	行
 fileInfo.quickShowInFolder	在檔案夾中顯示
 fileInfo.versionDeleteFailed	無法刪除版本「%@」
+fileInfo.versionsNoneHint	此檔案再次儲存時，被取代的版本會顯示在這裡。
+fileInfo.sectionPhoto	照片詳細資訊
+fileInfo.sectionVideo	影片詳細資訊
+fileInfo.kindDocument	Word 文件
+fileInfo.kindSpreadsheet	Excel 試算表
+fileInfo.kindPresentation	PowerPoint 簡報
+fileInfo.kindText	文字
 emptyGuide.listFailedTitle	無法連線伺服器
 emptyGuide.listFailedChecks	請檢查以下項目，然後再試一次：
 emptyGuide.listFailedNetwork	Wi-Fi 或其他網路已開啟
@@ -1665,7 +1657,6 @@ emptyGuide.listFailedNoAccessTitle	你沒有存取權
 emptyGuide.listFailedNoAccessBody	請伺服器管理員授予你的帳號取用權限。
 emptyGuide.listFailedOtherTitle	無法載入此列表
 emptyGuide.listFailedOtherBody	請稍後再試一次。如果持續發生，下方的詳細資訊可協助伺服器管理員。
-emptyGuide.listFailedOtherBodyShort	請稍後再試。
 emptyGuide.showDetails	顯示詳細資訊
 emptyGuide.hideDetails	隱藏詳細資訊
 emptyGuide.noConnection	無連線
@@ -1679,6 +1670,7 @@ emptyGuide.status504	閘道逾時
 emptyGuide.listFailedOfflineBody	請連接網際網路，或打開你的離線檔案。
 emptyGuide.localNetworkBlocked	NextExplorer 可能未獲准使用區域網路。
 emptyGuide.favoritesBodyCard	在「瀏覽」中按住檔案夾，選擇「更多」，然後選擇 %@。
+emptyGuide.listFailedCertificateTitle	請檢查你的用戶端憑證
 macSettings.addAccountOnHeader	新增帳號至
 macSettings.anotherServer	其他伺服器
 macSettings.anotherServerDetail	輸入伺服器位址
@@ -1689,9 +1681,43 @@ common.loadFailedTitle	無法載入
 common.unavailableTitle	僅限管理員
 dialog.keepFiles	保留檔案
 dialog.staySignedIn	保持登入
+dialog.saveChangesTitle	要儲存變更嗎？
+dialog.dontRestore	不還原
+dialog.keepInTrash	留在資源回收筒
+dialog.keepVolume	保留卷宗
+dialog.keepUser	保留使用者
+dialog.keepTwoFactor	保持開啟
+dialog.keepPasskeys	保留通行密鑰
+dialog.keepAsMember	保留為成員
+dialog.notNow	稍後再說
+dialog.keepVersions	保留版本
+dialog.keepVersion	保留此版本
+dialog.keepRule	保留規則
+dialog.keepLog	保留記錄
+dialog.keepToken	保留權杖
+dialog.stayHere	留在此處
+dialog.keepDownloads	保留下載項目
+dialog.keepCache	保留快取
+dialog.dontTrust	不信任
+dialog.stayOnAccount	留在此帳號
+dialog.keepLink	保留連結
+dialog.keepFavorites	保留喜好項目
+dialog.leaveAsIs	保持原樣
+dialog.dontDownload	不下載
+dialog.keepCurrent	保留目前版本
+dialog.keepCertificate	保留憑證
 error.serverCertificateNotTrusted	此伺服器的憑證不受信任。請在 NextExplorer 設定的「伺服器」中檢查。
 error.serverCertificateChanged	自你信任後，此伺服器的憑證已更改。如果這不在你的預期中，請勿繼續。請在 NextExplorer 設定的「伺服器」中檢查。
 error.accountsSignedOutHint	你在 %@ 的工作階段已結束
+error.refreshFailed	無法重新整理
+error.deleteFailed	無法刪除
+error.favoriteFailed	無法更新喜好項目
+error.transferFailed	無法移動或拷貝
+error.undoFailed	無法還原動作
+error.redoFailed	無法重做
+error.archiveFailed	無法壓縮或解壓縮
+error.restoreFailed	無法還原
+error.emptyTrashFailed	無法清空資源回收筒
 login.errorServerCertificateNotTrusted	此伺服器的憑證不受信任。
 login.errorServerCertificateChanged	自你信任後，此伺服器的憑證已更改。如果這不在你的預期中，請勿繼續。
 login.trustCertificateTitle	信任此伺服器？
@@ -1702,7 +1728,6 @@ login.forgotPasswordHint	忘記了嗎？伺服器管理員可以設定新密碼�
 login.lostCodesHint	遺失代碼了嗎？請伺服器管理員重置雙重驗證。
 login.recoveryTitle	輸入復原代碼
 login.diagnosticsEmpty	尚無登入嘗試
-settings.serverNeedsVersion	需要伺服器 %@
 settings.serverNeeds	需要 %@
 settings.serverVersionRow	伺服器版本
 settings.serverAddressRow	位址
@@ -1718,14 +1743,15 @@ common.defaultValue	預設值：%@
 common.expanded	已展開
 common.collapsed	已收合
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#other	另外 %lld 個帳號
 browse.searchEverywhereTitle	這裡沒有?
 browse.searchEverywhereSubtitle	在所有資料夾中搜尋「%@」
 transfers.title	傳輸
-transfers.cancelAllQuestion	要取消所有未完成的項目嗎？
 transfers.keepGoing	繼續
 transfers.downloads	下載
 transfers.retryAllFailed	重試所有失敗項目
+transfers.cancelUploadsQuestion	要取消所有上傳嗎？
+transfers.cancelDownloadsQuestion	要取消所有下載嗎？
+transfers.cancelAllMessage	已完成的檔案會保留。
 textPreview.saveFailedMessage	你的變更仍在這裡。
 textPreview.conflictMessageNoVersions	保留你的版本會遺失伺服器上的更改。或者捨棄你的編輯，載入伺服器上的檔案。
 browse.launchFolderChangeTitle	要變更啟動時打開的內容嗎？
@@ -1750,7 +1776,6 @@ browse.openTrash	打開資源回收筒
 settings.toggleShowExtensionWhenRenaming	重新命名時顯示副檔名
 settings.toggleShowExtensionWhenRenamingInfo	重新命名欄位會隱藏 .pdf 等副檔名，並在儲存時補回，避免重新命名時意外更改檔案類型。開啟後即可檢視並編輯副檔名。
 settings.toggleShowExtensionWhenRenamingHint	關閉時，重新命名不會意外更改檔案類型。
-settings.brandingNameAndLogo	名稱與標誌
 settings.serverFeaturesHeader	功能
 settings.storageFootnoteDevice	清除快取只會影響此裝置；伺服器上的內容不會改變。
 settings.sectionPasting	貼上
@@ -1768,3 +1793,7 @@ serverCertificate.trustNew	信任新憑證
 settings.switchAccountMessage	要切換到 %2$@ 上的 %1$@ 嗎？
 settings.serverOlderNote	請將伺服器更新至 %@ 或以上版本，才能使用所有功能。
 settings.switchAccount	切換帳號
+settings.uploadDefaultsNeedsFolder	請先選擇預設檔案夾。
+settings.groupApp	App
+settings.groupAdministration	管理
+settings.signOutNamedTitle	要登出 %@ 嗎？

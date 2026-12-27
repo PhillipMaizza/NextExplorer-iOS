@@ -57,7 +57,9 @@ package struct PermissionsSheet: View {
                 footer
             }
         }
-        .dsDiscardGuard(isDirty: store.isDirty)
+        .dsDiscardGuard(isDirty: store.isDirty, canSave: store.isDirty) {
+            store.send(.saveButtonTapped)
+        }
         .task { store.send(.onAppear) }
     }
 
@@ -96,7 +98,7 @@ package struct PermissionsSheet: View {
                 if let actionError = store.actionError {
                     DSNote(actionError, kind: .error)
                 }
-                Button(L10n.Permissions.apply) {
+                Button(L10n.EditShare.save) {
                     store.send(.saveButtonTapped)
                 }
                 .buttonStyle(.ds(.primary, width: .full, isLoading: store.saveStep.isBusy))
@@ -115,7 +117,7 @@ package struct PermissionsSheet: View {
                 grid
                 Divider()
                 HStack {
-                    Text(L10n.Permissions.numericLabel).type(.body3(.regular), style: .secondary)
+                    Text(L10n.Permissions.numericLabel).type(.body2(.regular), style: .secondary)
                     Spacer()
                     Text(store.octalString)
                         .type(.body2(.bold), style: .primaryOnSurface)
@@ -147,7 +149,7 @@ package struct PermissionsSheet: View {
             ForEach(Self.scopes, id: \.0) { scope, title in
                 GridRow {
                     Text(title)
-                        .type(.body3(.regular), style: .primaryOnSurface)
+                        .type(.body2(.regular), style: .primaryOnSurface)
                         .gridColumnAlignment(.leading)
                     ForEach(Self.rights, id: \.0) { right, _ in
                         checkbox(scope, right)
@@ -175,8 +177,8 @@ package struct PermissionsSheet: View {
     // MARK: Ownership
 
     private var ownershipSection: some View {
-        VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-            VStack(alignment: .leading, spacing: .space4) {
+        VStack(alignment: .leading, spacing: Constants.contentSpacing) {
+            VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                 DSFieldLabel(L10n.Permissions.fieldOwner)
                 DSTextField(
                     L10n.Permissions.fieldOwner,
@@ -188,7 +190,7 @@ package struct PermissionsSheet: View {
             }
             .environment(\.hasOuterFieldLabel, true)
 
-            VStack(alignment: .leading, spacing: .space4) {
+            VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                 DSFieldLabel(L10n.Permissions.fieldGroup)
                 DSTextField(
                     L10n.Permissions.fieldGroup,

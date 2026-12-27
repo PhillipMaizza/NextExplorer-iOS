@@ -12,6 +12,7 @@
         let selected: TransferQueue
         let onSelect: (TransferQueue) -> Void
         let onSignIn: () -> Void
+        let onAddCertificate: () -> Void
         let close: () -> Void
         @Environment(\.openURL) private var openURL
         @Environment(\.locale) private var locale
@@ -22,6 +23,7 @@
             selected: TransferQueue,
             onSelect: @escaping (TransferQueue) -> Void,
             onSignIn: @escaping () -> Void,
+            onAddCertificate: @escaping () -> Void,
             close: @escaping () -> Void
         ) {
             self.uploads = uploads
@@ -29,6 +31,7 @@
             self.selected = selected
             self.onSelect = onSelect
             self.onSignIn = onSignIn
+            self.onAddCertificate = onAddCertificate
             self.close = close
         }
 
@@ -45,7 +48,6 @@
                 total: queue.total,
                 rows: queue.rows,
                 emptyIcon: selected.icon,
-                emptyMessage: queue.emptyMessage,
                 emptyTitle: queue.emptyTitle,
                 emptyHint: queue.emptyHint,
                 canClear: queue.canClear,
@@ -59,6 +61,7 @@
                 onRemedy: { remedy in
                     switch remedy {
                     case .signIn: onSignIn()
+                    case .addCertificate: onAddCertificate()
                     case .openSettings: URL(string: UIApplication.openSettingsURLString).map { openURL($0) }
                     case .retry, .fixCertificate: break
                     }
@@ -69,7 +72,8 @@
             .dsAlert(isShown: queue.question == .cancelAll) {
                 DSAlertSheet(
                     icon: .warning,
-                    title: L10n.Transfers.cancelAllQuestion,
+                    title: selected.cancelQuestion,
+                    message: L10n.Transfers.cancelAllMessage,
                     confirmTitle: selected.cancelTitle,
                     dismissTitle: L10n.Transfers.keepGoing,
                     role: .destructive,
@@ -106,7 +110,6 @@
                         )
                     )
                 },
-                emptyMessage: L10n.Uploads.emptyList,
                 emptyTitle: L10n.Uploads.emptyTitle,
                 emptyHint: L10n.Uploads.emptyHint,
                 canClear: uploads.hasClearableJobs,
@@ -126,7 +129,6 @@
             Queue(
                 total: downloads.state.queueTotal(locale: locale),
                 rows: downloads.state.queueRows(locale: locale),
-                emptyMessage: L10n.DownloadQueue.emptyList,
                 emptyTitle: L10n.DownloadQueue.emptyTitle,
                 emptyHint: L10n.DownloadQueue.emptyHint,
                 canClear: downloads.hasClearableJobs,
@@ -146,7 +148,6 @@
     private struct Queue {
         let total: TransferQueueTotal?
         let rows: [TransferQueueRow]
-        let emptyMessage: String
         let emptyTitle: String
         let emptyHint: String
         let canClear: Bool
@@ -170,6 +171,7 @@
             selected: .uploads,
             onSelect: { _ in },
             onSignIn: {},
+            onAddCertificate: {},
             close: {}
         )
     }

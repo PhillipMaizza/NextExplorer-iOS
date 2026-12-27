@@ -123,7 +123,10 @@ public struct SavedFileActionsFeature {
                 await send(.delegate(.removed(download.id)), animation: DSMotion.listDiff)
             } catch {
                 guard !Task.isCancelled else { return }
-                await send(.delegate(.failed(Self.localStoreError(error).userMessage)))
+                await send(.delegate(.failed(
+                    Self.localStoreError(error, name: download.fileName)
+                        .message(titled: L10n.Error.deleteFailed)
+                )))
             }
         }
     }
@@ -145,20 +148,20 @@ public struct SavedFileActionsFeature {
                 await send(.renameResponse(.success(list)))
             } catch {
                 guard !Task.isCancelled else { return }
-                await send(.renameResponse(.failure(Self.localStoreError(error))))
+                await send(.renameResponse(.failure(Self.localStoreError(error, name: trimmed))))
             }
         }
     }
 
-    static func localStoreError(_ error: any Error) -> FilesClientError {
+    static func localStoreError(_ error: any Error, name: String) -> FilesClientError {
         if let filesError = error as? FilesClientError {
             return filesError
         }
         return switch (error as? CocoaError)?.code {
         case .fileWriteFileExists:
-            .serverMessage(statusCode: 0, message: L10n.Downloads.errorNameExists)
+            .serverMessage(statusCode: 0, message: L10n.Browse.transferConflictMessageOne(name))
         case .fileWriteInvalidFileName:
-            .serverMessage(statusCode: 0, message: L10n.Downloads.errorInvalidName)
+            .serverMessage(statusCode: 0, message: L10n.Browse.nameErrorSeparators)
         case .fileNoSuchFile, .fileReadNoSuchFile:
             .serverMessage(statusCode: HTTPStatus.notFound.rawValue, message: L10n.Downloads.errorMissing)
         default:

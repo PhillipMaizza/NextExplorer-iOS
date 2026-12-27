@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import SwiftUI
 
@@ -70,15 +71,7 @@ struct ProfileTabView: View {
                     // No "Revoke Admin": the backend refuses to demote any administrator
                     // (`PATCH /api/users/:id` 400s with "Demotion of admin is not allowed."), so
                     // offering the action would only ever produce an error.
-                    HStack(alignment: .firstTextBaseline, spacing: .space4) {
-                        IconKit.info
-                            .resizable().scaledToFit()
-                            .foregroundStyle(Color.tertiaryText)
-                            .frame(width: Metrics.lockedInfoIconSize, height: Metrics.lockedInfoIconSize)
-                        Text(L10n.UserDetail.roleAdminLocked)
-                            .type(.body3(.regular), style: .secondary)
-                        Spacer(minLength: 0)
-                    }
+                    DSNote(L10n.UserDetail.roleAdminLocked, kind: .info)
                 } else {
                     Button(L10n.UserDetail.roleGrantAdmin) { store.send(.grantAdminButtonTapped) }
                         .buttonStyle(.ds(.secondary, width: .full))
@@ -100,7 +93,7 @@ struct ProfileTabView: View {
 
     private var dangerZone: some View {
         VStack(alignment: .leading, spacing: Metrics.cardSpacing) {
-            DSNote(L10n.UserDetail.dangerZoneTitle, kind: .error)
+            Text(L10n.UserDetail.dangerZoneTitle).type(.body2(.semibold), style: .primaryOnSurface)
             Text(L10n.UserDetail.dangerZoneSubtitle)
                 .type(.body3(.regular), style: .secondary)
             failureNote(.removingUser)
@@ -177,7 +170,7 @@ struct SecurityTabView: View {
                                     }
                                     Spacer(minLength: .space8)
                                 }
-                                Button(row.reset.actionTitle) {
+                                Button(row.reset.actionTitle, role: row.reset == .lock ? nil : .destructive) {
                                     store.send(.securityResetButtonTapped(row.reset))
                                 }
                                 .buttonStyle(.ds(.secondary, width: .full))
@@ -234,7 +227,11 @@ struct VolumesTabView: View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card(L10n.UserDetail.sectionAssignedVolumes) {
                 if store.phase == .loading {
-                    DSSpinner().frame(maxWidth: .infinity, alignment: .center).padding(.vertical, .space8)
+                    ForEach(ServerSettingsPlaceholder.volumes) { volume in
+                        if volume.id != ServerSettingsPlaceholder.volumes.first?.id { Divider() }
+                        volumeRow(volume)
+                            .skeletonRow(isFirst: volume.id == ServerSettingsPlaceholder.volumes.first?.id)
+                    }
                 } else if let message = store.phase.errorMessage, store.volumes.isEmpty {
                     DSNote(
                         message,
@@ -278,7 +275,7 @@ struct VolumesTabView: View {
             VStack(alignment: .leading, spacing: .space2) {
                 Text(volume.label).type(.body2(.semibold), style: .primaryOnSurface).lineLimit(1)
                 Text(volume.path).type(.caption(.regular), style: .tertiary).lineLimit(1).truncationMode(.middle)
-                AccessModeBadge(mode: volume.accessMode)
+                DSChip(text: volume.accessMode.title, tone: volume.accessMode.chipTone, size: .small)
                     .padding(.top, .space4)
             }
             Spacer(minLength: .space8)

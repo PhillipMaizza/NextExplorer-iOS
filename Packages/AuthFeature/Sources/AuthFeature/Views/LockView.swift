@@ -40,8 +40,8 @@ public struct LockView: View {
         .dsAlert(isShown: isSignOutAlertShown) {
             DSAlertSheet(
                 icon: .signOut,
-                title: L10n.Settings.signOutAlertTitle,
-                message: L10n.Settings.accountSignOutMessage(store.account.displayName),
+                title: L10n.Settings.signOutNamedTitle(store.account.displayName),
+                message: L10n.Settings.accountSignOutMessage,
                 confirmTitle: L10n.Settings.signOutButton,
                 dismissTitle: L10n.Dialog.staySignedIn,
                 role: .destructive,

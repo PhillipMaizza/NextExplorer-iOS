@@ -1,6 +1,10 @@
 import CoreModels
 
 extension UserVolumesFeature.State {
+    var isVolumeSaveEnabled: Bool {
+        sheet?.isSubmitEnabled == true && isSheetDirty
+    }
+
     var isSheetDirty: Bool {
         guard let sheet else { return false }
         guard let volume = volumes.first(where: { $0.id == sheet.editingVolumeID }) else {

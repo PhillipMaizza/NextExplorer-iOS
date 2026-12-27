@@ -234,7 +234,7 @@ public struct LoginFormFeature {
                 state.connectionPhase = .failure
                 state.authStatus = nil
                 state.logError("server status", error, at: now)
-                state.errorMessage = Self.message(for: error)
+                state.errorMessage = Self.message(for: error, on: state.currentPage)
                 state.invalidFieldsScope = error.isUnreachable ? .address : nil
                 state.certificate.prompt = Self.certificatePrompt(for: error, scheme: state.scheme, host: state.host)
                 return .merge(
@@ -320,7 +320,7 @@ public struct LoginFormFeature {
                 // screen as it was with no error banner.
                 state.logError("single sign on", error, at: now)
                 guard error != .oidcCancelled else { return .none }
-                state.errorMessage = Self.message(for: error)
+                state.errorMessage = Self.message(for: error, on: state.currentPage)
                 return .none
 
             case .switchAccountButtonTapped:

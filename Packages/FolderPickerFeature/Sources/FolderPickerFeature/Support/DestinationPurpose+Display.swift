@@ -9,6 +9,7 @@ extension DestinationPickerFeature.Purpose {
         case .restore: L10n.Trash.restoreToTitle
         case .replaceFile: L10n.Browse.destinationPickerReplaceTitle
         case .launchFolder: L10n.Browse.actionOpenAtLaunch
+        case .accessRule: L10n.Uploads.reviewChooseFolder
         }
     }
 
@@ -18,7 +19,7 @@ extension DestinationPickerFeature.Purpose {
         case .copy where itemCount > 0: L10n.Browse.destinationPickerCopyItems(itemCount)
         case .upload where itemCount == 1: L10n.Uploads.reviewTitleOne
         case .upload where itemCount > 1: L10n.Uploads.reviewTitleMany(itemCount)
-        case .move, .copy, .upload, .restore, .replaceFile, .launchFolder: fallback
+        case .move, .copy, .upload, .restore, .replaceFile, .launchFolder, .accessRule: fallback
         }
     }
 
@@ -38,6 +39,7 @@ extension DestinationPickerFeature.Purpose {
         case .restore: L10n.Trash.restoreHere
         case .replaceFile: L10n.Browse.transferConflictReplace
         case .launchFolder: L10n.Browse.openFolderAtLaunch
+        case .accessRule: L10n.MacSettings.choose
         }
     }
 }

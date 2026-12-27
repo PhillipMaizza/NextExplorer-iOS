@@ -16,6 +16,7 @@ extension DSAlertSheet {
             title: conflict?.title ?? L10n.Browse.transferConflictTitle,
             message: conflict?.message,
             confirmTitle: L10n.Browse.transferConflictKeepBoth,
+            dismissTitle: L10n.Dialog.leaveAsIs,
             neutralTitle: L10n.Browse.transferConflictReplace,
             role: .reversible,
             onConfirm: { onResolve(.keepBoth) },

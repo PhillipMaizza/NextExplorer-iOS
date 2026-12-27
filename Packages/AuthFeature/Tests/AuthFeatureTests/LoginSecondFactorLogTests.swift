@@ -162,9 +162,9 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         await store
             .receive(.secondFactor(.delegate(.failed(.network("Could not connect to \(TestHost.nextExplorer)"))))) {
                 $0.secondFactor.phase = .failure
-                $0.errorMessage = L10n.Login.errorUnreachable
+                $0.errorMessage = L10n.Error.offline
             }
-        await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
+        await Support.revealError(store, clock: clock, message: L10n.Error.offline)
         await Support.expireCodeError(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [

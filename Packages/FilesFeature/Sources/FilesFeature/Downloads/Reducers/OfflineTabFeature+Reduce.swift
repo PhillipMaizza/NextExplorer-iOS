@@ -43,7 +43,7 @@ extension OfflineTabFeature {
                 state.phase = .failed(error.userMessage)
             } else {
                 state.phase = .loaded
-                state.actionErrorMessage = error.userMessage
+                state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
             }
             return .none
 

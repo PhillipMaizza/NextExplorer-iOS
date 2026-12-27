@@ -15,36 +15,36 @@ public struct AccessRulesView: View {
     }
 
     public var body: some View {
-        FirstLoadGate(isLoading: store.isLoadingFirstTime) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
-                    if store.isUnavailable {
-                        AdminOnlyGuide(message: L10n.AccessRules.unavailable)
-                    } else if let message = store.phase.errorMessage, store.drafts.isEmpty {
-                        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
-                            EmptyGuideTile(icon: IconKit.error, tone: .negative)
-                        } detail: {
-                            GuideBody(message)
-                            GuideButton(L10n.Common.retry) { store.send(.onAppear) }
-                                .padding(.top, .space4)
-                        }
-                    } else if !store.isLoadingFirstTime {
-                        if store.drafts.isEmpty {
-                            emptyState
-                        } else {
-                            ruleList
-                        }
+        ScrollView {
+            VStack(alignment: .leading, spacing: ServerSettingsMetrics.contentSpacing) {
+                if store.isUnavailable {
+                    AdminOnlyGuide(message: L10n.AccessRules.unavailable)
+                } else if let message = store.phase.errorMessage, store.drafts.isEmpty {
+                    EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
+                    } detail: {
+                        GuideBody(message)
+                    } actions: {
+                        GuideButton(L10n.Common.retry) { store.send(.onAppear) }
+                    }
+                } else if store.isLoadingFirstTime {
+                    ruleList(ServerSettingsPlaceholder.rules).skeletonPage()
+                } else {
+                    if store.drafts.isEmpty {
+                        emptyState
+                    } else {
+                        ruleList(store.drafts.elements)
+                    }
 
-                        if let error = store.errorMessage ?? store.phase.errorMessage {
-                            DSNote(error, kind: .error, title: L10n.Common.saveFailedTitle)
-                        }
+                    if let error = store.errorMessage ?? store.phase.errorMessage {
+                        DSNote(error, kind: .error, title: L10n.Common.saveFailedTitle)
                     }
                 }
-                .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
-                .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
-            .guideAlignment(isGuideShown: store.isUnavailable || store.drafts.isEmpty)
+            .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
+            .padding(.vertical, ServerSettingsMetrics.contentSpacing)
         }
+        .guideAlignment(isGuideShown: store.isUnavailable || (store.drafts.isEmpty && !store.isLoadingFirstTime))
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.AccessRules.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
@@ -68,8 +68,8 @@ public struct AccessRulesView: View {
         }
     }
 
-    private var ruleList: some View {
-        DividedCardList(items: store.drafts.elements, dividerInset: AccessRuleRow.textInset) { rule in
+    private func ruleList(_ rules: [AccessRule]) -> some View {
+        DividedCardList(items: rules, dividerInset: AccessRuleRow.textInset) { rule in
             AccessRuleRow(rule: rule) { store.send(.ruleTapped(rule.id)) }
         }
     }
@@ -79,10 +79,10 @@ public struct AccessRulesView: View {
             EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             GuideBody(L10n.AccessRules.emptyHint)
+        } actions: {
             GuideButton(L10n.AccessRules.addRule) {
                 store.send(.newRuleButtonTapped)
             }
-            .padding(.top, .space4)
         }
     }
 }

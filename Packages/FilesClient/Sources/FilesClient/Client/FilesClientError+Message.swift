@@ -24,6 +24,12 @@ public extension FilesClientError {
     }
 }
 
+public extension FilesClientError {
+    func message(titled title: String) -> String {
+        "\(title)\n\(userMessage)"
+    }
+}
+
 public extension DataPhase {
     static func failure(_ error: FilesClientError, message: String? = nil) -> DataPhase {
         .failed(message ?? error.userMessage, reason: error.loadFailure)

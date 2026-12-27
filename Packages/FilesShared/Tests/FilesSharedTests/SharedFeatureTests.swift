@@ -352,7 +352,8 @@ struct SharedFeatureTests {
         }
         await store.receive(\.deleteResponse) {
             $0.deletingIDs = []
-            $0.actionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
+            $0.actionErrorMessage = FilesClientError.server(statusCode: 500)
+                .message(titled: L10n.Error.deleteFailed)
         }
         #expect(store.state.byMe == [share])
     }

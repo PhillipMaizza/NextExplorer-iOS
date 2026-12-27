@@ -217,13 +217,13 @@ extension LoginFormFeature {
         (error as? AuthClientError) ?? .network(String(describing: error))
     }
 
-    static func message(for error: AuthClientError) -> String {
+    static func message(for error: AuthClientError, on page: Page) -> String {
         switch error {
         case .invalidCredentials: L10n.Login.errorInvalidCredentials
         case .sessionExpired: L10n.Login.errorSessionExpired
         case .sessionCookieMissing, .secondFactorRequired: L10n.Login.errorIncomplete
-        case .network: L10n.Login.errorUnreachable
-        case .decoding: L10n.Login.errorUnexpectedResponse
+        case .network: page == .server ? L10n.Login.errorUnreachable : L10n.Error.offline
+        case .decoding: page == .server ? L10n.Login.errorUnexpectedResponse : L10n.Error.decoding
         case .keychain: L10n.Login.errorKeychain
         case let .server(statusCode): L10n.Login.errorServer(statusCode)
         case .noAuthMethodsEnabled: L10n.Login.errorNoAuthMethods

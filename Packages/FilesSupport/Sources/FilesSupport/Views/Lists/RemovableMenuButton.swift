@@ -52,7 +52,7 @@ public struct RemovableMenuButton: View {
 #Preview("Add and remove") {
     Menu(L10n.Common.more) {
         RemovableMenuButton(
-            title: L10n.Browse.actionAvailableOffline,
+            title: L10n.Browse.actionKeepOffline,
             icon: IconKit.availableOffline,
             isRemoval: false
         ) {}

@@ -129,21 +129,14 @@ public struct ActivityLogView: View {
             DSNote(L10n.ActivityLog.off, kind: .warning)
         }
         if store.events.isEmpty {
-            if store.isLogEnabled, store.phase == .loaded {
+            if store.phase == .loading {
+                dayCard(ServerSettingsPlaceholder.activity)
+            } else if store.isLogEnabled, store.phase == .loaded {
                 DSNote(L10n.ActivityLog.none, kind: .info)
             }
         } else {
             ForEach(store.eventDays) { day in
-                Card(day.title) {
-                    FlushRows(edges: .both) {
-                        ForEach(Array(day.events.enumerated()), id: \.element.id) { index, event in
-                            if index > 0 {
-                                Divider()
-                            }
-                            eventRow(event)
-                        }
-                    }
-                }
+                dayCard(day)
             }
             if store.canLoadMore {
                 Button(L10n.ActivityLog.more) {
@@ -151,6 +144,19 @@ public struct ActivityLogView: View {
                 }
                 .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isLoadingMore))
                 .formActionAlignment()
+            }
+        }
+    }
+
+    private func dayCard(_ day: ActivityDay) -> some View {
+        Card(day.title) {
+            FlushRows(edges: .both) {
+                ForEach(Array(day.events.enumerated()), id: \.element.id) { index, event in
+                    if index > 0 {
+                        Divider()
+                    }
+                    eventRow(event)
+                }
             }
         }
     }
@@ -201,12 +207,12 @@ public struct ActivityLogView: View {
     }
 
     private var clearButton: some View {
-        Button {
+        Button(role: .destructive) {
             store.send(.clearButtonTapped)
         } label: {
             DSButtonLabel(L10n.ActivityLog.clear, icon: IconKit.delete)
         }
-        .buttonStyle(.ds(.failure, width: .full, isLoading: store.clearPhase.isRunning))
+        .buttonStyle(.ds(.secondary, width: .full, isLoading: store.clearPhase.isRunning))
         .formActionAlignment()
     }
 }
@@ -299,6 +305,7 @@ extension View {
                 title: L10n.ActivityLog.clearTitle,
                 message: L10n.ActivityLog.clearMessage,
                 confirmTitle: L10n.ActivityLog.clearConfirm,
+                dismissTitle: L10n.Dialog.keepLog,
                 role: .destructive,
                 onConfirm: { store.send(.clearConfirmed) },
                 onDismiss: { store.send(.clearCancelled) }

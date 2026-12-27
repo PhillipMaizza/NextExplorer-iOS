@@ -1,5 +1,7 @@
 #if os(iOS)
+    import DesignSystem
     import Runestone
+    import SwiftUI
     import UIKit
 
     final class ClearGutterTheme: Runestone.Theme {
@@ -22,7 +24,7 @@
         }
 
         var lineNumberColor: UIColor {
-            base.lineNumberColor
+            UIColor(Color.tertiaryText)
         }
 
         var lineNumberFont: UIFont {

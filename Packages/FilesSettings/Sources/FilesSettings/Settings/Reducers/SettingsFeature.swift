@@ -130,6 +130,7 @@ public struct SettingsFeature {
     public enum Action: Sendable {
         case onAppear
         case pagesChanged([SettingsPage])
+        case clientCertificateRequested
         case accountSettingsButtonTapped
         case categoryPathChanged([SettingsCategory])
         case macCategorySelected(SettingsCategory)

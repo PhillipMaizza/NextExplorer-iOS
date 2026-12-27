@@ -30,7 +30,7 @@ struct SettingsClientCertificateRow: View {
                     .disabled(isDisabled)
             }
         } icon: {
-            IconKit.certificate
+            IconKit.singleSignOn
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.secondaryDS)

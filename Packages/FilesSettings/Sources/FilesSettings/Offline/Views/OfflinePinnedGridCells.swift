@@ -59,7 +59,7 @@ public struct OfflinePinnedGridCells: View {
                     thumbnailFile: usage.thumbnailFile,
                     serverURL: serverURL,
                     shouldShowThumbnails: shouldShowThumbnails,
-                    customIcon: usage.root.isDirectory ? favorite.map { FavoriteIcon.symbol(for: $0.icon) } : nil,
+                    customIcon: usage.root.isDirectory ? favorite.map { FavoriteIcon.rowSymbol(for: $0.icon) } : nil,
                     customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                     isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
                     matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
@@ -79,27 +79,44 @@ public struct OfflinePinnedGridCells: View {
 public struct OfflinePinnedGrid<Trailing: View>: View {
     let folders: OfflinePinnedGridCells
     let files: OfflinePinnedGridCells
+    private let hasFiles: Bool
     @ViewBuilder let trailing: () -> Trailing
 
     public init(
         folders: OfflinePinnedGridCells,
         files: OfflinePinnedGridCells,
+        hasTrailing: Bool = false,
         @ViewBuilder trailing: @escaping () -> Trailing
     ) {
         self.folders = folders
         self.files = files
+        hasFiles = hasTrailing || !files.usages.isEmpty
         self.trailing = trailing
     }
 
     public var body: some View {
         if !folders.usages.isEmpty {
-            FileGrid(.folders) {
-                folders
+            section(L10n.Grid.sectionFolders) {
+                FileGrid(.folders) {
+                    folders
+                }
             }
         }
-        FileGrid {
-            files
-            trailing()
+        if hasFiles {
+            section(L10n.Grid.sectionFiles) {
+                FileGrid {
+                    files
+                    trailing()
+                }
+            }
+        }
+    }
+
+    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: FileGridMetrics.headerSpacing) {
+            DSFieldLabel(title)
+                .accessibilityAddTraits(.isHeader)
+            content()
         }
     }
 }

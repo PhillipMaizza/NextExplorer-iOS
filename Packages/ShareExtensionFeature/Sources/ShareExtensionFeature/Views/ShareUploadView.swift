@@ -172,7 +172,7 @@ struct ShareUploadFolderButton: View {
             store.send(.chooseFolderButtonTapped)
         } label: {
             HStack(spacing: .space8) {
-                IconKit.folderFill.foregroundStyle(Color.accent)
+                IconKit.folder.foregroundStyle(Color.secondaryDS)
                 Text(store.destinationLabel)
                     .type(.body2(.regular), style: store.destinationStyle)
                     .lineLimit(Metrics.singleLine)

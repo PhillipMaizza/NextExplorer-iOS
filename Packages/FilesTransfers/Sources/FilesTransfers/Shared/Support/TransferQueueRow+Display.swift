@@ -78,28 +78,12 @@ extension TransferQueueRow.Status {
         }
     }
 
-    var phoneAction: TransferRowAction? {
+    var phoneActions: [TransferRowAction] {
         switch self {
-        case .waiting, .running: .cancel
-        case .done: nil
-        case .rejected, .blocked(_, .fixCertificate): .clear
-        case .failed, .blocked: .retry
-        }
-    }
-
-    var phoneControlIcon: Image {
-        switch self {
-        case .waiting, .running, .rejected: IconKit.closeCircle
-        case .done: IconKit.checkmarkCircleFill
-        case .failed, .blocked: IconKit.retry
-        }
-    }
-
-    var phoneControlTint: Color {
-        switch self {
-        case .waiting, .running, .rejected: Color.secondaryDS
-        case .done: Color.positive
-        case .failed, .blocked: Color.accent
+        case .waiting, .running: [.cancel]
+        case .done: []
+        case .rejected, .blocked(_, .fixCertificate): [.clear]
+        case .failed, .blocked: [.retry, .clear]
         }
     }
 

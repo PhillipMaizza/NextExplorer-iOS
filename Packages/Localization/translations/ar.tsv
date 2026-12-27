@@ -54,9 +54,7 @@ thumbnailSize.medium	متوسط
 thumbnailSize.large	كبير
 grid.sectionFolders	المجلدات
 grid.sectionFiles	الملفات
-grid.settingsTitle	الشبكة
 grid.settingsButton	إعدادات الشبكة
-grid.sizeTitle	الحجم
 dateFormat.automatic	تلقائي
 browse.navigationTitle	تصفح
 browse.scopeThisFolder	هذا المجلد
@@ -209,8 +207,6 @@ favorites.removeConfirm#few	إزالة %lld من المفضلة؟
 favorites.removeConfirm#many	إزالة %lld من المفضلة؟
 favorites.removeConfirm#other	إزالة %lld من المفضلة؟
 favorites.removeMessage	هذا يزيلها من المفضلة فقط.
-downloads.errorNameExists	يوجد بالفعل ملف بهذا الاسم.
-downloads.errorInvalidName	هذا الاسم غير مسموح به.
 downloads.errorMissing	لم يعد من الممكن العثور على هذا الملف.
 downloads.errorGeneric	تعذّر إكمال هذا الإجراء.
 downloads.shareNamed	مشاركة %@
@@ -313,7 +309,6 @@ shared.itemCount#two	%lld عنصر
 shared.itemCount#few	%lld عناصر
 shared.itemCount#many	%lld عنصرًا
 shared.itemCount#other	%lld عنصر
-shared.pathStep	%1$@ › %2$@
 common.on	تشغيل
 common.off	إيقاف
 common.none	لا شيء
@@ -374,6 +369,8 @@ shared.filteredByPeople#few	تمت التصفية حسب %lld أشخاص
 shared.filteredByPeople#many	تمت التصفية حسب %lld شخصًا
 shared.filteredByPeople#other	تمت التصفية حسب %lld شخص
 shared.deleteNamedTitle	حذف ‏«%@»؟
+shared.linksExpired	الروابط المنتهية: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	إنشاء رابط مشاركة
 createShare.titleCreated	تم إنشاء المشاركة
 createShare.sectionLabel	التسمية
@@ -381,7 +378,6 @@ createShare.sectionWhoCanAccess	من يمكنه الوصول
 createShare.addPeople	إضافة أشخاص
 createShare.sectionShareLink	رابط المشاركة
 createShare.togglePasswordProtect	الحماية بكلمة سر
-createShare.toggleSetExpiration	تعيين تاريخ انتهاء الصلاحية
 createShare.fieldExpires	ينتهي في
 createShare.submit	إنشاء رابط مشاركة
 createShare.loadingUsers	جارٍ تحميل المستخدمين…
@@ -422,7 +418,6 @@ editShare.custom	مخصص
 editShare.neverFooter	يبقى الرابط صالحًا حتى تحذفه.
 editShare.usersHint	فقط الأشخاص الذين تختارهم، بعد تسجيل دخولهم.
 editShare.discardTitle	تجاهل التغييرات؟
-editShare.discardMessage	لم يتم حفظ تعديلاتك على هذا الرابط.
 editShare.discard	تجاهل
 editShare.keepEditing	متابعة التعديل
 thumbnailSettings.navigationTitle	الصور المصغّرة
@@ -433,12 +428,12 @@ thumbnailSettings.quality	الجودة
 thumbnailSettings.qualityHelp	الأعلى يبدو أفضل ويستخدم مساحة أكبر.
 thumbnailSettings.maxDimension	الأبعاد القصوى
 thumbnailSettings.maxDimensionHelp	أطول حافة للصورة المصغّرة المُنشأة، بالبكسل.
-thumbnailSettings.concurrency	التزامن
+thumbnailSettings.concurrency	الصور المصغّرة في الوقت نفسه
 thumbnailSettings.concurrencyHelp	عدد الصور المصغّرة التي ينشئها الخادم في وقت واحد.
 thumbnailSettings.unavailable	إعدادات الصور المصغّرة متاحة للمسؤولين فقط.
 thumbnailSettings.saveButton	حفظ التغييرات
 accessRules.navigationTitle	قواعد الوصول إلى المجلدات
-accessRules.subtitle	تجاوز وصول القراءة والكتابة لمسارات محددة.
+accessRules.subtitle	تغيّر القاعدة ما يمكن فعله في مجلد واحد. القراءة فقط تمنع التغييرات. الإخفاء يزيل المجلد من القوائم.
 accessRules.addRule	إضافة قاعدة
 accessRules.errorPath	“%@” ليس مسار مجلد داخل وحدة تخزين.
 accessRules.empty	لا قواعد وصول مُهيأة
@@ -458,6 +453,7 @@ accessRules.removeRule	إزالة القاعدة
 accessRules.newRule	قاعدة جديدة
 accessRules.unavailable	قواعد الوصول متاحة للمسؤولين فقط.
 accessRules.saveButton	حفظ التغييرات
+accessRules.editRule	تعديل القاعدة
 settings.changesSaved	تم حفظ التغييرات
 settings.rowThumbnails	الصور المصغّرة
 settings.rowAccessRules	قواعد الوصول إلى المجلدات
@@ -468,7 +464,6 @@ settings.sectionDisplay	العرض
 settings.sectionStorage	التخزين
 settings.sectionServerStorage	على الخادم
 settings.serverStorageUsed	تم استخدام %1$@ من %2$@
-settings.sectionLicenses	التراخيص
 settings.sectionLegal	قانوني
 settings.sectionAdmin	الإدارة
 settings.adminGroupAccess	الوصول والاسترداد
@@ -487,7 +482,7 @@ settings.toggleKeepClipboard	الاحتفاظ بالعناصر بعد اللصق
 settings.toggleKeepClipboardSubtitle	تبقى العناصر المنسوخة جاهزة للصق في مجلد آخر. العناصر المنقولة تُمسح دائمًا.
 settings.rowDateFormat	تنسيق التاريخ
 settings.rowLanguage	اللغة
-settings.rowThumbnailSize	حجم الصورة المصغّرة
+settings.rowThumbnailSize	حجم الشبكة
 settings.rowRemoveAllDownloads	إزالة جميع التنزيلات
 settings.rowClearCache	مسح ذاكرة التخزين المؤقت
 settings.rowOpenSourceLicenses	تراخيص المصدر المفتوح
@@ -496,7 +491,7 @@ settings.rowTermsOfUse	شروط الاستخدام
 settings.rowUserManagement	إدارة المستخدمين
 settings.rowChangePassword	تغيير كلمة السر
 settings.rowServer	الخادم
-settings.rowBranding	العلامة التجارية
+settings.rowBranding	الاسم والشعار
 settings.storageFootnote	يؤثر هذا على هذا الجهاز فقط. لا يُحذف أي شيء من الخادم.
 settings.storageFootnoteMac	مسح ذاكرة التخزين المؤقت يؤثر على هذا الـ Mac فقط؛ لا يتأثر أي شيء على الخادم.
 settings.removeAllDownloadsTitle	إزالة جميع التنزيلات؟
@@ -524,6 +519,7 @@ serverDetails.updateButton	حفظ التغييرات
 serverDetails.logoErrorTooLarge	تلك الصورة كبيرة جدًا. اختر واحدة أقل من 2 ميغابايت.
 serverDetails.cameraDeniedTitle	الوصول إلى الكاميرا متوقف
 serverDetails.cameraDeniedMessage	فعّل الوصول إلى الكاميرا في الإعدادات لالتقاط صورة.
+serverDetails.nameHelp	يظهر أعلى تطبيق الويب وفي صفحة تسجيل الدخول. يرى الجميع هذا التغيير.
 licenses.navigationTitle	تراخيص المصدر المفتوح
 fileInfo.navigationTitleFolder	مجلد
 fileInfo.rowKind	النوع
@@ -553,7 +549,6 @@ permissions.titleFor	أذونات “%@”
 permissions.sectionMode	الوضع
 permissions.numericLabel	رقمي
 permissions.applyToEnclosed	تطبيق على العناصر المضمّنة
-permissions.apply	تطبيق
 permissions.fieldOwner	المالك
 permissions.fieldGroup	المجموعة
 permissions.ownershipNote	عادةً ما يتطلب تغيير الملكية صلاحيات الجذر أو المسؤول على الخادم.
@@ -576,6 +571,7 @@ archive.entryTooLarge	هذا العنصر كبير جدًا بحيث لا يمك
 archive.passwordProtected	هذا الأرشيف محمي بكلمة مرور.
 archive.tooManyEntries	يحتوي هذا الأرشيف على عناصر كثيرة جدًا لفتحه.
 archive.entryEncrypted	هذا الملف مشفّر ولا يمكن معاينته.
+archive.emptyArchiveHint	لا يوجد فيه ما يمكن فتحه أو استخراجه.
 gallery.loadFailed	تعذّر تحميل هذه الصورة.
 gallery.passwordProtected	هذا المستند محمي بكلمة مرور
 gallery.passwordInvalid	كلمة المرور غير صحيحة.
@@ -591,7 +587,7 @@ userManagement.badgeAdmin	مسؤول
 userManagement.emptyList	لا مستخدمين بعد.
 userManagement.clearSearch	مسح البحث
 userManagement.noSearchMatches	لا مستخدمين يطابقون ‏«%@».
-userManagement.sortType	النوع
+userManagement.sortType	الدور
 userManagement.sortName	الاسم
 userManagement.sortEmail	البريد الإلكتروني
 userManagement.tabProfile	الملف الشخصي
@@ -605,7 +601,7 @@ userManagement.createPasswordPlaceholder	‏%lld حرفًا على الأقل
 userManagement.createGrantAdminToggle	تعيين كمسؤول
 userManagement.createGrantAdminSubtitle	تحكم كامل في الملفات والمشاركات والمستخدمين. لا يمكن إلغاء صلاحيات المسؤولين من التطبيق.
 userManagement.createSubmit	إنشاء مستخدم
-userManagement.setPasswordNavigationTitle	كلمة السر
+userManagement.setPasswordNavigationTitle	إعادة تعيين كلمة السر
 userManagement.setPasswordNewField	كلمة سر جديدة
 userManagement.setPasswordPlaceholder	‏%lld حرفًا على الأقل
 userManagement.setPasswordResetTitle	إعادة تعيين كلمة السر
@@ -628,7 +624,7 @@ userManagement.errorUsernameRequired	اسم المستخدم مطلوب.
 userManagement.errorUsernameTaken	اسم المستخدم هذا مستخدم بالفعل.
 userManagement.errorEmailTaken	هذا البريد الإلكتروني مستخدم بالفعل.
 userManagement.errorPasswordTooShort	استخدم %lld حرفًا على الأقل.
-userDetail.fallbackName	مستخدم
+userManagement.emptyListHint	أنشئ مستخدمًا لمنح شخص ما حق الوصول إلى هذا الخادم.
 userDetail.sectionGeneralInfo	معلومات عامة
 userDetail.sectionRoles	الأدوار والأذونات
 userDetail.sectionLocalPassword	كلمة السر المحلية
@@ -689,7 +685,6 @@ userDetail.volumeSheetLabelField	التسمية
 userDetail.volumeSheetLabelPlaceholder	تسمية وحدة التخزين
 userDetail.volumeSheetAccessMode	وضع الوصول
 userDetail.volumeSheetDirectory	المجلد
-userDetail.volumeSheetSaveEdit	حفظ وحدة التخزين
 userDetail.volumeSheetSaveNew	تعيين وحدة تخزين
 userDetail.volumeSheetTitleEdit	تحرير وحدة التخزين
 userDetail.volumeSheetTitleNew	تعيين وحدة تخزين
@@ -707,7 +702,7 @@ previewToolbar.download	تنزيل
 previewToolbar.delete	حذف
 previewToolbar.share	مشاركة
 previewToolbar.rename	إعادة تسمية
-login.serverQuestion	أين توجد نسخة NextExplorer الخاصة بك؟
+login.serverQuestion	ما عنوان خادمك؟
 login.otherServerQuestion	أين الخادم الآخر؟
 login.checkingServer	جارٍ التحقق من الخادم
 login.testConnection	اختبار الاتصال
@@ -733,7 +728,7 @@ changePassword.submitButton	تحديث كلمة السر
 changePassword.success	تم تحديث كلمة سرك.
 changePassword.errorMinLength	استخدم %lld حرفًا على الأقل.
 changePassword.errorMismatch	كلمتا السر غير متطابقتين.
-login.portHint	أضف منفذًا (مثل :3000). معظم خوادم المنزل لا تستمع على المنفذ 80 العادي.
+login.portHint	أضف منفذًا، مثل ‎:3000. كثير من الخوادم المنزلية لا تستخدم المنفذ القياسي.
 login.errorInvalidServer	أدخل عنوان خادم صالحًا.
 login.errorInvalidCredentials	اسم المستخدم أو كلمة السر غير صحيحة.
 login.errorSessionExpired	انتهت صلاحية جلستك. يُرجى تسجيل الدخول مرة أخرى.
@@ -748,7 +743,7 @@ browse.nameErrorSeparators	لا يمكن أن يحتوي الاسم على / أ�
 browse.searchMatchLineLabel	السطر %lld
 browse.searchTooShort	اكتب %lld أحرف على الأقل للبحث في المجلدات الفرعية.
 browse.searchStoppedEarly	توقف البحث عند حده الزمني. هذه هي النتائج التي عُثر عليها حتى الآن.
-browse.searchFirstOnly	أول %lld نتيجة. ضيّق البحث لرؤية المزيد.
+browse.searchFirstOnly	يتم عرض أول %lld من النتائج.
 browse.searchShowMore	عرض المزيد
 browse.searchMatchedByName	الاسم
 browse.searchMatchedByContent	المحتوى
@@ -778,7 +773,6 @@ favorites.removeFailedCount#two	تعذرت إزالة عنصرين مفضلين 
 favorites.removeFailedCount#few	تعذرت إزالة %lld عناصر مفضلة
 favorites.removeFailedCount#many	تعذرت إزالة %lld عنصرًا مفضلًا
 favorites.removeFailedCount#other	تعذرت إزالة %lld عنصر مفضل
-favorites.unfavorite	إزالة التفضيل
 favorites.removeFailedNamed	تعذرت إزالة “%@” من المفضلة
 favorites.iconPosition	الأيقونة %lld من %lld
 login.showPassword	إظهار كلمة المرور
@@ -823,8 +817,7 @@ tipJar.noteGenerous	يُبقي NextExplorer مجانيًا للجميع
 settings.sectionAccounts	الحسابات
 settings.addAccount	إضافة حساب
 settings.accountSignOut	تسجيل الخروج
-settings.accountSignOutTitle	تسجيل الخروج؟
-settings.accountSignOutMessage	هل تريد تسجيل خروج %@؟ تُزال الملفات المتاحة دون اتصال والتنزيلات الخاصة بهذا الحساب من هذا الجهاز. تبقى الملفات على الخادم.
+settings.accountSignOutMessage	تُزال الملفات المتاحة دون اتصال والتنزيلات الخاصة بهذا الحساب من هذا الجهاز. تبقى الملفات على الخادم.
 settings.accountChangeFailed	تعذّر تغيير حساباتك الآن. يُرجى المحاولة مرة أخرى.
 settings.signOutFailed	تعذّر تسجيل الخروج الآن. يُرجى المحاولة مرة أخرى.
 settings.switchFailed	تعذّر تبديل الحساب الآن. يُرجى المحاولة مرة أخرى.
@@ -833,7 +826,6 @@ settings.accountActiveLabel	%1$@, %2$@, الحساب النشط
 settings.badgeActive	نشط
 
 # ---- offline ----
-common.deselect	إلغاء التحديد
 offline.sectionTitle	دون اتصال
 offline.settingsRow	تنزيل الملفات للاستخدام دون اتصال
 offline.footnote	تُفتح الملفات التي جرى تنزيلها حتى بدون اتصال.
@@ -841,7 +833,6 @@ offline.available	%@ متاحة دون اتصال
 offline.removeRow	إزالة الملفات دون اتصال
 offline.removeConfirmTitle	إزالة الملفات دون اتصال؟
 offline.removeConfirmMessage	يؤدي هذا إلى حذف الملفات المحفوظة للاستخدام دون اتصال على هذا الجهاز. لن تتأثر ملفاتك على الخادم.
-offline.removeConfirm	إزالة
 offline.preparing	جارٍ التحضير…
 offline.downloadingName	جارٍ تنزيل %@
 offline.progressCount	%lld من %lld ملف
@@ -997,7 +988,6 @@ media.positionValue	%1$@ من %2$@
 menu.quitTransfersTitle	هل تريد إنهاء NextExplorer؟
 menu.quitTransfersMessage	لا تزال عمليات الرفع أو التنزيل جارية. سيؤدي الإنهاء الآن إلى إيقافها.
 menu.quitTransfersConfirm	إنهاء
-textPreview.unsavedTitle	هل تريد حفظ التغييرات في “%@”؟
 textPreview.unsavedMessage	ستفقد تغييراتك إذا لم تحفظها.
 textPreview.dontSave	عدم الحفظ
 browse.showInEnclosingFolder	إظهار في المجلد الحاوي
@@ -1011,13 +1001,12 @@ settings.clientCertificate	شهادة العميل
 settings.clientCertificateNone	لا شيء
 media.clientCertificateUnsupported	لا يمكن بث هذا التنسيق من خادم يطلب شهادة عميل.
 clientCertificate.title	شهادة العميل
-clientCertificate.intro	تسمح بعض الخوادم فقط بالأجهزة التي تقدّم شهادة عميل (mTLS). اختر ملف .p12 أو .pfx الذي حصلت عليه لهذا الخادم.
+clientCertificate.intro	تسمح بعض الخوادم فقط بالأجهزة التي تقدّم شهادة عميل. اختر ملف .p12 أو .pfx الذي حصلت عليه لهذا الخادم.
 clientCertificate.serverLabel	الخادم
 clientCertificate.certificateLabel	الشهادة
 clientCertificate.none	لا توجد شهادة مثبتة
 clientCertificate.issuedBy	صادرة عن %@
 clientCertificate.expires	تنتهي في %@
-clientCertificate.expired	انتهت في %@
 clientCertificate.chooseFile	اختيار ملف
 clientCertificate.replace	استبدال الشهادة
 clientCertificate.remove	إزالة الشهادة
@@ -1043,6 +1032,7 @@ login.ssoClientCertificateNote	يفتح الدخول الموحّد Safari. لا
 settings.clientCertificateExpired	منتهية الصلاحية
 settings.clientCertificateExpiresSoon	تنتهي قريبًا
 clientCertificate.expiringSoonWarning	تنتهي صلاحية هذه الشهادة في %@. اطلب شهادة جديدة قبل ذلك.
+clientCertificate.installedIntro	يعرض هذا الجهاز هذه الشهادة على الخادم عند الاتصال.
 browse.actionNewFile	إنشاء ملف
 browse.newFileTypeHint	استخدم نوع ملف يمكن للمحرر فتحه، مثل .txt أو .md أو .js.
 browse.newFilePlaceholder	notes.txt
@@ -1142,13 +1132,13 @@ unsupportedPreview.noPreview	لا توجد معاينة لملفات %@
 unsupportedPreview.noPreviewForType	لا توجد معاينة لهذا النوع
 uploadSettings.navigationTitle	الرفع
 uploadSettings.subtitle	اضبط طريقة إرسال الملفات إلى الخادم.
-uploadSettings.chunkedEnable	تفعيل الرفع على أجزاء
-uploadSettings.chunkedEnableHelp	يستخدم TUS لإرسال الملفات الكبيرة عبر عدة طلبات أصغر.
+uploadSettings.chunkedEnable	إرسال الملفات الكبيرة على أجزاء
+uploadSettings.chunkedEnableHelp	تُرسل الملفات الكبيرة في عدة طلبات أصغر (TUS).
 uploadSettings.chunkSize	حجم الجزء
-uploadSettings.chunkSizeHelp	الحجم الأقصى لكل طلب رفع. أبقِه أقل من حد الوكيل العكسي لديك. الأجزاء الأصغر تعطي تقدمًا أكثر سلاسة.
-uploadSettings.chunkSizeValue	%lld ميبي بايت
-uploadSettings.autoFallback	التحويل التلقائي إلى الأجزاء
-uploadSettings.autoFallbackHelp	إذا فشل الرفع المباشر لأن وكيلًا عكسيًا يرفض الحجم، يتم التحويل تلقائيًا إلى الرفع على أجزاء.
+uploadSettings.chunkSizeHelp	أكبر حجم للجزء الواحد. أبقه أقل من حد الوكيل لديك. الأجزاء الأصغر تُظهر تقدمًا أكثر سلاسة.
+uploadSettings.chunkSizeValue	%lld ميغابايت
+uploadSettings.autoFallback	التحويل إلى الأجزاء عند الحاجة
+uploadSettings.autoFallbackHelp	إذا رفض وكيل أمام الخادم ملفًا بسبب حجمه، يرسله التطبيق مرة أخرى على أجزاء.
 uploadSettings.unavailable	إعدادات الرفع متاحة للمشرفين فقط.
 uploadSettings.saveButton	حفظ التغييرات
 ffmpegSettings.navigationTitle	FFmpeg
@@ -1196,19 +1186,19 @@ activityLog.enabledHelp	تُدوَّن عمليات تسجيل الدخول وا
 activityLog.recordingOn	التسجيل قيد التشغيل
 activityLog.recordingOff	التسجيل متوقف
 activityLog.keptFor	مدة الاحتفاظ: %@
-activityLog.retention	مدة الاحتفاظ (بالأيام)
+activityLog.retention	مدة الاحتفاظ
 activityLog.retentionInvalid	بين 1 و3650 يومًا.
 activityLog.saveButton	حفظ التغييرات
 activityLog.off	السجل متوقف، لذا لا يُسجَّل شيء.
 activityLog.none	لم يُسجَّل شيء بعد
 activityLog.noMatches	لا شيء يطابق عوامل التصفية هذه.
-activityLog.filterAction	النوع
-activityLog.anyAction	أي نوع
+activityLog.filterAction	النشاط
+activityLog.anyAction	أي نشاط
 activityLog.filterOutcome	النتيجة
 activityLog.anyOutcome	أي نتيجة
 activityLog.outcomeOk	ناجح
 activityLog.outcomeRefused	مرفوض
-activityLog.searchPlaceholder	اسم أو مسار
+activityLog.searchPlaceholder	البحث في النشاط
 activityLog.refresh	تحديث
 activityLog.clear	إفراغ السجل
 activityLog.clearTitle	هل تريد إفراغ السجل؟
@@ -1237,16 +1227,16 @@ activityLog.action.fileDelete	نقل إلى سلة المحذوفات
 activityLog.action.fileRestore	استعادة
 activityLog.action.filePurge	حذف نهائي
 activityLog.action.versionsPurge	حذف إصدارات
-trashSettings.navigationTitle	سلة المحذوفات والإصدارات
+trashSettings.navigationTitle	قواعد سلة المحذوفات والإصدارات
 trashSettings.subtitle	تُحفظ العناصر المحذوفة والإصدارات السابقة للملفات في مساحة محجوزة على وحدة التخزين الخاصة بها، وتُزال بعد انتهاء مدة الاحتفاظ أو عند الحاجة إلى تلك المساحة.
 trashSettings.trashHeader	سلة المحذوفات
 trashSettings.enabled	إرسال العناصر المحذوفة إلى سلة المحذوفات
 trashSettings.enabledHelp	عند الإيقاف، يزيل الحذف العناصر نهائيًا. أما العناصر الموجودة في السلة فتنتهي صلاحيتها كالمعتاد.
-trashSettings.retention	مدة الاحتفاظ (بالأيام)
+trashSettings.retention	مدة الاحتفاظ
 trashSettings.retentionHelp	من 1 إلى 3650 يومًا.
-trashSettings.maxPercent	حصة كل وحدة تخزين (%)
+trashSettings.maxPercent	حصة كل وحدة تخزين
 trashSettings.maxPercentHelp	أقصى ما يمكن أن تشغله السلة على وحدة التخزين، من 1 إلى 90%.
-trashSettings.maxSize	حد الحجم لكل وحدة تخزين (جيبي بايت)
+trashSettings.maxSize	حد الحجم لكل وحدة تخزين
 trashSettings.maxSizeHelp	اختياري. يُطبَّق الأصغر بين الحصة والحد.
 trashSettings.maxSizeNone	بلا حد
 trashSettings.trashInvalid	تحقق من القيم: مدة الاحتفاظ من 1 إلى 3650 يومًا، والحصة من 1 إلى 90%، وحجم موجب أو بلا حجم.
@@ -1254,12 +1244,12 @@ trashSettings.versionsHeader	إصدارات الملفات
 trashSettings.versionsSubtitle	يحتفظ كل حفظ بما يستبدله، دون نسخه، في المساحة المحجوزة نفسها للسلة. تُخفَّف الإصدارات الأقدم مع الوقت.
 trashSettings.versionsEnabled	الاحتفاظ بالإصدارات السابقة للملفات
 trashSettings.versionsEnabledHelp	مستقل عن السلة. عند الإيقاف لا يحتفظ الحفظ بأي جديد؛ وتبقى الإصدارات الموجودة حتى تنتهي صلاحيتها أو تُحذف.
-trashSettings.keepAllHours	الاحتفاظ بكل إصدار (بالساعات)
-trashSettings.hourlyDays	ثم إصدار واحد كل ساعة (بالأيام)
-trashSettings.dailyDays	ثم إصدار واحد كل يوم (بالأيام)
+trashSettings.keepAllHours	الاحتفاظ بكل إصدار
+trashSettings.hourlyDays	ثم إصدار واحد كل ساعة
+trashSettings.dailyDays	ثم إصدار واحد كل يوم
 trashSettings.maxPerFile	أقصى عدد من الإصدارات لكل ملف
 trashSettings.maxPerFileSummary	أقصى عدد من الإصدارات لكل ملف: %lld
-trashSettings.checkpointMinutes	نقطة تحقق Office (بالدقائق)
+trashSettings.checkpointMinutes	الوقت بين الإصدارات في Office
 trashSettings.tiersHelp	بعد هذه المراحل يُحتفظ بإصدار واحد كل أسبوع. تترك جلسة تحرير Office إصدارًا واحدًا، إضافة إلى نقطة تحقق بهذه الوتيرة على الأكثر. الإصدارات المثبّتة لا تخضع للتخفيف ولا لحد الملف الواحد.
 trashSettings.versionsInvalid	تحقق من القيم: من 1 إلى 720 ساعة، ومن 1 إلى 365 يومًا لكل ساعة، ومن 1 إلى 3650 يومًا لكل يوم، ومن 1 إلى 1000 إصدار لكل ملف، ونقطة تحقق من 1 إلى 1440 دقيقة.
 trashSettings.sharedSpace	تتشارك الإصدارات والسلة المساحة المحجوزة لكل وحدة تخزين. عند نفادها تُزال الإصدارات الأقدم أولًا، ثم عناصر السلة، ثم أحدث إصدار لكل ملف، وأخيرًا الإصدارات المثبّتة.
@@ -1287,7 +1277,7 @@ trashSettings.runMaintenance	تشغيل الصيانة الآن
 trashSettings.verifyOk	سلة كل وحدة تخزين متسقة.
 trashSettings.verifyIssues	المشكلات المكتشفة: %lld
 trashSettings.zoneProblems	المشكلات: %lld
-trashSettings.journalHeader	سجل الأحداث
+trashSettings.journalHeader	السجل
 trashSettings.eventEvicted	أُزيل «%@» قبل انتهاء مدة الاحتفاظ لتحرير مساحة
 trashSettings.eventAdopted	استُعيد «%@» بعد انقطاع
 trashSettings.eventLost	كان محتوى «%@» مفقودًا
@@ -1299,10 +1289,10 @@ trashSettings.eventVersionFailed	تعذّرت إزالة إصدار
 trashSettings.eventVersionLost	كان محتوى أحد الإصدارات مفقودًا
 trashSettings.eventVersionTooLarge	«%@» أكبر من المساحة كلها: لم يُحتفظ بما استبدله
 trashSettings.eventVersionsBreaker	عدد كبير من الإصدارات مفقود دفعة واحدة: لم يتغير شيء
-versionedFiles.navigationTitle	إصدارات الملفات
+versionedFiles.navigationTitle	الإصدارات المخزّنة
 versionedFiles.subtitle	كل ملف له سجل، أينما كان. يعرض مسارات من جميع المساحات، بما فيها المجلدات الشخصية، لذا فهو للمشرفين فقط.
 versionedFiles.summary	الملفات: %1$lld · الإصدارات: %2$lld · %3$@
-versionedFiles.searchPlaceholder	اسم أو مسار
+versionedFiles.searchPlaceholder	البحث في الإصدارات
 versionedFiles.zone	وحدة التخزين
 versionedFiles.anyZone	أي وحدة تخزين
 versionedFiles.stateHeader	الحالة
@@ -1310,7 +1300,6 @@ versionedFiles.anyState	أي حالة
 versionedFiles.stateLive	الملف ما زال موجودًا
 versionedFiles.stateTrashed	في سلة المحذوفات
 versionedFiles.stateOrphaned	الملف مفقود
-versionedFiles.sortHeader	الترتيب حسب
 versionedFiles.sortBytes	المساحة المستخدمة
 versionedFiles.sortVersions	عدد الإصدارات
 versionedFiles.sortNewest	الأحدث
@@ -1321,8 +1310,6 @@ versionedFiles.zoneUnknown	وحدة تخزين غير معروفة
 versionedFiles.zoneKindPersonal	المجلد الشخصي لـ %@
 versionedFiles.zoneKindUserVolume	وحدة التخزين المخصصة %@
 versionedFiles.rowSummary	الإصدارات: %1$lld · %2$@
-versionedFiles.newest	الأحدث: %@
-versionedFiles.versionPinned	مثبّت
 versionedFiles.versionUnavailable	غير متاح
 versionedFiles.versionBy	بواسطة %@
 versionedFiles.deleteSelectedNone	حذف المحدد
@@ -1411,7 +1398,10 @@ login.identifierField	الاسم أو البريد الإلكتروني
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	إضافة كلمة سر
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	العناصر
+trashSettings.lastCleanUp	آخر تنظيف
+trashSettings.zoneMismatch	سلة المحذوفات في وحدة التخزين هذه لا تطابق سجلاتها. سيصلح التنظيف التالي ذلك.
+trashSettings.maxSizeInvalid	أدخل حجمًا أكبر من 0، أو اترك الحقل فارغًا.
 twoFactor.codeAccessibilityLabel	رمز تطبيق المصادقة
 twoFactor.confirmButton	تحقق وتشغيل
 twoFactor.copyCodesButton	نسخ الرموز
@@ -1453,10 +1443,7 @@ twoFactor.leaveCodesMessage	لن تظهر مرة أخرى. من دونها لا 
 twoFactor.leaveCodesConfirm	مغادرة
 twoFactor.addStepTitle	إضافة خطوة ثانية
 twoFactor.lowCodesHint	احصل على رموز جديدة قبل أن تنفد.
-browse.actionAvailableOffline	إتاحة دون اتصال
 browse.actionKeepOffline	الاحتفاظ دون اتصال
-browse.actionSaveToDevice	حفظ على الجهاز
-previewToolbar.saveToDevice	حفظ على الجهاز
 downloadQueue.savedToPhotos	تم الحفظ في الصور
 downloadQueue.savedToDevice	تم الحفظ على جهازك
 downloadQueue.photosAccessDenied	اسمح بالوصول إلى الصور في الإعدادات لحفظ الصور ومقاطع الفيديو.
@@ -1474,8 +1461,7 @@ search.nothingInThisFolder	لا شيء باسم ‏«%@» أو يحتويه في
 search.showAllEverywhere	عرض كل النتائج في كل مكان
 search.fromAllFolders	نتائج من كل المجلدات
 search.onlyFolder	%@ فقط
-search.typeOneMoreLetter	اكتب حرفًا آخر
-offline.tabEmpty	لا شيء متاح دون اتصال بعد. اختر «إتاحة دون اتصال» لملف أو مجلد.
+offline.tabEmpty	لا شيء متاح دون اتصال بعد. اختر «الاحتفاظ دون اتصال» لملف أو مجلد.
 offline.removeItemTitle	إزالة «%@» من هذا الجهاز؟
 offline.removeItemsTitle	إزالة %lld عناصر من هذا الجهاز؟
 offline.removeItemMessage	يؤدي هذا إلى حذف الملفات المحفوظة للاستخدام دون اتصال على هذا الجهاز. لن تتأثر ملفاتك على الخادم.
@@ -1490,7 +1476,6 @@ previewToolbar.saveVideo	حفظ الفيديو
 previewToolbar.shareFailed	تعذرت مشاركة هذا الملف
 offline.removeEmptiesFolderMessage	لا يبقى أي شيء آخر من “%@” على هذا الجهاز، لذا يُزال المجلد أيضًا من دون اتصال. لا تتأثر ملفاتك على الخادم.
 offline.renameOnServerHint	يؤدي هذا إلى إعادة تسمية الملف على الخادم أيضًا.
-offline.keepOffline	الإبقاء دون اتصال
 offline.removeItemsMessage	تُحذف النسخ الموجودة على هذا الجهاز. لا تتأثر ملفاتك على الخادم.
 offline.added	أُضيف %@
 offline.chooseFiles	اختيار ملفات
@@ -1511,12 +1496,6 @@ trash.deleteMessage#few	تحتفظ سلة المحذوفات بالعناصر ا
 trash.deleteMessage#many	تحتفظ سلة المحذوفات بالعناصر المحذوفة لمدة تصل إلى %lld يومًا حتى يمكن استعادتها.
 trash.deleteMessage#other	تحتفظ سلة المحذوفات بالعناصر المحذوفة لمدة تصل إلى %lld يوم حتى يمكن استعادتها.
 trash.deleteMessageGeneric	يمكن استعادة العناصر المحذوفة من سلة المحذوفات.
-trash.deleteSomePermanent#zero	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
-trash.deleteSomePermanent#one	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
-trash.deleteSomePermanent#two	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
-trash.deleteSomePermanent#few	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
-trash.deleteSomePermanent#many	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
-trash.deleteSomePermanent#other	عناصر لا يمكن نقلها إلى سلة المحذوفات وستُحذف نهائيًا: %lld.
 trash.reasonDisabled	سلة المحذوفات متوقفة.
 trash.reasonOtherDevice	العنصر على قرص مختلف عن قرص سلة المحذوفات.
 trash.reasonTooLarge	حجمه أكبر من سلة المحذوفات كاملةً في وحدة التخزين.
@@ -1566,7 +1545,7 @@ trash.deletedByUnknown	غير معروف
 trash.deletedBy	حذفه: %@
 trash.deletedThroughShareLink	حُذف عبر رابط مشاركة
 trash.restore	استعادة
-trash.restoreTo	استعادة إلى
+trash.restoreTo	استعادة إلى مجلد
 trash.restoreToTitle	استعادة إلى
 trash.restoreHere	استعادة هنا
 trash.restoreFolder	استعادة المجلد كاملًا
@@ -1619,16 +1598,16 @@ trash.leftBehind#two	عناصر تعذّرت إزالتها وما زالت مو
 trash.leftBehind#few	عناصر تعذّرت إزالتها وما زالت موجودة: %lld.
 trash.leftBehind#many	عناصر تعذّرت إزالتها وما زالت موجودة: %lld.
 trash.leftBehind#other	عناصر تعذّرت إزالتها وما زالت موجودة: %lld.
-trash.failureForbidden	لم تعد تستطيع الكتابة حيث كان.
-trash.failureBlocked	يوجد الآن شيء آخر مكان مجلده.
+trash.failureForbidden	لم يعد لديك حق الوصول إلى مجلده. استعده إلى مجلد آخر.
+trash.failureBlocked	يحمل ملف الآن اسم مجلده. استعده إلى مكان آخر.
 trash.failureUnavailable	وحدة التخزين الخاصة به غير متاحة.
-trash.failureBusy	تجري معالجته بالفعل.
-trash.failureLost	كان محتواه قد اختفى.
+trash.failureBusy	تجري استعادته أو حذفه الآن. حاول مرة أخرى بعد قليل.
+trash.failureLost	الملف غير موجود على الخادم.
 trash.failureNotFound	لم يعد في سلة المحذوفات.
 trash.failureDestinationForbidden	لا يمكنك إنشاء عناصر في ذلك المجلد.
-trash.failureInvalidDestination	لا يمكن لذلك المجلد استقباله.
+trash.failureInvalidDestination	لا يمكنك الاستعادة إلى ذلك المجلد. اختر مجلدًا آخر.
 trash.failureCancelled	توقفت الاستعادة قبل الوصول إليه.
-trash.failureUnknown	تعذّرت معالجته.
+trash.failureUnknown	تعذّر على الخادم استعادته. حاول مرة أخرى.
 trash.sharesBadge	كانت له روابط مشاركة
 trash.sharesChooseTitle	هل تريد استعادة روابط المشاركة أيضًا؟
 trash.sharesChooseMessage#zero	روابط مشاركة تخص ما تستعيده: %lld. توقفت عن العمل منذ الحذف.
@@ -1693,11 +1672,13 @@ trash.emptyFile	هذا الملف فارغ
 trash.inTrash	في سلة المحذوفات
 trash.inTrashFor	في سلة المحذوفات، متبقٍ %@
 trash.staysFor	يبقى لمدة
-trash.restoreToFolder	استعادة إلى مجلد
 trash.unavailableNote	وحدة التخزين الخاصة به غير متاحة، لذا لا يمكن استعادته الآن.
 trash.offTitle	سلة المحذوفات متوقفة
 trash.offBody	يؤدي الحذف إلى إزالة العناصر فورًا.
 trash.deletedOnDate	حُذف %@
+trash.moveMixedTitle	هل تريد نقل %1$lld إلى سلة المحذوفات وحذف %2$lld نهائيًا؟
+trash.moveAndDelete	نقل وحذف
+trash.openFolderToRestore	افتح مجلدًا للاستعادة إليه.
 media.audioTrack	المسار الصوتي
 media.subtitles	الترجمة
 media.tracks	الصوت والترجمة
@@ -1737,7 +1718,6 @@ login.stepLogIn	تسجيل الدخول
 login.stepCode	الرمز
 login.serverAddressLabel	عنوان الخادم
 login.serverSubtitle	العنوان الذي تفتح به NextExplorer في المتصفح.
-login.welcomeBack	مرحبًا بعودتك!
 login.codeTitle	أدخل الرمز
 login.addClientCertificateHint	فقط إذا طلبها خادمك
 login.troubleTitle	هل تواجه مشكلة في تسجيل الدخول؟
@@ -1769,6 +1749,7 @@ versionedFiles.confirmDeleteCount#two	هل تريد حذف %lld إصدارين؟
 versionedFiles.confirmDeleteCount#few	هل تريد حذف %lld إصدارات؟
 versionedFiles.confirmDeleteCount#many	هل تريد حذف %lld إصدارًا؟
 versionedFiles.confirmDeleteCount#other	هل تريد حذف %lld إصدار؟
+versionedFiles.filtersTitle	الفرز والتصفية
 fileInfo.sectionSelected	المحدد
 fileInfo.selectionFootnote	تظهر المشاركة والإصدارات والأذونات عند تحديد عنصر واحد.
 fileInfo.moreSelected	%lld أخرى
@@ -1788,7 +1769,7 @@ browse.fileCount#other	%lld ملف
 browse.contentSummary	%1$@، %2$@
 settings.rowDefaultSort	الفرز الافتراضي
 settings.rowSortOrder	الترتيب
-settings.defaultSortFooter	تُفتح المجلدات التي لم تفرزها بهذا الترتيب.\nيحتفظ المجلد الذي تفرزه بترتيبه على كل جهاز مسجّل الدخول إلى هذا الخادم.
+settings.defaultSortFooter	تستخدم المجلدات الجديدة هذا الترتيب.\nإذا رتّبت مجلدًا بنفسك، فسيحتفظ بترتيبك على كل جهاز مسجّل الدخول إلى هذا الخادم.
 settings.sectionSecurity	الأمان
 settings.rowRequireSignIn	طلب تسجيل الدخول
 lock.title	NextExplorer مقفل
@@ -1801,7 +1782,7 @@ lock.errorUnreachable	تعذر الوصول إلى %@. تحقق من اتصال�
 lockedSettings.note	%@ مقفل. تعود إعدادات الحساب والخادم بعد تسجيل الدخول مجددًا.
 lockedSettings.showLockScreen	إظهار شاشة القفل
 lockedSettings.accountFooter	هذا الحساب مقفل وانتهت جلسته. سجّل الدخول مجددًا من شاشة القفل لرؤية إعداداته وإعدادات الخادم.
-requireSignIn.footer	يتطلب الحساب المقفل تسجيل دخول جديدًا، مع مفتاح الأمان إذا طُلب عند تسجيل الدخول.
+requireSignIn.footer	عندما يُقفل التطبيق، تسجّل الدخول إلى خادمك لفتحه مرة أخرى.
 requireSignIn.sectionLock	القفل بعد المغادرة
 requireSignIn.appStart	فقط عند إعادة تشغيل التطبيق
 requireSignIn.immediately	فورًا
@@ -1834,7 +1815,6 @@ emptyGuide.offlineTitle	احتفظ بالملفات على هذا الـ Mac
 emptyGuide.offlineTitleDevice	احتفظ بالملفات على هذا الجهاز
 emptyGuide.offlineBody	انقر بزر الماوس الأيمن على أي ملف أو مجلد في تصفح واختر «%@».\nتحصل المجلدات على الملفات الجديدة في كل مزامنة للتطبيق.\n\nتُفتح الملفات التي جرى تنزيلها حتى بدون اتصال.
 emptyGuide.offlineBodyTouch	المس مع الاستمرار أي ملف أو مجلد في تصفح واختر «%@».\nتحصل المجلدات على الملفات الجديدة في كل مزامنة للتطبيق.\n\nتُفتح الملفات التي جرى تنزيلها حتى بدون اتصال.
-emptyGuide.accessRulesTitle	لا توجد قواعد للمجلدات بعد
 emptyGuide.accessRulesReadOnly	يتيح «%@» فتح المجلد دون تغيير محتواه.
 emptyGuide.accessRulesHidden	يُخرج «%@» المجلد من كل القوائم ونتائج البحث.
 emptyGuide.readOnlyTitle	هذا المجلد للقراءة فقط
@@ -1897,6 +1877,13 @@ fileInfo.rowMatched	التطابق
 fileInfo.rowLine	السطر
 fileInfo.quickShowInFolder	إظهار في المجلد
 fileInfo.versionDeleteFailed	تعذر حذف الإصدار “%@”
+fileInfo.versionsNoneHint	عند حفظ هذا الملف مرة أخرى، يظهر هنا الإصدار الذي حلّ محله.
+fileInfo.sectionPhoto	تفاصيل الصورة
+fileInfo.sectionVideo	تفاصيل الفيديو
+fileInfo.kindDocument	مستند Word
+fileInfo.kindSpreadsheet	جدول بيانات Excel
+fileInfo.kindPresentation	عرض PowerPoint تقديمي
+fileInfo.kindText	نص
 emptyGuide.listFailedTitle	تعذر الوصول إلى الخادم
 emptyGuide.listFailedChecks	تحقق مما يلي، ثم حاول مرة أخرى:
 emptyGuide.listFailedNetwork	شبكة Wi-Fi أو شبكة أخرى مفعّلة
@@ -1910,7 +1897,6 @@ emptyGuide.listFailedNoAccessTitle	ليس لديك صلاحية الوصول
 emptyGuide.listFailedNoAccessBody	اطلب من مسؤول الخادم منح حسابك حق الوصول.
 emptyGuide.listFailedOtherTitle	تعذر تحميل هذه القائمة
 emptyGuide.listFailedOtherBody	حاول مرة أخرى بعد قليل. إذا استمر ذلك، فستساعد التفاصيل أدناه مسؤول الخادم.
-emptyGuide.listFailedOtherBodyShort	حاول مرة أخرى بعد قليل.
 emptyGuide.showDetails	عرض التفاصيل
 emptyGuide.hideDetails	إخفاء التفاصيل
 emptyGuide.noConnection	لا يوجد اتصال
@@ -1924,6 +1910,7 @@ emptyGuide.status504	انتهت مهلة البوابة
 emptyGuide.listFailedOfflineBody	اتصل بالإنترنت، أو افتح ملفاتك المتاحة دون اتصال.
 emptyGuide.localNetworkBlocked	قد لا يكون مسموحًا لتطبيق NextExplorer باستخدام الشبكة المحلية.
 emptyGuide.favoritesBodyCard	المس مطولًا مجلدًا في “تصفح”، واختر “المزيد”، ثم %@.
+emptyGuide.listFailedCertificateTitle	تحقق من شهادة العميل
 macSettings.addAccountOnHeader	إضافة حساب على
 macSettings.anotherServer	خادم آخر
 macSettings.anotherServerDetail	أدخل عنوان خادم
@@ -1934,9 +1921,43 @@ common.loadFailedTitle	تعذر التحميل
 common.unavailableTitle	للمسؤولين فقط
 dialog.keepFiles	احتفظ بالملفات
 dialog.staySignedIn	ابقَ مسجّلاً الدخول
+dialog.saveChangesTitle	هل تريد حفظ تغييراتك؟
+dialog.dontRestore	عدم الاستعادة
+dialog.keepInTrash	إبقاء في سلة المحذوفات
+dialog.keepVolume	إبقاء وحدة التخزين
+dialog.keepUser	إبقاء المستخدم
+dialog.keepTwoFactor	إبقاؤها مفعّلة
+dialog.keepPasskeys	إبقاء مفاتيح المرور
+dialog.keepAsMember	إبقاء كعضو
+dialog.notNow	ليس الآن
+dialog.keepVersions	إبقاء الإصدارات
+dialog.keepVersion	إبقاء الإصدار
+dialog.keepRule	إبقاء القاعدة
+dialog.keepLog	إبقاء السجل
+dialog.keepToken	إبقاء الرمز
+dialog.stayHere	البقاء هنا
+dialog.keepDownloads	إبقاء التنزيلات
+dialog.keepCache	إبقاء ذاكرة التخزين المؤقت
+dialog.dontTrust	عدم الوثوق
+dialog.stayOnAccount	البقاء في هذا الحساب
+dialog.keepLink	إبقاء الرابط
+dialog.keepFavorites	إبقاء المفضلة
+dialog.leaveAsIs	تركه كما هو
+dialog.dontDownload	عدم التنزيل
+dialog.keepCurrent	إبقاء الإصدار الحالي
+dialog.keepCertificate	إبقاء الشهادة
 error.serverCertificateNotTrusted	شهادة هذا الخادم غير موثوق بها. راجعها في إعدادات NextExplorer ضمن “الخادم”.
 error.serverCertificateChanged	تغيّرت شهادة هذا الخادم منذ أن وثقت بها. إذا لم تكن تتوقع ذلك، فلا تتابع. راجعها في إعدادات NextExplorer ضمن “الخادم”.
 error.accountsSignedOutHint	انتهت جلستك على %@
+error.refreshFailed	تعذّر التحديث
+error.deleteFailed	تعذّر الحذف
+error.favoriteFailed	تعذّر تحديث المفضلة
+error.transferFailed	تعذّر النقل أو النسخ
+error.undoFailed	تعذّر التراجع
+error.redoFailed	تعذّرت الإعادة
+error.archiveFailed	تعذّر الضغط أو الاستخراج
+error.restoreFailed	تعذّرت الاستعادة
+error.emptyTrashFailed	تعذّر إفراغ سلة المحذوفات
 login.errorServerCertificateNotTrusted	شهادة هذا الخادم غير موثوق بها.
 login.errorServerCertificateChanged	تغيّرت شهادة هذا الخادم منذ أن وثقت بها. إذا لم تكن تتوقع ذلك، فلا تتابع.
 login.trustCertificateTitle	هل تثق بهذا الخادم؟
@@ -1947,7 +1968,6 @@ login.forgotPasswordHint	هل نسيتها؟ يمكن لمسؤول الخادم 
 login.lostCodesHint	هل فقدت رموزك؟ اطلب من مسؤول الخادم إعادة تعيين المصادقة الثنائية.
 login.recoveryTitle	إدخال رمز استرداد
 login.diagnosticsEmpty	لا توجد محاولات تسجيل دخول بعد
-settings.serverNeedsVersion	يتطلب الخادم %@
 settings.serverNeeds	يتطلب %@
 settings.serverVersionRow	إصدار الخادم
 settings.serverAddressRow	العنوان
@@ -1963,19 +1983,15 @@ common.defaultValue	الافتراضي: %@
 common.expanded	موسّع
 common.collapsed	مطوي
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#zero	%lld حساب آخر
-settings.otherAccounts#one	%lld حساب آخر
-settings.otherAccounts#two	%lld حسابان آخران
-settings.otherAccounts#few	%lld حسابات أخرى
-settings.otherAccounts#many	%lld حسابًا آخر
-settings.otherAccounts#other	%lld حساب آخر
 browse.searchEverywhereTitle	ليس هنا؟
 browse.searchEverywhereSubtitle	ابحث في كل المجلدات عن «%@»
 transfers.title	عمليات النقل
-transfers.cancelAllQuestion	هل تريد إلغاء كل ما لم يكتمل؟
 transfers.keepGoing	متابعة
 transfers.downloads	التنزيلات
 transfers.retryAllFailed	إعادة محاولة كل ما فشل
+transfers.cancelUploadsQuestion	هل تريد إلغاء جميع عمليات الرفع؟
+transfers.cancelDownloadsQuestion	هل تريد إلغاء جميع التنزيلات؟
+transfers.cancelAllMessage	تبقى الملفات المكتملة.
 textPreview.saveFailedMessage	تغييراتك ما زالت هنا.
 textPreview.conflictMessageNoVersions	إذا احتفظت بنسختك، فستُفقد التغييرات على الخادم. أو تجاهل تعديلاتك وحمّل ملف الخادم.
 browse.launchFolderChangeTitle	تغيير ما يُفتح عند التشغيل؟
@@ -2000,7 +2016,6 @@ browse.openTrash	فتح سلة المحذوفات
 settings.toggleShowExtensionWhenRenaming	إظهار الامتداد عند إعادة التسمية
 settings.toggleShowExtensionWhenRenamingInfo	تخفي حقول إعادة التسمية امتداد الملف مثل .pdf وتعيده عند الحفظ، فلا تغيّر إعادة التسمية نوع الملف بالخطأ. فعّل هذا الخيار لرؤية الامتداد وتعديله.
 settings.toggleShowExtensionWhenRenamingHint	عند الإيقاف، لا يمكن لإعادة التسمية تغيير نوع الملف عن طريق الخطأ.
-settings.brandingNameAndLogo	الاسم والشعار
 settings.serverFeaturesHeader	الميزات
 settings.storageFootnoteDevice	مسح ذاكرة التخزين المؤقت يؤثر في هذا الجهاز فقط؛ لا يتغير شيء على الخادم.
 settings.sectionPasting	اللصق
@@ -2018,3 +2033,7 @@ serverCertificate.trustNew	الوثوق بالشهادة الجديدة
 settings.switchAccountMessage	هل تريد التبديل إلى %1$@ على %2$@؟
 settings.serverOlderNote	حدّث الخادم إلى %@ أو أحدث لاستخدام كل الميزات.
 settings.switchAccount	تبديل الحساب
+settings.uploadDefaultsNeedsFolder	اختر مجلدًا افتراضيًا أولًا.
+settings.groupApp	التطبيق
+settings.groupAdministration	الإدارة
+settings.signOutNamedTitle	هل تريد تسجيل خروج %@؟

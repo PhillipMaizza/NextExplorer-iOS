@@ -25,6 +25,7 @@ public struct CreateShareLinkSheet: View {
     /// (the caller dismisses the preview / switches to the Shared tab).
     var onViewShares: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
+    @State private var page = Page.form
     @Environment(\.isRegularLayout) private var isRegularLayout
     private typealias CopiedField = CreateShareLinkFeature.CopiedField
 
@@ -46,18 +47,33 @@ public struct CreateShareLinkSheet: View {
         #if os(iOS)
             if store.createdShare == nil {
                 VStack(spacing: 0) {
-                    sheetHeader
+                    formHeader
                         .padding(.horizontal, Constants.horizontalPadding)
                         .padding(.vertical, Constants.verticalPadding)
-                    CreateShareForm(store: store)
-                        .disabled(store.isCreating)
-                        .dsDimmed(store.isCreating)
-                    footerButtons
+                    switch page {
+                    case .form:
+                        CreateShareForm(store: store) { page = .people }
+                            .disabled(store.isCreating)
+                        footerButtons
+                    case .people:
+                        SharePeopleList(
+                            users: Array(store.shareableUsers),
+                            selectedUserIDs: store.selectedUserIDs,
+                            usersPhase: store.usersPhase,
+                            onToggleUser: { store.send(.userToggled($0)) }
+                        )
+                    }
                 }
+                .animation(DSMotion.stateFade, value: page)
                 .background(Color.backgroundPrimary)
                 .presentationBackground(Color.backgroundPrimary)
                 .presentationDetents([.large])
-                .dsDiscardGuard(isDirty: store.isDirty)
+                .dsDiscardGuard(
+                    isDirty: store.isDirty,
+                    canSave: store.isCreateEnabled && !store.isPasswordMissing
+                ) {
+                    store.send(.createButtonTapped)
+                }
                 .task { store.send(.onAppear) }
             } else {
                 createdSheet
@@ -67,10 +83,27 @@ public struct CreateShareLinkSheet: View {
         #endif
     }
 
+    private enum Page {
+        case form
+        case people
+    }
+
+    private var formHeader: some View {
+        DSSheetHeader(
+            icon: IconKit.link,
+            title: page == .people ? L10n.Shared.people : L10n.CreateShare.title,
+            closeAccessibilityLabel: L10n.Common.close,
+            back: page == .people
+                ? .init(accessibilityLabel: L10n.Common.back) { page = .form }
+                : nil,
+            onClose: { dismiss() }
+        )
+    }
+
     private var sheetHeader: some View {
         DSSheetHeader(
             icon: IconKit.link,
-            title: L10n.CreateShare.title,
+            title: L10n.CreateShare.createdBanner,
             closeAccessibilityLabel: L10n.Common.close,
             onClose: { dismiss() }
         )
@@ -93,20 +126,24 @@ public struct CreateShareLinkSheet: View {
     private var footerButtons: some View {
         DSSheetFooter {
             if store.createdShare != nil {
-                if let onViewShares {
-                    DSButtonPair {
-                        Button(L10n.Common.done) { dismiss() }
-                            .buttonStyle(.ds(.primary, width: .full))
-                    } other: {
+                VStack(spacing: .space12) {
+                    Button {
+                        store.send(.copyButtonTapped(.shareLink), animation: DSMotion.quickFade)
+                    } label: {
+                        let isCopied = store.copied == .shareLink
+                        DSButtonLabel(
+                            isCopied ? L10n.Common.copied : L10n.Shared.copyLink,
+                            icon: isCopied ? IconKit.copied : IconKit.copy
+                        )
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
+                    if let onViewShares {
                         Button(L10n.CreateShare.viewInShared) {
                             dismiss()
                             onViewShares()
                         }
-                        .buttonStyle(.ds(.ghost, width: .full))
+                        .buttonStyle(.ds(.secondary, width: .full))
                     }
-                } else {
-                    Button(L10n.Common.done) { dismiss() }
-                        .buttonStyle(.ds(.primary, width: .full))
                 }
             } else {
                 VStack(spacing: .space12) {
@@ -117,7 +154,7 @@ public struct CreateShareLinkSheet: View {
                         store.send(.createButtonTapped)
                     }
                     .buttonStyle(.ds(.primary, width: .full, isLoading: store.isCreating))
-                    .disabled(!store.isCreateEnabled)
+                    .disabled(!store.isCreateEnabled || store.isPasswordMissing)
                 }
             }
         }
@@ -129,10 +166,8 @@ public struct CreateShareLinkSheet: View {
     private var createdContent: some View {
         if let created = store.createdShare {
             VStack(alignment: .leading, spacing: Constants.contentSpacing) {
-                DSNote(L10n.CreateShare.createdBanner, kind: .success)
-
                 section(L10n.CreateShare.sectionShareLink) {
-                    linkField(value: store.shareLinkText, field: .shareLink)
+                    CopyField(store.shareLinkText)
                 }
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {

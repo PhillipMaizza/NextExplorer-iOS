@@ -30,6 +30,10 @@ extension TrashZone {
         budgetBytes.map(ServerSettingsFormat.bytes) ?? L10n.TrashSettings.noBudget
     }
 
+    var lastCleanUp: String {
+        ServerSettingsFormat.dateAndTime(iso: lastPass?.at) ?? L10n.TrashSettings.never
+    }
+
     public var lastPassLine: String {
         guard let pass = lastPass else { return L10n.TrashSettings.never }
         let when = ServerSettingsFormat.dateAndTime(iso: pass.at) ?? L10n.TrashSettings.never

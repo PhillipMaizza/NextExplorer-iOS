@@ -306,8 +306,9 @@ struct StorageSettingsSection: View {
 
 // MARK: Legal
 
-struct LegalSettingsSection: View {
+struct LegalSettingsSection<Extra: View>: View {
     let filter: SettingsSearchFilter
+    @ViewBuilder let extra: Extra
 
     @Environment(\.openURL) private var openURL
 
@@ -320,6 +321,7 @@ struct LegalSettingsSection: View {
                 if filter.matches(L10n.Settings.rowTermsOfUse) {
                     legalRow(title: L10n.Settings.rowTermsOfUse, icon: IconKit.document, link: AppLinks.terms)
                 }
+                extra
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionLegal)
             }
@@ -377,7 +379,7 @@ private func previewSections(
 }
 
 #Preview("Legal") {
-    previewSections { LegalSettingsSection(filter: $1) }
+    previewSections { LegalSettingsSection(filter: $1) {} }
 }
 
 #Preview("Search without a match") {

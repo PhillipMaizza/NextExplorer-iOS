@@ -12,7 +12,6 @@ import SwiftUI
 
 private enum Constants {
     static let contentSpacing: CGFloat = .space24
-    static let noteSpacing: CGFloat = .space8
     static let listSpacing: CGFloat = .space16
     static let cellVerticalPadding: CGFloat = .space16
     static let cellHorizontalPadding: CGFloat = .space16
@@ -49,7 +48,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
 
     /// "Add more files": opens the same camera / Photos / Files menu the browse `+` uses,
     /// streaming the new pick into this same sheet. An outlined DS button that sits
-    /// in the bottom bar above Upload (not a list cell, which would clip its border). Disabled
+    /// in the bottom bar below Upload (not a list cell, which would clip its border). Disabled
     /// mid preparation so two picks can't overlap.
     private var addMoreButton: some View {
         UploadSourceMenu(
@@ -71,7 +70,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                 closeAccessibilityLabel: L10n.Common.close,
                 onClose: { store.send(.cancelButtonTapped) }
             )
-            VStack(alignment: .leading, spacing: Constants.noteSpacing) {
+            VStack(alignment: .leading, spacing: Constants.listSpacing) {
                 pathRow
                 if !store.duplicateFileIDs.isEmpty {
                     DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning)
@@ -90,7 +89,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             if store.isServerConnectionInsecure {
                 DSNote(L10n.Uploads.reviewInsecureNetworkNotice, kind: .warning)
             }
-            if store.skippedCount > 0 {
+            if store.skippedCount > 0, !store.files.isEmpty {
                 DSNote(L10n.Uploads.stagingSkipped(store.skippedCount), kind: .warning)
             }
             filesSection
@@ -109,7 +108,6 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                     Spacer()
                     Text(FileSizeFormat.string(store.totalSize)).type(.body3(.regular), style: .secondary)
                 }
-                addMoreButton
                 Button {
                     store.send(.uploadButtonTapped)
                 } label: {
@@ -117,6 +115,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
                 }
                 .buttonStyle(.ds(.primary, width: .full, isLoading: store.isPreparing))
                 .disabled(!store.canUpload)
+                addMoreButton
             }
         }
     }
@@ -130,18 +129,18 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
         Button { store.send(.pathButtonTapped) } label: {
             infoRow {
                 rowIcon(IconKit.folder)
+                Text(L10n.Uploads.reviewSectionPath)
+                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .fixedSize()
+                Spacer(minLength: Constants.rowSpacing)
                 Text(
                     store.hasDestination
                         ? (store.destination as NSString).lastPathComponent
-                        : L10n.Uploads.reviewSectionPath
+                        : L10n.Uploads.reviewChooseFolder
                 )
-                .type(.body2(.regular), style: .primaryOnSurface)
+                .type(.body2(.regular), style: .secondary)
                 .lineLimit(1)
                 .truncationMode(.middle)
-                Spacer(minLength: Constants.rowSpacing)
-                Text(store.hasDestination ? L10n.Common.change : L10n.Uploads.reviewChooseFolder)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize()
                 DSChevron()
             }
         }

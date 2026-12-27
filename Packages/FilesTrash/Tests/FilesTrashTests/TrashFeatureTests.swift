@@ -86,8 +86,8 @@ struct TrashFeatureTests {
         await store.send(.refreshPulled)
         await store.receive(\.loadResponse.failure) {
             $0.notice = TrashNotice(
-                title: FilesClientError.sessionExpired.userMessage,
-                reason: nil,
+                title: L10n.Error.refreshFailed,
+                reason: FilesClientError.sessionExpired.userMessage,
                 kind: .failure,
                 sequence: 1
             )

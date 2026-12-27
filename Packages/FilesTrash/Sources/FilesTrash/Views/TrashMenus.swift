@@ -90,8 +90,7 @@ extension BrowseQuickAction {
             ]
             guard let onDelete else { return restore }
             return restore + [DSPanelAction(
-                L10n.Common.delete,
-                accessibilityTitle: L10n.Trash.deletePermanently,
+                L10n.Trash.deletePermanently,
                 icon: MenuIcon.delete.image,
                 role: .destructive,
                 isEnabled: isEnabled,
@@ -116,6 +115,7 @@ enum TrashConfirmation {
             title: kind.title,
             message: kind.message,
             confirmTitle: kind.confirmTitle,
+            dismissTitle: L10n.Dialog.keepInTrash,
             role: .destructive,
             confirmState: isRunning ? .loading : .ready,
             onConfirm: onConfirm,

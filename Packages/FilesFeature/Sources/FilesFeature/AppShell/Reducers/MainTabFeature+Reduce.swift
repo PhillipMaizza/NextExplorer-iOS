@@ -285,6 +285,13 @@ extension MainTabFeature {
                 .send(.delegate(.addAccountRequested(on: state.settings.activeAccount.serverURL)))
             )
 
+        case .addCertificateRequested:
+            state.selectedTab = .settings
+            return .concatenate(
+                .send(.transfers(.transferSheetPresented(nil))),
+                .send(.settings(.clientCertificateRequested))
+            )
+
         case .signedOutSignInButtonTapped:
             let serverURL = state.signedOutAccounts.first?.serverURL
             state.signedOutAccounts = []

@@ -52,37 +52,23 @@ public struct DestinationPickerView: View {
                     ToolbarItem(placement: .principal) {
                         PickerTitle(title: store.navigationTitle, folder: store.openFolderName)
                     }
-                    ToolbarItem(placement: .topBarLeading) {
-                        if store.canNavigateBack {
+                    if store.canNavigateBack {
+                        ToolbarItem(placement: .topBarLeading) {
                             Button { store.send(.backButtonTapped) } label: {
-                                toolbarIcon(IconKit.back, color: Color.primaryDS)
+                                IconKit.back
+                                    .resizable()
+                                    .scaledToFit()
+                                    .foregroundStyle(Color.primaryDS)
+                                    .frame(width: Constants.chevronSize, height: Constants.chevronSize)
                             }
                             .accessibilityLabel(L10n.Common.back)
-                        } else {
-                            Button { store.send(.cancelButtonTapped) } label: {
-                                toolbarIcon(IconKit.close, color: Color.primaryDS)
-                            }
-                            .accessibilityLabel(L10n.Common.close)
                         }
                     }
-                    if store.isRefiningSearch {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            DSSpinner(size: .small)
-                        }
-                    }
-                    if store.canCreateFolder {
-                        ToolbarItem(placement: .topBarTrailing) {
-                            Button { store.send(.newFolderButtonTapped) } label: {
-                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS, size: .size24)
-                            }
-                            .accessibilityLabel(L10n.Browse.actionNewFolder)
-                        }
-                    }
+                    DismissToolbarItem(L10n.Common.close) { store.send(.cancelButtonTapped) }
                 }
-                .searchable(
+                .pinnedSearch(
                     text: $store.searchQuery.sending(\.searchQueryChanged),
-                    placement: .pinned,
-                    prompt: L10n.Common.search
+                    isPending: store.isRefiningSearch
                 )
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     VStack(spacing: 0) {
@@ -102,11 +88,19 @@ public struct DestinationPickerView: View {
                                 store.send(.breadcrumbButtonTapped(path: path))
                             }
                         }
-                        Button(store.purpose.confirmTitle) { store.send(.confirmButtonTapped) }
-                            .buttonStyle(.ds(.primary, width: .full))
-                            .disabled(!store.canConfirm)
-                            .padding(.horizontal, .space16)
-                            .padding(.vertical, .space8)
+                        Group {
+                            if store.needsRestoreFolder {
+                                Text(L10n.Trash.openFolderToRestore)
+                                    .type(.body2(.regular), style: .secondary)
+                                    .frame(maxWidth: .infinity, minHeight: .size48)
+                            } else {
+                                Button(store.purpose.confirmTitle) { store.send(.confirmButtonTapped) }
+                                    .buttonStyle(.ds(.primary, width: .full))
+                                    .disabled(!store.canConfirm)
+                            }
+                        }
+                        .padding(.horizontal, .space16)
+                        .padding(.vertical, .space8)
                     }
                     .dsBottomBarBackground()
                 }
@@ -150,8 +144,12 @@ public struct DestinationPickerView: View {
                 EmptyStateView(icon: IconKit.error, message: message)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .noFolders:
-                EmptyStateView(icon: IconKit.folder, message: L10n.Browse.destinationPickerNoFolders)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                DSGroupedList { newFolderSection }
+                    .listStyle(.insetGrouped)
+                    .overlay {
+                        EmptyStateView(icon: IconKit.folder, message: L10n.Browse.destinationPickerNoFolders)
+                            .allowsHitTesting(false)
+                    }
             case .noFolderMatches, .noSearchResults:
                 EmptyStateView(icon: IconKit.search, message: store.noSearchMatchesMessage)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -164,25 +162,13 @@ public struct DestinationPickerView: View {
                 .listStyle(.insetGrouped)
             case .folders:
                 DSGroupedList {
-                    if !store.phoneFolderRows.isEmpty {
-                        Section {
-                            ForEach(store.phoneFolderRows) { row in
-                                openButton(row)
-                            }
-                        } header: {
-                            if let title = store.phoneFoldersTitle {
-                                DSFieldLabel(title).listTitleEdge()
-                            }
-                        }
-                    }
-                    if store.showsRecentsSection {
-                        Section {
-                            ForEach(store.phoneRecentRows) { row in
-                                Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
-                            }
-                        } header: {
-                            DSFieldLabel(L10n.Browse.destinationPickerRecent).listTitleEdge()
-                        }
+                    newFolderSection
+                    if store.directoryPath.isEmpty {
+                        recentsSection
+                        foldersSection
+                    } else {
+                        foldersSection
+                        recentsSection
                     }
                     if store.showsLocationsSection {
                         Section {
@@ -202,16 +188,48 @@ public struct DestinationPickerView: View {
             Button { store.send(.rowOpened(row.id)) } label: { folderRow(row) }
         }
 
-        private func toolbarIcon(
-            _ icon: Image,
-            color: Color,
-            size: CGFloat = Constants.chevronSize
-        ) -> some View {
-            icon
-                .resizable()
-                .scaledToFit()
-                .foregroundStyle(color)
-                .frame(width: size, height: size)
+        @ViewBuilder
+        private var foldersSection: some View {
+            if !store.phoneFolderRows.isEmpty {
+                Section {
+                    ForEach(store.phoneFolderRows) { row in
+                        openButton(row)
+                    }
+                } header: {
+                    if let title = store.phoneFoldersTitle {
+                        DSFieldLabel(title).listTitleEdge()
+                    }
+                }
+            }
+        }
+
+        @ViewBuilder
+        private var recentsSection: some View {
+            if store.showsRecentsSection {
+                Section {
+                    ForEach(store.phoneRecentRows) { row in
+                        Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
+                    }
+                } header: {
+                    DSFieldLabel(L10n.Browse.destinationPickerRecent).listTitleEdge()
+                }
+            }
+        }
+
+        @ViewBuilder
+        private var newFolderSection: some View {
+            if store.canCreateFolder {
+                Section {
+                    DSNavigationRow(
+                        title: L10n.Browse.actionNewFolder,
+                        icon: IconKit.newFolder,
+                        accessory: .none,
+                        role: .accent
+                    ) {
+                        store.send(.newFolderButtonTapped)
+                    }
+                }
+            }
         }
 
         private func folderRow(_ row: PickerFolderRow) -> some View {

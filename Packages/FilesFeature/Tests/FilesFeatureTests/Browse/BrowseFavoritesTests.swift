@@ -159,8 +159,10 @@ struct BrowseFavoritesTests {
 
         await store.send(.favoriteToggleButtonTapped(vacation))
         await store.receive(\.favoriteToggleResponse.failure) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 500).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 500)
+                .message(titled: L10n.Error.favoriteFailed)
+            $0.toast
+                .raise(.warning(FilesClientError.server(statusCode: 500).message(titled: L10n.Error.favoriteFailed)))
         }
     }
 

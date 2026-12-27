@@ -156,12 +156,12 @@ public struct AccessRulesFeature {
 
             case let .ruleTapped(id):
                 guard !state.isSaving, let rule = state.drafts[id: id] else { return .none }
-                state.editor = AccessRuleEditorFeature.State(editing: rule)
+                state.editor = AccessRuleEditorFeature.State(serverURL: state.serverURL, editing: rule)
                 return .none
 
             case .newRuleButtonTapped:
                 guard !state.isSaving, state.loaded != nil else { return .none }
-                state.editor = AccessRuleEditorFeature.State(newRuleID: uuid().uuidString)
+                state.editor = AccessRuleEditorFeature.State(serverURL: state.serverURL, newRuleID: uuid().uuidString)
                 return .none
 
             case let .editor(.presented(.delegate(.save(rule)))):

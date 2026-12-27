@@ -249,7 +249,7 @@ struct LoginSecondFactorPage: View {
             size: .medium,
             action: { store.send(.secondFactor(.codeSubmitButtonTapped)) }
         ) {
-            LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.codeSubmit, successColor: .onAccent)
+            LoginPhaseGlyph(glyph: phase.glyph, idleTitle: L10n.Login.codeSubmit, successColor: .white)
         }
         .disabled(!isSubmitEnabled && phase == .idle)
         .accessibilityIdentifier(AccessibilityIdentifiers.Login.codeSubmitButton)

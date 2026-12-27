@@ -34,7 +34,7 @@ struct FavoriteListRow<Menu: View>: View {
                 name: favorite.displayName,
                 isDirectory: true,
                 subtitle: favorite.parentText,
-                customIcon: FavoriteIcon.symbol(for: favorite.icon),
+                customIcon: FavoriteIcon.rowSymbol(for: favorite.icon),
                 customIconTint: FavoriteColor.resolve(favorite.color),
                 isCustomIconFilled: FavoriteIcon.isFilled(favorite.icon),
                 isAvailableOffline: isKept
@@ -82,7 +82,7 @@ struct FavoriteGridCell<Menu: View>: View {
             GridCellView(
                 name: favorite.displayName,
                 isDirectory: true,
-                customIcon: FavoriteIcon.symbol(for: favorite.icon),
+                customIcon: FavoriteIcon.rowSymbol(for: favorite.icon),
                 customIconTint: FavoriteColor.resolve(favorite.color),
                 isCustomIconFilled: FavoriteIcon.isFilled(favorite.icon),
                 isAvailableOffline: isKept,

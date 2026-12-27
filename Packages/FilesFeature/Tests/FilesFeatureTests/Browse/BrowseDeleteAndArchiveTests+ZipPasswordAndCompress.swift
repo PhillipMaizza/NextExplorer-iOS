@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -181,8 +182,9 @@ extension BrowseDeleteAndArchiveTests {
             $0.archive.fileActionProgressMessage = nil
         }
         await store.receive(\.archive.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403)
+                .message(titled: L10n.Error.archiveFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).message(titled: L10n.Error.archiveFailed)))
         }
         #expect(Set(sent.value) == Set(picked.map(\.id)))
     }

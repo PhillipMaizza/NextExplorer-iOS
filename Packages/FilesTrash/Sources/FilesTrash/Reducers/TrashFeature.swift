@@ -177,7 +177,7 @@ public struct TrashFeature {
                     state.phase = .failure(error, message: error == .offline ? nil : L10n.Trash.loadFailed)
                 } else {
                     state.phase = .loaded
-                    state.notice = TrashNotice.after(state.notice, title: error.userMessage, kind: .failure)
+                    state.notice = Self.refreshFailed(error, after: state.notice)
                 }
                 return .none
 

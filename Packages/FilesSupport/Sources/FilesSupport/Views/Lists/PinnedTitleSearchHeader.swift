@@ -9,6 +9,18 @@ private enum Constants {
     static let titleMinimumScale: CGFloat = 0.7
 }
 
+public enum PinnedTitleMetrics {
+    /// `.size44` aligns on iOS 18 through 25; iOS 26's taller glass nav bar reserves ~10pt more,
+    /// measured against the Downloads tab title.
+    public static var missingToolbar: CGFloat {
+        if #available(iOS 26.0, macOS 26.0, *) {
+            .size44 + .space8 + .space2
+        } else {
+            .size44
+        }
+    }
+}
+
 /// A large title and an always visible search field pinned ABOVE the scrolling list, instead of
 /// in the navigation bar. A system large title only stays large while the scroll offset is 0 and
 /// collapses to inline the instant the content settles below an always on `.searchable` drawer

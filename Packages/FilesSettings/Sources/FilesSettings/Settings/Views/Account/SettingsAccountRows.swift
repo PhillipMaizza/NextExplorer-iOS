@@ -11,7 +11,7 @@ private enum Constants {
     static let otherAvatarSize: CGFloat = .size40
     static let badgeSize: CGFloat = .size20
     static let badgeReach: CGFloat = .size4
-    static let rowLeadingInset: CGFloat = .size20
+    static let rowLeadingInset: CGFloat = .space16
     static let expandedRowPadding: CGFloat = .space12
     static let badgeTextScale: CGFloat = 0.7
     static let stackRing: CGFloat = .size2

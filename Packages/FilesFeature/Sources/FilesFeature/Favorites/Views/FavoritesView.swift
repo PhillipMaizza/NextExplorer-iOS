@@ -239,7 +239,7 @@ struct FavoritesView: FileListModeView {
                     title: bulkRemoveConfirmationTitle,
                     message: L10n.Favorites.removeMessage,
                     confirmTitle: L10n.Common.remove,
-                    role: .destructive,
+                    dismissTitle: L10n.Dialog.keepFavorites,
                     onConfirm: { store.send(.bulkRemoveConfirmed) },
                     onDismiss: { store.send(.bulkRemoveCancelled) }
                 )

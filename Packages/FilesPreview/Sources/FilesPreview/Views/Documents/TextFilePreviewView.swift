@@ -135,15 +135,10 @@ public struct TextFilePreviewView: View {
         chrome
             .dsToast(savedNotice, onDismiss: { send(.noticeDismissed) })
             .dsAlert(isPresented: isConfirmingClose) {
-                DSAlertSheet(
-                    icon: .rename,
-                    title: L10n.TextPreview.unsavedTitle(fileName),
-                    message: L10n.TextPreview.unsavedMessage,
-                    confirmTitle: L10n.Common.save,
-                    neutralTitle: L10n.TextPreview.dontSave,
-                    onConfirm: { send(.saveAndClose(currentText)) },
-                    onNeutral: { send(.discardAndClose) },
-                    onDismiss: { send(.closeCancelled) }
+                .unsavedChanges(
+                    onSave: { send(.saveAndClose(currentText)) },
+                    onDiscard: { send(.discardAndClose) },
+                    onCancel: { send(.closeCancelled) }
                 )
             }
             .onAppear {
@@ -192,10 +187,7 @@ public struct TextFilePreviewView: View {
                             ToolbarItem(placement: .topBarTrailing) { openInBrowserButton }
                         }
                         ToolbarItem(placement: .topBarTrailing) { editToggleButton }
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button { requestClose() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                                .accessibilityLabel(L10n.Common.close)
-                        }
+                        DismissToolbarItem(L10n.Common.close, action: requestClose)
                     }
             }
         #endif

@@ -48,7 +48,7 @@ public struct DSNoticeCard: View {
             }
             if !message.isPersistent, isRegularLayout || message.transfer?.phase != .running {
                 DSCloseButton(size: .small, accessibilityLabel: closeLabel, action: onClose)
-                    .frame(height: haloSize)
+                    .frame(minHeight: haloSize)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Toast.close)
             }
         }

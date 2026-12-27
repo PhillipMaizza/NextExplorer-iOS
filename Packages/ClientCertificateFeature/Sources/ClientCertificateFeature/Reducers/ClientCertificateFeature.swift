@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import Foundation
+import Localization
 import NetworkClient
 
 private enum Constants {
@@ -86,6 +87,10 @@ public struct ClientCertificateFeature {
         var installedSummary: ClientCertificateSummary? {
             guard case let .installed(summary) = status else { return nil }
             return summary
+        }
+
+        var introText: String {
+            installedSummary == nil ? L10n.ClientCertificate.intro : L10n.ClientCertificate.installedIntro
         }
 
         var isDirty: Bool {

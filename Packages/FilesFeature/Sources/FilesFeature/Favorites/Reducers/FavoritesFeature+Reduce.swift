@@ -162,7 +162,7 @@ extension FavoritesFeature {
 
         case let .removeResponse(id, .failure(error)):
             state.removingIDs.remove(id)
-            state.actionErrorMessage = error.userMessage
+            state.actionErrorMessage = error.message(titled: L10n.Error.favoriteFailed)
             return .none
 
         case let .editButtonTapped(favorite):

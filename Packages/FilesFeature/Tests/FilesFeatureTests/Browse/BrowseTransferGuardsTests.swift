@@ -104,7 +104,7 @@ struct BrowseTransferGuardsTests {
         let store = store()
 
         await store.send(.transferResponse(.failure(Constants.failure))) {
-            $0.transferErrorMessage = Constants.failure.userMessage
+            $0.transferErrorMessage = Constants.failure.message(titled: L10n.Error.transferFailed)
         }
         await store.receive(.delegate(.failed(Constants.failure)))
     }

@@ -16,12 +16,14 @@
         @State private var isRailChosen: Bool?
         @State private var browseOpener: SectionOpener
         @State private var offlineOpener: SectionOpener
+        @State private var certificateOpener: SectionOpener
         @Environment(\.layoutSize) private var layoutSize
 
         init(store: StoreOf<MainTabFeature>) {
             self.store = store
             _browseOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.browse)) })
             _offlineOpener = State(initialValue: SectionOpener { store.send(.tabSelected(.downloads)) })
+            _certificateOpener = State(initialValue: SectionOpener { store.send(.addCertificateRequested) })
         }
 
         private var canFitSidebar: Bool {
@@ -73,6 +75,7 @@
                         .environment(\.isSplitViewDetail, true)
                         .environment(\.showBrowse, browseOpener)
                         .environment(\.showOffline, offlineOpener)
+                        .environment(\.addCertificate, certificateOpener)
                         .environment(\.serverHost, store.browse.root.serverURL.host())
                         .environment(\.deviceNetwork, store.session.network)
                 }

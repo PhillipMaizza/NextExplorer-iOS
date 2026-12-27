@@ -123,7 +123,7 @@ public extension DestinationPickerFeature {
             guard phase == .loaded else { return nil }
             switch purpose {
             case .move, .copy: return transferRefusal
-            case .upload, .restore, .replaceFile, .launchFolder: return nil
+            case .upload, .restore, .replaceFile, .launchFolder, .accessRule: return nil
             }
         }
 
@@ -192,6 +192,13 @@ public extension DestinationPickerFeature {
             directoryPath = startPath
         }
 
+        public init(serverURL: URL, accessRuleStartingAt startPath: String) {
+            self.serverURL = serverURL
+            purpose = .accessRule
+            items = []
+            directoryPath = startPath
+        }
+
         public init(serverURL: URL, restoringFrom startPath: String) {
             self.serverURL = serverURL
             purpose = .restore
@@ -215,7 +222,7 @@ public extension DestinationPickerFeature {
                 !directoryPath.isEmpty && (currentAccess?.canUpload ?? false)
             case .restore:
                 !directoryPath.isEmpty && currentAccess != nil
-            case .launchFolder:
+            case .launchFolder, .accessRule:
                 selectedFolderPath != nil || (!directoryPath.isEmpty && currentAccess != nil)
             case .replaceFile:
                 selectedFilePath != nil && (currentAccess?.canWrite ?? false)

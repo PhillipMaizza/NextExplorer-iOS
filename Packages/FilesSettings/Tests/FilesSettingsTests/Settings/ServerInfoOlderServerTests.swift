@@ -23,44 +23,38 @@ struct ServerInfoOlderServerTests {
         let version: ServerVersion?
         let category: SettingsCategory
         let note: String?
-        let shortNote: String?
     }
 
     @Test(arguments: [
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .trash,
-            note: "Needs server 4.0.0",
-            shortNote: "needs 4.0.0"
+            note: "Needs 4.0.0"
         ),
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .versions,
-            note: "Needs server 4.0.0",
-            shortNote: "needs 4.0.0"
+            note: "Needs 4.0.0"
         ),
         NoteCase(
             version: ServerVersion(3, 1, 0),
             category: .activity,
-            note: "Needs server 4.0.0",
-            shortNote: "needs 4.0.0"
+            note: "Needs 4.0.0"
         ),
-        NoteCase(version: ServerVersion(3, 1, 0), category: .folderSize, note: nil, shortNote: nil),
+        NoteCase(version: ServerVersion(3, 1, 0), category: .folderSize, note: nil),
         NoteCase(
             version: ServerVersion(2, 2, 7),
             category: .folderSize,
-            note: "Needs server 3.0.0",
-            shortNote: "needs 3.0.0"
+            note: "Needs 3.0.0"
         ),
-        NoteCase(version: ServerVersion(3, 1, 0), category: .thumbnails, note: nil, shortNote: nil),
-        NoteCase(version: ServerVersion(4, 0, 0), category: .trash, note: nil, shortNote: nil),
-        NoteCase(version: nil, category: .trash, note: nil, shortNote: nil),
+        NoteCase(version: ServerVersion(3, 1, 0), category: .thumbnails, note: nil),
+        NoteCase(version: ServerVersion(4, 0, 0), category: .trash, note: nil),
+        NoteCase(version: nil, category: .trash, note: nil),
     ])
     func aPageNeedingANewerServerSaysSo(_ testCase: NoteCase) {
         let state = state(version: testCase.version)
 
         #expect(state.serverNote(for: testCase.category) == testCase.note)
-        #expect(state.shortServerNote(for: testCase.category) == testCase.shortNote)
     }
 
     @Test("Only a server that is too old gets the dot, and only on the Server page")

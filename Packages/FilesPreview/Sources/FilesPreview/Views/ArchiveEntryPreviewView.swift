@@ -7,9 +7,7 @@
     import Localization
     import SwiftUI
 
-    private enum Constants {
-        static let statusSpacing: CGFloat = .space16
-    }
+    private enum Constants {}
 
     /// Preview for a file extracted from inside an archive: deliberately mirrors, rather than
     /// reuses, `BrowsePreviewRouter`'s branching: that one is wired to `BrowseFeature`'s
@@ -88,6 +86,7 @@
 
         var body: some ToolbarContent {
             ToolbarItemGroup(placement: .bottomBar) {
+                Spacer()
                 SystemShareButton(source: .local(fileURL))
                 Spacer()
             }
@@ -122,10 +121,7 @@
                     .navigationBarBackgroundHidden()
                     .toolbar { ArchiveEntryShare(fileURL: fileURL) }
                     .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button { onDismiss() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                                .accessibilityLabel(L10n.Common.close)
-                        }
+                        DismissToolbarItem(L10n.Common.close, action: onDismiss)
                     }
                     .hidesNavigationBar(controls.isHidden)
                     .hidesBottomBar(controls.isHidden)
@@ -181,10 +177,7 @@
                     .navigationBarBackgroundHidden()
                     .toolbar { ArchiveEntryShare(fileURL: fileURL) }
                     .toolbar {
-                        ToolbarItem(placement: .topBarLeading) {
-                            Button { onDismiss() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
-                                .accessibilityLabel(L10n.Common.close)
-                        }
+                        DismissToolbarItem(L10n.Common.close, action: onDismiss)
                     }
             }
         }

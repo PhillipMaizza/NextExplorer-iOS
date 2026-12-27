@@ -17,7 +17,6 @@ common.copied	คัดลอกแล้ว
 common.download	ดาวน์โหลด
 common.sort	เรียงลำดับ
 common.select	เลือก
-common.deselect	ยกเลิกการเลือก
 common.search	ค้นหา
 common.password	รหัสผ่าน
 common.never	ไม่เคย
@@ -57,9 +56,7 @@ thumbnailSize.medium	กลาง
 thumbnailSize.large	ใหญ่
 grid.sectionFolders	โฟลเดอร์
 grid.sectionFiles	ไฟล์
-grid.settingsTitle	ตาราง
 grid.settingsButton	การตั้งค่าตาราง
-grid.sizeTitle	ขนาด
 dateFormat.automatic	อัตโนมัติ
 browse.navigationTitle	เรียกดู
 browse.scopeThisFolder	โฟลเดอร์นี้
@@ -179,11 +176,8 @@ favorites.reorderFailed	ไม่สามารถบันทึกลำด�
 favorites.removeConfirm#other	นำรายการโปรดออก %lld รายการหรือไม่
 favorites.removeMessage	การดำเนินการนี้จะนำออกจากรายการโปรดเท่านั้น
 favorites.removeFailedCount#other	นำรายการโปรด %lld รายการออกไม่ได้
-favorites.unfavorite	เลิกเป็นรายการโปรด
 favorites.removeFailedNamed	นำ “%@” ออกจากรายการโปรดไม่ได้
 favorites.iconPosition	ไอคอน %lld จาก %lld
-downloads.errorNameExists	มีไฟล์ชื่อนี้อยู่แล้ว
-downloads.errorInvalidName	ไม่อนุญาตให้ใช้ชื่อนั้น
 downloads.errorMissing	ไม่พบไฟล์นั้นอีกต่อไป
 downloads.errorGeneric	ไม่สามารถดำเนินการนั้นให้เสร็จสิ้นได้
 downloads.shareNamed	แชร์ %@
@@ -243,7 +237,6 @@ shared.filterAll	ทั้งหมด
 shared.filterAnyone	ทุกคน
 shared.daysLeft#other	เหลืออีก %lld วัน
 shared.itemCount#other	%lld รายการ
-shared.pathStep	%1$@ › %2$@
 common.on	เปิด
 common.off	ปิด
 common.none	ไม่มี
@@ -318,6 +311,8 @@ shared.copiedFolderZip	คัดลอกลิงก์ ZIP ของโฟล�
 shared.copiedDirectFile	คัดลอกลิงก์โดยตรงของไฟล์แล้ว
 shared.filteredByPeople#other	กรองตาม %lld คน
 shared.deleteNamedTitle	ลบ “%@” หรือไม่
+shared.linksExpired	ลิงก์ที่หมดอายุ: %lld
+shared.pathStep	%1$@ › %2$@
 createShare.title	สร้างลิงก์แชร์
 createShare.titleCreated	สร้างการแชร์แล้ว
 createShare.sectionLabel	ป้ายกำกับ
@@ -325,7 +320,6 @@ createShare.sectionWhoCanAccess	ใครเข้าถึงได้
 createShare.addPeople	เพิ่มผู้ใช้
 createShare.sectionShareLink	ลิงก์แชร์
 createShare.togglePasswordProtect	ป้องกันด้วยรหัสผ่าน
-createShare.toggleSetExpiration	ตั้งวันหมดอายุ
 createShare.fieldExpires	หมดอายุ
 createShare.submit	สร้างลิงก์แชร์
 createShare.loadingUsers	กำลังโหลดผู้ใช้…
@@ -366,7 +360,6 @@ editShare.custom	กำหนดเอง
 editShare.neverFooter	ลิงก์ใช้งานได้จนกว่าคุณจะลบ
 editShare.usersHint	เฉพาะคนที่คุณเลือก หลังจากลงชื่อเข้าใช้
 editShare.discardTitle	ละทิ้งการเปลี่ยนแปลง?
-editShare.discardMessage	การแก้ไขลิงก์นี้ยังไม่ได้บันทึก
 editShare.discard	ละทิ้ง
 editShare.keepEditing	แก้ไขต่อ
 thumbnailSettings.navigationTitle	ภาพขนาดย่อ
@@ -377,19 +370,19 @@ thumbnailSettings.quality	คุณภาพ
 thumbnailSettings.qualityHelp	ค่าสูงขึ้นดูดีกว่าแต่ใช้พื้นที่มากกว่า
 thumbnailSettings.maxDimension	ขนาดสูงสุด
 thumbnailSettings.maxDimensionHelp	ด้านที่ยาวที่สุดของภาพขนาดย่อที่สร้าง หน่วยเป็นพิกเซล
-thumbnailSettings.concurrency	การทำงานพร้อมกัน
+thumbnailSettings.concurrency	ภาพขนาดย่อพร้อมกัน
 thumbnailSettings.concurrencyHelp	จำนวนภาพขนาดย่อที่เซิร์ฟเวอร์สร้างพร้อมกัน
 thumbnailSettings.unavailable	การตั้งค่าภาพขนาดย่อใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 thumbnailSettings.saveButton	บันทึกการเปลี่ยนแปลง
 uploadSettings.navigationTitle	การอัปโหลด
 uploadSettings.subtitle	กำหนดวิธีส่งไฟล์ไปยังเซิร์ฟเวอร์
-uploadSettings.chunkedEnable	เปิดใช้การอัปโหลดแบบแบ่งส่วน
-uploadSettings.chunkedEnableHelp	ใช้ TUS เพื่อส่งไฟล์ขนาดใหญ่ผ่านคำขอที่เล็กลงหลายคำขอ
-uploadSettings.chunkSize	ขนาดส่วน
-uploadSettings.chunkSizeHelp	ขนาดสูงสุดของแต่ละคำขออัปโหลด ควรตั้งให้ต่ำกว่าขีดจำกัดของรีเวิร์สพร็อกซีของคุณ ส่วนที่เล็กลงให้ความคืบหน้าที่ราบรื่นกว่า
-uploadSettings.chunkSizeValue	%lld MiB
-uploadSettings.autoFallback	สลับเป็นแบบแบ่งส่วนอัตโนมัติ
-uploadSettings.autoFallbackHelp	หากการอัปโหลดโดยตรงล้มเหลวเพราะรีเวิร์สพร็อกซีปฏิเสธขนาด ระบบจะสลับเป็นการอัปโหลดแบบแบ่งส่วนโดยอัตโนมัติ
+uploadSettings.chunkedEnable	ส่งไฟล์ใหญ่แบบแบ่งส่วน
+uploadSettings.chunkedEnableHelp	การอัปโหลดขนาดใหญ่จะส่งเป็นคำขอเล็กๆ หลายรายการ (TUS)
+uploadSettings.chunkSize	ขนาดของแต่ละส่วน
+uploadSettings.chunkSizeHelp	ขนาดสูงสุดของหนึ่งส่วน ให้น้อยกว่าขีดจำกัดของพร็อกซี ส่วนที่เล็กลงจะแสดงความคืบหน้าได้ลื่นขึ้น
+uploadSettings.chunkSizeValue	%lld MB
+uploadSettings.autoFallback	เปลี่ยนเป็นแบบแบ่งส่วนเมื่อจำเป็น
+uploadSettings.autoFallbackHelp	หากพร็อกซีหน้าเซิร์ฟเวอร์ปฏิเสธไฟล์เพราะขนาด แอปจะส่งไฟล์นั้นอีกครั้งแบบแบ่งส่วน
 uploadSettings.unavailable	การตั้งค่าการอัปโหลดใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 uploadSettings.saveButton	บันทึกการเปลี่ยนแปลง
 ffmpegSettings.subtitle	เลือกไฟล์ที่เรียกใช้งานของ FFmpeg และ FFprobe ที่ใช้สำหรับตัวอย่างและข้อมูลเมทาของสื่อ
@@ -438,19 +431,19 @@ activityLog.enabledHelp	การเข้าสู่ระบบ ดาวน�
 activityLog.recordingOn	เปิดการบันทึก
 activityLog.recordingOff	ปิดการบันทึก
 activityLog.keptFor	เก็บไว้ %@
-activityLog.retention	เก็บไว้เป็นเวลา (วัน)
+activityLog.retention	เก็บไว้เป็นเวลา
 activityLog.retentionInvalid	ระหว่าง 1 ถึง 3650 วัน
 activityLog.saveButton	บันทึกการเปลี่ยนแปลง
 activityLog.off	บันทึกปิดอยู่ จึงไม่มีการบันทึกอะไร
 activityLog.none	ยังไม่มีการบันทึก
 activityLog.noMatches	ไม่มีรายการที่ตรงกับตัวกรองเหล่านี้
-activityLog.filterAction	ชนิด
-activityLog.anyAction	ชนิดใดก็ได้
+activityLog.filterAction	กิจกรรม
+activityLog.anyAction	กิจกรรมทั้งหมด
 activityLog.filterOutcome	ผลลัพธ์
 activityLog.anyOutcome	ผลลัพธ์ใดก็ได้
 activityLog.outcomeOk	สำเร็จ
 activityLog.outcomeRefused	ถูกปฏิเสธ
-activityLog.searchPlaceholder	ชื่อหรือพาธ
+activityLog.searchPlaceholder	ค้นหากิจกรรม
 activityLog.refresh	รีเฟรช
 activityLog.clear	ล้างบันทึก
 activityLog.clearTitle	ล้างบันทึกหรือไม่
@@ -479,16 +472,16 @@ activityLog.action.fileDelete	ย้ายไปที่ถังขยะ
 activityLog.action.fileRestore	กู้คืนแล้ว
 activityLog.action.filePurge	นำออกถาวรแล้ว
 activityLog.action.versionsPurge	ลบเวอร์ชันแล้ว
-trashSettings.navigationTitle	ถังขยะและเวอร์ชัน
+trashSettings.navigationTitle	กฎของถังขยะและเวอร์ชัน
 trashSettings.subtitle	รายการที่ลบและไฟล์เวอร์ชันก่อนหน้าจะเก็บไว้ในพื้นที่สำรองบนวอลุ่มของตัวเอง และจะถูกนำออกหลังพ้นระยะเวลาเก็บรักษาหรือเมื่อต้องการพื้นที่
 trashSettings.trashHeader	ถังขยะ
 trashSettings.enabled	ส่งรายการที่ลบไปที่ถังขยะ
 trashSettings.enabledHelp	เมื่อปิด การลบจะนำรายการออกถาวร รายการที่อยู่ในถังขยะแล้วยังคงหมดอายุตามปกติ
-trashSettings.retention	ระยะเวลาเก็บรักษา (วัน)
+trashSettings.retention	ระยะเวลาเก็บรักษา
 trashSettings.retentionHelp	ตั้งแต่ 1 ถึง 3650 วัน
-trashSettings.maxPercent	สัดส่วนของแต่ละวอลุ่ม (%)
+trashSettings.maxPercent	สัดส่วนของแต่ละวอลุ่ม
 trashSettings.maxPercentHelp	ปริมาณสูงสุดที่ถังขยะใช้ได้บนวอลุ่ม ตั้งแต่ 1 ถึง 90%
-trashSettings.maxSize	ขีดจำกัดขนาดต่อวอลุ่ม (GiB)
+trashSettings.maxSize	ขีดจำกัดขนาดต่อวอลุ่ม
 trashSettings.maxSizeHelp	ไม่บังคับ ใช้ค่าที่น้อยกว่าระหว่างสัดส่วนและขีดจำกัด
 trashSettings.maxSizeNone	ไม่จำกัด
 trashSettings.trashInvalid	ตรวจสอบค่า: ระยะเวลาเก็บรักษา 1 ถึง 3650 วัน สัดส่วน 1 ถึง 90% ขนาดเป็นบวกหรือไม่ระบุ
@@ -496,12 +489,12 @@ trashSettings.versionsHeader	เวอร์ชันไฟล์
 trashSettings.versionsSubtitle	ทุกครั้งที่บันทึกจะเก็บสิ่งที่ถูกแทนที่ไว้โดยไม่คัดลอก ในพื้นที่สำรองเดียวกับถังขยะ เวอร์ชันเก่าจะถูกลดทอนลงเมื่อเวลาผ่านไป
 trashSettings.versionsEnabled	เก็บเวอร์ชันก่อนหน้าของไฟล์
 trashSettings.versionsEnabledHelp	แยกจากถังขยะ เมื่อปิด การบันทึกจะไม่เก็บสิ่งใหม่ เวอร์ชันที่มีอยู่จะคงอยู่จนกว่าจะหมดอายุหรือถูกลบ
-trashSettings.keepAllHours	เก็บทุกเวอร์ชัน (ชั่วโมง)
-trashSettings.hourlyDays	จากนั้นหนึ่งเวอร์ชันต่อชั่วโมง (วัน)
-trashSettings.dailyDays	จากนั้นหนึ่งเวอร์ชันต่อวัน (วัน)
+trashSettings.keepAllHours	เก็บทุกเวอร์ชัน
+trashSettings.hourlyDays	จากนั้นหนึ่งเวอร์ชันต่อชั่วโมง
+trashSettings.dailyDays	จากนั้นหนึ่งเวอร์ชันต่อวัน
 trashSettings.maxPerFile	จำนวนเวอร์ชันสูงสุดต่อไฟล์
 trashSettings.maxPerFileSummary	จำนวนเวอร์ชันสูงสุดต่อไฟล์: %lld
-trashSettings.checkpointMinutes	จุดตรวจสอบของ Office (นาที)
+trashSettings.checkpointMinutes	ระยะเวลาระหว่างเวอร์ชันใน Office
 trashSettings.tiersHelp	หลังจากขั้นเหล่านี้ จะเก็บหนึ่งเวอร์ชันต่อสัปดาห์ เซสชันแก้ไขของ Office จะทิ้งหนึ่งเวอร์ชัน บวกจุดตรวจสอบอย่างถี่ที่สุดเท่านี้ เวอร์ชันที่ปักหมุดไว้จะไม่ถูกลดทอนและไม่นับรวมในขีดจำกัดต่อไฟล์
 trashSettings.versionsInvalid	ตรวจสอบค่า: 1 ถึง 720 ชั่วโมง 1 ถึง 365 วันต่อชั่วโมง 1 ถึง 3650 วันต่อวัน 1 ถึง 1000 เวอร์ชันต่อไฟล์ จุดตรวจสอบ 1 ถึง 1440 นาที
 trashSettings.sharedSpace	เวอร์ชันและถังขยะใช้พื้นที่สำรองของแต่ละวอลุ่มร่วมกัน เมื่อพื้นที่ใกล้หมด เวอร์ชันเก่าจะถูกนำออกก่อน ตามด้วยรายการในถังขยะ จากนั้นเวอร์ชันล่าสุดของแต่ละไฟล์ และเวอร์ชันที่ปักหมุดเป็นอันดับสุดท้าย
@@ -529,7 +522,7 @@ trashSettings.runMaintenance	เรียกใช้การบำรุงร
 trashSettings.verifyOk	ถังขยะของทุกวอลุ่มสอดคล้องกัน
 trashSettings.verifyIssues	พบปัญหา: %lld
 trashSettings.zoneProblems	ปัญหา: %lld
-trashSettings.journalHeader	บันทึกเหตุการณ์
+trashSettings.journalHeader	ประวัติ
 trashSettings.eventEvicted	“%@” ถูกนำออกก่อนหมดระยะเวลาเก็บรักษาเพื่อเพิ่มพื้นที่ว่าง
 trashSettings.eventAdopted	กู้คืน “%@” แล้วหลังจากการหยุดชะงัก
 trashSettings.eventLost	“%@” ขาดเนื้อหา
@@ -541,10 +534,10 @@ trashSettings.eventVersionFailed	ไม่สามารถนำเวอร�
 trashSettings.eventVersionLost	เวอร์ชันหนึ่งขาดเนื้อหา
 trashSettings.eventVersionTooLarge	“%@” ใหญ่กว่าพื้นที่ทั้งหมด: สิ่งที่ถูกแทนที่ไม่ได้ถูกเก็บไว้
 trashSettings.eventVersionsBreaker	มีเวอร์ชันหายไปพร้อมกันมากเกินไป: ไม่มีการเปลี่ยนแปลงใดๆ
-versionedFiles.navigationTitle	เวอร์ชันไฟล์
+versionedFiles.navigationTitle	เวอร์ชันที่จัดเก็บ
 versionedFiles.subtitle	ทุกไฟล์ที่มีประวัติ ไม่ว่าจะอยู่ที่ใด แสดงพาธจากทุกพื้นที่ รวมถึงโฟลเดอร์ส่วนตัว จึงใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 versionedFiles.summary	ไฟล์: %1$lld · เวอร์ชัน: %2$lld · %3$@
-versionedFiles.searchPlaceholder	ชื่อหรือพาธ
+versionedFiles.searchPlaceholder	ค้นหาเวอร์ชัน
 versionedFiles.zone	วอลุ่ม
 versionedFiles.anyZone	วอลุ่มใดก็ได้
 versionedFiles.stateHeader	สถานะ
@@ -552,7 +545,6 @@ versionedFiles.anyState	สถานะใดก็ได้
 versionedFiles.stateLive	ไฟล์ยังอยู่
 versionedFiles.stateTrashed	อยู่ในถังขยะ
 versionedFiles.stateOrphaned	ไฟล์หายไป
-versionedFiles.sortHeader	เรียงตาม
 versionedFiles.sortBytes	พื้นที่ที่ใช้
 versionedFiles.sortVersions	จำนวนเวอร์ชัน
 versionedFiles.sortNewest	ล่าสุด
@@ -563,8 +555,6 @@ versionedFiles.zoneUnknown	วอลุ่มที่ไม่รู้จั�
 versionedFiles.zoneKindPersonal	โฟลเดอร์ส่วนตัวของ %@
 versionedFiles.zoneKindUserVolume	วอลุ่มที่กำหนดให้ %@
 versionedFiles.rowSummary	เวอร์ชัน: %1$lld · %2$@
-versionedFiles.newest	ล่าสุด: %@
-versionedFiles.versionPinned	ปักหมุดแล้ว
 versionedFiles.versionUnavailable	ไม่พร้อมใช้งาน
 versionedFiles.versionBy	โดย %@
 versionedFiles.deleteSelectedNone	ลบที่เลือก
@@ -577,7 +567,7 @@ versionedFiles.previous	ก่อนหน้า
 versionedFiles.next	ถัดไป
 versionedFiles.pageRange	%1$lld ถึง %2$lld จาก %3$lld
 accessRules.navigationTitle	กฎการเข้าถึงโฟลเดอร์
-accessRules.subtitle	แทนที่สิทธิ์การอ่านและเขียนสำหรับพาธที่ระบุ
+accessRules.subtitle	กฎจะเปลี่ยนสิ่งที่ทำได้ในโฟลเดอร์หนึ่ง อ่านอย่างเดียวจะป้องกันการเปลี่ยนแปลง ซ่อนจะนำโฟลเดอร์ออกจากรายการ
 accessRules.addRule	เพิ่มกฎ
 accessRules.errorPath	“%@” ไม่ใช่เส้นทางของโฟลเดอร์ภายในวอลุ่ม
 accessRules.empty	ยังไม่มีกฎของโฟลเดอร์
@@ -597,6 +587,7 @@ accessRules.removeRule	เอากฎออก
 accessRules.newRule	กฎใหม่
 accessRules.unavailable	กฎการเข้าถึงใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
 accessRules.saveButton	บันทึกการเปลี่ยนแปลง
+accessRules.editRule	แก้ไขกฎ
 settings.changesSaved	บันทึกการเปลี่ยนแปลงแล้ว
 settings.rowThumbnails	ภาพขนาดย่อ
 settings.rowAccessRules	กฎการเข้าถึงโฟลเดอร์
@@ -607,7 +598,6 @@ settings.sectionDisplay	การแสดงผล
 settings.sectionStorage	พื้นที่จัดเก็บ
 settings.sectionServerStorage	บนเซิร์ฟเวอร์
 settings.serverStorageUsed	ใช้ไป %1$@ จาก %2$@
-settings.sectionLicenses	ใบอนุญาต
 settings.sectionLegal	ข้อมูลทางกฎหมาย
 settings.sectionAdmin	การดูแลระบบ
 settings.adminGroupAccess	การเข้าถึงและการกู้คืน
@@ -627,7 +617,7 @@ settings.toggleKeepClipboard	เก็บรายการไว้หลัง
 settings.toggleKeepClipboardSubtitle	รายการที่คัดลอกจะพร้อมวางในโฟลเดอร์อื่น ส่วนรายการที่ย้ายจะถูกล้างทุกครั้ง
 settings.rowDateFormat	รูปแบบวันที่
 settings.rowLanguage	ภาษา
-settings.rowThumbnailSize	ขนาดภาพขนาดย่อ
+settings.rowThumbnailSize	ขนาดตาราง
 settings.rowRemoveAllDownloads	นำการดาวน์โหลดทั้งหมดออก
 settings.rowClearCache	ล้างแคช
 settings.rowOpenSourceLicenses	ใบอนุญาตโอเพนซอร์ส
@@ -637,7 +627,7 @@ settings.rowUserManagement	การจัดการผู้ใช้
 settings.rowChangePassword	เปลี่ยนรหัสผ่าน
 settings.rowAddPassword	เพิ่มรหัสผ่าน
 settings.rowServer	เซิร์ฟเวอร์
-settings.rowBranding	การสร้างแบรนด์
+settings.rowBranding	ชื่อและโลโก้
 settings.storageFootnote	มีผลกับอุปกรณ์นี้เท่านั้น ไม่มีการลบสิ่งใดบนเซิร์ฟเวอร์
 settings.storageFootnoteMac	การล้างแคชมีผลเฉพาะ Mac เครื่องนี้ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ถูกแตะต้อง
 settings.removeAllDownloadsTitle	นำการดาวน์โหลดทั้งหมดออกหรือไม่
@@ -654,8 +644,7 @@ settings.signingOut	กำลังออกจากระบบ…
 settings.sectionAccounts	บัญชี
 settings.addAccount	เพิ่มบัญชี
 settings.accountSignOut	ออกจากระบบ
-settings.accountSignOutTitle	ออกจากระบบหรือไม่
-settings.accountSignOutMessage	ออกจากระบบ %@ หรือไม่ ไฟล์ออฟไลน์และรายการดาวน์โหลดของบัญชีนี้จะถูกนำออกจากอุปกรณ์นี้ ไฟล์บนเซิร์ฟเวอร์จะยังอยู่
+settings.accountSignOutMessage	ไฟล์ออฟไลน์และรายการดาวน์โหลดของบัญชีนี้จะถูกนำออกจากอุปกรณ์นี้ ไฟล์บนเซิร์ฟเวอร์จะยังอยู่
 settings.accountChangeFailed	ไม่สามารถเปลี่ยนแปลงบัญชีของคุณได้ในขณะนี้ โปรดลองอีกครั้ง
 settings.signOutFailed	ไม่สามารถออกจากระบบได้ในขณะนี้ โปรดลองอีกครั้ง
 settings.switchFailed	ไม่สามารถสลับบัญชีได้ในขณะนี้ โปรดลองอีกครั้ง
@@ -678,6 +667,7 @@ serverDetails.updateButton	บันทึกการเปลี่ยนแ�
 serverDetails.logoErrorTooLarge	รูปภาพนั้นใหญ่เกินไป เลือกรูปที่เล็กกว่า 2 MB
 serverDetails.cameraDeniedTitle	การเข้าถึงกล้องปิดอยู่
 serverDetails.cameraDeniedMessage	เปิดการเข้าถึงกล้องในการตั้งค่าเพื่อถ่ายภาพ
+serverDetails.nameHelp	แสดงที่ด้านบนของเว็บแอปและในหน้าลงชื่อเข้าใช้ ทุกคนจะเห็นการเปลี่ยนแปลงนี้
 licenses.navigationTitle	ใบอนุญาตโอเพนซอร์ส
 fileInfo.navigationTitleFolder	โฟลเดอร์
 fileInfo.rowKind	ชนิด
@@ -707,7 +697,6 @@ permissions.titleFor	สิทธิ์ของ “%@”
 permissions.sectionMode	โหมด
 permissions.numericLabel	ตัวเลข
 permissions.applyToEnclosed	ใช้กับรายการที่อยู่ข้างใน
-permissions.apply	ใช้
 permissions.fieldOwner	เจ้าของ
 permissions.fieldGroup	กลุ่ม
 permissions.ownershipNote	การเปลี่ยนความเป็นเจ้าของมักต้องใช้สิทธิ์ root หรือผู้ดูแลระบบบนเซิร์ฟเวอร์
@@ -730,6 +719,7 @@ archive.entryTooLarge	รายการนี้ใหญ่เกินไป�
 archive.passwordProtected	ไฟล์บีบอัดนี้ได้รับการป้องกันด้วยรหัสผ่าน
 archive.tooManyEntries	ไฟล์บีบอัดนี้มีรายการมากเกินไปที่จะเปิด
 archive.entryEncrypted	ไฟล์นี้ถูกเข้ารหัสและไม่สามารถแสดงตัวอย่างได้
+archive.emptyArchiveHint	ไม่มีอะไรให้เปิดหรือแตกไฟล์
 gallery.loadFailed	ไม่สามารถโหลดรูปภาพนี้ได้
 gallery.passwordProtected	เอกสารนี้มีการป้องกัน ป้อนรหัสผ่านเพื่อเปิด
 gallery.passwordInvalid	รหัสผ่านไม่ถูกต้อง
@@ -738,7 +728,6 @@ gallery.decodeFailed	ไฟล์อาจเสียหายหรืออ�
 gallery.checkConnection	ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 textPreview.saved	บันทึกแล้ว
 textPreview.loadFailed	ไม่สามารถโหลดไฟล์นี้ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
-textPreview.unsavedTitle	บันทึกการเปลี่ยนแปลงใน “%@” หรือไม่
 textPreview.unsavedMessage	การเปลี่ยนแปลงของคุณจะสูญหายหากไม่บันทึก
 textPreview.dontSave	ไม่บันทึก
 userManagement.navigationTitle	การจัดการผู้ใช้
@@ -748,7 +737,7 @@ userManagement.badgeAdmin	ผู้ดูแลระบบ
 userManagement.emptyList	ยังไม่มีผู้ใช้
 userManagement.clearSearch	ล้างการค้นหา
 userManagement.noSearchMatches	ไม่มีผู้ใช้ที่ตรงกับ “%@”
-userManagement.sortType	ประเภท
+userManagement.sortType	บทบาท
 userManagement.sortName	ชื่อ
 userManagement.sortEmail	อีเมล
 userManagement.tabProfile	โปรไฟล์
@@ -762,7 +751,7 @@ userManagement.createPasswordPlaceholder	อย่างน้อย %lld อั
 userManagement.createGrantAdminToggle	ตั้งเป็นผู้ดูแลระบบ
 userManagement.createGrantAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้ทั้งหมด ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากแอปได้
 userManagement.createSubmit	สร้างผู้ใช้
-userManagement.setPasswordNavigationTitle	รหัสผ่าน
+userManagement.setPasswordNavigationTitle	รีเซ็ตรหัสผ่าน
 userManagement.setPasswordNewField	รหัสผ่านใหม่
 userManagement.setPasswordPlaceholder	อย่างน้อย %lld อักขระ
 userManagement.setPasswordResetTitle	รีเซ็ตรหัสผ่าน
@@ -785,7 +774,7 @@ userManagement.errorUsernameRequired	ต้องระบุชื่อผู�
 userManagement.errorUsernameTaken	ชื่อผู้ใช้นี้ถูกใช้แล้ว
 userManagement.errorEmailTaken	อีเมลนี้ถูกใช้แล้ว
 userManagement.errorPasswordTooShort	ใช้อย่างน้อย %lld อักขระ
-userDetail.fallbackName	ผู้ใช้
+userManagement.emptyListHint	สร้างผู้ใช้เพื่อให้ผู้อื่นเข้าถึงเซิร์ฟเวอร์นี้ได้
 userDetail.sectionGeneralInfo	ข้อมูลทั่วไป
 userDetail.sectionRoles	บทบาทและสิทธิ์
 userDetail.sectionLocalPassword	รหัสผ่านภายใน
@@ -846,7 +835,6 @@ userDetail.volumeSheetLabelField	ป้ายกำกับ
 userDetail.volumeSheetLabelPlaceholder	ป้ายกำกับวอลุ่ม
 userDetail.volumeSheetAccessMode	โหมดการเข้าถึง
 userDetail.volumeSheetDirectory	โฟลเดอร์
-userDetail.volumeSheetSaveEdit	บันทึกวอลุ่ม
 userDetail.volumeSheetSaveNew	กำหนดวอลุ่ม
 userDetail.volumeSheetTitleEdit	แก้ไขวอลุ่ม
 userDetail.volumeSheetTitleNew	กำหนดวอลุ่ม
@@ -864,7 +852,7 @@ previewToolbar.download	ดาวน์โหลด
 previewToolbar.delete	ลบ
 previewToolbar.share	แชร์
 previewToolbar.rename	เปลี่ยนชื่อ
-login.serverQuestion	อินสแตนซ์ NextExplorer ของคุณอยู่ที่ไหน
+login.serverQuestion	ที่อยู่เซิร์ฟเวอร์ของคุณคืออะไร
 login.otherServerQuestion	อีกเซิร์ฟเวอร์อยู่ที่ไหน
 login.checkingServer	กำลังตรวจสอบเซิร์ฟเวอร์
 login.serverInfoAccessibility	เกี่ยวกับการเชื่อมต่อกับเซิร์ฟเวอร์
@@ -998,7 +986,7 @@ apiTokens.renameSave	บันทึก
 apiTokens.revokeTitle	เพิกถอนโทเคนหรือไม่
 apiTokens.revokeMessage	ทุกสิ่งที่ใช้ “%@” จะหยุดทำงานทันที ไม่สามารถเลิกทำได้
 apiTokens.revokeConfirm	เพิกถอน
-login.portHint	เพิ่มพอร์ต (เช่น :3000) เซิร์ฟเวอร์ homelab ส่วนใหญ่ไม่รับฟังที่พอร์ต 80 ปกติ
+login.portHint	เพิ่มพอร์ต เช่น :3000 เซิร์ฟเวอร์ที่บ้านจำนวนมากไม่ได้ใช้พอร์ตมาตรฐาน
 login.errorInvalidServer	ป้อนที่อยู่เซิร์ฟเวอร์ที่ถูกต้อง
 login.errorInvalidCredentials	ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง
 login.errorSessionExpired	เซสชันของคุณหมดอายุ โปรดเข้าสู่ระบบอีกครั้ง
@@ -1030,7 +1018,7 @@ browse.nameErrorSeparators	ชื่อต้องไม่มี / หรื�
 browse.searchMatchLineLabel	บรรทัด %lld
 browse.searchTooShort	พิมพ์อย่างน้อย %lld อักขระเพื่อค้นหาในโฟลเดอร์ย่อย
 browse.searchStoppedEarly	การค้นหาหยุดที่ขีดจำกัดเวลา นี่คือผลลัพธ์ที่พบจนถึงตอนนี้
-browse.searchFirstOnly	%lld ผลลัพธ์แรก จำกัดการค้นหาให้แคบลงเพื่อดูเพิ่มเติม
+browse.searchFirstOnly	กำลังแสดง %lld ผลลัพธ์แรก
 browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
 browse.searchMatchedByContent	เนื้อหา
@@ -1069,7 +1057,6 @@ offline.available	%@ ใช้งานแบบออฟไลน์ได้
 offline.removeRow	นำไฟล์ออฟไลน์ออก
 offline.removeConfirmTitle	นำไฟล์ออฟไลน์ออกหรือไม่
 offline.removeConfirmMessage	การดำเนินการนี้จะลบไฟล์ที่บันทึกไว้สำหรับใช้แบบออฟไลน์บนอุปกรณ์เครื่องนี้ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
-offline.removeConfirm	นำออก
 offline.preparing	กำลังเตรียม…
 offline.downloadingName	กำลังดาวน์โหลด %@
 offline.progressCount	%lld จาก %lld ไฟล์
@@ -1229,13 +1216,12 @@ media.audioTrack	แทร็กเสียง
 media.subtitles	คำบรรยาย
 media.tracks	เสียงและคำบรรยาย
 clientCertificate.title	ใบรับรองไคลเอนต์
-clientCertificate.intro	เซิร์ฟเวอร์บางแห่งอนุญาตเฉพาะอุปกรณ์ที่แสดงใบรับรองไคลเอนต์ (mTLS) เลือกไฟล์ .p12 หรือ .pfx ที่คุณได้รับสำหรับเซิร์ฟเวอร์นี้
+clientCertificate.intro	เซิร์ฟเวอร์บางแห่งอนุญาตเฉพาะอุปกรณ์ที่แสดงใบรับรองไคลเอนต์ เลือกไฟล์ .p12 หรือ .pfx ที่คุณได้รับสำหรับเซิร์ฟเวอร์นี้
 clientCertificate.serverLabel	เซิร์ฟเวอร์
 clientCertificate.certificateLabel	ใบรับรอง
 clientCertificate.none	ไม่ได้ติดตั้งใบรับรอง
 clientCertificate.issuedBy	ออกโดย %@
 clientCertificate.expires	หมดอายุ %@
-clientCertificate.expired	หมดอายุเมื่อ %@
 clientCertificate.chooseFile	เลือกไฟล์
 clientCertificate.replace	แทนที่ใบรับรอง
 clientCertificate.remove	นำใบรับรองออก
@@ -1265,6 +1251,7 @@ login.ssoClientCertificateNote	การลงชื่อเข้าใช้�
 settings.clientCertificateExpired	หมดอายุแล้ว
 settings.clientCertificateExpiresSoon	ใกล้หมดอายุ
 clientCertificate.expiringSoonWarning	ใบรับรองนี้จะหมดอายุเมื่อ %@ ขอใบรับรองใหม่ก่อนถึงวันนั้น
+clientCertificate.installedIntro	อุปกรณ์นี้จะแสดงใบรับรองนี้ต่อเซิร์ฟเวอร์เมื่อเชื่อมต่อ
 shareUpload.title	อัปโหลดไปยัง NextExplorer
 shareUpload.accountLabel	บัญชี
 shareUpload.folderLabel	โฟลเดอร์
@@ -1331,12 +1318,12 @@ serverSettings.featureOffUseSwitch	เปิดด้วยสวิตช์ด
 serverSettings.featureOffHowTo	หากต้องการเปิด ให้ตั้งค่า %@ แล้วรีสตาร์ตคอนเทนเนอร์
 trashSettings.environmentNote	ค่าเริ่มต้นมาจาก TRASH_ENABLED, TRASH_RETENTION_DAYS, TRASH_MAX_PERCENT และ TRASH_MAX_SIZE
 trashSettings.versionsEnvironmentNote	ค่าเริ่มต้นมาจาก VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE และ VERSIONS_SESSION_CHECKPOINT_MINUTES
-trashSettings.violation	%1$@: %2$@
+trashSettings.items	รายการ
+trashSettings.lastCleanUp	การล้างข้อมูลครั้งล่าสุด
+trashSettings.zoneMismatch	ถังขยะของวอลุ่มนี้ไม่ตรงกับบันทึก การล้างข้อมูลครั้งถัดไปจะแก้ไขให้
+trashSettings.maxSizeInvalid	ป้อนขนาดที่มากกว่า 0 หรือเว้นว่างไว้
 versionedFiles.refresh	รีเฟรช
-browse.actionAvailableOffline	ทำให้ใช้งานแบบออฟไลน์ได้
 browse.actionKeepOffline	เก็บไว้ใช้ออฟไลน์
-browse.actionSaveToDevice	บันทึกลงอุปกรณ์
-previewToolbar.saveToDevice	บันทึกลงอุปกรณ์
 downloadQueue.savedToPhotos	บันทึกลงในรูปภาพแล้ว
 downloadQueue.savedToDevice	บันทึกลงในอุปกรณ์ของคุณแล้ว
 downloadQueue.photosAccessDenied	อนุญาตการเข้าถึงรูปภาพในการตั้งค่าเพื่อบันทึกรูปภาพและวิดีโอ
@@ -1354,8 +1341,7 @@ search.nothingInThisFolder	ไม่มีรายการที่ชื่�
 search.showAllEverywhere	แสดงผลลัพธ์ทั้งหมดจากทุกที่
 search.fromAllFolders	ผลลัพธ์จากทุกโฟลเดอร์
 search.onlyFolder	เฉพาะ %@
-search.typeOneMoreLetter	พิมพ์อีกหนึ่งตัวอักษร
-offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “ทำให้ใช้งานแบบออฟไลน์ได้” ที่ไฟล์หรือโฟลเดอร์
+offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “เก็บไว้ใช้ออฟไลน์” ที่ไฟล์หรือโฟลเดอร์
 offline.removeItemTitle	นำ “%@” ออกจากอุปกรณ์นี้ใช่ไหม
 offline.removeItemsTitle	นำ %lld รายการออกจากอุปกรณ์นี้ใช่ไหม
 offline.removeItemMessage	การดำเนินการนี้จะลบไฟล์ที่บันทึกไว้สำหรับใช้แบบออฟไลน์บนอุปกรณ์เครื่องนี้ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
@@ -1370,7 +1356,6 @@ previewToolbar.saveVideo	บันทึกวิดีโอ
 previewToolbar.shareFailed	แชร์ไฟล์นี้ไม่ได้
 offline.removeEmptiesFolderMessage	ไม่มีสิ่งอื่นใน “%@” เหลืออยู่บนอุปกรณ์นี้ โฟลเดอร์จึงถูกนำออกจากออฟไลน์ด้วย ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 offline.renameOnServerHint	การดำเนินการนี้จะเปลี่ยนชื่อไฟล์บนเซิร์ฟเวอร์ด้วย
-offline.keepOffline	เก็บไว้แบบออฟไลน์
 offline.removeItemsMessage	สำเนาบนอุปกรณ์นี้จะถูกลบ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 offline.added	เพิ่มเมื่อ %@
 offline.chooseFiles	เลือกไฟล์
@@ -1386,7 +1371,6 @@ trash.moveToTrash	ย้ายไปที่ถังขยะ
 trash.deletePermanently	ลบถาวร
 trash.deleteMessage#other	ถังขยะเก็บรายการที่ลบไว้สูงสุด %lld วันเพื่อให้กู้คืนได้
 trash.deleteMessageGeneric	กู้คืนรายการที่ลบได้จากถังขยะ
-trash.deleteSomePermanent#other	มี %lld รายการที่ไปถังขยะไม่ได้และจะถูกลบถาวร
 trash.reasonDisabled	ถังขยะปิดอยู่
 trash.reasonOtherDevice	รายการอยู่คนละดิสก์กับถังขยะ
 trash.reasonTooLarge	มีขนาดใหญ่กว่าถังขยะทั้งหมดของวอลุ่ม
@@ -1416,7 +1400,7 @@ trash.deletedByUnknown	ไม่ทราบ
 trash.deletedBy	ลบโดย %@
 trash.deletedThroughShareLink	ลบผ่านลิงก์แชร์
 trash.restore	กู้คืน
-trash.restoreTo	กู้คืนไปที่
+trash.restoreTo	กู้คืนไปยังโฟลเดอร์
 trash.restoreToTitle	กู้คืนไปที่
 trash.restoreHere	กู้คืนที่นี่
 trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
@@ -1434,16 +1418,16 @@ trash.deletedPermanently#other	ลบถาวร %lld รายการแล�
 trash.notDeleted#other	ลบ %lld รายการไม่ได้
 trash.emptied#other	ล้างถังขยะแล้ว: ลบ %lld รายการ
 trash.leftBehind#other	ลบ %lld รายการไม่ได้และยังอยู่ที่เดิม
-trash.failureForbidden	คุณไม่มีสิทธิ์เขียนในที่เดิมอีกต่อไป
-trash.failureBlocked	ตอนนี้มีสิ่งอื่นอยู่ในตำแหน่งโฟลเดอร์เดิม
+trash.failureForbidden	คุณเข้าถึงโฟลเดอร์เดิมไม่ได้แล้ว ให้กู้คืนไปยังโฟลเดอร์อื่น
+trash.failureBlocked	มีไฟล์ที่ใช้ชื่อของโฟลเดอร์เดิมอยู่ ให้กู้คืนไปยังที่อื่น
 trash.failureUnavailable	วอลุ่มของรายการนี้ไม่พร้อมใช้งาน
-trash.failureBusy	กำลังดำเนินการอยู่แล้ว
-trash.failureLost	เนื้อหาหายไปแล้ว
+trash.failureBusy	กำลังกู้คืนหรือลบอยู่ในขณะนี้ ลองอีกครั้งในอีกสักครู่
+trash.failureLost	ไม่มีไฟล์นี้บนเซิร์ฟเวอร์
 trash.failureNotFound	ไม่อยู่ในถังขยะแล้ว
 trash.failureDestinationForbidden	คุณสร้างรายการในโฟลเดอร์นั้นไม่ได้
-trash.failureInvalidDestination	โฟลเดอร์นั้นรับรายการนี้ไม่ได้
+trash.failureInvalidDestination	กู้คืนไปยังโฟลเดอร์นั้นไม่ได้ เลือกโฟลเดอร์อื่น
 trash.failureCancelled	การกู้คืนหยุดก่อนถึงรายการนี้
-trash.failureUnknown	ดำเนินการกับรายการนี้ไม่ได้
+trash.failureUnknown	เซิร์ฟเวอร์กู้คืนไม่สำเร็จ ลองอีกครั้ง
 trash.sharesBadge	เคยมีลิงก์แชร์
 trash.sharesChooseTitle	กู้คืนลิงก์แชร์ด้วยหรือไม่
 trash.sharesChooseMessage#other	มีลิงก์แชร์ %lld ลิงก์ของสิ่งที่คุณกำลังกู้คืน ลิงก์ใช้ไม่ได้ตั้งแต่ถูกลบ
@@ -1473,11 +1457,13 @@ trash.emptyFile	ไฟล์นี้ว่างเปล่า
 trash.inTrash	อยู่ในถังขยะ
 trash.inTrashFor	อยู่ในถังขยะ เหลือ %@
 trash.staysFor	เก็บไว้นาน
-trash.restoreToFolder	กู้คืนไปยังโฟลเดอร์
 trash.unavailableNote	วอลุ่มของรายการนี้ไม่พร้อมใช้งาน จึงกู้คืนตอนนี้ไม่ได้
 trash.offTitle	ถังขยะปิดอยู่
 trash.offBody	เมื่อลบ รายการจะถูกนำออกทันที
 trash.deletedOnDate	ลบเมื่อ %@
+trash.moveMixedTitle	ย้าย %1$lld รายการไปที่ถังขยะ และลบ %2$lld รายการอย่างถาวรหรือไม่
+trash.moveAndDelete	ย้ายและลบ
+trash.openFolderToRestore	เปิดโฟลเดอร์ที่ต้องการกู้คืนไปไว้
 emptyState.dropHintFiles	คุณยังลากไฟล์มาที่นี่จากแอปไฟล์หรือรูปภาพได้
 emptyState.dropHintFinder	คุณยังลากไฟล์มาที่นี่จาก Finder ได้
 login.stepServer	เซิร์ฟเวอร์
@@ -1485,7 +1471,6 @@ login.stepLogIn	เข้าสู่ระบบ
 login.stepCode	รหัส
 login.serverAddressLabel	ที่อยู่เซิร์ฟเวอร์
 login.serverSubtitle	ที่อยู่ที่คุณใช้เปิด NextExplorer ในเบราว์เซอร์
-login.welcomeBack	ยินดีต้อนรับกลับ!
 login.codeTitle	ป้อนรหัส
 login.addClientCertificateHint	เฉพาะเมื่อเซิร์ฟเวอร์ขอ
 login.troubleTitle	เข้าสู่ระบบไม่ได้ใช่ไหม
@@ -1507,6 +1492,7 @@ versionedFiles.pathHeader	เส้นทาง
 versionedFiles.versionsHeader	เวอร์ชัน
 versionedFiles.versionCount#other	%lld เวอร์ชัน
 versionedFiles.confirmDeleteCount#other	ลบ %lld เวอร์ชันหรือไม่
+versionedFiles.filtersTitle	เรียงและกรอง
 fileInfo.sectionSelected	ที่เลือก
 fileInfo.selectionFootnote	การแชร์ เวอร์ชัน และสิทธิ์จะแสดงเมื่อเลือกรายการเดียว
 fileInfo.moreSelected	อีก %lld
@@ -1516,7 +1502,7 @@ browse.fileCount#other	%lld ไฟล์
 browse.contentSummary	%1$@, %2$@
 settings.rowDefaultSort	การเรียงเริ่มต้น
 settings.rowSortOrder	ลำดับ
-settings.defaultSortFooter	โฟลเดอร์ที่คุณยังไม่ได้เรียงจะเปิดตามลำดับนี้\nโฟลเดอร์ที่คุณเรียงจะคงลำดับของตัวเองบนทุกอุปกรณ์ที่ลงชื่อเข้าใช้เซิร์ฟเวอร์นี้
+settings.defaultSortFooter	โฟลเดอร์ใหม่ใช้ลำดับนี้\nหากคุณเรียงโฟลเดอร์เอง โฟลเดอร์นั้นจะคงลำดับของคุณไว้บนทุกอุปกรณ์ที่ลงชื่อเข้าใช้เซิร์ฟเวอร์นี้
 settings.sectionSecurity	ความปลอดภัย
 settings.rowRequireSignIn	กำหนดให้ลงชื่อเข้าใช้
 lock.title	NextExplorer ถูกล็อก
@@ -1529,7 +1515,7 @@ lock.errorUnreachable	ติดต่อ %@ ไม่ได้ ตรวจส�
 lockedSettings.note	%@ ถูกล็อกอยู่ การตั้งค่าบัญชีและเซิร์ฟเวอร์จะกลับมาหลังจากคุณลงชื่อเข้าใช้อีกครั้ง
 lockedSettings.showLockScreen	แสดงหน้าจอล็อก
 lockedSettings.accountFooter	บัญชีนี้ถูกล็อกและเซสชันสิ้นสุดแล้ว ลงชื่อเข้าใช้อีกครั้งจากหน้าจอล็อกเพื่อดูการตั้งค่าของบัญชีและของเซิร์ฟเวอร์
-requireSignIn.footer	บัญชีที่ล็อกต้องเข้าสู่ระบบใหม่ พร้อมกุญแจความปลอดภัยหากการเข้าสู่ระบบขอให้ใช้
+requireSignIn.footer	เมื่อแอปล็อก ให้ลงชื่อเข้าใช้เซิร์ฟเวอร์ของคุณเพื่อเปิดอีกครั้ง
 requireSignIn.sectionLock	ล็อกหลังออกจากแอป
 requireSignIn.appStart	เฉพาะเมื่อแอปเริ่มใหม่
 requireSignIn.immediately	ทันที
@@ -1568,7 +1554,6 @@ emptyGuide.offlineTitle	เก็บไฟล์ไว้ใน Mac เครื
 emptyGuide.offlineTitleDevice	เก็บไฟล์ไว้ในอุปกรณ์นี้
 emptyGuide.offlineBody	คลิกขวาที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในเรียกดูแล้วเลือก “%@”\nโฟลเดอร์จะได้รับไฟล์ใหม่ทุกครั้งที่แอปซิงค์\n\nไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ
 emptyGuide.offlineBodyTouch	แตะค้างที่ไฟล์หรือโฟลเดอร์ใดก็ได้ในเรียกดูแล้วเลือก “%@”\nโฟลเดอร์จะได้รับไฟล์ใหม่ทุกครั้งที่แอปซิงค์\n\nไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ
-emptyGuide.accessRulesTitle	ยังไม่มีกฎของโฟลเดอร์
 emptyGuide.accessRulesReadOnly	%@ให้เปิดโฟลเดอร์ได้แต่แก้ไขเนื้อหาไม่ได้
 emptyGuide.accessRulesHidden	%@จะนำโฟลเดอร์ออกจากทุกรายการและการค้นหา
 emptyGuide.readOnlyTitle	โฟลเดอร์นี้อ่านได้อย่างเดียว
@@ -1636,6 +1621,13 @@ fileInfo.rowMatched	ตรงกับ
 fileInfo.rowLine	บรรทัด
 fileInfo.quickShowInFolder	แสดงในโฟลเดอร์
 fileInfo.versionDeleteFailed	ลบเวอร์ชัน “%@” ไม่ได้
+fileInfo.versionsNoneHint	เมื่อบันทึกไฟล์นี้อีกครั้ง เวอร์ชันที่ถูกแทนที่จะปรากฏที่นี่
+fileInfo.sectionPhoto	รายละเอียดรูปภาพ
+fileInfo.sectionVideo	รายละเอียดวิดีโอ
+fileInfo.kindDocument	เอกสาร Word
+fileInfo.kindSpreadsheet	สเปรดชีต Excel
+fileInfo.kindPresentation	งานนำเสนอ PowerPoint
+fileInfo.kindText	ข้อความ
 emptyGuide.listFailedTitle	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์
 emptyGuide.listFailedChecks	ตรวจสอบสิ่งเหล่านี้ แล้วลองอีกครั้ง:
 emptyGuide.listFailedNetwork	Wi-Fi หรือเครือข่ายอื่นเปิดอยู่
@@ -1649,7 +1641,6 @@ emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เ
 emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลระบบของเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
 emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
 emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้น รายละเอียดด้านล่างจะช่วยผู้ดูแลระบบของเซิร์ฟเวอร์ได้
-emptyGuide.listFailedOtherBodyShort	ลองอีกครั้งในอีกสักครู่
 emptyGuide.showDetails	แสดงรายละเอียด
 emptyGuide.hideDetails	ซ่อนรายละเอียด
 emptyGuide.noConnection	ไม่มีการเชื่อมต่อ
@@ -1663,6 +1654,7 @@ emptyGuide.status504	เกตเวย์หมดเวลา
 emptyGuide.listFailedOfflineBody	เชื่อมต่ออินเทอร์เน็ต หรือเปิดไฟล์ออฟไลน์ของคุณ
 emptyGuide.localNetworkBlocked	NextExplorer อาจไม่ได้รับอนุญาตให้ใช้เครือข่ายท้องถิ่น
 emptyGuide.favoritesBodyCard	แตะโฟลเดอร์ในเรียกดูค้างไว้ เลือกเพิ่มเติม แล้วเลือก %@
+emptyGuide.listFailedCertificateTitle	ตรวจสอบใบรับรองไคลเอนต์ของคุณ
 macSettings.addAccountOnHeader	เพิ่มบัญชีบน
 macSettings.anotherServer	เซิร์ฟเวอร์อื่น
 macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์
@@ -1673,9 +1665,43 @@ common.loadFailedTitle	โหลดไม่สำเร็จ
 common.unavailableTitle	สำหรับผู้ดูแลระบบเท่านั้น
 dialog.keepFiles	เก็บไฟล์ไว้
 dialog.staySignedIn	คงการลงชื่อเข้าใช้
+dialog.saveChangesTitle	บันทึกการเปลี่ยนแปลงหรือไม่
+dialog.dontRestore	ไม่กู้คืน
+dialog.keepInTrash	เก็บไว้ในถังขยะ
+dialog.keepVolume	เก็บวอลุ่มไว้
+dialog.keepUser	เก็บผู้ใช้ไว้
+dialog.keepTwoFactor	เปิดไว้ต่อไป
+dialog.keepPasskeys	เก็บพาสคีย์ไว้
+dialog.keepAsMember	ให้เป็นสมาชิกต่อไป
+dialog.notNow	ไว้ทีหลัง
+dialog.keepVersions	เก็บเวอร์ชันไว้
+dialog.keepVersion	เก็บเวอร์ชันนี้ไว้
+dialog.keepRule	เก็บกฎไว้
+dialog.keepLog	เก็บบันทึกไว้
+dialog.keepToken	เก็บโทเคนไว้
+dialog.stayHere	อยู่ที่นี่
+dialog.keepDownloads	เก็บรายการดาวน์โหลดไว้
+dialog.keepCache	เก็บแคชไว้
+dialog.dontTrust	ไม่เชื่อถือ
+dialog.stayOnAccount	อยู่ในบัญชีนี้
+dialog.keepLink	เก็บลิงก์ไว้
+dialog.keepFavorites	เก็บรายการโปรดไว้
+dialog.leaveAsIs	ปล่อยไว้ตามเดิม
+dialog.dontDownload	ไม่ดาวน์โหลด
+dialog.keepCurrent	เก็บเวอร์ชันปัจจุบันไว้
+dialog.keepCertificate	เก็บใบรับรองไว้
 error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
 error.serverCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
 error.accountsSignedOutHint	เซสชันของคุณบน %@ สิ้นสุดแล้ว
+error.refreshFailed	รีเฟรชไม่ได้
+error.deleteFailed	ลบไม่ได้
+error.favoriteFailed	อัปเดตรายการโปรดไม่ได้
+error.transferFailed	ย้ายหรือคัดลอกไม่ได้
+error.undoFailed	เลิกทำไม่ได้
+error.redoFailed	ทำซ้ำไม่ได้
+error.archiveFailed	บีบอัดหรือแตกไฟล์ไม่ได้
+error.restoreFailed	กู้คืนไม่ได้
+error.emptyTrashFailed	ล้างถังขยะไม่ได้
 login.errorServerCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ
 login.errorServerCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ
 login.trustCertificateTitle	เชื่อถือเซิร์ฟเวอร์นี้หรือไม่
@@ -1686,7 +1712,6 @@ login.forgotPasswordHint	ลืมรหัสผ่านใช่ไหม ผ
 login.lostCodesHint	รหัสหายใช่ไหม ขอให้ผู้ดูแลระบบของเซิร์ฟเวอร์รีเซ็ตการยืนยันตัวตนสองขั้นตอน
 login.recoveryTitle	ป้อนรหัสกู้คืน
 login.diagnosticsEmpty	ยังไม่มีความพยายามเข้าสู่ระบบ
-settings.serverNeedsVersion	ต้องใช้เซิร์ฟเวอร์ %@
 settings.serverNeeds	ต้องใช้ %@
 settings.serverVersionRow	เวอร์ชันเซิร์ฟเวอร์
 settings.serverAddressRow	ที่อยู่
@@ -1703,14 +1728,15 @@ common.pair	%1$@, %2$@
 common.expanded	ขยายอยู่
 common.collapsed	ยุบอยู่
 common.emailPlaceholder	name@example.com
-settings.otherAccounts#other	อีก %lld บัญชี
 browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
 browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์
 transfers.title	การโอนไฟล์
-transfers.cancelAllQuestion	ยกเลิกทุกอย่างที่ยังไม่เสร็จหรือไม่
 transfers.keepGoing	ดำเนินต่อ
 transfers.downloads	ดาวน์โหลด
 transfers.retryAllFailed	ลองรายการที่ไม่สำเร็จทั้งหมดอีกครั้ง
+transfers.cancelUploadsQuestion	ยกเลิกการอัปโหลดทั้งหมดหรือไม่
+transfers.cancelDownloadsQuestion	ยกเลิกการดาวน์โหลดทั้งหมดหรือไม่
+transfers.cancelAllMessage	ไฟล์ที่เสร็จแล้วจะยังอยู่
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
 textPreview.conflictMessageNoVersions	หากเก็บเวอร์ชันของคุณไว้ การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะหายไป หรือทิ้งการแก้ไขของคุณแล้วโหลดไฟล์จากเซิร์ฟเวอร์
 browse.launchFolderChangeTitle	เปลี่ยนสิ่งที่เปิดเมื่อเริ่มแอปไหม
@@ -1735,7 +1761,6 @@ browse.openTrash	เปิดถังขยะ
 settings.toggleShowExtensionWhenRenaming	แสดงนามสกุลเมื่อเปลี่ยนชื่อ
 settings.toggleShowExtensionWhenRenamingInfo	ช่องเปลี่ยนชื่อจะซ่อนนามสกุลไฟล์ เช่น .pdf และใส่กลับให้เมื่อบันทึก เพื่อไม่ให้การเปลี่ยนชื่อทำให้ชนิดของไฟล์เปลี่ยนโดยไม่ตั้งใจ เปิดตัวเลือกนี้เพื่อดูและแก้ไขนามสกุล
 settings.toggleShowExtensionWhenRenamingHint	เมื่อปิดอยู่ การเปลี่ยนชื่อจะไม่เปลี่ยนประเภทไฟล์โดยไม่ตั้งใจ
-settings.brandingNameAndLogo	ชื่อและโลโก้
 settings.serverFeaturesHeader	คุณสมบัติ
 settings.storageFootnoteDevice	การล้างแคชมีผลกับอุปกรณ์นี้เท่านั้น ไม่มีสิ่งใดบนเซิร์ฟเวอร์เปลี่ยนแปลง
 settings.sectionPasting	การวาง
@@ -1744,6 +1769,10 @@ settings.switchAccountTitle	สลับบัญชีหรือไม่
 settings.switchAccountMessage	สลับไปยัง %1$@ บน %2$@ หรือไม่
 settings.serverOlderNote	อัปเดตเซิร์ฟเวอร์เป็น %@ หรือใหม่กว่าเพื่อใช้ทุกคุณสมบัติ
 settings.switchAccount	สลับบัญชี
+settings.uploadDefaultsNeedsFolder	เลือกโฟลเดอร์เริ่มต้นก่อน
+settings.groupApp	แอป
+settings.groupAdministration	การดูแลระบบ
+settings.signOutNamedTitle	ออกจากระบบ %@ หรือไม่
 serverTools.unavailable	เครื่องมือเซิร์ฟเวอร์ใช้ได้เฉพาะผู้ดูแลระบบเท่านั้น
 serverTools.navigationTitle	เครื่องมือเซิร์ฟเวอร์
 serverTools.subtitle	โปรแกรมเสริมที่เซิร์ฟเวอร์ใช้สำหรับภาพย่อ การค้นหา และไฟล์บีบอัด

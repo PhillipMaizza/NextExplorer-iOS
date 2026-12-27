@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FilesSupport
 import Foundation
+import Localization
 
 @Reducer
 public struct BrowseFolderSizesFeature {
@@ -180,7 +181,7 @@ public struct BrowseFolderSizesFeature {
             if error.isBadRequest {
                 state.refusedFolderSizeRefreshIDs.insert(id)
             }
-            return .send(.delegate(.refreshFailed(error.userMessage)))
+            return .send(.delegate(.refreshFailed(error.message(titled: L10n.Error.refreshFailed))))
 
         case .delegate:
             return .none

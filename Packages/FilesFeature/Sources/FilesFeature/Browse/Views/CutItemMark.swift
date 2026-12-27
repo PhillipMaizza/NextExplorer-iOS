@@ -1,19 +1,10 @@
+import CoreModels
 import DesignSystem
 import FilesSupport
 import Localization
 import SwiftUI
 
 extension View {
-    func cutRow(_ isCut: Bool) -> some View {
-        HStack(spacing: .space8) {
-            self
-            if isCut {
-                CutGlyph()
-            }
-        }
-        .opacity(isCut ? BrowseTableMetrics.cutRowOpacity : 1)
-    }
-
     func cutTile(_ isCut: Bool) -> some View {
         overlay(alignment: .topTrailing) {
             if isCut {
@@ -24,15 +15,10 @@ extension View {
     }
 }
 
-private struct CutGlyph: View {
-    var body: some View {
-        IconKit.cut
-            .iconFrame(.size16)
-            .foregroundStyle(Color.secondaryDS)
-            .accessibilityLabel(L10n.Browse.actionCut)
-    }
-}
-
 #Preview("Cut row") {
-    FileRowView(name: "Beach.jpg", isDirectory: false, subtitle: "3,1 MB").cutRow(true).padding()
+    FileRowView(
+        item: FileItem(name: "Beach.jpg", path: "", dateModified: .distantPast, size: 3_100_000, kind: "jpg"),
+        isCut: true
+    )
+    .padding()
 }

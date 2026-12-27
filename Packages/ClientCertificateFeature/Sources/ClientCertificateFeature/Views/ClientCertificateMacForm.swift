@@ -20,7 +20,7 @@ struct ClientCertificateMacForm: View {
     var body: some View {
         FormSheet(
             title: L10n.ClientCertificate.title,
-            message: L10n.ClientCertificate.intro,
+            message: store.introText,
             confirmTitle: store.confirmButton.title,
             isConfirmEnabled: store.isConfirmButtonEnabled,
             phase: FormSheetPhase(isWorking: store.isImporting),

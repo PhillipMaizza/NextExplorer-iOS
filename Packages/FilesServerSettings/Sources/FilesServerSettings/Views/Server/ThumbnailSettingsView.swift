@@ -60,7 +60,7 @@ public struct ThumbnailSettingsView: View {
                     title: L10n.ThumbnailSettings.maxDimension,
                     footer: L10n.ThumbnailSettings.maxDimensionHelp,
                     icon: IconKit.resize,
-                    unit: "px",
+                    unit: .pixels,
                     range: ThumbnailSettings.sizeRange,
                     step: ThumbnailSettings.sizeStep,
                     value: store.form.draft.size

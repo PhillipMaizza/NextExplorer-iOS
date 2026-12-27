@@ -4,15 +4,9 @@ import SwiftUI
 
 private enum Constants {
     static let contentSpacing: CGFloat = .space24
-    static let rowSpacing: CGFloat = .space12
-    static let rowVerticalPadding: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space24
     static let topPadding: CGFloat = .space24
     static let bottomPadding: CGFloat = .space24
-    static let rowIconSize: CGFloat = .size16
-    static let radioSize: CGFloat = .size16
-    static let fullOpacity: Double = 1.0
-    static let zeroOpacity: Double = 0.0
     static let toolbarButtonWidth: CGFloat = .size24
     static let toolbarButtonHeight: CGFloat = .size16
 }
@@ -213,60 +207,41 @@ public struct SortSheet<Option: Hashable, Direction: Hashable>: View {
 
             VStack(spacing: 0) {
                 ForEach(options, id: \.self) { option in
-                    radioRow(icon: optionIcon(option), title: optionTitle(option), isSelected: option == sortOption) {
+                    if option != options.first {
+                        Divider()
+                    }
+                    DSRadioRow(
+                        title: optionTitle(option),
+                        icon: optionIcon(option),
+                        isSelected: option == sortOption
+                    ) {
                         onSelectOption(option)
                     }
                 }
             }
-            .dsCard()
+            .padding(.horizontal, .space16)
+            .dsCard(padding: .zero)
 
             VStack(spacing: 0) {
                 ForEach(directions, id: \.self) { direction in
-                    radioRow(
-                        icon: directionIcon(direction),
+                    if direction != directions.first {
+                        Divider()
+                    }
+                    DSRadioRow(
                         title: directionTitle(direction),
+                        icon: directionIcon(direction),
                         isSelected: direction == sortDirection
                     ) {
                         onSelectDirection(direction)
                     }
                 }
             }
-            .dsCard()
+            .padding(.horizontal, .space16)
+            .dsCard(padding: .zero)
         }
         .padding(.horizontal, Constants.horizontalPadding)
         .padding(.top, Constants.topPadding)
         .padding(.bottom, Constants.bottomPadding)
-    }
-
-    private func radioRow(icon: Image, title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: Constants.rowSpacing) {
-                icon
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
-                Text(title)
-                    .type(.body1(isSelected ? .semibold : .regular), style: .primaryOnSurface)
-                Spacer()
-                ZStack {
-                    IconKit.radioUnselected
-                        .resizable()
-                        .foregroundStyle(Color.fieldBorder)
-                        .opacity(isSelected ? Constants.zeroOpacity : Constants.fullOpacity)
-                    IconKit.radioSelected
-                        .resizable()
-                        .foregroundStyle(Color.accent)
-                        .opacity(isSelected ? Constants.fullOpacity : Constants.zeroOpacity)
-                }
-                .frame(width: Constants.radioSize, height: Constants.radioSize)
-            }
-            .padding(.vertical, Constants.rowVerticalPadding)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(DSPressableButtonStyle())
-        .animation(DSMotion.stateFade, value: isSelected)
-        .hapticFeedback(.selection, trigger: isSelected)
     }
 }
 

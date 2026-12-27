@@ -281,8 +281,8 @@ struct BrowseClipboardTests {
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .failed(pasteRetry(shouldClearClipboard: true))
-            $0.transfer.transferErrorMessage = TestFailure.nopeSentence
-            $0.toast.raise(.transferFailed(TestFailure.nopeSentence))
+            $0.transfer.transferErrorMessage = "\(L10n.Error.transferFailed)\n\(TestFailure.nopeSentence)"
+            $0.toast.raise(.transferFailed("\(L10n.Error.transferFailed)\n\(TestFailure.nopeSentence)"))
         }
         await store.receive(\.transfer.delegate.failed)
     }

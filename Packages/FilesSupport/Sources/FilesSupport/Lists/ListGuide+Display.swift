@@ -115,7 +115,7 @@ extension ListGuide {
                 L10n.Favorites.actionEdit
             )
         case .sharedByMe: L10n.EmptyGuide.sharedBodyTouch(L10n.Browse.actionShare)
-        case .offline: L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionAvailableOffline)
+        case .offline: L10n.EmptyGuide.offlineBodyTouch(L10n.Browse.actionKeepOffline)
         default: nil
         }
     }

@@ -12,6 +12,15 @@
     /// audio file that plays in place, a PDF drawn by PDFKit, a text file read only, a zip, rar or
     /// office document with an Open button (Quick Look and the archive browser take every swipe, so
     /// they open on their own), or the summary of a file with no viewer.
+    private struct DarkOnPhone: ViewModifier {
+        @Environment(\.screen) private var screen
+        @Environment(\.colorScheme) private var colorScheme
+
+        func body(content: Content) -> some View {
+            content.environment(\.colorScheme, screen.usesPadDesign ? colorScheme : .dark)
+        }
+    }
+
     struct FileGalleryPage: View {
         let item: FileItem
         let serverURL: URL
@@ -39,6 +48,7 @@
                 ImageGalleryPage(item: item, serverURL: serverURL, isNear: isNear)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(screen.usesPadDesign ? Color.backgroundPrimary : .black)
+                    .modifier(DarkOnPhone())
                     .ignoresSafeArea()
             case .media:
                 MediaGalleryPage(
@@ -49,6 +59,7 @@
                     onDownload: onDownload,
                     onPlay: onPlay
                 )
+                .modifier(DarkOnPhone())
                 .ignoresSafeArea()
             case .document where item.isPDF:
                 pdfPage

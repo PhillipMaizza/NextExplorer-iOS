@@ -49,6 +49,7 @@ public struct ClientCertificateSheet: View {
                     title: L10n.ClientCertificate.removeTitle,
                     message: L10n.ClientCertificate.removeMessage(store.serverName),
                     confirmTitle: L10n.ClientCertificate.removeConfirm,
+                    dismissTitle: L10n.Dialog.keepCertificate,
                     role: .destructive,
                     onConfirm: { store.send(.removeConfirmed) },
                     onDismiss: { store.send(.removeCancelled) }
@@ -102,7 +103,9 @@ public struct ClientCertificateSheet: View {
                 }
             }
         }
-        .dsDiscardGuard(isDirty: store.isDirty)
+        .dsDiscardGuard(isDirty: store.isDirty, canSave: store.canInstall && store.failure?.isDeadFile != true) {
+            store.send(.installButtonTapped)
+        }
     }
 
     private func showPasswordField(_ proxy: ScrollViewProxy) {
@@ -117,7 +120,7 @@ public struct ClientCertificateSheet: View {
 
     private var phoneForm: some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            Text(L10n.ClientCertificate.intro)
+            Text(store.introText)
                 .type(.body2(.regular), style: .secondary)
                 .fixedSize(horizontal: false, vertical: true)
 

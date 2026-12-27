@@ -31,11 +31,7 @@ struct ThumbnailCell: View {
                             .scaledToFit()
                     }
                 } else if isGridWell {
-                    Image(platformImage: uiImage)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
-                        .clipped()
+                    ThumbnailPicture(image: uiImage, fill: ThumbnailImage.isSquare(uiImage) ? .backdrop : .crop)
                         .overlay(alignment: .bottomLeading) {
                             if item.isVideo || item.isAudio {
                                 GridPlayBadge()

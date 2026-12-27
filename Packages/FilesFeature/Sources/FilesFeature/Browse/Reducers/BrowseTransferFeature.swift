@@ -154,7 +154,7 @@ public struct BrowseTransferFeature {
 
         case let .transferResponse(.failure(error)):
             state.phase = state.phase.retry.map(BrowseFeature.TransferPhase.failed) ?? .idle
-            state.transferErrorMessage = error.userMessage
+            state.transferErrorMessage = error.message(titled: L10n.Error.transferFailed)
             return .send(.delegate(.failed(error)))
 
         case .run, .perform, .pickDestination, .destinationPicker, .transferConflictCheckResponse, .delegate:

@@ -198,12 +198,10 @@ private extension SettingsServerAdminSection {
             title: category.title,
             subtitle: note,
             icon: icon,
-            accessory: note == nil ? .chevron : .none
-        ) {
-            store.send(.admin(.paneOpened(pane)))
-        }
-        .disabled(note != nil)
-        .dsDimmed(note != nil)
+            accessory: note == nil ? .chevron : .none,
+            role: note == nil ? .standard : .unavailable,
+            action: note == nil ? { store.send(.admin(.paneOpened(pane))) } : nil
+        )
     }
 }
 
@@ -213,11 +211,11 @@ struct SettingsServerInfoSection: View {
     var body: some View {
         let info = store.serverInfo
         if !info.missingFeatures.isEmpty {
-            Section {
+            Section {} header: {
                 DSNote(L10n.Settings.serverOlderNote(info.neededVersion), kind: .warning)
-                    .listRowInsets(EdgeInsets())
+                    .textCase(nil)
+                    .padding(.horizontal, -ListSectionMetrics.headerInset)
             }
-            .listRowBackground(Color.clear)
         }
         Section {
             DSNavigationRow(
@@ -233,7 +231,7 @@ struct SettingsServerInfoSection: View {
                 )
             }
             if store.user.isAdmin {
-                DSNavigationRow(title: L10n.Settings.brandingNameAndLogo, icon: SettingsCategory.branding.icon) {
+                DSNavigationRow(title: L10n.Settings.rowBranding, icon: SettingsCategory.branding.icon) {
                     store.send(.admin(.paneOpened(.branding)))
                 }
                 .disabled(store.account.isSigningOut)
@@ -270,7 +268,7 @@ struct SettingsServerInfoSection: View {
                 ForEach(info.missingFeatures, id: \.self) { requirement in
                     DSNavigationRow(
                         title: requirement.title,
-                        icon: IconKit.info,
+                        icon: requirement.icon,
                         accessory: .detail(L10n.Settings.serverNeeds(requirement.neededVersion))
                     )
                 }

@@ -25,8 +25,7 @@ public struct TrashView: View {
                     title: L10n.Trash.title,
                     selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedIDs.count) : nil,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: (!store.items.isEmpty || store.phase == .loading || store.phase == .idle)
-                        && !store.isSelecting
+                    shouldShowSearchField: !store.items.isEmpty || store.phase == .loading || store.phase == .idle
                 )
             }
             .navigationHistoryTitle(L10n.Trash.title)

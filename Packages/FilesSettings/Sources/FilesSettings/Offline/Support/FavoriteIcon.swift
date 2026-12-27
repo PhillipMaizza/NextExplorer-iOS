@@ -1,3 +1,4 @@
+import DesignSystem
 import NXTFoundation
 import SwiftUI
 
@@ -20,9 +21,27 @@ public enum FavoriteIcon {
     ]
 
     public static let fallbackName = "StarIcon"
+    private static let folderName = "FolderIcon"
+
+    private static let solidOnlyNames: Set<String> = [
+        "PhotoIcon", "CalendarIcon", "ClipboardDocumentIcon", "ComputerDesktopIcon",
+    ]
+
+    public static func names(isSolid: Bool, keeping chosen: String) -> [String] {
+        names.filter { isSolid || $0 == chosen || !solidOnlyNames.contains($0) }
+    }
 
     public static func symbol(for token: String?) -> Image {
         Image(systemName: symbolName(for: token))
+    }
+
+    public static func rowSymbol(for token: String?) -> Image {
+        isFolderDefault(token) ? IconKit.folderFill : symbol(for: token)
+    }
+
+    static func isFolderDefault(_ token: String?) -> Bool {
+        guard let name = bareName(token) else { return true }
+        return name == folderName && !isFilled(token)
     }
 
     static func symbolName(for token: String?) -> String {

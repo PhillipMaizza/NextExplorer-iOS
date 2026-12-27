@@ -104,7 +104,7 @@ public struct LoginCertificateFeature {
                         TextState(L10n.Common.cancel)
                     }
                 } message: {
-                    TextState(L10n.Login.trustCertificateMessage(certificate.subject, certificate.fingerprint))
+                    TextState(L10n.Login.trustCertificateMessage(certificate.subject, certificate.fingerprintLines))
                 }
                 return .none
 

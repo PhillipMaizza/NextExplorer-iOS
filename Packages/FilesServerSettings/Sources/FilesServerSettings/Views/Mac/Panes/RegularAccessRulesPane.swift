@@ -66,7 +66,7 @@ public struct RegularAccessRulesPane: View {
     }
 
     private var emptyGuide: some View {
-        EmptyGuide(title: L10n.EmptyGuide.accessRulesTitle) {
+        EmptyGuide(title: L10n.AccessRules.empty) {
             EmptyGuideTile(icon: IconKit.accessRules)
         } detail: {
             EmptyGuideBullet(

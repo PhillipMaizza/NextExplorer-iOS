@@ -78,6 +78,20 @@ struct SettingsClientCertificateTests {
         }
     }
 
+    @Test("A certificate error opens the server page with the sheet on top")
+    func opensSheetFromAnError() async {
+        let store = makeStore(state(status: .empty))
+
+        await store.send(.clientCertificateRequested) {
+            $0.pages = [.serverInfo]
+            $0.$macCategory.withLock { $0 = .accounts }
+        }
+        await store.receive(\.macCategorySelected)
+        await store.receive(\.security.clientCertificateButtonTapped) {
+            $0.security.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .empty)
+        }
+    }
+
     @Test("Installing and removing in the sheet keep the row in step")
     func delegateUpdatesRow() async {
         let store = makeStore(state(sheet: ClientCertificateFeature.State(origin: origin, status: .empty)))

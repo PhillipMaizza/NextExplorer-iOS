@@ -43,9 +43,10 @@
                     EditShareExpirySection(store: store)
                         .id(Constants.expiryAnchor)
                 }
-                .sharedSheetList()
                 .disabled(store.isSaving)
                 .dsDimmed(store.isSaving)
+                .contentMargins(.bottom, .space24, for: .scrollContent)
+                .sharedSheetList()
                 .onAppear {
                     if store.isExpired {
                         proxy.scrollTo(Constants.expiryAnchor, anchor: .top)
@@ -58,19 +59,25 @@
             .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: .zero) { saveBar }
             .navigationDestination(isPresented: $isShowingPeople) {
-                EditSharePeoplePage(store: store)
+                SharePeopleList(
+                    users: Array(store.shareableUsers),
+                    selectedUserIDs: store.selectedUserIDs,
+                    usersPhase: store.usersPhase,
+                    onToggleUser: { store.send(.userToggled($0)) }
+                )
+                .navigationTitle(L10n.Shared.people)
+                .navigationBarTitleDisplayMode(.inline)
             }
             .task { store.send(.task) }
             .dsAlert(isPresented: discardBinding) {
-                DSAlertSheet(
-                    icon: .delete,
-                    title: L10n.EditShare.discardTitle,
-                    message: L10n.EditShare.discardMessage,
-                    confirmTitle: L10n.EditShare.discard,
-                    dismissTitle: L10n.EditShare.keepEditing,
-                    role: .destructive,
-                    onConfirm: { store.send(.discardConfirmed) },
-                    onDismiss: { store.send(.discardCancelled) }
+                .unsavedChanges(
+                    canSave: store.isSaveEnabled && !store.isPasswordMissing,
+                    onSave: {
+                        store.send(.discardCancelled)
+                        store.send(.saveButtonTapped)
+                    },
+                    onDiscard: { store.send(.discardConfirmed) },
+                    onCancel: { store.send(.discardCancelled) }
                 )
             }
         }
@@ -83,7 +90,7 @@
                     }
                     Button(L10n.EditShare.save) { store.send(.saveButtonTapped) }
                         .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
-                        .disabled(!store.isSaveEnabled)
+                        .disabled(!store.isSaveEnabled || store.isPasswordMissing)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Shared.saveEdit)
                 }
             }
@@ -127,47 +134,13 @@
                     onSelect: { store.send(.targetChanged($0), animation: DSMotion.stateFade) }
                 )
                 if store.target == .users {
-                    peopleRow
+                    SharePeopleRow(
+                        count: store.selectedUserIDs.count,
+                        isLoading: store.usersPhase == .loading
+                    ) { isShowingPeople = true }
                 }
             } header: {
                 DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()
-            }
-        }
-
-        private var peopleRow: some View {
-            Button { isShowingPeople = true } label: {
-                HStack(spacing: .space8) {
-                    Text(L10n.Shared.people).type(.body2(.regular), style: .primaryOnSurface)
-                    Spacer(minLength: .space8)
-                    peopleSummary
-                    DSChevron()
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityElement(children: .combine)
-            .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editPeople)
-        }
-
-        @ViewBuilder
-        private var peopleSummary: some View {
-            if store.usersPhase == .loading {
-                DSSpinner()
-            } else if store.selectedUserIDs.isEmpty {
-                Text(L10n.Common.none).type(.body2(.regular), style: .secondary)
-            } else {
-                let people = store.selectedUsers.map {
-                    SharePerson(id: $0.id, name: $0.displayLabel)
-                }
-                SharedPeopleStack(
-                    badge: ShareBadge(
-                        id: store.share.id,
-                        isAnyone: false,
-                        people: people,
-                        unnamedCount: store.selectedUserIDs.count - people.count,
-                        expiry: nil
-                    )
-                )
             }
         }
 

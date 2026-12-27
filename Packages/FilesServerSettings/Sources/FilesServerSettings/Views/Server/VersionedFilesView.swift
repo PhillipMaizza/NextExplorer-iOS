@@ -59,6 +59,7 @@ public struct VersionedFilesView: View {
     private var searchField: some View {
         FilterSearchField(
             prompt: L10n.VersionedFiles.searchPlaceholder,
+            filtersTitle: L10n.VersionedFiles.filtersTitle,
             query: $store.filter.query.sending(\.queryChanged),
             isNarrowed: store.filter.isNarrowed,
             onSubmit: { store.send(.searchSubmitted) },
@@ -92,7 +93,7 @@ public struct VersionedFilesView: View {
                 onSelect: { store.send(.stateFilterChanged($0)) }
             )
         }
-        Card(L10n.VersionedFiles.sortHeader) {
+        Card(L10n.Sort.sheetTitle) {
             ChoiceRowList(
                 items: VersionedFileSort.allCases,
                 title: VersionedFileWords.sort,
@@ -110,7 +111,7 @@ public struct VersionedFilesView: View {
         if store.files.isEmpty, store.phase == .loaded {
             DSNote(L10n.VersionedFiles.none, kind: .info)
         }
-        ForEach(store.files) { file in
+        ForEach(store.page == nil ? ServerSettingsPlaceholder.files : store.files) { file in
             fileCard(file)
         }
     }
@@ -160,7 +161,7 @@ public struct VersionedFilesView: View {
                 title: { byID[$0].map(versionTitle) ?? $0 },
                 subtitle: { byID[$0].flatMap(VersionedFileWords.subtitle) },
                 isSelected: { store.selection[file.id]?.contains($0) ?? false },
-                indicator: .check,
+                mark: .check,
                 isDisabled: store.isWorking,
                 onSelect: { store.send(.versionToggled(fileID: file.id, versionID: $0)) }
             )
@@ -170,12 +171,12 @@ public struct VersionedFilesView: View {
             }
             .buttonStyle(.ds(.secondary, width: .full))
             .disabled(count == 0 || store.isWorking)
-            Button {
+            Button(role: .destructive) {
                 store.send(.deleteAllButtonTapped(fileID: file.id))
             } label: {
                 DSButtonLabel(L10n.VersionedFiles.deleteAll, icon: IconKit.delete)
             }
-            .buttonStyle(.ds(.failure, width: .full, isLoading: store.isWorking))
+            .buttonStyle(.ds(.secondary, width: .full, isLoading: store.isWorking))
             .disabled(store.isWorking)
         } else {
             DSSpinner()
@@ -187,7 +188,7 @@ public struct VersionedFilesView: View {
 
     @ViewBuilder
     private var pager: some View {
-        if let page = store.page, page.total > 0 {
+        if let page = store.page, page.hasPrevious || page.hasNext {
             VStack(spacing: ServerSettingsMetrics.rowSpacing) {
                 Text(L10n.VersionedFiles.pageRange(page.firstShown, page.lastShown, page.total))
                     .type(.body3(.regular), style: .secondary)
@@ -307,6 +308,7 @@ extension View {
                 title: Self.versionedFilesConfirmationTitle(store),
                 message: L10n.VersionedFiles.confirmMessage,
                 confirmTitle: L10n.VersionedFiles.confirmDelete,
+                dismissTitle: L10n.Dialog.keepVersions,
                 role: .destructive,
                 onConfirm: { store.send(.confirmationConfirmed) },
                 onDismiss: { store.send(.confirmationCancelled) }

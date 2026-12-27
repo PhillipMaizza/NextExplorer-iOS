@@ -3,8 +3,6 @@ import NXTSwiftUI
 import SwiftUI
 
 private enum Metrics {
-    static let rowSpacing: CGFloat = .space8
-    static let iconSpacing: CGFloat = .space12
     static let iconSize: CGFloat = .size20
 }
 
@@ -12,33 +10,81 @@ struct SettingsStepperRow: View {
     let title: String
     var footer: String?
     var icon: Image?
-    var unit: String?
+    var unit: SettingsUnit?
     let range: ClosedRange<Int>
     var step = 1
     let value: Int
     let onChange: @MainActor (Int) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.rowSpacing) {
-            LargeTextStepper(value: .forwarding(value, to: onChange), range: range, step: step) {
-                HStack(spacing: Metrics.iconSpacing) {
-                    if let icon {
-                        icon
-                            .resizable().scaledToFit()
-                            .foregroundStyle(Color.secondaryDS)
-                            .frame(width: Metrics.iconSize, height: Metrics.iconSize)
-                    }
-                    Text(title).type(.body2(.regular), style: .primaryOnSurface)
-                    Spacer(minLength: Metrics.iconSpacing)
-                    Text(unit.map { "\(value) \($0)" } ?? "\(value)")
-                        .type(.body2(.semibold), style: .primaryOnSurface)
-                        .monospacedDigit()
-                        .rollingNumber(value)
+        LargeTextStepper(value: .forwarding(value, to: onChange), range: range, step: step) {
+            HStack(spacing: RowMetrics.iconSpacing) {
+                if let icon {
+                    icon
+                        .resizable().scaledToFit()
+                        .foregroundStyle(Color.secondaryDS)
+                        .frame(width: Metrics.iconSize, height: Metrics.iconSize)
+                        .frame(minWidth: RowMetrics.iconColumn)
                 }
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(title).type(.body2(.regular), style: .primaryOnSurface)
+                    if let footer {
+                        Text(footer).type(.body3(.regular), style: .secondary)
+                    }
+                }
+                Spacer(minLength: RowMetrics.iconSpacing)
+                SettingsNumberField(title: title, unit: unit, range: range, value: value, onChange: onChange)
             }
-            if let footer {
-                Text(footer)
-                    .type(.body3(.regular), style: .secondary)
+        }
+    }
+}
+
+private struct SettingsNumberField: View {
+    let title: String
+    let unit: SettingsUnit?
+    let range: ClosedRange<Int>
+    let value: Int
+    let onChange: @MainActor (Int) -> Void
+    @State private var text = ""
+    @FocusState private var isFocused: Bool
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        HStack(spacing: .space4) {
+            TextField(title, text: $text)
+                .labelsHidden()
+                .textFieldStyle(.plain)
+                .keyboardType(.numberPad)
+                .multilineTextAlignment(.trailing)
+                .type(.body2(.semibold), style: .primaryOnSurface)
+                .monospacedDigit()
+                .fixedSize()
+                .focused($isFocused)
+                .padding(.horizontal, .space8)
+                .padding(.vertical, .space4)
+                .background(Color.regularField, in: RoundedRectangle(cornerRadius: .radiusSmall))
+                .overlay(
+                    RoundedRectangle(cornerRadius: .radiusSmall)
+                        .strokeBorder(isFocused ? Color.accent : Color.fieldBorder, lineWidth: .borderWidthHairline)
+                )
+            if let unit {
+                Text(unit.text(for: value, locale: locale)).type(.body3(.regular), style: .secondary)
+            }
+        }
+        .onAppear { text = String(value) }
+        .onChange(of: value) { _, value in
+            if Int(text) != value {
+                text = String(value)
+            }
+        }
+        .onChange(of: text) { _, text in
+            if let typed = Int(text), range.contains(typed), typed != value {
+                onChange(typed)
+            }
+        }
+        .onChange(of: isFocused) { _, isFocused in
+            if !isFocused {
+                text = String(value)
             }
         }
     }
@@ -50,6 +96,7 @@ struct SettingsStepperRow: View {
             title: "Max size",
             footer: "In pixels.",
             icon: IconKit.resize,
+            unit: .pixels,
             range: 1 ... 90,
             value: 10
         ) { _ in }

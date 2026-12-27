@@ -140,7 +140,7 @@ public struct FavoritesFeature {
 
         var noResultsMessage: String {
             hasNoMatchingFavorites
-                ? "\(L10n.Search.typeOneMoreLetter). \(SearchHint.tooShort)"
+                ? "\(L10n.EmptyGuide.searchNoMatchesTitle(search.searchQuery)). \(SearchHint.tooShort)"
                 : L10n.EmptyState.noSearchMatches(search.searchQuery)
         }
 

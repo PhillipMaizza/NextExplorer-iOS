@@ -69,6 +69,7 @@ public struct ListingFailedGuide: View {
     let onDetailsTapped: () -> Void
     let onRetry: () -> Void
     @Environment(\.showOffline) private var showOffline
+    @Environment(\.addCertificate) private var addCertificate
     @Environment(\.serverHost) private var serverHost
     @Environment(\.deviceNetwork) private var network
     @Environment(\.dismiss) private var dismiss
@@ -97,20 +98,20 @@ public struct ListingFailedGuide: View {
         ScrollOrCentreGuide { column(isCard: false) }
     }
 
-    private func columnAlignment(isCard: Bool) -> HorizontalAlignment {
+    private var columnAlignment: HorizontalAlignment {
         #if os(iOS)
-            isCard && variant.hasChecks ? .leading : .center
+            .center
         #else
             .leading
         #endif
     }
 
-    private func textAlignment(isCard: Bool) -> TextAlignment {
-        columnAlignment(isCard: isCard) == .center ? .center : .leading
+    private var textAlignment: TextAlignment {
+        columnAlignment == .center ? .center : .leading
     }
 
     private func column(isCard: Bool) -> some View {
-        VStack(alignment: columnAlignment(isCard: isCard), spacing: Metrics.spacing) {
+        VStack(alignment: columnAlignment, spacing: Metrics.spacing) {
             EmptyGuideTile(icon: variant.icon, size: Metrics.tileSize, tone: variant.tone)
             #if os(iOS)
                 .overlay(alignment: .topTrailing) {
@@ -127,7 +128,7 @@ public struct ListingFailedGuide: View {
                     }
                 #endif
                 VStack(spacing: .space8) { cardButtons }
-                    .padding(.top, .space8)
+                    .padding(.top, .space24 - Metrics.spacing)
                 #if os(iOS)
                     statusDisclosure.frame(maxWidth: .infinity)
                 #endif
@@ -141,7 +142,7 @@ public struct ListingFailedGuide: View {
                 #endif
             }
         }
-        .multilineTextAlignment(textAlignment(isCard: isCard))
+        .multilineTextAlignment(textAlignment)
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: isCard ? nil : Metrics.maxWidth)
         .padding(.horizontal, isCard ? .zero : .space32)
@@ -152,14 +153,14 @@ public struct ListingFailedGuide: View {
     }
 
     private func explanation(isCard: Bool) -> some View {
-        VStack(alignment: columnAlignment(isCard: isCard), spacing: .space8) {
+        VStack(alignment: columnAlignment, spacing: .space8) {
             Text(variant.title)
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
-            Text(variant.body)
+            Text(variant.body(message: message))
                 .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
                 .frame(
                     maxWidth: isCard ? (variant.hasChecks ? .infinity : nil) : Metrics.bodyMaxWidth,
-                    alignment: Alignment(horizontal: columnAlignment(isCard: isCard), vertical: .center)
+                    alignment: Alignment(horizontal: columnAlignment, vertical: .center)
                 )
             if variant.hasChecks {
                 checkList(isCard: isCard)
@@ -264,15 +265,16 @@ public struct ListingFailedGuide: View {
         if variant.needsGoingBack, isPresented {
             GuideButton(L10n.EmptyGuide.goBack) { dismiss() }
             GuideButton(L10n.Common.retry, role: .secondary, action: onRetry)
+        } else if variant == .clientCertificate, let addCertificate {
+            GuideButton(L10n.Login.addClientCertificate) { addCertificate() }
+            GuideButton(L10n.Common.retry, role: .secondary, action: onRetry)
         } else if variant == .offline, let showOffline {
             GuideButton(L10n.EmptyGuide.openOffline) { showOffline() }
             GuideButton(L10n.Common.retry, role: .secondary, action: onRetry)
         } else {
-            HStack(spacing: .space8) {
-                GuideButton(L10n.Common.retry, action: onRetry)
-                if variant.shouldOfferOffline, let showOffline {
-                    GuideButton(L10n.EmptyGuide.openOffline, role: .secondary) { showOffline() }
-                }
+            GuideButton(L10n.Common.retry, action: onRetry)
+            if variant.shouldOfferOffline, let showOffline {
+                GuideButton(L10n.EmptyGuide.openOffline, role: .secondary) { showOffline() }
             }
         }
     }
@@ -281,6 +283,10 @@ public struct ListingFailedGuide: View {
         HStack(spacing: .space12) {
             Button(L10n.Common.retry, action: onRetry)
                 .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
+            if variant == .clientCertificate, let addCertificate {
+                Button(L10n.Login.addClientCertificate) { addCertificate() }
+                    .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))
+            }
             if variant.shouldOfferOffline, let showOffline {
                 Button {
                     showOffline()

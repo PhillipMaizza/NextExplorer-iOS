@@ -242,7 +242,8 @@ struct AccessRulesFeatureTests {
         })
 
         await store.send(.ruleTapped("missing"))
-        await store.send(.ruleTapped(second.id)) { $0.editor = .init(editing: second) }
+        await store
+            .send(.ruleTapped(second.id)) { $0.editor = .init(serverURL: store.state.serverURL, editing: second) }
         await store.send(.editor(.presented(.permissionSelected(.hidden)))) { $0.editor?.rule.permission = .hidden }
         await store.send(.editor(.presented(.saveButtonTapped))) { $0.editor?.phase = .saving }
         await store.receive(.editor(.presented(.delegate(.save(edited))))) { $0.phase = .saving }
@@ -261,7 +262,7 @@ struct AccessRulesFeatureTests {
         let only = rule("1", TestFolder.docs)
         let store = makeStore(loadedState([only]), update: { [adminOnly] _ in throw adminOnly })
 
-        await store.send(.ruleTapped(only.id)) { $0.editor = .init(editing: only) }
+        await store.send(.ruleTapped(only.id)) { $0.editor = .init(serverURL: store.state.serverURL, editing: only) }
         await store.send(.editor(.presented(.removeButtonTapped))) { $0.editor?.phase = .confirmingRemoval }
         await store.send(.editor(.presented(.removeConfirmed))) { $0.editor?.phase = .saving }
         await store.receive(.editor(.presented(.delegate(.remove(only.id))))) { $0.phase = .saving }
@@ -276,7 +277,10 @@ struct AccessRulesFeatureTests {
     @Test("Add rule opens an empty sheet, and none opens while a save runs")
     func addingOpensAnEmptySheet() async {
         let store = makeStore(loadedState())
-        await store.send(.newRuleButtonTapped) { $0.editor = .init(newRuleID: UUID(0).uuidString) }
+        await store.send(.newRuleButtonTapped) { $0.editor = .init(
+            serverURL: store.state.serverURL,
+            newRuleID: UUID(0).uuidString
+        ) }
 
         var saving = loadedState([rule("1", TestFolder.docs)])
         saving.phase = .saving

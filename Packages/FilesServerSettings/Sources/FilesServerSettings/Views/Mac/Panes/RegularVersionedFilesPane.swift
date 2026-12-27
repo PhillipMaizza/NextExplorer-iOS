@@ -84,7 +84,7 @@ public struct RegularVersionedFilesPane: View {
                 }
             }
             DSPopup(
-                L10n.VersionedFiles.sortHeader,
+                L10n.Sort.sheetTitle,
                 valueLabel: VersionedFileWords.sort(store.filter.sort),
                 selection: $store.filter.sort.sending(\.sortChanged)
             ) {

@@ -15,6 +15,7 @@ import SwiftUI
 private enum Constants {
     /// The longest side, in pixels, of a picture drawn as an icon in a grid well (favicons run 16 to 128).
     static let iconSizedMaxPixels = 128
+    static let squareTolerance: CGFloat = 0.1
     static let pendingRetryDelay = Duration.seconds(2)
     static let pendingMinDelay = Duration.milliseconds(500)
     static let pendingMaxDelay = Duration.seconds(10)
@@ -94,6 +95,12 @@ public struct ThumbnailImage: View {
     /// value from it can neither hammer it nor park the thumbnail for good.
     nonisolated static func pendingDelay(asked: Duration?) -> Duration {
         min(max(asked ?? Constants.pendingRetryDelay, Constants.pendingMinDelay), Constants.pendingMaxDelay)
+    }
+
+    nonisolated static func isSquare(_ image: PlatformImage) -> Bool {
+        let size = image.size
+        guard size.width > 0, size.height > 0 else { return false }
+        return abs(size.width / size.height - 1) < Constants.squareTolerance
     }
 
     public nonisolated static func isIconSized(_ image: PlatformImage) -> Bool {

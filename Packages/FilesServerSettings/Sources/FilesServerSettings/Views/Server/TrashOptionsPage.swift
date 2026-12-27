@@ -5,12 +5,9 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let sizeWidth: CGFloat = .size96
-}
-
 struct TrashOptionsPage: View {
     @Bindable var store: StoreOf<TrashSettingsFeature>
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ServerSettingsPage(
@@ -28,7 +25,6 @@ struct TrashOptionsPage: View {
                 )
             }
             limitsCard
-            TrashDraftProblems(isTrashInvalid: store.isTrashInvalid, isVersionsInvalid: store.isVersionsInvalid)
         }
         .trashSaveBar(store)
     }
@@ -37,29 +33,30 @@ struct TrashOptionsPage: View {
         Card {
             SettingsStepperRow(
                 title: L10n.TrashSettings.retention,
+                unit: .days,
                 range: TrashSettings.retentionRange,
                 value: Int(store.trashDraft.retentionText) ?? TrashSettings.retentionRange.lowerBound
             ) { store.send(.retentionChanged(String($0))) }
             Divider()
             SettingsStepperRow(
                 title: L10n.TrashSettings.maxPercent,
+                unit: .percent,
                 range: TrashSettings.maxPercentRange,
                 value: Int(store.trashDraft.maxPercentText) ?? TrashSettings.maxPercentRange.lowerBound
             ) { store.send(.maxPercentChanged(String($0))) }
             Divider()
-            DSTitleValueStack {
-                Text(L10n.TrashSettings.maxSize).type(.body2(.regular), style: .primaryOnSurface)
-            } value: {
+            VStack(alignment: .leading, spacing: .space8) {
+                Text(SettingsUnit.gigabytes.labelled(L10n.TrashSettings.maxSize, locale: locale))
+                    .type(.body2(.regular), style: .primaryOnSurface)
                 DSTextField(
                     L10n.TrashSettings.maxSize,
                     text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
-                    prompt: Text(L10n.TrashSettings.maxSizeNone)
+                    prompt: Text(L10n.TrashSettings.maxSizeNone),
+                    error: store.isTrashInvalid ? L10n.TrashSettings.maxSizeInvalid : nil
                 )
                 .keyboardType(.decimalPad)
-                .multilineTextAlignment(.trailing)
                 .monospacedDigit()
                 .environment(\.hasOuterFieldLabel, true)
-                .frame(width: Metrics.sizeWidth)
             }
         }
     }

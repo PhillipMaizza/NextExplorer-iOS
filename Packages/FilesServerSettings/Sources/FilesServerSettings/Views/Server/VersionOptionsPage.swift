@@ -24,7 +24,6 @@ struct VersionOptionsPage: View {
                 )
             }
             limitsCard
-            TrashDraftProblems(isTrashInvalid: store.isTrashInvalid, isVersionsInvalid: store.isVersionsInvalid)
         }
         .trashSaveBar(store)
     }
@@ -33,6 +32,7 @@ struct VersionOptionsPage: View {
         Card {
             limitRow(
                 L10n.TrashSettings.keepAllHours,
+                .hours,
                 store.versionsDraft.keepAllHoursText,
                 .keepAllHours,
                 VersionsSettings.keepAllHoursRange
@@ -40,6 +40,7 @@ struct VersionOptionsPage: View {
             Divider()
             limitRow(
                 L10n.TrashSettings.hourlyDays,
+                .days,
                 store.versionsDraft.hourlyDaysText,
                 .hourlyDays,
                 VersionsSettings.hourlyDaysRange
@@ -47,6 +48,7 @@ struct VersionOptionsPage: View {
             Divider()
             limitRow(
                 L10n.TrashSettings.dailyDays,
+                .days,
                 store.versionsDraft.dailyDaysText,
                 .dailyDays,
                 VersionsSettings.dailyDaysRange
@@ -54,6 +56,7 @@ struct VersionOptionsPage: View {
             Divider()
             limitRow(
                 L10n.TrashSettings.maxPerFile,
+                nil,
                 store.versionsDraft.maxPerFileText,
                 .maxPerFile,
                 VersionsSettings.maxPerFileRange
@@ -61,6 +64,7 @@ struct VersionOptionsPage: View {
             Divider()
             limitRow(
                 L10n.TrashSettings.checkpointMinutes,
+                .minutes,
                 store.versionsDraft.checkpointMinutesText,
                 .checkpointMinutes,
                 VersionsSettings.sessionCheckpointMinutesRange
@@ -70,11 +74,12 @@ struct VersionOptionsPage: View {
 
     private func limitRow(
         _ title: String,
+        _ unit: SettingsUnit?,
         _ text: String,
         _ field: TrashSettingsFeature.VersionField,
         _ range: ClosedRange<Int>
     ) -> some View {
-        SettingsStepperRow(title: title, range: range, value: Int(text) ?? range.lowerBound) {
+        SettingsStepperRow(title: title, unit: unit, range: range, value: Int(text) ?? range.lowerBound) {
             store.send(.versionFieldChanged(field, String($0)))
         }
     }

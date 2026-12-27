@@ -7,7 +7,6 @@
 
     private enum Constants {
         static let contentSpacing: CGFloat = .space24
-        static let sectionSpacing: CGFloat = .space8
         static let sizeSpacing: CGFloat = .space12
         static let cardSpacing: CGFloat = .space8
         static let cardPadding: CGFloat = .space12
@@ -53,14 +52,11 @@
                 VStack(alignment: .leading, spacing: Constants.contentSpacing) {
                     DSSheetHeader(
                         icon: IconKit.sliders,
-                        title: L10n.Grid.settingsTitle,
+                        title: L10n.Settings.rowThumbnailSize,
                         closeAccessibilityLabel: L10n.Common.close,
                         onClose: onDismiss
                     )
-                    VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-                        DSFieldLabel(L10n.Grid.sizeTitle)
-                        GridSizeTiles()
-                    }
+                    GridSizeTiles()
                 }
                 .padding(.horizontal, Constants.horizontalPadding)
                 .padding(.vertical, Constants.verticalPadding)

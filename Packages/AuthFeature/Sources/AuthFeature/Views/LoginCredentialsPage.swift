@@ -6,7 +6,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let maskedPasswordPlaceholder = "••••••••"
     static let topPadding: CGFloat = .space32
     #if os(macOS)
         static let spacing: CGFloat = .space16
@@ -255,7 +254,7 @@ struct LoginCredentialsPage: View {
                 ZStack(alignment: .leading) {
                     SecureField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(verbatim: "")
                     ) {
                         EmptyView()
                     }
@@ -272,7 +271,7 @@ struct LoginCredentialsPage: View {
 
                     TextField(
                         text: $store.password,
-                        prompt: Text(Constants.maskedPasswordPlaceholder).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(verbatim: "")
                     ) {
                         EmptyView()
                     }
@@ -343,8 +342,6 @@ extension LoginCredentialsPage {
         return DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,
-            // `.primary` (accent) through success too, so the circle `AppView` grows out of
-            // the collapsed button reads as the same object flooding the screen.
             style: phase.buttonStyle,
             size: .medium,
             action: { submit(.signIn) }
@@ -352,7 +349,7 @@ extension LoginCredentialsPage {
             LoginPhaseGlyph(
                 glyph: phase.glyph,
                 idleTitle: L10n.Login.submit,
-                successColor: phase == .codeRequired ? .white : .onAccent
+                successColor: .white
             )
         }
         .disabled(!isSubmitLocalEnabled && phase == .idle)

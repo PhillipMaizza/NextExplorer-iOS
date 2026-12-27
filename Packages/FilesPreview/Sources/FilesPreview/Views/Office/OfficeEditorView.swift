@@ -62,8 +62,8 @@ public struct OfficeEditorView: View {
                     EmptyGuideTile(icon: IconKit.error, tone: .negative)
                 } detail: {
                     GuideBody(message)
+                } actions: {
                     GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
-                        .padding(.top, .space4)
                 }
                 .padding(.horizontal, .space16)
             } else {

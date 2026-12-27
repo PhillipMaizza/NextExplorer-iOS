@@ -11,7 +11,6 @@
         static let width: CGFloat = 340
         static let padding: CGFloat = .space16
         static let spacing: CGFloat = .space16
-        static let sectionSpacing: CGFloat = .space8
         static let toggleSpacing: CGFloat = .space12
     }
 
@@ -90,12 +89,9 @@
 
         var body: some View {
             VStack(alignment: .leading, spacing: Constants.spacing) {
-                Text(L10n.Grid.settingsTitle)
+                Text(L10n.Settings.rowThumbnailSize)
                     .type(.body2(.semibold), style: .primaryOnSurface)
-                VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
-                    DSFieldLabel(L10n.Grid.sizeTitle)
-                    GridSizeTiles()
-                }
+                GridSizeTiles()
                 Divider()
                 VStack(alignment: .leading, spacing: Constants.toggleSpacing) {
                     preferenceToggle(L10n.Settings.toggleShowThumbnails, .showThumbnails)

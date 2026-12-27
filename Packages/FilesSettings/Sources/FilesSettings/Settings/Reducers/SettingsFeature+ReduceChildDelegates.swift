@@ -59,6 +59,13 @@ extension SettingsFeature {
             state.pages = pages
             return .none
 
+        case .clientCertificateRequested:
+            state.pages = [.serverInfo]
+            return .concatenate(
+                .send(.macCategorySelected(.accounts)),
+                .send(.security(.clientCertificateButtonTapped))
+            )
+
         default:
             return reduceTipJar(&state, action)
         }

@@ -94,12 +94,16 @@ struct TrashFolderView: View {
             EmptyGuide(title: L10n.Trash.folderEmpty) {
                 EmptyGuideTile(icon: IconKit.folder)
             } detail: {
-                EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
-                EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
+                #if os(macOS)
+                    EmptyGuideBullet(icon: IconKit.restore, text: L10n.EmptyGuide.trashRestore)
+                    EmptyGuideBullet(icon: IconKit.link, text: L10n.EmptyGuide.trashShareLinks)
+                #else
+                    GuideBody([L10n.EmptyGuide.trashRestore, L10n.EmptyGuide.trashShareLinks].joined(separator: " "))
+                #endif
+            } actions: {
                 Button(L10n.Trash.restoreFolder) { store.send(.restoreFolderButtonTapped) }
                     .buttonStyle(.ds(.primary))
                     .disabled(store.restore.isRestoring)
-                    .padding(.top, .space8)
             }
         } loaded: {
             #if os(macOS)

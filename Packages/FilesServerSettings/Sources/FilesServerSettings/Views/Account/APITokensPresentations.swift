@@ -35,6 +35,8 @@ struct APITokensPresentations: ViewModifier {
                     nameError: store.openTokenNameError,
                     errorMessage: store.errorMessage,
                     isWorking: store.isWorking,
+                    isNameUnsaved: store.isOpenTokenNameUnsaved,
+                    onSave: { store.send(.tokenNameSaveButtonTapped) },
                     onRevoke: { store.send(.revokeButtonTapped(token)) },
                     onClose: { store.send(.tokenClosed) }
                 )
@@ -50,6 +52,7 @@ struct APITokensPresentations: ViewModifier {
             title: L10n.ApiTokens.revokeTitle,
             message: L10n.ApiTokens.revokeMessage(store.tokenPendingRevoke?.name ?? ""),
             confirmTitle: L10n.ApiTokens.revokeConfirm,
+            dismissTitle: L10n.Dialog.keepToken,
             role: .destructive,
             onConfirm: { store.send(.revokeConfirmed) },
             onDismiss: { store.send(.revokeCancelled) }
@@ -131,7 +134,7 @@ private struct APITokenIssuedSheet: View {
                     closeAccessibilityLabel: L10n.Common.close,
                     onClose: onDone
                 )
-                CopyField(issued.secret, isCopied: hasCopied, lines: .single, onCopy: copy)
+                CopyField(issued.secret, lines: .single)
             }
             .padding(.space24)
         } footer: {

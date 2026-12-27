@@ -37,8 +37,8 @@ extension BrowseClipboardTests {
         await store.receive(\.transfer.transferResponse.failure) {
             $0.isPerformingFileAction = false
             $0.transfer.phase = .failed(pasteRetry(shouldClearClipboard: true))
-            $0.transfer.transferErrorMessage = TestFailure.nopeSentence
-            $0.toast.raise(.transferFailed(TestFailure.nopeSentence))
+            $0.transfer.transferErrorMessage = "\(L10n.Error.transferFailed)\n\(TestFailure.nopeSentence)"
+            $0.toast.raise(.transferFailed("\(L10n.Error.transferFailed)\n\(TestFailure.nopeSentence)"))
         }
         await store.receive(\.transfer.delegate.failed)
         await store.send(.retryTransferButtonTapped)
@@ -177,9 +177,14 @@ extension BrowseClipboardTests {
 
     func endSlotHolder(_ store: TestStoreOf<BrowseFeature>, _ holder: SlotHolder) async {
         let error = FilesClientError.server(statusCode: 500)
+        let message = switch holder {
+        case .delete: error.message(titled: L10n.Error.deleteFailed)
+        case .extraction: error.message(titled: L10n.Error.archiveFailed)
+        case .create: error.userMessage
+        }
         let shown: (inout BrowseFeature.State) -> Void = {
-            $0.fileActionErrorMessage = error.userMessage
-            $0.toast.raise(.warning(error.userMessage))
+            $0.fileActionErrorMessage = message
+            $0.toast.raise(.warning(message))
         }
         switch holder {
         case .delete:

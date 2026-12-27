@@ -1,8 +1,6 @@
 #if os(iOS)
-    import ComposableArchitecture
     import CoreModels
     import DesignSystem
-    import FilesClient
     import FilesSupport
     import Localization
     import NXTFoundation
@@ -13,16 +11,17 @@
         static let indicatorSize: CGFloat = .size24
     }
 
-    /// Everyone the server lets this share reach, searchable, ticked in place. Picks write straight
-    /// into the edit draft, so Back keeps them and Save on the form sends them.
-    struct EditSharePeoplePage: View {
-        @Bindable var store: StoreOf<EditShareFeature>
+    struct SharePeopleList: View {
+        let users: [User]
+        let selectedUserIDs: Set<User.ID>
+        let usersPhase: DataPhase
+        let onToggleUser: (User.ID) -> Void
         @State private var query = ""
 
         private var shownUsers: [User] {
             let trimmed = query.trimmed
-            guard !trimmed.isEmpty else { return Array(store.shareableUsers) }
-            return store.shareableUsers.filter { user in
+            guard !trimmed.isEmpty else { return users }
+            return users.filter { user in
                 [user.displayName, user.username, user.email]
                     .compactMap(\.self)
                     .contains { $0.localizedStandardContains(trimmed) }
@@ -36,22 +35,23 @@
                 }
             }
             .sharedSheetList()
-            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: L10n.Common.search)
-            .navigationTitle(L10n.Shared.people)
-            .navigationBarTitleDisplayMode(.inline)
+            .pinnedSearch(text: $query, inset: .space24)
         }
 
         @ViewBuilder
         private var content: some View {
-            if store.usersPhase == .loading {
+            if usersPhase == .loading {
                 HStack(spacing: .space8) {
                     DSSpinner()
                     Text(L10n.CreateShare.loadingUsers).type(.body3(.regular), style: .secondary)
                 }
-            } else if let errorMessage = store.usersPhase.errorMessage {
+            } else if let errorMessage = usersPhase.errorMessage {
                 DSNote(errorMessage, kind: .error)
             } else if shownUsers.isEmpty {
-                Text(L10n.CreateShare.noOtherUsers).type(.body3(.regular), style: .secondary)
+                Text(users.isEmpty ? L10n.CreateShare.noOtherUsers : L10n.EmptyState.noSearchMatches(query)).type(
+                    .body3(.regular),
+                    style: .secondary
+                )
             } else {
                 ForEach(shownUsers) { user in
                     row(user)
@@ -60,10 +60,10 @@
         }
 
         private func row(_ user: User) -> some View {
-            let isSelected = store.selectedUserIDs.contains(user.id)
+            let isSelected = selectedUserIDs.contains(user.id)
             let name = user.displayLabel
             return Button {
-                store.send(.userToggled(user.id), animation: DSMotion.stateFade)
+                withAnimation(DSMotion.stateFade) { onToggleUser(user.id) }
             } label: {
                 HStack(spacing: .space12) {
                     AvatarView.person(name, size: Constants.avatarSize)
@@ -87,36 +87,52 @@
         }
     }
 
-    @MainActor
-    private func peoplePreview(_ mutate: (inout EditShareFeature.State) -> Void) -> some View {
-        NavigationStack {
-            EditSharePeoplePage(store: editSharePreviewStore(.previewCard(target: .users), mutate: mutate))
+    struct SharePeopleRow: View {
+        let count: Int
+        let isLoading: Bool
+        let onOpen: () -> Void
+
+        var body: some View {
+            Button(action: onOpen) {
+                HStack(spacing: .space8) {
+                    Text(L10n.Shared.people).type(.body2(.regular), style: .primaryOnSurface)
+                    Spacer(minLength: .space8)
+                    if isLoading {
+                        DSSpinner()
+                    } else {
+                        Text(count == 0 ? L10n.Common.none : L10n.Shared.peopleCount(count))
+                            .type(.body2(.regular), style: .secondary)
+                    }
+                    DSChevron()
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(DSPressableButtonStyle())
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier(AccessibilityIdentifiers.Shared.editPeople)
         }
+    }
+
+    @MainActor
+    private func peoplePreview(_ phase: DataPhase, users: [User] = [], selected: Set<User.ID> = []) -> some View {
+        SharePeopleList(users: users, selectedUserIDs: selected, usersPhase: phase, onToggleUser: { _ in })
     }
 
     #Preview("Loaded, some picked") {
-        peoplePreview {
-            $0.usersPhase = .loaded
-            $0.shareableUsers = IdentifiedArray(uniqueElements: Share.previewShareableUsers)
-            $0.selectedUserIDs = ["u4", "u5", "u6"]
-        }
+        peoplePreview(.loaded, users: Share.previewShareableUsers, selected: ["u4", "u5", "u6"])
     }
 
     #Preview("Loading, dark") {
-        peoplePreview { $0.usersPhase = .loading }
+        peoplePreview(.loading)
             .preferredColorScheme(.dark)
     }
 
     #Preview("Nobody to pick") {
-        peoplePreview { $0.usersPhase = .loaded }
+        peoplePreview(.loaded)
     }
 
     #Preview("Large type") {
-        peoplePreview {
-            $0.usersPhase = .loaded
-            $0.shareableUsers = IdentifiedArray(uniqueElements: Share.previewShareableUsers)
-            $0.selectedUserIDs = ["u4"]
-        }
-        .dynamicTypeSize(.accessibility2)
+        peoplePreview(.loaded, users: Share.previewShareableUsers, selected: ["u4"])
+            .dynamicTypeSize(.accessibility2)
     }
 #endif

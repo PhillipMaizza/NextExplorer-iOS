@@ -143,6 +143,10 @@ struct LoginServerPage: View {
             VStack(alignment: .leading, spacing: .space16) {
                 notice
                 addressField { store.send(.serverInfoButtonTapped) }
+                if store.scheme == .http {
+                    DSNote(L10n.Login.plaintextWarning, kind: .warning)
+                        .transition(.opacity)
+                }
                 message
                 if let prompt = store.certificate.prompt {
                     Button(prompt.kind.title) {
@@ -158,10 +162,6 @@ struct LoginServerPage: View {
                    store.connectionPhase == .idle || store.connectionPhase == .failure
                 {
                     phoneCertificateRow
-                }
-                if store.scheme == .http {
-                    DSNote(L10n.Login.plaintextWarning, kind: .warning)
-                        .transition(.opacity)
                 }
                 Spacer(minLength: .space24)
             }

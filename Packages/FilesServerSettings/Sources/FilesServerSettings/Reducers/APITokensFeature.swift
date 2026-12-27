@@ -64,7 +64,14 @@ public struct APITokensFeature {
         var tokenPendingRevoke: APIToken?
         var openTokenID: APIToken.ID?
         var openTokenName = ""
-        var nameBeingSaved: Rename?
+
+        var isGuideShown: Bool {
+            switch phase {
+            case .loading: false
+            case .failed: true
+            case .loaded: tokens.isEmpty
+            }
+        }
 
         var openToken: APIToken? {
             tokens.first { $0.id == openTokenID }
@@ -102,6 +109,12 @@ public struct APITokensFeature {
 
         var createNameError: String? {
             APITokensFeature.lengthError(name: createName)
+        }
+
+        var isOpenTokenNameUnsaved: Bool {
+            guard let token = openToken else { return false }
+            let name = openTokenName.trimmed
+            return name != token.name && APITokensFeature.isValid(name: name)
         }
 
         var openTokenNameError: String? {
@@ -154,6 +167,7 @@ public struct APITokensFeature {
         case issuedDismissed
         case tokenTapped(APIToken)
         case tokenClosed
+        case tokenNameSaveButtonTapped
         case renameButtonTapped(APIToken)
         case renameCancelled
         case renameSubmitted
@@ -265,14 +279,13 @@ public struct APITokensFeature {
                 return .none
 
             case .tokenClosed:
-                let token = state.openToken
-                let name = state.openTokenName.trimmed
                 state.openTokenID = nil
                 state.errorMessage = nil
-                guard let token, name != token.name, Self.isValid(name: name), !state.isWorking else { return .none }
-                let rename = Rename(id: token.id, name: name)
-                state.nameBeingSaved = rename
-                return save(rename, state: &state)
+                return .none
+
+            case .tokenNameSaveButtonTapped:
+                guard let token = state.openToken, state.isOpenTokenNameUnsaved, !state.isWorking else { return .none }
+                return save(Rename(id: token.id, name: state.openTokenName.trimmed), state: &state)
 
             case let .renameButtonTapped(token):
                 guard !state.isWorking else { return .none }
@@ -292,7 +305,6 @@ public struct APITokensFeature {
             case let .renameResponse(.success(token)):
                 state.isWorking = false
                 state.rename = nil
-                state.nameBeingSaved = nil
                 if let index = state.tokens.firstIndex(where: { $0.id == token.id }) {
                     state.tokens[index] = token
                 }
@@ -302,11 +314,6 @@ public struct APITokensFeature {
                 state.isWorking = false
                 state.rename = nil
                 state.errorMessage = error.userMessage
-                if let unsaved = state.nameBeingSaved, state.openTokenID == nil {
-                    state.openTokenID = unsaved.id
-                    state.openTokenName = unsaved.name
-                }
-                state.nameBeingSaved = nil
                 return .none
 
             case let .revokeButtonTapped(token):

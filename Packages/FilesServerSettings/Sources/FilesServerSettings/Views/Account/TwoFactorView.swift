@@ -54,14 +54,14 @@ public struct TwoFactorView: View {
             VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
                 switch store.phase {
                 case .loading:
-                    PageSpinner()
+                    offSection.skeletonRow()
                 case let .failed(message):
                     EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
                         EmptyGuideTile(icon: IconKit.error, tone: .negative)
                     } detail: {
                         GuideBody(message)
+                    } actions: {
                         GuideButton(L10n.Common.retry) { store.send(.retryButtonTapped) }
-                            .padding(.top, .space4)
                     }
                 case .off:
                     offSection
@@ -98,6 +98,7 @@ public struct TwoFactorView: View {
                 title: L10n.TwoFactor.leaveCodesTitle,
                 message: L10n.TwoFactor.leaveCodesMessage,
                 confirmTitle: L10n.TwoFactor.leaveCodesConfirm,
+                dismissTitle: L10n.Dialog.stayHere,
                 role: .destructive,
                 onConfirm: {
                     store.send(.recoveryCodesDoneButtonTapped)
@@ -117,9 +118,9 @@ public struct TwoFactorView: View {
                 EmptyGuideTile(icon: IconKit.twoFactor)
             } detail: {
                 GuideBody(L10n.TwoFactor.offIntro)
+            } actions: {
                 GuideButton(L10n.TwoFactor.turnOnButton) { store.send(.turnOnButtonTapped) }
                     .disabled(store.isWorking)
-                    .padding(.top, .space4)
             }
             errorCard
         }

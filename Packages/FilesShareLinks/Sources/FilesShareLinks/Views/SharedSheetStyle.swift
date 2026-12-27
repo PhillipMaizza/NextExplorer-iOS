@@ -19,12 +19,22 @@ struct ShareFieldSection<Field: View>: View {
     }
 }
 
+private struct SharedSheetList: ViewModifier {
+    @Environment(\.screen) private var screen
+
+    func body(content: Content) -> some View {
+        content
+            .listStyle(.insetGrouped)
+            .safeAreaPadding(.horizontal, screen == .phone ? .space8 : .zero)
+            .scrollContentBackground(.hidden)
+            .background(Color.backgroundPrimary)
+    }
+}
+
 public extension View {
     /// The grouped look every page of the Shared sheet uses: inset cards on the app background.
     func sharedSheetList() -> some View {
-        listStyle(.insetGrouped)
-            .scrollContentBackground(.hidden)
-            .background(Color.backgroundPrimary)
+        modifier(SharedSheetList())
     }
 
     /// A list row with no card behind it, for content that draws its own surface.

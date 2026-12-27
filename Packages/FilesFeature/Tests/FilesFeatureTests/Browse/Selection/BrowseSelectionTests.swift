@@ -4,6 +4,7 @@ import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -219,8 +220,9 @@ struct BrowseSelectionTests {
             $0.delete.bulkDeleteProgress = nil
         }
         await store.receive(\.delete.delegate.failed) {
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403)
+                .message(titled: L10n.Error.deleteFailed)
+            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).message(titled: L10n.Error.deleteFailed)))
         }
     }
 
