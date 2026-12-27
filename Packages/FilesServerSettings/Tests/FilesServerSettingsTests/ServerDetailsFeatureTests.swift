@@ -14,9 +14,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct ServerDetailsFeatureTests {
-    private let serverURL = TestHost.serverURL
+    let serverURL = TestHost.serverURL
 
-    private func makeState(
+    func makeState(
         branding: Branding = Branding(appName: "Explorer", appLogoUrl: Branding.defaultLogoPath)
     ) -> ServerDetailsFeature.State {
         let state = ServerDetailsFeature.State(serverURL: serverURL, branding: branding)

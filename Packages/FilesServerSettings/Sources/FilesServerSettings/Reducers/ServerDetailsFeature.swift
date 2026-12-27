@@ -131,6 +131,7 @@ public struct ServerDetailsFeature {
                 return .none
 
             case .onAppear:
+                guard !state.isSaving else { return .none }
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 return .run { send in
@@ -212,7 +213,7 @@ public struct ServerDetailsFeature {
                 let name = state.trimmedName
                 let pendingLogo = state.pendingLogoData
                 let currentLogoPath = state.branding.appLogoUrl
-                return .run { send in
+                let save = Effect<Action>.run { send in
                     try await send(.saveResponse(apiResult {
                         let logoPath: String = if let pendingLogo {
                             try await filesClient.uploadServerLogo(serverURL, pendingLogo)
@@ -223,6 +224,7 @@ public struct ServerDetailsFeature {
                     }))
                 }
                 .cancellable(id: CancelID.save, cancelInFlight: true)
+                return .merge(.cancel(id: CancelID.load), save)
 
             case let .saveResponse(.success(branding)):
                 state.isSaving = false
