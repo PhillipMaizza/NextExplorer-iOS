@@ -24,23 +24,29 @@ extension BackgroundUploader {
         causes: Set<UploadFailureCause>?
     ) -> Int {
         guard batchID.isBatchID else { return 0 }
-        let directory = directory(of: batchID)
-        guard var manifest = Manifest.load(from: directory),
-              manifest.accountID == credentials.accountID else { return 0 }
-        let results = Manifest.results(in: directory)
-        let failed = manifest.fileNames.indices.filter {
-            guard let cause = results[$0]?.cause, causes?.contains(cause) ?? true else { return false }
-            return FileManager.default.fileExists(atPath: directory.appendingPathComponent(manifest.envelopes[$0]).path)
+        return retryLock.withLock { _ in
+            let directory = directory(of: batchID)
+            guard var manifest = Manifest.load(from: directory),
+                  manifest.accountID == credentials.accountID else { return 0 }
+            let results = Manifest.results(in: directory)
+            let failed = manifest.fileNames.indices.filter {
+                guard let cause = results[$0]?.cause, causes?.contains(cause) ?? true else { return false }
+                return FileManager.default
+                    .fileExists(atPath: directory.appendingPathComponent(manifest.envelopes[$0]).path)
+            }
+            guard !failed.isEmpty else {
+                let isSending = Manifest.claimedAt(directory) == nil
+                return isSending ? manifest.fileNames.count - results.count : 0
+            }
+            manifest.startedAt = now()
+            guard (try? manifest.save(in: directory)) != nil else { return 0 }
+            Manifest.clearResults(failed, in: directory)
+            Manifest.releaseClaim(directory)
+            clearNeedsSignIn(accountID: credentials.accountID)
+            notifications.remove([batchID])
+            submit(failed, of: manifest, in: directory, credentials: credentials, batchID: batchID)
+            return failed.count
         }
-        guard !failed.isEmpty else { return 0 }
-        manifest.startedAt = now()
-        guard (try? manifest.save(in: directory)) != nil else { return 0 }
-        Manifest.clearResults(failed, in: directory)
-        Manifest.releaseClaim(directory)
-        clearNeedsSignIn(accountID: credentials.accountID)
-        notifications.remove([batchID])
-        submit(failed, of: manifest, in: directory, credentials: credentials, batchID: batchID)
-        return failed.count
     }
 
     func accountID(ofBatch batchID: String) -> String? {

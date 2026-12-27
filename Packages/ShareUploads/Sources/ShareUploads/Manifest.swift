@@ -1,6 +1,7 @@
 import Foundation
 import Localization
 import NetworkClient
+import Synchronization
 
 /// Why an upload did not go through, as far as the user can act on it.
 enum UploadFailureCause: String, Codable, CaseIterable, Sendable {
@@ -108,6 +109,7 @@ struct Manifest: Codable, Equatable {
 
     private static let fileName = "manifest.json"
     private static let resultsFolder = "results"
+    private static let resultsLock = Mutex(())
     private static let finishedMarker = "finished"
 
     func save(in directory: URL) throws {
@@ -142,9 +144,12 @@ struct Manifest: Codable, Equatable {
         let folder = directory.appendingPathComponent(resultsFolder, isDirectory: true)
         // Never recreates the batch folder: a batch that was removed stays removed.
         guard FileManager.default.fileExists(atPath: directory.path) else { return [:] }
-        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
-        try? Data(result.token.utf8).write(to: folder.appendingPathComponent(String(index)), options: .atomic)
-        return results(in: directory)
+        return resultsLock.withLock { _ in
+            guard results(in: directory)[index] != .success else { return results(in: directory) }
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: false)
+            try? Data(result.token.utf8).write(to: folder.appendingPathComponent(String(index)), options: .atomic)
+            return results(in: directory)
+        }
     }
 
     /// Marks the batch as alive: another process (the app) treats a recently touched manifest as

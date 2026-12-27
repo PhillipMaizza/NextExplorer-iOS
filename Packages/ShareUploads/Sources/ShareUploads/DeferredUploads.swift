@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NXTFoundation
+import Synchronization
 
 /// A shared file too big to send as one request through a typical proxy, kept whole in the App
 /// Group until the app uploads it in pieces.
@@ -65,9 +66,13 @@ struct DeferredUploads: Sendable {
         // floor for it would send every big file through the app for good.
         guard bytes > Int64(UploadMode.largeFileBytes) else { return }
         let learned = max(Int64(UploadMode.largeFileBytes), bytes / 2)
-        let known = directLimitBytes(for: serverURL, defaults: defaults)
-        defaults.set(Int(min(known, learned)), forKey: limitKey(serverURL))
+        limitLock.withLock { _ in
+            let known = directLimitBytes(for: serverURL, defaults: defaults)
+            defaults.set(Int(min(known, learned)), forKey: limitKey(serverURL))
+        }
     }
+
+    private static let limitLock = Mutex(())
 
     private static func limitKey(_ serverURL: URL) -> String {
         let origin = [serverURL.host, serverURL.port.map(String.init)].compactMap(\.self).joined(separator: ":")
