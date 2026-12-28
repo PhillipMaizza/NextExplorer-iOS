@@ -54,15 +54,21 @@
             XCTAssertTrue(screen.token(named: Self.tokenName).waitToAppear(), "The new token should be in the list")
             XCTAssertFalse(screen.emptyTitle.appears(), "The empty state should be gone")
 
-            screen.token(named: Self.tokenName).tap()
-            XCTAssertTrue(screen.renameAction.waitToAppear(), "A token should open its sheet")
-            screen.renameAction.tap()
-            XCTAssertTrue(screen.renameSaveButton.waitToAppear(), "Rename should ask for a new name")
+            if UITestDevice.isPad {
+                openMenu({ screen.menu(for: Self.tokenName).tap() }, until: screen.renameAction)
+                screen.renameAction.tap()
+            } else {
+                screen.token(named: Self.tokenName).tap()
+            }
+            XCTAssertTrue(screen.renameField.waitToAppear(), "A token's name should be ready to edit")
             screen.renameField.clearAndType(Self.renamedName)
             screen.renameSaveButton.tap()
             XCTAssertTrue(screen.token(named: Self.renamedName).waitToAppear(), "The token should show its new name")
             XCTAssertFalse(screen.token(named: Self.tokenName).appears(), "The old name should be gone")
 
+            if UITestDevice.isPad {
+                openMenu({ screen.menu(for: Self.renamedName).tap() }, until: screen.revokeAction)
+            }
             screen.revokeAction.tap()
             XCTAssertTrue(screen.revokeConfirmButton.waitToAppear(), "Revoke should ask before it acts")
             screen.revokeConfirmButton.tap()

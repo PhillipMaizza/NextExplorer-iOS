@@ -2,12 +2,6 @@
     import Localization
     import XCTest
 
-    extension BrowseScreen {
-        var alertCancelButton: XCUIElement {
-            app.labeledButton(L10n.Common.cancel)
-        }
-    }
-
     extension UITestCase {
         func openGridView(in browse: BrowseScreen, file: StaticString = #filePath, line: UInt = #line) {
             if !UITestDevice.isPad {

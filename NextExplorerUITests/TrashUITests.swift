@@ -52,7 +52,7 @@
             XCTAssertTrue(app.staticTexts.showingPart(leavesToday).exists, "One item goes today")
             XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.unavailable).exists, "One sits on an unmounted volume")
             if UITestDevice.isPad {
-                XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.sharesBadge).exists, "One had share links")
+                XCTAssertTrue(app.images[L10n.Trash.sharesBadge].exists, "One had share links")
             }
         }
 

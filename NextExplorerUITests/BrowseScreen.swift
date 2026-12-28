@@ -106,6 +106,14 @@ struct BrowseScreen {
         app.labeledButton(L10n.Browse.actionPaste)
     }
 
+    var pasteHereButton: XCUIElement {
+        app.labeledButton(L10n.Browse.actionPasteHere)
+    }
+
+    var versionsAction: XCUIElement {
+        app.labeledButton(L10n.Browse.actionVersions)
+    }
+
     var renameAction: XCUIElement {
         app.labeledButton(L10n.Browse.actionRename)
     }
@@ -126,8 +134,8 @@ struct BrowseScreen {
         app.labeledButton(L10n.Browse.transferConflictKeepBoth)
     }
 
-    var copyProgressPill: XCUIElement {
-        progressPill(L10n.Browse.progressCopying)
+    func copyProgressPill(_ name: String) -> XCUIElement {
+        progressPill(L10n.Browse.progressCopyingNamed(name))
     }
 
     var deleteProgressPill: XCUIElement {
@@ -147,10 +155,6 @@ struct BrowseScreen {
     }
 
     var saveToDeviceAction: XCUIElement {
-        app.labeledButton(L10n.Browse.actionDownload)
-    }
-
-    var downloadAction: XCUIElement {
         app.labeledButton(L10n.Browse.actionDownload)
     }
 

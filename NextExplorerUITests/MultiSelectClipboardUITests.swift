@@ -7,8 +7,8 @@
     final class MultiSelectClipboardUITests: UITestCase {
         private func paste(in browse: BrowseScreen) -> String {
             guard UITestDevice.isPad else {
-                openMenu({ browse.moreMenu.tap() }, until: browse.pasteMenuItem)
-                browse.pasteMenuItem.tap()
+                XCTAssertTrue(browse.pasteHereButton.waitToAppear(), "A copied file offers Paste here")
+                browse.pasteHereButton.tap()
                 return Fixture.fileCopy
             }
             browse.backButton.tap()
@@ -34,7 +34,7 @@
             openFolder(Fixture.folder, in: browse)
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
 
-            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.copyAction)
+            openMoreActions(of: browse.row(Fixture.file), in: app, until: browse.copyAction)
             browse.copyAction.tap()
             let pasted = paste(in: browse)
             XCTAssertTrue(browse.item(pasted).waitToAppear(), "Pasting adds the copy to the listing")
@@ -100,11 +100,11 @@
             openFolder(Fixture.folder, in: browse)
             XCTAssertTrue(scrollTo(browse.row(Fixture.file), in: app))
 
-            openMenu({ browse.row(Fixture.file).longPress() }, until: browse.copyAction)
+            openMoreActions(of: browse.row(Fixture.file), in: app, until: browse.copyAction)
             browse.copyAction.tap()
             _ = paste(in: browse)
 
-            let pill = browse.copyProgressPill
+            let pill = browse.copyProgressPill(Fixture.file)
             XCTAssertTrue(pill.waitToAppear(), "A running copy should show its progress bar")
             browse.progressCancelButton.tap()
 

@@ -79,7 +79,7 @@
 
             openMenu(
                 { browse.item(File.export.name).tap() },
-                until: app.staticTexts[L10n.UnsupportedPreview.cannotOpen]
+                until: app.staticTexts[L10n.UnsupportedPreview.noPreviewForType]
             )
         }
     }

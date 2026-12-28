@@ -41,7 +41,7 @@
 
             swipeToPage(Fixture.unsupported, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.UnsupportedPreview.cannotOpen].waitToAppear(),
+                app.staticTexts[L10n.UnsupportedPreview.noPreviewForType].waitToAppear(),
                 "A file with no viewer says so on its page"
             )
 
@@ -148,11 +148,12 @@
                     swipeToPage(name, in: app)
                 }
                 let save = saveTitle(for: name)
-                openMenu({ title(name, in: app).tap() }, until: app.labeledButton(save))
+                openMenu({ title(name, in: app).tap() }, until: app.labeledButton(L10n.PreviewToolbar.rename))
                 for label in [
+                    save,
                     L10n.Browse.actionGetInfo,
                     L10n.PreviewToolbar.rename,
-                    L10n.Browse.actionMove,
+                    L10n.Browse.actionMoveToFolder,
                     L10n.Browse.actionCopy,
                     L10n.PreviewToolbar.createShareLink,
                     L10n.PreviewToolbar.share,
@@ -165,10 +166,10 @@
                     )
                 }
                 for other in Fixture.saveTitles where other != save {
-                    XCTAssertFalse(app.labeledButton(other).exists, "\(name) only offers \(save), not \(other)")
+                    XCTAssertFalse(app.labeledButton(other).isHittable, "\(name) only offers \(save), not \(other)")
                 }
                 keepScreenshot(of: "\(name) title menu", in: app)
-                dismissMenu(showing: save, in: app)
+                dismissMenu(showing: L10n.PreviewToolbar.rename, in: app)
             }
         }
 
@@ -239,7 +240,7 @@
             let app = openGallery(at: Fixture.text)
             let browse = BrowseScreen(app: app)
 
-            choose(L10n.Browse.actionMove, from: Fixture.text, in: app)
+            choose(L10n.Browse.actionMoveToFolder, from: Fixture.text, in: app)
             XCTAssertTrue(
                 app.labeledButton(L10n.Browse.destinationPickerConfirmMove).waitToAppear(),
                 "Move opens the folder picker over the gallery"

@@ -11,7 +11,7 @@ struct TwoFactorScreen {
     }
 
     var offTitle: XCUIElement {
-        app.staticTexts[L10n.TwoFactor.offTitle]
+        app.staticTexts[UITestDevice.isPad ? L10n.TwoFactor.offTitle : L10n.TwoFactor.addStepTitle]
     }
 
     var onTitle: XCUIElement {
@@ -86,7 +86,7 @@ struct APITokensScreen {
     }
 
     var passwordField: XCUIElement {
-        app.secureTextFields[L10n.ApiTokens.fieldPassword].firstMatch
+        app.secureTextFields[UITestDevice.isPad ? L10n.Common.password : L10n.ApiTokens.fieldPassword].firstMatch
     }
 
     var createButton: XCUIElement {
@@ -133,7 +133,7 @@ struct APITokensScreen {
     }
 
     var renameSaveButton: XCUIElement {
-        app.buttons[L10n.ApiTokens.renameSave].firstMatch
+        app.buttons[UITestDevice.isPad ? L10n.ApiTokens.renameSave : L10n.Common.save].firstMatch
     }
 
     var revokeConfirmButton: XCUIElement {

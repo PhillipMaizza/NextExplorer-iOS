@@ -176,9 +176,9 @@
             XCTAssertTrue(shared.saveEditButton.isEnabled, "A change lights up Save")
 
             shared.backEditButton.tap()
-            XCTAssertTrue(shared.discardTitle.waitToAppear(), "Back with changes asks first")
-            shared.keepEditingButton.tap()
-            XCTAssertTrue(shared.discardTitle.waitToVanish(), "Keep editing returns to the form")
+            XCTAssertTrue(shared.saveChangesTitle.waitToAppear(), "Back with changes asks first")
+            shared.cancelButton.tap()
+            XCTAssertTrue(shared.saveChangesTitle.waitToVanish(), "Cancel returns to the form")
 
             shared.saveEditButton.tap()
             XCTAssertTrue(shared.savedToast.waitToAppear(), "Saving confirms with a toast")

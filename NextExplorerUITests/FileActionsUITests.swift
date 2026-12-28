@@ -45,10 +45,21 @@
             browse.renameConfirm.tap()
             XCTAssertTrue(browse.renameNameField.waitToVanish(), "A successful rename should dismiss the sheet")
 
+            createShareLink(app, browse)
+        }
+
+        private func createShareLink(_ app: XCUIApplication, _ browse: BrowseScreen) {
             XCTAssertTrue(scrollTo(browse.row(Fixture.nextFile), in: app))
             openMenu({ browse.row(Fixture.nextFile).longPress() }, until: browse.shareAction)
             browse.shareAction.tap()
             XCTAssertTrue(browse.createShareSubmit.waitToAppear(), "Share should present the create link sheet")
+            browse.createShareSubmit.tap()
+            let viewInShared = app.labeledButton(L10n.CreateShare.viewInShared)
+            XCTAssertTrue(viewInShared.waitToAppear(), "Creating the link offers to show it in Shared")
+            viewInShared.tap()
+            let shared = SharedScreen(app: app)
+            XCTAssertTrue(shared.filter("all").waitToAppear(), "View in Shared opens the Shared tab")
+            XCTAssertTrue(shared.item(Fixture.nextFile).waitToAppear(), "The new link is listed in Shared")
         }
     }
 #endif

@@ -20,6 +20,24 @@
             XCTAssertTrue(settings.tipJarTitle.waitToAppear(), "Tapping the tip prompt should present the tip jar")
         }
 
+        private func changeThumbnailQuality(in app: XCUIApplication) {
+            let quality = app.labeledButton(L10n.ThumbnailSettings.quality)
+            XCTAssertTrue(quality.waitToAppear(), "Quality shows its number")
+            let before = quality.value as? String
+            quality.tap()
+            let increase = app.labeledButton(L10n.Common.increase)
+            XCTAssertTrue(increase.waitToAppear(), "The number opens its card")
+            increase.tap()
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap()
+            XCTAssertTrue(increase.waitToVanish(), "A tap outside closes the card")
+            XCTAssertNotEqual(quality.value as? String, before, "The row shows the new number")
+            app.labeledButton(L10n.ThumbnailSettings.saveButton).tap()
+            XCTAssertTrue(
+                app.labeledButton(L10n.TrashSettings.discardButton).waitToVanish(),
+                "Saving leaves nothing to discard"
+            )
+        }
+
         private func openPanes(_ settings: SettingsScreen) {
             let app = settings.app
             settings.category(L10n.Settings.rowAppearance).tap()
@@ -63,6 +81,7 @@
             XCTAssertTrue(settings.thumbnailsRow.waitToAppear(), "The Admin page should expose the Thumbnails row")
             settings.thumbnailsRow.tap()
             XCTAssertTrue(settings.thumbnailSettingsTitle.waitToAppear(), "Thumbnails should push its settings screen")
+            changeThumbnailQuality(in: app)
             back.tap()
             back.tap()
         }

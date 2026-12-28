@@ -48,7 +48,7 @@
             XCTAssertTrue(name.waitToAppear(), "New Token opens the form")
             name.click()
             name.typeText(Self.tokenName)
-            let password = app.secureTextFields[L10n.ApiTokens.fieldPassword].firstMatch
+            let password = app.secureTextFields[L10n.Common.password].firstMatch
             password.click()
             password.typeText(Fixture.accountPassword)
             app.labeledButton(L10n.ApiTokens.createSubmit).click()
