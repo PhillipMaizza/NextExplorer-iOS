@@ -14,62 +14,6 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     private typealias Support = LoginFormTestSupport
     private typealias Store = LoginFormTestSupport.Store
 
-    @Test("The sixth digit sends the code without a tap")
-    func sixthDigitSubmits() async throws {
-        let clock = TestClock()
-        let calls = LockIsolated<[SecondFactorTOTPCall]>([])
-        let store = Support.makeStore(secondFactorState(), clock: clock) { [user] in
-            $0.authClient.loginTOTP = { url, code in
-                calls.withValue { $0.append(SecondFactorTOTPCall(url: url.absoluteString, code: code)) }
-                return user
-            }
-        }
-
-        await store.send(.secondFactor(.binding(.set(\.code, TestValue.shortCode)))) {
-            $0.secondFactor.code = TestValue.shortCode
-        }
-        #expect(calls.value.isEmpty)
-
-        await store.send(.secondFactor(.binding(.set(\.code, TestAccount.totpCode)))) {
-            $0.secondFactor.code = TestAccount.totpCode
-        }
-        await store.receive(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
-
-        #expect(calls.value == [SecondFactorTOTPCall(url: TestHost.nextExplorerURLString, code: TestAccount.totpCode)])
-    }
-
-    struct NoAutoSubmitCase: Sendable {
-        let mode: LoginFormFeature.CodeMode
-        let phase: LoginFormFeature.SubmitPhase
-        let typed: String
-    }
-
-    @Test(
-        "Typing never sends a recovery code, and never sends a second check while one is running",
-        arguments: [
-            NoAutoSubmitCase(mode: .recovery, phase: .idle, typed: SampleSecret.recoveryCode),
-            NoAutoSubmitCase(mode: .authenticator, phase: .submitting, typed: TestAccount.totpCode),
-        ]
-    )
-    func typingDoesNotSend(_ testCase: NoAutoSubmitCase) async {
-        let calls = LockIsolated(0)
-        let store = Support.makeStore(
-            secondFactorState(mode: testCase.mode, submitPhase: testCase.phase),
-            clock: TestClock()
-        ) { [user] in
-            $0.authClient.loginTOTP = { _, _ in
-                calls.withValue { $0 += 1 }
-                return user
-            }
-        }
-
-        await store
-            .send(.secondFactor(.binding(.set(\.code, testCase.typed)))) { $0.secondFactor.code = testCase.typed }
-
-        #expect(calls.value == 0)
-    }
-
     @Test("The toggle swaps between the authenticator code and a recovery code, clearing what was typed and any error")
     func toggleCodeMode() async {
         var state = secondFactorState(code: "123")

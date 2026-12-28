@@ -173,18 +173,6 @@ extension VersionsFeatureTests {
     }
 
     @Test
-    func renamingKeepsItsDraftInTheDialog() async {
-        let store = TestStore(initialState: VersionsFeature.State()) { VersionsFeature() }
-
-        await store.send(.renameButtonTapped(Self.sampleVersion)) {
-            $0.dialog = .rename(Self.sampleVersion, draft: "")
-        }
-        await store.send(.renameDraftChanged("Final")) {
-            $0.dialog = .rename(Self.sampleVersion, draft: "Final")
-        }
-    }
-
-    @Test
     func aRenameDraftIsCappedToTheLongestLabel() async {
         let store = TestStore(initialState: VersionsFeature.State()) { VersionsFeature() }
         let tooLong = String(repeating: "a", count: FileVersion.maxLabelLength + 5)

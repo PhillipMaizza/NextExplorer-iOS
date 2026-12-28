@@ -48,15 +48,6 @@ extension FilesClientLiveTests {
             #expect(StubURLProtocol.capturedRequest?.url?.absoluteString == TestHost.exampleURLString + route)
         }
 
-        @Test
-        func fetchPermissionsSurfacesTheDenialReasonOnA403() async throws {
-            try prepare(statusCode: 403, fixture: .permissionsErrorDenied)
-
-            await #expect(throws: FilesClientError.forbidden(message: "Access denied by rule.")) {
-                _ = try await makeClient().fetchPermissions(serverURL, TestPath.docsNote)
-            }
-        }
-
         // MARK: changePermissions
 
         struct ChmodCase: Sendable {
@@ -114,22 +105,16 @@ extension FilesClientLiveTests {
             try expectJSONBody(["path": TestFolder.docs, "owner": TestUser.alice, "group": TestUser.staff])
         }
 
-        @Test
-        func changeOwnershipOmitsTheGroupKeyWhenItIsNil() async throws {
+        @Test(arguments: [
+            (TestUser.alice as String?, nil as String?, ["path": TestFolder.docs, "owner": TestUser.alice]),
+            (nil, TestUser.staff, ["path": TestFolder.docs, "group": TestUser.staff]),
+        ])
+        func changeOwnershipOmitsTheKeyThatIsNil(owner: String?, group: String?, body: [String: String]) async throws {
             prepareEmpty(statusCode: 200)
 
-            try await makeClient().changeOwnership(serverURL, TestFolder.docs, TestUser.alice, nil)
+            try await makeClient().changeOwnership(serverURL, TestFolder.docs, owner, group)
 
-            try expectJSONBody(["path": TestFolder.docs, "owner": TestUser.alice])
-        }
-
-        @Test
-        func changeOwnershipOmitsTheOwnerKeyWhenItIsNil() async throws {
-            prepareEmpty(statusCode: 200)
-
-            try await makeClient().changeOwnership(serverURL, TestFolder.docs, nil, TestUser.staff)
-
-            try expectJSONBody(["path": TestFolder.docs, "group": TestUser.staff])
+            try expectJSONBody(body)
         }
 
         @Test
@@ -173,15 +158,6 @@ extension FilesClientLiveTests {
             try prepare(statusCode: 200, fixture: .commonEmptyObject)
 
             await #expect(throws: FilesClientError.decoding("Settings response carried no branding.")) {
-                _ = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
-            }
-        }
-
-        @Test
-        func updateBrandingSurfacesTheAdminRequiredReason() async throws {
-            try prepare(statusCode: 403, fixture: .systemSettingsErrorAdminRequired)
-
-            await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequiredForSystemSettings)) {
                 _ = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
             }
         }

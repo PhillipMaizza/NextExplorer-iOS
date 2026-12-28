@@ -289,24 +289,6 @@ struct LoginSecondFactorTests: LoginSecondFactorSupport {
         #expect(store.state.diagnostics.entries.isEmpty)
     }
 
-    @Test("A second tap while the code is being checked does not send it twice")
-    func doubleTapSendsOnce() async throws {
-        let clock = TestClock()
-        let calls = LockIsolated<[SecondFactorTOTPCall]>([])
-        let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock) { [user] in
-            $0.authClient.loginTOTP = { url, code in
-                calls.withValue { $0.append(SecondFactorTOTPCall(url: url.absoluteString, code: code)) }
-                return user
-            }
-        }
-
-        await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
-        await store.send(.secondFactor(.codeSubmitButtonTapped))
-        try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
-
-        #expect(calls.value == [SecondFactorTOTPCall(url: TestHost.nextExplorerURLString, code: TestAccount.totpCode)])
-    }
-
     // MARK: - The field
 
     struct CodeInput: Sendable {

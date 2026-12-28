@@ -193,13 +193,6 @@ struct BrowseNewItemFeatureTests {
         await store.finish()
     }
 
-    @Test("Cancelling New File leaves an open New Folder sheet alone")
-    func cancellingNewFileKeepsTheFolderSheet() async {
-        let store = TestStore(initialState: state(sheet: .newFolder)) { BrowseNewItemFeature() }
-
-        await store.send(.newFileCancelled)
-    }
-
     @Test("A second file create while one runs is ignored, and the delegate does nothing by itself")
     func oneFileCreateAtATime() async {
         var initial = state(sheet: .newFile)

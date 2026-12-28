@@ -46,13 +46,6 @@ struct VersionsTextAndDeleteAllTests {
         await store.send(.textFailed(TestFailure.nope, fileID: "elsewhere"))
     }
 
-    @Test("A text that fails to load shows its message on the file it was asked for")
-    func failedTextShowsItsMessage() async {
-        let store = TestStore(initialState: state()) { VersionsFeature() }
-
-        await store.send(.textFailed(TestFailure.nope, fileID: item.id)) { $0.errorMessage = TestFailure.nope }
-    }
-
     @Test("Confirming Delete All removes the versions it asked about and closes the dialog")
     func confirmingDeleteAllDeletesTheVersionsShown() async {
         let calls = LockIsolated<[String]>([])

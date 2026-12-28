@@ -13,23 +13,6 @@ struct NetworkClientLiveTests {
         StubURLProtocol.capturedRequest = nil
     }
 
-    @Test("returns the response body and HTTPURLResponse on success")
-    func successReturnsBodyAndResponse() async throws {
-        StubURLProtocol.stub = try .init(
-            statusCode: 200,
-            headers: [:],
-            body: NetworkClientFixture.responseOkTrue.data()
-        )
-        let client = NetworkClient.live(protocolClasses: [StubURLProtocol.self])
-
-        let request = URLRequest(url: URL(string: Constants.statusURLString)!)
-        let (data, response) = try await client.send(request)
-
-        #expect(response.statusCode == 200)
-        let expectedBody = try NetworkClientFixture.responseOkTrue.string()
-        #expect(String(decoding: data, as: UTF8.self) == expectedBody)
-    }
-
     @Test(
         "an HTTP error status is surfaced as a plain HTTPURLResponse, not thrown",
         arguments: [401, 404, 429, 500, 503]

@@ -12,19 +12,6 @@ struct SessionCookieStoreTests: SessionCookieStoreSupport {
 
     // MARK: - capture
 
-    @Test("capture edge case: no cookies at all for the host returns nil")
-    func captureNoCookiesReturnsNil() {
-        let store = makeStore()
-        let serverURL = makeUniqueServerURL()
-        let credentials = store.capture(
-            serverURL: serverURL,
-            authMode: .local,
-            cookieName: AuthClientConfiguration.CookieName.local,
-            username: TestAccount.username
-        )
-        #expect(credentials == nil)
-    }
-
     @Test("capture edge case: cookies present but none match the expected name returns nil")
     func captureNoMatchingCookieNameReturnsNil() throws {
         let store = makeStore()

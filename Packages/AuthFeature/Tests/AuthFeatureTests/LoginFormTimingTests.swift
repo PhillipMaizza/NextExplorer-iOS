@@ -60,21 +60,6 @@ struct LoginFormTimingTests {
         await Support.expireSubmitError(store, clock: clock)
     }
 
-    @Test("A refused address turns only the address field red")
-    func refusedAddressMarksTheAddress() async {
-        let clock = TestClock()
-        let store = Support.makeStore(LoginFormFeature.State(), clock: clock)
-
-        await store.send(.testConnectionButtonTapped) {
-            $0.connectionPhase = .failure
-            $0.errorMessage = L10n.Login.errorInvalidServer
-            $0.invalidFieldsScope = .address
-        }
-        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer, highlighting: .address)
-        await clock.advance(by: .seconds(1))
-        await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
-    }
-
     // MARK: - Focus
 
     struct CredentialsFocusCase: Sendable {

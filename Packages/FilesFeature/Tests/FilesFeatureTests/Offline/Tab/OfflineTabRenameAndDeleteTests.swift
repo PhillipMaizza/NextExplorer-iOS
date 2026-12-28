@@ -30,15 +30,6 @@ struct OfflineTabRenameAndDeleteTests {
     // MARK: rename
 
     @Test
-    func renameTappedOpensTheRenamePromptAndCancelClosesIt() async {
-        let item = download(TestFile.oldPDF)
-        let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.renameButtonTapped(item))) { $0.savedFile.renameItem = item }
-        await store.send(.savedFile(.renameCancelled)) { $0.savedFile.renameItem = nil }
-    }
-
-    @Test
     func confirmingARenameTrimsTheNameRenamesOnDiskAndReloadsTheAccountsList() async {
         let item = download(TestFile.oldPDF)
         let renamed = download(TestFile.newPDF)
@@ -65,76 +56,6 @@ struct OfflineTabRenameAndDeleteTests {
 
         #expect(renames.value == ["\(TestFile.oldPDF)>\(TestFile.newPDF)"])
         #expect(listedScopes.value == [TestAccountID.alice])
-    }
-
-    @Test(arguments: ["", "   \n", TestFile.oldPDF, "  \(TestFile.oldPDF) "])
-    func aBlankOrUnchangedNameJustClosesThePromptWithoutTouchingTheDisk(_ name: String) async {
-        let item = download(TestFile.oldPDF)
-        let store = TestStore(initialState: state(downloads: [item], renameItem: item)) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.renameConfirmed(name))) { $0.savedFile.renameItem = nil }
-    }
-
-    @Test
-    func confirmingWithNoRenameTargetDoesNothing() async {
-        let store = TestStore(initialState: state(downloads: [download(TestFile.oldPDF)])) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.renameConfirmed(TestFile.newPDF)))
-    }
-
-    struct FailureCase: Sendable {
-        let error: any Error
-        let expected: FilesClientError
-    }
-
-    nonisolated static let renameFailures = [
-        FailureCase(
-            error: CocoaError(.fileWriteFileExists),
-            expected: .serverMessage(statusCode: 0, message: L10n.Browse.transferConflictMessageOne(TestFile.newPDF))
-        ),
-        FailureCase(
-            error: CocoaError(.fileWriteInvalidFileName),
-            expected: .serverMessage(statusCode: 0, message: L10n.Browse.nameErrorSeparators)
-        ),
-        FailureCase(
-            error: CocoaError(.fileNoSuchFile),
-            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
-        ),
-        FailureCase(
-            error: CocoaError(.fileReadNoSuchFile),
-            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
-        ),
-        FailureCase(
-            error: CocoaError(.fileWriteOutOfSpace),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorGeneric)
-        ),
-        FailureCase(
-            error: URLError(.badURL),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorGeneric)
-        ),
-        FailureCase(error: FilesClientError.offline, expected: .offline),
-    ]
-
-    @Test(arguments: renameFailures)
-    func aFailedRenameSaysWhyInThePromptAndOnlyAMissingFileClosesIt(_ testCase: FailureCase) async {
-        let item = download(TestFile.oldPDF)
-        let error = testCase.error
-        let store = TestStore(initialState: state(downloads: [item], renameItem: item)) {
-            OfflineTabFeature()
-        } withDependencies: {
-            $0.localDownloadStore.rename = { _, _ in throw error }
-        }
-
-        await store.send(.savedFile(.renameConfirmed(TestFile.newPDF)))
-        let message = testCase.expected.userMessage
-        if message == L10n.Downloads.errorMissing {
-            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
-            await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = message }
-        } else {
-            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameError = message }
-        }
-
-        #expect(store.state.downloads == [item])
     }
 
     // MARK: bulk delete

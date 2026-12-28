@@ -23,15 +23,6 @@ struct BrowseSelectionTests {
 
     // MARK: Selecting
 
-    @Test("Toggling select mode on starts selecting")
-    func selectModeToggledEntersSelectMode() async {
-        let store = BrowseFixtures.store()
-
-        await store.send(.selectModeToggled) {
-            $0.isSelecting = true
-        }
-    }
-
     @Test("Leaving select mode clears the selection")
     func selectModeToggledExitingClearsAnyExistingSelection() async {
         let store = BrowseFixtures.store(selectingState(selected: ["a", "b"]))

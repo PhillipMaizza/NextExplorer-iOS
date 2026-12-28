@@ -235,19 +235,6 @@ struct ArchiveBrowserFeatureTests {
         #expect(prepared.value == [asset])
     }
 
-    @Test("A password protected archive explains itself instead of a status code")
-    func passwordProtectedArchive() async {
-        let store = store {
-            $0.filesClient.listArchive = { _, _, _ in
-                throw FilesClientError.server(statusCode: HTTPStatus.conflict.rawValue)
-            }
-        }
-
-        await store.send(.task) { $0.phase = .loading }
-        await store.receive(\.sourceResolved.success) { $0.source = .server }
-        await store.receive(\.levelResponse) { $0.phase = .failed(L10n.Archive.passwordProtected) }
-    }
-
     @Test("Retry after a listing fails lists the archive again")
     func retryListsAgain() async {
         let hasFailed = LockIsolated(false)

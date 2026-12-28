@@ -166,14 +166,4 @@ struct PreviewCoverFeatureTests {
         await store.send(.host(.presented(.delegate(.contentsChanged(.everything)))))
         await store.send(.host(.presented(.delegate(.listingAnswered(.ok)))))
     }
-
-    @Test("Host actions that are not delegates, a dismissal and a delegate echo change nothing here")
-    func otherActionsChangeNothing() async {
-        let store = makeStore()
-
-        await store.send(.delegate(.goToSharedTab))
-        await store.send(.host(.dismiss)) {
-            $0.host = nil
-        }
-    }
 }

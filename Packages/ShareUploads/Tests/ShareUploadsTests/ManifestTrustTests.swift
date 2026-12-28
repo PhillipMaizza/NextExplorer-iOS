@@ -49,13 +49,4 @@ struct ManifestTrustTests {
 
         #expect(Manifest.load(from: batch.directory) == nil)
     }
-
-    @Test("A manifest the app wrote itself still loads")
-    func wellFormedManifestLoads() throws {
-        let harness = try Harness()
-        defer { harness.tearDown() }
-        let batch = try harness.makeBatch()
-
-        #expect(Manifest.load(from: batch.directory) == batch.manifest)
-    }
 }

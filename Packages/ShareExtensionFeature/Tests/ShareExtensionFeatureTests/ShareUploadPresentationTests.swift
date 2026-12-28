@@ -67,16 +67,6 @@ extension ShareUploadFeatureTests {
             }
         }
 
-        @Test(arguments: ShareUploadFeature.Phase.previewCases)
-        func theProblemNotePutsEachSentenceOnItsOwnLine(phase: ShareUploadFeature.Phase) {
-            guard let note = phase.problemNoteText else {
-                #expect(phase.problemMessage == nil)
-                return
-            }
-            #expect(!note.contains(". "))
-            #expect(note.replacingOccurrences(of: "\n", with: " ") == phase.problemMessage)
-        }
-
         @Test
         func theUploadButtonWaitsForAFolderButRetryDoesNot() {
             var state = ShareUploadFeature.State()

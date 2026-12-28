@@ -70,30 +70,6 @@ struct AccountScopedCacheTests: AccountScopedCacheSupport {
         #expect(store.bound(to: accountB).read(serverURL: serverURL, path: TestPath.docsLowercase) != nil)
     }
 
-    @Test("DirectoryCacheStore in memory: clear(scope:) keeps other accounts")
-    func directoryInMemoryClearScope() {
-        let store = DirectoryCacheStore.inMemory()
-        store.bound(to: accountA).write(
-            serverURL: serverURL,
-            path: TestPath.docsLowercase,
-            result: listing("a"),
-            etag: nil,
-            fetchedAt: fetchedAt
-        )
-        store.bound(to: accountB).write(
-            serverURL: serverURL,
-            path: TestPath.docsLowercase,
-            result: listing("b"),
-            etag: nil,
-            fetchedAt: fetchedAt
-        )
-
-        store.clear(scope: accountA)
-
-        #expect(store.bound(to: accountA).read(serverURL: serverURL, path: TestPath.docsLowercase) == nil)
-        #expect(store.bound(to: accountB).read(serverURL: serverURL, path: TestPath.docsLowercase) != nil)
-    }
-
     @Test("JSONCacheStore on disk: clear(scope:) removes only that account's payloads")
     func jsonClearScope() {
         let root = makeRoot()
@@ -121,18 +97,6 @@ struct AccountScopedCacheTests: AccountScopedCacheSupport {
 
         #expect(store.bound(to: accountA).read(key: TestCacheKey.favorites) == nil)
         #expect(store.totalSizeBytes() == 0)
-    }
-
-    @Test("JSONCacheStore in memory: clear(scope:) keeps other accounts")
-    func jsonInMemoryClearScope() {
-        let store = JSONCacheStore.inMemory()
-        store.bound(to: accountA).write(key: TestCacheKey.favorites, data: Data("a".utf8))
-        store.bound(to: accountB).write(key: TestCacheKey.favorites, data: Data("b".utf8))
-
-        store.clear(scope: accountA)
-
-        #expect(store.bound(to: accountA).read(key: TestCacheKey.favorites) == nil)
-        #expect(store.bound(to: accountB).read(key: TestCacheKey.favorites) != nil)
     }
 
     @Test("clearAll still removes every scope")

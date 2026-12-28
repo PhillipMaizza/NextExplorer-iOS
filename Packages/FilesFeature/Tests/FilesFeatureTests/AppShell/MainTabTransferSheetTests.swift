@@ -77,27 +77,6 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         }
     }
 
-    @Test(arguments: [TransferQueue.uploads, .downloads])
-    func openingAQueueShowsItsPanel(queue: TransferQueue) async {
-        let store = makeStore()
-
-        await store.send(.transfers(.transferSheetPresented(queue))) { $0.transfers.transferSheet = queue }
-    }
-
-    @Test
-    func openingTheOtherQueueReplacesThePanel() async {
-        let store = makeStore(makeState { $0.transfers.transferSheet = .uploads })
-
-        await store.send(.transfers(.transferSheetPresented(.downloads))) { $0.transfers.transferSheet = .downloads }
-    }
-
-    @Test(arguments: [TransferQueue.uploads, .downloads])
-    func dismissingClosesThePanel(queue: TransferQueue) async {
-        let store = makeStore(makeState { $0.transfers.transferSheet = queue })
-
-        await store.send(.transfers(.transferSheetPresented(nil))) { $0.transfers.transferSheet = nil }
-    }
-
     private func makeQueueStore(_ state: MainTabFeature.State) -> TestStoreOf<MainTabFeature> {
         makeStore(state) {
             $0.uploadStaging.discard = { _ in }
@@ -247,14 +226,6 @@ struct MainTabTransferSheetTests: MainTabTestSupport {
         case .downloads: await store
             .send(.downloadQueue(.clearCompletedButtonTapped)) { $0.downloadQueue.jobs = [failedDownload] }
         }
-    }
-
-    @Test
-    func openingAnEmptyQueueStaysOpen() async {
-        let store = makeStore()
-
-        await store.send(.transfers(.transferSheetPresented(.downloads))) { $0.transfers.transferSheet = .downloads }
-        #expect(store.state.downloadQueue.jobs.isEmpty)
     }
 
     @Test(arguments: [TransferQueue.uploads, .downloads])

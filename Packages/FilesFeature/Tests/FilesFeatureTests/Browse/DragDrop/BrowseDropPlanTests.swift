@@ -285,20 +285,14 @@ struct BrowseDropAcceptanceTests {
         )
     }
 
-    @Test("An external drag is accepted with upload rights")
-    func anExternalDragIsAcceptedWithUploadRights() {
-        #expect(canAccept(canMove: false, canUpload: true))
-    }
-
-    @Test("An external drag is accepted with move rights alone on a non root destination")
-    func anExternalDragIsAcceptedWithMoveRightsAloneOnANonRootDestination() {
-        #expect(canAccept(canMove: true, canUpload: false))
-        #expect(!canAccept(destination: "", canMove: true, canUpload: false))
-    }
-
-    @Test("No rights means no outline")
-    func noRightsMeansNoOutline() {
-        #expect(!canAccept(canMove: false, canUpload: false))
+    @Test("An external drag needs upload rights, or move rights on a non root destination", arguments: [
+        (nil as String?, false, true, true),
+        (nil, true, false, true),
+        ("", true, false, false),
+        (nil, false, false, false),
+    ])
+    func anExternalDragNeedsRights(destination: String?, canMove: Bool, canUpload: Bool, isAccepted: Bool) {
+        #expect(canAccept(destination: destination, canMove: canMove, canUpload: canUpload) == isAccepted)
     }
 
     @Test("A file row is not a target")

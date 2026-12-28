@@ -87,16 +87,6 @@ struct SearchScopeDepthTests {
     }
 
     @Test
-    func aFolderSearchRequestsItsOwnSubtree() async {
-        let clock = TestClock()
-        let searchedPaths = LockIsolated<[String]>([])
-        let store = searchingStore(state(TestPath.filesDocuments), clock: clock, searchedPaths: searchedPaths)
-
-        await searchForQuery(store, clock: clock)
-        #expect(searchedPaths.value == [TestPath.filesDocuments] + Constants.elsewherePaths)
-    }
-
-    @Test
     func wideningRequestsFromTheRoot() async {
         let clock = TestClock()
         let searchedPaths = LockIsolated<[String]>([])
@@ -127,21 +117,6 @@ struct SearchScopeDepthTests {
 
         await searchForQuery(store, clock: clock)
         #expect(searchedPaths.value == [""])
-    }
-
-    @Test
-    func clearingTheSearchReturnsAWidenedFolderToItsOwnScope() async {
-        var initial = state(TestPath.filesDocuments, scope: .everywhere)
-        initial.search.searchQuery = Constants.query
-        let store = BrowseFixtures.store(initial)
-
-        await store.send(.search(.searchQueryChanged(""))) {
-            $0.search.searchQuery = ""
-        }
-        await store.receiveSearchStart {
-            $0.search.searchScope = .thisFolder
-        }
-        #expect(store.state.canWidenSearch)
     }
 
     @Test

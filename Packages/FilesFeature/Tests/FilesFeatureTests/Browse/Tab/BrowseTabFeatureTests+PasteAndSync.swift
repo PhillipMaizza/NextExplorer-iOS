@@ -172,18 +172,6 @@ extension BrowseTabFeatureTests {
         #expect(scenario.transferred.value == ["Docs/Misc Docs copy"])
     }
 
-    @Test("Syncing refreshes only the root when no folder is pushed")
-    func pathStackRefreshRequestedRefreshesOnlyTheRootWhenNoFolderIsPushed() async {
-        let listing = AsyncGate()
-        let store = makeStore { $0.holdFolderListings(["": listing]) }
-
-        await store.send(.pathStackRefreshRequested)
-        await store.receive(\.root.refreshButtonTapped) {
-            $0.root.phase = .loading
-        }
-        await finishRootLoad(store, listing: listing)
-    }
-
     @Test("Syncing refreshes the root and every pushed subfolder")
     func pathStackRefreshRequestedRefreshesTheRootAndEveryPushedSubfolder() async {
         let state = makeState(pushing: [SampleName.photos, "Photos/Old"])

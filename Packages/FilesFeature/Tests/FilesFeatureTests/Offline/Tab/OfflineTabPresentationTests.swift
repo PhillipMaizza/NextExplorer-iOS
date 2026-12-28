@@ -21,48 +21,11 @@ struct OfflineTabPresentationTests {
     }
 
     @Test
-    func aPreviewOpensFromARowAndClosesThroughItsBinding() async {
-        let item = download(TestFile.aPDF)
-        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
-        await store.send(.savedFile(.binding(.set(\.previewedDownload, nil)))) { $0.savedFile.previewedDownload = nil }
-    }
-
-    @Test
-    func renameAndDeleteFromThePreviewCloseItFirst() async {
-        let item = download(TestFile.aPDF)
-        var initial = OfflineTabFeature.State()
-        initial.savedFile.previewedDownload = item
-        let store = TestStore(initialState: initial) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.renameButtonTapped(item))) {
-            $0.savedFile.previewedDownload = nil
-            $0.savedFile.renameItem = item
-        }
-        await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
-        await store.send(.savedFile(.deleteButtonTapped(item))) {
-            $0.savedFile.previewedDownload = nil
-            $0.savedFile.deleteConfirmationItem = item
-        }
-    }
-
-    @Test
     func theSortSheetOpensAndClosesThroughItsBinding() async {
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
         await store.send(.sortSheetButtonTapped) { $0.isSortSheetPresented = true }
         await store.send(.binding(.set(\.isSortSheetPresented, false))) { $0.isSortSheetPresented = false }
-    }
-
-    @Test
-    func closingTheRenameSheetThroughItsBindingClearsTheItem() async {
-        let item = download(TestFile.aPDF)
-        var initial = OfflineTabFeature.State()
-        initial.savedFile.renameItem = item
-        let store = TestStore(initialState: initial) { OfflineTabFeature() }
-
-        await store.send(.savedFile(.binding(.set(\.renameItem, nil)))) { $0.savedFile.renameItem = nil }
     }
 
     @Test

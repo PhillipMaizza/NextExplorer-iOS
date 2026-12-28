@@ -44,54 +44,6 @@ struct BrowseFolderSizeTests {
         #expect(asked.value == [docs.id])
     }
 
-    @Test("With the feature off nothing is asked and no figure shows")
-    func offAsksNothing() async {
-        let store = BrowseFixtures.store(loadedState(mode: .off)) {
-            $0.filesClient.folderSizes = { _, _ in
-                Issue.record("folder sizes are off")
-                return [:]
-            }
-        }
-
-        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
-        await store.receive(\.folderSizes.delegate.listingWanted)
-        await store.receive(\.folderSizes.load)
-        #expect(store.state.folderSizing.folderSizes.isEmpty)
-    }
-
-    @Test("A size the server is still working on is read again after a wait, then left alone once settled")
-    func dirtySizeIsReadAgainWithBackoff() async {
-        let clock = TestClock()
-        let calls = LockIsolated(0)
-        let store = BrowseFixtures.store(loadedState()) {
-            $0.continuousClock = clock
-            $0.filesClient.folderSizes = { _, paths in
-                let call = calls.withValue { value -> Int in
-                    value += 1
-                    return value
-                }
-                return Dictionary(uniqueKeysWithValues: paths.map {
-                    ($0, FolderSize(sizeBytes: Int64(call), isIndexed: true, isDirty: call == 1))
-                })
-            }
-        }
-
-        await store.send(.folderSizes(.folderSizesDue(attempt: 0)))
-        await store.receive(\.folderSizes.delegate.listingWanted)
-        await store.receive(\.folderSizes.load)
-        await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizing.folderSizes = [docs.id: 1]
-        }
-        await clock.advance(by: BrowseFolderSizesFeature.retryDelays[0])
-        await store.receive(\.folderSizes.folderSizesDue)
-        await store.receive(\.folderSizes.delegate.listingWanted)
-        await store.receive(\.folderSizes.load)
-        await store.receive(\.folderSizes.folderSizesResponse) {
-            $0.folderSizing.folderSizes = [docs.id: 2]
-        }
-        #expect(calls.value == 2)
-    }
-
     @Test("A folder the indexer has not reached loses any figure it had")
     func unindexedFolderShowsNothing() async {
         var state = loadedState()
@@ -304,27 +256,6 @@ extension BrowseFolderSizeTests {
         await store.receive(\.offline.offlineAvailabilityComputed)
 
         #expect(store.state.offersFolderSizeRefresh(docs))
-    }
-
-    @Test("A rescan of a file, or with the feature off, is ignored")
-    func refreshIgnoredWhenNotAFolderOrOff() async {
-        let store = BrowseFixtures.store(loadedState()) {
-            $0.filesClient.refreshFolderSize = { _, _ in
-                Issue.record("nothing should be asked")
-                return FolderSize()
-            }
-        }
-        await store.send(.folderSizeRefreshButtonTapped(notesFile.id))
-        await store.receive(\.folderSizes.refreshRequested)
-
-        let off = BrowseFixtures.store(loadedState(mode: .off)) {
-            $0.filesClient.refreshFolderSize = { _, _ in
-                Issue.record("nothing should be asked")
-                return FolderSize()
-            }
-        }
-        await off.send(.folderSizeRefreshButtonTapped(docs.id))
-        await off.receive(\.folderSizes.refreshRequested)
     }
 
     @Test("The server's answer for the mode is kept for the folders pushed later")

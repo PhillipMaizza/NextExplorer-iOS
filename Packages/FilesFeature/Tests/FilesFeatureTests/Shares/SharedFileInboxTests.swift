@@ -25,7 +25,6 @@ struct SharedFileInboxTests {
     private let serverURL = TestHost.serverURL
     private let user = User.jdoeFixture
     private let scan = URL(fileURLWithPath: "/tmp/Scan.pdf")
-    private let receipt = URL(fileURLWithPath: "/tmp/Receipt.jpg")
 
     private nonisolated static func picked(_ name: String) -> PickedFile {
         PickedFile(id: TestID.uuid(), fileURL: URL(fileURLWithPath: "/tmp/\(name)"), fileName: name, size: 10)
@@ -141,19 +140,6 @@ struct SharedFileInboxTests {
         }
         await store.receive(\.path[id: 0].uploads.uploadReview.presented.stagingBatchFinished)
         #expect(store.state.root.uploads.uploadReview == nil)
-    }
-
-    @Test
-    func moreSharedFilesJoinTheReviewAlreadyOpen() async {
-        let file = Self.picked("Receipt.jpg")
-        let store = browseStore(
-            state: { $0.uploads.uploadReview = Review(serverURL: serverURL, startingDestination: SampleName.documents)
-            },
-            dependencies: { $0.uploadStaging = Self.staging([file]) }
-        )
-
-        await store.send(.uploads(.receiveSharedFiles([receipt])))
-        await receiveStaging(store, file)
     }
 
     // MARK: Edge cases

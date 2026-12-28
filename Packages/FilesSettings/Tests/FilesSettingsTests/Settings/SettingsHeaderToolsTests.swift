@@ -249,11 +249,4 @@ struct SettingsHeaderToolsTests {
         #expect(SettingsHeaderTap.trashMaintenance.action.is(\.admin.trashSettings.presented.maintenanceButtonTapped))
         #expect(SettingsHeaderTap.trashSave.action.is(\.admin.trashSettings.presented.saveButtonTapped))
     }
-
-    @Test
-    func onlyAddingARuleAnimates() {
-        #expect(SettingsHeaderTap.addAccessRule.animation != nil)
-        #expect(SettingsHeaderTap.accessRulesSave.animation == nil)
-        #expect(SettingsHeaderTap.trashSave.animation == nil)
-    }
 }

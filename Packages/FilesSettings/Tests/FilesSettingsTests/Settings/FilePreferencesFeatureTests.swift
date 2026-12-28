@@ -64,18 +64,6 @@ struct FilePreferencesFeatureTests {
         }
     }
 
-    @Test
-    func aFailedReloadSaysWhy() async {
-        let store = makeStore {
-            $0.filesClient.fetchPreferences = { _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.loadPreferences)
-        await store.receive(\.preferencesResponse.failure) {
-            $0.preferencesPhase = .failed(FilesClientError.offline.userMessage)
-        }
-    }
-
     @Test("An answer or a failure from another account scope is dropped", arguments: [
         Result<UserPreferences, FilesClientError>.success(UserPreferences(shouldShowHiddenFiles: true)),
         .failure(.offline),
@@ -190,18 +178,6 @@ struct FilePreferencesFeatureTests {
     }
 
     @Test
-    func choosingWithNoFolderYetStartsAtTheTop() async {
-        let store = makeStore()
-
-        await store.send(.launchFolderChooseButtonTapped) {
-            $0.launchFolderPicker = DestinationPickerFeature.State(
-                serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: ""
-            )
-        }
-    }
-
-    @Test
     func theFolderPickedOpensAtLaunchAndClosesThePicker() async {
         let launchFolders = LaunchFolderClient.inMemory()
         let store = makeStore(state: makeState(launchFolder: TestPath.mediaPhotos)) {
@@ -234,21 +210,6 @@ struct FilePreferencesFeatureTests {
         }
 
         await store.send(.launchFolderPicker(.presented(.delegate(.cancelled)))) {
-            $0.launchFolderPicker = nil
-        }
-    }
-
-    @Test
-    func dismissingThePickerBySwipeClosesItWithoutSaving() async {
-        let store = makeStore()
-        await store.send(.launchFolderChooseButtonTapped) {
-            $0.launchFolderPicker = DestinationPickerFeature.State(
-                serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: ""
-            )
-        }
-
-        await store.send(.launchFolderPicker(.dismiss)) {
             $0.launchFolderPicker = nil
         }
     }

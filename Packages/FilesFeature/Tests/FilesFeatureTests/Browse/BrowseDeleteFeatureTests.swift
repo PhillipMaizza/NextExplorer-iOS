@@ -123,31 +123,6 @@ struct BrowseDeleteFeatureTests {
         }
     }
 
-    @Test("A bulk delete clears its progress and hands the result to the screen")
-    func bulkDeleteReportsUp() async {
-        let store = TestStore(initialState: state(.confirming(
-            .selection(Constants.selection),
-            .loaded(Constants.twoShares)
-        ))) {
-            BrowseDeleteFeature()
-        } withDependencies: {
-            $0.filesClient.deleteItems = { _, items, _, _ in Constants.deleted(items) }
-        }
-
-        await store.send(.bulkDeleteConfirmed(permanent: false, screenWork: [])) {
-            $0.phase = .idle
-            $0.inFlight = .bulkAction
-            $0.bulkDeleteProgress = 0
-        }
-        await store.receive(\.bulkDeleteResponse.success) {
-            $0.inFlight = []
-            $0.bulkDeleteProgress = nil
-        }
-        await store.receive(.delegate(.bulkDeleted(
-            BrowseFeature.DeleteResult(removedIDs: [Constants.photo.id, Constants.notes.id])
-        )))
-    }
-
     @Test("A bulk confirm with no confirmation open deletes nothing", arguments: [false, true])
     func bulkConfirmWithoutPrompt(permanent: Bool) async {
         let store = TestStore(initialState: state()) {

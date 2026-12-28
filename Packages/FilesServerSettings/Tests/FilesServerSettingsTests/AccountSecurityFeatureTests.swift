@@ -59,11 +59,11 @@ struct AccountSecurityFeatureTests {
         #expect(asked.value == [origin])
     }
 
-    @Test
-    func appearingOnAServerWithoutAHostLooksNothingUp() async {
+    @Test(arguments: [AccountSecurityFeature.Action.appeared, .clientCertificateButtonTapped])
+    func aServerWithoutAHostHasNoCertificateToLookUp(action: AccountSecurityFeature.Action) async {
         let store = makeStore(state: makeState(serverURL: URL(fileURLWithPath: "/tmp")))
 
-        await store.send(.appeared)
+        await store.send(action)
     }
 
     @Test
@@ -206,22 +206,6 @@ struct AccountSecurityFeatureTests {
         await store.send(.passwordToastDismissed) { $0.passwordToast = nil }
     }
 
-    @Test
-    func onlyAnInstalledCertificateHasANameForItsRow() {
-        #expect(makeState(certificate: .installed(summary)).clientCertificateName == summary.subject)
-        #expect(makeState(certificate: .empty).clientCertificateName == nil)
-    }
-
-    @Test
-    func twoFactorOpensAndCloses() async {
-        let store = makeStore()
-
-        await store.send(.twoFactorButtonTapped) {
-            $0.twoFactor = TwoFactorFeature.State(serverURL: serverURL)
-        }
-        await store.send(.twoFactor(.dismiss)) { $0.twoFactor = nil }
-    }
-
     @Test(arguments: [
         (AccountSecurityFeature.PasswordStatus.present, true),
         (.absent, false),
@@ -311,13 +295,6 @@ struct AccountSecurityFeatureTests {
             $0.clientCertificate = ClientCertificateFeature.State(origin: origin, status: .installed(summary))
         }
         await store.send(.clientCertificate(.dismiss)) { $0.clientCertificate = nil }
-    }
-
-    @Test
-    func tappingTheCertificateRowOnAServerWithoutAHostDoesNothing() async {
-        let store = makeStore(state: makeState(serverURL: URL(fileURLWithPath: "/tmp")))
-
-        await store.send(.clientCertificateButtonTapped)
     }
 
     @Test

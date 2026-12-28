@@ -31,7 +31,6 @@ enum CoreModelsFixture: String, FixtureFile {
     // MARK: browse-result
 
     case browseResultDirectoryWithAccess = "browse-result/directory-with-access"
-    case browseResultEmptyDirectory = "browse-result/empty-directory"
     case browseResultReceivedShare = "browse-result/received-share"
 
     // MARK: cached-directory
@@ -66,7 +65,6 @@ enum CoreModelsFixture: String, FixtureFile {
 
     // MARK: file-access
 
-    case fileAccessFullGrant = "file-access/full-grant"
     case fileAccessMissingRequiredFields = "file-access/missing-required-fields"
     case fileAccessReadOnlyGrant = "file-access/read-only-grant"
     case fileAccessWithCreateFlags = "file-access/with-create-flags"
@@ -83,15 +81,12 @@ enum CoreModelsFixture: String, FixtureFile {
     case fileItemMissingRequiredFields = "file-item/missing-required-fields"
     case fileItemMissingSupportsThumbnail = "file-item/missing-supports-thumbnail"
     case fileItemSizeInvalidType = "file-item/size-invalid-type"
-    case fileItemSizeMissing = "file-item/size-missing"
-    case fileItemSizeNull = "file-item/size-null"
 
     // MARK: file-metadata
 
     case fileMetadataDirectorySummary = "file-metadata/directory-summary"
     case fileMetadataImageDimensionsOnly = "file-metadata/image-dimensions-only"
     case fileMetadataImageWithGps = "file-metadata/image-with-gps"
-    case fileMetadataPlainFile = "file-metadata/plain-file"
     case fileMetadataVideo = "file-metadata/video"
 
     // MARK: file-permissions

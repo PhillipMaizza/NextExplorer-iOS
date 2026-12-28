@@ -5,16 +5,6 @@ import TestUtils
 
 @Suite("FileItem decoding")
 struct FileItemDecodingTests {
-    @Test(
-        "null or missing size does not prevent decoding",
-        arguments: [CoreModelsFixture.fileItemSizeNull, .fileItemSizeMissing]
-    )
-    func unavailableSizeDefaultsToZero(fixture: CoreModelsFixture) throws {
-        let item = try fixture.decode(FileItem.self)
-        #expect(item.size == 0)
-        #expect(item.id == "Home/outside-link")
-    }
-
     @Test("error path: an invalid size type or a missing required field fails to decode", arguments: [
         CoreModelsFixture.fileItemSizeInvalidType,
         .fileItemMissingRequiredFields,
@@ -57,28 +47,12 @@ struct FileItemDecodingTests {
         #expect(item.isDirectory == false)
     }
 
-    @Test("edge case: id joins path and name when path is non-empty")
-    func idJoinsPathAndName() {
-        let item = FileItem(
-            name: "file.txt",
-            path: TestPath.homeDocs,
-            dateModified: MockDate.date,
-            size: 0,
-            kind: TestKind.text
-        )
-        #expect(item.id == "Home/Docs/file.txt")
-    }
-
-    @Test("edge case: id is just the name when path is empty (root level)")
-    func idIsNameAtRoot() {
-        let item = FileItem(
-            name: "Volume",
-            path: "",
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
-        #expect(item.id == "Volume")
+    @Test("the id joins path and name, and is just the name at the root", arguments: [
+        (TestPath.homeDocs, "Home/Docs/file.txt"), ("", "file.txt"),
+    ])
+    func idJoinsPathAndName(path: String, expected: String) {
+        let item = FileItem(name: "file.txt", path: path, dateModified: MockDate.date, size: 0, kind: TestKind.text)
+        #expect(item.id == expected)
     }
 
     @Test(
@@ -208,11 +182,11 @@ struct FileItemDecodingTests {
     }
 
     @Test(
-        "happy path: previewable kinds (native and VLC media, downloadable, plain text, browsable archives) are never flagged unsupported",
+        "happy path: previewable kinds (native and VLC media, downloadable, plain text, browsable archives) and folders are never flagged unsupported",
         arguments: [
             TestKind.video, TestKind.mp3, TestKind.mkv, TestKind.webm, TestKind.avi, TestKind.ogg, TestKind.wma,
             TestKind.photo, TestKind.nef, TestKind.pdf, TestKind.doc, TestKind.word, TestKind.text,
-            TestKind.markdown, TestKind.archive, TestKind.rar,
+            TestKind.markdown, TestKind.archive, TestKind.rar, FileItem.directoryKind,
         ]
     )
     func supportedKindsAreNotUnsupportedForPreview(kind: String) {
@@ -230,20 +204,6 @@ struct FileItemDecodingTests {
     func unsupportedKindsAreFlaggedUnsupportedForPreview(kind: String) {
         let item = FileItem(name: "file.\(kind)", path: "", dateModified: MockDate.date, size: 0, kind: kind)
         #expect(item.isUnsupportedForPreview)
-    }
-
-    @Test(
-        "edge case: directories are never unsupported (they're not previewed at all, but the flag shouldn't claim they are)"
-    )
-    func directoryIsNotUnsupportedForPreview() {
-        let item = FileItem(
-            name: SampleName.documents,
-            path: "",
-            dateModified: MockDate.date,
-            size: 0,
-            kind: FileItem.directoryKind
-        )
-        #expect(!item.isUnsupportedForPreview)
     }
 
     @Test(

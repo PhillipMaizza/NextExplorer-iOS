@@ -113,16 +113,6 @@ struct OfflineTabPinnedFileTests {
         await store.receive(.delegate(.tab(.goToSharedTab)))
     }
 
-    @Test("The preview knows its file is pinned, so it offers Remove from Offline")
-    func thePreviewKnowsItsFileIsPinned() async {
-        let store = makeStore()
-        await openPhoto(store)
-
-        #expect(store.state.previewCover.host?.offline.offlinePinnedItemIDs == [keptPhoto.id])
-        #expect(store.state.previewCover.host?.offline.offlineItemIDs == [keptPhoto.id])
-        #expect(store.state.previewCover.host?.access == nil, "Offered even before any folder access is known")
-    }
-
     @Test("Remove from Offline in the preview asks first, then unpins and returns to the tab")
     func removingFromOfflineClosesThePreview() async {
         let store = makeStore()

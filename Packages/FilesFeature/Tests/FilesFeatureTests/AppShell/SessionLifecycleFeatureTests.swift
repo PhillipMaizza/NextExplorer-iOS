@@ -31,13 +31,6 @@ struct SessionLifecycleFeatureTests {
         }
     }
 
-    @Test("The first activation only records its time")
-    func firstActivationOnlyRecordsTheTime() async {
-        let store = makeStore()
-
-        await store.send(.sceneBecameActive) { $0.lastActiveSync = MockDate.date }
-    }
-
     @Test("An activation after the pause reports it and moves the recorded time")
     func laterActivationReportsAndMovesTheTime() async {
         let now = LockIsolated(MockDate.date)

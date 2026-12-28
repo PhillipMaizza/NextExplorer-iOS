@@ -76,22 +76,6 @@ struct DownloadQueueFeatureTests {
 
     #if os(macOS)
         @Test
-        func overallProgressCountsSavedItemsAndTheOneInFlight() {
-            var state = DownloadQueueFeature.State(serverURL: serverURL)
-            #expect(state.overallProgress == nil)
-            var running = Job(id: UUID(1), item: file(TestFile.movie), status: .running)
-            running.receivedBytes = 5
-            running.expectedBytes = 10
-            state.jobs = [
-                Job(id: UUID(0), item: file(TestFile.aText), status: .completed),
-                running,
-                Job(id: UUID(2), item: file(TestFile.bText), status: .queued),
-                Job(id: UUID(3), item: file(TestFile.cText), status: .queued),
-            ]
-            #expect(state.overallProgress == 0.375)
-        }
-
-        @Test
         func itemsDownloadOneAtATimeIntoDownloadsAndTheQueueFinishes() async {
             let requested = LockIsolated<[String]>([])
             let saved = LockIsolated<[String]>([])

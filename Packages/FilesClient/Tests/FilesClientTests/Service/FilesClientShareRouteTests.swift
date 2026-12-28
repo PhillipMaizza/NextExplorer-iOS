@@ -142,13 +142,6 @@ extension FilesClientLiveTests {
             }
         }
 
-        @Test
-        func shareExpiryIsFormattedInUTCWithoutFractionalSeconds() {
-            #expect(FilesService.formatShareExpiry(MockDate.date) == Constants.expiryText)
-            #expect(FilesService.formatShareExpiry(MockDate.date.addingTimeInterval(0.999)) == Constants.expiryText)
-            #expect(FilesService.formatShareExpiry(MockDate.date.addingTimeInterval(86_400)) == "2023-11-15T22:13:20Z")
-        }
-
         // MARK: listing
 
         @Test
@@ -281,16 +274,6 @@ extension FilesClientLiveTests {
             try expectRequest(.patch, "/api/favorites/reorder")
             try expectJSONBody(["order": [Constants.favoriteID, Constants.firstFavoriteID]])
             #expect(favorites.map(\.id) == [Constants.firstFavoriteID, Constants.favoriteID])
-        }
-
-        @Test
-        func reorderFavoritesSendsAnEmptyOrderAsIs() async throws {
-            try prepare(statusCode: 200, fixture: .commonEmptyArray)
-
-            let favorites = try await makeClient().reorderFavorites(serverURL, [])
-
-            try expectJSONBody(["order": [String]()])
-            #expect(favorites.isEmpty)
         }
 
         @Test

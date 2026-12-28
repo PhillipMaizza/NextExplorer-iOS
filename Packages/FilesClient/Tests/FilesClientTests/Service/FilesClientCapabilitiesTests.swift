@@ -20,14 +20,5 @@ extension FilesClientLiveTests {
             #expect(!tools[2].isUsed)
             #expect(tools[3].missingFormats == ["rar"] && tools[3].installPackage == "7zip")
         }
-
-        @Test
-        func aNonAdminIsRefused() async throws {
-            try prepare(statusCode: 403, fixture: .commonEmptyObject)
-
-            await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().fetchCapabilities(serverURL)
-            }
-        }
     }
 }

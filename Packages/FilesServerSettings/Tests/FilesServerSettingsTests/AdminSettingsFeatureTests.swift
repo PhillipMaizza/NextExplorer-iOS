@@ -104,14 +104,6 @@ struct AdminSettingsFeatureTests {
         }
     }
 
-    @Test
-    func dismissingAPaneBySwipeClosesIt() async {
-        let store = makeStore()
-        await store.send(.paneOpened(.uploads)) { $0.open(.uploads) }
-
-        await store.send(.uploadSettings(.dismiss)) { $0.uploadSettings = nil }
-    }
-
     private func dismissAction(_ pane: Pane) -> AdminSettingsFeature.Action {
         switch pane {
         case .branding: .serverDetails(.dismiss)

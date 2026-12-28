@@ -74,22 +74,6 @@ struct FavoritesInspectorSharingTests: FavoritesTestSupport {
     }
 
     @Test
-    func aFailedLoadLeavesNoLinks() async {
-        var state = inspecting()
-        state.inspector.sharedLinks = [link(id: "1", path: SampleName.documents)]
-        let store = TestStore(initialState: state) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.filesClient.mySharedLinks = { _ in throw FilesClientError.offline }
-        }
-
-        await store.send(.sharedLinksRequested)
-        await store.receive(\.inspector.sharedLinksRequested)
-        await store.receive(\.inspector.sharedLinksLoaded) { $0.inspector.sharedLinks = nil }
-        #expect(store.state.infoSharedLinks == nil)
-    }
-
-    @Test
     func theInspectorIsOnlyShownWhileNoFolderIsPushedOverIt() {
         var state = inspecting()
         #expect(state.isInspectorShown)

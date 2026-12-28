@@ -76,21 +76,6 @@ struct BrowseSearchFilterTests {
         #expect(store.state.displayedSearchResults?.count == 3)
     }
 
-    @Test("Clearing the search query also clears the type filter")
-    func clearingTheSearchQueryAlsoClearsTheTypeFilter() async {
-        var state = searchingState([image, document])
-        state.search.selectedSearchCategories = [.image]
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.search(.searchQueryChanged(""))) {
-            $0.search.searchQuery = ""
-        }
-        await store.receiveSearchStart {
-            $0.search.searchResults = nil
-            $0.search.selectedSearchCategories = []
-        }
-    }
-
     @Test("The instant pre-fill keeps a selected category the current folder lacks, and so does the server answer")
     func theInstantPreFillDoesNotDropASelectedCategoryTheCurrentFolderLacks() async {
         // The prefill only sees the current folder, so pruning the selection against it would

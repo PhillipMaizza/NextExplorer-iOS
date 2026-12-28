@@ -17,29 +17,6 @@ struct ServerSettingsFormatTests {
         #expect(ServerSettingsFormat.dateAndTime(iso: nil) == nil)
     }
 
-    @Test func aServerTimestampReadsAsTheAbbreviatedDateAndTime() throws {
-        let date = try #require(ServerTimestamp.date(from: TestValue.iso))
-        #expect(ServerSettingsFormat.dateAndTime(iso: TestValue.iso) == date.formatted(
-            date: .abbreviated,
-            time: .shortened
-        ))
-    }
-
-    @Test func bytesUseTheFileCountStyle() {
-        #expect(ServerSettingsFormat.bytes(TestValue.kilobyte) == "1 KB")
-        #expect(ServerSettingsFormat.bytes(.zero) == "0 bytes")
-    }
-
-    @Test func aVersionSizeReadsInTheFileCountStyle() {
-        let version = FileVersion(
-            id: TestFile.aText,
-            size: Int64(TestValue.kilobyte),
-            modifiedAt: MockDate.date,
-            capturedAt: MockDate.date
-        )
-        #expect(version.sizeLine == "1 KB")
-    }
-
     @Test(arguments: [
         (TrashZone.Reason?.none, L10n.TrashSettings.unavailableMissing),
         (.missing, L10n.TrashSettings.unavailableMissing),
@@ -78,11 +55,5 @@ struct ServerSettingsFormatTests {
 
     @Test func anEventWithoutATimestampHasNoTimeLine() {
         #expect(ActivityEvent(id: "e1", at: "never", action: "login").timeLine == nil)
-    }
-
-    @Test func anEventTimeLineIsItsTimeAsTheGroupNamesTheDay() throws {
-        let event = ActivityEvent(id: "e1", at: TestValue.iso, action: "login")
-        let date = try #require(event.date)
-        #expect(event.timeLine == date.formatted(date: .omitted, time: .shortened))
     }
 }

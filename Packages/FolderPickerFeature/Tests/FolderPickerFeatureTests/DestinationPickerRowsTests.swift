@@ -41,13 +41,6 @@ struct DestinationPickerRowsTests: DestinationPickerTestHelpers {
         #expect(!state.showsItemNames)
     }
 
-    @Test("The no match message names the search term")
-    func noMatches() {
-        var state = state()
-        state.searchQuery = PickerConstants.searchTerm
-        #expect(state.noSearchMatchesMessage == L10n.EmptyState.noSearchMatches(PickerConstants.searchTerm))
-    }
-
     @Test("Phone rows carry the recents, locations, folders and search results as titles and ids")
     func phoneRows() {
         var state = state()

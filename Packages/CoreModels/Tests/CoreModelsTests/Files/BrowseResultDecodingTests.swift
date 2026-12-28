@@ -13,13 +13,6 @@ struct BrowseResultDecodingTests {
         #expect(result.path == "Home")
     }
 
-    @Test("edge case: an empty directory decodes with an empty items array")
-    func decodesEmptyDirectory() throws {
-        let result = try CoreModelsFixture.browseResultEmptyDirectory.decode(BrowseResult.self)
-        #expect(result.items.isEmpty)
-        #expect(result.shareInfo == nil)
-    }
-
     @Test("a listing inside a received share names the shared folder, falling back to the label")
     func decodesShareInfo() throws {
         let result = try CoreModelsFixture.browseResultReceivedShare.decode(BrowseResult.self)

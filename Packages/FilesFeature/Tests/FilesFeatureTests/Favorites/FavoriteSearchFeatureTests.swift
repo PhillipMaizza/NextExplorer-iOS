@@ -281,25 +281,4 @@ struct FavoriteSearchFeatureTests: FavoritesTestSupport {
         let empty = self.store(cleared)
         await empty.send(.computeSearchOnDevice) { $0.searchOnDeviceIDs = [] }
     }
-
-    @Test("A computed set of on device ids replaces the old one")
-    func onDeviceComputedReplaces() async {
-        let store = store(state(results: [hit], phase: .loaded))
-        await store.send(.searchOnDeviceComputed([hit.id])) { $0.searchOnDeviceIDs = [hit.id] }
-        await store.send(.searchOnDeviceComputed([])) { $0.searchOnDeviceIDs = [] }
-    }
-
-    @Test("New favorite paths are kept for the next search and start none")
-    func favoritesChangedKeepsThePaths() async {
-        let store = store(state(results: [hit], phase: .loaded))
-        await store.send(.favoritesChanged([TestFolder.docs, TestFolder.bills])) {
-            $0.favoritePaths = [TestFolder.docs, TestFolder.bills]
-        }
-    }
-
-    @Test("The delegate needs no handling in the child")
-    func delegateIsInert() async {
-        let store = store(state())
-        await store.send(.delegate(.failed("x")))
-    }
 }

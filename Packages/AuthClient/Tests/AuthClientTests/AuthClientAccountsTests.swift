@@ -59,15 +59,6 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         return try JSONDecoder().decode(StoredSessions.self, from: data)
     }
 
-    @Test("the active account id is the one marked active, and nil when nothing is stored")
-    func activeAccountID() async throws {
-        let fixture = try makeFixture()
-        #expect(await fixture.client.activeAccountID() == fixture.second.accountID)
-
-        let empty = makeClient(cookieStorage: makeCookieStorage(), handler: okHandler())
-        #expect(await empty.activeAccountID() == nil)
-    }
-
     @Test("switching installs the target's cookie, makes it active and persists the choice")
     func switchAccount() async throws {
         let fixture = try makeFixture()

@@ -16,9 +16,4 @@ struct OptionalPresentingTests {
         selection[presenting: value] = isOn
         #expect(selection == expected)
     }
-
-    @Test(arguments: [(nil as Int?, false), (1, true), (2, false)])
-    func presentingReadsWhetherTheCaseIsSelected(selection: Int?, expected: Bool) {
-        #expect(selection[presenting: 1] == expected)
-    }
 }

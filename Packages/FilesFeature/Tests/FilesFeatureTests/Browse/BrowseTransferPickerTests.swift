@@ -95,16 +95,4 @@ struct BrowseTransferPickerTests {
     func retryWithoutPending() async {
         await BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs)).send(.retryTransferButtonTapped)
     }
-
-    @Test("Swiping the picker away dismisses it and transfers nothing")
-    func pickerDismissed() async {
-        var initial = state()
-        initial.destinationPicker = DestinationPickerFeature.State(
-            serverURL: BrowseTestSupport.serverURL,
-            items: [Constants.incoming]
-        )
-        let store = store(initial)
-
-        await store.send(.destinationPicker(.dismiss)) { $0.destinationPicker = nil }
-    }
 }

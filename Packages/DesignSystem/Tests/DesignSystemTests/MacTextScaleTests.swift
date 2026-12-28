@@ -25,12 +25,5 @@
         func nativeControlsFollowTheScale(scale: CGFloat, expected: ControlSize) {
             #expect(TextScale.controlSize(scale) == expected)
         }
-
-        @Test("control heights grow with the text and keep their order")
-        func controlHeightsScale() {
-            let heights = ControlHeight.allCases.map(\.points)
-            #expect(heights == heights.sorted())
-            #expect(ControlHeight.regular.points(scale: 1.4) == ControlHeight.regular.points * 1.4)
-        }
     }
 #endif

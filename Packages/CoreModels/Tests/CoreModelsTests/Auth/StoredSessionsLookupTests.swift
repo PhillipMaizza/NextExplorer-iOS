@@ -55,11 +55,4 @@ struct StoredSessionsLookupTests {
         #expect(cookie.expiresDate == nil)
         #expect(cookie.isSessionOnly)
     }
-
-    @Test("a session scoped cookie has no expiry after reconstruction")
-    func cookieWithoutExpiryIsSessionOnly() throws {
-        let cookie = try #require(credentials(host: TestHost.server, username: nil).httpCookie)
-        #expect(cookie.expiresDate == nil)
-        #expect(cookie.isSessionOnly)
-    }
 }

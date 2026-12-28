@@ -71,13 +71,6 @@ struct PreviewCacheStoreTests {
     // MARK: Edge cases
 
     @Test
-    func sizeIsZeroWhenTheCacheDirectoryDoesNotExist() {
-        try? FileManager.default.removeItem(at: cacheDirectory)
-
-        #expect(store.size(TestAccountID.alice) == 0)
-    }
-
-    @Test
     func clearIsANoOpWhenTheCacheDirectoryDoesNotExist() throws {
         try? FileManager.default.removeItem(at: cacheDirectory)
 

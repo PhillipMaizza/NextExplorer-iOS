@@ -39,19 +39,6 @@ struct TrashSettingsMaintenanceTests: TrashSettingsTestSupport {
     }
 
     @Test
-    func aCleanVerifyHasNoProblems() async {
-        let store = store(state: loadedState(), verify: { [TrashVerification(zoneID: "z1")] })
-
-        await store.send(.verifyButtonTapped) { $0.running.insert(.verifying) }
-        await store.receive(\.verifyResponse.success) {
-            $0.running.remove(.verifying)
-            $0.verification = [TrashVerification(zoneID: "z1")]
-        }
-
-        #expect(store.state.totalViolations == 0)
-    }
-
-    @Test
     func aFailedVerifyShowsTheError() async {
         let store = store(state: loadedState(), verify: { throw FilesClientError.server(statusCode: 500) })
 

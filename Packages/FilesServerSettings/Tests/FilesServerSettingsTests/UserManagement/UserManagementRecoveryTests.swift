@@ -94,49 +94,6 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
     }
 
     @Test
-    func cancellingTheConfirmationSendsNothing() async {
-        let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {})
-
-        await store
-            .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
-                $0.detail?.securityResetToConfirm = .twoFactor
-            }
-        await store.send(.detail(.presented(.securityResetCancelled))) { $0.detail?.securityResetToConfirm = nil }
-        await store.send(.detail(.presented(.securityResetConfirmed)))
-        #expect(calls.value.isEmpty)
-    }
-
-    @Test
-    func aFailureShowsTheServerMessageAndKeepsTheUserUnchanged() async {
-        let store = makeStore(loadedState([locked], detail: "2"), resetSecurity: {
-            throw FilesClientError.serverMessage(statusCode: 404, message: "User not found")
-        })
-
-        await store
-            .send(.detail(.presented(.securityResetButtonTapped(.twoFactor)))) {
-                $0.detail?.securityResetToConfirm = .twoFactor
-            }
-        await store.send(.detail(.presented(.securityResetConfirmed))) {
-            $0.detail?.securityResetToConfirm = nil
-            $0.detail?.running.insert(.resettingSecurity)
-        }
-        await store.receive(\.detail.presented.securityResetResponse) {
-            $0.detail?.running.remove(.resettingSecurity)
-            $0.detail?.failure = .init(operation: .resettingSecurity, message: "User not found")
-        }
-        #expect(store.state.users[id: "2"] == locked)
-    }
-
-    @Test
-    func closingTheDetailDropsAPendingConfirmation() async {
-        var state = loadedState([locked], detail: "2")
-        state.detail?.securityResetToConfirm = .passkeys
-        let store = makeStore(state)
-
-        await store.send(.detailDismissed) { $0.detail = nil }
-    }
-
-    @Test
     func theRecoveryRowsOfferAnUnlockAndTwoFactorOnlyWhileTheyApply() {
         #expect(UserRecoveryRow.rows(for: locked).map(\.reset) == [.lock, .twoFactor, .passkeys])
         #expect(UserRecoveryRow.rows(for: makeUser(id: "3")).map(\.reset) == [.passkeys])

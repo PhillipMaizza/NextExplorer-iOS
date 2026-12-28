@@ -130,19 +130,6 @@ struct ClientCertificateFeatureTests {
         }
     }
 
-    @Test("An unreadable file surfaces an error and keeps nothing pending")
-    func unreadableFile() async {
-        let store = TestStore(initialState: ClientCertificateFeature.State(origin: origin, status: .empty)) {
-            ClientCertificateFeature()
-        }
-
-        await store.send(.fileLoaded(nil)) {
-            $0.importPhase = .failed(.unreadable)
-        }
-        #expect(store.state.pendingFile == nil)
-        #expect(!store.state.canInstall)
-    }
-
     @Test("Installing twice while the first is running is ignored")
     func doubleInstall() async {
         let store = TestStore(

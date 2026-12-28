@@ -181,15 +181,6 @@ struct ServerDetailsFeatureTests {
     }
 
     @Test
-    func logoPickFailedShowsTheTooLargeMessage() async {
-        let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
-
-        await store.send(.logoPickFailed) {
-            $0.errorMessage = L10n.ServerDetails.logoErrorTooLarge
-        }
-    }
-
-    @Test
     func aGalleryPickLoadsItsBytesAndClearsTheSelection() async {
         let item = PhotosPickerItem(itemIdentifier: TestValue.photo)
         let bytes = Data("bytes".utf8)

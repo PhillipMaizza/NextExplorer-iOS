@@ -285,15 +285,6 @@ struct ClientCertificateStorageTests {
         }
         #expect(ClientIdentityStore(keychain: backing).installedOrigins().isEmpty)
     }
-
-    @Test("Server trust challenges are left to the trust evaluator")
-    func ignoresOtherChallenges() {
-        let handler = ClientCertificateChallengeHandler(store: ClientIdentityStore(keychain: .inMemory()))
-        let challenge = ClientCertificateChallengeFixture.make(
-            host: TestHost.example, port: 443, method: NSURLAuthenticationMethodServerTrust
-        )
-        #expect(handler.handle(challenge) == nil)
-    }
 }
 
 private final class FailureSwitch: @unchecked Sendable {

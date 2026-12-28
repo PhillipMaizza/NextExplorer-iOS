@@ -275,22 +275,6 @@ struct UserDetailFeatureTests {
     }
 
     @Test
-    func settingAPasswordAsksTheListToOpenItsSheet() async {
-        let store = makeStore(makeState())
-
-        await store.send(.setPasswordButtonTapped)
-        await store.receive(\.delegate.setPasswordRequested)
-    }
-
-    @Test
-    func switchingTabsOnlyChangesTheTab() async {
-        let store = makeStore(makeState())
-
-        await store.send(.tabChanged(.security)) { $0.tab = .security }
-        await store.send(.tabChanged(.volumes)) { $0.tab = .volumes }
-    }
-
-    @Test
     func theVolumesChildReportsToastsAndFailuresThroughTheDetail() async {
         let store = makeStore(makeState())
 

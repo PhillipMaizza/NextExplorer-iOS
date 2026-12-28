@@ -126,22 +126,6 @@ struct MainTabShellTests: MainTabTestSupport {
         #expect(!store.state.showsDownloadActivity)
     }
 
-    @Test("A run that is not downloading shows no offline activity", arguments: [
-        OfflineDownloadProgress.Phase.idle, .completed, .waitingForNetwork,
-    ])
-    func quietPhasesShowNoActivity(phase: OfflineDownloadProgress.Phase) {
-        let state = makeState {
-            $0.$offlineProgress.withLock { $0.phase = phase }
-        }
-        #expect(!state.showsDownloadActivity)
-    }
-
-    @Test("A failed run shows the activity without waiting")
-    func failedRunShowsActivity() {
-        let state = makeState { $0.$offlineProgress.withLock { $0.phase = .failed(TestFailure.lostConnection) } }
-        #expect(state.showsDownloadActivity)
-    }
-
     #if os(macOS)
         @Test("A drained upload queue posts one notification naming what it finished")
         func drainedUploadsNotify() async {

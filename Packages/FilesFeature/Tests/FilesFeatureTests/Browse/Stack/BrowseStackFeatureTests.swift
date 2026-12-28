@@ -190,14 +190,6 @@ struct BrowseStackFeatureTests {
         await store.receive(\.path[id: 0].offline.offlineAvailabilityComputed)
     }
 
-    @Test("Refreshing everything asks every screen on the stack to refresh")
-    func refreshingEverything() async {
-        let store = listingStore()
-
-        await store.send(.refreshAllRequested)
-        await receiveRefreshOfTheOnlyScreen(store)
-    }
-
     @Test("Refreshing one folder asks the screens showing it")
     func refreshingTheScreensShowingAFolder() async {
         let store = listingStore()

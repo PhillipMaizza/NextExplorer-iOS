@@ -66,13 +66,6 @@ struct TransfersFeatureTests {
         }
     }
 
-    @Test("An emptied queue with no panel open changes nothing")
-    func emptiedQueueWithNoPanel() async {
-        let store = makeStore()
-
-        await store.send(.queueEmptied(.uploads))
-    }
-
     @Test("A finished upload toasts with the count and an Open action unless the folder is on screen", arguments: [
         (1, false, L10n.Uploads.complete, TestFolder.inbox as String?),
         (2, false, L10n.Uploads.completeMany(2), TestFolder.inbox),

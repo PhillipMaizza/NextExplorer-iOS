@@ -201,38 +201,6 @@ struct BrowseOfficeEditorTests {
         await store.receive(.delegate(.previewClosed))
     }
 
-    @Test("A Favorites preview stays up until the editor has closed")
-    func hostWaitsForEditorClose() async {
-        let serverURL = BrowseTestSupport.serverURL
-        var host = BrowseFeature.State.previewHost(for: letter, serverURL: serverURL, folderTitle: SampleName.documents)
-        host.preview.previewItem = letter
-        host.officeEditor = OfficeEditorFeature.State(item: letter, serverURL: serverURL)
-        var initial = FavoritesFeature.State(serverURL: serverURL)
-        initial.previewCover.host = host
-        let store = TestStore(initialState: initial) {
-            FavoritesFeature()
-        } withDependencies: {
-            $0.date = .constant(MockDate.date)
-        }
-
-        await store.send(.previewCover(.host(.presented(.previewDismissed))))
-        await store.receive(.previewCover(.host(.presented(.preview(.chromeReset)))))
-        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.closeButtonTapped)))))) {
-            $0.previewCover.host?.officeEditor?.isClosing = true
-        }
-        await store.receive(.previewCover(.host(.presented(.officeEditor(.presented(.delegate(.closed)))))))
-        await store.receive(.previewCover(.host(.presented(.previewDismissed)))) {
-            $0.previewCover.host?.officeEditor = nil
-        }
-        await store.receive(.previewCover(.host(.presented(.preview(.dismissed))))) {
-            $0.previewCover.host?.preview.previewItem = nil
-        }
-        await store.receive(.previewCover(.host(.presented(.preview(.delegate(.closed))))))
-        await store.receive(.previewCover(.host(.presented(.delegate(.previewClosed))))) {
-            $0.previewCover.host = nil
-        }
-    }
-
     @Test("Offline, the editor steps aside for the preview")
     func offlineFallsBackToPreview() async {
         let downloaded = downloaded

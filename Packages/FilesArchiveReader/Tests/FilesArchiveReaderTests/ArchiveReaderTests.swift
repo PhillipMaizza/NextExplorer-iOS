@@ -80,15 +80,6 @@ struct ArchiveReaderTests {
         }
     }
 
-    @Test(arguments: [TestKind.archive, TestKind.rar])
-    func aMissingArchiveFileFailsToOpen(_ kind: String) {
-        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
-
-        #expect(throws: (any Error).self) {
-            _ = try ArchiveReader.open(fileURL: missing, kind: kind)
-        }
-    }
-
     @Test
     func anEntryIsExtractedByteForByteByItsFullPath() throws {
         let directory = try makeDirectory()

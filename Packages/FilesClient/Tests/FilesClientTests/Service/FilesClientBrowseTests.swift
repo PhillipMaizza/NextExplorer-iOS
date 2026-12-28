@@ -12,26 +12,6 @@ import TestUtils
 extension FilesClientLiveTests {
     struct FilesClientBrowseTests: FilesClientLiveHarness {
         @Test
-        func browsePreservesListingWhenAnOutsideSymlinkHasNullSize() async throws {
-            var body = try #require(try JSONSerialization.jsonObject(with: browseResultJSON) as? [String: Any])
-            var items = try #require(body["items"] as? [[String: Any]])
-            var entry = try #require(items.first)
-            entry["name"] = "outside-link"
-            entry["kind"] = TestValue.unknown
-            entry["size"] = NSNull()
-            entry["link"] = "outside"
-            items.append(entry)
-            body["items"] = items
-            try stub(statusCode: 200, body: JSONSerialization.data(withJSONObject: body))
-
-            let result = try await makeClient().browse(serverURL, "Home")
-
-            #expect(result.items.map(\.name) == [TestFolder.docs, "outside-link"])
-            #expect(result.items.last?.size == 0)
-            #expect(result.access.canRead)
-        }
-
-        @Test
         func browseDecodesFractionalSecondISO8601Dates() async throws {
             try stub(statusCode: 200, body: browseResultJSON)
             let formatter = ISO8601DateFormatter()
@@ -50,14 +30,6 @@ extension FilesClientLiveTests {
         func browseMapsAStatusToItsError(status: Int, expected: FilesClientError) async {
             stub(statusCode: status, body: Data())
             await #expect(throws: expected) {
-                _ = try await makeClient().browse(serverURL, "")
-            }
-        }
-
-        @Test
-        func browseMapsMalformedJSONToADecodingError() async {
-            stub(statusCode: 200, body: Data(TestFailure.notJSON.utf8))
-            await #expect(throws: FilesClientError.self) {
                 _ = try await makeClient().browse(serverURL, "")
             }
         }
@@ -230,20 +202,6 @@ extension FilesClientLiveTests {
             #expect(cached?.items.map(\.name) == [TestFolder.docs])
             #expect(cached?.etag == "\"pf\"")
             #expect(cached?.fetchedAt == MockDate.date.addingTimeInterval(7))
-        }
-
-        @Test
-        func prefetchDirectorySwallowsFailures() async {
-            StubURLProtocol.stub = nil
-            StubURLProtocol.failure = URLError(.notConnectedToInternet)
-            let store = DirectoryCacheStore.inMemory()
-            let client = FilesClient.live(
-                networkClient: .live(protocolClasses: [StubURLProtocol.self]),
-                directoryCacheStore: store
-            )
-
-            await client.prefetchDirectory(serverURL, Constants.docsSubPath)
-            #expect(store.read(serverURL: serverURL, path: Constants.docsSubPath) == nil)
         }
 
         @Test

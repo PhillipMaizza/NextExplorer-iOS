@@ -97,12 +97,4 @@ struct LoginFormBindingTests {
         await store.send(.diagnosticsButtonTapped) { $0.presented = .diagnostics }
         await store.send(.binding(.set(\.presented, nil))) { $0.presented = nil }
     }
-
-    @Test("The scheme menu opens and closes through the same presented binding")
-    func schemeMenuOpensAndCloses() async {
-        let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
-
-        await store.send(.binding(.set(\.presented, .schemeMenu))) { $0.presented = .schemeMenu }
-        await store.send(.binding(.set(\.presented, nil))) { $0.presented = nil }
-    }
 }

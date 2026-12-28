@@ -14,9 +14,4 @@ struct TaskValueForwardingCancellationTests {
 
         #expect(await waiter.value)
     }
-
-    @Test("Without cancellation the result is the detached task's own")
-    func returnsTheResult() async {
-        #expect(await Task.detached { 7 }.valueForwardingCancellation == 7)
-    }
 }

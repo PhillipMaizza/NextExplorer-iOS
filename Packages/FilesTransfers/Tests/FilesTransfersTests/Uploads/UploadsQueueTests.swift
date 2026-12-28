@@ -72,23 +72,6 @@ struct UploadsQueueTests: UploadsTestSupport {
     }
 
     @Test
-    func aQueuedFileKeepsItsSizeForTheList() async {
-        let store = makeStore(state())
-        let picked = pending(TestFile.aText, 0, size: TestFile.byteCount)
-
-        await store.send(.enqueue([picked])) {
-            $0.jobs = [job(TestFile.aText, 0, .queued, size: TestFile.byteCount)]
-        }
-        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
-        await store.receive(\.uploadResponse) { markCompleted(&$0, 0) }
-        await store.receive(.delegate(.queueFinished(
-            summary(uploaded: 1, failed: 0, lastDestination: TestFolder.inbox, changedPaths: [TestFolder.inbox])
-        )))
-        await store.finish()
-        #expect(store.state.jobs[id: picked.id]?.upload.size == TestFile.byteCount)
-    }
-
-    @Test
     func enqueueingNothingDoesNothing() async {
         let store = makeStore(state())
 

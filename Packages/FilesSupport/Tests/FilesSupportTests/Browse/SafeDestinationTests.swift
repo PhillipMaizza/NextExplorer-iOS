@@ -13,16 +13,10 @@ struct SafeDestinationTests {
     private let base = FileManager.default.temporaryDirectory
         .appendingPathComponent(Constants.baseName, isDirectory: true)
 
-    @Test("a plain relative name resolves inside the base directory")
-    func plainNameStaysInside() throws {
-        let resolved = try #require(SafeDestination.within(base, "style.css"))
-        #expect(resolved.path == base.standardizedFileURL.appendingPathComponent("style.css").path)
-    }
-
-    @Test("a nested relative path resolves inside the base directory")
-    func nestedPathStaysInside() throws {
-        let resolved = try #require(SafeDestination.within(base, "assets/js/app.js"))
-        #expect(resolved.path.hasPrefix(base.standardizedFileURL.path + "/"))
+    @Test("a relative path resolves inside the base directory", arguments: ["style.css", "assets/js/app.js"])
+    func relativePathStaysInside(path: String) throws {
+        let resolved = try #require(SafeDestination.within(base, path))
+        #expect(resolved.path == base.standardizedFileURL.appendingPathComponent(path).path)
     }
 
     @Test("a parent-directory traversal is rejected, also into a sibling sharing the base name", arguments: [

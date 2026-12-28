@@ -39,52 +39,23 @@ struct SeededThumbnailTests {
         return store
     }
 
-    @Test("A recent file with a seed shows it, downsampled")
-    func aRecentFileShowsItsSeed() async throws {
-        let lookups = LockIsolated(0)
+    @Test("A recent file shows its seed if it has one, and one too old to have a seed skips the lookup", arguments: [
+        (hasSeed: true, age: 0, isShown: true, lookups: 1),
+        (false, 0, false, 1),
+        (true, Constants.eightDays, false, 0),
+    ])
+    func aSeedIsShownWhileTheFileIsRecent(hasSeed: Bool, age: TimeInterval, isShown: Bool, lookups: Int) async throws {
+        let lookedUp = LockIsolated(0)
         let image = try await SeededThumbnail.image(
-            from: store(answering: jpeg(), lookups: lookups), file: .init(
+            from: store(answering: hasSeed ? jpeg() : nil, lookups: lookedUp), file: .init(
                 path: Constants.path,
                 size: Constants.size,
                 modified: MockDate.date
             ),
-            maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
+            maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date.addingTimeInterval(age)
         )
 
-        #expect(image != nil)
-        #expect(lookups.value == 1)
-    }
-
-    @Test("A recent file without a seed has none")
-    func aRecentFileWithoutASeedHasNone() async {
-        let lookups = LockIsolated(0)
-        let image = await SeededThumbnail.image(
-            from: store(answering: nil, lookups: lookups), file: .init(
-                path: Constants.path,
-                size: Constants.size,
-                modified: MockDate.date
-            ),
-            maxPixel: Constants.maxPixel, priority: .userInitiated, now: MockDate.date
-        )
-
-        #expect(image == nil)
-        #expect(lookups.value == 1)
-    }
-
-    @Test("A file too old to have a seed skips the disk lookup entirely")
-    func anOldFileSkipsTheLookup() async throws {
-        let lookups = LockIsolated(0)
-        let image = try await SeededThumbnail.image(
-            from: store(answering: jpeg(), lookups: lookups), file: .init(
-                path: Constants.path,
-                size: Constants.size,
-                modified: MockDate.date
-            ),
-            maxPixel: Constants.maxPixel, priority: .userInitiated,
-            now: MockDate.date.addingTimeInterval(Constants.eightDays)
-        )
-
-        #expect(image == nil)
-        #expect(lookups.value == 0)
+        #expect((image != nil) == isShown)
+        #expect(lookedUp.value == lookups)
     }
 }

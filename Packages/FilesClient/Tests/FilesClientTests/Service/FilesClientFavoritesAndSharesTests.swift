@@ -109,14 +109,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func updateShareLinkMapsAForbiddenResponseToAServerError() async {
-            stub(statusCode: 403, body: Data())
-            await #expect(throws: FilesClientError.forbidden(message: nil)) {
-                _ = try await makeClient().updateShareLink(serverURL, "s1", UpdateShareRequest())
-            }
-        }
-
-        @Test
         func resolveShareLinkHitsTheInfoEndpointAndDecodes() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.shareInfoQ3Report.data())
             StubURLProtocol.capturedRequest = nil

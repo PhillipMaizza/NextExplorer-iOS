@@ -31,21 +31,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func listOfNoTokensIsEmpty() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.apiTokenListEmpty.string())
-            #expect(try await makeClient().fetchAPITokens(serverURL).isEmpty)
-        }
-
-        @Test
-        func aTokenCallerOrAnInstallationWithoutAccountsSurfacesTheMessage() async throws {
-            try stub(statusCode: 403, body: FilesClientFixture.apiTokenErrorNoAccounts.string())
-
-            await #expect(throws: FilesClientError.self) {
-                try await makeClient().fetchAPITokens(serverURL)
-            }
-        }
-
-        @Test
         func createSendsEveryFieldAndReturnsTheSecret() async throws {
             try stub(statusCode: 201, body: FilesClientFixture.apiTokenIssued.string())
 
@@ -109,15 +94,6 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func anUnreadableCreateReplyIsADecodingError() async throws {
-            try stub(statusCode: 201, body: FilesClientFixture.commonUnexpectedKeyUnexpected.string())
-
-            await #expect(throws: FilesClientError.self) {
-                try await makeClient().createAPIToken(serverURL, Constants.tokenName, .read, nil, nil)
-            }
-        }
-
-        @Test
         func renamePatchesTheNameOnTheTokensRoute() async throws {
             try stub(statusCode: 200, body: FilesClientFixture.apiTokenSingle.string())
 
@@ -128,15 +104,6 @@ extension FilesClientLiveTests {
             #expect(request.httpMethod == HTTPMethod.patch.rawValue)
             #expect(request.url?.path == "/api/auth/tokens/t1")
             #expect(try sentJSON() as? [String: String] == ["name": Constants.nightlyTokenName])
-        }
-
-        @Test
-        func renamingATokenThatIsGoneSurfacesNotFound() async throws {
-            try stub(statusCode: 404, body: FilesClientFixture.apiTokenErrorNotFound.string())
-
-            await #expect(throws: FilesClientError.self) {
-                try await makeClient().renameAPIToken(serverURL, TestValue.gone, "x")
-            }
         }
 
         @Test

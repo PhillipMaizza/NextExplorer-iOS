@@ -15,22 +15,4 @@ struct ShakeEffectTests {
         let transform = effect.effectValue(size: CGSize(width: 100, height: 40))
         #expect(abs(transform.m31) < 0.0001)
     }
-
-    @Test("larger travelDistance scales the peak translation proportionally")
-    func travelDistanceScalesTranslation() {
-        let small = DSShakeEffect(travelDistance: 8, numberOfShakes: 3, animatableData: 0.5 / 3)
-        let large = DSShakeEffect(travelDistance: 16, numberOfShakes: 3, animatableData: 0.5 / 3)
-        let smallTx = small.effectValue(size: .zero).m31
-        let largeTx = large.effectValue(size: .zero).m31
-        #expect(largeTx == smallTx * 2)
-    }
-
-    @Test("negative animatableData mirrors the translation direction")
-    func negativeInputMirrors() {
-        let positive = DSShakeEffect(travelDistance: 10, numberOfShakes: 3, animatableData: 1.0 / 6)
-        let negative = DSShakeEffect(travelDistance: 10, numberOfShakes: 3, animatableData: -1.0 / 6)
-        let positiveTx = positive.effectValue(size: .zero).m31
-        let negativeTx = negative.effectValue(size: .zero).m31
-        #expect(abs(positiveTx + negativeTx) < 0.0001)
-    }
 }

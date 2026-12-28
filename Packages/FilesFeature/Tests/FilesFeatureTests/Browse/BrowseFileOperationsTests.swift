@@ -115,18 +115,6 @@ struct BrowseFileOperationsTests {
 
     // MARK: New folder
 
-    @Test("Confirming a blank folder name closes the sheet without calling the server")
-    func newFolderConfirmedWithABlankNameClosesTheSheetWithoutCallingTheServer() async {
-        var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)
-        state.newItem.nameSheet = .newFolder
-        let store = BrowseFixtures.store(state)
-
-        await store.send(.newFolderConfirmed(TestValue.blank))
-        await store.receive(\.newItem.createFolder) {
-            $0.newItem.nameSheet = nil
-        }
-    }
-
     @Test("A new try forgets why the last name was refused, so the same reason can show again")
     func aNewTryForgetsTheLastRefusal() async {
         var state = BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs)

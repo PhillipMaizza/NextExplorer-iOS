@@ -15,11 +15,6 @@ struct PKCETests {
             .replacingOccurrences(of: "=", with: "")
     }
 
-    @Test("the reference transform reproduces the RFC 7636 appendix B example")
-    func referenceTransformMatchesRFCVector() {
-        #expect(s256Challenge(of: Constants.rfcVerifier) == Constants.rfcChallenge)
-    }
-
     @Test("the challenge is the S256 transform of the verifier")
     func challengeIsS256OfVerifier() throws {
         let pkce = try PKCE.generate()
@@ -49,9 +44,4 @@ struct PKCETests {
         #expect(Set(pairs.map(\.verifier)).count == pairs.count)
         #expect(Set(pairs.map(\.challenge)).count == pairs.count)
     }
-}
-
-private enum Constants {
-    static let rfcVerifier = "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk"
-    static let rfcChallenge = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 }

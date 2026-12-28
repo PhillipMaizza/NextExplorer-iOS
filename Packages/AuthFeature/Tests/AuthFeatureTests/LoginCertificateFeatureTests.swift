@@ -33,13 +33,6 @@ struct LoginCertificateFeatureTests: LoginClientCertificateSupport {
         }
     }
 
-    @Test("A loaded certificate replaces the one in use")
-    func loadedReplaces() async {
-        let store = makeStore(.init())
-        await store.send(.inUseLoaded(summary)) { $0.inUse = summary }
-        await store.send(.inUseLoaded(nil)) { $0.inUse = nil }
-    }
-
     @Test("Installing closes the sheet, drops the offer and tells the parent")
     func installDelegates() async {
         let store = makeStore(.init(

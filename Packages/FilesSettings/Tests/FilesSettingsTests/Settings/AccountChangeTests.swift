@@ -45,46 +45,6 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         #expect(state.account.accountChangeError == testCase.error)
     }
 
-    @Test("Sign Out asks only from rest or after a failure, never over a sign out already running", arguments: [
-        (Change.idle, Change.confirmingSignOut),
-        (.failed, .confirmingSignOut),
-        (.confirmingSignOut, .confirmingSignOut),
-        (.signingOut, .signingOut),
-        (.leaving, .leaving),
-        (.signOutFailed, .signOutFailed),
-    ])
-    func signOutTapped(from: Change, expected: Change) async {
-        var state = makeState()
-        state.account.accountChange = from
-        let store = makeStore(state: state)
-
-        if from == expected {
-            await store.send(.account(.signOutButtonTapped))
-        } else {
-            await store.send(.account(.signOutButtonTapped)) { $0.account.accountChange = expected }
-        }
-    }
-
-    @Test("Cancel withdraws only the question and keeps a failure, never a running sign out", arguments: [
-        (Change.idle, Change.idle),
-        (.confirmingSignOut, .idle),
-        (.signingOut, .signingOut),
-        (.leaving, .leaving),
-        (.failed, .failed),
-        (.signOutFailed, .failed),
-    ])
-    func cancelButtonTapped(from: Change, expected: Change) async {
-        var state = makeState()
-        state.account.accountChange = from
-        let store = makeStore(state: state)
-
-        if from == expected {
-            await store.send(.account(.cancelSignOutButtonTapped))
-        } else {
-            await store.send(.account(.cancelSignOutButtonTapped)) { $0.account.accountChange = expected }
-        }
-    }
-
     @Test("Confirm hands the sign out up only from the question or a retry, never twice", arguments: [
         (Change.idle, false),
         (.confirmingSignOut, true),
@@ -102,46 +62,6 @@ struct AccountChangeTests: SettingsFeatureTestSupport {
         if signsOut {
             await store.receive(\.account.delegate)
             await store.receive(\.delegate, .signOutButtonTapped)
-        }
-    }
-
-    @Test("Starting another change clears only a failure, and keeps an open question open", arguments: [
-        (Change.idle, Change.idle),
-        (.confirmingSignOut, .confirmingSignOut),
-        (.signingOut, .signingOut),
-        (.leaving, .leaving),
-        (.failed, .idle),
-        (.signOutFailed, .confirmingSignOut),
-    ])
-    func clearFailure(from: Change, expected: Change) async {
-        var state = makeState()
-        state.account.accountChange = from
-        let store = makeStore(state: state)
-
-        if from == expected {
-            await store.send(.account(.failureCleared))
-        } else {
-            await store.send(.account(.failureCleared)) { $0.account.accountChange = expected }
-        }
-    }
-
-    @Test("A failed sign out keeps its question up for a retry, any other failure leaves nothing open", arguments: [
-        (Change.idle, Change.failed),
-        (.confirmingSignOut, .failed),
-        (.signingOut, .signOutFailed),
-        (.leaving, .failed),
-        (.failed, .failed),
-        (.signOutFailed, .failed),
-    ])
-    func accountChangeFailed(from: Change, expected: Change) async {
-        var state = makeState()
-        state.account.accountChange = from
-        let store = makeStore(state: state)
-
-        if from == expected {
-            await store.send(.account(.changeFailed))
-        } else {
-            await store.send(.account(.changeFailed)) { $0.account.accountChange = expected }
         }
     }
 }

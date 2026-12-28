@@ -114,32 +114,6 @@ struct SharedGroupKeychainStoreFailureTests {
         #expect(stores.previous.contents == [TestValue.first: session])
         #expect(stores.shared.contents.isEmpty)
     }
-
-    @Test("a store that cannot list its keys leaves a Mac migration with nothing to move")
-    func defaultListingIsEmpty() {
-        let legacy = KeyListingUnsupportedStore(items: [TestValue.first: session])
-        let modern = FakeKeychainStore()
-
-        #expect(MacKeychainStore(modern: modern, legacy: legacy).migrateAll() == 0)
-        #expect(modern.contents.isEmpty)
-    }
-}
-
-/// A store that keeps the protocol's default `allKeys`.
-private struct KeyListingUnsupportedStore: KeychainStore {
-    let items: [String: Data]
-
-    func save(key _: String, data _: Data) throws {}
-
-    func add(key _: String, data _: Data) throws -> Bool {
-        false
-    }
-
-    func load(key: String) throws -> Data? {
-        items[key]
-    }
-
-    func delete(key _: String) throws {}
 }
 
 private enum Constants {

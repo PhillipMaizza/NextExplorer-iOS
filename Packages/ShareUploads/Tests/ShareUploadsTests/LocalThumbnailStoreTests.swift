@@ -67,36 +67,19 @@ struct LocalThumbnailStoreTests {
         #expect(read(store, scope: account, size: size, modified: MockDate.date) == nil, "a mismatch drops the seed")
     }
 
-    @Test("A file modified well before the upload started is an older file the server kept, not the upload")
-    func anOlderFileIsNotTheUpload() throws {
+    @Test("A server clock somewhat behind still matches the upload, a much older file is not the upload", arguments: [
+        (Constants.halfHour, true), (Constants.twoHours, false),
+    ])
+    func onlyAFileFromAroundTheUploadMatches(age: TimeInterval, isTheUpload: Bool) throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let (file, size) = try ThumbnailFixture.png(in: root)
         let store = store(in: root)
+
         store.seed(file, .png, Constants.photo, account, MockDate.date)
 
-        #expect(read(
-            store,
-            scope: account,
-            size: size,
-            modified: MockDate.date.addingTimeInterval(-Constants.twoHours)
-        ) == nil)
-    }
-
-    @Test("A server clock somewhat behind the phone still matches the upload")
-    func aServerClockBehindStillMatches() throws {
-        let root = try temporaryDirectory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let (file, size) = try ThumbnailFixture.png(in: root)
-        let store = store(in: root)
-        store.seed(file, .png, Constants.photo, account, MockDate.date)
-
-        #expect(read(
-            store,
-            scope: account,
-            size: size,
-            modified: MockDate.date.addingTimeInterval(-Constants.halfHour)
-        ) != nil)
+        let image = read(store, scope: account, size: size, modified: MockDate.date.addingTimeInterval(-age))
+        #expect((image != nil) == isTheUpload)
     }
 
     @Test("A seed older than a week is dropped")

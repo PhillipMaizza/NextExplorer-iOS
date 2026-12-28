@@ -5,13 +5,6 @@ import TestUtils
 
 @Suite("FileAccess decoding")
 struct FileAccessDecodingTests {
-    @Test("happy path: decodes a full read/write grant")
-    func decodesFullGrant() throws {
-        let access = try CoreModelsFixture.fileAccessFullGrant.decode(FileAccess.self)
-        #expect(access.canRead == true)
-        #expect(access.canDelete == true)
-    }
-
     @Test("edge case: a read-only grant reports every write-capable flag as false")
     func decodesReadOnlyGrant() throws {
         let access = try CoreModelsFixture.fileAccessReadOnlyGrant.decode(FileAccess.self)

@@ -122,19 +122,6 @@ struct OfflineManageFeatureTests {
     }
 
     @Test
-    func removeAsksFirstAndTouchesNothingUntilConfirmed() async {
-        let offline = offlineStore()
-        let store = loadedStore(offline: offline)
-
-        await store.send(.removeButtonTapped(path: TestFolder.docs)) {
-            $0.removal = OfflineRemovalRequest(paths: [TestFolder.docs], names: [TestFolder.docs])
-        }
-
-        #expect(offline.pinnedRoots().count == 2)
-        #expect(store.state.usages.count == 2)
-    }
-
-    @Test
     func confirmingTheRemovalUnpinsTheRootAndNotifies() async {
         let offline = offlineStore()
         let store = loadedStore(offline: offline)

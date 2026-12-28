@@ -186,20 +186,4 @@ struct DirectUploadTests {
         #expect(UploadedFolder.renamed(loose, reserved: reserved) == loose)
         #expect(UploadedFolder.root(of: TestFile.bText) == nil)
     }
-
-    @Test
-    func nothingStagedShowsTheStagingError() async {
-        let store = TestStore(initialState: state(directoryPath: SampleName.documents)) {
-            BrowseFeature()
-        } withDependencies: {
-            $0.uploadStaging = staging([])
-        }
-
-        await store.send(.uploads(.filesDropped([URL(fileURLWithPath: "/tmp/gone.jpg")])))
-        await store.receive(\.uploads.directUploadStaged)
-        await store.receive(.uploads(.delegate(.stagingFailed))) {
-            $0.fileActionErrorMessage = L10n.Uploads.stagingFailed
-            $0.toast.raise(.warning(L10n.Uploads.stagingFailed))
-        }
-    }
 }

@@ -95,28 +95,6 @@ import TestUtils
             ]))))
         }
 
-        @Test("Only files skip the question")
-        func onlyFilesSkipTheQuestion() async {
-            let picked = URL(fileURLWithPath: NSTemporaryDirectory())
-            let other = FileItem(
-                name: TestFile.bText,
-                path: TestFolder.docs,
-                dateModified: MockDate.date,
-                size: 1,
-                kind: TestKind.text
-            )
-            let store = store(selecting: [file, other], folder: picked)
-
-            await store.send(.bulkDownloadButtonTapped) {
-                $0.isSelecting = false
-                $0.selectedItemIDs = []
-            }
-            await store.receive(.delegate(.tab(.saveRequested([
-                DownloadSaveRequest(item: file, target: .into(picked)),
-                DownloadSaveRequest(item: other, target: .into(picked)),
-            ]))))
-        }
-
         @Test("The archive is asked for by its items and their folder, and lands where chosen")
         func theArchiveLandsWhereChosen() async throws {
             let folderURL = try temporaryFolder()

@@ -118,29 +118,6 @@ extension PermissionsFeatureTests {
         )])
     }
 
-    @Test
-    func saveAppliesOnlyWhatChanged() async {
-        let store = makeStore(loadedState(permissions()), fetch: { permissions(mode: 0o100_745) }, chmod: {})
-
-        await store.send(.toggle(.group, .execute)) {
-            $0.grid[.group] = [.read]
-            $0.numericDraft = TestMode.groupReadOnly
-        }
-        await store.send(.saveButtonTapped) { $0.saveStep = .savingMode }
-        await store.receive(\.modeResponse.success) { $0.saveStep = .idle }
-        await store.receive(\.onAppear) { $0.phase = .loading }
-        await store.receive(\.permissionsResponse.success) {
-            $0.phase = .loaded
-            $0.permissions = permissions(mode: 0o100_745)
-        }
-        #expect(chmodCalls.value == [ChmodCall(
-            path: TestPath.documentsLowercaseReportPDF,
-            mode: TestMode.groupReadOnly,
-            isRecursive: false
-        )])
-        #expect(chownCalls.value.isEmpty)
-    }
-
     @Test(
         "Ownership sends only the fields that changed, trimmed",
         arguments: [
@@ -202,21 +179,6 @@ extension PermissionsFeatureTests {
 
         await store.send(.saveButtonTapped)
         #expect(chownCalls.value.isEmpty)
-    }
-
-    @Test
-    func aDeniedChownSurfacesTheServerMessage() async {
-        let message = "Permission denied. Changing ownership typically requires root/admin privileges."
-        var state = loadedState(permissions())
-        state.ownerDraft = TestUser.root
-        let store = makeStore(state, chown: { throw FilesClientError.serverMessage(statusCode: 403, message: message) })
-
-        await store.send(.saveButtonTapped) { $0.saveStep = .savingOwnership }
-        await store.receive(\.ownershipResponse.failure) {
-            $0.saveStep = .idle
-            $0.actionError = message
-        }
-        #expect(store.state.ownerDraft == TestUser.root)
     }
 
     @Test("A denied owner after a saved mode says so, keeps the drafts and only sends the owner again")

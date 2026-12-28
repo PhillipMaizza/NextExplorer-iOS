@@ -56,11 +56,13 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
         await store.send(.refreshMenuButtonTapped)
     }
 
-    @Test("New Folder is ignored outside Browse")
-    func newFolderRequestedIsIgnoredOutsideBrowse() async {
+    @Test("New Folder and New File are ignored outside Browse", arguments: [
+        MainTabFeature.Action.newFolderRequested, .newFileRequested,
+    ])
+    func newItemsAreIgnoredOutsideBrowse(action: MainTabFeature.Action) async {
         let store = makeStore(makeState { $0.selectedTab = .favorites })
 
-        await store.send(.newFolderRequested)
+        await store.send(action)
     }
 
     @Test("New Folder at the Browse root is forwarded and then refused, the root is not writable")
@@ -69,13 +71,6 @@ struct MainTabMenuCommandsTests: MainTabTestSupport {
 
         await store.send(.newFolderRequested)
         await store.receive(\.browse.newFolderInVisibleFolder)
-    }
-
-    @Test("New File is ignored outside Browse")
-    func newFileRequestedIsIgnoredOutsideBrowse() async {
-        let store = makeStore(makeState { $0.selectedTab = .favorites })
-
-        await store.send(.newFileRequested)
     }
 
     @Test("New File at the Browse root is forwarded and then refused, the root is not writable")

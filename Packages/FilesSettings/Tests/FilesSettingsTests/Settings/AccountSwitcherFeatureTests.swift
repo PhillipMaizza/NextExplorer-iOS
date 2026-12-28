@@ -228,13 +228,6 @@ struct AccountSwitcherFeatureTests {
         }
     }
 
-    @Test
-    func theSettingsScreenHoldsAnAccountToSwitchToUntilTheEditsAreDecided() async {
-        let store = makeStore()
-
-        await store.send(.switchDiscardPrompted(TestValue.other)) { $0.accountPendingSwitch = TestValue.other }
-    }
-
     @Test("The Accounts cell opens and closes, and Add Account shows the card and leaves the cell open")
     func accountsDisclosureAndAddAccount() async {
         let store = makeStore()

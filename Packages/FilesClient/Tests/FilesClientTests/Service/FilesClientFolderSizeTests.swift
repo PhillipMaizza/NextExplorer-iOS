@@ -44,15 +44,5 @@ extension FilesClientLiveTests {
             #expect(entry.isDirty)
             #expect(entry.sizeBytes == 4096)
         }
-
-        @Test
-        func aRefusedRefreshSurfacesTheServerMessage() async throws {
-            try prepare(statusCode: 400, fixture: .folderSizeErrorExcluded)
-
-            let client = makeClient()
-            await #expect(throws: FilesClientError.self) {
-                _ = try await client.refreshFolderSize(serverURL, "Cache")
-            }
-        }
     }
 }

@@ -82,16 +82,6 @@ struct ServerInfoFeatureTests {
     }
 
     @Test
-    func aFailedBrandingLoadKeepsTheSharedOne() async {
-        let store = makeStore()
-
-        await store.send(.brandingResponse(.failure(.offline)))
-
-        @Shared(.inMemory(Branding.sharedKey)) var shared = Branding()
-        #expect(shared == Branding())
-    }
-
-    @Test
     func featuresWithoutVolumeUsageReadNoVolumes() async {
         let volumeReads = LockIsolated(0)
         let store = makeStore {

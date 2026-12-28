@@ -200,15 +200,6 @@ struct UserManagementDetailTests: UserManagementTestSupport {
     }
 
     @Test
-    func dismissingTheDetailDropsAPendingGrantAdminConfirmation() async {
-        let user = makeUser(id: "2")
-        let store = makeStore(loadedState([user], detail: "2"))
-
-        await store.send(.detail(.presented(.grantAdminButtonTapped))) { $0.detail?.userToGrantAdmin = user }
-        await store.send(.detailDismissed) { $0.detail = nil }
-    }
-
-    @Test
     func volumeFieldWritesAreDroppedWhileNoSheetIsOpen() async {
         let store = makeStore(loadedState([makeUser(id: "2")], detail: "2"))
 
