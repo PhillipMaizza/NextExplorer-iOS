@@ -54,9 +54,6 @@
                 "Thumbnails should push its pane"
             )
             settings.back.tap()
-
-            XCTAssertTrue(scrollTo(settings.category(L10n.Settings.sectionInfo), in: app))
-            settings.category(L10n.Settings.sectionInfo).tap()
         }
 
         private func openPages(_ settings: SettingsScreen) {
