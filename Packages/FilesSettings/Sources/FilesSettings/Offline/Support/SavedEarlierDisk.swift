@@ -195,7 +195,7 @@ struct SavedEarlierDisk: Sendable {
             _ = try? fileManager.placeAtFreeName {
                 Self.availableDestination(in: folder, fileName: file.lastPathComponent)
             } place: {
-                try fileManager.moveItem(at: file, to: $0)
+                try fileManager.moveItemWithoutReplacing(at: file, to: $0)
             }
         }
         return !files.contains { fileManager.fileExists(atPath: $0.path) }

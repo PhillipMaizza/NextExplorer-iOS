@@ -49,7 +49,7 @@ public enum UploadStagingLocation {
     public static func stageRecording(_ movieURL: URL, at date: Date) -> URL? {
         let ext = movieURL.pathExtension.isEmpty ? "mov" : movieURL.pathExtension
         return stage("Video_\(Int(date.timeIntervalSince1970)).\(ext)") {
-            try FileManager.default.moveItem(at: movieURL, to: $0)
+            try FileManager.default.moveItemWithoutReplacing(at: movieURL, to: $0)
         }
     }
 

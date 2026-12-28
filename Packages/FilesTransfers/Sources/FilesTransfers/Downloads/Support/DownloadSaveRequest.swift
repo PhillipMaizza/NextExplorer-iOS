@@ -44,7 +44,7 @@ public struct DownloadSaveRequest: Equatable, Sendable {
             case let .into(folder):
                 let fileName = SafeFileName.component(request.item.name)
                 return try FileManager.default.placeAtFreeName({ uniqueDestination(in: folder, fileName: fileName) }) {
-                    try FileManager.default.moveItem(at: source, to: $0)
+                    try FileManager.default.moveItemWithoutReplacing(at: source, to: $0)
                 }
             }
         }
