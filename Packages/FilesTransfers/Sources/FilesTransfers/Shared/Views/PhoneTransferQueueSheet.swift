@@ -59,7 +59,7 @@
                 .navigationTitle(L10n.Transfers.title)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
-                    ToolbarItem(placement: isRegularLayout ? .topBarTrailing : .topBarLeading) {
+                    ToolbarItem(placement: .topBarLeading) {
                         Button(L10n.Uploads.clear, action: onClear)
                             .tint(Color.primaryDS)
                             .disabled(!canClear)

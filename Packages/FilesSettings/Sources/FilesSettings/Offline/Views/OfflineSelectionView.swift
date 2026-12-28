@@ -17,7 +17,6 @@ private enum Constants {
 /// Confirming hands the chosen roots back to Settings.
 struct OfflineSelectionView: View {
     @Bindable var store: StoreOf<OfflineSelectionFeature>
-    @Environment(\.screen) private var screen
 
     private var navigationTitle: String {
         store.directoryPath.isEmpty
@@ -39,9 +38,7 @@ struct OfflineSelectionView: View {
                         toolbarButton(icon: IconKit.back, label: L10n.Common.back) { store.send(.backButtonTapped) }
                     }
                 }
-                if screen == .phone || !store.canNavigateBack {
-                    DismissToolbarItem(L10n.Common.close) { store.send(.cancelButtonTapped) }
-                }
+                DismissToolbarItem(L10n.Common.close) { store.send(.cancelButtonTapped) }
             }
             .pinnedSearch(text: $store.searchQuery.sending(\.searchQueryChanged))
             .safeAreaInset(edge: .bottom, spacing: 0) {
