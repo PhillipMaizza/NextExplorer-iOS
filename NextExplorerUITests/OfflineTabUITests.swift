@@ -28,7 +28,15 @@
             openMenu({ offline.row(legacyName).press(forDuration: 1) }, until: offline.removeConfirmButton)
             offline.removeConfirmButton.tap()
             XCTAssertTrue(offline.removeConfirmMessage.waitToAppear(), "Removing a saved file asks first")
+            BrowseScreen(app: app).availableOfflineAction.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToVanish())
             XCTAssertTrue(offline.row(legacyName).exists, "Nothing leaves before the confirmation")
+
+            offline.row(legacyName).swipeLeft()
+            let swipeAction = offline.savedFileSwipeAction(legacyName)
+            XCTAssertTrue(swipeAction.waitToAppear(), "The swipe offers to take the saved file off")
+            swipeAction.tap()
+            XCTAssertTrue(offline.removeConfirmMessage.waitToAppear(), "The swipe asks first too")
             offline.alertConfirmButton.tap()
             XCTAssertTrue(offline.row(legacyName).waitToVanish(), "A confirmed removal takes the saved file off")
 

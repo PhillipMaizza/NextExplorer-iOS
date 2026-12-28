@@ -164,6 +164,12 @@ struct OfflineTabScreen {
         app.labeledButton(UITestDevice.isPad ? L10n.Common.remove : L10n.Browse.actionRemoveFromOffline)
     }
 
+    func savedFileSwipeAction(_ name: String) -> XCUIElement {
+        app.labeledButton(
+            UITestDevice.isPad ? L10n.Browse.actionRemoveFromOffline : L10n.Downloads.removeNamed(name)
+        )
+    }
+
     var removeConfirmButton: XCUIElement {
         app.labeledButton(L10n.Browse.actionRemoveFromOffline)
     }
