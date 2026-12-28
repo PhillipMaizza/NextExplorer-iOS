@@ -7,9 +7,40 @@
     import NXTSwiftUI
     import SwiftUI
 
+    enum RegularSettingsGroup: CaseIterable {
+        case accounts
+        case security
+        case app
+        case files
+        case administration
+
+        static func visible(isAdmin: Bool) -> [Self] {
+            allCases.filter { $0 != .administration || isAdmin }
+        }
+
+        var title: String {
+            switch self {
+            case .accounts: L10n.Settings.sectionAccounts
+            case .security: L10n.Settings.sectionSecurity
+            case .app: SettingsMenuGroup.app.title
+            case .files: SettingsMenuGroup.files.title
+            case .administration: SettingsMenuGroup.administration.title
+            }
+        }
+
+        var categories: [SettingsCategory] {
+            switch self {
+            case .accounts: [.accounts, .serverInfo]
+            case .security: [.apiTokens]
+            case .app: [.appearance]
+            case .files: [.files, .folders, .storage]
+            case .administration: SettingsCategory.admin
+            }
+        }
+    }
+
     struct RegularSettingsRoot: View {
         @Bindable var store: StoreOf<SettingsFeature>
-        @Environment(\.colorScheme) private var colorScheme
 
         var body: some View {
             NavigationStack(path: $store.categoryPath.sending(\.categoryPathChanged)) {
@@ -26,6 +57,7 @@
                     .navigationDestination(for: SettingsCategory.self) { category in
                         detail(category)
                     }
+                    .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
                     .toolbar(.hidden, for: .navigationBar)
             }
             .onChange(of: store.categoryPath) { previous, current in
@@ -45,26 +77,24 @@
 
         private var categoryList: some View {
             DSGroupedList {
-                Section {
-                    ForEach(SettingsCategory.visibleToEveryone) { row($0) }
-                }
-                .listRowBackground(colorScheme.cardFill)
-                if store.user.isAdmin {
+                ForEach(RegularSettingsGroup.visible(isAdmin: store.user.isAdmin), id: \.self) { group in
                     Section {
-                        ForEach(SettingsCategory.admin) { row($0) }
+                        ForEach(group.categories) { row($0) }
                     } header: {
-                        DSFieldLabel(L10n.Settings.sectionAdmin)
+                        SettingsSectionHeader(group.title)
                     }
-                    .listRowBackground(colorScheme.cardFill)
+                    .settingsRowBackground()
                 }
-                Section {
-                    ForEach(SettingsCategory.app) { row($0) }
+                SupportSettingsSection(filter: SettingsSearchFilter(query: ""))
+                LegalSettingsSection(filter: SettingsSearchFilter(query: "")) {
+                    DSNavigationRow(title: SettingsMenuEntry.licenses.title, icon: SettingsMenuEntry.licenses.icon) {
+                        store.send(.licensesButtonTapped)
+                    }
                 }
-                .listRowBackground(colorScheme.cardFill)
+                SettingsSignOutSection(store: store)
             }
             .scrollContentBackground(.hidden)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.categoryList)
-            .environment(\.isSettingsSubpage, true)
         }
 
         private func row(_ category: SettingsCategory) -> some View {
@@ -118,7 +148,6 @@
             } content: {
                 SettingsPaneBody(store: store, category: category) { store.send(.licensesButtonTapped) }
             }
-            .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
             .navigationDestination(item: $store.scope(
                 state: \.offline.offlineManage,
                 action: \.offline.offlineManage

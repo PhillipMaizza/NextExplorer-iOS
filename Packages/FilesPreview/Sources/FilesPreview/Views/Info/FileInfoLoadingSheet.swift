@@ -1,10 +1,8 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
+import Localization
 import SwiftUI
-
-private enum Constants {
-    static let progressVerticalPadding: CGFloat = .space24
-}
 
 /// Shown the instant "Get Info" is tapped, while `GET /api/metadata/*` is still in flight:
 /// a separate, deliberately tiny sheet rather than a loading branch inside `FileInfoSheet`
@@ -36,9 +34,12 @@ public struct FileInfoLoadingSheet: View {
             serverURL: serverURL,
             onDismiss: onDismiss
         ) {
-            DSSpinner()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Constants.progressVerticalPadding)
+            DSFactCard {
+                ForEach([L10n.FileInfo.rowDateTaken, L10n.FileInfo.rowDimensions], id: \.self) { label in
+                    DSFactRow(label) { Text(label) }
+                }
+            }
+            .skeletonPage()
         }
     }
 }

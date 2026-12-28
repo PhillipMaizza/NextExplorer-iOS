@@ -22,7 +22,7 @@ public struct RegularServerToolsPane: View {
             onAppear: { store.send(.onAppear) }
         ) {
             FormGroup {
-                ForEach(store.tools) { tool in
+                ForEach(store.phase == .loading ? ServerSettingsPlaceholder.tools : store.tools) { tool in
                     RegularServerToolRow(tool: tool)
                 }
             }

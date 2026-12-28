@@ -37,15 +37,10 @@ public struct RegularAccessRulesPane: View {
                     if store.isUnavailable {
                         DSNote(L10n.AccessRules.unavailable, kind: .info)
                     } else if store.isLoadingFirstTime {
-                        DSSpinner(size: .small)
-                            .frame(maxWidth: .infinity)
+                        ruleRows(ServerSettingsPlaceholder.rules).skeletonPage()
                     } else {
                         if !store.drafts.isEmpty {
-                            FormGroup {
-                                ForEach(store.drafts) { rule in
-                                    ruleRow(rule)
-                                }
-                            }
+                            ruleRows(store.drafts.elements)
                         }
                         if let errorMessage {
                             DSNote(errorMessage, kind: .error)
@@ -80,6 +75,12 @@ public struct RegularAccessRulesPane: View {
             Button(L10n.AccessRules.addRule) { store.send(.addRuleButtonTapped, animation: DSMotion.listDiff) }
                 .buttonStyle(.ds(.primary))
                 .padding(.top, .space4)
+        }
+    }
+
+    private func ruleRows(_ rules: [AccessRule]) -> some View {
+        FormGroup {
+            ForEach(rules) { ruleRow($0) }
         }
     }
 

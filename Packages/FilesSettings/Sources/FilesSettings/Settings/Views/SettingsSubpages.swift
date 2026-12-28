@@ -153,7 +153,7 @@ struct SettingsMenuSection: View {
             } header: {
                 SettingsSectionHeader(group.title)
             }
-            .listRowBackground(Color.backgroundSecondary)
+            .settingsRowBackground()
         }
         SupportSettingsSection(filter: SettingsSearchFilter(query: ""))
         LegalSettingsSection(filter: SettingsSearchFilter(query: "")) { row(.licenses) }
@@ -248,7 +248,20 @@ private extension StoreOf<SettingsFeature> {
     }
 }
 
+private struct SettingsRowBackground: ViewModifier {
+    @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content.listRowBackground(colorScheme.surfaceFill(isRegular: isRegularLayout))
+    }
+}
+
 extension View {
+    func settingsRowBackground() -> some View {
+        modifier(SettingsRowBackground())
+    }
+
     func settingsSectionSpacing() -> some View {
         #if os(iOS)
             modifier(SettingsSectionSpacing())

@@ -129,6 +129,13 @@ struct AccessRulesFeatureTests {
         await store.receive(.delegate(.saved))
     }
 
+    @Test("A rule cannot be added before the server's rules are known, because a save sends the whole list")
+    func noRuleIsAddedBeforeTheRulesLoaded() async {
+        let store = makeStore(AccessRulesFeature.State(serverURL: TestHost.serverURL))
+
+        await store.send(.addRuleButtonTapped)
+    }
+
     @Test
     func addEditAndRemoveMutateTheDraftsAndDirtyState() async {
         let store = makeStore(loadedState())

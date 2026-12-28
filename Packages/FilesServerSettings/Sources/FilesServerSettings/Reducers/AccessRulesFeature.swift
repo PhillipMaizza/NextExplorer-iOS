@@ -49,6 +49,10 @@ public struct AccessRulesFeature {
             return drafts != loaded
         }
 
+        public var canAddRule: Bool {
+            loaded != nil && !isSaving
+        }
+
         public var isSaveEnabled: Bool {
             isDirty && !isSaving && pathError == nil
         }
@@ -130,6 +134,7 @@ public struct AccessRulesFeature {
                 return .none
 
             case .addRuleButtonTapped:
+                guard state.canAddRule else { return .none }
                 state.drafts.append(AccessRule(
                     id: uuid().uuidString,
                     path: "",

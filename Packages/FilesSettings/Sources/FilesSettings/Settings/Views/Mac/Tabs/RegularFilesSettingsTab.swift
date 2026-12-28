@@ -28,6 +28,9 @@ struct RegularFilesSettingsTab: View {
                     RegularSwitchRow(L10n.Settings.toggleShowHiddenFiles, isOn: showHiddenFiles)
                 }
             }
+            #if os(iOS)
+                RegularDateFormatGroup()
+            #endif
             FormGroup(L10n.Settings.groupPreviews) {
                 RegularSwitchRow(L10n.Settings.toggleRenderMarkdown, isOn: $shouldRenderMarkdownPages)
                 RegularSwitchRow(L10n.Settings.toggleRenderHTML, isOn: $shouldRenderHTMLPages)
@@ -43,6 +46,24 @@ struct RegularFilesSettingsTab: View {
         }
     }
 }
+
+#if os(iOS)
+    private struct RegularDateFormatGroup: View {
+        @AppStorage(AppStorageKeys.dateDisplayFormat) private var format = DateDisplayFormat.system
+        @AppStorage(AppStorageKeys.includeTimeInDates) private var shouldIncludeTime = false
+
+        var body: some View {
+            FormGroup(L10n.Settings.rowDateFormat) {
+                FormRow(L10n.Settings.rowDateFormat) {
+                    DSPopup(L10n.Settings.rowDateFormat, valueLabel: format.title, selection: $format) {
+                        ForEach(DateDisplayFormat.allCases) { Text($0.title).tag($0) }
+                    }
+                }
+                RegularSwitchRow(L10n.Settings.dateFormatShowTime, isOn: $shouldIncludeTime)
+            }
+        }
+    }
+#endif
 
 extension RegularFilesSettingsTab {
     init(store: StoreOf<SettingsFeature>) {

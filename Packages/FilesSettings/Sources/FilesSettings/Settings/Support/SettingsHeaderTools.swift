@@ -119,7 +119,7 @@ extension SettingsFeature.State {
     private var accessRuleTools: SettingsHeaderTools {
         guard let rules = admin.accessRules, !rules.isUnavailable else { return .none }
         return .buttonAndSave(
-            .init(title: L10n.AccessRules.addRule, isDisabled: rules.isSaving, tap: .addAccessRule),
+            .init(title: L10n.AccessRules.addRule, isDisabled: !rules.canAddRule, tap: .addAccessRule),
             .init(
                 title: L10n.AccessRules.saveButton,
                 isSaving: rules.isSaving,

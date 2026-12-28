@@ -76,7 +76,7 @@ struct FileInspector<More: View>: View {
                 } else if let metadata {
                     loadedSections(metadata, proxy)
                 } else {
-                    DSSpinner(size: .small).frame(maxWidth: .infinity)
+                    details(placeholderMetadata).skeletonPage()
                 }
             }
             .padding(InspectorMetrics.padding)
@@ -117,6 +117,17 @@ struct FileInspector<More: View>: View {
                 onEdit: onEditPermissions
             )
         }
+    }
+
+    private var placeholderMetadata: FileMetadata {
+        FileMetadata(
+            path: item.id,
+            name: item.name,
+            kind: item.kind,
+            size: item.size,
+            dateModified: item.dateModified,
+            dateCreated: item.dateModified
+        )
     }
 
     private var headerSubtitle: String {

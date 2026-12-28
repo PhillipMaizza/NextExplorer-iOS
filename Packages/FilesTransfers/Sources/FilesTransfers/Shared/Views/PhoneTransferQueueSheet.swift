@@ -52,6 +52,7 @@
                         onSelect: onSelect
                     ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
                         .padding(.horizontal, .space16)
+                        .padding(.top, isRegularLayout ? .space16 : .zero)
                     notes
                     content
                 }

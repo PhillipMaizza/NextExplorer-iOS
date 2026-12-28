@@ -96,14 +96,15 @@ struct RegularUsersList: View {
     }
 
     private var hasRows: Bool {
-        !store.users.isEmpty && !store.isSearchWithoutResults
+        (!store.users.isEmpty || store.phase == .loading) && !store.isSearchWithoutResults
     }
 
     @ViewBuilder private var content: some View {
         if store.phase == .loading, store.users.isEmpty {
-            DSSpinner(size: .small)
-                .frame(maxWidth: .infinity)
-                .regularMinHeight(.large)
+            VStack(alignment: .leading, spacing: .zero) {
+                ForEach(ServerSettingsPlaceholder.users) { RegularUserListRow(user: $0, isSelected: false) {} }
+            }
+            .skeletonPage()
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
             DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
                 .padding(.horizontal, .space4)
