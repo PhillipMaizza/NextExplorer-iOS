@@ -6,13 +6,15 @@ public struct ErrorMessageParts: Equatable {
     public let title: String
     public let advice: String?
 
-    private static let messagesWithAdvice = [
-        L10n.Error.offline,
-        L10n.Error.timedOut,
-        L10n.Settings.accountChangeFailed,
-        L10n.Settings.signOutFailed,
-        L10n.Settings.switchFailed,
-    ]
+    private static var messagesWithAdvice: [String] {
+        [
+            L10n.Error.offline,
+            L10n.Error.timedOut,
+            L10n.Settings.accountChangeFailed,
+            L10n.Settings.signOutFailed,
+            L10n.Settings.switchFailed,
+        ]
+    }
 
     public init(_ message: String) {
         let lines = message.split(separator: "\n", maxSplits: 1).map(String.init)

@@ -162,7 +162,7 @@ struct TrashFolderView: View {
         }
     #endif
 
-    private static let trashListCrumb = PathCrumb(title: L10n.Trash.title, path: "/")
+    private static var trashListCrumb: PathCrumb { PathCrumb(title: L10n.Trash.title, path: "/") }
 
     private var paneHeader: some View {
         PaneHeader(
