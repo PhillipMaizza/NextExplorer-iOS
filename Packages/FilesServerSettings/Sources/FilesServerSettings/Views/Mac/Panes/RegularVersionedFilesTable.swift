@@ -81,7 +81,11 @@ private struct RegularVersionedFileRow: View {
         DSTableRowButton(isShaded: isShaded, isSelected: isSelected, action: onSelect) {
             HStack(spacing: DSTableMetrics.columnSpacing) {
                 HStack(spacing: .space8) {
-                    ItemIcon(name: file.name, isDirectory: false)
+                    #if os(macOS)
+                        ItemIcon(name: file.name, isDirectory: false)
+                    #else
+                        ItemTile(name: file.name, isDirectory: false)
+                    #endif
                     pathText
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -10,6 +10,7 @@ public struct DSToggleRow: View {
     private let subtitle: String?
     private let icon: Image?
     @Binding private var isOn: Bool
+    @Environment(\.redactionReasons) private var redactionReasons
 
     public init(
         title: String,
@@ -58,6 +59,19 @@ public struct DSToggleRow: View {
     }
 
     public var body: some View {
+        if redactionReasons.contains(.placeholder) {
+            HStack {
+                label.frame(maxWidth: .infinity, alignment: .leading)
+                Toggle(title, isOn: $isOn)
+                    .labelsHidden()
+                    .capsuleWhenRedacted()
+            }
+        } else {
+            toggle
+        }
+    }
+
+    private var toggle: some View {
         Toggle(isOn: $isOn) {
             label
             #if os(iOS)

@@ -19,6 +19,10 @@ public extension View {
     func shimmersWhenRedacted() -> some View {
         modifier(RedactedShimmerModifier())
     }
+
+    func capsuleWhenRedacted() -> some View {
+        modifier(RedactedCapsuleModifier())
+    }
 }
 
 private struct RedactedShimmerModifier: ViewModifier {
@@ -27,6 +31,20 @@ private struct RedactedShimmerModifier: ViewModifier {
     func body(content: Content) -> some View {
         if redactionReasons.contains(.placeholder) {
             content.shimmering()
+        } else {
+            content
+        }
+    }
+}
+
+private struct RedactedCapsuleModifier: ViewModifier {
+    @Environment(\.redactionReasons) private var redactionReasons
+
+    func body(content: Content) -> some View {
+        if redactionReasons.contains(.placeholder) {
+            content
+                .hidden()
+                .overlay { Capsule().fill(Color.primaryDS.opacity(.opacityWash)) }
         } else {
             content
         }

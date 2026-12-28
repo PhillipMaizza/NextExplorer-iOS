@@ -174,17 +174,7 @@ private struct APITokenRow: View {
     var body: some View {
         Button(action: onTap) {
             HStack(spacing: .space12) {
-                IconKit.key
-                    .resizable()
-                    .scaledToFit()
-                    .regularSquare(.size16)
-                    .foregroundStyle(Color.accentText)
-                    .frame(width: .size36, height: .size36)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusControl)
-                            .fill(Color.accent.opacity(APITokensMetrics.iconFillOpacity))
-                    )
-                    .accessibilityHidden(true)
+                APITokenIcon()
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: .space8) {
                         Text(token.name).type(.body2(.semibold), style: .primaryOnSurface)
@@ -236,6 +226,22 @@ private enum PreviewFixtures {
         NavigationStack {
             APITokensView(store: Store(initialState: state) { EmptyReducer() })
         }
+    }
+}
+
+struct APITokenIcon: View {
+    var body: some View {
+        IconKit.key
+            .resizable()
+            .scaledToFit()
+            .regularSquare(.size16)
+            .foregroundStyle(Color.accentText)
+            .frame(width: .size36, height: .size36)
+            .background(
+                RoundedRectangle(cornerRadius: .radiusControl)
+                    .fill(Color.accent.opacity(APITokensMetrics.iconFillOpacity))
+            )
+            .accessibilityHidden(true)
     }
 }
 

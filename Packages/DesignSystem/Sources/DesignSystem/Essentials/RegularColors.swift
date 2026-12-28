@@ -45,16 +45,4 @@ public extension ColorScheme {
     func surfaceFill(isRegular: Bool) -> Color {
         isRegular ? cardFill : .backgroundSecondary
     }
-
-    func gridTileFill(isRegular: Bool) -> Color {
-        #if os(macOS)
-            cardFill
-        #else
-            if self == .light || !isRegular {
-                surfaceFill(isRegular: isRegular)
-            } else {
-                Color.primaryDS.opacity(.opacitySelection)
-            }
-        #endif
-    }
 }

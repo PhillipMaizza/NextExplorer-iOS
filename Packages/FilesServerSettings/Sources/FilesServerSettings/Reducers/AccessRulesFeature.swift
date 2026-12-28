@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesSupport
+import FolderPickerFeature
 import Foundation
 import Localization
 
@@ -21,6 +22,8 @@ public struct AccessRulesFeature {
         /// Save failures only; a load failure lives in `phase`.
         public var errorMessage: String?
         @Presents var editor: AccessRuleEditorFeature.State?
+        @Presents var folderPicker: DestinationPickerFeature.State?
+        var ruleChoosingFolder: AccessRule.ID?
 
         init(serverURL: URL) {
             self.serverURL = serverURL
@@ -73,6 +76,8 @@ public struct AccessRulesFeature {
         case saveResponse(Result<[AccessRule], FilesClientError>)
         case ruleTapped(AccessRule.ID)
         case newRuleButtonTapped
+        case folderButtonTapped(AccessRule.ID)
+        case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case editor(PresentationAction<AccessRuleEditorFeature.Action>)
         case delegate(Delegate)
 
@@ -168,6 +173,29 @@ public struct AccessRulesFeature {
                 state.editor = AccessRuleEditorFeature.State(serverURL: state.serverURL, newRuleID: uuid().uuidString)
                 return .none
 
+            case let .folderButtonTapped(id):
+                guard !state.isSaving, let rule = state.drafts[id: id] else { return .none }
+                state.ruleChoosingFolder = id
+                state.folderPicker = DestinationPickerFeature.State(
+                    serverURL: state.serverURL,
+                    accessRuleStartingAt: (rule.path as NSString).deletingLastPathComponent
+                )
+                return .none
+
+            case let .folderPicker(.presented(.delegate(.confirmed(path)))):
+                if let id = state.ruleChoosingFolder {
+                    state[pathOf: id] = path
+                }
+                state.folderPicker = nil
+                return .none
+
+            case .folderPicker(.presented(.delegate(.cancelled))):
+                state.folderPicker = nil
+                return .none
+
+            case .folderPicker:
+                return .none
+
             case let .editor(.presented(.delegate(.save(rule)))):
                 var rules = state.drafts
                 rules.updateOrAppend(rule)
@@ -203,6 +231,9 @@ public struct AccessRulesFeature {
         }
         .ifLet(\.$editor, action: \.editor) {
             AccessRuleEditorFeature()
+        }
+        .ifLet(\.$folderPicker, action: \.folderPicker) {
+            DestinationPickerFeature()
         }
     }
 

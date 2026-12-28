@@ -66,7 +66,7 @@ struct FileGridTile<Picture: View>: View {
     private var well: some View {
         let shape = RoundedRectangle(cornerRadius: Constants.wellRadius, style: .continuous)
         return Rectangle()
-            .fill(colorScheme.gridTileFill(isRegular: isRegularLayout))
+            .fill(colorScheme.surfaceFill(isRegular: isRegularLayout))
             .aspectRatio(isRoomy ? Constants.roomyRatio : Constants.squareRatio, contentMode: .fit)
             .overlay {
                 picture()

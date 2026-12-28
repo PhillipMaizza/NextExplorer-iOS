@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 @testable import FilesServerSettings
 import FilesSupportTestSupport
+import FolderPickerFeature
 import Foundation
 import Localization
 import Testing
@@ -50,6 +51,35 @@ struct AccessRulesFeatureTests {
             $0.filesClient.fetchSystemSettings = { _ in try await fetch?() ?? unchanged }
             $0.filesClient.updateAccessRules = { _, rules in try await update(rules) }
         }
+    }
+
+    @Test("Choosing a folder changes only the rule that asked, closing the picker changes nothing")
+    func choosingAFolderForARule() async {
+        let store = makeStore(loadedState([rule("1", TestPath.documentsWork), rule("2", TestFolder.docs)]))
+        let picker = DestinationPickerFeature.State(
+            serverURL: serverURL,
+            accessRuleStartingAt: (TestPath.documentsWork as NSString).deletingLastPathComponent
+        )
+
+        await store.send(.folderButtonTapped("1")) {
+            $0.ruleChoosingFolder = "1"
+            $0.folderPicker = picker
+        }
+        await store.send(.folderPicker(.presented(.delegate(.cancelled)))) { $0.folderPicker = nil }
+        await store.send(.folderButtonTapped("1")) { $0.folderPicker = picker }
+        await store.send(.folderPicker(.presented(.delegate(.confirmed(destination: TestFolder.capitalOther))))) {
+            $0.drafts[id: "1"]?.path = TestFolder.capitalOther
+            $0.folderPicker = nil
+        }
+        #expect(store.state.isSaveEnabled)
+    }
+
+    @Test("No folder is chosen for a rule that is gone or while the rules are saved")
+    func noFolderPickerWithoutAnEditableRule() async {
+        await makeStore(loadedState()).send(.folderButtonTapped("1"))
+        var saving = loadedState([rule("1", TestFolder.docs)])
+        saving.phase = .saving
+        await makeStore(saving).send(.folderButtonTapped("1"))
     }
 
     @Test

@@ -79,8 +79,8 @@ struct BrowseFileOperationsTests {
         await store.receive(\.renameResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 409).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 409).userMessage))
             #if os(macOS)
+                $0.toast.raise(.warning(FilesClientError.server(statusCode: 409).userMessage))
                 $0.renameSheetItem = nil
             #endif
         }
@@ -187,7 +187,16 @@ struct BrowseFileOperationsTests {
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403).userMessage
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).userMessage))
+        }
+    }
+
+    @Test("A creation that fails after its dialog was closed still says so")
+    func aFailureAfterTheDialogClosedIsAToast() async {
+        let store = BrowseFixtures.store(BrowseFixtures.state(TestFolder.docs, title: TestFolder.docs))
+
+        await store.send(.newItem(.delegate(.failed(.offline)))) {
+            $0.fileActionErrorMessage = FilesClientError.offline.userMessage
+            $0.toast.raise(.warning(FilesClientError.offline.userMessage))
         }
     }
 
@@ -317,7 +326,6 @@ struct BrowseFileOperationsTests {
         }
         await store.receive(\.newItem.delegate.failed) {
             $0.fileActionErrorMessage = FilesClientError.forbidden(message: nil).userMessage
-            $0.toast.raise(.warning(FilesClientError.forbidden(message: nil).userMessage))
         }
     }
 

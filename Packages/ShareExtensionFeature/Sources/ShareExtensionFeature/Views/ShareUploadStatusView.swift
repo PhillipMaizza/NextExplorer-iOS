@@ -37,7 +37,7 @@ struct ShareUploadStatus: View {
         VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
             switch store.phase {
             case .loading:
-                DSSpinner().frame(maxWidth: .infinity)
+                ShareUploadPlaceholder(store: store)
             case .signedOut, .locked, .sessionUnreadable, .nothingToUpload:
                 problemNote
             case .failed:

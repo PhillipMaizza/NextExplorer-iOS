@@ -135,7 +135,10 @@ extension APITokensFeatureTests {
             name: "backup"
         ) }
         await store.send(.binding(.set(\.renameName, "  weekly "))) { $0.rename?.name = "  weekly " }
-        await store.send(.renameSubmitted) { $0.isWorking = true }
+        await store.send(.renameSubmitted) {
+            $0.isWorking = true
+            $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "  weekly "))
+        }
         await store.receive(\.renameResponse.success) {
             $0.isWorking = false
             $0.rename = nil
@@ -156,7 +159,10 @@ extension APITokensFeatureTests {
         }
         #expect(!store.state.isOpenTokenNameUnsaved)
         await store.send(.binding(.set(\.openTokenName, "  weekly "))) { $0.openTokenName = "  weekly " }
-        await store.send(.tokenNameSaveButtonTapped) { $0.isWorking = true }
+        await store.send(.tokenNameSaveButtonTapped) {
+            $0.isWorking = true
+            $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "weekly"))
+        }
         await store.receive(\.renameResponse.success) {
             $0.isWorking = false
             $0.tokens = [renamed, nightly]
@@ -243,7 +249,10 @@ extension APITokensFeatureTests {
             name: "backup"
         ) }
         await store.send(.binding(.set(\.renameName, "x"))) { $0.rename?.name = "x" }
-        await store.send(.renameSubmitted) { $0.isWorking = true }
+        await store.send(.renameSubmitted) {
+            $0.isWorking = true
+            $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "x"))
+        }
         await store.receive(\.renameResponse.failure) {
             $0.isWorking = false
             $0.rename = nil
@@ -293,6 +302,7 @@ extension APITokensFeatureTests {
         await store.send(.revokeConfirmed) {
             $0.tokenPendingRevoke = nil
             $0.isWorking = true
+            $0.lastChange = .revoke(backup)
         }
         await store.receive(\.revokeResponse.success) {
             $0.isWorking = false
@@ -310,6 +320,7 @@ extension APITokensFeatureTests {
         await store.send(.revokeConfirmed) {
             $0.tokenPendingRevoke = nil
             $0.isWorking = true
+            $0.lastChange = .revoke(backup)
         }
         await store.receive(\.revokeResponse.failure) {
             $0.isWorking = false
@@ -317,6 +328,56 @@ extension APITokensFeatureTests {
         }
 
         #expect(store.state.tokens == [backup])
+    }
+
+    @Test
+    func tryingAgainSendsTheFailedRenameOnceMore() async {
+        let renamed = APIToken(id: TestAPIToken.id, name: "weekly", scope: .read, createdAt: backup.createdAt)
+        let store = makeStore(rename: { renamed }, initial: {
+            $0.lastChange = .rename(.init(id: TestAPIToken.id, name: "weekly"))
+            $0.errorMessage = TestFailure.offline
+        })
+
+        await store.send(.retryChangeButtonTapped) {
+            $0.isWorking = true
+            $0.errorMessage = nil
+        }
+        await store.receive(\.renameResponse.success) {
+            $0.isWorking = false
+            $0.tokens = [renamed]
+        }
+
+        #expect(renameCalls.value == [RenameCall(id: TestAPIToken.id, name: "weekly")])
+    }
+
+    @Test
+    func tryingAgainSendsTheFailedRevokeOnceMore() async {
+        let store = makeStore(tokens: [backup, nightly], revoke: {}, initial: {
+            $0.lastChange = .revoke(backup)
+            $0.errorMessage = TestFailure.offline
+        })
+
+        await store.send(.retryChangeButtonTapped) {
+            $0.isWorking = true
+            $0.errorMessage = nil
+        }
+        await store.receive(\.revokeResponse.success) {
+            $0.isWorking = false
+            $0.tokens = [nightly]
+        }
+
+        #expect(revokeCalls.value == [TestAPIToken.id])
+    }
+
+    @Test
+    func tryingAgainDoesNothingWithoutAChangeOrWhileOneRuns() async {
+        await makeStore().send(.retryChangeButtonTapped)
+        await makeStore(initial: {
+            $0.lastChange = .revoke(backup)
+            $0.isWorking = true
+        }).send(.retryChangeButtonTapped)
+
+        #expect(revokeCalls.value.isEmpty)
     }
 
     @Test

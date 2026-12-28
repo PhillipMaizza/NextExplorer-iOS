@@ -50,25 +50,28 @@ public struct ShareUploadView: View {
                         onClose: { store.send(.cancelButtonTapped) }
                     )
                     ShareUploadStatus(store: store)
+                    if store.phase == .started, !Device.isPhone {
+                        ShareUploadActions(store: store)
+                    }
                     if store.shouldShowNames {
-                        section(store.namesTitle) {
+                        ShareUploadSection(title: store.namesTitle) {
                             ShareUploadNameFields(store: store)
                         }
                     }
                     if store.showsAccountSection, store.phase != .started {
-                        section(L10n.ShareUpload.accountLabel) {
+                        ShareUploadSection(title: L10n.ShareUpload.accountLabel) {
                             ShareUploadAccountMenu(store: store)
                         }
                     }
                     if store.showsFolderSection, store.phase != .started {
-                        section(L10n.ShareUpload.folderLabel) {
+                        ShareUploadSection(title: L10n.ShareUpload.folderLabel) {
                             ShareUploadFolderButton(store: store)
                         }
                     }
                 }
                 .padding(Metrics.padding)
             }
-            if store.hasActions || store.phase == .started {
+            if store.hasActions || (store.phase == .started && Device.isPhone) {
                 DSSheetFooter {
                     ShareUploadActions(store: store)
                 }
@@ -76,13 +79,39 @@ public struct ShareUploadView: View {
         }
         .background(Color.backgroundPrimary)
     }
+}
 
-    private func section(_ title: String, @ViewBuilder content: () -> some View) -> some View {
+struct ShareUploadSection<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
         VStack(alignment: .leading, spacing: Metrics.sectionSpacing) {
             DSFieldLabel(title)
-            content()
+            content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct ShareUploadPlaceholder: View {
+    let store: StoreOf<ShareUploadFeature>
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
+            Text(L10n.Browse.fileCount(1)).type(.body2(.regular), style: .secondary)
+            ShareUploadSection(title: L10n.ShareUpload.accountLabel) {
+                ShareUploadAccountRow(name: L10n.ShareUpload.accountLabel, server: L10n.ShareUpload.title)
+            }
+            ShareUploadSection(title: L10n.ShareUpload.folderLabel) {
+                ShareUploadFolderButton(store: store)
+            }
+        }
+        .redacted(reason: .placeholder)
+        .shimmering()
+        .allowsHitTesting(false)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.Common.loading)
     }
 }
 

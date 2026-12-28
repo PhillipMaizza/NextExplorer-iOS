@@ -79,7 +79,7 @@ struct FolderGridTile<Icon: View>: View {
         }
         .padding(size.isDense ? Constants.densePadding : Constants.padding)
         .frame(maxWidth: .infinity, minHeight: minimumHeight, alignment: .topLeading)
-        .background(colorScheme.gridTileFill(isRegular: isRegularLayout), in: shape)
+        .background(colorScheme.surfaceFill(isRegular: isRegularLayout), in: shape)
         .overlay(alignment: .topTrailing) {
             HStack(spacing: Constants.trailingSpacing) {
                 if isLaunchFolder {

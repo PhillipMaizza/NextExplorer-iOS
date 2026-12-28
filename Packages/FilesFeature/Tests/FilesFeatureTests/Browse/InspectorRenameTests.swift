@@ -58,9 +58,9 @@ import FilesSupportTestSupport
                 $0.isPerformingFileAction = false
                 if inspected == .renamedItem {
                     $0.renameSheetItem = nil
+                    $0.toast.raise(.warning(FilesClientError.offline.userMessage))
                 }
                 $0.fileActionErrorMessage = FilesClientError.offline.userMessage
-                $0.toast.raise(.warning(FilesClientError.offline.userMessage))
             }
         }
     }

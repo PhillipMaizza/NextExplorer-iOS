@@ -7,9 +7,6 @@ import SampleData
 import SwiftUI
 
 private enum Metrics {
-    static let tileSize: CGFloat = 42
-    static let tileGlyph: CGFloat = 21
-    static let keyAngle: Double = -45
     static let rowHeight: CGFloat = .size72
     static let menuSize: CGFloat = 38
     static let menuGlyph: CGFloat = .size12
@@ -51,7 +48,7 @@ public struct RegularAPITokensPane: View {
     @ViewBuilder
     private var loadedContent: some View {
         if let message = store.errorMessage, store.createForm == nil, store.rename == nil {
-            DSNote(message, kind: .error)
+            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryChangeButtonTapped) }
         }
         VStack(alignment: .leading, spacing: .space8) {
             FormGroup {
@@ -82,7 +79,7 @@ private struct RegularAPITokenRow: View {
         let isExpired = token.isExpired(now: now)
         FormRow {
             HStack(spacing: .space16) {
-                keyTile
+                APITokenIcon()
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: .space8) {
                         Text(token.name)
@@ -105,21 +102,6 @@ private struct RegularAPITokenRow: View {
             }
         }
         .frame(minHeight: Metrics.rowHeight)
-    }
-
-    private var keyTile: some View {
-        RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-            .fill(Color.regularSegment)
-            .frame(width: Metrics.tileSize, height: Metrics.tileSize)
-            .overlay {
-                IconKit.key
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: Metrics.tileGlyph, height: Metrics.tileGlyph)
-                    .rotationEffect(.degrees(Metrics.keyAngle))
-                    .foregroundStyle(Color.secondaryDS)
-            }
-            .accessibilityHidden(true)
     }
 
     private var menu: some View {

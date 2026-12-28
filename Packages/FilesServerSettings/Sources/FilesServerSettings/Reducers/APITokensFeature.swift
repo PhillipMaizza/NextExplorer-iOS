@@ -3,7 +3,6 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
-import Localization
 import NXTFoundation
 import SwiftUI
 
@@ -48,6 +47,11 @@ public struct APITokensFeature {
         var name: String
     }
 
+    enum Change: Equatable {
+        case rename(Rename)
+        case revoke(APIToken)
+    }
+
     @ObservableState
     public struct State: Equatable {
         let serverURL: URL
@@ -62,6 +66,7 @@ public struct APITokensFeature {
         var issued: IssuedAPIToken?
         var rename: Rename?
         var tokenPendingRevoke: APIToken?
+        var lastChange: Change?
         var openTokenID: APIToken.ID?
         var openTokenName = ""
 
@@ -175,12 +180,13 @@ public struct APITokensFeature {
         case revokeButtonTapped(APIToken)
         case revokeCancelled
         case revokeConfirmed
+        case retryChangeButtonTapped
         case revokeResponse(Result<String, FilesClientError>)
     }
 
     @Dependency(\.filesClient) var filesClient
 
-    private enum CancelID {
+    enum CancelID {
         case load
         case action
     }
@@ -329,20 +335,14 @@ public struct APITokensFeature {
             case .revokeConfirmed:
                 guard let token = state.tokenPendingRevoke, !state.isWorking else { return .none }
                 state.tokenPendingRevoke = nil
-                state.isWorking = true
-                state.errorMessage = nil
-                let serverURL = state.serverURL
-                let filesClient = filesClient
-                return .run { send in
-                    try await send(
-                        .revokeResponse(apiResult {
-                            try await filesClient.revokeAPIToken(serverURL, token.id)
-                            return token.id
-                        }),
-                        animation: DSMotion.listDiff
-                    )
+                return revoke(token, state: &state)
+
+            case .retryChangeButtonTapped:
+                guard let change = state.lastChange, !state.isWorking else { return .none }
+                switch change {
+                case let .rename(rename): return save(rename, state: &state)
+                case let .revoke(token): return revoke(token, state: &state)
                 }
-                .cancellable(id: CancelID.action, cancelInFlight: true)
 
             case let .revokeResponse(.success(id)):
                 state.isWorking = false
@@ -356,33 +356,5 @@ public struct APITokensFeature {
                 return .none
             }
         }
-    }
-}
-
-extension APITokensFeature {
-    static func fitsLimit(name: String) -> Bool {
-        name.trimmed.utf16.count <= APITokenLimits.maxNameLength
-    }
-
-    static func lengthError(name: String) -> String? {
-        fitsLimit(name: name) ? nil : L10n.ApiTokens.nameTooLong(APITokenLimits.maxNameLength)
-    }
-
-    static func isValid(name: String) -> Bool {
-        !name.trimmed.isEmpty && fitsLimit(name: name)
-    }
-
-    private func save(_ rename: Rename, state: inout State) -> Effect<Action> {
-        state.isWorking = true
-        state.errorMessage = nil
-        let serverURL = state.serverURL
-        let name = rename.name.trimmed
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.renameResponse(apiResult {
-                try await filesClient.renameAPIToken(serverURL, rename.id, name)
-            }))
-        }
-        .cancellable(id: CancelID.action, cancelInFlight: true)
     }
 }
