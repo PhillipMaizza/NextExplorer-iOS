@@ -11,15 +11,15 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct AccessRulesFeatureTests {
-    private typealias Store = TestStoreOf<AccessRulesFeature>
+    typealias Store = TestStoreOf<AccessRulesFeature>
 
-    private let serverURL = SettingsTestSupport.serverURL
-    private let adminOnly = FilesClientError.serverMessage(
+    let serverURL = SettingsTestSupport.serverURL
+    let adminOnly = FilesClientError.serverMessage(
         statusCode: 403,
         message: TestFailure.adminRequiredForSystemSettings
     )
 
-    private func rule(_ id: String, _ path: String, _ permission: AccessRule.Permission = .readOnly) -> AccessRule {
+    func rule(_ id: String, _ path: String, _ permission: AccessRule.Permission = .readOnly) -> AccessRule {
         AccessRule(id: id, path: path, isRecursive: true, permission: permission)
     }
 
@@ -27,7 +27,7 @@ struct AccessRulesFeatureTests {
         [rule("1", TestFolder.docs), rule("1", TestFolder.capitalOther, .hidden)]
     }
 
-    private func loadedState(_ rules: [AccessRule] = [], drafts: [AccessRule]? = nil) -> AccessRulesFeature.State {
+    func loadedState(_ rules: [AccessRule] = [], drafts: [AccessRule]? = nil) -> AccessRulesFeature.State {
         var state = AccessRulesFeature.State(serverURL: serverURL)
         state.phase = .loaded
         state.loaded = IdentifiedArray(uniqueElements: rules)
@@ -35,18 +35,19 @@ struct AccessRulesFeatureTests {
         return state
     }
 
-    private func makeStore(
+    func makeStore(
         _ state: AccessRulesFeature.State,
-        fetch: @escaping @Sendable () async throws -> SystemSettings = { throw FilesClientError.offline },
+        fetch: (@Sendable () async throws -> SystemSettings)? = nil,
         update: @escaping @Sendable ([AccessRule]) async throws -> [AccessRule] = { _ in
             throw FilesClientError.offline
         }
     ) -> Store {
-        TestStore(initialState: state) {
+        let unchanged = SystemSettings(thumbnails: ThumbnailSettings(), accessRules: state.loaded?.elements ?? [])
+        return TestStore(initialState: state) {
             AccessRulesFeature()
         } withDependencies: {
             $0.uuid = .incrementing
-            $0.filesClient.fetchSystemSettings = { _ in try await fetch() }
+            $0.filesClient.fetchSystemSettings = { _ in try await fetch?() ?? unchanged }
             $0.filesClient.updateAccessRules = { _, rules in try await update(rules) }
         }
     }
@@ -126,24 +127,6 @@ struct AccessRulesFeatureTests {
             $0.drafts = [rule("1", TestFolder.docs), rule("1-copy", TestFolder.capitalOther, .hidden)]
         }
         await store.receive(.delegate(.saved))
-    }
-
-    @Test
-    func aReloadWhileEditingUpdatesTheBaselineButKeepsTheDrafts() async {
-        let original = rule("1", TestFolder.docs)
-        var edited = original
-        edited.path = "Docs/Edited"
-        let refreshed = rule("1", "Docs/Server")
-        let store = makeStore(
-            loadedState([original], drafts: [edited]),
-            fetch: { SystemSettings(thumbnails: ThumbnailSettings(), accessRules: [refreshed]) }
-        )
-
-        await store.send(.onAppear)
-        await store.receive(\.settingsResponse.success) {
-            $0.loaded = [refreshed]
-        }
-        #expect(store.state.drafts == [edited])
     }
 
     @Test

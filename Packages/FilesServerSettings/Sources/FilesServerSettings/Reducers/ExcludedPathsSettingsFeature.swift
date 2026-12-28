@@ -74,11 +74,18 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
     private func save(_ state: inout State, patch: SystemSettingsPatch, replacesPaths: Bool) -> Effect<Action> {
         state.phase = .saving
         state.errorMessage = nil
+        let known = state.loadedExcluded?.paths ?? []
+        let drafts = state.draftPaths
+        let mergedPatch: @Sendable (SystemSettings) -> SystemSettingsPatch = { settings in
+            let current = Section.section(of: settings).map { Section.excluded(of: $0).paths } ?? known
+            return Section.patch(excludedPaths: drafts.keepingOthersChanges(in: current, since: known))
+        }
         return .saveSettings(
             filesClient,
             serverURL: state.serverURL,
             save: .init(
                 patch: patch,
+                patchOverCurrent: replacesPaths ? mergedPatch : nil,
                 section: { Section.section(of: $0) },
                 missingMessage: Section.missingMessage,
                 cancelLoad: CancelID.load,
@@ -116,8 +123,13 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
                     return .none
                 }
                 let keepsEdits = state.isDirty
+                let known = state.loadedExcluded?.paths ?? []
                 state.loaded = settings
-                state.adopt(serverPaths: Section.excluded(of: settings).paths, keepingUnsavedEdits: keepsEdits)
+                state.adopt(
+                    serverPaths: Section.excluded(of: settings).paths,
+                    since: known,
+                    keepingUnsavedEdits: keepsEdits
+                )
                 return .none
 
             case let .loadResponse(.failure(error)):
@@ -155,11 +167,16 @@ public struct ExcludedPathsSettingsFeature<Section: ExcludedPathsSection> {
             case let .saveResponse(.success(settings), replacesPaths):
                 state.phase = .loaded
                 let keepsEdits = state.keepsUnsavedEdits(whenReplacing: replacesPaths)
+                let known = state.loadedExcluded?.paths ?? []
                 state.loaded = settings
                 if !replacesPaths {
                     state.effectiveChoice = Section.choice(of: settings)
                 }
-                state.adopt(serverPaths: Section.excluded(of: settings).paths, keepingUnsavedEdits: keepsEdits)
+                state.adopt(
+                    serverPaths: Section.excluded(of: settings).paths,
+                    since: known,
+                    keepingUnsavedEdits: keepsEdits
+                )
                 return .send(.delegate(.saved))
 
             case let .saveResponse(.failure(error), _):

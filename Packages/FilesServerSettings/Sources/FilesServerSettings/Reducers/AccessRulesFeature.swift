@@ -117,8 +117,8 @@ public struct AccessRulesFeature {
                 let rules = Self.withUniqueIDs(settings.accessRules)
                 if !state.isDirty {
                     state.drafts = rules
+                    state.loaded = rules
                 }
-                state.loaded = rules
                 return .none
 
             case let .settingsResponse(.failure(error)):
@@ -211,19 +211,61 @@ public struct AccessRulesFeature {
         }
     }
 
+    private static func applying(
+        _ drafts: [AccessRule], since loaded: [AccessRule], to current: [AccessRule]
+    ) -> [AccessRule] {
+        let added = current.filter { rule in !loaded.contains { $0.isSame(as: rule) } }
+        var rules = current
+        for original in loaded {
+            let draft = drafts.first { $0.id == original.id }
+            let untouched = rules.firstIndex { $0.isSame(as: original) }
+            if let draft, !draft.isSame(as: original) {
+                rules.put(draft, at: untouched ?? rules.firstIndex { $0.path == original.path })
+            } else if draft == nil, let untouched {
+                rules.remove(at: untouched)
+            }
+        }
+        for draft in drafts where !loaded.contains(where: { $0.id == draft.id }) {
+            rules.put(draft, at: rules.firstIndex { rule in
+                rule.path == draft.path && added.contains { $0.isSame(as: rule) }
+            })
+        }
+        return rules
+    }
+
     private func save(_ rules: IdentifiedArrayOf<AccessRule>, in state: inout State) -> Effect<Action> {
         state.phase = .saving
         state.errorMessage = nil
         let serverURL = state.serverURL
         let filledRules = rules.elements.filter { !$0.isBlank }
+        let loaded = state.loaded?.elements ?? []
         let filesClient = filesClient
         return .run { send in
             try await send(.saveResponse(apiResult {
-                try await filesClient.updateAccessRules(serverURL, filledRules)
+                let current = try await filesClient.fetchSystemSettings(serverURL).accessRules
+                return try await filesClient.updateAccessRules(
+                    serverURL, Self.applying(filledRules, since: loaded, to: current)
+                )
             }))
         }
         .cancellable(id: CancelID.save, cancelInFlight: true)
         .merge(with: .cancel(id: CancelID.load))
+    }
+}
+
+private extension [AccessRule] {
+    mutating func put(_ rule: AccessRule, at index: Int?) {
+        if let index {
+            self[index] = rule
+        } else {
+            append(rule)
+        }
+    }
+}
+
+private extension AccessRule {
+    func isSame(as other: AccessRule) -> Bool {
+        path == other.path && isRecursive == other.isRecursive && permission == other.permission
     }
 }
 

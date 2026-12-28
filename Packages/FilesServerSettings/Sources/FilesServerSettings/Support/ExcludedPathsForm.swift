@@ -65,9 +65,16 @@ extension ExcludedPathsForm {
         isDirty && !replacesPaths
     }
 
-    mutating func adopt(serverPaths: [String], keepingUnsavedEdits: Bool) {
-        if !keepingUnsavedEdits {
-            draftPaths = serverPaths
-        }
+    mutating func adopt(serverPaths: [String], since known: [String], keepingUnsavedEdits: Bool) {
+        draftPaths = keepingUnsavedEdits
+            ? draftPaths.keepingOthersChanges(in: serverPaths, since: known)
+            : serverPaths
+    }
+}
+
+extension [String] {
+    func keepingOthersChanges(in current: [String], since known: [String]) -> [String] {
+        filter { current.contains($0) || !known.contains($0) }
+            + current.filter { !known.contains($0) && !contains($0) }
     }
 }
