@@ -212,6 +212,10 @@ struct BrowseScreen {
         app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", title)).firstMatch
     }
 
+    var listViewToggle: XCUIElement {
+        app.labeledButton(L10n.Select.listView)
+    }
+
     var gridViewToggle: XCUIElement {
         app.labeledButton(L10n.Select.gridView)
     }

@@ -64,6 +64,15 @@
             )
         }
 
+        func testAnUnknownSavedViewModeHighlightsTheListButton() throws {
+            try XCTSkipUnless(UITestDevice.isPad, "Only the iPad toolbar shows both view buttons")
+            let browse = BrowseScreen(app: launchApp(arguments: ["-browseViewMode", "table"]))
+
+            XCTAssertTrue(browse.nameColumnHeader.waitToAppear())
+            XCTAssertTrue(browse.listViewToggle.isSelected)
+            XCTAssertFalse(browse.gridViewToggle.isSelected)
+        }
+
         /// Whether `a` comes before `b` in reading order: higher on screen, or same row and further
         /// leading. Keeps the sort assertion valid in both list (vertical) and grid (row major) modes.
         private func precedesInReadingOrder(_ a: XCUIElement, _ b: XCUIElement) -> Bool {

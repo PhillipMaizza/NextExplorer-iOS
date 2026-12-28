@@ -289,7 +289,8 @@ class UITestCase: XCTestCase {
         noConnection: Bool = false,
         failing: Set<UITestArea> = [],
         failure: UITestFailure = .network,
-        empty: Set<UITestArea> = []
+        empty: Set<UITestArea> = [],
+        arguments: [String] = []
     ) -> XCUIApplication {
         let app = XCUIApplication()
         if !failing.isEmpty {
@@ -324,7 +325,7 @@ class UITestCase: XCTestCase {
             app.launchEnvironment[UITestLaunchKey.orientation.rawValue] = UITestLaunchKey.landscape
         }
         // Force English so localized visible text the tests match on is deterministic.
-        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"] + arguments
         app.launch()
         #if os(macOS)
             // On a CI runner the launched app is not always frontmost, and an inactive app closes a
