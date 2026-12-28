@@ -30,7 +30,8 @@ extension BackgroundUploader {
                   manifest.accountID == credentials.accountID else { return 0 }
             let results = Manifest.results(in: directory)
             let failed = manifest.fileNames.indices.filter {
-                guard let cause = results[$0]?.cause, causes?.contains(cause) ?? true else { return false }
+                guard let cause = results[$0]?.cause, cause != .tooLarge, causes?.contains(cause) ?? true
+                else { return false }
                 return FileManager.default
                     .fileExists(atPath: directory.appendingPathComponent(manifest.envelopes[$0]).path)
             }
@@ -40,8 +41,8 @@ extension BackgroundUploader {
             }
             manifest.startedAt = now()
             guard (try? manifest.save(in: directory)) != nil else { return 0 }
-            Manifest.clearResults(failed, in: directory)
             Manifest.releaseClaim(directory)
+            Manifest.clearResults(failed, in: directory)
             clearNeedsSignIn(accountID: credentials.accountID)
             notifications.remove([batchID])
             submit(failed, of: manifest, in: directory, credentials: credentials, batchID: batchID)

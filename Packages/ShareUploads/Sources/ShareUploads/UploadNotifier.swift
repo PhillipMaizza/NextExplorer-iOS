@@ -14,9 +14,7 @@ struct UploadNotification: Equatable {
     /// The folder the files went to, for a tap to open the app there.
     var destination: String
 
-    var hasFailures: Bool {
-        !failedNames.isEmpty
-    }
+    let canRetry: Bool
 
     /// The batch id, plus the account and folder a tap opens. File names, causes and the server
     /// are looked up from the batch's manifest when needed, so they never ride in the notification.
@@ -40,6 +38,7 @@ enum UploadNotificationIdentifier {
     static let doneCategory = "shareUpload.done"
     static let retryFailureNotification = "shareUpload.retryFailed"
     static let deferredNotification = "shareUpload.deferred"
+    static let expiredNotification = "shareUpload.expired"
     static let retryAction = "shareUpload.retry"
 }
 
@@ -54,6 +53,7 @@ extension UploadNotification {
         destination = outcome.destination
         subtitle = outcome.host
         failedNames = outcome.failedNames
+        canRetry = outcome.failures.contains { $0.cause != .tooLarge }
         if outcome.failures.isEmpty {
             title = L10n.ShareUpload.notificationDoneTitle
             body = L10n.ShareUpload.notificationDoneBody(outcome.uploaded, folder)
@@ -129,7 +129,7 @@ struct UploadNotifier: Sendable {
             content.userInfo = notification.userInfo
             content.threadIdentifier = notification.accountID
             registerCategories(using: center)
-            content.categoryIdentifier = notification.hasFailures
+            content.categoryIdentifier = notification.canRetry
                 ? UploadNotificationIdentifier.failedCategory
                 : UploadNotificationIdentifier.doneCategory
             // One notification per batch: a retry's result replaces the earlier one.
@@ -172,6 +172,16 @@ struct UploadNotifier: Sendable {
         content.body = L10n.ShareUpload.deferredBody(count)
         center.add(UNNotificationRequest(
             identifier: UploadNotificationIdentifier.deferredNotification, content: content, trigger: nil
+        ))
+    }
+
+    static func postExpired(names: [String], using center: NotificationCenterClient = .live) {
+        guard !names.isEmpty else { return }
+        let content = UNMutableNotificationContent()
+        content.title = L10n.ShareUpload.notificationAllFailedTitle
+        content.body = UploadNotification.namesLine(names)
+        center.add(UNNotificationRequest(
+            identifier: UploadNotificationIdentifier.expiredNotification, content: content, trigger: nil
         ))
     }
 

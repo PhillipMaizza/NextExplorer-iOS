@@ -111,6 +111,7 @@ struct Manifest: Codable, Equatable {
     private static let resultsFolder = "results"
     private static let resultsLock = Mutex(())
     private static let finishedMarker = "finished"
+    private static let unreportedToken = "unreported"
 
     func save(in directory: URL) throws {
         let encoder = JSONEncoder()
@@ -192,7 +193,17 @@ struct Manifest: Codable, Equatable {
         let descriptor = open(markerURL(directory).path, O_CREAT | O_EXCL | O_WRONLY, Constants.markerPermissions)
         guard descriptor >= 0 else { return false }
         close(descriptor)
+        try? Data(unreportedToken.utf8).write(to: markerURL(directory))
         return true
+    }
+
+    static func confirmReported(_ directory: URL) {
+        guard isUnreported(directory) else { return }
+        try? Data().write(to: markerURL(directory))
+    }
+
+    static func isUnreported(_ directory: URL) -> Bool {
+        (try? Data(contentsOf: markerURL(directory))) == Data(unreportedToken.utf8)
     }
 
     static func removeKeepingClaim(_ directory: URL, using remove: (URL) -> Void) {

@@ -25,6 +25,7 @@ extension BackgroundUploader {
     enum PendingAction: Equatable {
         case wait
         case finish
+        case report
         case expire
         case reconnect
     }
@@ -39,9 +40,13 @@ extension BackgroundUploader {
     }
 
     static func pendingAction(
-        startedAt: Date, touchedAt: Date? = nil, resultCount: Int, fileCount: Int, claimedAt: Date?, now: Date
+        startedAt: Date, touchedAt: Date? = nil, resultCount: Int, fileCount: Int, claimedAt: Date?,
+        isUnreported: Bool = false, now: Date
     ) -> PendingAction {
         if let claimedAt {
+            if isUnreported, now.timeIntervalSince(claimedAt) > abandonGrace {
+                return .report
+            }
             return now.timeIntervalSince(claimedAt) > failedRetention ? .expire : .wait
         }
         if resultCount >= fileCount {
@@ -71,6 +76,7 @@ extension BackgroundUploader {
                 resultCount: Manifest.results(in: directory).count,
                 fileCount: manifest.fileNames.count,
                 claimedAt: Manifest.claimedAt(directory),
+                isUnreported: Manifest.isUnreported(directory),
                 now: now()
             )
             switch action {
@@ -81,6 +87,9 @@ extension BackgroundUploader {
                 notifications.remove([id])
             case .finish:
                 finishBatch(id: id, manifest: manifest)
+            case .report:
+                report(id: id, manifest: manifest)
+                Manifest.confirmReported(directory)
             case .reconnect:
                 reconnect(batchID: id, manifest: manifest, credentials: sessionsByAccount[manifest.accountID])
             }

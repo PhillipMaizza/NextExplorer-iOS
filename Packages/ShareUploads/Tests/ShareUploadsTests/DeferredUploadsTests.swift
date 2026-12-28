@@ -49,8 +49,8 @@ struct DeferredUploadsTests {
         #expect(store.isEmpty, "the upload deleted its file, so its folder goes")
     }
 
-    @Test("A kept file that never uploaded is dropped after a week, so a failing one cannot fill the disk")
-    func pendingDropsWeekOldFiles() throws {
+    @Test("A kept file is dropped and named a week after the app first tried it, however long it waited before")
+    func pendingDropsAFileTriedForAWeek() throws {
         let (store, files) = try makeStore()
         defer { try? FileManager.default.removeItem(at: files.root) }
         let folder = try store.stage(
@@ -60,9 +60,18 @@ struct DeferredUploadsTests {
             [.modificationDate: TestClock.reference], ofItemAtPath: folder.appendingPathComponent("meta.json").path
         )
         let day: TimeInterval = 24 * 60 * 60
+        var expired: [String] = []
+        func pending(afterDays days: Double) -> Int {
+            store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + days * day) {
+                expired += $0
+            }.count
+        }
 
-        #expect(store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + 6 * day).count == 1)
-        #expect(store.pending(accountID: Harness.credentials.accountID, now: TestClock.reference + 8 * day).isEmpty)
+        #expect(pending(afterDays: 30) == 1)
+        #expect(pending(afterDays: 36) == 1)
+        #expect(expired.isEmpty)
+        #expect(pending(afterDays: 38) == 0)
+        #expect(expired == [Value.bigName])
         #expect(store.isEmpty)
     }
 
