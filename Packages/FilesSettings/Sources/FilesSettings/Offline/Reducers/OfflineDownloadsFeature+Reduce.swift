@@ -60,14 +60,14 @@ extension OfflineDownloadsFeature {
                 }
                 await send(.prepared(fileCount: files.count))
                 offlineFileStore.setInterrupted(true)
-                await BackgroundActivity.run(name: Constants.downloadTaskName) {
+                let areAllSaved = await BackgroundActivity.run(name: Constants.downloadTaskName) {
                     await Self.runDownloads(files, serverURL: serverURL, filesClient: filesClient, send: send)
                 }
                 offlineFileStore.reconcile()
                 if Task.isCancelled {
                     return
                 }
-                await send(.completed)
+                await send(areAllSaved ? .completed : .failed(L10n.Offline.downloadFailed))
             }
         } catch: { error, send in
             guard !(error is CancellationError) else { return }

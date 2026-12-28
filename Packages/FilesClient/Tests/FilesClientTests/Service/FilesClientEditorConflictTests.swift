@@ -208,7 +208,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func aSaveWithoutAnETagInTheAnswerLeavesTheNextSaveUnchecked() async throws {
+        func aSaveWithoutAnETagInTheAnswerStillChecksTheNextSave() async throws {
             resetStubs()
             try stubEditorOpen()
             StubURLProtocol.methodStubs[FilesClientTestValue.headEditor] = try editorStub(statusCode: 304)
@@ -226,7 +226,7 @@ extension FilesClientLiveTests {
             )
             _ = try await client.saveTextContent(serverURL, TestPath.docsNote, EditorText("two", etag: saved.etag))
 
-            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.head.rawValue } == 1)
+            #expect(StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.head.rawValue } == 2)
             resetStubs()
         }
 

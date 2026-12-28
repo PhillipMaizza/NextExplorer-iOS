@@ -12,7 +12,10 @@ import SwiftUI
 /// captures have no URL at all until written somewhere. `UploadStagingClient` owns writing
 /// into here, `discard` owns cleaning up.
 public enum UploadStagingLocation {
+    static let firstUsedAt = Date()
+
     public static var directory: URL {
+        _ = firstUsedAt
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent(SessionScratchLocation.pendingUploads, isDirectory: true)
         try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -64,16 +67,15 @@ public enum UploadStagingLocation {
         }, place: place)
     }
 
-    /// Removes every entry of `directories` last modified before `cutoff`.
+    /// Removes what was staged before `cutoff`. Not by modified date: a copy keeps the one of its source.
     static func sweepStale(in directories: [URL], olderThan cutoff: Date) {
         for directory in directories {
             let entries = (try? FileManager.default.contentsOfDirectory(
-                at: directory, includingPropertiesForKeys: [.contentModificationDateKey], options: []
+                at: directory, includingPropertiesForKeys: [.addedToDirectoryDateKey], options: []
             )) ?? []
             for url in entries {
-                let modified = (try? url.resourceValues(forKeys: [.contentModificationDateKey]))?
-                    .contentModificationDate
-                if let modified, modified < cutoff {
+                let stagedAt = (try? url.resourceValues(forKeys: [.addedToDirectoryDateKey]))?.addedToDirectoryDate
+                if let stagedAt, stagedAt < cutoff {
                     url.removeQuietly()
                 }
             }
@@ -104,8 +106,8 @@ public struct UploadStagingClient: Sendable {
     let stagePhotos: @Sendable (_ items: [PhotosPickerItem]) -> AsyncStream<PickedFile>
     var stageCameraCapture: @Sendable (_ url: URL) async -> PickedFile?
     public var discard: @Sendable (_ urls: [URL]) async -> Void
-    /// Deletes staged files old enough that no queue or review sheet can still need them:
-    /// the catch all for a temp file orphaned by a staging run cancelled mid copy.
+    /// Deletes what an earlier run of the app staged. The queue and the review sheet live in memory, so nothing
+    /// staged by this run is ever stale.
     public let sweepStale: @Sendable () async -> Void
     /// Whether a staged file is still on disk, so a retry never requeues a deleted source.
     public let sourceExists: @Sendable (_ url: URL) -> Bool
@@ -231,15 +233,11 @@ extension UploadStagingClient: DependencyKey {
         sweepStale: {
             UploadStagingLocation.sweepStale(
                 in: [UploadStagingLocation.directory, DroppedFileStaging.directory()],
-                olderThan: Date().addingTimeInterval(-staleStagingAge)
+                olderThan: UploadStagingLocation.firstUsedAt
             )
         },
         sourceExists: { FileManager.default.fileExists(atPath: $0.path) }
     )
-
-    /// Files older than this in `UploadStagingLocation` cannot belong to a live upload or an
-    /// open review sheet, so `sweepStale` deletes them.
-    private static let staleStagingAge: TimeInterval = .day
 
     /// Benign no op default: staging yields nothing, `discard` / `sweepStale` are no ops.
     /// Suites that exercise staging behaviour override `stageDocuments` / `stagePhotos` with a

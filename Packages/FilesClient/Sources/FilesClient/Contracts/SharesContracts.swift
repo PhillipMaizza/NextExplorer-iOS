@@ -54,7 +54,34 @@ extension FilesService {
     }
 
     struct ShareLinksEnvelope: Decodable {
+        private struct Row: Decodable {
+            let share: Share?
+
+            init(from decoder: Decoder) throws {
+                do {
+                    share = try Share(from: decoder)
+                } catch let DecodingError.dataCorrupted(context)
+                    where context.codingPath.last.map(Self.isKind) == true
+                {
+                    share = nil
+                }
+            }
+
+            private static func isKind(_ key: any CodingKey) -> Bool {
+                ["accessMode", "sharingType"].contains(key.stringValue)
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case shares
+        }
+
         let shares: [Share]
+
+        init(from decoder: Decoder) throws {
+            shares = try decoder.container(keyedBy: CodingKeys.self).decode([Row].self, forKey: .shares)
+                .compactMap(\.share)
+        }
     }
 
     struct ShareableUsersEnvelope: Decodable {

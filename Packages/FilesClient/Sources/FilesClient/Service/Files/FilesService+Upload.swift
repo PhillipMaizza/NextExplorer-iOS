@@ -1,6 +1,7 @@
 import CoreModels
 import Foundation
 import NetworkClient
+import Synchronization
 
 extension FilesService {
     func uploadFile(
@@ -66,12 +67,22 @@ extension FilesService {
             throw FilesClientError.decoding(error.localizedDescription)
         }
 
+        let isFullySent = Mutex(false)
         let data: Data
         let response: HTTPURLResponse
         do {
-            (data, response) = try await networkClient.upload(request, envelopeURL, onProgress)
+            (data, response) = try await networkClient.upload(request, envelopeURL) { fraction in
+                if fraction >= 1 {
+                    isFullySent.withLock { $0 = true }
+                }
+                onProgress(fraction)
+            }
         } catch {
-            throw Self.mapTransportError(error)
+            let mapped = Self.mapTransportError(error)
+            switch mapped {
+            case .offline, .network: throw isFullySent.withLock { $0 } ? .timedOut : mapped
+            default: throw mapped
+            }
         }
         _ = try UploadRequest.decodeResponse(data, response)
     }

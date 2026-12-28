@@ -92,9 +92,13 @@ extension OfflineDownloadsFeature {
                 await send(.insufficientSpace(newPins: newPins))
                 return
             }
-            await download(pending, send: send)
+            let areAllSaved = await download(pending, send: send)
             offlineFileStore.reconcile()
             if Task.isCancelled {
+                return
+            }
+            guard areAllSaved else {
+                await send(.failed(L10n.Offline.downloadFailed))
                 return
             }
             await send(
@@ -105,10 +109,10 @@ extension OfflineDownloadsFeature {
             )
         }
 
-        private func download(_ pending: [FileItem], send: Send<Action>) async {
+        private func download(_ pending: [FileItem], send: Send<Action>) async -> Bool {
             await send(.prepared(fileCount: pending.count))
             offlineFileStore.setInterrupted(true)
-            await BackgroundActivity.run(name: OfflineDownloadsFeature.Constants.syncTaskName) {
+            return await BackgroundActivity.run(name: OfflineDownloadsFeature.Constants.syncTaskName) {
                 await OfflineDownloadsFeature.runDownloads(
                     pending,
                     serverURL: serverURL,
@@ -186,7 +190,7 @@ extension OfflineDownloadsFeature {
 
     static func runDownloads(
         _ files: [FileItem], serverURL: URL, filesClient: FilesClient, send: Send<Action>
-    ) async {
+    ) async -> Bool {
         await filesClient.flushDownloadConnections()
         let counter = DownloadProgressCounter()
         let (events, continuation) = AsyncStream<Action>.makeStream()
@@ -222,6 +226,7 @@ extension OfflineDownloadsFeature {
                 continuation.finish()
             }
         }
+        return counter.savedFiles == files.count
     }
 
     static func listingSink(

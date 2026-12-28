@@ -166,6 +166,10 @@ final class DownloadProgressCounter: Sendable {
 
     private let state = Mutex(State())
 
+    var savedFiles: Int {
+        state.withLock { $0.successFiles }
+    }
+
     /// Records a file's latest fractional progress (0...1, capped so a server over report can't push
     /// the bar past 100%). Returns `nil` for a late callback on an already completed file.
     func progress(key: Int, fileFraction: Double) -> (filesDone: Int, unitsDone: Double)? {

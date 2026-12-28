@@ -196,6 +196,7 @@ public enum DroppedFileStaging {
                 source.stopAccessingSecurityScopedResource()
             }
         }
+        _ = UploadStagingLocation.firstUsedAt
         let directory = directory(in: fileManager.temporaryDirectory)
             .appendingPathComponent(UUID().uuidString, isDirectory: true)
         try fileManager.createDirectory(at: directory, withIntermediateDirectories: true)

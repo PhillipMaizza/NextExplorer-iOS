@@ -55,7 +55,12 @@ extension FilesClientLiveTests {
 
         @Test
         func saveTextContentSendsThePathAndContentAsAPUTBody() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonSuccessTrue.data())
+            StubURLProtocol.stub = try .init(
+                statusCode: 200,
+                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: Constants.etag],
+                body: FilesClientFixture.commonSuccessTrue.data()
+            )
+            StubURLProtocol.failure = nil
             StubURLProtocol.capturedRequest = nil
 
             _ = try await makeClient().saveTextContent(
@@ -82,7 +87,12 @@ extension FilesClientLiveTests {
 
         @Test
         func saveTextContentWithEmptyContentStillSendsTheRequest() async throws {
-            try stub(statusCode: 200, body: FilesClientFixture.commonSuccessTrue.data())
+            StubURLProtocol.stub = try .init(
+                statusCode: 200,
+                headers: [HTTPHeaderField.contentType: MIMEType.json, HTTPHeaderField.etag: Constants.etag],
+                body: FilesClientFixture.commonSuccessTrue.data()
+            )
+            StubURLProtocol.failure = nil
             StubURLProtocol.capturedRequest = nil
 
             _ = try await makeClient().saveTextContent(serverURL, "Docs/empty.txt", EditorText(""))
@@ -223,6 +233,7 @@ extension FilesClientLiveTests {
 }
 
 private enum Constants {
+    static let etag = #"W/"v1""#
     static let serverETag = #"W/"theirs""#
     static let cachedName = "cached.txt"
     static let pinnedText = "pinned text"

@@ -123,7 +123,11 @@ extension FilesService {
         )
         let (data, response) = try await performSend(request)
         try Self.validateReportingMessage(data, response)
-        return EditorText(text.content, etag: response.value(forHTTPHeaderField: HTTPHeaderField.etag))
+        if let etag = response.value(forHTTPHeaderField: HTTPHeaderField.etag) {
+            return EditorText(text.content, etag: etag)
+        }
+        let stored = try? await fetchTextContentFromServer(serverURL: serverURL, path: path)
+        return EditorText(text.content, etag: stored?.content == text.content ? stored?.etag : Self.offlineCopyETag)
     }
 
     /// Whether the file may no longer be the one the editor opened. The conditional HEAD answers 304

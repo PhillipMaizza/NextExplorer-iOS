@@ -64,7 +64,27 @@ public struct OfflinePinnedRoot: Codable, Equatable, Sendable, Identifiable {
     }
 }
 
+public extension String {
+    func followingMove(from oldPath: String, to newPath: String) -> String? {
+        if self == oldPath {
+            return newPath
+        }
+        guard !oldPath.isEmpty, hasPrefix(oldPath + "/") else { return nil }
+        return newPath + dropFirst(oldPath.count)
+    }
+}
+
 public extension [OfflinePinnedRoot] {
+    func followingMove(from oldPath: String, to newPath: String) -> [OfflinePinnedRoot] {
+        map { root in
+            OfflinePinnedRoot(
+                path: root.path.followingMove(from: oldPath, to: newPath) ?? root.path,
+                isDirectory: root.isDirectory,
+                excludedPaths: root.excludedPaths.map { $0.followingMove(from: oldPath, to: newPath) ?? $0 }
+            )
+        }
+    }
+
     /// Whether any pin keeps `path` on the device.
     func keeps(_ path: String) -> Bool {
         contains { $0.keeps(path) }

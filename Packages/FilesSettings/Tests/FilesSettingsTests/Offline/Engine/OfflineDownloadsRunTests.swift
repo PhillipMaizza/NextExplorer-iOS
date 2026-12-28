@@ -276,7 +276,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         await run.store.send(.resyncButtonTapped).finish()
 
-        #expect(run.phase == .completed)
+        #expect(run.phase == .failed(L10n.Offline.downloadFailed))
         #expect(run.progress.wrappedValue.filesDone == 1)
         #expect(run.progress.wrappedValue.unitsDone == 2)
     }

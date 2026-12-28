@@ -23,6 +23,7 @@ public struct OfflineFileStore: Sendable {
     /// Takes one path off the device (manifest + its slots): a pin comes off, and a file or folder kept
     /// through a pinned folder is left out of it while the folder stays pinned.
     public let removeRoot: @Sendable (_ path: String) -> Void
+    public var followMove: @Sendable (_ oldPath: String, _ newPath: String) -> Void
     /// Prune the slots no pinned root covers any more. Never what the server deleted.
     public var reconcile: @Sendable () -> Void
     /// Every account's offline files. Session boundaries only.
@@ -57,6 +58,7 @@ public struct OfflineFileStore: Sendable {
         totalSizeBytes: @escaping @Sendable () -> Int64,
         pinnedRootUsages: @escaping @Sendable () -> [OfflinePinnedRootUsage],
         removeRoot: @escaping @Sendable (String) -> Void,
+        followMove: @escaping @Sendable (String, String) -> Void = { _, _ in },
         reconcile: @escaping @Sendable () -> Void,
         removeAll: @escaping @Sendable () -> Void,
         removeCurrentAccount: @escaping @Sendable () -> Void,
@@ -77,6 +79,7 @@ public struct OfflineFileStore: Sendable {
         self.totalSizeBytes = totalSizeBytes
         self.pinnedRootUsages = pinnedRootUsages
         self.removeRoot = removeRoot
+        self.followMove = followMove
         self.reconcile = reconcile
         self.removeAll = removeAll
         self.removeCurrentAccount = removeCurrentAccount
@@ -130,6 +133,7 @@ public extension OfflineFileStore {
             totalSizeBytes: { CacheAccountScope.withPinned(scope) { store.totalSizeBytes() } },
             pinnedRootUsages: { CacheAccountScope.withPinned(scope) { store.pinnedRootUsages() } },
             removeRoot: { path in CacheAccountScope.withPinned(scope) { store.removeRoot(path) } },
+            followMove: { from, to in CacheAccountScope.withPinned(scope) { store.followMove(from, to) } },
             reconcile: { CacheAccountScope.withPinned(scope) { store.reconcile() } },
             removeAll: store.removeAll,
             removeCurrentAccount: { CacheAccountScope.withPinned(scope) { store.removeCurrentAccount() } },
@@ -155,6 +159,7 @@ extension OfflineFileStore: DependencyKey {
         totalSizeBytes: { OfflineCache.totalSizeBytes() },
         pinnedRootUsages: { OfflineCache.pinnedRootUsages() },
         removeRoot: { OfflineCache.removeRoot(path: $0) },
+        followMove: { OfflineCache.followMove(from: $0, to: $1) },
         reconcile: { OfflineCache.reconcile() },
         removeAll: { OfflineCache.removeAll() },
         removeCurrentAccount: { OfflineCache.removeScope(CacheAccountScope.current) },
@@ -206,6 +211,7 @@ extension OfflineFileStore: DependencyKey {
                 box.pinnedRoots().map { OfflinePinnedRootUsage(root: $0, sizeBytes: 0, copy: copyMetadata[$0.path]) }
             },
             removeRoot: { box.removeRoot(path: $0) },
+            followMove: { from, to in _ = box.updatePinnedRoots { $0.followingMove(from: from, to: to) } },
             reconcile: {},
             removeAll: { box.removeAll() },
             removeCurrentAccount: { box.removeAll() },

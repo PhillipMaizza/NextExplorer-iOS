@@ -327,7 +327,7 @@ public struct SettingsView: View {
                 store.send(.onAppear)
             }
             .onChange(of: store.offlineProgress.phase) { _, phase in
-                if phase == .completed {
+                if phase.hasEnded {
                     store.send(.offline(.refreshOfflineSize))
                 }
             }

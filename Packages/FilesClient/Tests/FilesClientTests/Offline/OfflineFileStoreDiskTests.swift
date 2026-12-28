@@ -122,7 +122,7 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
     }
 
     @Test
-    func aCorruptManifestReadsAsNothingPinned() throws {
+    func aCorruptManifestWithNoFilesReadsAsNothingPinned() throws {
         let scope = makeScope()
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }
@@ -131,6 +131,71 @@ struct OfflineFileStoreDiskTests: OfflineFileStoreDiskSupport {
             .write(to: scopeDirectory.appendingPathComponent(OfflineCache.manifestFileName))
 
         #expect(store.pinned(to: scope).pinnedRoots().isEmpty)
+    }
+
+    enum LostList: CaseIterable {
+        case corrupt, unreadable, unwritable
+    }
+
+    @Test(
+        "Files stay on the device when the list of pins is damaged, cannot be read or could not be written",
+        arguments: LostList.allCases
+    )
+    func aLostListNeverCostsTheFiles(_ loss: LostList) throws {
+        let scope = makeScope()
+        let store = OfflineFileStore.liveValue
+        defer { store.removeAccount(scope) }
+        let kept = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let pinned = store.pinned(to: scope)
+        pinned.setPinnedRoots([root(TestFolder.docs)])
+        OfflineManifestState.shared.flush()
+        let list = try #require(OfflineCache.scopeDirectory(create: false, scope: scope))
+            .appendingPathComponent(OfflineCache.manifestFileName)
+        switch loss {
+        case .corrupt:
+            try FilesClientFixture.offlineCorruptManifest.data().write(to: list)
+        case .unreadable:
+            try FileManager.default.setAttributes([.posixPermissions: 0o000], ofItemAtPath: list.path)
+        case .unwritable:
+            try FileManager.default.removeItem(at: list)
+            try FileManager.default.createDirectory(
+                at: list.appendingPathComponent(TestFolder.docs), withIntermediateDirectories: true
+            )
+            pinned.setPinnedRoots([root(TestFolder.docs), root(SampleName.photos)])
+        }
+        OfflineManifestState.shared.remove(scope: scope) {}
+
+        pinned.reconcile()
+
+        #expect(pinned.localURL(kept) != nil)
+    }
+
+    @Test("A rename on the server moves the kept copies and what is left out, so nothing is pruned or fetched again")
+    func keptCopiesFollowARename() throws {
+        let scope = makeScope()
+        let store = OfflineFileStore.liveValue
+        defer { store.removeAccount(scope) }
+        let inFolder = try seed(TestFile.aText, in: TestFolder.docs, bytes: 3, scope: scope)
+        let onItsOwn = try seed(TestFile.photo, in: SampleName.photos, bytes: 5, scope: scope)
+        let pinned = store.pinned(to: scope)
+        pinned.setPinnedRoots([
+            OfflinePinnedRoot(path: TestFolder.docs, isDirectory: true, excludedPaths: [OfflineDiskConstants.docsSub]),
+            root(onItsOwn.id, isDirectory: false),
+        ])
+
+        pinned.followMove(TestFolder.docs, TestFolder.docs2)
+        pinned.followMove(onItsOwn.id, "\(SampleName.photos)/\(TestFile.cText)")
+        pinned.reconcile()
+
+        #expect(pinned.pinnedRoots() == [
+            OfflinePinnedRoot(
+                path: TestFolder.docs2, isDirectory: true, excludedPaths: ["\(TestFolder.docs2)/sub"]
+            ),
+            root("\(SampleName.photos)/\(TestFile.cText)", isDirectory: false),
+        ])
+        #expect(pinned.localURL(inFolder.changing(path: TestFolder.docs2)) != nil)
+        #expect(pinned.localURL(onItsOwn.changing(name: TestFile.cText)) != nil)
+        #expect(pinned.totalSizeBytes() == 8)
     }
 
     // MARK: reconcile and unpinning

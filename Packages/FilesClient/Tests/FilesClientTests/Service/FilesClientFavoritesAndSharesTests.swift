@@ -48,6 +48,21 @@ extension FilesClientLiveTests {
             #expect(json["path"] == SampleName.photos)
         }
 
+        @Test("A share of a kind this version does not know leaves the others in the list")
+        func anUnknownKindOfShareHidesOnlyItself() async throws {
+            var list = try #require(
+                try JSONSerialization.jsonObject(with: FilesClientFixture.shareListTwo.data()) as? [String: Any]
+            )
+            var rows = try #require(list["shares"] as? [[String: Any]])
+            rows[0]["sharingType"] = "group"
+            list["shares"] = rows
+            try stub(statusCode: 200, body: JSONSerialization.data(withJSONObject: list))
+
+            let shares = try await makeClient().mySharedLinks(serverURL)
+
+            #expect(shares.map(\.id) == [rows[1]["id"] as? String])
+        }
+
         @Test
         func updateShareLinkOmitsThePasswordKeyWhenKeeping() async throws {
             let body = try await updateBody(UpdateShareRequest(

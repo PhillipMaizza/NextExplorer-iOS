@@ -17,12 +17,16 @@ final class OfflineManifestState: Sendable {
     private let writes = DispatchQueue(label: "OfflineManifestState.writes", qos: .utility)
 
     /// The cached value, or what `load` reads from disk the first time a scope is asked.
-    func value<Value: Sendable>(_ key: WritableKeyPath<Entry, Value?>, scope: String, load: () -> Value) -> Value {
-        entries.withLock { entries in
+    func value<Value: Sendable>(
+        _ key: WritableKeyPath<Entry, Value?>,
+        scope: String,
+        load: () throws -> Value
+    ) rethrows -> Value {
+        try entries.withLock { entries in
             if let cached = entries[scope, default: Entry()][keyPath: key] {
                 return cached
             }
-            let loaded = load()
+            let loaded = try load()
             entries[scope, default: Entry()][keyPath: key] = loaded
             return loaded
         }
@@ -44,12 +48,12 @@ final class OfflineManifestState: Sendable {
     func update<Value: Sendable>(
         _ key: WritableKeyPath<Entry, Value?>,
         scope: String,
-        load: () -> Value,
+        load: () throws -> Value,
         change: (Value) -> Value,
         persist: @escaping @Sendable (Value) -> Void
-    ) -> Value {
-        entries.withLock { entries in
-            let previous = entries[scope, default: Entry()][keyPath: key] ?? load()
+    ) rethrows -> Value {
+        try entries.withLock { entries in
+            let previous = try entries[scope, default: Entry()][keyPath: key] ?? load()
             let updated = change(previous)
             entries[scope, default: Entry()][keyPath: key] = updated
             writes.async { persist(updated) }

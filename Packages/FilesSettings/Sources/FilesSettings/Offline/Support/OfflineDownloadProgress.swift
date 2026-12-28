@@ -15,6 +15,13 @@ public struct OfflineDownloadProgress: Equatable, Sendable {
         /// will fetch them once the server is reachable.
         case waitingForNetwork
         case failed(String)
+
+        public var hasEnded: Bool {
+            switch self {
+            case .completed, .failed: true
+            case .idle, .preparing, .downloading, .waitingForNetwork: false
+            }
+        }
     }
 
     public static let sharedKey = "offlineDownloadProgress"
@@ -64,8 +71,7 @@ public struct OfflineDownloadProgress: Equatable, Sendable {
     }
 
     /// 0...1 over the processed file count (with sub file smoothing), so the bar and the
-    /// "X of Y files" label always agree. A completed run reads full even if a file or two failed
-    /// (those stay pending for the next sync).
+    /// "X of Y files" label always agree.
     var fractionComplete: Double {
         if phase == .completed {
             return 1
