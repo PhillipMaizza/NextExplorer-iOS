@@ -89,7 +89,7 @@
                         .tint(.negative)
                 case let .saved(download):
                     Button { store.send(.savedFile(.deleteButtonTapped(download))) } label: {
-                        Label { Text(L10n.Common.delete) } icon: { IconKit.delete }
+                        Label { Text(L10n.Browse.actionRemoveFromOffline) } icon: { IconKit.delete }
                     }
                     .tint(.negative)
                 }

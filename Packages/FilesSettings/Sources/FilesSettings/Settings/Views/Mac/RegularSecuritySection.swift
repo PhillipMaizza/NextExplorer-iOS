@@ -16,7 +16,13 @@ struct RegularSecuritySection: View {
         FormGroup(L10n.Settings.sectionSecurity) {
             if store.security.shouldShowPasswordRow {
                 FormRow(L10n.Common.password) {
-                    actionButton(L10n.MacSettings.changePassword) { store.send(.security(.changePasswordButtonTapped)) }
+                    actionButton(
+                        store.security.passwordStatus == .absent
+                            ? L10n.Settings.rowAddPassword
+                            : L10n.MacSettings.changePassword
+                    ) {
+                        store.send(.security(.changePasswordButtonTapped))
+                    }
                 }
             }
             if store.security.shouldShowTwoFactorRow {
