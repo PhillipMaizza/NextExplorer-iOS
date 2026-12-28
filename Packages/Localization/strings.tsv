@@ -1952,3 +1952,6 @@ transfers.downloadProblems	%lld problems stop your downloads
 transfers.reviewCertificate	Review certificate
 textPreview.saveFailedMessage	Your changes are still here.
 textPreview.conflictMessageNoVersions	Keep your version and the changes on the server are lost. Or discard your edits and load the server’s file.
+settings.maxUploadSize	Maximum upload size
+settings.maxUploadSizeHelp	Per file, in MB. 0 means no limit.
+uploads.overLimit	It’s larger than your maximum upload size.

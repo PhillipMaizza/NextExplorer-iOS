@@ -1799,3 +1799,6 @@ serverCertificate.changedTitle	Chứng chỉ của máy chủ này đã thay đ�
 serverCertificate.changedMessage	“%1$@” đưa ra chứng chỉ khác với chứng chỉ bạn đã tin cậy. Có thể ai đó đang nghe lén. Chỉ tin cậy nếu bạn biết chứng chỉ đã được thay thế và dấu vân tay này khớp với máy chủ của bạn:\n\n%2$@
 serverCertificate.trustNew	Tin cậy chứng chỉ mới
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Kích thước tải lên tối đa
+settings.maxUploadSizeHelp	Cho mỗi tệp, tính bằng MB. 0 nghĩa là không giới hạn.
+uploads.overLimit	Tệp lớn hơn kích thước tải lên tối đa của bạn.

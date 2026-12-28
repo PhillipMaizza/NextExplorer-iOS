@@ -2042,3 +2042,6 @@ settings.uploadDefaultsNeedsFolder	اختر مجلدًا افتراضيًا أو
 settings.groupApp	التطبيق
 settings.groupAdministration	الإدارة
 settings.signOutNamedTitle	هل تريد تسجيل خروج %@؟
+settings.maxUploadSize	الحد الأقصى لحجم الرفع
+settings.maxUploadSizeHelp	لكل ملف، بالميغابايت. 0 يعني بلا حد.
+uploads.overLimit	حجمه أكبر من الحد الأقصى الذي حددته للرفع.

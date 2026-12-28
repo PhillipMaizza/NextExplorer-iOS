@@ -1943,3 +1943,6 @@ serverCertificate.changedTitle	Certifikát tohoto serveru se změnil
 serverCertificate.changedMessage	„%1$@“ předkládá jiný certifikát než ten, kterému důvěřujete. Někdo může spojení odposlouchávat. Důvěřujte mu, jen pokud víte, že byl vyměněn, a tento otisk odpovídá vašemu serveru:\n\n%2$@
 serverCertificate.trustNew	Důvěřovat novému
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Maximální velikost nahrávání
+settings.maxUploadSizeHelp	Na soubor, v MB. 0 znamená bez omezení.
+uploads.overLimit	Je větší než vaše maximální velikost nahrávání.

@@ -124,6 +124,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         )
         batch.deferredUploads = deferredUploads
         batch.deferralBytes = DeferredUploads.directLimitBytes(for: credentials.serverBaseURL, defaults: defaults)
+        batch.uploadDefaults = UploadDefaultsClient.live(defaults: defaults).load(credentials.accountID)
         return batch
     }
 

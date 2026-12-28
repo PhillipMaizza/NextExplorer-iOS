@@ -1847,3 +1847,6 @@ serverCertificate.changedTitle	Το πιστοποιητικό αυτού του
 serverCertificate.changedMessage	Το «%1$@» παρουσιάζει διαφορετικό πιστοποιητικό από αυτό που εμπιστευτήκατε. Κάποιος μπορεί να υποκλέπτει τη σύνδεση. Εμπιστευτείτε το μόνο αν γνωρίζετε ότι αντικαταστάθηκε και αυτό το αποτύπωμα ταιριάζει με τον διακομιστή σας:\n\n%2$@
 serverCertificate.trustNew	Εμπιστοσύνη στο νέο
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Μέγιστο μέγεθος μεταφόρτωσης
+settings.maxUploadSizeHelp	Ανά αρχείο, σε MB. Το 0 σημαίνει χωρίς όριο.
+uploads.overLimit	Είναι μεγαλύτερο από το μέγιστο μέγεθος μεταφόρτωσης που ορίσατε.

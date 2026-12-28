@@ -1847,3 +1847,6 @@ serverCertificate.changedTitle	Bu sunucunun sertifikası değişti
 serverCertificate.changedMessage	“%1$@”, güvendiğinizden farklı bir sertifika sunuyor. Biri bağlantıyı dinliyor olabilir. Yalnızca değiştirildiğini biliyorsanız ve bu parmak izi sunucunuzla eşleşiyorsa güvenin:\n\n%2$@
 serverCertificate.trustNew	Yenisine güven
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	En büyük yükleme boyutu
+settings.maxUploadSizeHelp	Dosya başına, MB cinsinden. 0 sınırsız demektir.
+uploads.overLimit	Belirlediğiniz en büyük yükleme boyutunu aşıyor.

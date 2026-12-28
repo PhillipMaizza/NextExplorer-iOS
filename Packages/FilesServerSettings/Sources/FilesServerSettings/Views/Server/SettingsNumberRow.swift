@@ -6,19 +6,39 @@ private enum Metrics {
     static let iconSize: CGFloat = .size20
 }
 
-struct SettingsNumberRow: View {
+public struct SettingsNumberRow: View {
     let title: String
-    var footer: String?
-    var icon: Image?
-    var unit: SettingsUnit?
+    let footer: String?
+    let icon: Image?
+    let unit: SettingsUnit?
     let range: ClosedRange<Int>
-    var step = 1
+    let step: Int
     let value: Int
     let onChange: @MainActor (Int) -> Void
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    var body: some View {
+    public init(
+        title: String,
+        footer: String? = nil,
+        icon: Image? = nil,
+        unit: SettingsUnit? = nil,
+        range: ClosedRange<Int>,
+        step: Int = 1,
+        value: Int,
+        onChange: @escaping @MainActor (Int) -> Void
+    ) {
+        self.title = title
+        self.footer = footer
+        self.icon = icon
+        self.unit = unit
+        self.range = range
+        self.step = step
+        self.value = value
+        self.onChange = onChange
+    }
+
+    public var body: some View {
         if dynamicTypeSize.isAccessibilitySize {
             VStack(alignment: .trailing, spacing: .space8) {
                 heading

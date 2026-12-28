@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Välj en standardmapp först.
 settings.groupApp	App
 settings.groupAdministration	Administration
 settings.signOutNamedTitle	Logga ut %@?
+settings.maxUploadSize	Maximal uppladdningsstorlek
+settings.maxUploadSizeHelp	Per fil, i MB. 0 betyder ingen gräns.
+uploads.overLimit	Den är större än din maximala uppladdningsstorlek.

@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Scegli prima una cartella predefinita.
 settings.groupApp	App
 settings.groupAdministration	Amministrazione
 settings.signOutNamedTitle	Disconnettere %@?
+settings.maxUploadSize	Dimensione massima di caricamento
+settings.maxUploadSizeHelp	Per file, in MB. 0 significa nessun limite.
+uploads.overLimit	Supera la tua dimensione massima di caricamento.

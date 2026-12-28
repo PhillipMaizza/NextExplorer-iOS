@@ -1188,6 +1188,8 @@ public enum L10n {
         public static var launchFolderFooterMac: String { tr("settings.launchFolderFooterMac") }
         public static var launchFolderFooterTouch: String { tr("settings.launchFolderFooterTouch") }
         public static var launchFolderTopLevel: String { tr("settings.launchFolderTopLevel") }  // "Top level"
+        public static var maxUploadSize: String { tr("settings.maxUploadSize") }  // "Maximum upload size"
+        public static var maxUploadSizeHelp: String { tr("settings.maxUploadSizeHelp") }  // "Per file, in MB. 0 means no limit."
         public static func moreAccountsBadge(_ a0: CVarArg) -> String { tr("settings.moreAccountsBadge", a0) }
         public static var navigationTitle: String { tr("settings.navigationTitle") }  // "Settings"
         public static var removeAllDownloadsConfirm: String { tr("settings.removeAllDownloadsConfirm") }  // "Remove all"
@@ -1760,6 +1762,7 @@ public enum L10n {
         public static var navigationTitle: String { tr("uploads.navigationTitle") }  // "Uploads"
         public static func notifyBody(_ a0: CVarArg) -> String { tr("uploads.notifyBody", a0) }
         public static var notifyDone: String { tr("uploads.notifyDone") }  // "Uploads finished"
+        public static var overLimit: String { tr("uploads.overLimit") }  // "It’s larger than your maximum upload size."
         public static var reviewAddMore: String { tr("uploads.reviewAddMore") }  // "Add more files"
         public static var reviewChooseFolder: String { tr("uploads.reviewChooseFolder") }  // "Choose a folder"
         public static var reviewInsecureNetworkNotice: String { tr("uploads.reviewInsecureNetworkNotice") }

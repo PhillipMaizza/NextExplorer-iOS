@@ -1847,3 +1847,6 @@ settings.uploadDefaultsNeedsFolder	Escolha primeiro uma pasta padrão.
 settings.groupApp	App
 settings.groupAdministration	Administração
 settings.signOutNamedTitle	Sair da conta %@?
+settings.maxUploadSize	Tamanho máximo de envio
+settings.maxUploadSizeHelp	Por arquivo, em MB. 0 significa sem limite.
+uploads.overLimit	Excede o seu tamanho máximo de envio.

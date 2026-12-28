@@ -1802,3 +1802,6 @@ settings.uploadDefaultsNeedsFolder	請先選擇預設檔案夾。
 settings.groupApp	App
 settings.groupAdministration	管理
 settings.signOutNamedTitle	要登出 %@ 嗎？
+settings.maxUploadSize	上傳大小上限
+settings.maxUploadSizeHelp	以單一檔案計算，單位為 MB。0 表示不限制。
+uploads.overLimit	檔案超過你設定的上傳大小上限。

@@ -1847,3 +1847,6 @@ serverCertificate.changedTitle	A kiszolgáló tanúsítványa megváltozott
 serverCertificate.changedMessage	A(z) „%1$@” más tanúsítványt mutat, mint amelyet megbízhatónak jelölt. Lehet, hogy valaki lehallgatja a kapcsolatot. Csak akkor bízzon meg benne, ha tudja, hogy lecserélték, és ez az ujjlenyomat megegyezik a kiszolgálójáéval:\n\n%2$@
 serverCertificate.trustNew	Megbízás az újban
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Maximális feltöltési méret
+settings.maxUploadSizeHelp	Fájlonként, MB-ban. A 0 azt jelenti, hogy nincs korlát.
+uploads.overLimit	Nagyobb, mint a beállított maximális feltöltési méret.

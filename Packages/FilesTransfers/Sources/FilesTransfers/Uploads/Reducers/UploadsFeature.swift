@@ -4,6 +4,7 @@ import FilesSettings
 import FilesSupport
 import Foundation
 import Localization
+import ShareUploads
 
 /// The app wide upload queue. Owned by `MainTabFeature` so its state and effects outlive any
 /// folder screen or tab switch. Files upload one at a time (sequential, matching
@@ -53,6 +54,7 @@ public struct UploadsFeature {
     }
 
     @Dependency(\.filesClient) var filesClient
+    @Dependency(\.uploadDefaults) var uploadDefaults
     @Dependency(\.uploadStaging) var uploadStaging
     @Dependency(\.date) var date
     private enum CancelID: Hashable { case job(UUID) }
@@ -129,6 +131,10 @@ public struct UploadsFeature {
 
             case .startNextIfIdle:
                 guard let next = state.startNextQueued() else { return .none }
+                guard uploadDefaults.loadActive().allows(bytes: next.upload.size ?? 0) else {
+                    state.jobs[id: next.id]?.status = .failed(L10n.Uploads.overLimit)
+                    return startNextOrFinish(state)
+                }
                 state.jobs[id: next.id]?.progress = 0
                 state.jobs[id: next.id]?.startedAt = date.now
                 state.jobs[id: next.id]?.fractionPerSecond = nil
@@ -167,10 +173,7 @@ public struct UploadsFeature {
                     }
                 }
 
-                if state.jobs.contains(where: { $0.status == .queued }) {
-                    return .merge(discardEffect, .send(.startNextIfIdle))
-                }
-                return .merge(discardEffect, .send(.delegate(.queueFinished(state.finishSummary))))
+                return .merge(discardEffect, startNextOrFinish(state))
 
             case let .cancelJobButtonTapped(id):
                 let stagedURL = state.jobs[id: id]?.upload.fileURL
@@ -236,6 +239,12 @@ public struct UploadsFeature {
     private static func resetRetry(_ job: inout UploadJob) {
         job.progress = 0
         job.autoRetryCount = 0
+    }
+
+    private func startNextOrFinish(_ state: State) -> Effect<Action> {
+        state.jobs.contains { $0.status == .queued }
+            ? .send(.startNextIfIdle)
+            : .send(.delegate(.queueFinished(state.finishSummary)))
     }
 
     private func emptied(_ state: State) -> Effect<Action> {

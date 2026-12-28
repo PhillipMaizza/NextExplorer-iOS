@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Elige primero una carpeta predeterminada.
 settings.groupApp	App
 settings.groupAdministration	Administración
 settings.signOutNamedTitle	¿Cerrar la sesión de %@?
+settings.maxUploadSize	Tamaño máximo de subida
+settings.maxUploadSizeHelp	Por archivo, en MB. 0 significa sin límite.
+uploads.overLimit	Supera tu tamaño máximo de subida.

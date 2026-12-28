@@ -1895,3 +1895,6 @@ serverCertificate.changedTitle	האישור של השרת הזה השתנה
 serverCertificate.changedMessage	״%1$@״ מציג אישור שונה מזה שנתתם בו אמון. ייתכן שמישהו מצותת לחיבור. תנו בו אמון רק אם ידוע לכם שהוא הוחלף וטביעת האצבע הזאת תואמת לשרת שלכם:\n\n%2$@
 serverCertificate.trustNew	מתן אמון באישור החדש
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	גודל העלאה מרבי
+settings.maxUploadSizeHelp	לכל קובץ, ב‑MB. 0 פירושו ללא הגבלה.
+uploads.overLimit	הוא גדול מגודל ההעלאה המרבי שהגדרת.

@@ -1,3 +1,4 @@
+import CoreModels
 import Dependencies
 import DependenciesMacros
 import FilesClient
@@ -10,10 +11,19 @@ public struct UploadDefaults: Codable, Equatable, Sendable {
     /// A server path, never the root (the server refuses uploads there). `nil`: ask every time.
     public var folderPath: String?
     public var shouldUploadWithoutAsking: Bool
+    public var maxUploadMegabytes: Int?
 
-    public init(folderPath: String? = nil, shouldUploadWithoutAsking: Bool = false) {
+    public init(
+        folderPath: String? = nil, shouldUploadWithoutAsking: Bool = false, maxUploadMegabytes: Int? = nil
+    ) {
         self.folderPath = folderPath
         self.shouldUploadWithoutAsking = shouldUploadWithoutAsking
+        self.maxUploadMegabytes = maxUploadMegabytes
+    }
+
+    public func allows(bytes: Int64) -> Bool {
+        guard let maxUploadMegabytes, maxUploadMegabytes > 0 else { return true }
+        return bytes <= Int64(maxUploadMegabytes) * Int64(ByteSize.mebibyte)
     }
 
     /// The folder to upload to without asking, when both are set.

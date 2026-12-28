@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	पहले एक डिफ़ॉल्ट 
 settings.groupApp	ऐप
 settings.groupAdministration	प्रशासन
 settings.signOutNamedTitle	%@ को साइन आउट करें?
+settings.maxUploadSize	अधिकतम अपलोड आकार
+settings.maxUploadSizeHelp	प्रति फ़ाइल, MB में। 0 का मतलब कोई सीमा नहीं।
+uploads.overLimit	यह आपके अधिकतम अपलोड आकार से बड़ी है।

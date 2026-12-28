@@ -1847,3 +1847,6 @@ serverCertificate.changedTitle	Tämän palvelimen varmenne on muuttunut
 serverCertificate.changedMessage	”%1$@” esittää eri varmenteen kuin se, johon luotit. Joku saattaa salakuunnella yhteyttä. Luota siihen vain, jos tiedät sen vaihdetun ja tämä sormenjälki vastaa palvelintasi:\n\n%2$@
 serverCertificate.trustNew	Luota uuteen
 serverSettings.detailSeparator	 · 
+settings.maxUploadSize	Latauksen enimmäiskoko
+settings.maxUploadSizeHelp	Tiedostoa kohti, megatavuina. 0 tarkoittaa, ettei rajaa ole.
+uploads.overLimit	Se on suurempi kuin asettamasi latauksen enimmäiskoko.

@@ -1850,3 +1850,6 @@ settings.uploadDefaultsNeedsFolder	Choisissez d’abord un dossier par défaut.
 settings.groupApp	App
 settings.groupAdministration	Administration
 settings.signOutNamedTitle	Déconnecter %@ ?
+settings.maxUploadSize	Taille maximale d’envoi
+settings.maxUploadSizeHelp	Par fichier, en Mo. 0 signifie sans limite.
+uploads.overLimit	Il dépasse votre taille maximale d’envoi.

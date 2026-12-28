@@ -380,6 +380,7 @@ struct ProviderStagerTests {
             expected: .notEnoughSpace
         ),
         Cause(testDescription: "shared folder", error: ShareUploadError.isFolder, expected: .folder),
+        Cause(testDescription: "over the maximum", error: ShareUploadError.overLimit, expected: .overLimit),
         Cause(testDescription: "unknown error", error: UnknownError(), expected: .other),
     ])
     func causeOfAnError(_ cause: Cause) {

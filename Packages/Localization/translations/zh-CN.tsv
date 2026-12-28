@@ -1802,3 +1802,6 @@ settings.uploadDefaultsNeedsFolder	请先选择默认文件夹。
 settings.groupApp	App
 settings.groupAdministration	管理
 settings.signOutNamedTitle	要退出登录 %@ 吗？
+settings.maxUploadSize	最大上传大小
+settings.maxUploadSizeHelp	按单个文件计算，单位为 MB。0 表示不限制。
+uploads.overLimit	文件超过了你设置的最大上传大小。
