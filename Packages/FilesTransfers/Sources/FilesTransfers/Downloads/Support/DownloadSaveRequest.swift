@@ -42,10 +42,13 @@ public struct DownloadSaveRequest: Equatable, Sendable {
                 try move(source, to: url)
                 return url
             case let .into(folder):
-                let fileName = SafeFileName.component(request.item.name)
-                return try FileManager.default.placeAtFreeName({ uniqueDestination(in: folder, fileName: fileName) }) {
-                    try FileManager.default.moveItemWithoutReplacing(at: source, to: $0)
-                }
+                return try move(source, into: folder, fileName: SafeFileName.component(request.item.name))
+            }
+        }
+
+        private static func move(_ source: URL, into folder: URL, fileName: String) throws -> URL {
+            try FileManager.default.placeAtFreeName({ uniqueDestination(in: folder, fileName: fileName) }) {
+                try FileManager.default.moveItemWithoutReplacing(at: source, to: $0)
             }
         }
 
@@ -106,11 +109,9 @@ public struct DownloadSaveRequest: Equatable, Sendable {
                     ? String(file.id.dropFirst(rootPrefix.count))
                     : file.name
                 // Server names are untrusted: never let one escape the chosen folder.
-                guard let target = SafeDestination.within(staging, relativePath) else { continue }
-                try local { try fileManager.createDirectory(
-                    at: target.deletingLastPathComponent(),
-                    withIntermediateDirectories: true
-                ) }
+                guard let target = SafeDestination.within(staging, relativePath) else {
+                    throw FilesClientError.decoding(CocoaError(.fileWriteInvalidFileName).localizedDescription)
+                }
                 let base = completedBytes
                 let temporary = try await filesClient.downloadItem(serverURL, file) { update in
                     onProgress(TransferProgress(
@@ -119,12 +120,18 @@ public struct DownloadSaveRequest: Equatable, Sendable {
                     ))
                 }
                 defer { try? fileManager.removeItem(at: temporary) }
-                try local { try move(temporary, to: target) }
+                try local { try stage(temporary, at: target) }
                 completedBytes += max(file.size, 0)
                 onProgress(TransferProgress(receivedBytes: completedBytes, expectedBytes: expectedBytes))
             }
             try Task.checkCancellation()
             return try local { try place(staging, for: request) }
+        }
+
+        private static func stage(_ temporary: URL, at target: URL) throws {
+            let folder = target.deletingLastPathComponent()
+            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            _ = try move(temporary, into: folder, fileName: target.lastPathComponent)
         }
 
         /// A disk failure (full, no permission) reads as a local problem, the way the iOS

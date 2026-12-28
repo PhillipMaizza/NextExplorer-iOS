@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FilesSupport
 import Foundation
 
 @Reducer
@@ -32,6 +33,7 @@ public struct OfficeEditorFeature {
     enum SaveState: Equatable, Sendable {
         case saved
         case saving
+        case failed
     }
 
     public enum EditorEvent: Equatable, Sendable {
@@ -45,6 +47,7 @@ public struct OfficeEditorFeature {
         case task(OfficeEditorTheme)
         case launchResponse(Result<OfficeLaunch, FilesClientError>)
         case editor(EditorEvent)
+        case autoSaveResponse(Result<Bool, FilesClientError>)
         case retryButtonTapped
         case closeButtonTapped
         case backgrounded
@@ -103,9 +106,16 @@ public struct OfficeEditorFeature {
 
             case let .editor(.documentStateChanged(isModified)):
                 guard !state.isClosing, let sessionID = state.sessionID else { return .none }
-                state.saveState = isModified ? .saving : .saved
-                guard !isModified else { return .cancel(id: CancelID.autoSave) }
+                guard !isModified else {
+                    state.saveState = .saving
+                    FileUndoEntry.forgetCreation(of: state.item.id)
+                    return .cancel(id: CancelID.autoSave)
+                }
                 return autoSave(state, sessionID: sessionID)
+
+            case let .autoSaveResponse(result):
+                state.saveState = (try? result.get()) == nil ? .failed : .saved
+                return .none
 
             case .editor(.outdatedVersion):
                 guard !state.isClosing else { return .none }
@@ -180,9 +190,12 @@ public struct OfficeEditorFeature {
         let path = state.item.id
         let filesClient = filesClient
         let clock = clock
-        return .run { _ in
+        return .run { send in
             try await clock.sleep(for: Timing.autoSave)
-            try? await filesClient.forceSaveOfficeDocument(serverURL, path, sessionID, .auto)
+            try await send(.autoSaveResponse(apiResult {
+                try await filesClient.forceSaveOfficeDocument(serverURL, path, sessionID, .auto)
+                return true
+            }))
         }
         .cancellable(id: CancelID.autoSave, cancelInFlight: true)
     }

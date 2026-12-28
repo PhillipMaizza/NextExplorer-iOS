@@ -59,13 +59,4 @@ public enum LaunchFolder {
         shared.withLock { $0 = path }
         return .run { _ in client.save(accountID, path) }
     }
-
-    public static func following(_ launchFolder: String, from oldPath: String, to newPath: String) -> String? {
-        if launchFolder == oldPath {
-            return newPath
-        }
-        let prefix = oldPath + String(Constants.separator)
-        guard launchFolder.hasPrefix(prefix) else { return nil }
-        return newPath + String(Constants.separator) + launchFolder.dropFirst(prefix.count)
-    }
 }

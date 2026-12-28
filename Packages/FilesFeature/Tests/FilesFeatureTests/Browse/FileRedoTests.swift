@@ -190,17 +190,33 @@ struct FileRedoTests {
     }
 
     @Test
-    func aFailedRedoSaysWhyAndKeepsNothingToUndo() async {
+    func aRedoThatNeverReachedTheServerSaysWhyAndCanBeRepeated() async {
         let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
         let store = store(redo: [entry]) {
             $0.filesClient.renameItem = { _, _, _ in throw FilesClientError.offline }
         }
 
         await store.redo(holding: answers)
+        await store.receive(\.redoLeftToRepeat) { $0.$redoStack.withLock { $0 = [entry] } }
         await store.receive(\.redoResponse.failure) {
             $0.isPerformingFileAction = false
             $0.fileActionErrorMessage = FilesClientError.offline.message(titled: L10n.Error.redoFailed)
             $0.toast.raise(.warning(FilesClientError.offline.message(titled: L10n.Error.redoFailed)))
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+    }
+
+    @Test("A redo the server refuses is not offered again")
+    func aRefusedRedoIsDropped() async {
+        let entry = FileUndoEntry(.renamed(renamedPhoto, previousName: SampleName.vacationJPG))
+        let refusal = FilesClientError.server(statusCode: 404)
+        let store = store(redo: [entry]) { $0.filesClient.renameItem = { _, _, _ in throw refusal } }
+
+        await store.redo(holding: answers)
+        await store.receive(\.redoResponse.failure) {
+            $0.isPerformingFileAction = false
+            $0.fileActionErrorMessage = refusal.message(titled: L10n.Error.redoFailed)
+            $0.toast.raise(.warning(refusal.message(titled: L10n.Error.redoFailed)))
         }
         await store.receive(.delegate(.directoryContentsChanged))
     }

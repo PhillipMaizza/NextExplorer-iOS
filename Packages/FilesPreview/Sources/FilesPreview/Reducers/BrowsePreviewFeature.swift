@@ -222,11 +222,11 @@ public struct BrowsePreviewFeature {
     func reduceTextSave(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .textSaveResponse(path, .success(saved)):
-            let isStillOpen = path == state.previewItem?.id
             state.savingTexts[path] = nil
+            FileUndoEntry.forgetCreation(of: path)
             let now = date.now
             let size = Int64(saved.content.utf8.count)
-            if isStillOpen {
+            if path == state.previewItem?.id {
                 state.textContent = saved.content
                 state.textETag = saved.etag
                 state.textPreview.draft = nil

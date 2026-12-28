@@ -142,6 +142,33 @@ import TestUtils
             #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path).count == Constants.savesAtOnce)
         }
 
+        @Test("A server folder whose files differ only in case keeps every file on a volume that ignores case")
+        func namesThatDifferOnlyInCaseAreAllSaved() async throws {
+            let lower = BrowseFixtures.file(TestFile.aText, in: TestFolder.trip, kind: TestKind.text, size: 1)
+            let upper = BrowseFixtures.file(
+                TestFile.aText.uppercased(),
+                in: TestFolder.trip,
+                kind: TestKind.text,
+                size: 1
+            )
+            let target = try temporaryFolder().appendingPathComponent(TestFolder.trip)
+            let access = access
+            let client = FilesClient().with {
+                $0.browse = { _, path in BrowseResult(items: [lower, upper], access: access, path: path) }
+                $0.downloadItem = { _, item, _ in try Self.downloadedFile(item.name) }
+            }
+
+            let saved = try await MacDownloadSaving.save(
+                DownloadSaveRequest(item: BrowseFixtures.folder(TestFolder.trip), target: .replacing(target)),
+                serverURL: serverURL,
+                filesClient: client
+            ) { _ in }
+
+            let contents = try FileManager.default.contentsOfDirectory(at: saved, includingPropertiesForKeys: nil)
+                .map { try String(contentsOf: $0, encoding: .utf8) }
+            #expect(Set(contents) == [lower.name, upper.name])
+        }
+
         @Test("A folder is recreated as a real folder tree with byte progress")
         func aFolderIsRecreatedAsARealFolderTreeWithByteProgress() async throws {
             let folder = BrowseFixtures.folder(TestFolder.trip)

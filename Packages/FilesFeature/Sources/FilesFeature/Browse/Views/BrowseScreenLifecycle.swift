@@ -80,7 +80,7 @@ private struct BrowseResultsLifecycle: ViewModifier {
             // The completion mutates shared state, so this `onChange` fires mid reduce; hop to the next
             // tick so the send isn't reentrant.
             .onOfflinePhaseChange { phase in
-                if phase == .completed {
+                if phase.hasEnded {
                     Task { @MainActor in
                         store.send(.offlineAvailabilityRequested)
                         store.send(.search(.searchOnDeviceInputsChanged))

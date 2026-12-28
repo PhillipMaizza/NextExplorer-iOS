@@ -10,6 +10,7 @@ public extension UploadsFeature {
         public var progress: Double
         public var status: TransferJobStatus
         var startedAt: Date?
+        var lastProgressAt: Date?
         var fractionPerSecond: Double?
         var autoRetryCount = 0
 

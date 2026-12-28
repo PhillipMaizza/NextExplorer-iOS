@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesSupport
+import FilesSupportTestSupport
 @testable import FilesTransfers
 import Foundation
 import Localization
@@ -123,6 +124,54 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.finish()
     }
 
+    @Test("The staged copy is gone before the queue hears the file landed, so a crash cannot send it twice")
+    func aLandedFileIsDiscardedBeforeItsAnswer() async {
+        let store = makeStore(state([job(TestFile.aText, 0, .queued)]))
+
+        await store.send(.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.receive(\.uploadResponse) {
+            #expect(discarded.value == [fileURL(TestFile.aText)])
+            markCompleted(&$0, 0)
+        }
+        await store.receive(\.delegate.queueFinished)
+    }
+
+    @Test("Files still waiting are counted for the next launch until they are done or cancelled")
+    func waitingUploadsAreRemembered() async {
+        @Shared(.unfinishedUploads) var unfinished
+        let waiting = [0, 1].map { id in
+            PendingUpload(
+                id: UUID(id),
+                fileURL: FileManager.default.temporaryDirectory.appendingPathComponent("\(id)"),
+                fileName: TestFile.aText,
+                destination: TestFolder.inbox
+            )
+        }
+        let store = makeStore(state(), upload: { _, _ in try await suspendUntilCancelled() })
+
+        await store.send(.enqueue(waiting)) {
+            $0.jobs = IdentifiedArray(uniqueElements: waiting.map { Job(upload: $0, progress: 0, status: .queued) })
+        }
+        #expect(unfinished == 2)
+        await store.receive(\.startNextIfIdle) { markUploading(&$0, 0) }
+        await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
+        await store.receive(\.delegate.queueEmptied)
+        #expect(unfinished == 0)
+    }
+
+    @Test("A file landing in a new folder takes the folder's creation off the undo list")
+    func aLandedUploadForgetsTheCreationOfItsFolder() async {
+        @Shared(.inMemory(FileUndoEntry.sharedKey)) var undoStack: [FileUndoEntry] = []
+        let folder = BrowseFixtures.folder(TestFolder.inbox)
+        $undoStack.withLock { $0 = [FileUndoEntry(.madeNew(folder))] }
+        let store = makeStore(state([job(TestFile.aText, 0, .running)]))
+
+        await store.send(.uploadResponse(id: UUID(0), .success(true))) { markCompleted(&$0, 0) }
+        await store.receive(\.delegate.queueFinished)
+
+        #expect(undoStack.isEmpty)
+    }
+
     @Test
     func progressEstimatesTheTimeLeftFromTheRateSoFar() async {
         let startedAt = now.addingTimeInterval(-4)
@@ -134,6 +183,7 @@ struct UploadsQueueTests: UploadsTestSupport {
         await store.send(.progress(id: UUID(0), 0.5)) {
             $0.jobs[id: UUID(0)]?.progress = 0.5
             $0.jobs[id: UUID(0)]?.fractionPerSecond = 0.125
+            $0.jobs[id: UUID(0)]?.lastProgressAt = now
         }
         #expect(store.state.estimatedSecondsRemaining == 12)
     }

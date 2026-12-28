@@ -30,7 +30,7 @@ extension FavoritesFeature {
             return .merge(load(&state), refreshSearch(state))
 
         case let .offlineRunPhaseChanged(phase):
-            return phase == .completed ? .send(.offlineAvailabilityRequested) : .none
+            return phase.hasEnded ? .send(.offlineAvailabilityRequested) : .none
 
         case .offlineAvailabilityRequested:
             return offlineAvailabilityEffect(&state)

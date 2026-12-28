@@ -254,6 +254,62 @@ struct FileUndoTests {
         #expect(renames.value == ["Photos/vacation.jpg>beach.jpg", "Photos/beach.jpg>vacation.jpg"])
     }
 
+    private func moved(_ name: String, from parent: String) -> FileUndoEntry.MovedItem {
+        FileUndoEntry.MovedItem(
+            item: file(name, in: TestPath.docsArchive, size: 1, kind: TestKind.text), originalParent: parent
+        )
+    }
+
+    @Test("An undo that loses the connection halfway keeps the part it did not do")
+    func anInterruptedUndoKeepsTheRest() async {
+        let done = moved(TestFile.aText, from: TestFolder.docs)
+        let left = moved(TestFile.bText, from: TestFolder.trip)
+        let initial = state(TestFolder.docs, items: [])
+        initial.$undoStack.withLock { $0 = [FileUndoEntry(.moved([done, left]))] }
+        let message = FilesClientError.offline.message(titled: L10n.Error.undoFailed)
+        let store = store(initial) {
+            $0.filesClient.transferItems = { _, items, destination, _, _ in
+                guard destination == TestFolder.docs else { throw FilesClientError.offline }
+                return TransferResult(destination: destination, items: items.map {
+                    .init(from: $0.id, to: "\(destination)/\($0.name)")
+                })
+            }
+        }
+
+        await store.undo(holding: answers)
+        await store.receive(\.undoLeftToRepeat) {
+            $0.$undoStack.withLock { $0 = [FileUndoEntry(.moved([left]))] }
+        }
+        await store.receive(\.undoResponse.failure) {
+            $0.isPerformingFileAction = false
+            $0.fileActionErrorMessage = message
+            $0.toast.raise(.warning(message))
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+    }
+
+    @Test("Redo follows the name the server gave an item whose old name was taken")
+    func redoFollowsTheNameTheUndoLandedOn() async {
+        let entry = moved(TestFile.aText, from: TestFolder.docs)
+        let initial = state(TestFolder.trip, items: [])
+        initial.$undoStack.withLock { $0 = [FileUndoEntry(.moved([entry]))] }
+        let store = store(initial) {
+            $0.filesClient.transferItems = { _, items, destination, _, _ in
+                TransferResult(destination: destination, items: [
+                    .init(from: items[0].id, to: "\(destination)/\(TestFile.bText)"),
+                ])
+            }
+        }
+
+        await store.undo(holding: answers)
+        await store.receive(\.undoResponse.success) {
+            $0.isPerformingFileAction = false
+            $0.$redoStack.withLock { $0 = [FileUndoEntry(.moved([moved(TestFile.bText, from: TestFolder.docs)]))] }
+        }
+        await store.receive(.delegate(.directoryContentsChanged))
+        await store.receive(.delegate(.contentsChanged(.everything)))
+    }
+
     @Test
     func nothingToUndoDoesNothing() async {
         let store = store(state(TestFolder.docs, items: [])) { _ in }

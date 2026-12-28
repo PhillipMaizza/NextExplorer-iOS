@@ -41,6 +41,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.uploads.startNextIfIdle) {
             $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
+            $0.uploads.jobs[id: UUID(0)]?.lastProgressAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)
         try await started.wait()
@@ -229,6 +230,7 @@ struct MainTabUploadsTests: MainTabTestSupport {
         await store.receive(\.uploads.startNextIfIdle) {
             $0.uploads.jobs[id: UUID(0)]?.status = .running
             $0.uploads.jobs[id: UUID(0)]?.startedAt = MockDate.date
+            $0.uploads.jobs[id: UUID(0)]?.lastProgressAt = MockDate.date
         }
         await store.receive(\.transfers.queueActivityChanged)
         await receiveResumeRefreshTail(store)

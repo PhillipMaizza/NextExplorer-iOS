@@ -3,6 +3,7 @@ import CoreModels
 import FilesSettings
 import FilesShared
 import FilesSupport
+import FilesTransfers
 import FilesTrash
 import Foundation
 import Localization
@@ -37,6 +38,11 @@ extension MainTabFeature {
         case .task:
             let sharedFiles = Self.drainSharedFileInbox(&state)
             state.$offlineProgress.withLock { $0 = OfflineDownloadProgress() }
+            @Shared(.unfinishedUploads) var unfinishedUploads
+            if unfinishedUploads > 0, state.uploads.jobs.isEmpty {
+                state.saveFailedNotice = TransferFailureText.uploads(unfinishedUploads)
+                $unfinishedUploads.withLock { $0 = 0 }
+            }
             return .merge(
                 sharedFiles,
                 .send(.settings(.preferences(.loadPreferences))),

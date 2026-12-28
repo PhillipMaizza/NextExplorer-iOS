@@ -64,6 +64,7 @@ extension UploadsTestSupport {
             progress: status == .completed ? 1 : 0,
             status: status,
             startedAt: startedAt,
+            lastProgressAt: startedAt,
             autoRetryCount: autoRetryCount
         )
     }
@@ -86,6 +87,7 @@ extension UploadsTestSupport {
     func makeStore(
         _ state: State,
         isSourcePresent: Bool = true,
+        clock: any Clock<Duration> = ImmediateClock(),
         upload: @escaping @Sendable (UploadCall, @Sendable (Double) -> Void) async throws -> Void = { _, _ in }
     ) -> Store {
         let uploadCalls = uploadCalls
@@ -96,6 +98,7 @@ extension UploadsTestSupport {
             UploadsFeature()
         } withDependencies: {
             $0.date = .constant(date)
+            $0.continuousClock = clock
             $0.filesClient.uploadFile = { _, url, name, destination, progress in
                 let call = UploadCall(fileURL: url, fileName: name, destination: destination)
                 uploadCalls.withValue { $0.append(call) }
@@ -115,6 +118,7 @@ extension UploadsTestSupport {
     func markUploading(_ state: inout State, _ id: Int) {
         state.jobs[id: UUID(id)]?.status = .running
         state.jobs[id: UUID(id)]?.startedAt = now
+        state.jobs[id: UUID(id)]?.lastProgressAt = now
     }
 
     func markCompleted(_ state: inout State, _ id: Int) {

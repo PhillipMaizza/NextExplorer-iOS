@@ -63,16 +63,16 @@ extension BrowseFeature {
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
-            try await send(.undoResponse(apiResult {
+            let left = LockIsolated(entry)
+            let result = try await apiResult {
                 switch entry.kind {
                 case let .created(items):
                     _ = try await filesClient.deleteItems(serverURL, items, false, nil)
                 case let .madeNew(item):
                     _ = try await filesClient.deleteItems(serverURL, [item], false, nil)
                 case let .moved(moves):
-                    let byParent = Dictionary(grouping: moves, by: \.originalParent)
-                    for (parent, group) in byParent {
-                        _ = try await filesClient.transferItems(serverURL, group.map(\.item), parent, .move, nil)
+                    return try await Self.moveGroups(moves, by: \.originalParent, left: left) { group, parent in
+                        try await filesClient.transferItems(serverURL, group.map(\.item), parent, .move, nil)
                     }
                 case let .renamed(item, previousName):
                     _ = try await filesClient.renameItem(serverURL, item, previousName)
@@ -82,7 +82,11 @@ extension BrowseFeature {
                     return try Self.restored(items, by: result)
                 }
                 return entry
-            }))
+            }
+            if case let .failure(error) = result, error.shouldRepeatRest {
+                await send(.undoLeftToRepeat(left.value))
+            }
+            await send(.undoResponse(result))
         }
     }
 
@@ -95,7 +99,8 @@ extension BrowseFeature {
         let serverURL = state.serverURL
         let filesClient = filesClient
         return .run { send in
-            try await send(.redoResponse(apiResult {
+            let left = LockIsolated(entry)
+            let result = try await apiResult {
                 switch entry.kind {
                 case .created:
                     return entry
@@ -107,10 +112,9 @@ extension BrowseFeature {
                     return FileUndoEntry(.madeNew(made))
                 case let .moved(moves):
                     // Undone, each item sits in its old parent again: move it back where it went.
-                    let byDestination = Dictionary(grouping: moves, by: \.item.path)
-                    for (destination, group) in byDestination {
+                    return try await Self.moveGroups(moves, by: \.item.path, left: left) { group, destination in
                         let items = group.map { $0.item.changing(path: $0.originalParent) }
-                        _ = try await filesClient.transferItems(serverURL, items, destination, .move, nil)
+                        return try await filesClient.transferItems(serverURL, items, destination, .move, nil)
                     }
                 case let .renamed(item, previousName):
                     _ = try await filesClient.renameItem(serverURL, item.changing(name: previousName), item.name)
@@ -120,8 +124,35 @@ extension BrowseFeature {
                     return FileUndoEntry(.trashed(outcome.trashed(of: items)))
                 }
                 return entry
-            }))
+            }
+            if case let .failure(error) = result, error.shouldRepeatRest {
+                await send(.redoLeftToRepeat(left.value))
+            }
+            await send(.redoResponse(result))
         }
+    }
+
+    private static func moveGroups(
+        _ moves: [FileUndoEntry.MovedItem],
+        by folder: (FileUndoEntry.MovedItem) -> String,
+        left: LockIsolated<FileUndoEntry>,
+        move: ([FileUndoEntry.MovedItem], String) async throws -> TransferResult
+    ) async throws -> FileUndoEntry {
+        var groups = Dictionary(grouping: moves, by: folder).sorted { $0.key < $1.key }
+        var moved: [FileUndoEntry.MovedItem] = []
+        while let (destination, group) = groups.first {
+            let landed = try await move(group, destination).items.filter { !$0.isSkipped }.map(\.to)
+            moved += zip(group, landed.count == group.count ? landed : group.map(\.item.name)).map { move, path in
+                FileUndoEntry.MovedItem(
+                    item: move.item.changing(name: (path as NSString).lastPathComponent),
+                    originalParent: move.originalParent
+                )
+            }
+            groups.removeFirst()
+            let rest = groups.flatMap(\.value)
+            left.setValue(FileUndoEntry(.moved(rest)))
+        }
+        return FileUndoEntry(.moved(moved))
     }
 
     static func restored(
@@ -145,5 +176,14 @@ extension BrowseFeature {
 
     static func trimmedPath(_ path: String) -> String {
         path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+    }
+}
+
+private extension FilesClientError {
+    var shouldRepeatRest: Bool {
+        switch self {
+        case .offline, .network, .sessionExpired, .rateLimited: true
+        default: false
+        }
     }
 }

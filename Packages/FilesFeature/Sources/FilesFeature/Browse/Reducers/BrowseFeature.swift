@@ -147,8 +147,10 @@ public struct BrowseFeature {
         /// Copies the selection into its own folder; the server names the copies "Name (2)".
         case duplicateSelectionButtonTapped
         case undoButtonTapped
+        case undoLeftToRepeat(FileUndoEntry)
         case undoResponse(Result<FileUndoEntry, FilesClientError>)
         case redoButtonTapped
+        case redoLeftToRepeat(FileUndoEntry)
         case redoResponse(Result<FileUndoEntry, FilesClientError>)
         case deleteSelectionButtonTapped
         case renameSelectionButtonTapped
@@ -217,6 +219,7 @@ public struct BrowseFeature {
     @Dependency(\.continuousClock) var clock
     @Dependency(\.date) var date
     @Dependency(\.launchFolders) var launchFolders
+    @Dependency(\.uploadDefaults) var uploadDefaults
     @Dependency(\.offlineFileStore) var offlineFileStore
     @Dependency(\.connectivity) var connectivity
     @Dependency(\.saveLocationPicker) var saveLocationPicker

@@ -1,5 +1,6 @@
 import ComposableArchitecture
 import CoreModels
+import FilesClient
 @testable import FilesFeature
 import FilesSupportTestSupport
 import Foundation
@@ -133,6 +134,30 @@ struct BrowseLaunchFolderTests {
         await store.receive(.delegate(.directoryContentsChanged))
         await store.receive(.delegate(.contentsChanged(.everything)))
         #expect(launchFolders.load(TestAccountID.opaque) == "Archive/Media/Photos")
+    }
+
+    @Test("Kept offline copies and the folder for shared files follow a rename")
+    func keptCopiesAndTheShareFolderFollowARename() async {
+        let offline = OfflineFileStore.inMemory()
+        offline.setPinnedRoots([OfflinePinnedRoot(path: folder.id, isDirectory: true)])
+        let uploadDefaults = UploadDefaultsClient.inMemory([
+            TestAccountID.opaque: UploadDefaults(folderPath: "\(folder.id)/\(TestFolder.trip)"),
+        ])
+        let store = makeStore()
+        store.dependencies.offlineFileStore = offline
+        store.dependencies.uploadDefaults = uploadDefaults
+        let renamed = folder.changing(name: Constants.renamedPhotos)
+
+        await store.send(.renameResponse(.success(.init(originalID: folder.id, renamed: renamed)))) {
+            $0.$undoStack
+                .withLock { $0 = [FileUndoEntry(.renamed(renamed, previousName: SampleName.photos))] }
+        }
+        await store.receive(\.delegate.contentsChanged)
+        await store.receive(.delegate(.renamed))
+        await store.finish()
+
+        #expect(offline.pinnedRoots().map(\.path) == [renamed.id])
+        #expect(uploadDefaults.load(TestAccountID.opaque).folderPath == "\(renamed.id)/\(TestFolder.trip)")
     }
 
     @Test("Undoing a move of a folder above the launch folder carries it back")
