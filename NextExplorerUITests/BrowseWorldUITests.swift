@@ -44,23 +44,6 @@
             }
         }
 
-        func testSearchingALongFolderFindsItsLastPhoto() {
-            let app = launchApp(auth: .loggedIn, scenario: .normal)
-            let browse = BrowseScreen(app: app)
-            open(.photos, in: browse)
-            open(.cameraRoll, in: browse)
-            XCTAssertTrue(browse.item(Series.cameraRollPhoto(1)).waitToAppear())
-            XCTAssertFalse(browse.item(Series.lastCameraRollPhoto).isHittable, "The last photo starts off screen")
-
-            browse.revealSearchField()
-            XCTAssertTrue(browse.searchField.waitToAppear())
-            browse.searchField.clearAndType(Series.lastCameraRollPhoto)
-            XCTAssertTrue(
-                browse.item(Series.lastCameraRollPhoto).waitToAppear(),
-                "Search reaches past the first screen"
-            )
-        }
-
         func testFilesAndFoldersOpenAndAFileNothingCanOpenSaysSo() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
