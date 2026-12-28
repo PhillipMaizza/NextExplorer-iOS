@@ -1,3 +1,4 @@
+import AuthClient
 import ComposableArchitecture
 import FilesFeature
 import TipJarFeature
@@ -15,6 +16,8 @@ extension BackgroundObservers: DependencyKey {
         sceneBecameActive: {
             BackgroundUploadEvents.startPeriodicReconnect()
             await BackgroundUploadEvents.sceneDidBecomeActive()
+            @Dependency(\.authClient) var authClient
+            await authClient.finishLogouts()
         }
     )
 

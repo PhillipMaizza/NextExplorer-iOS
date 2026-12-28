@@ -72,9 +72,11 @@ extension AppSuites {
                         $0?.preparingCount = 0
                     }
                 }
-            await store.receive(
-                \.destination.authenticated.mainTab.browse.root.uploads.uploadReview.presented.stagingBatchFinished
-            )
+            await store
+                .receive(
+                    \.destination.authenticated.mainTab.browse.root.uploads.uploadReview.presented
+                        .stagingBatchFinished
+                )
 
             await store.finish()
 
@@ -89,6 +91,10 @@ extension AppSuites {
             await store.send(.incomingFiles([web]))
         }
 
+        private var addedAccountB: AppFeature.AddedAccount {
+            AppFeature.AddedAccount(user: AppFixtures.userB, serverURL: AppFixtures.serverB)
+        }
+
         @Test("Adding an account adopts it once the sheet is dismissed, without wiping caches")
         func addAccountAdoptsWithoutClearingCache() async {
             var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
@@ -100,6 +106,7 @@ extension AppSuites {
                     return []
                 }
                 $0.authClient.listSessionsOrThrow = { [credentialsA, credentialsB] in [credentialsA, credentialsB] }
+                $0.authClient.switchAccount = { [credentialsB] id in id == AppFixtures.accountB ? credentialsB : nil }
             }
 
             await store.send(.addAccount(.presented(.delegate(.authenticated(
@@ -107,15 +114,13 @@ extension AppSuites {
                 AppFixtures.serverB
             ))))) {
                 $0.addAccount = nil
-                $0.pendingAddedAccount = AppFeature.AddedAccount(
-                    user: AppFixtures.userB,
-                    serverURL: AppFixtures.serverB
-                )
+                $0.pendingAddedAccount = addedAccountB
             }
 
             #expect(recorder.events.value.isEmpty, "nothing is adopted or wiped while the sheet is still dismissing")
 
-            await store.send(.addAccountSheetDismissed) {
+            await store.send(.addAccountSheetDismissed)
+            await store.receive(\.addedAccountOpened) {
                 $0.pendingAddedAccount = nil
                 $0.$downloadScope.withLock { $0 = AppFixtures.downloadScopeB }
                 $0.destination = AppFixtures.confirmed(AppFixtures.serverB, AppFixtures.userB)
@@ -134,6 +139,43 @@ extension AppSuites {
                     ]
                 )
             )
+        }
+
+        @Test("Closing the sheet before the new account opens keeps the current account and lists the new one")
+        func closingTheSheetEarlyStaysOnTheCurrentAccount() async {
+            var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
+            state.addAccount = LoginFormFeature.State()
+            let store = makeStore(state) {
+                $0.authClient.listSessions = { [credentialsA, credentialsB] in [credentialsA, credentialsB] }
+                $0.authClient.activeAccountID = { AppFixtures.accountA }
+            }
+
+            await store.send(.addAccount(.dismiss)) { $0.addAccount = nil }
+            await store.send(.addAccountSheetDismissed)
+            await store.receive(\.accountsRefreshed) {
+                $0.$accounts.withLock { $0 = [AppFixtures.summaryA, AccountSummary(credentialsB, isActive: false)] }
+            }
+
+            #expect(store.state.currentAccountID == AppFixtures.accountA)
+        }
+
+        @Test("An added account that cannot be opened leaves the current one on screen and says so")
+        func anAddedAccountThatCannotOpenSaysSo() async {
+            var state = authenticated(AppFixtures.serverA, AppFixtures.userA)
+            state.pendingAddedAccount = addedAccountB
+            let store = makeStore(state) {
+                $0.authClient.switchAccount = { _ in throw AuthClientError.keychain("locked") }
+                $0.authClient.listSessions = { [] }
+            }
+
+            await store.send(.addAccountSheetDismissed)
+            await store.receive(\.addedAccountOpened) { $0.pendingAddedAccount = nil }
+            await store.receive(\.destination.authenticated.mainTab.saveFailed) {
+                guard var authenticated = $0.destination.authenticated else { return }
+                authenticated.mainTab.saveFailedNotice = L10n.Common.saveFailed
+                $0.destination = .authenticated(authenticated)
+            }
+            await store.receive(\.accountsRefreshed)
         }
 
         @Test("Adding an account on a known server opens its sign in page and checks the server behind it")

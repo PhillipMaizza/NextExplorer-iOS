@@ -50,6 +50,28 @@ struct StoredSessionsTests {
         #expect(stored.active?.cookieValue == Constants.newValue)
     }
 
+    @Test("An account stored in a way this version cannot read does not take the others with it")
+    func oneUnreadableAccountKeepsTheRest() throws {
+        let known = credentials(server: TestHost.firstServerURLString, username: TestAccount.username)
+        let stored = StoredSessions(
+            sessions: [known, credentials(server: TestHost.secondServerURLString, username: TestUser.jane)],
+            activeID: known.accountID
+        )
+        var object = try #require(try JSONSerialization
+            .jsonObject(with: JSONEncoder().encode(stored)) as? [String: Any])
+        var rows = try #require(object["sessions"] as? [[String: Any]])
+        rows[1]["authMode"] = Constants.newValue
+        object["sessions"] = rows
+
+        let read = try JSONDecoder().decode(StoredSessions.self, from: JSONSerialization.data(withJSONObject: object))
+        #expect(read.sessions == [known])
+
+        rows[0]["authMode"] = Constants.newValue
+        object["sessions"] = rows
+        let unreadable = try JSONSerialization.data(withJSONObject: object)
+        #expect(throws: DecodingError.self) { try JSONDecoder().decode(StoredSessions.self, from: unreadable) }
+    }
+
     @Test("removing the active account promotes the first remaining account")
     func removeActivePromotesNext() {
         var stored = StoredSessions()

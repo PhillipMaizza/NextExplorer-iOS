@@ -99,13 +99,22 @@ struct AccountCacheWipe: Sendable {
 /// Finishes the account wipes an earlier run started and did not complete (the app was killed
 /// before its second pass). Call once at launch.
 enum PendingAccountWipeRecovery {
+    private enum Constants {
+        static let didMoveSharedFilesKey = "sharedDownloadsMoveDidRun"
+    }
+
     static func runAtLaunch() async {
         @Dependency(\.authClient) var authClient
         let wipe = AccountCacheWipe.fromDependencies
         // A kill can leave staged copies behind: nothing is waiting for them at launch.
         wipe.deviceSaver.discardAll()
         // Older versions saved into folders the Files app shows: move them private, by owner.
-        wipe.localDownloadStore.moveSharedFilesToPrivateStorage()
+        @Dependency(\.defaultAppStorage) var defaults
+        if !defaults.bool(forKey: Constants.didMoveSharedFilesKey),
+           wipe.localDownloadStore.moveSharedFilesToPrivateStorage()
+        {
+            defaults.set(true, forKey: Constants.didMoveSharedFilesKey)
+        }
         await wipe.finishPending(authClient: authClient)
     }
 }

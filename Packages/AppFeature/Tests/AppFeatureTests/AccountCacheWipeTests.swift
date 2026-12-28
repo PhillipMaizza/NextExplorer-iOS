@@ -253,6 +253,36 @@ struct AccountCacheWipeTests {
         #expect(pending.accounts().isEmpty)
     }
 
+    @Test(
+        "The launch cleanup of the shared Downloads folder stops once it has finished, so a user's own files stay",
+        arguments: [
+            (true, 1),
+            (false, 2),
+        ]
+    )
+    func sharedFilesMoveUntilFinished(isFinished: Bool, runs: Int) async {
+        let moves = LockIsolated(0)
+        await withDependencies {
+            $0.defaultAppStorage = .inMemory
+            $0.localDownloadStore = LegacyDownloadStore(
+                save: { url, _, _ in url },
+                list: { _ in [] },
+                delete: { _ in },
+                rename: { url, _ in url },
+                moveSharedFilesToPrivateStorage: {
+                    moves.withValue { $0 += 1 }
+                    return isFinished
+                }
+            )
+            $0.authClient.listSessionsOrThrow = { [] }
+        } operation: {
+            await PendingAccountWipeRecovery.runAtLaunch()
+            await PendingAccountWipeRecovery.runAtLaunch()
+        }
+
+        #expect(moves.value == runs)
+    }
+
     private static func session(_ accountID: String) -> SessionCredentials {
         let parts = accountID.components(separatedBy: "|")
         return SessionCredentials(

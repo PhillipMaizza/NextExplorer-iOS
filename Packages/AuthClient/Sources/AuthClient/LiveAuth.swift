@@ -6,12 +6,15 @@ import NetworkClient
 struct LiveAuth: Sendable {
     let localAuthService: LocalAuthService
     let cookieStore: SessionCookieStore
+    let pendingLogouts: PendingLogouts
 
     func useSession(_ credentials: SessionCredentials) {
         if let cookie = credentials.httpCookie {
             cookieStore.cookieStorage.setCookie(cookie)
         }
     }
+
+    @TaskLocal static var isAddingAccount = false
 
     private let cookieQueue = DispatchQueue(label: "\(AppIdentity.bundleIdentifier).session-cookies", qos: .default)
 
@@ -52,7 +55,9 @@ struct LiveAuth: Sendable {
         let displayName = signedIn.user.displayName
         let sessionCookies = signedIn.sessionCookies
         try Task.checkCancellation()
+        let isAddition = Self.isAddingAccount
         let stored = try await onCookieQueue {
+            let cookieStore = isAddition ? cookieStore.apart : cookieStore
             cookieStore.adopt(sessionCookies, serverURL: serverURL)
             guard let credentials = cookieStore.capture(
                 serverURL: serverURL,
@@ -66,7 +71,7 @@ struct LiveAuth: Sendable {
                 throw AuthClientError.sessionCookieMissing
             }
             do {
-                return try keychainErrors { try cookieStore.persist(credentials) }
+                return try keychainErrors { try self.cookieStore.persist(credentials, isAddition: isAddition) }
             } catch {
                 cookieStore.discardUnstoredSession(serverURL: serverURL)
                 throw error
@@ -159,10 +164,36 @@ struct LiveAuth: Sendable {
         let removed = await onCookieQueue {
             cookieStore.allSessions().first(where: { $0.accountID == accountID })
         }
+        let next = try await onCookieQueue { try keychainErrors { try cookieStore.remove(id: accountID) } }
         if let removed {
-            try? await localAuthService.logout(serverURL: removed.serverBaseURL, credentials: removed)
+            await endSession(removed)
         }
-        return try await onCookieQueue { try keychainErrors { try cookieStore.remove(id: accountID) } }
+        return next
+    }
+
+    func endSession(_ credentials: SessionCredentials) async {
+        await onCookieQueue { pendingLogouts.add(credentials, at: Date()) }
+        await logOut([credentials])
+    }
+
+    func finishLogouts() async {
+        await logOut(onCookieQueue { pendingLogouts.sessions(now: Date()) })
+    }
+
+    private func logOut(_ sessions: [SessionCredentials]) async {
+        var unreachable: [SessionCredentials] = []
+        for credentials in sessions {
+            do {
+                try await localAuthService.logout(serverURL: credentials.serverBaseURL, credentials: credentials)
+            } catch {
+                if (error as? AuthClientError)?.isUnreachable == true {
+                    unreachable.append(credentials)
+                }
+            }
+        }
+        let ended = sessions.filter { !unreachable.contains($0) }
+        guard !ended.isEmpty else { return }
+        await onCookieQueue { pendingLogouts.remove(ended) }
     }
 
     func clearActiveSession() async throws -> SessionCredentials? {

@@ -7,6 +7,7 @@ import FilesClient
 @testable import FilesFeature
 @testable import FilesSettings
 import Foundation
+import Localization
 import NetworkClient
 import Testing
 import TestUtils
@@ -86,8 +87,10 @@ extension AppSuites {
             #expect(recorder.events.value.isEmpty)
         }
 
-        @Test("An expiry confirmed while the stored accounts can't be read signs nobody out but still wipes its caches")
-        func expiryWithUnreadableKeychainKeepsAccountsAndWipesCaches() async {
+        @Test(
+            "An expiry confirmed while the stored accounts can't be read signs nobody out, keeps its files and says so"
+        )
+        func expiryWithUnreadableKeychainKeepsAccountsAndFiles() async {
             let pending = PendingAccountWipes.inMemory()
             let store = makeStore(activeState(AppFixtures.serverA, AppFixtures.userA)) {
                 $0.pendingAccountWipes = pending
@@ -97,10 +100,15 @@ extension AppSuites {
             }
 
             await store.send(.sessionExpiryConfirmed(accountID: AppFixtures.accountA))
+            await store.receive(\.destination.authenticated.mainTab.saveFailed) {
+                guard var authenticated = $0.destination.authenticated else { return }
+                authenticated.mainTab.saveFailedNotice = L10n.Common.saveFailed
+                $0.destination = .authenticated(authenticated)
+            }
             await store.finish()
 
             #expect(pending.accounts().isEmpty)
-            #expect(recorder.events.value == WipeRecorder.accountWipe(AppFixtures.accountA))
+            #expect(recorder.events.value.isEmpty)
             #expect(store.state.currentAccountID == AppFixtures.accountA)
         }
 

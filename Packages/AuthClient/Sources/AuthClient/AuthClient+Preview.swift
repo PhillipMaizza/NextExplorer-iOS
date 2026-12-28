@@ -21,6 +21,7 @@ public extension AuthClient {
         clearAllSessions: {},
         lockSessions: { _ in [] },
         endSession: { _ in },
+        finishLogouts: {},
         setRequireSignIn: { _, _ in },
         setProfile: { _, _ in },
         fetchLogo: { _ in Data() },

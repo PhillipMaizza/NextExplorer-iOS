@@ -44,8 +44,8 @@ public struct LegacyDownloadStore: Sendable {
     public var removeAll: @Sendable () -> Void
     /// Moves what older versions saved in the shared, Files app visible folders into private
     /// storage. Each account's folder keeps its owner; files saved before accounts had their own
-    /// folder have no known owner and are deleted, so no account can claim them.
-    public let moveSharedFilesToPrivateStorage: @Sendable () -> Void
+    /// folder have no known owner and are deleted, so no account can claim them. `false` when some stayed.
+    public let moveSharedFilesToPrivateStorage: @Sendable () -> Bool
 
     public init(
         save: @escaping @Sendable (_ sourceURL: URL, _ fileName: String, _ scope: String) throws -> URL,
@@ -57,7 +57,7 @@ public struct LegacyDownloadStore: Sendable {
         ownerScope: @escaping @Sendable (_ accountID: String) -> String? = { _ in nil },
         removeAccount: @escaping @Sendable (_ accountID: String) -> Void = { _ in },
         removeAll: @escaping @Sendable () -> Void = {},
-        moveSharedFilesToPrivateStorage: @escaping @Sendable () -> Void = {}
+        moveSharedFilesToPrivateStorage: @escaping @Sendable () -> Bool = { true }
     ) {
         self.save = save
         self.list = list

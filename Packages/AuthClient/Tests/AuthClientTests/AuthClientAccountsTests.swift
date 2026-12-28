@@ -3,6 +3,7 @@ import CoreModels
 import Foundation
 import Keychain
 import NetworkClient
+import Synchronization
 import Testing
 import TestUtils
 
@@ -136,6 +137,67 @@ struct AuthClientAccountsTests: AuthClientLiveHarness {
         #expect(logout.url?.host() == serverURL.host())
         #expect(logout.value(forHTTPHeaderField: TestHTTP.cookie) == TestSession.cookieHeader)
         #expect(logout.httpShouldHandleCookies == false)
+    }
+
+    @Test("a second account on the same server leaves the first one's cookie in place until it is switched to")
+    func addingAnAccountKeepsTheActiveOne() async throws {
+        let keychain = KeychainClient.inMemory()
+        let cookieStorage = makeCookieStorage()
+        let first = try credentials(for: serverURL, username: TestUser.alice, cookieValue: TestSession.cookieValue)
+        try keychain.save(
+            TestStorageKey.storedSessions,
+            JSONEncoder().encode(StoredSessions(sessions: [first], activeID: first.accountID))
+        )
+        let body = try AuthClientFixture.sessionUserAdmin.data()
+        let client = makeClient(cookieStorage: cookieStorage, keychainClient: keychain) { request in
+            try (body, signInResponse(
+                url: #require(request.url), cookieValue: TestSession.refreshedCookieValue
+            ))
+        }
+        _ = await client.restoreSession()
+
+        let added = try await client.addingAccount.login(serverURL, TestAccount.username, TestAccount.password)
+
+        let addedID = SessionCredentials.accountID(serverURL: serverURL, username: added.username)
+        #expect(cookieStorage.cookies(for: serverURL)?.map(\.value) == [TestSession.cookieValue])
+        #expect(await client.activeAccountID() == first.accountID)
+        #expect(try await client.switchAccount(addedID)?.cookieHeader
+            .contains(TestSession.refreshedCookieValue) == true)
+        #expect(cookieStorage.cookies(for: serverURL)?.map(\.value) == [TestSession.refreshedCookieValue])
+    }
+
+    @Test("signing out without a connection ends the server's session once it can be reached")
+    func aSignOutTheServerMissedIsRepeated() async throws {
+        let fixture = try makeFixture()
+        let isOnline = Mutex(false)
+        let logouts = Recorded<String>()
+        let client = makeClient(cookieStorage: fixture.cookieStorage, keychainClient: fixture.keychain) { request in
+            guard isOnline.withLock({ $0 }) else { throw NetworkError.offline }
+            logouts.add(request.value(forHTTPHeaderField: TestHTTP.cookie) ?? "")
+            return try await okHandler()(request)
+        }
+
+        #expect(try await client.removeAccount(fixture.first.accountID) == fixture.second)
+        isOnline.withLock { $0 = true }
+        await client.finishLogouts()
+        await client.finishLogouts()
+
+        #expect(logouts.values == [TestSession.cookieHeader])
+    }
+
+    @Test("a sign out does not wait for the ones other servers still miss")
+    func aSignOutOnlyCallsItsOwnServer() async throws {
+        let fixture = try makeFixture()
+        let attempts = Recorded<String>()
+        let client = makeClient(cookieStorage: fixture.cookieStorage, keychainClient: fixture.keychain) { request in
+            attempts.add(request.value(forHTTPHeaderField: TestHTTP.cookie) ?? "")
+            throw NetworkError.offline
+        }
+
+        _ = try await client.removeAccount(fixture.first.accountID)
+        _ = try await client.removeAccount(fixture.second.accountID)
+
+        #expect(attempts.values == [fixture.first.cookieHeader, fixture.second.cookieHeader])
     }
 
     @Test("switching, removing or clearing with an unreadable keychain throws and changes nothing")

@@ -105,8 +105,9 @@ struct SavedEarlierDisk: Sendable {
         privateRoot.appendingPathComponent(Self.ownersFileName)
     }
 
-    private func readOwners() -> [String: String] {
-        guard let data = try? Data(contentsOf: ownersURL) else { return [:] }
+    private func readOwners() -> [String: String]? {
+        guard FileManager.default.fileExists(atPath: ownersURL.path) else { return [:] }
+        guard let data = try? Data(contentsOf: ownersURL) else { return nil }
         return (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
     }
 
@@ -120,21 +121,19 @@ struct SavedEarlierDisk: Sendable {
     func recordOwner(accountID: String, scope: String) {
         guard folder(for: scope) != nil else { return }
         Self.ownersLock.withLock {
-            var owners = readOwners()
-            guard owners[accountID] != scope else { return }
+            guard var owners = readOwners(), owners[accountID] != scope else { return }
             owners[accountID] = scope
             writeOwners(owners)
         }
     }
 
     func ownerScope(accountID: String) -> String? {
-        Self.ownersLock.withLock { readOwners()[accountID] }
+        Self.ownersLock.withLock { readOwners()?[accountID] }
     }
 
     func removeAccount(_ accountID: String) {
         Self.ownersLock.withLock {
-            var owners = readOwners()
-            guard let scope = owners.removeValue(forKey: accountID) else { return }
+            guard var owners = readOwners(), let scope = owners.removeValue(forKey: accountID) else { return }
             if let folder = folder(for: scope) {
                 folder.removeQuietly()
             }
@@ -150,15 +149,19 @@ struct SavedEarlierDisk: Sendable {
 
     // MARK: Moving out of the shared folders
 
-    /// Idempotent: after the first run the shared folders are gone, and later runs only check that.
-    func moveSharedFilesToPrivateStorage() {
+    /// Never run again once `true`: the Files app shows these folders, so later files are the user's own.
+    func moveSharedFilesToPrivateStorage() -> Bool {
         let fileManager = FileManager.default
+        var isFinished = true
         for sharedRoot in sharedRoots where fileManager.fileExists(atPath: sharedRoot.path) {
             guard let entries = try? fileManager.contentsOfDirectory(
                 at: sharedRoot,
                 includingPropertiesForKeys: [.isDirectoryKey],
                 options: []
-            ) else { continue }
+            ) else {
+                isFinished = false
+                continue
+            }
             var hasLeftovers = false
             for entry in entries {
                 let isDirectory = (try? entry.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true
@@ -172,10 +175,13 @@ struct SavedEarlierDisk: Sendable {
                     entry.removeQuietly()
                 }
             }
-            if !hasLeftovers {
+            if hasLeftovers {
+                isFinished = false
+            } else {
                 sharedRoot.removeQuietly()
             }
         }
+        return isFinished
     }
 
     private func moveFiles(from source: URL, into folder: URL) -> Bool {
