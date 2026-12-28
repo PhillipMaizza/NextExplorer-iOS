@@ -79,6 +79,7 @@ enum FilesClientFixture: String, FixtureFile {
     // MARK: FolderSize
 
     case folderSizeBatch = "folder-size/batch"
+    case folderSizeErrorExcluded = "folder-size/error-excluded"
     case folderSizeRefreshAccepted = "folder-size/refresh-accepted"
 
     // MARK: archive

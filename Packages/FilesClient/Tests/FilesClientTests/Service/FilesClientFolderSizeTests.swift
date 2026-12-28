@@ -44,5 +44,17 @@ extension FilesClientLiveTests {
             #expect(entry.isDirty)
             #expect(entry.sizeBytes == 4096)
         }
+
+        @Test
+        func aRefusedRefreshSaysWhy() async throws {
+            try prepare(statusCode: 400, fixture: .folderSizeErrorExcluded)
+
+            await #expect(throws: FilesClientError.serverMessage(
+                statusCode: 400,
+                message: "Folder size indexing is excluded for this directory."
+            )) {
+                _ = try await makeClient().refreshFolderSize(serverURL, "Cache")
+            }
+        }
     }
 }
