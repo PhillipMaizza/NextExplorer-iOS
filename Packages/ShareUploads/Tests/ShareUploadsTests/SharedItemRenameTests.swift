@@ -36,6 +36,9 @@ struct SharedItemRenameTests {
         #expect(photo?.fileExtension == "")
         let dotFile = SharedItemLoader.editableName(suggestedName: TestFile.dotFile)
         #expect(dotFile?.base == TestFile.dotFile)
+        let climbing = SharedItemLoader.editableName(suggestedName: TestPath.climbingEnv)
+        #expect(climbing?.base == "app")
+        #expect(climbing?.fileExtension == "env")
         #expect(SharedItemLoader.editableName(suggestedName: nil) == nil)
         #expect(SharedItemLoader.editableName(suggestedName: "") == nil)
     }

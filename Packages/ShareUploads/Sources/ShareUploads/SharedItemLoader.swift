@@ -1,3 +1,4 @@
+import CoreModels
 import Dependencies
 import Foundation
 import NXTFoundation
@@ -54,7 +55,8 @@ public enum SharedItemLoader {
         if !fileURL.pathExtension.isEmpty, !fileURL.deletingPathExtension().lastPathComponent.isEmpty {
             return fileURL.lastPathComponent
         }
-        let base = suggestedName.flatMap { $0.isEmpty ? nil : $0 } ?? fileURL.deletingPathExtension().lastPathComponent
+        let base = suggestedName.flatMap { $0.isEmpty ? nil : SafeFileName.component($0) } ?? fileURL
+            .deletingPathExtension().lastPathComponent
         guard let fileExtension = type.preferredFilenameExtension, (base as NSString).pathExtension.isEmpty else {
             return base
         }
@@ -71,7 +73,8 @@ public enum SharedItemLoader {
 
     /// The part of a provider's suggested name the user can edit, and the extension that stays with it.
     public static func editableName(suggestedName: String?) -> (base: String, fileExtension: String)? {
-        guard let suggestedName, !suggestedName.isEmpty else { return nil }
+        guard let suggestedName = suggestedName.map({ SafeFileName.component($0, fallback: "") }),
+              !suggestedName.isEmpty else { return nil }
         let base = (suggestedName as NSString).deletingPathExtension
         guard !base.isEmpty else { return (suggestedName, "") }
         return (base, (suggestedName as NSString).pathExtension)

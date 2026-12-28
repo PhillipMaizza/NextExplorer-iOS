@@ -234,7 +234,7 @@ struct ServerDetailsFeatureTests {
     @Test
     func chosenImageBytesBecomeThePendingLogo() async throws {
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
-        let encoded = try #require(Data(base64Encoded: Constants.onePixelPNG))
+        let encoded = try #require(Data(base64Encoded: TestImage.onePixelPNG))
         let expected = try #require(PlatformImage(data: encoded).flatMap(ServerDetailsFeature.prepareLogo))
 
         await store.send(.logoBytesChosen(encoded))
@@ -246,7 +246,7 @@ struct ServerDetailsFeatureTests {
     @Test
     func chosenImageIsPreparedAsItCame() async throws {
         let store = TestStore(initialState: makeState()) { ServerDetailsFeature() }
-        let image = try #require(Data(base64Encoded: Constants.onePixelPNG).flatMap(PlatformImage.init(data:)))
+        let image = try #require(Data(base64Encoded: TestImage.onePixelPNG).flatMap(PlatformImage.init(data:)))
         let expected = try #require(ServerDetailsFeature.prepareLogo(image))
 
         await store.send(.logoImageChosen(PickedLogoImage(image)))
@@ -257,13 +257,16 @@ struct ServerDetailsFeatureTests {
 
     @Test
     func chosenFileIsReadAndPreparedLikeBytes() async throws {
-        let encoded = try #require(Data(base64Encoded: Constants.onePixelPNG))
+        let encoded = try #require(Data(base64Encoded: TestImage.onePixelPNG))
         let expected = try #require(PlatformImage(data: encoded).flatMap(ServerDetailsFeature.prepareLogo))
         let file = URL(fileURLWithPath: "/picked/" + TestID.name())
         let store = TestStore(initialState: makeState()) {
             ServerDetailsFeature()
         } withDependencies: {
-            $0.pickedFile.read = { url, maxBytes in url == file && maxBytes == nil ? encoded : nil }
+            $0.pickedFile.read = { url, maxBytes in url == file && maxBytes == ServerDetailsFeature.maxLogoSourceBytes
+                ? encoded
+                : nil
+            }
         }
 
         await store.send(.logoFileChosen(file))
@@ -319,8 +322,4 @@ struct ServerDetailsFeatureTests {
         await store.send(.pickerDismissed(.gallery))
         await store.send(.pickerDismissed(.camera)) { $0.picker = nil }
     }
-}
-
-private enum Constants {
-    static let onePixelPNG = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
 }

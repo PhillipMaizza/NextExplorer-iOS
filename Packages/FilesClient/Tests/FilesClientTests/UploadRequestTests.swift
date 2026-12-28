@@ -113,6 +113,35 @@ struct UploadRequestTests {
         #expect(!FileManager.default.fileExists(atPath: envelopeURL.path))
     }
 
+    @Test("A name that climbs out of its folder is refused in one request and in pieces", arguments: [
+        TestPath.climbingEnv, "..\\..\\app.env", "Trip/../../app.env", "..",
+    ])
+    func climbingNamesAreRefused(name: String) {
+        #expect(throws: UploadRequest.EnvelopeError.unsafePath(name)) {
+            try envelope(fileName: name, destination: TestFolder.docs)
+        }
+        #expect(throws: UploadRequest.EnvelopeError.unsafePath(name)) {
+            try TusUpload.metadata(fileName: name, destination: TestFolder.docs)
+        }
+    }
+
+    @Test("Dots inside a name and the subfolders of a dropped folder still upload", arguments: [
+        TestFile.dotFile, "..app.env", "a..b.txt", "Trip/Day 1/a.jpg",
+    ])
+    func harmlessNamesAreKept(name: String) throws {
+        #expect(try parse(envelope(fileName: name, destination: TestFolder.docs)).relativePath == name)
+        #expect(try TusUpload.metadata(fileName: name, destination: TestFolder.docs)
+            .hasSuffix("relativePath \(Data(name.utf8).base64EncodedString())"))
+    }
+
+    @Test("A page renamed to a picture is sent as plain bytes, never announced as an image")
+    func aRenamedPageIsSentAsPlainBytes() throws {
+        let page = Data(TestValue.htmlPage.utf8)
+        let parts = try parse(envelope(fileName: TestFile.screenshot, destination: TestFolder.docs, bytes: page))
+        #expect(parts.header.hasSuffix("Content-Type: application/octet-stream"))
+        #expect(parts.body == page)
+    }
+
     @Test("Emoji, combining marks and very long names keep their bytes and the framing", arguments: [
         "Cafe\u{0301} 🙂 日本語.txt",
         "Caf\u{00E9} 🙂 日本語.txt",

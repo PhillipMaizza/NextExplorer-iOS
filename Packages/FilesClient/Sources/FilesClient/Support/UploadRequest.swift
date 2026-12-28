@@ -8,6 +8,7 @@ public enum UploadRequest {
     enum EnvelopeError: Error, Equatable {
         /// A NUL byte in a field would truncate it on the server.
         case invalidField(String)
+        case unsafePath(String)
     }
 
     private enum Constants {
@@ -16,6 +17,8 @@ public enum UploadRequest {
         static let lineBreak = "\r\n"
         static let boundaryMarker = "--"
         static let space = " "
+        static let pathSeparators: Set<Character> = ["/", "\\"]
+        static let dotSegments: Set<Substring> = [".", ".."]
         static let nulScalar: Unicode.Scalar = "\0"
         static let carriageReturn = "\r"
         static let lineFeed = "\n"
@@ -94,7 +97,7 @@ public enum UploadRequest {
         to url: URL, boundary: String, fileURL: URL, fileName: String, destination: String
     ) throws {
         let destinationValue = try singleLine(destination)
-        let nameValue = try singleLine(fileName)
+        let nameValue = try singleLine(relativePath(fileName))
         let headerFileName = nameValue.replacingOccurrences(of: Constants.doubleQuote, with: Constants.singleQuote)
 
         FileManager.default.createFile(atPath: url.path, contents: nil)
@@ -131,6 +134,13 @@ public enum UploadRequest {
         let closing = Constants.lineBreak + Constants.boundaryMarker + boundary
             + Constants.boundaryMarker + Constants.lineBreak
         try handle.write(contentsOf: Data(closing.utf8))
+    }
+
+    static func relativePath(_ value: String) throws(EnvelopeError) -> String {
+        guard !value.unicodeScalars.contains(Constants.nulScalar) else { throw EnvelopeError.invalidField(value) }
+        let segments = value.split { Constants.pathSeparators.contains($0) }
+        guard Constants.dotSegments.isDisjoint(with: segments) else { throw EnvelopeError.unsafePath(value) }
+        return value
     }
 
     /// CR and LF would end a header line or a field early and let a name forge extra parts, so

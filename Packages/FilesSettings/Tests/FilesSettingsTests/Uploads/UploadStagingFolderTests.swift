@@ -37,4 +37,17 @@ struct UploadStagingFolderTests {
 
         #expect(files.map(\.fileName) == [SampleName.reportPDF])
     }
+
+    @Test("The staged copy is named by the app, so even the longest name fits and only its extension stays")
+    func theStagedCopyDoesNotCarryTheName() throws {
+        let name = String(repeating: "n", count: 250) + "." + TestKind.pdf
+        let file = try temporaryFolder().appendingPathComponent(name)
+        try write("pdf", to: file)
+
+        let staged = try #require(try UploadStagingLocation.stage(file, into: temporaryFolder()).first)
+
+        #expect(staged.fileName == name)
+        #expect(staged.fileURL.pathExtension == TestKind.pdf)
+        #expect(UUID(uuidString: staged.fileURL.deletingPathExtension().lastPathComponent) != nil)
+    }
 }

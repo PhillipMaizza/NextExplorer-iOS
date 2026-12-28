@@ -31,6 +31,7 @@ public enum TestFile {
     public static let numberedPhoto = "IMG_1.jpg"
     public static let photosArchive = "photos.zip"
     public static let binary = "file.bin"
+    public static let appEnv = "app.env"
     public static let hashedClip = "0F3A.mov"
     public static let budgetSheet = "Budget.xlsx"
     public static let brochurePDF = "brochure.pdf"
@@ -81,6 +82,9 @@ public enum TestPath {
     public static let tmpNever = "/tmp/never"
     public static let archiveMedia = "Archive/Media"
     public static let otherAText = "Other/a.txt"
+    public static let climbingEnv = "../../app.env"
+    public static let personalNotes = "personal/notes.txt"
+    public static let personalPhoto = "personal/a.jpg"
 }
 
 public enum TestMode {

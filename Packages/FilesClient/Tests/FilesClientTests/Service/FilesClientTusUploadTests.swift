@@ -8,8 +8,8 @@ import TestUtils
 extension FilesClientLiveTests {
     struct FilesClientTusUploadTests: FilesClientTusSupport {
         @Test
-        func metadataCarriesTheNameDestinationAndRelativePathAsBase64() {
-            let metadata = TusUpload.metadata(fileName: "a b.txt", destination: "Inbox")
+        func metadataCarriesTheNameDestinationAndRelativePathAsBase64() throws {
+            let metadata = try TusUpload.metadata(fileName: "a b.txt", destination: "Inbox")
             let expected = [
                 "filename \(Data("a b.txt".utf8).base64EncodedString())",
                 "uploadTo \(Data("Inbox".utf8).base64EncodedString())",

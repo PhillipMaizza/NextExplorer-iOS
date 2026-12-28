@@ -20,6 +20,7 @@ public struct ServerDetailsFeature {
     static let maxNameLength = 100
     /// The server rejects a logo over 2 MB; the client enforces the same before uploading.
     static let maxLogoBytes = 2 * ByteSize.mebibyte
+    static let maxLogoSourceBytes = 64 * ByteSize.mebibyte
 
     public enum Picker: Equatable, Sendable {
         case camera
@@ -161,7 +162,7 @@ public struct ServerDetailsFeature {
             case let .logoFileChosen(url):
                 let pickedFile = pickedFile
                 return .run(priority: .userInitiated) { send in
-                    let data = await pickedFile.read(url, nil)
+                    let data = await pickedFile.read(url, ServerDetailsFeature.maxLogoSourceBytes)
                     await send(Self.logoResult(data.flatMap(PlatformImage.init(data:))))
                 }
 
@@ -182,6 +183,7 @@ public struct ServerDetailsFeature {
                 return .none
 
             case let .logoBytesChosen(bytes):
+                guard bytes.count <= ServerDetailsFeature.maxLogoSourceBytes else { return .send(.logoPickFailed) }
                 return .run(priority: .userInitiated) { send in
                     await send(Self.logoResult(PlatformImage(data: bytes)))
                 }

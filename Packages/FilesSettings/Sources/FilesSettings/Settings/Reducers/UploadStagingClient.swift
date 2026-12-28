@@ -81,7 +81,8 @@ public enum UploadStagingLocation {
     }
 
     private static func copy(_ source: URL, named name: String, into directory: URL) -> PickedFile? {
-        let temp = directory.appendingPathComponent("\(UUID().uuidString)-\(source.lastPathComponent)")
+        let temp = directory.appendingPathComponent(UUID().uuidString)
+            .appendingPathExtension(source.pathExtension)
         temp.removeQuietly()
         guard (try? FileManager.default.copyItem(at: source, to: temp)) != nil else { return nil }
         let size = temp.fileByteCount ?? 0

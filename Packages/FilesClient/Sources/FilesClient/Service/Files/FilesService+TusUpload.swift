@@ -136,9 +136,14 @@ extension FilesService {
         fileName: String,
         destination: String
     ) async throws -> URL {
-        let request = TusUpload.createRequest(
-            serverURL: serverURL, length: size, fileName: fileName, destination: destination
-        )
+        let request: URLRequest
+        do {
+            request = try TusUpload.createRequest(
+                serverURL: serverURL, length: size, fileName: fileName, destination: destination
+            )
+        } catch {
+            throw FilesClientError.decoding(error.localizedDescription)
+        }
         let (data, response) = try await performSend(request)
         guard response.statusCode == HTTPStatus.created else { throw Self.tusFailure(data, response) }
         let location = response.value(forHTTPHeaderField: TusUpload.Header.location)
