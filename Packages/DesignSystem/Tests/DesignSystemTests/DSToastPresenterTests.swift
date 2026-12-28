@@ -74,6 +74,19 @@ struct DSToastPresenterTests {
         #expect(presenter.accessoryHeight == .zero)
     }
 
+    @Test("a select bar that leaves late does not take the clearance of the bar that replaced it")
+    func leavingSelectBarKeepsTheNextClearance() {
+        let presenter = DSToastPresenter()
+        let leaving = TestID.uuid()
+        let shown = TestID.uuid()
+        presenter.setPanel(leaving, height: 80)
+        presenter.setPanel(shown, height: 60)
+        presenter.setPanel(leaving, height: nil)
+        #expect(presenter.panelHeight == 60)
+        presenter.setPanel(shown, height: nil)
+        #expect(presenter.panelHeight == .zero)
+    }
+
     @Test("a toast that asks for the host is drawn there only while a host is mounted, so it stays put across pushes")
     func hostDrawsItsToastsOnly() {
         let presenter = DSToastPresenter()
@@ -83,7 +96,8 @@ struct DSToastPresenterTests {
         presenter.set(.success("Opens at launch"), owner: list, placement: .host, inset: 40)
         #expect(!presenter.isDrawnByHost)
 
-        presenter.hostAppeared()
+        let host = TestID.uuid()
+        presenter.hostAppeared(host)
         #expect(presenter.isDrawnByHost)
         #expect(presenter.visibleInset == 40)
 
@@ -91,8 +105,21 @@ struct DSToastPresenterTests {
         presenter.didDisappear(list)
         #expect(presenter.isDrawnByHost)
 
-        presenter.hostDisappeared()
+        presenter.hostDisappeared(host)
         #expect(!presenter.isDrawnByHost)
+    }
+
+    @Test("a rebuilt main screen keeps drawing toasts after the one it replaced leaves")
+    func replacedHostLeavesTheNewOneDrawing() {
+        let presenter = DSToastPresenter()
+        let replaced = TestID.uuid()
+        let list = TestID.uuid()
+        presenter.didAppear(list)
+        presenter.set(.success(TestToast.copied), owner: list, placement: .host)
+        presenter.hostAppeared(replaced)
+        presenter.hostAppeared(TestID.uuid())
+        presenter.hostDisappeared(replaced)
+        #expect(presenter.isDrawnByHost)
     }
 
     @Test("dismissing a toast removes it even when the screen that raised it can no longer clear its own state")
@@ -111,7 +138,7 @@ struct DSToastPresenterTests {
     func screenToastsStayOnTheirScreen() {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
-        presenter.hostAppeared()
+        presenter.hostAppeared(TestID.uuid())
         presenter.set(.success(TestToast.copied), owner: owner, placement: .screen)
         #expect(!presenter.isDrawnByHost)
     }
