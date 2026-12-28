@@ -314,7 +314,7 @@ public struct ArchiveBrowserFeature {
     static func scratchDirectory(for archive: FileItem) -> URL {
         FileManager.default.temporaryDirectory
             .appendingPathComponent(SessionScratchLocation.archiveBrowser, isDirectory: true)
-            .appendingPathComponent(archive.id.sha256Hex(), isDirectory: true)
+            .appendingPathComponent(CacheAccountScope.scopedFileName(archive.id.sha256Hex()), isDirectory: true)
     }
 
     private static func attempt<Value>(_ operation: () async throws -> Value) async -> Result<Value, Failure> {

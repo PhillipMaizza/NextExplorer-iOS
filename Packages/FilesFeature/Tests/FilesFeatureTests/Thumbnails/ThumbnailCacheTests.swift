@@ -180,13 +180,13 @@ struct ThumbnailCacheTests {
     func clearMemoryEmptiesEveryInMemoryCache() throws {
         let url = try #require(URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp"))
         let key = TestID.name()
-        ThumbnailMemoryCache.shared.setObject(PlatformImage(), forKey: url as NSURL)
+        ThumbnailMemoryCache.remember(PlatformImage(), for: url, scope: CacheAccountScope.current)
         ThumbnailMisses.insert(key)
         TextSnippetCache.shared.setObject(key as NSString, forKey: key as NSString)
 
         store.clearMemory()
 
-        #expect(ThumbnailMemoryCache.shared.object(forKey: url as NSURL) == nil)
+        #expect(ThumbnailMemoryCache.image(for: url, scope: CacheAccountScope.current) == nil)
         #expect(!ThumbnailMisses.contains(key))
         #expect(TextSnippetCache.shared.object(forKey: key as NSString) == nil)
     }

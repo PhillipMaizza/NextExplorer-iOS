@@ -165,6 +165,18 @@ struct ArchiveBrowserFeatureTests {
             .scratchDirectory(for: flat))
     }
 
+    @Test("Two accounts opening the same archive path never share a scratch folder")
+    func scratchFoldersAreKeptPerAccount() {
+        let alice = CacheAccountScope.withPinned(TestAccountID.alice) {
+            ArchiveBrowserFeature.scratchDirectory(for: archive)
+        }
+        let bob = CacheAccountScope.withPinned(TestAccountID.bob) {
+            ArchiveBrowserFeature.scratchDirectory(for: archive)
+        }
+
+        #expect(alice != bob)
+    }
+
     @Test("A thumbnail never lands on the file an archive entry named Thumbnails/x opens to")
     func thumbnailsStayOutOfOpenedEntries() {
         let opened = ArchiveBrowserFeature.scratchDirectory(for: archive).appendingPathComponent("Thumbnails/a.png")

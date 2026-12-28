@@ -2,6 +2,7 @@ import AVFoundation
 import CoreModels
 import Dependencies
 import DesignSystem
+import FilesClient
 import Foundation
 import NetworkClient
 
@@ -15,9 +16,11 @@ enum AudioArtwork {
     }
 
     /// The art of the file at `url`, decoded to at most `maxPixel`; `nil` when it has none.
-    static func image(url: URL, fileExtension: String, maxPixel: CGFloat) async -> PlatformImage? {
-        let key = url.absoluteString
-        if let cached = ThumbnailMemoryCache.shared.object(forKey: url as NSURL) {
+    static func image(
+        url: URL, fileExtension: String, maxPixel: CGFloat, scope: String = CacheAccountScope.current
+    ) async -> PlatformImage? {
+        let key = ThumbnailMemoryCache.key(for: url, scope: scope)
+        if let cached = ThumbnailMemoryCache.image(for: url, scope: scope) {
             return cached
         }
         if ThumbnailMisses.contains(key) {
@@ -31,16 +34,12 @@ enum AudioArtwork {
             // about the file, so nothing is remembered.
             return nil
         }
-        guard !Task.isCancelled else { return read }
+        guard !Task.isCancelled, scope == CacheAccountScope.current else { return read }
         guard let image = read else {
             ThumbnailMisses.insert(key)
             return nil
         }
-        ThumbnailMemoryCache.shared.setObject(
-            image,
-            forKey: url as NSURL,
-            cost: ThumbnailMemoryCache.decodedByteCost(of: image)
-        )
+        ThumbnailMemoryCache.remember(image, for: url, scope: scope)
         return image
     }
 

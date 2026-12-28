@@ -44,10 +44,10 @@ private actor PDFPageRenderer {
 }
 
 extension DocumentThumbnailCache {
-    /// The cache key for a file: its id plus a content signature, so an edited file renders
-    /// afresh rather than serving the stale page.
-    static func cacheKey(id: String, signature: String) -> String {
-        "\(id)\(Constants.keyFieldSeparator)\(signature)"
+    /// The cache key for a file: its account, its id and a content signature, so an edited file renders
+    /// afresh rather than serving the stale page, and two accounts never share a "personal" file.
+    static func cacheKey(id: String, signature: String, scope: String = CacheAccountScope.current) -> String {
+        [scope, id, signature].joined(separator: Constants.keyFieldSeparator)
     }
 }
 

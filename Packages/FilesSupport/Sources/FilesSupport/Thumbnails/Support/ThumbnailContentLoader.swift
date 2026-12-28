@@ -49,7 +49,12 @@ struct ThumbnailContentLoader {
         let item = item
         let local = await keptCopy()
         guard let url = local ?? FilesClient.previewURL(serverURL: request.serverURL, item: item) else { return nil }
-        return await AudioArtwork.image(url: url, fileExtension: item.kind, maxPixel: request.maxPixel)
+        return await AudioArtwork.image(
+            url: url,
+            fileExtension: item.kind,
+            maxPixel: request.maxPixel,
+            scope: request.scope
+        )
     }
 
     /// The first lines of a text file, from its kept copy when it has one, else the server's raw text (which
@@ -76,9 +81,7 @@ struct ThumbnailContentLoader {
         } else {
             return nil
         }
-        if Task.isCancelled {
-            return nil
-        }
+        guard !Task.isCancelled, request.isForActiveAccount else { return nil }
         guard let text = await Task.detached(priority: .utility, operation: { TextSnippet.make(from: bytes) }).value
         else {
             ThumbnailMisses.insert(key)
@@ -107,7 +110,7 @@ struct ThumbnailContentLoader {
             guard let pixels = Self.sourcePixelCount(of: data), pixels <= Constants.maxSourcePixels else { return nil }
             return ImageDownsampling.image(from: data, maxPixelDimension: target)
         }.value
-        if image == nil, !Task.isCancelled {
+        if image == nil, !Task.isCancelled, request.isForActiveAccount {
             ThumbnailMisses.insert(key)
         }
         return image
