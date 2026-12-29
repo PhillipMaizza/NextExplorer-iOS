@@ -9,8 +9,8 @@ enum TrashColumnMetrics {
         static let nameColumnMinWidth: CGFloat = 160
         static let locationColumnMinWidth: CGFloat = 110
     #else
-        static let nameColumnMinWidth: CGFloat = 240
-        static let locationColumnMinWidth: CGFloat = 160
+        static let nameColumnMinWidth: CGFloat = 200
+        static let locationColumnMinWidth: CGFloat = 140
     #endif
     static let removedColumnWidth: CGFloat = 104
     static let deletedByColumnWidth: CGFloat = 132
@@ -43,8 +43,8 @@ extension TrashSortOption {
         ]
     #else
         private static let byPriority: [(Self, CGFloat)] = [
-            (.location, Metrics.locationColumnMinWidth),
             (.removed, Metrics.removedColumnWidth),
+            (.location, Metrics.locationColumnMinWidth),
             (.size, Metrics.sizeColumnWidth),
             (.deletedOn, Metrics.dateColumnWidth),
             (.deletedBy, Metrics.deletedByColumnWidth),

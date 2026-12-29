@@ -6,7 +6,7 @@ import SwiftUI
 
 extension SkeletonColumn {
     static func trash(width: CGFloat) -> [Self] {
-        let fit = TrashSortOption.fit(width: width)
+        let fit = TrashSortOption.fit(width: width, sortedBy: .deletedOn)
         return TrashSortOption.displayOrder.filter { $0 == .name || fit.shows($0) }.map { column in
             switch column {
             case .name:

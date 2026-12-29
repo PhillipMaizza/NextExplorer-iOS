@@ -46,7 +46,8 @@ extension BrowseFeature {
             return .none
 
         case let .uploads(.delegate(.reviewWanted(urls, startingAt))):
-            let folder = startingAt ?? (state.access?.canUpload == false ? "" : nil)
+            let chosen = startingAt.flatMap { $0.isEmpty ? nil : $0 }
+            let folder = chosen ?? (state.access?.canUpload == false ? "" : nil)
             let review = Effect<Action>.send(.uploads(.reviewSharedFiles(urls, startingAt: folder)))
             return state.previewItem == nil ? review : .concatenate(.send(.previewDismissed), review)
 

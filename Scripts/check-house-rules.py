@@ -576,7 +576,7 @@ def changed_files(diff_args):
     """Path to (status, the path it had before). A moved file is a modification of its old self, so a
     folder reshuffle is not a pile of new files."""
     changed = {}
-    for line in git("diff", "--name-status", "--find-renames", *diff_args).splitlines():
+    for line in git("diff", "--name-status", "--find-renames", "-l0", *diff_args).splitlines():
         parts = line.split("\t")
         if len(parts) == 3 and parts[0].startswith("R"):
             changed[parts[2]] = ("M", parts[1])
@@ -588,7 +588,7 @@ def changed_files(diff_args):
 def check_change(diff_args, old_spec, new_spec, denylist):
     findings = []
     statuses = changed_files(diff_args)
-    added = parse_diff(git("diff", "-U0", "--no-color", "--find-renames", *diff_args))
+    added = parse_diff(git("diff", "-U0", "--no-color", "--find-renames", "-l0", *diff_args))
     for path, (status, was) in sorted(statuses.items()):
         if status == "D":
             continue
@@ -616,7 +616,7 @@ def needed_for_written(path, changed):
 
 def check_written_change(diff_args, changed, ref):
     """The rules of written_rules.py over the added lines, read from the index (`ref` None) or a commit."""
-    added = parse_diff(git("diff", "-U0", "--no-color", "--find-renames", *diff_args))
+    added = parse_diff(git("diff", "-U0", "--no-color", "--find-renames", "-l0", *diff_args))
     wanted = [path for path in tracked(["Packages", "NextExplorer"], ref) if needed_for_written(path, changed)]
     with tempfile.TemporaryDirectory() as temp:
         into = pathlib.Path(temp)
