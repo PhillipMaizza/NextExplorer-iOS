@@ -53,7 +53,7 @@ package struct PermissionsDialog: View {
                     }
                 }
                 .redacted(reason: store.permissions == nil ? .placeholder : [])
-                .shimmersWhenRedacted()
+                .glowsWhenRedacted()
                 .disabled(store.permissions == nil)
             }
         }

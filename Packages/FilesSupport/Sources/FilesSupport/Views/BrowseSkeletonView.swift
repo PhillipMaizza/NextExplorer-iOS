@@ -21,7 +21,7 @@ private enum Constants {
 /// (`BrowseContentView` swaps it in for the list), so the shape of what's coming is already on
 /// screen instead of a bare spinner. Reuses the real `List`/`ScrollView` containers so
 /// margins, row height and the `backgroundSecondary` surface line up exactly, with scrolling
-/// disabled. Non interactive; the shine is suppressed under Reduce Motion by `.shimmering()`.
+/// disabled. Non interactive; the glow holds still under Reduce Motion by `.glowing()`.
 public struct BrowseSkeletonView: View {
     public init(isGridView: Bool) {
         self.isGridView = isGridView
@@ -52,15 +52,10 @@ public struct BrowseSkeletonView: View {
             .spokenAsLoading()
     }
 
-    /// `.redacted` + `.shimmering()` is applied per row/cell, not to the whole container:
-    /// masking the shimmer's sweep with a `List`/`ScrollView` collapses to an opaque
-    /// rectangle, so the shine reads as a dim vertical bar over everything (gaps included)
-    /// and the accent gradient bleeds through the `.plusLighter` blend. A leaf view gives a
-    /// real alpha mask, so the shine tracks the redacted bars.
     private func placeholderRow(_ content: some View) -> some View {
         content
             .redacted(reason: .placeholder)
-            .shimmering()
+            .glowing()
     }
 
     private func section(_ title: String, @ViewBuilder grid: () -> some View) -> some View {

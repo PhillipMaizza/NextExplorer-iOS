@@ -28,9 +28,9 @@
                 onOpen: { _ in }
             ) { id, item in
                 if let text = columns.first(where: { $0.id == id })?.text {
-                    Text(text(item)).lineLimit(1).redacted(reason: .placeholder).shimmering()
+                    Text(text(item)).lineLimit(1).redacted(reason: .placeholder).glowing()
                 } else {
-                    BrowseNameCell(item: item, title: item.name).redacted(reason: .placeholder).shimmering()
+                    BrowseNameCell(item: item, title: item.name).redacted(reason: .placeholder).glowing()
                 }
             } menu: { _ in
                 EmptyView()

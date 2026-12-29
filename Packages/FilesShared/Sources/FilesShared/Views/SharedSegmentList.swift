@@ -141,7 +141,7 @@ struct SharedSegmentList: View {
                     onTap: {}
                 )
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
                 .allowsHitTesting(false)
                 .listRowInsets(EdgeInsets())
                 .listRowBackground(Color.backgroundSecondary)
@@ -199,7 +199,7 @@ struct SharedSegmentList: View {
         if listPhase == .loading {
             SharedPeopleRail(options: Self.placeholderPeople, selection: .all, onSelect: { _ in })
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
                 .allowsHitTesting(false)
                 .accessibilityHidden(true)
                 .railCard()

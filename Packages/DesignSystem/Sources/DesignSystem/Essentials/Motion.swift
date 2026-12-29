@@ -99,7 +99,7 @@ public enum DSMotion {
         reduceMotion ? .easeInOut(duration: 0.25) : .smooth(duration: 0.3)
     }
 
-    /// Something that turns or sweeps for as long as work runs: a spinner, a shimmer, a busy bar.
+    /// Something that turns or sweeps for as long as work runs: a spinner, a busy bar.
     public static func loop(duration: Double) -> Animation {
         .easeInOut(duration: duration).repeatForever(autoreverses: false)
     }

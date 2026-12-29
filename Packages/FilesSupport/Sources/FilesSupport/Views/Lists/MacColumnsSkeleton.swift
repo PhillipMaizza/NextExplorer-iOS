@@ -53,7 +53,7 @@
             content
                 .foregroundStyle(Color.secondaryDS)
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
         }
     }
 

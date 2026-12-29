@@ -126,7 +126,7 @@ public struct DestinationPickerView: View {
                     ForEach(Array(Constants.skeletonNames.enumerated()), id: \.offset) { _, name in
                         folderRow(name, subtitle: name)
                             .redacted(reason: .placeholder)
-                            .shimmering()
+                            .glowing()
                     }
                 }
                 .listStyle(.insetGrouped)

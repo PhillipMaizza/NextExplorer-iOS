@@ -104,7 +104,7 @@ struct SharedPlaceholderCell: ViewModifier {
         if isActive {
             content
                 .redacted(reason: .placeholder)
-                .shimmering()
+                .glowing()
         } else {
             content
         }

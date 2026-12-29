@@ -61,7 +61,7 @@ public struct RegularTwoFactorSheet: View {
             if let status = TwoFactorFeature.Phase.off.status {
                 statusBox(status)
                     .redacted(reason: .placeholder)
-                    .shimmersWhenRedacted()
+                    .glowsWhenRedacted()
             }
         case let .failed(message):
             DSNote(message, kind: .error)
