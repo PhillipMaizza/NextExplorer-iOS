@@ -72,6 +72,7 @@ public struct IconGlyph: View {
     let size: DSIconButton.Size
     let tint: Color
     @Environment(\.isEnabled) private var isEnabled
+    @State private var isHovered = false
 
     public init(
         _ icon: Image,
@@ -96,10 +97,11 @@ public struct IconGlyph: View {
             .background {
                 if isFilled {
                     Circle().fill(Color.regularButtonRaised)
-                        .elevation(.level1)
+                        .elevation(.level1, isHovered: isHovered)
                 }
             }
             .contentShape(Circle())
+            .onHover { isHovered = $0 }
     }
 }
 

@@ -204,7 +204,7 @@ private struct MacLockAccountRow: View {
                 if isCurrent {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                         .fill(Color.regularSelection)
-                        .elevation(.level1)
+                        .elevation(.level1, isHovered: isHovered)
                 } else if isHovered {
                     RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                         .fill(Color.regularChromeHover)

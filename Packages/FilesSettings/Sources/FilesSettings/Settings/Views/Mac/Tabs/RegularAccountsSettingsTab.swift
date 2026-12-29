@@ -108,6 +108,7 @@ private struct RegularAccountRow: View {
     let account: AccountSummary
     let isSelected: Bool
     let onSelect: () -> Void
+    @State private var isHovered = false
 
     var body: some View {
         FormRow {
@@ -146,11 +147,12 @@ private struct RegularAccountRow: View {
             if isSelected {
                 RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                     .fill(Color.regularSelection)
-                    .elevation(.level1)
+                    .elevation(.level1, isHovered: isHovered)
                     .padding(.space4)
             }
         }
         .regularSelectable(isSelected: isSelected, onSelect: onSelect)
+        .onHover { isHovered = $0 }
         .accessibilityLabel(
             account.isActive
                 ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)

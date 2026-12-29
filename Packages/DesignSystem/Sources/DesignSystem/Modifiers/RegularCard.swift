@@ -1,18 +1,13 @@
 import CoreModels
 import SwiftUI
 
-private enum Constants {
-    static let shadowRadius: CGFloat = 1.5
-    static let shadowOffset: CGFloat = 1
-}
-
 public extension View {
     func regularCard() -> some View {
         clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
             .background(
                 RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
                     .fill(Color.regularCard)
-                    .shadow(color: .regularCardShadow, radius: Constants.shadowRadius, y: Constants.shadowOffset)
+                    .elevation(.card)
             )
     }
 

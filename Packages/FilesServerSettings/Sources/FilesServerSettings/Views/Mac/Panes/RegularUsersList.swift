@@ -192,11 +192,14 @@ private struct RegularUserListRow: View {
             .foregroundStyle(Color.regularChromeText)
             .padding(.horizontal, .space12)
             .frame(maxWidth: .infinity, minHeight: Metrics.rowHeight, alignment: .leading)
-            .background(
-                RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                    .fill(fill)
-                    .cardShadow(color: isSelected ? .regularCardShadow : .clear)
-            )
+            .background {
+                let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+                if isSelected {
+                    shape.fill(Color.regularSelection).elevation(.card, isHovered: isHovered)
+                } else {
+                    shape.fill(isHovered ? Color.regularChromeHover : .clear)
+                }
+            }
             .contentShape(RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous))
         }
         .buttonStyle(.plain)
@@ -204,13 +207,6 @@ private struct RegularUserListRow: View {
         .animation(DSMotion.quickFade, value: isHovered)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
-    private var fill: Color {
-        if isSelected {
-            return .regularSelection
-        }
-        return isHovered ? .regularChromeHover : .clear
     }
 }
 

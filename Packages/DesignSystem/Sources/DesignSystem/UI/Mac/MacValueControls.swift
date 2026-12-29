@@ -3,7 +3,6 @@ import SwiftUI
 
 private enum Constants {
     static let sliderWidth: CGFloat = 220
-    static let knobShadowOpacity: Double = 0.3
     #if os(iOS)
         static let sliderHitInset = -DSHitTarget.expansion(for: CGSize(width: sliderWidth, height: .size18)).height
     #else
@@ -45,11 +44,7 @@ public struct RegularSlider: View {
                 Capsule().fill(Color.accent).frame(width: knobX, height: .size6)
                 Circle()
                     .fill(Color.white)
-                    .shadow(
-                        color: .black.opacity(Constants.knobShadowOpacity),
-                        radius: .size2,
-                        y: 1
-                    )
+                    .elevation(.level1)
                     .frame(width: .size18, height: .size18)
                     .offset(x: knobX - .size18 / 2)
             }

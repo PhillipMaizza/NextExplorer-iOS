@@ -3,7 +3,6 @@ import SwiftUI
 private enum ChromeConstants {
     static let chromeButtonOpacity: Double = 0.055
     static let chromeHoverOpacity: Double = 0.045
-    static let hairlineShadowOpacity: Double = 0.06
     static let menuHoverOpacity: Double = 0.09
 }
 
@@ -20,7 +19,6 @@ public extension Color {
     static let regularRaisedLine = Color("RegularRaisedLine", bundle: .module)
     static let regularSegment = Color("RegularSegment", bundle: .module)
     static let regularField = Color("RegularField", bundle: .module)
-    static let regularCardShadow = Color.black.opacity(ChromeConstants.hairlineShadowOpacity)
 }
 
 public extension Color {

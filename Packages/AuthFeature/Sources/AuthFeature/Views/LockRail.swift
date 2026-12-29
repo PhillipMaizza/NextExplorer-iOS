@@ -67,6 +67,7 @@
         let account: AccountSummary
         let isCurrent: Bool
         let action: () -> Void
+        @State private var isHovered = false
 
         var body: some View {
             Button(action: action) {
@@ -84,10 +85,11 @@
                     if isCurrent {
                         RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
                             .fill(Color.regularSelection)
-                            .elevation(.level1)
+                            .elevation(.level1, isHovered: isHovered)
                     }
                 }
                 .contentShape(Rectangle())
+                .onHover { isHovered = $0 }
             }
             .buttonStyle(DSPressableButtonStyle())
             .lockAccountAccessibility(account, isCurrent: isCurrent)

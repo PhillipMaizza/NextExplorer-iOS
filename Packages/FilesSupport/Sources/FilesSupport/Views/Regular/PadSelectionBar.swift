@@ -4,7 +4,6 @@
 
     private enum Metrics {
         static let icon: CGFloat = .size24
-        static let shadowRadius: CGFloat = .space16
     }
 
     public struct PadSelectionBar<Content: View>: View {
@@ -22,7 +21,7 @@
             .background(
                 Capsule()
                     .fill(Color.regularCard)
-                    .shadow(color: .regularCardShadow, radius: Metrics.shadowRadius)
+                    .elevation(.bar)
             )
             .overlay(Capsule().strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             .padding(.bottom, .space24)

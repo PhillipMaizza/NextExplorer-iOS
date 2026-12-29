@@ -18,9 +18,6 @@
         static let fieldHeight: CGFloat = 62
         static let scrimDarkOpacity: Double = 0.55
         static let scrimLightOpacity: Double = 0.28
-        static let shadowOpacity: Double = 0.35
-        static let shadowRadius: CGFloat = 45
-        static let shadowOffset: CGFloat = 30
         static let zoomScale: CGFloat = 0.94
     }
 
@@ -72,11 +69,7 @@
             .background(Color.regularCard, in: panelShape)
             .clipShape(panelShape)
             .overlay(panelShape.strokeBorder(Color.regularLine))
-            .shadow(
-                color: .black.opacity(Constants.shadowOpacity),
-                radius: Constants.shadowRadius,
-                y: Constants.shadowOffset
-            )
+            .elevation(.window)
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
         }

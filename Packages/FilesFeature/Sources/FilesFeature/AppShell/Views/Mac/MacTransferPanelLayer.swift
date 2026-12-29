@@ -13,7 +13,7 @@
         static let notificationHeight: CGFloat = 150
         static let notificationInset: CGFloat = .space48
         static let flightShadowRadius: CGFloat = .size24
-        static let flightShadowOpacity = 0.25
+        static let flightShadowOpacity: Double = .opacityTint
     }
 
     struct MacTransferButtonAnchorKey: PreferenceKey {

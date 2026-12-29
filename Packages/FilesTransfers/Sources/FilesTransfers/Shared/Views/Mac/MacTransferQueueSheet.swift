@@ -55,11 +55,7 @@
             .background(Color.regularField, in: panelShape)
             .clipShape(panelShape)
             .overlay(panelShape.strokeBorder(Color.regularLine))
-            .shadow(
-                color: .black.opacity(MacPeekMetrics.shadowOpacity),
-                radius: MacPeekMetrics.shadowRadius,
-                y: MacPeekMetrics.shadowOffset
-            )
+            .elevation(.window)
             .regularKeyFocus($isFocused)
             .onAppear { isFocused = true }
             .onExitCommand(perform: onClose)

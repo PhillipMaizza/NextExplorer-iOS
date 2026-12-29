@@ -14,9 +14,6 @@
         public static let dimmedOpacity: Double = .opacityMuted
         public static let previewWidth: CGFloat = 840
         public static let previewHeight: CGFloat = 560
-        public static let shadowOpacity: Double = 0.35
-        public static let shadowRadius: CGFloat = 45
-        public static let shadowOffset: CGFloat = 30
         static let scrimDarkOpacity: Double = 0.55
         static let scrimLightOpacity: Double = 0.28
         public static let zoomScale: CGFloat = 0.94
