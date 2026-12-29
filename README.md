@@ -168,7 +168,7 @@ A real Mac app: a sidebar, sortable Finder style tables, an inspector, peek with
 
 ### Everywhere
 
-- **Everyone's app.** 30 languages (English and hand written Spanish, Italian and Portuguese; the other 26 are machine translated, and every destructive, sign out and sharing permission string is checked in all of them by a script), with full right to left support for Arabic and Hebrew, complete VoiceOver and Dynamic Type support, and colours that follow Increase Contrast.
+- **Everyone's app.** 30 languages, with full right to left support for Arabic and Hebrew, complete VoiceOver and Dynamic Type support, and colours that follow Increase Contrast.
 - **iPhone and iPad.** A universal layout with a sidebar on larger screens.
 - **A real Mac app.** Sortable tables, peek with Space, one inspector for details, versions and permissions, drag and drop with Finder and between windows, menus, keyboard shortcuts, mouse back and forward buttons, tabs and windows that stay in sync, and downloads saved anywhere you choose.
 

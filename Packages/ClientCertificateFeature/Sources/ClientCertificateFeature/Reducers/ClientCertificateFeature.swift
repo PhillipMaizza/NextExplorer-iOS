@@ -110,10 +110,6 @@ public struct ClientCertificateFeature {
             pendingFile != nil && !isImporting
         }
 
-        var isPasswordMissing: Bool {
-            pendingFile != nil && passphrase.isEmpty
-        }
-
         enum ConfirmButton: Equatable, Sendable {
             case chooseFile
             case replace
