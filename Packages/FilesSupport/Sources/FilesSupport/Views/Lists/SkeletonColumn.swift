@@ -8,14 +8,12 @@ public struct SkeletonColumn: Identifiable {
         id: Kind,
         title: String,
         minWidth: CGFloat,
-        maxWidth: CGFloat? = nil,
         isFixed: Bool,
         text: (@MainActor (FileItem) -> String)?
     ) {
         self.id = id
         self.title = title
         self.minWidth = minWidth
-        self.maxWidth = maxWidth
         self.isFixed = isFixed
         self.text = text
     }
@@ -27,16 +25,12 @@ public struct SkeletonColumn: Identifiable {
     public let id: Kind
     let title: String
     let minWidth: CGFloat
-    let maxWidth: CGFloat?
     let isFixed: Bool
     let text: (@MainActor (FileItem) -> String)?
 
     #if os(iOS)
         var regularWidth: RegularTableWidth {
-            if let maxWidth {
-                return .growing(min: minWidth, max: maxWidth)
-            }
-            return isFixed ? .fixed(minWidth) : .flexible(min: minWidth)
+            isFixed ? .fixed(minWidth) : .flexible(min: minWidth)
         }
     #endif
 

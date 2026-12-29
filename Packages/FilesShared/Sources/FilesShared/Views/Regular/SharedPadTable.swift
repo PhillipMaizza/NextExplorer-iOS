@@ -45,6 +45,7 @@
                 sortIndicator: SortIndicator(isAscending: sortOrder.first?.order != .reverse),
                 onSort: sort,
                 sections: Self.sections(model.sections(of: rows)),
+                header: model.isLoading ? .placeholder : .titles,
                 onOpen: { store.send(.detailOpened(segment, $0.item.id)) }
             ) { column, row in
                 SharedTableCell(

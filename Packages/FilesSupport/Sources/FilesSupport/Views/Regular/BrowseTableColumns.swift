@@ -75,10 +75,7 @@ public enum BrowseColumn: Hashable, CaseIterable {
             case .name: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
             case .date: .fixed(BrowseTableMetrics.dateColumnWidth)
             case .size: .fixed(BrowseTableMetrics.sizeColumnWidth)
-            case .kind: .growing(
-                    min: BrowseTableMetrics.kindColumnWidth,
-                    max: BrowseTableMetrics.kindColumnMaxWidth
-                )
+            case .kind: .fixed(BrowseTableMetrics.kindColumnWidth)
             }
         }
     #endif

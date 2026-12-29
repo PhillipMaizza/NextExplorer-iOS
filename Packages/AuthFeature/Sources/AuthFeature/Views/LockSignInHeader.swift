@@ -44,11 +44,8 @@ struct LockSignInHeader: View {
                 }
             }
             if isRegularLayout {
-                Text(L10n.Lock.reason)
-                    .type(.body2(.regular), style: .secondary)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.top, .space4)
+                DSNote(L10n.Lock.reason, kind: .warning)
+                    .padding(.top, .space8)
             }
         }
         .frame(maxWidth: .infinity)

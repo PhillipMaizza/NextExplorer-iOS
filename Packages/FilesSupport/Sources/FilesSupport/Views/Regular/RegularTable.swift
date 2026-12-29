@@ -48,6 +48,7 @@ public enum RegularTableMetrics {
         var inspectedID: Item.ID?
         var highlightedID: Item.ID?
         var sections: [RegularTableSection<Item>]?
+        var headerStyle = RegularTableHeader.titles
         let onOpen: (Item) -> Void
         @ViewBuilder let cell: (Column, Item) -> Cell
         @ViewBuilder let menu: (Item) -> Menu
@@ -68,6 +69,7 @@ public enum RegularTableMetrics {
             inspectedID: Item.ID? = nil,
             highlightedID: Item.ID? = nil,
             sections: [RegularTableSection<Item>]? = nil,
+            header: RegularTableHeader = .titles,
             onOpen: @escaping (Item) -> Void,
             @ViewBuilder cell: @escaping (Column, Item) -> Cell,
             @ViewBuilder menu: @escaping (Item) -> Menu,
@@ -85,6 +87,7 @@ public enum RegularTableMetrics {
             self.inspectedID = inspectedID
             self.highlightedID = highlightedID
             self.sections = sections
+            headerStyle = header
             self.onOpen = onOpen
             self.cell = cell
             self.menu = menu
@@ -178,6 +181,7 @@ public enum RegularTableMetrics {
                         }
                     }
                     .type(.body2(.regular))
+                    .padding(.vertical, .space8)
                     .frame(minHeight: Metrics.rowHeight)
                     .padding(.horizontal, Metrics.rowInset)
                     .overlay(alignment: .bottom) { rowLine }
@@ -245,8 +249,10 @@ public enum RegularTableMetrics {
                     .type(.body2(isSorted ? .semibold : .regular))
                     .foregroundStyle(Color.regularChromeText)
                     .lineLimit(1)
+                    .redacted(reason: headerStyle == .placeholder ? .placeholder : [])
+                    .glowsWhenRedacted()
                 Spacer(minLength: .zero)
-                if let icon = indicator.icon {
+                if headerStyle == .titles, let icon = indicator.icon {
                     icon
                         .iconFrame(Metrics.sortGlyph)
                         .foregroundStyle(Color.secondaryDS)

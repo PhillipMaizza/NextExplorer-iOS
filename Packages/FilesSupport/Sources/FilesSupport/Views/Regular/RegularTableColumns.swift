@@ -4,13 +4,16 @@
     public enum RegularTableWidth: Equatable, Sendable {
         case fixed(CGFloat)
         case flexible(min: CGFloat)
-        case growing(min: CGFloat, max: CGFloat)
 
         var minimum: CGFloat {
             switch self {
-            case let .fixed(width), let .flexible(min: width), let .growing(min: width, max: _): width
+            case let .fixed(width), let .flexible(min: width): width
             }
         }
+    }
+
+    public enum RegularTableHeader: Sendable {
+        case titles, placeholder
     }
 
     public struct RegularTableSection<Item: Identifiable>: Identifiable {
@@ -47,20 +50,12 @@
             let gaps = spacing * CGFloat(max(widths.count - 1, 0))
             let minimums = widths.reduce(CGFloat.zero) { $0 + $1.minimum }
             let extra = max(.zero, total - gaps - minimums)
-            let stretching = widths.reduce(CGFloat.zero) { sum, width in
-                if case .fixed = width { sum } else { sum + width.minimum }
-            }
-            let grown = widths.map { width in
-                guard case let .growing(minimum, maximum) = width else { return width.minimum }
-                return min(maximum, minimum + extra * minimum / stretching)
-            }
-            let left = extra - (grown.reduce(.zero, +) - minimums)
             let flexible = widths.reduce(CGFloat.zero) { sum, width in
                 if case let .flexible(minimum) = width { sum + minimum } else { sum }
             }
-            return zip(widths, grown).map { width, value in
-                guard case let .flexible(minimum) = width else { return value }
-                return minimum + left * minimum / flexible
+            return widths.map { width in
+                guard case let .flexible(minimum) = width else { return width.minimum }
+                return minimum + extra * minimum / flexible
             }
         }
 

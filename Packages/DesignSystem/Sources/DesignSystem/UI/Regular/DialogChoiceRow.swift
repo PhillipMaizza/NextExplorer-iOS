@@ -45,7 +45,7 @@ public struct DialogChoiceRow: View {
                             : .regularSegment
                     ))
                 VStack(alignment: .leading, spacing: .zero) {
-                    Text(title).type(.body2(.semibold))
+                    Text(title).type(.body2(isSelected ? .semibold : .regular))
                     if let subtitle {
                         Text(subtitle).type(.caption(.regular), style: .secondary)
                     }

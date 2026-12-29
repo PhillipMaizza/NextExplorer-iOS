@@ -30,7 +30,7 @@ private struct RowText: View {
     var body: some View {
         VStack(alignment: .leading, spacing: .space2) {
             Text(title)
-                .type(.body3(.semibold))
+                .type(.body3(.regular))
                 .lineLimit(1)
             Text(detail)
                 .type(.caption(.regular), style: .secondary)
@@ -83,7 +83,7 @@ struct ShareAudienceRow: View {
         } label: {
             HStack(spacing: .space4) {
                 if hiddenCount > 0 {
-                    Text(L10n.Shared.moreRecipients(hiddenCount)).type(.body3(.semibold))
+                    Text(L10n.Shared.moreRecipients(hiddenCount)).type(.body3(.regular))
                 }
                 Text(disclosure.toggleTitle)
                     .type(.body3(.regular), style: .secondary)
@@ -101,8 +101,7 @@ struct ShareAudienceRow: View {
         SharePersonLabel(
             name: user.displayLabel,
             email: user.email,
-            avatarSize: Metrics.bubble,
-            nameType: .body3(.semibold)
+            avatarSize: Metrics.bubble
         )
         .padding(.leading, .space4)
         .padding(.trailing, .space12)

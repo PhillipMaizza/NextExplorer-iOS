@@ -51,15 +51,15 @@ struct TableColumnRulesTests {
     }
 
     #if os(iOS)
-        @Test("A growing column stops at its limit and the flexible one takes the rest")
-        func growing() {
+        @Test("The flexible columns share the width the fixed ones leave")
+        func flexibleColumns() {
             let layout = TableColumnsLayout(
-                widths: [.flexible(min: 100), .growing(min: 100, max: 150), .fixed(50)],
+                widths: [.flexible(min: 100), .flexible(min: 200), .fixed(50)],
                 spacing: 10
             )
 
-            #expect(layout.resolvedWidths(in: 600) == [380, 150, 50])
-            #expect(layout.resolvedWidths(in: 270) == [100, 100, 50])
+            #expect(layout.resolvedWidths(in: 670) == [200, 400, 50])
+            #expect(layout.resolvedWidths(in: 370) == [100, 200, 50])
         }
     #endif
 }

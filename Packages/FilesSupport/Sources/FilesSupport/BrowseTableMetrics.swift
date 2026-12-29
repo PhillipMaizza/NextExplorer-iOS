@@ -4,9 +4,11 @@ import SwiftUI
 public enum BrowseTableMetrics {
     public static let iconSize: CGFloat = .size20
     #if os(macOS)
-        public static let nameLineLimit = 1
+        public static let nameLineLimit: Int? = 1
+        public static let dateColumnWidth: CGFloat = 160
     #else
-        public static let nameLineLimit = 2
+        public static let nameLineLimit: Int? = nil
+        public static let dateColumnWidth: CGFloat = 148
     #endif
     public static let tileSize: CGFloat = .size32
     static let tileRadius: CGFloat = .radiusSmall
@@ -17,7 +19,6 @@ public enum BrowseTableMetrics {
     public static let cutRowOpacity: Double = .opacityHalf
     public static let nameColumnMinWidth: CGFloat = 220
     public static let nameColumnCompactWidth: CGFloat = 120
-    public static let dateColumnWidth: CGFloat = 160
     public static let sizeColumnWidth: CGFloat = 90
     public static let kindColumnWidth: CGFloat = 90
     public static let kindColumnMaxWidth: CGFloat = 140

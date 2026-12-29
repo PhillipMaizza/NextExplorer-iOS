@@ -9,7 +9,7 @@ private enum Metrics {
     static let personRowHeight: CGFloat = 42
     static let anyoneTint = Color.categoricalPalette[0]
     static let anyoneIconSize: CGFloat = .size36
-    static let valueMinimumScale: CGFloat = 0.8
+    static let valueMinimumScale: CGFloat = 0.6
     static let anyoneTintOpacity: Double = .opacityWash
 }
 

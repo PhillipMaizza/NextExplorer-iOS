@@ -5,6 +5,7 @@
     import SwiftUI
 
     private enum Metrics {
+        static let backRowInset: CGFloat = .space12
         static let headerFade: CGFloat = .space16
     }
 
@@ -37,6 +38,18 @@
 
         public var body: some View {
             VStack(alignment: .leading, spacing: .zero) {
+                HStack(spacing: .space16) {
+                    Button(action: onBack) {
+                        Label { Text(L10n.Common.back) } icon: { IconKit.back }
+                    }
+                    .buttonStyle(.regularToolbar)
+                    Spacer(minLength: .zero)
+                    TransferRingItem()
+                    tools()
+                        .fixedSize(horizontal: true, vertical: false)
+                }
+                .padding(.horizontal, PaneInset.header)
+                .padding(.vertical, Metrics.backRowInset)
                 PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
                 content()
                     .overlay(alignment: .top) {
@@ -50,39 +63,9 @@
                     }
             }
             .background(Color.regularCard)
-            .navigationTitle("")
-            .navigationBarTitleDisplayMode(.inline)
             .navigationBarBackButtonHidden()
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: onBack) {
-                        Label { Text(L10n.Common.back) } icon: { IconKit.back }
-                    }
-                    .tint(Color.regularChromeText)
-                }
-                PadToolsItem(tools: tools)
-            }
-            .transferRingToolbar()
+            .toolbar(.hidden, for: .navigationBar)
             .background(SwipeBackEnabler(canGoBack: canGoBack, onBlocked: onBlocked))
-        }
-    }
-
-    private struct PadToolsItem<Tools: View>: ToolbarContent {
-        let tools: () -> Tools
-
-        var body: some ToolbarContent {
-            if #available(iOS 26.0, *) {
-                item.sharedBackgroundVisibility(.hidden)
-            } else {
-                item
-            }
-        }
-
-        private var item: some ToolbarContent {
-            ToolbarItem(placement: .topBarTrailing) {
-                tools()
-                    .fixedSize(horizontal: true, vertical: false)
-            }
         }
     }
 

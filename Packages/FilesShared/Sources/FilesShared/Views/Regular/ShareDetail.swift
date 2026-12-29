@@ -59,11 +59,6 @@ struct ShareDetail: View {
             tiles(facts)
             people
             access(facts)
-            if !isByMe {
-                Text(L10n.Shared.controlsShare(store.state.sharedByLabel(for: share)))
-                    .type(.body3(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
         }
         .dsDimmed(store.state.isDeleting(share))
         .disabled(store.state.isDeleting(share))
@@ -117,6 +112,11 @@ struct ShareDetail: View {
                 attachmentAnchor: .point(.trailing),
                 arrowEdge: .top
             ) { audiencePopover }
+            if !isByMe {
+                Text(L10n.Shared.controlsShare(store.state.sharedByLabel(for: share)))
+                    .type(.body3(.regular), style: .secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
             InspectorGroup {
                 if badge?.isAnyone == true {
                     ShareAnyoneRow(onLimit: canEdit ? { store.send(.editPopoverButtonTapped(share, .limit)) } : nil)

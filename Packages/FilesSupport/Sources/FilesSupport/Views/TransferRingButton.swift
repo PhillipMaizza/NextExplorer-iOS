@@ -118,6 +118,16 @@ public extension EnvironmentValues {
         .environment(\.transferRing, TransferRing(activity: .running(0.4), hasFailures: true, open: {}))
     }
 
+    struct TransferRingItem: View {
+        @Environment(\.transferRing) private var ring
+
+        var body: some View {
+            if let ring {
+                TransferRingButton(ring: ring)
+            }
+        }
+    }
+
     private struct TransferRingToolbar: ViewModifier {
         let isShown: Bool
         @Environment(\.transferRing) private var ring

@@ -116,7 +116,7 @@ public struct ToggleOption<Detail: View>: View {
     private var titleBlock: some View {
         VStack(alignment: .leading, spacing: .zero) {
             HStack(spacing: .space4) {
-                Text(title).type(.body2(icon == nil ? .semibold : .regular))
+                Text(title).type(.body2(.regular))
                 if let info {
                     InfoButton(info)
                 }

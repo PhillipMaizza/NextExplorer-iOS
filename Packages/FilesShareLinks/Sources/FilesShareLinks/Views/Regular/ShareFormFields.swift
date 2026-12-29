@@ -25,7 +25,7 @@ struct ShareFormFields<Link: View>: View {
     let onToggleUser: (User.ID) -> Void
     let isPasswordOn: Binding<Bool>
     let password: Binding<String>
-    let passwordPrompt: String
+    let hasSavedPassword: Bool
     let isExpiryOn: Binding<Bool>
     let expiresAt: Binding<Date>
     var isWritable = true
@@ -84,7 +84,12 @@ struct ShareFormFields<Link: View>: View {
             subtitle: isAvailable ? nil : L10n.CreateShare.passwordNeedsLink,
             isOn: isAvailable ? isPasswordOn : .constant(false)
         ) {
-            DSSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))
+            VStack(alignment: .leading, spacing: .space8) {
+                DSSecureField(L10n.Common.password, text: password, prompt: Text(L10n.Common.password))
+                if hasSavedPassword {
+                    DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
+                }
+            }
         }
         .disabled(!isAvailable)
         .dsDimmed(!isAvailable)
@@ -106,7 +111,7 @@ extension ShareFormFields where Link == EmptyView {
         onToggleUser: @escaping (User.ID) -> Void,
         isPasswordOn: Binding<Bool>,
         password: Binding<String>,
-        passwordPrompt: String,
+        hasSavedPassword: Bool,
         isExpiryOn: Binding<Bool>,
         expiresAt: Binding<Date>,
         isWritable: Bool = true
@@ -125,7 +130,7 @@ extension ShareFormFields where Link == EmptyView {
             onToggleUser: onToggleUser,
             isPasswordOn: isPasswordOn,
             password: password,
-            passwordPrompt: passwordPrompt,
+            hasSavedPassword: hasSavedPassword,
             isExpiryOn: isExpiryOn,
             expiresAt: expiresAt,
             isWritable: isWritable
@@ -150,7 +155,7 @@ private func shareFieldsPreview(target: ShareTarget, usersPhase: DataPhase = .lo
             onToggleUser: { _ in },
             isPasswordOn: .constant(true),
             password: .constant(""),
-            passwordPrompt: "Required",
+            hasSavedPassword: true,
             isExpiryOn: .constant(false),
             expiresAt: .constant(Date())
         )

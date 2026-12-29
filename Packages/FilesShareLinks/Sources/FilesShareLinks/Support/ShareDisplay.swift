@@ -106,10 +106,6 @@ public extension Share {
         isDirectory ? L10n.Shared.directZipDetail : L10n.Shared.directHint
     }
 
-    internal var passwordPrompt: String {
-        hasPassword ? L10n.EditShare.passwordKeepHint : L10n.Common.password
-    }
-
     var audienceTitle: String {
         sharingType.audienceTitle(people: L10n.Shared.peopleCount(permittedUserIds?.count ?? 0))
     }

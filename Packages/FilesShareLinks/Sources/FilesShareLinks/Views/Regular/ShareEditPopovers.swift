@@ -186,9 +186,12 @@ public struct SharePasswordPopover: View {
                 DSSecureField(
                     L10n.Common.password,
                     text: $store.newPassword.sending(\.newPasswordChanged),
-                    prompt: Text(store.share.passwordPrompt),
+                    prompt: Text(L10n.Common.password),
                     textType: .body3(.regular)
                 )
+                if store.share.hasPassword {
+                    DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
+                }
             }
         }
     }

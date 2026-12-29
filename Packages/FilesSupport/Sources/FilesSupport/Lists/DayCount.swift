@@ -4,11 +4,20 @@ import NXTFoundation
 
 public enum ElapsedTime {
     public static func text(since date: Date, now: Date = .now) -> String {
-        Duration.seconds(max(now.timeIntervalSince(date), .minute))
-            .formatted(
-                .units(allowed: [.days, .hours, .minutes], width: .abbreviated, maximumUnitCount: 1)
-                    .locale(LocalizationOverride.locale)
-            )
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        formatter.locale = LocalizationOverride.locale
+        return formatter.localizedString(from: elapsed(max(now.timeIntervalSince(date), .minute)))
+    }
+
+    private static func elapsed(_ seconds: TimeInterval) -> DateComponents {
+        if seconds >= .day {
+            DateComponents(day: -Int(seconds / .day))
+        } else if seconds >= .hour {
+            DateComponents(hour: -Int(seconds / .hour))
+        } else {
+            DateComponents(minute: -Int(seconds / .minute))
+        }
     }
 }
 

@@ -25,6 +25,7 @@
                         width: $0.regularWidth
                     )
                 },
+                header: .placeholder,
                 onOpen: { _ in }
             ) { id, item in
                 if let text = columns.first(where: { $0.id == id })?.text {
