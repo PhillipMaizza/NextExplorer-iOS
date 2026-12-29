@@ -12,6 +12,14 @@ public extension UploadsFeature.State {
         return L10n.Uploads.barTitleMany(remainingCount)
     }
 
+    func barDetail(locale: Locale) -> String? {
+        guard let job = currentJob else { return nil }
+        guard remainingCount <= 1 else { return job.upload.fileName }
+        return job.upload.size.map {
+            DownloadProgressText.progress(received: Int64(Double($0) * job.progress), total: $0, locale: locale)
+        }
+    }
+
     var overallProgress: Double? {
         guard !jobs.isEmpty else { return nil }
         let inFlight = jobs.filter { $0.status == .running }.map(\.progress).reduce(0, +)

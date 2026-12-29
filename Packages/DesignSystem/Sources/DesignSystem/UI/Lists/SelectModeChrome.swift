@@ -93,11 +93,12 @@ private struct SelectModeChrome: ViewModifier {
     let isSelecting: Bool
     @State private var step = SelectModeStep.browsing
     @State private var exit = DSSelectModeExit()
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     func body(content: Content) -> some View {
         content
             .hidesTabBar(step.isTabBarHidden)
-            .navigationBarBackButtonHidden(isSelecting && Device.isPhone)
+            .navigationBarBackButtonHidden(isSelecting && !isRegularLayout)
             .environment(\.areSelectionIndicatorsShown, step.areIndicatorsShown)
             .environment(\.leaveSelectMode, exit)
             .onAppear {

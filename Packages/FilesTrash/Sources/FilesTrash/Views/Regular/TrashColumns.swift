@@ -7,14 +7,13 @@ import SwiftUI
 enum TrashColumnMetrics {
     #if os(macOS)
         static let nameColumnMinWidth: CGFloat = 160
-        static let removedColumnWidth: CGFloat = 130
         static let locationColumnMinWidth: CGFloat = 110
     #else
         static let nameColumnMinWidth: CGFloat = 240
-        static let removedColumnWidth: CGFloat = 190
         static let locationColumnMinWidth: CGFloat = 160
     #endif
-    static let deletedByColumnWidth: CGFloat = 100
+    static let removedColumnWidth: CGFloat = 104
+    static let deletedByColumnWidth: CGFloat = 132
     static let dateColumnWidth: CGFloat = 116
     static let sizeColumnWidth: CGFloat = 70
     /// An item whose volume is gone reads as out of reach.
@@ -24,12 +23,13 @@ enum TrashColumnMetrics {
 extension TrashSortOption {
     private typealias Metrics = TrashColumnMetrics
 
-    static func fit(width: CGFloat) -> TableColumnFit<Self> {
+    static func fit(width: CGFloat, sortedBy sorted: Self? = nil) -> TableColumnFit<Self> {
         TableColumnFit(
             width: width,
             nameWidth: Metrics.nameColumnMinWidth,
             spacing: RegularTableMetrics.columnSpacing,
-            byPriority: byPriority
+            byPriority: byPriority,
+            sortedBy: sorted
         )
     }
 
@@ -50,6 +50,10 @@ extension TrashSortOption {
             (.deletedBy, Metrics.deletedByColumnWidth),
         ]
     #endif
+
+    var tableTitle: String {
+        self == .removed ? L10n.Trash.columnDaysLeft : title
+    }
 
     static let displayOrder: [Self] = [.name, .location, .deletedBy, .deletedOn, .removed, .size]
 }
@@ -75,17 +79,19 @@ struct TrashCell: View {
             Text(item.isAvailable ? PathTrail.text(item.sortLocation) : item.sortLocation)
                 .lineLimit(1)
                 .truncationMode(.middle)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.tableDetail)
         case .deletedBy:
-            Text(TrashRowText.deletedBy(item)).foregroundStyle(.secondary)
+            Text(TrashRowText.deletedBy(item)).foregroundStyle(.tableDetail)
         case .deletedOn:
-            Text(TrashRowText.deletedOn(item) ?? "").foregroundStyle(.secondary)
+            Text(TrashRowText.deletedOn(item) ?? "").foregroundStyle(.tableDetail)
         case .removed:
-            Text(TrashRowText.removal(item, now: now, calendar: calendar) ?? "")
-                .foregroundStyle(.secondary)
+            Text(TrashRowText.daysLeft(item, now: now, calendar: calendar) ?? "")
+                .foregroundStyle(.tableDetail)
+                .monospacedDigit()
+                .accessibilityLabel(TrashRowText.removal(item, now: now, calendar: calendar) ?? "")
         case .size:
             Text(TrashRowText.sizeText(isDirectory: item.isDirectory, size: item.size))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.tableDetail)
                 .monospacedDigit()
         }
     }

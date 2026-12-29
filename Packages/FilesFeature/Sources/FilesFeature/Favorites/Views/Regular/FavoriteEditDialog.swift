@@ -88,7 +88,10 @@ struct FavoriteEditDialog: View {
                 ),
                 spacing: .space4
             ) {
-                ForEach(FavoriteIcon.names, id: \.self) { name in
+                ForEach(
+                    FavoriteIcon.names(isSolid: store.iconStyleDraft == .solid, keeping: store.iconDraft),
+                    id: \.self
+                ) { name in
                     iconCell(name)
                 }
             }

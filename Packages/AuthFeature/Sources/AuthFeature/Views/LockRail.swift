@@ -2,6 +2,7 @@
     import CoreModels
     import DesignSystem
     import Localization
+    import NXTFoundation
     import SwiftUI
 
     private enum Constants {
@@ -22,7 +23,7 @@
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.tileIconSize, height: Constants.tileIconSize)
-                    .foregroundStyle(Color.accent)
+                    .foregroundStyle(Color.accentText)
                     .frame(width: Constants.tileSize, height: Constants.tileSize)
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
@@ -55,6 +56,7 @@
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.Settings.addAccount)
             }
+            .padding(.horizontal, .space8)
             .disabled(isBusy)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
@@ -68,16 +70,24 @@
 
         var body: some View {
             Button(action: action) {
-                LockAccountAvatar(account: account, ring: .regularChrome)
-                    .padding(.space4)
-                    .background {
-                        if isCurrent {
-                            RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
-                                .fill(Color.regularSelection)
-                                .elevation(.level1)
-                        }
+                VStack(spacing: .space8) {
+                    LockAccountAvatar(account: account, ring: .regularChrome)
+                    Text(account.displayName.firstWord)
+                        .type(.caption(isCurrent ? .semibold : .regular))
+                        .foregroundStyle(Color.regularChromeText)
+                        .lineLimit(1)
+                }
+                .padding(.vertical, .space8)
+                .padding(.horizontal, .space4)
+                .frame(maxWidth: .infinity)
+                .background {
+                    if isCurrent {
+                        RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
+                            .fill(Color.regularSelection)
+                            .elevation(.level1)
                     }
-                    .contentShape(Rectangle())
+                }
+                .contentShape(Rectangle())
             }
             .buttonStyle(DSPressableButtonStyle())
             .lockAccountAccessibility(account, isCurrent: isCurrent)

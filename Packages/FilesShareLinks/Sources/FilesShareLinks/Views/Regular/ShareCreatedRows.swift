@@ -155,7 +155,7 @@ struct ShareSettingsChips: View {
 
     var body: some View {
         HStack(spacing: .space8) {
-            IconChip(icon: share.accessChoice.icon, tone: .gray, help: share.accessChoice.title)
+            DSChip(text: share.accessChoice.title, tone: .gray, icon: share.accessChoice.icon)
             if share.hasPassword {
                 IconChip(icon: IconKit.lock, tone: .amber, help: L10n.Common.password)
             }

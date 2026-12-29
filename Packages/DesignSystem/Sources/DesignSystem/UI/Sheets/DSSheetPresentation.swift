@@ -21,7 +21,7 @@ public extension View {
     /// Presents a card sheet (`DSDynamicHeightSheet`, `DSAlertSheet`). A plain system sheet
     /// everywhere except iPhone Duo: an iPhone sheet always spans the whole window, there
     /// running under the vertical bar and stretching across the open or landscape panel, so it
-    /// shows as a floating card inside the content area instead, at most `sheetCardMaxWidth`
+    /// shows as a floating card inside the content area instead, at most `dialogWidthMedium`
     /// wide. Tapping outside sets the binding false, so a prompt with a no op setter stays modal.
     func dsSheet(
         isPresented: Binding<Bool>,
@@ -199,7 +199,7 @@ private struct DSCardSheetHost<CardContent: View>: View {
                 content()
                     .environment(\.isDSCardSheet, true)
                     .environment(\.askBeforeClosing, nil)
-                    .frame(maxWidth: .sheetCardMaxWidth)
+                    .frame(maxWidth: .dialogWidthMedium)
                     .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
                     .padding(.space8)
                     .transition(.move(edge: .bottom))

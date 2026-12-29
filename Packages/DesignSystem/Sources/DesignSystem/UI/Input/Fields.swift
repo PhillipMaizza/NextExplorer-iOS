@@ -40,6 +40,7 @@ public struct DSFieldContainer<Content: View>: View {
 public struct DSFieldLabel: View {
     private let text: String
     @Environment(\.isGroupedListNativeForm) private var isNativeForm
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(_ text: String) {
         self.text = text
@@ -48,7 +49,7 @@ public struct DSFieldLabel: View {
     public var body: some View {
         label
             .textCase(nil)
-            .padding(.leading, Device.isPhone ? .space4 : .zero)
+            .padding(.leading, isRegularLayout ? .zero : .space4)
     }
 
     @ViewBuilder
@@ -67,6 +68,7 @@ public struct DSFieldLabel: View {
 public struct DSFieldSection<Content: View>: View {
     private let title: String
     private let content: Content
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(_ title: String, @ViewBuilder content: () -> Content) {
         self.title = title
@@ -74,7 +76,7 @@ public struct DSFieldSection<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
+        VStack(alignment: .leading, spacing: isRegularLayout ? .space8 : .space12) {
             DSFieldLabel(title).accessibilityAddTraits(.isHeader)
             content.environment(\.hasOuterFieldLabel, true)
         }

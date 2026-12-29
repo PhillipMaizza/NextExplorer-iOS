@@ -9,12 +9,13 @@ enum FavoriteColumn: Hashable {
 
     static let displayOrder: [Self] = [.name, .location]
 
-    static func fit(width: CGFloat) -> TableColumnFit<Self> {
+    static func fit(width: CGFloat, sortedBy sorted: Self? = nil) -> TableColumnFit<Self> {
         TableColumnFit(
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
             spacing: RegularTableMetrics.columnSpacing,
-            byPriority: [(.location, BrowseTableMetrics.listLocationColumnMinWidth)]
+            byPriority: [(.location, BrowseTableMetrics.listLocationColumnMinWidth)],
+            sortedBy: sorted
         )
     }
 
@@ -43,7 +44,7 @@ struct FavoriteCell: View {
         case .name:
             HStack(spacing: .space8) {
                 FavoriteTile(favorite: favorite)
-                Text(favorite.displayName).lineLimit(1).truncationMode(.middle)
+                Text(favorite.displayName).lineLimit(BrowseTableMetrics.nameLineLimit).truncationMode(.middle)
                 if isOffline {
                     TableBadge(image: IconKit.downloadFill, label: L10n.Offline.badgeAvailable, tint: .tertiaryText)
                 }
@@ -52,7 +53,7 @@ struct FavoriteCell: View {
             Text(InspectorLocation.trail(parent: (favorite.path as NSString).deletingLastPathComponent))
                 .lineLimit(1)
                 .truncationMode(.head)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.tableDetail)
         }
     }
 }

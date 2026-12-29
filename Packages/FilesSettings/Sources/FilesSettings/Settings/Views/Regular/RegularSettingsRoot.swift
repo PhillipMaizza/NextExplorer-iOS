@@ -57,21 +57,30 @@
                     .navigationDestination(for: SettingsCategory.self) { category in
                         detail(category)
                     }
-                    .navigationDestination(isPresented: promptShown(.licenses)) { LicensesView() }
-                    .toolbar(.hidden, for: .navigationBar)
+                    .navigationDestination(isPresented: promptShown(.licenses)) {
+                        RegularLicensesPage { store.send(.promptDismissed(.licenses)) }
+                    }
+                    .navigationTitle("")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .reservingToolbarHeight()
+                    .transferRingToolbar()
             }
             .onChange(of: store.categoryPath) { previous, current in
                 guard current.count < previous.count, let left = previous.last else { return }
                 store.send(.categoryLeft(left))
             }
-            .alert(
-                L10n.EditShare.discardTitle,
-                isPresented: promptShown(.discardChanges)
-            ) {
-                Button(L10n.EditShare.discard, role: .destructive) { store.send(.categoryPathChanged([])) }
-                Button(L10n.EditShare.keepEditing, role: .cancel) {}
-            } message: {
-                Text(L10n.TextPreview.unsavedMessage)
+            .dsAlert(isPresented: promptShown(.discardChanges)) {
+                let category = store.categoryPath.last
+                return .unsavedChanges(
+                    canSave: category.flatMap(store.state.saveButton(for:))?.isEnabled == true,
+                    onSave: {
+                        if let category {
+                            store.send(.leaveSaveConfirmed(category))
+                        }
+                    },
+                    onDiscard: { store.send(.categoryPathChanged([])) },
+                    onCancel: { store.send(.promptDismissed(.discardChanges)) }
+                )
             }
         }
 
@@ -94,6 +103,7 @@
                 SettingsSignOutSection(store: store)
             }
             .scrollContentBackground(.hidden)
+            .contentMargins(.horizontal, PaneInset.sectionHeader, for: .scrollContent)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.categoryList)
         }
 

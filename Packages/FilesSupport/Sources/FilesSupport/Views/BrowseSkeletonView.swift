@@ -111,7 +111,7 @@ public struct BrowseSkeletonView: View {
                         }
                     }
                 }
-                .padding(FileGridMetrics.margin)
+                .gridMargin()
             }
             .scrollDisabled(true)
         } else {

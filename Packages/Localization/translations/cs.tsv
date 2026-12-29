@@ -142,18 +142,8 @@ browse.readyToPaste	Připraveno ke vložení
 browse.readyToMove	Připraveno k přesunu
 browse.actionPasteIntoFolder	Vložit do složky
 browse.actionClearClipboard	Vymazat schránku
-browse.clipboardCopiedOne	Zkopírováno: %@
-browse.clipboardCopiedMany	Zkopírováno položek: %lld
 browse.progressMoving	Přesouvání…
 browse.progressCopying	Kopírování…
-browse.transferMoved#one	Přesunuto položek: %lld
-browse.transferMoved#few	Přesunuto položek: %lld
-browse.transferMoved#many	Přesunuto položek: %lld
-browse.transferMoved#other	Přesunuto položek: %lld
-browse.transferCopied#one	Zkopírováno položek: %lld
-browse.transferCopied#few	Zkopírováno položek: %lld
-browse.transferCopied#many	Zkopírováno položek: %lld
-browse.transferCopied#other	Zkopírováno položek: %lld
 browse.transferMovedWithSkipped#one	Přesunuto položek: %1$lld, přeskočeno: %2$lld
 browse.transferMovedWithSkipped#few	Přesunuto položek: %1$lld, přeskočeno: %2$lld
 browse.transferMovedWithSkipped#many	Přesunuto položek: %1$lld, přeskočeno: %2$lld
@@ -392,7 +382,6 @@ createShare.permissionUpload	Nahrávat soubory a složky
 createShare.versionsVisible	Zobrazit verze souborů
 createShare.versionsVisibleHint	Uživatelé tohoto sdílení vidí starší verze jeho souborů a mohou je obnovit, pokud smějí upravovat.
 createShare.versionsDownload	Stahovat verze
-createShare.passwordAnyoneOnly	Jen pro Kdokoli s odkazem. Lidé, které vyberete, se místo toho přihlásí.
 editShare.title	Upravit odkaz ke sdílení
 editShare.save	Uložit změny
 editShare.passwordKeepHint	Nechte prázdné, aby zůstalo stávající heslo
@@ -553,8 +542,6 @@ trashSettings.unavailableReplaced	Na jeho místě je jiný disk
 trashSettings.unavailableUnreadable	Nečitelný
 trashSettings.usage	%1$@ z %2$@
 trashSettings.noBudget	bez limitu
-trashSettings.zoneItems	Položky: %1$lld · %2$@
-trashSettings.zoneVersions	Verze: %1$lld · %2$@
 trashSettings.lastPass	Poslední údržba: %@
 trashSettings.lastPassPurged	%1$@ · odstraněno: %2$lld
 trashSettings.never	zatím ne
@@ -593,9 +580,6 @@ versionedFiles.sortPath	Cesta
 versionedFiles.none	Žádný soubor nemá dřívější verze.
 versionedFiles.unavailable	Verze souborů jsou dostupné pouze správcům.
 versionedFiles.zoneUnknown	Neznámý svazek
-versionedFiles.zoneKindPersonal	Osobní složka uživatele %@
-versionedFiles.zoneKindUserVolume	Přiřazený svazek %@
-versionedFiles.rowSummary	Verze: %1$lld · %2$@
 versionedFiles.versionUnavailable	Nedostupné
 versionedFiles.versionBy	Autor: %@
 versionedFiles.deleteSelectedNone	Smazat vybrané
@@ -937,7 +921,6 @@ changePassword.fieldConfirmPasswordLabel	Potvrdit nové heslo
 changePassword.fieldConfirmPassword	Zadejte nové heslo znovu
 changePassword.fieldNewPasswordPrompt	Alespoň znaků: %lld
 changePassword.submitButton	Aktualizovat heslo
-changePassword.success	Vaše heslo bylo aktualizováno.
 changePassword.addNavigationTitle	Přidat heslo
 changePassword.addIntro	Tento účet se přihlašuje jednotným přihlášením a zatím nemá heslo. Přidejte ho, abyste se mohli přihlašovat také e-mailovou adresou nebo uživatelským jménem.
 changePassword.addSubmitButton	Přidat heslo
@@ -1060,14 +1043,11 @@ login.diagnosticsTitle	Protokol přihlášení
 login.diagnosticsIntro	Tento protokol ukazuje, co server v každém kroku odpověděl, a pomáhá zjistit, proč přihlášení selhává. Nikdy neobsahuje vaše heslo, zadanou adresu ani uživatelské jméno. Pošlete ho správci serveru nebo vývojáři.
 browse.nameErrorReserved	Tento název používá server. Zvolte jiný.
 browse.nameErrorSeparators	Název nesmí obsahovat / ani \.
-browse.searchMatchLineLabel	Řádek %lld
 browse.searchTooShort	Pro hledání v podsložkách zadejte alespoň znaků: %lld.
 browse.searchStoppedEarly	Hledání se zastavilo na časovém limitu. Toto jsou dosud nalezené výsledky.
 browse.searchFirstOnly	Zobrazují se první výsledky: %lld.
 browse.searchShowMore	Zobrazit další
 browse.searchMatchedByName	Název
-browse.searchMatchedByContent	Obsah
-browse.searchMatchedByBoth	Název a obsah
 browse.searchInFolder	Ve složce %@
 browse.searchLineSnippet	řádek %1$lld: „%2$@“
 createShare.errorPasswordRequired	Zadejte heslo nebo vypněte ochranu heslem.
@@ -1181,14 +1161,12 @@ macSettings.username	Uživatelské jméno
 macSettings.email	E-mail
 macSettings.role	Role
 macSettings.roleAdmin	Správce
-macSettings.roleUser	Uživatel
 macSettings.status	Stav
 macSettings.statusSignedIn	Přihlášeno
 macSettings.cache	Mezipaměť
 macSettings.cachedFiles	Soubory v mezipaměti
 macSettings.support	Nápověda a podpora
 macSettings.permission	Oprávnění
-macSettings.icon	Ikona
 menu.go	Přejít
 menu.showAll	Zobrazit vše
 uploads.notifyDone	Nahrávání dokončeno
@@ -1472,10 +1450,6 @@ trash.unavailable	Svazek není dostupný
 trash.removedToday	Odstraní se dnes
 trash.timeLeft	Zbývá: %@
 trash.lastDay	Poslední den
-trash.removedIn#one	Odstraní se za (dní): %lld
-trash.removedIn#few	Odstraní se za (dní): %lld
-trash.removedIn#many	Odstraní se za (dní): %lld
-trash.removedIn#other	Odstraní se za (dní): %lld
 trash.locationPersonal	Osobní složka
 trash.locationUnknown	Neznámé umístění
 trash.deletedByYou	Vy
@@ -1946,3 +1920,58 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Maximální velikost nahrávání
 settings.maxUploadSizeHelp	Na soubor, v MB. 0 znamená bez omezení.
 uploads.overLimit	Je větší než vaše maximální velikost nahrávání.
+browse.clipboardReadyOne	Připraveno k vložení: %@
+browse.clipboardReadyMany#one	Položek připravených k vložení: %lld
+browse.clipboardReadyMany#few	Položek připravených k vložení: %lld
+browse.clipboardReadyMany#many	Položek připravených k vložení: %lld
+browse.clipboardReadyMany#other	Položek připravených k vložení: %lld
+browse.transferMovedTo#one	Přesunuto položek do složky %2$@: %1$lld
+browse.transferMovedTo#few	Přesunuto položek do složky %2$@: %1$lld
+browse.transferMovedTo#many	Přesunuto položek do složky %2$@: %1$lld
+browse.transferMovedTo#other	Přesunuto položek do složky %2$@: %1$lld
+browse.transferCopiedTo#one	Zkopírováno položek do složky %2$@: %1$lld
+browse.transferCopiedTo#few	Zkopírováno položek do složky %2$@: %1$lld
+browse.transferCopiedTo#many	Zkopírováno položek do složky %2$@: %1$lld
+browse.transferCopiedTo#other	Zkopírováno položek do složky %2$@: %1$lld
+shared.statOpened	Otevřeno
+createShare.passwordNeedsLink	Jen pro odkazy, které může otevřít kdokoli
+uploadSettings.chunkedEnablePlain	Velké soubory se posílají po částech. Užitečné za proxy, která omezuje velikost souborů.
+ffmpegSettings.serverPathHelp	Zadejte cesty tak, jak je vidí server, od prvního /. Pokud server běží v Dockeru, musí být program i uvnitř kontejneru.
+searchIndexSettings.purpose	Hledání uvnitř dokumentů a výběr složek, které se mají vynechat.
+folderSizeSettings.purpose	Zobrazení velikosti složek a výběr složek, které se mají vynechat.
+activityLog.clearButton	Vyprázdnit
+trashSettings.keepDeletedFor	Uchovávat smazané položky
+trashSettings.tiersPlain	Potom zůstává jedna verze za týden. Úprava souboru Office uloží jednu verzi na konci a další průběžně v tempu nastaveném výše. Verze, které jste se rozhodli ponechat, se nikdy neodstraní.
+settings.sectionSorting	Řazení
+login.helpShort	Nápověda
+login.logShort	Protokol
+lock.reason	Uzamčeno volbou „Vyžadovat přihlášení“. Soubory otevřete po novém přihlášení.
+browse.searchHitInText	V textu
+browse.searchHitInBoth	V názvu a textu
+browse.searchHitLine	řádek %lld
+offline.thisIPadOnly	Jen tento iPad
+offline.thisMacOnly	Jen tento Mac
+trash.columnDaysLeft	Zbývá dní
+trash.deletedForGoodToday	Dnes se trvale smaže
+trash.deletedForGoodIn#one	Trvale se smaže za %lld den
+trash.deletedForGoodIn#few	Trvale se smaže za %lld dny
+trash.deletedForGoodIn#many	Trvale se smaže za %lld dne
+trash.deletedForGoodIn#other	Trvale se smaže za %lld dní
+trash.restoreItems#one	Obnovit %lld položku
+trash.restoreItems#few	Obnovit %lld položky
+trash.restoreItems#many	Obnovit %lld položky
+trash.restoreItems#other	Obnovit %lld položek
+serverTools.cannotOpenFormats	Soubory %@ nelze otevřít
+serverTools.purposeFfmpeg	Vytváří miniatury a náhledy videí.
+serverTools.purposeFfprobe	Čte délku, velikost a formát videí a hudby.
+serverTools.purposeRipgrep	Hledá slova uvnitř souborů.
+serverTools.purposeRsync	Kopíruje a přesouvá velké složky.
+serverTools.purposeSevenZip	Otevírá a vytváří archivy.
+fileInfo.dateUnknown	Neznámé datum
+dialog.keepFile	Ponechat soubor
+emptyGuide.sessionExpiredTitle	Platnost vaší relace vypršela
+trash.deleteForbidden	K původní složce už nemáte přístup.
+versionedFiles.deleteVersions#one	Smazat %lld verzi
+versionedFiles.deleteVersions#few	Smazat %lld verze
+versionedFiles.deleteVersions#many	Smazat %lld verze
+versionedFiles.deleteVersions#other	Smazat %lld verzí

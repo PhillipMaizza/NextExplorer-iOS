@@ -220,4 +220,39 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
         #expect(state.phoneListDisplay == .noFolders)
         #expect(state.listDisplay == .folders)
     }
+
+    @Test("A server folder picker lists the server's own folders and confirms the open one")
+    func serverFolders() async {
+        let media = AdminDirectory(name: "media", path: TestPath.srvMedia)
+        let store = TestStore(
+            initialState: DestinationPickerFeature.State(serverURL: serverURL, serverFolderStartingAt: "")
+        ) {
+            DestinationPickerFeature()
+        } withDependencies: {
+            $0.filesClient.browseAdminDirectories = { _, path in
+                path == nil
+                    ? AdminDirectoryListing(current: TestPath.srv, parent: nil, directories: [media])
+                    : AdminDirectoryListing(current: TestPath.srvMedia, parent: TestPath.srv, directories: [])
+            }
+        }
+
+        await store.send(.onAppear) { $0.phase = .loading }
+        await store.receive(\.serverFoldersResponse.success) {
+            $0.phase = .loaded
+            $0.directoryPath = TestPath.srv
+            $0.serverRoot = TestPath.srv
+            $0.folders = [FileItem(serverDirectory: media)]
+        }
+        #expect(store.state.canConfirm)
+        await store.send(.folderButtonTapped(FileItem(serverDirectory: media))) {
+            $0.navigationHistory = [TestPath.srv]
+            $0.directoryPath = TestPath.srvMedia
+            $0.phase = .loading
+        }
+        await store.receive(\.serverFoldersResponse.success) {
+            $0.phase = .loaded
+            $0.folders = []
+        }
+        #expect(store.state.crumbs.map(\.path) == [TestPath.srv, TestPath.srvMedia])
+    }
 }

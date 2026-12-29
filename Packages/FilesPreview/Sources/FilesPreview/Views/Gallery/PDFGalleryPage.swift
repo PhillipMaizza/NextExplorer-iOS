@@ -178,6 +178,14 @@
 
         func updateUIViewController(_ controller: PDFHostController, context: Context) {
             context.coordinator.onPageChange = onPageChange
+            context.environment.previewZoomController?.attach { [weak pdfView = controller.pdfView] step in
+                guard let pdfView else { return }
+                switch step {
+                case .zoomIn: pdfView.zoomIn(nil)
+                case .zoomOut: pdfView.zoomOut(nil)
+                case .fit: pdfView.scaleFactor = pdfView.scaleFactorForSizeToFit
+                }
+            }
             if controller.pdfView.document !== document {
                 controller.pdfView.document = document
             }

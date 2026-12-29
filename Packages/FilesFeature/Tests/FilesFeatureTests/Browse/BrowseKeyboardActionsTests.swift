@@ -56,9 +56,9 @@ struct BrowseKeyboardActionsTests {
 
         await store.send(.copySelectionButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, third], operation: .copy) }
-            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
+            $0.clipboardStagedMessage = L10n.Browse.clipboardReadyMany(2)
             #if os(iOS)
-                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedMany(2), isInPreview: false))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardReadyMany(2), isInPreview: false))
             #endif
         }
     }
@@ -80,7 +80,7 @@ struct BrowseKeyboardActionsTests {
         (
             BrowseFeature.Action.copySelectionButtonTapped,
             TransferOperation.copy,
-            L10n.Browse.clipboardCopiedOne(TestFile.aText)
+            L10n.Browse.clipboardReadyOne(TestFile.aText)
         ),
         (.cutSelectionButtonTapped, .move, L10n.Browse.clipboardCutOne(TestFile.aText)),
     ])

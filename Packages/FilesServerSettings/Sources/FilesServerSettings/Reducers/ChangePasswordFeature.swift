@@ -58,10 +58,6 @@ public struct ChangePasswordFeature {
             phase == .submitting
         }
 
-        var hasSucceeded: Bool {
-            phase == .succeeded
-        }
-
         var errorMessage: String? {
             if case let .failed(message) = phase {
                 return message

@@ -43,8 +43,7 @@
                 if canRemove {
                     PadSelectionBarItem(
                         L10n.Favorites.actionRemoveFromFavorites,
-                        IconKit.unfavorite,
-                        role: .destructive
+                        IconKit.unfavorite
                     ) {
                         onBulkRemove()
                     }

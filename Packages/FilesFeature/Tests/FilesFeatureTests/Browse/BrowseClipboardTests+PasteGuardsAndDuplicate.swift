@@ -17,11 +17,8 @@ extension BrowseClipboardTests {
         let gate = AsyncGate()
         let store = BrowseFixtures.store(state) {
             $0.filesClient.transferItems = { _, items, destination, _, _ in
-                let attempt = attempts.withValue { value -> Int in
-                    value += 1
-                    return value
-                }
-                if attempt == 1 {
+                attempts.withValue { $0 += 1 }
+                if attempts.value == 1 {
                     throw FilesClientError.serverMessage(statusCode: 500, message: TestFailure.nopeSentence)
                 }
                 try await gate.wait()
@@ -49,7 +46,8 @@ extension BrowseClipboardTests {
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [landed], message: L10n.Browse.transferCopied(1), clearsClipboard: true
+            store, listed: [landed], message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
+            clearsClipboard: true
         )
         #expect(attempts.value == 2)
     }
@@ -120,7 +118,7 @@ extension BrowseClipboardTests {
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
             listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-            message: L10n.Browse.transferCopied(1),
+            message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
             clearsClipboard: false
         )
         #expect(requests.value == ["Documents/a.txt to Documents as copy"])
@@ -170,7 +168,7 @@ extension BrowseClipboardTests {
         await BrowseFixtures.receiveCopyIntoOpenFolder(
             store,
             listed: [BrowseFixtures.file(TestFile.spacedText, in: SampleName.documents)],
-            message: L10n.Browse.transferCopied(1),
+            message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
             clearsClipboard: false
         )
     }

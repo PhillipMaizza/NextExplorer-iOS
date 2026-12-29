@@ -39,12 +39,14 @@ struct DestinationPickerListDisplayTests: DestinationPickerTestHelpers {
         #expect(state.listDisplay == .searchResults)
     }
 
-    @Test("Items show in the header only for transfers and uploads")
+    @Test("Items show in the header wherever the picker is about files")
     func showsItems() {
         var state = state()
         #expect(state.showsItems)
         #expect(state.headerItemCount == 1)
         state.purpose = .restore
+        #expect(state.headerItemCount == 1)
+        state.purpose = .launchFolder
         #expect(!state.showsItems)
         #expect(state.headerItemCount == 0)
     }

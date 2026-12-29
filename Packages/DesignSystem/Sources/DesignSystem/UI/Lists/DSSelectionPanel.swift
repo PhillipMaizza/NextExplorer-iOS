@@ -126,13 +126,7 @@
                     }
                     .scrollIndicators(.hidden)
                     .contentMargins(.trailing, .space24, for: .scrollContent)
-                    .mask {
-                        HStack(spacing: .zero) {
-                            Color.black
-                            LinearGradient(colors: [.black, .clear], startPoint: .leading, endPoint: .trailing)
-                                .frame(width: .space24)
-                        }
-                    }
+                    .trailingFade()
                     ForEach(actions.filter { $0.role == .destructive }) { action in
                         Divider().frame(height: Metrics.dividerHeight)
                         item(action).frame(width: Metrics.itemWidth)

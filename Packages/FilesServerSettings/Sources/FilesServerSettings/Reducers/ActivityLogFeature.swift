@@ -34,6 +34,10 @@ public struct ActivityLogFeature {
         public var clearPhase: ConfirmPhase = .idle
         var refreshPhase: RefreshPhase = .idle
 
+        var canClear: Bool {
+            !clearPhase.isRunning && !(events.isEmpty && submittedFilter == ActivityFilter())
+        }
+
         init(serverURL: URL) {
             self.serverURL = serverURL
         }

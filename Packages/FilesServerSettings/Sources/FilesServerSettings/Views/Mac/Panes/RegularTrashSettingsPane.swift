@@ -7,6 +7,7 @@ import SwiftUI
 
 private enum Metrics {
     static let sizeWidth: CGFloat = .size96
+    static let invalidSizeWidth: CGFloat = 240
     static let columnSpacing: CGFloat = .space24
 }
 
@@ -26,9 +27,6 @@ public struct RegularTrashSettingsPane: View {
             isLoadingFirstTime: store.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
-            if let error = store.errorMessage {
-                DSNote(error, kind: .error)
-            }
             FormColumns(spacing: Metrics.columnSpacing) {
                 VStack(alignment: .leading, spacing: .space24) {
                     trashGroup
@@ -50,13 +48,15 @@ public struct RegularTrashSettingsPane: View {
                     isOn: $store.trashDraft.isEnabled.sending(\.trashEnabledChanged)
                 )
                 stepperRow(
-                    SettingsUnit.days.labelled(L10n.TrashSettings.retention, locale: locale),
+                    L10n.TrashSettings.keepDeletedFor,
+                    unit: .days,
                     help: L10n.TrashSettings.retentionHelp,
                     text: store.trashDraft.retentionText,
                     range: TrashSettings.retentionRange
                 ) { store.send(.retentionChanged($0)) }
                 stepperRow(
-                    SettingsUnit.percent.labelled(L10n.TrashSettings.maxPercent, locale: locale),
+                    L10n.TrashSettings.maxPercent,
+                    unit: .percent,
                     help: L10n.TrashSettings.maxPercentHelp,
                     text: store.trashDraft.maxPercentText,
                     range: TrashSettings.maxPercentRange
@@ -70,15 +70,13 @@ public struct RegularTrashSettingsPane: View {
                     DSTextField(
                         L10n.TrashSettings.maxSize,
                         text: $store.trashDraft.maxSizeText.sending(\.maxSizeChanged),
-                        prompt: L10n.TrashSettings.maxSizeNone
+                        prompt: Text(L10n.TrashSettings.maxSizeNone),
+                        error: store.isTrashInvalid ? L10n.TrashSettings.maxSizeInvalid : nil
                     )
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
-                    .frame(width: Metrics.sizeWidth)
+                    .frame(width: store.isTrashInvalid ? Metrics.invalidSizeWidth : Metrics.sizeWidth)
                 }
-            }
-            if store.isTrashInvalid {
-                DSNote(L10n.TrashSettings.trashInvalid, kind: .error)
             }
         }
     }
@@ -95,19 +93,22 @@ public struct RegularTrashSettingsPane: View {
                     isOn: $store.versionsDraft.isEnabled.sending(\.versionsEnabledChanged)
                 )
                 versionRow(
-                    SettingsUnit.hours.labelled(L10n.TrashSettings.keepAllHours, locale: locale),
+                    L10n.TrashSettings.keepAllHours,
+                    unit: .hours,
                     \.keepAllHoursText,
                     .keepAllHours,
                     VersionsSettings.keepAllHoursRange
                 )
                 versionRow(
-                    SettingsUnit.days.labelled(L10n.TrashSettings.hourlyDays, locale: locale),
+                    L10n.TrashSettings.hourlyDays,
+                    unit: .days,
                     \.hourlyDaysText,
                     .hourlyDays,
                     VersionsSettings.hourlyDaysRange
                 )
                 versionRow(
-                    SettingsUnit.days.labelled(L10n.TrashSettings.dailyDays, locale: locale),
+                    L10n.TrashSettings.dailyDays,
+                    unit: .days,
                     \.dailyDaysText,
                     .dailyDays,
                     VersionsSettings.dailyDaysRange
@@ -119,16 +120,14 @@ public struct RegularTrashSettingsPane: View {
                     VersionsSettings.maxPerFileRange
                 )
                 versionRow(
-                    SettingsUnit.minutes.labelled(L10n.TrashSettings.checkpointMinutes, locale: locale),
+                    L10n.TrashSettings.checkpointMinutes,
+                    unit: .minutes,
                     \.checkpointMinutesText,
                     .checkpointMinutes,
                     VersionsSettings.sessionCheckpointMinutesRange
                 )
             }
-            if store.isVersionsInvalid {
-                DSNote(L10n.TrashSettings.versionsInvalid, kind: .error)
-            }
-            FormFootnote(L10n.TrashSettings.tiersHelp, L10n.TrashSettings.sharedSpace)
+            FormFootnote(L10n.TrashSettings.tiersPlain, L10n.TrashSettings.sharedSpace)
         }
     }
 
@@ -188,15 +187,19 @@ public struct RegularTrashSettingsPane: View {
 
     private func stepperRow(
         _ title: String,
+        unit: SettingsUnit? = nil,
         help: String? = nil,
         text: String,
         range: ClosedRange<Int>,
         onChange: @escaping (String) -> Void
     ) -> some View {
-        RegularStepperRow(
+        let value = Int(text) ?? range.lowerBound
+        return RegularStepperRow(
             title: title,
-            value: Int(text) ?? range.lowerBound,
+            value: value,
             range: range,
+            unit: unit?.text(for: value, locale: locale) ?? "",
+            error: range.contains(value) ? nil : SettingsUnit.limits(range, unit, locale: locale),
             onChange: { onChange(String($0)) },
             label: {
                 if let help {
@@ -210,11 +213,12 @@ public struct RegularTrashSettingsPane: View {
 
     private func versionRow(
         _ title: String,
+        unit: SettingsUnit? = nil,
         _ keyPath: KeyPath<TrashSettingsFeature.VersionsDraft, String>,
         _ field: TrashSettingsFeature.VersionField,
         _ range: ClosedRange<Int>
     ) -> some View {
-        stepperRow(title, text: store.versionsDraft[keyPath: keyPath], range: range) {
+        stepperRow(title, unit: unit, text: store.versionsDraft[keyPath: keyPath], range: range) {
             store.send(.versionFieldChanged(field, $0))
         }
     }

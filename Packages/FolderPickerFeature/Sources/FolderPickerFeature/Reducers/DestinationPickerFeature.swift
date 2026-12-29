@@ -16,11 +16,11 @@ public struct DestinationPickerFeature {
     }
 
     public enum Purpose: Equatable, Sendable {
-        case move, copy, upload, restore, replaceFile, launchFolder, accessRule
+        case move, copy, upload, restore, replaceFile, launchFolder, accessRule, serverFolder
 
         var isForFoldersOnly: Bool {
             switch self {
-            case .launchFolder, .accessRule: true
+            case .launchFolder, .accessRule, .serverFolder: true
             case .move, .copy, .upload, .restore, .replaceFile: false
             }
         }
@@ -33,6 +33,7 @@ public struct DestinationPickerFeature {
     public enum Action: Equatable, Sendable {
         case onAppear
         case foldersResponse(Result<BrowseResult, FilesClientError>)
+        case serverFoldersResponse(Result<AdminDirectoryListing, FilesClientError>)
         case locationsResponse([FileItem])
         case locationButtonTapped(String)
         case newFolderButtonTapped
@@ -79,6 +80,7 @@ public struct DestinationPickerFeature {
                       state.phase != .loading else { return .none }
                 // One after the other: the folders are what the user is waiting for, and a fixed order
                 // keeps the two answers from racing each other.
+                guard state.purpose != .serverFolder else { return load(&state) }
                 return .concatenate(load(&state), loadRecents(state), loadLocations(state))
 
             case .retryButtonTapped:
@@ -107,7 +109,19 @@ public struct DestinationPickerFeature {
                 state.folders.insert(Self.personalSpaceFolder, at: 0)
                 return .none
 
-            case let .foldersResponse(.failure(error)):
+            case let .serverFoldersResponse(.success(listing)):
+                state.phase = .loaded
+                state.directoryPath = listing.current
+                if listing.parent == nil {
+                    state.serverRoot = listing.current
+                }
+                state.folders = IdentifiedArray(
+                    listing.directories.map(FileItem.init(serverDirectory:)).sorted(by: Self.byName),
+                    uniquingIDsWith: { first, _ in first }
+                )
+                return .none
+
+            case let .foldersResponse(.failure(error)), let .serverFoldersResponse(.failure(error)):
                 state
                     .phase = .failed(
                         error == .sessionExpired
@@ -290,7 +304,7 @@ public struct DestinationPickerFeature {
         case .replaceFile:
             state.selectedFilePath = id.flatMap { state.folders[id: $0] }
                 .flatMap { $0.isDirectory ? nil : $0.id }
-        case .move, .copy, .launchFolder, .accessRule:
+        case .move, .copy, .launchFolder, .accessRule, .serverFolder:
             state.selectedFolderPath = id.flatMap { path in
                 let isFolder = state.folders[id: path]?.isDirectory ?? state.searchResults[id: path]?
                     .isDirectory
@@ -306,7 +320,7 @@ public struct DestinationPickerFeature {
         switch state.purpose {
         case .replaceFile:
             return state.selectedFilePath.map { .send(.delegate(.confirmed(destination: $0))) } ?? .none
-        case .move, .copy, .launchFolder, .accessRule:
+        case .move, .copy, .launchFolder, .accessRule, .serverFolder:
             return .send(.delegate(.confirmed(destination: state.transferDestination)))
         case .upload, .restore:
             return .send(.delegate(.confirmed(destination: state.directoryPath)))

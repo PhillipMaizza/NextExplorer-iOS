@@ -10,7 +10,6 @@ private enum Metrics {
     static let anyoneTint = Color.categoricalPalette[0]
     static let anyoneIconSize: CGFloat = .size36
     static let valueMinimumScale: CGFloat = 0.8
-    static let valueLineLimit = 2
     static let anyoneTintOpacity: Double = .opacityWash
 }
 
@@ -66,7 +65,7 @@ public struct ShareStatTile: View {
         VStack(alignment: .leading, spacing: .space2) {
             Text(value)
                 .type(.body2(.semibold))
-                .lineLimit(Metrics.valueLineLimit)
+                .lineLimit(1)
                 .minimumScaleFactor(Metrics.valueMinimumScale)
                 .fixedSize(horizontal: false, vertical: true)
             Text(label)
@@ -208,7 +207,7 @@ public struct InspectorPermissionRow: View {
     VStack(alignment: .leading, spacing: .space16) {
         HStack(alignment: .top, spacing: .space8) {
             ShareStatTile(value: facts.downloads, label: L10n.Shared.metaDownloads)
-            ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.metaLastOpened)
+            ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.statOpened)
             ShareStatTile(value: facts.created, label: L10n.Shared.metaShared)
         }
         InspectorGroup {

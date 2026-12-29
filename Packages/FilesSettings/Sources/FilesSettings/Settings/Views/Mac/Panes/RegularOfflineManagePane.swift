@@ -10,57 +10,56 @@ struct RegularOfflineManagePane: View {
     let store: StoreOf<OfflineManageFeature>
     @Environment(\.dismiss) private var dismiss
 
-    private var crumbs: [PathCrumb] {
-        #if os(iOS)
-            [PathCrumb(title: L10n.Settings.sectionStorage, path: "")]
-        #else
-            []
-        #endif
-    }
-
     var body: some View {
-        PaneCard(
-            title: L10n.Offline.manageTitle,
-            subtitle: store.totalBytes.map { L10n.Offline.available(FileSizeFormat.string($0)) },
-            crumbs: crumbs,
-            onCrumbTapped: { _ in dismiss() }
-        ) {
-            FormPage {
-                FormGroup {
-                    if store.isEmpty {
-                        FormRow {
-                            Text(L10n.Offline.manageEmpty).foregroundStyle(Color.secondaryDS)
-                        } control: {
-                            EmptyView()
-                        }
-                    }
-                    ForEach(store.usages) { usage in
-                        row(usage)
-                    }
-                }
-            }
-        } tools: {
-            #if os(macOS)
-                Button(action: { dismiss() }, label: {
-                    Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
-                        .labelStyle(.titleAndIcon)
-                })
-                .buttonStyle(.ds(.secondary))
-            #endif
-        }
-        .navigationTitle(L10n.Offline.manageTitle)
-        .toolbar(removing: .title)
-        .navigationBarBackButtonHidden()
-        #if os(iOS)
-            .toolbar(.hidden, for: .navigationBar)
-            .background(SwipeBackEnabler())
-        #endif
+        page
             .offlineRemovalAlert(
                 store.removal,
                 onConfirm: { store.send(.removeConfirmed, animation: DSMotion.listDiff) },
                 onCancel: { store.send(.removeCancelled) }
             )
             .task { store.send(.onAppear) }
+    }
+
+    private var subtitle: String? {
+        store.totalBytes.map { L10n.Offline.available(FileSizeFormat.string($0)) }
+    }
+
+    private var page: some View {
+        #if os(macOS)
+            PaneCard(title: L10n.Offline.manageTitle, subtitle: subtitle) {
+                usages
+            } tools: {
+                Button(action: { dismiss() }, label: {
+                    Label { Text(L10n.Settings.sectionStorage) } icon: { IconKit.back }
+                        .labelStyle(.titleAndIcon)
+                })
+                .buttonStyle(.ds(.secondary))
+            }
+            .navigationTitle(L10n.Offline.manageTitle)
+            .toolbar(removing: .title)
+            .navigationBarBackButtonHidden()
+        #else
+            PadPushedPage(title: L10n.Offline.manageTitle, subtitle: subtitle, onBack: { dismiss() }) {
+                usages
+            }
+        #endif
+    }
+
+    private var usages: some View {
+        FormPage {
+            FormGroup {
+                if store.isEmpty {
+                    FormRow {
+                        Text(L10n.Offline.manageEmpty).foregroundStyle(Color.secondaryDS)
+                    } control: {
+                        EmptyView()
+                    }
+                }
+                ForEach(store.usages) { usage in
+                    row(usage)
+                }
+            }
+        }
     }
 
     private func row(_ usage: OfflinePinnedRootUsage) -> some View {

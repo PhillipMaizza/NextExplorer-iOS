@@ -40,20 +40,21 @@ package struct PermissionsDialog: View {
             onCancel: { dismiss() },
             onConfirm: { store.send(.saveButtonTapped) }
         ) {
-            if store.phase == .loading, store.permissions == nil {
-                DSSpinner(size: .small).frame(maxWidth: .infinity)
-            } else if store.permissions == nil, store.phase.errorMessage != nil {
-                EmptyView()
-            } else {
-                ownership
-                accessGrid
-                numericRow
-                if store.item.isDirectory {
-                    Toggle(isOn: $store.recursive.sending(\.recursiveChanged)) {
-                        rowLabel(L10n.Permissions.applyToEnclosed, icon: IconKit.folder)
+            if store.permissions != nil || store.phase.errorMessage == nil {
+                Group {
+                    ownership
+                    accessGrid
+                    numericRow
+                    if store.item.isDirectory {
+                        Toggle(isOn: $store.recursive.sending(\.recursiveChanged)) {
+                            rowLabel(L10n.Permissions.applyToEnclosed, icon: IconKit.folder)
+                        }
+                        .toggleStyle(.regularSwitch)
                     }
-                    .toggleStyle(.regularSwitch)
                 }
+                .redacted(reason: store.permissions == nil ? .placeholder : [])
+                .shimmersWhenRedacted()
+                .disabled(store.permissions == nil)
             }
         }
         .task { store.send(.onAppear) }
@@ -82,7 +83,7 @@ package struct PermissionsDialog: View {
                             get: { store.grid[scope]?.contains(right) ?? false },
                             set: { _ in store.send(.toggle(scope, right)) }
                         )) { EmptyView() }
-                            .toggleStyle(.regularRoundCheckbox)
+                            .toggleStyle(.regularCheckbox)
                             .frame(width: Metrics.gridColumnWidth)
                             .accessibilityLabel(L10n.Common.pair(
                                 scope.macTitle,

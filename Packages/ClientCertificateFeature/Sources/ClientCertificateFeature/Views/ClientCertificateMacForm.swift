@@ -22,7 +22,7 @@ struct ClientCertificateMacForm: View {
             title: L10n.ClientCertificate.title,
             message: store.introText,
             confirmTitle: store.confirmButton.title,
-            isConfirmEnabled: store.isConfirmButtonEnabled,
+            isConfirmEnabled: store.isConfirmButtonEnabled && !store.isPasswordMissing,
             phase: FormSheetPhase(isWorking: store.isImporting),
             errorMessage: store.failure == .removal ? nil : store.failure.map(\.message),
             cancelTitle: L10n.Common.close,
@@ -62,7 +62,7 @@ struct ClientCertificateMacForm: View {
                                     .truncationMode(.middle)
                                 Spacer(minLength: .zero)
                                 Button(L10n.ClientCertificate.chooseAnother) { store.send(.chooseFileButtonTapped) }
-                                    .buttonStyle(.ds(.primary, size: .small))
+                                    .buttonStyle(.ds(.secondary, size: .small))
                             }
                         }
                     }

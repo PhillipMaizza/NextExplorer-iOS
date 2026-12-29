@@ -24,7 +24,7 @@ public func searchResultFinding(_ result: SearchResultItem) -> String? {
 /// filename match or the server reported no line number.
 func searchResultLineLabel(_ result: SearchResultItem) -> String? {
     guard result.matchLine != nil, let lineNumber = result.matchLineNumber else { return nil }
-    return L10n.Browse.searchMatchLineLabel(lineNumber)
+    return L10n.Browse.searchHitLine(lineNumber)
 }
 
 public func searchResultPlace(_ result: SearchResultItem) -> String {
@@ -61,8 +61,8 @@ extension SearchMatchKind {
     public var title: String {
         switch self {
         case .name: L10n.Browse.searchMatchedByName
-        case .contents: L10n.Browse.searchMatchedByContent
-        case .both: L10n.Browse.searchMatchedByBoth
+        case .contents: L10n.Browse.searchHitInText
+        case .both: L10n.Browse.searchHitInBoth
         }
     }
 

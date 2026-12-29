@@ -50,9 +50,6 @@ public struct ShareUploadView: View {
                         onClose: { store.send(.cancelButtonTapped) }
                     )
                     ShareUploadStatus(store: store)
-                    if store.phase == .started, !Device.isPhone {
-                        ShareUploadActions(store: store)
-                    }
                     if store.shouldShowNames {
                         ShareUploadSection(title: store.namesTitle) {
                             ShareUploadNameFields(store: store)
@@ -71,7 +68,7 @@ public struct ShareUploadView: View {
                 }
                 .padding(Metrics.padding)
             }
-            if store.hasActions || (store.phase == .started && Device.isPhone) {
+            if store.hasActions || store.phase == .started {
                 DSSheetFooter {
                     ShareUploadActions(store: store)
                 }

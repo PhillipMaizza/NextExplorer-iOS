@@ -1,6 +1,7 @@
 import CoreModels
 import DesignSystem
 import Localization
+import NXTFoundation
 import SwiftUI
 
 private enum Constants {
@@ -16,6 +17,7 @@ private enum Constants {
     static let compactCircleSize: CGFloat = .size40
     static let compactIconSize: CGFloat = .size16
     static let compactItemWidth: CGFloat = .size64
+    static let compactLeading = PaneInset.sectionHeader - (compactItemWidth - compactCircleSize) / 2
     static let dimmedOpacity: Double = .opacityDim
 }
 
@@ -30,6 +32,14 @@ struct SharedPeopleRail: View {
     var isCompact = false
 
     var body: some View {
+        if isCompact {
+            rail.trailingFade()
+        } else {
+            rail.scrollClipDisabled()
+        }
+    }
+
+    private var rail: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(alignment: .top, spacing: .space12) {
                 ForEach(options) { option in
@@ -41,9 +51,9 @@ struct SharedPeopleRail: View {
                     )
                 }
             }
-            .padding(.horizontal, .space16)
+            .padding(.leading, isCompact ? Constants.compactLeading : .space16)
+            .padding(.trailing, .space16)
         }
-        .scrollClipDisabled(!isCompact)
         .scrollStartOnResize()
     }
 
@@ -60,6 +70,7 @@ private struct SharedRailButton: View {
     let isSelected: Bool
     let isCompact: Bool
     let onTap: () -> Void
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.redactionReasons) private var redactionReasons
 
     private var innerSize: CGFloat {
@@ -67,7 +78,8 @@ private struct SharedRailButton: View {
     }
 
     private var label: String {
-        option.title
+        guard isCompact, option.filter.personID != nil else { return option.title }
+        return option.title.firstWord
     }
 
     var body: some View {
@@ -90,7 +102,7 @@ private struct SharedRailButton: View {
                     }
                 Text(label)
                     .type(.caption(isSelected ? .bold : .regular), style: isSelected ? .primaryOnSurface : .secondary)
-                    .lineLimit(2)
+                    .lineLimit(isCompact ? 1 : 2)
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .help(option.name)
@@ -112,7 +124,7 @@ private struct SharedRailButton: View {
         case .all:
             Circle()
                 .fill(Color.accent.opacity(Constants.allFillOpacity))
-                .overlay { glyph(IconKit.squareGrid, tint: Color.accent) }
+                .overlay { glyph(IconKit.squareGrid, tint: isRegularLayout ? Color.accentText : .accent) }
         case .anyone:
             glyph(IconKit.web, tint: Color.secondaryDS)
                 .frame(width: innerSize, height: innerSize)

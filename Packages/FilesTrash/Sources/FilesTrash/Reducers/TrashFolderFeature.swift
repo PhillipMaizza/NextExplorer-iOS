@@ -206,7 +206,11 @@ public struct TrashFolderFeature {
 
             case let .restoreToButtonTapped(entries):
                 guard let target = target(state, entries) else { return .none }
-                return .send(.restore(.restoreTo(target, shareCount: entries.reduce(0) { $0 + $1.shareCount })))
+                return .send(.restore(.restoreTo(
+                    target,
+                    items: entries.map { FileItem(trashed: $0.name, isDirectory: $0.isDirectory) },
+                    shareCount: entries.reduce(0) { $0 + $1.shareCount }
+                )))
 
             case .restoreFolderButtonTapped:
                 guard !state.restore.isRestoring else { return .none }

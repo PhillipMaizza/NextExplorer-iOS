@@ -27,8 +27,7 @@ struct SearchStatusFooter: View {
             HStack(spacing: .space8) {
                 if let message {
                     Text(message)
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .type(.body3(.regular), style: .secondary)
                         .lineLimit(2)
                 }
                 Spacer(minLength: .space8)
@@ -54,7 +53,7 @@ struct SearchStatusFooter: View {
                         message,
                         kind: .error,
                         actionTitle: L10n.Common.retry,
-                        actionStyle: .link,
+                        actionStyle: isRegularLayout ? .button : .link,
                         action: onRetry
                     )
                 } else if let message {

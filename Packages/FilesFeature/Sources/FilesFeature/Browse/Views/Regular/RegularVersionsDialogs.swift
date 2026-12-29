@@ -26,6 +26,7 @@ struct RegularVersionsDialogs: ViewModifier {
                     title: L10n.FileInfo.deleteAllTitle,
                     message: L10n.FileInfo.deleteMessage,
                     confirmTitle: L10n.Common.delete,
+                    cancelTitle: L10n.Dialog.keepVersions,
                     onConfirm: { store.send(.deleteAllConfirmed) },
                     onCancel: { store.send(.dialogDismissed(.deleteAll)) }
                 )
@@ -39,6 +40,7 @@ struct RegularVersionsDialogs: ViewModifier {
             title: L10n.FileInfo.restoreTitle,
             message: version.map { L10n.FileInfo.restoreMessage(VersionFormat.date($0.modifiedAt)) },
             confirmTitle: L10n.FileInfo.restoreConfirm,
+            cancelTitle: L10n.Dialog.keepCurrent,
             isDestructive: false,
             onConfirm: {
                 if let version {
@@ -84,6 +86,7 @@ struct RegularVersionsDialogs: ViewModifier {
             title: L10n.FileInfo.deleteTitle,
             message: L10n.FileInfo.deleteMessage,
             confirmTitle: L10n.Common.delete,
+            cancelTitle: L10n.Dialog.keepVersion,
             onConfirm: {
                 if let version {
                     store.send(.deleteConfirmed(version))
@@ -105,6 +108,7 @@ struct RegularVersionsDialogs: ViewModifier {
                 )
             },
             confirmTitle: L10n.Browse.transferConflictReplace,
+            cancelTitle: L10n.Dialog.keepFile,
             onConfirm: {
                 if let replacement {
                     store.send(.replaceConfirmed(replacement))

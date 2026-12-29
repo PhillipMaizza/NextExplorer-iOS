@@ -140,16 +140,8 @@ browse.readyToPaste	מוכן להדבקה
 browse.readyToMove	מוכן להעברה
 browse.actionPasteIntoFolder	הדבקה לתיקייה
 browse.actionClearClipboard	ניקוי הלוח
-browse.clipboardCopiedOne	%@ הועתק
-browse.clipboardCopiedMany	%lld פריטים הועתקו
 browse.progressMoving	מעביר…
 browse.progressCopying	מעתיק…
-browse.transferMoved#one	%lld פריט הועבר
-browse.transferMoved#two	%lld פריטים הועברו
-browse.transferMoved#other	%lld פריטים הועברו
-browse.transferCopied#one	%lld פריט הועתק
-browse.transferCopied#two	%lld פריטים הועתקו
-browse.transferCopied#other	%lld פריטים הועתקו
 browse.transferMovedWithSkipped#one	%1$lld פריט הועבר, %2$lld דולגו
 browse.transferMovedWithSkipped#two	%1$lld פריטים הועברו, %2$lld דולגו
 browse.transferMovedWithSkipped#other	%1$lld פריטים הועברו, %2$lld דולגו
@@ -377,7 +369,6 @@ createShare.permissionUpload	העלאת קבצים ותיקיות
 createShare.versionsVisible	הצגת גרסאות קבצים
 createShare.versionsVisibleHint	מי שמשתמש בשיתוף הזה רואה את הגרסאות הקודמות של הקבצים, ויכול לשחזר אותן אם מותר לו לערוך.
 createShare.versionsDownload	הורדת גרסאות
-createShare.passwordAnyoneOnly	רק עבור „כל מי שיש לו את הקישור”. האנשים שבחרת מתחברים במקום זאת.
 editShare.title	עריכת קישור שיתוף
 editShare.save	שמירת שינויים
 editShare.passwordKeepHint	השאירו ריק כדי לשמור את הסיסמה הנוכחית
@@ -538,8 +529,6 @@ trashSettings.unavailableReplaced	דיסק אחר במקומו
 trashSettings.unavailableUnreadable	לא ניתן לקריאה
 trashSettings.usage	%1$@ מתוך %2$@
 trashSettings.noBudget	ללא מגבלה
-trashSettings.zoneItems	פריטים: %1$lld · %2$@
-trashSettings.zoneVersions	גרסאות: %1$lld · %2$@
 trashSettings.lastPass	תחזוקה אחרונה: %@
 trashSettings.lastPassPurged	%1$@ · הוסרו: %2$lld
 trashSettings.never	עדיין לא
@@ -578,9 +567,6 @@ versionedFiles.sortPath	נתיב
 versionedFiles.none	לאף קובץ אין גרסאות קודמות.
 versionedFiles.unavailable	גרסאות הקבצים זמינות למנהלי מערכת בלבד.
 versionedFiles.zoneUnknown	כרך לא ידוע
-versionedFiles.zoneKindPersonal	התיקייה האישית של %@
-versionedFiles.zoneKindUserVolume	כרך שהוקצה %@
-versionedFiles.rowSummary	גרסאות: %1$lld · %2$@
 versionedFiles.versionUnavailable	לא זמינה
 versionedFiles.versionBy	מאת %@
 versionedFiles.deleteSelectedNone	מחיקת הנבחרות
@@ -921,7 +907,6 @@ changePassword.fieldConfirmPasswordLabel	אימות סיסמה חדשה
 changePassword.fieldConfirmPassword	הזינו שוב את הסיסמה החדשה
 changePassword.fieldNewPasswordPrompt	לפחות %lld תווים
 changePassword.submitButton	עדכון סיסמה
-changePassword.success	הסיסמה שלכם עודכנה.
 changePassword.addNavigationTitle	הוספת סיסמה
 changePassword.addIntro	החשבון הזה מתחבר באמצעות כניסה יחידה ועדיין אין לו סיסמה. הוסיפו אחת כדי להתחבר גם עם כתובת האימייל או שם המשתמש.
 changePassword.addSubmitButton	הוספת סיסמה
@@ -1043,14 +1028,11 @@ login.diagnosticsTitle	יומן התחברות
 login.diagnosticsIntro	היומן הזה מראה מה השרת השיב בכל שלב, כדי לעזור לגלות למה ההתחברות נכשלת. הוא אף פעם לא מכיל את הסיסמה, את הכתובת שהקלדתם או את שם המשתמש שלכם. שלחו אותו למנהל המערכת של השרת או למפתח.
 browse.nameErrorReserved	השרת משתמש בשם הזה. בחרו שם אחר.
 browse.nameErrorSeparators	שם לא יכול להכיל / או \.
-browse.searchMatchLineLabel	שורה %lld
 browse.searchTooShort	הקלידו לפחות %lld תווים כדי לחפש בתיקיות משנה.
 browse.searchStoppedEarly	החיפוש נעצר במגבלת הזמן שלו. אלה התוצאות שנמצאו עד כה.
 browse.searchFirstOnly	מוצגות %lld התוצאות הראשונות.
 browse.searchShowMore	הצגת עוד
 browse.searchMatchedByName	שם
-browse.searchMatchedByContent	תוכן
-browse.searchMatchedByBoth	שם ותוכן
 browse.searchInFolder	בתיקייה %@
 browse.searchLineSnippet	שורה %1$lld: „%2$@”
 createShare.errorPasswordRequired	הזינו סיסמה או כבו את ההגנה בסיסמה.
@@ -1164,14 +1146,12 @@ macSettings.username	שם משתמש
 macSettings.email	אימייל
 macSettings.role	תפקיד
 macSettings.roleAdmin	מנהל מערכת
-macSettings.roleUser	משתמש
 macSettings.status	מצב
 macSettings.statusSignedIn	מחובר
 macSettings.cache	מטמון
 macSettings.cachedFiles	קבצים במטמון
 macSettings.support	עזרה ותמיכה
 macSettings.permission	הרשאה
-macSettings.icon	סמל
 menu.go	מעבר
 menu.showAll	הצגת הכול
 uploads.notifyDone	ההעלאות הסתיימו
@@ -1445,9 +1425,6 @@ trash.unavailable	הכרך אינו זמין
 trash.removedToday	יוסר היום
 trash.timeLeft	נותרו %@
 trash.lastDay	היום האחרון
-trash.removedIn#one	יוסר בעוד (ימים): %lld
-trash.removedIn#two	יוסר בעוד (ימים): %lld
-trash.removedIn#other	יוסר בעוד (ימים): %lld
 trash.locationPersonal	תיקייה אישית
 trash.locationUnknown	מיקום לא ידוע
 trash.deletedByYou	את/ה
@@ -1898,3 +1875,52 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	גודל העלאה מרבי
 settings.maxUploadSizeHelp	לכל קובץ, ב‑MB. 0 פירושו ללא הגבלה.
 uploads.overLimit	הוא גדול מגודל ההעלאה המרבי שהגדרת.
+browse.clipboardReadyOne	%@ מוכן להדבקה
+browse.clipboardReadyMany#one	פריט %lld מוכן להדבקה
+browse.clipboardReadyMany#two	%lld פריטים מוכנים להדבקה
+browse.clipboardReadyMany#other	%lld פריטים מוכנים להדבקה
+browse.transferMovedTo#one	פריט %1$lld הועבר אל %2$@
+browse.transferMovedTo#two	%1$lld פריטים הועברו אל %2$@
+browse.transferMovedTo#other	%1$lld פריטים הועברו אל %2$@
+browse.transferCopiedTo#one	פריט %1$lld הועתק אל %2$@
+browse.transferCopiedTo#two	%1$lld פריטים הועתקו אל %2$@
+browse.transferCopiedTo#other	%1$lld פריטים הועתקו אל %2$@
+shared.statOpened	נפתח
+createShare.passwordNeedsLink	רק לקישורים שפתוחים לכולם
+uploadSettings.chunkedEnablePlain	קבצים גדולים נשלחים בחלקים. שימושי מאחורי פרוקסי שמגביל את גודל הקבצים.
+ffmpegSettings.serverPathHelp	הזינו את הנתיבים כפי שהשרת רואה אותם, החל מה־/ הראשון. אם השרת פועל ב־Docker, התוכנה חייבת להימצא גם בתוך הקונטיינר.
+searchIndexSettings.purpose	חיפוש בתוך מסמכים ובחירת תיקיות לדילוג.
+folderSizeSettings.purpose	הצגת גודל התיקיות ובחירת תיקיות לדילוג.
+activityLog.clearButton	ריקון
+trashSettings.keepDeletedFor	שמירת פריטים שנמחקו למשך
+trashSettings.tiersPlain	לאחר מכן נשארת גרסה אחת לכל שבוע. בעריכת קובץ Office נשמרת גרסה בסיום, ועוד גרסאות במהלך העריכה בקצב שהוגדר למעלה. גרסאות שבחרתם לשמור לעולם אינן נמחקות.
+settings.sectionSorting	מיון
+login.helpShort	עזרה
+login.logShort	יומן
+lock.reason	נעול על ידי ״דרישת התחברות״. התחברו שוב כדי לפתוח את הקבצים שלכם.
+browse.searchHitInText	בטקסט
+browse.searchHitInBoth	בשם ובטקסט
+browse.searchHitLine	שורה %lld
+offline.thisIPadOnly	רק ב־iPad הזה
+offline.thisMacOnly	רק ב־Mac הזה
+trash.columnDaysLeft	ימים שנותרו
+trash.deletedForGoodToday	יימחק לצמיתות היום
+trash.deletedForGoodIn#one	יימחק לצמיתות בעוד יום %lld
+trash.deletedForGoodIn#two	יימחק לצמיתות בעוד %lld ימים
+trash.deletedForGoodIn#other	יימחק לצמיתות בעוד %lld ימים
+trash.restoreItems#one	שחזור פריט %lld
+trash.restoreItems#two	שחזור %lld פריטים
+trash.restoreItems#other	שחזור %lld פריטים
+serverTools.cannotOpenFormats	אי אפשר לפתוח קובצי %@
+serverTools.purposeFfmpeg	יוצרת תמונות ממוזערות ותצוגות מקדימות של סרטונים.
+serverTools.purposeFfprobe	קוראת את האורך, הגודל והפורמט של סרטונים ומוזיקה.
+serverTools.purposeRipgrep	מחפשת מילים בתוך קבצים.
+serverTools.purposeRsync	מעתיקה ומעבירה תיקיות גדולות.
+serverTools.purposeSevenZip	פותחת ויוצרת ארכיונים.
+fileInfo.dateUnknown	תאריך לא ידוע
+dialog.keepFile	השאר את הקובץ
+versionedFiles.deleteVersions#one	מחיקת גרסה %lld
+versionedFiles.deleteVersions#two	מחיקת %lld גרסאות
+versionedFiles.deleteVersions#other	מחיקת %lld גרסאות
+emptyGuide.sessionExpiredTitle	תוקף הסשן שלכם פג
+trash.deleteForbidden	אין לכם יותר גישה לתיקייה שלו.

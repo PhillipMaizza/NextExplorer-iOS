@@ -28,9 +28,7 @@ import SwiftUI
 /// `ShareUploadView`, which hands the files to the background uploader.
 final class ShareViewController: PlatformViewController {
     private var store: StoreOf<ShareUploadFeature>?
-    #if os(macOS)
-        private var sizeObservation: NSKeyValueObservation?
-    #endif
+    private var sizeObservation: NSKeyValueObservation?
 
     #if os(macOS)
         override func loadView() {
@@ -38,6 +36,22 @@ final class ShareViewController: PlatformViewController {
             preferredContentSize = Metrics.initialSize
         }
     #endif
+
+    private var shouldFollowContentHeight: Bool {
+        #if os(macOS)
+            true
+        #else
+            traitCollection.userInterfaceIdiom != .phone
+        #endif
+    }
+
+    private static func sheetSize(for content: CGSize) -> CGSize {
+        #if os(macOS)
+            content
+        #else
+            CGSize(width: .dialogWidthLarge, height: content.height)
+        #endif
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -52,13 +66,13 @@ final class ShareViewController: PlatformViewController {
         }
         self.store = store
         let host = PlatformHostingController(rootView: ShareUploadView(store: store))
-        #if os(macOS)
+        if shouldFollowContentHeight {
             host.sizingOptions = [.preferredContentSize]
             sizeObservation = host.observe(\.preferredContentSize, options: [.new]) { [weak self] _, change in
                 guard let controller = self, let size = change.newValue, size.width > 0, size.height > 0 else { return }
-                Task { @MainActor in controller.preferredContentSize = size }
+                Task { @MainActor in controller.preferredContentSize = Self.sheetSize(for: size) }
             }
-        #endif
+        }
         addChild(host)
         host.view.translatesAutoresizingMaskIntoConstraints = false
         view.addSubview(host.view)

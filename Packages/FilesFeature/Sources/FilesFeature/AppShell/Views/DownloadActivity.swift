@@ -45,7 +45,7 @@
 
         var fileName: String? {
             if store.downloadQueue.isActive {
-                return store.downloadQueue.currentJob?.fileName
+                return store.downloadQueue.barDetail(locale: locale)
             }
             return store.offlineProgress.currentName.isEmpty ? nil : store.offlineProgress.currentName
         }
@@ -150,8 +150,13 @@
             return TransferQueue.downloads.finishedToast(failureTitle, clear: clear, retry: retry)
         }
 
+        private var isShownInStorage: Bool {
+            !store.downloadQueue.isActive && store.selectedTab == .settings
+                && store.settings.categoryPath.last == .storage
+        }
+
         func notification() -> DSToastMessage? {
-            guard isActive, store.transfers.transferSheet != .downloads else { return nil }
+            guard isActive, store.transfers.transferSheet != .downloads, !isShownInStorage else { return nil }
             return .transfer(
                 title,
                 id: TransferQueue.downloads.rawValue,

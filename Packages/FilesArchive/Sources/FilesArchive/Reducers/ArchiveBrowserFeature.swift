@@ -20,6 +20,8 @@ public struct ArchiveBrowserFeature {
         var phase: DataPhase = .idle
         var entry: OpenedEntry?
         var thumbnails: [String: ArchiveThumbnail] = [:]
+        var sortOption = SortOption.name
+        var sortDirection = SortDirection.ascending
 
         public init(archive: FileItem, serverURL: URL, localFileURL: URL? = nil) {
             self.archive = archive
@@ -33,14 +35,6 @@ public struct ArchiveBrowserFeature {
 
         var entries: [ArchiveListingEntry] {
             levels[inside] ?? []
-        }
-
-        var files: [ArchiveListingEntry] {
-            entries.filter { !$0.isDirectory }
-        }
-
-        var openedIndex: Int? {
-            entry.flatMap { opened in files.firstIndex { $0.path == opened.path } }
         }
 
         var crumbs: [String] {
@@ -90,6 +84,7 @@ public struct ArchiveBrowserFeature {
         case folderOpened(String)
         case crumbButtonTapped(Int)
         case backButtonTapped
+        case sortColumnTapped(SortOption)
         case fileOpened(ArchiveListingEntry)
         case stepped(Int)
         case entryResponse(path: String, Result<URL, Failure>)
@@ -156,6 +151,11 @@ public struct ArchiveBrowserFeature {
                 state.entry = nil
                 state.path = Array(state.path.prefix(index))
                 return .merge(.cancel(id: CancelID.entry), loadLevel(&state))
+
+            case let .sortColumnTapped(option):
+                state.sortDirection = state.sortDirection.afterTapping(option, current: state.sortOption)
+                state.sortOption = option
+                return .none
 
             case .backButtonTapped:
                 if state.entry != nil {

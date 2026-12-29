@@ -8,7 +8,7 @@ extension BrowseFeature.State {
         #if os(macOS)
             isSearching || directoryPath.isEmpty ? nil : FolderContentSummary.text(for: filteredItems)
         #else
-            Device.isPhone && directoryPath.isEmpty ? accountCaption : nil
+            directoryPath.isEmpty ? accountCaption : nil
         #endif
     }
 

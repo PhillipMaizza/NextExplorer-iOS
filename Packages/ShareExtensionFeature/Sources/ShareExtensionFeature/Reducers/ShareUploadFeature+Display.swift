@@ -43,7 +43,7 @@ extension ShareUploadFeature.State {
     }
 
     var destinationLabel: String {
-        destination.isEmpty ? L10n.ShareUpload.folderChoose : destination
+        destination.isEmpty ? L10n.ShareUpload.folderChoose : PathTrail.text(destination)
     }
 
     var destinationStyle: Typography.TextStyle {

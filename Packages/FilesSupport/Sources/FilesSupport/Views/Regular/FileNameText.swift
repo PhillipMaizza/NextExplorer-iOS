@@ -18,7 +18,7 @@ public struct FileNameText: View {
     public var body: some View {
         Text(displayFileName(name, isDirectory: isDirectory, showExtension: shouldShowFilenameExtensions))
             .fontWeight(prominence == .increased ? .semibold : .regular)
-            .lineLimit(1)
+            .lineLimit(BrowseTableMetrics.nameLineLimit)
             .truncationMode(.middle)
     }
 }

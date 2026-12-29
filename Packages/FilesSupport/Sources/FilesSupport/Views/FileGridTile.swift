@@ -12,6 +12,7 @@ private enum Constants {
     static let selectionSize: CGFloat = .size24
     static let selectionRingWidth: CGFloat = .borderWidthStrong
     static let openingDimOpacity: Double = .opacityDim
+    static let emptyCircleOpacity = 0.85
     static let fullOpacity: Double = 1
     static let previewWidth: CGFloat = 120
     #if os(macOS)
@@ -86,8 +87,18 @@ struct FileGridTile<Picture: View>: View {
                     if selection != .off {
                         DSSelectionIndicator(isSelected: selection.isHighlighted, size: Constants.selectionSize)
                             .background {
-                                if !isRegularLayout {
-                                    Circle().fill(Color.backgroundPrimary)
+                                Circle().fill(
+                                    isRegularLayout
+                                        ? Color.white.opacity(Constants.emptyCircleOpacity)
+                                        : Color.backgroundPrimary
+                                )
+                            }
+                            .overlay {
+                                if isRegularLayout, !selection.isHighlighted {
+                                    Circle().strokeBorder(
+                                        Color.black.opacity(.opacityHalf),
+                                        lineWidth: .borderWidthFocused
+                                    )
                                 }
                             }
                     }

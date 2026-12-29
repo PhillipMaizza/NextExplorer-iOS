@@ -133,13 +133,9 @@ browse.readyToPaste	可以貼上
 browse.readyToMove	可以移動
 browse.actionPasteIntoFolder	貼到資料夾
 browse.actionClearClipboard	清除剪貼板
-browse.clipboardCopiedOne	已拷貝 %@
-browse.clipboardCopiedMany	已拷貝 %lld 個項目
 browse.progressMoving	正在移動…
 browse.progressCopying	正在拷貝…
 browse.progressDeleting	正在刪除…
-browse.transferMoved#other	已移動 %lld 個項目
-browse.transferCopied#other	已拷貝 %lld 個項目
 browse.transferMovedWithSkipped#other	已移動 %1$lld 個項目，略過 %2$lld 個
 browse.transferCopiedWithSkipped#other	已拷貝 %1$lld 個項目，略過 %2$lld 個
 browse.transferConflictTitle	取代項目？
@@ -343,7 +339,6 @@ createShare.permissionUpload	上傳檔案和資料夾
 createShare.versionsVisible	顯示檔案版本
 createShare.versionsVisibleHint	使用此共用的人可以看到其檔案的先前版本，若有編輯權限還可以還原。
 createShare.versionsDownload	下載版本
-createShare.passwordAnyoneOnly	僅適用於「任何擁有連結的人」。你選擇的人改為登入存取。
 editShare.title	編輯共享連結
 editShare.save	儲存更改
 editShare.passwordKeepHint	留空以保留目前密碼
@@ -659,7 +654,6 @@ changePassword.fieldConfirmPasswordLabel	確認新密碼
 changePassword.fieldConfirmPassword	重新輸入新密碼
 changePassword.fieldNewPasswordPrompt	至少 %lld 個字元
 changePassword.submitButton	更新密碼
-changePassword.success	您的密碼已更新。
 changePassword.errorMinLength	請至少使用 %lld 個字元。
 changePassword.errorMismatch	密碼不相符。
 login.portHint	請加入連接埠，例如 :3000。許多家用伺服器不使用標準連接埠。
@@ -675,14 +669,11 @@ login.errorRateLimited	嘗試次數過多。請等待幾分鐘後重試。
 login.errorServer	伺服器遇到問題（錯誤 %lld）。請稍後重試。
 browse.nameErrorReserved	伺服器正在使用該名稱。請選擇其他名稱。
 browse.nameErrorSeparators	名稱不能包含 / 或 \。
-browse.searchMatchLineLabel	第 %lld 行
 browse.searchTooShort	至少輸入 %lld 個字元以搜尋子資料夾。
 browse.searchStoppedEarly	搜尋已達到時間限制而停止。以下是目前找到的結果。
 browse.searchFirstOnly	正在顯示前 %lld 個結果。
 browse.searchShowMore	顯示更多
 browse.searchMatchedByName	名稱
-browse.searchMatchedByContent	內容
-browse.searchMatchedByBoth	名稱和內容
 browse.searchInFolder	位於 %@
 browse.searchLineSnippet	第 %1$lld 行：「%2$@」
 createShare.errorPasswordRequired	請輸入密碼或關閉密碼保護。
@@ -841,14 +832,12 @@ macSettings.username	使用者名稱
 macSettings.email	電子郵件
 macSettings.role	角色
 macSettings.roleAdmin	管理員
-macSettings.roleUser	使用者
 macSettings.status	狀態
 macSettings.statusSignedIn	已登入
 macSettings.cache	快取
 macSettings.cachedFiles	快取的檔案
 macSettings.support	幫助與支援
 macSettings.permission	權限
-macSettings.icon	圖示
 menu.go	前往
 menu.showAll	顯示全部
 uploads.notifyDone	上傳完成
@@ -1158,8 +1147,6 @@ trashSettings.unavailableReplaced	已被另一顆磁碟取代
 trashSettings.unavailableUnreadable	無法讀取
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	無上限
-trashSettings.zoneItems	項目：%1$lld · %2$@
-trashSettings.zoneVersions	版本：%1$lld · %2$@
 trashSettings.lastPass	上次維護： %@
 trashSettings.lastPassPurged	%1$@ · 已清除：%2$lld
 trashSettings.never	尚未進行
@@ -1198,9 +1185,6 @@ versionedFiles.sortPath	路徑
 versionedFiles.none	沒有檔案存在舊版本。
 versionedFiles.unavailable	檔案版本僅限管理員使用。
 versionedFiles.zoneUnknown	未知的卷宗
-versionedFiles.zoneKindPersonal	%@ 的個人資料夾
-versionedFiles.zoneKindUserVolume	指派的卷宗 %@
-versionedFiles.rowSummary	版本：%1$lld · %2$@
 versionedFiles.versionUnavailable	無法使用
 versionedFiles.versionBy	作者：%@
 versionedFiles.deleteSelectedNone	刪除所選
@@ -1397,7 +1381,6 @@ trash.unavailable	磁碟區無法使用
 trash.removedToday	今天刪除
 trash.timeLeft	剩餘 %@
 trash.lastDay	最後一天
-trash.removedIn#other	%lld 天後刪除
 trash.locationPersonal	個人資料夾
 trash.locationUnknown	未知
 trash.deletedByYou	你
@@ -1805,3 +1788,40 @@ settings.signOutNamedTitle	要登出 %@ 嗎？
 settings.maxUploadSize	上傳大小上限
 settings.maxUploadSizeHelp	以單一檔案計算，單位為 MB。0 表示不限制。
 uploads.overLimit	檔案超過你設定的上傳大小上限。
+browse.clipboardReadyOne	%@ 可以貼上了
+browse.clipboardReadyMany#other	%lld 個項目可以貼上了
+browse.transferMovedTo#other	已將 %1$lld 個項目移動到 %2$@
+browse.transferCopiedTo#other	已將 %1$lld 個項目拷貝到 %2$@
+shared.statOpened	開啟時間
+createShare.passwordNeedsLink	僅適用於任何人都能開啟的連結
+uploadSettings.chunkedEnablePlain	大型檔案會分段傳送。如果代理伺服器限制了檔案大小，此選項很有用。
+ffmpegSettings.serverPathHelp	請依伺服器看到的樣子輸入路徑，從第一個 / 開始。如果伺服器在 Docker 中執行，該程式也必須位於容器內。
+searchIndexSettings.purpose	在文件內容中搜尋，並選擇要略過的檔案夾。
+folderSizeSettings.purpose	顯示檔案夾的大小，並選擇要略過的檔案夾。
+activityLog.clearButton	清空
+trashSettings.keepDeletedFor	已刪除項目的保留時間
+trashSettings.tiersPlain	之後每週保留一個版本。編輯 Office 檔案時，完成後會儲存一個版本，期間也會依上方設定的間隔儲存更多版本。你選擇保留的版本永遠不會被移除。
+settings.sectionSorting	排序
+login.helpShort	輔助說明
+login.logShort	記錄
+lock.reason	已被「要求登入」鎖定。請重新登入以開啟你的檔案。
+browse.searchHitInText	在文字中
+browse.searchHitInBoth	在名稱和文字中
+browse.searchHitLine	第 %lld 行
+offline.thisIPadOnly	僅限這部 iPad
+offline.thisMacOnly	僅限這部 Mac
+trash.columnDaysLeft	剩餘天數
+trash.deletedForGoodToday	今天永久刪除
+trash.deletedForGoodIn#other	%lld 天後永久刪除
+trash.restoreItems#other	還原 %lld 個項目
+serverTools.cannotOpenFormats	無法開啟 %@ 檔案
+serverTools.purposeFfmpeg	製作影片的縮圖和預覽。
+serverTools.purposeFfprobe	讀取影片和音樂的長度、大小和格式。
+serverTools.purposeRipgrep	在檔案內搜尋字詞。
+serverTools.purposeRsync	拷貝和移動大型檔案夾。
+serverTools.purposeSevenZip	打開和製作封存檔。
+fileInfo.dateUnknown	日期不明
+dialog.keepFile	保留此檔案
+versionedFiles.deleteVersions#other	刪除 %lld 個版本
+emptyGuide.sessionExpiredTitle	您的工作階段已過期
+trash.deleteForbidden	你已無法取用其檔案夾。

@@ -29,24 +29,50 @@ struct RegularAdminPane<Content: View>: View {
     }
 
     var body: some View {
+        Group {
+            if let failureMessage, phase == .failed {
+                RegularSettingsFailedCard(message: failureMessage, onRetry: onAppear)
+            } else {
+                page
+            }
+        }
+        .onAppear(perform: onAppear)
+    }
+
+    private var page: some View {
         FormPage {
             Group {
                 switch phase {
                 case .unavailable:
                     DSNote(unavailableMessage, kind: .info)
-                case .failed:
-                    DSNote(failureMessage ?? "", kind: .error, actionTitle: L10n.Common.retry, action: onAppear)
                 case .loading:
                     VStack(alignment: .leading, spacing: .space24) {
                         content()
                     }
                     .skeletonPage()
-                case .loaded:
+                case .loaded, .failed:
                     content()
                 }
             }
         }
-        .onAppear(perform: onAppear)
+    }
+}
+
+struct RegularSettingsFailedCard: View {
+    let message: String
+    let onRetry: () -> Void
+
+    var body: some View {
+        EmptyGuide(title: L10n.Common.loadFailedTitle, isEmbedded: true) {
+            EmptyGuideTile(icon: IconKit.error, tone: .negative)
+        } detail: {
+            GuideBody(message)
+        } actions: {
+            GuideButton(L10n.Common.retry, action: onRetry)
+        }
+        .frame(maxWidth: .dialogWidthMedium)
+        .padding(.space24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 

@@ -111,14 +111,13 @@ struct RegularStorageSettingsTab: View {
             FormRow {
                 FormRowTitle(title: L10n.MacSettings.cachedFiles, subtitle: cacheFootnote)
             } control: {
-                sizeValue(store.storage.cacheSize)
-            }
-            FormRow {
-                Spacer(minLength: .zero)
-            } control: {
-                Button(L10n.Settings.rowClearCache) { store.send(.storage(.clearCacheButtonTapped)) }
-                    .buttonStyle(.ds(.secondary, size: .small))
-                    .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
+                HStack(spacing: .space12) {
+                    sizeValue(store.storage.cacheSize)
+                    Button(L10n.Settings.rowClearCache) { store.send(.storage(.clearCacheButtonTapped)) }
+                        .buttonStyle(.ds(.secondary, size: .small))
+                        .disabled(store.storage.clearCachePhase.isRunning || store.storage.cacheSize == 0)
+                }
+                .fixedSize()
             }
         }
     }
@@ -128,23 +127,22 @@ struct RegularStorageSettingsTab: View {
             FormRow {
                 FormRowTitle(title: L10n.Offline.manageTitle, subtitle: L10n.Offline.footnote)
             } control: {
-                sizeValue(store.offline.offlineSize)
-            }
-            if !progress.isActive {
-                FormRow {
-                    if progress.phase == .waitingForNetwork {
-                        OfflineWaitingNote(
-                            onResync: store.offline.offlineSize > 0
-                                ? { store.send(.offline(.resyncOfflineButtonTapped)) }
-                                : nil
-                        )
-                    } else {
-                        Spacer(minLength: .zero)
+                HStack(spacing: .space12) {
+                    sizeValue(store.offline.offlineSize)
+                    if !progress.isActive {
+                        Button(L10n.Offline.settingsRow) { store.send(.offline(.offlineDownloadButtonTapped)) }
+                            .buttonStyle(.ds(.secondary, size: .small))
                     }
-                } control: {
-                    Button(L10n.Offline.settingsRow) { store.send(.offline(.offlineDownloadButtonTapped)) }
-                        .buttonStyle(.ds(.secondary, size: .small))
                 }
+                .fixedSize()
+            }
+            if !progress.isActive, progress.phase == .waitingForNetwork {
+                OfflineWaitingNote(
+                    onResync: store.offline.offlineSize > 0
+                        ? { store.send(.offline(.resyncOfflineButtonTapped)) }
+                        : nil
+                )
+                .padding(.space16)
             }
             if !progress.isActive, store.offline.offlineSize > 0 {
                 Button { store.send(.offline(.offlineManageButtonTapped)) } label: {

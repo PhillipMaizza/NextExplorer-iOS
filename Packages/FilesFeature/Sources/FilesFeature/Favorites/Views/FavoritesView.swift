@@ -30,6 +30,14 @@ struct FavoritesView: FileListModeView {
     /// The one screen state, derived from the store: skeleton until the first response lands
     /// (`store.phase`), then error / empty / no results / the list. `phase.errorMessage` is
     /// non nil only on a first load failure with nothing to show, so it needs no empty guard.
+    private var headerSubtitle: String? {
+        let total = store.displayedFavorites.count
+        guard total > 0 else { return nil }
+        return isRegularLayout && store.isSelecting
+            ? SelectionTitle.subtitle(count: store.selectedFavoriteIDs.count, of: total)
+            : L10n.Shared.itemCount(total)
+    }
+
     var listPhase: ListPhase {
         // The favorites list's own error / loading / empty precedence comes first (same shape as
         // every tab). Only once that resolves to `.content` while a query is active does the
@@ -65,7 +73,7 @@ struct FavoritesView: FileListModeView {
             loadPhase: overlayLoadPhase,
             emptyIcon: IconKit.star,
             emptyMessage: L10n.Favorites.emptyList,
-            noResultsMessage: store.noResultsMessage,
+            noResultsMessage: isRegularLayout ? store.regularNoResultsMessage : store.noResultsMessage,
             pullOffset: pullOffset,
             guide: .favorites,
             failureDetails: store.failureDetails,
@@ -132,10 +140,7 @@ struct FavoritesView: FileListModeView {
             PinnedTitleSearchHeader(
                 title: L10n.Favorites.navigationTitle,
                 selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedFavoriteIDs.count) : nil,
-                subtitle: store.displayedFavorites.isEmpty
-                    ? nil
-                    : L10n.Shared
-                        .itemCount(store.displayedFavorites.count),
+                subtitle: headerSubtitle,
                 searchText: $store.search.searchQuery.sending(\.search.searchQueryChanged),
                 shouldShowSearchField: loadingStage.showsSearch(
                     listPhase.showsSearch,
@@ -157,6 +162,7 @@ struct FavoritesView: FileListModeView {
                             onToggle: { store.send(.search(.searchCategoryToggled($0)), animation: DSMotion.listDiff) },
                             onSelectAll: { store.send(.search(.searchFilterCleared), animation: DSMotion.listDiff) }
                         )
+                        .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
                         .padding(.bottom, isRegularLayout ? .space12 : .zero)
                     }
                     if isRegularLayout, store.isTooShortHintOverResults {

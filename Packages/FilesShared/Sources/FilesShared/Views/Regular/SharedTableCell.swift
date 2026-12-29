@@ -49,7 +49,6 @@ struct SharedTableCell: View {
         case .downloads:
             secondaryText(row.downloadCount.formatted())
                 .monospacedDigit()
-                .frame(maxWidth: .infinity, alignment: .trailing)
         case .received:
             secondaryText(dateFormat.string(from: row.createdAt))
         }
@@ -58,7 +57,7 @@ struct SharedTableCell: View {
     private func secondaryText(_ text: String) -> some View {
         Text(text)
             .lineLimit(1)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(.tableDetail)
     }
 }
 

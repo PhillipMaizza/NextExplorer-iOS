@@ -42,12 +42,11 @@ public enum LoginPresentation {
 
 enum LoginDialogMetrics {
     #if os(macOS)
-        static let width: CGFloat = 440
+        static let width: CGFloat = .dialogWidthMedium
     #else
-        static let width: CGFloat = 560
+        static let width: CGFloat = .dialogWidthLarge
     #endif
     static let padding: CGFloat = .space24
-    static let schemeMenuWidth: CGFloat = 340
 }
 
 extension View {

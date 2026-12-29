@@ -75,6 +75,16 @@ struct OfflineTabView: FileListModeView {
         }
     }
 
+    private var headerSubtitle: String? {
+        if isTable, !listPhase.showsChrome {
+            nil
+        } else if isTable, store.isSelecting {
+            SelectionTitle.subtitle(count: store.selectedCount, of: store.displayedDownloads.count)
+        } else {
+            L10n.Offline.footnote
+        }
+    }
+
     var body: some View {
         NavigationStack(path: $store.scope(state: \.stack.path, action: \.stack.path)) {
             Group {
@@ -102,7 +112,7 @@ struct OfflineTabView: FileListModeView {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
                     selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedCount) : nil,
-                    subtitle: isTable && !listPhase.showsChrome ? nil : L10n.Offline.footnote,
+                    subtitle: headerSubtitle,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
                     shouldShowSearchField: loadingStage.showsSearch(
                         listPhase.showsSearch,

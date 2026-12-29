@@ -7,7 +7,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let pathFieldWidth: CGFloat = 340
     static let modeRowHeight: CGFloat = .size64
 }
 
@@ -28,10 +27,15 @@ public struct RegularUploadSettingsPane: View {
         ) {
             FormGroup {
                 RegularSwitchRow(
-                    L10n.UploadSettings.chunkedEnable,
-                    help: L10n.UploadSettings.chunkedEnableHelp,
+                    title: L10n.UploadSettings.chunkedEnable,
                     isOn: $store.form.draft.isChunkedEnabled.sending(\.chunkedChanged)
-                )
+                ) {
+                    VStack(alignment: .leading, spacing: .space2) {
+                        InfoLabel(L10n.UploadSettings.chunkedEnable, info: L10n.UploadSettings.chunkedEnableHelp)
+                        Text(L10n.UploadSettings.chunkedEnablePlain)
+                            .type(.body3(.regular), style: .secondary)
+                    }
+                }
                 FormRow {
                     FormRowTitle(
                         title: L10n.UploadSettings.chunkSize,
@@ -55,9 +59,6 @@ public struct RegularUploadSettingsPane: View {
                     isOn: $store.form.draft.isChunkedAutoFallback.sending(\.autoFallbackChanged)
                 )
             }
-            if let error = store.form.errorMessage {
-                DSNote(error, kind: .error)
-            }
         }
         .disabled(store.form.isSaving)
     }
@@ -79,36 +80,35 @@ public struct RegularFFmpegSettingsPane: View {
             onAppear: { store.send(.onAppear) }
         ) {
             VStack(alignment: .leading, spacing: .space8) {
-                FormGroup {
-                    pathRow(
-                        L10n.FfmpegSettings.ffmpegPath,
+                VStack(alignment: .leading, spacing: .space24) {
+                    pathCard(
+                        ServerProgram.ffmpeg.title,
                         L10n.FfmpegSettings.ffmpegPlaceholder,
                         $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
                     )
-                    pathRow(
-                        L10n.FfmpegSettings.ffprobePath,
+                    pathCard(
+                        ServerProgram.ffprobe.title,
                         L10n.FfmpegSettings.ffprobePlaceholder,
                         $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
                     )
                 }
-                FormFootnote(L10n.FfmpegSettings.containerPathHelp, L10n.FfmpegSettings.defaultHelp)
+                FormFootnote(L10n.FfmpegSettings.serverPathHelp, L10n.FfmpegSettings.defaultHelp)
             }
             if !store.isValid {
                 DSNote(L10n.FfmpegSettings.invalid, kind: .error)
-            }
-            if let error = store.form.errorMessage {
-                DSNote(error, kind: .error)
             }
         }
         .disabled(store.form.isSaving)
     }
 
-    private func pathRow(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
-        FormRow(title) {
-            DSTextField(title, text: text, prompt: placeholder)
-                .autocorrectionDisabled()
-                .monospaced()
-                .frame(width: Metrics.pathFieldWidth)
+    private func pathCard(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
+        FormGroup(title) {
+            DialogField(L10n.FfmpegSettings.ffmpegPath) {
+                DSTextField(title, text: text, prompt: placeholder)
+                    .autocorrectionDisabled()
+                    .monospaced()
+            }
+            .padding(.space16)
         }
     }
 }
@@ -156,7 +156,7 @@ public struct RegularSearchIndexSettingsPane: View {
                 onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
-            if let error = store.newPathError ?? store.errorMessage {
+            if let error = store.newPathError {
                 DSNote(error, kind: .error)
             }
         }
@@ -230,7 +230,7 @@ public struct RegularFolderSizeSettingsPane: View {
                 onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
-            if let error = store.newPathError ?? store.errorMessage {
+            if let error = store.newPathError {
                 DSNote(error, kind: .error)
             }
         }

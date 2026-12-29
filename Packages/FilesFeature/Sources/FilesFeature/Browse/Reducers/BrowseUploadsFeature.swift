@@ -123,7 +123,7 @@ public struct BrowseUploadsFeature {
     ) -> Effect<Action> {
         state.uploadReview = UploadReviewFeature.State(
             serverURL: state.serverURL,
-            startingDestination: folder.flatMap { $0.isEmpty ? nil : $0 } ?? state.directoryPath
+            startingDestination: folder ?? state.directoryPath
         )
         return .send(.uploadReview(.presented(.stage(source))))
     }

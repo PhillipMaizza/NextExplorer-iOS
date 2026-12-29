@@ -252,7 +252,8 @@ struct TrashFeatureTests {
             $0.restore.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
             $0.restore.destinationPicker = DestinationPickerFeature.State(
                 serverURL: TestHost.serverURL,
-                restoringFrom: ""
+                restoringFrom: "",
+                items: [FileItem(trashed: notes.name, isDirectory: false)]
             )
         }
         let confirmed = DestinationPickerFeature.Action.delegate(.confirmed(destination: TestPath.filesRestored))

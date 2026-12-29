@@ -194,7 +194,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.phase = .loading
         }
         await store.receive(\.favoritesResponse.failure) {
-            $0.phase = .failed(FilesClientError.sessionExpired.userMessage)
+            $0.phase = .failed(FilesClientError.sessionExpired.userMessage, reason: .sessionExpired)
         }
     }
 

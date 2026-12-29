@@ -37,12 +37,12 @@ extension ServerCapability {
         }
     }
 
+    var program: ServerProgram? {
+        ServerProgram(rawValue: name)
+    }
+
     var displayName: String {
-        switch name {
-        case "ffmpeg": "FFmpeg"
-        case "ffprobe": "FFprobe"
-        default: name
-        }
+        program?.title ?? name
     }
 
     var statusTitle: String {

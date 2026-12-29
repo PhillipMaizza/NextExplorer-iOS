@@ -33,11 +33,11 @@ extension DestinationPickerFeature.State {
     }
 
     var showsSidebar: Bool {
-        !purpose.isPickingFile
+        !purpose.isPickingFile && purpose != .serverFolder
     }
 
     var showsNewFolderButton: Bool {
-        !purpose.isPickingFile
+        !purpose.isPickingFile && purpose != .serverFolder
     }
 
     var noSearchMatchesMessage: String {
@@ -58,8 +58,8 @@ extension DestinationPickerFeature.State {
 
     var showsItems: Bool {
         switch purpose {
-        case .move, .copy, .upload: !items.isEmpty
-        case .restore, .replaceFile, .launchFolder, .accessRule: false
+        case .move, .copy, .upload, .restore: !items.isEmpty
+        case .replaceFile, .launchFolder, .accessRule, .serverFolder: false
         }
     }
 

@@ -138,14 +138,8 @@ browse.readyToPaste	Beillesztésre kész
 browse.readyToMove	Áthelyezésre kész
 browse.actionPasteIntoFolder	Beillesztés a mappába
 browse.actionClearClipboard	Vágólap ürítése
-browse.clipboardCopiedOne	%@ másolva
-browse.clipboardCopiedMany	%lld elem másolva
 browse.progressMoving	Áthelyezés…
 browse.progressCopying	Másolás…
-browse.transferMoved#one	%lld elem áthelyezve
-browse.transferMoved#other	%lld elem áthelyezve
-browse.transferCopied#one	%lld elem másolva
-browse.transferCopied#other	%lld elem másolva
 browse.transferMovedWithSkipped#one	%1$lld elem áthelyezve, %2$lld kihagyva
 browse.transferMovedWithSkipped#other	%1$lld elem áthelyezve, %2$lld kihagyva
 browse.transferCopiedWithSkipped#one	%1$lld elem másolva, %2$lld kihagyva
@@ -366,7 +360,6 @@ createShare.permissionUpload	Fájlok és mappák feltöltése
 createShare.versionsVisible	Fájlverziók megjelenítése
 createShare.versionsVisibleHint	A megosztás használói látják a fájlok korábbi verzióit, és visszaállíthatják őket, ha szerkeszthetnek.
 createShare.versionsDownload	Verziók letöltése
-createShare.passwordAnyoneOnly	Csak a „Bárki, aki rendelkezik a hivatkozással” esetén. A kiválasztott személyek inkább bejelentkeznek.
 editShare.title	Megosztási hivatkozás szerkesztése
 editShare.save	Módosítások mentése
 editShare.passwordKeepHint	Hagyja üresen a jelenlegi jelszó megtartásához
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	Másik lemez van a helyén
 trashSettings.unavailableUnreadable	Nem olvasható
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	nincs korlát
-trashSettings.zoneItems	Elemek: %1$lld · %2$@
-trashSettings.zoneVersions	Verziók: %1$lld · %2$@
 trashSettings.lastPass	Utolsó karbantartás: %@
 trashSettings.lastPassPurged	%1$@ · eltávolítva: %2$lld
 trashSettings.never	még nem
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Elérési út
 versionedFiles.none	Egyik fájlnak sincs korábbi verziója.
 versionedFiles.unavailable	A fájlverziók csak rendszergazdák számára érhetők el.
 versionedFiles.zoneUnknown	Ismeretlen kötet
-versionedFiles.zoneKindPersonal	%@ személyes mappája
-versionedFiles.zoneKindUserVolume	Hozzárendelt kötet: %@
-versionedFiles.rowSummary	Verziók: %1$lld · %2$@
 versionedFiles.versionUnavailable	Nem érhető el
 versionedFiles.versionBy	Készítette: %@
 versionedFiles.deleteSelectedNone	Kijelöltek törlése
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Új jelszó megerősítése
 changePassword.fieldConfirmPassword	Adja meg újra az új jelszót
 changePassword.fieldNewPasswordPrompt	Legalább %lld karakter
 changePassword.submitButton	Jelszó frissítése
-changePassword.success	A jelszava frissítve lett.
 changePassword.addNavigationTitle	Jelszó hozzáadása
 changePassword.addIntro	Ez a fiók egyszeri bejelentkezéssel jelentkezik be, és még nincs jelszava. Adjon hozzá egyet, hogy e-mail-címével vagy felhasználónevével is be tudjon jelentkezni.
 changePassword.addSubmitButton	Jelszó hozzáadása
@@ -1032,14 +1019,11 @@ login.diagnosticsTitle	Bejelentkezési napló
 login.diagnosticsIntro	Ez a napló azt mutatja, mit válaszolt a kiszolgáló az egyes lépéseknél, hogy kiderüljön, miért nem sikerül a bejelentkezés. Soha nem tartalmazza a jelszavát, a beírt címet vagy a felhasználónevét. Küldje el a kiszolgáló rendszergazdájának vagy a fejlesztőnek.
 browse.nameErrorReserved	Ezt a nevet a kiszolgáló használja. Válasszon másikat.
 browse.nameErrorSeparators	A név nem tartalmazhat / vagy \ jelet.
-browse.searchMatchLineLabel	%lld. sor
 browse.searchTooShort	Írjon be legalább %lld karaktert az almappákban való kereséshez.
 browse.searchStoppedEarly	A keresés elérte az időkorlátját. Ezek az eddig talált eredmények.
 browse.searchFirstOnly	Az első %lld találat látható.
 browse.searchShowMore	Továbbiak megjelenítése
 browse.searchMatchedByName	Név
-browse.searchMatchedByContent	Tartalom
-browse.searchMatchedByBoth	Név és tartalom
 browse.searchInFolder	Hely: %@
 browse.searchLineSnippet	%1$lld. sor: „%2$@”
 createShare.errorPasswordRequired	Adjon meg jelszót, vagy kapcsolja ki a jelszavas védelmet.
@@ -1153,14 +1137,12 @@ macSettings.username	Felhasználónév
 macSettings.email	E-mail
 macSettings.role	Szerepkör
 macSettings.roleAdmin	Rendszergazda
-macSettings.roleUser	Felhasználó
 macSettings.status	Állapot
 macSettings.statusSignedIn	Bejelentkezve
 macSettings.cache	Gyorsítótár
 macSettings.cachedFiles	Gyorsítótárazott fájlok
 macSettings.support	Súgó és támogatás
 macSettings.permission	Engedély
-macSettings.icon	Ikon
 menu.go	Ugrás
 menu.showAll	Összes megjelenítése
 uploads.notifyDone	A feltöltések befejeződtek
@@ -1419,8 +1401,6 @@ trash.unavailable	A kötet nem érhető el
 trash.removedToday	Ma törlődik
 trash.timeLeft	Még %@
 trash.lastDay	Utolsó nap
-trash.removedIn#one	%lld nap múlva törlődik
-trash.removedIn#other	%lld nap múlva törlődik
 trash.locationPersonal	Személyes mappa
 trash.locationUnknown	Ismeretlen hely
 trash.deletedByYou	Te
@@ -1850,3 +1830,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Maximális feltöltési méret
 settings.maxUploadSizeHelp	Fájlonként, MB-ban. A 0 azt jelenti, hogy nincs korlát.
 uploads.overLimit	Nagyobb, mint a beállított maximális feltöltési méret.
+browse.clipboardReadyOne	%@ beilleszthető
+browse.clipboardReadyMany#one	%lld elem beilleszthető
+browse.clipboardReadyMany#other	%lld elem beilleszthető
+browse.transferMovedTo#one	%1$lld elem áthelyezve ide: %2$@
+browse.transferMovedTo#other	%1$lld elem áthelyezve ide: %2$@
+browse.transferCopiedTo#one	%1$lld elem másolva ide: %2$@
+browse.transferCopiedTo#other	%1$lld elem másolva ide: %2$@
+shared.statOpened	Megnyitva
+createShare.passwordNeedsLink	Csak bárki által megnyitható linkekhez
+uploadSettings.chunkedEnablePlain	A nagy fájlok részletekben mennek át. Hasznos olyan proxy mögött, amely korlátozza a fájlméretet.
+ffmpegSettings.serverPathHelp	Az útvonalakat úgy adja meg, ahogy a kiszolgáló látja őket, az első / jeltől. Ha a kiszolgáló Dockerben fut, a programnak a konténerben is meg kell lennie.
+searchIndexSettings.purpose	Keresés a dokumentumok tartalmában, és a kihagyandó mappák kiválasztása.
+folderSizeSettings.purpose	A mappák méretének megjelenítése, és a kihagyandó mappák kiválasztása.
+activityLog.clearButton	Ürítés
+trashSettings.keepDeletedFor	Törölt elemek megőrzése
+trashSettings.tiersPlain	Ezután hetente egy verzió marad meg. Egy Office-fájl szerkesztésekor a végén mentődik egy verzió, közben pedig továbbiak a fent beállított ütemben. A megtartásra kijelölt verziók soha nem törlődnek.
+settings.sectionSorting	Rendezés
+login.helpShort	Súgó
+login.logShort	Napló
+lock.reason	A „Bejelentkezés kérése” beállítás zárolta. A fájlok megnyitásához jelentkezzen be újra.
+browse.searchHitInText	A szövegben
+browse.searchHitInBoth	A névben és a szövegben
+browse.searchHitLine	%lld. sor
+offline.thisIPadOnly	Csak ezen az iPaden
+offline.thisMacOnly	Csak ezen a Macen
+trash.columnDaysLeft	Hátralévő napok
+trash.deletedForGoodToday	Ma véglegesen törlődik
+trash.deletedForGoodIn#one	%lld nap múlva véglegesen törlődik
+trash.deletedForGoodIn#other	%lld nap múlva véglegesen törlődik
+trash.restoreItems#one	%lld elem visszaállítása
+trash.restoreItems#other	%lld elem visszaállítása
+serverTools.cannotOpenFormats	%@ fájlok nem nyithatók meg
+serverTools.purposeFfmpeg	Videók bélyegképeit és előnézeteit készíti el.
+serverTools.purposeFfprobe	Beolvassa a videók és zenék hosszát, méretét és formátumát.
+serverTools.purposeRipgrep	Szavakat keres a fájlokban.
+serverTools.purposeRsync	Nagy mappákat másol és helyez át.
+serverTools.purposeSevenZip	Archívumokat nyit meg és hoz létre.
+fileInfo.dateUnknown	Ismeretlen dátum
+dialog.keepFile	Fájl megtartása
+versionedFiles.deleteVersions#one	%lld verzió törlése
+versionedFiles.deleteVersions#other	%lld verzió törlése
+emptyGuide.sessionExpiredTitle	A munkamenet lejárt
+trash.deleteForbidden	Már nincs hozzáférése a mappájához.

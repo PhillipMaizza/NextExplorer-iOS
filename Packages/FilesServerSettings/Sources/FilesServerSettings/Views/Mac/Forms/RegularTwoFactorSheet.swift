@@ -44,7 +44,7 @@ public struct RegularTwoFactorSheet: View {
             buttons
         }
         .padding(.space24)
-        .frame(width: FormSheetMetrics.width)
+        .frame(width: .dialogWidthLarge)
         .fittedSheetHeight()
         .regularSheetSurface()
         .presentationSizing(.fitted)
@@ -58,7 +58,11 @@ public struct RegularTwoFactorSheet: View {
     private var content: some View {
         switch store.phase {
         case .loading:
-            DSSpinner(size: .small).frame(maxWidth: .infinity)
+            if let status = TwoFactorFeature.Phase.off.status {
+                statusBox(status)
+                    .redacted(reason: .placeholder)
+                    .shimmersWhenRedacted()
+            }
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:

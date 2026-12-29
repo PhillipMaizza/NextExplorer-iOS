@@ -57,6 +57,11 @@ struct SharedTableColumns: Equatable {
             }
         }
 
+        static func sorted(by sortOrder: [KeyPathComparator<SharedTableRow>]) -> Self? {
+            let keyPath = sortOrder.first?.keyPath
+            return displayOrder.first { $0.comparator(.forward).keyPath == keyPath }
+        }
+
         static func defaultSortOrder(isByMe: Bool) -> [KeyPathComparator<SharedTableRow>] {
             [isByMe ? name.comparator(.forward) : received.comparator(.reverse)]
         }
@@ -66,7 +71,7 @@ struct SharedTableColumns: Equatable {
 
     private let fit: TableColumnFit<Column>
 
-    init(width: CGFloat, isByMe: Bool) {
+    init(width: CGFloat, isByMe: Bool, sortedBy sorted: Column? = nil) {
         let byPriority: [(Column, CGFloat)] = isByMe
             ? [
                 (.expires, Metrics.dateColumnWidth),
@@ -81,7 +86,8 @@ struct SharedTableColumns: Equatable {
             width: width,
             nameWidth: Metrics.nameColumnMinWidth,
             spacing: Metrics.columnSpacing,
-            byPriority: byPriority
+            byPriority: byPriority,
+            sortedBy: sorted
         )
     }
 

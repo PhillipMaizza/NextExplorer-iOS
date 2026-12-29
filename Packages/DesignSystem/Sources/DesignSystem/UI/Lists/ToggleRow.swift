@@ -10,6 +10,7 @@ public struct DSToggleRow: View {
     private let subtitle: String?
     private let icon: Image?
     @Binding private var isOn: Bool
+    @Environment(\.isRegularLayout) private var isRegularLayout
     @Environment(\.redactionReasons) private var redactionReasons
 
     public init(
@@ -48,7 +49,7 @@ public struct DSToggleRow: View {
     private var label: some View {
         if icon == nil {
             texts
-        } else if subtitle == nil || Device.isPhone {
+        } else if subtitle == nil || !isRegularLayout {
             Label { texts } icon: { glyph }
         } else {
             HStack(alignment: .top, spacing: .space12) {

@@ -4,15 +4,9 @@ import Localization
 import SwiftUI
 
 public struct BrowseTableColumns: Equatable {
-    private enum Column {
-        case date
-        case size
-        case kind
-    }
+    private let fit: TableColumnFit<BrowseColumn>
 
-    private let fit: TableColumnFit<Column>
-
-    public init(width: CGFloat) {
+    public init(width: CGFloat, sortedBy sorted: BrowseColumn? = nil) {
         fit = TableColumnFit(
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
@@ -21,7 +15,8 @@ public struct BrowseTableColumns: Equatable {
                 (.date, BrowseTableMetrics.dateColumnWidth),
                 (.size, BrowseTableMetrics.sizeColumnWidth),
                 (.kind, BrowseTableMetrics.kindColumnWidth),
-            ]
+            ],
+            sortedBy: sorted
         )
     }
 
@@ -80,7 +75,10 @@ public enum BrowseColumn: Hashable, CaseIterable {
             case .name: .flexible(min: BrowseTableMetrics.nameColumnCompactWidth)
             case .date: .fixed(BrowseTableMetrics.dateColumnWidth)
             case .size: .fixed(BrowseTableMetrics.sizeColumnWidth)
-            case .kind: .fixed(BrowseTableMetrics.kindColumnWidth)
+            case .kind: .growing(
+                    min: BrowseTableMetrics.kindColumnWidth,
+                    max: BrowseTableMetrics.kindColumnMaxWidth
+                )
             }
         }
     #endif

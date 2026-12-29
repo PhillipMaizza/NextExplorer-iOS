@@ -15,16 +15,14 @@
         @State private var width = CGFloat.infinity
 
         var body: some View {
-            let columns = columns(width)
+            let columns = columns(RegularTableMetrics.columnsWidth(in: width))
             RegularTable(
                 items: items,
                 columns: columns.map {
                     RegularTableColumn(
                         id: $0.id,
                         title: $0.title,
-                        width: $0.isFixed
-                            ? .fixed($0.minWidth)
-                            : .flexible(min: $0.minWidth)
+                        width: $0.regularWidth
                     )
                 },
                 onOpen: { _ in }
@@ -40,7 +38,6 @@
                 EmptyView()
             }
             .measuredTableWidth($width)
-            .redacted(reason: .placeholder)
             .backgroundGradient()
             .allowsHitTesting(false)
             .accessibilityHidden(true)

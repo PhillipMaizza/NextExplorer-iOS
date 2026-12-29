@@ -62,9 +62,9 @@ struct BrowseClipboardTests {
 
         await store.send(.copyButtonTapped(landed)) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [landed], operation: .copy) }
-            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
+            $0.clipboardStagedMessage = L10n.Browse.clipboardReadyOne(TestFile.aText)
             #if os(iOS)
-                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(TestFile.aText), isInPreview: false))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardReadyOne(TestFile.aText), isInPreview: false))
             #endif
         }
     }
@@ -81,9 +81,9 @@ struct BrowseClipboardTests {
 
         await store.send(.bulkCopyButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, second], operation: .copy) }
-            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
+            $0.clipboardStagedMessage = L10n.Browse.clipboardReadyMany(2)
             #if os(iOS)
-                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedMany(2), isInPreview: false))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardReadyMany(2), isInPreview: false))
             #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []
@@ -101,9 +101,9 @@ struct BrowseClipboardTests {
 
         await store.send(.bulkCopyButtonTapped) {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [only], operation: .copy) }
-            $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(only.name)
+            $0.clipboardStagedMessage = L10n.Browse.clipboardReadyOne(only.name)
             #if os(iOS)
-                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(only.name), isInPreview: false))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardReadyOne(only.name), isInPreview: false))
             #endif
             $0.isSelecting = false
             $0.selectedItemIDs = []
@@ -136,7 +136,8 @@ struct BrowseClipboardTests {
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [landed], message: L10n.Browse.transferCopied(1), clearsClipboard: true
+            store, listed: [landed], message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
+            clearsClipboard: true
         )
         #expect(requests.value == ["Inbox/a.txt to Documents as copy"])
     }
@@ -164,7 +165,8 @@ struct BrowseClipboardTests {
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [landed], message: L10n.Browse.transferCopied(1), clearsClipboard: true
+            store, listed: [landed], message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
+            clearsClipboard: true
         )
     }
 
@@ -227,7 +229,8 @@ struct BrowseClipboardTests {
         }
         gate.open()
         await BrowseFixtures.receiveCopyIntoOpenFolder(
-            store, listed: [landed], message: L10n.Browse.transferCopied(1), clearsClipboard: false
+            store, listed: [landed], message: L10n.Browse.transferCopiedTo(1, SampleName.documents),
+            clearsClipboard: false
         )
     }
 

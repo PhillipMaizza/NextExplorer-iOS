@@ -37,6 +37,16 @@ public extension Color {
     #endif
 }
 
+public extension ShapeStyle where Self == AnyShapeStyle {
+    static var tableDetail: AnyShapeStyle {
+        #if os(macOS)
+            AnyShapeStyle(.secondary)
+        #else
+            AnyShapeStyle(Color.secondaryDS)
+        #endif
+    }
+}
+
 public extension ColorScheme {
     var cardFill: Color {
         self == .light ? .regularChromeButton : .backgroundSecondary

@@ -133,13 +133,9 @@ browse.readyToPaste	ペーストできます
 browse.readyToMove	移動できます
 browse.actionPasteIntoFolder	フォルダにペースト
 browse.actionClearClipboard	クリップボードを消去
-browse.clipboardCopiedOne	%@ をコピーしました
-browse.clipboardCopiedMany	%lld 項目をコピーしました
 browse.progressMoving	移動中…
 browse.progressCopying	コピー中…
 browse.progressDeleting	削除中…
-browse.transferMoved#other	%lld 項目を移動しました
-browse.transferCopied#other	%lld 項目をコピーしました
 browse.transferMovedWithSkipped#other	%1$lld 項目を移動、%2$lld 項目をスキップ
 browse.transferCopiedWithSkipped#other	%1$lld 項目をコピー、%2$lld 項目をスキップ
 browse.transferConflictTitle	項目を置き換えますか？
@@ -343,7 +339,6 @@ createShare.permissionUpload	ファイルとフォルダのアップロード
 createShare.versionsVisible	ファイルのバージョンを表示
 createShare.versionsVisibleHint	この共有を使う人はファイルの以前のバージョンを見ることができ、編集が許可されていれば復元できます。
 createShare.versionsDownload	バージョンのダウンロード
-createShare.passwordAnyoneOnly	「リンクを知っている全員」の場合のみ。選んだユーザーは代わりにサインインします。
 editShare.title	共有リンクを編集
 editShare.save	変更を保存
 editShare.passwordKeepHint	現在のパスワードを保持するには空のままにします
@@ -659,7 +654,6 @@ changePassword.fieldConfirmPasswordLabel	新しいパスワードを確認
 changePassword.fieldConfirmPassword	新しいパスワードを再入力
 changePassword.fieldNewPasswordPrompt	%lld 文字以上
 changePassword.submitButton	パスワードを更新
-changePassword.success	パスワードを更新しました。
 changePassword.errorMinLength	%lld 文字以上を使用してください。
 changePassword.errorMismatch	パスワードが一致しません。
 login.portHint	ポートを追加してください（例：:3000）。家庭用サーバの多くは標準ポートを使いません。
@@ -675,14 +669,11 @@ login.errorRateLimited	試行回数が多すぎます。数分待ってから再
 login.errorServer	サーバーで問題が発生しました（エラー %lld）。後で再試行してください。
 browse.nameErrorReserved	この名前はサーバが使用しています。別の名前を選んでください。
 browse.nameErrorSeparators	名前に / または \ を含めることはできません。
-browse.searchMatchLineLabel	%lld 行目
 browse.searchTooShort	サブフォルダを検索するには、%lld 文字以上入力してください。
 browse.searchStoppedEarly	検索は制限時間で停止しました。これまでに見つかった結果です。
 browse.searchFirstOnly	最初の%lld件を表示しています。
 browse.searchShowMore	さらに表示
 browse.searchMatchedByName	名前
-browse.searchMatchedByContent	内容
-browse.searchMatchedByBoth	名前と内容
 browse.searchInFolder	%@ 内
 browse.searchLineSnippet	%1$lld行目：「%2$@」
 createShare.errorPasswordRequired	パスワードを入力するか、パスワード保護をオフにしてください。
@@ -841,14 +832,12 @@ macSettings.username	ユーザー名
 macSettings.email	メール
 macSettings.role	役割
 macSettings.roleAdmin	管理者
-macSettings.roleUser	ユーザー
 macSettings.status	状態
 macSettings.statusSignedIn	サインイン済み
 macSettings.cache	キャッシュ
 macSettings.cachedFiles	キャッシュ済みファイル
 macSettings.support	ヘルプとサポート
 macSettings.permission	アクセス権
-macSettings.icon	アイコン
 menu.go	移動
 menu.showAll	すべて表示
 uploads.notifyDone	アップロード完了
@@ -1158,8 +1147,6 @@ trashSettings.unavailableReplaced	別のディスクに置き換わっていま�
 trashSettings.unavailableUnreadable	読み取れません
 trashSettings.usage	%1$@ / %2$@
 trashSettings.noBudget	上限なし
-trashSettings.zoneItems	項目: %1$lld · %2$@
-trashSettings.zoneVersions	バージョン: %1$lld · %2$@
 trashSettings.lastPass	前回のメンテナンス: %@
 trashSettings.lastPassPurged	%1$@ · 削除: %2$lld
 trashSettings.never	まだありません
@@ -1198,9 +1185,6 @@ versionedFiles.sortPath	パス
 versionedFiles.none	以前のバージョンを持つファイルはありません。
 versionedFiles.unavailable	ファイルのバージョンは管理者のみ利用できます。
 versionedFiles.zoneUnknown	不明なボリューム
-versionedFiles.zoneKindPersonal	%@の個人フォルダ
-versionedFiles.zoneKindUserVolume	割り当てられたボリューム %@
-versionedFiles.rowSummary	バージョン: %1$lld · %2$@
 versionedFiles.versionUnavailable	利用不可
 versionedFiles.versionBy	作成者: %@
 versionedFiles.deleteSelectedNone	選択したものを削除
@@ -1397,7 +1381,6 @@ trash.unavailable	ボリュームを利用できません
 trash.removedToday	今日削除
 trash.timeLeft	残り%@
 trash.lastDay	最終日
-trash.removedIn#other	%lld 日後に削除
 trash.locationPersonal	個人フォルダ
 trash.locationUnknown	不明な場所
 trash.deletedByYou	あなた
@@ -1805,3 +1788,40 @@ settings.signOutNamedTitle	%@をサインアウトしますか？
 settings.maxUploadSize	アップロードの最大サイズ
 settings.maxUploadSizeHelp	ファイルごと、MB 単位。0 は無制限です。
 uploads.overLimit	設定したアップロードの最大サイズを超えています。
+browse.clipboardReadyOne	%@をペーストできます
+browse.clipboardReadyMany#other	%lld 項目をペーストできます
+browse.transferMovedTo#other	%1$lld 項目を%2$@に移動しました
+browse.transferCopiedTo#other	%1$lld 項目を%2$@にコピーしました
+shared.statOpened	最終閲覧
+createShare.passwordNeedsLink	誰でも開けるリンクのみ
+uploadSettings.chunkedEnablePlain	大きなファイルを分割して送信します。ファイルサイズを制限するプロキシがある場合に便利です。
+ffmpegSettings.serverPathHelp	サーバから見たパスを最初の / から入力してください。サーバがDockerで動いている場合は、プログラムがコンテナ内にも必要です。
+searchIndexSettings.purpose	書類の内容を検索し、除外するフォルダを選択します。
+folderSizeSettings.purpose	フォルダのサイズを表示し、除外するフォルダを選択します。
+activityLog.clearButton	空にする
+trashSettings.keepDeletedFor	削除した項目の保存期間
+trashSettings.tiersPlain	その後は週に1つのバージョンが残ります。Officeファイルを編集すると、終了時に1つ、途中でも上で設定した間隔でバージョンが保存されます。残すと決めたバージョンが削除されることはありません。
+settings.sectionSorting	並べ替え
+login.helpShort	ヘルプ
+login.logShort	ログ
+lock.reason	「サインインを要求」によってロックされています。ファイルを開くには再度サインインしてください。
+browse.searchHitInText	本文内
+browse.searchHitInBoth	名前と本文内
+browse.searchHitLine	%lld行目
+offline.thisIPadOnly	このiPadのみ
+offline.thisMacOnly	このMacのみ
+trash.columnDaysLeft	残り日数
+trash.deletedForGoodToday	今日完全に削除されます
+trash.deletedForGoodIn#other	%lld日後に完全に削除されます
+trash.restoreItems#other	%lld 項目を復元
+serverTools.cannotOpenFormats	%@ファイルを開けません
+serverTools.purposeFfmpeg	ビデオのサムネールとプレビューを作成します。
+serverTools.purposeFfprobe	ビデオと音楽の長さ、サイズ、フォーマットを読み取ります。
+serverTools.purposeRipgrep	ファイル内の単語を検索します。
+serverTools.purposeRsync	大きなフォルダをコピー、移動します。
+serverTools.purposeSevenZip	アーカイブを開いたり作成したりします。
+fileInfo.dateUnknown	日付不明
+dialog.keepFile	ファイルを残す
+versionedFiles.deleteVersions#other	%lld件のバージョンを削除
+emptyGuide.sessionExpiredTitle	セッションの有効期限が切れました
+trash.deleteForbidden	元のフォルダにアクセスできなくなりました。

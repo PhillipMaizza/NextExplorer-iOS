@@ -125,6 +125,10 @@ struct SettingsHeaderToolsTests {
     func accessRulesPairAddRuleWithSaveAndLockBothWhileSaving() {
         var rules = AccessRulesFeature.State(serverURL: serverURL)
         rules.loaded = []
+        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules) == .none)
+        let rule = AccessRule(id: "1", path: TestPath.documentsWork, isRecursive: true, permission: .readOnly)
+        rules.loaded = [rule]
+        rules.drafts = [rule]
         let idle = settings { $0.admin.accessRules = rules }
         #expect(idle.headerTools(for: .accessRules) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: false, tap: .addAccessRule),
@@ -183,28 +187,14 @@ struct SettingsHeaderToolsTests {
     }
 
     @Test
-    func activityClearIsDestructiveAndDisabledOnAnEmptyUnfilteredLog() {
+    func activityKeepsOnlySaveInTheHeader() {
         var log = ActivityLogFeature.State(serverURL: serverURL)
-        let empty = settings { $0.admin.activityLog = log }
-        guard case let .buttonAndSave(clear, save) = empty.headerTools(for: .activity) else {
-            Issue.record("expected the clear and save pair")
-            return
-        }
-        #expect(clear.title == L10n.ActivityLog.clear)
-        #expect(clear.role == .destructive)
-        #expect(clear.isDisabled)
-        #expect(clear.tap == .activityClear)
-        #expect(save.title == L10n.ActivityLog.saveButton)
-        #expect(save.tap == .activitySave)
-
-        log.submittedFilter = ActivityFilter(query: "login")
-        guard case let .buttonAndSave(filtered, _) = settings({ $0.admin.activityLog = log })
-            .headerTools(for: .activity)
-        else {
-            Issue.record("expected the clear and save pair")
-            return
-        }
-        #expect(!filtered.isDisabled)
+        #expect(settings { $0.admin.activityLog = log }.headerTools(for: .activity) == .save(.init(
+            title: L10n.ActivityLog.saveButton,
+            isSaving: false,
+            isEnabled: false,
+            tap: .activitySave
+        )))
 
         log.phase = .failed(TestFailure.offline)
         #expect(settings { $0.admin.activityLog = log }.headerTools(for: .activity) == .none)
@@ -254,7 +244,6 @@ struct SettingsHeaderToolsTests {
         #expect(SettingsHeaderTap.searchIndexSave.action.is(\.admin.searchIndexSettings.presented.saveButtonTapped))
         #expect(SettingsHeaderTap.folderSizeDiscard.action.is(\.admin.folderSizeSettings.presented.discardButtonTapped))
         #expect(SettingsHeaderTap.folderSizeSave.action.is(\.admin.folderSizeSettings.presented.saveButtonTapped))
-        #expect(SettingsHeaderTap.activityClear.action.is(\.admin.activityLog.presented.clearButtonTapped))
         #expect(SettingsHeaderTap.activitySave.action.is(\.admin.activityLog.presented.saveSettingsButtonTapped))
         #expect(SettingsHeaderTap.createUser.action.is(\.admin.userManagement.presented.createUserButtonTapped))
         #expect(SettingsHeaderTap.trashMaintenance.action.is(\.admin.trashSettings.presented.maintenanceButtonTapped))

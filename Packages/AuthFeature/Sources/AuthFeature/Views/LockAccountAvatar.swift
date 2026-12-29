@@ -8,7 +8,7 @@
         static let avatarSize: CGFloat = .size44
         static let badgeSize: CGFloat = .size20
         static let badgeIconSize: CGFloat = .size12
-        static let badgeOffset: CGFloat = .space4
+        static let badgeOffset: CGFloat = .space8 + .space2
         static let ringPadding: CGFloat = -.borderWidthStrong * 2
     }
 

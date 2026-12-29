@@ -134,6 +134,7 @@ extension View {
                 title: L10n.ApiTokens.revokeTitle,
                 message: L10n.ApiTokens.revokeMessage(token.name),
                 confirmTitle: L10n.ApiTokens.revokeConfirm,
+                cancelTitle: L10n.Dialog.keepToken,
                 onConfirm: { store.send(.revokeConfirmed) },
                 onCancel: { store.send(.revokeCancelled) }
             )

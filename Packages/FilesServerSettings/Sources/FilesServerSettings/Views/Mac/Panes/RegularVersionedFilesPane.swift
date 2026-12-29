@@ -5,10 +5,6 @@ import FilesSupport
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let searchWidth: CGFloat = 260
-}
-
 public struct RegularVersionedFilesPane: View {
     @Bindable var store: StoreOf<VersionedFilesFeature>
 
@@ -39,11 +35,13 @@ public struct RegularVersionedFilesPane: View {
     private var summary: some View {
         if let page = store.page {
             HStack(spacing: .space4) {
-                Text(L10n.VersionedFiles.summary(
-                    page.total,
-                    page.totalVersions,
-                    ServerSettingsFormat.bytes(page.totalBytes)
-                ))
+                Text(
+                    [
+                        L10n.Browse.fileCount(page.total),
+                        L10n.VersionedFiles.versionCount(page.totalVersions),
+                        ServerSettingsFormat.bytes(page.totalBytes),
+                    ].formatted(.list(type: .and, width: .narrow))
+                )
                 .type(.body2(.regular), style: .secondary)
                 InfoButton(L10n.VersionedFiles.subtitle)
             }
@@ -51,21 +49,28 @@ public struct RegularVersionedFilesPane: View {
     }
 
     private var filters: some View {
-        HStack(spacing: .space8) {
-            DSTextField(
-                L10n.VersionedFiles.searchPlaceholder,
-                text: $store.filter.query.sending(\.queryChanged),
-                prompt: L10n.VersionedFiles.searchPlaceholder
-            )
-            .autocorrectionDisabled()
-            .onSubmit { store.send(.searchSubmitted) }
-            .frame(width: Metrics.searchWidth)
-            if let zones = store.page?.zones, !zones.isEmpty {
+        RegularFilterBar(
+            prompt: L10n.VersionedFiles.searchPlaceholder,
+            query: $store.filter.query.sending(\.queryChanged),
+            isNarrowed: store.filter.isNarrowed,
+            onSubmit: { store.send(.searchSubmitted) },
+            onReset: { store.send(.filtersReset) },
+            filters: { filterFields },
+            trailing: { EmptyView() }
+        )
+        .disabled(store.isFilterDisabled)
+    }
+
+    @ViewBuilder
+    private var filterFields: some View {
+        if let zones = store.page?.zones, !zones.isEmpty {
+            DialogField(L10n.VersionedFiles.zone) {
                 DSPopup(
                     L10n.VersionedFiles.zone,
                     valueLabel: zones.first { $0.id == store.filter.zoneID }
                         .map(VersionedFileWords.zone) ?? L10n.VersionedFiles.anyZone,
-                    selection: $store.filter.zoneID.sending(\.zoneFilterChanged)
+                    selection: $store.filter.zoneID.sending(\.zoneFilterChanged),
+                    shouldFillWidth: true
                 ) {
                     Text(L10n.VersionedFiles.anyZone).tag(String?.none)
                     ForEach(zones) { zone in
@@ -73,33 +78,37 @@ public struct RegularVersionedFilesPane: View {
                     }
                 }
             }
+        }
+        DialogField(L10n.VersionedFiles.stateHeader) {
             DSPopup(
                 L10n.VersionedFiles.stateHeader,
                 valueLabel: VersionedFileWords.state(store.filter.state),
-                selection: $store.filter.state.sending(\.stateFilterChanged)
+                selection: $store.filter.state.sending(\.stateFilterChanged),
+                shouldFillWidth: true
             ) {
                 Text(L10n.VersionedFiles.anyState).tag(VersionedFileState?.none)
                 ForEach(VersionedFileState.allCases, id: \.self) { state in
                     Text(VersionedFileWords.state(state)).tag(VersionedFileState?.some(state))
                 }
             }
+        }
+        DialogField(L10n.Sort.sheetTitle) {
             DSPopup(
                 L10n.Sort.sheetTitle,
                 valueLabel: VersionedFileWords.sort(store.filter.sort),
-                selection: $store.filter.sort.sending(\.sortChanged)
+                selection: $store.filter.sort.sending(\.sortChanged),
+                shouldFillWidth: true
             ) {
                 ForEach(VersionedFileSort.allCases, id: \.self) { sort in
                     Text(VersionedFileWords.sort(sort)).tag(sort)
                 }
             }
         }
-        .popupsMatchFields()
-        .disabled(store.isFilterDisabled)
     }
 
     @ViewBuilder
     private var pager: some View {
-        if let page = store.page, page.total > 0 {
+        if let page = store.page, page.hasPrevious || page.hasNext {
             HStack(spacing: .space8) {
                 Text(L10n.VersionedFiles.pageRange(page.firstShown, page.lastShown, page.total))
                     .type(.body2(.regular), style: .secondary)
@@ -132,7 +141,7 @@ struct RegularVersionedFileDetail: View {
                     Button(
                         selectedCount == 0
                             ? L10n.VersionedFiles.deleteSelectedNone
-                            : L10n.VersionedFiles.deleteSelected(selectedCount)
+                            : L10n.VersionedFiles.deleteVersions(selectedCount)
                     ) {
                         store.send(.deleteSelectedButtonTapped(fileID: file.id))
                     }

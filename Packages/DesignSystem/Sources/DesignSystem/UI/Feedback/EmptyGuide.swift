@@ -8,8 +8,8 @@ public extension EnvironmentValues {
     public enum RegularGuideMetrics {
         public static let tileSize: CGFloat = .size112
         public static let spacing: CGFloat = .space16
-        public static let maxWidth: CGFloat = 620
-        public static let bodyMaxWidth: CGFloat = 440
+        public static let maxWidth: CGFloat = .dialogWidthLarge
+        public static let bodyMaxWidth: CGFloat = .dialogWidthMedium
         public static var titleType: Typography.TextType {
             .headline2
         }

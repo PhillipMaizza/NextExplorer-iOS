@@ -1,6 +1,7 @@
 import CoreModels
 import FilesSupport
 import Foundation
+import IdentifiedCollections
 
 /// What the selection menu offers, worked out from the screen's state so it can be tested apart from
 /// the view.
@@ -14,6 +15,10 @@ extension BrowseFeature.State {
     var singleSelectedItem: FileItem? {
         let selected = selectedItems
         return selected.count == 1 ? selected.first : nil
+    }
+
+    func commandItem(at id: FileItem.ID?) -> FileItem? {
+        id.flatMap { displayedItems[id: $0] } ?? singleSelectedItem ?? infoItem
     }
 
     var selectionAvailability: SelectionActionsMenu.Availability {
@@ -45,7 +50,8 @@ extension BrowseFeature.State {
     /// Select mode is offered only where a pick can lead to an action: device content acts on kept
     /// files alone, so a saved copy shown with no network and nothing kept in it has nothing to select.
     var canSelectItems: Bool {
-        hasDisplayedItems && (!shouldShowDeviceContent || items.contains { offlineItemIDs.contains($0.id) })
+        guard !isSearching else { return !shouldShowDeviceContent && !isEverySearchLaneEmpty }
+        return hasDisplayedItems && (!shouldShowDeviceContent || items.contains { offlineItemIDs.contains($0.id) })
     }
 
     var canMoveHere: Bool {
@@ -83,7 +89,16 @@ extension BrowseFeature.State {
     /// The selected items on screen, in the order shown: every bulk action and count reads these, so a
     /// pick a setting has since hidden (hidden files turned off in another window) is never acted on.
     var selectedItems: [FileItem] {
-        displayedItems.filter { selectedItemIDs.contains($0.id) }
+        let listed = displayedItems.filter { selectedItemIDs.contains($0.id) }
+        guard isSelecting, isSearching else { return listed.elements }
+        return listed.elements + selectableHits.filter {
+            selectedItemIDs.contains($0.id) && displayedItems[id: $0.id] == nil
+        }
+    }
+
+    var selectableHits: IdentifiedArrayOf<FileItem> {
+        let hits = (displayedSearchResults?.elements ?? []) + displayedVolumeResults
+        return IdentifiedArrayOf.firstWins(hits.map { items[id: $0.id] ?? $0.actionItem })
     }
 
     /// The Mac's share menu needs a button to anchor to, so kept files are shared from iOS only.

@@ -10,7 +10,7 @@
         }
 
         var open: @MainActor @Sendable (_ copyOf: URL, _ name: String, _ app: URL?) async throws -> Void
-        var print: @MainActor @Sendable (_ url: URL, _ kind: MacPrintKind) async throws -> Void
+        var print: @MainActor @Sendable (_ url: URL, _ kind: PreviewPrintKind) async throws -> Void
         var readText: @Sendable (_ url: URL) async throws -> String
     }
 

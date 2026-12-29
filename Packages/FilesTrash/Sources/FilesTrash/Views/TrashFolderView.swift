@@ -45,6 +45,7 @@ struct TrashFolderView: View {
                 }
             }
             .modifier(PadTrashFolderChrome(store: store))
+            .transferRingToolbar(isShown: isRegularLayout)
         #endif
             // Its own: the trash list's chrome above it would show or hide these circles with the list's.
             .selectModeChrome(isSelecting: store.isSelecting)

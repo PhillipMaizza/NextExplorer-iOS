@@ -83,6 +83,14 @@ extension DestinationPickerFeature {
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient
+        guard state.purpose != .serverFolder else {
+            return .run { send in
+                try await send(.serverFoldersResponse(apiResult {
+                    try await filesClient.browseAdminDirectories(serverURL, directoryPath.isEmpty ? nil : directoryPath)
+                }))
+            }
+            .cancellable(id: CancelID.load, cancelInFlight: true)
+        }
         return .merge(
             .cancel(id: CancelID.search),
             .run { send in
@@ -96,7 +104,7 @@ extension DestinationPickerFeature {
 
     func search(_ state: inout State, isDebounced: Bool = true) -> Effect<Action> {
         let term = SearchTerm(state.searchQuery)
-        guard term.isSearchable else {
+        guard state.showsSearchResults else {
             state.searchResults = []
             state.searchPhase = .idle
             return .cancel(id: CancelID.search)

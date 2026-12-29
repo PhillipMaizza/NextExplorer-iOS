@@ -31,10 +31,6 @@ struct LoginServerPage: View {
     /// Only floors the centered content's `minHeight`.
     @State private var serverScrollHeight: CGFloat = 0
 
-    private var isSchemeMenuOpen: Binding<Bool> {
-        $store.presented.isPresenting(.schemeMenu)
-    }
-
     var body: some View {
         Group {
             if let onCancel = presentation.dialogCancel(horizontalSizeClass) {
@@ -58,7 +54,7 @@ struct LoginServerPage: View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             DialogHeading(title: L10n.Settings.addAccount, message: L10n.Login.serverSubtitle)
             notice
-            addressField()
+            schemeAndHost
             if store.scheme == .http {
                 DSNote(L10n.Login.plaintextWarning, kind: .warning)
                     .transition(.opacity)
@@ -67,7 +63,7 @@ struct LoginServerPage: View {
             certificate
             inlineCertificate
             DialogButtons(
-                confirmTitle: L10n.Login.continueButton,
+                confirmTitle: L10n.Login.testConnection,
                 isConfirmEnabled: !store.host.isEmpty,
                 isWorking: store.connectionPhase == .testing,
                 confirmIdentifier: AccessibilityIdentifiers.Login.testConnectionButton,
@@ -85,28 +81,13 @@ struct LoginServerPage: View {
                 .accessibilityHint(L10n.Login.serverInfoAccessibility)
             }
         }
-        .animation(DSMotion.stateFade, value: canAddCertificate)
+        .animation(DSMotion.stateFade, value: store.canAddCertificate)
         .animation(DSMotion.stateFade, value: store.scheme)
-        .closesSchemeMenuOnTap(isSchemeMenuOpen)
-    }
-
-    private func addressField(showInfo: (() -> Void)? = nil) -> some View {
-        LoginServerAddressField(
-            scheme: $store.scheme,
-            showInfo: showInfo,
-            menuPlacement: presentation.dialogCancel(horizontalSizeClass) == nil ? .belowField : .popover,
-            isSchemeMenuOpen: isSchemeMenuOpen,
-            isFocused: isHostFocused,
-            isInvalid: store.invalidFieldHighlight.isAddressInvalid,
-            shakeTrigger: shakeTrigger
-        ) {
-            hostTextField()
-        }
     }
 
     @ViewBuilder
     private var inlineCertificate: some View {
-        if canAddCertificate {
+        if store.canAddCertificate {
             DSLinkRow(
                 L10n.Login.addClientCertificate,
                 subtitle: L10n.Login.addClientCertificateHint,
@@ -119,10 +100,6 @@ struct LoginServerPage: View {
             .padding(.top, .space8)
             .transition(.opacity)
         }
-    }
-
-    private var canAddCertificate: Bool {
-        store.canAddCertificate
     }
 
     @ViewBuilder
@@ -139,6 +116,23 @@ struct LoginServerPage: View {
     }
 
     #if os(iOS)
+        private var isSchemeMenuOpen: Binding<Bool> {
+            $store.presented.isPresenting(.schemeMenu)
+        }
+
+        private func addressField(showInfo: @escaping () -> Void) -> some View {
+            LoginServerAddressField(
+                scheme: $store.scheme,
+                showInfo: showInfo,
+                isSchemeMenuOpen: isSchemeMenuOpen,
+                isFocused: isHostFocused,
+                isInvalid: store.invalidFieldHighlight.isAddressInvalid,
+                shakeTrigger: shakeTrigger
+            ) {
+                hostTextField()
+            }
+        }
+
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .space16) {
                 notice
@@ -168,7 +162,7 @@ struct LoginServerPage: View {
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.top, .space24)
             .padding(.bottom, .space16)
-            .animation(DSMotion.stateFade, value: canAddCertificate)
+            .animation(DSMotion.stateFade, value: store.canAddCertificate)
             .animation(DSMotion.stateFade, value: store.connectionPhase)
             .animation(DSMotion.stateFade, value: store.scheme)
             .closesSchemeMenuOnTap(isSchemeMenuOpen)
@@ -197,19 +191,7 @@ struct LoginServerPage: View {
                 .accessibilityAddTraits(.isHeader)
                 .frame(maxWidth: .infinity, alignment: .leading)
             notice
-            DSSegmentedControl(
-                L10n.Login.serverQuestion,
-                options: LoginFormFeature.URLScheme.allCases,
-                selection: $store.scheme,
-                isFullWidth: true,
-                label: \.displayName
-            )
-            hostTextField()
-                .regularLargeField(
-                    isFocused: isHostFocused,
-                    isInvalid: store.invalidFieldHighlight.isAddressInvalid
-                )
-                .shake(trigger: shakeTrigger)
+            schemeAndHost
             message
             certificate
             testConnectionButton
@@ -218,7 +200,24 @@ struct LoginServerPage: View {
             Spacer(minLength: .space48)
         }
         .padding(.horizontal, Constants.horizontalPadding)
-        .animation(DSMotion.stateFade, value: canAddCertificate)
+        .animation(DSMotion.stateFade, value: store.canAddCertificate)
+    }
+
+    @ViewBuilder
+    private var schemeAndHost: some View {
+        DSSegmentedControl(
+            L10n.Login.serverQuestion,
+            options: LoginFormFeature.URLScheme.allCases,
+            selection: $store.scheme,
+            isFullWidth: true,
+            label: \.displayName
+        )
+        hostTextField()
+            .regularLargeField(
+                isFocused: isHostFocused,
+                isInvalid: store.invalidFieldHighlight.isAddressInvalid
+            )
+            .shake(trigger: shakeTrigger)
     }
 
     private var isCompact: Bool {

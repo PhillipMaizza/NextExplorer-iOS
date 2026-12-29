@@ -70,6 +70,7 @@ public struct ListingFailedGuide: View {
     let onRetry: () -> Void
     @Environment(\.showOffline) private var showOffline
     @Environment(\.addCertificate) private var addCertificate
+    @Environment(\.signInAgain) private var signInAgain
     @Environment(\.serverHost) private var serverHost
     @Environment(\.deviceNetwork) private var network
     @Environment(\.dismiss) private var dismiss
@@ -91,7 +92,13 @@ public struct ListingFailedGuide: View {
     }
 
     private var variant: ListingFailedVariant {
-        failureGuide == .folderMissing ? .folderMissing : ListingFailedVariant(reason, network: network)
+        failureGuide == .folderMissing
+            ? .folderMissing
+            : ListingFailedVariant(
+                reason,
+                network: network,
+                canSignInAgain: signInAgain != nil
+            )
     }
 
     private var guide: some View {
@@ -281,8 +288,12 @@ public struct ListingFailedGuide: View {
 
     private var regularButtons: some View {
         HStack(spacing: .space12) {
+            if variant == .sessionExpired, let signInAgain {
+                Button(L10n.Lock.signIn) { signInAgain() }
+                    .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
+            }
             Button(L10n.Common.retry, action: onRetry)
-                .buttonStyle(.ds(.primary, size: Metrics.buttonSize))
+                .buttonStyle(.ds(variant == .sessionExpired ? .secondary : .primary, size: Metrics.buttonSize))
             if variant == .clientCertificate, let addCertificate {
                 Button(L10n.Login.addClientCertificate) { addCertificate() }
                     .buttonStyle(.ds(.secondary, size: Metrics.buttonSize))

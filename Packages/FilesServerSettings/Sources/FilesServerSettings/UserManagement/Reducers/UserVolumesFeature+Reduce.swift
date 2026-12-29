@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import FilesClient
 import FilesSupport
+import FolderPickerFeature
 import Foundation
 import Localization
 import NXTFoundation
@@ -96,6 +97,29 @@ extension UserVolumesFeature {
 
         case let .volumeBrowseFailed(message):
             state.sheet?.browsePhase = .failed(message)
+            return .none
+
+        default:
+            return .none
+        }
+    }
+
+    func reduceVolumeFolder(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        case .volumeFolderButtonTapped:
+            guard let sheet = state.sheet, !sheet.isEditing, !sheet.isSubmitting else { return .none }
+            state.folderPicker = DestinationPickerFeature.State(
+                serverURL: state.serverURL,
+                serverFolderStartingAt: (sheet.selectedPath as NSString).deletingLastPathComponent
+            )
+            return .none
+
+        case let .folderPicker(.presented(.delegate(.confirmed(path)))):
+            state.folderPicker = nil
+            return .send(.volumePathSelected(path))
+
+        case .folderPicker(.presented(.delegate(.cancelled))), .volumeSheetDismissed:
+            state.folderPicker = nil
             return .none
 
         default:

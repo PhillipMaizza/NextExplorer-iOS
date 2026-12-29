@@ -18,7 +18,10 @@
         }
 
         private var columns: [RegularTableColumn<FavoriteColumn>] {
-            let fit = FavoriteColumn.fit(width: width)
+            let fit = FavoriteColumn.fit(
+                width: RegularTableMetrics.columnsWidth(in: width, isSelecting: store.isSelecting),
+                sortedBy: sortedColumn
+            )
             return FavoriteColumn.displayOrder
                 .filter { $0 == .name || fit.shows($0) }
                 .map { RegularTableColumn(id: $0, title: $0.title, width: Self.width(of: $0), isSortable: true) }

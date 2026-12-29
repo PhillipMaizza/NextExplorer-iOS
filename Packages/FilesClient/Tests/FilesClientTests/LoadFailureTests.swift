@@ -20,7 +20,7 @@ struct LoadFailureTests {
         (.clientCertificateRequired, .clientCertificate),
         (.clientCertificateRejected, .clientCertificate),
         (.decoding(TestFailure.badResponse), .other),
-        (.sessionExpired, .other),
+        (.sessionExpired, .sessionExpired),
     ])
     func reason(error: FilesClientError, expected: LoadFailure) {
         #expect(error.loadFailure == expected)

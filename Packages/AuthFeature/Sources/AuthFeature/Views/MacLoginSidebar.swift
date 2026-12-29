@@ -148,6 +148,7 @@ struct MacLoginFooterLinks: View {
     private var rows: some View {
         MacLoginFooterLink(
             title: L10n.Login.serverInfoTitle,
+            shortTitle: L10n.Login.helpShort,
             icon: IconKit.help,
             action: onServerInfoTapped
         )
@@ -160,6 +161,7 @@ struct MacLoginFooterLinks: View {
 
 struct MacLoginFooterLink: View {
     let title: String
+    let shortTitle: String
     let icon: Image
     let action: () -> Void
     @Environment(\.loginFooterStyle) private var style
@@ -193,17 +195,20 @@ struct MacLoginFooterLink: View {
 
     @ViewBuilder
     private var label: some View {
-        let label = Label {
-            Text(title).type(.body2(.regular))
-        } icon: {
-            icon
-                .resizable()
-                .scaledToFit()
-                .frame(width: Constants.linkIconSize, height: Constants.linkIconSize)
-        }
+        let image = icon
+            .resizable()
+            .scaledToFit()
+            .frame(width: Constants.linkIconSize, height: Constants.linkIconSize)
         switch style {
-        case .rows: label
-        case .icons: label.labelStyle(.iconOnly)
+        case .rows:
+            Label { Text(title).type(.body2(.regular)) } icon: { image }
+        case .icons:
+            VStack(spacing: .space4) {
+                image
+                Text(shortTitle).type(.caption(.regular))
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(title)
         }
     }
 

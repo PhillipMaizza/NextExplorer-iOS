@@ -172,15 +172,16 @@ browse.readyToPaste	Ready to paste
 browse.readyToMove	Ready to move
 browse.actionPasteIntoFolder	Paste into folder
 browse.actionClearClipboard	Clear clipboard
-browse.clipboardCopiedOne	%@ copied
-browse.clipboardCopiedMany	%lld items copied
+browse.clipboardReadyOne	%@ is ready to paste
+browse.clipboardReadyMany#one	%lld item is ready to paste
+browse.clipboardReadyMany#other	%lld items are ready to paste
 browse.progressMoving	Moving…
 browse.progressCopying	Copying…
 browse.progressDeleting	Deleting…
-browse.transferMoved#one	Moved %lld item
-browse.transferMoved#other	Moved %lld items
-browse.transferCopied#one	Copied %lld item
-browse.transferCopied#other	Copied %lld items
+browse.transferMovedTo#one	%1$lld item moved to %2$@
+browse.transferMovedTo#other	%1$lld items moved to %2$@
+browse.transferCopiedTo#one	%1$lld item copied to %2$@
+browse.transferCopiedTo#other	%1$lld items copied to %2$@
 browse.transferMovedWithSkipped#one	Moved %1$lld item, skipped %2$lld
 browse.transferMovedWithSkipped#other	Moved %1$lld items, skipped %2$lld
 browse.transferCopiedWithSkipped#one	Copied %1$lld item, skipped %2$lld
@@ -347,6 +348,7 @@ shared.folderLinkOpensAs	Folder link opens as
 shared.fileLinkOpensAs	File link opens as
 shared.metaLabel	Label
 shared.metaShared	Shared
+shared.statOpened	Opened
 shared.metaLastOpened	Last opened
 shared.metaDownloads	Downloads
 shared.metaReceived	Received
@@ -414,7 +416,7 @@ createShare.permissionUpload	Upload files and folders
 createShare.versionsVisible	Show file versions
 createShare.versionsVisibleHint	People using this share see the earlier versions of its files, and can restore them if they may edit.
 createShare.versionsDownload	Download versions
-createShare.passwordAnyoneOnly	Only for “Anyone with the link”. People you pick sign in instead.
+createShare.passwordNeedsLink	Only for links open to anyone
 
 # ---- edit share ----
 editShare.title	Edit share link
@@ -449,6 +451,7 @@ uploadSettings.navigationTitle	Uploads
 uploadSettings.subtitle	Configure how files are sent to the server.
 uploadSettings.chunkedEnable	Send large files in parts
 uploadSettings.chunkedEnableHelp	Large uploads go out as several smaller requests (TUS).
+uploadSettings.chunkedEnablePlain	Large files go out in parts. Useful behind a proxy that limits file size.
 uploadSettings.chunkSize	Part size
 uploadSettings.chunkSizeHelp	The largest size of one part. Keep it below the limit of your proxy. Smaller parts give smoother progress.
 uploadSettings.chunkSizeValue	%lld MB
@@ -461,6 +464,7 @@ uploadSettings.saveButton	Save changes
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.subtitle	Choose the FFmpeg and FFprobe executables used for media previews and metadata.
 ffmpegSettings.containerPathHelp	Enter absolute paths visible inside the application container. To use host binaries, bind-mount them into the container first.
+ffmpegSettings.serverPathHelp	Enter the paths as the server sees them, from the first /. If the server runs in Docker, the program must also be inside the container.
 ffmpegSettings.ffmpegPath	Executable path
 ffmpegSettings.ffprobePath	Executable path
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
@@ -475,6 +479,7 @@ ffmpegSettings.detected	Detected %@
 # ---- admin: search index ----
 searchIndexSettings.navigationTitle	Search index
 searchIndexSettings.subtitle	Exclude paths from content indexing.
+searchIndexSettings.purpose	Search inside documents, and choose folders to leave out.
 searchIndexSettings.running	Keep a search index
 searchIndexSettings.runningHelp	Reads the documents in the volume in the background, so a search inside them answers at once.
 searchIndexSettings.locked	Set by %@ in the environment, so it is decided there and not here.
@@ -490,6 +495,7 @@ searchIndexSettings.discardButton	Discard
 # ---- admin: folder sizes ----
 folderSizeSettings.navigationTitle	Folder sizes
 folderSizeSettings.subtitle	Exclude paths from folder size calculation and indexing.
+folderSizeSettings.purpose	Show how big folders are, and choose folders to leave out.
 folderSizeSettings.running	Measure folder sizes
 folderSizeSettings.runningHelp	Measures folders in the background, so their size shows in the list.
 folderSizeSettings.modeOff	Off
@@ -529,6 +535,7 @@ activityLog.outcomeRefused	Refused
 activityLog.searchPlaceholder	Search activity
 activityLog.refresh	Refresh
 activityLog.clear	Empty the log
+activityLog.clearButton	Empty
 activityLog.clearTitle	Empty the log?
 activityLog.clearMessage	Every recorded line is deleted. This can’t be undone.
 activityLog.clearConfirm	Empty the log
@@ -563,6 +570,7 @@ trashSettings.trashHeader	Trash
 trashSettings.enabled	Send deleted items to the trash
 trashSettings.enabledHelp	When off, deleting removes items for good. Items already in the trash still expire.
 trashSettings.retention	Retention
+trashSettings.keepDeletedFor	Keep deleted items for
 trashSettings.retentionHelp	From 1 to 3650 days.
 trashSettings.maxPercent	Share of each volume
 trashSettings.maxPercentHelp	The most the trash may hold on a volume, from 1 to 90%.
@@ -581,6 +589,7 @@ trashSettings.maxPerFile	Versions per file at most
 trashSettings.maxPerFileSummary	Versions per file at most: %lld
 trashSettings.checkpointMinutes	Time between versions in Office
 trashSettings.tiersHelp	After these tiers, one version per week is kept. An office editing session leaves one version, plus a checkpoint at most this often. Kept versions escape the thinning and the per-file limit.
+trashSettings.tiersPlain	After that, one version per week stays. Editing an Office file saves one version when you finish, and more in between at the pace set above. Versions you chose to keep are never removed.
 trashSettings.versionsInvalid	Check the values: 1 to 720 hours, 1 to 365 days per hour, 1 to 3650 days per day, 1 to 1000 versions per file, a checkpoint from 1 to 1440 minutes.
 trashSettings.sharedSpace	Versions and the trash share each volume’s reserved space. When it runs short, older versions go first, then trash items, then each file’s latest version, and kept versions last.
 trashSettings.saveButton	Save changes
@@ -597,8 +606,6 @@ trashSettings.unavailableReplaced	Another disk in its place
 trashSettings.unavailableUnreadable	Unreadable
 trashSettings.usage	%1$@ of %2$@
 trashSettings.noBudget	no limit
-trashSettings.zoneItems	Items: %1$lld · %2$@
-trashSettings.zoneVersions	Versions: %1$lld · %2$@
 trashSettings.lastPass	Last maintenance: %@
 trashSettings.lastPassPurged	%1$@ · removed: %2$lld
 trashSettings.never	not yet
@@ -641,13 +648,12 @@ versionedFiles.sortPath	Path
 versionedFiles.none	No file has earlier versions.
 versionedFiles.unavailable	File versions are only available to administrators.
 versionedFiles.zoneUnknown	Unknown volume
-versionedFiles.zoneKindPersonal	Personal folder of %@
-versionedFiles.zoneKindUserVolume	Assigned volume %@
-versionedFiles.rowSummary	Versions: %1$lld · %2$@
 versionedFiles.versionUnavailable	Unavailable
 versionedFiles.versionBy	By %@
 versionedFiles.deleteSelectedNone	Delete selected
 versionedFiles.deleteSelected	Delete selected (%lld)
+versionedFiles.deleteVersions#one	Delete %lld version
+versionedFiles.deleteVersions#other	Delete %lld versions
 versionedFiles.deleteAll	Delete all versions
 versionedFiles.confirmAllTitle	Delete every version of “%@”?
 versionedFiles.confirmMessage	Deleted versions can’t be restored.
@@ -715,6 +721,7 @@ settings.toggleKeepClipboard	Keep items after paste
 settings.toggleKeepClipboardSubtitle	Copied items stay ready to paste into another folder. Moved items always clear.
 settings.rowDateFormat	Date format
 settings.rowDefaultSort	Default sort
+settings.sectionSorting	Sorting
 settings.rowSortOrder	Order
 settings.defaultSortFooter	New folders use this order.\nIf you sort a folder yourself, it keeps your order on every device signed in to this server.
 settings.rowLanguage	Language
@@ -1000,6 +1007,8 @@ login.otherServerQuestion	Where’s the other server?
 login.checkingServer	Checking the server
 login.serverInfoAccessibility	About connecting to a server
 login.serverInfoTitle	What is a server?
+login.helpShort	Help
+login.logShort	Log
 login.serverInfoBody	NextExplorer connects to your own NextExplorer server. An administrator runs the server, creates accounts, and shares its web address with you. Enter that address to sign in.\n\nNo server yet? The setup guide shows you how to host one.
 login.serverInfoGuide	Open setup guide
 login.serverInfoSetupTitle	Set up my own
@@ -1040,6 +1049,7 @@ error.serverCertificateChanged	This server’s certificate changed since you tru
 # ---- lock ----
 lock.title	NextExplorer is locked
 lock.subtitle	Sign in again to open your files.
+lock.reason	Locked by Require sign in. Sign in again to open your files.
 lock.signIn	Sign in
 lock.otherAccount	That’s a different account. Sign in as %@ to unlock, or sign out.
 lock.status	Locked
@@ -1069,7 +1079,6 @@ changePassword.fieldConfirmPasswordLabel	Confirm new password
 changePassword.fieldConfirmPassword	Re-enter new password
 changePassword.fieldNewPasswordPrompt	At least %lld characters
 changePassword.submitButton	Update password
-changePassword.success	Your password has been updated.
 changePassword.addNavigationTitle	Add password
 changePassword.addIntro	This account signs in with single sign‑on and has no password yet. Add one to also sign in with your email address or username.
 changePassword.addSubmitButton	Add password
@@ -1205,14 +1214,14 @@ login.diagnosticsIntro	This log shows what the server answered at each step, to 
 # ---- restored keys (were present in generated catalog but missing from tsv) ----
 browse.nameErrorReserved	The server uses that name. Choose another.
 browse.nameErrorSeparators	A name can’t contain / or \.
-browse.searchMatchLineLabel	Line %lld
 browse.searchTooShort	Type at least %lld characters to search subfolders.
 browse.searchStoppedEarly	The search stopped at its time limit. These are the results found so far.
 browse.searchFirstOnly	Showing the first %lld results.
 browse.searchShowMore	Show more
 browse.searchMatchedByName	Name
-browse.searchMatchedByContent	Contents
-browse.searchMatchedByBoth	Name and contents
+browse.searchHitInText	In text
+browse.searchHitInBoth	In name and text
+browse.searchHitLine	line %lld
 browse.searchInFolder	In %@
 browse.searchLineSnippet	line %1$lld: “%2$@”
 createShare.errorPasswordRequired	Enter a password or turn off password protection.
@@ -1271,6 +1280,8 @@ offline.badgeAvailable	Available offline
 offline.manageRow	Manage offline files
 offline.manageTitle	Offline files
 offline.sectionSavedEarlier	Saved earlier
+offline.thisIPadOnly	This iPad only
+offline.thisMacOnly	This Mac only
 offline.newFilesBadge	New files available offline
 search.onDevice	On this device
 search.remote	Remote
@@ -1346,7 +1357,7 @@ downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
 macSettings.addAccount	Add account
-macSettings.accountSettings	Account Settings
+macSettings.accountSettings	Account settings
 macSettings.switchAccountHeader	Switch account
 macSettings.addAccountOnHeader	Add an account on
 macSettings.anotherServer	Another server
@@ -1358,16 +1369,14 @@ macSettings.username	Username
 macSettings.email	Email
 macSettings.role	Role
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	User
 macSettings.status	Status
 macSettings.statusSignedIn	Signed in
 macSettings.cache	Cache
-macSettings.cachedFiles	Cached Files
-macSettings.support	Help & Support
+macSettings.cachedFiles	Cached files
+macSettings.support	Help and support
 macSettings.permission	Permission
-macSettings.icon	Icon
 menu.go	Go
-menu.showAll	Show All
+menu.showAll	Show all
 uploads.notifyDone	Uploads finished
 uploads.notifyBody#one	%lld file uploaded
 uploads.notifyBody#other	%lld files uploaded
@@ -1639,9 +1648,12 @@ trash.disabledNotice	The trash is switched off: deleting removes items for good.
 trash.unavailable	Volume unavailable
 trash.removedToday	Removed today
 trash.timeLeft	%@ left
+trash.columnDaysLeft	Days left
+trash.deletedForGoodToday	Deleted for good today
+trash.deletedForGoodIn#one	Deleted for good in %lld day
+trash.deletedForGoodIn#other	Deleted for good in %lld days
+trash.deleteForbidden	You no longer have access to its folder.
 trash.lastDay	Last day
-trash.removedIn#one	Removed in %lld day
-trash.removedIn#other	Removed in %lld days
 trash.locationPersonal	Personal folder
 trash.locationUnknown	Unknown location
 trash.deletedByYou	You
@@ -1651,6 +1663,8 @@ trash.deletedBy	Deleted by %@
 trash.deletedThroughShareLink	Deleted through a share link
 trash.restore	Restore
 trash.restoreTo	Restore to folder
+trash.restoreItems#one	Restore %lld item
+trash.restoreItems#other	Restore %lld items
 trash.restoreToTitle	Restore to
 trash.restoreHere	Restore here
 trash.restoreFolder	Restore whole folder
@@ -1743,6 +1757,12 @@ serverTools.missing	Missing
 serverTools.notUsed	Not used
 serverTools.package	Package: %@
 serverTools.missingFormats	Cannot open: %@
+serverTools.cannotOpenFormats	Can’t open %@ files
+serverTools.purposeFfmpeg	Makes thumbnails and previews of videos.
+serverTools.purposeFfprobe	Reads length, size and format of videos and music.
+serverTools.purposeRipgrep	Searches for words inside files.
+serverTools.purposeRsync	Copies and moves large folders.
+serverTools.purposeSevenZip	Opens and creates archives.
 login.stepServer	Server
 login.stepLogIn	Sign in
 login.stepCode	Code
@@ -1764,6 +1784,7 @@ fileInfo.sectionSelected	Selected
 fileInfo.selectionFootnote	Sharing, versions and permissions are shown when one item is selected.
 fileInfo.moreSelected	%lld more
 fileInfo.dateRange	%1$@ – %2$@
+fileInfo.dateUnknown	Date unknown
 browse.folderCount#one	%lld folder
 browse.folderCount#other	%lld folders
 browse.fileCount#one	%lld file
@@ -1832,6 +1853,7 @@ emptyGuide.listFailedServerBody	It may be busy or restarting, so trying again us
 emptyGuide.listFailedNoAccessTitle	You don’t have access
 emptyGuide.listFailedNoAccessBody	Ask the server’s administrator to give your account access.
 emptyGuide.listFailedOtherTitle	Couldn’t load this list
+emptyGuide.sessionExpiredTitle	Your session expired
 emptyGuide.listFailedOtherBody	Try again in a moment. If it keeps happening, the details below help the server’s administrator.
 emptyGuide.showDetails	Show details
 emptyGuide.hideDetails	Hide details
@@ -1914,6 +1936,7 @@ dialog.keepVersion	Keep version
 dialog.keepRule	Keep rule
 dialog.keepLog	Keep the log
 dialog.keepToken	Keep token
+dialog.keepFile	Keep the file
 dialog.stayHere	Stay here
 dialog.keepDownloads	Keep downloads
 dialog.keepCache	Keep cache

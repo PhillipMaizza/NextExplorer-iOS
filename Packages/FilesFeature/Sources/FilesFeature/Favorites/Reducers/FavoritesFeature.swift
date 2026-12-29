@@ -149,6 +149,10 @@ public struct FavoritesFeature {
                 : L10n.EmptyState.noSearchMatches(search.searchQuery)
         }
 
+        var regularNoResultsMessage: String {
+            hasNoMatchingFavorites ? SearchHint.tooShort : noResultsMessage
+        }
+
         /// File search results with hidden entries dropped unless the preference is on.
         /// `displayedSearchResults` split into what is on this device and what is only on the server.
         var searchResultSections: SearchResultSections {

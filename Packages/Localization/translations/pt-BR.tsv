@@ -142,15 +142,9 @@ browse.readyToPaste	Pronto para colar
 browse.readyToMove	Pronto para mover
 browse.actionPasteIntoFolder	Colar na pasta
 browse.actionClearClipboard	Limpar área de transferência
-browse.clipboardCopiedOne	%@ copiado
-browse.clipboardCopiedMany	%lld itens copiados
 browse.progressMoving	Movendo…
 browse.progressCopying	Copiando…
 browse.progressDeleting	Excluindo…
-browse.transferMoved#one	Movido %lld item
-browse.transferMoved#other	Movidos %lld itens
-browse.transferCopied#one	Copiado %lld item
-browse.transferCopied#other	Copiados %lld itens
 browse.transferMovedWithSkipped#one	Movido %1$lld item, ignorados %2$lld
 browse.transferMovedWithSkipped#other	Movidos %1$lld itens, ignorados %2$lld
 browse.transferCopiedWithSkipped#one	Copiado %1$lld item, ignorados %2$lld
@@ -371,7 +365,6 @@ createShare.permissionUpload	Enviar arquivos e pastas
 createShare.versionsVisible	Mostrar versões dos arquivos
 createShare.versionsVisibleHint	Quem usa este compartilhamento vê as versões anteriores dos arquivos e pode restaurá-las se tiver permissão para editar.
 createShare.versionsDownload	Baixar versões
-createShare.passwordAnyoneOnly	Apenas para Qualquer pessoa com o link. As pessoas escolhidas entram com a própria conta.
 editShare.title	Editar o link de compartilhamento
 editShare.save	Salvar as alterações
 editShare.passwordKeepHint	Deixe em branco para manter a senha atual
@@ -531,8 +524,6 @@ trashSettings.unavailableReplaced	Outro disco no lugar
 trashSettings.unavailableUnreadable	Ilegível
 trashSettings.usage	%1$@ de %2$@
 trashSettings.noBudget	sem limite
-trashSettings.zoneItems	Itens: %1$lld · %2$@
-trashSettings.zoneVersions	Versões: %1$lld · %2$@
 trashSettings.lastPass	Última manutenção: %@
 trashSettings.lastPassPurged	%1$@ · removidos: %2$lld
 trashSettings.never	ainda não
@@ -571,9 +562,6 @@ versionedFiles.sortPath	Caminho
 versionedFiles.none	Nenhum arquivo tem versões anteriores.
 versionedFiles.unavailable	As versões dos arquivos só estão disponíveis para administradores.
 versionedFiles.zoneUnknown	Volume desconhecido
-versionedFiles.zoneKindPersonal	Pasta pessoal de %@
-versionedFiles.zoneKindUserVolume	Volume atribuído %@
-versionedFiles.rowSummary	Versões: %1$lld · %2$@
 versionedFiles.versionUnavailable	Indisponível
 versionedFiles.versionBy	Por %@
 versionedFiles.deleteSelectedNone	Excluir seleção
@@ -914,7 +902,6 @@ changePassword.fieldConfirmPasswordLabel	Confirmar nova senha
 changePassword.fieldConfirmPassword	Digite a nova senha novamente
 changePassword.fieldNewPasswordPrompt	Pelo menos %lld caracteres
 changePassword.submitButton	Atualizar Senha
-changePassword.success	Sua senha foi atualizada.
 changePassword.errorMinLength	Use pelo menos %lld caracteres.
 changePassword.errorMismatch	As senhas não coincidem.
 login.portHint	Adicione uma porta, por exemplo :3000. Muitos servidores domésticos não usam a porta padrão.
@@ -936,14 +923,11 @@ login.errorClientCertificateRequired	Este servidor pede um certificado de client
 login.errorClientCertificateRejected	O servidor recusou este certificado de cliente.
 browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
-browse.searchMatchLineLabel	Linha %lld
 browse.searchTooShort	Digite pelo menos %lld caracteres para pesquisar subpastas.
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
 browse.searchFirstOnly	Mostrando os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
-browse.searchMatchedByContent	conteúdo
-browse.searchMatchedByBoth	nome e conteúdo
 browse.searchInFolder	Em %@
 browse.searchLineSnippet	linha %1$lld: “%2$@”
 createShare.errorPasswordRequired	Digite uma senha ou desative a proteção por senha.
@@ -1057,14 +1041,12 @@ macSettings.username	Nome de usuário
 macSettings.email	E-mail
 macSettings.role	Função
 macSettings.roleAdmin	Administrador
-macSettings.roleUser	Usuário
 macSettings.status	Situação
 macSettings.statusSignedIn	Entrou
 macSettings.cache	Cache
 macSettings.cachedFiles	Arquivos em cache
 macSettings.support	Ajuda e suporte
 macSettings.permission	Permissão
-macSettings.icon	Ícone
 menu.go	Ir
 menu.showAll	Mostrar tudo
 uploads.notifyDone	Envios concluídos
@@ -1421,8 +1403,6 @@ trash.unavailable	Volume indisponível
 trash.removedToday	Removido hoje
 trash.timeLeft	Restam: %@
 trash.lastDay	Último dia
-trash.removedIn#one	Removido em %lld dia
-trash.removedIn#other	Removido em %lld dias
 trash.locationPersonal	Pasta pessoal
 trash.locationUnknown	Desconhecido
 trash.deletedByYou	Você
@@ -1850,3 +1830,46 @@ settings.signOutNamedTitle	Sair da conta %@?
 settings.maxUploadSize	Tamanho máximo de envio
 settings.maxUploadSizeHelp	Por arquivo, em MB. 0 significa sem limite.
 uploads.overLimit	Excede o seu tamanho máximo de envio.
+browse.clipboardReadyOne	%@ pronto para colar
+browse.clipboardReadyMany#one	%lld item pronto para colar
+browse.clipboardReadyMany#other	%lld itens prontos para colar
+browse.transferMovedTo#one	Movido %1$lld item para %2$@
+browse.transferMovedTo#other	Movidos %1$lld itens para %2$@
+browse.transferCopiedTo#one	Copiado %1$lld item para %2$@
+browse.transferCopiedTo#other	Copiados %1$lld itens para %2$@
+shared.statOpened	Aberto
+createShare.passwordNeedsLink	Só para links abertos a todos
+uploadSettings.chunkedEnablePlain	Arquivos grandes são enviados em partes. Útil atrás de um proxy que limita o tamanho dos arquivos.
+ffmpegSettings.serverPathHelp	Digite os caminhos como o servidor os vê, a partir da primeira /. Se o servidor roda no Docker, o programa também precisa estar dentro do contêiner.
+searchIndexSettings.purpose	Buscar dentro de documentos e escolher as pastas a ignorar.
+folderSizeSettings.purpose	Mostrar o tamanho das pastas e escolher as pastas a ignorar.
+activityLog.clearButton	Esvaziar
+trashSettings.keepDeletedFor	Manter itens apagados por
+trashSettings.tiersPlain	Depois disso, fica uma versão por semana. Editar um arquivo do Office salva uma versão no fim, e outras durante a edição no ritmo definido acima. As versões que você escolheu manter nunca são removidas.
+settings.sectionSorting	Ordenação
+login.helpShort	Ajuda
+login.logShort	Registro
+lock.reason	Bloqueado por “Exigir login”. Entre novamente para abrir seus arquivos.
+browse.searchHitInText	No texto
+browse.searchHitInBoth	No nome e no texto
+browse.searchHitLine	linha %lld
+offline.thisIPadOnly	Só neste iPad
+offline.thisMacOnly	Só neste Mac
+trash.columnDaysLeft	Dias restantes
+trash.deletedForGoodToday	Apagado de vez hoje
+trash.deletedForGoodIn#one	Apagado de vez em %lld dia
+trash.deletedForGoodIn#other	Apagado de vez em %lld dias
+trash.restoreItems#one	Restaurar %lld item
+trash.restoreItems#other	Restaurar %lld itens
+serverTools.cannotOpenFormats	Não é possível abrir arquivos %@
+serverTools.purposeFfmpeg	Cria miniaturas e prévias de vídeos.
+serverTools.purposeFfprobe	Lê a duração, o tamanho e o formato de vídeos e músicas.
+serverTools.purposeRipgrep	Procura palavras dentro dos arquivos.
+serverTools.purposeRsync	Copia e move pastas grandes.
+serverTools.purposeSevenZip	Abre e cria arquivos compactados.
+fileInfo.dateUnknown	Data desconhecida
+dialog.keepFile	Manter o arquivo
+emptyGuide.sessionExpiredTitle	Sua sessão expirou
+trash.deleteForbidden	Você não tem mais acesso à pasta.
+versionedFiles.deleteVersions#one	Apagar %lld versão
+versionedFiles.deleteVersions#other	Apagar %lld versões

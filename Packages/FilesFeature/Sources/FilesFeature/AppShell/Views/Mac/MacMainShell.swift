@@ -103,7 +103,7 @@
                 }
             }
             .animation(DSMotion.stateFade, value: store.macPrompt?.is(\.spotlight) == true)
-            .focusedSceneValue(\.toggleMacSidebar, ToggleSidebarAction(perform: toggleSidebar))
+            .focusedSceneValue(\.toggleSidebar, FocusedMenuAction(perform: toggleSidebar))
         }
 
         private func closeAccountPanel() {
@@ -172,18 +172,6 @@
                 }
             }
         }
-    }
-
-    public struct ToggleSidebarAction {
-        let perform: () -> Void
-
-        public func callAsFunction() {
-            perform()
-        }
-    }
-
-    public extension FocusedValues {
-        @Entry var toggleMacSidebar: ToggleSidebarAction?
     }
 
     #Preview("Main window") {

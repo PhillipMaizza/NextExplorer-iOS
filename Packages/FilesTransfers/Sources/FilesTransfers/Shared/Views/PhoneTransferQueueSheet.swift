@@ -7,10 +7,8 @@
     import SwiftUI
 
     private enum Constants {
-        static let rowIconSize: CGFloat = .size32
-        static let rowSpacing: CGFloat = .space12
-        static let textSpacing: CGFloat = .space4
-        static let controlSize: CGFloat = .size16
+        static let panelWidth: CGFloat = 400
+        static let panelListHeight: CGFloat = 320
     }
 
     struct PhoneTransferQueueSheet: View {
@@ -32,28 +30,95 @@
         let onClear: () -> Void
         let onClose: () -> Void
         @Environment(\.isRegularLayout) private var isRegularLayout
+        @State private var rowsHeight: CGFloat = .zero
 
         var body: some View {
-            stack.presentationBackground(surface)
+            if isRegularLayout {
+                panel
+            } else {
+                stack.presentationBackground(Color.sheetBackground)
+            }
         }
 
-        private var surface: Color {
-            isRegularLayout ? .regularCard : .sheetBackground
+        private var panel: some View {
+            VStack(alignment: .leading, spacing: .space16) {
+                Text(L10n.Transfers.title)
+                    .type(.headline4)
+                    .accessibilityAddTraits(.isHeader)
+                queuePicker
+                notes
+                if rows.isEmpty {
+                    panelEmptyState
+                } else {
+                    panelRows
+                    if hasRunning, rows.count > 1, let total {
+                        totalProgress(total)
+                    }
+                    panelButtons
+                }
+            }
+            .padding(.space16)
+            .frame(width: Constants.panelWidth)
+        }
+
+        private var panelRows: some View {
+            ScrollView {
+                VStack(spacing: .zero) {
+                    ForEach(rows) { item in
+                        queueRow(item)
+                            .padding(.space12)
+                            .overlay(alignment: .top) {
+                                if item.id != rows.first?.id {
+                                    Divider().padding(.horizontal, .space12)
+                                }
+                            }
+                    }
+                }
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { rowsHeight = $0 }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .frame(height: min(rowsHeight, Constants.panelListHeight))
+            .regularInsetBackground(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous))
+        }
+
+        private var panelButtons: some View {
+            HStack(spacing: .space8) {
+                Button(L10n.Uploads.clear, action: onClear)
+                    .buttonStyle(.ds(.secondary, size: .small))
+                    .disabled(!canClear)
+                Spacer(minLength: .space8)
+                if hasRunning {
+                    Button(cancelAllTitle, role: .destructive, action: onCancelAll)
+                        .buttonStyle(.ds(.secondary, size: .small))
+                }
+                if canRetryFailed {
+                    Button(L10n.Transfers.retryAllFailed, action: onRetryFailed)
+                        .buttonStyle(.ds(.primary, size: .small))
+                }
+            }
+        }
+
+        private var hasRunning: Bool {
+            rows.contains { $0.status.isPending }
+        }
+
+        private var queuePicker: some View {
+            DSSegmentedControl(
+                L10n.Transfers.title,
+                options: TransferQueue.allCases,
+                selection: selected,
+                isFullWidth: true,
+                onSelect: onSelect
+            ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
         }
 
         private var stack: some View {
             NavigationStack {
                 VStack(spacing: .space12) {
-                    DSSegmentedControl(
-                        L10n.Transfers.title,
-                        options: TransferQueue.allCases,
-                        selection: selected,
-                        isFullWidth: true,
-                        onSelect: onSelect
-                    ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
+                    queuePicker
                         .padding(.horizontal, .space16)
-                        .padding(.top, isRegularLayout ? .space16 : .zero)
                     notes
+                        .padding(.horizontal, .space16)
                     content
                 }
                 .safeAreaInset(edge: .bottom) { bulkButtons }
@@ -70,9 +135,18 @@
             }
         }
 
+        private func queueRow(_ row: TransferQueueRow) -> some View {
+            TransferQueueRowView(
+                row: row,
+                queue: selected,
+                onCancel: { onCancel(row.id) },
+                onRetry: { onRetry(row.id) },
+                onRemedy: onRemedy
+            )
+        }
+
         @ViewBuilder
         private var bulkButtons: some View {
-            let hasRunning = rows.contains { $0.status.isPending }
             if hasRunning || canRetryFailed {
                 VStack(spacing: .space8) {
                     if hasRunning, let total {
@@ -90,11 +164,9 @@
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space8)
                 .frame(maxWidth: .infinity)
-                .background(surface)
+                .background(Color.sheetBackground)
                 .overlay(alignment: .top) {
-                    if !isRegularLayout {
-                        DSBottomFade(color: surface).offset(y: -.space24)
-                    }
+                    DSBottomFade(color: .sheetBackground).offset(y: -.space24)
                 }
             }
         }
@@ -114,43 +186,36 @@
         @ViewBuilder
         private var notes: some View {
             let notes = rows.notes
-            Group {
-                if notes.count > 1 {
-                    TransferNotesCard(title: selected.problemsTitle(notes.count), notes: notes, onRemedy: onRemedy)
-                } else if let note = notes.first {
-                    DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
-                }
+            if notes.count > 1 {
+                TransferNotesCard(title: selected.problemsTitle(notes.count), notes: notes, onRemedy: onRemedy)
+            } else if let note = notes.first {
+                DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
             }
-            .padding(.horizontal, .space16)
         }
 
         @ViewBuilder
         private var content: some View {
             if rows.isEmpty {
-                if isRegularLayout {
-                    padEmptyState
-                } else {
-                    EmptyGuide(title: emptyTitle) {
-                        EmptyGuideTile(icon: emptyIcon)
-                    } detail: {
-                        GuideBody(emptyHint)
-                    }
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                EmptyGuide(title: emptyTitle) {
+                    EmptyGuideTile(icon: emptyIcon)
+                } detail: {
+                    GuideBody(emptyHint)
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
                 DSGroupedList {
                     Section {
-                        ForEach(rows) { row($0) }
+                        ForEach(rows) { queueRow($0).listRowBackground(Color.backgroundSecondary) }
                     }
                 }
                 .listStyle(.insetGrouped)
                 .contentMargins(.top, .space4, for: .scrollContent)
                 .scrollContentBackground(.hidden)
-                .background(surface)
+                .background(Color.sheetBackground)
             }
         }
 
-        private var padEmptyState: some View {
+        private var panelEmptyState: some View {
             VStack(spacing: .space12) {
                 EmptyGuideTile(icon: emptyIcon, tone: .accent)
                 Text(emptyTitle)
@@ -158,131 +223,10 @@
                 Text(emptyHint)
                     .type(.body2(.regular), style: .secondary)
                     .multilineTextAlignment(.center)
-                Button(L10n.Tab.browse, action: onClose)
-                    .buttonStyle(.ds(.primary))
-                    .padding(.top, .space8)
             }
-            .padding(.horizontal, .space32)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-
-        private func row(_ row: TransferQueueRow) -> some View {
-            HStack(spacing: Constants.rowSpacing) {
-                picture(row)
-                VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Text(row.name)
-                        .type(.body2(.semibold), style: .primaryOnSurface)
-                        .lineLimit(isRegularLayout ? 2 : 3)
-                        .truncationMode(.middle)
-                    subtitle(row)
-                }
-                Spacer(minLength: Constants.rowSpacing)
-                control(row)
-            }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(row.name)
-            .accessibilityValue(row.spokenStatus)
-            .accessibilityActions { spokenActions(row) }
-            .listRowBackground(isRegularLayout ? Color.regularRow : Color.backgroundSecondary)
-        }
-
-        @ViewBuilder
-        private func picture(_ row: TransferQueueRow) -> some View {
-            if let file = row.file {
-                PickedFilePicture(file: file, size: Constants.rowIconSize) { FileTypeIcon(kind: $0) }
-            } else {
-                FileTypeIcon(kind: (row.name as NSString).pathExtension)
-                    .frame(width: Constants.rowIconSize, height: Constants.rowIconSize)
-            }
-        }
-
-        @ViewBuilder
-        private func spokenActions(_ row: TransferQueueRow) -> some View {
-            if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
-                Button(title) { onRemedy(remedy) }
-            }
-            ForEach(row.status.phoneActions, id: \.self) { action in
-                Button(action.label) {
-                    switch action {
-                    case .cancel, .clear: onCancel(row.id)
-                    case .retry: onRetry(row.id)
-                    }
-                }
-            }
-        }
-
-        private func textStyle(_ status: TransferQueueRow.Status) -> Typography.TextStyle {
-            switch status {
-            case .failed, .rejected, .blocked: .error
-            case .waiting, .running, .done: .secondary
-            }
-        }
-
-        @ViewBuilder
-        private func subtitle(_ row: TransferQueueRow) -> some View {
-            switch row.status {
-            case .waiting, .done, .failed, .blocked, .rejected:
-                if let text = row.shownCaption(in: selected) {
-                    Text(text)
-                        .type(.body3(.regular), style: textStyle(row.status))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            case let .running(progress, detail):
-                VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    DSProgressBar(value: progress)
-                        .padding(.top, .space8)
-                    if let detail {
-                        Text(detail)
-                            .type(.body3(.regular), style: .secondary)
-                            .lineLimit(2)
-                            .monospacedDigit()
-                    }
-                }
-            }
-        }
-
-        @ViewBuilder
-        private func control(_ row: TransferQueueRow) -> some View {
-            if row.note == nil, case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
-                HStack(spacing: .space12) {
-                    Button(title) { onRemedy(remedy) }
-                        .buttonStyle(.ds(.secondary, size: .small))
-                        .fixedSize()
-                    removeButton(.clear, row: row)
-                }
-            } else if row.status.phoneActions.isEmpty {
-                IconKit.checkmarkCircleFill
-                    .iconFrame(Constants.controlSize)
-                    .foregroundStyle(Color.positive)
-            } else {
-                HStack(spacing: .space12) {
-                    ForEach(row.status.phoneActions, id: \.self) { queueControl($0, row: row) }
-                }
-            }
-        }
-
-        @ViewBuilder
-        private func queueControl(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
-            switch action {
-            case .cancel, .clear:
-                removeButton(action, row: row)
-            case .retry:
-                Button { onRetry(row.id) } label: {
-                    IconKit.retry
-                        .resizable().scaledToFit()
-                        .foregroundStyle(Color.accentText)
-                        .padding(.space4)
-                        .frame(width: Constants.controlSize + .space8, height: Constants.controlSize + .space8)
-                        .background(Circle().fill(Color.buttonFill))
-                        .dsMinimumHitTarget()
-                }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabel(action.label)
-            }
-        }
-
-        private func removeButton(_ action: TransferRowAction, row: TransferQueueRow) -> some View {
-            DSCloseButton(size: .small, accessibilityLabel: action.label) { onCancel(row.id) }
+            .padding(.vertical, .space32)
+            .padding(.horizontal, .space16)
+            .frame(maxWidth: .infinity)
         }
     }
 

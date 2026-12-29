@@ -28,7 +28,7 @@ extension BrowseFeature {
             return .none
 
         case .selectAllButtonTapped:
-            state.selectedItemIDs = Set(state.displayedItems.map(\.id))
+            state.selectedItemIDs = Set(state.isSearching ? state.selectableHits.ids : state.displayedItems.ids)
             return .none
 
         case .deselectAllButtonTapped:

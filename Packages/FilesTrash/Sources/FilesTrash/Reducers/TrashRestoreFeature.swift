@@ -51,7 +51,7 @@ public struct TrashRestoreFeature {
 
     public enum Action: Equatable, Sendable {
         case restore(TrashTarget, shareCount: Int, stayedCount: Int = 0)
-        case restoreTo(TrashTarget, shareCount: Int, stayedCount: Int = 0)
+        case restoreTo(TrashTarget, items: [FileItem], shareCount: Int, stayedCount: Int = 0)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
         case shareChoiceMade(ShareLinkChoice)
         case shareChoiceDismissed
@@ -82,14 +82,18 @@ public struct TrashRestoreFeature {
             case let .restore(target, shareCount, stayedCount):
                 return ask(&state, Request(target: target, shareCount: shareCount, stayedCount: stayedCount))
 
-            case let .restoreTo(target, shareCount, stayedCount):
+            case let .restoreTo(target, items, shareCount, stayedCount):
                 guard !state.isRestoring else { return .none }
                 state.awaitingDestination = Request(
                     target: target,
                     shareCount: shareCount,
                     stayedCount: stayedCount
                 )
-                state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, restoringFrom: "")
+                state.destinationPicker = DestinationPickerFeature.State(
+                    serverURL: state.serverURL,
+                    restoringFrom: "",
+                    items: items
+                )
                 return .none
 
             case let .destinationPicker(.presented(.delegate(.confirmed(destination)))):
@@ -281,7 +285,7 @@ struct TrashNotice: Equatable, Sendable {
 }
 
 public extension TrashActionResult.Status {
-    /// Why an item could not be restored or deleted, as one sentence.
+    /// Why an item could not be restored, as one sentence.
     var reason: String {
         switch self {
         case .forbidden: L10n.Trash.failureForbidden
@@ -295,5 +299,9 @@ public extension TrashActionResult.Status {
         case .cancelled: L10n.Trash.failureCancelled
         case .restored, .purged, .forgotten, .unknown: L10n.Trash.failureUnknown
         }
+    }
+
+    internal var deleteReason: String {
+        self == .forbidden ? L10n.Trash.deleteForbidden : reason
     }
 }

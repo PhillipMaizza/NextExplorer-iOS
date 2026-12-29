@@ -18,6 +18,7 @@ public struct LockedSignIn {
 
 struct LockSignInHeader: View {
     let locked: LockedSignIn
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         VStack(spacing: .space8) {
@@ -41,6 +42,13 @@ struct LockSignInHeader: View {
                     .accessibilityValue(locked.account.serverHost)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Lock.changeServerButton)
                 }
+            }
+            if isRegularLayout {
+                Text(L10n.Lock.reason)
+                    .type(.body2(.regular), style: .secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, .space4)
             }
         }
         .frame(maxWidth: .infinity)

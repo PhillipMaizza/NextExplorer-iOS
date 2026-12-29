@@ -48,10 +48,6 @@ public struct TrashFeature {
             details ?? text.opened.flatMap { items[id: $0.itemID] }
         }
 
-        func opensDetails(_ item: TrashItem) -> Bool {
-            !isSelecting && !(item.isAvailable && (item.isDirectory || TrashTextPreview.canOpen(name: item.name)))
-        }
-
         public init(serverURL: URL) {
             self.serverURL = serverURL
             restore = TrashRestoreFeature.State(serverURL: serverURL)
@@ -280,6 +276,7 @@ public struct TrashFeature {
                 guard !available.isEmpty else { return .none }
                 return .send(.restore(.restoreTo(
                     .items(available.map(\.id)),
+                    items: available.map { FileItem(trashed: $0.name, isDirectory: $0.isDirectory) },
                     shareCount: available.shareCount,
                     stayedCount: items.count - available.count
                 )))

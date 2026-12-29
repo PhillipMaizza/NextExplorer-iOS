@@ -81,7 +81,7 @@ struct ShareFormFields<Link: View>: View {
         let isAvailable = target.wrappedValue == .anyone
         return ToggleOption(
             L10n.CreateShare.togglePasswordProtect,
-            subtitle: isAvailable ? nil : L10n.CreateShare.passwordAnyoneOnly,
+            subtitle: isAvailable ? nil : L10n.CreateShare.passwordNeedsLink,
             isOn: isAvailable ? isPasswordOn : .constant(false)
         ) {
             DSSecureField(L10n.Common.password, text: password, prompt: Text(passwordPrompt))

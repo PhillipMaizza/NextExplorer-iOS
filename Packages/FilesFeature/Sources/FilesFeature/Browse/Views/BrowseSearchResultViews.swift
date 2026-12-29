@@ -90,17 +90,30 @@ struct BrowseSearchResultCells: View {
     let results: [SearchResultItem]
     let source: PreviewZoomContext
 
+    @Environment(\.isRegularLayout) private var isRegularLayout
+
+    private var isPicking: Bool {
+        isRegularLayout && store.isSelecting
+    }
+
     var body: some View {
         ForEach(results) { result in
             Button {
-                store.send(.searchResultButtonTapped(result))
+                store.send(isPicking ? .itemSelectionToggled(result.id) : .searchResultButtonTapped(result))
             } label: {
                 BrowseSearchResultCell(store: store, row: result, isGrid: true, source: source)
-                    .dsGridTile()
+                    .dsGridTile(
+                        isSelecting: isPicking,
+                        isSelected: store.selectedItemIDs.contains(result.id)
+                    )
             }
             .buttonStyle(DSPressableButtonStyle())
-            .dsTapFlashSource()
-            .contextMenu { BrowseSearchResultActions(store: store, result: result) }
+            .dsTapFlashSource(isEnabled: !isPicking)
+            .contextMenu {
+                if !isPicking {
+                    BrowseSearchResultActions(store: store, result: result)
+                }
+            }
         }
     }
 }
@@ -177,6 +190,7 @@ struct BrowseSearchFooter: View {
 struct BrowseSearchLaneHeader: View {
     let lane: SearchLane
     var isListHeader = false
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         VStack(alignment: .leading, spacing: .space12) {
@@ -211,7 +225,7 @@ struct BrowseSearchLaneHeader: View {
                 failure,
                 kind: .error,
                 actionTitle: lane.onRetry == nil ? nil : L10n.Common.retry,
-                actionStyle: .link
+                actionStyle: isRegularLayout ? .button : .link
             ) { lane.onRetry?() }
         }
     }

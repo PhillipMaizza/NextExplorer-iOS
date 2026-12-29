@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import FilesClient
+import FolderPickerFeature
 import Foundation
 import Localization
 import NXTFoundation
@@ -23,6 +24,7 @@ public struct UserVolumesFeature {
         var volumeToRemove: UserVolume?
         var removingVolumeIDs: Set<String> = []
         var sheet: VolumeSheetState?
+        @Presents var folderPicker: DestinationPickerFeature.State?
 
         init(serverURL: URL, userID: User.ID) {
             self.serverURL = serverURL
@@ -43,6 +45,8 @@ public struct UserVolumesFeature {
         case volumeBrowseLoaded(AdminDirectoryListing)
         case volumeBrowseFailed(String)
         case volumePathSelected(String)
+        case volumeFolderButtonTapped
+        case folderPicker(PresentationAction<DestinationPickerFeature.Action>)
         case volumeSubmitButtonTapped
         case volumeResponse(Result<UserVolume, FilesClientError>)
         case removeVolumeButtonTapped(UserVolume)
@@ -66,6 +70,8 @@ public struct UserVolumesFeature {
         Reduce(reduceLoading)
         Reduce(reduceVolumeSheet)
         Reduce(reduceVolumeBrowse)
+        Reduce(reduceVolumeFolder)
+            .ifLet(\.$folderPicker, action: \.folderPicker) { DestinationPickerFeature() }
         Reduce(reduceVolumeSave)
         Reduce(reduceVolumeRemoval)
     }

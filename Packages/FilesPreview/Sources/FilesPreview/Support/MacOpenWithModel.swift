@@ -69,24 +69,6 @@
         }
     }
 
-    /// What the Mac can print directly, judged from the file's type.
-    enum MacPrintKind {
-        case pdf, image, text
-
-        init?(fileName: String) {
-            guard let type = UTType(filenameExtension: (fileName as NSString).pathExtension) else { return nil }
-            if type.conforms(to: .pdf) {
-                self = .pdf
-            } else if type.conforms(to: .image) {
-                self = .image
-            } else if type.conforms(to: .text) || type.conforms(to: .sourceCode) {
-                self = .text
-            } else {
-                return nil
-            }
-        }
-    }
-
     /// Whether "View as Text" makes sense for a file: a text or source type, or a file with no
     /// extension at all (README, Makefile, Dockerfile), which is almost always text.
     enum MacRawTextSupport {
@@ -183,7 +165,7 @@
 
         /// Loads the file off the main actor, then shows the system print panel as a sheet.
         @MainActor
-        static func print(_ url: URL, as kind: MacPrintKind) async throws {
+        static func print(_ url: URL, as kind: PreviewPrintKind) async throws {
             let operation = try await printOperation(for: kind, at: url)
             if let window = NSApp.keyWindow {
                 operation.runModal(for: window, delegate: nil, didRun: nil, contextInfo: nil)
@@ -193,7 +175,7 @@
         }
 
         @MainActor
-        private static func printOperation(for kind: MacPrintKind, at url: URL) async throws -> NSPrintOperation {
+        private static func printOperation(for kind: PreviewPrintKind, at url: URL) async throws -> NSPrintOperation {
             let printInfo = NSPrintInfo.shared
             switch kind {
             case .pdf:

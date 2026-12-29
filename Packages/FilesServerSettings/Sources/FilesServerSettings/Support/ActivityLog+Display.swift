@@ -28,28 +28,6 @@ extension ActivityOutcome? {
     }
 }
 
-extension ActivityLogFeature.RefreshPhase {
-    var isCompact: Bool {
-        self != .idle
-    }
-
-    var foreground: Color {
-        self == .done ? .white : .regularChromeText
-    }
-
-    var fill: Color {
-        self == .done ? .positive : .regularButtonRaised
-    }
-
-    var horizontalPadding: CGFloat {
-        isCompact ? .zero : .space12
-    }
-
-    var labelOpacity: Double {
-        isCompact ? 0 : 1
-    }
-}
-
 struct ActivityDay: Equatable, Identifiable {
     let day: Date?
     let events: [ActivityEvent]

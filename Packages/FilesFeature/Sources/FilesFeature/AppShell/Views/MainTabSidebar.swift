@@ -9,6 +9,13 @@ import SwiftUI
 
 private enum Constants {
     static let footerHorizontalPadding: CGFloat = .space16
+    #if os(iOS)
+        static let footerListInset: CGFloat = .space4
+        static let footerRailInset: CGFloat = .space8 + .space2
+    #else
+        static let footerListInset: CGFloat = .zero
+        static let footerRailInset: CGFloat = .zero
+    #endif
 }
 
 /// The split view's sidebar on iPad and the Mac: the app's name, the sections, then the tip jar, help
@@ -16,6 +23,8 @@ private enum Constants {
 struct MainTabSidebar: View {
     let store: StoreOf<MainTabFeature>
     @Environment(\.openURL) private var openURL
+    @Environment(\.isSidebarRail) private var isRail
+    @Environment(\.locale) private var locale
     #if os(macOS)
         @Environment(\.openSettings) private var openSettings
     #endif
@@ -37,6 +46,7 @@ struct MainTabSidebar: View {
             #endif
             sidebarFooter
         }
+        .id(locale)
         .regularChromeBackground()
         #if os(iOS)
             .ignoresSafeArea(.keyboard, edges: .bottom)
@@ -53,6 +63,7 @@ struct MainTabSidebar: View {
             sidebarProfile
                 .padding(.top, .space16)
         }
+        .padding(.leading, isRail ? Constants.footerRailInset : Constants.footerListInset)
         .padding(.horizontal, Constants.footerHorizontalPadding)
         .padding(.vertical, .space12)
     }

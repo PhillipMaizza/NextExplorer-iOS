@@ -99,7 +99,7 @@ public struct FileGalleryView: View {
 
     private var isOnBlack: Bool {
         #if os(iOS)
-            guard !screen.usesPadDesign, let currentItem else { return false }
+            guard let currentItem else { return false }
             return switch PreviewKind(currentItem) {
             case .image, .media: true
             case .document, .archive, .text, .unsupported: false
@@ -143,6 +143,8 @@ public struct FileGalleryView: View {
                                 onDownload: actions.onDownload.map { download in { download(item) } },
                                 onToggleBars: toggleControls
                             )
+                            .modifier(PagePreviewFallback(item: item, serverURL: serverURL))
+                            .modifier(PreviewZoomKeys(isEnabled: screen.usesPadDesign && item.id == selection))
                             .containerRelativeFrame([.horizontal, .vertical])
                             .clipped()
                         }

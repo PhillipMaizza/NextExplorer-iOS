@@ -30,6 +30,9 @@ struct TextDocumentBody: View {
     @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
     @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
     @Dependency(\.filesClient) private var filesClient
+    #if os(iOS)
+        @Environment(\.screen) private var screen
+    #endif
 
     private var isHTML: Bool {
         FileItem.isHTML(kind: kind)
@@ -48,43 +51,66 @@ struct TextDocumentBody: View {
 
     @ViewBuilder
     private var document: some View {
-        if isHTML, shouldRenderHTMLPages, !isEditing {
+        if !isEditing, isHTML && shouldRenderHTMLPages || isMarkdown && shouldRenderMarkdownPages {
             // Editing always drops back to code: there's no in place editor for a rendered page.
-            HTMLRenderedView(cacheKey: item.id, html: text, resolveAsset: resolveServerAsset)
-                .padding(.top, contentInsets.top)
-                .padding(.bottom, contentInsets.bottom)
-        } else if isMarkdown, shouldRenderMarkdownPages, !isEditing {
-            HTMLRenderedView(cacheKey: item.id, html: store.renderedMarkdownHTML, resolveAsset: resolveServerAsset)
-                .padding(.top, contentInsets.top)
-                .padding(.bottom, contentInsets.bottom)
+            renderedPage
+        } else if showsPageBesideText {
+            HStack(spacing: .zero) {
+                code
+                Hairline(.vertical)
+                renderedPage
+            }
         } else {
-            // Tree sitter highlighting (Runestone) whether or not editing: it helps reading as much
-            // as writing.
-            #if os(macOS)
-                if !isEditing, let pretty = store.pretty, pretty.source == text {
-                    CodeEditorView(kind: kind, text: .constant(pretty.text), isEditable: false, onEscape: onEscape)
-                } else {
-                    CodeEditorView(kind: kind, text: $text, isEditable: isEditing, onEscape: onEscape)
-                        .task(id: isEditing ? nil : text) {
-                            guard !isEditing else { return }
-                            await store.send(.prettyPrintRequested(text: text, kind: kind)).finish()
-                        }
-                }
-            #else
-                CodeEditorView(
-                    kind: kind,
-                    text: $text,
-                    isEditable: isEditing,
-                    contentInsets: UIEdgeInsets(
-                        top: contentInsets.top + .space16,
-                        left: 0,
-                        bottom: contentInsets.bottom,
-                        right: 0
-                    ),
-                    onTap: onTap
-                )
-            #endif
+            code
         }
+    }
+
+    private var showsPageBesideText: Bool {
+        #if os(iOS)
+            screen.usesPadDesign && (isHTML || isMarkdown)
+        #else
+            false
+        #endif
+    }
+
+    private var renderedPage: some View {
+        HTMLRenderedView(
+            cacheKey: item.id,
+            html: isHTML ? content ?? text : store.renderedMarkdownHTML,
+            resolveAsset: resolveServerAsset
+        )
+        .padding(.top, contentInsets.top)
+        .padding(.bottom, contentInsets.bottom)
+    }
+
+    @ViewBuilder
+    private var code: some View {
+        // Tree sitter highlighting (Runestone) whether or not editing: it helps reading as much
+        // as writing.
+        #if os(macOS)
+            if !isEditing, let pretty = store.pretty, pretty.source == text {
+                CodeEditorView(kind: kind, text: .constant(pretty.text), isEditable: false, onEscape: onEscape)
+            } else {
+                CodeEditorView(kind: kind, text: $text, isEditable: isEditing, onEscape: onEscape)
+                    .task(id: isEditing ? nil : text) {
+                        guard !isEditing else { return }
+                        await store.send(.prettyPrintRequested(text: text, kind: kind)).finish()
+                    }
+            }
+        #else
+            CodeEditorView(
+                kind: kind,
+                text: $text,
+                isEditable: isEditing,
+                contentInsets: UIEdgeInsets(
+                    top: contentInsets.top + .space16,
+                    left: 0,
+                    bottom: contentInsets.bottom,
+                    right: 0
+                ),
+                onTap: onTap
+            )
+        #endif
     }
 
     /// Downloads a same folder asset (`downloadRawFile` has no extension restriction, unlike

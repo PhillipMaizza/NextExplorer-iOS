@@ -17,7 +17,7 @@ struct SearchResultNameCell: View {
                 if let match = searchResultMatchDescription(result) {
                     Text(match)
                         .type(.body3(.regular))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.tableDetail)
                         .lineLimit(1)
                 }
             }

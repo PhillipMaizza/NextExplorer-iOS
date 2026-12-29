@@ -47,9 +47,6 @@ struct FileInfoDetails: View {
             switch layout {
             case .facts:
                 facts
-                if metadata.directory == nil, !isLocationInGrid {
-                    card { row(L10n.FileInfo.rowLocation, location) }
-                }
             case .phone:
                 factsCard {
                     row(L10n.FileInfo.rowKind, kindTitle(for: metadata))
@@ -200,7 +197,11 @@ struct FileInfoDetails: View {
         return Grid(horizontalSpacing: Constants.cardSpacing, verticalSpacing: Constants.cardSpacing) {
             ForEach(Array(stride(from: 0, to: values.count, by: Constants.factColumns)), id: \.self) { start in
                 GridRow {
-                    ForEach(values[start...].prefix(Constants.factColumns), id: \.0) { fact($0.0, $0.1) }
+                    let row = values[start...].prefix(Constants.factColumns)
+                    ForEach(row, id: \.0) {
+                        fact($0.0, $0.1)
+                            .gridCellColumns(Constants.factColumns / row.count)
+                    }
                 }
             }
         }
@@ -208,13 +209,10 @@ struct FileInfoDetails: View {
     }
 
     private var factValues: [(String, String)] {
-        [(L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation]
-            + metadata.knownDates.map { ($0.title, formatted($0.date)) }
-            + (isLocationInGrid ? [(L10n.FileInfo.rowLocation, location)] : [])
-    }
-
-    private var isLocationInGrid: Bool {
-        metadata.directory == nil && !metadata.knownDates.count.isMultiple(of: 2)
+        [(L10n.FileInfo.rowKind, FileItem.kindTitle(for: metadata.kind, isDirectory: metadata.isDirectory))]
+            + (metadata.directory == nil ? [(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))] : [])
+            + [(L10n.FileInfo.rowWhere, location)]
+            + metadata.knownDates.map { ($0.shortTitle, formatted($0.date)) }
     }
 
     private func fact(_ label: String, _ value: String) -> some View {

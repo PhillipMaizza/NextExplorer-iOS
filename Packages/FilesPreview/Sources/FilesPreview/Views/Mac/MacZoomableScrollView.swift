@@ -11,40 +11,6 @@
         static let zoomStepFactor: CGFloat = 1.25
     }
 
-    /// Drives the `ZoomableScrollView` on screen from outside it: the View menu's zoom items and
-    /// VoiceOver's zoom action reach the scroll view through this.
-    @MainActor
-    final class MacZoomController {
-        private var handler: ((MacZoomStep) -> Void)?
-
-        func attach(_ handler: @escaping (MacZoomStep) -> Void) {
-            self.handler = handler
-        }
-
-        func zoom(_ step: MacZoomStep) {
-            handler?(step)
-        }
-    }
-
-    extension EnvironmentValues {
-        @Entry var macZoomController: MacZoomController?
-    }
-
-    /// Gives a zoomable preview keyboard zoom (the View menu items) and VoiceOver's zoom action,
-    /// so zooming never needs a trackpad pinch or a double click.
-    struct MacPreviewZoom: ViewModifier {
-        @State private var controller = MacZoomController()
-
-        func body(content: Content) -> some View {
-            content
-                .environment(\.macZoomController, controller)
-                .focusedSceneValue(\.previewZoom, PreviewZoomActions { controller.zoom($0) })
-                .accessibilityZoomAction { action in
-                    controller.zoom(action.direction == .zoomIn ? .zoomIn : .zoomOut)
-                }
-        }
-    }
-
     /// macOS counterpart of the `UIScrollView` zoom container: `NSScrollView` magnification gives
     /// native trackpad pinch, and a double click toggles between fit and a fixed zoom level.
     struct ZoomableScrollView<Content: View>: NSViewRepresentable {
@@ -82,18 +48,26 @@
             scrollView.addGestureRecognizer(doubleClick)
 
             context.coordinator.observeMagnification(of: scrollView)
-            attachController(context.environment.macZoomController, to: scrollView, coordinator: context.coordinator)
+            attachController(
+                context.environment.previewZoomController,
+                to: scrollView,
+                coordinator: context.coordinator
+            )
             return scrollView
         }
 
         func updateNSView(_ scrollView: NSScrollView, context: Context) {
             context.coordinator.onZoomChange = onZoomChange
             context.coordinator.hostingView.rootView = content
-            attachController(context.environment.macZoomController, to: scrollView, coordinator: context.coordinator)
+            attachController(
+                context.environment.previewZoomController,
+                to: scrollView,
+                coordinator: context.coordinator
+            )
         }
 
         private func attachController(
-            _ controller: MacZoomController?,
+            _ controller: PreviewZoomController?,
             to scrollView: NSScrollView,
             coordinator: Coordinator
         ) {
@@ -146,7 +120,7 @@
             }
 
             /// A menu or VoiceOver zoom step, centered on what is on screen; instant under Reduce Motion.
-            func zoom(_ step: MacZoomStep, in scrollView: NSScrollView) {
+            func zoom(_ step: PreviewZoomStep, in scrollView: NSScrollView) {
                 let target = switch step {
                 case .zoomIn: min(scrollView.magnification * Constants.zoomStepFactor, scrollView.maxMagnification)
                 case .zoomOut: max(scrollView.magnification / Constants.zoomStepFactor, scrollView.minMagnification)

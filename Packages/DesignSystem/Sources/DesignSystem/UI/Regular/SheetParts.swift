@@ -125,6 +125,7 @@ public struct ToggleOption<Detail: View>: View {
                 Text(subtitle).type(.caption(.regular), style: .secondary)
             }
         }
+        .padding(.vertical, subtitle == nil ? .zero : .space8)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

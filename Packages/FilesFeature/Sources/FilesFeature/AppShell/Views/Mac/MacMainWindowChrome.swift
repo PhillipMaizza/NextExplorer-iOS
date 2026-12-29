@@ -39,7 +39,7 @@
                     state: \.macPrompt?.goToFolder,
                     action: \.macPrompt.goToFolder
                 )) { folderStore in
-                    MacGoToFolderSheet(
+                    RegularGoToFolderSheet(
                         store: folderStore,
                         onGo: { store.send(.goToFolderRequested($0)) },
                         onCancel: { store.send(.goToFolderDismissed) }

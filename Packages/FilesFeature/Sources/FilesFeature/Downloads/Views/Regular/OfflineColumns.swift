@@ -9,17 +9,26 @@ import SwiftUI
 
 extension OfflineTableRow {
     var removeTitle: String {
-        switch self {
-        case .pinned: L10n.Common.remove
-        case .saved: L10n.Common.delete
-        }
+        L10n.Browse.actionRemoveFromOffline
     }
 
     var locationText: String {
         switch self {
         case let .pinned(usage): InspectorLocation.trail(parent: usage.parentPath)
-        case .saved: L10n.Offline.sectionSavedEarlier
+        case .saved: Self.onThisDevice
         }
+    }
+
+    var locationIcon: Image? {
+        pinned == nil ? nil : IconKit.folderFill
+    }
+
+    private static var onThisDevice: String {
+        #if os(macOS)
+            L10n.Offline.thisMacOnly
+        #else
+            L10n.Offline.thisIPadOnly
+        #endif
     }
 }
 
@@ -28,7 +37,7 @@ enum OfflineColumn: Hashable {
 
     static let displayOrder: [Self] = [.name, .location, .size]
 
-    static func fit(width: CGFloat) -> TableColumnFit<Self> {
+    static func fit(width: CGFloat, sortedBy sorted: Self? = nil) -> TableColumnFit<Self> {
         TableColumnFit(
             width: width,
             nameWidth: BrowseTableMetrics.nameColumnMinWidth,
@@ -36,7 +45,8 @@ enum OfflineColumn: Hashable {
             byPriority: [
                 (.size, BrowseTableMetrics.sizeColumnWidth),
                 (.location, BrowseTableMetrics.listLocationColumnMinWidth),
-            ]
+            ],
+            sortedBy: sorted
         )
     }
 
@@ -90,7 +100,7 @@ struct OfflineCell: View {
                         }
                     }
                     if row.pinned != nil, let title = OfflineSyncState(phase: phase).title {
-                        Text(title).type(.caption(.regular)).foregroundStyle(.secondary)
+                        Text(title).type(.caption(.regular)).foregroundStyle(.tableDetail)
                     }
                 }
             }
@@ -98,10 +108,10 @@ struct OfflineCell: View {
             Text(row.locationText)
                 .lineLimit(1)
                 .truncationMode(.head)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.tableDetail)
         case .size:
             Text(row.size.map(FileSizeFormat.string) ?? "")
-                .foregroundStyle(.secondary)
+                .foregroundStyle(.tableDetail)
                 .monospacedDigit()
         }
     }
@@ -118,7 +128,12 @@ struct OfflineCell: View {
                     ItemTile(kind: usage.kind, isDirectory: true, size: BrowseTableMetrics.tileSize)
                 }
             case let .saved(download):
-                ItemTile(name: download.fileName, isDirectory: false)
+                let fallback = ItemTile(name: download.fileName, isDirectory: false)
+                if let kind = LocalThumbnailKind(fileName: download.fileName, size: download.size) {
+                    LocalThumbnailView(url: download.url, size: BrowseTableMetrics.tileSize, kind: kind) { fallback }
+                } else {
+                    fallback
+                }
             }
         }
         .previewMatchedSource(matchedSource)

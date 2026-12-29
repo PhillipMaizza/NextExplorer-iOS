@@ -135,15 +135,9 @@ browse.readyToPaste	Pronto a colar
 browse.readyToMove	Pronto a mover
 browse.actionPasteIntoFolder	Colar na pasta
 browse.actionClearClipboard	Limpar área de transferência
-browse.clipboardCopiedOne	%@ copiado
-browse.clipboardCopiedMany	%lld itens copiados
 browse.progressMoving	A mover…
 browse.progressCopying	A copiar…
 browse.progressDeleting	A eliminar…
-browse.transferMoved#one	Movido %lld item
-browse.transferMoved#other	Movidos %lld itens
-browse.transferCopied#one	Copiado %lld item
-browse.transferCopied#other	Copiados %lld itens
 browse.transferMovedWithSkipped#one	Movido %1$lld item, ignorados %2$lld
 browse.transferMovedWithSkipped#other	Movidos %1$lld itens, ignorados %2$lld
 browse.transferCopiedWithSkipped#one	Copiado %1$lld item, ignorados %2$lld
@@ -357,7 +351,6 @@ createShare.permissionUpload	Carregar ficheiros e pastas
 createShare.versionsVisible	Mostrar versões dos ficheiros
 createShare.versionsVisibleHint	Quem usa esta partilha vê as versões anteriores dos ficheiros e pode restaurá-las se tiver permissão para editar.
 createShare.versionsDownload	Transferir versões
-createShare.passwordAnyoneOnly	Apenas para Qualquer pessoa com a ligação. As pessoas escolhidas iniciam sessão com a própria conta.
 editShare.title	Editar ligação de partilha
 editShare.save	Guardar alterações
 editShare.passwordKeepHint	Deixe em branco para manter a palavra-passe atual
@@ -672,7 +665,6 @@ changePassword.fieldConfirmPasswordLabel	Confirmar nova palavra-passe
 changePassword.fieldConfirmPassword	Reintroduza a nova palavra-passe
 changePassword.fieldNewPasswordPrompt	Pelo menos %lld caracteres
 changePassword.submitButton	Atualizar palavra-passe
-changePassword.success	A sua palavra-passe foi atualizada.
 changePassword.errorMinLength	Use pelo menos %lld caracteres.
 changePassword.errorMismatch	As palavras-passe não coincidem.
 login.portHint	Adicione uma porta, por exemplo :3000. Muitos servidores domésticos não usam a porta padrão.
@@ -688,14 +680,11 @@ login.errorRateLimited	Demasiadas tentativas. Aguarde alguns minutos e tente nov
 login.errorServer	O servidor teve um problema (erro %lld). Tente novamente mais tarde.
 browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
-browse.searchMatchLineLabel	Linha %lld
 browse.searchTooShort	Escreva pelo menos %lld caracteres para pesquisar subpastas.
 browse.searchStoppedEarly	A pesquisa parou no limite de tempo. Estes são os resultados encontrados até agora.
 browse.searchFirstOnly	A mostrar os primeiros %lld resultados.
 browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
-browse.searchMatchedByContent	Conteúdo
-browse.searchMatchedByBoth	Nome e conteúdo
 browse.searchInFolder	Em %@
 browse.searchLineSnippet	linha %1$lld: “%2$@”
 createShare.errorPasswordRequired	Introduza uma palavra-passe ou desative a proteção por palavra-passe.
@@ -856,14 +845,12 @@ macSettings.username	Nome de utilizador
 macSettings.email	E-mail
 macSettings.role	Função
 macSettings.roleAdmin	Administrador
-macSettings.roleUser	Utilizador
 macSettings.status	Status
 macSettings.statusSignedIn	Conectado
 macSettings.cache	Cache
 macSettings.cachedFiles	Ficheiros em cache
 macSettings.support	Ajuda e suporte
 macSettings.permission	Permissão
-macSettings.icon	Ícone
 menu.go	Ir
 menu.showAll	Mostrar tudo
 uploads.notifyDone	Envios concluídos
@@ -1180,8 +1167,6 @@ trashSettings.unavailableReplaced	Outro disco no seu lugar
 trashSettings.unavailableUnreadable	Ilegível
 trashSettings.usage	%1$@ de %2$@
 trashSettings.noBudget	sem limite
-trashSettings.zoneItems	Itens: %1$lld · %2$@
-trashSettings.zoneVersions	Versões: %1$lld · %2$@
 trashSettings.lastPass	Última manutenção: %@
 trashSettings.lastPassPurged	%1$@ · removidos: %2$lld
 trashSettings.never	ainda não
@@ -1220,9 +1205,6 @@ versionedFiles.sortPath	Caminho
 versionedFiles.none	Nenhum ficheiro tem versões anteriores.
 versionedFiles.unavailable	As versões dos ficheiros só estão disponíveis para administradores.
 versionedFiles.zoneUnknown	Volume desconhecido
-versionedFiles.zoneKindPersonal	Pasta pessoal de %@
-versionedFiles.zoneKindUserVolume	Volume atribuído %@
-versionedFiles.rowSummary	Versões: %1$lld · %2$@
 versionedFiles.versionUnavailable	Indisponível
 versionedFiles.versionBy	Por %@
 versionedFiles.deleteSelectedNone	Eliminar seleção
@@ -1424,8 +1406,6 @@ trash.unavailable	Volume indisponível
 trash.removedToday	Removido hoje
 trash.timeLeft	Restam: %@
 trash.lastDay	Último dia
-trash.removedIn#one	Removido daqui a %lld dia
-trash.removedIn#other	Removido daqui a %lld dias
 trash.locationPersonal	Pasta pessoal
 trash.locationUnknown	Localização desconhecida
 trash.deletedByYou	Você
@@ -1853,3 +1833,46 @@ settings.signOutNamedTitle	Terminar a sessão de %@?
 settings.maxUploadSize	Tamanho máximo de envio
 settings.maxUploadSizeHelp	Por ficheiro, em MB. 0 significa sem limite.
 uploads.overLimit	Excede o seu tamanho máximo de envio.
+browse.clipboardReadyOne	%@ pronto a colar
+browse.clipboardReadyMany#one	%lld item pronto a colar
+browse.clipboardReadyMany#other	%lld itens prontos a colar
+browse.transferMovedTo#one	Movido %1$lld item para %2$@
+browse.transferMovedTo#other	Movidos %1$lld itens para %2$@
+browse.transferCopiedTo#one	Copiado %1$lld item para %2$@
+browse.transferCopiedTo#other	Copiados %1$lld itens para %2$@
+shared.statOpened	Aberto
+createShare.passwordNeedsLink	Apenas para ligações abertas a todos
+uploadSettings.chunkedEnablePlain	Os ficheiros grandes são enviados em partes. Útil atrás de um proxy que limita o tamanho dos ficheiros.
+ffmpegSettings.serverPathHelp	Introduza os caminhos tal como o servidor os vê, a partir da primeira /. Se o servidor correr em Docker, o programa também tem de estar dentro do contentor.
+searchIndexSettings.purpose	Pesquisar dentro dos documentos e escolher as pastas a excluir.
+folderSizeSettings.purpose	Mostrar o tamanho das pastas e escolher as pastas a excluir.
+activityLog.clearButton	Esvaziar
+trashSettings.keepDeletedFor	Manter itens eliminados durante
+trashSettings.tiersPlain	Depois disso, fica uma versão por semana. Editar um ficheiro do Office guarda uma versão no fim, e outras entretanto ao ritmo definido acima. As versões que escolheu manter nunca são removidas.
+settings.sectionSorting	Ordenação
+login.helpShort	Ajuda
+login.logShort	Registo
+lock.reason	Bloqueado por “Exigir início de sessão”. Inicie sessão novamente para abrir os seus ficheiros.
+browse.searchHitInText	No texto
+browse.searchHitInBoth	No nome e no texto
+browse.searchHitLine	linha %lld
+offline.thisIPadOnly	Apenas este iPad
+offline.thisMacOnly	Apenas este Mac
+trash.columnDaysLeft	Dias restantes
+trash.deletedForGoodToday	Eliminado definitivamente hoje
+trash.deletedForGoodIn#one	Eliminado definitivamente dentro de %lld dia
+trash.deletedForGoodIn#other	Eliminado definitivamente dentro de %lld dias
+trash.restoreItems#one	Restaurar %lld item
+trash.restoreItems#other	Restaurar %lld itens
+serverTools.cannotOpenFormats	Não é possível abrir ficheiros %@
+serverTools.purposeFfmpeg	Cria miniaturas e pré-visualizações de vídeos.
+serverTools.purposeFfprobe	Lê a duração, o tamanho e o formato de vídeos e música.
+serverTools.purposeRipgrep	Procura palavras dentro dos ficheiros.
+serverTools.purposeRsync	Copia e move pastas grandes.
+serverTools.purposeSevenZip	Abre e cria arquivos comprimidos.
+fileInfo.dateUnknown	Data desconhecida
+dialog.keepFile	Manter o ficheiro
+emptyGuide.sessionExpiredTitle	A sua sessão expirou
+trash.deleteForbidden	Já não tem acesso à pasta.
+versionedFiles.deleteVersions#one	Eliminar %lld versão
+versionedFiles.deleteVersions#other	Eliminar %lld versões

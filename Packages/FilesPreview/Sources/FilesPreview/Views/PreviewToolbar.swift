@@ -156,13 +156,14 @@ private struct PreviewChrome: ViewModifier {
                 )
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .hidden, for: .navigationBar)
                 .toolbarBackgroundVisibility(hasFrostedBars ? .visible : .automatic, for: .bottomBar)
-                .modifier(PadTitleMenu(isShown: screen.usesPadDesign) {
-                    fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
-                })
                 .tint(Color.primaryDS)
                 .toolbar { navigationToolbar }
                 .systemShareSheet(shareModel)
                 .systemShareFailureToast(shareModel)
+                .modifier(PreviewPrint(
+                    source: screen.usesPadDesign ? shareSource : .unavailable,
+                    fileName: file?.name
+                ))
                 .onDisappear { shareModel.cancel() }
                 .onChange(of: shareSource.fileID) { shareModel.cancel() }
         #endif
@@ -179,7 +180,7 @@ private struct PreviewChrome: ViewModifier {
             if !screen.usesPadDesign {
                 ToolbarItem(placement: .principal) {
                     Menu {
-                        fileActions(includesShare: !hasBottomBar, includesDelete: !hasBottomBar)
+                        fileActions(hasBottomBar ? PreviewMenuActions.all.subtracting([.share, .delete]) : .all)
                     } label: {
                         PhoneTitle(title: title ?? "", subtitle: subtitle)
                             .frame(maxWidth: titleWidth)
@@ -205,8 +206,11 @@ private struct PreviewChrome: ViewModifier {
                         .accessibilityLabel(L10n.Common.loading)
                 }
             }
+            if screen.usesPadDesign {
+                padActions
+            }
             DismissToolbarItem(L10n.PreviewToolbar.close, action: onClose)
-            if hasBottomBar {
+            if hasBottomBar, !screen.usesPadDesign {
                 ToolbarItemGroup(placement: .bottomBar) {
                     SystemShareButton(source: shareSource)
                     if let onDelete {
@@ -217,11 +221,39 @@ private struct PreviewChrome: ViewModifier {
                 }
             }
         }
+
+        private var padActions: some ToolbarContent {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if hasSystemShare {
+                    SystemShareButton(source: shareSource)
+                }
+                if let onDownload {
+                    Button { onDownload() } label: { IconKit.download.foregroundStyle(Color.primaryDS) }
+                        .accessibilityLabelWithTooltip(downloadTitle)
+                }
+                if let onInfo {
+                    Button { onInfo() } label: { IconKit.info.foregroundStyle(Color.primaryDS) }
+                        .accessibilityLabelWithTooltip(L10n.Browse.actionGetInfo)
+                }
+                if [onShareLink, onRename, onMove, onCopy, onDelete].contains(where: { $0 != nil })
+                    || offlineAction != nil
+                {
+                    Menu {
+                        fileActions([.shareLink, .delete])
+                    } label: {
+                        IconKit.ellipsis.foregroundStyle(Color.primaryDS)
+                    }
+                    .accessibilityLabelWithTooltip(L10n.Common.more)
+                }
+            }
+        }
     #endif
 
-    private var hasMenuOnlyActions: Bool {
-        [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
-    }
+    #if os(macOS)
+        private var hasMenuOnlyActions: Bool {
+            [onInfo, onRename, onMove, onCopy, onDownload, onDelete].contains { $0 != nil } || offlineAction != nil
+        }
+    #endif
 
     /// The file's actions, grouped: about the file, sending it, keeping it, removing it. The
     /// title menu on iOS, the More menu on the Mac.
@@ -235,9 +267,9 @@ private struct PreviewChrome: ViewModifier {
     }
 
     @ViewBuilder
-    private func fileActions(includesShare: Bool, includesShareLink: Bool = true, includesDelete: Bool) -> some View {
+    private func fileActions(_ included: PreviewMenuActions) -> some View {
         Section {
-            menuButton(L10n.Browse.actionGetInfo, icon: IconKit.info, action: onInfo)
+            menuButton(L10n.Browse.actionGetInfo, icon: IconKit.info, action: included.contains(.info) ? onInfo : nil)
             menuButton(L10n.PreviewToolbar.rename, icon: IconKit.rename, action: onRename)
             menuButton(MoveActionStyle.title, icon: IconKit.move, action: onMove)
             menuButton(L10n.Browse.actionCopy, icon: IconKit.copy, action: onCopy)
@@ -246,22 +278,20 @@ private struct PreviewChrome: ViewModifier {
             menuButton(
                 L10n.PreviewToolbar.createShareLink,
                 icon: IconKit.link,
-                action: includesShareLink
-                    ? onShareLink
-                    : nil
+                action: included.contains(.shareLink) ? onShareLink : nil
             )
-            if includesShare, hasSystemShare {
+            if included.contains(.share), hasSystemShare {
                 Button { shareModel.prepare(shareSource) } label: {
                     Label { Text(L10n.PreviewToolbar.share) } icon: { menuIcon(IconKit.share) }
                 }
                 .disabled(shareModel.isPreparing)
             }
-            menuButton(downloadTitle, icon: IconKit.download, action: onDownload)
+            menuButton(downloadTitle, icon: IconKit.download, action: included.contains(.download) ? onDownload : nil)
         }
         if let offlineAction {
             Section { offlineButton(offlineAction) }
         }
-        if includesDelete, let onDelete {
+        if included.contains(.delete), let onDelete {
             Section {
                 RemovableMenuButton(title: L10n.PreviewToolbar.delete, icon: IconKit.delete, isRemoval: true) {
                     onDelete()
@@ -311,7 +341,7 @@ private struct PreviewChrome: ViewModifier {
                 }
                 if hasMenuOnlyActions {
                     Menu {
-                        fileActions(includesShare: false, includesShareLink: false, includesDelete: true)
+                        fileActions([.info, .download, .delete])
                     } label: {
                         IconGlyph(IconKit.ellipsis)
                     }
@@ -348,19 +378,6 @@ private struct PreviewChrome: ViewModifier {
                     .frame(width: .size12, height: .size12)
                     .foregroundStyle(Color.secondaryDS)
                     .accessibilityHidden(true)
-            }
-        }
-    }
-
-    private struct PadTitleMenu<Actions: View>: ViewModifier {
-        let isShown: Bool
-        @ViewBuilder let actions: Actions
-
-        func body(content: Content) -> some View {
-            if isShown {
-                content.toolbarTitleMenu { actions }
-            } else {
-                content
             }
         }
     }

@@ -58,6 +58,18 @@ public struct SettingsFeature {
 
         var pendingSelection: SettingsCategory?
         var prompt: Prompt?
+        var savingBeforeLeaving: Leaving?
+
+        enum Leaving: Equatable, Sendable {
+            case back(from: SettingsCategory)
+            case open(SettingsCategory, from: SettingsCategory)
+
+            var category: SettingsCategory {
+                switch self {
+                case let .back(from: category), let .open(_, from: category): category
+                }
+            }
+        }
 
         public enum Prompt: Equatable, Sendable {
             case discardChanges
@@ -93,7 +105,7 @@ public struct SettingsFeature {
         /// The section pages open over the root (General, Display, ...). Held here rather than in
         /// the view so the open page survives the tab bar rebuilding its views.
         var pages: [SettingsPage] = []
-        var categoryPath: [SettingsCategory] = []
+        public internal(set) var categoryPath: [SettingsCategory] = []
 
         /// Offline is one row (Download Files for Offline Use) until something is downloaded or a
         /// run is showing its progress; only then does it earn a page of its own. Until then its
@@ -137,6 +149,8 @@ public struct SettingsFeature {
         case macCategorySelected(SettingsCategory)
         case categoryLeft(SettingsCategory)
         case selectionDiscardConfirmed
+        case selectionSaveConfirmed
+        case leaveSaveConfirmed(SettingsCategory)
         case selectionDiscardCancelled
         case discardPromptRequested
         case licensesButtonTapped
@@ -204,6 +218,7 @@ public struct SettingsFeature {
         Scope(state: \.admin, action: \.admin) {
             AdminSettingsFeature()
         }
+        Reduce(reduceSavingBeforeLeaving)
         Reduce(reduceSettings)
             .ifLet(\.$tipJar, action: \.tipJar) {
                 TipJarFeature()

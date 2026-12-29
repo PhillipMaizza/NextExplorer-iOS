@@ -83,6 +83,10 @@ public enum AccessibilityIdentifiers {
         public static let editLabel = "shared.editLabel"
     }
 
+    public enum Transfers {
+        public static let ring = "transfers.ring"
+    }
+
     public enum Browse {
         public static let uploadMenu = "browse.uploadMenu"
         public static let savedCopyBanner = "browse.savedCopyBanner"

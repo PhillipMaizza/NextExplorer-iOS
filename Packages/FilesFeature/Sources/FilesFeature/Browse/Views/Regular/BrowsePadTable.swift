@@ -15,6 +15,7 @@
 
         @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         @State private var width = CGFloat.infinity
+        @State private var cursorID: FileItem.ID?
 
         private var rows: [FileItem] {
             (store.shouldShowPersonalSpace ? [.personalSpaceRow] : []) + Array(store.displayedItems)
@@ -24,12 +25,16 @@
             let dateFormat = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
             RegularTable(
                 items: rows,
-                columns: BrowseTableColumns(width: width).visible.map {
+                columns: BrowseTableColumns(
+                    width: RegularTableMetrics.columnsWidth(in: width, isSelecting: store.isSelecting),
+                    sortedBy: BrowseColumn(store.sortOption)
+                ).visible.map {
                     RegularTableColumn(id: $0, title: $0.title, width: $0.regularWidth, isSortable: true)
                 },
                 sortedColumn: BrowseColumn(store.sortOption),
                 sortIndicator: SortIndicator(isAscending: store.sortDirection == .ascending),
                 onSort: sort,
+                onCursorMoved: { cursorID = $0 },
                 selectedIDs: store.isSelecting ? store.selectedItemIDs : nil,
                 inspectedID: store.infoItem?.id,
                 highlightedID: store.highlightedItemID,
@@ -59,6 +64,7 @@
                 }
             }
             .measuredTableWidth($width)
+            .modifier(PadItemCommands(store: store, cursorID: cursorID, onOpen: open))
         }
 
         private func nameCell(_ item: FileItem) -> some View {

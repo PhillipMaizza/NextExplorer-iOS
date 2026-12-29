@@ -129,7 +129,7 @@ struct FileUndoTests {
             $0.$undoStack.withLock { $0 = [FileUndoEntry(.created([copy]))] }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            BrowseFixtures.noteOnScreenTransfer(&$0, L10n.Browse.transferCopied(1))
+            BrowseFixtures.noteOnScreenTransfer(&$0, L10n.Browse.transferCopiedTo(1, TestFolder.docs))
             $0.items = IdentifiedArray(uniqueElements: [misc, copy])
             $0.selectedItemIDs = [copy.id]
             $0.scrollTargetID = copy.id
@@ -174,8 +174,8 @@ struct FileUndoTests {
             $0.$undoStack.withLock { $0 = [movedEntry] }
         }
         await store.receive(\.transfer.delegate.transferred) {
-            $0.transfer.transferSuccessMessage = L10n.Browse.transferMoved(1)
-            $0.toast.raise(.transferred(L10n.Browse.transferMoved(1), canUndo: true))
+            $0.transfer.transferSuccessMessage = L10n.Browse.transferMovedTo(1, TestFolder.archive)
+            $0.toast.raise(.transferred(L10n.Browse.transferMovedTo(1, TestFolder.archive), canUndo: true))
             $0.items = IdentifiedArray(uniqueElements: [archive])
         }
         await store.receive(.delegate(.directoryContentsChanged))

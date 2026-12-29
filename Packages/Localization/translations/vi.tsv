@@ -136,12 +136,8 @@ browse.readyToPaste	Sẵn sàng dán
 browse.readyToMove	Sẵn sàng di chuyển
 browse.actionPasteIntoFolder	Dán vào thư mục
 browse.actionClearClipboard	Xóa bộ nhớ tạm
-browse.clipboardCopiedOne	Đã sao chép %@
-browse.clipboardCopiedMany	Đã sao chép %lld mục
 browse.progressMoving	Đang di chuyển…
 browse.progressCopying	Đang sao chép…
-browse.transferMoved#other	Đã di chuyển %lld mục
-browse.transferCopied#other	Đã sao chép %lld mục
 browse.transferMovedWithSkipped#other	Đã di chuyển %1$lld mục, bỏ qua %2$lld
 browse.transferCopiedWithSkipped#other	Đã sao chép %1$lld mục, bỏ qua %2$lld
 browse.transferConflictTitle	Thay thế các mục?
@@ -351,7 +347,6 @@ createShare.permissionUpload	Tải lên tệp và thư mục
 createShare.versionsVisible	Hiện các phiên bản tệp
 createShare.versionsVisibleHint	Người dùng chia sẻ này thấy các phiên bản trước của tệp và có thể khôi phục nếu được phép chỉnh sửa.
 createShare.versionsDownload	Tải xuống phiên bản
-createShare.passwordAnyoneOnly	Chỉ dành cho Bất kỳ ai có liên kết. Những người bạn chọn sẽ đăng nhập thay vào đó.
 editShare.title	Sửa liên kết chia sẻ
 editShare.save	Lưu thay đổi
 editShare.passwordKeepHint	Để trống để giữ mật khẩu hiện tại
@@ -512,8 +507,6 @@ trashSettings.unavailableReplaced	Có ổ đĩa khác ở vị trí của nó
 trashSettings.unavailableUnreadable	Không đọc được
 trashSettings.usage	%1$@ trên %2$@
 trashSettings.noBudget	không giới hạn
-trashSettings.zoneItems	Mục: %1$lld · %2$@
-trashSettings.zoneVersions	Phiên bản: %1$lld · %2$@
 trashSettings.lastPass	Bảo trì lần cuối: %@
 trashSettings.lastPassPurged	%1$@ · đã loại bỏ: %2$lld
 trashSettings.never	chưa có
@@ -552,9 +545,6 @@ versionedFiles.sortPath	Đường dẫn
 versionedFiles.none	Không có tệp nào có phiên bản trước.
 versionedFiles.unavailable	Phiên bản tệp chỉ dành cho quản trị viên.
 versionedFiles.zoneUnknown	Volume không xác định
-versionedFiles.zoneKindPersonal	Thư mục cá nhân của %@
-versionedFiles.zoneKindUserVolume	Volume được gán %@
-versionedFiles.rowSummary	Phiên bản: %1$lld · %2$@
 versionedFiles.versionUnavailable	Không khả dụng
 versionedFiles.versionBy	Bởi %@
 versionedFiles.deleteSelectedNone	Xóa mục đã chọn
@@ -896,7 +886,6 @@ changePassword.fieldConfirmPasswordLabel	Xác nhận mật khẩu mới
 changePassword.fieldConfirmPassword	Nhập lại mật khẩu mới
 changePassword.fieldNewPasswordPrompt	Ít nhất %lld ký tự
 changePassword.submitButton	Cập nhật mật khẩu
-changePassword.success	Mật khẩu của bạn đã được cập nhật.
 changePassword.addNavigationTitle	Thêm mật khẩu
 changePassword.addIntro	Tài khoản này đăng nhập bằng đăng nhập một lần và chưa có mật khẩu. Hãy thêm mật khẩu để cũng có thể đăng nhập bằng địa chỉ email hoặc tên người dùng.
 changePassword.addSubmitButton	Thêm mật khẩu
@@ -1016,14 +1005,11 @@ login.diagnosticsTitle	Nhật ký đăng nhập
 login.diagnosticsIntro	Nhật ký này cho biết máy chủ đã trả lời gì ở từng bước, để giúp tìm ra lý do đăng nhập không thành công. Nhật ký không bao giờ chứa mật khẩu, địa chỉ bạn đã nhập hay tên người dùng của bạn. Hãy gửi cho quản trị viên máy chủ hoặc nhà phát triển.
 browse.nameErrorReserved	Máy chủ đang dùng tên đó. Hãy chọn tên khác.
 browse.nameErrorSeparators	Tên không được chứa / hoặc \.
-browse.searchMatchLineLabel	Dòng %lld
 browse.searchTooShort	Nhập ít nhất %lld ký tự để tìm trong thư mục con.
 browse.searchStoppedEarly	Tìm kiếm đã dừng ở giới hạn thời gian. Đây là các kết quả tìm được cho đến nay.
 browse.searchFirstOnly	Đang hiển thị %lld kết quả đầu tiên.
 browse.searchShowMore	Xem thêm
 browse.searchMatchedByName	Tên
-browse.searchMatchedByContent	Nội dung
-browse.searchMatchedByBoth	Tên và nội dung
 browse.searchInFolder	Trong %@
 browse.searchLineSnippet	dòng %1$lld: “%2$@”
 createShare.errorPasswordRequired	Nhập mật khẩu hoặc tắt bảo vệ bằng mật khẩu.
@@ -1137,14 +1123,12 @@ macSettings.username	Tên người dùng
 macSettings.email	Email
 macSettings.role	Vai trò
 macSettings.roleAdmin	Quản trị viên
-macSettings.roleUser	Người dùng
 macSettings.status	Trạng thái
 macSettings.statusSignedIn	Đã đăng nhập
 macSettings.cache	Bộ nhớ đệm
 macSettings.cachedFiles	Tệp đã lưu bộ nhớ đệm
 macSettings.support	Trợ giúp và hỗ trợ
 macSettings.permission	Quyền
-macSettings.icon	Biểu tượng
 menu.go	Đi tới
 menu.showAll	Hiện tất cả
 uploads.notifyDone	Tải lên hoàn tất
@@ -1392,7 +1376,6 @@ trash.unavailable	Ổ không khả dụng
 trash.removedToday	Xóa hôm nay
 trash.timeLeft	Còn %@
 trash.lastDay	Ngày cuối
-trash.removedIn#other	Xóa sau %lld ngày
 trash.locationPersonal	Thư mục cá nhân
 trash.locationUnknown	Vị trí không xác định
 trash.deletedByYou	Bạn
@@ -1802,3 +1785,40 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Kích thước tải lên tối đa
 settings.maxUploadSizeHelp	Cho mỗi tệp, tính bằng MB. 0 nghĩa là không giới hạn.
 uploads.overLimit	Tệp lớn hơn kích thước tải lên tối đa của bạn.
+browse.clipboardReadyOne	%@ đã sẵn sàng để dán
+browse.clipboardReadyMany#other	%lld mục đã sẵn sàng để dán
+browse.transferMovedTo#other	Đã di chuyển %1$lld mục đến %2$@
+browse.transferCopiedTo#other	Đã sao chép %1$lld mục đến %2$@
+shared.statOpened	Đã mở
+createShare.passwordNeedsLink	Chỉ dành cho liên kết ai cũng mở được
+uploadSettings.chunkedEnablePlain	Tệp lớn được gửi theo từng phần. Hữu ích khi đứng sau proxy giới hạn kích thước tệp.
+ffmpegSettings.serverPathHelp	Nhập đường dẫn như máy chủ nhìn thấy, bắt đầu từ dấu / đầu tiên. Nếu máy chủ chạy trong Docker, chương trình cũng phải nằm trong container.
+searchIndexSettings.purpose	Tìm trong nội dung tài liệu và chọn thư mục cần bỏ qua.
+folderSizeSettings.purpose	Hiển thị kích thước thư mục và chọn thư mục cần bỏ qua.
+activityLog.clearButton	Làm trống
+trashSettings.keepDeletedFor	Giữ các mục đã xóa trong
+trashSettings.tiersPlain	Sau đó, mỗi tuần còn một phiên bản. Khi sửa tệp Office, một phiên bản được lưu lúc bạn sửa xong và thêm các phiên bản ở giữa theo nhịp đặt ở trên. Những phiên bản bạn chọn giữ sẽ không bao giờ bị xóa.
+settings.sectionSorting	Sắp xếp
+login.helpShort	Trợ giúp
+login.logShort	Nhật ký
+lock.reason	Bị khóa bởi “Yêu cầu đăng nhập”. Hãy đăng nhập lại để mở tệp của bạn.
+browse.searchHitInText	Trong văn bản
+browse.searchHitInBoth	Trong tên và văn bản
+browse.searchHitLine	dòng %lld
+offline.thisIPadOnly	Chỉ iPad này
+offline.thisMacOnly	Chỉ máy Mac này
+trash.columnDaysLeft	Số ngày còn lại
+trash.deletedForGoodToday	Xóa vĩnh viễn hôm nay
+trash.deletedForGoodIn#other	Xóa vĩnh viễn sau %lld ngày
+trash.restoreItems#other	Khôi phục %lld mục
+serverTools.cannotOpenFormats	Không thể mở tệp %@
+serverTools.purposeFfmpeg	Tạo hình thu nhỏ và bản xem trước của video.
+serverTools.purposeFfprobe	Đọc thời lượng, kích thước và định dạng của video và nhạc.
+serverTools.purposeRipgrep	Tìm từ bên trong tệp.
+serverTools.purposeRsync	Sao chép và di chuyển thư mục lớn.
+serverTools.purposeSevenZip	Mở và tạo tệp nén.
+fileInfo.dateUnknown	Không rõ ngày
+dialog.keepFile	Giữ tệp
+emptyGuide.sessionExpiredTitle	Phiên của bạn đã hết hạn
+trash.deleteForbidden	Bạn không còn quyền truy cập thư mục của mục này.
+versionedFiles.deleteVersions#other	Xóa %lld phiên bản

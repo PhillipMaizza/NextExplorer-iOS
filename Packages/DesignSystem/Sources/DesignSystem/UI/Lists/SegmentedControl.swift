@@ -114,6 +114,7 @@ public struct DSSegmentedControl<Value: Hashable>: View {
                     }
                 }
                 .contentShape(Capsule())
+                .dsMinimumHitTarget()
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

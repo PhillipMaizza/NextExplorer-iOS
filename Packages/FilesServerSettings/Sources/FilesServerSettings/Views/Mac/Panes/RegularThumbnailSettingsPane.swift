@@ -26,9 +26,6 @@ public struct RegularThumbnailSettingsPane: View {
             onAppear: { store.send(.onAppear) }
         ) {
             settingsGroup
-            if let error = store.form.errorMessage {
-                DSNote(error, kind: .error)
-            }
         }
         .disabled(store.form.isSaving)
     }

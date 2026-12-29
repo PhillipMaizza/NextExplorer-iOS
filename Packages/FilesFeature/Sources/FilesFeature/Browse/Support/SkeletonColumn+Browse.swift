@@ -25,6 +25,7 @@ extension SkeletonColumn {
                     id: .kind,
                     title: column.title,
                     minWidth: BrowseTableMetrics.kindColumnWidth,
+                    maxWidth: BrowseTableMetrics.kindColumnMaxWidth,
                     isFixed: true,
                     text: { _ in "MMMM" }
                 )

@@ -11,32 +11,36 @@
         let store: StoreOf<BrowseFeature>
         let uploads: Binding<UploadPicker?>
         let isGrid: Bool
+        @Environment(\.screen) private var screen
 
         var body: some ToolbarContent {
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems && !store.isSearching,
+                canSelect: store.canSelectItems,
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
             if !store.isSelecting {
-                PadToolbarSpacer()
-                PadViewModeToolbar(controls: PadGridControls(
-                    isGrid: isGrid,
-                    onToggle: { store.send(.preferenceToggled($0, $1)) },
-                    sort: SortMenu(
-                        options: SortOption.allCases,
-                        directions: SortDirection.allCases,
-                        sortOption: store.sortOption,
-                        sortDirection: store.sortDirection,
-                        optionTitle: { $0.title },
-                        directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                        icon: IconKit.sort
-                    )
-                ))
+                if screen != .padPortrait || !store.isSearching {
+                    PadToolbarSpacer()
+                    PadViewModeToolbar(controls: PadGridControls(
+                        isGrid: isGrid,
+                        onToggle: { store.send(.preferenceToggled($0, $1)) },
+                        sort: SortMenu(
+                            options: SortOption.allCases,
+                            directions: SortDirection.allCases,
+                            sortOption: store.sortOption,
+                            sortDirection: store.sortDirection,
+                            optionTitle: { $0.title },
+                            directionTitle: { $0.title },
+                            onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                            onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange)
+                            },
+                            icon: IconKit.sort
+                        )
+                    ))
+                }
                 if store.canUploadHere {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {

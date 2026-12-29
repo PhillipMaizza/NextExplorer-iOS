@@ -22,18 +22,8 @@ public enum OfflineRelativeTime {
         return formatter
     }()
 
-    private static let shortFormatter: RelativeDateTimeFormatter = {
-        let formatter = RelativeDateTimeFormatter()
-        formatter.unitsStyle = .short
-        return formatter
-    }()
-
     public static func string(from date: Date) -> String {
         formatter.localizedString(for: min(date, .now.addingTimeInterval(-Constants.smallestStep)), relativeTo: .now)
-    }
-
-    public static func shortString(from date: Date) -> String {
-        shortFormatter.localizedString(for: date, relativeTo: Date())
     }
 }
 

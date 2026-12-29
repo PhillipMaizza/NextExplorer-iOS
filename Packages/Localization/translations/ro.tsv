@@ -137,17 +137,9 @@ browse.readyToPaste	Gata de lipit
 browse.readyToMove	Gata de mutat
 browse.actionPasteIntoFolder	Lipește în dosar
 browse.actionClearClipboard	Golește clipboardul
-browse.clipboardCopiedOne	%@ copiat
-browse.clipboardCopiedMany	%lld elemente copiate
 browse.progressMoving	Se mută…
 browse.progressCopying	Se copiază…
 browse.progressDeleting	Se șterge…
-browse.transferMoved#one	%lld element mutat
-browse.transferMoved#few	%lld elemente mutate
-browse.transferMoved#other	%lld de elemente mutate
-browse.transferCopied#one	%lld element copiat
-browse.transferCopied#few	%lld elemente copiate
-browse.transferCopied#other	%lld de elemente copiate
 browse.transferMovedWithSkipped#one	%1$lld element mutat, %2$lld omise
 browse.transferMovedWithSkipped#few	%1$lld elemente mutate, %2$lld omise
 browse.transferMovedWithSkipped#other	%1$lld de elemente mutate, %2$lld omise
@@ -367,7 +359,6 @@ createShare.permissionUpload	Încărcare fișiere și dosare
 createShare.versionsVisible	Afișați versiunile fișierelor
 createShare.versionsVisibleHint	Cei care folosesc această partajare văd versiunile anterioare ale fișierelor și le pot restaura dacă au dreptul de editare.
 createShare.versionsDownload	Descărcare versiuni
-createShare.passwordAnyoneOnly	Doar pentru Oricine are linkul. Persoanele alese se conectează în schimb.
 editShare.title	Editează linkul de partajare
 editShare.save	Salvează modificările
 editShare.passwordKeepHint	Lasă gol pentru a păstra parola actuală
@@ -683,7 +674,6 @@ changePassword.fieldConfirmPasswordLabel	Confirmă parola nouă
 changePassword.fieldConfirmPassword	Reintrodu parola nouă
 changePassword.fieldNewPasswordPrompt	Cel puțin %lld caractere
 changePassword.submitButton	Actualizează parola
-changePassword.success	Parola ta a fost actualizată.
 changePassword.errorMinLength	Folosește cel puțin %lld caractere.
 changePassword.errorMismatch	Parolele nu se potrivesc.
 login.portHint	Adaugă un port, de exemplu :3000. Multe servere de acasă nu folosesc portul standard.
@@ -699,14 +689,11 @@ login.errorRateLimited	Prea multe încercări. Așteaptă câteva minute și în
 login.errorServer	Serverul a întâmpinat o problemă (eroare %lld). Încearcă din nou mai târziu.
 browse.nameErrorReserved	Serverul folosește acest nume. Alege altul.
 browse.nameErrorSeparators	Un nume nu poate conține / sau \.
-browse.searchMatchLineLabel	Linia %lld
 browse.searchTooShort	Tastează cel puțin %lld caractere pentru a căuta în subfoldere.
 browse.searchStoppedEarly	Căutarea s-a oprit la limita de timp. Acestea sunt rezultatele găsite până acum.
 browse.searchFirstOnly	Se afișează primele %lld rezultate.
 browse.searchShowMore	Afișează mai multe
 browse.searchMatchedByName	Nume
-browse.searchMatchedByContent	Conținut
-browse.searchMatchedByBoth	Nume și conținut
 browse.searchInFolder	În %@
 browse.searchLineSnippet	linia %1$lld: „%2$@”
 createShare.errorPasswordRequired	Introdu o parolă sau dezactivează protecția cu parolă.
@@ -867,14 +854,12 @@ macSettings.username	Nume de utilizator
 macSettings.email	E-mail
 macSettings.role	Rol
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	Utilizator
 macSettings.status	Stare
 macSettings.statusSignedIn	Conectat
 macSettings.cache	Cache
 macSettings.cachedFiles	Fișiere din cache
 macSettings.support	Ajutor și asistență
 macSettings.permission	Permisiune
-macSettings.icon	Pictogramă
 menu.go	Mergi
 menu.showAll	Afișează tot
 uploads.notifyDone	Încărcări finalizate
@@ -1202,8 +1187,6 @@ trashSettings.unavailableReplaced	Alt disc în locul lui
 trashSettings.unavailableUnreadable	Ilizibil
 trashSettings.usage	%1$@ din %2$@
 trashSettings.noBudget	fără limită
-trashSettings.zoneItems	Elemente: %1$lld · %2$@
-trashSettings.zoneVersions	Versiuni: %1$lld · %2$@
 trashSettings.lastPass	Ultima întreținere: %@
 trashSettings.lastPassPurged	%1$@ · eliminate: %2$lld
 trashSettings.never	încă nu
@@ -1242,9 +1225,6 @@ versionedFiles.sortPath	Cale
 versionedFiles.none	Niciun fișier nu are versiuni anterioare.
 versionedFiles.unavailable	Versiunile fișierelor sunt disponibile doar administratorilor.
 versionedFiles.zoneUnknown	Volum necunoscut
-versionedFiles.zoneKindPersonal	Folderul personal al lui %@
-versionedFiles.zoneKindUserVolume	Volum atribuit %@
-versionedFiles.rowSummary	Versiuni: %1$lld · %2$@
 versionedFiles.versionUnavailable	Indisponibilă
 versionedFiles.versionBy	De %@
 versionedFiles.deleteSelectedNone	Ștergeți selecția
@@ -1451,9 +1431,6 @@ trash.unavailable	Volum indisponibil
 trash.removedToday	Se elimină azi
 trash.timeLeft	Rămas: %@
 trash.lastDay	Ultima zi
-trash.removedIn#one	Se elimină peste (zile): %lld
-trash.removedIn#few	Se elimină peste (zile): %lld
-trash.removedIn#other	Se elimină peste (zile): %lld
 trash.locationPersonal	Folder personal
 trash.locationUnknown	Necunoscut
 trash.deletedByYou	Dvs.
@@ -1901,3 +1878,52 @@ settings.signOutNamedTitle	Deconectezi contul %@?
 settings.maxUploadSize	Dimensiunea maximă de încărcare
 settings.maxUploadSizeHelp	Per fișier, în MB. 0 înseamnă fără limită.
 uploads.overLimit	Depășește dimensiunea maximă de încărcare setată.
+browse.clipboardReadyOne	%@ poate fi lipit
+browse.clipboardReadyMany#one	%lld element poate fi lipit
+browse.clipboardReadyMany#few	%lld elemente pot fi lipite
+browse.clipboardReadyMany#other	%lld de elemente pot fi lipite
+browse.transferMovedTo#one	%1$lld element mutat în %2$@
+browse.transferMovedTo#few	%1$lld elemente mutate în %2$@
+browse.transferMovedTo#other	%1$lld de elemente mutate în %2$@
+browse.transferCopiedTo#one	%1$lld element copiat în %2$@
+browse.transferCopiedTo#few	%1$lld elemente copiate în %2$@
+browse.transferCopiedTo#other	%1$lld de elemente copiate în %2$@
+shared.statOpened	Deschis
+createShare.passwordNeedsLink	Doar pentru linkuri deschise tuturor
+uploadSettings.chunkedEnablePlain	Fișierele mari se trimit pe bucăți. Util în spatele unui proxy care limitează dimensiunea fișierelor.
+ffmpegSettings.serverPathHelp	Introdu căile așa cum le vede serverul, de la primul /. Dacă serverul rulează în Docker, programul trebuie să fie și în container.
+searchIndexSettings.purpose	Caută în conținutul documentelor și alege dosarele de omis.
+folderSizeSettings.purpose	Arată cât de mari sunt dosarele și alege dosarele de omis.
+activityLog.clearButton	Golește
+trashSettings.keepDeletedFor	Păstrează elementele șterse
+trashSettings.tiersPlain	După aceea rămâne o versiune pe săptămână. Editarea unui fișier Office salvează o versiune la final și altele pe parcurs, în ritmul stabilit mai sus. Versiunile pe care ai ales să le păstrezi nu se șterg niciodată.
+settings.sectionSorting	Sortare
+login.helpShort	Ajutor
+login.logShort	Jurnal
+lock.reason	Blocat de „Solicită autentificarea”. Conectează-te din nou ca să îți deschizi fișierele.
+browse.searchHitInText	În text
+browse.searchHitInBoth	În nume și text
+browse.searchHitLine	rândul %lld
+offline.thisIPadOnly	Doar acest iPad
+offline.thisMacOnly	Doar acest Mac
+trash.columnDaysLeft	Zile rămase
+trash.deletedForGoodToday	Se șterge definitiv astăzi
+trash.deletedForGoodIn#one	Se șterge definitiv în %lld zi
+trash.deletedForGoodIn#few	Se șterge definitiv în %lld zile
+trash.deletedForGoodIn#other	Se șterge definitiv în %lld de zile
+trash.restoreItems#one	Restaurează %lld element
+trash.restoreItems#few	Restaurează %lld elemente
+trash.restoreItems#other	Restaurează %lld de elemente
+serverTools.cannotOpenFormats	Fișierele %@ nu pot fi deschise
+serverTools.purposeFfmpeg	Creează miniaturi și previzualizări pentru videoclipuri.
+serverTools.purposeFfprobe	Citește durata, dimensiunea și formatul videoclipurilor și muzicii.
+serverTools.purposeRipgrep	Caută cuvinte în fișiere.
+serverTools.purposeRsync	Copiază și mută dosare mari.
+serverTools.purposeSevenZip	Deschide și creează arhive.
+fileInfo.dateUnknown	Dată necunoscută
+dialog.keepFile	Păstrează fișierul
+versionedFiles.deleteVersions#one	Șterge %lld versiune
+versionedFiles.deleteVersions#few	Șterge %lld versiuni
+versionedFiles.deleteVersions#other	Șterge %lld de versiuni
+emptyGuide.sessionExpiredTitle	Sesiunea ta a expirat
+trash.deleteForbidden	Nu mai ai acces la dosarul lui.

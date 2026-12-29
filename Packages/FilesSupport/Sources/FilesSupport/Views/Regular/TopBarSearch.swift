@@ -123,7 +123,7 @@ public struct TopBarSearch: View {
         .animation(DSMotion.quickFade, value: text.wrappedValue.isEmpty)
         .animation(DSMotion.quickFade, value: isFocused)
         .onAppear {
-            if onDismiss != nil {
+            if onDismiss != nil, text.wrappedValue.isEmpty {
                 isFocused = true
             }
         }
@@ -137,19 +137,11 @@ public struct TopBarSearch: View {
     @ViewBuilder
     private func trailing(_ text: Binding<String>) -> some View {
         if !text.wrappedValue.isEmpty || onDismiss != nil {
-            Button {
+            RegularSearchClearButton {
                 typedText = ""
                 text.wrappedValue = ""
                 onDismiss?()
-            } label: {
-                IconKit.closeCircle
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Metrics.clearSize, height: Metrics.clearSize)
-                    .contentShape(Rectangle())
             }
-            .buttonStyle(.plain)
-            .accessibilityLabelWithTooltip(L10n.Common.clear)
-            .transition(.opacity)
         } else {
             #if os(macOS)
                 RegularKeyHint(isFocused ? MacShortcutHint.escape : MacShortcutHint.find)

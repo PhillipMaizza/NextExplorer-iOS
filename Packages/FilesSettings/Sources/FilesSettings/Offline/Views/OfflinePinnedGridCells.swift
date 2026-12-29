@@ -141,6 +141,6 @@ public struct OfflinePinnedGrid<Trailing: View>: View {
                 EmptyView()
             }
         }
-        .padding(FileGridMetrics.margin)
+        .gridMargin()
     }
 }

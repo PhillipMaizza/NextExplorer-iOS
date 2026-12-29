@@ -54,12 +54,12 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
             $0.root.$clipboard.withLock { $0 = FileClipboard(items: [photo], operation: .copy) }
         }
         await store.receive(\.path[id: id].copySelectionButtonTapped) {
-            $0.path[id: id]?.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aPhoto)
+            $0.path[id: id]?.clipboardStagedMessage = L10n.Browse.clipboardReadyOne(TestFile.aPhoto)
             $0.path[id: id]?.isSelecting = false
             $0.path[id: id]?.selectedItemIDs = []
             #if os(iOS)
                 $0.path[id: id]?.toast.raise(.clipboardStaged(
-                    L10n.Browse.clipboardCopiedOne(TestFile.aPhoto),
+                    L10n.Browse.clipboardReadyOne(TestFile.aPhoto),
                     isInPreview: false
                 ))
             #endif

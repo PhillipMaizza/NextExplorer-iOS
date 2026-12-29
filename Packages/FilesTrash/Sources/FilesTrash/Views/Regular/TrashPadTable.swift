@@ -13,12 +13,15 @@
         @Binding var width: CGFloat
 
         private var columns: [RegularTableColumn<TrashSortOption>] {
-            let fit = TrashSortOption.fit(width: width)
+            let fit = TrashSortOption.fit(
+                width: RegularTableMetrics.columnsWidth(in: width, isSelecting: store.isSelecting),
+                sortedBy: store.sortOption
+            )
             return TrashSortOption.displayOrder
                 .filter { $0 == .name || fit.shows($0) }
                 .map { RegularTableColumn(
                     id: $0,
-                    title: $0.title,
+                    title: $0.tableTitle,
                     width: Self.width(of: $0),
                     isSortable: true
                 ) }
@@ -56,8 +59,8 @@
             switch column {
             case .name: .flexible(min: Metrics.nameColumnMinWidth)
             case .location: .flexible(min: Metrics.locationColumnMinWidth)
-            case .removed: .flexible(min: Metrics.removedColumnWidth)
-            case .deletedBy: .fixed(Metrics.deletedByColumnWidth)
+            case .removed: .fixed(Metrics.removedColumnWidth)
+            case .deletedBy: .flexible(min: Metrics.deletedByColumnWidth)
             case .deletedOn: .fixed(Metrics.dateColumnWidth)
             case .size: .fixed(Metrics.sizeColumnWidth)
             }

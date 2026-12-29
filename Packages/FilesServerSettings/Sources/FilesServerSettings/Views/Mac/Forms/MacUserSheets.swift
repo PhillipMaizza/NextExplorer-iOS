@@ -126,7 +126,6 @@ public struct RegularChangePasswordSheet: View {
             isConfirmEnabled: store.isSubmitEnabled,
             phase: FormSheetPhase(isWorking: store.isSubmitting),
             errorMessage: store.errorMessage,
-            cancelTitle: store.hasSucceeded ? L10n.Common.close : L10n.Common.cancel,
             layout: .platformDefault,
             onCancel: onClose,
             onConfirm: { store.send(.submitButtonTapped) }
@@ -159,11 +158,6 @@ public struct RegularChangePasswordSheet: View {
                     error: confirmError
                 )
                 .textContentType(.newPassword)
-            }
-            if store.hasSucceeded {
-                Text(L10n.ChangePassword.success)
-                    .foregroundStyle(Color.positiveText)
-                    .regularDialogReveal()
             }
         }
     }

@@ -87,18 +87,19 @@ struct ShareDetail: View {
         }
     }
 
+    @ViewBuilder
     private func tiles(_ facts: SharedShareFacts) -> some View {
-        HStack(alignment: .top, spacing: .space8) {
-            if isByMe {
+        let date = share.createdAt.formatted(Metrics.tileDate)
+        if isByMe {
+            HStack(alignment: .top, spacing: .space8) {
                 ShareStatTile(value: facts.downloads, label: L10n.Shared.metaDownloads)
-                ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.metaLastOpened)
+                ShareStatTile(value: facts.lastOpenedShort, label: L10n.Shared.statOpened)
+                ShareStatTile(value: date, label: segment.dateLabel)
             }
-            ShareStatTile(
-                value: share.createdAt.formatted(Metrics.tileDate),
-                label: segment.dateLabel
-            )
+            .fixedSize(horizontal: false, vertical: true)
+        } else {
+            InspectorGroup { InspectorRow(segment.dateLabel, date) }
         }
-        .fixedSize(horizontal: false, vertical: true)
     }
 
     private var people: some View {

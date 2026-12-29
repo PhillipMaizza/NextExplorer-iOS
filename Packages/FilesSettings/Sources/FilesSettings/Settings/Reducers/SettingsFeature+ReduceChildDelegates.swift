@@ -19,7 +19,8 @@ extension SettingsFeature {
             .send(.delegate(.offline(request)))
 
         case .macCategorySelected, .categoryLeft, .selectionDiscardConfirmed, .selectionDiscardCancelled,
-             .macWindowAppeared, .macWindowDisappeared, .discardPromptRequested, .licensesButtonTapped,
+             .selectionSaveConfirmed, .leaveSaveConfirmed, .macWindowAppeared, .macWindowDisappeared,
+             .discardPromptRequested, .licensesButtonTapped,
              .promptDismissed:
             reduceMacWindow(&state, action)
 

@@ -138,14 +138,8 @@ browse.readyToPaste	Klar til å lime inn
 browse.readyToMove	Klar til å flytte
 browse.actionPasteIntoFolder	Lim inn i mappe
 browse.actionClearClipboard	Tøm utklippstavlen
-browse.clipboardCopiedOne	%@ kopiert
-browse.clipboardCopiedMany	%lld elementer kopiert
 browse.progressMoving	Flytter…
 browse.progressCopying	Kopierer…
-browse.transferMoved#one	%lld element flyttet
-browse.transferMoved#other	%lld elementer flyttet
-browse.transferCopied#one	%lld element kopiert
-browse.transferCopied#other	%lld elementer kopiert
 browse.transferMovedWithSkipped#one	%1$lld element flyttet, %2$lld hoppet over
 browse.transferMovedWithSkipped#other	%1$lld elementer flyttet, %2$lld hoppet over
 browse.transferCopiedWithSkipped#one	%1$lld element kopiert, %2$lld hoppet over
@@ -366,7 +360,6 @@ createShare.permissionUpload	Laste opp filer og mapper
 createShare.versionsVisible	Vis filversjoner
 createShare.versionsVisibleHint	De som bruker denne delingen, ser tidligere versjoner av filene og kan gjenopprette dem hvis de får redigere.
 createShare.versionsDownload	Last ned versjoner
-createShare.passwordAnyoneOnly	Bare for Alle med lenken. Personene du velger, logger på i stedet.
 editShare.title	Rediger delingslenke
 editShare.save	Lagre endringer
 editShare.passwordKeepHint	La feltet stå tomt for å beholde gjeldende passord
@@ -527,8 +520,6 @@ trashSettings.unavailableReplaced	En annen disk på plassen
 trashSettings.unavailableUnreadable	Uleselig
 trashSettings.usage	%1$@ av %2$@
 trashSettings.noBudget	ingen grense
-trashSettings.zoneItems	Elementer: %1$lld · %2$@
-trashSettings.zoneVersions	Versjoner: %1$lld · %2$@
 trashSettings.lastPass	Siste vedlikehold: %@
 trashSettings.lastPassPurged	%1$@ · fjernet: %2$lld
 trashSettings.never	ikke ennå
@@ -567,9 +558,6 @@ versionedFiles.sortPath	Sti
 versionedFiles.none	Ingen filer har tidligere versjoner.
 versionedFiles.unavailable	Filversjoner er bare tilgjengelige for administratorer.
 versionedFiles.zoneUnknown	Ukjent volum
-versionedFiles.zoneKindPersonal	Personlig mappe for %@
-versionedFiles.zoneKindUserVolume	Tildelt volum %@
-versionedFiles.rowSummary	Versjoner: %1$lld · %2$@
 versionedFiles.versionUnavailable	Utilgjengelig
 versionedFiles.versionBy	Av %@
 versionedFiles.deleteSelectedNone	Slett valgte
@@ -911,7 +899,6 @@ changePassword.fieldConfirmPasswordLabel	Bekreft nytt passord
 changePassword.fieldConfirmPassword	Skriv inn det nye passordet på nytt
 changePassword.fieldNewPasswordPrompt	Minst %lld tegn
 changePassword.submitButton	Oppdater passord
-changePassword.success	Passordet ditt er oppdatert.
 changePassword.addNavigationTitle	Legg til passord
 changePassword.addIntro	Denne kontoen logger inn med single sign-on og har ikke passord ennå. Legg til ett for også å kunne logge inn med e-postadressen eller brukernavnet ditt.
 changePassword.addSubmitButton	Legg til passord
@@ -1032,14 +1019,11 @@ login.diagnosticsTitle	Innloggingslogg
 login.diagnosticsIntro	Loggen viser hva serveren svarte i hvert trinn, for å hjelpe med å finne ut hvorfor innloggingen mislykkes. Den inneholder aldri passordet ditt, adressen du skrev inn eller brukernavnet ditt. Send den til administratoren av serveren eller til utvikleren.
 browse.nameErrorReserved	Serveren bruker det navnet. Velg et annet.
 browse.nameErrorSeparators	Et navn kan ikke inneholde / eller \.
-browse.searchMatchLineLabel	Linje %lld
 browse.searchTooShort	Skriv minst %lld tegn for å søke i undermapper.
 browse.searchStoppedEarly	Søket stoppet ved tidsgrensen. Dette er resultatene som er funnet så langt.
 browse.searchFirstOnly	Viser de første %lld resultatene.
 browse.searchShowMore	Vis mer
 browse.searchMatchedByName	Navn
-browse.searchMatchedByContent	Innhold
-browse.searchMatchedByBoth	Navn og innhold
 browse.searchInFolder	I %@
 browse.searchLineSnippet	linje %1$lld: «%2$@»
 createShare.errorPasswordRequired	Skriv inn et passord eller slå av passordbeskyttelsen.
@@ -1153,14 +1137,12 @@ macSettings.username	Brukernavn
 macSettings.email	E-post
 macSettings.role	Rolle
 macSettings.roleAdmin	Administrator
-macSettings.roleUser	Bruker
 macSettings.status	Status
 macSettings.statusSignedIn	Logget inn
 macSettings.cache	Hurtigbuffer
 macSettings.cachedFiles	Bufrede filer
 macSettings.support	Hjelp og støtte
 macSettings.permission	Tillatelse
-macSettings.icon	Symbol
 menu.go	Gå
 menu.showAll	Vis alle
 uploads.notifyDone	Opplastinger ferdig
@@ -1419,8 +1401,6 @@ trash.unavailable	Volumet er utilgjengelig
 trash.removedToday	Fjernes i dag
 trash.timeLeft	%@ igjen
 trash.lastDay	Siste dag
-trash.removedIn#one	Fjernes om %lld dag
-trash.removedIn#other	Fjernes om %lld dager
 trash.locationPersonal	Personlig mappe
 trash.locationUnknown	Ukjent plassering
 trash.deletedByYou	Deg
@@ -1850,3 +1830,46 @@ serverSettings.detailSeparator	 ·
 settings.maxUploadSize	Maksimal opplastingsstørrelse
 settings.maxUploadSizeHelp	Per fil, i MB. 0 betyr ingen grense.
 uploads.overLimit	Den er større enn din maksimale opplastingsstørrelse.
+browse.clipboardReadyOne	%@ er klar til å limes inn
+browse.clipboardReadyMany#one	%lld element er klart til å limes inn
+browse.clipboardReadyMany#other	%lld elementer er klare til å limes inn
+browse.transferMovedTo#one	%1$lld element flyttet til %2$@
+browse.transferMovedTo#other	%1$lld elementer flyttet til %2$@
+browse.transferCopiedTo#one	%1$lld element kopiert til %2$@
+browse.transferCopiedTo#other	%1$lld elementer kopiert til %2$@
+shared.statOpened	Åpnet
+createShare.passwordNeedsLink	Bare for lenker som alle kan åpne
+uploadSettings.chunkedEnablePlain	Store filer sendes i deler. Nyttig bak en proxy som begrenser filstørrelsen.
+ffmpegSettings.serverPathHelp	Skriv inn banene slik serveren ser dem, fra den første /. Kjører serveren i Docker, må programmet også ligge i containeren.
+searchIndexSettings.purpose	Søk i dokumenter, og velg mapper som skal hoppes over.
+folderSizeSettings.purpose	Vis hvor store mapper er, og velg mapper som skal hoppes over.
+activityLog.clearButton	Tøm
+trashSettings.keepDeletedFor	Behold slettede elementer i
+trashSettings.tiersPlain	Deretter beholdes én versjon per uke. Når du redigerer en Office-fil, lagres én versjon til slutt og flere underveis i tempoet som er valgt over. Versjoner du har valgt å beholde, fjernes aldri.
+settings.sectionSorting	Sortering
+login.helpShort	Hjelp
+login.logShort	Logg
+lock.reason	Låst av «Krev pålogging». Logg inn igjen for å åpne filene dine.
+browse.searchHitInText	I tekst
+browse.searchHitInBoth	I navn og tekst
+browse.searchHitLine	linje %lld
+offline.thisIPadOnly	Bare denne iPaden
+offline.thisMacOnly	Bare denne Macen
+trash.columnDaysLeft	Dager igjen
+trash.deletedForGoodToday	Slettes for godt i dag
+trash.deletedForGoodIn#one	Slettes for godt om %lld dag
+trash.deletedForGoodIn#other	Slettes for godt om %lld dager
+trash.restoreItems#one	Gjenopprett %lld element
+trash.restoreItems#other	Gjenopprett %lld elementer
+serverTools.cannotOpenFormats	Kan ikke åpne %@-filer
+serverTools.purposeFfmpeg	Lager miniatyrer og forhåndsvisninger av videoer.
+serverTools.purposeFfprobe	Leser lengde, størrelse og format på videoer og musikk.
+serverTools.purposeRipgrep	Søker etter ord i filer.
+serverTools.purposeRsync	Kopierer og flytter store mapper.
+serverTools.purposeSevenZip	Åpner og lager arkiver.
+fileInfo.dateUnknown	Ukjent dato
+dialog.keepFile	Behold filen
+versionedFiles.deleteVersions#one	Slett %lld versjon
+versionedFiles.deleteVersions#other	Slett %lld versjoner
+emptyGuide.sessionExpiredTitle	Økten din har utløpt
+trash.deleteForbidden	Du har ikke lenger tilgang til mappen.

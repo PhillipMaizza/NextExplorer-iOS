@@ -152,6 +152,9 @@ public struct PinnedTitleSearchHeader<Accessory: View>: View {
             }
         }
         .paneSearch(shouldShowSearchField ? $searchText : nil, prompt: prompt, inspector: inspector)
+        #if os(iOS)
+            .reservingToolbarHeight()
+        #endif
     }
 
     private var header: some View {

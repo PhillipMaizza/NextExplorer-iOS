@@ -74,7 +74,7 @@ struct RegularAccountsSettingsTab: View {
                 }
                 RegularValueRow(
                     L10n.MacSettings.role,
-                    store.user.isAdmin ? L10n.MacSettings.roleAdmin : L10n.MacSettings.roleUser
+                    store.user.isAdmin ? L10n.MacSettings.roleAdmin : L10n.UserDetail.roleMember
                 )
             }
             RegularValueRow(L10n.MacSettings.status, L10n.MacSettings.statusSignedIn)

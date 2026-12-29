@@ -16,9 +16,9 @@ struct BrowseClipboardAndShareTargetTests {
         let store = BrowseFixtures.store(BrowseFixtures.loadedState(SampleName.documents, items: [item]))
         await store.send(.copyButtonTapped(item)) { state in
             state.$clipboard.withLock { $0 = FileClipboard(items: [item], operation: .copy) }
-            state.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
+            state.clipboardStagedMessage = L10n.Browse.clipboardReadyOne(TestFile.aText)
             #if os(iOS)
-                state.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(TestFile.aText), isInPreview: false))
+                state.toast.raise(.clipboardStaged(L10n.Browse.clipboardReadyOne(TestFile.aText), isInPreview: false))
             #endif
         }
 

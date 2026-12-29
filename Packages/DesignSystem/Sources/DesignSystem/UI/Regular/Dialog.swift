@@ -2,7 +2,7 @@ import Localization
 import SwiftUI
 
 public enum FormSheetMetrics {
-    public static let width: CGFloat = 480
+    public static let width: CGFloat = .dialogWidthMedium
     static let padding: CGFloat = .space24
     public static let spacing: CGFloat = .space16
     static let messageSpacing: CGFloat = .space8

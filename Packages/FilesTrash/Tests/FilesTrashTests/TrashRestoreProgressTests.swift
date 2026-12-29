@@ -28,7 +28,7 @@ struct TrashRestoreProgressTests {
     }
 
     private func pickDestination(_ store: TestStoreOf<TrashRestoreFeature>) async {
-        await store.send(.restoreTo(.items(["t3"]), shareCount: 0)) {
+        await store.send(.restoreTo(.items(["t3"]), items: [], shareCount: 0)) {
             $0.awaitingDestination = .init(target: .items(["t3"]), destination: nil, shareCount: 0)
             $0.destinationPicker = DestinationPickerFeature.State(serverURL: TestHost.serverURL, restoringFrom: "")
         }

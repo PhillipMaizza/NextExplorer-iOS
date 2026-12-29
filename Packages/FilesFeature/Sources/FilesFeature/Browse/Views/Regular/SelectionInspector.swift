@@ -24,16 +24,21 @@ struct SelectionInspector: View {
 
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
 
+    private var thumbnailServer: URL? {
+        store.preferences.shouldShowThumbnails ? store.serverURL : nil
+    }
+
     var body: some View {
         let items = store.selectedItems
         let summary = store.selectionSummary
         let availability = store.selectionAvailability
+        let showsMore = SelectionMoreMenu.hasActions(availability, directoryPath: store.directoryPath)
         ScrollView {
             VStack(alignment: .leading, spacing: InspectorMetrics.sectionSpacing) {
                 header(items, kinds: summary.kinds)
                 InspectorQuickActions(
-                    actions: quickActions(availability),
-                    showsMore: SelectionMoreMenu.hasActions(availability, directoryPath: store.directoryPath)
+                    actions: quickActions(availability, showsMore: showsMore),
+                    showsMore: showsMore
                 ) {
                     SelectionMoreMenu(store: store)
                 }
@@ -59,16 +64,21 @@ struct SelectionInspector: View {
         HStack(alignment: .top, spacing: .space16) {
             ZStack(alignment: .topLeading) {
                 ForEach(Array(items.prefix(Metrics.stackLimit).enumerated()), id: \.element.id) { index, item in
-                    ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.stackTile)
-                        .background(
-                            RoundedRectangle(
-                                cornerRadius: Metrics.stackTile * Metrics.stackCornerFraction + Metrics.stackRing,
-                                style: .continuous
-                            )
-                            .fill(Color.regularCard)
-                            .padding(-Metrics.stackRing)
+                    FileTile(
+                        item: item,
+                        serverURL: thumbnailServer,
+                        size: Metrics.stackTile,
+                        shouldShowPlayBadge: false
+                    )
+                    .background(
+                        RoundedRectangle(
+                            cornerRadius: Metrics.stackTile * Metrics.stackCornerFraction + Metrics.stackRing,
+                            style: .continuous
                         )
-                        .offset(x: CGFloat(index) * Metrics.stackStep, y: CGFloat(index) * Metrics.stackStep)
+                        .fill(Color.regularCard)
+                        .padding(-Metrics.stackRing)
+                    )
+                    .offset(x: CGFloat(index) * Metrics.stackStep, y: CGFloat(index) * Metrics.stackStep)
                 }
             }
             .frame(width: Metrics.stackSize, height: Metrics.stackSize, alignment: .topLeading)
@@ -84,7 +94,10 @@ struct SelectionInspector: View {
         }
     }
 
-    private func quickActions(_ availability: SelectionActionsMenu.Availability) -> [InspectorQuickAction] {
+    private func quickActions(
+        _ availability: SelectionActionsMenu.Availability,
+        showsMore: Bool
+    ) -> [InspectorQuickAction] {
         var actions: [InspectorQuickAction] = []
         if availability.canSave {
             actions.append(InspectorQuickAction(
@@ -100,6 +113,11 @@ struct SelectionInspector: View {
                 isEnabled: availability.canChangeFavorite
             ) { store.send(.bulkFavoriteButtonTapped) })
         }
+        if availability.canTransfer, !(actions.count + (showsMore ? 1 : 0)).isMultiple(of: 2) {
+            actions.append(InspectorQuickAction(icon: IconKit.copy, title: L10n.Common.copy) {
+                store.send(.copySelectionButtonTapped)
+            })
+        }
         return actions
     }
 
@@ -109,7 +127,12 @@ struct SelectionInspector: View {
             InspectorGroup {
                 ForEach(items.prefix(Metrics.rowLimit)) { item in
                     HStack(spacing: .space8) {
-                        ItemTile(kind: item.kind, isDirectory: item.isDirectory, size: Metrics.rowTile)
+                        FileTile(
+                            item: item,
+                            serverURL: thumbnailServer,
+                            size: Metrics.rowTile,
+                            shouldShowPlayBadge: false
+                        )
                         Text(item.name)
                             .type(.body3(.regular))
                             .foregroundStyle(Color.primaryDS)
@@ -136,13 +159,13 @@ struct SelectionInspector: View {
     private func modifiedRange(_ range: ClosedRange<Date>?) -> String {
         let format = DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
         guard let range else { return L10n.Browse.noValue }
-        let first = range.lowerBound
-        let last = range.upperBound
-        let start = format.string(from: first, includeTime: false)
-        let end = format.string(from: last, includeTime: false)
-        guard start != end else { return start }
-        guard format == .system else { return L10n.FileInfo.dateRange(start, end) }
-        return (first ..< last).formatted(.interval.day().month(.abbreviated).year())
+        let start = Self.unbroken(format.string(from: range.lowerBound, includeTime: false))
+        let end = Self.unbroken(format.string(from: range.upperBound, includeTime: false))
+        return start == end ? start : L10n.FileInfo.dateRange(start, end)
+    }
+
+    private static func unbroken(_ date: String) -> String {
+        date.replacing(" ", with: "\u{00A0}")
     }
 }
 

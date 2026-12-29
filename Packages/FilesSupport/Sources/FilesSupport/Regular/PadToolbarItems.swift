@@ -18,6 +18,18 @@
         }
     }
 
+    public extension View {
+        func reservingToolbarHeight() -> some View {
+            toolbar {
+                ToolbarItem(placement: .principal) {
+                    Color.clear
+                        .frame(width: .size2, height: .size2)
+                        .accessibilityHidden(true)
+                }
+            }
+        }
+    }
+
     public struct PadViewModeToolbar<SortControl: View>: ToolbarContent {
         public init(controls: PadGridControls<SortControl>) {
             self.controls = controls
@@ -79,6 +91,7 @@
                 PadToolbarSpacer(placement: .confirmationAction)
                 ToolbarItem(placement: .confirmationAction) {
                     Button(L10n.Common.done, action: onToggle)
+                        .tint(Color.accentText)
                 }
             } else if canSelect {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -98,7 +111,7 @@
                 ToolbarItem(placement: .topBarTrailing) {
                     Button(action: toggle.onToggle) { IconKit.inspectorToggle }
                         .accessibilityLabel(toggle.isOpen ? L10n.Menu.hideInspector : L10n.Browse.actionGetInfo)
-                        .tint(toggle.isOpen ? Color.accent : Color.regularChromeText)
+                        .tint(toggle.isOpen ? Color.accentText : Color.regularChromeText)
                 }
             }
         }

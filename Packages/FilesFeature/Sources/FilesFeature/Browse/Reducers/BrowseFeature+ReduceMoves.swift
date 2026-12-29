@@ -46,7 +46,8 @@ extension BrowseFeature {
             return .none
 
         case let .uploads(.delegate(.reviewWanted(urls, startingAt))):
-            let review = Effect<Action>.send(.uploads(.reviewSharedFiles(urls, startingAt: startingAt)))
+            let folder = startingAt ?? (state.access?.canUpload == false ? "" : nil)
+            let review = Effect<Action>.send(.uploads(.reviewSharedFiles(urls, startingAt: folder)))
             return state.previewItem == nil ? review : .concatenate(.send(.previewDismissed), review)
 
         case let .uploads(.delegate(.folderDropWanted(urls, folder))):
@@ -66,7 +67,7 @@ extension BrowseFeature {
         case let .copyButtonTapped(item):
             guard state.actions(for: item).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: [item], operation: .copy) }
-            state.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(item.name)
+            state.clipboardStagedMessage = L10n.Browse.clipboardReadyOne(item.name)
             return .none
 
         case let .moveButtonTapped(item):
@@ -94,8 +95,8 @@ extension BrowseFeature {
             guard state.actions(for: items).canCopy else { return .none }
             state.$clipboard.withLock { $0 = FileClipboard(items: items, operation: .copy) }
             state.clipboardStagedMessage = items.count == 1
-                ? L10n.Browse.clipboardCopiedOne(items[0].name)
-                : L10n.Browse.clipboardCopiedMany(items.count)
+                ? L10n.Browse.clipboardReadyOne(items[0].name)
+                : L10n.Browse.clipboardReadyMany(items.count)
             leaveSelectMode(&state)
             return .none
 

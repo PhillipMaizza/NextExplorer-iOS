@@ -12,6 +12,14 @@ import PhotosUI
 import SwiftUI
 
 extension BrowseContentView {
+    private var headerSubtitle: String? {
+        #if os(macOS)
+            store.headerSubtitle
+        #else
+            isRegularLayout ? nil : store.headerSubtitle
+        #endif
+    }
+
     var browsingContent: some View {
         Group {
             if isInitialLoad {
@@ -34,10 +42,12 @@ extension BrowseContentView {
                                 results: store.searchResultSections,
                                 isFailureBannerShown: store.searchFailureMessage != nil,
                                 isInspectorOpen: store.isInspectorOpen,
+                                selectedIDs: store.isSelecting ? store.selectedItemIDs : nil,
                                 inspectedID: store.inspectedSearchResult?.id,
                                 favoritePaths: store.favoritePaths,
                                 serverURL: store.preferences.shouldShowThumbnails ? store.serverURL : nil,
                                 shareNames: store.receivedShareNames,
+                                onSelect: { store.send(.itemSelectionToggled($0.id)) },
                                 onOpen: { store.send(.searchResultButtonTapped($0)) },
                                 onInspect: { store.send(.searchResultInspected($0)) },
                                 onShowInFolder: { store.send(.searchResultEnclosingFolderButtonTapped($0)) },
@@ -79,6 +89,9 @@ extension BrowseContentView {
                     scrollTargetID: galleryCurrentItemID,
                     onTap: handleTap
                 ) { fileActionsMenu(for: $0) }
+                #if os(iOS)
+                    .modifier(PadItemCommands(store: store, onOpen: handleTap))
+                #endif
                     .transition(.opacity)
             }
         }
@@ -114,7 +127,7 @@ extension BrowseContentView {
             PinnedTitleSearchHeader(
                 title: displayTitle,
                 selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedItems.count) : nil,
-                subtitle: store.headerSubtitle,
+                subtitle: headerSubtitle,
                 crumbs: store.headerCrumbs,
                 onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
                 searchText: $store.searchQuery.sending(\.search.searchQueryChanged),

@@ -149,7 +149,7 @@ struct BrowseGridContent<Menu: View>: View {
                 // An empty folder has no grid to stretch the column, which would shrink to its
                 // margins and leave the screen behind it showing.
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(FileGridMetrics.margin)
+                .gridMargin()
                 .animation(
                     DSMotion.listDiff,
                     value: groups.items

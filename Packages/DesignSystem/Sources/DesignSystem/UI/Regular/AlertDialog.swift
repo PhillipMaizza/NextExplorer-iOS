@@ -4,7 +4,7 @@ import SwiftUI
 
 private enum Constants {
     #if os(iOS)
-        static let width: CGFloat = 340
+        static let width: CGFloat = .dialogWidthSmall
         static let buttonSize = DSButtonSize.small
     #else
         static let width: CGFloat = 280

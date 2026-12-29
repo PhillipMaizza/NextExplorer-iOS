@@ -51,12 +51,13 @@ struct GridTileName: View {
     let style: Typography.TextStyle
     let isFavorite: Bool
     var isAvailableOffline = false
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Constants.nameSpacing) {
             Text(name)
                 .type(type, style: style)
-                .lineLimit(name.contains(where: \.isWhitespace) ? 2 : 1)
+                .lineLimit(isRegularLayout || name.contains(where: \.isWhitespace) ? 2 : 1)
                 .truncationMode(.middle)
                 .multilineTextAlignment(.leading)
             if isFavorite {

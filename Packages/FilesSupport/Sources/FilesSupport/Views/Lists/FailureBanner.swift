@@ -74,7 +74,7 @@ public struct SavedCopyBanner: View {
                     kind: .warning,
                     title: title,
                     actionTitle: L10n.Common.retry,
-                    actionStyle: .link,
+                    actionStyle: isRegularLayout ? .button : .link,
                     action: onRetry
                 )
             }

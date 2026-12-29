@@ -84,18 +84,13 @@
                 store.prompt == .licenses,
                 onDismiss: { store.send(.promptDismissed(.licenses)) }
             ))
-            .alert(
-                L10n.EditShare.discardTitle,
-                isPresented: .shown(
-                    store.pendingSelection != nil,
-                    onDismiss: { store.send(.selectionDiscardCancelled) }
-                ),
-                presenting: store.pendingSelection
-            ) { _ in
-                Button(L10n.EditShare.discard, role: .destructive) { store.send(.selectionDiscardConfirmed) }
-                Button(L10n.EditShare.keepEditing, role: .cancel) { store.send(.selectionDiscardCancelled) }
-            } message: { _ in
-                Text(L10n.TextPreview.unsavedMessage)
+            .dsAlert(isShown: store.pendingSelection != nil) {
+                .unsavedChanges(
+                    canSave: store.state.saveButton(for: store.visibleMacCategory)?.isEnabled == true,
+                    onSave: { store.send(.selectionSaveConfirmed) },
+                    onDiscard: { store.send(.selectionDiscardConfirmed) },
+                    onCancel: { store.send(.selectionDiscardCancelled) }
+                )
             }
         }
 

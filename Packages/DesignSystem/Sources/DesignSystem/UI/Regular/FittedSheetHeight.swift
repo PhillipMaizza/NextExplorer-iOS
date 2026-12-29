@@ -19,6 +19,7 @@ private struct FittedSheetHeight: ViewModifier {
             }
             .scrollBounceBehavior(.basedOnSize)
             .scrollDismissesKeyboard(.interactively)
+            .ignoresSafeArea(.container, edges: .bottom)
             .background(PreferredContentSize(size: size))
         #else
             measured
@@ -70,8 +71,13 @@ private struct FittedSheetHeight: ViewModifier {
             guard size != .zero else { return }
             let size = size
             DispatchQueue.main.async { [weak view] in
-                guard let sheet = view?.presentedRoot, sheet.preferredContentSize != size else { return }
-                sheet.preferredContentSize = size
+                guard let sheet = view?.presentedRoot else { return }
+                let fitted = CGSize(
+                    width: size.width,
+                    height: size.height - sheet.view.safeAreaInsets.bottom
+                )
+                guard sheet.preferredContentSize != fitted else { return }
+                sheet.preferredContentSize = fitted
             }
         }
     }
