@@ -47,7 +47,7 @@ Layers are listed from the bottom up. `Scripts/check-house-rules.py` fails when 
 | Package | Owns |
 |---|---|
 | `ClientCertificateFeature` | Importing and managing the client certificate of a server |
-| `FolderPickerFeature` | The folder picker behind Move To, Copy To and uploads |
+| `FolderPickerFeature` | The folder picker behind Move To, Copy To, uploads, restores, access rules and assigned volumes |
 | `TipJarFeature` | The tip jar |
 | `FilesSupport` | Pieces the Files packages share: lists, selection, sorting, thumbnails, formats |
 
