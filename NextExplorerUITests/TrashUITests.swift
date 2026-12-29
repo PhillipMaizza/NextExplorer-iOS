@@ -48,7 +48,7 @@
             for entry in Entry.allCases {
                 XCTAssertTrue(scrollTo(browse.item(entry.name), in: app), "\(entry) is in the trash")
             }
-            let leavesToday = UITestDevice.isPad ? L10n.Trash.removedToday : L10n.Trash.lastDay
+            let leavesToday = UITestDevice.isPad ? L10n.Trash.deletedForGoodToday : L10n.Trash.lastDay
             XCTAssertTrue(app.staticTexts.showingPart(leavesToday).exists, "One item goes today")
             XCTAssertTrue(app.staticTexts.showingPart(L10n.Trash.unavailable).exists, "One sits on an unmounted volume")
             if UITestDevice.isPad {

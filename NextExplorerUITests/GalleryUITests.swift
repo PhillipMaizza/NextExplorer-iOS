@@ -213,7 +213,7 @@
 
             choose(L10n.Browse.actionCopy, from: Fixture.document, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.Browse.clipboardCopiedOne(Fixture.document)].waitToAppear(),
+                app.staticTexts[L10n.Browse.clipboardReadyOne(Fixture.document)].waitToAppear(),
                 "Copy says the file is ready to paste, over the gallery"
             )
             XCTAssertTrue(title(Fixture.document, in: app).exists, "Copy keeps the gallery on the same file")
