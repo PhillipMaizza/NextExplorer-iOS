@@ -12,11 +12,6 @@ struct FavoritesScreen {
     func item(_ name: String) -> XCUIElement {
         app.staticTexts[name]
     }
-
-    /// The long pressable row, whose label bundles the name with its details.
-    func row(_ name: String) -> XCUIElement {
-        app.buttons.containing(name)
-    }
 }
 
 @MainActor

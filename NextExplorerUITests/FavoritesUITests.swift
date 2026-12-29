@@ -28,7 +28,7 @@
             XCTAssertTrue(favorites.item(Fixture.folderAlt).exists, "A folder starred in Browse joins Favorites")
 
             let label = UITestFixture.FavoriteLabel.teamLibrary.rawValue
-            openMenu({ favorites.row(label).longPress() }, until: favorites.removeAction)
+            openMenu({ favorites.item(label).longPress() }, until: favorites.removeAction)
             favorites.removeAction.tap()
             XCTAssertTrue(favorites.item(label).waitToVanish(), "A removed favorite leaves the list")
         }
