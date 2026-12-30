@@ -12,6 +12,11 @@
         let shakeTrigger: CGFloat
         @ViewBuilder let hostField: () -> HostField
         @State private var fieldHeight: CGFloat = 0
+        @Environment(\.screen) private var screen
+
+        private var isPopoverOpen: Binding<Bool> {
+            screen.usesPadDesign ? $isSchemeMenuOpen : .constant(false)
+        }
 
         var body: some View {
             VStack(alignment: .leading, spacing: .space8) {
@@ -29,8 +34,12 @@
                     }
                 }
                 .onGeometryChange(for: CGFloat.self, of: \.size.height) { fieldHeight = $0 }
+                .dsPopover(isPresented: isPopoverOpen, attachmentAnchor: .point(.leading)) {
+                    LoginSchemeOptions(scheme: $scheme, isOpen: $isSchemeMenuOpen)
+                        .frame(width: .dialogWidthSmall)
+                }
                 .overlay(alignment: .topLeading) {
-                    if isSchemeMenuOpen {
+                    if isSchemeMenuOpen, !screen.usesPadDesign {
                         LoginSchemeMenu(scheme: $scheme, isOpen: $isSchemeMenuOpen)
                             .offset(y: fieldHeight + .space4)
                     }
