@@ -42,9 +42,7 @@
                 "Name descending should place Photos before Documents"
             )
 
-            if !UITestDevice.isPad {
-                openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
-            }
+            openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle)
             browse.gridViewToggle.tap()
             XCTAssertTrue(browse.item(Fixture.folder).waitToAppear(), "Grid view should still render the items")
             XCTAssertTrue(browse.item(Fixture.file).exists)
@@ -65,12 +63,32 @@
         }
 
         func testAnUnknownSavedViewModeHighlightsTheListButton() throws {
-            try XCTSkipUnless(UITestDevice.isPad, "Only the iPad toolbar shows both view buttons")
+            try XCTSkipUnless(UITestDevice.isPad, "Only the iPad menu shows both views")
             let browse = BrowseScreen(app: launchApp(arguments: ["-browseViewMode", "table"]))
 
             XCTAssertTrue(browse.nameColumnHeader.waitToAppear())
+            openMenu({ browse.moreMenu.tap() }, until: browse.listViewToggle)
             XCTAssertTrue(browse.listViewToggle.isSelected)
             XCTAssertFalse(browse.gridViewToggle.isSelected)
+        }
+
+        func testTheMoreMenuOpensGridOptionsAndDetails() throws {
+            try XCTSkipUnless(UITestDevice.isPad, "The iPhone has no details panel")
+            let browse = BrowseScreen(app: launchApp(auth: .loggedIn, scenario: .normal))
+            openFolder(Fixture.folder, in: browse)
+            openGridView(in: browse)
+
+            openMenu({ browse.moreMenu.tap() }, until: browse.gridSettingsMenuItem)
+            browse.gridSettingsMenuItem.tap()
+            XCTAssertTrue(browse.showThumbnailsSwitch.waitToAppear(), "Grid options open from the menu")
+            browse.app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.9)).tap()
+            XCTAssertTrue(browse.showThumbnailsSwitch.waitToVanish(), "A tap beside the panel closes it")
+
+            openMenu({ browse.moreMenu.tap() }, until: browse.showDetailsMenuItem)
+            browse.showDetailsMenuItem.tap()
+            XCTAssertTrue(browse.hideDetailsButton.waitToAppear(), "An open details panel can be closed")
+            browse.hideDetailsButton.tap()
+            XCTAssertTrue(browse.hideDetailsButton.waitToVanish())
         }
 
         /// Whether `a` comes before `b` in reading order: higher on screen, or same row and further

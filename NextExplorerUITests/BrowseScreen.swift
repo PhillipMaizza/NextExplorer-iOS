@@ -64,10 +64,6 @@ struct BrowseScreen {
         )).firstMatch
     }
 
-    var newMenu: XCUIElement {
-        app.labeledButton(L10n.Browse.actionNewFolder)
-    }
-
     var newFolderMenuItem: XCUIElement {
         UITestDevice.isPad
             ? app.collectionViews.buttons.labeled(L10n.Browse.actionNewFolder)
@@ -83,7 +79,24 @@ struct BrowseScreen {
     }
 
     var moreMenu: XCUIElement {
-        app.buttons[AccessibilityIdentifiers.Browse.moreMenu]
+        let matches = app.buttons.matching(identifier: AccessibilityIdentifiers.Browse.moreMenu)
+        return matches.allElementsBoundByIndex.first { $0.isHittable } ?? matches.firstMatch
+    }
+
+    var gridSettingsMenuItem: XCUIElement {
+        app.labeledButton(L10n.Grid.settingsButton)
+    }
+
+    var showDetailsMenuItem: XCUIElement {
+        app.labeledButton(L10n.EmptyGuide.showDetails)
+    }
+
+    var hideDetailsButton: XCUIElement {
+        app.labeledButton(L10n.Menu.hideInspector)
+    }
+
+    var showThumbnailsSwitch: XCUIElement {
+        app.switches[L10n.Settings.toggleShowThumbnails].firstMatch
     }
 
     var trashButton: XCUIElement {

@@ -17,19 +17,12 @@ enum UITestDevice {
 #if os(iOS)
     extension UITestCase {
         func openNewFolderSheet(in browse: BrowseScreen, file: StaticString = #filePath, line: UInt = #line) {
-            if UITestDevice.isPad {
-                openMenu({ browse.newMenu.tap() }, until: browse.newFolderMenuItem, file: file, line: line)
-            } else {
-                openMenu({ browse.uploadMenu.tap() }, until: browse.newFolderMenuItem, file: file, line: line)
-            }
+            openMenu({ browse.uploadMenu.tap() }, until: browse.newFolderMenuItem, file: file, line: line)
             browse.newFolderMenuItem.tap()
         }
 
         func beginSelecting(in browse: BrowseScreen, file: StaticString = #filePath, line: UInt = #line) {
-            if !UITestDevice.isPad {
-                openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem, file: file, line: line)
-            }
-            XCTAssertTrue(browse.selectMenuItem.waitToAppear(file: file, line: line))
+            openMenu({ browse.moreMenu.tap() }, until: browse.selectMenuItem, file: file, line: line)
             browse.selectMenuItem.tap()
         }
     }

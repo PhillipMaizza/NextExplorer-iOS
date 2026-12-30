@@ -4,9 +4,7 @@
 
     extension UITestCase {
         func openGridView(in browse: BrowseScreen, file: StaticString = #filePath, line: UInt = #line) {
-            if !UITestDevice.isPad {
-                openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle, file: file, line: line)
-            }
+            openMenu({ browse.moreMenu.tap() }, until: browse.gridViewToggle, file: file, line: line)
             browse.gridViewToggle.tap()
         }
 
