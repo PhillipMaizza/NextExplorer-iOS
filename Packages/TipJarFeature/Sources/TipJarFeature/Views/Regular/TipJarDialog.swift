@@ -57,16 +57,18 @@ struct TipJarDialog: View {
     private var tiers: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            DSSpinner(size: .small)
-                .frame(maxWidth: .infinity)
-                .regularMinHeight(points: ControlHeight.formRow.points(ofRows: TipProductID.all.count))
+            tierRows(TipProduct.placeholders).tipJarSkeleton()
         case let .failed(message, _):
             DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
                 .accessibilityElement(children: .contain)
         case .loaded:
-            FormGroup {
-                ForEach(store.products) { tierRow($0) }
-            }
+            tierRows(Array(store.products))
+        }
+    }
+
+    private func tierRows(_ products: [TipProduct]) -> some View {
+        FormGroup {
+            ForEach(products) { tierRow($0) }
         }
     }
 
@@ -90,14 +92,10 @@ struct TipJarDialog: View {
             }
             .padding(.vertical, .space8)
         } control: {
-            if store.purchasingID == product.id {
-                DSSpinner(size: .small)
-            } else {
-                Button(product.displayPrice) { store.send(.tipButtonTapped(product.id)) }
-                    .buttonStyle(.ds(.primary, size: .small))
-                    .disabled(store.purchasingID != nil)
-                    .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
-            }
+            Button(product.displayPrice) { store.send(.tipButtonTapped(product.id)) }
+                .buttonStyle(.ds(.primary, size: .small, isLoading: store.purchasingID == product.id))
+                .disabled(store.purchasingID != nil)
+                .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
         }
     }
 }

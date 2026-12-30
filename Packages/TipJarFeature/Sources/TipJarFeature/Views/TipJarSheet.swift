@@ -12,7 +12,6 @@ private enum Metrics {
     static let rowHorizontalPadding: CGFloat = .space16
     static let emojiToTitle: CGFloat = .space12
     static let maxHeightFraction: CGFloat = 0.7
-    static let placeholderPrice = "MMMM"
 }
 
 /// "Buy me a coffee" tip jar: a short note and three consumable tiers, each row `emoji · title
@@ -59,13 +58,7 @@ struct TipJarSheet: View {
     private var content: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            tierCard(TipProductID.all.map {
-                TipProduct(id: $0, displayName: L10n.TipJar.title, displayPrice: Metrics.placeholderPrice)
-            })
-            .redacted(reason: .placeholder)
-            .glowing()
-            .allowsHitTesting(false)
-            .accessibilityHidden(true)
+            tierCard(TipProduct.placeholders).tipJarSkeleton()
         case let .failed(message, _):
             DSNote(message, kind: .error)
             Button(L10n.Common.retry) { store.send(.retryButtonTapped) }
@@ -111,6 +104,21 @@ struct TipJarSheet: View {
         .allowsHitTesting(store.purchasingID == nil)
         .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
         .accessibilityValue(store.purchasingID == product.id ? L10n.Common.loading : "")
+    }
+}
+
+extension TipProduct {
+    static let placeholders = TipProductID.all.map {
+        TipProduct(id: $0, displayName: L10n.TipJar.title, displayPrice: "MMMM")
+    }
+}
+
+extension View {
+    func tipJarSkeleton() -> some View {
+        redacted(reason: .placeholder)
+            .glowing()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }
 
