@@ -79,9 +79,7 @@ struct LoginServerPage: View {
                 onCancel: onCancel,
                 onConfirm: submitTestConnection
             ) {
-                #if os(macOS)
-                    LoginServerInfoLink { store.send(.serverInfoButtonTapped) }
-                #endif
+                LoginServerInfoLink { store.send(.serverInfoButtonTapped) }
             }
         }
         .animation(DSMotion.stateFade, value: store.canAddCertificate)

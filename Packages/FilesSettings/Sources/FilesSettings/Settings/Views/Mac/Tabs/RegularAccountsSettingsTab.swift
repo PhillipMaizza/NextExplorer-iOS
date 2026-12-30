@@ -142,7 +142,7 @@ private struct RegularAccountRow: View {
             }
         }
         .frame(minHeight: Metrics.accountRowHeight)
-        .background(isSelected ? Color.regularSegment : .clear)
+        .background(isSelected && !account.isActive ? Color.regularSegment : .clear)
         .regularSelectable(isSelected: isSelected, onSelect: onSelect)
         .accessibilityLabel(
             account.isActive
