@@ -71,6 +71,7 @@ public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
     let onSelectDirection: (Direction) -> Void
     var isDisabled = false
     var icon = IconKit.sort
+    var isTitled = false
 
     /// Local mirrors the pickers bind to; changes go out through the callbacks in
     /// `onChange`, so no plain closure is captured by a `Binding`'s `@Sendable` setter.
@@ -87,7 +88,8 @@ public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
         onSelectOption: @escaping (Option) -> Void,
         onSelectDirection: @escaping (Direction) -> Void,
         isDisabled: Bool = false,
-        icon: Image = IconKit.sort
+        icon: Image = IconKit.sort,
+        isTitled: Bool = false
     ) {
         self.options = options
         self.directions = directions
@@ -99,6 +101,7 @@ public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
         self.onSelectDirection = onSelectDirection
         self.isDisabled = isDisabled
         self.icon = icon
+        self.isTitled = isTitled
     }
 
     public var body: some View {
@@ -117,8 +120,12 @@ public struct SortMenu<Option: Hashable, Direction: Hashable>: View {
             .pickerStyle(.inline)
             .labelsHidden()
         } label: {
-            icon
-                .foregroundStyle(Color.primaryDS)
+            if isTitled {
+                Label { Text(L10n.Common.sort) } icon: { icon }
+            } else {
+                icon
+                    .foregroundStyle(Color.primaryDS)
+            }
         }
         .disabled(isDisabled)
         .accessibilityLabel(L10n.Common.sort)

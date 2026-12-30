@@ -17,7 +17,7 @@
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems,
+                canSelect: store.canSelectItems && !isCrowded,
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
@@ -26,20 +26,9 @@
                 PadViewModeToolbar(controls: PadGridControls(
                     isGrid: isGrid,
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
-                    sort: SortMenu(
-                        options: SortOption.allCases,
-                        directions: SortDirection.allCases,
-                        sortOption: store.sortOption,
-                        sortDirection: store.sortDirection,
-                        optionTitle: { $0.title },
-                        directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange)
-                        },
-                        icon: IconKit.sort
-                    )
+                    sort: isCrowded ? nil : sortMenu(isTitled: false)
                 ))
-                if isCrowded, store.canUploadHere || canCreate {
+                if isCrowded, hasFoldedActions {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
                         moreMenu
@@ -68,8 +57,34 @@
             store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile
         }
 
+        private func sortMenu(isTitled: Bool) -> some View {
+            SortMenu(
+                options: SortOption.allCases,
+                directions: SortDirection.allCases,
+                sortOption: store.sortOption,
+                sortDirection: store.sortDirection,
+                optionTitle: { $0.title },
+                directionTitle: { $0.title },
+                onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
+                onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
+                isTitled: isTitled
+            )
+        }
+
+        private var hasFoldedActions: Bool {
+            store.canSelectItems || isGrid || store.canUploadHere || canCreate
+        }
+
         private var moreMenu: some View {
             Menu {
+                if store.canSelectItems {
+                    Button(action: toggleSelectMode) {
+                        Label { Text(L10n.Common.select) } icon: { IconKit.checkmark }
+                    }
+                }
+                if isGrid {
+                    sortMenu(isTitled: true)
+                }
                 if store.canUploadHere {
                     uploadMenu
                 }
