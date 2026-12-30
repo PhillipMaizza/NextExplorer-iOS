@@ -42,7 +42,7 @@
                     Button(action: onBack) {
                         Label { Text(L10n.Common.back) } icon: { IconKit.back }
                     }
-                    .buttonStyle(.regularToolbar)
+                    .buttonStyle(.regularToolbar(.xLarge))
                     Spacer(minLength: .zero)
                     TransferRingItem()
                     HStack(spacing: .space8, content: tools)

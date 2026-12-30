@@ -3,19 +3,30 @@ import SwiftUI
 
 public struct ToolbarButtonStyle: ButtonStyle {
     let isAccent: Bool
+    let height: ControlHeight
 
-    init(isAccent: Bool = false) {
+    init(isAccent: Bool = false, height: ControlHeight = .large) {
         self.isAccent = isAccent
+        self.height = height
     }
 
     public func makeBody(configuration: Configuration) -> some View {
-        ToolbarButtonBody(label: configuration.label, isPressed: configuration.isPressed, isAccent: isAccent)
+        ToolbarButtonBody(
+            label: configuration.label,
+            isPressed: configuration.isPressed,
+            isAccent: isAccent,
+            height: height
+        )
     }
 }
 
 public extension ButtonStyle where Self == ToolbarButtonStyle {
     static var regularToolbar: ToolbarButtonStyle {
         ToolbarButtonStyle()
+    }
+
+    static func regularToolbar(_ height: ControlHeight) -> ToolbarButtonStyle {
+        ToolbarButtonStyle(height: height)
     }
 
     static var regularToolbarAccent: ToolbarButtonStyle {
@@ -27,6 +38,7 @@ private struct ToolbarButtonBody<Label: View>: View {
     let label: Label
     let isPressed: Bool
     let isAccent: Bool
+    let height: ControlHeight
 
     var body: some View {
         label
@@ -34,7 +46,7 @@ private struct ToolbarButtonBody<Label: View>: View {
             .type(.body2(.regular))
             .regularSquare(.size16)
             .foregroundStyle(isAccent ? Color.onAccent : Color.regularChromeText)
-            .regularSquare(ControlHeight.large.points)
+            .regularSquare(height.points)
             .background(Circle().fill(isAccent ? Color.accent : Color.regularChromeButton))
             .modifier(ButtonInteraction(shape: Circle(), isPressed: isPressed))
             .dynamicTypeSize(.large)
