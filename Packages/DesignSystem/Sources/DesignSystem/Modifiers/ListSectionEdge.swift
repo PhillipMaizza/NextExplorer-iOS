@@ -3,6 +3,7 @@ import SwiftUI
 
 public enum ListSectionMetrics {
     public static let headerInset: CGFloat = .space16 + .space4
+    public static let sheetHeaderInset: CGFloat = .space16
     static let titleInset: CGFloat = .space8
 }
 
