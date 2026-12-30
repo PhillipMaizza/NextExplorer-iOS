@@ -6,7 +6,6 @@ public extension View {
         attachmentAnchor: PopoverAttachmentAnchor = .rect(.bounds),
         arrowEdge: Edge = .bottom,
         toolbarItemID: String? = nil,
-        toolbarButtonFrame: CGRect? = nil,
         @ViewBuilder content: @escaping () -> some View
     ) -> some View {
         modifier(DSPopoverModifier(
@@ -14,7 +13,6 @@ public extension View {
             attachmentAnchor: attachmentAnchor,
             arrowEdge: arrowEdge,
             toolbarItemID: toolbarItemID,
-            toolbarButtonFrame: toolbarButtonFrame,
             popover: content
         ))
     }
@@ -25,7 +23,6 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     let attachmentAnchor: PopoverAttachmentAnchor
     let arrowEdge: Edge
     let toolbarItemID: String?
-    let toolbarButtonFrame: CGRect?
     let popover: () -> Popover
 
     #if os(iOS)
@@ -87,9 +84,10 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
         private func coverLayer(_ toolbarFrame: CGRect?) -> some View {
             DSPopoverLayer(
-                anchor: (toolbarButtonFrame ?? toolbarFrame)?.asToolbarButton ?? anchor,
+                anchor: toolbarFrame?.asToolbarButton ?? anchor,
                 alignment: alignment,
-                gap: toolbarItemID == nil && toolbarButtonFrame == nil ? Metrics.gap : Metrics.toolbarGap,
+                gap: toolbarItemID == nil ? Metrics.gap : Metrics.toolbarGap,
+                isPinnedToRightEdge: toolbarFrame != nil && layoutDirection == .leftToRight,
                 isPresented: isPresented,
                 onDismiss: { isPresented = false },
                 onHidden: { setCover(false) },
@@ -142,30 +140,32 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         let anchor: CGRect
         let alignment: HorizontalAlignment
         let gap: CGFloat
+        let isPinnedToRightEdge: Bool
         let isPresented: Bool
         let onDismiss: () -> Void
         let onHidden: () -> Void
         @ViewBuilder let content: () -> Content
 
         @State private var isPanelShown = false
-        @Environment(\.colorScheme) private var colorScheme
+        @State private var openedWidth: CGFloat?
         @Environment(\.closeDSPopover) private var closeHost
 
         var body: some View {
             GeometryReader { proxy in
                 let origin = proxy.frame(in: .global).origin
+                let width = proxy.size.width
+                let widthChange = isPinnedToRightEdge ? width - (openedWidth ?? width) : .zero
                 ZStack(alignment: .topLeading) {
-                    Color.black
-                        .opacity(isPanelShown && colorScheme == .dark ? .opacityDim : 0)
+                    PageDim()
+                        .opacity(isPanelShown ? 1 : 0)
                         .allowsHitTesting(false)
-                        .accessibilityHidden(true)
                     Color.clear
                         .contentShape(Rectangle())
                         .onTapGesture(perform: onDismiss)
                         .accessibilityHidden(true)
                     if isPanelShown {
                         DSPopoverPlacement(
-                            anchor: anchor.offsetBy(dx: -origin.x, dy: -origin.y),
+                            anchor: anchor.offsetBy(dx: widthChange - origin.x, dy: -origin.y),
                             alignment: alignment,
                             gap: gap
                         ) {
@@ -174,6 +174,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                         .transition(.scale(scale: Metrics.enterScale).combined(with: .opacity))
                     }
                 }
+                .onAppear { openedWidth = width }
             }
             .ignoresSafeArea()
             .onEscape(perform: onDismiss)

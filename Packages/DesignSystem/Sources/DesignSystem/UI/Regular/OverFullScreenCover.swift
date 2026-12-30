@@ -61,7 +61,9 @@
                 else {
                     return
                 }
-                toolbarFrame = toolbarItemID.flatMap { Self.frame(ofBarItem: $0, in: window) }
+                toolbarFrame = toolbarItemID.flatMap {
+                    PopoverAnchor.frame(of: $0, in: window) ?? Self.frame(ofBarItem: $0, in: window)
+                }
                 while let next = presenter.presentedViewController, !next.isBeingDismissed {
                     presenter = next
                 }
@@ -137,7 +139,7 @@
     #Preview {
         Color.regularCard.background {
             OverFullScreenCover(isPresented: true, toolbarItemID: nil) { _ in
-                Color.black.opacity(.opacityDim).ignoresSafeArea()
+                PageDim()
             }
         }
     }

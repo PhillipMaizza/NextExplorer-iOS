@@ -23,7 +23,6 @@ private struct DSAlertModifier: ViewModifier {
     let placement: DialogPlacement
     let alert: () -> DSAlertSheet
     @Environment(\.isRegularLayout) private var isRegularLayout
-    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         if !isRegularLayout {
@@ -45,7 +44,7 @@ private struct DSAlertModifier: ViewModifier {
     private func inlineDialog(leadingInset: CGFloat) -> some View {
         if isPresented.wrappedValue {
             ZStack {
-                Color.black.opacity(colorScheme == .dark ? .opacityDim : .opacitySelection).ignoresSafeArea()
+                PageDim()
                 dialog(alert())
                     .environment(\.dialogPlacement, placement)
                     .padding(.leading, leadingInset)
