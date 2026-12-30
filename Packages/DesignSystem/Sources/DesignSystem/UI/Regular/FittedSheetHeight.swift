@@ -72,10 +72,9 @@ private struct FittedSheetHeight: ViewModifier {
             let size = size
             DispatchQueue.main.async { [weak view] in
                 guard let sheet = view?.presentedRoot else { return }
-                let fitted = CGSize(
-                    width: size.width,
-                    height: size.height - (sheet.view.window?.safeAreaInsets.bottom ?? 0)
-                )
+                let isOverSheet = sheet.presentingViewController?.presentingViewController != nil
+                let addedInset = isOverSheet ? .zero : sheet.view.window?.safeAreaInsets.bottom ?? .zero
+                let fitted = CGSize(width: size.width, height: size.height - addedInset)
                 guard sheet.preferredContentSize != fitted else { return }
                 sheet.preferredContentSize = fitted
             }

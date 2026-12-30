@@ -107,8 +107,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 #if os(iOS)
     private enum Metrics {
         static let enterScale: CGFloat = 0.96
-        static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-        static let innerShape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+        static let shape = RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
+        static let innerShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
     }
 
     extension EnvironmentValues {
