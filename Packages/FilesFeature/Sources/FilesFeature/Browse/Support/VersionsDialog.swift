@@ -56,7 +56,7 @@ public struct ViewedVersion: Identifiable, Equatable, Sendable {
     }
 }
 
-struct VersionsMenuNotice: Equatable {
+struct VersionsNotice: Equatable {
     enum Kind: Equatable {
         case success, failure
     }

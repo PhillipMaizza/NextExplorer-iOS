@@ -40,7 +40,8 @@ public struct TrashView: View {
             .task { store.send(.task) }
             .modifier(TrashRestorePrompts(
                 store: store.scope(state: \.restore, action: \.restore),
-                screenNotice: store.notice
+                screenNotice: store.notice,
+                refreshFailure: store.refreshFailure
             ))
         #if os(iOS)
             .selectionPanel(selectionPanelActions)

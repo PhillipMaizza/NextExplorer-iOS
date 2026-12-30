@@ -41,9 +41,8 @@ public struct OfflineTabFeature {
         /// synchronous, so `.loading` only ever shows during an explicit refresh).
         var phase: DataPhase = .idle
         var failureDetails = FailureDetails.hidden
-        /// A failed delete, or a refresh failure over an already populated list, surfaced as a
-        /// toast rather than the full screen `phase.errorMessage`.
         var actionErrorMessage: String?
+        var refreshFailure: String?
 
         /// The first load's failure text, if it's still the current state.
         var errorMessage: String? {

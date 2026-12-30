@@ -120,7 +120,14 @@ struct OfflineTabView: FileListModeView {
                     ),
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
-                )
+                ) {
+                    if isRegularLayout, let refreshFailure = store.refreshFailure {
+                        let parts = ErrorMessageParts(refreshFailure)
+                        FailureBanner(title: parts.title, detail: parts.advice, inset: PaneInset.sectionHeader) {
+                            store.send(.refreshButtonTapped)
+                        }
+                    }
+                }
                 .animation(nil, value: listPhase)
             }
             #if os(macOS)
@@ -139,6 +146,7 @@ struct OfflineTabView: FileListModeView {
             .animation(DSMotion.contentReveal, value: listPhase)
             .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
             .featureToast(error: store.actionErrorMessage)
+            .featureToast(error: isRegularLayout ? nil : store.refreshFailure)
             #if os(iOS)
                 .modifier(PadOfflineChrome(
                     store: store,

@@ -13,12 +13,10 @@ public struct VersionsFeature {
         var histories: [FileItem.ID: FileVersionHistory] = [:]
         var isServerEnabled = false
         var failedLoads: Set<FileItem.ID> = []
-        var errorMessage: String?
-        var statusMessage: String?
         var revealRequest: FileItem.ID?
         var dialog: VersionsDialog?
         @Presents var replacePicker: DestinationPickerFeature.State?
-        var menuNotice: VersionsMenuNotice?
+        var notice: VersionsNotice?
         #if os(iOS)
             var sharedDownload: KeptFilesShare?
             var openingVersionID: FileVersion.ID?
@@ -159,10 +157,9 @@ public struct VersionsFeature {
             FileVersionHistory?,
             fileID: FileItem.ID,
             serverURL: URL,
-            account: String,
-            success: String?
+            account: String
         )
-        case menuSucceeded(String)
+        case changeSucceeded(String, fileID: FileItem.ID, isFromMenu: Bool)
         case changeFailed(String, fileID: FileItem.ID, isFromMenu: Bool)
         case delegate(Delegate)
 

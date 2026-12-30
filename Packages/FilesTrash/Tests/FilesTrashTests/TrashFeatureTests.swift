@@ -77,21 +77,28 @@ struct TrashFeatureTests {
         await store.receive(\.loadResponse.failure) { $0.phase = .failure(.offline) }
     }
 
-    @Test("A reload that fails keeps the list and says why")
+    @Test("A reload that fails keeps the list and says why until one works")
     func reloadFailureKeepsTheList() async {
-        let store = store(loadedState([report])) {
-            $0.filesClient.fetchTrash = { _ in throw FilesClientError.sessionExpired }
+        let isReachable = LockIsolated(false)
+        let store = store(loadedState([report])) { [report] in
+            $0.filesClient.fetchTrash = { _ in
+                guard isReachable.value else { throw FilesClientError.sessionExpired }
+                return Self.listing([report])
+            }
         }
 
         await store.send(.refreshPulled)
         await store.receive(\.loadResponse.failure) {
-            $0.notice = TrashNotice(
+            $0.refreshFailure = TrashNotice(
                 title: L10n.Error.refreshFailed,
                 reason: FilesClientError.sessionExpired.userMessage,
                 kind: .failure,
                 sequence: 1
             )
         }
+        isReachable.setValue(true)
+        await store.send(.refreshPulled)
+        await store.receive(\.loadResponse.success) { $0.refreshFailure = nil }
     }
 
     // MARK: Open

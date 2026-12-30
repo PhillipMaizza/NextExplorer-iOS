@@ -35,6 +35,7 @@ extension OfflineTabFeature {
 
         case let .downloadsResponse(.success(downloads)):
             state.phase = .loaded
+            state.refreshFailure = nil
             state.downloads = IdentifiedArrayOf.firstWins(downloads)
             return .none
 
@@ -43,7 +44,7 @@ extension OfflineTabFeature {
                 state.phase = .failed(error.userMessage)
             } else {
                 state.phase = .loaded
-                state.actionErrorMessage = error.message(titled: L10n.Error.refreshFailed)
+                state.refreshFailure = error.message(titled: L10n.Error.refreshFailed)
             }
             return .none
 

@@ -40,7 +40,7 @@ struct BrowseToastTests {
         let store = BrowseFixtures.store()
 
         await store.send(.inspectorVersions(.changeFailed(TestFailure.nope, fileID: "a", isFromMenu: true))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 1)
+            $0.inspectorVersions.notice = VersionsNotice(kind: .failure, message: TestFailure.nope, serial: 1)
             #if os(iOS)
                 $0.padToast.raise(.failure(TestFailure.nope))
             #else
@@ -53,16 +53,16 @@ struct BrowseToastTests {
     func menuSuccessRaisesSuccess() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.inspectorVersions(.menuSucceeded(TestFailure.nope))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: TestFailure.nope, serial: 1)
+        await store.send(.inspectorVersions(.changeSucceeded(TestFailure.nope, fileID: "", isFromMenu: true))) {
+            $0.inspectorVersions.notice = VersionsNotice(kind: .success, message: TestFailure.nope, serial: 1)
             #if os(iOS)
                 $0.padToast.raise(.success(TestFailure.nope))
             #else
                 $0.toast.raise(.success(TestFailure.nope))
             #endif
         }
-        await store.send(.inspectorVersions(.menuSucceeded(TestFailure.nope))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: TestFailure.nope, serial: 2)
+        await store.send(.inspectorVersions(.changeSucceeded(TestFailure.nope, fileID: "", isFromMenu: true))) {
+            $0.inspectorVersions.notice = VersionsNotice(kind: .success, message: TestFailure.nope, serial: 2)
             #if os(iOS)
                 $0.padToast.raise(.success(TestFailure.nope))
             #else

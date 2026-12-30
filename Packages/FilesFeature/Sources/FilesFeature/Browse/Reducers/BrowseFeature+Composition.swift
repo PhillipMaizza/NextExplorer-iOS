@@ -69,7 +69,7 @@ extension BrowseFeature {
             .onChange(of: \.transfer.transferErrorMessage) { _, message in
                 raising { _ in message.map(BrowseToastSlot.Kind.transferFailed) }
             }
-            .onChange(of: \.inspectorVersions.menuNotice) { _, notice in
+            .onChange(of: \.inspectorVersions.notice) { _, notice in
                 Reduce { state, _ in
                     if let notice {
                         state.raiseInspectorToast(

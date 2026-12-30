@@ -26,10 +26,10 @@ struct VersionsFeatureReducerTests {
         let store = TestStore(initialState: loadedState()) { VersionsFeature() }
 
         await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: true)) {
-            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 1)
+            $0.notice = VersionsNotice(kind: .failure, message: TestFailure.nope, serial: 1)
         }
         await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: true)) {
-            $0.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 2)
+            $0.notice = VersionsNotice(kind: .failure, message: TestFailure.nope, serial: 2)
         }
     }
 
@@ -39,7 +39,7 @@ struct VersionsFeatureReducerTests {
 
         await store.send(.changeFailed(TestFailure.nope, fileID: "other", isFromMenu: false))
         await store.send(.changeFailed(TestFailure.nope, fileID: item.id, isFromMenu: false)) {
-            $0.errorMessage = TestFailure.nope
+            $0.notice = VersionsNotice(kind: .failure, message: TestFailure.nope, serial: 1)
         }
     }
 
