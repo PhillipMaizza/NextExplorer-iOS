@@ -141,7 +141,7 @@ struct DestinationPickerSheet: View {
                 .frame(maxHeight: .infinity)
                 .regularDialogReveal()
         case let .searchFailed(message):
-            errorNote(message)
+            failure(message)
                 .regularDialogReveal()
         case .noSearchResults, .noFolderMatches:
             messageRow(store.noSearchMatchesMessage)
@@ -150,12 +150,12 @@ struct DestinationPickerSheet: View {
             searchResultsList
                 .regularDialogReveal()
         case let .failed(message):
-            errorNote(message, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
+            failure(message) { store.send(.retryButtonTapped) }
                 .regularDialogReveal()
         case .noFolders:
             VStack(spacing: .zero) {
                 messageRow(L10n.Browse.destinationPickerNoFolders)
-                rootNotice
+                rootNotice.padding(.horizontal, .space16)
             }
             .regularDialogReveal()
         case .folders:
@@ -173,6 +173,7 @@ struct DestinationPickerSheet: View {
     private var rootNotice: some View {
         if store.showsRootNotice {
             DSNote(L10n.Uploads.destinationRootNotice, kind: .warning)
+                .padding(.horizontal, Metrics.rowInset)
                 .padding(.top, .space8)
                 .padding(.bottom, .space12)
         }
@@ -217,14 +218,27 @@ struct DestinationPickerSheet: View {
         )
     }
 
-    private func errorNote(
-        _ message: String,
-        actionTitle: String? = nil,
-        action: @escaping () -> Void = {}
-    ) -> some View {
-        DSNote(message, kind: .error, actionTitle: actionTitle, action: action)
+    private func failure(_ message: String, retry: (() -> Void)? = nil) -> some View {
+        #if os(iOS)
+            EmptyGuide(title: L10n.Common.loadFailedTitle) {
+                EmptyGuideTile(icon: IconKit.error, tone: .negative)
+            } detail: {
+                GuideBody(message)
+            } actions: {
+                if let retry {
+                    GuideButton(L10n.Common.retry, action: retry)
+                }
+            }
+        #else
+            DSNote(
+                message,
+                kind: .error,
+                actionTitle: retry == nil ? nil : L10n.Common.retry,
+                action: { retry?() }
+            )
             .padding(.horizontal, .space16)
             .padding(.top, .space12)
+        #endif
     }
 
     private func messageRow(_ message: String) -> some View {
