@@ -46,12 +46,11 @@ enum LoginDialogMetrics {
     #else
         static let width: CGFloat = .dialogWidthLarge
     #endif
-    static let padding: CGFloat = .space24
 }
 
 extension View {
     func loginDialogSurface() -> some View {
-        padding(LoginDialogMetrics.padding)
+        dialogPadding()
             .frame(width: LoginDialogMetrics.width)
             .fittedSheetHeight()
             .regularSheetSurface()

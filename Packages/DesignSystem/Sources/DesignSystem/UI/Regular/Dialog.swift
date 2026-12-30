@@ -3,9 +3,16 @@ import SwiftUI
 
 public enum FormSheetMetrics {
     public static let width: CGFloat = .dialogWidthMedium
-    static let padding: CGFloat = .space24
+    public static let padding: CGFloat = .space24
     public static let spacing: CGFloat = .space16
     static let messageSpacing: CGFloat = .space8
+    #if os(iOS)
+        public static let buttonsTop: CGFloat = .space8
+        public static let bottomPadding: CGFloat = .space16
+    #else
+        public static let buttonsTop: CGFloat = .zero
+        public static let bottomPadding: CGFloat = padding
+    #endif
     static let successBadgeSize: CGFloat = .size32
     #if os(iOS)
         public static let buttonSize = DSButtonSize.large
@@ -150,7 +157,7 @@ public struct FormSheet<Content: View, Below: View>: View {
                 }
             }
         }
-        .padding(Metrics.padding)
+        .dialogPadding()
         .frame(width: width)
         .fittedSheetHeight()
         .regularSheetSurface()
@@ -203,28 +210,12 @@ public extension FormSheet where Below == EmptyView {
     }
 }
 
-/// A field with its error underneath, for the rows of a `FormSheet`.
-public struct DSFieldError: View {
-    let message: String?
-    let onRetry: (() -> Void)?
-
-    public init(message: String?, onRetry: (() -> Void)? = nil) {
-        self.message = message
-        self.onRetry = onRetry
-    }
-
-    public var body: some View {
-        if let message {
-            DSNote(message, kind: .error, actionTitle: onRetry == nil ? nil : L10n.Common.retry, action: onRetry ?? {})
-                .padding(.top, .space8)
-                .contentTransition(.opacity)
-                .animation(DSMotion.stateFade, value: message)
-                .regularDialogReveal()
-        }
-    }
-}
-
 public extension View {
+    func dialogPadding() -> some View {
+        padding([.horizontal, .top], FormSheetMetrics.padding)
+            .padding(.bottom, FormSheetMetrics.bottomPadding)
+    }
+
     func regularDialogReveal() -> some View {
         transition(.opacity.animation(DSMotion.stateFade))
     }
@@ -304,6 +295,7 @@ public struct DialogButtons<Leading: View>: View {
                 cancelButton(width: .full)
             }
         }
+        .padding(.top, Metrics.buttonsTop)
     }
 
     @ViewBuilder

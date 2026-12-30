@@ -74,7 +74,7 @@ private struct FittedSheetHeight: ViewModifier {
                 guard let sheet = view?.presentedRoot else { return }
                 let fitted = CGSize(
                     width: size.width,
-                    height: size.height - sheet.view.safeAreaInsets.bottom
+                    height: size.height - (sheet.view.window?.safeAreaInsets.bottom ?? 0)
                 )
                 guard sheet.preferredContentSize != fitted else { return }
                 sheet.preferredContentSize = fitted
