@@ -143,7 +143,8 @@ public struct ShareAudiencePopover: View {
             DSSegmentedControl(
                 L10n.CreateShare.sectionWhoCanAccess,
                 options: ShareTarget.allCases,
-                selection: $store.target.sending(\.targetChanged)
+                selection: $store.target.sending(\.targetChanged),
+                isFullWidth: true
             ) { $0.title }
             if store.target == .users {
                 ShareUserSearch(

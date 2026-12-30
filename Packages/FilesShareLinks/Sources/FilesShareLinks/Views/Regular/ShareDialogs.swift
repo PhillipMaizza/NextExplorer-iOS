@@ -35,7 +35,6 @@ struct CreateShareLinkDialog: View {
             ShareFormFields(
                 itemName: store.itemName,
                 isDirectory: store.isDirectory,
-                location: store.itemPath,
                 label: $store.label.sending(\.labelChanged),
                 accessChoice: $store.accessChoice.sending(\.accessChoiceChanged),
                 permissions: $store.permissions.sending(\.permissionsChanged),

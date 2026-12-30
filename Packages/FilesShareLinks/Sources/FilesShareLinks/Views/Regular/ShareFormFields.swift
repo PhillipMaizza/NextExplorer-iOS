@@ -47,7 +47,8 @@ struct ShareFormFields<Link: View>: View {
                     DSSegmentedControl(
                         L10n.CreateShare.sectionWhoCanAccess,
                         options: ShareTarget.allCases,
-                        selection: target
+                        selection: target,
+                        isFullWidth: true
                     ) { $0.title }
                     Text(target.wrappedValue.hint)
                         .type(.caption(.regular), style: .secondary)
@@ -100,7 +101,7 @@ extension ShareFormFields where Link == EmptyView {
     init(
         itemName: String,
         isDirectory: Bool,
-        location: String,
+        location: String = "",
         label: Binding<String>,
         accessChoice: Binding<ShareAccessChoice>,
         permissions: Binding<SharePermissions>,
