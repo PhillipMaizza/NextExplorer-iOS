@@ -11,6 +11,7 @@
         let store: StoreOf<BrowseFeature>
         let uploads: Binding<UploadPicker?>
         let isGrid: Bool
+        let isCrowded: Bool
 
         var body: some ToolbarContent {
             PadSelectToolbar(
@@ -38,42 +39,72 @@
                         icon: IconKit.sort
                     )
                 ))
-                if store.canUploadHere {
+                if isCrowded, store.canUploadHere || canCreate {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
-                        UploadSourceMenu(
-                            label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.upload } },
-                            leadingActions: { EmptyView() },
-                            picker: uploads
-                        )
-                        .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
-                        .tint(Color.regularChromeText)
-                    }
-                }
-                if store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile {
-                    PadToolbarSpacer()
-                    ToolbarItem(placement: .topBarTrailing) {
-                        newMenu
+                        moreMenu
                             .tint(Color.regularChromeText)
+                    }
+                } else {
+                    if store.canUploadHere {
+                        PadToolbarSpacer()
+                        ToolbarItem(placement: .topBarTrailing) {
+                            uploadMenu
+                                .tint(Color.regularChromeText)
+                        }
+                    }
+                    if canCreate {
+                        PadToolbarSpacer()
+                        ToolbarItem(placement: .topBarTrailing) {
+                            newMenu
+                                .tint(Color.regularChromeText)
+                        }
                     }
                 }
             }
         }
 
-        private var newMenu: some View {
+        private var canCreate: Bool {
+            store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile
+        }
+
+        private var moreMenu: some View {
             Menu {
-                if store.createAvailability.canCreateFolder {
-                    Button { store.send(.newFolderButtonTapped) } label: {
-                        Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
-                    }
+                if store.canUploadHere {
+                    uploadMenu
                 }
-                if store.createAvailability.canCreateFile {
-                    Button { store.send(.newFileButtonTapped) } label: {
-                        Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
-                    }
-                }
+                createButtons
             } label: {
+                Label { Text(L10n.Common.more) } icon: { IconKit.ellipsis }
+            }
+        }
+
+        private var uploadMenu: some View {
+            UploadSourceMenu(
+                label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.upload } },
+                leadingActions: { EmptyView() },
+                picker: uploads
+            )
+            .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
+        }
+
+        private var newMenu: some View {
+            Menu { createButtons } label: {
                 Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.plus }
+            }
+        }
+
+        @ViewBuilder
+        private var createButtons: some View {
+            if store.createAvailability.canCreateFolder {
+                Button { store.send(.newFolderButtonTapped) } label: {
+                    Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.folder }
+                }
+            }
+            if store.createAvailability.canCreateFile {
+                Button { store.send(.newFileButtonTapped) } label: {
+                    Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
+                }
             }
         }
 

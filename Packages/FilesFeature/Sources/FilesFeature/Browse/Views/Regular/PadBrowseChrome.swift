@@ -12,15 +12,22 @@
         let uploads: Binding<UploadPicker?>
         let isGrid: Bool
         @Environment(\.isRegularLayout) private var isRegularLayout
+        @State private var isSearchCrowded = false
 
         func body(content: Content) -> some View {
             content
                 .paneContentInset()
+                .onPreferenceChange(CrowdedPaneSearchKey.self) { isSearchCrowded = $0 }
                 .toolbarBackground(isRegularLayout ? .hidden : .automatic, for: .navigationBar)
                 .navigationBarBackButtonHidden(isRegularLayout && store.isSelecting)
                 .toolbar {
                     if isRegularLayout {
-                        RegularBrowseToolbar(store: store, uploads: uploads, isGrid: isGrid)
+                        RegularBrowseToolbar(
+                            store: store,
+                            uploads: uploads,
+                            isGrid: isGrid,
+                            isCrowded: isSearchCrowded
+                        )
                     }
                 }
                 .safeAreaInset(edge: .bottom, spacing: .zero) {
