@@ -36,7 +36,9 @@ public struct RegularActivityLogPane: View {
             if !store.isLogEnabled, store.phase == .loaded {
                 DSNote(L10n.ActivityLog.off, kind: .info)
             }
-            filtersRow
+            #if os(macOS)
+                RegularActivityLogSearch(store: store)
+            #endif
             if store.isLogEnabled || !store.events.isEmpty || store.phase == .loading {
                 eventsTable
             }
@@ -75,55 +77,6 @@ public struct RegularActivityLogPane: View {
 
     private var isLoadingFirstTime: Bool {
         store.phase == .loading && store.events.isEmpty
-    }
-
-    private var actionLabel: String {
-        store.filter.action.map(ActivityActionLabel.title(for:)) ?? L10n.ActivityLog.anyAction
-    }
-
-    private var filtersRow: some View {
-        RegularFilterBar(
-            prompt: L10n.ActivityLog.searchPlaceholder,
-            query: $store.filter.query.sending(\.queryChanged),
-            isNarrowed: store.filter.isNarrowed,
-            onSubmit: { store.send(.searchSubmitted) },
-            onReset: { store.send(.filtersReset) },
-            filters: { filterFields },
-            trailing: {
-                Button(L10n.ActivityLog.refresh) { store.send(.refreshButtonTapped) }
-                    .buttonStyle(.ds(.secondary, size: .small, isLoading: store.refreshPhase == .running))
-            }
-        )
-        .disabled(!store.isLogEnabled && store.events.isEmpty)
-    }
-
-    @ViewBuilder
-    private var filterFields: some View {
-        DialogField(L10n.ActivityLog.filterAction) {
-            DSPopup(
-                L10n.ActivityLog.filterAction,
-                valueLabel: actionLabel,
-                selection: $store.filter.action.sending(\.actionFilterChanged),
-                shouldFillWidth: true
-            ) {
-                Text(L10n.ActivityLog.anyAction).tag(String?.none)
-                ForEach(store.actions, id: \.self) { action in
-                    Text(ActivityActionLabel.title(for: action)).tag(String?.some(action))
-                }
-            }
-        }
-        DialogField(L10n.ActivityLog.filterOutcome) {
-            DSPopup(
-                L10n.ActivityLog.filterOutcome,
-                valueLabel: store.filter.outcome.filterTitle,
-                selection: $store.filter.outcome.sending(\.outcomeFilterChanged),
-                shouldFillWidth: true
-            ) {
-                Text(L10n.ActivityLog.anyOutcome).tag(ActivityOutcome?.none)
-                Text(L10n.ActivityLog.outcomeOk).tag(ActivityOutcome?.some(.ok))
-                Text(L10n.ActivityLog.outcomeRefused).tag(ActivityOutcome?.some(.refused))
-            }
-        }
     }
 
     private var eventsTable: some View {

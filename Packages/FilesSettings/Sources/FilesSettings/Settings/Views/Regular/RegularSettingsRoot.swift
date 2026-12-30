@@ -2,10 +2,16 @@
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
+    import FilesServerSettings
     import FilesSupport
     import Localization
     import NXTSwiftUI
     import SwiftUI
+
+    private enum SearchMetrics {
+        static let minWidth: CGFloat = 160
+        static let maxWidth: CGFloat = 360
+    }
 
     enum RegularSettingsGroup: CaseIterable {
         case accounts
@@ -142,6 +148,24 @@
             }
         }
 
+        @ViewBuilder
+        private func headerSearch(_ category: SettingsCategory) -> some View {
+            if category == .activity,
+               let activity = store.scope(state: \.admin.activityLog, action: \.admin.activityLog.presented),
+               !activity.isUnavailable, activity.phase.errorMessage == nil
+            {
+                RegularActivityLogSearch(store: activity)
+            } else if category == .versions,
+                      let versions = store.scope(
+                          state: \.admin.versionedFiles,
+                          action: \.admin.versionedFiles.presented
+                      ),
+                      versions.phase.errorMessage == nil
+            {
+                RegularVersionedFilesSearch(store: versions)
+            }
+        }
+
         private func detail(_ category: SettingsCategory) -> some View {
             PadPushedPage(
                 title: category.title,
@@ -150,11 +174,14 @@
                 onBack: { goBack(from: category) },
                 onBlocked: { store.send(.discardPromptRequested) }
             ) {
+                headerSearch(category)
+                    .frame(minWidth: SearchMetrics.minWidth, maxWidth: SearchMetrics.maxWidth)
                 RegularSettingsHeaderTools(
                     tools: store.state.headerTools(for: category),
                     onAddAccount: { store.send(.account(.addAccountButtonTapped(on: $0))) },
                     onTap: { store.send($0) }
                 )
+                .fixedSize(horizontal: true, vertical: false)
             } content: {
                 SettingsPaneBody(store: store, category: category) { store.send(.licensesButtonTapped) }
             }

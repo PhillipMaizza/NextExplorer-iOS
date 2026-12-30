@@ -4,7 +4,6 @@ import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let searchMaxWidth: CGFloat = 320
     static let popoverWidth: CGFloat = .dialogWidthSmall
 }
 
@@ -20,29 +19,33 @@ struct RegularFilterBar<Filters: View, Trailing: View>: View {
 
     var body: some View {
         HStack(spacing: .space8) {
-            RegularSearchField(prompt, text: $query)
+            RegularSearchField(prompt, text: $query) { filterButton }
                 .onSubmit(onSubmit)
-                .frame(maxWidth: Metrics.searchMaxWidth)
-            Button { isShowingFilters.toggle() } label: {
-                Label { Text(L10n.Common.filters) } icon: {
-                    IconKit.funnel.foregroundStyle(isNarrowed ? Color.accentText : Color.primaryDS)
-                }
-                .labelStyle(.titleAndIcon)
-            }
-            .buttonStyle(.ds(.secondary))
-            .accessibilityAddTraits(isNarrowed ? .isSelected : [])
-            .dsPopover(isPresented: $isShowingFilters) {
-                VStack(alignment: .leading, spacing: .space16) {
-                    filters()
-                    Button(L10n.Common.resetFilters, action: onReset)
-                        .buttonStyle(.ds(.secondary, width: .full))
-                        .disabled(!isNarrowed)
-                }
-                .padding(.space16)
-                .frame(width: Metrics.popoverWidth)
-            }
-            Spacer(minLength: .zero)
             trailing()
+        }
+    }
+
+    private var filterButton: some View {
+        Button { isShowingFilters.toggle() } label: {
+            IconKit.funnel
+                .iconFrame(.size16)
+                .foregroundStyle(isNarrowed ? Color.accentText : Color.primaryDS)
+                .frame(width: .size24, height: .size24)
+                .contentShape(Rectangle())
+                .dsMinimumHitTarget()
+        }
+        .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabelWithTooltip(L10n.Common.filters)
+        .accessibilityAddTraits(isNarrowed ? .isSelected : [])
+        .dsPopover(isPresented: $isShowingFilters) {
+            VStack(alignment: .leading, spacing: .space16) {
+                filters()
+                Button(L10n.Common.resetFilters, action: onReset)
+                    .buttonStyle(.ds(.secondary, width: .full))
+                    .disabled(!isNarrowed)
+            }
+            .padding(.space16)
+            .frame(width: Metrics.popoverWidth)
         }
     }
 }

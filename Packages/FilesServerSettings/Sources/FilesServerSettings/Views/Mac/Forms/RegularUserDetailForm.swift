@@ -60,15 +60,14 @@ struct RegularUserDetailForm: View {
     private var header: some View {
         HStack(spacing: .space12) {
             AvatarView.person(user.displayLabel, size: Metrics.avatarSize)
-            #if os(macOS)
-                VStack(alignment: .leading, spacing: .space4) {
-                    Text(user.displayLabel)
-                        .type(.headline4)
-                    Text(user.email ?? "")
-                        .type(.body3(.regular), style: .secondary)
-                }
-                .lineLimit(1)
-            #endif
+            VStack(alignment: .leading, spacing: .space4) {
+                Text(user.displayLabel)
+                    .type(.headline4)
+                    .accessibilityAddTraits(.isHeader)
+                Text(user.email ?? "")
+                    .type(.body3(.regular), style: .secondary)
+            }
+            .lineLimit(1)
             Spacer(minLength: .space16)
             DSSegmentedControl(
                 L10n.UserManagement.tabProfile,
@@ -262,14 +261,12 @@ struct RegularUserDetailForm: View {
                         .monospaced()
                         .lineLimit(1)
                         .truncationMode(.middle)
+                    DSChip(text: volume.accessMode.title, tone: .gray)
+                        .padding(.top, .space4)
                 }
             }
         } control: {
             HStack(spacing: .space8) {
-                DSChip(
-                    text: volume.accessMode.title,
-                    tone: .gray
-                )
                 Button(L10n.Common.edit) { store.send(.volumes(.editVolumeButtonTapped(volume))) }
                     .buttonStyle(.ds(.secondary, size: .small))
                     .accessibilityLabel(L10n.UserDetail.volumeEditAccessibility(volume.label))

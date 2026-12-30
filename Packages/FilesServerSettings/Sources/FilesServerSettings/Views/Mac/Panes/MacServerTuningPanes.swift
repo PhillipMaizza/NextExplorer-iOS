@@ -3,6 +3,7 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import FilesSupport
+import FolderPickerFeature
 import Localization
 import SwiftUI
 
@@ -79,21 +80,16 @@ public struct RegularFFmpegSettingsPane: View {
             isLoadingFirstTime: store.form.isLoadingFirstTime,
             onAppear: { store.send(.onAppear) }
         ) {
-            VStack(alignment: .leading, spacing: .space8) {
-                VStack(alignment: .leading, spacing: .space24) {
-                    pathCard(
-                        ServerProgram.ffmpeg.title,
-                        L10n.FfmpegSettings.ffmpegPlaceholder,
-                        $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
-                    )
-                    pathCard(
-                        ServerProgram.ffprobe.title,
-                        L10n.FfmpegSettings.ffprobePlaceholder,
-                        $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
-                    )
-                }
-                FormFootnote(L10n.FfmpegSettings.serverPathHelp, L10n.FfmpegSettings.defaultHelp)
-            }
+            pathCard(
+                ServerProgram.ffmpeg.title,
+                L10n.FfmpegSettings.ffmpegPlaceholder,
+                $store.form.draft.ffmpegPath.sending(\.ffmpegPathChanged)
+            )
+            pathCard(
+                ServerProgram.ffprobe.title,
+                L10n.FfmpegSettings.ffprobePlaceholder,
+                $store.form.draft.ffprobePath.sending(\.ffprobePathChanged)
+            )
             if !store.isValid {
                 DSNote(L10n.FfmpegSettings.invalid, kind: .error)
             }
@@ -102,7 +98,7 @@ public struct RegularFFmpegSettingsPane: View {
     }
 
     private func pathCard(_ title: String, _ placeholder: String, _ text: Binding<String>) -> some View {
-        FormGroup(title) {
+        FormGroup(title, info: [L10n.FfmpegSettings.serverPathHelp, L10n.FfmpegSettings.defaultHelp]) {
             DialogField(L10n.FfmpegSettings.ffmpegPath) {
                 DSTextField(title, text: text, prompt: placeholder)
                     .autocorrectionDisabled()
@@ -154,6 +150,7 @@ public struct RegularSearchIndexSettingsPane: View {
                 isAddEnabled: store.isAddEnabled,
                 isEnabled: store.choice,
                 onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
+                onChooseFolder: { store.send(.chooseFolderButtonTapped) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
             if let error = store.newPathError {
@@ -161,6 +158,11 @@ public struct RegularSearchIndexSettingsPane: View {
             }
         }
         .disabled(store.isSaving)
+        #if os(iOS)
+            .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
+                DestinationPickerView(store: $0)
+            }
+        #endif
     }
 }
 
@@ -228,6 +230,7 @@ public struct RegularFolderSizeSettingsPane: View {
                 isAddEnabled: store.isAddEnabled,
                 isEnabled: store.choice != .off,
                 onAdd: { store.send(.addPathButtonTapped, animation: DSMotion.listDiff) },
+                onChooseFolder: { store.send(.chooseFolderButtonTapped) },
                 onToggle: { store.send(.pathToggled($0), animation: DSMotion.stateFade) }
             )
             if let error = store.newPathError {
@@ -235,6 +238,11 @@ public struct RegularFolderSizeSettingsPane: View {
             }
         }
         .disabled(store.isSaving)
+        #if os(iOS)
+            .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
+                DestinationPickerView(store: $0)
+            }
+        #endif
     }
 }
 

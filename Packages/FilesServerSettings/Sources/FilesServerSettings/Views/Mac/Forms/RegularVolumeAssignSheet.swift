@@ -56,6 +56,7 @@ struct RegularVolumeAssignSheet: View {
 
     private func folderRow(path: String, isEditing: Bool) -> some View {
         HStack(spacing: .space12) {
+            ItemTile(name: "", isDirectory: true)
             Text(path.isEmpty ? L10n.Uploads.reviewChooseFolder : path)
                 .type(.body2(.regular), style: path.isEmpty ? .secondary : .primaryOnSurface)
                 .lineLimit(1)
@@ -67,6 +68,8 @@ struct RegularVolumeAssignSheet: View {
                     .buttonStyle(.ds(.secondary, size: .small))
             }
         }
+        .padding(.space12)
+        .regularGroupedRows()
     }
 }
 

@@ -29,7 +29,7 @@ struct RegularAccountsSettingsTab: View {
                     RegularAccountRow(
                         store: store,
                         account: account,
-                        isSelected: account.id == selectedAccount.id
+                        isSelected: store.accountRows.count > 1 && account.id == selectedAccount.id
                     ) {
                         selectedID = account.id
                     }
@@ -108,7 +108,6 @@ private struct RegularAccountRow: View {
     let account: AccountSummary
     let isSelected: Bool
     let onSelect: () -> Void
-    @State private var isHovered = false
 
     var body: some View {
         FormRow {
@@ -138,21 +137,13 @@ private struct RegularAccountRow: View {
                 Button(L10n.Settings.switchAccountButton) {
                     store.send(.account(.switchAccountButtonTapped(account.id)))
                 }
-                .buttonStyle(.ds(.tertiary, size: .small))
+                .buttonStyle(.ds(.secondary, size: .small))
                 .fixedSize()
             }
         }
         .frame(minHeight: Metrics.accountRowHeight)
-        .background {
-            if isSelected {
-                RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                    .fill(Color.regularSelection)
-                    .elevation(.level1, isHovered: isHovered)
-                    .padding(.space4)
-            }
-        }
+        .background(isSelected ? Color.regularSegment : .clear)
         .regularSelectable(isSelected: isSelected, onSelect: onSelect)
-        .onHover { isHovered = $0 }
         .accessibilityLabel(
             account.isActive
                 ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)

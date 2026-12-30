@@ -9,7 +9,7 @@ import SwiftUI
 private enum Metrics {
     static let rowHeight: CGFloat = .size64
     static let permissionWidth: CGFloat = 150
-    static let folderMinWidth: CGFloat = 160
+    static let folderMinWidth: CGFloat = 240
 }
 
 public struct RegularAccessRulesPane: View {
@@ -100,13 +100,13 @@ public struct RegularAccessRulesPane: View {
         #else
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: .space16) {
-                    folderButton(rule)
+                    folder(rule)
                         .frame(minWidth: Metrics.folderMinWidth, maxWidth: .infinity, alignment: .leading)
                     ruleControls(rule)
                         .fixedSize()
                 }
                 VStack(alignment: .leading, spacing: .space12) {
-                    folderButton(rule)
+                    folder(rule)
                     ruleControls(rule)
                 }
             }
@@ -126,23 +126,20 @@ public struct RegularAccessRulesPane: View {
             .focused($focusedRuleID, equals: rule.id)
         }
     #else
-        private func folderButton(_ rule: AccessRule) -> some View {
-            Button { store.send(.folderButtonTapped(rule.id)) } label: {
-                HStack(spacing: .space12) {
-                    ItemTile(name: "", isDirectory: true)
-                    Text(rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path))
-                        .type(.body2(.semibold), style: .primaryOnSurface)
-                        .lineLimit(1)
-                        .truncationMode(.head)
-                    IconKit.chevronRight
-                        .iconFrame(.size12)
-                        .foregroundStyle(Color.secondaryDS)
-                        .accessibilityHidden(true)
+        private func folder(_ rule: AccessRule) -> some View {
+            HStack(spacing: .space12) {
+                ItemTile(name: "", isDirectory: true)
+                Text(rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path))
+                    .type(.body2(.semibold), style: .primaryOnSurface)
+                    .lineLimit(1)
+                    .truncationMode(.head)
+                Button(rule.isBlank ? L10n.MacSettings.choose : L10n.Common.change) {
+                    store.send(.folderButtonTapped(rule.id))
                 }
-                .contentShape(Rectangle())
+                .buttonStyle(.ds(.secondary, size: .small))
+                .fixedSize()
+                .accessibilityHint(L10n.ShareUpload.folderLabel)
             }
-            .buttonStyle(DSPressableButtonStyle())
-            .accessibilityHint(L10n.ShareUpload.folderLabel)
         }
     #endif
 

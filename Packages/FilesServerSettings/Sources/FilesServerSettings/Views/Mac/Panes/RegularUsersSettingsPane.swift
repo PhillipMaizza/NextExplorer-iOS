@@ -54,8 +54,7 @@ public struct RegularUsersSettingsPane: View {
                     onDismiss: { store.send(.detailDismissed) }
                 )) {
                     PadPushedPage(
-                        title: store.detail?.user.displayLabel ?? "",
-                        subtitle: store.detail?.user.email,
+                        title: nil,
                         onBack: { store.send(.detailDismissed) }
                     ) {
                         if let detailStore = store.scope(state: \.detail, action: \.detail.presented) {

@@ -89,6 +89,7 @@ struct RegularExcludedPathsGroups: View {
     let isAddEnabled: Bool
     let isEnabled: Bool
     let onAdd: () -> Void
+    let onChooseFolder: () -> Void
     let onToggle: (String) -> Void
 
     var body: some View {
@@ -117,9 +118,15 @@ struct RegularExcludedPathsGroups: View {
                     .autocorrectionDisabled()
                     .onSubmit(onAdd)
             } control: {
-                Button(addTitle, action: onAdd)
-                    .buttonStyle(.ds(.secondary, size: .small))
-                    .disabled(!isAddEnabled)
+                HStack(spacing: .space8) {
+                    Button(addTitle, action: onAdd)
+                        .disabled(!isAddEnabled)
+                    #if os(iOS)
+                        Button(L10n.Uploads.reviewChooseFolder, action: onChooseFolder)
+                    #endif
+                }
+                .buttonStyle(.ds(.secondary, size: .small))
+                .fixedSize()
             }
         }
         .disabled(!isEnabled)

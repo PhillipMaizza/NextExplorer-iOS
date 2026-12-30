@@ -10,7 +10,7 @@
     }
 
     public struct PadPushedPage<Tools: View, Content: View>: View {
-        private let title: String
+        private let title: String?
         private let subtitle: String?
         private let canGoBack: () -> Bool
         private let onBack: () -> Void
@@ -19,7 +19,7 @@
         private let content: () -> Content
 
         public init(
-            title: String,
+            title: String?,
             subtitle: String? = nil,
             canGoBack: @escaping () -> Bool = { true },
             onBack: @escaping () -> Void,
@@ -45,12 +45,14 @@
                     .buttonStyle(.regularToolbar)
                     Spacer(minLength: .zero)
                     TransferRingItem()
-                    tools()
-                        .fixedSize(horizontal: true, vertical: false)
+                    HStack(spacing: .space8, content: tools)
+                        .layoutPriority(1)
                 }
                 .padding(.horizontal, PaneInset.header)
                 .padding(.vertical, Metrics.backRowInset)
-                PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
+                if let title {
+                    PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
+                }
                 content()
                     .overlay(alignment: .top) {
                         LinearGradient(

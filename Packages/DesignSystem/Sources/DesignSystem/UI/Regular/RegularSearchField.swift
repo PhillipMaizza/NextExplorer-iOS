@@ -71,16 +71,23 @@ public struct RegularSearchClearButton: View {
     }
 }
 
-public struct RegularSearchField: View {
+public struct RegularSearchField<Accessory: View>: View {
     private let prompt: String
     @Binding private var text: String
     private let focus: FocusState<Bool>.Binding?
+    private let accessory: () -> Accessory
     @FocusState private var isOwnFocused: Bool
 
-    public init(_ prompt: String, text: Binding<String>, focus: FocusState<Bool>.Binding? = nil) {
+    public init(
+        _ prompt: String,
+        text: Binding<String>,
+        focus: FocusState<Bool>.Binding? = nil,
+        @ViewBuilder accessory: @escaping () -> Accessory = { EmptyView() }
+    ) {
         self.prompt = prompt
         _text = text
         self.focus = focus
+        self.accessory = accessory
     }
 
     private var isFocused: FocusState<Bool>.Binding {
@@ -105,6 +112,7 @@ public struct RegularSearchField: View {
             if !text.isEmpty {
                 RegularSearchClearButton { text = "" }
             }
+            accessory()
         }
         .onTapGesture { isFocused.wrappedValue = true }
         .animation(DSMotion.quickFade, value: text.isEmpty)
