@@ -291,7 +291,7 @@ public enum RegularTableMetrics {
                 return .accent.opacity(.opacityWash)
             }
             if isInspected {
-                return .regularSelection
+                return .regularSegment
             }
             return isPressed ? .regularRow : .clear
         }
