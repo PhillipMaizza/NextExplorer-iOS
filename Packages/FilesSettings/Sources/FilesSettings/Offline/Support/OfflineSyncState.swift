@@ -17,6 +17,13 @@ public enum OfflineSyncState: Equatable, Sendable {
         }
     }
 
+    public var problemTitle: String? {
+        switch self {
+        case .upToDate, .updating: nil
+        case .waitingForNetwork, .failed: title
+        }
+    }
+
     /// Nil when there is nothing to add to the row.
     public var title: String? {
         switch self {

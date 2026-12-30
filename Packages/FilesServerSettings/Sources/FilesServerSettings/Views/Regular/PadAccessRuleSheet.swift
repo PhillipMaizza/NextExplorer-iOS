@@ -46,7 +46,7 @@
                 }
             }
             .disabled(store.isSaving)
-            .interactiveDismissDisabled(store.isSaving)
+            .interactiveDismissDisabled(store.isDirty || store.isSaving)
             .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
                 DestinationPickerView(store: $0)
             }

@@ -24,6 +24,10 @@ struct RegularUsersList: View {
                 list { content }
             #else
                 switch store.listDisplay {
+                case .users, .noMatches: searchBar
+                case .loading, .empty, .failed: EmptyView()
+                }
+                switch store.listDisplay {
                 case .loading:
                     searchBar
                         .hidden()
@@ -32,10 +36,8 @@ struct RegularUsersList: View {
                     list { userRows(ServerSettingsPlaceholder.users) }
                         .skeletonPage()
                 case .users:
-                    searchBar
                     list { userRows(store.displayedUsers) }
                 case .noMatches:
-                    searchBar
                     noMatchesGuide
                 case .empty:
                     emptyGuide

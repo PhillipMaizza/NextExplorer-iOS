@@ -16,4 +16,14 @@ struct OfflineSyncStateTests {
     func phaseMapsToState(phase: OfflineDownloadProgress.Phase, expected: OfflineSyncState) {
         #expect(OfflineSyncState(phase: phase) == expected)
     }
+
+    @Test("The table names only what went wrong, the transfer card already shows a run", arguments: [
+        (OfflineSyncState.upToDate, nil),
+        (.updating, nil),
+        (.waitingForNetwork, L10n.Offline.rowWaitingForNetwork),
+        (.failed, L10n.Offline.rowUpdateFailed),
+    ])
+    func problemTitleLeavesOutARunningUpdate(state: OfflineSyncState, title: String?) {
+        #expect(state.problemTitle == title)
+    }
 }
