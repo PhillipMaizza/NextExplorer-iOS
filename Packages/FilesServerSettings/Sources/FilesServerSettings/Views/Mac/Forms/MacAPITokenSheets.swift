@@ -15,6 +15,7 @@ import SwiftUI
 
 struct RegularAPITokenCreateSheet: View {
     @Bindable var store: StoreOf<APITokensFeature>
+    @FocusState private var isNameFocused: Bool
 
     var body: some View {
         FormSheet(
@@ -33,7 +34,8 @@ struct RegularAPITokenCreateSheet: View {
                 DSTextField(
                     L10n.ApiTokens.fieldName,
                     text: $store.createName,
-                    prompt: L10n.ApiTokens.namePlaceholder
+                    prompt: Text(L10n.ApiTokens.namePlaceholder),
+                    focused: $isNameFocused
                 )
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.apiTokenNameField)
             }
@@ -67,6 +69,7 @@ struct RegularAPITokenCreateSheet: View {
                 }
             }
         }
+        .task { isNameFocused = true }
     }
 }
 
