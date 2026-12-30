@@ -86,6 +86,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             DSPopoverLayer(
                 anchor: toolbarFrame ?? anchor,
                 alignment: alignment,
+                gap: toolbarItemID == nil ? Metrics.gap : Metrics.toolbarGap,
                 isPresented: isPresented,
                 onDismiss: { isPresented = false },
                 onHidden: { setCover(false) },
@@ -107,6 +108,9 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 #if os(iOS)
     private enum Metrics {
         static let enterScale: CGFloat = 0.96
+        static let gap: CGFloat = .space8
+        static let toolbarGap: CGFloat = .space16
+        static let toolbarButtonHeight: CGFloat = .size48
         static let shape = RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
         static let innerShape = RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
     }
@@ -128,6 +132,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     private struct DSPopoverLayer<Content: View>: View {
         let anchor: CGRect
         let alignment: HorizontalAlignment
+        let gap: CGFloat
         let isPresented: Bool
         let onDismiss: () -> Void
         let onHidden: () -> Void
@@ -147,7 +152,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                     if isPanelShown {
                         DSPopoverPlacement(
                             anchor: anchor.offsetBy(dx: -origin.x, dy: -origin.y),
-                            alignment: alignment
+                            alignment: alignment,
+                            gap: gap
                         ) {
                             panel
                         }
@@ -299,6 +305,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                     .flatMap(barItems)
                     .first { $0.accessibilityIdentifier == id }?
                     .frame(in: window)
+                    .map { $0.insetBy(dx: .zero, dy: ($0.height - Metrics.toolbarButtonHeight) / 2) }
             }
 
             private static func barItems(of item: UINavigationItem) -> [UIBarButtonItem] {
@@ -328,6 +335,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
     private struct DSPopoverPlacement: Layout {
         let anchor: CGRect
         let alignment: HorizontalAlignment
+        let gap: CGFloat
 
         func sizeThatFits(proposal: ProposedViewSize, subviews _: Subviews, cache _: inout ()) -> CGSize {
             proposal.replacingUnspecifiedDimensions()
@@ -336,8 +344,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
         func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
             guard let panel = subviews.first else { return }
             let size = panel.sizeThatFits(.unspecified)
-            let below = anchor.maxY + .space8
-            let above = anchor.minY - .space8 - size.height
+            let below = anchor.maxY + gap
+            let above = anchor.minY - gap - size.height
             let fitsBelow = below + size.height <= bounds.height - .space16
             let y = fitsBelow || above < .space16 ? below : above
             let x: CGFloat = switch alignment {

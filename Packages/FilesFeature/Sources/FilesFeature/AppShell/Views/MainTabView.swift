@@ -100,7 +100,7 @@ public struct MainTabView: View {
         #else
             .overlay(alignment: .topTrailing) {
                 Color.clear
-                    .frame(width: .size44, height: .size44)
+                    .frame(width: .size44, height: .size64)
                     .allowsHitTesting(false)
                     .dsPopover(
                         isPresented: transfersShown(in: .regular),
