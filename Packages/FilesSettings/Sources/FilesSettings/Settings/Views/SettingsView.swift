@@ -27,17 +27,6 @@ public struct SettingsView: View {
     /// View local filter for the settings list: no reducer state needed, it only hides rows.
     @State private var settingsSearch = ""
 
-    private var saveFailureMessage: DSToastMessage? {
-        store.admin.saveFailure.map { failure in
-            .failure(
-                failure.message,
-                actionTitle: failure.retry == nil ? nil : L10n.Common.retry,
-                id: failure.message,
-                action: failure.retry.map { retry in { store.send(.admin(retry)) } }
-            )
-        }
-    }
-
     private var filter: SettingsSearchFilter {
         SettingsSearchFilter(query: settingsSearch)
     }
@@ -320,9 +309,7 @@ public struct SettingsView: View {
             }
             .modifier(TipJarPresentation(store: store, host: .settings))
             .dsToast(isRegularLayout ? store.admin.savedToast : nil) { store.send(.admin(.savedToastDismissed)) }
-            .dsToast(.presented(isRegularLayout ? saveFailureMessage : nil) {
-                store.send(.admin(.saveFailureDismissed))
-            })
+            .modifier(SettingsFailureCards(store: store))
             .modifier(FolderPickerSheets(store: store))
             .modifier(OfflineSelectionSheet(store: store))
             .dsAlert(isPresented: isConfirmingRemoveOffline) {

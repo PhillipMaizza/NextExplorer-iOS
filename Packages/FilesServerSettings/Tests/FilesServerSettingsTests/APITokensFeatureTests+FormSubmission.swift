@@ -326,8 +326,10 @@ extension APITokensFeatureTests {
             $0.isWorking = false
             $0.errorMessage = L10n.Error.rateLimited
         }
-
         #expect(store.state.tokens == [backup])
+        #expect(store.state.changeFailure == L10n.Error.rateLimited)
+
+        await store.send(.changeFailureDismissed) { $0.errorMessage = nil }
     }
 
     @Test

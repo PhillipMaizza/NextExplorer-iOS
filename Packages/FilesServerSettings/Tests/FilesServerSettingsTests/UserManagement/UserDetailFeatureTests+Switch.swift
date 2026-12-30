@@ -63,4 +63,26 @@ extension UserDetailFeatureTests {
         }
         #expect(store.state.editDisplayName == "Draft")
     }
+
+    @Test("Only a failed profile save offers to try again; the others ask first", arguments: [
+        (
+            UserDetailFeature.Operation.savingProfile,
+            UserDetailFeature.Action.saveProfileButtonTapped as UserDetailFeature.Action?
+        ),
+        (.updatingRoles, nil),
+        (.resettingSecurity, nil),
+        (.removingUser, nil),
+        (.removingVolume, nil),
+    ])
+    func aFailureOffersToTryAgain(operation: UserDetailFeature.Operation, retry: UserDetailFeature.Action?) async {
+        var state = makeState()
+        state.editDisplayName = "Jay"
+        state.failure = .init(operation: operation, message: TestFailure.nope)
+        let store = makeStore(state)
+
+        #expect(store.state.actionFailure?.reason == TestFailure.nope)
+        #expect(store.state.actionFailure?.retry == retry)
+        await store.send(.failureDismissed) { $0.failure = nil }
+        #expect(store.state.actionFailure == nil)
+    }
 }

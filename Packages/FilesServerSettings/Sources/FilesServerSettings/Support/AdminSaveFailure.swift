@@ -56,7 +56,7 @@ extension AdminSettingsFeature.State {
             canRetry: accessRules?.isSaveEnabled,
             .accessRules(.presented(.saveButtonTapped))
         ) ?? failure(
-            activityLog?.settingsError,
+            activityLog?.phase.errorMessage == nil ? activityLog?.settingsError : nil,
             canRetry: activityLog?.isSaveSettingsEnabled,
             .activityLog(.presented(.saveSettingsButtonTapped))
         )

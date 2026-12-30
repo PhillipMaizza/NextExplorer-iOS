@@ -70,6 +70,10 @@ public struct APITokensFeature {
         var openTokenID: APIToken.ID?
         var openTokenName = ""
 
+        public var changeFailure: String? {
+            createForm == nil && rename == nil ? errorMessage : nil
+        }
+
         var isGuideShown: Bool {
             switch phase {
             case .loading: false
@@ -182,6 +186,7 @@ public struct APITokensFeature {
         case revokeCancelled
         case revokeConfirmed
         case retryChangeButtonTapped
+        case changeFailureDismissed
         case revokeResponse(Result<String, FilesClientError>)
     }
 
@@ -337,6 +342,10 @@ public struct APITokensFeature {
                 guard let token = state.tokenPendingRevoke, !state.isWorking else { return .none }
                 state.tokenPendingRevoke = nil
                 return revoke(token, state: &state)
+
+            case .changeFailureDismissed:
+                state.errorMessage = nil
+                return .none
 
             case .retryChangeButtonTapped:
                 guard let change = state.lastChange, !state.isWorking else { return .none }

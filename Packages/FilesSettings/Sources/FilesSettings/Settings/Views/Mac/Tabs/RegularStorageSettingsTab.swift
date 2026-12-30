@@ -128,7 +128,13 @@ struct RegularStorageSettingsTab: View {
                 FormRowTitle(title: L10n.Offline.manageTitle, subtitle: L10n.Offline.footnote)
             } control: {
                 HStack(spacing: .space12) {
-                    sizeValue(store.offline.offlineSize)
+                    if progress.phase == .preparing {
+                        DSSpinner(size: .small)
+                        Button(L10n.Common.cancel) { store.send(.offline(.cancelOfflineDownloadButtonTapped)) }
+                            .buttonStyle(.ds(.secondary, size: .small))
+                    } else {
+                        sizeValue(store.offline.offlineSize)
+                    }
                     if !progress.isActive {
                         Button(L10n.Offline.settingsRow) { store.send(.offline(.offlineDownloadButtonTapped)) }
                             .buttonStyle(.ds(.secondary, size: .small))
@@ -158,7 +164,7 @@ struct RegularStorageSettingsTab: View {
                     isOn: $shouldPreferOfflineMedia
                 )
             }
-            if progress.isActive {
+            if progress.phase == .downloading {
                 RegularOfflineProgress(
                     progress: progress,
                     timeLeft: DownloadProgressText.timeLeft(progress.secondsRemaining(now: .now), locale: locale),
@@ -168,9 +174,11 @@ struct RegularStorageSettingsTab: View {
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
             }
-            if case let .failed(message) = progress.phase {
-                DSNote(message, kind: .error)
-            }
+            #if os(macOS)
+                if case let .failed(message) = progress.phase {
+                    DSNote(message, kind: .error)
+                }
+            #endif
             if !progress.isActive, store.offline.offlineSize > 0 {
                 FormRow {
                     HStack(spacing: .space8) {
@@ -202,10 +210,6 @@ private struct RegularOfflineProgress: View {
     let onShowAll: () -> Void
     let onCancel: () -> Void
 
-    private var fraction: Double? {
-        progress.phase == .preparing ? nil : progress.fractionComplete
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: .space8) {
             HStack(alignment: .firstTextBaseline, spacing: .space16) {
@@ -213,9 +217,9 @@ private struct RegularOfflineProgress: View {
                     .lineLimit(1)
                     .truncationMode(.middle)
                 Spacer(minLength: .zero)
-                RegularTransferProgressLabel(timeLeft: timeLeft, fraction: fraction)
+                RegularTransferProgressLabel(timeLeft: timeLeft, fraction: progress.fractionComplete)
             }
-            DSProgressBar(value: fraction)
+            DSProgressBar(value: progress.fractionComplete)
             HStack(spacing: .space8) {
                 Text(L10n.Offline.progressCount(progress.currentFileNumber, progress.filesTotal))
                     .type(.body3(.regular), style: .secondary)

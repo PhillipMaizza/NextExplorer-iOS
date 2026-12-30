@@ -52,9 +52,6 @@ struct RegularUserDetailForm: View {
             case .security: securityTab
             case .volumes: volumesTab
             }
-            if let error = store.errorMessage {
-                DSNote(error, kind: .error)
-            }
         }
     }
 

@@ -97,6 +97,13 @@ extension UserDetailFeature {
         }
     }
 
+    func reduceFailure(_ state: inout State, _ action: Action) -> Effect<Action> {
+        if action == .failureDismissed {
+            state.failure = nil
+        }
+        return .none
+    }
+
     func reduceVolumesDelegate(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .volumes(.delegate(.toast(message))):
