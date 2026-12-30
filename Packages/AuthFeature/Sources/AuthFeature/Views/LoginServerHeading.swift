@@ -29,15 +29,15 @@ struct LoginServerHeading: View {
     var onReplaceCertificate: () -> Void = {}
     let onChange: () -> Void
 
-    private var expiredCertificate: ClientCertificateSummary? {
-        certificate.flatMap { $0.isExpired(now: Date()) ? $0 : nil }
+    private var expiry: ClientCertificateSummary.Expiry {
+        certificate?.expiry(now: Date()) ?? .valid
     }
 
     var body: some View {
         VStack(spacing: .zero) {
             server
-            if let expiredCertificate {
-                expiredRow(expiredCertificate)
+            if let certificate, let notice = CertificateNotice(expiry) {
+                noticeRow(certificate, notice)
             }
         }
         .background(Color.regularRow)
@@ -59,7 +59,7 @@ struct LoginServerHeading: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
-                if let certificate, expiredCertificate == nil {
+                if let certificate, expiry == .valid {
                     certificateLine(certificate)
                 }
             }
@@ -106,6 +106,18 @@ struct LoginServerHeading: View {
     .background(Color.regularCard)
 }
 
+#Preview("Certificate expires soon") {
+    LoginServerHeading(
+        branding: nil,
+        host: SampleServer.filesHost,
+        logoImageData: nil,
+        certificate: .init(subject: SampleName.exampleIPhone, expiresAt: Date().addingTimeInterval(.day)),
+        onChange: {}
+    )
+    .padding(.space24)
+    .background(Color.regularCard)
+}
+
 #Preview("Default server") {
     LoginServerHeading(branding: nil, host: SampleServer.filesHost, logoImageData: nil, onChange: {})
         .padding(.space24)
@@ -113,13 +125,13 @@ struct LoginServerHeading: View {
 }
 
 private extension LoginServerHeading {
-    func expiredRow(_ certificate: ClientCertificateSummary) -> some View {
+    func noticeRow(_ certificate: ClientCertificateSummary, _ notice: CertificateNotice) -> some View {
         VStack(spacing: .zero) {
             Rectangle()
                 .fill(Color.regularLine)
                 .frame(height: .borderWidthHairline)
             HStack(spacing: .space12) {
-                EmptyGuideTile(icon: IconKit.error, size: Constants.certificateTileSize, tone: .negative)
+                EmptyGuideTile(icon: notice.icon, size: Constants.certificateTileSize, tone: notice.tone)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(certificate.subject)
@@ -127,9 +139,9 @@ private extension LoginServerHeading {
                         .lineLimit(1)
                         .truncationMode(.middle)
                     if let expiresAt = certificate.expiresAt {
-                        Text(L10n.ApiTokens.expired(expiresAt.formatted(date: .abbreviated, time: .omitted)))
+                        Text(notice.text(expiresAt.formatted(date: .abbreviated, time: .omitted)))
                             .type(.body3(.regular))
-                            .foregroundStyle(Color.negativeText)
+                            .foregroundStyle(notice.textColor)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -143,20 +155,56 @@ private extension LoginServerHeading {
     }
 
     func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
-        VStack(spacing: .space4) {
-            Label {
-                Text(certificate.subject)
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-            } icon: {
-                IconKit.lock
-                    .iconFrame(.size12)
-                    .foregroundStyle(Color.accent)
-            }
-            .type(.body3(.regular), style: .secondary)
-            ClientCertificateExpiryWarning(summary: certificate)
-                .multilineTextAlignment(.center)
+        Label {
+            Text(certificate.subject)
+                .lineLimit(1)
+                .truncationMode(.middle)
+        } icon: {
+            IconKit.lock
+                .iconFrame(.size12)
+                .foregroundStyle(Color.accent)
         }
+        .type(.body3(.regular), style: .secondary)
         .padding(.top, .space4)
+    }
+}
+
+private enum CertificateNotice {
+    case expiringSoon, expired
+
+    init?(_ expiry: ClientCertificateSummary.Expiry) {
+        switch expiry {
+        case .valid: return nil
+        case .expiringSoon: self = .expiringSoon
+        case .expired: self = .expired
+        }
+    }
+
+    var icon: Image {
+        switch self {
+        case .expiringSoon: IconKit.warning
+        case .expired: IconKit.error
+        }
+    }
+
+    var tone: EmptyGuideTile.Tone {
+        switch self {
+        case .expiringSoon: .accent
+        case .expired: .negative
+        }
+    }
+
+    var textColor: Color {
+        switch self {
+        case .expiringSoon: .accentText
+        case .expired: .negativeText
+        }
+    }
+
+    func text(_ date: String) -> String {
+        switch self {
+        case .expiringSoon: L10n.ClientCertificate.expires(date)
+        case .expired: L10n.ApiTokens.expired(date)
+        }
     }
 }
