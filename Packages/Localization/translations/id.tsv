@@ -893,10 +893,8 @@ changePassword.errorMinLength	Gunakan setidaknya %lld karakter.
 changePassword.errorMismatch	Kata sandi tidak cocok.
 changePassword.wrongCurrent	Kata sandi saat ini salah.
 twoFactor.navigationTitle	Autentikasi Dua Faktor
-twoFactor.offTitle	Autentikasi dua faktor mati
 twoFactor.offIntro	Tambahkan langkah kedua saat masuk. Setelah kata sandi, Anda akan memasukkan kode dari aplikasi autentikator.
 twoFactor.turnOnButton	Aktifkan
-twoFactor.enrollIntro	Pindai kode QR ini dengan aplikasi autentikator Anda, atau ketik kuncinya secara manual. Lalu masukkan kode 6 digit yang ditampilkan aplikasi.
 twoFactor.stepAddKey	Tambahkan kunci ke app Anda
 twoFactor.openAppButton	Buka di app autentikator
 twoFactor.showQRCode	Tampilkan kode QR

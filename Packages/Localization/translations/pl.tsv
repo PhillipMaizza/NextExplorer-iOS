@@ -1341,7 +1341,6 @@ twoFactor.codeAccessibilityLabel	Kod z aplikacji uwierzytelniającej
 twoFactor.confirmButton	Zweryfikuj i włącz
 twoFactor.copyCodesButton	Kopiuj kody
 twoFactor.copyKeyAccessibilityLabel	Kopiuj klucz konfiguracji
-twoFactor.enrollIntro	Zeskanuj ten kod QR aplikacją uwierzytelniającą lub wpisz klucz ręcznie. Następnie wpisz 6-cyfrowy kod pokazany w aplikacji.
 twoFactor.stepAddKey	Dodaj klucz do aplikacji
 twoFactor.openAppButton	Otwórz w aplikacji uwierzytelniającej
 twoFactor.showQRCode	Pokaż kod QR
@@ -1353,7 +1352,6 @@ twoFactor.manageButton	Zarządzaj
 twoFactor.navigationTitle	Uwierzytelnianie dwuskładnikowe
 twoFactor.newCodesButton	Pobierz nowe kody odzyskiwania
 twoFactor.offIntro	Dodaj drugi krok do logowania. Po wpisaniu hasła podasz kod z aplikacji uwierzytelniającej.
-twoFactor.offTitle	Uwierzytelnianie dwuskładnikowe jest wyłączone
 twoFactor.onTitle	Uwierzytelnianie dwuskładnikowe jest włączone
 twoFactor.passwordConfirmButton	Pobierz nowe kody
 twoFactor.passwordField	Hasło

@@ -893,10 +893,8 @@ changePassword.errorMinLength	Hãy dùng ít nhất %lld ký tự.
 changePassword.errorMismatch	Mật khẩu không khớp.
 changePassword.wrongCurrent	Mật khẩu hiện tại không đúng.
 twoFactor.navigationTitle	Xác thực hai yếu tố
-twoFactor.offTitle	Xác thực hai yếu tố đang tắt
 twoFactor.offIntro	Thêm bước thứ hai khi đăng nhập. Sau mật khẩu, bạn sẽ nhập mã từ ứng dụng xác thực.
 twoFactor.turnOnButton	Bật
-twoFactor.enrollIntro	Quét mã QR này bằng ứng dụng xác thực của bạn, hoặc nhập khóa bằng tay. Sau đó nhập mã 6 chữ số mà ứng dụng hiển thị.
 twoFactor.stepAddKey	Thêm khóa vào ứng dụng của bạn
 twoFactor.openAppButton	Mở trong ứng dụng xác thực
 twoFactor.showQRCode	Hiện mã QR

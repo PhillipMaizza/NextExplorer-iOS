@@ -1301,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Código de autenticación
 twoFactor.confirmButton	Verificar y activar
 twoFactor.copyCodesButton	Copiar códigos
 twoFactor.copyKeyAccessibilityLabel	Copiar clave de configuración
-twoFactor.enrollIntro	Escanea este código QR con tu app de autenticación, o escribe la clave a mano. Después introduce el código de 6 dígitos que muestra la app.
 twoFactor.stepAddKey	Añade la clave a tu app
 twoFactor.openAppButton	Abrir en la app de autenticación
 twoFactor.showQRCode	Mostrar código QR
@@ -1313,7 +1312,6 @@ twoFactor.manageButton	Gestionar
 twoFactor.navigationTitle	Autenticación en dos pasos
 twoFactor.newCodesButton	Obtener nuevos códigos de recuperación
 twoFactor.offIntro	Añade un segundo paso al inicio de sesión. Después de tu contraseña, introducirás un código de una app de autenticación.
-twoFactor.offTitle	La autenticación en dos pasos está desactivada
 twoFactor.onTitle	La autenticación en dos pasos está activada
 twoFactor.passwordConfirmButton	Obtener códigos nuevos
 twoFactor.passwordField	Contraseña

@@ -1301,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Code van authenticatie-app
 twoFactor.confirmButton	Verifiëren en inschakelen
 twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
-twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
 twoFactor.stepAddKey	Voeg de sleutel toe aan je app
 twoFactor.openAppButton	Open in authenticator-app
 twoFactor.showQRCode	Toon QR-code
@@ -1313,7 +1312,6 @@ twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
 twoFactor.newCodesButton	Nieuwe herstelcodes ophalen
 twoFactor.offIntro	Voeg een tweede stap toe aan het inloggen. Na je wachtwoord voer je een code uit een authenticatie-app in.
-twoFactor.offTitle	Tweestapsverificatie is uitgeschakeld
 twoFactor.onTitle	Tweestapsverificatie is ingeschakeld
 twoFactor.passwordConfirmButton	Nieuwe codes ophalen
 twoFactor.passwordField	Wachtwoord

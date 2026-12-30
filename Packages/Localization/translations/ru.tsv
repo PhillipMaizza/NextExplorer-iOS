@@ -1341,7 +1341,6 @@ twoFactor.codeAccessibilityLabel	Код аутентификатора
 twoFactor.confirmButton	Подтвердить и включить
 twoFactor.copyCodesButton	Скопировать коды
 twoFactor.copyKeyAccessibilityLabel	Скопировать ключ настройки
-twoFactor.enrollIntro	Отсканируйте этот QR-код в приложении-аутентификаторе или введите ключ вручную. Затем введите 6-значный код, который покажет приложение.
 twoFactor.stepAddKey	Добавьте ключ в приложение
 twoFactor.openAppButton	Открыть в приложении для кодов
 twoFactor.showQRCode	Показать QR-код
@@ -1353,7 +1352,6 @@ twoFactor.manageButton	Управление
 twoFactor.navigationTitle	Двухфакторная аутентификация
 twoFactor.newCodesButton	Получить новые резервные коды
 twoFactor.offIntro	Добавьте второй шаг при входе. После пароля вы будете вводить код из приложения-аутентификатора.
-twoFactor.offTitle	Двухфакторная аутентификация выключена
 twoFactor.onTitle	Двухфакторная аутентификация включена
 twoFactor.passwordConfirmButton	Получить новые коды
 twoFactor.passwordField	Пароль

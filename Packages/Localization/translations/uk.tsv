@@ -927,10 +927,8 @@ changePassword.errorMinLength	Використайте щонайменше си
 changePassword.errorMismatch	Паролі не збігаються.
 changePassword.wrongCurrent	Поточний пароль неправильний.
 twoFactor.navigationTitle	Двофакторна автентифікація
-twoFactor.offTitle	Двофакторну автентифікацію вимкнено
 twoFactor.offIntro	Додайте другий крок до входу. Після пароля ви вводитимете код із застосунку-автентифікатора.
 twoFactor.turnOnButton	Увімкнути
-twoFactor.enrollIntro	Скануйте цей QR-код застосунком-автентифікатором або введіть ключ уручну. Потім введіть 6-значний код, який показує застосунок.
 twoFactor.stepAddKey	Додайте ключ до застосунку
 twoFactor.openAppButton	Відкрити в застосунку для кодів
 twoFactor.showQRCode	Показати QR-код

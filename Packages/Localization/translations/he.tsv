@@ -914,10 +914,8 @@ changePassword.errorMinLength	השתמשו בלפחות %lld תווים.
 changePassword.errorMismatch	הסיסמאות אינן תואמות.
 changePassword.wrongCurrent	הסיסמה הנוכחית שגויה.
 twoFactor.navigationTitle	אימות דו-שלבי
-twoFactor.offTitle	האימות הדו-שלבי כבוי
 twoFactor.offIntro	הוסיפו שלב שני להתחברות. אחרי הסיסמה תזינו קוד מאפליקציית אימות.
 twoFactor.turnOnButton	הפעלה
-twoFactor.enrollIntro	סרקו את קוד ה-QR הזה באפליקציית האימות שלכם, או הקלידו את המפתח ידנית. לאחר מכן הזינו את הקוד בן 6 הספרות שהאפליקציה מציגה.
 twoFactor.stepAddKey	הוסיפו את המפתח לאפליקציה
 twoFactor.openAppButton	פתיחה באפליקציית האימות
 twoFactor.showQRCode	הצגת קוד QR

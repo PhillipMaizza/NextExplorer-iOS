@@ -1281,7 +1281,6 @@ twoFactor.codeAccessibilityLabel	驗證器驗證碼
 twoFactor.confirmButton	驗證並開啟
 twoFactor.copyCodesButton	拷貝復原碼
 twoFactor.copyKeyAccessibilityLabel	拷貝設定密鑰
-twoFactor.enrollIntro	使用驗證器 App 掃描此 QR Code，或手動輸入密鑰。然後輸入 App 顯示的 6 位數驗證碼。
 twoFactor.stepAddKey	將金鑰加入你的 App
 twoFactor.openAppButton	在驗證器 App 中打開
 twoFactor.showQRCode	顯示 QR 碼
@@ -1293,7 +1292,6 @@ twoFactor.manageButton	管理
 twoFactor.navigationTitle	雙重認證
 twoFactor.newCodesButton	取得新的復原碼
 twoFactor.offIntro	為登入加入第二步驗證。輸入密碼後，您還需要輸入驗證器 App 中的驗證碼。
-twoFactor.offTitle	雙重認證已關閉
 twoFactor.onTitle	雙重認證已開啟
 twoFactor.passwordConfirmButton	取得新代碼
 twoFactor.passwordField	密碼

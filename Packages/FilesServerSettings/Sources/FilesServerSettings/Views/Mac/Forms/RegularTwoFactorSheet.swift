@@ -7,8 +7,6 @@ import SwiftUI
 
 private enum Metrics {
     static let spacing: CGFloat = .space16
-    static let statusTileSize: CGFloat = .size40
-    static let statusIconSize: CGFloat = .size20
     #if os(iOS)
         static let qrSize: CGFloat = 148
     #else
@@ -30,20 +28,21 @@ public struct RegularTwoFactorSheet: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
-            DialogHeading(
-                title: store.phase.title(prompt: store.passwordPrompt),
-                message: store.phase.message(prompt: store.passwordPrompt)
-            )
+            if store.phase != .off, store.phase != .loading {
+                DialogHeading(
+                    title: store.passwordPrompt?.action.title ?? L10n.TwoFactor.navigationTitle,
+                    message: store.passwordPrompt?.action.message
+                )
+            }
             ZStack(alignment: .topLeading) {
                 content
             }
-            if let error = store.errorMessage {
-                DSNote(error, kind: .error)
-                    .regularDialogReveal()
+            if !store.isEnrolling {
+                errorNote
             }
             buttons
         }
-        .padding(.space24)
+        .dialogPadding()
         .frame(width: .dialogWidthLarge)
         .fittedSheetHeight()
         .regularSheetSurface()
@@ -58,22 +57,18 @@ public struct RegularTwoFactorSheet: View {
     private var content: some View {
         switch store.phase {
         case .loading:
-            if let status = TwoFactorFeature.Phase.off.status {
-                statusBox(status)
-                    .redacted(reason: .placeholder)
-                    .glowsWhenRedacted()
-            }
+            offGuide
+                .redacted(reason: .placeholder)
+                .glowsWhenRedacted()
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:
-            if let status = store.phase.status {
-                statusBox(status)
-            }
-        case .on:
-            if let prompt = store.passwordPrompt {
-                passwordField(prompt)
-            } else if let status = store.phase.status {
-                statusBox(status)
+            offGuide
+        case let .on(recoveryCodesLeft):
+            if store.passwordPrompt == nil {
+                manageCards(recoveryCodesLeft: recoveryCodesLeft)
+            } else {
+                passwordField
             }
         case let .enrolling(setup):
             enrollment(setup)
@@ -111,16 +106,9 @@ public struct RegularTwoFactorSheet: View {
                 DialogButtons(
                     confirmTitle: store.phase.confirmTitle,
                     cancelTitle: store.phase.cancelTitle,
-                    secondaryTitle: L10n.TwoFactor.newCodesButton,
-                    isSecondaryEnabled: !store.isWorking,
-                    onSecondary: { store.send(.newRecoveryCodesButtonTapped) },
                     onCancel: onClose,
                     onConfirm: onClose
-                ) {
-                    Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffButtonTapped) }
-                        .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
-                        .disabled(store.isWorking)
-                }
+                )
             }
         case .enrolling:
             DialogButtons(
@@ -135,14 +123,15 @@ public struct RegularTwoFactorSheet: View {
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: .space8) {
                     copyAndShareButtons(text)
+                    Spacer(minLength: .space8)
                     recoveryDoneButton()
                 }
-                .frame(maxWidth: .infinity, alignment: .trailing)
                 VStack(spacing: .space8) {
                     HStack(spacing: .space8) { copyAndShareButtons(text, maxWidth: .infinity) }
                     recoveryDoneButton(maxWidth: .infinity)
                 }
             }
+            .padding(.top, FormSheetMetrics.buttonsTop)
         }
     }
 
@@ -164,77 +153,120 @@ public struct RegularTwoFactorSheet: View {
         .keyboardShortcut(.defaultAction)
     }
 
-    private func statusBox(_ status: TwoFactorFeature.Phase.Status) -> some View {
-        HStack(alignment: .top, spacing: .space12) {
-            IconKit.twoFactor
-                .resizable()
-                .scaledToFit()
-                .frame(width: Metrics.statusIconSize, height: Metrics.statusIconSize)
-                .foregroundStyle(status.tint)
-                .frame(width: Metrics.statusTileSize, height: Metrics.statusTileSize)
-                .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous).fill(status.fill))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: .space4) {
-                Text(status.title).type(.body2(.semibold))
-                Text(status.detail)
-                    .type(.body3(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            Spacer(minLength: .zero)
+    @ViewBuilder
+    private var errorNote: some View {
+        if let error = store.errorMessage {
+            DSNote(error, kind: .error)
+                .regularDialogReveal()
         }
-        .padding(.space16)
-        .background(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous).fill(Color.backgroundPrimary))
-        .accessibilityElement(children: .combine)
+    }
+
+    private var offGuide: some View {
+        VStack(spacing: .space16) {
+            EmptyGuideTile(icon: IconKit.twoFactor)
+            VStack(spacing: .space8) {
+                Text(L10n.TwoFactor.addStepTitle)
+                    .type(.headline3, style: .primaryOnSurface)
+                    .accessibilityAddTraits(.isHeader)
+                GuideBody(L10n.TwoFactor.offIntro)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.top, .space8)
+    }
+
+    private func manageCards(recoveryCodesLeft: Int) -> some View {
+        VStack(alignment: .leading, spacing: Metrics.spacing) {
+            DSNote(L10n.TwoFactor.onTitle, kind: .success)
+            if recoveryCodesLeft <= TwoFactorFeature.lowRecoveryCodes {
+                DSNote(
+                    L10n.TwoFactor.lowCodesHint,
+                    kind: .warning,
+                    title: L10n.TwoFactor.lowCodes(recoveryCodesLeft)
+                )
+            }
+            FormGroup {
+                FormRow(L10n.TwoFactor.recoveryCodesLeft(recoveryCodesLeft)) {
+                    Button(L10n.TwoFactor.newCodesButton) { store.send(.newRecoveryCodesButtonTapped) }
+                        .buttonStyle(.ds(.secondary, size: .small))
+                }
+                FormRow(L10n.TwoFactor.navigationTitle) {
+                    Button(L10n.TwoFactor.turnOffButton, role: .destructive) { store.send(.turnOffButtonTapped) }
+                        .buttonStyle(.ds(.secondary, size: .small))
+                }
+            }
+            .type(.body2(.regular))
+            .disabled(store.isWorking)
+        }
     }
 
     private func enrollment(_ setup: TwoFactorSetup) -> some View {
         VStack(alignment: .leading, spacing: Metrics.spacing) {
-            HStack(spacing: .space16) {
-                QRCodeView(
-                    png: store.qrCodePNG,
-                    accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel,
-                    size: Metrics.qrSize
-                )
-                VStack(alignment: .leading, spacing: .space4) {
-                    Text(L10n.TwoFactor.keyLabel).type(.body3(.semibold), style: .secondary)
-                    CopyField(setup.secret, copyLabel: L10n.TwoFactor.copyKeyAccessibilityLabel) {
-                        PlatformPasteboard.copySecret(setup.secret)
+            card {
+                TwoFactorStepTitle(1, L10n.TwoFactor.stepAddKey)
+                HStack(spacing: .space16) {
+                    QRCodeView(
+                        png: store.qrCodePNG,
+                        accessibilityLabel: L10n.TwoFactor.qrAccessibilityLabel,
+                        size: Metrics.qrSize
+                    )
+                    VStack(alignment: .leading, spacing: .space8) {
+                        Text(L10n.TwoFactor.keyLabel).type(.body3(.semibold), style: .secondary)
+                        CopyField(setup.secret, copyLabel: L10n.TwoFactor.copyKeyAccessibilityLabel) {
+                            PlatformPasteboard.copySecret(setup.secret)
+                        }
+                        if let url = setup.authenticatorURL {
+                            Link(L10n.TwoFactor.openAppButton, destination: url)
+                                .buttonStyle(.ds(.secondary, width: .full))
+                        }
                     }
                 }
             }
-            DSCodeBoxes(
-                code: $store.code.sending(\.codeChanged),
-                isFocused: $isCodeFocused,
-                length: CredentialRules.authenticatorCodeLength,
-                isInvalid: store.errorMessage != nil,
-                accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
-                accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField,
-                alignment: .center
-            )
-            .onAppear { isCodeFocused = true }
+            card {
+                TwoFactorStepTitle(2, L10n.TwoFactor.stepEnterCode)
+                DSCodeBoxes(
+                    code: $store.code.sending(\.codeChanged),
+                    isFocused: $isCodeFocused,
+                    length: CredentialRules.authenticatorCodeLength,
+                    isInvalid: store.errorMessage != nil,
+                    accessibilityLabel: L10n.TwoFactor.codeAccessibilityLabel,
+                    accessibilityIdentifier: AccessibilityIdentifiers.Settings.twoFactorCodeField,
+                    alignment: .leading
+                )
+                .onAppear { isCodeFocused = true }
+                errorNote
+            }
         }
     }
 
     private func recoveryCodes(_ codes: [String]) -> some View {
-        LazyVGrid(
-            columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: Metrics.codeColumns),
-            spacing: .space4
-        ) {
-            ForEach(codes, id: \.self) { code in
-                Text(code)
-                    .type(.body2(.regular))
-                    .monospaced()
-                    .textSelection(.enabled)
+        VStack(alignment: .leading, spacing: Metrics.spacing) {
+            DSNote(L10n.TwoFactor.recoveryIntro, kind: .info, title: L10n.TwoFactor.recoveryTitle)
+            card {
+                LazyVGrid(
+                    columns: Array(repeating: GridItem(.flexible(), alignment: .leading), count: Metrics.codeColumns),
+                    spacing: .space12
+                ) {
+                    ForEach(codes, id: \.self) { code in
+                        Text(code)
+                            .type(.body2(.regular))
+                            .monospaced()
+                            .textSelection(.enabled)
+                    }
+                }
             }
         }
-        .padding(.space12)
-        .background(
-            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-                .fill(Color.backgroundPrimary)
-        )
     }
 
-    private func passwordField(_: TwoFactorFeature.PasswordPrompt) -> some View {
+    private func card(@ViewBuilder content: () -> some View) -> some View {
+        VStack(alignment: .leading, spacing: .space12, content: content)
+            .padding(.space16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .regularGroupedRows()
+    }
+
+    private var passwordField: some View {
         FormSheetFields(layout: .platformDefault) {
             FormSheetRow(L10n.TwoFactor.passwordField) {
                 DSSecureField(

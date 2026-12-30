@@ -1703,7 +1703,6 @@ public enum L10n {
         public static var confirmButton: String { tr("twoFactor.confirmButton") }  // "Verify and turn on"
         public static var copyCodesButton: String { tr("twoFactor.copyCodesButton") }  // "Copy codes"
         public static var copyKeyAccessibilityLabel: String { tr("twoFactor.copyKeyAccessibilityLabel") }  // "Copy setup key"
-        public static var enrollIntro: String { tr("twoFactor.enrollIntro") }
         public static var hideQRCode: String { tr("twoFactor.hideQRCode") }  // "Hide QR code"
         public static var keyLabel: String { tr("twoFactor.keyLabel") }  // "Setup key"
         public static var leaveCodesConfirm: String { tr("twoFactor.leaveCodesConfirm") }  // "Leave"
@@ -1715,7 +1714,6 @@ public enum L10n {
         public static var navigationTitle: String { tr("twoFactor.navigationTitle") }  // "Two-factor authentication"
         public static var newCodesButton: String { tr("twoFactor.newCodesButton") }  // "Get new recovery codes"
         public static var offIntro: String { tr("twoFactor.offIntro") }
-        public static var offTitle: String { tr("twoFactor.offTitle") }  // "Two-factor authentication is off"
         public static var onTitle: String { tr("twoFactor.onTitle") }  // "Two-factor authentication is on"
         public static var openAppButton: String { tr("twoFactor.openAppButton") }  // "Open in authenticator app"
         public static var passwordConfirmButton: String { tr("twoFactor.passwordConfirmButton") }  // "Get new codes"

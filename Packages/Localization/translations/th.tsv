@@ -893,10 +893,8 @@ changePassword.errorMinLength	ใช้อย่างน้อย %lld อั�
 changePassword.errorMismatch	รหัสผ่านไม่ตรงกัน
 changePassword.wrongCurrent	รหัสผ่านปัจจุบันไม่ถูกต้อง
 twoFactor.navigationTitle	การยืนยันตัวตนสองขั้นตอน
-twoFactor.offTitle	การยืนยันตัวตนสองขั้นตอนปิดอยู่
 twoFactor.offIntro	เพิ่มขั้นตอนที่สองในการเข้าสู่ระบบ หลังจากรหัสผ่าน คุณจะป้อนรหัสจากแอปยืนยันตัวตน
 twoFactor.turnOnButton	เปิด
-twoFactor.enrollIntro	สแกนคิวอาร์โค้ดนี้ด้วยแอปยืนยันตัวตนของคุณ หรือพิมพ์คีย์ด้วยตนเอง จากนั้นป้อนรหัส 6 หลักที่แอปแสดง
 twoFactor.stepAddKey	เพิ่มคีย์ลงในแอปของคุณ
 twoFactor.openAppButton	เปิดในแอปยืนยันตัวตน
 twoFactor.showQRCode	แสดงคิวอาร์โค้ด

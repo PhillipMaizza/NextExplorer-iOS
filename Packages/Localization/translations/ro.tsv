@@ -1321,7 +1321,6 @@ twoFactor.codeAccessibilityLabel	Cod de autentificare
 twoFactor.confirmButton	Verifică și activează
 twoFactor.copyCodesButton	Copiază codurile
 twoFactor.copyKeyAccessibilityLabel	Copiază cheia de configurare
-twoFactor.enrollIntro	Scanează acest cod QR cu aplicația ta de autentificare sau introdu cheia manual. Apoi introdu codul din 6 cifre afișat de aplicație.
 twoFactor.stepAddKey	Adaugă cheia în aplicația ta
 twoFactor.openAppButton	Deschide în aplicația de autentificare
 twoFactor.showQRCode	Arată codul QR
@@ -1333,7 +1332,6 @@ twoFactor.manageButton	Gestionează
 twoFactor.navigationTitle	Autentificare în doi pași
 twoFactor.newCodesButton	Obține coduri de recuperare noi
 twoFactor.offIntro	Adaugă un al doilea pas la conectare. După parolă, vei introduce un cod dintr-o aplicație de autentificare.
-twoFactor.offTitle	Autentificarea în doi pași este dezactivată
 twoFactor.onTitle	Autentificarea în doi pași este activată
 twoFactor.passwordConfirmButton	Obține coduri noi
 twoFactor.passwordField	Parolă

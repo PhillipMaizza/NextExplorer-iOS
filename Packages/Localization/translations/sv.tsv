@@ -1301,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	Autentiseringskod
 twoFactor.confirmButton	Verifiera och slå på
 twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
-twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
 twoFactor.stepAddKey	Lägg till nyckeln i din app
 twoFactor.openAppButton	Öppna i autentiseringsappen
 twoFactor.showQRCode	Visa QR-kod
@@ -1313,7 +1312,6 @@ twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
 twoFactor.newCodesButton	Hämta nya återställningskoder
 twoFactor.offIntro	Lägg till ett andra steg vid inloggning. Efter lösenordet anger du en kod från en autentiseringsapp.
-twoFactor.offTitle	Tvåfaktorsautentisering är av
 twoFactor.onTitle	Tvåfaktorsautentisering är på
 twoFactor.passwordConfirmButton	Hämta nya koder
 twoFactor.passwordField	Lösenord

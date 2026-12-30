@@ -1381,7 +1381,6 @@ twoFactor.codeAccessibilityLabel	رمز تطبيق المصادقة
 twoFactor.confirmButton	تحقق وتشغيل
 twoFactor.copyCodesButton	نسخ الرموز
 twoFactor.copyKeyAccessibilityLabel	نسخ مفتاح الإعداد
-twoFactor.enrollIntro	امسح رمز QR هذا بتطبيق المصادقة، أو اكتب المفتاح يدويًا. ثم أدخل الرمز المكوّن من 6 أرقام الذي يعرضه التطبيق.
 twoFactor.stepAddKey	أضف المفتاح إلى تطبيقك
 twoFactor.openAppButton	فتح في تطبيق المصادقة
 twoFactor.showQRCode	إظهار رمز QR
@@ -1393,7 +1392,6 @@ twoFactor.manageButton	إدارة
 twoFactor.navigationTitle	المصادقة الثنائية
 twoFactor.newCodesButton	الحصول على رموز استرداد جديدة
 twoFactor.offIntro	أضف خطوة ثانية لتسجيل الدخول. بعد كلمة السر ستدخل رمزًا من تطبيق المصادقة.
-twoFactor.offTitle	المصادقة الثنائية متوقفة
 twoFactor.onTitle	المصادقة الثنائية قيد التشغيل
 twoFactor.passwordConfirmButton	الحصول على رموز جديدة
 twoFactor.passwordField	كلمة السر

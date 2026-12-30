@@ -1281,7 +1281,6 @@ twoFactor.codeAccessibilityLabel	認証アプリのコード
 twoFactor.confirmButton	確認してオンにする
 twoFactor.copyCodesButton	コードをコピー
 twoFactor.copyKeyAccessibilityLabel	セットアップキーをコピー
-twoFactor.enrollIntro	認証アプリでこの QR コードをスキャンするか、キーを手動で入力してください。その後、アプリに表示される 6 桁のコードを入力します。
 twoFactor.stepAddKey	キーをAppに追加
 twoFactor.openAppButton	認証Appで開く
 twoFactor.showQRCode	QRコードを表示
@@ -1293,7 +1292,6 @@ twoFactor.manageButton	管理
 twoFactor.navigationTitle	2 要素認証
 twoFactor.newCodesButton	新しいリカバリーコードを取得
 twoFactor.offIntro	サインインに2段階目を追加します。パスワードの後に、認証アプリのコードを入力します。
-twoFactor.offTitle	2 要素認証はオフです
 twoFactor.onTitle	2 要素認証はオンです
 twoFactor.passwordConfirmButton	新しいコードを取得
 twoFactor.passwordField	パスワード

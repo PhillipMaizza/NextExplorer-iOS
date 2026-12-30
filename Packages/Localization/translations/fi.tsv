@@ -906,10 +906,8 @@ changePassword.errorMinLength	Käytä vähintään %lld merkkiä.
 changePassword.errorMismatch	Salasanat eivät täsmää.
 changePassword.wrongCurrent	Nykyinen salasana on väärä.
 twoFactor.navigationTitle	Kaksivaiheinen tunnistautuminen
-twoFactor.offTitle	Kaksivaiheinen tunnistautuminen on pois päältä
 twoFactor.offIntro	Lisää kirjautumiseen toinen vaihe. Salasanan jälkeen syötät koodin todennussovelluksesta.
 twoFactor.turnOnButton	Ota käyttöön
-twoFactor.enrollIntro	Skannaa tämä QR-koodi todennussovelluksellasi tai kirjoita avain käsin. Syötä sitten sovelluksen näyttämä 6-numeroinen koodi.
 twoFactor.stepAddKey	Lisää avain sovellukseesi
 twoFactor.openAppButton	Avaa todennussovelluksessa
 twoFactor.showQRCode	Näytä QR-koodi

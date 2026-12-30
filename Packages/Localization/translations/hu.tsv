@@ -906,10 +906,8 @@ changePassword.errorMinLength	Használjon legalább %lld karaktert.
 changePassword.errorMismatch	A jelszavak nem egyeznek.
 changePassword.wrongCurrent	A jelenlegi jelszó helytelen.
 twoFactor.navigationTitle	Kétlépcsős hitelesítés
-twoFactor.offTitle	A kétlépcsős hitelesítés ki van kapcsolva
 twoFactor.offIntro	Adjon egy második lépést a bejelentkezéshez. A jelszó után egy hitelesítő alkalmazásból kapott kódot kell megadnia.
 twoFactor.turnOnButton	Bekapcsolás
-twoFactor.enrollIntro	Olvassa be ezt a QR-kódot a hitelesítő alkalmazással, vagy írja be kézzel a kulcsot. Ezután adja meg az alkalmazás által mutatott 6 számjegyű kódot.
 twoFactor.stepAddKey	Add hozzá a kulcsot az appodhoz
 twoFactor.openAppButton	Megnyitás a hitelesítő appban
 twoFactor.showQRCode	QR-kód megjelenítése

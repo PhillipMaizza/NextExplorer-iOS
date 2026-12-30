@@ -928,10 +928,8 @@ changePassword.errorMinLength	Použijte alespoň znaků: %lld.
 changePassword.errorMismatch	Hesla se neshodují.
 changePassword.wrongCurrent	Aktuální heslo není správné.
 twoFactor.navigationTitle	Dvoufázové ověření
-twoFactor.offTitle	Dvoufázové ověření je vypnuto
 twoFactor.offIntro	Přidejte při přihlášení druhý krok. Po zadání hesla zadáte kód z ověřovací aplikace.
 twoFactor.turnOnButton	Zapnout
-twoFactor.enrollIntro	Naskenujte tento QR kód ověřovací aplikací nebo zadejte klíč ručně. Pak zadejte 6místný kód, který aplikace zobrazí.
 twoFactor.stepAddKey	Přidejte klíč do aplikace
 twoFactor.openAppButton	Otevřít v ověřovací aplikaci
 twoFactor.showQRCode	Zobrazit QR kód

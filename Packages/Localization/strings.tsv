@@ -1088,10 +1088,8 @@ changePassword.wrongCurrent	That password isn’t right.
 
 # ---- twoFactor ----
 twoFactor.navigationTitle	Two-factor authentication
-twoFactor.offTitle	Two-factor authentication is off
 twoFactor.offIntro	After your password you enter a code from an authenticator app.
 twoFactor.turnOnButton	Turn on
-twoFactor.enrollIntro	Scan this QR code with your authenticator app, or type the key in by hand. Then enter the 6-digit code the app shows.
 twoFactor.stepAddKey	Add the key to your app
 twoFactor.openAppButton	Open in authenticator app
 twoFactor.showQRCode	Show QR code

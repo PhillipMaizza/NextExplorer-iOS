@@ -906,10 +906,8 @@ changePassword.errorMinLength	Χρησιμοποιήστε τουλάχιστο�
 changePassword.errorMismatch	Οι κωδικοί πρόσβασης δεν ταιριάζουν.
 changePassword.wrongCurrent	Ο τρέχων κωδικός είναι λάθος.
 twoFactor.navigationTitle	Έλεγχος ταυτότητας δύο παραγόντων
-twoFactor.offTitle	Ο έλεγχος ταυτότητας δύο παραγόντων είναι ανενεργός
 twoFactor.offIntro	Προσθέστε ένα δεύτερο βήμα στη σύνδεση. Μετά τον κωδικό πρόσβασης θα εισαγάγετε έναν κωδικό από μια εφαρμογή ελέγχου ταυτότητας.
 twoFactor.turnOnButton	Ενεργοποίηση
-twoFactor.enrollIntro	Σαρώστε αυτόν τον κωδικό QR με την εφαρμογή ελέγχου ταυτότητας ή πληκτρολογήστε το κλειδί με το χέρι. Έπειτα εισαγάγετε τον 6ψήφιο κωδικό που εμφανίζει η εφαρμογή.
 twoFactor.stepAddKey	Προσθέστε το κλειδί στην εφαρμογή σας
 twoFactor.openAppButton	Άνοιγμα στην εφαρμογή ελέγχου ταυτότητας
 twoFactor.showQRCode	Εμφάνιση κωδικού QR

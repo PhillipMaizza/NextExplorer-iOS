@@ -906,10 +906,8 @@ changePassword.errorMinLength	En az %lld karakter kullanın.
 changePassword.errorMismatch	Parolalar eşleşmiyor.
 changePassword.wrongCurrent	Mevcut parola yanlış.
 twoFactor.navigationTitle	İki Faktörlü Kimlik Doğrulama
-twoFactor.offTitle	İki faktörlü kimlik doğrulama kapalı
 twoFactor.offIntro	Oturum açmaya ikinci bir adım ekleyin. Parolanızdan sonra bir kimlik doğrulayıcı uygulamadan kod gireceksiniz.
 twoFactor.turnOnButton	Aç
-twoFactor.enrollIntro	Bu QR kodunu kimlik doğrulayıcı uygulamanızla tarayın veya anahtarı elle yazın. Ardından uygulamanın gösterdiği 6 haneli kodu girin.
 twoFactor.stepAddKey	Anahtarı uygulamanıza ekleyin
 twoFactor.openAppButton	Kimlik doğrulayıcı uygulamada aç
 twoFactor.showQRCode	QR kodunu göster

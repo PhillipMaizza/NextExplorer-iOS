@@ -1301,7 +1301,6 @@ twoFactor.codeAccessibilityLabel	ऑथेंटिकेटर कोड
 twoFactor.confirmButton	सत्यापित करें और चालू करें
 twoFactor.copyCodesButton	कोड कॉपी करें
 twoFactor.copyKeyAccessibilityLabel	सेटअप कुंजी कॉपी करें
-twoFactor.enrollIntro	इस QR कोड को अपने ऑथेंटिकेटर ऐप से स्कैन करें, या कुंजी हाथ से टाइप करें। फिर ऐप में दिखने वाला 6 अंकों का कोड दर्ज करें।
 twoFactor.stepAddKey	कुंजी को अपने ऐप में जोड़ें
 twoFactor.openAppButton	ऑथेंटिकेटर ऐप में खोलें
 twoFactor.showQRCode	QR कोड दिखाएँ
@@ -1313,7 +1312,6 @@ twoFactor.manageButton	प्रबंधित करें
 twoFactor.navigationTitle	दो-चरणीय प्रमाणीकरण
 twoFactor.newCodesButton	नए रिकवरी कोड पाएं
 twoFactor.offIntro	साइन इन में दूसरा चरण जोड़ें। पासवर्ड के बाद आप ऑथेंटिकेटर ऐप से एक कोड दर्ज करेंगे।
-twoFactor.offTitle	दो-चरणीय प्रमाणीकरण बंद है
 twoFactor.onTitle	दो-चरणीय प्रमाणीकरण चालू है
 twoFactor.passwordConfirmButton	नए कोड पाएं
 twoFactor.passwordField	पासवर्ड

@@ -906,10 +906,8 @@ changePassword.errorMinLength	Bruk minst %lld tegn.
 changePassword.errorMismatch	Passordene er ikke like.
 changePassword.wrongCurrent	Det nåværende passordet er feil.
 twoFactor.navigationTitle	Tofaktorautentisering
-twoFactor.offTitle	Tofaktorautentisering er av
 twoFactor.offIntro	Legg til et ekstra trinn ved innlogging. Etter passordet skriver du inn en kode fra en autentiseringsapp.
 twoFactor.turnOnButton	Slå på
-twoFactor.enrollIntro	Skann denne QR-koden med autentiseringsappen din, eller skriv inn nøkkelen manuelt. Skriv deretter inn den sekssifrede koden appen viser.
 twoFactor.stepAddKey	Legg til nøkkelen i appen din
 twoFactor.openAppButton	Åpne i autentiseringsappen
 twoFactor.showQRCode	Vis QR-kode

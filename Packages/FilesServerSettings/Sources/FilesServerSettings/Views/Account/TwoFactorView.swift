@@ -12,7 +12,6 @@ private enum Metrics {
     static let contentSpacing: CGFloat = .space16
     static let horizontalPadding: CGFloat = .space16
     static let codeColumns = 2
-    static let lowRecoveryCodes = 2
     static let codeSpacing: CGFloat = .space24
     static let codeStepID = "codeStep"
 }
@@ -128,7 +127,7 @@ public struct TwoFactorView: View {
 
     private func onSection(recoveryCodesLeft: Int) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
-            let isLow = recoveryCodesLeft <= Metrics.lowRecoveryCodes
+            let isLow = recoveryCodesLeft <= TwoFactorFeature.lowRecoveryCodes
             if isLow {
                 DSNote(L10n.TwoFactor.onTitle, kind: .success)
                 DSNote(
@@ -164,7 +163,7 @@ public struct TwoFactorView: View {
     private func enrollingSection(_ setup: TwoFactorSetup) -> some View {
         VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
             Card {
-                stepTitle(1, L10n.TwoFactor.stepAddKey)
+                TwoFactorStepTitle(1, L10n.TwoFactor.stepAddKey)
                 if let url = setup.authenticatorURL {
                     Link(L10n.TwoFactor.openAppButton, destination: url)
                         .buttonStyle(.ds(.primary, width: .full))
@@ -176,7 +175,7 @@ public struct TwoFactorView: View {
                 qrCode
             }
             Card {
-                stepTitle(2, L10n.TwoFactor.stepEnterCode)
+                TwoFactorStepTitle(2, L10n.TwoFactor.stepEnterCode)
                 DSCodeBoxes(
                     code: $store.code.sending(\.codeChanged),
                     isFocused: $isCodeFocused,
@@ -201,18 +200,6 @@ public struct TwoFactorView: View {
             .disabled(store.isWorking)
             .formActionAlignment()
         }
-    }
-
-    private func stepTitle(_ number: Int, _ title: String) -> some View {
-        HStack(spacing: .space8) {
-            Text(number, format: .number)
-                .type(.body3(.semibold), style: .custom(.accentText))
-                .frame(width: .size24, height: .size24)
-                .background(Circle().fill(Color.accent.opacity(.opacityWash)))
-            Text(title).type(.body1(.semibold), style: .primaryOnSurface)
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
     }
 
     @ViewBuilder

@@ -906,10 +906,8 @@ changePassword.errorMinLength	Brug mindst %lld tegn.
 changePassword.errorMismatch	Adgangskoderne er ikke ens.
 changePassword.wrongCurrent	Den nuværende adgangskode er forkert.
 twoFactor.navigationTitle	Tofaktorgodkendelse
-twoFactor.offTitle	Tofaktorgodkendelse er slået fra
 twoFactor.offIntro	Tilføj et ekstra trin til login. Efter din adgangskode indtaster du en kode fra en godkendelsesapp.
 twoFactor.turnOnButton	Slå til
-twoFactor.enrollIntro	Scan denne QR-kode med din godkendelsesapp, eller skriv nøglen ind manuelt. Indtast derefter den 6-cifrede kode, appen viser.
 twoFactor.stepAddKey	Føj nøglen til din app
 twoFactor.openAppButton	Åbn i godkendelsesapp
 twoFactor.showQRCode	Vis QR-kode

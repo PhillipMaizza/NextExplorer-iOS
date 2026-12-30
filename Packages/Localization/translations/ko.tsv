@@ -1281,7 +1281,6 @@ twoFactor.codeAccessibilityLabel	인증 앱 코드
 twoFactor.confirmButton	확인하고 켜기
 twoFactor.copyCodesButton	코드 복사
 twoFactor.copyKeyAccessibilityLabel	설정 키 복사
-twoFactor.enrollIntro	인증 앱으로 이 QR 코드를 스캔하거나 키를 직접 입력하세요. 그런 다음 앱에 표시되는 6자리 코드를 입력하세요.
 twoFactor.stepAddKey	앱에 키 추가
 twoFactor.openAppButton	인증 앱에서 열기
 twoFactor.showQRCode	QR 코드 보기
@@ -1293,7 +1292,6 @@ twoFactor.manageButton	관리
 twoFactor.navigationTitle	2단계 인증
 twoFactor.newCodesButton	새 복구 코드 받기
 twoFactor.offIntro	로그인에 두 번째 단계를 추가합니다. 비밀번호 다음에 인증 앱의 코드를 입력하게 됩니다.
-twoFactor.offTitle	2단계 인증이 꺼져 있습니다
 twoFactor.onTitle	2단계 인증이 켜져 있습니다
 twoFactor.passwordConfirmButton	새 코드 받기
 twoFactor.passwordField	비밀번호
