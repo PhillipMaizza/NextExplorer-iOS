@@ -5,7 +5,6 @@ private enum Metrics {
     static let height: CGFloat = .size40
     static let glyph: CGFloat = .size16
     static let clearSize: CGFloat = .size24
-    static let focusWidth: CGFloat = 3
 }
 
 public struct RegularSearchPill<Content: View, Trailing: View>: View {
@@ -38,15 +37,20 @@ public struct RegularSearchPill<Content: View, Trailing: View>: View {
         .regularMinHeight(points: Metrics.height)
         .background(Capsule().fill(Color.regularChromeButton))
         .contentShape(Capsule())
-        .focusEffectDisabled()
-        .overlay {
-            Capsule()
-                .strokeBorder(Color.accent.opacity(.opacityDim), lineWidth: Metrics.focusWidth)
-                .padding(-Metrics.focusWidth)
-                .opacity(isFocused ? 1 : 0)
-                .allowsHitTesting(false)
-        }
-        .animation(DSMotion.quickFade, value: isFocused)
+        .searchFocusLine(isFocused: isFocused)
+    }
+}
+
+public extension View {
+    func searchFocusLine(isFocused: Bool) -> some View {
+        focusEffectDisabled()
+            .overlay {
+                Capsule()
+                    .strokeBorder(Color.accent, lineWidth: .borderWidthFocused)
+                    .opacity(isFocused ? 1 : 0)
+                    .allowsHitTesting(false)
+            }
+            .animation(DSMotion.quickFade, value: isFocused)
     }
 }
 

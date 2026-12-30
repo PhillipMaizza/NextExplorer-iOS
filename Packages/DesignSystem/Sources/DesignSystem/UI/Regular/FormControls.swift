@@ -3,8 +3,6 @@ import SwiftUI
 private enum Constants {
     static let calendarWidth: CGFloat = 280
     static let besideFieldMaxWidth: CGFloat = 200
-    static let focusHaloWidth: CGFloat = 3
-    static let focusHaloOpacity: Double = 0.32
     static let shape = RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
 }
 
@@ -67,13 +65,13 @@ enum FieldState {
     case invalid
 
     init(isFocused: Bool, isInvalid: Bool) {
-        self = isInvalid ? .invalid : isFocused ? .focused : .idle
+        self = isFocused ? .focused : isInvalid ? .invalid : .idle
     }
 
     func borderColor(in colorScheme: ColorScheme, contrast: ColorSchemeContrast) -> Color {
         switch self {
         case .idle where contrast == .increased: .fieldBorder
-        case .idle: colorScheme == .dark ? .clear : .primaryDS.opacity(.opacityFaint)
+        case .idle: .primaryDS.opacity(colorScheme == .dark ? .opacityTint : .opacityWash)
         case .focused: .accent
         case .invalid: .negative
         }
@@ -95,19 +93,7 @@ private struct FieldSurface<S: InsettableShape>: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background {
-                shape
-                    .fill(colorScheme == .dark ? Color.buttonFill : .regularField)
-                    .elevation(.lightOnly)
-            }
-            .background {
-                if state == .focused {
-                    shape.stroke(
-                        Color.accent.opacity(Constants.focusHaloOpacity),
-                        lineWidth: Constants.focusHaloWidth
-                    )
-                }
-            }
+            .background(Color.regularField, in: shape)
             .overlay(
                 shape.strokeBorder(
                     state.borderColor(in: colorScheme, contrast: contrast),

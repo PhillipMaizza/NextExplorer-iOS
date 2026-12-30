@@ -85,7 +85,7 @@ public struct DSFieldSection<Content: View>: View {
 }
 
 /// The standard single line text field, shared by every platform: the Mac field chrome (focus
-/// glow, red border while `isInvalid`), sized by the `fieldSize` environment. Keyboard type,
+/// line, red border while `isInvalid`), sized by the `fieldSize` environment. Keyboard type,
 /// autocapitalization, submit label, content type and the rest still propagate from the call
 /// site through the environment; pass `focused:` for a focus binding, which has to reach the
 /// field directly.
