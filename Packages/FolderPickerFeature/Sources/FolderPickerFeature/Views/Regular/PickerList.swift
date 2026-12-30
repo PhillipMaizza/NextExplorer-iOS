@@ -5,6 +5,7 @@ import SwiftUI
 
 struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
     let rows: [Row]
+    var isLastRowDivided = false
     let selection: Row.ID?
     let onSelect: (Row.ID?) -> Void
     let onOpen: (Row) -> Void
@@ -35,7 +36,7 @@ struct PickerList<Row: Identifiable, RowLabel: View, Footer: View>: View {
         let isSelected = row.id == selection
         return label(row)
             .regularListRow(isSelected: isSelected)
-            .modifier(PadRowSeparator())
+            .modifier(PadRowSeparator(isVisible: isLastRowDivided || row.id != rows.last?.id))
             .id(row.id)
             .onTapGesture(count: 2) { onOpen(row) }
             .simultaneousGesture(TapGesture().onEnded {
@@ -71,16 +72,20 @@ extension PickerList where Footer == EmptyView {
 }
 
 struct PadRowSeparator: ViewModifier {
+    let isVisible: Bool
+
     func body(content: Content) -> some View {
         #if os(iOS)
             content
                 .padding(.vertical, .space8)
                 .overlay(alignment: .bottom) {
-                    Rectangle()
-                        .fill(Color.regularLine)
-                        .frame(height: .borderWidthHairline)
-                        .padding(.leading, .space12 + PickerMetrics.tileSize + .space8)
-                        .padding(.trailing, .space16)
+                    if isVisible {
+                        Rectangle()
+                            .fill(Color.regularLine)
+                            .frame(height: .borderWidthHairline)
+                            .padding(.leading, .space12 + PickerMetrics.tileSize + .space8)
+                            .padding(.trailing, .space16)
+                    }
                 }
         #else
             content
