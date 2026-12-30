@@ -78,7 +78,7 @@
             .dsAlert(isPresented: promptShown(.discardChanges)) {
                 let category = store.categoryPath.last
                 return .unsavedChanges(
-                    canSave: category.flatMap(store.state.saveButton(for:))?.isEnabled == true,
+                    canSave: category.flatMap { store.state.saveButton(for: $0) }?.isEnabled == true,
                     onSave: {
                         if let category {
                             store.send(.leaveSaveConfirmed(category))
@@ -160,7 +160,7 @@
                           state: \.admin.versionedFiles,
                           action: \.admin.versionedFiles.presented
                       ),
-                      versions.phase.errorMessage == nil
+                      !versions.isNoAccess, versions.phase.errorMessage == nil
             {
                 RegularVersionedFilesSearch(store: versions)
             }

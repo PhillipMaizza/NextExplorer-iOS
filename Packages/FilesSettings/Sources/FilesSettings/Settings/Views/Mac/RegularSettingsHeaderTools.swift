@@ -25,21 +25,11 @@ struct RegularSettingsHeaderTools: View {
             .fixedSize()
             .disabled(isDisabled)
         case let .newToken(isDisabled):
-            Button { onTap(.newToken) } label: {
-                Label {
-                    Text(L10n.ApiTokens.newButton)
-                } icon: {
-                    IconKit.plus
-                }
-            }
-            .buttonStyle(.ds(.primary))
-            .disabled(isDisabled)
+            plusButton(L10n.ApiTokens.newButton, tap: .newToken, isDisabled: isDisabled)
+        case let .newAccessRule(isDisabled):
+            plusButton(L10n.AccessRules.addRule, tap: .newAccessRule, isDisabled: isDisabled)
         case .createUser:
-            Button { onTap(.createUser) } label: {
-                Label { Text(L10n.UserManagement.createUser) } icon: { IconKit.plus }
-                    .labelStyle(.titleAndIcon)
-            }
-            .buttonStyle(.ds(.primary))
+            plusButton(L10n.UserManagement.createUser, tap: .createUser)
         case let .save(save):
             saveButton(save)
         case let .buttonAndSave(button, save):
@@ -53,6 +43,15 @@ struct RegularSettingsHeaderTools: View {
                 saveButton(save)
             }
         }
+    }
+
+    private func plusButton(_ title: String, tap: SettingsHeaderTap, isDisabled: Bool = false) -> some View {
+        Button { onTap(tap) } label: {
+            Label { Text(title) } icon: { IconKit.plus }
+                .labelStyle(.titleAndIcon)
+        }
+        .buttonStyle(.ds(.primary))
+        .disabled(isDisabled)
     }
 
     private func saveButton(_ save: SettingsHeaderTools.SaveButton) -> some View {

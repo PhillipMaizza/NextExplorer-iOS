@@ -13,56 +13,60 @@ private enum Metrics {
     static let emailMinimumScale: CGFloat = 0.7
 }
 
-#if os(iOS)
-    private struct GroupedUserRows: ViewModifier {
-        let isGrouped: Bool
-
-        func body(content: Content) -> some View {
-            if isGrouped {
-                content
-                    .padding(.space8)
-                    .regularGroupedRows()
-            } else {
-                content
-            }
-        }
-    }
-#endif
-
 struct RegularUsersList: View {
     static let width: CGFloat = 300
     @Bindable var store: StoreOf<UserManagementFeature>
 
     var body: some View {
         VStack(spacing: .zero) {
-            HStack(spacing: .space8) {
-                RegularSearchField(
-                    L10n.UserManagement.searchPrompt,
-                    text: $store.searchQuery.sending(\.searchQueryChanged)
-                )
-                sortMenu
-            }
-            .padding(.space12)
-            if showsGuide {
-                #if os(iOS)
+            #if os(macOS)
+                searchBar
+                list { content }
+            #else
+                switch store.listDisplay {
+                case .loading:
+                    searchBar
+                        .hidden()
+                        .background(Capsule().fill(Color.regularSegment).padding(.space12))
+                        .skeletonRow(isFirst: false)
+                    list { userRows(ServerSettingsPlaceholder.users) }
+                        .skeletonPage()
+                case .users:
+                    searchBar
+                    list { userRows(store.displayedUsers) }
+                case .noMatches:
+                    searchBar
+                    noMatchesGuide
+                case .empty:
                     emptyGuide
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
-                #endif
-            } else {
-                ScrollView {
-                    LazyVStack(spacing: .zero) {
-                        content
-                    }
-                    #if os(iOS)
-                    .modifier(GroupedUserRows(isGrouped: hasRows))
-                    .padding(.horizontal, .space12)
-                    .padding(.bottom, .space12)
-                    #else
-                    .padding(.horizontal, .space8)
-                    .padding(.bottom, .space8)
-                    #endif
+                case let .failed(message):
+                    RegularSettingsFailedPage(message: message) { store.send(.refreshRequested) }
                 }
-            }
+            #endif
+        }
+    }
+
+    private var searchBar: some View {
+        HStack(spacing: .space8) {
+            RegularSearchField(
+                L10n.UserManagement.searchPrompt,
+                text: $store.searchQuery.sending(\.searchQueryChanged)
+            )
+            sortMenu
+        }
+        .padding(.space12)
+    }
+
+    private func list(@ViewBuilder rows: () -> some View) -> some View {
+        ScrollView {
+            LazyVStack(spacing: .zero, content: rows)
+            #if os(iOS)
+                .padding(.space8)
+                .regularGroupedRows()
+                .padding([.horizontal, .bottom], .space12)
+            #else
+                .padding([.horizontal, .bottom], .space8)
+            #endif
         }
     }
 
@@ -85,70 +89,58 @@ struct RegularUsersList: View {
     }
 
     #if os(iOS)
-        @ViewBuilder private var emptyGuide: some View {
-            if store.isSearchWithoutResults {
-                EmptyGuide(title: L10n.UserManagement.noSearchMatches(store.searchQuery)) {
-                    EmptyGuideTile(icon: IconKit.search)
-                } detail: {
-                    Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
-                        .buttonStyle(.ds(.secondary))
-                        .padding(.top, .space16)
-                }
-            } else if store.users.isEmpty, store.phase.errorMessage == nil, store.phase != .loading {
-                EmptyGuide(title: L10n.UserManagement.emptyList) {
-                    EmptyGuideTile(icon: IconKit.plus)
-                } detail: {
-                    Button(L10n.UserManagement.createUser) { store.send(.createUserButtonTapped) }
-                        .buttonStyle(.ds(.primary))
-                        .padding(.top, .space16)
-                }
+        private var noMatchesGuide: some View {
+            EmptyGuide(title: L10n.UserManagement.noSearchMatches(store.searchQuery)) {
+                EmptyGuideTile(icon: IconKit.search)
+            } detail: {
+                Button(L10n.UserManagement.clearSearch) { store.send(.searchQueryChanged("")) }
+                    .buttonStyle(.ds(.secondary))
+                    .padding(.top, .space16)
+            }
+        }
+
+        private var emptyGuide: some View {
+            EmptyGuide(title: L10n.UserManagement.emptyList) {
+                EmptyGuideTile(icon: IconKit.people)
+            } detail: {
+                GuideBody(L10n.UserManagement.emptyListHint)
+            } actions: {
+                GuideButton(L10n.UserManagement.createUser) { store.send(.createUserButtonTapped) }
+            }
+        }
+    #else
+        @ViewBuilder private var content: some View {
+            switch store.listDisplay {
+            case .loading:
+                userRows(ServerSettingsPlaceholder.users).skeletonPage()
+            case let .failed(message):
+                DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
+                    .padding(.horizontal, .space4)
+            case .noMatches:
+                DSTableEmptyLine(L10n.UserManagement.noSearchMatches(store.searchQuery))
+            case .empty:
+                DSTableEmptyLine(L10n.UserManagement.emptyList)
+            case .users:
+                userRows(store.displayedUsers)
             }
         }
     #endif
 
-    private var showsGuide: Bool {
-        #if os(iOS)
-            store.isSearchWithoutResults
-                || (store.users.isEmpty && store.phase.errorMessage == nil && store.phase != .loading)
-        #else
-            false
-        #endif
-    }
-
-    private var hasRows: Bool {
-        (!store.users.isEmpty || store.phase == .loading) && !store.isSearchWithoutResults
-    }
-
-    @ViewBuilder private var content: some View {
-        if store.phase == .loading, store.users.isEmpty {
-            VStack(alignment: .leading, spacing: .zero) {
-                ForEach(ServerSettingsPlaceholder.users) { RegularUserListRow(user: $0, isSelected: false) {} }
+    private func userRows(_ users: [User]) -> some View {
+        ForEach(Array(users.enumerated()), id: \.element.id) { index, user in
+            let isSelected = user.id == store.detailUserID
+            RegularUserListRow(user: user, isSelected: isSelected) {
+                if !isSelected {
+                    store.send(.userButtonTapped(user.id))
+                }
             }
-            .skeletonPage()
-        } else if let error = store.phase.errorMessage, store.users.isEmpty {
-            DSNote(error, kind: .error, actionTitle: L10n.Common.retry) { store.send(.refreshRequested) }
-                .padding(.horizontal, .space4)
-        } else if store.isSearchWithoutResults {
-            DSTableEmptyLine(L10n.UserManagement.noSearchMatches(store.searchQuery))
-        } else if store.users.isEmpty {
-            DSTableEmptyLine(L10n.UserManagement.emptyList)
-        } else {
-            let users = store.displayedUsers
-            ForEach(Array(users.enumerated()), id: \.element.id) { index, user in
-                let isSelected = user.id == store.detailUserID
-                RegularUserListRow(user: user, isSelected: isSelected) {
-                    if !isSelected {
-                        store.send(.userButtonTapped(user.id))
-                    }
-                }
-                if index < users.count - 1 {
-                    Rectangle()
-                        .fill(Color.regularLine)
-                        .frame(height: .borderWidthHairline)
-                        .padding(.leading, Metrics.separatorInset)
-                        .padding(.trailing, .space12)
-                        .opacity(isSelected || users[index + 1].id == store.detailUserID ? 0 : 1)
-                }
+            if index < users.count - 1 {
+                Rectangle()
+                    .fill(Color.regularLine)
+                    .frame(height: .borderWidthHairline)
+                    .padding(.leading, Metrics.separatorInset)
+                    .padding(.trailing, .space12)
+                    .opacity(isSelected || users[index + 1].id == store.detailUserID ? 0 : 1)
             }
         }
     }

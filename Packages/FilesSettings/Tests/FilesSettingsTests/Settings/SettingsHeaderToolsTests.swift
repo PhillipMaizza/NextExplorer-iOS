@@ -71,6 +71,46 @@ struct SettingsHeaderToolsTests {
         #expect(state.headerTools(for: .users) == .createUser)
     }
 
+    @Test(
+        "On iPad an empty or failed user list has no Create button in the header, the Mac keeps it",
+        arguments: [
+            (DataPhase.loading, SettingsHeaderTools.createUser),
+            (.loaded, .none),
+            (.failed(L10n.Error.offline), .none),
+        ]
+    )
+    func createUserFollowsTheUserListOnIPad(phase: DataPhase, onIPad: SettingsHeaderTools) {
+        var users = UserManagementFeature.State(serverURL: serverURL, currentUserID: TestID.name())
+        users.phase = phase
+        let state = settings { $0.admin.userManagement = users }
+
+        #expect(state.headerTools(for: .users, on: .pad) == onIPad)
+        #expect(state.headerTools(for: .users, on: .mac) == .createUser)
+    }
+
+    @Test("iPad edits rules in a dialog, so its header only adds one")
+    func accessRulesOnlyAddARuleOnIPad() {
+        var rules = AccessRulesFeature.State(serverURL: serverURL)
+        func tools() -> SettingsHeaderTools {
+            settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules, on: .pad)
+        }
+        #expect(tools() == .newAccessRule(isDisabled: true))
+
+        rules.loaded = []
+        #expect(tools() == .none)
+
+        let rule = AccessRule(id: "1", path: TestPath.documentsWork, isRecursive: true, permission: .readOnly)
+        rules.loaded = [rule]
+        rules.drafts = [rule]
+        #expect(tools() == .newAccessRule(isDisabled: false))
+
+        rules.phase = .saving
+        #expect(tools() == .newAccessRule(isDisabled: true))
+
+        rules.phase = .unavailable
+        #expect(tools() == .none)
+    }
+
     @Test
     func serverSaveFollowsTheNameDraft() {
         let branding = Branding(appName: "Explorer", appLogoUrl: Branding.defaultLogoPath)
@@ -125,32 +165,32 @@ struct SettingsHeaderToolsTests {
     func accessRulesPairAddRuleWithSaveAndLockBothWhileSaving() {
         var rules = AccessRulesFeature.State(serverURL: serverURL)
         rules.loaded = []
-        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules) == .none)
+        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules, on: .mac) == .none)
         let rule = AccessRule(id: "1", path: TestPath.documentsWork, isRecursive: true, permission: .readOnly)
         rules.loaded = [rule]
         rules.drafts = [rule]
         let idle = settings { $0.admin.accessRules = rules }
-        #expect(idle.headerTools(for: .accessRules) == .buttonAndSave(
+        #expect(idle.headerTools(for: .accessRules, on: .mac) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: false, tap: .addAccessRule),
             .init(title: L10n.AccessRules.saveButton, isSaving: false, isEnabled: false, tap: .accessRulesSave)
         ))
 
         rules.phase = .saving
         let saving = settings { $0.admin.accessRules = rules }
-        #expect(saving.headerTools(for: .accessRules) == .buttonAndSave(
+        #expect(saving.headerTools(for: .accessRules, on: .mac) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: true, tap: .addAccessRule),
             .init(title: L10n.AccessRules.saveButton, isSaving: true, isEnabled: false, tap: .accessRulesSave)
         ))
 
         rules.phase = .unavailable
-        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules) == .none)
+        #expect(settings { $0.admin.accessRules = rules }.headerTools(for: .accessRules, on: .mac) == .none)
     }
 
     @Test("No rule can be added before the server's rules are known")
     func addRuleWaitsForTheLoadedRules() {
         let loading = settings { $0.admin.accessRules = AccessRulesFeature.State(serverURL: serverURL) }
 
-        #expect(loading.headerTools(for: .accessRules) == .buttonAndSave(
+        #expect(loading.headerTools(for: .accessRules, on: .mac) == .buttonAndSave(
             .init(title: L10n.AccessRules.addRule, isDisabled: true, tap: .addAccessRule),
             .init(title: L10n.AccessRules.saveButton, isSaving: false, isEnabled: false, tap: .accessRulesSave)
         ))

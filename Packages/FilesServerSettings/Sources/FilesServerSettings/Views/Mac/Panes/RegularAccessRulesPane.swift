@@ -2,15 +2,15 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import FilesSupport
-import FolderPickerFeature
 import Localization
 import SwiftUI
 
-private enum Metrics {
-    static let rowHeight: CGFloat = .size64
-    static let permissionWidth: CGFloat = 150
-    static let folderMinWidth: CGFloat = 240
-}
+#if os(macOS)
+    private enum Metrics {
+        static let rowHeight: CGFloat = .size64
+        static let permissionWidth: CGFloat = 150
+    }
+#endif
 
 public struct RegularAccessRulesPane: View {
     @Bindable var store: StoreOf<AccessRulesFeature>
@@ -28,16 +28,16 @@ public struct RegularAccessRulesPane: View {
     }
 
     public var body: some View {
-        Group {
+        ZStack {
             if let failure = store.phase.errorMessage {
-                RegularSettingsFailedCard(message: failure) { store.send(.onAppear) }
+                RegularSettingsFailedPage(message: failure) { store.send(.onAppear) }
+            } else if store.isUnavailable {
+                RegularAdminOnlyPage(message: L10n.AccessRules.unavailable)
             } else if store.showsEmptyGuide {
                 emptyGuide
             } else {
                 FormPage {
-                    if store.isUnavailable {
-                        DSNote(L10n.AccessRules.unavailable, kind: .info)
-                    } else if store.isLoadingFirstTime {
+                    if store.isLoadingFirstTime {
                         ruleRows(ServerSettingsPlaceholder.rules).skeletonPage()
                     } else {
                         if !store.drafts.isEmpty {
@@ -53,8 +53,8 @@ public struct RegularAccessRulesPane: View {
         .disabled(store.isSaving)
         .onAppear { store.send(.onAppear) }
         #if os(iOS)
-            .sheet(item: $store.scope(state: \.folderPicker, action: \.folderPicker)) {
-                DestinationPickerView(store: $0)
+            .sheet(item: $store.scope(state: \.editor, action: \.editor)) { editorStore in
+                PadAccessRuleSheet(store: editorStore) { store.send(.editor(.dismiss)) }
             }
         #else
             .onChange(of: store.drafts.last?.id) { _, id in
@@ -77,10 +77,18 @@ public struct RegularAccessRulesPane: View {
                 icon: IconKit.eyeSlash,
                 text: L10n.EmptyGuide.accessRulesHidden(L10n.AccessRules.permissionHidden)
             )
-            Button(L10n.AccessRules.addRule) { store.send(.addRuleButtonTapped, animation: DSMotion.listDiff) }
+            Button(L10n.AccessRules.addRule, action: addRule)
                 .buttonStyle(.ds(.primary))
                 .padding(.top, .space4)
         }
+    }
+
+    private func addRule() {
+        #if os(macOS)
+            store.send(.addRuleButtonTapped, animation: DSMotion.listDiff)
+        #else
+            store.send(.newRuleButtonTapped)
+        #endif
     }
 
     private func ruleRows(_ rules: [AccessRule]) -> some View {
@@ -89,88 +97,53 @@ public struct RegularAccessRulesPane: View {
         }
     }
 
-    private func ruleRow(_ rule: AccessRule) -> some View {
-        #if os(macOS)
+    #if os(iOS)
+        private func ruleRow(_ rule: AccessRule) -> some View {
+            AccessRuleRow(rule: rule) { store.send(.ruleTapped(rule.id)) }
+                .padding(.horizontal, .space16)
+        }
+    #else
+        private func ruleRow(_ rule: AccessRule) -> some View {
             FormRow {
-                pathField(rule)
+                DSTextField(
+                    L10n.AccessRules.pathLabel,
+                    text: $store[pathOf: rule.id],
+                    prompt: L10n.AccessRules.pathPlaceholder
+                )
+                .autocorrectionDisabled()
+                .focused($focusedRuleID, equals: rule.id)
             } control: {
                 ruleControls(rule)
             }
             .frame(minHeight: Metrics.rowHeight)
-        #else
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: .space16) {
-                    folder(rule)
-                        .frame(minWidth: Metrics.folderMinWidth, maxWidth: .infinity, alignment: .leading)
-                    ruleControls(rule)
-                        .fixedSize()
-                }
-                VStack(alignment: .leading, spacing: .space12) {
-                    folder(rule)
-                    ruleControls(rule)
-                }
-            }
-            .padding(.horizontal, .space16)
-            .padding(.vertical, .space12)
-        #endif
-    }
-
-    #if os(macOS)
-        private func pathField(_ rule: AccessRule) -> some View {
-            DSTextField(
-                L10n.AccessRules.pathLabel,
-                text: $store[pathOf: rule.id],
-                prompt: L10n.AccessRules.pathPlaceholder
-            )
-            .autocorrectionDisabled()
-            .focused($focusedRuleID, equals: rule.id)
         }
-    #else
-        private func folder(_ rule: AccessRule) -> some View {
-            HStack(spacing: .space12) {
-                ItemTile(name: "", isDirectory: true)
-                Text(rule.isBlank ? L10n.Uploads.reviewChooseFolder : PersonalSpace.trail(rule.path))
-                    .type(.body2(.semibold), style: .primaryOnSurface)
-                    .lineLimit(1)
-                    .truncationMode(.head)
-                Button(rule.isBlank ? L10n.MacSettings.choose : L10n.Common.change) {
-                    store.send(.folderButtonTapped(rule.id))
+
+        private func ruleControls(_ rule: AccessRule) -> some View {
+            let permission = store.drafts[id: rule.id]?.permission ?? .readWrite
+            return HStack(spacing: .space12) {
+                DSPopup(
+                    L10n.MacSettings.permission,
+                    valueLabel: permission.title,
+                    selection: $store[permissionOf: rule.id],
+                    shouldFillWidth: true
+                ) {
+                    ForEach(AccessRule.Permission.allCases, id: \.self) { option in
+                        Text(option.title).tag(option)
+                    }
+                }
+                .frame(width: Metrics.permissionWidth)
+                .popupsMatchFields()
+                Toggle(L10n.AccessRules.recursive, isOn: $store[isRecursiveOf: rule.id])
+                    .toggleStyle(.regularCheckbox)
+                    .fixedSize()
+                Button(L10n.AccessRules.remove, role: .destructive) {
+                    store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
                 }
                 .buttonStyle(.ds(.secondary, size: .small))
                 .fixedSize()
-                .accessibilityHint(L10n.ShareUpload.folderLabel)
             }
         }
     #endif
-
-    private func ruleControls(_ rule: AccessRule) -> some View {
-        let permission = store.drafts[id: rule.id]?.permission ?? .readWrite
-        return HStack(spacing: .space12) {
-            DSPopup(
-                L10n.MacSettings.permission,
-                valueLabel: permission.title,
-                selection: $store[permissionOf: rule.id],
-                shouldFillWidth: true
-            ) {
-                ForEach(AccessRule.Permission.allCases, id: \.self) { option in
-                    Text(option.title).tag(option)
-                }
-            }
-            .frame(width: Metrics.permissionWidth)
-            .popupsMatchFields()
-            Toggle(L10n.AccessRules.recursive, isOn: $store[isRecursiveOf: rule.id])
-                .toggleStyle(.regularCheckbox)
-                .fixedSize()
-            #if os(iOS)
-                Spacer(minLength: .zero)
-            #endif
-            Button(L10n.AccessRules.remove, role: .destructive) {
-                store.send(.removeRule(id: rule.id), animation: DSMotion.listDiff)
-            }
-            .buttonStyle(.ds(.secondary, size: .small))
-            .fixedSize()
-        }
-    }
 }
 
 #Preview("Access rules") {

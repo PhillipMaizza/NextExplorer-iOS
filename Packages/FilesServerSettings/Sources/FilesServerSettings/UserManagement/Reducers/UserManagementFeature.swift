@@ -176,6 +176,23 @@ public struct UserManagementFeature {
             return sortDirection == .ascending ? sorted : sorted.reversed()
         }
 
+        public enum ListDisplay: Equatable, Sendable {
+            case loading
+            case failed(String)
+            case empty
+            case noMatches
+            case users
+        }
+
+        public var listDisplay: ListDisplay {
+            guard users.isEmpty else { return isSearchWithoutResults ? .noMatches : .users }
+            return switch phase {
+            case .idle, .loading: .loading
+            case .loaded: .empty
+            case let .failed(message, _): .failed(message)
+            }
+        }
+
         var isSearchWithoutResults: Bool {
             !searchQuery.trimmed.isEmpty && !users.isEmpty && displayedUsers.isEmpty
         }

@@ -76,18 +76,22 @@ struct AccessRuleSheet: View {
         .dsDiscardGuard(isDirty: store.isDirty, canSave: store.isSaveEnabled) {
             store.send(.saveButtonTapped)
         }
-        .dsAlert(isPresented: .shown(store.phase == .confirmingRemoval)) {
-            DSAlertSheet(
-                icon: .delete,
-                title: L10n.AccessRules.removeTitle,
-                message: L10n.AccessRules.removeMessage(store.rule.path),
-                confirmTitle: L10n.AccessRules.removeRule,
-                dismissTitle: L10n.Dialog.keepRule,
-                role: .destructive,
-                onConfirm: { store.send(.removeConfirmed) },
-                onDismiss: { store.send(.removeCancelled) }
-            )
-        }
+        .dsAlert(isPresented: .shown(store.phase == .confirmingRemoval)) { .removeAccessRule(store) }
+    }
+}
+
+extension DSAlertSheet {
+    static func removeAccessRule(_ store: StoreOf<AccessRuleEditorFeature>) -> DSAlertSheet {
+        DSAlertSheet(
+            icon: .delete,
+            title: L10n.AccessRules.removeTitle,
+            message: L10n.AccessRules.removeMessage(store.rule.path),
+            confirmTitle: L10n.AccessRules.removeRule,
+            dismissTitle: L10n.Dialog.keepRule,
+            role: .destructive,
+            onConfirm: { store.send(.removeConfirmed) },
+            onDismiss: { store.send(.removeCancelled) }
+        )
     }
 }
 

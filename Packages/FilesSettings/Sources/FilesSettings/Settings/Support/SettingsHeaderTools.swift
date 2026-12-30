@@ -9,6 +9,7 @@ enum SettingsHeaderTap: Equatable {
     case serverSave
     case thumbnailsSave
     case addAccessRule
+    case newAccessRule
     case accessRulesSave
     case uploadsSave
     case ffmpegSave
@@ -27,6 +28,7 @@ enum SettingsHeaderTap: Equatable {
         case .serverSave: .admin(.serverDetails(.presented(.updateButtonTapped)))
         case .thumbnailsSave: .admin(.thumbnailSettings(.presented(.saveButtonTapped)))
         case .addAccessRule: .admin(.accessRules(.presented(.addRuleButtonTapped)))
+        case .newAccessRule: .admin(.accessRules(.presented(.newRuleButtonTapped)))
         case .accessRulesSave: .admin(.accessRules(.presented(.saveButtonTapped)))
         case .uploadsSave: .admin(.uploadSettings(.presented(.saveButtonTapped)))
         case .ffmpegSave: .admin(.ffmpegSettings(.presented(.saveButtonTapped)))
@@ -46,10 +48,23 @@ enum SettingsHeaderTap: Equatable {
     }
 }
 
+enum SettingsHost {
+    case mac, pad
+
+    static var current: SettingsHost {
+        #if os(macOS)
+            .mac
+        #else
+            .pad
+        #endif
+    }
+}
+
 enum SettingsHeaderTools: Equatable {
     case none
     case addAccount(servers: [AccountServer], isDisabled: Bool)
     case newToken(isDisabled: Bool)
+    case newAccessRule(isDisabled: Bool)
     case createUser
     case save(SaveButton)
     case buttonAndSave(ToolButton, SaveButton)
@@ -73,23 +88,23 @@ extension SettingsFeature.State {
     func saveButton(for category: SettingsCategory) -> SettingsHeaderTools.SaveButton? {
         switch headerTools(for: category) {
         case let .save(button), let .buttonAndSave(_, button): button
-        case .none, .addAccount, .newToken, .createUser: nil
+        case .none, .addAccount, .newToken, .newAccessRule, .createUser: nil
         }
     }
 
-    func headerTools(for category: SettingsCategory) -> SettingsHeaderTools {
+    func headerTools(for category: SettingsCategory, on host: SettingsHost = .current) -> SettingsHeaderTools {
         switch category {
         case .accounts: .addAccount(servers: accountRows.servers, isDisabled: account.isSigningOut)
         case .apiTokens: newTokenTools
         case .branding: serverDetailsTools
         case .thumbnails: thumbnailTools
-        case .accessRules: accessRuleTools
+        case .accessRules: accessRuleTools(on: host)
         case .uploads: uploadTools
         case .ffmpeg: ffmpegTools
         case .searchIndex: searchIndexTools
         case .folderSize: folderSizeTools
         case .activity: activityTools
-        case .users: admin.userManagement == nil ? .none : .createUser
+        case .users: userTools(on: host)
         case .trash: trashTools
         case .appearance, .files, .folders, .storage, .serverInfo, .serverTools, .versions, .about: .none
         }
@@ -120,8 +135,19 @@ extension SettingsFeature.State {
         ))
     }
 
-    private var accessRuleTools: SettingsHeaderTools {
+    private func userTools(on host: SettingsHost) -> SettingsHeaderTools {
+        guard let users = admin.userManagement else { return .none }
+        switch (host, users.listDisplay) {
+        case (.pad, .failed), (.pad, .empty): return .none
+        case (.mac, _), (.pad, .loading), (.pad, .noMatches), (.pad, .users): return .createUser
+        }
+    }
+
+    private func accessRuleTools(on host: SettingsHost) -> SettingsHeaderTools {
         guard let rules = admin.accessRules, rules.showsForm else { return .none }
+        if host == .pad {
+            return rules.showsEmptyGuide ? .none : .newAccessRule(isDisabled: !rules.canAddRule)
+        }
         let save = SettingsHeaderTools.SaveButton(
             title: L10n.AccessRules.saveButton,
             isSaving: rules.isSaving,
