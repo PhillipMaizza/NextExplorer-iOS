@@ -17,12 +17,13 @@ public enum Elevation: CaseIterable {
 
         let opacity: Double
         let blur: CGFloat
-        var x: CGFloat = 0
         var y: CGFloat = 0
     }
 
     private enum Constants {
-        static let lightOpacity: Double = .opacityTint
+        static let restingEdge = 0.16
+        static let restingShadow = 0.02
+        static let floatingShadow = 0.12
         #if os(macOS)
             static let darkOpacity: Double = .opacityFaint
         #else
@@ -30,16 +31,19 @@ public enum Elevation: CaseIterable {
         #endif
     }
 
-    fileprivate static func light(isHovered: Bool) -> (ShadowLayer, ShadowLayer) {
-        (
-            ShadowLayer(
-                opacity: isHovered ? 2 * Constants.lightOpacity : Constants.lightOpacity,
-                blur: .space12,
-                x: .space2,
-                y: .space4
-            ),
-            .none
-        )
+    fileprivate func light(isHovered: Bool) -> (ShadowLayer, ShadowLayer) {
+        switch self {
+        case .lightOnly, .card, .level1:
+            (
+                ShadowLayer(
+                    opacity: isHovered ? 2 * Constants.restingEdge : Constants.restingEdge,
+                    blur: .borderWidthHairline
+                ),
+                ShadowLayer(opacity: Constants.restingShadow, blur: .space8, y: .space4)
+            )
+        case .bar, .notice, .level4, .level16, .popover, .panel, .window:
+            (ShadowLayer(opacity: Constants.floatingShadow, blur: .space32, y: .space8), .none)
+        }
     }
 
     fileprivate var dark: (ShadowLayer, ShadowLayer) {
@@ -74,7 +78,7 @@ private struct ElevationModifier: ViewModifier {
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
-        let layers = colorScheme == .dark ? level.dark : Elevation.light(isHovered: isHovered)
+        let layers = colorScheme == .dark ? level.dark : level.light(isHovered: isHovered)
         return content
             .shadow(layers.0)
             .shadow(layers.1)
@@ -84,7 +88,7 @@ private struct ElevationModifier: ViewModifier {
 
 private extension View {
     func shadow(_ layer: Elevation.ShadowLayer) -> some View {
-        shadow(color: .black.opacity(layer.opacity), radius: layer.blur / 2, x: layer.x, y: layer.y)
+        shadow(color: .black.opacity(layer.opacity), radius: layer.blur / 2, y: layer.y)
     }
 }
 

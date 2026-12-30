@@ -195,7 +195,7 @@ private struct RegularUserListRow: View {
             .background {
                 let shape = RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
                 if isSelected {
-                    shape.fill(Color.regularSelection).elevation(.card, isHovered: isHovered)
+                    shape.fill(Color.regularSelection)
                 } else {
                     shape.fill(isHovered ? Color.regularChromeHover : .clear)
                 }

@@ -80,7 +80,6 @@ struct LoginStepList: View {
                 if state.isSelected {
                     RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous)
                         .fill(Color.regularSelection)
-                        .elevation(.level1)
                 }
             }
             .accessibilityElement(children: .combine)
