@@ -8,6 +8,7 @@ public struct LockView: View {
     @Bindable var store: StoreOf<LockFeature>
     #if os(iOS)
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+        @State private var sidebarWidth = CGFloat.zero
     #endif
 
     public init(store: StoreOf<LockFeature>) {
@@ -21,6 +22,7 @@ public struct LockView: View {
             #elseif os(iOS)
                 if horizontalSizeClass == .regular {
                     MacLockView(store: store) { unlockButton }
+                        .onPreferenceChange(LockSidebarWidthKey.self) { sidebarWidth = $0 }
                 } else {
                     LockPhoneView(store: store) {
                         unlockButton
@@ -51,6 +53,7 @@ public struct LockView: View {
             )
         }
         #if os(iOS)
+        .environment(\.dialogPlacement, horizontalSizeClass == .regular ? .inline(leadingInset: sidebarWidth) : .sheet)
         .resolvingScreen()
         #endif
     }

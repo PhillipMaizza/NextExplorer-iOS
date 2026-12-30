@@ -14,14 +14,36 @@ private struct DSAlertModifier: ViewModifier {
     let isPresented: Binding<Bool>
     let alert: () -> DSAlertSheet
     @Environment(\.isRegularLayout) private var isRegularLayout
+    @Environment(\.dialogPlacement) private var placement
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
-        if isRegularLayout {
+        if !isRegularLayout {
+            content.dsSheet(isPresented: isPresented, content: alert)
+        } else if case let .inline(leadingInset) = placement {
+            content
+                .disabled(isPresented.wrappedValue)
+                .accessibilityHidden(isPresented.wrappedValue)
+                .overlay { inlineDialog(leadingInset: leadingInset) }
+                .animation(DSMotion.stateFade, value: isPresented.wrappedValue)
+        } else {
             content.sheet(isPresented: isPresented) {
                 dialog(alert())
             }
-        } else {
-            content.dsSheet(isPresented: isPresented, content: alert)
+        }
+    }
+
+    @ViewBuilder
+    private func inlineDialog(leadingInset: CGFloat) -> some View {
+        if isPresented.wrappedValue {
+            ZStack {
+                Color.black.opacity(colorScheme == .dark ? .opacityDim : .opacitySelection).ignoresSafeArea()
+                dialog(alert())
+                    .padding(.leading, leadingInset)
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityAddTraits(.isModal)
+            .transition(.opacity)
         }
     }
 

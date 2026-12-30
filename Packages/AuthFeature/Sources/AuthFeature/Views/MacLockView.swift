@@ -13,6 +13,16 @@ private enum Constants {
     static let lockBadgeFillOpacity: Double = 0.18
 }
 
+#if os(iOS)
+    enum LockSidebarWidthKey: PreferenceKey {
+        static let defaultValue = CGFloat.zero
+
+        static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+            value = max(value, nextValue())
+        }
+    }
+#endif
+
 struct MacLockView<UnlockButton: View>: View {
     let store: StoreOf<LockFeature>
     @ViewBuilder let unlockButton: () -> UnlockButton
@@ -24,6 +34,11 @@ struct MacLockView<UnlockButton: View>: View {
     var body: some View {
         MacLoginShell(cardKeyboard: .staysPut) {
             sidebar
+            #if os(iOS)
+                .background(GeometryReader { proxy in
+                    Color.clear.preference(key: LockSidebarWidthKey.self, value: proxy.size.width)
+                })
+            #endif
         } content: {
             signIn
         }
@@ -76,11 +91,12 @@ struct MacLockView<UnlockButton: View>: View {
                 LockSignInHeader(locked: locked)
                     .padding(.top, .space32)
             }
-            Spacer(minLength: .zero)
             if let problem = store.problem {
                 DSNote(problem.message(account: store.account), kind: .error)
+                    .padding(.horizontal, .space24)
                     .accessibilityIdentifier(AccessibilityIdentifiers.Lock.problem)
             }
+            Spacer(minLength: .zero)
             Button(L10n.Settings.signOutButton) {
                 store.send(.signOutButtonTapped)
             }
