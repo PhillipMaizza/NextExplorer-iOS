@@ -11,7 +11,7 @@ struct TwoFactorScreen {
     }
 
     var offTitle: XCUIElement {
-        app.staticTexts[UITestDevice.isPad ? L10n.TwoFactor.offTitle : L10n.TwoFactor.addStepTitle]
+        app.staticTexts[L10n.TwoFactor.addStepTitle]
     }
 
     var onTitle: XCUIElement {
