@@ -9,8 +9,8 @@ struct LoginServerInfoLink: View {
         LoginLinkButton(
             title: L10n.Login.serverInfoTitle,
             icon: IconKit.help,
-            style: .custom(.accentText),
-            iconColor: .accentText,
+            style: .secondary,
+            iconColor: .secondaryDS,
             action: action
         )
         .accessibilityHint(L10n.Login.serverInfoAccessibility)
