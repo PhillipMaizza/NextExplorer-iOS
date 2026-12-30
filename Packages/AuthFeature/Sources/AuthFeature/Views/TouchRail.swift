@@ -21,6 +21,7 @@
             }
             .padding(.top, Constants.topPadding)
             .padding(.bottom, .space24)
+            .padding(.leading, MacLoginShellMetrics.windowPadding)
             .frame(width: Constants.width)
             .frame(maxHeight: .infinity)
         }

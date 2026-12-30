@@ -34,7 +34,6 @@ struct LoginStepList: View {
             TouchRail {
                 steps
                     .padding(.top, .space32)
-                    .padding(.horizontal, .space8)
                 Spacer(minLength: .space24)
                 MacLoginFooterLinks(
                     isDiagnosticsOffered: isDiagnosticsOffered,

@@ -28,7 +28,6 @@
                     .background(
                         RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                             .fill(Color.regularSelection)
-                            .elevation(.level1)
                     )
                     .accessibilityElement()
                     .accessibilityLabel(L10n.Lock.status)
@@ -39,7 +38,7 @@
         }
 
         private var accountTiles: some View {
-            VStack(spacing: .space8) {
+            VStack(spacing: .space12) {
                 ForEach(accounts) { account in
                     LockRailAccount(account: account, isCurrent: account.id == currentAccountID) {
                         onAccountTapped(account.id)
@@ -56,7 +55,6 @@
                 .buttonStyle(DSPressableButtonStyle())
                 .accessibilityLabel(L10n.Settings.addAccount)
             }
-            .padding(.horizontal, .space8)
             .disabled(isBusy)
             .accessibilityElement(children: .contain)
             .accessibilityLabel(L10n.Settings.sectionAccounts)
@@ -77,7 +75,7 @@
                         .foregroundStyle(Color.regularChromeText)
                         .lineLimit(1)
                 }
-                .padding(.vertical, .space8)
+                .padding(.vertical, .space12)
                 .padding(.horizontal, .space4)
                 .frame(maxWidth: .infinity)
                 .background {

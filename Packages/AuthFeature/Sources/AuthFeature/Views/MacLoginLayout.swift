@@ -1,8 +1,11 @@
 import DesignSystem
 import SwiftUI
 
-private enum Constants {
+enum MacLoginShellMetrics {
     static let windowPadding: CGFloat = .space16
+}
+
+private enum Constants {
     #if os(macOS)
         static let cardPadding: CGFloat = .space40
         static let contentMaxWidth: CGFloat = FormSheetMetrics.width
@@ -57,7 +60,7 @@ struct MacLoginShell<Sidebar: View, Content: View>: View {
             sidebar()
             content()
                 .regularCard()
-                .padding(Constants.windowPadding)
+                .padding(MacLoginShellMetrics.windowPadding)
                 .ignoresSafeArea(cardKeyboard.ignoredRegions)
         }
         #if os(macOS)
