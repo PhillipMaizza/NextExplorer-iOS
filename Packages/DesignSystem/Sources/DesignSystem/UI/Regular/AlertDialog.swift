@@ -17,7 +17,7 @@ public enum DialogPlacement: Equatable, Sendable {
     case inline(leadingInset: CGFloat)
 }
 
-public extension EnvironmentValues {
+extension EnvironmentValues {
     @Entry var dialogPlacement = DialogPlacement.sheet
 }
 

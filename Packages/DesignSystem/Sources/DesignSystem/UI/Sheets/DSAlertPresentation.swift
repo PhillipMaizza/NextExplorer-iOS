@@ -1,20 +1,28 @@
 import SwiftUI
 
 public extension View {
-    func dsAlert(isPresented: Binding<Bool>, alert: @escaping () -> DSAlertSheet) -> some View {
-        modifier(DSAlertModifier(isPresented: isPresented, alert: alert))
+    func dsAlert(
+        isPresented: Binding<Bool>,
+        placement: DialogPlacement = .sheet,
+        alert: @escaping () -> DSAlertSheet
+    ) -> some View {
+        modifier(DSAlertModifier(isPresented: isPresented, placement: placement, alert: alert))
     }
 
-    func dsAlert(isShown: Bool, alert: @escaping () -> DSAlertSheet) -> some View {
-        dsAlert(isPresented: .constant(isShown), alert: alert)
+    func dsAlert(
+        isShown: Bool,
+        placement: DialogPlacement = .sheet,
+        alert: @escaping () -> DSAlertSheet
+    ) -> some View {
+        dsAlert(isPresented: .constant(isShown), placement: placement, alert: alert)
     }
 }
 
 private struct DSAlertModifier: ViewModifier {
     let isPresented: Binding<Bool>
+    let placement: DialogPlacement
     let alert: () -> DSAlertSheet
     @Environment(\.isRegularLayout) private var isRegularLayout
-    @Environment(\.dialogPlacement) private var placement
     @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
@@ -39,6 +47,7 @@ private struct DSAlertModifier: ViewModifier {
             ZStack {
                 Color.black.opacity(colorScheme == .dark ? .opacityDim : .opacitySelection).ignoresSafeArea()
                 dialog(alert())
+                    .environment(\.dialogPlacement, placement)
                     .padding(.leading, leadingInset)
             }
             .accessibilityElement(children: .contain)
