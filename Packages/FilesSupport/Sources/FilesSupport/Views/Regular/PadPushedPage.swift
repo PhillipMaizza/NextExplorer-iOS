@@ -48,8 +48,7 @@
                     HStack(spacing: .space8, content: tools)
                         .layoutPriority(1)
                 }
-                .padding(.leading, PaneInset.header)
-                .padding([.vertical, .trailing], Metrics.headerInset)
+                .padding(Metrics.headerInset)
                 if let title {
                     PaneHeader(title: title, subtitle: subtitle, bottom: .zero)
                 }
