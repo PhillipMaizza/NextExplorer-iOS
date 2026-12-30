@@ -18,7 +18,6 @@ private enum Metrics {
 /// emptying it.
 public struct RegularActivityLogPane: View {
     @Bindable var store: StoreOf<ActivityLogFeature>
-    @Environment(\.locale) private var locale
 
     public init(store: StoreOf<ActivityLogFeature>) {
         self.store = store
@@ -52,15 +51,13 @@ public struct RegularActivityLogPane: View {
     private var settingsGroup: some View {
         FormGroup {
             RegularSwitchRow(L10n.ActivityLog.enabled, isOn: $store.draft.isEnabled.sending(\.enabledChanged))
-            FormRow(SettingsUnit.days.labelled(L10n.ActivityLog.retention, locale: locale)) {
-                RegularStepper(
-                    label: L10n.ActivityLog.retention,
-                    value: store.retentionDays ?? ActivitySettings.defaultRetentionDays,
-                    range: ActivitySettings.retentionRange,
-                    step: 1
-                ) { store.send(.retentionChanged(String($0))) }
-                    .disabled(!store.draft.isEnabled)
-            }
+            RegularStepperRow(
+                L10n.ActivityLog.retention,
+                value: store.retentionDays ?? ActivitySettings.defaultRetentionDays,
+                range: ActivitySettings.retentionRange,
+                unit: .days
+            ) { store.send(.retentionChanged(String($0))) }
+                .disabled(!store.draft.isEnabled)
             if !store.isRetentionValid {
                 DSNote(L10n.ActivityLog.retentionInvalid, kind: .error)
             }

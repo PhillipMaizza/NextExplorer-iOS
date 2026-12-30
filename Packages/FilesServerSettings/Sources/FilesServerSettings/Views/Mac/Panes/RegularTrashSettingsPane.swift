@@ -198,8 +198,7 @@ public struct RegularTrashSettingsPane: View {
             title: title,
             value: value,
             range: range,
-            unit: unit?.text(for: value, locale: locale) ?? "",
-            error: range.contains(value) ? nil : SettingsUnit.limits(range, unit, locale: locale),
+            unit: unit,
             onChange: { onChange(String($0)) },
             label: {
                 if let help {

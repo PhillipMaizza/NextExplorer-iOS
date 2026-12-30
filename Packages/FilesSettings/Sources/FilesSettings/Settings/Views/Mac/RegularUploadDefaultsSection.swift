@@ -33,7 +33,8 @@ struct RegularUploadDefaultsSection: View {
                     help: L10n.Settings.maxUploadSizeHelp,
                     value: store.maxUploadMegabytes,
                     range: UploadDefaultsFeature.State.maxUploadMegabytesRange,
-                    step: UploadDefaultsFeature.State.maxUploadMegabytesStep
+                    step: UploadDefaultsFeature.State.maxUploadMegabytesStep,
+                    unit: .megabytes
                 ) { store.send(.maxUploadMegabytesChanged($0)) }
             }
         }

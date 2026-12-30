@@ -37,23 +37,8 @@ public struct RegularUploadSettingsPane: View {
                             .type(.body3(.regular), style: .secondary)
                     }
                 }
-                FormRow {
-                    FormRowTitle(
-                        title: L10n.UploadSettings.chunkSize,
-                        subtitle: L10n.UploadSettings.chunkSizeHelp
-                    )
-                } control: {
-                    DSPopup(
-                        L10n.UploadSettings.chunkSize,
-                        valueLabel: L10n.UploadSettings.chunkSizeValue(store.chunkSizeMiB),
-                        selection: $store.chunkSizeMiB.sending(\.chunkSizeChanged)
-                    ) {
-                        ForEach(store.chunkSizeOptions, id: \.self) { mib in
-                            Text(L10n.UploadSettings.chunkSizeValue(mib)).tag(mib)
-                        }
-                    }
-                }
-                .disabled(!store.form.draft.isChunkedEnabled)
+                partSizeRow
+                    .disabled(!store.form.draft.isChunkedEnabled)
                 RegularSwitchRow(
                     L10n.UploadSettings.autoFallback,
                     help: L10n.UploadSettings.autoFallbackHelp,
@@ -62,6 +47,35 @@ public struct RegularUploadSettingsPane: View {
             }
         }
         .disabled(store.form.isSaving)
+    }
+
+    private var partSizeRow: some View {
+        #if os(iOS)
+            RegularStepperRow(
+                L10n.UploadSettings.chunkSize,
+                help: L10n.UploadSettings.chunkSizeHelp,
+                value: store.chunkSizeMiB,
+                range: UploadSettings.minChunkSizeMiB ... store.maxChunkSizeMiB,
+                unit: .megabytes
+            ) { store.send(.chunkSizeChanged($0)) }
+        #else
+            FormRow {
+                FormRowTitle(
+                    title: L10n.UploadSettings.chunkSize,
+                    subtitle: L10n.UploadSettings.chunkSizeHelp
+                )
+            } control: {
+                DSPopup(
+                    L10n.UploadSettings.chunkSize,
+                    valueLabel: L10n.UploadSettings.chunkSizeValue(store.chunkSizeMiB),
+                    selection: $store.chunkSizeMiB.sending(\.chunkSizeChanged)
+                ) {
+                    ForEach(store.chunkSizeOptions, id: \.self) { mib in
+                        Text(L10n.UploadSettings.chunkSizeValue(mib)).tag(mib)
+                    }
+                }
+            }
+        #endif
     }
 }
 

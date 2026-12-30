@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
 private enum Metrics {
@@ -41,18 +42,17 @@ public struct RegularStepperRow<Label: View>: View {
     let value: Int
     let range: ClosedRange<Int>
     var step = 1
-    var unit: String?
-    var error: String?
+    var unit: SettingsUnit?
     let onChange: (Int) -> Void
     @ViewBuilder let label: () -> Label
+    @Environment(\.locale) private var locale
 
     public init(
         title: String,
         value: Int,
         range: ClosedRange<Int>,
         step: Int = 1,
-        unit: String? = nil,
-        error: String? = nil,
+        unit: SettingsUnit? = nil,
         onChange: @escaping (Int) -> Void,
         @ViewBuilder label: @escaping () -> Label
     ) {
@@ -61,7 +61,6 @@ public struct RegularStepperRow<Label: View>: View {
         self.range = range
         self.step = step
         self.unit = unit
-        self.error = error
         self.onChange = onChange
         self.label = label
     }
@@ -69,26 +68,49 @@ public struct RegularStepperRow<Label: View>: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: .zero) {
             FormRow(label: label) {
-                HStack(spacing: .space8) {
-                    RegularStepper(label: title, value: value, range: range, step: step, onChange: onChange)
-                    if let unit {
-                        Text(unit)
-                            .type(.body2(.regular), style: .secondary)
-                            .frame(minWidth: Metrics.unitWidth, alignment: .leading)
-                    }
-                }
+                control
             }
-            if let error {
-                DSNote(error, kind: .error)
+            if !range.contains(value) {
+                DSNote(SettingsUnit.limits(range, unit, locale: locale), kind: .error)
                     .padding([.horizontal, .bottom], .space16)
             }
         }
     }
+
+    private var control: some View {
+        #if os(iOS)
+            NumberButton(
+                label: title,
+                value: value,
+                unit: unit?.text(for: value, locale: locale),
+                valueText: SettingsUnit.amount(value, unit, locale: locale),
+                limits: SettingsUnit.limits(range, unit, locale: locale),
+                range: range,
+                step: step,
+                onChange: onChange
+            )
+        #else
+            HStack(spacing: .space8) {
+                RegularStepper(label: title, value: value, range: range, step: step, onChange: onChange)
+                if let unit {
+                    Text(unit.text(for: value, locale: locale))
+                        .type(.body2(.regular), style: .secondary)
+                        .frame(minWidth: Metrics.unitWidth, alignment: .leading)
+                }
+            }
+        #endif
+    }
 }
 
-extension RegularStepperRow where Label == Text {
-    init(_ title: String, value: Int, range: ClosedRange<Int>, onChange: @escaping (Int) -> Void) {
-        self.init(title: title, value: value, range: range, onChange: onChange) { Text(title) }
+public extension RegularStepperRow where Label == Text {
+    init(
+        _ title: String,
+        value: Int,
+        range: ClosedRange<Int>,
+        unit: SettingsUnit? = nil,
+        onChange: @escaping (Int) -> Void
+    ) {
+        self.init(title: title, value: value, range: range, unit: unit, onChange: onChange) { Text(title) }
     }
 }
 
@@ -99,9 +121,10 @@ public extension RegularStepperRow where Label == FormRowTitle {
         value: Int,
         range: ClosedRange<Int>,
         step: Int = 1,
+        unit: SettingsUnit? = nil,
         onChange: @escaping (Int) -> Void
     ) {
-        self.init(title: title, value: value, range: range, step: step, onChange: onChange) {
+        self.init(title: title, value: value, range: range, step: step, unit: unit, onChange: onChange) {
             FormRowTitle(title: title, subtitle: help)
         }
     }
