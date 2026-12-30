@@ -89,17 +89,15 @@ struct LoginServerHeading: View {
 
 private extension LoginServerHeading {
     func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
-        let isWarned = certificate.expiry(now: Date()) != .valid
-        return VStack(spacing: .space4) {
+        VStack(spacing: .space4) {
             Label {
                 Text(certificate.subject)
                     .lineLimit(1)
                     .truncationMode(.middle)
             } icon: {
-                (isWarned ? IconKit.warning : IconKit.lock)
+                IconKit.lock
                     .iconFrame(.size12)
-                    .foregroundStyle(isWarned ? Color.accentText : Color.accent)
-                    .swapInPlace(isWarned)
+                    .foregroundStyle(Color.accent)
             }
             .type(.body3(.regular), style: .secondary)
             ClientCertificateExpiryWarning(summary: certificate)
