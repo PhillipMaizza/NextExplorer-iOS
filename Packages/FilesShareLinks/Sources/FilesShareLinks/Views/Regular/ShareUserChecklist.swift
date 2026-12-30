@@ -8,12 +8,12 @@
     private enum Metrics {
         static let rowAvatar: CGFloat = .size24
         static let estimatedRowHeight: CGFloat = .size48
-        static let visibleRows: CGFloat = 3.5
     }
 
     struct ShareUserChecklist: View {
         let users: [User]
         let selectedUserIDs: Set<User.ID>
+        let visibleRows: CGFloat
         let onToggleUser: (User.ID) -> Void
 
         @State private var query = ""
@@ -34,7 +34,7 @@
                             ForEach(matches) { row($0) }
                         }
                     }
-                    .frame(maxHeight: (rowHeight ?? Metrics.estimatedRowHeight) * Metrics.visibleRows)
+                    .frame(maxHeight: (rowHeight ?? Metrics.estimatedRowHeight) * visibleRows)
                     .fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -72,6 +72,7 @@
             ShareUserChecklist(
                 users: Share.previewShareableUsers,
                 selectedUserIDs: selected,
+                visibleRows: ShareUserListMetrics.visibleRows,
                 onToggleUser: { id in
                     if selected.contains(id) {
                         selected.remove(id)

@@ -3,10 +3,15 @@ import DesignSystem
 import Localization
 import SwiftUI
 
+enum ShareUserListMetrics {
+    static let visibleRows: CGFloat = 3.5
+}
+
 struct ShareUserSearch: View {
     let users: [User]
     let selectedUserIDs: Set<User.ID>
     let usersPhase: DataPhase
+    var visibleRows = ShareUserListMetrics.visibleRows
     let onToggleUser: (User.ID) -> Void
 
     var body: some View {
@@ -22,6 +27,7 @@ struct ShareUserSearch: View {
                 ShareUserChecklist(
                     users: users,
                     selectedUserIDs: selectedUserIDs,
+                    visibleRows: visibleRows,
                     onToggleUser: onToggleUser
                 )
             #else
