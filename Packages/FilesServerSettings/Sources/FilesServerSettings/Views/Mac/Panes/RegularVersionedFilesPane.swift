@@ -45,10 +45,9 @@ public struct RegularVersionedFilesPane: View {
                     ].formatted(.list(type: .and, width: .narrow))
                 )
                 .type(.body2(.regular), style: .secondary)
-                if store.page != nil {
-                    InfoButton(L10n.VersionedFiles.subtitle)
-                }
+                InfoButton(L10n.VersionedFiles.subtitle)
             }
+            .opacity(store.page == nil ? 0 : 1)
         }
     }
 

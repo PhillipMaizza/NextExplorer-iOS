@@ -39,8 +39,9 @@
                     ) { $0.title }
                 }
                 FormGroup {
-                    RegularSwitchRow(
+                    ToggleOption(
                         L10n.AccessRules.recursive,
+                        icon: IconKit.folder,
                         isOn: $store.rule.isRecursive.sending(\.recursiveChanged)
                     )
                 }
