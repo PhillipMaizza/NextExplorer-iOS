@@ -11,17 +11,20 @@ public struct TransferRing {
     let activity: Activity
     let hasFailures: Bool
     let failureLabel: String
+    let onFrameChange: (CGRect) -> Void
     let open: () -> Void
 
     public init(
         activity: Activity,
         hasFailures: Bool,
         failureLabel: String = L10n.ShareUpload.notificationAllFailedTitle,
+        onFrameChange: @escaping (CGRect) -> Void = { _ in },
         open: @escaping () -> Void
     ) {
         self.activity = activity
         self.hasFailures = hasFailures
         self.failureLabel = failureLabel
+        self.onFrameChange = onFrameChange
         self.open = open
     }
 }
@@ -92,6 +95,7 @@ public extension EnvironmentValues {
                     }
                 }
                 .frame(width: Metrics.size, height: Metrics.size)
+                .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { ring.onFrameChange($0) }
             }
             .accessibilityIdentifier(AccessibilityIdentifiers.Transfers.ring)
             .accessibilityLabel(L10n.Transfers.title)

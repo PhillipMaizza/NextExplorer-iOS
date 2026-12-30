@@ -42,13 +42,13 @@
                         PadSelectToolbar(
                             isSelecting: isSelecting,
                             isAllSelected: isAllSelected,
-                            canSelect: canSelect,
+                            canSelect: canSelect && grid == nil,
                             onToggle: onToggle,
                             onSelectAll: onSelectAll
                         )
                         if let grid, !isSelecting {
                             PadToolbarSpacer()
-                            PadViewModeToolbar(controls: grid)
+                            PadMoreToolbar(controls: grid, onSelect: canSelect ? onToggle : nil)
                         }
                     }
                 }

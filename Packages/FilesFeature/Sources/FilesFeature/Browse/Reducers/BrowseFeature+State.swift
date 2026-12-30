@@ -96,6 +96,10 @@ extension BrowseFeature.State {
         infoSource == .preview
     }
 
+    var canShowInspector: Bool {
+        !isInspectorOpen && (isSearching || !directoryPath.isEmpty)
+    }
+
     var isInspectorOpen: Bool {
         infoItem != nil || isInfoShowingSelection || isInfoAwaitingResult
     }

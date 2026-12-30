@@ -43,6 +43,7 @@ public struct MainTabView: View {
     /// narrow multitasking) keeps the bottom tab bar. Gated on size class, never device idiom.
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @State private var layoutSize = CGSize.zero
+    @State private var transferRingFrame: CGRect?
     @State private var browseOpener: SectionOpener
     @State private var offlineOpener: SectionOpener
     @State private var certificateOpener: SectionOpener
@@ -100,12 +101,11 @@ public struct MainTabView: View {
         #else
             .overlay(alignment: .topTrailing) {
                 Color.clear
-                    .frame(width: .size44, height: .size64)
+                    .frame(width: .size44, height: .size44)
                     .allowsHitTesting(false)
                     .dsPopover(
                         isPresented: transfersShown(in: .regular),
-                        attachmentAnchor: .point(.trailing),
-                        toolbarItemID: AccessibilityIdentifiers.Transfers.ring
+                        toolbarButtonFrame: transferRingFrame
                     ) { transfersSheet }
             }
             .sheet(isPresented: transfersShown(in: .compact)) { transfersSheet }
@@ -191,6 +191,7 @@ public struct MainTabView: View {
             failureLabel: store.isOfflineFailureVisible
                 ? L10n.Offline.downloadFailed
                 : L10n.ShareUpload.notificationAllFailedTitle,
+            onFrameChange: { transferRingFrame = $0 },
             open: { store.send(.transfers(.transferSheetPresented(store.transferSheetEntry))) }
         )
     }

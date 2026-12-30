@@ -11,45 +11,33 @@
         let store: StoreOf<BrowseFeature>
         let uploads: Binding<UploadPicker?>
         let isGrid: Bool
-        let isCrowded: Bool
 
         var body: some ToolbarContent {
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems && !(isCrowded && isGrid),
+                canSelect: false,
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
             if !store.isSelecting {
-                PadToolbarSpacer()
-                PadViewModeToolbar(controls: PadGridControls(
-                    isGrid: isGrid,
-                    onToggle: { store.send(.preferenceToggled($0, $1)) },
-                    sort: isCrowded ? nil : sortMenu
-                ))
-                if isCrowded, hasFoldedActions {
+                if store.canUploadHere || canCreate {
                     PadToolbarSpacer()
                     ToolbarItem(placement: .topBarTrailing) {
-                        moreMenu
+                        addMenu
                             .tint(Color.regularChromeText)
                     }
-                } else {
-                    if store.canUploadHere {
-                        PadToolbarSpacer()
-                        ToolbarItem(placement: .topBarTrailing) {
-                            uploadMenu
-                                .tint(Color.regularChromeText)
-                        }
-                    }
-                    if canCreate {
-                        PadToolbarSpacer()
-                        ToolbarItem(placement: .topBarTrailing) {
-                            newMenu
-                                .tint(Color.regularChromeText)
-                        }
-                    }
                 }
+                PadToolbarSpacer()
+                PadMoreToolbar(
+                    controls: PadGridControls(
+                        isGrid: isGrid,
+                        onToggle: { store.send(.preferenceToggled($0, $1)) },
+                        sort: sortMenu
+                    ),
+                    onSelect: store.canSelectItems ? { toggleSelectMode() } : nil,
+                    onShowInfo: store.canShowInspector ? { showInfo() } : nil
+                )
             }
         }
 
@@ -70,42 +58,14 @@
             )
         }
 
-        private var hasFoldedActions: Bool {
-            isGrid || store.canUploadHere || canCreate
-        }
-
-        private var moreMenu: some View {
-            Menu {
-                if isGrid {
-                    if store.canSelectItems {
-                        Button(action: toggleSelectMode) {
-                            Label { Text(L10n.Common.select) } icon: { IconKit.checkmark }
-                        }
-                    }
-                    sortMenu
-                }
-                if store.canUploadHere {
-                    uploadMenu
-                }
-                createButtons
-            } label: {
-                Label { Text(L10n.Common.more) } icon: { IconKit.ellipsis }
-            }
-        }
-
-        private var uploadMenu: some View {
+        private var addMenu: some View {
             UploadSourceMenu(
-                label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.upload } },
-                leadingActions: { EmptyView() },
+                label: { Label { Text(L10n.Uploads.menuTitle) } icon: { IconKit.plus } },
+                leadingActions: { createButtons },
+                shouldIncludeUploadSources: store.canUploadHere,
                 picker: uploads
             )
             .accessibilityIdentifier(AccessibilityIdentifiers.Browse.uploadMenu)
-        }
-
-        private var newMenu: some View {
-            Menu { createButtons } label: {
-                Label { Text(L10n.Browse.actionNewFolder) } icon: { IconKit.plus }
-            }
         }
 
         @ViewBuilder
@@ -120,6 +80,10 @@
                     Label { Text(L10n.Browse.actionNewFile) } icon: { IconKit.newFile }
                 }
             }
+        }
+
+        private func showInfo() {
+            store.send(.infoSelectionButtonTapped)
         }
 
         private func toggleSelectMode() {

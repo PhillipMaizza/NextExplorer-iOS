@@ -30,29 +30,25 @@
         }
     }
 
-    public struct PadViewModeToolbar<SortControl: View>: ToolbarContent {
-        public init(controls: PadGridControls<SortControl>) {
+    public struct PadMoreToolbar<SortControl: View>: ToolbarContent {
+        let controls: PadGridControls<SortControl>
+        let onSelect: (() -> Void)?
+        let onShowInfo: (() -> Void)?
+
+        public init(
+            controls: PadGridControls<SortControl>,
+            onSelect: (() -> Void)?,
+            onShowInfo: (() -> Void)? = nil
+        ) {
             self.controls = controls
+            self.onSelect = onSelect
+            self.onShowInfo = onShowInfo
         }
 
-        let controls: PadGridControls<SortControl>
-
         public var body: some ToolbarContent {
-            if controls.isGrid {
-                if let sort = controls.sort {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        sort
-                            .tint(Color.regularChromeText)
-                    }
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    PadGridSettingsButton(onToggle: controls.onToggle)
-                        .tint(Color.regularChromeText)
-                }
-                PadToolbarSpacer()
-            }
             ToolbarItem(placement: .topBarTrailing) {
-                PadViewModePicker()
+                PadMoreButton(controls: controls, onSelect: onSelect, onShowInfo: onShowInfo)
+                    .tint(Color.regularChromeText)
             }
         }
     }

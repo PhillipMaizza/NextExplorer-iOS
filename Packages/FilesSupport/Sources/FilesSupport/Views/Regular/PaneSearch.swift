@@ -21,15 +21,6 @@ public extension View {
         static let maxWidth: CGFloat = 280
         static let minWidth: CGFloat = 180
         static let paneShare: CGFloat = 0.4
-        static let roomyPaneWidth: CGFloat = 800
-    }
-
-    public struct CrowdedPaneSearchKey: PreferenceKey {
-        public static let defaultValue = false
-
-        public static func reduce(value: inout Bool, nextValue: () -> Bool) {
-            value = value || nextValue()
-        }
     }
 
     private struct PaneSearch: ViewModifier {
@@ -67,7 +58,6 @@ public extension View {
         func body(content: Content) -> some View {
             content
                 .onGeometryChange(for: CGFloat.self, of: \.size.width) { paneWidth = $0 }
-                .preference(key: CrowdedPaneSearchKey.self, value: isOpen && paneWidth < Metrics.roomyPaneWidth)
                 .toolbar {
                     if isRegularLayout {
                         if let text {
