@@ -8,6 +8,7 @@ import SwiftUI
 
 private enum Constants {
     static let logoSize: CGFloat = .size56
+    static let certificateTileSize: CGFloat = .size40
     #if os(macOS)
         static var nameType: Typography.TextType {
             .headline2
@@ -25,9 +26,26 @@ struct LoginServerHeading: View {
     let host: String
     let logoImageData: Data?
     var certificate: ClientCertificateSummary?
+    var onReplaceCertificate: () -> Void = {}
     let onChange: () -> Void
 
+    private var expiredCertificate: ClientCertificateSummary? {
+        certificate.flatMap { $0.isExpired(now: Date()) ? $0 : nil }
+    }
+
     var body: some View {
+        VStack(spacing: .zero) {
+            server
+            if let expiredCertificate {
+                expiredRow(expiredCertificate)
+            }
+        }
+        .background(Color.regularRow)
+        .clipShape(RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous))
+        .overlay(alignment: .topTrailing) { changeButton }
+    }
+
+    private var server: some View {
         VStack(spacing: .space4) {
             LoginServerLogo(branding: branding, logoImageData: logoImageData, size: Constants.logoSize)
                 .padding(.bottom, .space8)
@@ -41,7 +59,7 @@ struct LoginServerHeading: View {
                         .lineLimit(1)
                         .truncationMode(.middle)
                 }
-                if let certificate {
+                if let certificate, expiredCertificate == nil {
                     certificateLine(certificate)
                 }
             }
@@ -53,11 +71,6 @@ struct LoginServerHeading: View {
         .padding(.top, .space32)
         .padding(.bottom, .space24)
         .padding(.horizontal, .space48)
-        .background(
-            RoundedRectangle(cornerRadius: .radiusLarge, style: .continuous)
-                .fill(Color.regularRow)
-        )
-        .overlay(alignment: .topTrailing) { changeButton }
     }
 
     private var changeButton: some View {
@@ -81,6 +94,18 @@ struct LoginServerHeading: View {
     .background(Color.regularCard)
 }
 
+#Preview("Expired certificate") {
+    LoginServerHeading(
+        branding: nil,
+        host: SampleServer.filesHost,
+        logoImageData: nil,
+        certificate: .init(subject: SampleName.exampleIPhone, expiresAt: .distantPast),
+        onChange: {}
+    )
+    .padding(.space24)
+    .background(Color.regularCard)
+}
+
 #Preview("Default server") {
     LoginServerHeading(branding: nil, host: SampleServer.filesHost, logoImageData: nil, onChange: {})
         .padding(.space24)
@@ -88,6 +113,35 @@ struct LoginServerHeading: View {
 }
 
 private extension LoginServerHeading {
+    func expiredRow(_ certificate: ClientCertificateSummary) -> some View {
+        VStack(spacing: .zero) {
+            Rectangle()
+                .fill(Color.regularLine)
+                .frame(height: .borderWidthHairline)
+            HStack(spacing: .space12) {
+                EmptyGuideTile(icon: IconKit.error, size: Constants.certificateTileSize, tone: .negative)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(certificate.subject)
+                        .type(.body2(.semibold))
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                    if let expiresAt = certificate.expiresAt {
+                        Text(L10n.ApiTokens.expired(expiresAt.formatted(date: .abbreviated, time: .omitted)))
+                            .type(.body3(.regular))
+                            .foregroundStyle(Color.negativeText)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityElement(children: .combine)
+                Button(L10n.Browse.transferConflictReplace, action: onReplaceCertificate)
+                    .buttonStyle(.ds(.secondary, size: .small))
+                    .accessibilityLabel(L10n.ClientCertificate.replace)
+            }
+            .padding(.space16)
+        }
+    }
+
     func certificateLine(_ certificate: ClientCertificateSummary) -> some View {
         VStack(spacing: .space4) {
             Label {
