@@ -86,6 +86,19 @@ extension SharedFeatureItemsTests {
         #expect(state(byMe: [byMe("d", path: "D")]).items(for: .byMe)[0].lastOpenedAt == nil)
     }
 
+    @Test("The people row has placeholders only while By me loads with nothing to show")
+    func peoplePlaceholdersOnlyDuringTheFirstLoadOfByMe() {
+        var current = state(byMe: [])
+        #expect(!current.isLoadingFirstPeople(for: .byMe))
+
+        current.phases = [.byMe: .loading, .withMe: .loading]
+        #expect(current.isLoadingFirstPeople(for: .byMe))
+        #expect(!current.isLoadingFirstPeople(for: .withMe))
+
+        current.byMe = [byMe("a", path: TestFolder.roadmap, users: ["u1"])]
+        #expect(!current.isLoadingFirstPeople(for: .byMe))
+    }
+
     @Test
     func aSearchThatTheFilterEmptiesCountsAsNoResults() {
         var current = state(byMe: [

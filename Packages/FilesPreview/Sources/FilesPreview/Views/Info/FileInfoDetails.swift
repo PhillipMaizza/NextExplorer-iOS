@@ -25,6 +25,7 @@ struct FileInfoDetails: View {
     /// Label above value instead of side by side: the narrow Mac inspector column has no room
     /// for both on one line.
     var shouldStackValues = false
+    var isDateCreatedPending = false
 
     @Environment(\.screen) private var screen
     @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
@@ -135,6 +136,12 @@ struct FileInfoDetails: View {
         }
     }
 
+    private func redaction(of label: String) -> RedactionReasons {
+        isDateCreatedPending && [L10n.FileInfo.rowCreated, L10n.FileInfo.rowDateCreated].contains(label)
+            ? .placeholder
+            : []
+    }
+
     private func atLeast(_ value: String, in directory: FileMetadata.DirectorySummary) -> String {
         directory.isTruncated ? value + "+" : value
     }
@@ -210,9 +217,11 @@ struct FileInfoDetails: View {
 
     private var factValues: [(String, String)] {
         [(L10n.FileInfo.rowKind, FileItem.kindTitle(for: metadata.kind, isDirectory: metadata.isDirectory))]
-            + (metadata.directory == nil ? [(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))] : [])
-            + [(L10n.FileInfo.rowWhere, location)]
-            + metadata.knownDates.map { ($0.shortTitle, formatted($0.date)) }
+            + (metadata.directory == nil && !metadata.isDirectory
+                ? [(L10n.FileInfo.rowSize, FileSizeFormat.string(metadata.size))]
+                : [])
+                + [(L10n.FileInfo.rowWhere, location)]
+                + metadata.knownDates.map { ($0.shortTitle, formatted($0.date)) }
     }
 
     private func fact(_ label: String, _ value: String) -> some View {
@@ -224,6 +233,7 @@ struct FileInfoDetails: View {
                 .lineLimit(Constants.valueLines)
                 .truncationMode(.middle)
         }
+        .redacted(reason: redaction(of: label))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Constants.cardPadding)
         .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
@@ -286,6 +296,7 @@ struct FileInfoDetails: View {
             stackedValue(label, value, labelTrait: .semibold)
         } else if layout == .phone {
             DSFactRow(label, value, style: .custom(valueColor))
+                .redacted(reason: redaction(of: label))
         } else {
             sideBySideRow(label, value, valueColor: valueColor)
         }

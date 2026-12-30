@@ -1,5 +1,6 @@
 import CoreModels
 import DesignSystem
+import FilesSupport
 import Localization
 import NXTFoundation
 import SwiftUI
@@ -19,6 +20,27 @@ private enum Constants {
     static let compactItemWidth: CGFloat = .size64
     static let compactLeading = PaneInset.sectionHeader - (compactItemWidth - compactCircleSize) / 2
     static let dimmedOpacity: Double = .opacityDim
+    static let skeletonNameLengths = [7, 9, 6, 8, 7]
+}
+
+struct SharedPeopleRailSkeleton: View {
+    private static let people = Constants.skeletonNameLengths.enumerated().map { index, length in
+        SharedFeature.FilterOption(
+            filter: .people([String(index)]),
+            name: SkeletonEntry.text(length),
+            count: 0
+        )
+    }
+
+    var isCompact = false
+
+    var body: some View {
+        SharedPeopleRail(options: Self.people, selection: .all, onSelect: { _ in }, isCompact: isCompact)
+            .redacted(reason: .placeholder)
+            .glowing()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
 }
 
 /// The filter row above the Shared list: All, Anyone, then each person with the number of

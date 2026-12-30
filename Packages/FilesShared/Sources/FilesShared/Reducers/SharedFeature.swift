@@ -167,6 +167,10 @@ public struct SharedFeature {
         }
 
         /// A search that, with the people row's filter, left nothing to show.
+        func isLoadingFirstPeople(for segment: Segment) -> Bool {
+            segment == .byMe && phase(for: segment) == .loading && isEmpty(for: segment)
+        }
+
         func isSearchWithoutResults(for segment: Segment) -> Bool {
             isSearching && !shares(for: segment).isEmpty && items(for: segment).isEmpty
         }

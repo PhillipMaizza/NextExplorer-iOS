@@ -32,6 +32,9 @@ struct FavoritesView: FileListModeView {
     /// non nil only on a first load failure with nothing to show, so it needs no empty guard.
     private var headerSubtitle: String? {
         let total = store.displayedFavorites.count
+        if isRegularLayout, listPhase == .loading {
+            return L10n.Shared.itemCount(FavoritesSkeleton.entries.count)
+        }
         guard total > 0 else { return nil }
         return isRegularLayout && store.isSelecting
             ? SelectionTitle.subtitle(count: store.selectedFavoriteIDs.count, of: total)
@@ -171,6 +174,7 @@ struct FavoritesView: FileListModeView {
                 #endif
             }
         }
+        .environment(\.paneSubtitleRedaction, listPhase == .loading ? .placeholder : [])
         .safeAreaInset(edge: .bottom, spacing: 0) {
             VStack(spacing: 0) {
                 if !SearchStatusFooter.isTooShortNoteInHeader(isRegular: isRegularLayout),

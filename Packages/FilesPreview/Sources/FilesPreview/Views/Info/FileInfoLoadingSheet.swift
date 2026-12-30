@@ -32,14 +32,27 @@ public struct FileInfoLoadingSheet: View {
             metadata: FileMetadata(known: item),
             errorMessage: nil,
             serverURL: serverURL,
+            isDateCreatedPending: true,
             onDismiss: onDismiss
         ) {
-            DSFactCard {
-                ForEach([L10n.FileInfo.rowDateTaken, L10n.FileInfo.rowDimensions], id: \.self) { label in
-                    DSFactRow(label) { Text(label) }
+            if !pendingRows.isEmpty {
+                DSFactCard {
+                    ForEach(pendingRows, id: \.self) { label in
+                        DSFactRow(label) { Text(label) }
+                    }
                 }
+                .skeletonPage()
             }
-            .skeletonPage()
+        }
+    }
+
+    private var pendingRows: [String] {
+        if item.isDirectory {
+            [L10n.FileInfo.rowFiles, L10n.FileInfo.rowFolders, L10n.FileInfo.rowTotalSize]
+        } else if item.isImage || item.isVideo {
+            [L10n.FileInfo.rowDateTaken, L10n.FileInfo.rowDimensions]
+        } else {
+            []
         }
     }
 }
@@ -52,7 +65,7 @@ private extension FileMetadata {
             kind: item.kind,
             size: item.size,
             dateModified: item.dateModified,
-            dateCreated: FileItem.unknownDate
+            dateCreated: item.dateModified
         )
     }
 }

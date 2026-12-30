@@ -22,7 +22,12 @@ public enum PaneInset {
     public static let listGap: CGFloat = .space16
 }
 
+public extension EnvironmentValues {
+    @Entry var paneSubtitleRedaction: RedactionReasons = []
+}
+
 public struct PaneHeader<Tools: View>: View {
+    @Environment(\.paneSubtitleRedaction) private var subtitleRedaction
     private let title: String
     private let subtitle: String?
     private let crumbs: [PathCrumb]
@@ -64,6 +69,8 @@ public struct PaneHeader<Tools: View>: View {
                     Text(subtitle)
                         .type(.body2(.regular), style: .secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                        .redacted(reason: subtitleRedaction)
+                        .accessibilityHidden(!subtitleRedaction.isEmpty)
                 }
             }
             Spacer(minLength: .zero)
