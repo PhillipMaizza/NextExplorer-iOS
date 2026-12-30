@@ -67,11 +67,10 @@ public struct SearchPill<Trailing: View>: View {
         }
         .animation(DSMotion.quickFade, value: text.isEmpty)
         .animation(DSMotion.quickFade, value: isPending)
-        .roundedFieldStyle(
-            isFocused: isFocused.wrappedValue,
-            isBordered: false,
-            cornerRadius: .radiusSearchField
-        )
+        .textFieldStyle(.plain)
+        .padding(.horizontal, .space12)
+        .frame(height: .size48)
+        .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusSearchField))
     }
 }
 

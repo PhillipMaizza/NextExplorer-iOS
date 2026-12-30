@@ -23,8 +23,7 @@ public extension View {
         #else
             .frame(minHeight: .size48)
         #endif
-            .background(LargeFieldConstants.shape.fill(Color.regularField))
-            .fieldOutline(
+            .fieldSurface(
                 FieldState(isFocused: isFocused, isInvalid: isInvalid),
                 in: LargeFieldConstants.shape
             )

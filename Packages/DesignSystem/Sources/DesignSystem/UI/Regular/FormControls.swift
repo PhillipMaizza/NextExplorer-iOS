@@ -70,9 +70,10 @@ enum FieldState {
         self = isInvalid ? .invalid : isFocused ? .focused : .idle
     }
 
-    var borderColor: Color {
+    func borderColor(in colorScheme: ColorScheme, contrast: ColorSchemeContrast) -> Color {
         switch self {
-        case .idle: .fieldBorder
+        case .idle where contrast == .increased: .fieldBorder
+        case .idle: colorScheme == .dark ? .clear : .primaryDS.opacity(.opacityFaint)
         case .focused: .accent
         case .invalid: .negative
         }
@@ -86,17 +87,39 @@ enum FieldState {
     }
 }
 
-extension View {
-    func fieldOutline(_ state: FieldState, in shape: some InsettableShape) -> some View {
-        background(
-            shape
-                .stroke(
-                    Color.accent.opacity(Constants.focusHaloOpacity),
-                    lineWidth: Constants.focusHaloWidth
+private struct FieldSurface<S: InsettableShape>: ViewModifier {
+    let state: FieldState
+    let shape: S
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    func body(content: Content) -> some View {
+        content
+            .background {
+                shape
+                    .fill(colorScheme == .dark ? Color.buttonFill : .regularField)
+                    .elevation(.lightOnly)
+            }
+            .background {
+                if state == .focused {
+                    shape.stroke(
+                        Color.accent.opacity(Constants.focusHaloOpacity),
+                        lineWidth: Constants.focusHaloWidth
+                    )
+                }
+            }
+            .overlay(
+                shape.strokeBorder(
+                    state.borderColor(in: colorScheme, contrast: contrast),
+                    lineWidth: state.borderWidth
                 )
-                .opacity(state == .focused ? 1 : 0)
-        )
-        .overlay(shape.strokeBorder(state.borderColor, lineWidth: state.borderWidth))
+            )
+    }
+}
+
+extension View {
+    func fieldSurface(_ state: FieldState = .idle, in shape: some InsettableShape) -> some View {
+        modifier(FieldSurface(state: state, shape: shape))
     }
 
     func invalidFieldMark(isShown: Bool, trailing: CGFloat) -> some View {
@@ -137,8 +160,7 @@ public extension View {
             .tint(Color.accent)
             .padding(.vertical, size.verticalPadding)
             .regularMinHeight(points: size.height?.points ?? .zero)
-            .background(shape.fill(Color.regularField))
-            .fieldOutline(FieldState(isFocused: isFocused, isInvalid: isInvalid), in: shape)
+            .fieldSurface(FieldState(isFocused: isFocused, isInvalid: isInvalid), in: shape)
             .focusEffectDisabled()
             .regularDisabledDim()
     }
@@ -293,8 +315,7 @@ private struct PopupLabel: View {
         .padding(.trailing, isRegularLayout ? .space12 : .space8)
         .frame(maxWidth: isBesideField && !shouldFillWidth ? Constants.besideFieldMaxWidth : nil)
         .regularMinHeight(isBesideField ? fieldSize.height ?? .regular : .regular)
-        .background(shape.fill(Color.regularField))
-        .overlay(shape.strokeBorder(isEnabled ? Color.fieldBorder : .regularLine, lineWidth: .borderWidthHairline))
+        .fieldSurface(in: shape)
         .contentShape(shape)
         .dsMinimumHitTarget()
     }
