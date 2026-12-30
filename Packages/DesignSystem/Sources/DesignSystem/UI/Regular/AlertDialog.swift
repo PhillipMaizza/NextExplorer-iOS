@@ -96,20 +96,8 @@ public struct AlertDialog<Accessory: View>: View {
 
     public var body: some View {
         VStack(spacing: .space8) {
-            icon.image
-                .resizable()
-                .scaledToFit()
-                .frame(width: .size24, height: .size24)
-                .foregroundStyle(isDestructive ? Color.negative : Color.accent)
-                .frame(width: .size56, height: .size56)
-                .background(
-                    isDestructive
-                        ? Color.negative.opacity(.opacityFaint)
-                        : Color.accent.opacity(.opacityTint)
-                )
-                .clipShape(RoundedRectangle(cornerRadius: .radiusMedium, style: .continuous))
+            EmptyGuideTile(icon: icon.image, size: .size56, tone: isDestructive ? .negative : .accent)
                 .padding(.bottom, .space4)
-                .accessibilityHidden(true)
             Text(title)
                 .type(.body2(.bold))
                 .fixedSize(horizontal: false, vertical: true)

@@ -12,6 +12,7 @@ struct ShareUserSearch: View {
     let selectedUserIDs: Set<User.ID>
     let usersPhase: DataPhase
     var visibleRows = ShareUserListMetrics.visibleRows
+    var shouldFocusSearch = false
     let onToggleUser: (User.ID) -> Void
 
     var body: some View {
@@ -28,6 +29,7 @@ struct ShareUserSearch: View {
                     users: users,
                     selectedUserIDs: selectedUserIDs,
                     visibleRows: visibleRows,
+                    shouldFocusSearch: shouldFocusSearch,
                     onToggleUser: onToggleUser
                 )
             #else

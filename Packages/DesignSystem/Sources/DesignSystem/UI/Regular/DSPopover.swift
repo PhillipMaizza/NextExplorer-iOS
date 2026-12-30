@@ -176,7 +176,7 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
                 }
                 .onAppear { openedWidth = width }
             }
-            .ignoresSafeArea()
+            .ignoresSafeArea(.container)
             .onEscape(perform: onDismiss)
             .accessibilityAction(.escape, onDismiss)
             .onDisappear {
@@ -225,11 +225,12 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
 
         func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
             guard let panel = subviews.first else { return }
-            let size = panel.sizeThatFits(.unspecified)
+            var size = panel.sizeThatFits(.unspecified)
             let below = anchor.maxY + gap
             let above = anchor.minY - gap - size.height
             let fitsBelow = below + size.height <= bounds.height - .space16
             let y = fitsBelow || above < .space16 ? below : above
+            size.height = min(size.height, max(bounds.height - .space16 - y, .zero))
             let x: CGFloat = switch alignment {
             case .leading: anchor.minX
             case .trailing: anchor.maxX - size.width

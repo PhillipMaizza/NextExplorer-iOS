@@ -14,30 +14,38 @@
         let users: [User]
         let selectedUserIDs: Set<User.ID>
         let visibleRows: CGFloat
+        var shouldFocusSearch = false
         let onToggleUser: (User.ID) -> Void
 
         @State private var query = ""
         @State private var rowHeight: CGFloat?
         @FocusState private var isSearchFocused: Bool
 
+        private var listHeight: CGFloat {
+            (rowHeight ?? Metrics.estimatedRowHeight) * min(visibleRows, CGFloat(users.count))
+        }
+
         var body: some View {
             let matches = users.matching(query)
             VStack(alignment: .leading, spacing: .space8) {
                 ShareUserSearchField(query: $query, isFocused: $isSearchFocused)
-                if matches.isEmpty {
-                    Text(L10n.EmptyState.noSearchMatches(query))
-                        .type(.body3(.regular), style: .secondary)
-                        .padding(.space8)
-                } else {
-                    ScrollView {
-                        VStack(spacing: .zero) {
-                            ForEach(matches) { row($0) }
+                Group {
+                    if matches.isEmpty {
+                        Text(L10n.EmptyState.noSearchMatches(query))
+                            .type(.body3(.regular), style: .secondary)
+                            .padding(.space8)
+                    } else {
+                        ScrollView {
+                            VStack(spacing: .zero) {
+                                ForEach(matches) { row($0) }
+                            }
                         }
+                        .scrollBounceBehavior(.basedOnSize)
                     }
-                    .frame(maxHeight: (rowHeight ?? Metrics.estimatedRowHeight) * visibleRows)
-                    .fixedSize(horizontal: false, vertical: true)
                 }
+                .frame(idealHeight: listHeight, maxHeight: listHeight, alignment: .top)
             }
+            .onAppear { isSearchFocused = shouldFocusSearch }
         }
 
         private func row(_ user: User) -> some View {
