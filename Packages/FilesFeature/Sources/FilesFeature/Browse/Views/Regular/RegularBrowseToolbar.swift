@@ -17,7 +17,7 @@
             PadSelectToolbar(
                 isSelecting: store.isSelecting,
                 isAllSelected: store.isAllSelected,
-                canSelect: store.canSelectItems && !isCrowded,
+                canSelect: store.canSelectItems && !(isCrowded && isGrid),
                 onToggle: toggleSelectMode,
                 onSelectAll: { store.send(store.isAllSelected ? .deselectAllButtonTapped : .selectAllButtonTapped) }
             )
@@ -26,7 +26,7 @@
                 PadViewModeToolbar(controls: PadGridControls(
                     isGrid: isGrid,
                     onToggle: { store.send(.preferenceToggled($0, $1)) },
-                    sort: isCrowded ? nil : sortMenu(isTitled: false)
+                    sort: isCrowded ? nil : sortMenu
                 ))
                 if isCrowded, hasFoldedActions {
                     PadToolbarSpacer()
@@ -57,7 +57,7 @@
             store.createAvailability.canCreateFolder || store.createAvailability.canCreateFile
         }
 
-        private func sortMenu(isTitled: Bool) -> some View {
+        private var sortMenu: some View {
             SortMenu(
                 options: SortOption.allCases,
                 directions: SortDirection.allCases,
@@ -66,24 +66,23 @@
                 optionTitle: { $0.title },
                 directionTitle: { $0.title },
                 onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-                onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-                isTitled: isTitled
+                onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) }
             )
         }
 
         private var hasFoldedActions: Bool {
-            store.canSelectItems || isGrid || store.canUploadHere || canCreate
+            isGrid || store.canUploadHere || canCreate
         }
 
         private var moreMenu: some View {
             Menu {
-                if store.canSelectItems {
-                    Button(action: toggleSelectMode) {
-                        Label { Text(L10n.Common.select) } icon: { IconKit.checkmark }
-                    }
-                }
                 if isGrid {
-                    sortMenu(isTitled: true)
+                    if store.canSelectItems {
+                        Button(action: toggleSelectMode) {
+                            Label { Text(L10n.Common.select) } icon: { IconKit.checkmark }
+                        }
+                    }
+                    sortMenu
                 }
                 if store.canUploadHere {
                     uploadMenu
