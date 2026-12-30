@@ -32,18 +32,9 @@ public struct FileInfoLoadingSheet: View {
             metadata: FileMetadata(known: item),
             errorMessage: nil,
             serverURL: serverURL,
-            isDateCreatedPending: true,
+            pendingRows: pendingRows,
             onDismiss: onDismiss
-        ) {
-            if !pendingRows.isEmpty {
-                DSFactCard {
-                    ForEach(pendingRows, id: \.self) { label in
-                        DSFactRow(label) { Text(label) }
-                    }
-                }
-                .skeletonPage()
-            }
-        }
+        ) { EmptyView() }
     }
 
     private var pendingRows: [String] {

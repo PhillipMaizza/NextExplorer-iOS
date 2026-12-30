@@ -27,7 +27,7 @@ public struct FileInfoSheet<Footer: View>: View {
     let errorMessage: String?
     var serverURL: URL?
     var onRetry: (() -> Void)?
-    var isDateCreatedPending = false
+    var pendingRows: [String]?
     let onDismiss: () -> Void
     @ViewBuilder var footer: () -> Footer
 
@@ -38,7 +38,7 @@ public struct FileInfoSheet<Footer: View>: View {
         errorMessage: String?,
         serverURL: URL? = nil,
         onRetry: (() -> Void)? = nil,
-        isDateCreatedPending: Bool = false,
+        pendingRows: [String]? = nil,
         onDismiss: @escaping () -> Void,
         @ViewBuilder footer: @escaping () -> Footer
     ) {
@@ -48,7 +48,7 @@ public struct FileInfoSheet<Footer: View>: View {
         self.errorMessage = errorMessage
         self.serverURL = serverURL
         self.onRetry = onRetry
-        self.isDateCreatedPending = isDateCreatedPending
+        self.pendingRows = pendingRows
         self.onDismiss = onDismiss
         self.footer = footer
     }
@@ -83,7 +83,7 @@ public struct FileInfoSheet<Footer: View>: View {
                 FileInfoDetails(
                     metadata: metadata,
                     usage: usage,
-                    isDateCreatedPending: isDateCreatedPending
+                    pendingRows: pendingRows
                 )
             }
             footer()
