@@ -128,8 +128,10 @@ struct BackgroundUploaderEventsTests {
         let staging = harness.root.appendingPathComponent(TestID.uuid().uuidString, isDirectory: true)
         try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
         try FileManager.default.setAttributes(
-            [.modificationDate: TestClock.reference
-                .addingTimeInterval(-BackgroundUploader.staleAge - Constants.staleMargin)],
+            [
+                .modificationDate: TestClock.reference
+                    .addingTimeInterval(-BackgroundUploader.staleAge - Constants.staleMargin),
+            ],
             ofItemAtPath: staging.path
         )
 

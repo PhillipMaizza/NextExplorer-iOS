@@ -189,8 +189,10 @@ struct VolumeAssignSheet: View {
         } catch {
             guard !Task.isCancelled else { return }
             store
-                .send(.volumeBrowsePhaseChanged(.failed((error as? FilesClientError)?.userMessage ?? L10n.UserDetail
-                        .directoryPickerFailed)))
+                .send(.volumeBrowsePhaseChanged(.failed(
+                    (error as? FilesClientError)?.userMessage ?? L10n.UserDetail
+                        .directoryPickerFailed
+                )))
         }
     }
 }

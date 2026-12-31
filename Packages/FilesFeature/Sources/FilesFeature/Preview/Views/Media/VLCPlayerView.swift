@@ -88,13 +88,15 @@ struct VLCPlayerView: View {
                     IconKit.warning
                         .iconFrame(.size44)
                         .foregroundStyle(.white)
-                    Text(stage.isBlockedByClientCertificate
-                        ? L10n.Media.clientCertificateUnsupported
-                        : L10n.Archive.openFailed)
-                        .type(.body2(.regular))
-                        .foregroundStyle(.white)
-                        .multilineTextAlignment(.center)
-                        .padding(.horizontal, .space24)
+                    Text(
+                        stage.isBlockedByClientCertificate
+                            ? L10n.Media.clientCertificateUnsupported
+                            : L10n.Archive.openFailed
+                    )
+                    .type(.body2(.regular))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, .space24)
                     if stage.isBlockedByClientCertificate, let onDownload = actions.download {
                         DSButton(L10n.Common.download, icon: IconKit.download, style: .primary, action: onDownload)
                             .fixedSize()

@@ -42,7 +42,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func addOwnPasswordOnAnUnreadableErrorBodyIsAServerError() async throws {
+        func addOwnPasswordOnAnUnreadableErrorBodyIsAServerError() async {
             stub(statusCode: 502, body: "<html>bad gateway</html>")
 
             await #expect(throws: FilesClientError.server(statusCode: 502)) {

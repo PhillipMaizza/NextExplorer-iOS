@@ -23,7 +23,7 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
     }
 
     @Test("me edge case: expired session surfaces as AuthClientError.sessionExpired")
-    func meSessionExpired() async throws {
+    func meSessionExpired() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(), response(statusCode: 401, url: url))
@@ -34,7 +34,7 @@ struct AuthClientSessionTests: AuthClientLiveHarness {
     }
 
     @Test("me edge case: 200 with a null user (server's alternate expired-session shape) still surfaces sessionExpired")
-    func meNullUserWith200IsSessionExpired() async throws {
+    func meNullUserWith200IsSessionExpired() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (AuthClientFixture.sessionUserNull.data(), response(statusCode: 200, url: url))

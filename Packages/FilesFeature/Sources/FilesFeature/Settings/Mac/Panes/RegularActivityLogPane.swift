@@ -134,8 +134,10 @@ struct RegularActivityLogHeaderButtons: View {
             HStack(spacing: .space8) {
                 Button(L10n.ActivityLog.clear, role: .destructive) { store.send(.clearTapped) }
                     .buttonStyle(.regularDS(.secondary))
-                    .disabled(store.clearPhase.isRunning || store.events.isEmpty && store
-                        .submittedFilter == ActivityFilter())
+                    .disabled(
+                        store.clearPhase.isRunning || store.events.isEmpty && store
+                            .submittedFilter == ActivityFilter()
+                    )
                 RegularPaneSaveButton(
                     title: L10n.ActivityLog.saveButton,
                     isSaving: store.isSavingSettings,

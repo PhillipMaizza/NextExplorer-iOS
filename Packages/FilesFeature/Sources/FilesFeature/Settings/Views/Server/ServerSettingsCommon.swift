@@ -108,8 +108,10 @@ struct RefusedTag: View {
             .type(.caption(.semibold), style: .error)
             .padding(.horizontal, ServerSettingsMetrics.tagHorizontalPadding)
             .padding(.vertical, ServerSettingsMetrics.tagVerticalPadding)
-            .background(RoundedRectangle(cornerRadius: .radiusXSmall)
-                .fill(Color.negative.opacity(ServerSettingsMetrics.tagFillOpacity)))
+            .background(
+                RoundedRectangle(cornerRadius: .radiusXSmall)
+                    .fill(Color.negative.opacity(ServerSettingsMetrics.tagFillOpacity))
+            )
             .fixedSize()
             .accessibilityLabel(L10n.ActivityLog.refusedSuffix)
     }

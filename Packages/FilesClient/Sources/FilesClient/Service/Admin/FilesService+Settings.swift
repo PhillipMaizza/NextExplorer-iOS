@@ -142,8 +142,10 @@ extension FilesService {
         var body = Data()
         body.append(Data("--\(boundary)\r\n".utf8))
         body
-            .append(Data("Content-Disposition: form-data; name=\"\(MultipartField.logo)\"; filename=\"logo.jpg\"\r\n"
-                    .utf8))
+            .append(Data(
+                "Content-Disposition: form-data; name=\"\(MultipartField.logo)\"; filename=\"logo.jpg\"\r\n"
+                    .utf8
+            ))
         body.append(Data("Content-Type: \(MIMEType.jpeg)\r\n\r\n".utf8))
         body.append(jpegData)
         body.append(Data("\r\n--\(boundary)--\r\n".utf8))

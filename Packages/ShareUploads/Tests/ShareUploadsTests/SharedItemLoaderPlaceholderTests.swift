@@ -27,7 +27,7 @@ extension SharedItemLoaderStagingTests {
     }
 
     @Test("A failed download request stops the read and the error is passed on")
-    func downloadFailure() throws {
+    func downloadFailure() {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("x-\(TestID.uuid().uuidString)")
         let access = FileAccess(
             ubiquityStatus: { _ in .notDownloaded },

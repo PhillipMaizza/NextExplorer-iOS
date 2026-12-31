@@ -149,10 +149,11 @@ struct RegularUserDetailForm: View {
                     Text(user.hasLocalPassword ? L10n.UserDetail.passwordHasLocal : L10n.UserDetail.passwordSSOOnly)
                         .fixedSize(horizontal: false, vertical: true)
                 } control: {
-                    Button(user.hasLocalPassword
-                        ? L10n.UserDetail.passwordReset
-                        : L10n.UserDetail.passwordSet)
-                    {
+                    Button(
+                        user.hasLocalPassword
+                            ? L10n.UserDetail.passwordReset
+                            : L10n.UserDetail.passwordSet
+                    ) {
                         store.send(.setPasswordTapped)
                     }
                     .buttonStyle(.regularDS(.secondary, size: .small))

@@ -87,7 +87,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func thumbnailURLMapsSessionExpiredOn401() async throws {
+        func thumbnailURLMapsSessionExpiredOn401() async {
             stub(statusCode: 401, body: Data())
             await #expect(throws: FilesClientError.sessionExpired) {
                 _ = try await makeClient().thumbnailURL(serverURL, Constants.vacationPhoto)
@@ -167,7 +167,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func previewFileMapsForbiddenToAServerError() async throws {
+        func previewFileMapsForbiddenToAServerError() async {
             stub(statusCode: 403, body: Data())
             let item = uniquePreviewItem(name: "secret.txt")
             await #expect(throws: FilesClientError.forbidden(message: nil)) {

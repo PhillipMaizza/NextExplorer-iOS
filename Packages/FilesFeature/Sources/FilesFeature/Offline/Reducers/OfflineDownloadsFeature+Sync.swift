@@ -86,10 +86,12 @@ extension OfflineDownloadsFeature {
             if Task.isCancelled {
                 return
             }
-            await send(walk
-                .hasForbiddenFolders && shouldAnnounceWhenNothingPending
-                ? .failed(OfflineDownloadsFeature.forbiddenMessage)
-                : .completed)
+            await send(
+                walk
+                    .hasForbiddenFolders && shouldAnnounceWhenNothingPending
+                    ? .failed(OfflineDownloadsFeature.forbiddenMessage)
+                    : .completed
+            )
         }
 
         private func download(_ pending: [FileItem], send: Send<Action>) async {
@@ -113,9 +115,11 @@ extension OfflineDownloadsFeature {
                     await send(.autoSyncFailed)
                 }
             } else if walk.hasForbiddenFolders {
-                await send(shouldAnnounceWhenNothingPending
-                    ? .failed(OfflineDownloadsFeature.forbiddenMessage)
-                    : .autoSyncFailed)
+                await send(
+                    shouldAnnounceWhenNothingPending
+                        ? .failed(OfflineDownloadsFeature.forbiddenMessage)
+                        : .autoSyncFailed
+                )
             } else if shouldAnnounceWhenNothingPending {
                 await send(.prepared(fileCount: 0))
                 await send(.completed)

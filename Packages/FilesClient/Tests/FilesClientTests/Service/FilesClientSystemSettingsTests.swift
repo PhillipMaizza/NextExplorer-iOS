@@ -65,11 +65,13 @@ extension FilesClientLiveTests {
             let url = try #require(StubURLProtocol.capturedRequest?.url)
             #expect(url.path == "/api/activity")
             let items =
-                Dictionary(uniqueKeysWithValues: (URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                Dictionary(
+                    uniqueKeysWithValues: (URLComponents(url: url, resolvingAgainstBaseURL: false)?
                         .queryItems ?? []).map { (
-                    $0.name,
-                    $0.value ?? ""
-                ) })
+                        $0.name,
+                        $0.value ?? ""
+                    ) }
+                )
             #expect(items["action"] == "file.delete")
             #expect(items["outcome"] == "refused")
             #expect(items["q"] == "a+b&c")
@@ -100,7 +102,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func clearSurfacesAFailure() async throws {
+        func clearSurfacesAFailure() async {
             stub(statusCode: 500, body: "")
 
             await #expect(throws: FilesClientError.self) {
@@ -151,7 +153,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func maintenanceSurfacesAFailure() async throws {
+        func maintenanceSurfacesAFailure() async {
             stub(statusCode: 500)
 
             await #expect(throws: FilesClientError.self) {

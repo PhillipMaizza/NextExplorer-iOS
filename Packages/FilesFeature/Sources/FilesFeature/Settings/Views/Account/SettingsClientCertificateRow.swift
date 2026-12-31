@@ -48,8 +48,10 @@ extension ClientCertificateFeature.Status {
 
 #Preview("Installed") {
     List {
-        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(subject: SampleName
-                .exampleIPhone))))
+        SettingsClientCertificateRow(store: .settingsPreview(status: .installed(.init(
+            subject: SampleName
+                .exampleIPhone
+        ))))
     }
 }
 

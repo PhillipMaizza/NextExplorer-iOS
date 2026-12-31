@@ -62,7 +62,7 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
     }
 
     @Test("regression: 429 from the login route surfaces as AuthClientError.rateLimited")
-    func loginRateLimited() async throws {
+    func loginRateLimited() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(), response(statusCode: 429, url: url))
@@ -74,7 +74,7 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
     }
 
     @Test("login edge case: 200 with no matching cookie throws sessionCookieMissing")
-    func loginMissingCookie() async throws {
+    func loginMissingCookie() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             let body = try AuthClientFixture.sessionUserPhillipNoRoles.data()
@@ -87,7 +87,7 @@ struct AuthClientLoginTests: AuthClientLiveHarness {
     }
 
     @Test("login edge case: malformed body on 200 surfaces as AuthClientError.decoding")
-    func loginMalformedBody() async throws {
+    func loginMalformedBody() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))

@@ -74,7 +74,7 @@ struct ArchiveReaderTests {
     }
 
     @Test(arguments: ["7z", "tar", "", "rarr"])
-    func anUnsupportedFormatIsRefusedBeforeTheFileIsTouched(_ kind: String) throws {
+    func anUnsupportedFormatIsRefusedBeforeTheFileIsTouched(_ kind: String) {
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
 
         #expect(throws: ArchiveReaderError.unsupportedFormat) {
@@ -188,7 +188,7 @@ struct ArchiveReaderTests {
     }
 
     @Test
-    func anEmptyEntryIsAlwaysAllowed() throws {
+    func anEmptyEntryIsAlwaysAllowed() {
         let destination = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
 
         #expect(throws: Never.self) {

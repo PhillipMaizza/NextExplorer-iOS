@@ -58,9 +58,10 @@ import TestUtils
             }
 
             await store
-                .send(.previewHost(.presented(.deleteResponse(.success(BrowseFeature
-                        .DeleteResult(removedIDs: [TestPath.docsAText]))))))
-                {
+                .send(.previewHost(.presented(.deleteResponse(.success(
+                    BrowseFeature
+                        .DeleteResult(removedIDs: [TestPath.docsAText])
+                ))))) {
                     $0.previewHost = nil
                 }
             await store.receive(\.searchRetryTapped)

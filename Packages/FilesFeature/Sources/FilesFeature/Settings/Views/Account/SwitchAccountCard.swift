@@ -128,16 +128,18 @@ struct SwitchAccountCard: View {
             }
         }
         .accessibilityElement(children: .combine)
-        .accessibilityLabel(account.isActive
-            ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
-            : L10n.Common.pair(account.displayName, account.serverHost))
-            .accessibilityAddTraits(account.isActive ? [.isButton, .isSelected] : .isButton)
-            .accessibilityValue(account.adminBadgeValue)
-            .accessibilityActions {
-                if !account.isActive {
-                    Button(L10n.Settings.accountSignOut) { pick(.remove(account)) }
-                }
+        .accessibilityLabel(
+            account.isActive
+                ? L10n.Settings.accountActiveLabel(account.displayName, account.serverHost)
+                : L10n.Common.pair(account.displayName, account.serverHost)
+        )
+        .accessibilityAddTraits(account.isActive ? [.isButton, .isSelected] : .isButton)
+        .accessibilityValue(account.adminBadgeValue)
+        .accessibilityActions {
+            if !account.isActive {
+                Button(L10n.Settings.accountSignOut) { pick(.remove(account)) }
             }
+        }
     }
 }
 

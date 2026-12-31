@@ -110,10 +110,11 @@ extension UserManagementFeature {
 
         case .createUserTapped:
             state.createSheet = CreateUserState(
-                takenUsernames: Set(state.users.map { CredentialRules.usernameKey($0.username) }
-                    .filter { !$0.isEmpty }),
-                passwordEmails: Set(state.users.filter(\.hasLocalPassword)
-                    .compactMap { $0.email.map(CredentialRules.emailKey) })
+                takenUsernames: Set(state.users.map { CredentialRules.usernameKey($0.username) }).subtracting([""]),
+                passwordEmails: Set(
+                    state.users.filter(\.hasLocalPassword)
+                        .compactMap { $0.email.map(CredentialRules.emailKey) }
+                )
             )
             return .none
 

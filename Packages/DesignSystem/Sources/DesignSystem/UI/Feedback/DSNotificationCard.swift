@@ -122,9 +122,11 @@
                     }
                     if let actionTitle = message.actionTitle, message.action != nil {
                         Button(actionTitle, action: onAction)
-                            .buttonStyle(message.transfer == nil
-                                ? .regularDS(.primary, size: .small)
-                                : .regularDS(.outline, size: .small, tone: .accent))
+                            .buttonStyle(
+                                message.transfer == nil
+                                    ? .regularDS(.primary, size: .small)
+                                    : .regularDS(.outline, size: .small, tone: .accent)
+                            )
                     }
                 }
                 .padding(.top, .space16)

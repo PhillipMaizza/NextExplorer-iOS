@@ -7,7 +7,7 @@ import TestUtils
 @Suite("Client certificate storage and attribution", .serialized)
 struct ClientCertificateStorageTests {
     @Test("A wrong password and a junk file are told apart")
-    func importErrors() throws {
+    func importErrors() {
         let store = ClientIdentityStore(keychain: .inMemory())
         let origin = ClientCertificateOrigin(host: "localhost", port: 443)
 
@@ -247,7 +247,7 @@ struct ClientCertificateStorageTests {
     }
 
     @Test("A certificate whose record can't be saved is not left listed as installed")
-    func recordFailureLeavesNothingListed() throws {
+    func recordFailureLeavesNothingListed() {
         let backing = KeychainClient.inMemory()
         let origin = ClientCertificateOrigin(host: TestHost.example, port: 443)
         var failing = backing

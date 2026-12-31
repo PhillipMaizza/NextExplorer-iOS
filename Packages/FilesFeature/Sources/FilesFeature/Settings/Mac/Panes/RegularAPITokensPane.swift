@@ -136,8 +136,10 @@ private struct RegularAPITokenRow: View {
     private var detailLines: [String] {
         let usage = token.lastUsedAt == nil ? nil : token.usageLine
         #if os(macOS)
-            return [ServerSettingsMetrics
-                .joined([token.createdLine, usage, token.expiryLine(now: now)].compactMap(\.self))]
+            return [
+                ServerSettingsMetrics
+                    .joined([token.createdLine, usage, token.expiryLine(now: now)].compactMap(\.self)),
+            ]
         #else
             let dates = [token.createdLine, token.expiryLine(now: now)].compactMap(\.self)
             return [ServerSettingsMetrics.joined(dates), usage].compactMap(\.self)

@@ -44,7 +44,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func anOfflineDownloadFinishingAfterTheAccountChangedStoresNothing() async throws {
+        func anOfflineDownloadFinishingAfterTheAccountChangedStoresNothing() async {
             stub(statusCode: 200, body: Data("offline bytes".utf8))
             let startScope = "offline-scope-a-\(TestID.name())"
             let scope = LockIsolated(startScope)
@@ -117,7 +117,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func downloadRawFileMapsAccessDeniedToAServerError() async throws {
+        func downloadRawFileMapsAccessDeniedToAServerError() async {
             stub(statusCode: 403, body: Data())
             let item = FileItem(
                 name: "secret.docx",
@@ -160,7 +160,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func downloadItemMapsAServerErrorAndLeavesNoFileBehind() async throws {
+        func downloadItemMapsAServerErrorAndLeavesNoFileBehind() async {
             stub(statusCode: 500, body: Data())
             let item = FileItem(
                 name: TestFile.movie,

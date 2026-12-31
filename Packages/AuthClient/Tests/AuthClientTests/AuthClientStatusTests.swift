@@ -22,7 +22,7 @@ struct AuthClientStatusTests: AuthClientLiveHarness {
     }
 
     @Test("fetchStatus edge case: malformed body throws decoding error")
-    func fetchStatusMalformedBody() async throws {
+    func fetchStatusMalformedBody() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(TestFailure.notJSON.utf8), response(statusCode: 200, url: url))

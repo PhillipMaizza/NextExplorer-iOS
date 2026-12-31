@@ -32,7 +32,7 @@ struct OfflineStoreFailureTests {
     }
 
     @Test
-    func aFailedStoreLeavesNoSlotBehind() throws {
+    func aFailedStoreLeavesNoSlotBehind() {
         let scope = "\(Constants.scopePrefix)\(TestID.name())"
         let store = OfflineFileStore.liveValue
         defer { store.removeAccount(scope) }

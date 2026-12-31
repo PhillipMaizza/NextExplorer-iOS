@@ -51,8 +51,10 @@ struct TrashTableView: View {
                 }
                 .navigationDestination(isPresented: textBinding) { textPage }
         }
-        .instantPushOnMac(depth: [store.folder != nil, store.text.isPresented, store.folder?.text.isPresented == true]
-            .filter(\.self).count)
+        .instantPushOnMac(
+            depth: [store.folder != nil, store.text.isPresented, store.folder?.text.isPresented == true]
+                .filter(\.self).count
+        )
         .task { store.send(.task) }
         .modifier(TrashRestorePrompts(
             store: store.scope(state: \.restore, action: \.restore),

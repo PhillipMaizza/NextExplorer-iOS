@@ -85,9 +85,11 @@ struct InspectorSharingSection: View {
     private func subtitle(for share: Share) -> String {
         var parts = [share.accessChoice.title]
         if let expiresAt = share.expiresAt {
-            parts.append(expiresAt <= Date()
-                ? L10n.Shared.badgeExpired
-                : expiresAt.formatted(date: .abbreviated, time: .omitted))
+            parts.append(
+                expiresAt <= Date()
+                    ? L10n.Shared.badgeExpired
+                    : expiresAt.formatted(date: .abbreviated, time: .omitted)
+            )
         }
         return parts.joined(separator: " \u{00B7} ")
     }

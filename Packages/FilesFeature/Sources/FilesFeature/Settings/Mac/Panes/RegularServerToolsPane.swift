@@ -83,34 +83,40 @@ private extension ServerCapability.Status {
 
 #if os(macOS)
     #Preview("Server tools") {
-        RegularServerToolsPane(store: Store(initialState: {
-            var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.tools = [
-                ServerCapability(name: "ffmpeg", isAvailable: true, version: "7.1"),
-                ServerCapability(name: "ripgrep", isAvailable: false, installPackage: "ripgrep"),
-                ServerCapability(name: "rsync", isAvailable: false, isUsed: false),
-            ]
-            state.phase = .loaded
-            return state
-        }()) { ServerToolsFeature() })
-            .previewCanvas(.settingsPane)
+        RegularServerToolsPane(
+            store: Store(initialState: {
+                var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
+                state.tools = [
+                    ServerCapability(name: "ffmpeg", isAvailable: true, version: "7.1"),
+                    ServerCapability(name: "ripgrep", isAvailable: false, installPackage: "ripgrep"),
+                    ServerCapability(name: "rsync", isAvailable: false, isUsed: false),
+                ]
+                state.phase = .loaded
+                return state
+            }()) { ServerToolsFeature() }
+        )
+        .previewCanvas(.settingsPane)
     }
 
     #Preview("Server tools, loading") {
-        RegularServerToolsPane(store: Store(initialState: {
-            var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .loading
-            return state
-        }()) { ServerToolsFeature() })
-            .previewCanvas(.settingsPane)
+        RegularServerToolsPane(
+            store: Store(initialState: {
+                var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
+                state.phase = .loading
+                return state
+            }()) { ServerToolsFeature() }
+        )
+        .previewCanvas(.settingsPane)
     }
 
     #Preview("Server tools, failed") {
-        RegularServerToolsPane(store: Store(initialState: {
-            var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
-            state.phase = .failed(ServerSettingsPreview.errorMessage)
-            return state
-        }()) { ServerToolsFeature() })
-            .previewCanvas(.settingsPane)
+        RegularServerToolsPane(
+            store: Store(initialState: {
+                var state = ServerToolsFeature.State(serverURL: ServerSettingsPreview.serverURL)
+                state.phase = .failed(ServerSettingsPreview.errorMessage)
+                return state
+            }()) { ServerToolsFeature() }
+        )
+        .previewCanvas(.settingsPane)
     }
 #endif

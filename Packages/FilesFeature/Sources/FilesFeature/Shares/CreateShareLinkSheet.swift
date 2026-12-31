@@ -208,8 +208,10 @@ struct CreateShareLinkSheet: View {
                     Spacer(minLength: 0)
                 }
                 .padding(Constants.cardPadding)
-                .background(RoundedRectangle(cornerRadius: Constants.cardCornerRadius)
-                    .fill(Color.positive.opacity(.opacityFaint)))
+                .background(
+                    RoundedRectangle(cornerRadius: Constants.cardCornerRadius)
+                        .fill(Color.positive.opacity(.opacityFaint))
+                )
 
                 section(L10n.CreateShare.sectionShareLink) {
                     copyRow(value: (store.shareLink ?? created.shareUrl).absoluteString, field: .shareLink) {
@@ -219,10 +221,12 @@ struct CreateShareLinkSheet: View {
 
                 VStack(alignment: .leading, spacing: Constants.sectionSpacing) {
                     HStack(spacing: .space8) {
-                        Text(created.share.isDirectory
-                            ? L10n.CreateShare.directFolderLink
-                            : L10n.CreateShare.directFileLink)
-                            .type(.body2(.semibold), style: .primaryOnSurface)
+                        Text(
+                            created.share.isDirectory
+                                ? L10n.CreateShare.directFolderLink
+                                : L10n.CreateShare.directFileLink
+                        )
+                        .type(.body2(.semibold), style: .primaryOnSurface)
                         Spacer()
                         Picker(
                             L10n.CreateShare.directLinkMode,
@@ -316,8 +320,10 @@ struct CreateShareLinkSheet: View {
                     .foregroundStyle(.white)
                     .frame(width: Constants.copyIconSize, height: Constants.copyIconSize)
                     .frame(width: Constants.copyButtonWidth, height: Constants.fieldHeight)
-                    .background(RoundedRectangle(cornerRadius: .radiusControl)
-                        .fill(store.copied == field ? Color.positive : Color.accent))
+                    .background(
+                        RoundedRectangle(cornerRadius: .radiusControl)
+                            .fill(store.copied == field ? Color.positive : Color.accent)
+                    )
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(store.copied == field ? L10n.Common.copied : L10n.Common.copy)

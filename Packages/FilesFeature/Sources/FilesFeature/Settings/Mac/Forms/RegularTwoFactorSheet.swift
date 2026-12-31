@@ -194,8 +194,10 @@ struct RegularTwoFactorSheet: View {
             }
         }
         .padding(.space12)
-        .background(RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
-            .fill(Color.backgroundPrimary))
+        .background(
+            RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
+                .fill(Color.backgroundPrimary)
+        )
     }
 
     private func passwordField(_ prompt: TwoFactorFeature.PasswordPrompt) -> some View {

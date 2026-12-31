@@ -26,7 +26,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("login edge case: a 200 with neither a user nor totpRequired is a decoding error, not invalid credentials")
-    func loginEmptyBodyIsNotInvalidCredentials() async throws {
+    func loginEmptyBodyIsNotInvalidCredentials() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (AuthClientFixture.commonEmptyObject.data(), response(statusCode: 200, url: url))
@@ -106,7 +106,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("loginTOTP error path: a 401 for a sign in no longer waiting is secondFactorExpired")
-    func loginTOTPExpired() async throws {
+    func loginTOTPExpired() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             let body = try AuthClientFixture.secondFactorErrorNotWaiting.data()
@@ -119,7 +119,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("loginTOTP edge case: a 401 with an unreadable body is secondFactorExpired, never invalidCode")
-    func loginTOTPUnreadableErrorBody() async throws {
+    func loginTOTPUnreadableErrorBody() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data("<html>proxy</html>".utf8), response(statusCode: 401, url: url))
@@ -131,7 +131,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("loginTOTP error path: 429 surfaces as rateLimited, which covers the account lockout")
-    func loginTOTPRateLimited() async throws {
+    func loginTOTPRateLimited() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(), response(statusCode: 429, url: url))
@@ -143,7 +143,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("loginTOTP error path: a 500 surfaces as server with its status code")
-    func loginTOTPServerError() async throws {
+    func loginTOTPServerError() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (Data(), response(statusCode: 500, url: url))
@@ -155,7 +155,7 @@ struct AuthClientSecondFactorTests: AuthClientLiveHarness {
     }
 
     @Test("loginTOTP edge case: a 200 without a user is a decoding error")
-    func loginTOTPNoUser() async throws {
+    func loginTOTPNoUser() async {
         let client = makeClient(cookieStorage: makeCookieStorage()) { request in
             let url = try #require(request.url)
             return try (AuthClientFixture.commonEmptyObject.data(), response(statusCode: 200, url: url))

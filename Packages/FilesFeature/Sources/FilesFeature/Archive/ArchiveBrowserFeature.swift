@@ -275,10 +275,12 @@ public struct ArchiveBrowserFeature {
             return failure
         }
         if let readerError = error as? ArchiveReaderError {
-            return Failure(message: readerError == .entryTooLarge
-                ? L10n.Archive.entryTooLarge
-                : L10n.Archive
-                    .unreadable)
+            return Failure(
+                message: readerError == .entryTooLarge
+                    ? L10n.Archive.entryTooLarge
+                    : L10n.Archive
+                        .unreadable
+            )
         }
         guard let filesError = error as? FilesClientError else {
             return Failure(message: L10n.Archive.openArchiveFailed)

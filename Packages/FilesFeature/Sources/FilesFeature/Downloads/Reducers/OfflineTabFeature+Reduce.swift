@@ -16,9 +16,8 @@ extension OfflineTabFeature {
                 state.downloads = try IdentifiedArrayOf.firstWins(localDownloadStore.list(state.downloadScope))
                 state.phase = .loaded
             } catch {
-                state
-                    .phase = .failed(((error as? FilesClientError) ?? .network(String(describing: error)))
-                        .userMessage)
+                let failure = (error as? FilesClientError) ?? .network(String(describing: error))
+                state.phase = .failed(failure.userMessage)
             }
             return .none
 
@@ -349,8 +348,10 @@ extension OfflineTabFeature {
             return .merge(state.path.ids.map { .send(.path(.element(id: $0, action: .refreshButtonTapped))) })
 
         case .offlineAvailabilityChanged:
-            return .merge(state.path.ids
-                .map { .send(.path(.element(id: $0, action: .computeOfflineAvailability))) })
+            return .merge(
+                state.path.ids
+                    .map { .send(.path(.element(id: $0, action: .computeOfflineAvailability))) }
+            )
 
         case .path, .delegate:
             return .none

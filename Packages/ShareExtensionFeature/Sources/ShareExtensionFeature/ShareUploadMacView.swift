@@ -176,8 +176,10 @@
                 }
             }
             .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusMedium))
-            .overlay(RoundedRectangle(cornerRadius: .radiusMedium)
-                .strokeBorder(Color.borderPrimary.opacity(Metrics.borderOpacity)))
+            .overlay(
+                RoundedRectangle(cornerRadius: .radiusMedium)
+                    .strokeBorder(Color.borderPrimary.opacity(Metrics.borderOpacity))
+            )
         }
     }
 

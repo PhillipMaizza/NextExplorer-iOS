@@ -76,15 +76,17 @@ public struct MonthCalendar: View {
         } label: {
             Text(day.formatted(.dateTime.day()))
                 .type(.body3(isSelected ? .bold : .regular))
-                .foregroundStyle(isSelected
-                    ? Color.onAccent
-                    : isInMonth && isAllowed ? Color.primaryDS : Color.tertiaryDS)
-                    .frame(maxWidth: .infinity, minHeight: .size32)
-                    .background(
-                        RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
-                            .fill(isSelected ? Color.accent : Color.clear)
-                    )
-                    .contentShape(Rectangle())
+                .foregroundStyle(
+                    isSelected
+                        ? Color.onAccent
+                        : isInMonth && isAllowed ? Color.primaryDS : Color.tertiaryDS
+                )
+                .frame(maxWidth: .infinity, minHeight: .size32)
+                .background(
+                    RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
+                        .fill(isSelected ? Color.accent : Color.clear)
+                )
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .disabled(!isAllowed)

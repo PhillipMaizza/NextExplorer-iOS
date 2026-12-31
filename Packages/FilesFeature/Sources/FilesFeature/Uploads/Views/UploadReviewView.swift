@@ -133,11 +133,13 @@ struct UploadReviewView: View {
                     Text(L10n.Uploads.reviewSectionPath)
                         .type(.body2(.regular), style: .primaryOnSurface)
                     Spacer()
-                    Text(store.hasDestination
-                        ? (store.destination as NSString).lastPathComponent
-                        : L10n.Uploads.reviewChooseFolder)
-                        .type(.body2(.regular), style: .secondary)
-                        .lineLimit(1)
+                    Text(
+                        store.hasDestination
+                            ? (store.destination as NSString).lastPathComponent
+                            : L10n.Uploads.reviewChooseFolder
+                    )
+                    .type(.body2(.regular), style: .secondary)
+                    .lineLimit(1)
                     IconKit.chevronRight
                         .resizable().scaledToFit()
                         .foregroundStyle(Color.secondaryDS)

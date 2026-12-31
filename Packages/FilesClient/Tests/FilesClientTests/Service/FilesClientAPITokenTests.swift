@@ -161,7 +161,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func theRoutesAreRateLimited() async throws {
+        func theRoutesAreRateLimited() async {
             stub(statusCode: 429)
 
             await #expect(throws: FilesClientError.rateLimited) {

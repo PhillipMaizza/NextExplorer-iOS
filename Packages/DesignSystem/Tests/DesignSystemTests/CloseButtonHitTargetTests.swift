@@ -13,8 +13,10 @@ import Testing
         /// Lays the view out in a window and reads whether `dsMinimumHitTarget` is in its body.
         private func appliesHitTarget(_ view: some View) -> Bool {
             let box = AppliedBox()
-            let host = UIHostingController(rootView: view
-                .onPreferenceChange(DSHitTargetAppliedKey.self) { box.isApplied = $0 })
+            let host = UIHostingController(
+                rootView: view
+                    .onPreferenceChange(DSHitTargetAppliedKey.self) { box.isApplied = $0 }
+            )
             let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 200))
             window.rootViewController = host
             window.makeKeyAndVisible()

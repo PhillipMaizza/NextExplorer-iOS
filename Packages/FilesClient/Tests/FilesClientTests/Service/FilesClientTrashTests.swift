@@ -173,7 +173,7 @@ extension FilesClientLiveTests {
         }
 
         @Test
-        func anExpiredSessionIsReported() async throws {
+        func anExpiredSessionIsReported() async {
             prepareEmpty(statusCode: 401)
 
             await #expect(throws: FilesClientError.sessionExpired) {

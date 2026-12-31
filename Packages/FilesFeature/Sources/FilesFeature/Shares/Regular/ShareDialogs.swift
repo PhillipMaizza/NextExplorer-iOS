@@ -82,10 +82,11 @@ struct CreateShareLinkDialog: View {
                 ShareAudienceRow(target: created.share.sharingType, recipients: recipients)
             }
             if !created.share.directLinkChoices.isEmpty {
-                DialogField(created.share.isDirectory
-                    ? L10n.CreateShare.directFolderLink
-                    : L10n.CreateShare.directFileLink)
-                {
+                DialogField(
+                    created.share.isDirectory
+                        ? L10n.CreateShare.directFolderLink
+                        : L10n.CreateShare.directFileLink
+                ) {
                     ShareDirectLinkRow(
                         share: created.share,
                         link: directLink,

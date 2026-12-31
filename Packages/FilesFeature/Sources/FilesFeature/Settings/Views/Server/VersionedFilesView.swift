@@ -128,9 +128,11 @@ struct VersionedFilesView: View {
                     Spacer(minLength: ServerSettingsMetrics.rowSpacing)
                     IconKit.chevronDown
                         .foregroundStyle(Color.secondaryDS)
-                        .rotationEffect(.degrees(store.expanded.contains(file.id)
+                        .rotationEffect(.degrees(
+                            store.expanded.contains(file.id)
                                 ? Constants.expandedChevronDegrees
-                                : 0))
+                                : 0
+                        ))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())

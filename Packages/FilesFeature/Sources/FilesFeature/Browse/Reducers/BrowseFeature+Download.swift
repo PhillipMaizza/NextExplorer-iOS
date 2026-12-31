@@ -87,8 +87,10 @@ extension BrowseFeature {
             let saveLocationPicker = saveLocationPicker
             return .run { send in
                 guard let folder = await saveLocationPicker.chooseFolder() else { return }
-                await send(.delegate(.saveRequested(targets
-                        .map { DownloadSaveRequest(item: $0, target: .into(folder)) })))
+                await send(.delegate(.saveRequested(
+                    targets
+                        .map { DownloadSaveRequest(item: $0, target: .into(folder)) }
+                )))
             }
         }
     }

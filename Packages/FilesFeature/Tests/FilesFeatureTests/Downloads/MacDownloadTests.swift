@@ -225,7 +225,7 @@ import TestUtils
 
             await #expect(throws: (any Error).self) {
                 try await MacDownloadSaving.save(
-                    DownloadSaveRequest(item: folder, target: .replacing(target)), serverURL: self.serverURL,
+                    DownloadSaveRequest(item: folder, target: .replacing(target)), serverURL: serverURL,
                     filesClient: client
                 ) { _ in }
             }
