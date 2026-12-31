@@ -2,6 +2,13 @@ import CoreModels
 import Localization
 import XCTest
 
+extension XCUIApplication {
+    var hittableSearchField: XCUIElement {
+        let fields = textFields.matching(identifier: AccessibilityIdentifiers.Search.field)
+        return fields.allElementsBoundByIndex.first { $0.isHittable } ?? fields.firstMatch
+    }
+}
+
 @MainActor
 struct BrowseScreen {
     let app: XCUIApplication

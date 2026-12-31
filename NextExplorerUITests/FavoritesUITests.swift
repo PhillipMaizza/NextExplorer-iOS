@@ -32,5 +32,22 @@
             favorites.removeAction.tap()
             XCTAssertTrue(favorites.item(label).waitToVanish(), "A removed favorite leaves the list")
         }
+
+        func testSearchKeepsTheCursorWhileResultsComeIn() {
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let browse = BrowseScreen(app: app)
+            let favorites = FavoritesScreen(app: app)
+            selectTab(TabBar(app: app).favorites, until: favorites.item(Fixture.folder))
+            browse.revealSearchField()
+            let field = app.hittableSearchField
+            XCTAssertTrue(field.waitToAppear())
+            field.tap()
+
+            let query = Fixture.searchQuery
+            field.typeText(String(query.prefix(2)))
+            XCTAssertTrue(favorites.item(Fixture.searchHit).waitToAppear())
+            app.typeText(String(query.dropFirst(2)))
+            XCTAssertEqual(field.value as? String, query, "The field keeps the cursor when the results appear")
+        }
     }
 #endif

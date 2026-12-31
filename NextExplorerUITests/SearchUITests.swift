@@ -6,11 +6,6 @@
     /// Critical path: searching the current scope. Results come from the mocked search endpoint,
     /// which returns stable hits for any non empty query.
     final class SearchUITests: UITestCase {
-        private func visibleSearchField(_ app: XCUIApplication) -> XCUIElement {
-            let fields = app.textFields.matching(identifier: AccessibilityIdentifiers.Search.field)
-            return fields.allElementsBoundByIndex.first { $0.isHittable } ?? fields.firstMatch
-        }
-
         func testRootSearchNarrowsByKindAndClearsBackToTheListing() {
             let app = launchApp(auth: .loggedIn, scenario: .normal)
             let browse = BrowseScreen(app: app)
@@ -52,7 +47,7 @@
             openMenu({ browse.item(Fixture.folder).tap() }, until: browse.folderNavigationBar(Fixture.folder))
 
             browse.revealSearchField()
-            let field = visibleSearchField(app)
+            let field = app.hittableSearchField
             XCTAssertTrue(field.waitToAppear())
             field.clearAndType(Fixture.searchQuery)
             XCTAssertTrue(browse.item(Fixture.searchHit).waitToAppear())
