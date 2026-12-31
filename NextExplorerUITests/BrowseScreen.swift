@@ -248,16 +248,8 @@ struct BrowseScreen {
         app.labeledButton(L10n.Sort.name)
     }
 
-    var sortSheetTitle: XCUIElement {
-        app.staticTexts[L10n.Sort.sheetTitle]
-    }
-
     var sortDescendingOption: XCUIElement {
         app.buttons.containing(L10n.Sort.descending)
-    }
-
-    var sortSheetClose: XCUIElement {
-        app.labeledButton(L10n.Common.close)
     }
 
     var syncCompletedToast: XCUIElement {

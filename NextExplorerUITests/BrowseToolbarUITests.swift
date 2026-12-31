@@ -5,8 +5,7 @@
     /// Critical path: the Browse toolbar's list/grid view toggle, sort, and pull to refresh. Driven
     /// against the mocked files client.
     ///
-    /// Sort resolves through a custom `SortSheet` (tappable radio rows), not a system PopUpButton, so
-    /// it is matchable by label. Pull to refresh uses a slow coordinate drag rather than `swipeDown`,
+    /// Pull to refresh uses a slow coordinate drag rather than `swipeDown`,
     /// which reliably crosses the refresh threshold, and asserts on the "Sync completed" toast the
     /// refresh raises rather than on the gesture itself.
     final class BrowseToolbarUITests: UITestCase {
@@ -29,11 +28,9 @@
                 browse.nameColumnHeader.tap()
             } else {
                 openMenu({ browse.moreMenu.tap() }, until: browse.sortMenuItem)
-                browse.sortMenuItem.tap()
-                XCTAssertTrue(browse.sortSheetTitle.waitToAppear(), "Sort sheet should open")
+                openMenu({ browse.sortMenuItem.tap() }, until: browse.sortDescendingOption)
                 browse.sortDescendingOption.tap()
-                browse.sortSheetClose.tap()
-                XCTAssertTrue(browse.sortSheetTitle.waitToVanish(), "Sort sheet should close")
+                XCTAssertTrue(browse.sortDescendingOption.waitToVanish(), "Picking an order closes the menu")
             }
 
             XCTAssertTrue(photos.waitToAppear())
@@ -60,6 +57,21 @@
                 browse.syncCompletedToast.appears(within: UITestTimeout.short),
                 "iOS no longer raises a sync toast"
             )
+        }
+
+        func testTheSortMenuStartsWithTheDefaultSortFromSettings() throws {
+            try XCTSkipIf(UITestDevice.isPad, "The iPad list sorts from its headers")
+            let app = launchApp(arguments: ["-defaultSortOption", "name", "-defaultSortDirection", "descending"])
+            let browse = BrowseScreen(app: app)
+            XCTAssertTrue(browse.row(Fixture.folderAlt).waitToAppear())
+            XCTAssertTrue(
+                precedesInReadingOrder(browse.row(Fixture.folderAlt), browse.row(Fixture.folder)),
+                "A folder nobody sorted follows the default"
+            )
+
+            openMenu({ browse.moreMenu.tap() }, until: browse.sortMenuItem)
+            openMenu({ browse.sortMenuItem.tap() }, until: browse.sortDescendingOption)
+            XCTAssertTrue(browse.sortDescendingOption.isSelected, "The menu marks the default")
         }
 
         func testAnUnknownSavedViewModeHighlightsTheListButton() throws {
