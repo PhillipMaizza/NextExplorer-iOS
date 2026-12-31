@@ -128,7 +128,6 @@ import CoreModels
             await receiveStart(store, id: 0)
             await store.receive(\.downloadResponse) {
                 $0.jobs[id: UUID(0)]?.status = .completed
-                $0.jobs[id: UUID(0)]?.savedURL = staged(SampleName.reportPDF)
             }
             await store.receive(.delegate(.itemSaved))
             var summary = Summary(savedCount: 1, failedCount: 0)
@@ -154,7 +153,6 @@ import CoreModels
             await receiveStart(store, id: 1)
             await store.receive(\.downloadResponse) {
                 $0.jobs[id: UUID(1)]?.status = .completed
-                $0.jobs[id: UUID(1)]?.savedURL = staged(SampleName.notesText)
             }
             await store.receive(.delegate(.itemSaved))
             var summary = Summary(savedCount: 2, failedCount: 0)
@@ -207,6 +205,49 @@ import CoreModels
 
             await store.send(.enqueue([folder]))
             #expect(store.state.jobs.isEmpty)
+        }
+
+        private func stateWithAFinishedAndARunningDocument() -> DownloadQueueFeature.State {
+            var finished = Job(id: UUID(0), item: file(SampleName.reportPDF), status: .completed)
+            finished.savedURL = staged(SampleName.reportPDF)
+            var state = DownloadQueueFeature.State(serverURL: serverURL)
+            state.jobs = [finished, Job(id: UUID(1), item: file(SampleName.notesText), status: .running)]
+            return state
+        }
+
+        @Test
+        func aRetriedDocumentDoesNotOfferTheOneAlreadyHandedOver() async {
+            let store = makeStore(state: stateWithAFinishedAndARunningDocument())
+
+            await store.send(.downloadResponse(id: UUID(1), .failure(.timedOut))) {
+                $0.jobs[id: UUID(0)]?.savedURL = nil
+                $0.jobs[id: UUID(1)]?.status = .failed(FilesClientError.timedOut.userMessage)
+            }
+            var first = Summary(savedCount: 1, failedCount: 1)
+            first.exportURLs = [staged(SampleName.reportPDF)]
+            await store.receive(.delegate(.queueFinished(first)))
+
+            await store.send(.retryButtonTapped(id: UUID(1))) { $0.jobs[id: UUID(1)]?.status = .queued }
+            await receiveStart(store, id: 1)
+            await store.receive(\.downloadResponse) { $0.jobs[id: UUID(1)]?.status = .completed }
+            await store.receive(.delegate(.itemSaved))
+            var second = Summary(savedCount: 2, failedCount: 0)
+            second.exportURLs = [staged(SampleName.notesText)]
+            await store.receive(.delegate(.queueFinished(second)))
+        }
+
+        @Test
+        func cancellingTheRestKeepsTheDocumentBeingHandedOver() async {
+            let discarded = LockIsolated<[URL]>([])
+            let store = makeStore(state: stateWithAFinishedAndARunningDocument(), discarded: discarded)
+
+            await store.send(.cancelAllButtonTapped) { $0.jobs = [] }
+            var summary = Summary(savedCount: 1, failedCount: 0)
+            summary.exportURLs = [staged(SampleName.reportPDF)]
+            await store.receive(.delegate(.queueFinished(summary)))
+            await store.receive(\.delegate.queueEmptied)
+
+            #expect(discarded.value.isEmpty)
         }
 
         @Test
