@@ -76,10 +76,11 @@
             #expect(empty.isGetInfoEnabled && empty.isCopyPathEnabled)
         }
 
-        @Test("A sheet in front keeps Undo and Redo on for its text field")
-        func sheetKeepsUndoRedo() {
-            let menu = state(actions(undo: false, redo: false), isSheetInFront: true)
+        @Test("A sheet in front keeps Undo, Redo, Cut and Paste on for its text field")
+        func sheetKeepsTextEditing() {
+            let menu = state(actions(cut: false, undo: false, redo: false, canPaste: false), isSheetInFront: true)
             #expect(menu.isUndoEnabled && menu.isRedoEnabled)
+            #expect(menu.isCutEnabled && menu.isPasteEnabled)
         }
 
         @Test("New Folder and New File follow the screen's create rights", arguments: [
