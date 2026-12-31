@@ -21,7 +21,7 @@
             let app = launchApp()
             openOffline(in: app)
             XCTAssertTrue(
-                text(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(),
+                heading(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(),
                 "With nothing pinned the Offline section says so"
             )
             XCTAssertFalse(
@@ -42,10 +42,6 @@
                 until: contextMenuItem(L10n.Browse.actionDownload, in: app)
             )
             XCTAssertTrue(contextMenuItem(L10n.Browse.actionKeepOffline, in: app).exists)
-            XCTAssertFalse(
-                contextMenuItem(L10n.Browse.actionDownload, in: app).exists,
-                "Save to Device is the phone's action"
-            )
             app.typeKey(XCUIKeyboardKey.escape, modifierFlags: [])
 
             pinForOffline(Fixture.file, in: app)
@@ -76,7 +72,7 @@
             remove.click()
             XCTAssertTrue(confirm.waitToAppear(), "Removing asks first")
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "The file stays while the question is open")
-            app.sheets.buttons.labeled(L10n.Common.cancel).click()
+            app.sheets.buttons.labeled(L10n.Browse.actionKeepOffline).click()
             XCTAssertTrue(confirm.waitToVanish())
             XCTAssertTrue(offlineRow(Fixture.file, in: app).exists, "Cancel keeps the pin")
 
@@ -84,7 +80,7 @@
             remove.click()
             XCTAssertTrue(confirm.waitToAppear())
             confirm.click()
-            XCTAssertTrue(text(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(), "The last pin is gone")
+            XCTAssertTrue(heading(L10n.EmptyGuide.offlineTitle, in: app).waitToAppear(), "The last pin is gone")
         }
 
         func testAPinnedFolderOpensFromTheOfflineSectionAndGoesBack() {

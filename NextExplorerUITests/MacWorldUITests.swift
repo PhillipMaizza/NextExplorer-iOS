@@ -55,7 +55,7 @@
 
         func testAnEmptyBrowseAreaSaysSo() {
             let app = launchApp(empty: [.browse])
-            XCTAssertTrue(text(L10n.EmptyGuide.browseRootNoVolumesTitle, in: app).waitToAppear())
+            XCTAssertTrue(heading(L10n.EmptyGuide.browseRootNoVolumesTitle, in: app).waitToAppear())
         }
 
         func testABrowseAreaThatFailsSaysSo() {

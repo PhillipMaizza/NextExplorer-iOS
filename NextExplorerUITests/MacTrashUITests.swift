@@ -38,7 +38,7 @@
             app.labeledButton(L10n.Trash.emptyTrash).click()
             XCTAssertTrue(confirm.waitToAppear(), "Empty Trash asks first")
             confirm.click()
-            XCTAssertTrue(text(L10n.EmptyGuide.trashTitle, in: app).waitToAppear(), "An emptied trash says so")
+            XCTAssertTrue(heading(L10n.EmptyGuide.trashTitle, in: app).waitToAppear(), "An emptied trash says so")
         }
     }
 #endif

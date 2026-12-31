@@ -26,7 +26,7 @@
             XCTAssertTrue(waitUntil(flipped, on: toggle), "Clicking should flip the toggle")
 
             app.windows.descendants(matching: .any).titled(L10n.Settings.rowAppearance).click()
-            let languages = app.scrollViews[AccessibilityIdentifiers.Settings.languagePicker]
+            let languages = app.descendants(matching: .any)[AccessibilityIdentifiers.Settings.languagePicker].firstMatch
             XCTAssertTrue(languages.waitToAppear())
             let german = languages.buttons[LocalizationOverride.displayName(for: Constants.otherLanguage)]
             XCTAssertTrue(german.waitToAppear())

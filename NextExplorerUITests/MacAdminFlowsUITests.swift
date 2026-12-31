@@ -28,7 +28,7 @@
             code.click()
             code.typeText(Fixture.validCode)
             XCTAssertTrue(
-                text(L10n.TwoFactor.recoveryTitle, in: app).waitToAppear(),
+                app.staticTexts.showingPart(L10n.TwoFactor.recoveryTitle).waitToAppear(),
                 "The right code shows recovery codes"
             )
             app.labeledButton(L10n.TwoFactor.recoveryDoneButton).click()
