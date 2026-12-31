@@ -286,7 +286,7 @@ struct OfflineSelectionScreen {
     }
 
     var downloadButton: XCUIElement {
-        app.buttons[L10n.Offline.selectionDownload].firstMatch
+        app.buttons[UITestDevice.isPad ? L10n.Browse.actionKeepOffline : L10n.Offline.selectionDownload].firstMatch
     }
 
     var closeButton: XCUIElement {

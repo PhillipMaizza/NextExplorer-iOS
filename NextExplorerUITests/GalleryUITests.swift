@@ -29,6 +29,7 @@
                 L10n.PreviewToolbar.saveVideo,
                 L10n.Browse.actionDownload,
             ]
+            static let padToolbarActions = saveTitles + [L10n.PreviewToolbar.share, L10n.Browse.actionGetInfo]
         }
 
         func testSwipesThroughEveryKindOfFile() {
@@ -148,8 +149,7 @@
                     swipeToPage(name, in: app)
                 }
                 let save = saveTitle(for: name)
-                openMenu({ title(name, in: app).tap() }, until: app.labeledButton(L10n.PreviewToolbar.rename))
-                for label in [
+                let actions = [
                     save,
                     L10n.Browse.actionGetInfo,
                     L10n.PreviewToolbar.rename,
@@ -159,7 +159,12 @@
                     L10n.PreviewToolbar.share,
                     L10n.Browse.actionKeepOffline,
                     L10n.PreviewToolbar.delete,
-                ] {
+                ]
+                for label in actions.filter(isInToolbar) {
+                    XCTAssertTrue(app.labeledButton(label).isHittable, "\(name)'s toolbar offers \(label)")
+                }
+                openActions(of: name, in: app, until: app.labeledButton(L10n.PreviewToolbar.rename))
+                for label in actions where !isInToolbar(label) {
                     XCTAssertTrue(
                         revealMenuItem(app.labeledButton(label), in: app),
                         "\(name)'s title menu offers \(label)"
@@ -190,20 +195,21 @@
             let browse = BrowseScreen(app: app)
             choose(L10n.Browse.actionKeepOffline, from: Fixture.document, in: app)
             // The mocked download finishes at once, so the menu offers the removal next time.
-            openMenu({ title(Fixture.document, in: app).tap() }, until: browse.removeFromOfflineAction)
+            openActions(of: Fixture.document, in: app, until: browse.removeFromOfflineAction)
             XCTAssertFalse(browse.availableOfflineAction.exists, "A pinned file no longer offers Available Offline")
             keepScreenshot(of: "offline on", in: app)
             browse.removeFromOfflineAction.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToAppear(), "Removing asks first")
             browse.removeOfflineConfirmButton.tap()
             XCTAssertTrue(browse.removeOfflineConfirmButton.waitToVanish())
-            openMenu({ title(Fixture.document, in: app).tap() }, until: browse.availableOfflineAction)
+            openActions(of: Fixture.document, in: app, until: browse.availableOfflineAction)
             XCTAssertFalse(browse.removeFromOfflineAction.exists, "A removed file offers Available Offline again")
             dismissMenu(showing: L10n.Browse.actionKeepOffline, in: app)
 
             choose(L10n.Browse.actionGetInfo, from: Fixture.document, in: app)
             XCTAssertTrue(
-                app.staticTexts[L10n.FileInfo.rowDateModified].waitToAppear(),
+                app.staticTexts[UITestDevice.isPad ? L10n.FileInfo.rowModified : L10n.FileInfo.rowDateModified]
+                    .waitToAppear(),
                 "Get Info shows the file's details over the gallery"
             )
             keepScreenshot(of: "get info", in: app)
@@ -283,8 +289,21 @@
     private extension GalleryUITests {
         func choose(_ action: String, from name: String, in app: XCUIApplication) {
             let item = app.labeledButton(action)
-            openMenu({ title(name, in: app).tap() }, until: item)
+            if !isInToolbar(action) {
+                openActions(of: name, in: app, until: item)
+            }
             item.tap()
+        }
+
+        func isInToolbar(_ action: String) -> Bool {
+            UITestDevice.isPad && Fixture.padToolbarActions.contains(action)
+        }
+
+        func openActions(of name: String, in app: XCUIApplication, until item: XCUIElement) {
+            let trigger = UITestDevice.isPad
+                ? app.navigationBars.buttons.labeled(L10n.Common.more)
+                : title(name, in: app)
+            openMenu({ trigger.tap() }, until: item)
         }
 
         func save(_ name: String, in app: XCUIApplication) {

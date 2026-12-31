@@ -12,6 +12,9 @@
         private static let selectAllTitle = "Select All"
         private static let copyTitle = "Copy"
         private static let pasteTitle = "Paste"
+        private static let selectAllKey = "a"
+        private static let copyKey = "c"
+        private static let pasteKey = "v"
 
         private func reachCodePage() -> (app: XCUIApplication, login: LoginScreen) {
             let app = launchApp(auth: .loggedOut)
@@ -31,25 +34,39 @@
             let (app, login) = reachCodePage()
             login.codeModeButton.tap()
             login.codeField.clearAndType("123 456")
-            login.codeField.press(forDuration: 1)
-            XCTAssertTrue(app.menuItems[Self.selectAllTitle].waitToAppear())
-            app.menuItems[Self.selectAllTitle].tap()
-            XCTAssertTrue(app.menuItems[Self.copyTitle].waitToAppear())
-            app.menuItems[Self.copyTitle].tap()
+            copyCode(from: login.codeField, in: app)
 
             login.codeModeButton.tap()
-            if UITestDevice.isPad {
-                login.codeField.doubleTap()
-            } else {
-                login.codeField.press(forDuration: 1)
-            }
-            XCTAssertTrue(app.menuItems[Self.pasteTitle].waitToAppear(), "The code field should offer Paste")
-            app.menuItems[Self.pasteTitle].tap()
+            pasteCode(into: login.codeField, in: app)
 
             XCTAssertTrue(
                 TabBar(app: app).browse.waitToAppear(),
                 "A pasted code with a space should fill the six boxes and sign in"
             )
+        }
+
+        private func copyCode(from field: XCUIElement, in app: XCUIApplication) {
+            guard !UITestDevice.isPad else {
+                field.typeKey(Self.selectAllKey, modifierFlags: .command)
+                field.typeKey(Self.copyKey, modifierFlags: .command)
+                return
+            }
+            field.press(forDuration: 1)
+            XCTAssertTrue(app.menuItems[Self.selectAllTitle].waitToAppear())
+            app.menuItems[Self.selectAllTitle].tap()
+            XCTAssertTrue(app.menuItems[Self.copyTitle].waitToAppear())
+            app.menuItems[Self.copyTitle].tap()
+        }
+
+        private func pasteCode(into field: XCUIElement, in app: XCUIApplication) {
+            guard !UITestDevice.isPad else {
+                field.tap()
+                field.typeKey(Self.pasteKey, modifierFlags: .command)
+                return
+            }
+            field.press(forDuration: 1)
+            XCTAssertTrue(app.menuItems[Self.pasteTitle].waitToAppear(), "The code field should offer Paste")
+            app.menuItems[Self.pasteTitle].tap()
         }
 
         func testBackReturnsToPasswordAndAWrongCodeClearsTheBoxes() {
