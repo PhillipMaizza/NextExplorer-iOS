@@ -24,6 +24,16 @@ struct BrowseFolderFilterTests {
         #expect(state([report, folder, photo]).availableFolderCategories == [.folder, .image, .document])
     }
 
+    @Test("The counts add up the shown items of each kind, and a hidden file is left out")
+    func countsFollowTheShownItems() {
+        let hidden = BrowseFixtures.file(".\(TestFile.photo)")
+        var state = state([report, folder, photo, hidden])
+        #expect(state.folderCategoryCounts == [.folder: 1, .image: 1, .document: 1])
+
+        state.selectedFolderCategories = [.image]
+        #expect(state.folderCategoryCounts == [.folder: 1, .image: 1, .document: 1])
+    }
+
     @Test("An empty folder, or one holding a single kind, offers no filter")
     func oneKindOrNothingOffersNoFilter() {
         #expect(state([]).availableFolderCategories.isEmpty)

@@ -246,7 +246,7 @@ struct SearchMyFilesAndVolumesTests {
         await store.send(.search(.searchVolumesResponse(.success([volumeHit]), term: "pla")))
     }
 
-    @Test("Kind chips filter both sections and count both")
+    @Test("Kind chips filter both sections and count both once the search is done")
     func kindChipsFilterBothSections() {
         var state = BrowseFixtures.state(TestPath.personalDocs)
         state.search.searchScope = .everywhere
@@ -256,6 +256,10 @@ struct SearchMyFilesAndVolumesTests {
 
         #expect(Set(state.availableSearchCategories) == [.document, .folder])
         #expect(state.searchCategoryCounts[.document] == 2)
+
+        state.search.volumeSearch.phase = .loading
+        #expect(state.searchCategoryCounts.isEmpty)
+        state.search.volumeSearch.phase = .loaded
 
         state.search.selectedSearchCategories = [.folder]
 

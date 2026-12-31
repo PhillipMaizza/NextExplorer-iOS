@@ -169,7 +169,8 @@ public struct FavoritesFeature {
         }
 
         var searchCategoryCounts: [FileCategory: Int] {
-            FileCategory.counts(in: search.visibleSearchResults)
+            guard !isSearchPending else { return [:] }
+            return FileCategory.counts(search.visibleSearchResults.map(BrowseFeature.State.category(of:)))
         }
 
         var shouldShowHiddenFiles: Bool {
