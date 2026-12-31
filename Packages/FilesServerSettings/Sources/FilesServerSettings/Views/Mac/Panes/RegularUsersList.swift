@@ -31,7 +31,7 @@ struct RegularUsersList: View {
                 case .loading:
                     searchBar
                         .hidden()
-                        .background(Capsule().fill(Color.regularSegment).padding(.space12))
+                        .background(Capsule().fill(Color.regularSegment).glowing().padding(.space12))
                         .skeletonRow(isFirst: false)
                     list { userRows(ServerSettingsPlaceholder.users) }
                         .skeletonPage()
@@ -75,11 +75,8 @@ struct RegularUsersList: View {
     private var sortMenu: some View {
         SortMenu(
             options: UserManagementFeature.SortOption.allCases,
-            directions: SortDirection.allCases,
             sortOption: store.sortOption,
             sortDirection: store.sortDirection,
-            optionTitle: { $0.title },
-            directionTitle: { $0.title },
             onSelectOption: { store.send(.sortOptionChanged($0)) },
             onSelectDirection: { store.send(.sortDirectionChanged($0)) },
             isDisabled: store.users.isEmpty
@@ -136,6 +133,7 @@ struct RegularUsersList: View {
                     store.send(.userButtonTapped(user.id))
                 }
             }
+            .glowsWhenRedacted()
             if index < users.count - 1 {
                 Rectangle()
                     .fill(Color.regularLine)

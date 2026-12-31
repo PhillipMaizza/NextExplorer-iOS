@@ -29,11 +29,6 @@ public extension UserManagementFeature {
             }
         }
     }
-
-    enum SortSheetPhase: Equatable, Sendable {
-        case hidden
-        case shown
-    }
 }
 
 extension UserManagementFeature.SortOption: SortChoice {}

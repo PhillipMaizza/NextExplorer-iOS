@@ -50,6 +50,7 @@ public extension BrowseFeature {
         var phase: DataPhase = .idle
         var failureDetails = FailureDetails.hidden
         var listingFailure: ListingFailure?
+        var refreshFailure: RefreshFailure?
         var dataSource: CachedListSource = .live
         var createdFolderIDs: Set<FileItem.ID> = []
         var search: BrowseSearchFeature.State

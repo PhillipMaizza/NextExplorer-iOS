@@ -100,6 +100,7 @@ extension FavoritesFeature {
         case let .favoritesResponse(.success(favorites)):
             state.phase = .loaded
             state.dataSource = .live
+            state.refreshFailure = nil
             let search = replaceFavorites(favorites, in: &state)
             syncCache(state)
             return .merge(search, offlineAvailabilityEffect(&state))
@@ -121,6 +122,7 @@ extension FavoritesFeature {
             guard let cached, let fetchedAt else { return failLoad(&state, error) }
             state.phase = .loaded
             state.dataSource = .cached(fetchedAt: fetchedAt)
+            state.refreshFailure = nil
             return .merge(replaceFavorites(cached, in: &state), offlineAvailabilityEffect(&state))
 
         case let .cachedFavoritesPainted(cached):

@@ -156,6 +156,8 @@ struct FavoritesView: FileListModeView {
                 if !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
                     SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshButtonTapped) }
                         .transition(.opacity)
+                } else if !store.isSearching {
+                    RefreshFailureNote(store.refreshFailure) { store.send(.refreshButtonTapped) }
                 }
                 #if os(iOS)
                     if store.isSearching, !store.availableSearchCategories.isEmpty {
@@ -187,6 +189,7 @@ struct FavoritesView: FileListModeView {
             }
         }
         .animation(DSMotion.stateFade, value: store.dataSource)
+        .animation(DSMotion.stateFade, value: store.refreshFailure)
         .animation(DSMotion.stateFade, value: store.isSearchTermTooShort)
         .syncRefreshFeedback(errorMessage: store.errorMessage) {
             await store.send(.refreshButtonTapped).finish()
@@ -201,6 +204,7 @@ struct FavoritesView: FileListModeView {
         }
         .animation(DSMotion.contentReveal, value: listPhase)
         .featureToast(error: store.actionErrorMessage)
+        .refreshFailureToast(store.refreshFailure)
         .prefersToolbarItemsInVerticalBar()
         .transferRingToolbar()
         #if os(iOS)

@@ -52,21 +52,14 @@ public struct UserManagementView: View {
         .prefersToolbarItemsInVerticalBar()
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                #if os(macOS)
-                    SortMenu(
-                        options: UserManagementFeature.SortOption.allCases,
-                        directions: SortDirection.allCases,
-                        sortOption: store.sortOption,
-                        sortDirection: store.sortDirection,
-                        optionTitle: { $0.title },
-                        directionTitle: { $0.title },
-                        onSelectOption: { store.send(.sortOptionChanged($0)) },
-                        onSelectDirection: { store.send(.sortDirectionChanged($0)) },
-                        isDisabled: store.users.isEmpty
-                    )
-                #else
-                    SortToolbarButton(isDisabled: store.users.isEmpty) { store.send(.sortSheetButtonTapped) }
-                #endif
+                SortMenu(
+                    options: UserManagementFeature.SortOption.allCases,
+                    sortOption: store.sortOption,
+                    sortDirection: store.sortDirection,
+                    onSelectOption: { store.send(.sortOptionChanged($0)) },
+                    onSelectDirection: { store.send(.sortDirectionChanged($0)) },
+                    isDisabled: store.users.isEmpty
+                )
             }
             if #available(iOS 26.0, macOS 26.0, *) {
                 ToolbarSpacer(.fixed, placement: .topBarTrailing)
@@ -87,16 +80,6 @@ public struct UserManagementView: View {
         }
         .dsSheet(isPresented: passwordSheetPresented) {
             SetPasswordSheet(store: store)
-        }
-        .dsSheet(isPresented: sortSheetPresented) {
-            SortSheet(
-                options: UserManagementFeature.SortOption.allCases,
-                sortOption: store.sortOption,
-                sortDirection: store.sortDirection,
-                onSelectOption: { store.send(.sortOptionChanged($0)) },
-                onSelectDirection: { store.send(.sortDirectionChanged($0)) },
-                onDismiss: { store.send(.sortSheetDismissed) }
-            )
         }
         .task { store.send(.onAppear) }
     }
@@ -123,10 +106,6 @@ public struct UserManagementView: View {
     }
 
     // MARK: Bindings
-
-    private var sortSheetPresented: Binding<Bool> {
-        .shown(store.sortSheet == .shown, onDismiss: { store.send(.sortSheetDismissed) })
-    }
 
     private var createSheetPresented: Binding<Bool> {
         .shown(store.createSheet != nil, onDismiss: { store.send(.createSheetDismissed) })

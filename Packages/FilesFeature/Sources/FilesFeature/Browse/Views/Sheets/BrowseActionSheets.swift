@@ -280,11 +280,10 @@ struct BrowseActionSheets: ViewModifier {
     }
 }
 
-/// The sheets and alerts only the list raises: sort, new folder, new file, bulk delete, and the
+/// The sheets and alerts only the list raises: new folder, new file, bulk delete, and the
 /// offline removal and kept file share prompts.
 struct BrowseListSheets: ViewModifier {
     @Bindable var store: StoreOf<BrowseFeature>
-    @Binding var isSortSheetPresented: Bool
     @Binding var isReadOnlyInfoPresented: Bool
 
     func body(content: Content) -> some View {
@@ -292,7 +291,6 @@ struct BrowseListSheets: ViewModifier {
             .dsAlert(isPresented: .shown(
                 store.isConfirmingBulkDelete && BrowseDeleteCopy.isReady(store.deleteImpactCheck)
             )) { bulkDeleteAlert }
-            .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .dsAlert(isPresented: $isReadOnlyInfoPresented) { readOnlyAlert }
             .dsSheet(isPresented: cancelling(store.isNewFolderSheetPresented, .newItem(.newFolderCancelled))) {
                 newFolderSheet
@@ -330,17 +328,6 @@ struct BrowseListSheets: ViewModifier {
             isDismissedByTappingOutside: true,
             onConfirm: { isReadOnlyInfoPresented = false },
             onDismiss: { isReadOnlyInfoPresented = false }
-        )
-    }
-
-    private var sortSheet: some View {
-        SortSheet(
-            options: SortOption.allCases,
-            sortOption: store.sortOption,
-            sortDirection: store.sortDirection,
-            onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
-            onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) },
-            onDismiss: { isSortSheetPresented = false }
         )
     }
 

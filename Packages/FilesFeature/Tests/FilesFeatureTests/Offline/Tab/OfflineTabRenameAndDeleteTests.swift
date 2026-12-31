@@ -161,7 +161,7 @@ struct OfflineTabRenameAndDeleteTests {
 
         await store.send(.downloadsResponse(.failure(.offline))) {
             $0.phase = .loaded
-            $0.refreshFailure = FilesClientError.offline.message(titled: L10n.Error.refreshFailed)
+            $0.refreshFailure = $0.refreshFailure.next(.offline)
         }
         #expect(store.state.downloads == [item])
 

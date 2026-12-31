@@ -121,12 +121,7 @@ struct OfflineTabView: FileListModeView {
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 ) {
-                    if isRegularLayout, let refreshFailure = store.refreshFailure {
-                        let parts = ErrorMessageParts(refreshFailure)
-                        FailureBanner(title: parts.title, detail: parts.advice, inset: PaneInset.sectionHeader) {
-                            store.send(.refreshButtonTapped)
-                        }
-                    }
+                    RefreshFailureNote(store.refreshFailure) { store.send(.refreshButtonTapped) }
                 }
                 .animation(nil, value: listPhase)
             }
@@ -146,7 +141,7 @@ struct OfflineTabView: FileListModeView {
             .animation(DSMotion.contentReveal, value: listPhase)
             .trackingLoading($loadingStage, isLoading: listPhase == .loading, showsSearch: listPhase.showsSearch)
             .featureToast(error: store.actionErrorMessage)
-            .featureToast(error: isRegularLayout ? nil : store.refreshFailure)
+            .refreshFailureToast(store.refreshFailure)
             #if os(iOS)
                 .modifier(PadOfflineChrome(
                     store: store,
@@ -162,7 +157,6 @@ struct OfflineTabView: FileListModeView {
                             hasItems: !store.downloads.isEmpty || !offlineStore.isEmpty,
                             pinnedPaths: displayedPinned.map(\.root.path),
                             isGridView: viewMode == .grid,
-                            onSort: { store.send(.sortSheetButtonTapped) },
                             onToggleViewMode: {
                                 withAnimation(DSMotion.contentReveal) {
                                     viewModeRaw = viewMode.toggled.rawValue
@@ -171,7 +165,6 @@ struct OfflineTabView: FileListModeView {
                         )
                     }
                 }
-                .modifier(OfflineSortSheet(store: store, isPresented: $store.isSortSheetPresented))
                 .selectionPanel(selectionPanelActions)
             #endif
                 .selectModeChrome(isSelecting: store.isSelecting)

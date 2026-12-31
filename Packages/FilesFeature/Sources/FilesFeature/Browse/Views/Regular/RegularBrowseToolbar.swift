@@ -48,11 +48,8 @@
         private var sortMenu: some View {
             SortMenu(
                 options: SortOption.allCases,
-                directions: SortDirection.allCases,
                 sortOption: store.sortOption,
                 sortDirection: store.sortDirection,
-                optionTitle: { $0.title },
-                directionTitle: { $0.title },
                 onSelectOption: { store.send(.sortOptionChanged($0), animation: DSMotion.listChange) },
                 onSelectDirection: { store.send(.sortDirectionChanged($0), animation: DSMotion.listChange) }
             )

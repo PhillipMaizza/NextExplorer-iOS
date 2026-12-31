@@ -44,7 +44,7 @@ extension OfflineTabFeature {
                 state.phase = .failed(error.userMessage)
             } else {
                 state.phase = .loaded
-                state.refreshFailure = error.message(titled: L10n.Error.refreshFailed)
+                state.refreshFailure = state.refreshFailure.next(error)
             }
             return .none
 
@@ -317,10 +317,6 @@ extension OfflineTabFeature {
         case let .sortHeaderButtonTapped(option):
             state.sortDirection = state.sortDirection.afterTapping(option, current: state.sortOption)
             state.sortOption = option
-            return .none
-
-        case .sortSheetButtonTapped:
-            state.isSortSheetPresented = true
             return .none
 
         case .stack, .delegate:

@@ -96,6 +96,7 @@ struct BrowseLoadingTests {
         let refreshed = BrowseFixtures.file(TestFile.capitalNewText)
         var state = BrowseFixtures.state(items: [BrowseFixtures.file(TestFile.capitalOldText)])
         state.phase = .loaded
+        state.refreshFailure = state.refreshFailure.next(.timedOut)
         let favorites = AsyncGate()
         let store = BrowseFixtures.store(state) {
             $0.serveEmptyFolders()
@@ -110,6 +111,7 @@ struct BrowseLoadingTests {
             $0.phase = .loaded
             $0.items = [refreshed]
             $0.access = readOnlyAccess
+            $0.refreshFailure = nil
         }
         await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
@@ -120,8 +122,8 @@ struct BrowseLoadingTests {
         }
     }
 
-    @Test("A failed refresh of a folder that shows items keeps them and reports the error as a toast")
-    func aFailedRefreshKeepsTheListAndShowsAToast() async {
+    @Test("A failed refresh of a folder that shows items keeps them and says so until a refresh works")
+    func aFailedRefreshKeepsTheListAndSaysSo() async {
         let items = [
             BrowseFixtures.file(TestFile.aText, in: TestPath.docsLowercase),
             BrowseFixtures.file(TestFile.bText, in: TestPath.docsLowercase),
@@ -138,9 +140,7 @@ struct BrowseLoadingTests {
         }
         await store.receive(\.itemsResponse.failure) {
             $0.phase = .loaded
-            $0.fileActionErrorMessage = FilesClientError.server(statusCode: 403)
-                .message(titled: L10n.Error.refreshFailed)
-            $0.toast.raise(.warning(FilesClientError.server(statusCode: 403).message(titled: L10n.Error.refreshFailed)))
+            $0.refreshFailure = $0.refreshFailure.next(.server(statusCode: 403))
         }
         await store.receive(\.offline.availabilityRequested)
         await store.receive(.delegate(.listingAnswered(.ok)))
