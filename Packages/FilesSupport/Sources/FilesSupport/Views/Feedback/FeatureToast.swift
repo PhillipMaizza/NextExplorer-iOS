@@ -4,13 +4,14 @@ import SwiftUI
 private struct FeatureToastModifier: ViewModifier {
     let error: String?
     let success: String?
-    var extraBottomInset: CGFloat = 0
+    let extraBottomInset: CGFloat
+    let placement: DSToastPlacement
 
     @State private var message: DSToastMessage?
 
     func body(content: Content) -> some View {
         content
-            .dsToast($message, extraBottomInset: extraBottomInset)
+            .dsToast($message, extraBottomInset: extraBottomInset, placement: placement)
             .onChange(of: error) { _, newValue in
                 if let newValue {
                     let parts = ErrorMessageParts(newValue)
@@ -26,7 +27,17 @@ private struct FeatureToastModifier: ViewModifier {
 }
 
 public extension View {
-    func featureToast(error: String?, success: String? = nil, extraBottomInset: CGFloat = 0) -> some View {
-        modifier(FeatureToastModifier(error: error, success: success, extraBottomInset: extraBottomInset))
+    func featureToast(
+        error: String?,
+        success: String? = nil,
+        extraBottomInset: CGFloat = 0,
+        placement: DSToastPlacement = .screen
+    ) -> some View {
+        modifier(FeatureToastModifier(
+            error: error,
+            success: success,
+            extraBottomInset: extraBottomInset,
+            placement: placement
+        ))
     }
 }
