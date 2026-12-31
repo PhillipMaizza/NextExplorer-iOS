@@ -152,7 +152,7 @@
         private func headerSearch(_ category: SettingsCategory) -> some View {
             if category == .activity,
                let activity = store.scope(state: \.admin.activityLog, action: \.admin.activityLog.presented),
-               !activity.isUnavailable, activity.phase.errorMessage == nil
+               !activity.isUnavailable, activity.phase == .loaded
             {
                 RegularActivityLogSearch(store: activity)
             } else if category == .versions,
@@ -160,7 +160,7 @@
                           state: \.admin.versionedFiles,
                           action: \.admin.versionedFiles.presented
                       ),
-                      !versions.isNoAccess, versions.phase.errorMessage == nil
+                      versions.phase == .loaded
             {
                 RegularVersionedFilesSearch(store: versions)
             }
