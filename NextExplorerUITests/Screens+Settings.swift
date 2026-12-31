@@ -260,10 +260,8 @@ struct SettingsScreen {
         app.staticTexts[L10n.ThumbnailSettings.navigationTitle]
     }
 
-    /// The version footer's "buy me a coffee" button, matched on the coffee substring since the
-    /// label is a two part attributed string.
     var tipButton: XCUIElement {
-        app.buttons.containing(L10n.Settings.creditsBuyCoffee)
+        app.buttons.containing(L10n.TipJar.title)
     }
 
     var tipJarTitle: XCUIElement {
