@@ -206,7 +206,7 @@ public struct LoginFormFeature {
                 }
 
             case .testConnectionButtonTapped:
-                guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else {
+                guard let url = state.serverURL else {
                     state.connectionPhase = .failure
                     state.errorMessage = L10n.Login.errorInvalidServer
                     state.invalidFieldsScope = .address
@@ -293,7 +293,7 @@ public struct LoginFormFeature {
             case .ssoButtonTapped:
                 guard state.authStatus?.isOIDCEnabled == true,
                       state.oidcPhase == .idle,
-                      let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
+                      let url = state.serverURL
                 else {
                     return .none
                 }

@@ -37,7 +37,7 @@ extension LoginFormFeature {
     }
 
     func fetchBranding(_ state: State) -> Effect<Action> {
-        guard let url = Self.normalizedURL(scheme: state.scheme, host: state.host) else { return .none }
+        guard let url = state.serverURL else { return .none }
         let authClient = authClient
         return .run { send in
             guard let branding = try? await authClient.fetchBranding(url), branding.isCustomized else { return }

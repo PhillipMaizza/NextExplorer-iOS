@@ -192,7 +192,10 @@ public extension LoginFormFeature {
         }
 
         var serverURL: URL? {
-            LoginFormFeature.normalizedURL(scheme: scheme, host: host)
+            guard let typed = LoginFormFeature.normalizedURL(scheme: scheme, host: host) else { return nil }
+            return savedServers.first {
+                $0.scheme == typed.scheme && ClientCertificateOrigin(url: $0) == ClientCertificateOrigin(url: typed)
+            } ?? typed
         }
 
         var diagnosticsHeader: [String] {
@@ -235,6 +238,7 @@ public extension LoginFormFeature {
         var address = Address.editable
         var notice: Notice?
         var alreadyAdded: AccountSummary?
+        public var savedServers: [URL] = []
 
         public init(
             currentPage: Page = .server,

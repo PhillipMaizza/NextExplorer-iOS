@@ -59,7 +59,7 @@ extension LoginFormFeature {
         guard state.submitPhase != .success,
               state.submitPhase != .codeRequired,
               state.authStatus?.isLocalEnabled == true,
-              let url = Self.normalizedURL(scheme: state.scheme, host: state.host)
+              let url = state.serverURL
         else {
             return .none
         }

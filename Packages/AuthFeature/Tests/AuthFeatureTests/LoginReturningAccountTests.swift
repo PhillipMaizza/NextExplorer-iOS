@@ -36,6 +36,31 @@ struct LoginReturningAccountTests {
         #expect(state.currentPage == .server)
     }
 
+    @Test("An address typed with other capitals is the saved server, any other address stays as typed", arguments: [
+        (LoginFormFeature.URLScheme.https, "files.example.com", "https://Files.example.com"),
+        (.https, "FILES.example.com:443", "https://Files.example.com"),
+        (.http, "files.example.com", "http://files.example.com"),
+        (.https, "files.example.com:8443", "https://files.example.com:8443"),
+        (.https, "Other.example.com", "https://Other.example.com"),
+    ])
+    func typedAddressMatchesTheSavedServer(
+        scheme: LoginFormFeature.URLScheme,
+        typed: String,
+        expected: String
+    ) throws {
+        var state = LoginFormFeature.State(scheme: scheme, host: typed)
+        state.savedServers = try [#require(URL(string: "https://Files.example.com"))]
+
+        #expect(state.serverURL?.absoluteString == expected)
+    }
+
+    @Test("An account saved with capitals in its address keeps them when it signs in again")
+    func savedCapitalsAreKept() throws {
+        let saved = try #require(URL(string: "https://Files.example.com"))
+
+        #expect(LoginFormFeature.State(unlocking: saved, identifier: TestAccount.username).serverURL == saved)
+    }
+
     @Test("Switch account asks for the account that was already added")
     func switchAccountNamesTheAddedAccount() async throws {
         let added = try account(on: TestHost.nextExplorerURLString)

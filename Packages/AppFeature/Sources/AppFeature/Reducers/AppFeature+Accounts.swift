@@ -153,7 +153,9 @@ extension AppFeature {
 
     func presentAddAccount(_ state: inout State, on serverURL: URL?) -> Effect<Action> {
         guard let serverURL else {
-            state.addAccount = LoginFormFeature.State()
+            var login = LoginFormFeature.State()
+            login.savedServers = state.accounts.map(\.serverURL)
+            state.addAccount = login
             return .none
         }
         var login = LoginFormFeature.State(knownServer: serverURL)
