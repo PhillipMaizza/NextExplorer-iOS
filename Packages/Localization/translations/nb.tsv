@@ -254,8 +254,6 @@ shared.setNewDate	Angi ny dato
 shared.noAccountNeeded	Ingen konto trengs for å åpne den
 shared.metaExpires	Utløper
 shared.metaExpired	Utløpt
-shared.folderLinkOpensAs	Mappelenken åpnes som
-shared.fileLinkOpensAs	Fillenken åpnes som
 shared.metaLabel	Etikett
 shared.metaShared	Delt
 shared.metaLastOpened	Sist åpnet

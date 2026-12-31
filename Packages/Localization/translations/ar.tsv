@@ -307,8 +307,6 @@ shared.setNewDate	تعيين تاريخ جديد
 shared.noAccountNeeded	لا حاجة إلى حساب لفتحه
 shared.metaExpires	ينتهي في
 shared.metaExpired	انتهت صلاحيته
-shared.folderLinkOpensAs	يُفتح رابط المجلد بوضع
-shared.fileLinkOpensAs	يُفتح رابط الملف بوضع
 shared.metaLabel	التسمية
 shared.metaShared	تمت المشاركة
 shared.metaLastOpened	آخر فتح

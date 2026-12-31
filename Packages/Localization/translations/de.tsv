@@ -245,8 +245,6 @@ shared.setNewDate	Neues Datum festlegen
 shared.noAccountNeeded	Zum Öffnen ist kein Konto nötig
 shared.metaExpires	Läuft ab
 shared.metaExpired	Abgelaufen
-shared.folderLinkOpensAs	Ordnerlink öffnet als
-shared.fileLinkOpensAs	Dateilink öffnet als
 shared.metaLabel	Bezeichnung
 shared.metaShared	Geteilt
 shared.metaLastOpened	Zuletzt geöffnet

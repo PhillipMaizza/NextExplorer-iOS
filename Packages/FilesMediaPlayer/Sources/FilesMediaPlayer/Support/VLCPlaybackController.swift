@@ -104,10 +104,6 @@ final class VLCPlaybackController: NSObject, VLCMediaPlayerDelegate {
     }
 
     /// Whether the menu has anything to pick: another audio track, or any real subtitle track.
-    var hasTrackChoices: Bool {
-        Self.hasChoices(audio: audioTracks, subtitles: subtitleTracks)
-    }
-
     static func hasChoices(audio: [VLCTrackChoice], subtitles: [VLCTrackChoice]) -> Bool {
         audio.count > 1 || subtitles.contains { $0.id >= 0 }
     }

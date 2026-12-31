@@ -344,8 +344,6 @@ shared.setNewDate	Set a new date
 shared.noAccountNeeded	No account needed to open it
 shared.metaExpires	Expires
 shared.metaExpired	Expired
-shared.folderLinkOpensAs	Folder link opens as
-shared.fileLinkOpensAs	File link opens as
 shared.metaLabel	Label
 shared.metaShared	Shared
 shared.statOpened	Opened

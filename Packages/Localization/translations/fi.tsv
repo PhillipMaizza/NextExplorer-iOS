@@ -254,8 +254,6 @@ shared.setNewDate	Aseta uusi päivä
 shared.noAccountNeeded	Avaamiseen ei tarvita tiliä
 shared.metaExpires	Vanhenee
 shared.metaExpired	Vanhentunut
-shared.folderLinkOpensAs	Kansiolinkki avautuu muodossa
-shared.fileLinkOpensAs	Tiedostolinkki avautuu muodossa
 shared.metaLabel	Nimike
 shared.metaShared	Jaettu
 shared.metaLastOpened	Avattu viimeksi

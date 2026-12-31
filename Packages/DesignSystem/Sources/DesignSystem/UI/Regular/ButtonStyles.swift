@@ -95,15 +95,6 @@ public extension View {
     }
 }
 
-public extension View {
-    func swapInPlace(_ value: some Hashable) -> some View {
-        ZStack {
-            id(value).transition(.scale(scale: DSMotion.swapScale).combined(with: .opacity))
-        }
-        .animation(DSMotion.quickFade, value: value)
-    }
-}
-
 private struct PressScale: ViewModifier {
     let isPressed: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

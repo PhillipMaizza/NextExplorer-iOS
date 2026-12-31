@@ -63,10 +63,6 @@ public struct SharedShareFacts {
         share.downloadCount.formatted()
     }
 
-    public var linkModeTitle: String {
-        share.isDirectory ? L10n.Shared.folderLinkOpensAs : L10n.Shared.fileLinkOpensAs
-    }
-
     /// Under the facts of an expired share: when it stopped and how to bring it back.
     public var expiredNote: String? {
         guard isExpired, let expiresAt = share.expiresAt else { return nil }

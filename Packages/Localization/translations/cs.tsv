@@ -268,8 +268,6 @@ shared.setNewDate	Nastavit nové datum
 shared.noAccountNeeded	K otevření není potřeba účet
 shared.metaExpires	Vyprší
 shared.metaExpired	Vypršelo
-shared.folderLinkOpensAs	Odkaz na složku se otevře jako
-shared.fileLinkOpensAs	Odkaz na soubor se otevře jako
 shared.metaLabel	Popisek
 shared.metaShared	Sdíleno
 shared.metaLastOpened	Naposledy otevřeno

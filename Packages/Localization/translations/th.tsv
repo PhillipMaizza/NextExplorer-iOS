@@ -245,8 +245,6 @@ shared.setNewDate	ตั้งวันที่ใหม่
 shared.noAccountNeeded	ไม่ต้องใช้บัญชีในการเปิด
 shared.metaExpires	หมดอายุ
 shared.metaExpired	หมดอายุแล้ว
-shared.folderLinkOpensAs	ลิงก์โฟลเดอร์เปิดเป็น
-shared.fileLinkOpensAs	ลิงก์ไฟล์เปิดเป็น
 shared.metaLabel	ป้ายกำกับ
 shared.metaShared	แชร์เมื่อ
 shared.metaLastOpened	เปิดล่าสุด
