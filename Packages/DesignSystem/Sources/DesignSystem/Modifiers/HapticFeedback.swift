@@ -1,5 +1,25 @@
 import AppStorageKeys
 import SwiftUI
+#if os(iOS)
+    import UIKit
+#endif
+
+public enum HapticFeedback: Sendable {
+    case selection
+    case success
+    case error
+
+    @MainActor
+    fileprivate func play() {
+        #if os(iOS)
+            switch self {
+            case .selection: UISelectionFeedbackGenerator().selectionChanged()
+            case .success: UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case .error: UINotificationFeedbackGenerator().notificationOccurred(.error)
+            }
+        #endif
+    }
+}
 
 private struct HapticFeedbackModifier<T: Equatable>: ViewModifier {
     /// Mirrors the same key `SettingsView`'s "Haptics" toggle writes: read live here
@@ -7,29 +27,30 @@ private struct HapticFeedbackModifier<T: Equatable>: ViewModifier {
     /// one line modifier.
     @AppStorage(AppStorageKeys.hapticsEnabled) private var isHapticsEnabled = true
 
-    let feedback: SensoryFeedback
+    let feedback: HapticFeedback
     let trigger: T
     let condition: (T, T) -> Bool
 
     func body(content: Content) -> some View {
-        content.sensoryFeedback(feedback, trigger: trigger) { oldValue, newValue in
-            isHapticsEnabled && condition(oldValue, newValue)
+        let isHapticsEnabled = isHapticsEnabled
+        content.onChange(of: trigger) { oldValue, newValue in
+            if isHapticsEnabled, condition(oldValue, newValue) {
+                feedback.play()
+            }
         }
     }
 }
 
 public extension View {
-    /// Drop in replacement for `.sensoryFeedback(_:trigger:)` that additionally respects the
-    /// user's "Haptics" setting: every haptic in the app should go through this, never the
-    /// raw SwiftUI modifier directly, or it'll keep buzzing after the user turns them off.
-    func hapticFeedback(_ feedback: SensoryFeedback, trigger: some Equatable) -> some View {
+    /// Plays through UIKit, never `.sensoryFeedback`: that one crashes on iPad when its view goes away in the
+    /// same update as the trigger. Respects the user's "Haptics" setting, so every haptic goes through this.
+    func hapticFeedback(_ feedback: HapticFeedback, trigger: some Equatable) -> some View {
         modifier(HapticFeedbackModifier(feedback: feedback, trigger: trigger, condition: { _, _ in true }))
     }
 
-    /// As above, but only plays when `condition` returns true for the old/new trigger value:
-    /// mirrors `.sensoryFeedback(_:trigger:condition:)`.
+    /// As above, but only plays when `condition` returns true for the old/new trigger value.
     func hapticFeedback<T: Equatable>(
-        _ feedback: SensoryFeedback,
+        _ feedback: HapticFeedback,
         trigger: T,
         condition: @escaping (T, T) -> Bool
     ) -> some View {
