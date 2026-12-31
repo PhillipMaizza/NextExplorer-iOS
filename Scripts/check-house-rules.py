@@ -129,7 +129,6 @@ INDEPENDENT_FLAGS = {
     ("VLCPlaybackController.swift", "VLCPlaybackController"): "scrubbing happens while playing or paused",
     ("CodeEditorView.swift", "Coordinator"): "a reentrancy guard and a first layout latch",
     ("TrashFeature.swift", "State"): "a server setting and the select mode",
-    ("OfflineTabFeature.swift", "State"): "the sort sheet and the select mode",
     ("CreateShareLinkFeature.swift", "State"): "form toggles, and an input beside its answer",
 }
 NEGATED_PLATFORM = re.compile(r"#(if|elseif)\s+!os\(")
