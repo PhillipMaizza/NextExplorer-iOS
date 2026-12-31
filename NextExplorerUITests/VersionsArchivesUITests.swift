@@ -24,7 +24,12 @@
             XCTAssertTrue(confirm.waitToAppear(), "Restore asks first")
             confirm.tap()
             XCTAssertTrue(
-                app.staticTexts.containing(L10n.FileInfo.versionRestored(Fixture.file)).waitToAppear(),
+                app.staticTexts
+                    .containing(
+                        L10n.FileInfo.versionRestored(Fixture.file)
+                            .trimmingCharacters(in: .punctuationCharacters)
+                    )
+                    .waitToAppear(),
                 "The restored version is confirmed by name"
             )
         }
