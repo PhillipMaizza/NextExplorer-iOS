@@ -13,7 +13,7 @@ struct PreviewDownloadCoordinatorTests {
     @Test
     func collapsesConcurrentCallsForTheSameFileIntoOneTransfer() async throws {
         let joined = AsyncGate()
-        let coordinator = PreviewDownloadCoordinator(onJoin: { joined.open() })
+        let coordinator = PreviewDownloadCoordinator<URL>(onJoin: { joined.open() })
         let runs = LockIsolated(0)
         let target = fileA
         let started = AsyncGate()
@@ -40,7 +40,7 @@ struct PreviewDownloadCoordinatorTests {
 
     @Test
     func runsAFreshTransferOnceThePreviousOneHasCompleted() async throws {
-        let coordinator = PreviewDownloadCoordinator()
+        let coordinator = PreviewDownloadCoordinator<URL>()
         let runs = LockIsolated(0)
         let target = fileA
         let work: @Sendable () async throws -> URL = {
@@ -56,7 +56,7 @@ struct PreviewDownloadCoordinatorTests {
 
     @Test
     func keepsDistinctFilePathsIndependent() async throws {
-        let coordinator = PreviewDownloadCoordinator()
+        let coordinator = PreviewDownloadCoordinator<URL>()
         let runs = LockIsolated(0)
         let startedA = AsyncGate()
         let startedB = AsyncGate()
@@ -94,7 +94,7 @@ struct PreviewDownloadCoordinatorTests {
     @Test
     func aFailedTransferPropagatesToEveryWaiterAndDoesNotStickAround() async throws {
         let joined = AsyncGate()
-        let coordinator = PreviewDownloadCoordinator(onJoin: { joined.open() })
+        let coordinator = PreviewDownloadCoordinator<URL>(onJoin: { joined.open() })
         let runs = LockIsolated(0)
         let started = AsyncGate()
         let gate = AsyncGate()
@@ -125,5 +125,55 @@ struct PreviewDownloadCoordinatorTests {
         }
         #expect(recovered == fileA)
         #expect(runs.value == 2)
+    }
+
+    @Test("A caller that goes away leaves the transfer running for the one still waiting")
+    func oneCallerLeavingKeepsTheTransfer() async throws {
+        let joined = AsyncGate()
+        let left = AsyncGate()
+        let coordinator = PreviewDownloadCoordinator<URL>(
+            whenAbandoned: .cancels,
+            onJoin: { joined.open() },
+            onLeave: { left.open() }
+        )
+        let target = fileA
+        let started = AsyncGate()
+        let gate = AsyncGate()
+        let work: @Sendable () async throws -> URL = {
+            started.open()
+            try await gate.wait()
+            return target
+        }
+
+        let first = Task { try await coordinator.run(forFileAt: target, work) }
+        try await started.wait()
+        let second = Task { try await coordinator.run(forFileAt: target, work) }
+        try await joined.wait()
+        first.cancel()
+        try await left.wait()
+        gate.open()
+
+        #expect(try await second.value == fileA)
+    }
+
+    @Test("The last caller going away stops the transfer, and the next call starts a new one")
+    func lastCallerLeavingStopsTheTransfer() async throws {
+        let coordinator = PreviewDownloadCoordinator<URL>(whenAbandoned: .cancels)
+        let target = fileA
+        let started = AsyncGate()
+
+        let only = Task {
+            try await coordinator.run(forFileAt: target) {
+                started.open()
+                try await suspendUntilCancelled()
+                return target
+            }
+        }
+        try await started.wait()
+        only.cancel()
+        let outcome = await only.result
+
+        #expect(throws: CancellationError.self) { try outcome.get() }
+        #expect(try await coordinator.run(forFileAt: target) { target } == fileA)
     }
 }

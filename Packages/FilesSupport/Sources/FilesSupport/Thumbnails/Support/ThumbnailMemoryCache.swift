@@ -2,16 +2,17 @@ import CoreModels
 import DesignSystem
 import FilesClient
 import Foundation
+import Synchronization
 #if os(macOS)
     import NXTAppKit
 #endif
 
 enum ThumbnailMemoryCache {
-    private nonisolated(unsafe) static let shared: NSCache<NSString, PlatformImage> = {
+    private static let shared: Mutex<NSCache<NSString, PlatformImage>> = {
         let cache = NSCache<NSString, PlatformImage>()
         cache.countLimit = 400
         cache.totalCostLimit = 96 * ByteSize.mebibyte
-        return cache
+        return Mutex(cache)
     }()
 
     static func key(for url: URL, scope: String) -> String {
@@ -19,12 +20,15 @@ enum ThumbnailMemoryCache {
     }
 
     static func image(for url: URL, scope: String) -> PlatformImage? {
-        shared.object(forKey: key(for: url, scope: scope) as NSString)
+        let key = key(for: url, scope: scope)
+        return shared.withLock { $0.object(forKey: key as NSString) }
     }
 
     static func remember(_ image: PlatformImage, for url: URL, scope: String) {
         guard scope == CacheAccountScope.current else { return }
-        shared.setObject(image, forKey: key(for: url, scope: scope) as NSString, cost: decodedByteCost(of: image))
+        let key = key(for: url, scope: scope)
+        let cost = decodedByteCost(of: image)
+        shared.withLock { $0.setObject(image, forKey: key as NSString, cost: cost) }
     }
 
     static func decodedByteCost(of image: PlatformImage) -> Int {
@@ -33,7 +37,7 @@ enum ThumbnailMemoryCache {
     }
 
     static func removeAll() {
-        shared.removeAllObjects()
+        shared.withLock { $0.removeAllObjects() }
         ThumbnailMisses.removeAll()
         TextSnippetCache.removeAll()
         Task { @MainActor in DocumentThumbnailStore.shared.removeAll() }

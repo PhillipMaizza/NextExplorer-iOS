@@ -61,8 +61,8 @@ struct ThumbnailContentLoader {
     /// it refuses above its editor limit). Cached for the session.
     func textSnippet() async -> String? {
         let key = request.cacheKey
-        if let cached = TextSnippetCache.shared.object(forKey: key as NSString) {
-            return cached as String
+        if let cached = TextSnippetCache.snippet(for: key) {
+            return cached
         }
         if ThumbnailMisses.contains(key) {
             return nil
@@ -87,7 +87,7 @@ struct ThumbnailContentLoader {
             ThumbnailMisses.insert(key)
             return nil
         }
-        TextSnippetCache.shared.setObject(text as NSString, forKey: key as NSString)
+        TextSnippetCache.remember(text, for: key)
         return text
     }
 

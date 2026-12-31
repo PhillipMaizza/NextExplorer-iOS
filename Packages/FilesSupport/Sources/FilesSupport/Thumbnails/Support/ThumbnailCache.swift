@@ -76,8 +76,7 @@ extension ThumbnailCache: DependencyKey {
         return live(networkClient: networkClient)
     }
 
-    private static func load(_ url: URL, networkClient: NetworkClient) async throws -> Data {
-        let fileURL = try cacheFileURL(for: url)
+    private static func load(_ url: URL, into fileURL: URL, networkClient: NetworkClient) async throws -> Data {
         if let cached = try? Data(contentsOf: fileURL) {
             return cached
         }
@@ -149,9 +148,17 @@ extension ThumbnailCache: DependencyKey {
         return resolved
     }
 
-    static func live(networkClient: NetworkClient) -> ThumbnailCache {
+    static func live(
+        networkClient: NetworkClient,
+        downloads: PreviewDownloadCoordinator<Data> = .init(whenAbandoned: .cancels)
+    ) -> ThumbnailCache {
         ThumbnailCache(
-            data: { url in try await load(url, networkClient: networkClient) },
+            data: { url in
+                let fileURL = try cacheFileURL(for: url)
+                return try await downloads.run(forFileAt: fileURL) {
+                    try await load(url, into: fileURL, networkClient: networkClient)
+                }
+            },
             resolvedURL: { path, signature, resolve in
                 try await resolution(path, signature: signature, resolve: resolve)
             },

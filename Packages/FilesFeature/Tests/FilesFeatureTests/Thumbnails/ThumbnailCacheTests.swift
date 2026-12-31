@@ -72,6 +72,38 @@ struct ThumbnailCacheTests {
         #expect(requested.value == url)
     }
 
+    @Test("Two views asking for the same missing thumbnail share one download")
+    func sameMissDownloadsOnce() async throws {
+        let joined = AsyncGate()
+        let started = AsyncGate()
+        let gate = AsyncGate()
+        let downloads = LockIsolated(0)
+        var network = NetworkClient()
+        network.download = { request in
+            downloads.withValue { $0 += 1 }
+            started.open()
+            try await gate.wait()
+            let file = FileManager.default.temporaryDirectory.appendingPathComponent("download-\(TestID.name())")
+            try Data("thumb".utf8).write(to: file)
+            return (file, HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+        }
+        let cache = ThumbnailCache.live(
+            networkClient: network,
+            downloads: PreviewDownloadCoordinator(whenAbandoned: .cancels, onJoin: { joined.open() })
+        )
+        let url = URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp")!
+
+        let first = Task { try await cache.data(url) }
+        try await started.wait()
+        let second = Task { try await cache.data(url) }
+        try await joined.wait()
+        gate.open()
+
+        #expect(try await first.value == Data("thumb".utf8))
+        #expect(try await second.value == Data("thumb".utf8))
+        #expect(downloads.value == 1)
+    }
+
     // MARK: resolvedURL (remembers the `GET /api/thumbnails` resolution across app launches)
 
     private func recordURL(forPath path: String) throws -> URL {
@@ -182,12 +214,12 @@ struct ThumbnailCacheTests {
         let key = TestID.name()
         ThumbnailMemoryCache.remember(PlatformImage(), for: url, scope: CacheAccountScope.current)
         ThumbnailMisses.insert(key)
-        TextSnippetCache.shared.setObject(key as NSString, forKey: key as NSString)
+        TextSnippetCache.remember(key, for: key)
 
         store.clearMemory()
 
         #expect(ThumbnailMemoryCache.image(for: url, scope: CacheAccountScope.current) == nil)
         #expect(!ThumbnailMisses.contains(key))
-        #expect(TextSnippetCache.shared.object(forKey: key as NSString) == nil)
+        #expect(TextSnippetCache.snippet(for: key) == nil)
     }
 }
