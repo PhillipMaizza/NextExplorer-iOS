@@ -59,6 +59,7 @@ import FilesSupport
 
         static func installStores(_ environment: [String: String], into dependencies: inout DependencyValues) {
             dependencies.keychainClient = .inMemory()
+            dependencies.clientCertificateClient = .inMemory()
             dependencies.directoryCacheStore = .inMemory()
             dependencies.jsonCacheStore = .inMemory()
             dependencies.previewCacheStore = .testValue
