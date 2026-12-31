@@ -25,6 +25,7 @@ public struct InfoButton: View {
                 .scaledToFit()
                 .regularSquare(Constants.iconSize)
                 .foregroundStyle(Color.secondaryDS)
+                .glowsWhenRedacted()
                 .padding(.space2)
                 .contentShape(Rectangle())
                 .dsMinimumHitTarget()

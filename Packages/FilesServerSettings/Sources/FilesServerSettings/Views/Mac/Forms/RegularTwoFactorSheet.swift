@@ -59,7 +59,6 @@ public struct RegularTwoFactorSheet: View {
         case .loading:
             offGuide
                 .redacted(reason: .placeholder)
-                .glowsWhenRedacted()
         case let .failed(message):
             DSNote(message, kind: .error)
         case .off:

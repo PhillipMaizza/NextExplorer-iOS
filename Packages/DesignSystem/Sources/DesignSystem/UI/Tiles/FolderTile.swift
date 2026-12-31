@@ -40,6 +40,7 @@ public struct FolderTile: View {
                     .foregroundStyle(tint)
             }
             .frame(width: size, height: size)
+            .glowsWhenRedacted()
             .accessibilityHidden(true)
     }
 }

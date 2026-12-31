@@ -90,6 +90,7 @@ public struct DSChip: View {
         .regularMinHeight(points: size.minHeight)
         .foregroundStyle(tone.text)
         .background(Capsule().fill(tone.fill))
+        .glowsWhenRedacted()
     }
 }
 

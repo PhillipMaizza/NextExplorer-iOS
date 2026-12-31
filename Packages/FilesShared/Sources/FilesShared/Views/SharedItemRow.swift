@@ -51,6 +51,7 @@ struct SharedItemRow: View {
             }
             .padding(.horizontal, .space16)
             .padding(.vertical, .space16)
+            .glowsWhenRedacted()
             .overlay(alignment: .top) {
                 if shouldShowDivider {
                     Divider()

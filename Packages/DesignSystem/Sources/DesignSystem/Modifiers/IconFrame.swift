@@ -5,6 +5,7 @@ public extension Image {
     func iconFrame(_ side: CGFloat) -> some View {
         resizable()
             .scaledToFit()
+            .glowsWhenRedacted()
         #if os(iOS)
             .regularSquare(side)
         #else

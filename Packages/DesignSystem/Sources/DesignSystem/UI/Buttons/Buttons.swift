@@ -159,7 +159,7 @@ public struct DSFilledButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         FilledButtonBody(
-            label: configuration.label,
+            label: configuration.label.glowsWhenRedacted(),
             isPressed: configuration.isPressed,
             isDestructive: configuration.role == .destructive,
             chrome: self

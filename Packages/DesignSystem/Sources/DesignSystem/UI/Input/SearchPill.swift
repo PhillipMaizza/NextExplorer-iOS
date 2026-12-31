@@ -65,6 +65,7 @@ public struct SearchPill<Trailing: View>: View {
             }
             trailing
         }
+        .glowsWhenRedacted()
         .animation(DSMotion.quickFade, value: text.isEmpty)
         .animation(DSMotion.quickFade, value: isPending)
         .textFieldStyle(.plain)

@@ -37,7 +37,6 @@ struct SharedPeopleRailSkeleton: View {
     var body: some View {
         SharedPeopleRail(options: Self.people, selection: .all, onSelect: { _ in }, isCompact: isCompact)
             .redacted(reason: .placeholder)
-            .glowing()
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

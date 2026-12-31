@@ -33,6 +33,7 @@ public struct DSToggleRow: View {
                 .scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
                 .regularSquare(.size20)
+                .glowsWhenRedacted()
         }
     }
 

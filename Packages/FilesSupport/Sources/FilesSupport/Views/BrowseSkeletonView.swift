@@ -55,7 +55,6 @@ public struct BrowseSkeletonView: View {
     private func placeholderRow(_ content: some View) -> some View {
         content
             .redacted(reason: .placeholder)
-            .glowing()
     }
 
     @ViewBuilder
@@ -106,7 +105,7 @@ public struct BrowseSkeletonView: View {
             DSGroupedList {
                 Section {
                     ForEach(Self.placeholderItems) { item in
-                        placeholderRow(FileRowView(item: item))
+                        placeholderRow(FileRowView(item: item).glowsWhenRedacted())
                             .listRowBackground(Color.backgroundSecondary)
                     }
                 }

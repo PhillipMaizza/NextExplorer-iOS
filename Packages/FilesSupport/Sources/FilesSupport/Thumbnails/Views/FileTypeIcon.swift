@@ -71,6 +71,7 @@ public struct FileTypeIcon: View {
                 .frame(width: proxy.size.width, height: proxy.size.height)
         }
         .aspectRatio(1, contentMode: .fit)
+        .glowsWhenRedacted()
         .accessibilityHidden(true)
     }
 

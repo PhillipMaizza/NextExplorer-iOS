@@ -36,6 +36,7 @@ public struct DSProgressBar: View {
                 .clipShape(Capsule())
         }
         .frame(height: .size6)
+        .glowsWhenRedacted()
         .onChange(of: value == nil, initial: true) { _, isIndeterminate in
             isSliding = isIndeterminate && !reduceMotion
         }
