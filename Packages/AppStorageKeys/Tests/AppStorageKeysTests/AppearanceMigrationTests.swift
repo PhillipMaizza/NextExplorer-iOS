@@ -1,6 +1,7 @@
 @testable import AppStorageKeys
 import Foundation
 import Testing
+import TestUtils
 
 @Suite("Appearance migration")
 struct AppearanceMigrationTests {
@@ -25,7 +26,7 @@ struct AppearanceMigrationTests {
         arguments: storedChoices
     )
     func migrates(_ choice: StoredChoice) throws {
-        let suite = "AppearanceMigrationTests.\(choice)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         if let hasOverride = choice.hasOverride {

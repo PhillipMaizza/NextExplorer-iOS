@@ -19,7 +19,7 @@ struct LegacyWindowFrameCleanupTests {
 
     @Test("Drops the frames saved under a window's type name and keeps every other key")
     func removesOnlyTypeNamedFrames() throws {
-        let suite = "legacy-window-frames-\(TestID.name())"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         for key in Fixture.legacyKeys + Fixture.keptKeys {

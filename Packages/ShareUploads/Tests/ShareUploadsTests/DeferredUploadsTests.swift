@@ -208,7 +208,7 @@ struct DeferredUploadsTests {
 
     @Test("Two refusals learned together keep the lower limit")
     func refusalsLearnedTogetherKeepTheLowerLimit() throws {
-        let suite = "DeferredLimit-\(TestID.uuid().uuidString)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let server = Harness.credentials.serverBaseURL
@@ -228,7 +228,7 @@ struct DeferredUploadsTests {
 
     @Test("A refused size lowers the limit for that server only, never below the proxy floor")
     func learnedLimit() throws {
-        let suite = "DeferredLimit-\(TestID.uuid().uuidString)"
+        let suite = TestID.defaultsSuite()
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let server = Harness.credentials.serverBaseURL
