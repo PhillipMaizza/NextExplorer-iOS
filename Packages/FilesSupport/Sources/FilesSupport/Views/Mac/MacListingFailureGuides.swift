@@ -5,6 +5,7 @@
 
     private enum Metrics {
         static let buttonIconSize: CGFloat = .size16
+        static let noteMaxWidth: CGFloat = .dialogWidthSmall
     }
 
     struct MacFolderMissingGuide: View {
@@ -60,8 +61,9 @@
                     }
                 }
                 .padding(.top, .space8)
-                Text(L10n.EmptyGuide.errorCode(statusCode))
-                    .type(.body3(.regular), style: .secondary)
+                DSNote(L10n.EmptyGuide.errorCode(statusCode), kind: .error)
+                    .frame(maxWidth: Metrics.noteMaxWidth, alignment: .leading)
+                    .padding(.top, .space8)
             }
         }
     }
