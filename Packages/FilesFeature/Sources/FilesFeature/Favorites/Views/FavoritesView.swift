@@ -108,7 +108,7 @@ struct FavoritesView: FileListModeView {
     }
 
     var rootContent: some View {
-        Group {
+        ZStack {
             if store.isSearching {
                 FavoritesSearchResultsList(
                     store: store,
