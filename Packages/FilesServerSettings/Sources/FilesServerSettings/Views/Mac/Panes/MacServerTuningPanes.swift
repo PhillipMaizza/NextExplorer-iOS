@@ -115,6 +115,7 @@ public struct RegularFFmpegSettingsPane: View {
         FormGroup(title, info: [L10n.FfmpegSettings.serverPathHelp, L10n.FfmpegSettings.defaultHelp]) {
             DialogField(L10n.FfmpegSettings.ffmpegPath) {
                 DSTextField(title, text: text, prompt: placeholder)
+                    .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .monospaced()
             }

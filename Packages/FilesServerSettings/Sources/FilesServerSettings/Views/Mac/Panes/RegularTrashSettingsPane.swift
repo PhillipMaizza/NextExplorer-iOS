@@ -73,6 +73,7 @@ public struct RegularTrashSettingsPane: View {
                         prompt: Text(L10n.TrashSettings.maxSizeNone),
                         error: store.isTrashInvalid ? L10n.TrashSettings.maxSizeInvalid : nil
                     )
+                    .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
                     .frame(width: store.isTrashInvalid ? Metrics.invalidSizeWidth : Metrics.sizeWidth)

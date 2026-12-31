@@ -112,6 +112,7 @@ package struct PermissionsDialog: View {
                 L10n.Permissions.numericLabel,
                 text: $store.numericDraft.sending(\.numericChanged)
             )
+            .keyboardType(.numberPad)
             .environment(\.hasOuterFieldLabel, true)
             .monospaced()
             .multilineTextAlignment(.center)
@@ -130,10 +131,12 @@ package struct PermissionsDialog: View {
         HStack(spacing: .space12) {
             DialogField(L10n.Permissions.fieldOwner) {
                 DSTextField(L10n.Permissions.fieldOwner, text: $store.ownerDraft.sending(\.ownerDraftChanged))
+                    .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
             DialogField(L10n.Permissions.fieldGroup) {
                 DSTextField(L10n.Permissions.fieldGroup, text: $store.groupDraft.sending(\.groupDraftChanged))
+                    .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
             }
         }

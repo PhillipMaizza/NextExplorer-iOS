@@ -21,6 +21,7 @@ struct RegularGoToFolderSheet: View {
             DSTextField(L10n.Menu.goToFolderTitle, text: $store.path, prompt: L10n.Menu.goToFolderPlaceholder)
                 .monospaced()
                 .environment(\.hasOuterFieldLabel, true)
+                .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($isFocused)
                 .onSubmit { onGo(store.path) }

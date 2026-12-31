@@ -101,6 +101,7 @@ struct ShareFormFields<Link: View>: View {
         ) {
             VStack(alignment: .leading, spacing: .space8) {
                 DSSecureField(L10n.Common.password, text: password, prompt: Text(L10n.Common.password))
+                    .textContentType(.newPassword)
                 if hasSavedPassword {
                     DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
                 }

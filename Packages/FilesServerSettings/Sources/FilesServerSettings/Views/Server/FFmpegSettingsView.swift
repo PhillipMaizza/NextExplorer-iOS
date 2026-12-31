@@ -77,7 +77,6 @@ public struct FFmpegSettingsView: View {
             DSTextField(title, text: text, prompt: Text(placeholder))
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
-                .keyboardType(.URL)
                 .onSubmit { store.send(.saveButtonTapped) }
         }
         .environment(\.hasOuterFieldLabel, true)

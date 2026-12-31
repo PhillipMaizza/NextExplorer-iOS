@@ -102,7 +102,8 @@ struct RegularUserDetailForm: View {
         profileField(
             L10n.UserDetail.profileDisplayNameField,
             prompt: L10n.UserDetail.profileDisplayNamePlaceholder,
-            text: $store.editDisplayName
+            text: $store.editDisplayName,
+            capitalization: .words
         )
         profileField(
             L10n.UserDetail.profileUsernameField,
@@ -112,7 +113,8 @@ struct RegularUserDetailForm: View {
         profileField(
             L10n.UserDetail.profileEmailField,
             prompt: L10n.Common.emailPlaceholder,
-            text: $store.editEmail
+            text: $store.editEmail,
+            keyboard: .emailAddress
         )
     }
 
@@ -287,9 +289,17 @@ struct RegularUserDetailForm: View {
         }
     }
 
-    private func profileField(_ title: String, prompt: String, text: Binding<String>) -> some View {
+    private func profileField(
+        _ title: String,
+        prompt: String,
+        text: Binding<String>,
+        keyboard: UIKeyboardType = .default,
+        capitalization: TextInputAutocapitalization = .never
+    ) -> some View {
         FormRow(title) {
             DSTextField(title, text: text, prompt: prompt)
+                .keyboardType(keyboard)
+                .textInputAutocapitalization(capitalization)
                 .autocorrectionDisabled()
                 .frame(width: Metrics.fieldWidth)
         }

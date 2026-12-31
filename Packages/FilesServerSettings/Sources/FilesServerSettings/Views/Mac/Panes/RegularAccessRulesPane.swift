@@ -110,6 +110,7 @@ public struct RegularAccessRulesPane: View {
                     text: $store[pathOf: rule.id],
                     prompt: L10n.AccessRules.pathPlaceholder
                 )
+                .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .focused($focusedRuleID, equals: rule.id)
             } control: {
