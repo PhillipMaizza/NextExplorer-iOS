@@ -45,6 +45,7 @@ public enum AppStorageKeys {
     public static let macSettingsPane = "macSettingsCategory"
     public static let defaultSortOption = "defaultSortOption"
     public static let defaultSortDirection = "defaultSortDirection"
+    public static let isSupporter = "isSupporter"
 
     /// Preferences reset to their defaults on sign out, so a new session on this device starts
     /// clean instead of inheriting the previous account's view modes and display choices.

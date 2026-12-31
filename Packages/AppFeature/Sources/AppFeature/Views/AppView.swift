@@ -4,6 +4,7 @@ import AuthFeature
 import ComposableArchitecture
 import DesignSystem
 import FilesFeature
+import FilesSettings
 import Localization
 import SwiftUI
 import TipJarFeature
@@ -98,7 +99,7 @@ public struct AppView: View {
         // text up to that point.
         .dynamicTypeSize(...DynamicTypeSize.accessibility3)
         #if os(macOS)
-            .macTipJarSheet($store.scope(state: \.tipJar, action: \.tipJar))
+            .macTipJarSheet($store.scope(state: \.tipJar, action: \.tipJar), reportURL: AppLinks.supportMail)
         #endif
             .languageEnvironment(selectedLanguage)
             .onChange(of: appLanguage, initial: true) { _, _ in

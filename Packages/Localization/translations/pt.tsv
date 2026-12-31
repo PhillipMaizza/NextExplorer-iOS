@@ -737,17 +737,22 @@ login.errorNoAuthMethods	Este servidor não tem nenhum método de início de ses
 # Credits + tip jar
 settings.creditsMadeBy	Feito com ❤️ por Phillip Maizza
 settings.creditsLikeApp	Gosta do app?
-settings.creditsBuyCoffee	Pague-me um café ☕️
-tipJar.title	Pague-me um café
+tipJar.title	Apoiar o projeto
+tipJar.give	Dar %@
+tipJar.amountSmall	Pequeno
+tipJar.amountMedium	Médio
+tipJar.amountLarge	Grande
+tipJar.freeWays	Formas gratuitas de ajudar
+tipJar.starOnGitHub	Dar uma estrela no GitHub
+tipJar.reportProblem	Comunicar um problema ou ideia
+tipJar.thanksTitle	Obrigado!
+tipJar.thanksMessage	Ajudou a manter o NextExplorer gratuito para todos.
+tipJar.supporter	Apoiante
+tipJar.supporterHint	Esta marca aparece agora junto à versão nas Definições.
 tipJar.explanation	O NextExplorer é gratuito e de código aberto. Se lhe for útil, uma pequena gorjeta ajuda a mantê-lo. Obrigado!
-tipJar.toastThanks	Obrigado por apoiar o projeto! 🙏
 tipJar.errorLoad	Não foi possível carregar as opções de gorjeta. Tente novamente.
 tipJar.errorPurchase	A compra não foi concluída. Tente novamente.
 tipJar.pending	A aguardar aprovação. O valor será cobrado após a aprovação.
-tipJar.mostPopular	Mais popular
-tipJar.noteCoffee	Energia para uma tarde de correções
-tipJar.noteCake	Ajuda a lançar a próxima funcionalidade
-tipJar.noteGenerous	Mantém o NextExplorer gratuito para todos
 settings.sectionAccounts	Contas
 settings.addAccount	Adicionar conta
 settings.accountSignOut	Terminar sessão

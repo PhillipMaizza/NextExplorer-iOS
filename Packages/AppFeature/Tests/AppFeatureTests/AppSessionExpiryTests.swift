@@ -113,14 +113,14 @@ extension AppSuites {
             #expect(recorder.events.value.isEmpty)
         }
 
-        @Test("Buy me a coffee opens the tip jar with no account signed in, and a tip closes it")
-        func tipJarOpensWithoutASessionAndClosesOnTip() async {
+        @Test("Support the project opens with no account signed in, and closes")
+        func tipJarOpensWithoutASessionAndCloses() async {
             let store = makeStore()
 
             await store.send(.tipJarRequested) {
                 $0.tipJar = TipJarFeature.State()
             }
-            await store.send(.tipJar(.presented(.delegate(.tipped)))) {
+            await store.send(.tipJar(.dismiss)) {
                 $0.tipJar = nil
             }
         }

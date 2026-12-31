@@ -66,11 +66,6 @@ extension SettingsFeature {
 
     func reduceTipJar(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
-        case .tipJar(.presented(.delegate(.tipped))), .tipThanked:
-            state.tipJar = nil
-            state.tipToast = DSToastNotice(L10n.TipJar.toastThanks, after: state.tipToast)
-            return .none
-
         case .tipJar:
             return .none
 
@@ -79,10 +74,6 @@ extension SettingsFeature {
             let changed = Effect<Action>.send(.admin(.userChanged(user)))
             guard state.windowOwnerAccountID == state.accountID else { return changed }
             return .merge(changed, open(state.visibleMacCategory, in: state))
-
-        case .tipToastDismissed:
-            state.tipToast = nil
-            return .none
 
         default:
             return reduceOnAppear(&state, action)

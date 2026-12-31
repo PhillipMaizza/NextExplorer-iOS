@@ -785,17 +785,22 @@ login.errorNoAuthMethods	لا توجد طرق تسجيل دخول مفعّلة �
 # Credits + tip jar
 settings.creditsMadeBy	صُنع بـ ❤️ بواسطة Phillip Maizza
 settings.creditsLikeApp	هل يعجبك التطبيق؟
-settings.creditsBuyCoffee	ادعُني إلى قهوة ☕️
-tipJar.title	ادعُني إلى قهوة
+tipJar.title	ادعم المشروع
+tipJar.give	قدّم %@
+tipJar.amountSmall	صغير
+tipJar.amountMedium	متوسط
+tipJar.amountLarge	كبير
+tipJar.freeWays	طرق مجانية للمساعدة
+tipJar.starOnGitHub	أضف نجمة على GitHub
+tipJar.reportProblem	أبلغ عن مشكلة أو فكرة
+tipJar.thanksTitle	شكرًا لك!
+tipJar.thanksMessage	لقد ساعدت في إبقاء NextExplorer مجانيًا للجميع.
+tipJar.supporter	داعم
+tipJar.supporterHint	تظهر هذه العلامة الآن بجانب الإصدار في الإعدادات.
 tipJar.explanation	NextExplorer مجاني ومفتوح المصدر. إذا كان مفيدًا لك، فإن إكرامية صغيرة تساعد على استمراره. شكرًا لك!
-tipJar.toastThanks	شكرًا لدعمك المشروع! 🙏
 tipJar.errorLoad	تعذّر تحميل خيارات الإكرامية. حاول مرة أخرى.
 tipJar.errorPurchase	لم تتم عملية الشراء. حاول مرة أخرى.
 tipJar.pending	في انتظار الموافقة. سيتم خصم المبلغ بمجرد الموافقة.
-tipJar.mostPopular	الأكثر شيوعًا
-tipJar.noteCoffee	يكفي لعصرية من الإصلاحات
-tipJar.noteCake	يساعد على إطلاق الميزة التالية
-tipJar.noteGenerous	يُبقي NextExplorer مجانيًا للجميع
 settings.sectionAccounts	الحسابات
 settings.addAccount	إضافة حساب
 settings.accountSignOut	تسجيل الخروج

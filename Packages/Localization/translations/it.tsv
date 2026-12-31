@@ -737,17 +737,22 @@ login.errorNoAuthMethods	Su questo server non è attivo alcun metodo di accesso.
 # Credits + tip jar
 settings.creditsMadeBy	Fatto con ❤️ da Phillip Maizza
 settings.creditsLikeApp	Ti piace l’app?
-settings.creditsBuyCoffee	Offrimi un caffè ☕️
-tipJar.title	Offrimi un caffè
+tipJar.title	Sostieni il progetto
+tipJar.give	Dona %@
+tipJar.amountSmall	Piccolo
+tipJar.amountMedium	Medio
+tipJar.amountLarge	Grande
+tipJar.freeWays	Modi gratuiti per aiutare
+tipJar.starOnGitHub	Metti una stella su GitHub
+tipJar.reportProblem	Segnala un problema o un’idea
+tipJar.thanksTitle	Grazie!
+tipJar.thanksMessage	Hai aiutato a mantenere NextExplorer gratuito per tutti.
+tipJar.supporter	Sostenitore
+tipJar.supporterHint	Questo simbolo ora appare accanto alla versione nelle Impostazioni.
 tipJar.explanation	NextExplorer è gratuito e open source. Se ti è utile, una piccola offerta aiuta a mantenerlo. Grazie!
-tipJar.toastThanks	Grazie per aver sostenuto il progetto! 🙏
 tipJar.errorLoad	Impossibile caricare le opzioni di offerta. Riprova.
 tipJar.errorPurchase	L’acquisto non è andato a buon fine. Riprova.
 tipJar.pending	In attesa di approvazione. L’addebito avverrà una volta approvata.
-tipJar.mostPopular	Il più scelto
-tipJar.noteCoffee	Carburante per un pomeriggio di correzioni
-tipJar.noteCake	Aiuta a rilasciare la prossima funzione
-tipJar.noteGenerous	Mantiene NextExplorer gratuito per tutti
 settings.sectionAccounts	Account
 settings.addAccount	Aggiungi account
 settings.accountSignOut	Esci

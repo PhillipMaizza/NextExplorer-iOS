@@ -1024,17 +1024,22 @@ filter.archives	Arsip
 filter.other	Lainnya
 settings.creditsMadeBy	Dibuat dengan ❤️ oleh Phillip Maizza
 settings.creditsLikeApp	Suka dengan aplikasinya?
-settings.creditsBuyCoffee	Traktir saya kopi ☕️
-tipJar.title	Traktir saya kopi
+tipJar.title	Dukung proyek ini
+tipJar.give	Beri %@
+tipJar.amountSmall	Kecil
+tipJar.amountMedium	Sedang
+tipJar.amountLarge	Besar
+tipJar.freeWays	Cara gratis untuk membantu
+tipJar.starOnGitHub	Beri bintang di GitHub
+tipJar.reportProblem	Laporkan masalah atau ide
+tipJar.thanksTitle	Terima kasih!
+tipJar.thanksMessage	Anda membantu NextExplorer tetap gratis untuk semua orang.
+tipJar.supporter	Pendukung
+tipJar.supporterHint	Tanda ini kini tampil di samping versi di Pengaturan.
 tipJar.explanation	NextExplorer gratis dan open source. Jika bermanfaat bagi Anda, tip kecil membantu proyek ini terus berjalan. Terima kasih!
-tipJar.toastThanks	Terima kasih telah mendukung proyek ini! 🙏
 tipJar.errorLoad	Tidak dapat memuat opsi tip. Silakan coba lagi.
 tipJar.errorPurchase	Pembelian tidak berhasil. Silakan coba lagi.
 tipJar.pending	Menunggu persetujuan. Anda akan ditagih setelah disetujui.
-tipJar.mostPopular	Paling populer
-tipJar.noteCoffee	Bahan bakar untuk satu sore perbaikan
-tipJar.noteCake	Membantu merilis fitur berikutnya
-tipJar.noteGenerous	Menjaga NextExplorer tetap gratis untuk semua
 offline.sectionTitle	Offline
 offline.settingsRow	Unduh File untuk Penggunaan Offline
 offline.footnote	File yang diunduh terbuka walau tanpa koneksi.

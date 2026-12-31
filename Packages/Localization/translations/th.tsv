@@ -1024,17 +1024,22 @@ filter.archives	ไฟล์เก็บถาวร
 filter.other	อื่นๆ
 settings.creditsMadeBy	สร้างด้วย ❤️ โดย Phillip Maizza
 settings.creditsLikeApp	ชอบแอปนี้ไหม
-settings.creditsBuyCoffee	เลี้ยงกาแฟฉันสักแก้ว ☕️
-tipJar.title	เลี้ยงกาแฟฉันสักแก้ว
+tipJar.title	สนับสนุนโปรเจกต์
+tipJar.give	ให้ %@
+tipJar.amountSmall	เล็ก
+tipJar.amountMedium	กลาง
+tipJar.amountLarge	ใหญ่
+tipJar.freeWays	วิธีช่วยแบบไม่เสียเงิน
+tipJar.starOnGitHub	ให้ดาวบน GitHub
+tipJar.reportProblem	แจ้งปัญหาหรือไอเดีย
+tipJar.thanksTitle	ขอบคุณ!
+tipJar.thanksMessage	คุณช่วยให้ NextExplorer ใช้ฟรีสำหรับทุกคนต่อไป
+tipJar.supporter	ผู้สนับสนุน
+tipJar.supporterHint	เครื่องหมายนี้จะแสดงข้างเวอร์ชันในการตั้งค่า
 tipJar.explanation	NextExplorer ใช้งานได้ฟรีและเป็นโอเพนซอร์ส หากเป็นประโยชน์กับคุณ ทิปเล็กน้อยช่วยให้โครงการดำเนินต่อไปได้ ขอบคุณ
-tipJar.toastThanks	ขอบคุณที่สนับสนุนโครงการ 🙏
 tipJar.errorLoad	ไม่สามารถโหลดตัวเลือกทิปได้ โปรดลองอีกครั้ง
 tipJar.errorPurchase	การซื้อไม่สำเร็จ โปรดลองอีกครั้ง
 tipJar.pending	กำลังรอการอนุมัติ คุณจะถูกเรียกเก็บเงินเมื่ออนุมัติแล้ว
-tipJar.mostPopular	ยอดนิยม
-tipJar.noteCoffee	พลังงานสำหรับบ่ายแห่งการแก้บั๊ก
-tipJar.noteCake	ช่วยปล่อยฟีเจอร์ถัดไป
-tipJar.noteGenerous	ช่วยให้ NextExplorer ฟรีสำหรับทุกคน
 offline.sectionTitle	ออฟไลน์
 offline.settingsRow	ดาวน์โหลดไฟล์เพื่อใช้แบบออฟไลน์
 offline.footnote	ไฟล์ที่ดาวน์โหลดแล้วเปิดได้แม้ไม่มีการเชื่อมต่อ

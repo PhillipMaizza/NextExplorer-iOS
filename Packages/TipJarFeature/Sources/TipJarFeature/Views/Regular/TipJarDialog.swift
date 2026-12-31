@@ -1,49 +1,45 @@
 import ComposableArchitecture
-import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
 
 private enum Metrics {
-    static let spacing: CGFloat = .space16
-    static let width: CGFloat = 520
+    static let width: CGFloat = 480
 }
 
 #if os(macOS)
     public extension View {
-        func macTipJarSheet(_ store: Binding<StoreOf<TipJarFeature>?>) -> some View {
+        func macTipJarSheet(_ store: Binding<StoreOf<TipJarFeature>?>, reportURL: URL) -> some View {
             sheet(item: store) { tipStore in
-                TipJarDialog(store: tipStore) { store.wrappedValue = nil }
+                TipJarDialog(store: tipStore, reportURL: reportURL) { store.wrappedValue = nil }
             }
         }
     }
 #endif
 
 struct TipJarDialog: View {
-    @Bindable var store: StoreOf<TipJarFeature>
+    let store: StoreOf<TipJarFeature>
+    let reportURL: URL
     let onClose: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Metrics.spacing) {
-            VStack(alignment: .leading, spacing: .space8) {
-                Text(L10n.TipJar.title).type(.headline4)
-                Text(L10n.TipJar.explanation)
-                    .type(.body2(.regular), style: .secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: .space16) {
+            if store.purchase == .thanked {
+                SupportThanks(onDone: onClose)
+            } else {
+                HStack(spacing: .space12) {
+                    SupportHeart(size: .size40)
+                    Text(L10n.TipJar.title).type(.headline4)
+                        .accessibilityAddTraits(.isHeader)
+                }
+                SupportContent(store: store, reportURL: reportURL)
+                DialogButtons(
+                    confirmTitle: nil,
+                    cancelTitle: L10n.Common.close,
+                    onCancel: onClose,
+                    onConfirm: {}
+                )
             }
-            if case let .failed(error) = store.purchase {
-                DSNote(error, kind: .error)
-            }
-            if store.purchase == .pending {
-                DSNote(L10n.TipJar.pending, kind: .info)
-            }
-            tiers
-            DialogButtons(
-                confirmTitle: nil,
-                cancelTitle: L10n.Common.close,
-                onCancel: onClose,
-                onConfirm: {}
-            )
         }
         .dialogPadding()
         .frame(width: Metrics.width)
@@ -52,94 +48,19 @@ struct TipJarDialog: View {
         .presentationSizing(.fitted)
         .task { store.send(.task) }
     }
-
-    @ViewBuilder
-    private var tiers: some View {
-        switch store.productsPhase {
-        case .idle, .loading:
-            tierRows(TipProduct.placeholders).tipJarSkeleton()
-        case let .failed(message, _):
-            DSNote(message, kind: .error, actionTitle: L10n.Common.retry) { store.send(.retryButtonTapped) }
-                .accessibilityElement(children: .contain)
-        case .loaded:
-            tierRows(Array(store.products))
-        }
-    }
-
-    private func tierRows(_ products: [TipProduct]) -> some View {
-        FormGroup {
-            ForEach(products) { tierRow($0) }
-        }
-    }
-
-    private func tierRow(_ product: TipProduct) -> some View {
-        FormRow {
-            HStack(spacing: .space12) {
-                Text(product.emoji)
-                    .type(.headline4)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: .space4) {
-                    HStack(spacing: .space8) {
-                        Text(product.displayName).type(.body2(.semibold))
-                        if product.id == TipProductID.featured {
-                            DSChip(text: L10n.TipJar.mostPopular, tone: .amber, size: .small)
-                        }
-                    }
-                    Text(Self.note(for: product.id))
-                        .type(.body3(.regular))
-                        .foregroundStyle(Color.secondaryDS)
-                }
-            }
-            .padding(.vertical, .space8)
-        } control: {
-            Button(product.displayPrice) { store.send(.tipButtonTapped(product.id)) }
-                .buttonStyle(.ds(.primary, size: .small, isLoading: store.purchasingID == product.id))
-                .disabled(store.purchasingID != nil)
-                .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
-        }
-    }
-}
-
-extension TipJarDialog {
-    static func note(for id: String) -> String {
-        switch id {
-        case TipProductID.coffee: L10n.TipJar.noteCoffee
-        case TipProductID.cake: L10n.TipJar.noteCake
-        default: L10n.TipJar.noteGenerous
-        }
-    }
 }
 
 @MainActor
-private func macTipJarPreview(_ mutate: (inout TipJarFeature.State) -> Void) -> some View {
-    var state = TipJarFeature.State()
-    mutate(&state)
-    return TipJarDialog(store: Store(initialState: state) { EmptyReducer() }, onClose: {})
+private func supportDialogPreview(_ store: StoreOf<TipJarFeature>) -> some View {
+    TipJarDialog(store: store, reportURL: URL(fileURLWithPath: "/"), onClose: {})
 }
 
-#Preview("Loaded") {
-    macTipJarPreview {
-        $0.productsPhase = .loaded
-        $0.products = PreviewTips.products
-    }
-}
+#Preview("Loaded") { supportDialogPreview(PreviewTips.store()) }
 
-#Preview("Purchasing") {
-    macTipJarPreview {
-        $0.productsPhase = .loaded
-        $0.products = PreviewTips.products
-        $0.purchase = .purchasing(TipProductID.cake)
-    }
-}
+#Preview("Loading") { supportDialogPreview(PreviewTips.store(phase: .loading)) }
 
-#Preview("Error") {
-    macTipJarPreview {
-        $0.productsPhase = .loaded
-        $0.products = PreviewTips.products
-        $0.purchase = .failed("Purchase failed. Please try again.")
-    }
-}
+#Preview("Giving") { supportDialogPreview(PreviewTips.store(purchase: .purchasing(TipProductID.medium))) }
 
-#Preview("Loading") { macTipJarPreview { $0.productsPhase = .loading } }
+#Preview("Failed") { supportDialogPreview(PreviewTips.store(purchase: .failed(L10n.TipJar.errorPurchase))) }
 
-#Preview("Failed load") { macTipJarPreview { $0.productsPhase = .failed("Couldn't load tips.") } }
+#Preview("Thank you") { supportDialogPreview(PreviewTips.store(purchase: .thanked)) }

@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "TipJarFeature", targets: ["TipJarFeature"]),
     ],
     dependencies: [
+        .package(path: "../AppStorageKeys"),
         .package(path: "../CoreModels"),
         .package(path: "../DesignSystem"),
         .package(path: "../Localization"),
@@ -19,6 +20,7 @@ let package = Package(
         .target(
             name: "TipJarFeature",
             dependencies: [
+                "AppStorageKeys",
                 "CoreModels",
                 "DesignSystem",
                 "Localization",
@@ -31,6 +33,7 @@ let package = Package(
             name: "TipJarFeatureTests",
             dependencies: [
                 "TipJarFeature",
+                "AppStorageKeys",
                 "Localization",
                 "TestUtils",
                 .product(name: "ComposableArchitecture", package: "swift-composable-architecture"),

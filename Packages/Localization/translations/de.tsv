@@ -737,17 +737,22 @@ login.errorNoAuthMethods	Auf diesem Server ist keine Anmeldemethode aktiviert. B
 # Credits + tip jar
 settings.creditsMadeBy	Mit ❤️ von Phillip Maizza
 settings.creditsLikeApp	Gefällt dir die App?
-settings.creditsBuyCoffee	Spendier mir einen Kaffee ☕️
-tipJar.title	Spendier mir einen Kaffee
+tipJar.title	Projekt unterstützen
+tipJar.give	%@ geben
+tipJar.amountSmall	Klein
+tipJar.amountMedium	Mittel
+tipJar.amountLarge	Groß
+tipJar.freeWays	Kostenlos helfen
+tipJar.starOnGitHub	Auf GitHub mit Stern markieren
+tipJar.reportProblem	Problem oder Idee melden
+tipJar.thanksTitle	Danke!
+tipJar.thanksMessage	Du hilfst, NextExplorer für alle kostenlos zu halten.
+tipJar.supporter	Unterstützer
+tipJar.supporterHint	Dieses Zeichen steht jetzt in den Einstellungen neben der Version.
 tipJar.explanation	NextExplorer ist kostenlos und quelloffen. Wenn sie dir nützt, hilft ein kleines Trinkgeld, sie am Leben zu halten. Danke!
-tipJar.toastThanks	Danke, dass du das Projekt unterstützt! 🙏
 tipJar.errorLoad	Die Trinkgeld-Optionen konnten nicht geladen werden. Bitte versuche es erneut.
 tipJar.errorPurchase	Der Kauf ist nicht durchgegangen. Bitte versuche es erneut.
 tipJar.pending	Warten auf Genehmigung. Die Zahlung erfolgt, sobald sie genehmigt ist.
-tipJar.mostPopular	Am beliebtesten
-tipJar.noteCoffee	Treibstoff für einen Nachmittag voller Fixes
-tipJar.noteCake	Hilft, die nächste Funktion zu veröffentlichen
-tipJar.noteGenerous	Hält NextExplorer für alle kostenlos
 settings.sectionAccounts	Konten
 settings.addAccount	Konto hinzufügen
 settings.accountSignOut	Abmelden

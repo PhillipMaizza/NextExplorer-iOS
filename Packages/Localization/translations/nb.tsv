@@ -1038,17 +1038,22 @@ filter.archives	Arkiver
 filter.other	Annet
 settings.creditsMadeBy	Laget med ❤️ av Phillip Maizza
 settings.creditsLikeApp	Liker du appen?
-settings.creditsBuyCoffee	Spander en kaffe på meg ☕️
-tipJar.title	Spander en kaffe på meg
+tipJar.title	Støtt prosjektet
+tipJar.give	Gi %@
+tipJar.amountSmall	Liten
+tipJar.amountMedium	Middels
+tipJar.amountLarge	Stor
+tipJar.freeWays	Gratis måter å hjelpe på
+tipJar.starOnGitHub	Gi en stjerne på GitHub
+tipJar.reportProblem	Meld et problem eller en idé
+tipJar.thanksTitle	Takk!
+tipJar.thanksMessage	Du hjelper til med å holde NextExplorer gratis for alle.
+tipJar.supporter	Støttespiller
+tipJar.supporterHint	Merket vises nå ved siden av versjonen i Innstillinger.
 tipJar.explanation	NextExplorer er gratis og har åpen kildekode. Hvis den er nyttig for deg, bidrar et lite tips til å holde den i gang. Takk!
-tipJar.toastThanks	Takk for at du støtter prosjektet! 🙏
 tipJar.errorLoad	Kunne ikke laste tipsalternativene. Prøv igjen.
 tipJar.errorPurchase	Kjøpet gikk ikke gjennom. Prøv igjen.
 tipJar.pending	Venter på godkjenning. Du blir belastet når det er godkjent.
-tipJar.mostPopular	Mest populær
-tipJar.noteCoffee	Drivstoff til en ettermiddag med rettelser
-tipJar.noteCake	Hjelper med å lansere neste funksjon
-tipJar.noteGenerous	Holder NextExplorer gratis for alle
 offline.sectionTitle	Frakoblet
 offline.settingsRow	Last ned filer for frakoblet bruk
 offline.footnote	Nedlastede filer kan åpnes selv uten tilkobling.

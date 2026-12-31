@@ -87,6 +87,10 @@
 	<string>NextExplorer connects to the NextExplorer server you enter, which is usually on your local network.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>NextExplorer uses the microphone to record sound when you capture a video to upload.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>NextExplorer adds the pictures and videos you choose to save to your photo library.</string>
+	<key>SKIncludeConsumableInAppPurchaseHistory</key>
+	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
@@ -126,7 +130,5 @@
 			<dict/>
 		</dict>
 	</array>
-	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>NextExplorer adds the pictures and videos you choose to save to your photo library.</string>
 </dict>
 </plist>

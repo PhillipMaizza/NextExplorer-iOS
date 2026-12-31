@@ -759,17 +759,22 @@ login.errorNoAuthMethods	На этом сервере не включён ни �
 # Credits + tip jar
 settings.creditsMadeBy	Сделано с ❤️ Phillip Maizza
 settings.creditsLikeApp	Нравится приложение?
-settings.creditsBuyCoffee	Купите мне кофе ☕️
-tipJar.title	Купите мне кофе
+tipJar.title	Поддержать проект
+tipJar.give	Отправить %@
+tipJar.amountSmall	Маленькая
+tipJar.amountMedium	Средняя
+tipJar.amountLarge	Большая
+tipJar.freeWays	Как помочь бесплатно
+tipJar.starOnGitHub	Поставить звезду на GitHub
+tipJar.reportProblem	Сообщить о проблеме или идее
+tipJar.thanksTitle	Спасибо!
+tipJar.thanksMessage	Вы помогаете NextExplorer оставаться бесплатным для всех.
+tipJar.supporter	Поддержка
+tipJar.supporterHint	Этот знак теперь виден рядом с версией в настройках.
 tipJar.explanation	NextExplorer бесплатен и с открытым исходным кодом. Если он вам полезен, небольшие чаевые помогут его развивать. Спасибо!
-tipJar.toastThanks	Спасибо за поддержку проекта! 🙏
 tipJar.errorLoad	Не удалось загрузить варианты чаевых. Попробуйте ещё раз.
 tipJar.errorPurchase	Покупка не прошла. Попробуйте ещё раз.
 tipJar.pending	Ожидание подтверждения. Списание произойдёт после одобрения.
-tipJar.mostPopular	Самый популярный
-tipJar.noteCoffee	Заряд на день исправлений
-tipJar.noteCake	Помогает выпустить следующую функцию
-tipJar.noteGenerous	Сохраняет NextExplorer бесплатным для всех
 settings.sectionAccounts	Аккаунты
 settings.addAccount	Добавить аккаунт
 settings.accountSignOut	Выйти
