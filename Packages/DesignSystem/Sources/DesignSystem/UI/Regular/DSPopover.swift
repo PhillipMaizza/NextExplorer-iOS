@@ -229,7 +229,8 @@ private struct DSPopoverModifier<Popover: View>: ViewModifier {
             let below = anchor.maxY + gap
             let above = anchor.minY - gap - size.height
             let fitsBelow = below + size.height <= bounds.height - .space16
-            let y = fitsBelow || above < .space16 ? below : above
+            let lowest = bounds.height - .space16 - size.height
+            let y = fitsBelow || above < .space16 ? below : min(above, max(lowest, .space16))
             size.height = min(size.height, max(bounds.height - .space16 - y, .zero))
             let x: CGFloat = switch alignment {
             case .leading: anchor.minX
