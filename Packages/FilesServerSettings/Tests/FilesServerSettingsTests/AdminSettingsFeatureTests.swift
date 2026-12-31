@@ -199,6 +199,7 @@ struct AdminSettingsFeatureTests {
 
     @Test("The Activity log's settings error is a card only while the page itself could load", arguments: [
         (DataPhase.loaded, TestFailure.serverDown as String?),
+        (.loading, nil),
         (.failed(TestFailure.serverDown), nil),
     ])
     func aPageThatCannotLoadRaisesNoCard(phase: DataPhase, message: String?) {

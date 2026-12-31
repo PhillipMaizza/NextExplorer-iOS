@@ -42,11 +42,12 @@ struct OfflineTabFeatureTests {
     }
 
     @Test
-    func refreshButtonTappedReloadsEvenWhenDownloadsAreAlreadyLoaded() async {
+    func refreshingKeepsTheListOnScreenUntilTheNewOneIsRead() async {
         let existing = makeDownload(fileName: TestFile.oldPDF)
         let refreshed = makeDownload(fileName: TestFile.newPDF)
         var state = OfflineTabFeature.State()
         state.downloads = [existing]
+        state.phase = .loaded
 
         let store = TestStore(initialState: state) {
             OfflineTabFeature()
@@ -54,11 +55,8 @@ struct OfflineTabFeatureTests {
             $0.localDownloadStore.list = { _ in [refreshed] }
         }
 
-        await store.send(.refreshButtonTapped) {
-            $0.phase = .loading
-        }
+        await store.send(.refreshButtonTapped)
         await store.receive(\.downloadsResponse.success) {
-            $0.phase = .loaded
             $0.downloads = [refreshed]
         }
     }
