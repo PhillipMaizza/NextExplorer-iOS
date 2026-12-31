@@ -27,15 +27,45 @@
             search.typeText(name)
             let person = app.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", name)).firstMatch
             XCTAssertTrue(person.waitToAppear())
-            if app.keyboards.firstMatch.exists {
-                XCTAssertLessThan(person.frame.maxY, app.keyboards.firstMatch.frame.minY)
-            }
+            expectAboveTheKeyboard(person, in: app)
             person.tap()
             XCTAssertTrue(person.isSelected)
 
             app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.5)).tap()
             XCTAssertTrue(search.waitToVanish())
             XCTAssertTrue(app.staticTexts.containing(L10n.Shared.peopleCount(1)).waitToAppear())
+        }
+
+        func testTheShareCardsKeepTheirButtonsAboveTheKeyboard() throws {
+            try XCTSkipUnless(UITestDevice.isPad, "The cards are the iPad's")
+            XCUIDevice.shared.orientation = .landscapeLeft
+            defer { XCUIDevice.shared.orientation = .portrait }
+            let app = launchApp(auth: .loggedIn, scenario: .normal)
+            let item = SharedScreen(app: app).item("Electricity")
+            selectTab(TabBar(app: app).shared, until: item)
+            item.tap()
+
+            let password = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", L10n.Common.password))
+                .firstMatch
+            XCTAssertTrue(password.waitToAppear())
+            password.tap()
+            let toggle = app.switches[L10n.CreateShare.togglePasswordProtect].firstMatch
+            XCTAssertTrue(toggle.waitToAppear())
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+            let field = app.secureTextFields.firstMatch
+            XCTAssertTrue(field.waitToAppear())
+            field.tap()
+            field.typeText("abc")
+            expectAboveTheKeyboard(app.labeledButton(L10n.Common.save), in: app)
+            expectAboveTheKeyboard(field, in: app)
+            app.labeledButton(L10n.Common.cancel).tap()
+            XCTAssertTrue(field.waitToVanish())
+        }
+
+        private func expectAboveTheKeyboard(_ element: XCUIElement, in app: XCUIApplication) {
+            XCTAssertTrue(element.exists)
+            guard app.keyboards.firstMatch.exists else { return }
+            XCTAssertLessThanOrEqual(element.frame.maxY, app.keyboards.firstMatch.frame.minY)
         }
     }
 #endif
