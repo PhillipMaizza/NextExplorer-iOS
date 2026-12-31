@@ -7,7 +7,8 @@ private enum Constants {
     static let rowSpacing: CGFloat = .space8
     static let chipHorizontalPadding: CGFloat = .space16
     static let chipVerticalPadding: CGFloat = .space8
-    static let countSpacing: CGFloat = .space4
+    static let countSpacing: CGFloat = .space8
+    static let countTrailingPadding: CGFloat = .space12
     static let highestCount = 999
     /// The header's side margin, which the row reaches past.
     static let edgeInset: CGFloat = .space16
@@ -77,14 +78,15 @@ struct SearchFilterChips: View {
                     .foregroundStyle(isSelected ? Color.primaryInverted : Color.secondaryDS)
                 if let count {
                     Text(shown(count))
-                        .type(.caption(.regular))
+                        .type(.caption(.semibold))
                         .monospacedDigit()
                         .foregroundStyle(
                             isSelected ? Color.primaryInverted.opacity(.opacityMuted) : Color.tertiaryText
                         )
                 }
             }
-            .padding(.horizontal, Constants.chipHorizontalPadding)
+            .padding(.leading, Constants.chipHorizontalPadding)
+            .padding(.trailing, count == nil ? Constants.chipHorizontalPadding : Constants.countTrailingPadding)
             .padding(.vertical, Constants.chipVerticalPadding)
             // A filled pill: the picked chip in the text colour, the rest on the surface.
             .background(
@@ -100,7 +102,7 @@ struct SearchFilterChips: View {
         .buttonStyle(.plain)
         .dsMinimumHitTarget()
         .hapticFeedback(.selection, trigger: isSelected)
-        .accessibilityLabel(title)
+        .accessibilityRepresentation { Button(title, action: action) }
         .accessibilityValue(count.map(L10n.Shared.itemCount) ?? "")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.filterChip)
