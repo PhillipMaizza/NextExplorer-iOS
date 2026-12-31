@@ -59,11 +59,7 @@ struct LoginServerPage: View {
         VStack(alignment: .leading, spacing: FormSheetMetrics.spacing) {
             DialogHeading(title: L10n.Settings.addAccount, message: L10n.Login.serverSubtitle)
             notice
-            #if os(iOS)
-                addressField { store.send(.serverInfoButtonTapped) }
-            #else
-                schemeAndHost
-            #endif
+            addressField { store.send(.serverInfoButtonTapped) }
             if store.scheme == .http {
                 DSNote(L10n.Login.plaintextWarning, kind: .warning)
                     .transition(.opacity)
@@ -116,24 +112,24 @@ struct LoginServerPage: View {
         #endif
     }
 
+    private var isSchemeMenuOpen: Binding<Bool> {
+        $store.presented.isPresenting(.schemeMenu)
+    }
+
+    private func addressField(showInfo: @escaping () -> Void) -> some View {
+        LoginServerAddressField(
+            scheme: $store.scheme,
+            showInfo: showInfo,
+            isSchemeMenuOpen: isSchemeMenuOpen,
+            isFocused: isHostFocused,
+            isInvalid: store.invalidFieldHighlight.isAddressInvalid,
+            shakeTrigger: shakeTrigger
+        ) {
+            hostTextField()
+        }
+    }
+
     #if os(iOS)
-        private var isSchemeMenuOpen: Binding<Bool> {
-            $store.presented.isPresenting(.schemeMenu)
-        }
-
-        private func addressField(showInfo: @escaping () -> Void) -> some View {
-            LoginServerAddressField(
-                scheme: $store.scheme,
-                showInfo: showInfo,
-                isSchemeMenuOpen: isSchemeMenuOpen,
-                isFocused: isHostFocused,
-                isInvalid: store.invalidFieldHighlight.isAddressInvalid,
-                shakeTrigger: shakeTrigger
-            ) {
-                hostTextField()
-            }
-        }
-
         private var phoneContent: some View {
             VStack(alignment: .leading, spacing: .zero) {
                 form
@@ -200,7 +196,7 @@ struct LoginServerPage: View {
                 form
             #else
                 notice
-                schemeAndHost
+                addressField { store.send(.serverInfoButtonTapped) }
                 message
                 certificate
                 testConnectionButton
@@ -211,23 +207,6 @@ struct LoginServerPage: View {
         }
         .padding(.horizontal, Constants.horizontalPadding)
         .animation(DSMotion.stateFade, value: store.canAddCertificate)
-    }
-
-    @ViewBuilder
-    private var schemeAndHost: some View {
-        DSSegmentedControl(
-            L10n.Login.serverQuestion,
-            options: LoginFormFeature.URLScheme.allCases,
-            selection: $store.scheme,
-            isFullWidth: true,
-            label: \.displayName
-        )
-        hostTextField()
-            .regularLargeField(
-                isFocused: isHostFocused,
-                isInvalid: store.invalidFieldHighlight.isAddressInvalid
-            )
-            .shake(trigger: shakeTrigger)
     }
 
     private var isCompact: Bool {
