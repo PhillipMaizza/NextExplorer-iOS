@@ -82,7 +82,7 @@
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 extractControl
-                DSIconButton(IconKit.close, label: L10n.Common.close, action: onClose)
+                DSIconButton(IconKit.regularClose, label: L10n.Common.close, action: onClose)
             }
             .padding(.leading, .space24)
             .padding(.trailing, .space16)
