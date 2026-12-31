@@ -98,6 +98,13 @@ enum ProgressiveImageLoader {
             }
         }
 
+        func urlSession(
+            _: URLSession, task: URLSessionTask, willPerformHTTPRedirection _: HTTPURLResponse,
+            newRequest request: URLRequest
+        ) async -> URLRequest? {
+            HandSetCookieRedirect.allowed(request, after: task.originalRequest)
+        }
+
         /// A server behind mTLS asks this ephemeral session for the client certificate too; it
         /// gets the same answer as every `NetworkClient` session. Pinned servers are accepted too.
         func urlSession(
