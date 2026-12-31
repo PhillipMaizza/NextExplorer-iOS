@@ -4,8 +4,7 @@
 
     struct OverFullScreenCover<Cover: View>: UIViewRepresentable {
         let isPresented: Bool
-        let toolbarItemID: String?
-        @ViewBuilder let cover: (CGRect?) -> Cover
+        @ViewBuilder let cover: () -> Cover
 
         func makeUIView(context _: Context) -> UIView {
             let view = UIView()
@@ -14,7 +13,7 @@
         }
 
         func updateUIView(_ view: UIView, context: Context) {
-            context.coordinator.update(from: view, isPresented: isPresented, toolbarItemID: toolbarItemID, cover: cover)
+            context.coordinator.update(from: view, isPresented: isPresented, cover: cover)
         }
 
         func makeCoordinator() -> Coordinator {
@@ -34,15 +33,9 @@
             }
 
             private var phase = Phase.hidden
-            private var toolbarFrame: CGRect?
             private var pendingAction: (() -> Void)?
 
-            func update(
-                from view: UIView,
-                isPresented: Bool,
-                toolbarItemID: String?,
-                cover: (CGRect?) -> Cover
-            ) {
+            func update(from view: UIView, isPresented: Bool, cover: () -> Cover) {
                 guard isPresented else {
                     close()
                     return
@@ -51,7 +44,7 @@
                 case .closing:
                     return
                 case let .shown(host) where host.presentingViewController != nil:
-                    host.rootView = closable(cover(toolbarFrame))
+                    host.rootView = closable(cover())
                     return
                 case .shown, .hidden:
                     break
@@ -61,13 +54,10 @@
                 else {
                     return
                 }
-                toolbarFrame = toolbarItemID.flatMap {
-                    PopoverAnchor.frame(of: $0, in: window) ?? Self.frame(ofBarItem: $0, in: window)
-                }
                 while let next = presenter.presentedViewController, !next.isBeingDismissed {
                     presenter = next
                 }
-                let host = UIHostingController(rootView: closable(cover(toolbarFrame)))
+                let host = UIHostingController(rootView: closable(cover()))
                 host.modalPresentationStyle = .overFullScreen
                 host.view.backgroundColor = .clear
                 presenter.present(host, animated: false)
@@ -103,27 +93,6 @@
                     close(then: action)
                 }
             }
-
-            private static func frame(ofBarItem id: String, in window: UIWindow) -> CGRect? {
-                navigationBars(in: window)
-                    .compactMap(\.topItem)
-                    .flatMap(barItems)
-                    .first { $0.accessibilityIdentifier == id }?
-                    .frame(in: window)
-            }
-
-            private static func barItems(of item: UINavigationItem) -> [UIBarButtonItem] {
-                let groups = item.leadingItemGroups + item.centerItemGroups + item.trailingItemGroups
-                return (item.leftBarButtonItems ?? []) + (item.rightBarButtonItems ?? [])
-                    + groups.flatMap(\.barButtonItems)
-            }
-
-            private static func navigationBars(in view: UIView) -> [UINavigationBar] {
-                if let bar = view as? UINavigationBar {
-                    return [bar]
-                }
-                return view.subviews.flatMap { navigationBars(in: $0) }
-            }
         }
     }
 
@@ -138,7 +107,7 @@
 
     #Preview {
         Color.regularCard.background {
-            OverFullScreenCover(isPresented: true, toolbarItemID: nil) { _ in
+            OverFullScreenCover(isPresented: true) {
                 PageDim()
             }
         }
