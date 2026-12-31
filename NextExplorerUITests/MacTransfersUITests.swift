@@ -36,7 +36,7 @@
             app.typeKey(Constants.goToFolderKey, modifierFlags: [.command, .shift])
             let pathField = panel.sheets.firstMatch.textFields.firstMatch
             XCTAssertTrue(pathField.waitToAppear(), "The panel asks for a path")
-            pathField.typeText(SystemFile.path)
+            pathField.paste(SystemFile.path)
             pathField.typeKey(XCUIKeyboardKey.return, modifierFlags: [])
             XCTAssertTrue(pathField.waitToVanish())
             app.typeKey(XCUIKeyboardKey.return, modifierFlags: [])

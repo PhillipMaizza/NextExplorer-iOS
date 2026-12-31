@@ -25,6 +25,7 @@
                 login.codeField.waitToAppear(),
                 "A right password on a 2FA account should open the code page, not an error"
             )
+            login.declineSavePassword()
             return (app, login)
         }
 
@@ -32,7 +33,7 @@
         /// access) never appears: type it into the recovery field, select it, copy it.
         func testPastedCodeFillsEveryBoxAndSignsIn() {
             let (app, login) = reachCodePage()
-            login.codeModeButton.tap()
+            openRecoveryField(login, in: app)
             login.codeField.clearAndType("123 456")
             copyCode(from: login.codeField, in: app)
 
@@ -43,6 +44,10 @@
                 TabBar(app: app).browse.waitToAppear(),
                 "A pasted code with a space should fill the six boxes and sign in"
             )
+        }
+
+        private func openRecoveryField(_ login: LoginScreen, in app: XCUIApplication) {
+            openMenu({ login.codeModeButton.tap() }, until: app.labeledButton(L10n.Login.codeUseAuthenticator))
         }
 
         private func copyCode(from field: XCUIElement, in app: XCUIApplication) {
@@ -71,7 +76,6 @@
 
         func testBackReturnsToPasswordAndAWrongCodeClearsTheBoxes() {
             let (app, login) = reachCodePage()
-            login.declineSavePassword()
             if UITestDevice.isPad {
                 app.buttons[AccessibilityIdentifiers.Login.backButton].tap()
             } else {
@@ -115,7 +119,7 @@
 
         func testRecoveryCodeSignsInWithVerifyButton() {
             let (app, login) = reachCodePage()
-            login.codeModeButton.tap()
+            openRecoveryField(login, in: app)
 
             login.codeField.clearAndType(Fixture.validRecoveryCode)
             login.codeSubmitButton.tap()

@@ -101,14 +101,26 @@ extension XCUIElement {
             let deletes = String(repeating: XCUIKeyboardKey.delete.rawValue, count: existing.count)
             typeText(deletes)
         }
-        typeText(text)
+        #if os(macOS)
+            paste(text)
+        #else
+            typeText(text)
+        #endif
     }
 }
 
 #if os(macOS)
+    import AppKit
+
     extension XCUIElement {
         func tap() {
             click()
+        }
+
+        func paste(_ text: String) {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+            typeKey(MacUITestCase.Constants.pasteKey, modifierFlags: .command)
         }
     }
 

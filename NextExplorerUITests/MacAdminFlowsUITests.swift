@@ -80,7 +80,7 @@
             let email = sheet.textFields[L10n.UserManagement.createEmailField].firstMatch
             XCTAssertTrue(email.waitToAppear(), "Create User opens the form")
             email.click()
-            email.typeText(NewUser.email)
+            email.paste(NewUser.email)
             let username = sheet.textFields[L10n.UserManagement.createUsernameField].firstMatch
             username.click()
             username.typeText(NewUser.username)
