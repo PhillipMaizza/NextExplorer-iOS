@@ -17,9 +17,9 @@ struct LoginFormFeatureAddressTests {
         LoginFormFeature.State(
             currentPage: .secondFactor,
             connectionPhase: .success,
-            host: Support.host,
+            host: TestHost.nextExplorer,
             secondFactor: SecondFactorFeature.State(
-                serverURL: URL(string: Support.serverURL),
+                serverURL: URL(string: TestHost.nextExplorerURLString),
                 code: TestAccount.totpCode,
                 codeMode: .recovery
             ),
@@ -43,7 +43,7 @@ struct LoginFormFeatureAddressTests {
         await store.send(.binding(.set(\.host, LoginFormConstants.nasHost))) { $0.host = LoginFormConstants.nasHost }
         await store.receive(\.certificate.lookUpRequested)
         await store
-            .send(.binding(.set(\.host, LoginFormConstants.nasLocalHost))) { $0.host = LoginFormConstants.nasLocalHost }
+            .send(.binding(.set(\.host, TestHost.nasLocal))) { $0.host = TestHost.nasLocal }
         await store.receive(\.certificate.lookUpRequested)
 
         await store.send(.binding(.set(\.host, ""))) {
@@ -76,19 +76,17 @@ struct LoginFormFeatureAddressTests {
         await store.receive(\.certificate.lookUpRequested)
     }
 
-    @Test("regression: a typed scheme prefix gives way to the picker")
+    @Test("A typed scheme prefix moves into the picker, which can still change it")
     func switchingSchemeDropsTypedPrefix() async {
         let store = Support.makeStore(LoginFormFeature.State(), clock: TestClock())
 
         await store.send(.binding(.set(\.host, LoginFormConstants.boxURLString))) {
-            $0.host = LoginFormConstants.boxURLString
-            $0.scheme = .http
+            $0.host = LoginFormConstants.boxHostWithPort
+            $0.schemeChoice = .chosen(.http)
         }
         await store.receive(\.certificate.lookUpRequested)
         await store.send(.binding(.set(\.scheme, .https))) {
-            $0.host = LoginFormConstants.boxHostWithPort
-            $0.scheme = .https
-            $0.schemeChoice = .chosen($0.scheme)
+            $0.schemeChoice = .chosen(.https)
         }
         await store.receive(\.certificate.lookUpRequested)
     }
@@ -130,7 +128,7 @@ struct LoginFormFeatureAddressTests {
     func unchangedHostKeepsTestRunning() async {
         let clock = TestClock()
         let gate = AsyncGate()
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in
                 try await gate.wait()
                 return Support.passwordOnly
@@ -138,7 +136,7 @@ struct LoginFormFeatureAddressTests {
         }
 
         await store.send(.testConnectionButtonTapped) { $0.connectionPhase = .testing }
-        await store.send(.binding(.set(\.host, Support.host)))
+        await store.send(.binding(.set(\.host, TestHost.nextExplorer)))
 
         gate.open()
         await clock.advance(by: .seconds(0.25))

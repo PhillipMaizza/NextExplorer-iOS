@@ -122,8 +122,8 @@ struct DownloadQueueFeatureTests {
             await store.receive(.delegate(.itemSaved))
             await store.receive(.delegate(.queueFinished(Summary(savedCount: 2, failedCount: 0))))
 
-            #expect(requested.value == ["Files/movie.mkv", TestPath.filesPhotos])
-            #expect(saved.value == [TestFile.movie, "Photos.zip"])
+            #expect(requested.value == [TestPath.filesMovie, TestPath.filesPhotos])
+            #expect(saved.value == [TestFile.movie, TestFile.capitalPhotosArchive])
             #expect(flushes.value == 2)
             #expect(store.state.isActive == false)
             #expect(store.state.isBarVisible == false)
@@ -200,7 +200,7 @@ struct DownloadQueueFeatureTests {
         let store = makeStore(state) {
             $0.filesClient.downloadItem = { _, _, _ in
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/never")
+                return URL(fileURLWithPath: TestPath.tmpNever)
             }
         }
 

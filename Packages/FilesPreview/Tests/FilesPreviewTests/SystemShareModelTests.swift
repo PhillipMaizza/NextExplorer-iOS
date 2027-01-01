@@ -13,7 +13,7 @@ import TestUtils
 @MainActor
 struct SystemShareModelTests {
     private enum Constants {
-        static let downloaded = URL(fileURLWithPath: "/cache/report.pdf")
+        static let downloaded = URL(fileURLWithPath: TestPath.cachedReportPDF)
         static let local = URL(fileURLWithPath: "/device/report.pdf")
     }
 

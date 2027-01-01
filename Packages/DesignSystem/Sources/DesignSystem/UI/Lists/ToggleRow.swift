@@ -47,7 +47,7 @@ public struct DSToggleRow: View {
     private var label: some View {
         if icon == nil {
             texts
-        } else if subtitle == nil {
+        } else if subtitle == nil || Device.isPhone {
             Label { texts } icon: { glyph }
         } else {
             HStack(alignment: .top, spacing: .space12) {

@@ -9,7 +9,7 @@ struct FileNameDisplayTests {
         let hidden = hiddenFileExtension(SampleName.reportPDF, isDirectory: false, showExtension: false)
         #expect(shown == TestValue.report)
         #expect(shown + hidden == SampleName.reportPDF)
-        #expect("summary" + hidden == "summary.pdf")
+        #expect("summary" + hidden == TestFile.summaryPDF)
     }
 
     @Test func nothingHiddenWhenShownOrNotAFile() {
@@ -47,7 +47,7 @@ struct FileNameDisplayTests {
     }
 
     @Test("The rename field shows the name without its extension and saves it back with the extension", arguments: [
-        (SampleName.reportPDF, false, false, TestValue.report, "summary.pdf"),
+        (SampleName.reportPDF, false, false, TestValue.report, TestFile.summaryPDF),
         (SampleName.reportPDF, false, true, SampleName.reportPDF, "summary"),
         ("Projects.v2", true, false, "Projects.v2", "summary"),
         (".env", false, false, ".env", "summary"),

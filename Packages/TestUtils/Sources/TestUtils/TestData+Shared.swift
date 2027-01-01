@@ -20,6 +20,23 @@ public extension TestFile {
     static let reportText = "report.txt"
     static let spacedText = "a 2.txt"
     static let zPDF = "z.pdf"
+    static let scannedPDF = "Scan.pdf"
+    static let reportWord = "report.docx"
+    static let clip = "movie.mp4"
+    static let logo = "logo.png"
+    static let manifest = "manifest.json"
+    static let aBinary = "a.bin"
+    static let sourceBinary = "source.bin"
+    static let secretText = "secret.txt"
+    static let escapeText = "escape.txt"
+    static let alphaText = "alpha.txt"
+    static let missingText = "missing.txt"
+    static let capitalNotesText = "Notes.txt"
+    static let summaryPDF = "summary.pdf"
+    static let thirdPDF = "third.pdf"
+    static let firstText = "f1.txt"
+    static let numberedReportPDF = "report (1).pdf"
+    static let capitalPhotosArchive = "Photos.zip"
 }
 
 public extension TestPath {
@@ -45,6 +62,12 @@ public extension TestPath {
     static let tmpBText = "/tmp/b.txt"
     static let tmpDownloads = "/tmp/Downloads/"
     static let upperAAText = "A/a.txt"
+    static let beach2026 = "2026/beach.jpg"
+    static let docsTripsPhoto = "Docs/Trips/a.jpg"
+    static let docsRapport = "Docs/rapport.pdf"
+    static let docsOther = "Docs/other.txt"
+    static let filesMovie = "Files/movie.mkv"
+    static let newTextInA = "A/new.txt"
 }
 
 public extension TestFolder {
@@ -53,7 +76,6 @@ public extension TestFolder {
     static let capitalOther = "Other"
     static let docs2 = "Docs2"
     static let elsewhere = "Elsewhere"
-    static let projects = "Projects"
     static let q3Report = "Q3 Report"
     static let quarterly = "Quarterly"
     static let report = "Report"
@@ -75,6 +97,8 @@ public extension TestUser {
     static let user2 = "user2"
     static let user2Email = "user2@example.com"
     static let user2Name = "User 2"
+    static let shortEmail = "p@example.com"
+    static let bossEmail = "boss@example.com"
 }
 
 public enum TestRole {
@@ -104,6 +128,7 @@ public extension TestFailure {
 
 public extension TestValue {
     static let accentHex = "#009cff"
+    static let brandName = "Acme Files"
     static let first = "first"
     static let folder = "folder"
     static let fresh = "fresh"
@@ -127,4 +152,11 @@ public extension TestValue {
     static let timestampNov10 = "2026-11-10T07:00:00.000Z"
     static let timestampNov11 = "2026-11-11T07:00:00.000Z"
     static let unknown = "unknown"
+}
+
+public enum TestToast {
+    public static let saved = "Saved"
+    public static let copied = "Copied"
+    public static let moved = "Moved"
+    public static let compressing = "Compressing"
 }

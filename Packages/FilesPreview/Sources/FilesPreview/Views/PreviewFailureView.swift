@@ -42,6 +42,7 @@ public struct PreviewDownload: Equatable {
 
 #if os(iOS)
     private enum Metrics {
+        static let nameLines = 2
         static let pictureSize: CGFloat = 160
         static let backdropSize: CGFloat = 640
         static let blurRadius: CGFloat = .space48
@@ -86,7 +87,7 @@ public struct PreviewDownload: Equatable {
                     Text(item.name)
                         .type(.subtitle1)
                         .multilineTextAlignment(.center)
-                        .lineLimit(2)
+                        .lineLimit(Metrics.nameLines)
                         .truncationMode(.middle)
                         .padding(.top, .space4)
                     Text(facts)

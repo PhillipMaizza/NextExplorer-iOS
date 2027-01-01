@@ -22,7 +22,6 @@ private enum Metrics {
     static let logoBadgeSize: CGFloat = .size32
     static let logoBadgeIcon: CGFloat = .iconXSmall
     static let logoBadgeBorder: CGFloat = 2
-    static let disabledFieldOpacity: Double = 0.55
 }
 
 /// Admin only editor for the server's app name and logo, pushed from the Settings Branding row.
@@ -38,10 +37,6 @@ public struct ServerDetailsView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Metrics.contentSpacing) {
                 detailsCard
-
-                if let error = store.errorMessage {
-                    DSNote(error, kind: .error)
-                }
             }
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.top, Metrics.logoSize / 2 + Metrics.contentSpacing)
@@ -53,6 +48,7 @@ public struct ServerDetailsView: View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.errorMessage,
             onSave: { store.send(.updateButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))
@@ -110,10 +106,11 @@ public struct ServerDetailsView: View {
                 }
 
                 section(L10n.ServerDetails.urlLabel) {
-                    DSTextField(L10n.ServerDetails.urlLabel, text: .constant(store.serverURL.absoluteString))
-                        .environment(\.hasOuterFieldLabel, true)
-                        .disabled(true)
-                        .opacity(Metrics.disabledFieldOpacity)
+                    Text(store.serverURL.absoluteString)
+                        .type(.body2(.regular), style: .secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                        .textSelection(.enabled)
                     Text(L10n.ServerDetails.urlFootnote)
                         .type(.body3(.regular), style: .tertiary)
                 }
@@ -163,7 +160,7 @@ public struct ServerDetailsView: View {
         IconKit.cameraFill
             .resizable().scaledToFit()
             .frame(width: Metrics.logoBadgeIcon, height: Metrics.logoBadgeIcon)
-            .foregroundStyle(Color.white)
+            .foregroundStyle(Color.onAccent)
             .frame(width: Metrics.logoBadgeSize, height: Metrics.logoBadgeSize)
             .background(Circle().fill(Color.accent))
             .overlay(Circle().strokeBorder(Color.backgroundSecondary, lineWidth: Metrics.logoBadgeBorder))

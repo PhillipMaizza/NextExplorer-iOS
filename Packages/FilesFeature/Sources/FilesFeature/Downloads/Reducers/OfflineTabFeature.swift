@@ -52,6 +52,8 @@ public struct OfflineTabFeature {
 
         var savedFile = SavedFileActionsFeature.State()
         var pinnedRename: PinnedRenameFeature.State
+        var info: OfflineInfoFeature.State
+        var keptShare: KeptFilesShare?
         var isSortSheetPresented = false
         var searchQuery = ""
         var sortOption: SortOption = .name
@@ -82,6 +84,7 @@ public struct OfflineTabFeature {
         init(serverURL: URL? = nil) {
             self.serverURL = serverURL
             pinnedRename = PinnedRenameFeature.State(serverURL: serverURL)
+            info = OfflineInfoFeature.State(serverURL: serverURL)
             stack = BrowseStackFeature.State(serverURL: serverURL, origin: .offline)
             @Dependency(\.cacheScope) var cacheScopeSource
             cacheScope = cacheScopeSource.current()
@@ -100,6 +103,10 @@ public struct OfflineTabFeature {
         case downloadsResponse(Result<[LocalDownload], FilesClientError>)
         case savedFile(SavedFileActionsFeature.Action)
         case pinnedRename(PinnedRenameFeature.Action)
+        case info(OfflineInfoFeature.Action)
+        case shareButtonTapped(pinnedPaths: [String], saved: [URL])
+        case shareResolved([URL])
+        case shareDismissed
         case searchQueryChanged(String)
         case sortChanged(SortOption, SortDirection)
         case sortHeaderButtonTapped(SortOption)
@@ -139,6 +146,7 @@ public struct OfflineTabFeature {
             case openTrashButtonTapped
             case offlinePinRequested([FileItem])
             case offlineUnpinRequested(path: String)
+            case pinnedSelectionRemovalConfirmed(paths: [String])
             case uploadRequested([PendingUpload])
             case downloadRequested([FileItem])
             case saveRequested([DownloadSaveRequest])
@@ -161,6 +169,7 @@ public struct OfflineTabFeature {
         BindingReducer()
         Scope(state: \.savedFile, action: \.savedFile) { SavedFileActionsFeature() }
         Scope(state: \.pinnedRename, action: \.pinnedRename) { PinnedRenameFeature() }
+        Scope(state: \.info, action: \.info) { OfflineInfoFeature() }
         Scope(state: \.previewCover, action: \.previewCover) { PreviewCoverFeature() }
         Scope(state: \.stack, action: \.stack) { BrowseStackFeature() }
         Reduce(reduceOfflineTab)

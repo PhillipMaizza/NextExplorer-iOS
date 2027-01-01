@@ -5,6 +5,7 @@ import FilesClient
 import FilesSettings
 import Foundation
 import Localization
+import NetworkClient
 import NXTFoundation
 
 @Reducer
@@ -12,9 +13,24 @@ public struct SavedFileActionsFeature {
     @ObservableState
     public struct State: Equatable {
         var deleteConfirmationItem: LocalDownload?
-        var renameItem: LocalDownload?
+        var rename: Rename?
         var previewedDownload: LocalDownload?
         @Shared(.inMemory(DownloadAccountScope.sharedKey)) var downloadScope = ""
+
+        struct Rename: Equatable {
+            let item: LocalDownload
+            var error: String?
+        }
+
+        var renameItem: LocalDownload? {
+            get { rename?.item }
+            set { rename = newValue.map { Rename(item: $0) } }
+        }
+
+        var renameError: String? {
+            get { rename?.error }
+            set { rename?.error = newValue }
+        }
     }
 
     public enum Action: BindableAction, Equatable, Sendable {
@@ -55,9 +71,6 @@ public struct SavedFileActionsFeature {
             state.previewedDownload = nil
             return .none
 
-        case .binding:
-            return .none
-
         case let .deleteButtonTapped(download):
             state.previewedDownload = nil
             state.deleteConfirmationItem = download
@@ -87,10 +100,15 @@ public struct SavedFileActionsFeature {
             return .send(.delegate(.renamed(downloads)))
 
         case let .renameResponse(.failure(error)):
+            let message = error.userMessage
+            guard error.isNotFound else {
+                state.renameError = message
+                return .none
+            }
             state.renameItem = nil
-            return .send(.delegate(.failed(error.userMessage)))
+            return .send(.delegate(.failed(message)))
 
-        case .delegate:
+        case .binding, .delegate:
             return .none
         }
     }
@@ -112,6 +130,7 @@ public struct SavedFileActionsFeature {
 
     func confirmRename(_ state: inout State, newName: String) -> Effect<Action> {
         guard let download = state.renameItem else { return .none }
+        state.renameError = nil
         let trimmed = newName.trimmed
         guard !trimmed.isEmpty, trimmed != download.fileName else {
             state.renameItem = nil
@@ -135,16 +154,15 @@ public struct SavedFileActionsFeature {
         if let filesError = error as? FilesClientError {
             return filesError
         }
-        let message: String = switch (error as? CocoaError)?.code {
+        return switch (error as? CocoaError)?.code {
         case .fileWriteFileExists:
-            L10n.Downloads.errorNameExists
+            .serverMessage(statusCode: 0, message: L10n.Downloads.errorNameExists)
         case .fileWriteInvalidFileName:
-            L10n.Downloads.errorInvalidName
+            .serverMessage(statusCode: 0, message: L10n.Downloads.errorInvalidName)
         case .fileNoSuchFile, .fileReadNoSuchFile:
-            L10n.Downloads.errorMissing
+            .serverMessage(statusCode: HTTPStatus.notFound.rawValue, message: L10n.Downloads.errorMissing)
         default:
-            L10n.Downloads.errorGeneric
+            .serverMessage(statusCode: 0, message: L10n.Downloads.errorGeneric)
         }
-        return .serverMessage(statusCode: 0, message: message)
     }
 }

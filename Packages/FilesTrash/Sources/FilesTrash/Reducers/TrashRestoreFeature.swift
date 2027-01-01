@@ -23,6 +23,7 @@ public struct TrashRestoreFeature {
         var notice: TrashNotice?
         /// What the last restore brought back, for the toast's Undo to move to the trash again.
         var undoable: [FileItem] = []
+        var stayedCount = 0
 
         init(serverURL: URL) {
             self.serverURL = serverURL
@@ -45,11 +46,12 @@ public struct TrashRestoreFeature {
         let target: TrashTarget
         var destination: String?
         let shareCount: Int
+        var stayedCount = 0
     }
 
     public enum Action: Equatable, Sendable {
-        case restore(TrashTarget, shareCount: Int)
-        case restoreTo(TrashTarget, shareCount: Int)
+        case restore(TrashTarget, shareCount: Int, stayedCount: Int = 0)
+        case restoreTo(TrashTarget, shareCount: Int, stayedCount: Int = 0)
         case destinationPicker(PresentationAction<DestinationPickerFeature.Action>)
         case shareChoiceMade(ShareLinkChoice)
         case shareChoiceDismissed
@@ -77,12 +79,16 @@ public struct TrashRestoreFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case let .restore(target, shareCount):
-                return ask(&state, Request(target: target, destination: nil, shareCount: shareCount))
+            case let .restore(target, shareCount, stayedCount):
+                return ask(&state, Request(target: target, shareCount: shareCount, stayedCount: stayedCount))
 
-            case let .restoreTo(target, shareCount):
+            case let .restoreTo(target, shareCount, stayedCount):
                 guard !state.isRestoring else { return .none }
-                state.awaitingDestination = Request(target: target, destination: nil, shareCount: shareCount)
+                state.awaitingDestination = Request(
+                    target: target,
+                    shareCount: shareCount,
+                    stayedCount: stayedCount
+                )
                 state.destinationPicker = DestinationPickerFeature.State(serverURL: state.serverURL, restoringFrom: "")
                 return .none
 
@@ -126,7 +132,7 @@ public struct TrashRestoreFeature {
                 state.undoable = Self.restoredItems(in: result)
                 state.notice = TrashNotice.after(
                     state.notice,
-                    lines: Self.summary(of: result),
+                    lines: Self.summary(of: result, stayedCount: state.stayedCount),
                     kind: result.succeeded.isEmpty ? .failure : (state.undoable.isEmpty ? .success : .undoable)
                 )
                 return .send(.delegate(.finished))
@@ -183,6 +189,7 @@ public struct TrashRestoreFeature {
     }
 
     private func run(_ state: inout State, _ request: Request, shares: ShareLinkChoice) -> Effect<Action> {
+        state.stayedCount = request.stayedCount
         state.phase = request.destination == nil ? .inPlace : .toFolder(progress: nil)
         let serverURL = state.serverURL
         let filesClient = filesClient
@@ -213,7 +220,7 @@ public struct TrashRestoreFeature {
     }
 
     /// Counts, renamed items, share links and failures, one line each: the first is the title.
-    static func summary(of result: TrashActionResult) -> [String] {
+    static func summary(of result: TrashActionResult, stayedCount: Int = 0) -> [String] {
         var lines: [String] = []
         if !result.succeeded.isEmpty {
             lines.append(L10n.Trash.restored(result.succeeded.count))
@@ -228,8 +235,15 @@ public struct TrashRestoreFeature {
             lines.append(L10n.Trash.sharesDropped(result.sharesDropped))
         }
         if let failure = result.failed.first {
-            lines.append(L10n.Trash.notRestored(result.failed.count))
+            lines.append(
+                result.failed.count == 1 && failure.name != nil
+                    ? L10n.Trash.notRestoredNamed(failure.name ?? "")
+                    : L10n.Trash.notRestored(result.failed.count)
+            )
             lines.append(failure.status.reason)
+        }
+        if stayedCount > 0 {
+            lines.append(L10n.Trash.stayedUnavailable(stayedCount))
         }
         return lines
     }

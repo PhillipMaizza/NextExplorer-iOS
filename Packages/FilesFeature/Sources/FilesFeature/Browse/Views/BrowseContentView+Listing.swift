@@ -113,21 +113,16 @@ extension BrowseContentView {
         .safeAreaInset(edge: .top, spacing: 0) {
             PinnedTitleSearchHeader(
                 title: displayTitle,
-                selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedItems.count) : nil,
+                selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedItems.count) : nil,
                 subtitle: store.headerSubtitle,
                 crumbs: store.headerCrumbs,
                 onCrumbTapped: { store.send(.delegate(.openPath(path: $0.path, title: $0.title))) },
                 searchText: $store.searchQuery.sending(\.search.searchQueryChanged),
+                shouldShowSearchField: store.isListingKnown || store.phase.errorMessage == nil,
                 shouldFadeIntoContent: viewMode != .table,
                 isSearchPending: store.isSearchPending,
                 inspector: store.inspectorToggle,
-                titleBadge: store.isLaunchFolderOpen
-                    ? TitleBadge(
-                        icon: IconKit.homeFill,
-                        label: L10n.Browse.launchFolderInfoTitle,
-                        onTap: { store.send(.launchFolderBadgeTapped) }
-                    )
-                    : nil
+                titleBadges: titleBadges
             ) {
                 BrowseSearchHeaderExtras(store: store)
             }
@@ -187,13 +182,58 @@ extension BrowseContentView {
             ))
         #else
             .modifier(IOSBrowseBackgroundDragDrop(store: store))
+            .safeAreaInset(edge: .bottom, spacing: .zero) { pasteBar }
+            .animation(DSMotion.stateFade, value: store.stagedClipboard)
             .selectionPanel(store.selectionPanelActions { store.send(.shareTargetChanged($0)) })
         #endif
             .selectModeChrome(isSelecting: store.isSelecting)
             .prefersToolbarItemsInVerticalBar()
-            .modifier(BrowseListSheets(store: store, isSortSheetPresented: presentation.isPresenting(.sort)))
+            .modifier(BrowseListSheets(
+                store: store,
+                isSortSheetPresented: presentation.isPresenting(.sort),
+                isReadOnlyInfoPresented: presentation.isPresenting(.readOnlyInfo)
+            ))
         #if os(macOS)
             .modifier(ArchivePeekPresenter(store: store))
         #endif
     }
+
+    private var titleBadges: [TitleBadge] {
+        var badges: [TitleBadge] = []
+        if store.isLaunchFolderOpen {
+            badges.append(TitleBadge(
+                icon: IconKit.homeFill,
+                label: L10n.Browse.launchFolderInfoTitle,
+                onTap: { store.send(.launchFolderBadgeTapped) }
+            ))
+        }
+        if store.readOnlyEmptyGuide != nil {
+            badges.append(TitleBadge(
+                icon: IconKit.lock,
+                label: L10n.EmptyGuide.readOnlyTitle,
+                tint: .secondaryDS,
+                onTap: { store.send(.presentedChanged(.readOnlyInfo)) }
+            ))
+        }
+        return badges
+    }
+
+    #if os(iOS)
+        @ViewBuilder
+        private var pasteBar: some View {
+            if !isRegularLayout, let staged = store.stagedClipboard {
+                BrowsePasteBar(
+                    staged: staged,
+                    onPaste: {
+                        store.send(
+                            .pasteButtonTapped(keepItemsAfterCopy: shouldKeepClipboardAfterCopy),
+                            animation: DSMotion.listDiff
+                        )
+                    },
+                    onClear: { store.send(.clipboardCleared, animation: DSMotion.listDiff) }
+                )
+                .transition(.dsSlide(from: .bottom))
+            }
+        }
+    #endif
 }

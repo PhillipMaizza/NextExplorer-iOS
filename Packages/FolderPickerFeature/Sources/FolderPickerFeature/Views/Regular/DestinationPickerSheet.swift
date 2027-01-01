@@ -120,7 +120,7 @@ struct DestinationPickerSheet: View {
         ) {
             if store.showsNewFolderButton {
                 Button { store.send(.newFolderButtonTapped) } label: {
-                    Label { Text(L10n.Browse.newFolderTitle) } icon: {
+                    Label { Text(L10n.Browse.actionNewFolder) } icon: {
                         IconKit.newFolder.iconFrame(ActionMenuMetrics.iconSize)
                     }
                 }

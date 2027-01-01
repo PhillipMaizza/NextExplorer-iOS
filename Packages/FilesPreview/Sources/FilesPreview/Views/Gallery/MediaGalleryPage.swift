@@ -22,6 +22,7 @@ public struct MediaGalleryPage: View {
     /// The space the gallery's bars take: the player keeps its own controls clear of them, and
     /// fills the screen again once the bars hide.
     var contentInsets = EdgeInsets()
+    let onDownload: (() -> Void)?
     let onPlay: () -> Void
 
     public init(
@@ -29,20 +30,27 @@ public struct MediaGalleryPage: View {
         serverURL: URL,
         isPlaying: Bool,
         contentInsets: EdgeInsets = EdgeInsets(),
+        onDownload: (() -> Void)? = nil,
         onPlay: @escaping () -> Void
     ) {
         self.item = item
         self.serverURL = serverURL
         self.isPlaying = isPlaying
         self.contentInsets = contentInsets
+        self.onDownload = onDownload
         self.onPlay = onPlay
     }
 
     public var body: some View {
         if isPlaying {
-            MediaPreview(item: item, serverURL: serverURL, isEmbedded: true)
-                .padding(contentInsets)
-                .background(Color.black)
+            MediaPreview(
+                item: item,
+                serverURL: serverURL,
+                isEmbedded: true,
+                actions: PreviewItemActions(download: onDownload)
+            )
+            .padding(contentInsets)
+            .background(Color.black)
         } else if item.isVideo {
             poster
         } else {

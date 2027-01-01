@@ -36,7 +36,7 @@ struct TrashStateRulesTests {
         state.selectedIDs = [photos.id]
         #expect(state.selectedItems == [photos])
 
-        state.selectedIDs = [photos.id, report.id, "gone"]
+        state.selectedIDs = [photos.id, report.id, TestValue.gone]
         #expect(state.selectedItems == [report, photos])
 
         state.selectedIDs = []

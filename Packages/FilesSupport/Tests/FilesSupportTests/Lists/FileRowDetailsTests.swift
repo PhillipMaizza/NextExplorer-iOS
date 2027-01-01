@@ -2,17 +2,23 @@
 import Testing
 
 struct FileRowDetailsTests {
-    @Test("Size and date share a line, or take one each")
-    func bothValues() {
-        let details = FileRowDetails(size: "48 MB", date: "22 Dec")
-        #expect(details.onOneLine == "48 MB • 22 Dec")
-        #expect(details.onTwoLines == "48 MB\n22 Dec")
+    private struct Case: Sendable, CustomTestStringConvertible {
+        let size: String?
+        let oneLine: String
+        let twoLines: String?
+
+        var testDescription: String {
+            size ?? "no size"
+        }
     }
 
-    @Test("A folder without a size shows its date and has nothing to split")
-    func dateAlone() {
-        let details = FileRowDetails(size: nil, date: "22 Dec")
-        #expect(details.onOneLine == "22 Dec")
-        #expect(details.onTwoLines == nil)
+    @Test("Size and date share a line, or take one each; without a size there is nothing to split", arguments: [
+        Case(size: "48 MB", oneLine: "48 MB\u{00A0}· 22 Dec", twoLines: "48 MB\n22 Dec"),
+        Case(size: nil, oneLine: "22 Dec", twoLines: nil),
+    ])
+    private func lines(testCase: Case) {
+        let details = FileRowDetails(size: testCase.size, date: "22 Dec")
+        #expect(details.onOneLine == testCase.oneLine)
+        #expect(details.onTwoLines == testCase.twoLines)
     }
 }

@@ -9,6 +9,7 @@ import SwiftUI
 
 private enum Metrics {
     static let hoverInset: CGFloat = .space4
+    static let nameLines = 3
 }
 
 struct ShareTitle: View {
@@ -48,7 +49,7 @@ struct ShareTitle: View {
         } else if isEditable, let share {
             Text(name)
                 .type(.headline4)
-                .lineLimit(3)
+                .lineLimit(Metrics.nameLines)
                 .padding(.horizontal, Metrics.hoverInset)
                 .background(
                     RoundedRectangle(cornerRadius: .radiusSmall, style: .continuous)
@@ -63,7 +64,7 @@ struct ShareTitle: View {
         } else {
             Text(name)
                 .type(.headline4)
-                .lineLimit(3)
+                .lineLimit(Metrics.nameLines)
                 .regularTextSelection()
         }
     }

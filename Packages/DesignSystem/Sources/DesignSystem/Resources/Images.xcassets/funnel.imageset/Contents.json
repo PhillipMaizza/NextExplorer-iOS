@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "filename": "funnel.svg",
+      "idiom": "universal"
+    },
+    {
+      "filename": "funnel-mac.svg",
+      "idiom": "mac"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  },
+  "properties": {
+    "preserves-vector-representation": true,
+    "template-rendering-intent": "template"
+  }
+}

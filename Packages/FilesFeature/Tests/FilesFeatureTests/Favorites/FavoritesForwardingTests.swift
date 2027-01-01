@@ -56,8 +56,8 @@ struct FavoritesForwardingTests: FavoritesTestSupport {
     }
 
     @Test("A removal that removed nothing says so for one favorite and for several", arguments: [
-        (1, L10n.Favorites.removeFailedOne),
-        (3, L10n.Favorites.removeFailedMany),
+        (1, L10n.Favorites.removeFailedCount(1)),
+        (3, L10n.Favorites.removeFailedCount(3)),
     ])
     func aFailedBulkRemoveSaysWhy(attempted: Int, message: String) async {
         var state = FavoritesFeature.State(serverURL: serverURL)

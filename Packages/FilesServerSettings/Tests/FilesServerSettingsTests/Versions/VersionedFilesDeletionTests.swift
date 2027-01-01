@@ -53,20 +53,13 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         #expect(deleteCalls.value.isEmpty)
     }
 
-    @Test
-    func deletingSelectedWithNothingTickedDoesNothing() async {
+    @Test("Deleting selected offers nothing without a ticked version that still exists", arguments: [
+        Set<String>?.none, [], ["ghost"],
+    ])
+    func deletingSelectedWithoutALiveTickDoesNothing(ticked: Set<String>?) async {
         var state = loadedState(files: [file("f1")])
         state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
-        let store = makeStore(state)
-
-        await store.send(.deleteSelectedButtonTapped(fileID: "f1"))
-    }
-
-    @Test
-    func aTickedVersionThatNoLongerExistsIsNotOffered() async {
-        var state = loadedState(files: [file("f1")])
-        state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
-        state.selection["f1"] = ["ghost"]
+        state.selection["f1"] = ticked
         let store = makeStore(state)
 
         await store.send(.deleteSelectedButtonTapped(fileID: "f1"))
@@ -97,7 +90,10 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         state.details["f1"] = VersionedFileDetail(versions: [Self.version(TestETag.first)])
         state.selection["f1"] = [TestETag.first]
         state.confirmation = .all(fileID: "f1")
-        let newPage = VersionedFilesPage(files: [VersionedFile(id: "f1", name: "f1.txt", versions: 1)], total: 1)
+        let newPage = VersionedFilesPage(
+            files: [VersionedFile(id: "f1", name: TestFile.firstText, versions: 1)],
+            total: 1
+        )
         let newDetail = VersionedFileDetail(versions: [Self.version("v9")])
         let store = makeStore(
             state,
@@ -133,7 +129,10 @@ struct VersionedFilesDeletionTests: VersionedFilesTestSupport {
         ])
         state.selection["f1"] = [TestETag.first, "v3"]
         state.confirmation = .selected(fileID: "f1", versionIDs: [TestETag.first, "v3"])
-        let newPage = VersionedFilesPage(files: [VersionedFile(id: "f1", name: "f1.txt", versions: 1)], total: 1)
+        let newPage = VersionedFilesPage(
+            files: [VersionedFile(id: "f1", name: TestFile.firstText, versions: 1)],
+            total: 1
+        )
         let store = makeStore(
             state,
             page: { _, _ in newPage },

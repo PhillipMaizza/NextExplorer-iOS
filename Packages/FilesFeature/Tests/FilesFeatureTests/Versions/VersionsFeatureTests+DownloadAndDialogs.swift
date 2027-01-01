@@ -13,7 +13,7 @@ extension VersionsFeatureTests {
         func aDownloadedVersionGoesToTheShareSheetAndIsDroppedAfter() async throws {
             let written = LockIsolated<URL?>(nil)
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, destination in
                     try Data().write(to: destination)
                     written.setValue(destination)
@@ -36,7 +36,7 @@ extension VersionsFeatureTests {
         func aDownloadedVersionOfAFileNamedWithParentFoldersStaysInItsOwnFolder() async throws {
             let destination = LockIsolated<URL?>(nil)
             let store = Self.store {
-                $0.uuid = .incrementing
+                $0.uuid = .constant(TestID.uuid())
                 $0.filesClient.downloadVersion = { _, _, _, url in destination.setValue(url) }
             }
             await load(store, Self.file(Constants.climbingName))
@@ -49,6 +49,104 @@ extension VersionsFeatureTests {
                 == FileManager.default.temporaryDirectory.standardizedFileURL.path)
             #expect(url.lastPathComponent.hasPrefix(Constants.climbedBase))
             await store.send(.shareFinished).finish()
+        }
+
+        @Test
+        func aTappedVersionOpensAndClosingItDropsTheCopy() async throws {
+            let store = Self.store {
+                $0.uuid = .constant(TestID.uuid())
+                $0.filesClient.downloadVersion = { _, _, _, destination in try Data().write(to: destination) }
+            }
+            await load(store, Self.file(TestFile.aText))
+            let version = try #require(store.state.history?.versions.first)
+
+            await store.send(.versionTapped(version)).finish()
+
+            let viewed = try #require(store.state.viewedVersion)
+            #expect(viewed.version == version)
+            #expect(store.state.openingVersionID == nil)
+            await store.send(.viewedVersionClosed).finish()
+            #expect(store.state.viewedVersion == nil)
+            #expect(!FileManager.default.fileExists(atPath: viewed.url.path))
+        }
+
+        @Test
+        func anOpenedVersionTakesTheScreenAndEndsTheSpinner() async {
+            let viewed = ViewedVersion(version: Self.sampleVersion, url: URL(fileURLWithPath: TestPath.tmpDownloads))
+            var state = VersionsFeature.State()
+            state.openingVersionID = Self.sampleVersion.id
+            let store = TestStore(initialState: state) { VersionsFeature() }
+
+            await store.send(.versionTapped(Self.sampleVersion))
+            await store.send(.versionOpened(viewed)) {
+                $0.openingVersionID = nil
+                $0.viewedVersion = viewed
+            }
+        }
+
+        @Test
+        func aVersionThatArrivesAfterAnotherFileOpenedStaysClosedAndItsCopyGoes() async throws {
+            let (gate, release) = AsyncStream<Void>.makeStream()
+            let written = LockIsolated<URL?>(nil)
+            let store = Self.store {
+                $0.uuid = .constant(TestID.uuid())
+                $0.filesClient.downloadVersion = { _, _, _, destination in
+                    for await _ in gate {}
+                    try Data().write(to: destination)
+                    written.setValue(destination)
+                }
+            }
+            await load(store, Self.file(TestFile.aText))
+            let version = try #require(store.state.history?.versions.first)
+
+            let opening = store.send(.versionTapped(version))
+            await load(store, Self.file(TestFile.bText))
+            release.finish()
+            await opening.finish()
+
+            #expect(store.state.viewedVersion == nil)
+            #expect(store.state.openingVersionID == nil)
+            let copy = try #require(written.value)
+            #expect(!FileManager.default.fileExists(atPath: copy.path))
+        }
+
+        @Test
+        func aVersionThatCannotBeOpenedSaysSoAndCanBeTappedAgain() async throws {
+            let store = Self.store {
+                $0.uuid = .constant(TestID.uuid())
+                $0.filesClient.downloadVersion = { _, _, _, _ in throw FilesClientError.offline }
+            }
+            await load(store, Self.file(TestFile.aText))
+            let version = try #require(store.state.history?.versions.first)
+
+            await store.send(.versionTapped(version)).finish()
+
+            #expect(store.state.openingVersionID == nil)
+            #expect(store.state.viewedVersion == nil)
+            #expect(store.state.errorMessage?.hasPrefix(L10n.Archive.openFailed) == true)
+            await store.send(.noticeDismissed).finish()
+            #expect(store.state.errorMessage == nil)
+        }
+
+        @Test
+        func restoringFromTheOpenVersionClosesItThenAsks() async {
+            let clock = TestClock()
+            var state = VersionsFeature.State()
+            state.viewedVersion = ViewedVersion(
+                version: Self.sampleVersion,
+                url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)\(TestID.name())/copy.txt")
+            )
+            let store = TestStore(initialState: state) { VersionsFeature() } withDependencies: {
+                $0.continuousClock = clock
+            }
+
+            await store.send(.viewedVersionRestoreTapped)
+            await store.receive(.viewedVersionClosed) { $0.viewedVersion = nil }
+            await clock.advance(by: BrowseFeature.Constants.previewActionSettleDelay)
+            await store.receive(.restorePrompted(Self.sampleVersion))
+            await store.receive(.restoreButtonTapped(Self.sampleVersion)) {
+                $0.dialog = .restore(Self.sampleVersion, target: nil)
+            }
         }
     #endif
 

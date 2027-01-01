@@ -4,11 +4,13 @@ import SwiftUI
 public struct TitleBadge {
     let icon: Image
     let label: String
+    let tint: Color
     let onTap: () -> Void
 
-    public init(icon: Image, label: String, onTap: @escaping () -> Void) {
+    public init(icon: Image, label: String, tint: Color = .accent, onTap: @escaping () -> Void) {
         self.icon = icon
         self.label = label
+        self.tint = tint
         self.onTap = onTap
     }
 }
@@ -22,7 +24,7 @@ struct TitleBadgeButton: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: .iconSmall, height: .iconSmall)
-                .foregroundStyle(Color.accent)
+                .foregroundStyle(badge.tint)
                 .padding(.space12)
                 .contentShape(Rectangle())
         }

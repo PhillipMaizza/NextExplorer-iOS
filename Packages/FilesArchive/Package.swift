@@ -8,6 +8,7 @@ let package = Package(
         .library(name: "FilesArchive", targets: ["FilesArchive"]),
     ],
     dependencies: [
+        .package(path: "../AppStorageKeys"),
         .package(path: "../SampleData"),
         .package(path: "../CoreModels"),
         .package(path: "../DesignSystem"),
@@ -29,6 +30,7 @@ let package = Package(
             dependencies: [
                 "SampleData",
                 "CoreModels",
+                "AppStorageKeys",
                 "DesignSystem",
                 "FilesArchiveReader",
                 "FilesClient",

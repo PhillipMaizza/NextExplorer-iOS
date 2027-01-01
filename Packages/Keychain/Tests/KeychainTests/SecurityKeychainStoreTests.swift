@@ -13,17 +13,17 @@ struct SecurityKeychainStoreTests {
     func allKeysListsServiceItems() throws {
         let store = makeStore()
         let other = makeStore()
-        try store.save(key: Constants.secondKey, data: Constants.secondPayload)
-        try store.save(key: Constants.firstKey, data: Constants.firstPayload)
-        try other.save(key: Constants.otherKey, data: Constants.otherPayload)
+        try store.save(key: TestValue.second, data: Constants.secondPayload)
+        try store.save(key: TestValue.first, data: Constants.firstPayload)
+        try other.save(key: TestValue.other, data: Constants.otherPayload)
         defer {
-            try? store.delete(key: Constants.firstKey)
-            try? store.delete(key: Constants.secondKey)
-            try? other.delete(key: Constants.otherKey)
+            try? store.delete(key: TestValue.first)
+            try? store.delete(key: TestValue.second)
+            try? other.delete(key: TestValue.other)
         }
 
-        #expect(try store.allKeys().sorted() == [Constants.firstKey, Constants.secondKey])
-        #expect(try other.allKeys() == [Constants.otherKey])
+        #expect(try store.allKeys().sorted() == [TestValue.first, TestValue.second])
+        #expect(try other.allKeys() == [TestValue.other])
     }
 
     @Test("allKeys of a service that holds nothing is empty rather than an error")
@@ -34,19 +34,16 @@ struct SecurityKeychainStoreTests {
     @Test("a deleted key is no longer listed")
     func deletedKeyLeavesListing() throws {
         let store = makeStore()
-        try store.save(key: Constants.firstKey, data: Constants.firstPayload)
-        try store.save(key: Constants.secondKey, data: Constants.secondPayload)
-        try store.delete(key: Constants.firstKey)
-        defer { try? store.delete(key: Constants.secondKey) }
+        try store.save(key: TestValue.first, data: Constants.firstPayload)
+        try store.save(key: TestValue.second, data: Constants.secondPayload)
+        try store.delete(key: TestValue.first)
+        defer { try? store.delete(key: TestValue.second) }
 
-        #expect(try store.allKeys() == [Constants.secondKey])
+        #expect(try store.allKeys() == [TestValue.second])
     }
 }
 
 private enum Constants {
-    static let firstKey = TestValue.first
-    static let secondKey = TestValue.second
-    static let otherKey = TestValue.other
     static let firstPayload = Data("1".utf8)
     static let secondPayload = Data("2".utf8)
     static let otherPayload = Data("3".utf8)

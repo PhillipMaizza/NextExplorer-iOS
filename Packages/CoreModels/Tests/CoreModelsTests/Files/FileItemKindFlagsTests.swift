@@ -77,7 +77,8 @@ struct FileItemKindFlagsTests {
             kind: TestKind.photo,
             supportsThumbnail: true
         ))
-        #expect(original.changing(name: "b.jpg", dateModified: later).id == "\(TestFolder.docs)/b.jpg")
-        #expect(original.changing(name: "b.jpg", dateModified: later).dateModified == later)
+        #expect(original.changing(name: TestFile.bPhoto, dateModified: later)
+            .id == "\(TestFolder.docs)/\(TestFile.bPhoto)")
+        #expect(original.changing(name: TestFile.bPhoto, dateModified: later).dateModified == later)
     }
 }

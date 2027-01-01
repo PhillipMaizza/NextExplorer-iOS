@@ -37,26 +37,24 @@ struct OfflineDownloadsSpaceTests: OfflineDownloadsTestSupport {
         )
     }
 
-    @Test
-    func aSyncThatDoesNotFitFailsBeforeDownloadingAnything() async {
+    @Test("A sync downloads only when the file fits", arguments: [
+        (Int64(0), OfflineDownloadProgress.Phase.failed(L10n.Offline.selectionInsufficientSpace), [String]()),
+        (Constants.fileSize - 1, .failed(L10n.Offline.selectionInsufficientSpace), []),
+        (Constants.fileSize, .completed, [TestFile.aText]),
+        (Constants.fileSize + 1, .completed, [TestFile.aText]),
+    ])
+    func aSyncDownloadsOnlyWhenTheFileFits(
+        freeBytes: Int64,
+        phase: OfflineDownloadProgress.Phase,
+        expected: [String]
+    ) async {
         let downloaded = LockIsolated<[String]>([])
-        let run = run(freeBytes: Constants.fileSize - 1, downloaded: downloaded)
+        let run = run(freeBytes: freeBytes, downloaded: downloaded)
 
         await run.store.send(.resyncButtonTapped).finish()
 
-        #expect(run.phase == .failed(L10n.Offline.selectionInsufficientSpace))
-        #expect(downloaded.value.isEmpty)
-    }
-
-    @Test
-    func aSyncThatFitsExactlyDownloads() async {
-        let downloaded = LockIsolated<[String]>([])
-        let run = run(freeBytes: Constants.fileSize, downloaded: downloaded)
-
-        await run.store.send(.resyncButtonTapped).finish()
-
-        #expect(run.phase == .completed)
-        #expect(downloaded.value == [TestFile.aText])
+        #expect(run.phase == phase)
+        #expect(downloaded.value == expected)
     }
 
     @Test

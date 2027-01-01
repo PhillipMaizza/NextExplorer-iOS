@@ -81,6 +81,16 @@ public struct UploadReviewFeature {
             self.preparingCount = preparingCount
         }
 
+        public var isEmpty: Bool {
+            totalCount == 0
+        }
+
+        public var countSummary: String {
+            isPreparing
+                ? L10n.Uploads.reviewReady(files.count, totalCount)
+                : L10n.Browse.fileCount(files.count)
+        }
+
         public var isShowingStagingFailure: Bool {
             staging == .failed && files.isEmpty
         }
@@ -104,7 +114,7 @@ public struct UploadReviewFeature {
         }
 
         public var canUpload: Bool {
-            !isPreparing && !files.isEmpty && !destination.isEmpty
+            !isPreparing && !files.isEmpty && !destination.isEmpty && duplicateFileIDs.isEmpty
         }
 
         public var hasDestination: Bool {
@@ -112,7 +122,8 @@ public struct UploadReviewFeature {
         }
 
         public var title: String {
-            totalCount == 1 ? L10n.Uploads.reviewTitleOne : L10n.Uploads.reviewTitleMany(totalCount)
+            if isEmpty { return L10n.Uploads.reviewNothing }
+            return totalCount == 1 ? L10n.Uploads.reviewTitleOne : L10n.Uploads.reviewTitleMany(totalCount)
         }
 
         /// `http` server: reachable only where the box is (typically the user's LAN), so an

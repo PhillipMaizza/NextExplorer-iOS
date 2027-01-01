@@ -93,6 +93,13 @@ public struct CreateShareLinkFeature {
             itemPath.isEmpty ? itemName : "\(itemPath)/\(itemName)"
         }
 
+        var isDirty: Bool {
+            createdShare == nil && (
+                label != itemName || accessChoice != .canDownload || target != .anyone || isPasswordEnabled
+                    || !password.isEmpty || hasTouchedExpiry || !selectedUserIDs.isEmpty
+            )
+        }
+
         var isCreating: Bool {
             step == .creating
         }
@@ -340,20 +347,7 @@ public struct CreateShareLinkFeature {
                 }
                 state.step = .creating
                 state.clearErrors()
-                let request = CreateShareLinkRequest(
-                    sourcePath: state.sourcePath,
-                    label: state.label.trimmed.isEmpty
-                        ? nil
-                        : state.label.trimmed,
-                    accessMode: state.accessMode,
-                    target: state.target,
-                    password: state.target == .anyone && state.isPasswordEnabled && !state.password.isEmpty
-                        ? state.password
-                        : nil,
-                    userIds: state.target == .users ? Array(state.selectedUserIDs) : [],
-                    expiresAt: state.isExpiryEnabled ? state.expiresAt : nil,
-                    permissions: state.permissions
-                )
+                let request = state.request
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 return .run { send in
@@ -379,5 +373,18 @@ public struct CreateShareLinkFeature {
 extension CreateShareLinkFeature.State: Identifiable {
     public var id: String {
         "\(itemPath)/\(itemName)"
+    }
+
+    var request: CreateShareLinkRequest {
+        CreateShareLinkRequest(
+            sourcePath: sourcePath,
+            label: label.trimmed.isEmpty ? nil : label.trimmed,
+            accessMode: accessMode,
+            target: target,
+            password: target == .anyone && isPasswordEnabled && !password.isEmpty ? password : nil,
+            userIds: target == .users ? Array(selectedUserIDs) : [],
+            expiresAt: isExpiryEnabled ? expiresAt : nil,
+            permissions: permissions
+        )
     }
 }

@@ -264,7 +264,7 @@ struct AccountSecurityFeatureTests {
         state.$accounts.withLock {
             $0 = [AccountSummary(
                 id: "account",
-                username: "jane",
+                username: TestUser.jane,
                 serverURL: SettingsTestSupport.serverURL,
                 isActive: true
             )]

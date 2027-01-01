@@ -12,6 +12,8 @@ extension OfficeEditorFeature.SaveState {
 extension OfficeEditorFeature.State {
     var statusSubtitle: String? {
         guard launch != nil else { return nil }
-        return isViewOnly ? L10n.OfficeEditor.viewOnly : saveState.title
+        return isClosing
+            ? OfficeEditorFeature.SaveState.saving.title
+            : isViewOnly ? L10n.OfficeEditor.viewOnly : saveState.title
     }
 }

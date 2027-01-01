@@ -2,6 +2,7 @@ import ComposableArchitecture
 import CoreModels
 import DesignSystem
 import Localization
+import NXTSwiftUI
 import SwiftUI
 
 private enum Metrics {
@@ -14,6 +15,13 @@ private enum Metrics {
 struct CreateUserSheet: View {
     @Bindable var store: StoreOf<UserManagementFeature>
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var field: Field?
+
+    private enum Field {
+        case email
+        case username
+        case password
+    }
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
@@ -31,30 +39,39 @@ struct CreateUserSheet: View {
                     }
                     LabeledField(L10n.UserManagement.createEmailField) {
                         DSTextField(
-                            L10n.UserManagement.createEmailPlaceholder,
+                            L10n.UserManagement.createEmailField,
                             text: $store.createEmail,
+                            prompt: Text(L10n.UserManagement.createEmailPlaceholder),
                             error: sheet.emailError
                         )
                         .keyboardType(.emailAddress)
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .fieldStep(.email, in: $field, next: .username)
                     }
                     LabeledField(L10n.UserManagement.createUsernameField) {
                         DSTextField(
-                            L10n.UserManagement.createUsernamePlaceholder,
+                            L10n.UserManagement.createUsernameField,
                             text: $store.createUsername,
+                            prompt: Text(L10n.UserManagement.createUsernamePlaceholder),
                             error: sheet.usernameError
                         )
                         .textInputAutocapitalization(.never)
                         .autocorrectionDisabled()
+                        .fieldStep(.username, in: $field, next: .password)
                     }
                     LabeledField(L10n.Common.password) {
                         DSSecureField(
-                            L10n.UserManagement.createPasswordPlaceholder(CredentialRules.minimumPasswordLength),
+                            L10n.Common.password,
                             text: $store.createPassword,
+                            prompt: Text(
+                                L10n.UserManagement
+                                    .createPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                            ),
                             error: sheet.passwordError
                         )
-                        .onSubmit { store.send(.createSubmitButtonTapped) }
+                        .textContentType(.newPassword)
+                        .lastFieldStep(.password, in: $field) { store.send(.createSubmitButtonTapped) }
                     }
                     DSToggleRow(
                         title: L10n.UserManagement.createGrantAdminToggle,
@@ -76,6 +93,8 @@ struct CreateUserSheet: View {
                 .disabled(!(store.createSheet?.isSubmitEnabled ?? false))
             }
         }
+        .dsDiscardGuard(isDirty: store.createSheet?.isDirty == true)
+        .onAppear { field = .email }
     }
 }
 
@@ -84,6 +103,7 @@ struct CreateUserSheet: View {
 struct SetPasswordSheet: View {
     @Bindable var store: StoreOf<UserManagementFeature>
     @Environment(\.dismiss) private var dismiss
+    @FocusState private var isFieldFocused: Bool
 
     var body: some View {
         DSDynamicHeightSheet(maxHeightFraction: DSSheetHeight.tallFraction) {
@@ -108,10 +128,17 @@ struct SetPasswordSheet: View {
 
                     LabeledField(L10n.UserManagement.setPasswordNewField) {
                         DSSecureField(
-                            L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength),
+                            L10n.UserManagement.setPasswordNewField,
                             text: $store.newPassword,
+                            prompt: Text(
+                                L10n.UserManagement
+                                    .setPasswordPlaceholder(CredentialRules.minimumPasswordLength)
+                            ),
                             error: sheet.passwordError
                         )
+                        .textContentType(.newPassword)
+                        .focused($isFieldFocused)
+                        .submitLabel(.go)
                         .onSubmit { store.send(.passwordSubmitButtonTapped) }
                     }
                 }
@@ -131,6 +158,8 @@ struct SetPasswordSheet: View {
                 .disabled(!(store.passwordSheet?.isSubmitEnabled ?? false))
             }
         }
+        .dsDiscardGuard(isDirty: store.passwordSheet?.password.isEmpty == false)
+        .onAppear { isFieldFocused = true }
     }
 }
 

@@ -9,6 +9,7 @@ private enum Metrics {
     static let pictureRadius: CGFloat = .radiusMedium
     static let pictureInset: CGFloat = .space8
     static let iconSize: CGFloat = .size72
+    static let titleLineLimit: Int = 3
 }
 
 struct InspectorRename {
@@ -97,7 +98,7 @@ struct InspectorHeader: View {
             } else {
                 Text(title ?? PersonalSpace.displayName(forSegment: item.name, isFirstSegment: item.path.isEmpty))
                     .type(.headline4)
-                    .lineLimit(3)
+                    .lineLimit(Metrics.titleLineLimit)
                     .regularTextSelection()
             }
             Text(subtitle)

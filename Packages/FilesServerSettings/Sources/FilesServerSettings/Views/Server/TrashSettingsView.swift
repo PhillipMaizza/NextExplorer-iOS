@@ -32,6 +32,7 @@ public struct TrashSettingsView: View {
             isSaving: store.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.errorMessage,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))
@@ -143,7 +144,7 @@ public struct TrashSettingsView: View {
                 DSNote(zonesError, kind: .error)
             }
             if store.zones.isEmpty, store.zonesPhase == .loaded {
-                DSNote(L10n.TrashSettings.zonesEmpty, kind: .warning)
+                DSNote(L10n.TrashSettings.zonesEmpty, kind: .info)
             }
             ForEach(store.zones) { zone in
                 zoneCard(zone)
@@ -168,7 +169,7 @@ public struct TrashSettingsView: View {
     private var verificationSummary: some View {
         if store.verification != nil {
             if store.totalViolations == 0 {
-                DSNote(L10n.TrashSettings.verifyOk, kind: .warning)
+                DSNote(L10n.TrashSettings.verifyOk, kind: .success)
             } else {
                 DSNote(L10n.TrashSettings.verifyIssues(store.totalViolations), kind: .error)
             }

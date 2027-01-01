@@ -169,7 +169,7 @@ extension FilesClientLiveTests {
         @Test
         func previewFileMapsForbiddenToAServerError() async {
             stub(statusCode: 403, body: Data())
-            let item = uniquePreviewItem(name: "secret.txt")
+            let item = uniquePreviewItem(name: TestFile.secretText)
             await #expect(throws: FilesClientError.forbidden(message: nil)) {
                 _ = try await makeClient().previewFile(serverURL, item)
             }
@@ -192,7 +192,8 @@ extension FilesClientLiveTests {
                 .appendingPathComponent("PreviewCache", isDirectory: true).standardizedFileURL
             #expect(fileURL.path.hasPrefix(cachesRoot.path + "/"))
             #expect(!fileURL.pathComponents.contains(".."))
-            #expect(fileURL.lastPathComponent == "escape.txt" || fileURL.lastPathComponent.hasSuffix("-escape.txt"))
+            #expect(fileURL.lastPathComponent == TestFile.escapeText || fileURL.lastPathComponent
+                .hasSuffix("-escape.txt"))
         }
 
         @Test

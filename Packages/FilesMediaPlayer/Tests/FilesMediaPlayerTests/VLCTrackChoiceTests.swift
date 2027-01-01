@@ -21,15 +21,30 @@ struct VLCTrackChoiceTests {
         #expect(VLCPlaybackController.choices(names: ["A"], ids: ["x"]).isEmpty)
     }
 
-    @Test
-    func theMenuNeedsAnotherAudioTrackOrARealSubtitleTrack() {
-        let off = VLCTrackChoice(id: -1, name: "Disable")
-        let english = VLCTrackChoice(id: 3, name: "English")
-        let french = VLCTrackChoice(id: 4, name: "Français")
+    private struct MenuCase: Sendable, CustomTestStringConvertible {
+        let audio: [VLCTrackChoice]
+        let subtitles: [VLCTrackChoice]
+        let expected: Bool
 
-        #expect(!VLCPlaybackController.hasChoices(audio: [english], subtitles: [off]))
-        #expect(!VLCPlaybackController.hasChoices(audio: [], subtitles: []))
-        #expect(VLCPlaybackController.hasChoices(audio: [english, french], subtitles: [off]))
-        #expect(VLCPlaybackController.hasChoices(audio: [english], subtitles: [off, french]))
+        var testDescription: String {
+            "\(audio.map(\.name)) \(subtitles.map(\.name))"
+        }
+    }
+
+    private enum Tracks {
+        static let off = VLCTrackChoice(id: -1, name: "Disable")
+        static let english = VLCTrackChoice(id: 3, name: "English")
+        static let french = VLCTrackChoice(id: 4, name: "Français")
+    }
+
+    @Test("the menu needs another audio track or a real subtitle track", arguments: [
+        MenuCase(audio: [Tracks.english], subtitles: [Tracks.off], expected: false),
+        MenuCase(audio: [], subtitles: [], expected: false),
+        MenuCase(audio: [Tracks.english, Tracks.french], subtitles: [Tracks.off], expected: true),
+        MenuCase(audio: [Tracks.english], subtitles: [Tracks.off, Tracks.french], expected: true),
+    ])
+    private func theMenuNeedsAChoice(testCase: MenuCase) {
+        #expect(VLCPlaybackController.hasChoices(audio: testCase.audio, subtitles: testCase.subtitles) == testCase
+            .expected)
     }
 }

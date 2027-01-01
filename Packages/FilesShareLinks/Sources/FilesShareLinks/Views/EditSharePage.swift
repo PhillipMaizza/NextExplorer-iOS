@@ -18,12 +18,10 @@
     /// scrolled to Expires with the calendar open.
     public struct EditSharePage: View {
         @Bindable var store: StoreOf<EditShareFeature>
-        @State private var calendar: DisclosureState
         @State private var isShowingPeople = false
 
         public init(store: StoreOf<EditShareFeature>) {
             self.store = store
-            _calendar = State(initialValue: DisclosureState(isExpanded: store.isExpired))
         }
 
         private var discardBinding: Binding<Bool> {
@@ -34,7 +32,7 @@
         public var body: some View {
             ScrollViewReader { proxy in
                 DSGroupedList {
-                    if let errorMessage = store.errorMessage ?? store.usersPhase.errorMessage {
+                    if let errorMessage = store.usersPhase.errorMessage {
                         Section { DSNote(errorMessage, kind: .error).clearRow() }
                     }
                     labelSection
@@ -43,7 +41,7 @@
                     if store.target == .anyone {
                         passwordSection
                     }
-                    EditShareExpirySection(store: store, calendar: $calendar)
+                    EditShareExpirySection(store: store)
                         .id(Constants.expiryAnchor)
                 }
                 .sharedSheetList()
@@ -55,10 +53,10 @@
                     }
                 }
             }
+            .safeAreaInset(edge: .top, spacing: .zero) { header }
             .navigationTitle(L10n.EditShare.title)
             .navigationBarTitleDisplayMode(.inline)
-            .navigationBarBackButtonHidden(store.isLeavingGuarded)
-            .toolbar { toolbar }
+            .toolbar(.hidden, for: .navigationBar)
             .safeAreaInset(edge: .bottom, spacing: .zero) { saveBar }
             .navigationDestination(isPresented: $isShowingPeople) {
                 EditSharePeoplePage(store: store)
@@ -80,41 +78,40 @@
 
         private var saveBar: some View {
             DSSheetFooter {
-                DSButtonPair {
+                VStack(spacing: .space12) {
+                    if let errorMessage = store.errorMessage {
+                        DSNote(errorMessage, kind: .error)
+                    }
                     Button(L10n.EditShare.save) { store.send(.saveButtonTapped) }
                         .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
                         .disabled(!store.isSaveEnabled)
                         .accessibilityIdentifier(AccessibilityIdentifiers.Shared.saveEdit)
-                } other: {
-                    Button(L10n.Common.cancel) { store.send(.cancelButtonTapped) }
-                        .buttonStyle(.ds(.ghost, width: .full))
                 }
             }
             .dsBottomBarBackground()
         }
 
-        @ToolbarContentBuilder
-        private var toolbar: some ToolbarContent {
-            if store.isLeavingGuarded {
-                // Stands in for the system Back, which cannot ask first, so leaving with edits confirms.
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { store.send(.cancelButtonTapped) } label: {
-                        IconKit.back.foregroundStyle(Color.primaryDS)
-                    }
-                    .disabled(store.isSaving)
-                    .accessibilityLabel(L10n.Common.back)
-                }
-            }
+        private var header: some View {
+            DSSheetHeader(
+                icon: IconKit.link,
+                title: L10n.EditShare.title,
+                back: .init(accessibilityLabel: L10n.Common.back) { store.send(.cancelButtonTapped) }
+            )
+            .disabled(store.isSaving)
+            .padding(.horizontal, .space24)
+            .padding(.vertical, .space16)
+            .background(Color.backgroundPrimary)
         }
 
         private var labelSection: some View {
             Section {
-                TextField(
+                DSTextField(
                     L10n.CreateShare.sectionLabel,
                     text: $store.label.sending(\.labelChanged),
                     prompt: Text(verbatim: store.share.displayName).foregroundStyle(Color.tertiaryText)
                 )
-                .type(.body2(.regular), style: .primaryOnSurface)
+                .environment(\.hasOuterFieldLabel, true)
+                .clearRow()
                 .autocorrectionDisabled()
                 .onSubmit { store.send(.saveButtonTapped) }
                 .submitLabel(.done)
@@ -204,21 +201,20 @@
                     isOn: $store.isPasswordEnabled.sending(\.wantsPasswordChanged).animation(DSMotion.stateFade)
                 )
                 if store.isPasswordEnabled {
-                    SecureField(
+                    DSSecureField(
                         L10n.Common.password,
                         text: $store.newPassword.sending(\.newPasswordChanged),
-                        prompt: Text(store.share.passwordPrompt).foregroundStyle(Color.tertiaryText)
+                        prompt: Text(store.share.passwordPrompt).foregroundStyle(Color.tertiaryText),
+                        error: store.fieldError == .passwordRequired
+                            ? EditShareFeature.FieldError.passwordRequired.message
+                            : nil
                     )
-                    .type(.body2(.regular), style: .primaryOnSurface)
+                    .environment(\.hasOuterFieldLabel, true)
                     .textContentType(.newPassword)
                     .onSubmit { store.send(.saveButtonTapped) }
                 }
             } header: {
                 DSFieldLabel(L10n.Common.password)
-            } footer: {
-                if let error = store.fieldError, error == .passwordRequired {
-                    DSNote(error.message, kind: .error)
-                }
             }
         }
     }

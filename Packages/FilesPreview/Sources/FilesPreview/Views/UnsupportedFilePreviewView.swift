@@ -1,4 +1,5 @@
 import CoreModels
+import DesignSystem
 import FilesSupport
 import Localization
 import SampleData
@@ -57,15 +58,28 @@ public struct UnsupportedFilePreviewView: View {
         #if os(macOS)
             MacNoPreviewPage(item: item, source: systemShare)
         #else
-            FileSummaryView(
-                item: item,
-                message: L10n.UnsupportedPreview.cannotOpen,
-                messageKind: .error,
-                messageAction: onDownload.map { (L10n.UnsupportedPreview.downloadInstead, $0) }
-            )
+            NoPreviewPage(item: item, onDownload: onDownload)
         #endif
     }
 }
+
+#if os(iOS)
+    struct NoPreviewPage: View {
+        let item: FileItem
+        let onDownload: (() -> Void)?
+
+        var body: some View {
+            FileSummaryView(item: item, caption: L10n.UnsupportedPreview.noPreviewForType) {
+                if let onDownload {
+                    Button(action: onDownload) {
+                        DSButtonLabel(L10n.PreviewToolbar.download, icon: IconKit.download)
+                    }
+                    .buttonStyle(.ds(.primary, width: .full))
+                }
+            }
+        }
+    }
+#endif
 
 #Preview {
     UnsupportedFilePreviewView(

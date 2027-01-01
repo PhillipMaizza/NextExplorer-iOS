@@ -80,21 +80,19 @@ struct LoginBrandingTests {
         await store.finish()
     }
 
-    @Test("Stock branding or a failed fetch leaves the plain Log In title")
-    func stockOrFailedBrandingIsIgnored() async {
-        for fetch in [
-            { @Sendable (_: URL) async throws -> Branding in Branding() },
-            { @Sendable (_: URL) async throws -> Branding in throw AuthClientError.network(TestFailure.offline) },
-        ] {
-            let clock = TestClock()
-            let store = makeStore(clock: clock, fetchBranding: fetch)
-            await store.send(.testConnectionResponse(.success(status))) {
-                $0.authStatus = status
-                $0.connectionPhase = .success
-            }
-            await store.receive(\.certificate.lookUpRequested)
-            await clock.advance(by: .seconds(0.5))
-            await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
+    @Test("Stock branding or a failed fetch leaves the plain Log In title", arguments: [
+        Result<Branding, AuthClientError>.success(Branding()),
+        .failure(.network(TestFailure.offline)),
+    ])
+    func stockOrFailedBrandingIsIgnored(fetched: Result<Branding, AuthClientError>) async {
+        let clock = TestClock()
+        let store = makeStore(clock: clock, fetchBranding: { _ in try fetched.get() })
+        await store.send(.testConnectionResponse(.success(status))) {
+            $0.authStatus = status
+            $0.connectionPhase = .success
         }
+        await store.receive(\.certificate.lookUpRequested)
+        await clock.advance(by: .seconds(0.5))
+        await store.receive(\.advanceToCredentials) { $0.currentPage = .credentials }
     }
 }

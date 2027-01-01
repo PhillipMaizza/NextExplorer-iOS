@@ -104,6 +104,7 @@ public struct DSNote: View {
                 .fill(surface == .tinted ? kind.fill : .clear)
         )
         .accessibilityElement(children: action == nil ? .combine : .contain)
+        .announcesError(kind == .error ? [title, text].compactMap(\.self).joined(separator: ". ") : nil)
     }
 
     private func content(placement: ActionPlacement) -> some View {
@@ -157,6 +158,7 @@ public struct DSNote: View {
                 Text(action.title).type(.body3(.semibold), style: .link)
             }
             .buttonStyle(DSPressableButtonStyle())
+            .dsMinimumHitTarget()
         }
     }
 }

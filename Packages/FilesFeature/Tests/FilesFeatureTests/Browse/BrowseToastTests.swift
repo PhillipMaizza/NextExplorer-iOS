@@ -5,22 +5,19 @@ import FilesSupportTestSupport
 import NXTSwiftUI
 import SwiftUI
 import Testing
+import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseToastTests {
-    private enum Constants {
-        static let message = "Nope"
-    }
-
     @Test("A raised toast stays until it is dismissed, and a dismissal keeps the count")
     func raisedToastIsDismissed() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.toastRaised(.failure(Constants.message))) {
-            $0.toast.raise(.failure(Constants.message))
+        await store.send(.toastRaised(.failure(TestFailure.nope))) {
+            $0.toast.raise(.failure(TestFailure.nope))
         }
-        #expect(store.state.toast.kind == .failure(Constants.message))
+        #expect(store.state.toast.kind == .failure(TestFailure.nope))
         await store.send(.toastDismissed) {
             $0.toast.dismiss()
         }
@@ -32,9 +29,9 @@ struct BrowseToastTests {
     func identicalToastsGetDistinctIDs() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.toastRaised(.success(Constants.message))) { $0.toast.raise(.success(Constants.message)) }
+        await store.send(.toastRaised(.success(TestFailure.nope))) { $0.toast.raise(.success(TestFailure.nope)) }
         let first = store.state.toast.id
-        await store.send(.toastRaised(.success(Constants.message))) { $0.toast.raise(.success(Constants.message)) }
+        await store.send(.toastRaised(.success(TestFailure.nope))) { $0.toast.raise(.success(TestFailure.nope)) }
         #expect(store.state.toast.id != first)
     }
 
@@ -42,12 +39,12 @@ struct BrowseToastTests {
     func menuFailureRaisesFailure() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.inspectorVersions(.changeFailed(Constants.message, fileID: "a", isFromMenu: true))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .failure, message: Constants.message, serial: 1)
+        await store.send(.inspectorVersions(.changeFailed(TestFailure.nope, fileID: "a", isFromMenu: true))) {
+            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .failure, message: TestFailure.nope, serial: 1)
             #if os(iOS)
-                $0.padToast.raise(.failure(Constants.message))
+                $0.padToast.raise(.failure(TestFailure.nope))
             #else
-                $0.toast.raise(.failure(Constants.message))
+                $0.toast.raise(.failure(TestFailure.nope))
             #endif
         }
     }
@@ -56,20 +53,20 @@ struct BrowseToastTests {
     func menuSuccessRaisesSuccess() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.inspectorVersions(.menuSucceeded(Constants.message))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: Constants.message, serial: 1)
+        await store.send(.inspectorVersions(.menuSucceeded(TestFailure.nope))) {
+            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: TestFailure.nope, serial: 1)
             #if os(iOS)
-                $0.padToast.raise(.success(Constants.message))
+                $0.padToast.raise(.success(TestFailure.nope))
             #else
-                $0.toast.raise(.success(Constants.message))
+                $0.toast.raise(.success(TestFailure.nope))
             #endif
         }
-        await store.send(.inspectorVersions(.menuSucceeded(Constants.message))) {
-            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: Constants.message, serial: 2)
+        await store.send(.inspectorVersions(.menuSucceeded(TestFailure.nope))) {
+            $0.inspectorVersions.menuNotice = VersionsMenuNotice(kind: .success, message: TestFailure.nope, serial: 2)
             #if os(iOS)
-                $0.padToast.raise(.success(Constants.message))
+                $0.padToast.raise(.success(TestFailure.nope))
             #else
-                $0.toast.raise(.success(Constants.message))
+                $0.toast.raise(.success(TestFailure.nope))
             #endif
         }
     }
@@ -106,11 +103,11 @@ struct BrowseToastTests {
     func inspectorToastGoesToItsOwnSurface() async {
         let store = BrowseFixtures.store()
 
-        await store.send(.inspectorToastRaised(.failure(Constants.message))) {
+        await store.send(.inspectorToastRaised(.failure(TestFailure.nope))) {
             #if os(iOS)
-                $0.padToast.raise(.failure(Constants.message))
+                $0.padToast.raise(.failure(TestFailure.nope))
             #else
-                $0.toast.raise(.failure(Constants.message))
+                $0.toast.raise(.failure(TestFailure.nope))
             #endif
         }
         #if os(iOS)

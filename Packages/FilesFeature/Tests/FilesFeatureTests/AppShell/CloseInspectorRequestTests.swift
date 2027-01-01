@@ -12,7 +12,11 @@ struct CloseInspectorRequestTests {
     private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
 
     private func pushed() -> BrowseFeature.State {
-        var screen = BrowseFeature.State(serverURL: TestHost.serverURL, directoryPath: "docs", title: "docs")
+        var screen = BrowseFeature.State(
+            serverURL: TestHost.serverURL,
+            directoryPath: TestPath.docsLowercase,
+            title: TestPath.docsLowercase
+        )
         screen.inspector.infoItem = notes
         screen.inspector.infoPhase = .loaded
         return screen

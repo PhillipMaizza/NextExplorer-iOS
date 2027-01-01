@@ -44,10 +44,10 @@ emptyState.noSearchMatches	Inga träffar för ”%@”
 accessMode.readonly	Endast läsning
 accessMode.readwrite	Läsa och skriva
 shareTarget.anyone	Alla med länken
-shareTarget.users	Specifika användare
+shareTarget.users	Specifika personer
 directLinkMode.auto	Automatisk
-directLinkMode.inline	Visa
-directLinkMode.raw	Rå
+directLinkMode.inline	Förhandsvisa
+directLinkMode.raw	Vanlig fil
 directLinkMode.download	Ladda ner
 thumbnailSize.small	Liten
 thumbnailSize.medium	Mellan
@@ -57,7 +57,6 @@ grid.sectionFiles	Filer
 grid.settingsTitle	Rutnät
 grid.settingsButton	Rutnätsinställningar
 grid.sizeTitle	Storlek
-grid.perRow	%lld per rad
 dateFormat.automatic	Automatisk
 browse.navigationTitle	Bläddra
 browse.scopeThisFolder	Den här mappen
@@ -76,9 +75,8 @@ browse.downloadAsTitle	Ladda ner %lld objekt som
 browse.downloadOneArchive	Ett arkiv
 browse.downloadSeparateFiles	Separata filer
 browse.downloadSeparateFilesHint	Varje mapp kommer som en egen ZIP.
-browse.downloadSaveTo	Spara i
+browse.downloadSaveTo	Skicka till
 browse.downloadToFilesApp	Filer
-browse.downloadToShareSheet	Dela
 browse.actionCompress	Komprimera
 browse.actionDownload	Ladda ner
 browse.actionAddToFavorites	Lägg till i favoriter
@@ -90,7 +88,6 @@ browse.renameTitle	Byt namn
 browse.renameNamePlaceholder	Namn
 browse.renameLabel	Nytt namn
 browse.actionNewFolder	Skapa mapp
-browse.newFolderTitle	Ny mapp
 browse.newFolderPlaceholder	Mappnamn
 browse.newFolderConfirm	Skapa
 browse.deleteConfirmTitle	Radera?
@@ -99,7 +96,6 @@ browse.deleteConfirmMany	Radera %lld objekt?
 browse.deleteMessage	Det här kan inte ångras.
 browse.deleteLinkedSharesOne	Detta tar även bort 1 delningslänk som pekar hit.
 browse.deleteLinkedSharesMany	Detta tar även bort %lld delningslänkar som pekar hit.
-browse.deleteLinkedSharesUnavailable	Det gick inte att kontrollera länkar som pekar hit. De som finns slutar fungera.
 browse.searchNoMatchesInFolder	Inga träffar för ”%@”
 browse.searchEverywhere	Sök överallt
 browse.searchFailed	Sökningen misslyckades. Kontrollera anslutningen och försök igen.
@@ -136,6 +132,8 @@ browse.actionMove	Flytta
 browse.actionPaste	Klistra in
 browse.actionPasteCount	Klistra in %lld objekt
 browse.actionPasteHere	Klistra in här
+browse.readyToPaste	Redo att klistra in
+browse.readyToMove	Redo att flytta
 browse.actionPasteIntoFolder	Klistra in i mapp
 browse.actionClearClipboard	Rensa urklipp
 browse.clipboardCopiedOne	%@ kopierad
@@ -182,25 +180,19 @@ favorites.reorderFailed	Det gick inte att spara den nya ordningen.
 favorites.removeConfirm#one	Ta bort %lld favorit?
 favorites.removeConfirm#other	Ta bort %lld favoriter?
 favorites.removeMessage	Detta tar bara bort dem från favoriter.
-favorites.removeFailedOne	Det gick inte att ta bort den favoriten.
-favorites.removeFailedMany	Det gick inte att ta bort de favoriterna.
-favorites.removePartial	Tog bort %1$lld av %2$lld.
-downloads.deleteConfirmTitle	Radera?
-downloads.deleteConfirmOne	Radera ”%@”?
-downloads.deleteConfirmMany	Radera %lld filer?
-downloads.deleteSingleMessage	Detta tar bara bort den lokala kopian. Filen finns kvar på servern.
-downloads.deleteBulkMessage	Detta tar bara bort de lokala kopiorna. Filerna finns kvar på servern.
 downloads.errorNameExists	En fil med det namnet finns redan.
 downloads.errorInvalidName	Det namnet är inte tillåtet.
 downloads.errorMissing	Filen kunde inte längre hittas.
 downloads.errorGeneric	Det gick inte att slutföra åtgärden.
+downloads.shareNamed	Dela %@
+downloads.removeNamed	Ta bort %@ från Offline
 unsupportedPreview.genericType	Fil
 unsupportedPreview.cannotOpen	Den här appen kan inte öppna den här filtypen.
 unsupportedPreview.downloadInstead	Ladda ner i stället
 uploads.navigationTitle	Uppladdningar
 uploads.menuTitle	Ladda upp
 uploads.actionUploadFromFiles	Ladda upp från Filer
-uploads.actionUploadFromPhotos	Ladda upp från galleriet
+uploads.actionUploadFromPhotos	Ladda upp från Bilder
 uploads.actionTakePhoto	Ta foto eller video
 uploads.cameraDeniedTitle	Kameraåtkomst krävs
 uploads.cameraDeniedMessage	Tillåt kameraåtkomst i Inställningar för att ta ett foto eller en video.
@@ -220,7 +212,7 @@ uploads.reviewPreparing	Förbereder %lld…
 uploads.reviewAddMore	Lägg till fler filer
 uploads.reviewPreviewFile	Förhandsvisa %@
 uploads.reviewInsecureNetworkNotice	Ansluten via http. Om den här servern bara finns i ditt hemnätverk fungerar inte uppladdningar när du är borta från det.
-uploads.stagingFailed	Det gick inte att lägga till de filerna. Försök igen.
+uploads.stagingFailed	Det gick inte att läsa filerna.
 uploads.stagingSkipped#one	%lld objekt kunde inte förberedas och utelämnades.
 uploads.stagingSkipped#other	%lld objekt kunde inte förberedas och utelämnades.
 uploads.discardTitle	Kassera uppladdningen?
@@ -272,7 +264,6 @@ shared.metaDownloads	Hämtningar
 shared.metaReceived	Mottagen
 shared.expiredFooter	Länken slutade fungera %@. Ange ett nytt datum för att få tillbaka den.
 shared.controlsShare	%@ styr den här delningen.
-shared.listFooter	Tryck på en delning för att se allt om den.\nLänkknappen kopierar utan att öppna.
 shared.publicLink	Offentlig länk
 shared.people	Personer
 shared.canEdit	kan redigera
@@ -282,8 +273,8 @@ shared.neverExpires	upphör aldrig
 shared.expiresUntil	till %@
 shared.fromSharer	Från %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld delning
-shared.shareCount#other	%lld delningar
+shared.shareCount#one	%lld länk
+shared.shareCount#other	%lld länkar
 shared.peopleCount#one	%lld person
 shared.peopleCount#other	%lld personer
 shared.downloadCount#one	%lld hämtning
@@ -293,9 +284,9 @@ shared.showLess	Visa mindre
 shared.badgeExpired	utgången
 shared.emptyByMe	Dela en fil eller mapp för att se dess länk här.
 shared.emptyWithMe	Länkar som andra delar med dig visas här.
-shared.noSearchMatches	Inga delningar matchar ”%@”.
+shared.noSearchMatches	Inga delningslänkar matchar ”%@”.
 shared.noSearchMatchesFiltered	Inget här matchar ”%@”. Välj Alla för att söka bland alla länkar.
-shared.searchPrompt	Sök bland delningar
+shared.searchPrompt	Sök delningslänkar
 shared.deleteLink	Radera länk
 shared.links	Länkar
 shared.quotedLabel	”%@”
@@ -316,7 +307,6 @@ shared.inSevenDays	Om 7 dagar
 shared.inThirtyDays	Om 30 dagar
 shared.inSixtyDays	Om 60 dagar
 shared.endsOn	Upphör %@
-shared.deleteTitle	Radera delningslänk?
 shared.deleteMessage	Länken slutar fungera omedelbart. Själva filen eller mappen påverkas inte.
 shared.sharedByUnknown	Någon
 shared.metaAccess	Åtkomst
@@ -328,6 +318,9 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	Delningslänk kopierad
 shared.copiedFolderZip	ZIP-länk för mapp kopierad
 shared.copiedDirectFile	Direkt fillänk kopierad
+shared.filteredByPeople#one	Filtrerat på %lld person
+shared.filteredByPeople#other	Filtrerat på %lld personer
+shared.deleteNamedTitle	Radera ”%@”?
 createShare.title	Skapa delningslänk
 createShare.titleCreated	Delning skapad
 createShare.sectionLabel	Etikett
@@ -342,7 +335,7 @@ createShare.loadingUsers	Läser in användare…
 createShare.noOtherUsers	Inga andra användare att dela med.
 createShare.createdBanner	Delningslänk skapades!
 createShare.viewInShared	Visa i Delade
-createShare.directLinkMode	Direktlänksläge
+createShare.directLinkMode	Öppnas som
 createShare.directFolderLink	Direkt ZIP-länk för mapp
 createShare.directFileLink	Direkt fillänk
 createShare.summaryAccess	Åtkomst
@@ -353,7 +346,7 @@ createShare.summarySpecificPeople	Specifika personer
 createShare.errorPastExpiration	Välj ett utgångsdatum i framtiden.
 createShare.peopleCan	Personer kan
 createShare.accessViewOnly	Bara visa
-createShare.accessViewOnlyHint	Öppna och läsa. Inga kopior.
+createShare.accessViewOnlyHint	Öppna och läsa. Inga hämtningar.
 createShare.accessCanDownload	Ladda ner
 createShare.accessCanDownloadHint	Öppna och ladda ner.
 createShare.accessCanEdit	Redigera
@@ -395,7 +388,7 @@ accessRules.navigationTitle	Åtkomstregler för mappar
 accessRules.subtitle	Åsidosätt läs- och skrivåtkomst för specifika sökvägar.
 accessRules.addRule	Lägg till regel
 accessRules.errorPath	”%@” är inte sökvägen till en mapp i en volym.
-accessRules.empty	Inga åtkomstregler konfigurerade.
+accessRules.empty	Inga åtkomstregler konfigurerade
 accessRules.emptyHint	Lägg till en regel för att åsidosätta åtkomst till en sökväg.
 accessRules.pathLabel	Sökväg
 accessRules.pathPlaceholder	Dokument/Rapporter
@@ -420,8 +413,8 @@ settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Allmänt
 settings.sectionDisplay	Skärm
 settings.sectionStorage	Lagring
-settings.sectionServerStorage	Serverlagring
-settings.serverStorageUsed	%1$@ av %2$@
+settings.sectionServerStorage	På servern
+settings.serverStorageUsed	%1$@ av %2$@ används
 settings.sectionLicenses	Licenser
 settings.sectionLegal	Juridiskt
 settings.sectionAdmin	Administration
@@ -451,31 +444,30 @@ settings.rowUserManagement	Användarhantering
 settings.rowChangePassword	Byt lösenord
 settings.rowServer	Server
 settings.rowBranding	Profilering
-settings.storageFootnote	Mappar laddas ned som ZIP utan att något lämnas kvar på servern. Att ta bort nedladdningar eller rensa cachen påverkar bara den här enheten; inget på servern ändras.
+settings.storageFootnote	Detta påverkar bara den här enheten. Inget på servern raderas.
 settings.storageFootnoteMac	Att rensa cachen påverkar bara den här Macen; inget på servern ändras.
 settings.removeAllDownloadsTitle	Ta bort alla nedladdningar?
 settings.removeAllDownloadsConfirm	Ta bort alla
-settings.removeAllDownloadsMessage	Detta raderar alla nedladdade filer från den här enheten. De finns kvar på servern.
+settings.removeAllDownloadsMessage	Detta raderar hämtningarna som sparats i appen på den här enheten. Offlinefiler finns kvar och allt finns kvar på servern.
 settings.clearCacheTitle	Rensa cache?
 settings.clearCacheConfirm	Rensa
 settings.clearCacheMessage	Detta rensar det här kontots cachade förhandsvisningar, miniatyrer och sparade mapplistor som används offline. Andra konton och servern påverkas inte.
 settings.signOutAlertTitle	Logga ut?
-settings.signOutMessage	Du måste logga in igen för att komma åt dina filer.
+settings.signOutMessage	Du behöver logga in igen. Offlinefiler och hämtningar för kontot tas bort från den här enheten. Filerna på servern finns kvar.
 settings.signOutButton	Logga ut
 settings.switchAccountButton	Byt
-settings.signOutOfAccount	Logga ut %@
 settings.signingOut	Loggar ut…
 settings.dateFormatNavigationTitle	Datumformat
 settings.dateFormatShowTime	Visa tid
 serverDetails.changeLogo	Byt symbol
 serverDetails.takePhoto	Ta foto
-serverDetails.chooseFromGallery	Ladda upp från galleriet
+serverDetails.chooseFromGallery	Välj från Bilder
 serverDetails.nameLabel	Servernamn
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Servernamnet får inte vara tomt.
-serverDetails.urlLabel	Server-URL
-serverDetails.urlFootnote	Adressen där din NextExplorer-instans är installerad. För att ändra den, logga ut och lägg till servern igen.
-serverDetails.updateButton	Uppdatera server
+serverDetails.urlLabel	Serveradress
+serverDetails.urlFootnote	Lägg till en annan adress som ett nytt konto för att använda den.
+serverDetails.updateButton	Spara ändringar
 serverDetails.logoErrorTooLarge	Den bilden är för stor. Välj en under 2 MB.
 serverDetails.cameraDeniedTitle	Kameraåtkomst av
 serverDetails.cameraDeniedMessage	Aktivera kameraåtkomst i Inställningar för att ta ett foto.
@@ -501,7 +493,7 @@ fileInfo.rowCamera	Kamera
 fileInfo.rowLens	Objektiv
 fileInfo.rowDateTaken	Tagen datum
 fileInfo.rowDuration	Längd
-fileInfo.partialScan	Räknade en delvis genomsökning: den här mappen är mycket stor.
+fileInfo.partialScan	Mycket stor mapp, bara en del har räknats.
 permissions.title	Behörigheter
 permissions.errorAccountName	Använd bara bokstäver, siffror, ”.”, ”-” och ”_”, och börja med en bokstav, en siffra eller ”_”.
 permissions.titleFor	Behörigheter för ”%@”
@@ -523,7 +515,7 @@ permissions.rightOpen	Öppna
 permissions.rightRun	Kör
 permissions.scopeEveryone	Alla
 archive.emptyFolder	Den här mappen är tom
-archive.emptyArchive	Arkivet är tomt.
+archive.emptyArchive	Arkivet är tomt
 archive.unreadable	Det här arkivet är tomt eller kan inte läsas.
 archive.openFailed	Det gick inte att öppna den här filen.
 archive.openArchiveFailed	Det gick inte att öppna det här arkivet.
@@ -532,8 +524,7 @@ archive.passwordProtected	Det här arkivet är skyddat med ett lösenord.
 archive.tooManyEntries	Det här arkivet innehåller för många objekt för att öppnas.
 archive.entryEncrypted	Den här filen är krypterad och kan inte förhandsvisas.
 gallery.loadFailed	Det gick inte att läsa in den här bilden.
-gallery.passwordProtected	Dokumentet är lösenordsskyddat.
-gallery.passwordPlaceholder	Lösenord
+gallery.passwordProtected	Dokumentet är lösenordsskyddat
 gallery.passwordInvalid	Fel lösenord.
 gallery.loadFailedTitle	Det gick inte att läsa in %@
 gallery.decodeFailed	Filen kan vara skadad eller i ett format som den här datorn inte kan läsa.
@@ -559,8 +550,8 @@ userManagement.createEmailPlaceholder	namn@exempel.com
 userManagement.createUsernameField	Användarnamn (valfritt)
 userManagement.createUsernamePlaceholder	Härledd från e-post
 userManagement.createPasswordPlaceholder	Minst %lld tecken
-userManagement.createGrantAdminToggle	Ge administratörsåtkomst
-userManagement.createGrantAdminSubtitle	Full kontroll över filer, delningar och användare.
+userManagement.createGrantAdminToggle	Gör till administratör
+userManagement.createGrantAdminSubtitle	Full kontroll över filer, delningar och användare. Administratörer kan inte degraderas från appen.
 userManagement.createSubmit	Skapa användare
 userManagement.setPasswordNavigationTitle	Lösenord
 userManagement.setPasswordNewField	Nytt lösenord
@@ -568,9 +559,9 @@ userManagement.setPasswordPlaceholder	Minst %lld tecken
 userManagement.setPasswordResetTitle	Återställ lösenord
 userManagement.setPasswordSetTitle	Ange lösenord
 userManagement.setPasswordResetIntro	Ange ett nytt lokalt lösenord för %@. Det nuvarande lösenordet slutar fungera.
-userManagement.setPasswordSetIntro	Ge %@ ett lokalt lösenord så att inloggning utan SSO blir möjlig.
+userManagement.setPasswordSetIntro	Ge %@ ett lokalt lösenord för att kunna logga in utan enkel inloggning.
 userManagement.toastProfileUpdated	Profil uppdaterad
-userManagement.toastAdminGranted	Administratör beviljad
+userManagement.toastAdminGranted	Är nu administratör
 userManagement.toastUserRemoved	Användare borttagen
 userManagement.toastUnlocked	Kontot är upplåst
 userManagement.toastTwoFactorReset	Tvåfaktorsautentisering återställd
@@ -601,28 +592,30 @@ userDetail.profileSave	Spara ändringar
 userDetail.roleAdmin	Administratör
 userDetail.roleAdminSubtitle	Full kontroll över filer, delningar och användare.
 userDetail.roleAdminLocked	Administratörer kan inte nedgraderas från appen.
-userDetail.roleGrantAdmin	Ge administratör
+userDetail.roleMember	Medlem
+userDetail.roleMemberSubtitle	Kan använda de filer som personen har åtkomst till.
+userDetail.roleGrantAdmin	Gör till administratör
 userDetail.passwordHasLocal	Den här användaren loggar in med en e-post och ett lösenord.
-userDetail.passwordSSOOnly	Den här användaren har inget lokalt lösenord: endast SSO.
+userDetail.passwordSSOOnly	Användaren har inget lokalt lösenord och loggar bara in med enkel inloggning.
 userDetail.passwordReset	Återställ lösenord
 userDetail.passwordSet	Ange lösenord
-userDetail.ssoNone	Inga länkade SSO-leverantörer.
+userDetail.ssoNone	Inga länkade leverantörer för enkel inloggning.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Länkad
 userDetail.dangerZoneTitle	Farozon
 userDetail.dangerZoneSubtitle	Att ta bort en användare återkallar åtkomsten omedelbart. Filer de äger på servern raderas inte.
 userDetail.dangerZoneRemoveUser	Ta bort användare
-userDetail.volumesNone	Inga volymer tilldelade.
-userDetail.volumesNoneSubtitle	Den här användaren ser bara det delade standardutrymmet.
+userDetail.volumesNone	Inga volymer tilldelade
+userDetail.volumesNoneSubtitle	Utan en volym ser användaren bara serverns delade mappar.
 userDetail.volumesAssign	Tilldela volym
 userDetail.volumeErrorLabelTaken	Användaren har redan en volym med det här namnet.
 userDetail.volumeErrorPathTaken	Mappen är redan tilldelad den här användaren.
 userDetail.volumeErrorReservedLabel	Servern behåller ”%@” för sig själv. Välj ett annat namn.
-userDetail.volumesFootnote	Volymer ger en användare åtkomst till en katalog utanför det delade standardutrymmet. Att ta bort en volym raderar aldrig filer.
+userDetail.volumesFootnote	Volymer ger åtkomst till en mapp utanför det delade standardutrymmet. Inga filer raderas när en volym tas bort.
 userDetail.volumeEditAccessibility	Redigera %@
 userDetail.volumeRemoveAccessibility	Ta bort %@
 userDetail.removeVolumeTitle	Ta bort volym?
-userDetail.removeVolumeMessage	%@ avtilldelas från den här användaren. Själva katalogen rörs inte.
+userDetail.removeVolumeMessage	%@ är inte längre tilldelad användaren. Själva mappen påverkas inte.
 userDetail.removeUserTitle	Ta bort användare?
 userDetail.removeUserMessage	%@ förlorar åtkomsten omedelbart. Deras filer på servern raderas inte.
 userDetail.sectionAccountRecovery	Kontoåterställning
@@ -631,28 +624,33 @@ userDetail.lockedUntil	Spärrat efter för många misslyckade inloggningsförsö
 userDetail.lockRelease	Lås upp
 userDetail.twoFactorTitle	Tvåfaktorsautentisering
 userDetail.twoFactorOn	På. Återställ den om användaren har tappat bort sin enhet och återställningskoderna.
-userDetail.twoFactorReset	Återställ
+userDetail.twoFactorReset	Återställ tvåfaktor
 userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Tar bort alla passkeys. Användaren loggar in med sitt lösenord och kan sedan lägga till en ny passkey.
-userDetail.passkeysRemove	Ta bort alla
+userDetail.passkeysSubtitle	Tar bort alla passkeys. Användaren kan lägga till en ny efter att ha loggat in på annat sätt.
+userDetail.passkeysRemove	Ta bort passkeys
 userDetail.resetTwoFactorTitle	Återställa tvåfaktorsautentisering?
 userDetail.resetTwoFactorMessage	%@ kan logga in utan ett andra steg tills det ställs in igen.
 userDetail.resetPasskeysTitle	Ta bort passkeys?
-userDetail.resetPasskeysMessage	Alla passkeys för %@ tas bort. Användaren loggar in med lösenordet.
-userDetail.grantAdminTitle	Ge administratörsbehörighet?
+userDetail.resetPasskeysMessage	Alla passkeys för %@ tas bort. Inloggning sker med lösenord eller enkel inloggning.
+userDetail.grantAdminTitle	Göra till administratör?
 userDetail.grantAdminMessage	%@ blir administratör med full kontroll över filer, delningar och användare. Administratörer kan inte nedgraderas från appen.
 userDetail.volumeSheetLabelField	Etikett
 userDetail.volumeSheetLabelPlaceholder	Volymetikett
 userDetail.volumeSheetAccessMode	Åtkomstläge
-userDetail.volumeSheetDirectory	Katalog
+userDetail.volumeSheetDirectory	Mapp
 userDetail.volumeSheetSaveEdit	Spara volym
 userDetail.volumeSheetSaveNew	Tilldela volym
 userDetail.volumeSheetTitleEdit	Redigera volym
 userDetail.volumeSheetTitleNew	Tilldela volym
-userDetail.directoryPickerGoUp	Upp en katalog
-userDetail.directoryPickerUseThis	Använd den här katalogen
+userDetail.directoryPickerGoUp	Upp en mapp
+userDetail.directoryPickerUseThis	Använd den här mappen
 userDetail.directoryPickerOpen	Öppna %@
-userDetail.directoryPickerFailed	Det gick inte att lista katalogerna.
+userDetail.directoryPickerFailed	Det gick inte att läsa in mapparna.
+userDetail.volumeEditFolderHint	Ta bort volymen och tilldela en ny för att använda en annan mapp.
+userDetail.failedGrantAdmin	Det gick inte att göra %@ till administratör
+userDetail.failedRemoveUser	Det gick inte att ta bort %@
+userDetail.failedRecovery	Det gick inte att uppdatera kontoåterställningen
+userDetail.failedVolume	Det gick inte att ta bort volymen
 previewToolbar.close	Stäng
 previewToolbar.createShareLink	Skapa delningslänk
 previewToolbar.download	Ladda ner
@@ -663,16 +661,14 @@ login.serverQuestion	Var finns din NextExplorer-instans?
 login.otherServerQuestion	Var finns den andra servern?
 login.checkingServer	Kontrollerar servern
 login.testConnection	Testa anslutningen
-login.emailField	E-post
 login.passwordField	Lösenord
 login.submit	Logga in
-login.plaintextWarning	Den här anslutningen är inte krypterad. Ditt lösenord och din session skickas i klartext över det lokala nätverket.
+login.plaintextWarning	Anslutningen är inte krypterad. Andra kan läsa ditt lösenord.
 error.sessionExpired	Din session har gått ut. Logga in igen.
-error.accountsSignedOut	Utloggad från %@.
-error.accountsSignedOutHint	Logga in igen med Lägg till konto.
+error.accountsSignedOut	Utloggad från %@
 error.rateLimited	För många förfrågningar. Försök igen strax.
 error.network	Det gick inte att nå servern.
-error.offline	Det går inte att nå servern. Kontrollera anslutningen och försök igen.
+error.offline	Det gick inte att nå servern. Kontrollera anslutningen och försök igen.
 error.decoding	Servern svarade oväntat.
 error.server	Serverfel (%lld).
 error.forbidden	Du har inte behörighet att göra det.
@@ -689,16 +685,15 @@ changePassword.errorMinLength	Använd minst %lld tecken.
 changePassword.errorMismatch	Lösenorden matchar inte.
 login.portHint	Lägg till en port (t.ex. :3000). De flesta hemservrar lyssnar inte på port 80.
 login.errorInvalidServer	Ange en giltig serveradress.
-login.errorInvalidEmail	Ange en giltig e-postadress.
 login.errorInvalidCredentials	Felaktigt användarnamn eller lösenord.
 login.errorSessionExpired	Din session har gått ut. Logga in igen.
 login.errorIncomplete	Inloggningen slutfördes inte. Försök igen.
 login.errorUnreachable	Det gick inte att nå den servern. Kontrollera adressen och försök igen.
-login.errorUnexpectedResponse	Oväntat svar från servern.
+login.errorUnexpectedResponse	Det är inte en NextExplorer-server. Kontrollera adressen.
 login.errorKeychain	Det gick inte att spara din session på den här enheten.
 login.errorRateLimited	För många försök. Vänta några minuter och försök igen.
 login.errorServer	Servern stötte på ett problem (fel %lld). Försök igen senare.
-browse.nameErrorReserved	Det namnet är inte tillåtet.
+browse.nameErrorReserved	Servern använder det namnet. Välj ett annat.
 browse.nameErrorSeparators	Ett namn får inte innehålla / eller \.
 browse.searchMatchLineLabel	Rad %lld
 browse.searchTooShort	Skriv minst %lld tecken för att söka i undermappar.
@@ -708,8 +703,11 @@ browse.searchShowMore	Visa fler
 browse.searchMatchedByName	Namn
 browse.searchMatchedByContent	Innehåll
 browse.searchMatchedByBoth	Namn och innehåll
-browse.searchFoundInLine	Hittades på rad %1$lld: ”%2$@”
+browse.searchInFolder	I %@
+browse.searchLineSnippet	rad %1$lld: ”%2$@”
 createShare.errorPasswordRequired	Ange ett lösenord eller stäng av lösenordsskydd.
+createShare.accessCustom	Anpassad
+createShare.fieldDate	Datum
 filter.all	Alla typer
 filter.folders	Mappar
 filter.images	Bilder
@@ -724,6 +722,11 @@ language.systemDefaultSubtitle	Följ enhetens språk
 common.copy	Kopiera
 common.copied	Kopierad
 favorites.accessibilityBadge	Favorit
+favorites.removeFailedCount#one	Det gick inte att ta bort %lld favorit
+favorites.removeFailedCount#other	Det gick inte att ta bort %lld favoriter
+favorites.unfavorite	Ta bort favorit
+favorites.removeFailedNamed	Det gick inte att ta bort ”%@” från favoriter
+favorites.iconPosition	Symbol %lld av %lld
 login.showPassword	Visa lösenord
 login.hidePassword	Dölj lösenord
 browse.breadcrumbHint	Öppnar den här mappen
@@ -748,7 +751,7 @@ login.ssoOnlyNote	Den här servern använder enkel inloggning. Du loggar in med 
 login.errorSso	Enkel inloggning slutfördes inte. Försök igen.
 settings.toggleShowTabLabels	Visa fliketiketter
 login.orDivider	eller
-login.errorNoAuthMethods	Den här servern har inga inloggningsmetoder aktiverade.
+login.errorNoAuthMethods	Servern har inga inloggningsmetoder aktiverade. Be administratören att aktivera en.
 # Credits + tip jar
 settings.creditsMadeBy	Skapad med ❤️ av Phillip Maizza
 settings.creditsLikeApp	Gillar du appen?
@@ -767,8 +770,10 @@ settings.sectionAccounts	Konton
 settings.addAccount	Lägg till konto
 settings.accountSignOut	Logga ut
 settings.accountSignOutTitle	Logga ut?
-settings.accountSignOutMessage	Logga ut %@ på den här enheten? Du måste logga in igen för att använda det här kontot.
+settings.accountSignOutMessage	Logga ut %@? Offlinefiler och hämtningar för kontot tas bort från den här enheten. Filerna på servern finns kvar.
 settings.accountChangeFailed	Det gick inte att ändra dina konton just nu. Försök igen.
+settings.signOutFailed	Det gick inte att logga ut just nu. Försök igen.
+settings.switchFailed	Det gick inte att byta konto just nu. Försök igen.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, aktivt konto
 settings.badgeActive	Aktiv
@@ -824,6 +829,7 @@ common.more	Mer
 openWith.print	Skriv ut
 select.slideTipTitle	Svep för att välja
 select.slideTipMessage	Svep med ett finger i sidled över objekt för att välja flera på en gång.
+select.selectItems	Välj objekt
 settings.rowAppearance	Utseende
 appearance.system	System
 appearance.light	Ljust
@@ -875,6 +881,9 @@ uploads.notifyBody#one	%lld fil uppladdad
 uploads.notifyBody#other	%lld filer uppladdade
 uploads.summary	%1$lld av %2$lld uppladdade
 uploads.uploadMore	Ladda upp fler filer
+uploads.reviewReady	%1$lld av %2$lld klara
+uploads.uploadedTo	Uppladdat till %@
+uploads.reviewNothing	Inget att ladda upp
 downloadQueue.notifyDone	Hämtningar klara
 fileInfo.rowSoftware	Programvara
 fileInfo.sectionVersions	Versioner
@@ -894,7 +903,6 @@ fileInfo.versionViewText	Visa text
 fileInfo.versionTextTruncated	Bara början av den här versionen visas.
 fileInfo.versionReplaced	%@ ersatt.
 fileInfo.versionRestored	En tidigare version av %@ har återställts.
-fileInfo.versionDownload	Hämta
 fileInfo.versionSaveCopy	Spara som kopia
 fileInfo.versionRename	Byt namn
 fileInfo.versionReplace	Ersätt en annan fil
@@ -905,7 +913,6 @@ fileInfo.renamePlaceholder	Versionsnamn
 fileInfo.versionPin	Behåll den här versionen
 fileInfo.versionUnpin	Sluta behålla den här versionen
 fileInfo.versionKept	Behålls
-fileInfo.versionDelete	Radera
 fileInfo.deleteTitle	Radera den här versionen?
 fileInfo.deleteAll	Radera alla versioner
 fileInfo.deleteAllTitle	Radera alla versioner?
@@ -970,17 +977,15 @@ clientCertificate.errorRemove	Det gick inte att ta bort certifikatet från den h
 login.clientCertificateAdded	Certifikat tillagt
 login.usingClientCertificate	Använder klientcertifikatet %@
 login.changeClientCertificate	Ändra
-login.ssoClientCertificateNote	Enkel inloggning öppnas i Safari, som inte kan använda appens klientcertifikat. Logga in med ditt lösenord eller installera certifikatet på den här enheten för att använda enkel inloggning.
+login.ssoClientCertificateNote	Enkel inloggning öppnar Safari. Installera även certifikatet i Inställningar på den här enheten för att använda den.
 settings.clientCertificateExpired	Har gått ut
 settings.clientCertificateExpiresSoon	Går snart ut
 clientCertificate.expiringSoonWarning	Certifikatet går ut %@. Be om ett nytt innan dess.
 browse.actionNewFile	Skapa fil
-browse.newFileTitle	Ny fil
 browse.newFileTypeHint	Använd en filtyp som redigeraren kan öppna, till exempel .txt, .md eller .js.
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	Filnamn
 shareUpload.title	Ladda upp till NextExplorer
-shareUpload.itemCount	Filer att ladda upp: %lld
 shareUpload.accountLabel	Konto
 shareUpload.folderLabel	Mapp
 shareUpload.folderChoose	Välj en mapp
@@ -996,22 +1001,21 @@ shareUpload.notificationFailedTitle	Vissa filer laddades inte upp
 shareUpload.notificationDoneBody#one	%lld fil uppladdad till ”%@”.
 shareUpload.notificationDoneBody#other	%lld filer uppladdade till ”%@”.
 shareUpload.notificationAllFailedTitle	Uppladdningen misslyckades
-shareUpload.failureUnauthorized#one	%lld fil laddades inte upp. Logga in igen och försök sedan på nytt.
-shareUpload.failureUnauthorized#other	%lld filer laddades inte upp. Logga in igen och försök sedan på nytt.
+shareUpload.failureUnauthorized#one	%lld fil laddades inte upp. Logga in och försök igen.
+shareUpload.failureUnauthorized#other	%lld filer laddades inte upp. Logga in och försök igen.
 shareUpload.failureForbidden#one	%lld fil laddades inte upp. Du har inte behörighet att lägga till filer i den mappen.
 shareUpload.failureForbidden#other	%lld filer laddades inte upp. Du har inte behörighet att lägga till filer i den mappen.
 shareUpload.failureServerFull#one	%lld fil laddades inte upp. Servern har slut på lagringsutrymme.
 shareUpload.failureServerFull#other	%lld filer laddades inte upp. Servern har slut på lagringsutrymme.
-shareUpload.failureNetwork#one	%lld fil laddades inte upp. Anslutningen misslyckades. Försök igen när du är online igen.
-shareUpload.failureNetwork#other	%lld filer laddades inte upp. Anslutningen misslyckades. Försök igen när du är online igen.
+shareUpload.failureNetwork#one	%lld fil laddades inte upp. Anslutningen misslyckades. Försök igen när du är online.
+shareUpload.failureNetwork#other	%lld filer laddades inte upp. Anslutningen misslyckades. Försök igen när du är online.
 shareUpload.failureOther#one	%lld fil kunde inte laddas upp.
 shareUpload.failureOther#other	%lld filer kunde inte laddas upp.
-shareUpload.notificationRetry	Försök igen
 shareUpload.notificationHiddenPreview	Öppna NextExplorer för att se hur uppladdningen gick.
 shareUpload.retryFailedTitle	Det gick inte att försöka igen
 shareUpload.retryFailedBody	Öppna NextExplorer och dela filerna igen.
 shareUpload.insufficientSpace	Det finns inte tillräckligt med ledigt utrymme på den här enheten för att förbereda filerna för uppladdning.
-settings.uploadDefaultsRow	Delade filer
+settings.uploadDefaultsRow	Delning till NextExplorer
 settings.uploadDefaultsFolder	Standardmapp
 settings.uploadDefaultsFolderNone	Fråga varje gång
 settings.uploadDefaultsWithoutAsking	Ladda upp utan att fråga
@@ -1028,9 +1032,7 @@ shareUpload.certificateRejected	Servern avvisade ditt klientcertifikat. Öppna N
 shareUpload.defaultFolderUnavailable	Din standardmapp är inte längre tillgänglig. Välj en annan mapp.
 shareUpload.failedItemsHeader	De här filerna kunde inte förberedas:
 shareUpload.failedItemLine	%1$@: %2$@
-shareUpload.readyCount	Redo att ladda upp: %lld
 shareUpload.uploadReady	Ladda upp klara filer
-shareUpload.retryFailed	Försök igen med misslyckade filer
 shareUpload.fallbackItemName	Fil %lld
 shareUpload.causeCannotRead	Den kunde inte läsas.
 shareUpload.causeNotEnoughSpace	Det finns inte tillräckligt med ledigt utrymme på den här enheten.
@@ -1040,17 +1042,18 @@ shareUpload.accountHint	Välj vilket konto som får filerna.
 error.timedOut	Servern svarade för långsamt. Åtgärden kan ändå slutföras.
 error.changedOnServer	Den här filen ändrades på servern efter att du öppnade den.
 textPreview.conflictTitle	”%@” ändrades på servern
-textPreview.conflictMessage	Skriv över den med din version, eller läs in filen igen och förkasta dina ändringar. Den ersatta versionen finns kvar i filens versionshistorik.
-textPreview.conflictOverwrite	Skriv över
-textPreview.conflictReload	Läs in igen
+textPreview.conflictMessage	Behåll din version eller läs in filen igen och kasta dina ändringar. Den ersatta versionen finns kvar i versionshistoriken.
+textPreview.conflictOverwrite	Behåll min version
+textPreview.conflictReload	Kasta mina ändringar och läs in igen
 offline.waitingForNetwork	Laddas ned när du är online igen
-browse.bulkFavoriteFailed	%1$lld av %2$lld misslyckades
+browse.bulkFavoriteFailed	Det gick inte att uppdatera %1$lld av %2$lld favoriter
 shareUpload.livePhotoNote	Live Photos laddas upp med sin rörelsevideo.
-shareUpload.retrySignInBody	Logga in i NextExplorer och tryck sedan på ”Försök igen” en gång till.
+shareUpload.retrySignInBody	Logga in i NextExplorer och tryck sedan på Försök igen.
 shareUpload.causeFolder	Mappar kan inte delas. Dela filerna i dem i stället.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	%lld till
 unsupportedPreview.noPreview	Ingen förhandsvisning av %@-filer
+unsupportedPreview.noPreviewForType	Ingen förhandsvisning för den här typen
 uploadSettings.navigationTitle	Uppladdningar
 uploadSettings.subtitle	Konfigurera hur filer skickas till servern.
 uploadSettings.chunkedEnable	Aktivera uppladdning i delar
@@ -1076,9 +1079,9 @@ searchIndexSettings.navigationTitle	Sökindex
 searchIndexSettings.subtitle	Uteslut sökvägar från innehållsindexering.
 searchIndexSettings.running	Håll ett sökindex
 searchIndexSettings.runningHelp	Läser volymens dokument i bakgrunden, så att en sökning i innehållet svarar direkt.
-searchIndexSettings.locked	Satt av %@ i miljön – det avgörs där, inte här.
-searchIndexSettings.environment	Undantag definierade av miljön
-searchIndexSettings.additional	Ytterligare undantag
+searchIndexSettings.locked	Satt av %@ i miljön. Det avgörs där, inte här.
+searchIndexSettings.environment	Bestäms av servern
+searchIndexSettings.additional	Tillagt av dig
 searchIndexSettings.none	Ingen sökväg konfigurerad
 searchIndexSettings.addButton	Lägg till
 searchIndexSettings.unavailable	Inställningar för sökindexet är bara tillgängliga för administratörer.
@@ -1091,9 +1094,9 @@ folderSizeSettings.runningHelp	Mäter mappar i bakgrunden, så att deras storlek
 folderSizeSettings.modeOff	Av
 folderSizeSettings.modeShallow	Bara deras egna filer
 folderSizeSettings.modeFull	Allt de innehåller
-folderSizeSettings.locked	Satt av %@ i miljön – det avgörs där, inte här.
-folderSizeSettings.environment	Undantag definierade av miljön
-folderSizeSettings.additional	Ytterligare undantag
+folderSizeSettings.locked	Satt av %@ i miljön. Det avgörs där, inte här.
+folderSizeSettings.environment	Bestäms av servern
+folderSizeSettings.additional	Tillagt av dig
 folderSizeSettings.none	Inga sökvägar konfigurerade
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Lägg till
@@ -1104,11 +1107,14 @@ activityLog.navigationTitle	Aktivitetslogg
 activityLog.subtitle	Vem som gjorde vad, när och varifrån. Av tills du ber om den.
 activityLog.enabled	Registrera aktivitet
 activityLog.enabledHelp	Inloggningar, nedladdningar, uppladdningar, borttagningar, återställningar, delningar och kontoändringar skrivs ned så länge detta är på. Det som hände innan finns inte med.
+activityLog.recordingOn	Loggning på
+activityLog.recordingOff	Loggning av
+activityLog.keptFor	Sparas i %@
 activityLog.retention	Behåll (dagar)
 activityLog.retentionInvalid	Mellan 1 och 3650 dagar.
 activityLog.saveButton	Spara ändringar
 activityLog.off	Loggen är av, ingenting registreras.
-activityLog.none	Ingenting registrerat ännu.
+activityLog.none	Ingenting registrerat ännu
 activityLog.noMatches	Inget matchar dessa filter.
 activityLog.filterAction	Sort
 activityLog.anyAction	Alla sorter
@@ -1126,22 +1132,22 @@ activityLog.more	Visa fler
 activityLog.refusedSuffix	Nekad
 activityLog.fromAddress	Från %@
 activityLog.unavailable	Aktivitetsloggen är bara tillgänglig för administratörer.
-activityLog.action.signIn	Inloggad
-activityLog.action.signOut	Utloggad
+activityLog.action.signIn	Logga in
+activityLog.action.signOut	Logga ut
 activityLog.action.accountPassword	Lösenord ändrat
-activityLog.action.accountTwoFactor	Andra faktorn ändrad
+activityLog.action.accountTwoFactor	Tvåfaktorsautentisering ändrad
 activityLog.action.accountPasskey	Nyckel ändrad
 activityLog.action.accountToken	API-nyckel ändrad
 activityLog.action.adminUser	Konto ändrat
 activityLog.action.adminSettings	Inställningar ändrade
 activityLog.action.adminActivityClear	Loggen tömd
-activityLog.action.shareCreate	Delning skapad
-activityLog.action.shareDelete	Delning borttagen
+activityLog.action.shareCreate	Delningslänk skapad
+activityLog.action.shareDelete	Delningslänk raderad
 activityLog.action.shareDownload	Hämtad via en länk
 activityLog.action.shareUpload	Uppladdad via en länk
 activityLog.action.fileDownload	Hämtad
 activityLog.action.fileUpload	Uppladdad
-activityLog.action.fileDelete	Till papperskorgen
+activityLog.action.fileDelete	Flytta till papperskorgen
 activityLog.action.fileRestore	Återställd
 activityLog.action.filePurge	Borttagen för gott
 activityLog.action.versionsPurge	Versioner borttagna
@@ -1236,14 +1242,13 @@ versionedFiles.deleteSelectedNone	Ta bort markerade
 versionedFiles.deleteSelected	Ta bort markerade (%lld)
 versionedFiles.deleteAll	Radera alla versioner
 versionedFiles.confirmAllTitle	Radera varje version av ”%@”?
-versionedFiles.confirmSomeTitle	Radera de markerade versionerna (%lld)?
 versionedFiles.confirmMessage	Borttagna versioner kan inte återställas.
 versionedFiles.confirmDelete	Radera
 versionedFiles.previous	Föregående
 versionedFiles.next	Nästa
 versionedFiles.pageRange	%1$lld till %2$lld av %3$lld
 versionedFiles.deleteFailed	Vissa versioner kunde inte raderas. Kontrollera dem och försök igen.
-serverSettings.featureOffTitle	Den här funktionen är inte aktiverad
+serverSettings.featureOffTitle	Funktionen är avstängd
 serverSettings.featureOffKept	Det du ställer in här sparas och gäller så snart funktionen aktiveras.
 serverSettings.featureOffUseSwitch	Aktivera den med reglaget ovan.
 serverSettings.featureOffHowTo	För att aktivera den, ställ in %@ och starta om containern.
@@ -1262,6 +1267,7 @@ apiTokens.expiry30	Om 30 dagar
 apiTokens.expiry90	Om 90 dagar
 apiTokens.expiryNever	Aldrig
 apiTokens.expiryYear	Om 1 år
+apiTokens.lengthYear	1 år
 apiTokens.fieldAccess	Åtkomst
 apiTokens.fieldExpiry	Går ut
 apiTokens.fieldLastUsed	Senast använd
@@ -1279,6 +1285,7 @@ apiTokens.lastUsedFrom	Senast använd %1$@ från %2$@
 apiTokens.limitReached	Du har nått gränsen på %lld tokens. Återkalla en för att skapa en ny.
 apiTokens.menuAccessibilityLabel	Åtgärder för %@
 apiTokens.namePlaceholder	Till exempel säkerhetskopieringsskript
+apiTokens.nameTooLong	Använd högst %lld tecken.
 apiTokens.navigationTitle	API-tokens
 apiTokens.neverExpires	Går aldrig ut
 apiTokens.neverUsed	Aldrig använd
@@ -1298,6 +1305,7 @@ apiTokens.scopeWriteWarning	En token med läs- och skrivbehörighet kan skapa, �
 changePassword.addIntro	Det här kontot loggar in med enkel inloggning och har inget lösenord ännu. Lägg till ett för att också logga in med din e-postadress eller ditt användarnamn.
 changePassword.addNavigationTitle	Lägg till lösenord
 changePassword.addSubmitButton	Lägg till lösenord
+changePassword.wrongCurrent	Det nuvarande lösenordet är fel.
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
@@ -1308,11 +1316,11 @@ login.codeSubmit	Verifiera
 login.codeUseAuthenticator	Använd koden från autentiseringsappen i stället
 login.codeUseRecovery	Använd en återställningskod i stället
 login.diagnosticsButton	Dela inloggningslogg
-login.diagnosticsIntro	Den här loggen visar vad servern svarade i varje steg, för att hjälpa till att hitta varför inloggningen misslyckas. Den innehåller aldrig ditt lösenord, adressen du angav eller ditt användarnamn. Skicka den till utvecklaren.
+login.diagnosticsIntro	Loggen visar vad servern svarade i varje steg, för att hjälpa till att ta reda på varför inloggningen misslyckas. Den innehåller aldrig ditt lösenord, adressen du skrev eller ditt användarnamn. Skicka den till serverns administratör eller till utvecklaren.
 login.diagnosticsTitle	Inloggningslogg
-login.errorInvalidCode	Koden är inte rätt.
+login.errorInvalidCode	Koden stämmer inte. Vänta på en ny.
 login.errorSecondFactorExpired	Inloggningen gick ut. Ange ditt lösenord igen.
-login.identifierField	E-post eller användarnamn
+login.identifierField	Namn eller e-post
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	Lägg till lösenord
@@ -1322,6 +1330,12 @@ twoFactor.confirmButton	Verifiera och slå på
 twoFactor.copyCodesButton	Kopiera koder
 twoFactor.copyKeyAccessibilityLabel	Kopiera installationsnyckel
 twoFactor.enrollIntro	Skanna den här QR-koden med din autentiseringsapp eller skriv in nyckeln för hand. Ange sedan den sexsiffriga koden som appen visar.
+twoFactor.stepAddKey	Lägg till nyckeln i din app
+twoFactor.openAppButton	Öppna i autentiseringsappen
+twoFactor.showQRCode	Visa QR-kod
+twoFactor.hideQRCode	Dölj QR-kod
+twoFactor.qrHint	Skanna den med en app på en annan enhet
+twoFactor.stepEnterCode	Ange koden som visas
 twoFactor.keyLabel	Installationsnyckel
 twoFactor.manageButton	Hantera
 twoFactor.navigationTitle	Tvåfaktorsautentisering
@@ -1329,7 +1343,7 @@ twoFactor.newCodesButton	Hämta nya återställningskoder
 twoFactor.offIntro	Lägg till ett andra steg vid inloggning. Efter lösenordet anger du en kod från en autentiseringsapp.
 twoFactor.offTitle	Tvåfaktorsautentisering är av
 twoFactor.onTitle	Tvåfaktorsautentisering är på
-twoFactor.passwordConfirmButton	Bekräfta
+twoFactor.passwordConfirmButton	Hämta nya koder
 twoFactor.passwordField	Lösenord
 twoFactor.passwordNewCodesIntro	Ange ditt lösenord för att ersätta dina återställningskoder. De gamla slutar fungera.
 twoFactor.passwordTurnOffIntro	Ange ditt lösenord för att slå av tvåfaktorsautentisering.
@@ -1341,7 +1355,14 @@ twoFactor.recoveryTitle	Spara dina återställningskoder
 twoFactor.shareCodesButton	Dela koder
 twoFactor.turnOffButton	Slå av
 twoFactor.turnOnButton	Slå på
-browse.actionAvailableOffline	Tillgängligt offline
+twoFactor.lowCodes#one	Bara %lld återställningskod kvar
+twoFactor.lowCodes#other	Bara %lld återställningskoder kvar
+twoFactor.leaveCodesTitle	Lämna utan att spara koderna?
+twoFactor.leaveCodesMessage	De visas inte igen. Utan dem kan du inte logga in om du förlorar din autentiseringsapp.
+twoFactor.leaveCodesConfirm	Lämna
+twoFactor.addStepTitle	Lägg till ett andra steg
+twoFactor.lowCodesHint	Hämta nya koder innan de tar slut.
+browse.actionAvailableOffline	Gör tillgängligt offline
 browse.actionKeepOffline	Behåll offline
 browse.actionSaveToDevice	Spara på enheten
 previewToolbar.saveToDevice	Spara på enheten
@@ -1359,9 +1380,12 @@ search.inOtherFolders	I andra mappar
 search.volumes	Volymer
 search.nothingInThisFolder	Inget i den här mappen heter eller innehåller ”%@”.
 search.showAllEverywhere	Visa alla resultat överallt
-offline.tabEmpty	Inget är tillgängligt offline än. Välj ”Tillgängligt offline” för en fil eller mapp.
-offline.removeItemTitle	Ta bort ”%@” från Tillgängligt offline?
-offline.removeItemsTitle	Ta bort %lld objekt från Tillgängligt offline?
+search.fromAllFolders	Resultat från alla mappar
+search.onlyFolder	Bara %@
+search.typeOneMoreLetter	Skriv en bokstav till
+offline.tabEmpty	Inget är tillgängligt offline än. Välj ”Gör tillgängligt offline” för en fil eller mapp.
+offline.removeItemTitle	Ta bort ”%@” från den här enheten?
+offline.removeItemsTitle	Ta bort %lld objekt från den här enheten?
 offline.removeItemMessage	Detta tar bort filerna som sparats för offlineanvändning på den här enheten. Dina filer på servern påverkas inte.
 offline.shareNotKept	De här filerna finns inte på den här enheten än.
 browse.actionRemoveFromOffline	Ta bort från offline
@@ -1371,7 +1395,13 @@ offline.rowUpdateFailed	Det gick inte att uppdatera
 pdfPreview.pageIndicator	%1$lld av %2$lld
 previewToolbar.savePhoto	Spara bild
 previewToolbar.saveVideo	Spara video
-offline.removeEmptiesFolderMessage	Inget annat i ”%@” finns kvar på den här enheten, så mappen tas också bort från Tillgängligt offline. Dina filer på servern påverkas inte.
+previewToolbar.shareFailed	Det gick inte att dela filen
+offline.removeEmptiesFolderMessage	Inget annat i ”%@” finns kvar på den här enheten, så mappen tas också bort från Offline. Dina filer på servern påverkas inte.
+offline.renameOnServerHint	Filen byter namn även på servern.
+offline.keepOffline	Behåll offline
+offline.removeItemsMessage	Kopiorna på den här enheten raderas. Dina filer på servern påverkas inte.
+offline.added	Tillagt %@
+offline.chooseFiles	Välj filer
 shareUpload.nameLabel	Filnamn
 shareUpload.namesLabel	Filnamn
 shareUpload.nameHint	Namnet som filen laddas upp med. Filändelsen förblir densamma.
@@ -1382,32 +1412,34 @@ trash.title	Papperskorg
 trash.searchPrompt	Sök i papperskorgen
 trash.moveToTrash	Flytta till papperskorgen
 trash.deletePermanently	Radera permanent
-trash.deleteMessage#one	Papperskorgen sparar raderade objekt i %lld dag så att de kan återställas.
-trash.deleteMessage#other	Papperskorgen sparar raderade objekt i %lld dagar så att de kan återställas.
+trash.deleteMessage#one	Papperskorgen behåller raderade objekt i upp till %lld dag så att de kan återställas.
+trash.deleteMessage#other	Papperskorgen behåller raderade objekt i upp till %lld dagar så att de kan återställas.
 trash.deleteMessageGeneric	Raderade objekt kan återställas från papperskorgen.
 trash.deleteSomePermanent#one	%lld av dem kan inte flyttas till papperskorgen och raderas permanent.
 trash.deleteSomePermanent#other	%lld av dem kan inte flyttas till papperskorgen och raderas permanent.
 trash.reasonDisabled	Papperskorgen är avstängd.
-trash.reasonOtherDevice	Det ligger på en annan disk än volymens papperskorg.
+trash.reasonOtherDevice	Det ligger på en annan disk än papperskorgen.
 trash.reasonTooLarge	Det är större än hela volymens papperskorg.
-trash.reasonZoneRoot	En hel volym kan inte flyttas till sin egen papperskorg.
+trash.reasonZoneRoot	En hel volym kan inte läggas i sin egen papperskorg.
 trash.reasonZoneUnwritable	Det går inte att skriva till volymens papperskorg.
-trash.reasonNoZone	Det ligger inte på en plats med papperskorg.
+trash.reasonNoZone	Det ligger inte på en plats som har en papperskorg.
 trash.reasonUnknown	Servern angav ingen orsak.
 trash.deleteLinkedShares#one	Innehållet har %lld delningslänk. Den fungerar inte medan innehållet ligger i papperskorgen och kan återställas tillsammans med det.
 trash.deleteLinkedShares#other	Innehållet har %lld delningslänkar. De fungerar inte medan innehållet ligger i papperskorgen och kan återställas tillsammans med det.
-trash.keptTitle	Kunde inte flyttas till papperskorgen
+trash.keptTitle	Kan inte flytta till papperskorgen
 trash.keptTooLarge	”%1$@” är %2$@, mer än de %3$@ som volymens papperskorg rymmer.
-trash.keptReason	”%1$@”: %2$@
+trash.keptReason	”%1$@” ligger kvar i sin mapp. %2$@
 trash.movedToTrash#one	%lld objekt flyttat till papperskorgen
 trash.movedToTrash#other	%lld objekt flyttade till papperskorgen
-trash.replaceKept	”%@” kunde inte flyttas till papperskorgen, så inget ersattes.
-trash.subtitle#one	Objekt tas bort permanent %lld dag efter att de raderats.
-trash.subtitle#other	Objekt tas bort permanent %lld dagar efter att de raderats.
+trash.replaceKept	Inget ersattes, eftersom ”%@” inte kunde flyttas till papperskorgen.
+trash.subtitle#one	Objekt finns kvar i upp till %lld dag efter radering, kortare om papperskorgen får slut på utrymme.
+trash.subtitle#other	Objekt finns kvar i upp till %lld dagar efter radering, kortare om papperskorgen får slut på utrymme.
 trash.emptyState	Papperskorgen är tom.
 trash.disabledNotice	Papperskorgen är avstängd: radering tar bort permanent. Det som fortfarande finns här kan återställas.
 trash.unavailable	Volymen är inte tillgänglig
 trash.removedToday	Tas bort i dag
+trash.timeLeft	%@ kvar
+trash.lastDay	Sista dagen
 trash.removedIn#one	Tas bort om %lld dag
 trash.removedIn#other	Tas bort om %lld dagar
 trash.locationPersonal	Personlig mapp
@@ -1416,6 +1448,7 @@ trash.deletedByYou	Du
 trash.deletedByShareLink	Delningslänk
 trash.deletedByUnknown	Okänd
 trash.deletedBy	Raderat av %@
+trash.deletedThroughShareLink	Raderad via en delningslänk
 trash.restore	Återställ
 trash.restoreTo	Återställ till
 trash.restoreToTitle	Återställ till
@@ -1423,28 +1456,28 @@ trash.restoreHere	Återställ här
 trash.restoreFolder	Återställ hela mappen
 trash.openLocation	Öppna ursprunglig plats
 trash.emptyTrash	Töm papperskorgen
-trash.forget	Glöm
+trash.confirmDeleteNamed	”%@” tas bort för gott. Detta kan inte ångras.
+trash.confirmDeleteUnavailable	Volymen för ”%@” är inte tillgänglig. Objektet försvinner från papperskorgen, men filen ligger kvar på volymen och visas här igen om volymen kommer tillbaka.
 trash.confirmDeleteTitle	Radera permanent?
 trash.confirmDeleteMessage#one	%lld objekt tas bort permanent. Det går inte att ångra.
 trash.confirmDeleteMessage#other	Dessa %lld objekt tas bort permanent. Åtgärden går inte att ångra.
 trash.confirmEmptyTitle	Töm papperskorgen?
-trash.confirmEmptyMessage	Allt i din papperskorg tas bort permanent. Åtgärden går inte att ångra.
 trash.restored#one	%lld objekt återställt
 trash.restored#other	%lld objekt återställda
 trash.renamed	”%1$@” återställdes som ”%2$@”: namnet var upptaget.
-trash.notRestored#one	%lld objekt kunde inte återställas.
-trash.notRestored#other	%lld objekt kunde inte återställas.
+trash.notRestored#one	%lld objekt kunde inte återställas
+trash.notRestored#other	%lld objekt kunde inte återställas
 trash.deletedPermanently#one	%lld objekt raderat permanent
 trash.deletedPermanently#other	%lld objekt raderade permanent
-trash.notDeleted#one	%lld objekt kunde inte raderas.
-trash.notDeleted#other	%lld objekt kunde inte raderas.
+trash.notDeleted#one	%lld objekt kunde inte raderas
+trash.notDeleted#other	%lld objekt kunde inte raderas
 trash.emptied#one	Papperskorgen tömd: %lld objekt borttaget
 trash.emptied#other	Papperskorgen tömd: %lld objekt borttagna
 trash.leftBehind#one	%lld objekt kunde inte tas bort och finns kvar.
 trash.leftBehind#other	%lld objekt kunde inte tas bort och finns kvar.
 trash.failureForbidden	Du kan inte längre skriva där det låg.
 trash.failureBlocked	Något står nu där dess mapp låg.
-trash.failureUnavailable	Dess volym är inte tillgänglig.
+trash.failureUnavailable	Volymen är inte tillgänglig.
 trash.failureBusy	Det hanteras redan.
 trash.failureLost	Dess innehåll hade försvunnit.
 trash.failureNotFound	Det finns inte längre i papperskorgen.
@@ -1452,13 +1485,13 @@ trash.failureDestinationForbidden	Du kan inte skapa objekt i den mappen.
 trash.failureInvalidDestination	Den mappen kan inte ta emot det.
 trash.failureCancelled	Återställningen stoppades innan den nådde dit.
 trash.failureUnknown	Det kunde inte hanteras.
-trash.sharesBadge	Delad
-trash.sharesChooseTitle	Vad ska hända med delningslänkarna?
+trash.sharesBadge	Hade delningslänkar
+trash.sharesChooseTitle	Återställa delningslänkarna också?
 trash.sharesChooseMessage#one	%lld delningslänk hörde till det du återställer. Den har inte fungerat sedan borttagningen.
 trash.sharesChooseMessage#other	%lld delningslänkar hörde till det du återställer. De har inte fungerat sedan borttagningen.
 trash.sharesChooseElsewhere	Återställda pekar de på den nya platsen.
-trash.sharesKeep	Återställ delningslänkarna
-trash.sharesDrop	Ta bort delningslänkarna
+trash.sharesKeep	Återställ med länkar
+trash.sharesDrop	Radera länkarna
 trash.sharesRestored#one	%lld delningslänk återställd
 trash.sharesRestored#other	%lld delningslänkar återställda
 trash.sharesDropped#one	%lld delningslänk borttagen
@@ -1471,6 +1504,28 @@ trash.columnOriginalLocation	Ursprunglig plats
 trash.columnDeletedBy	Raderad av
 trash.columnDeletedOn	Raderad
 trash.columnRemoved	Tas bort
+trash.stayedUnavailable#one	%lld objekt finns kvar: volymen är inte tillgänglig.
+trash.stayedUnavailable#other	%lld objekt finns kvar: volymen är inte tillgänglig.
+trash.confirmDeleteSomeUnavailable#one	%lld av dem ligger på en volym som inte är tillgänglig, så filen finns kvar där.
+trash.confirmDeleteSomeUnavailable#other	%lld av dem ligger på en volym som inte är tillgänglig, så filerna finns kvar där.
+trash.moveManyTitle#one	Flytta %lld objekt till papperskorgen?
+trash.moveManyTitle#other	Flytta %lld objekt till papperskorgen?
+trash.confirmEmptyCount#one	%lld objekt raderas permanent.
+trash.confirmEmptyCount#other	%lld objekt raderas permanent.
+trash.moveOneTitle	Flytta ”%@” till papperskorgen?
+trash.keptPermanentWarning	Permanent radering kan inte ångras.
+trash.openFailedNamed	Det gick inte att öppna ”%@”
+trash.notDeletedNamed	Det gick inte att radera ”%@”
+trash.notRestoredNamed	Det gick inte att återställa ”%@”
+trash.emptyFile	Filen är tom
+trash.inTrash	I papperskorgen
+trash.inTrashFor	I papperskorgen, %@ kvar
+trash.staysFor	Finns kvar i
+trash.restoreToFolder	Återställ till en mapp
+trash.unavailableNote	Volymen är inte tillgänglig, så det går inte att återställa nu.
+trash.offTitle	Papperskorgen är avstängd
+trash.offBody	Det du raderar tas bort direkt.
+trash.deletedOnDate	Raderat %@
 media.audioTrack	Ljudspår
 media.subtitles	Undertexter
 media.tracks	Ljud och undertexter
@@ -1516,11 +1571,15 @@ apiTokens.badgeActive	Aktiv
 common.decrease	Minska
 common.increase	Öka
 common.moreInfo	Mer information
-common.retryFailed	Försök igen med misslyckade
+common.retryFailed	Försök igen med misslyckade filer
 common.filters	Filter
 common.clearFinished	Rensa färdiga
 versionedFiles.pathHeader	Sökväg
 versionedFiles.versionsHeader	Versioner
+versionedFiles.versionCount#one	%lld version
+versionedFiles.versionCount#other	%lld versioner
+versionedFiles.confirmDeleteCount#one	Radera %lld version?
+versionedFiles.confirmDeleteCount#other	Radera %lld versioner?
 fileInfo.sectionSelected	Markerade
 fileInfo.selectionFootnote	Delning, versioner och behörigheter visas när ett objekt är markerat.
 fileInfo.moreSelected	%lld till
@@ -1541,12 +1600,13 @@ lock.signIn	Logga in
 lock.otherAccount	Det är ett annat konto. Logga in som %@ för att låsa upp, eller logga ut.
 lock.status	Låst
 lock.selectOrAddAccount	Välj eller lägg till konto
+lock.errorUnreachable	Det gick inte att nå %@. Kontrollera anslutningen och försök igen.
 lockedSettings.note	%@ är låst. Konto- och serverinställningar kommer tillbaka när du loggar in igen.
 lockedSettings.showLockScreen	Visa låsskärm
 lockedSettings.accountFooter	Det här kontot är låst och dess session har avslutats. Logga in igen från låsskärmen för att se dess inställningar och serverns.
-requireSignIn.footer	När du lämnar appen låses kontot och sessionen avslutas. För att låsa upp krävs en ny inloggning, med din säkerhetsnyckel om inloggningen kräver en.
-requireSignIn.sectionLock	Lås
-requireSignIn.appStart	När appen startar
+requireSignIn.footer	Ett låst konto kräver en ny inloggning, med din säkerhetsnyckel om den efterfrågas.
+requireSignIn.sectionLock	Lås när du lämnar appen
+requireSignIn.appStart	Bara när appen startas om
 requireSignIn.immediately	Direkt
 requireSignIn.thirtySeconds	Efter 30 sekunder
 requireSignIn.oneMinute	Efter 1 minut
@@ -1554,6 +1614,9 @@ requireSignIn.fiveMinutes	Efter 5 minuter
 requireSignIn.keepOfflineFiles	Behåll offlinefiler
 requireSignIn.keepOfflineFilesFooter	När detta är av tar låsningen även bort kontots offlinefiler och cachade mappar från den här enheten.
 shareUpload.locked	NextExplorer är låst. Öppna appen, logga in igen och dela sedan på nytt.
+shareUpload.readyCount	%1$lld av %2$lld filer klara
+shareUpload.unreachable	Det gick inte att nå %@. Uppladdningen startar när servern svarar.
+shareUpload.startedTitle	Uppladdningen har startat
 requireSignIn.navigationTitle	Kräv inloggning
 requireSignIn.toggle	Kräv inloggning
 
@@ -1568,7 +1631,7 @@ emptyGuide.sharedTitle	Dela med en länk
 emptyGuide.sharedTitleCard	Inget delat ännu
 emptyGuide.sharedBody	Högerklicka på en fil eller mapp i Bläddra och välj ”%@”.\nLänken visas här, med vem som kan öppna den och till när.
 emptyGuide.sharedBodyTouch	Håll fingret på en fil eller mapp i Bläddra och välj ”%@”.\nLänken visas här, med vem som kan öppna den och till när.
-emptyGuide.sharedBodyCard	Länkar som du skapar i Bläddra visas här, med vem som kan öppna dem.
+emptyGuide.sharedBodyCard	Håll ned en fil eller mapp i Bläddra och välj Skapa delningslänk.
 emptyGuide.sharedWithMeTitle	Inget har delats med dig än
 emptyGuide.offlineTitle	Behåll filer på den här Macen
 emptyGuide.offlineTitleDevice	Behåll filer på den här enheten
@@ -1590,11 +1653,11 @@ emptyGuide.trashTitle	Papperskorgen är tom
 emptyGuide.trashRestore	Återställ lägger tillbaka ett objekt där det var, eller i valfri mapp.
 emptyGuide.trashShareLinks	Delningslänkar slutar fungera medan filen ligger här.\nEn återställning kan ta tillbaka dem.
 emptyGuide.browseDropTitle	Släpp filer här för att ladda upp
-emptyGuide.browseRootUnassignedTitle	Inga volymer tilldelade.
-emptyGuide.browseRootUnassignedBody	En administratör tilldelar dig volymer.\nLänkar som andra delar med dig finns under Delade.
+emptyGuide.browseRootUnassignedTitle	Inga volymer tilldelade
+emptyGuide.browseRootUnassignedBody	En administratör tilldelar dig volymer.\nLänkar som andra delar med dig finns i Delade.
 emptyGuide.goToShared	Gå till Delade
 emptyGuide.browseRootNoVolumesTitle	Servern har inga volymer
-emptyGuide.browseRootVolumeFolders	Varje mapp i serverns volymkatalog visas här som en volym.
+emptyGuide.browseRootVolumeFolders	Varje mapp i serverns volymmapp visas här som en volym.
 emptyGuide.browseRootAddFolder	Lägg till en mapp där på servern och välj sedan Uppdatera.
 common.minimize	Minimera
 emptyGuide.folderMissingTitle	Den här mappen finns inte här
@@ -1608,7 +1671,7 @@ emptyGuide.searchNoMatchesTip	Kontrollera stavningen eller sök i alla mappar.
 emptyGuide.searchNoMatchesAnywhereTip	Kontrollera stavningen eller försök med en del av namnet.
 emptyGuide.searchFailedTitle	Sökningen blev inte klar
 emptyGuide.clearSearch	Rensa sökning
-emptyGuide.searchFailedBanner	Sökningen på servern blev inte klar.
+emptyGuide.searchFailedBanner	Sökningen på servern blev inte klar
 settings.sectionFolders	Mappar
 browse.actionOpenAtLaunch	Öppna vid start
 browse.actionStopOpeningAtLaunch	Sluta öppna vid start
@@ -1616,8 +1679,8 @@ browse.launchFolderSet	%@ öppnas vid start
 browse.launchFolderMissing	%@ finns inte längre, så närmaste mapp ovanför öppnades.
 settings.rowOpensAtLaunch	Öppnas vid start
 settings.launchFolderTopLevel	Översta nivån
-settings.launchFolderClear	Rensa
-settings.launchFolderFooter	Håll ned en mapp och välj Öppna vid start, eller tryck på mappen ovan, för att ändra. Bara för %@ på den här servern.
+settings.launchFolderClear	Ta bort startmapp
+settings.launchFolderFooter	Håll ned en valfri mapp, välj Mer och sedan Öppna vid start, eller tryck på mappen ovan. Bara för %@ på den här servern.
 settings.launchFolderFooterMac	Högerklicka på en mapp och välj Öppna vid start, eller klicka på Välj, för att ändra.
 settings.launchFolderFooterTouch	Håll fingret på en mapp och välj Öppna vid start, eller tryck på Välj, för att ändra.
 settings.launchFolderAccount	För %@ på den här servern
@@ -1628,12 +1691,15 @@ media.skipForward	10 sekunder framåt
 officeEditor.saving	Sparar…
 officeEditor.saved	Alla ändringar har sparats
 officeEditor.viewOnly	Endast läsning
+officeEditor.openFailedTitle	Det gick inte att öppna redigeraren
+officeEditor.offlineCopy	Det går inte att redigera offline. Den sparade kopian visas.
 browse.actionPreview	Förhandsvisa
 browse.searchInspectorTitle	Inget resultat valt
 browse.searchInspectorTip	Välj ett resultat för att se var det finns och hur det matchade.
 fileInfo.rowMatched	Träff
 fileInfo.rowLine	Rad
 fileInfo.quickShowInFolder	Visa i mapp
+fileInfo.versionDeleteFailed	Det gick inte att radera versionen ”%@”
 emptyGuide.listFailedTitle	Kunde inte nå servern
 emptyGuide.listFailedChecks	Kontrollera detta och försök igen:
 emptyGuide.listFailedNetwork	Wi-Fi eller ett annat nätverk är på
@@ -1646,7 +1712,7 @@ emptyGuide.listFailedServerBody	Den kan vara upptagen eller starta om, så ett n
 emptyGuide.listFailedNoAccessTitle	Du har inte åtkomst
 emptyGuide.listFailedNoAccessBody	Be serverns administratör att ge ditt konto åtkomst.
 emptyGuide.listFailedOtherTitle	Det gick inte att läsa in listan
-emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter hjälper informationen nedan serverns administratör.
+emptyGuide.listFailedOtherBody	Försök igen om en stund. Om det fortsätter att hända hjälper informationen nedan serverns administratör.
 emptyGuide.listFailedOtherBodyShort	Försök igen om en stund.
 emptyGuide.showDetails	Visa detaljer
 emptyGuide.hideDetails	Dölj detaljer
@@ -1658,6 +1724,9 @@ emptyGuide.status500	Internt serverfel
 emptyGuide.status502	Felaktig gateway
 emptyGuide.status503	Tjänsten är inte tillgänglig
 emptyGuide.status504	Tidsgräns för gateway
+emptyGuide.listFailedOfflineBody	Anslut till internet eller öppna dina offlinefiler.
+emptyGuide.localNetworkBlocked	NextExplorer kanske inte har tillåtelse att använda det lokala nätverket.
+emptyGuide.favoritesBodyCard	Håll ned en mapp i Bläddra, välj Mer och sedan %@.
 macSettings.addAccountOnHeader	Lägg till ett konto på
 macSettings.anotherServer	En annan server
 macSettings.anotherServerDetail	Ange en serveradress
@@ -1665,16 +1734,22 @@ login.errorAccountAlreadyAdded	Du är redan inloggad som %@. Byt till det kontot
 common.saveFailed	Det gick inte att spara. Försök igen.
 common.saveFailedTitle	Kunde inte spara
 common.loadFailedTitle	Det gick inte att läsa in
-common.unavailableTitle	Åtkomst nekad
+common.unavailableTitle	Endast för administratörer
 dialog.keepFiles	Behåll filer
 dialog.staySignedIn	Förbli inloggad
-error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Logga ut och in igen för att granska det.
-error.serverCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det.
+error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Granska det i inställningarna för NextExplorer, under Server.
+error.serverCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det. Granska det i inställningarna för NextExplorer, under Server.
+error.accountsSignedOutHint	Din session avslutades på %@
 login.errorServerCertificateNotTrusted	Serverns certifikat är inte betrott.
 login.errorServerCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det.
 login.trustCertificateTitle	Lita på den här servern?
-login.trustCertificateMessage	”%1$@” visar ett certifikat som din enhet inte kan verifiera. Fortsätt bara om det här fingeravtrycket matchar din server:\n\n%2$@
+login.trustCertificateMessage	”%1$@” visar ett certifikat som din enhet inte kan verifiera. Fortsätt bara om fingeravtrycket stämmer med din server:\n\n%2$@
 login.trustCertificateButton	Lita på och fortsätt
+login.sessionEndedNotice	Din session avslutades, så offlinefilerna på den här enheten togs bort. Dina filer på servern är säkra.
+login.forgotPasswordHint	Glömt det? Serverns administratör kan ange ett nytt.
+login.lostCodesHint	Tappat bort koderna? Be serverns administratör att återställa tvåfaktorsautentiseringen.
+login.recoveryTitle	Ange en återställningskod
+login.diagnosticsEmpty	Inga inloggningsförsök ännu
 settings.serverNeedsVersion	Kräver server %@
 settings.serverNeeds	kräver %@
 settings.serverVersionRow	Serverversion
@@ -1686,24 +1761,40 @@ settings.serverFeatureArchives	Extrahera
 settings.serverFeatureVersions	Filversioner
 settings.serverFeatureActivity	Aktivitetslogg
 settings.serverFeatureFolderSizes	Mappstorlekar
-settings.serverOlderNote	Den här servern är äldre än appen förväntar sig.
 excludedPaths.newPath	Lägg till en ny sökväg
 common.defaultValue	Standard: %@
+common.expanded	Expanderad
+common.collapsed	Hopfälld
 settings.otherAccounts#one	%lld annat konto
 settings.otherAccounts#other	%lld andra konton
 browse.searchEverywhereTitle	Inte här?
 browse.searchEverywhereSubtitle	Sök efter “%@” i alla mappar
 transfers.title	Överföringar
+transfers.cancelAllQuestion	Avbryta allt som inte är klart?
+transfers.keepGoing	Fortsätt
 transfers.downloads	Nedladdningar
 transfers.retryAllFailed	Försök igen med alla misslyckade
-textPreview.saveFailedTitle	Det gick inte att spara
 textPreview.saveFailedMessage	Dina ändringar finns kvar.
-browse.launchFolderChangeTitle	Byta hemmapp?
-browse.launchFolderChangeMessage	Hemmappen är %@. Den ställs in på %@.
-browse.launchFolderChangeConfirm	Byt hemmapp
+textPreview.conflictMessageNoVersions	Behåller du din version går ändringarna på servern förlorade. Eller kasta dina ändringar och läs in serverns fil.
+browse.launchFolderChangeTitle	Ändra vad som öppnas vid start?
+browse.launchFolderChangeMessage	%2$@ öppnas vid start i stället för %1$@.
+browse.launchFolderChangeConfirm	Byt mapp
 browse.launchFolderChangeKeep	Behåll den gamla
-browse.launchFolderInfoTitle	Hemmapp
-browse.launchFolderInfoMessage	Den här mappen öppnas när du startar appen. Ändra genom att välja Öppna vid start i Mer menyn för en annan mapp.
+browse.launchFolderInfoTitle	Öppnas vid start
+browse.launchFolderInfoMessage	Den här mappen öppnas när du startar appen. Ändra det genom att välja Öppna vid start i menyn Mer för en annan mapp.
+browse.actionMoveToFolder	Flytta till mapp
+browse.destinationPickerMoveNamed	Flytta ”%@”
+browse.destinationPickerCopyNamed	Kopiera ”%@”
+browse.pasteOpenFolder	Öppna en mapp för att klistra in
+browse.pasteAlreadyHere	Finns redan i den här mappen
+browse.openFolderAtLaunch	Öppna den här mappen vid start
+browse.archivePasswordMessageNamed	Ange lösenordet för ”%@” för att packa upp den.
+browse.deleteChecking	Kontrollerar om det kan läggas i papperskorgen.
+browse.deleteUnchecked	Det gick inte att kontrollera papperskorgen eller delningslänkarna. Om servern har en papperskorg hamnar det du raderar där. Annars kan det inte ångras.
+browse.progressMovingNamed	Flyttar %@
+browse.progressCopyingNamed	Kopierar %@
+browse.showDownloads	Visa hämtningar
+browse.openTrash	Öppna papperskorgen
 settings.toggleShowExtensionWhenRenaming	Visa filändelse vid namnbyte
 settings.toggleShowExtensionWhenRenamingInfo	Fälten för namnbyte döljer filändelsen, till exempel .pdf, och sätter tillbaka den vid sparning, så att ett namnbyte inte av misstag ändrar filtypen. Slå på för att se och redigera ändelsen.
 settings.toggleShowExtensionWhenRenamingHint	När det är av kan ett namnbyte inte ändra filens typ av misstag.
@@ -1713,4 +1804,15 @@ settings.storageFootnoteDevice	Att rensa cachen påverkar bara den här enheten;
 settings.sectionPasting	Inklistring
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Byta konto?
+serverCertificate.header	Anslutning
+serverCertificate.title	Servercertifikat
+serverCertificate.check	Kontrollera
+serverCertificate.trusted	Betrott
+serverCertificate.unreachable	Kunde inte nå servern
+serverCertificate.notSaved	Det gick inte att spara ditt val på den här enheten
+serverCertificate.changedTitle	Serverns certifikat har ändrats
+serverCertificate.changedMessage	”%1$@” visar ett annat certifikat än det du litade på. Någon kan avlyssna anslutningen. Lita bara på det om du vet att det har bytts ut och fingeravtrycket stämmer med din server:\n\n%2$@
+serverCertificate.trustNew	Lita på det nya
 settings.switchAccountMessage	Byta till %1$@ på %2$@?
+settings.serverOlderNote	Uppdatera servern till %@ eller senare för att använda alla funktioner.
+settings.switchAccount	Byt konto

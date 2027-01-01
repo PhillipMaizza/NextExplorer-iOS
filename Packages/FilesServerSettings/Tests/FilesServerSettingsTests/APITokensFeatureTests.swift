@@ -27,7 +27,7 @@ struct APITokensFeatureTests {
 
     let serverURL = SettingsTestSupport.serverURL
     let backup = APIToken(
-        id: APITokensFeatureConstants.id,
+        id: TestAPIToken.id,
         name: "backup",
         scope: .read,
         createdAt: TestValue.timestampNov10
@@ -86,7 +86,7 @@ struct APITokensFeatureTests {
 
     func tokens(count: Int) -> [APIToken] {
         (0 ..< count)
-            .map { APIToken(id: "t\($0)", name: "n\($0)", scope: .read, createdAt: "2026-11-10T07:00:00.000Z") }
+            .map { APIToken(id: "t\($0)", name: "n\($0)", scope: .read, createdAt: TestValue.timestampNov10) }
     }
 
     func openedForm(_ store: Store, name: String = "ci", password: String? = nil) async {
@@ -219,7 +219,7 @@ struct APITokensFeatureTests {
     }
 
     @Test
-    func createNeedsThePasswordButNoName() async {
+    func createNeedsANameAndThePassword() async {
         let store = makeStore()
 
         await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
@@ -229,6 +229,9 @@ struct APITokensFeatureTests {
             .send(.binding(.set(\.createPassword, TestAccount.password))) {
                 $0.createForm?.password = TestAccount.password
             }
+        #expect(!store.state.isCreateEnabled)
+
+        await store.send(.binding(.set(\.createName, "ci"))) { $0.createForm?.name = "ci" }
         #expect(store.state.isCreateEnabled)
     }
 
@@ -278,7 +281,7 @@ struct APITokensFeatureTests {
 
     @Test
     func createSendsTheTrimmedNameScopeExpiryAndPasswordThenShowsTheSecret() async {
-        let issued = IssuedAPIToken(token: nightly, secret: "nxt_abc.def")
+        let issued = IssuedAPIToken(token: nightly, secret: TestAPIToken.secret)
         let store = makeStore(create: { issued })
 
         await store.send(.newTokenButtonTapped) { $0.createForm = APITokensFeature.CreateForm() }
@@ -330,8 +333,8 @@ struct APITokensFeatureTests {
         await store.send(.createSubmitted) { $0.isWorking = true }
         await store.receive(\.createResponse.failure) {
             $0.isWorking = false
-            $0.errorMessage = "That password is not right."
             $0.createForm?.password = ""
+            $0.createForm?.passwordError = "That password is not right."
         }
 
         #expect(store.state.createForm?.name == "ci")
@@ -349,6 +352,5 @@ struct APITokensFeatureTests {
 }
 
 enum APITokensFeatureConstants {
-    static let id = "t1"
     static let nightlyTokenName = "nightly"
 }

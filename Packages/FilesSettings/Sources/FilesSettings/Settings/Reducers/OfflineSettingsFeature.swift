@@ -79,6 +79,13 @@ public struct OfflineSettingsFeature {
         }
     }
 
+    func openDownloadQueue() -> Effect<Action> {
+        .run { [mainWindow] send in
+            await mainWindow.bringForward()
+            await send(.delegate(.openDownloadQueue))
+        }
+    }
+
     func reduceOffline(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .appeared:
@@ -100,6 +107,9 @@ public struct OfflineSettingsFeature {
             state.offlineManage = OfflineManageFeature.State()
             return .none
 
+        case .offlineManage(.presented(.delegate(.pickerRequested))):
+            return .send(.offlineDownloadButtonTapped)
+
         case .offlineManage(.presented(.delegate(.changed))):
             return .merge(.send(.refreshOfflineSize), .send(.delegate(.offlineRootsRemoved)))
 
@@ -107,11 +117,7 @@ public struct OfflineSettingsFeature {
             return .send(.delegate(.cancelOfflineDownload))
 
         case .openDownloadQueueButtonTapped:
-            let mainWindow = mainWindow
-            return .run { send in
-                await mainWindow.bringForward()
-                await send(.delegate(.openDownloadQueue))
-            }
+            return openDownloadQueue()
 
         case .resyncOfflineButtonTapped:
             return .send(.delegate(.resyncOffline))

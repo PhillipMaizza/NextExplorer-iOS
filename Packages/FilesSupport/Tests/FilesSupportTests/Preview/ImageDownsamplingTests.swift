@@ -39,18 +39,16 @@ struct ImageDownsamplingTests {
         #expect(try pixelSize(image) == CGSize(width: 50, height: 25))
     }
 
-    @Test
-    func aZeroOrNegativeLimitIsClampedToOnePixel() throws {
+    @Test("a zero or negative limit is clamped to one pixel", arguments: [CGFloat(0), -40])
+    func limitIsClamped(limit: CGFloat) throws {
         let data = try sourceImageData()
 
-        #expect(try pixelSize(ImageDownsampling.image(from: data, maxPixelDimension: 0)).width == 1)
-        #expect(try pixelSize(ImageDownsampling.image(from: data, maxPixelDimension: -40)).width == 1)
+        #expect(try pixelSize(ImageDownsampling.image(from: data, maxPixelDimension: limit)).width == 1)
     }
 
-    @Test
-    func bytesThatAreNotAnImageGiveNoImage() {
-        #expect(ImageDownsampling.image(from: Constants.notAnImage, maxPixelDimension: 50) == nil)
-        #expect(ImageDownsampling.image(from: Data(), maxPixelDimension: 50) == nil)
+    @Test("bytes that are not an image give no image", arguments: [Constants.notAnImage, Data()])
+    func notAnImageGivesNoImage(data: Data) {
+        #expect(ImageDownsampling.image(from: data, maxPixelDimension: 50) == nil)
     }
 
     @Test

@@ -6,6 +6,7 @@ public struct BrowseToastSlot: Equatable, Sendable {
     public enum Kind: Equatable, Sendable {
         case warning(String)
         case success(String)
+        case clipboardStaged(String, isInPreview: Bool)
         case failure(String)
         case downloaded(String, isInPreview: Bool)
         case transferred(String, canUndo: Bool)
@@ -33,6 +34,7 @@ public struct BrowseToastSlot: Equatable, Sendable {
 public enum BrowsePresentation: Hashable, Sendable {
     case sort
     case peek
+    case readOnlyInfo
     case upload(UploadReviewFeature.Picker)
 }
 
@@ -46,10 +48,6 @@ extension BrowseFeature.State {
     }
 
     var canUndoTrashing: Bool {
-        #if os(macOS)
-            undoStack.last?.isTrashing == true
-        #else
-            false
-        #endif
+        undoStack.last?.isTrashing == true
     }
 }

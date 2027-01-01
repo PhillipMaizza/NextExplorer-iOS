@@ -185,22 +185,6 @@ struct ChangePasswordFeatureTests {
         }
         await store.receive(.delegate(.passwordChanged))
         #expect(changeCalls.value == [ChangeCall(current: "old-pass", new: "the-new-one")])
-    }
-
-    @Test
-    func changeModeNeverReportsAnAddedPassword() async {
-        let store = makeStore(change: {})
-        await fillChange(store)
-
-        await store.send(.submitButtonTapped) { $0.phase = .submitting }
-        await store.receive(\.response.success) {
-            $0.currentPassword = ""
-            $0.newPassword = ""
-            $0.confirmPassword = ""
-            $0.phase = .succeeded
-        }
-        await store.receive(.delegate(.passwordChanged))
-        await store.finish()
         #expect(addCalls.value.isEmpty)
     }
 
@@ -240,7 +224,7 @@ struct ChangePasswordFeatureTests {
     }
 
     @Test
-    func aWrongCurrentPasswordSurfacesTheServerMessageAndKeepsTheForm() async {
+    func aWrongCurrentPasswordMarksItsFieldAndKeepsTheForm() async {
         let store = makeStore(change: {
             throw FilesClientError.serverMessage(statusCode: 401, message: "Current password is incorrect.")
         })
@@ -248,8 +232,10 @@ struct ChangePasswordFeatureTests {
 
         await store.send(.submitButtonTapped) { $0.phase = .submitting }
         await store.receive(\.response.failure) {
-            $0.phase = .failed("Current password is incorrect.")
+            $0.phase = .wrongCurrentPassword
         }
+        #expect(store.state.currentPasswordError != nil)
+        #expect(store.state.errorMessage == nil)
         #expect(store.state.currentPassword == TestAccount.rejectedPassword)
         #expect(store.state.newPassword == "the-new-one")
     }

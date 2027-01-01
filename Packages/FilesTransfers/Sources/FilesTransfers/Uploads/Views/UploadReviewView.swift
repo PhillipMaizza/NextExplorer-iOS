@@ -73,9 +73,6 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
             )
             VStack(alignment: .leading, spacing: Constants.noteSpacing) {
                 pathRow
-                if !store.hasDestination {
-                    DSNote(L10n.Uploads.reviewPickFolderHint, kind: .info)
-                }
                 if !store.duplicateFileIDs.isEmpty {
                     DSNote(L10n.Uploads.reviewSameNameNote, kind: .warning)
                 }
@@ -108,7 +105,7 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
         DSSheetFooter {
             VStack(spacing: Constants.rowSpacing) {
                 HStack {
-                    Text(L10n.Browse.fileCount(store.files.count)).type(.body3(.regular), style: .secondary)
+                    Text(store.countSummary).type(.body3(.regular), style: .secondary)
                     Spacer()
                     Text(FileSizeFormat.string(store.totalSize)).type(.body3(.regular), style: .secondary)
                 }
@@ -154,33 +151,45 @@ public struct UploadReviewView<Preview: View, Rename: View>: View {
         .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
     }
 
+    @ViewBuilder
     private var filesSection: some View {
-        VStack(alignment: .leading, spacing: Constants.rowSpacing) {
-            ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
-                UploadFileRow(
-                    file: file,
-                    isDuplicate: store.duplicateFileIDs.contains(file.id),
-                    onPreview: { store.send(.previewChanged(file.id)) },
-                    onRename: { store.send(.renameChanged(file)) },
-                    onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }
-                )
-                if index < store.files.count - 1 {
-                    Divider()
+        if !store.isEmpty {
+            VStack(alignment: .leading, spacing: .zero) {
+                ForEach(Array(store.files.enumerated()), id: \.element.id) { index, file in
+                    if index > 0 {
+                        rowDivider
+                    }
+                    UploadFileRow(
+                        file: file,
+                        isDuplicate: store.duplicateFileIDs.contains(file.id),
+                        onPreview: { store.send(.previewChanged(file.id)) },
+                        onRename: { store.send(.renameChanged(file)) },
+                        onRemove: { store.send(.removeFileButtonTapped(id: file.id), animation: DSMotion.listDiff) }
+                    )
+                }
+                if store.isPreparing {
+                    if !store.files.isEmpty {
+                        rowDivider
+                    }
+                    HStack(spacing: Constants.rowSpacing) {
+                        DSSpinner()
+                        Text(L10n.Uploads.reviewPreparing(store.preparingCount))
+                            .type(.body3(.regular), style: .secondary)
+                    }
+                    .frame(minHeight: .size56)
                 }
             }
-            if store.isPreparing {
-                HStack(spacing: Constants.rowSpacing) {
-                    DSSpinner()
-                    Text(L10n.Uploads.reviewPreparing(store.preparingCount))
-                        .type(.body3(.regular), style: .secondary)
-                }
-                .padding(.vertical, .space4)
-            }
-            if store.isShowingStagingFailure {
-                DSNote(L10n.Uploads.stagingFailed, kind: .error)
-            }
+            .padding(.horizontal, Constants.cellHorizontalPadding)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.backgroundSecondary, in: RoundedRectangle(cornerRadius: .radiusCard))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        if store.isShowingStagingFailure {
+            DSNote(L10n.Uploads.stagingFailed, kind: .error)
+        }
+    }
+
+    private var rowDivider: some View {
+        Divider().padding(.leading, .size40 + Constants.rowSpacing)
     }
 
     @ViewBuilder

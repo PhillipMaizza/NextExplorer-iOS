@@ -20,7 +20,7 @@ struct SharedFeatureTests {
             id: id,
             shareToken: "tok\(id)",
             ownerId: byMe ? "me" : TestValue.other,
-            sourcePath: byMe ? "Documents/Report.pdf" : nil,
+            sourcePath: byMe ? TestPath.documentsReportPDF : nil,
             sourceName: byMe ? nil : TestFile.capitalReportPDF,
             isDirectory: false,
             accessMode: .readonly,
@@ -219,7 +219,7 @@ struct SharedFeatureTests {
 
         let updated = Share(
             id: "s1", shareToken: share.shareToken, ownerId: "me",
-            sourcePath: "Documents/Report.pdf", isDirectory: false,
+            sourcePath: TestPath.documentsReportPDF, isDirectory: false,
             accessMode: .readwrite, sharingType: .anyone, hasPassword: true,
             expiresAt: nil, label: TestFolder.q3Report, createdAt: share.createdAt, updatedAt: MockDate.date
         )

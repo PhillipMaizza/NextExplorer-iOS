@@ -6,10 +6,6 @@ import Testing
 import TestUtils
 
 struct ShareLinkDisplayTests {
-    private enum Constants {
-        static let token = TestValue.linkToken
-    }
-
     private func share(
         sourcePath: String? = nil,
         isDirectory: Bool = false,
@@ -18,7 +14,7 @@ struct ShareLinkDisplayTests {
         canDownload: Bool = true
     ) -> Share {
         Share(
-            id: "s1", shareToken: Constants.token, ownerId: "u1", sourcePath: sourcePath, isDirectory: isDirectory,
+            id: "s1", shareToken: TestValue.linkToken, ownerId: "u1", sourcePath: sourcePath, isDirectory: isDirectory,
             accessMode: .readonly, sharingType: sharingType, hasPassword: hasPassword,
             permissions: SharePermissions(canDownload: canDownload),
             createdAt: MockDate.date, updatedAt: MockDate.date
@@ -40,14 +36,14 @@ struct ShareLinkDisplayTests {
     func theShareLinkIsBuiltOnTheServersOriginOnly(_ testCase: OriginCase) throws {
         let serverURL = try #require(URL(string: testCase.server))
 
-        #expect(share().shareLink(serverURL: serverURL) == "\(testCase.expectedOrigin)/share/\(Constants.token)")
+        #expect(share().shareLink(serverURL: serverURL) == "\(testCase.expectedOrigin)/share/\(TestValue.linkToken)")
     }
 
     @Test
     func aServerAddressWithoutAHostIsUsedAsWritten() throws {
         let serverURL = try #require(URL(string: TestHost.server))
 
-        #expect(share().shareLink(serverURL: serverURL) == "\(TestHost.server)/share/\(Constants.token)")
+        #expect(share().shareLink(serverURL: serverURL) == "\(TestHost.server)/share/\(TestValue.linkToken)")
     }
 
     struct ModeCase: Sendable {
@@ -66,7 +62,7 @@ struct ShareLinkDisplayTests {
     func theDirectLinkOnlyCarriesAModeQueryWhenTheModeIsNotAuto(_ testCase: ModeCase) {
         #expect(
             share().directLink(serverURL: TestHost.serverURL, mode: testCase.mode)
-                == "\(TestHost.serverURLString)/api/share/\(Constants.token)/file\(testCase.expectedSuffix)"
+                == "\(TestHost.serverURLString)/api/share/\(TestValue.linkToken)/file\(testCase.expectedSuffix)"
         )
     }
 
@@ -107,7 +103,7 @@ struct ShareLinkDisplayTests {
         #expect(open.expiryDateText == L10n.Common.never)
 
         let expiring = Share(
-            id: "s2", shareToken: Constants.token, ownerId: "u1", sourcePath: nil, isDirectory: false,
+            id: "s2", shareToken: TestValue.linkToken, ownerId: "u1", sourcePath: nil, isDirectory: false,
             accessMode: .readonly, sharingType: .anyone, hasPassword: false,
             permissions: SharePermissions(canDownload: true),
             expiresAt: MockDate.date.addingTimeInterval(604_800),

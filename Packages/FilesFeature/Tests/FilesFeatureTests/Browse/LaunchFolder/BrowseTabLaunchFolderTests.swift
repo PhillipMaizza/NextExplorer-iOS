@@ -12,7 +12,6 @@ import TestUtils
 @MainActor
 struct BrowseTabLaunchFolderTests {
     private enum Constants {
-        static let launch = TestPath.mediaPhotos2024
         static let notFound = FilesClientError.server(statusCode: HTTPStatus.notFound.rawValue)
         static let serverError = FilesClientError.server(statusCode: HTTPStatus.internalServerError.rawValue)
     }
@@ -22,7 +21,7 @@ struct BrowseTabLaunchFolderTests {
     private func makeStore(
         configure: @escaping (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<BrowseTabFeature> {
-        TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)) {
+        TestStore(initialState: BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024)) {
             BrowseTabFeature()
         } withDependencies: {
             $0.filesClient.serverFeatures = { _ in throw FilesClientError.offline }
@@ -32,9 +31,9 @@ struct BrowseTabLaunchFolderTests {
 
     @Test("The app opens on the launch folder with every folder above it under it")
     func opensOnTheLaunchFolder() {
-        let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: Constants.launch)
-        #expect(state.path.map(\.directoryPath) == [SampleName.media, TestPath.mediaPhotos, Constants.launch])
-        #expect(state.pendingLaunchFolder == Constants.launch)
+        let state = BrowseTabFeature.State(serverURL: serverURL, launchFolder: TestPath.mediaPhotos2024)
+        #expect(state.path.map(\.directoryPath) == [SampleName.media, TestPath.mediaPhotos, TestPath.mediaPhotos2024])
+        #expect(state.pendingLaunchFolder == TestPath.mediaPhotos2024)
         #expect(BrowseTabFeature.State(serverURL: serverURL).path.isEmpty)
     }
 

@@ -18,13 +18,13 @@ private enum Constants {
     static let rowSpacing: CGFloat = .space12
     static let gearSize: CGFloat = .size32
     static let gearGlyph: CGFloat = .size16
-    static let chevronTurn: Double = 90
 }
 
 struct AccountHeroRow: View {
     let account: AccountSummary
     let badge: AccountBadge?
     let disclosure: AccountsDisclosure?
+    var isSwitching = false
     let onToggle: () -> Void
     let onServer: () -> Void
     let showsOlderServerDot: Bool
@@ -45,11 +45,14 @@ struct AccountHeroRow: View {
                             NewFilesDot()
                         }
                     }
+                    .dsMinimumHitTarget()
             }
             .buttonStyle(.plain)
             .accessibilityLabel(L10n.Settings.rowServer)
             .accessibilityIdentifier(AccessibilityIdentifiers.Settings.serverButton)
-            if let disclosure {
+            if isSwitching {
+                DSSpinner(size: .small)
+            } else if let disclosure {
                 DisclosureChevron(isExpanded: disclosure == .expanded)
                     .onTapGesture(perform: onToggle)
                     .accessibilityHidden(true)
@@ -57,6 +60,11 @@ struct AccountHeroRow: View {
         }
         .transaction { $0.animation = nil }
         .listRowSeparator(.hidden)
+    }
+
+    private var disclosureValue: String {
+        let state = disclosure == .expanded ? L10n.Common.expanded : L10n.Common.collapsed
+        return account.adminBadgeValue.isEmpty ? state : L10n.Common.pair(account.adminBadgeValue, state)
     }
 
     @ViewBuilder
@@ -77,7 +85,7 @@ struct AccountHeroRow: View {
                 .buttonStyle(.plain)
                 .accessibilityIdentifier(AccessibilityIdentifiers.Settings.accountsDisclosure)
                 .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
-                .accessibilityValue(account.adminBadgeValue)
+                .accessibilityValue(disclosureValue)
         } else {
             content
                 .accessibilityElement(children: .combine)
@@ -85,21 +93,6 @@ struct AccountHeroRow: View {
                 .accessibilityLabel(L10n.Settings.accountActiveLabel(account.displayName, account.serverHost))
                 .accessibilityValue(account.adminBadgeValue)
         }
-    }
-}
-
-struct DisclosureChevron: View {
-    let isExpanded: Bool
-    @Environment(\.layoutDirection) private var layoutDirection
-
-    private var expandedAngle: Angle {
-        .degrees(layoutDirection == .rightToLeft ? -Constants.chevronTurn : Constants.chevronTurn)
-    }
-
-    var body: some View {
-        DSChevron()
-            .rotationEffect(isExpanded ? expandedAngle : .zero)
-            .animation(DSMotion.listDiff, value: isExpanded)
     }
 }
 
@@ -115,9 +108,6 @@ struct OtherAccountRow: View {
                 avatarSize: Constants.otherAvatarSize,
                 avatarColumnWidth: Constants.avatarSize
             )
-            .accessibilityElement(children: .combine)
-            .accessibilityLabel(L10n.Common.pair(account.displayName, account.serverHost))
-            .accessibilityValue(account.adminBadgeValue)
             Spacer(minLength: .zero)
             Button(L10n.Settings.switchAccountButton, action: onSwitch)
                 .type(.body3(.semibold), style: .link)
@@ -128,6 +118,12 @@ struct OtherAccountRow: View {
         .contextMenu {
             Button(L10n.Settings.accountSignOut, role: .destructive, action: onRemove)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.Common.pair(account.displayName, account.serverHost))
+        .accessibilityValue(account.adminBadgeValue)
+        .accessibilityHint(L10n.Settings.switchAccountButton)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction(.default, onSwitch)
         .accessibilityAction(named: L10n.Settings.accountSignOut, onRemove)
         .expandedAccountRow()
     }

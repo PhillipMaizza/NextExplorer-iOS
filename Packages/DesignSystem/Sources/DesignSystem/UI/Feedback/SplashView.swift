@@ -103,11 +103,13 @@ public struct SplashView: View {
     private func run() async {
         await pause(Constants.hold)
 
-        withAnimation(DSMotion.splashStep(duration: Constants.spinDuration)) { spin = 1 }
-        await pause(Constants.spinDuration)
+        if !DSMotion.isReduceMotionEnabled {
+            withAnimation(DSMotion.splashStep(duration: Constants.spinDuration)) { spin = 1 }
+            await pause(Constants.spinDuration)
 
-        withAnimation(DSMotion.splashStep(duration: Constants.shineDuration)) { shine = 1 }
-        await pause(Constants.shineDuration)
+            withAnimation(DSMotion.splashStep(duration: Constants.shineDuration)) { shine = 1 }
+            await pause(Constants.shineDuration)
+        }
 
         advance { $0.markSettled() }
 
@@ -136,14 +138,17 @@ public struct SplashView: View {
         onExitStarted()
 
         Task { @MainActor in
-            withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = 0.8 }
-            await pause(Constants.flapStep)
-            withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = -0.45 }
-            await pause(Constants.flapStep)
-            withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = 0 }
+            let isStill = DSMotion.isReduceMotionEnabled
+            if !isStill {
+                withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = 0.8 }
+                await pause(Constants.flapStep)
+                withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = -0.45 }
+                await pause(Constants.flapStep)
+                withAnimation(DSMotion.splashStep(duration: Constants.flapStep)) { flap = 0 }
+            }
 
             withAnimation(DSMotion.splashExit(duration: Constants.partDuration)) {
-                part = 1
+                part = isStill ? 0 : 1
                 fade = 0
             }
             await pause(Constants.partDuration)

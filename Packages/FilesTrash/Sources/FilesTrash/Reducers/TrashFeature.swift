@@ -30,6 +30,7 @@ public struct TrashFeature {
         var restore: TrashRestoreFeature.State
         @Presents public var folder: TrashFolderFeature.State?
         var text: TrashTextPreview.State = .closed
+        var details: TrashItem?
         var notice: TrashNotice?
         var searchQuery = ""
 
@@ -43,16 +44,31 @@ public struct TrashFeature {
             return calendar
         }
 
+        var openedItem: TrashItem? {
+            details ?? text.opened.flatMap { items[id: $0.itemID] }
+        }
+
+        func opensDetails(_ item: TrashItem) -> Bool {
+            !isSelecting && !(item.isAvailable && (item.isDirectory || TrashTextPreview.canOpen(name: item.name)))
+        }
+
         public init(serverURL: URL) {
             self.serverURL = serverURL
             restore = TrashRestoreFeature.State(serverURL: serverURL)
         }
     }
 
+    public enum TrashItemAction: Equatable, Sendable {
+        case restore
+        case restoreTo
+        case deletePermanently
+    }
+
     enum Confirmation: Equatable, Sendable {
-        /// `forget`: an administrator dropping the records of items whose volume is gone.
-        case purge(ids: [TrashItem.ID], forget: Bool)
-        case empty
+        case purge([TrashItem])
+        /// An administrator dropping the record of an item whose volume is gone.
+        case forget(TrashItem)
+        case empty([TrashItem])
     }
 
     public enum Action: Equatable, Sendable {
@@ -81,6 +97,9 @@ public struct TrashFeature {
         case emptyResponse(Result<TrashEmptySummary, FilesClientError>)
         case openLocationButtonTapped(TrashItem)
         case textDismissed
+        case detailsButtonTapped(TrashItem)
+        case detailsDismissed
+        case openedItemActionTapped(TrashItemAction)
         case textResponse(Result<TrashText, FilesClientError>)
         case restore(TrashRestoreFeature.Action)
         case folder(PresentationAction<TrashFolderFeature.Action>)
@@ -97,7 +116,10 @@ public struct TrashFeature {
         case load, mutation, text
     }
 
+    static let sheetCloseDelay: Duration = .seconds(0.4)
+
     @Dependency(\.filesClient) var filesClient
+    @Dependency(\.continuousClock) var clock
 
     public init() {}
 
@@ -183,9 +205,37 @@ public struct TrashFeature {
                 .map(Action.textResponse)
                 .cancellable(id: CancelID.text, cancelInFlight: true)
 
+            case let .detailsButtonTapped(item):
+                state.details = item
+                return .none
+
+            case .detailsDismissed:
+                state.details = nil
+                return .none
+
+            case let .openedItemActionTapped(action):
+                guard let item = state.openedItem else { return .none }
+                state.details = nil
+                state.text = .closed
+                let clock = clock
+                return .run { send in
+                    try await clock.sleep(for: Self.sheetCloseDelay)
+                    switch action {
+                    case .restore: await send(.restoreButtonTapped([item]))
+                    case .restoreTo: await send(.restoreToButtonTapped([item]))
+                    case .deletePermanently: await send(.deletePermanentlyButtonTapped([item]))
+                    }
+                }
+
             case let .textResponse(result):
+                let opened = state.text.opened
                 if let error = state.text.receive(result) {
-                    state.notice = .after(state.notice, title: error.userMessage, kind: .failure)
+                    state.notice = .after(
+                        state.notice,
+                        title: opened.map { L10n.Trash.openFailedNamed($0.name) } ?? error.userMessage,
+                        reason: opened == nil ? nil : error.userMessage,
+                        kind: .failure
+                    )
                 }
                 return .none
 
@@ -219,28 +269,40 @@ public struct TrashFeature {
             case let .restoreButtonTapped(items):
                 let available = items.filter(\.isAvailable)
                 guard !available.isEmpty else { return .none }
-                return .send(.restore(.restore(.items(available.map(\.id)), shareCount: available.shareCount)))
+                return .send(.restore(.restore(
+                    .items(available.map(\.id)),
+                    shareCount: available.shareCount,
+                    stayedCount: items.count - available.count
+                )))
 
             case let .restoreToButtonTapped(items):
                 let available = items.filter(\.isAvailable)
                 guard !available.isEmpty else { return .none }
-                return .send(.restore(.restoreTo(.items(available.map(\.id)), shareCount: available.shareCount)))
+                return .send(.restore(.restoreTo(
+                    .items(available.map(\.id)),
+                    shareCount: available.shareCount,
+                    stayedCount: items.count - available.count
+                )))
 
             case let .deletePermanentlyButtonTapped(items):
                 guard !items.isEmpty, state.confirmPhase == .idle else { return .none }
-                state.confirmation = .purge(ids: items.map(\.id), forget: false)
+                if items.count == 1, let item = items.first, !item.isAvailable {
+                    state.confirmation = .forget(item)
+                } else {
+                    state.confirmation = .purge(items)
+                }
                 state.confirmPhase.ask()
                 return .none
 
             case let .forgetButtonTapped(item):
                 guard state.confirmPhase == .idle else { return .none }
-                state.confirmation = .purge(ids: [item.id], forget: true)
+                state.confirmation = .forget(item)
                 state.confirmPhase.ask()
                 return .none
 
             case .emptyTrashButtonTapped:
                 guard !state.items.isEmpty, state.confirmPhase == .idle else { return .none }
-                state.confirmation = .empty
+                state.confirmation = .empty(Array(state.items))
                 state.confirmPhase.ask()
                 return .none
 
@@ -257,15 +319,10 @@ public struct TrashFeature {
                 let serverURL = state.serverURL
                 let filesClient = filesClient
                 switch confirmation {
-                case let .purge(ids, forget):
-                    return .run { send in
-                        try await send(.purgeResponse(apiResult { try await filesClient.purgeTrash(
-                            serverURL,
-                            ids,
-                            forget
-                        ) }))
-                    }
-                    .cancellable(id: CancelID.mutation, cancelInFlight: true)
+                case let .purge(items):
+                    return purge(items.map(\.id), forget: false, serverURL: serverURL)
+                case let .forget(item):
+                    return purge([item.id], forget: true, serverURL: serverURL)
                 case .empty:
                     return .run { send in
                         try await send(.emptyResponse(apiResult { try await filesClient.emptyTrash(serverURL) }))
@@ -301,82 +358,5 @@ public struct TrashFeature {
         .ifLet(\.$folder, action: \.folder) {
             TrashFolderFeature()
         }
-    }
-
-    private func load(_ state: inout State) -> Effect<Action> {
-        if !state.phase.hasLoaded || state.phase.errorMessage != nil {
-            state.phase = .loading
-        }
-        let serverURL = state.serverURL
-        let filesClient = filesClient
-        return .run { send in
-            try await send(.loadResponse(apiResult { try await filesClient.fetchTrash(serverURL) }))
-        }
-        .cancellable(id: CancelID.load, cancelInFlight: true)
-    }
-
-    static func notice(
-        after result: Result<TrashActionResult, FilesClientError>,
-        previous: TrashNotice?
-    ) -> TrashNotice {
-        switch result {
-        case let .success(result):
-            var lines: [String] = []
-            if !result.succeeded.isEmpty {
-                lines.append(L10n.Trash.deletedPermanently(result.succeeded.count))
-            }
-            if let failure = result.failed.first {
-                lines.append(L10n.Trash.notDeleted(result.failed.count))
-                lines.append(failure.status.reason)
-            }
-            return .after(
-                previous,
-                lines: lines,
-                kind: result.succeeded.isEmpty ? .failure : (result.failed.isEmpty ? .success : .partial)
-            )
-        case let .failure(error):
-            return .after(previous, title: error.userMessage, kind: .failure)
-        }
-    }
-
-    static func notice(
-        after result: Result<TrashEmptySummary, FilesClientError>,
-        previous: TrashNotice?
-    ) -> TrashNotice {
-        switch result {
-        case let .success(summary):
-            var lines = [L10n.Trash.emptied(summary.purged)]
-            if summary.leftBehind > 0 {
-                lines.append(L10n.Trash.leftBehind(summary.leftBehind))
-            }
-            return .after(
-                previous,
-                lines: lines,
-                kind: summary.leftBehind == 0 ? .success : (summary.purged == 0 ? .failure : .partial)
-            )
-        case let .failure(error):
-            return .after(previous, title: error.userMessage, kind: .failure)
-        }
-    }
-}
-
-extension [TrashItem] {
-    var shareCount: Int {
-        reduce(0) { $0 + $1.shareCount }
-    }
-}
-
-private extension TrashFeature {
-    func received(_ listing: TrashListing, into state: inout State) -> Effect<Action> {
-        state.phase = .loaded
-        state.items = IdentifiedArrayOf.firstWins(listing.items)
-        state.isEnabled = listing.isEnabled
-        state.retentionDays = listing.retentionDays
-        state.selectedIDs.formIntersection(state.items.ids)
-        if let opened = state.text.opened, state.items[id: opened.itemID] == nil {
-            state.text = .closed
-            return .cancel(id: CancelID.text)
-        }
-        return .none
     }
 }

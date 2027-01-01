@@ -62,9 +62,9 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
             browse: { [self] path in listing([], path: path) }
         )
 
-        await store.send(.failed("Boom")) {
+        await store.send(.failed(TestFailure.capitalBoom)) {
             $0.pendingPinPaths = []
-            $0.$progress.withLock { $0.phase = .failed("Boom") }
+            $0.$progress.withLock { $0.phase = .failed(TestFailure.capitalBoom) }
         }
         await store.receive(\.delegate.runChanged)
 
@@ -178,7 +178,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         await run.store.send(.autoSync(force: false)).finish()
 
-        #expect(downloaded.value == ["A/new.txt"]) // old.txt already offline, skipped
+        #expect(downloaded.value == [TestPath.newTextInA]) // old.txt already offline, skipped
         #expect(run.progress.wrappedValue.filesTotal == 1)
         #expect(run.phase == .completed)
     }
@@ -205,7 +205,7 @@ struct OfflineDownloadsRunTests: OfflineDownloadsTestSupport {
 
         // Forced (a reconnect): runs regardless of the throttle.
         await run.store.send(.autoSync(force: true)).finish()
-        #expect(downloaded.value == ["A/new.txt"])
+        #expect(downloaded.value == [TestPath.newTextInA])
         #expect(run.phase == .completed)
     }
 

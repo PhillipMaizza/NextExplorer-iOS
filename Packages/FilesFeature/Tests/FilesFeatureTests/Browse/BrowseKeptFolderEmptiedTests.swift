@@ -13,13 +13,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct BrowseKeptFolderEmptiedTests {
-    private enum Constants {
-        static let hiddenName = TestFile.hiddenFile
-    }
-
     private let photo = BrowseFixtures.file(TestFile.aPhoto, in: TestPath.docsLowercase, size: 1)
     private let notes = BrowseFixtures.file(SampleName.notesText, in: TestPath.docsLowercase, size: 1)
-    private let hidden = BrowseFixtures.file(Constants.hiddenName, in: TestPath.docsLowercase, size: 1)
+    private let hidden = BrowseFixtures.file(TestFile.hiddenFile, in: TestPath.docsLowercase, size: 1)
 
     private func keptScreen(_ items: [FileItem], isKeptOffline: Bool = true) -> BrowseFeature.State {
         var state = BrowseFixtures.loadedState(TestPath.docsLowercase, items: items)

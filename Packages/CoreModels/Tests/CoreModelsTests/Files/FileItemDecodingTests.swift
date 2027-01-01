@@ -15,9 +15,12 @@ struct FileItemDecodingTests {
         #expect(item.id == "Home/outside-link")
     }
 
-    @Test("invalid size types still fail to decode")
-    func invalidSizeThrows() throws {
-        let data = try CoreModelsFixture.fileItemSizeInvalidType.data()
+    @Test("error path: an invalid size type or a missing required field fails to decode", arguments: [
+        CoreModelsFixture.fileItemSizeInvalidType,
+        .fileItemMissingRequiredFields,
+    ])
+    func invalidItemThrows(_ fixture: CoreModelsFixture) throws {
+        let data = try fixture.data()
         #expect(throws: DecodingError.self) {
             _ = try JSONDecoder().decode(FileItem.self, from: data)
         }
@@ -280,10 +283,10 @@ struct FileItemDecodingTests {
     }
 
     @Test("Text, PDF, audio and office files sit on the page of the app, pictures and films on their own", arguments: [
-        (TestKind.text, true), (TestKind.pdf, true), (TestKind.word, true), ("mp3", true), ("jpg", false), (
-            "mov",
+        (TestKind.text, true), (TestKind.pdf, true), (TestKind.word, true), (TestKind.mp3, true), (
+            TestKind.photo,
             false
-        ),
+        ), (TestKind.mov, false),
     ])
     func previewBackground(kind: String, isAppBackground: Bool) {
         let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
@@ -299,13 +302,5 @@ struct FileItemDecodingTests {
     func nonOfficeDocumentKinds(kind: String) {
         let item = FileItem(name: "file", path: "", dateModified: MockDate.date, size: 0, kind: kind)
         #expect(!item.isOfficeDocument)
-    }
-
-    @Test("error path: missing required field fails to decode")
-    func missingRequiredFieldThrows() throws {
-        let data = try CoreModelsFixture.fileItemMissingRequiredFields.data()
-        #expect(throws: DecodingError.self) {
-            _ = try JSONDecoder().decode(FileItem.self, from: data)
-        }
     }
 }

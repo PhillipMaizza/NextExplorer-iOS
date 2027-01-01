@@ -9,7 +9,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct DeviceExportFeatureTests {
-    private let staged = URL(fileURLWithPath: "/staged/report.pdf")
+    private let staged = URL(fileURLWithPath: TestPath.stagedReportPDF)
     private let otherStaged = URL(fileURLWithPath: "/staged/photo.png")
 
     private func makeStore(
@@ -76,8 +76,8 @@ struct DeviceExportFeatureTests {
         "No Photos confirmation beside a failure, an export or a share",
         arguments: [
             (1, [URL](), [URL]()),
-            (0, [URL(fileURLWithPath: "/staged/report.pdf")], [URL]()),
-            (0, [URL](), [URL(fileURLWithPath: "/staged/report.pdf")]),
+            (0, [URL(fileURLWithPath: TestPath.stagedReportPDF)], [URL]()),
+            (0, [URL](), [URL(fileURLWithPath: TestPath.stagedReportPDF)]),
         ]
     )
     func photosStayQuiet(failed: Int, exports: [URL], shares: [URL]) async {

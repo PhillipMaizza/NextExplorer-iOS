@@ -47,10 +47,10 @@ emptyState.noSearchMatches	ไม่พบผลลัพธ์สำหรั�
 accessMode.readonly	อ่านอย่างเดียว
 accessMode.readwrite	อ่านและเขียน
 shareTarget.anyone	ทุกคนที่มีลิงก์
-shareTarget.users	ผู้ใช้ที่ระบุ
+shareTarget.users	บุคคลที่ระบุ
 directLinkMode.auto	อัตโนมัติ
-directLinkMode.inline	มุมมอง
-directLinkMode.raw	ดิบ
+directLinkMode.inline	แสดงตัวอย่าง
+directLinkMode.raw	ไฟล์ธรรมดา
 directLinkMode.download	ดาวน์โหลด
 thumbnailSize.small	เล็ก
 thumbnailSize.medium	กลาง
@@ -60,7 +60,6 @@ grid.sectionFiles	ไฟล์
 grid.settingsTitle	ตาราง
 grid.settingsButton	การตั้งค่าตาราง
 grid.sizeTitle	ขนาด
-grid.perRow	%lld ต่อแถว
 dateFormat.automatic	อัตโนมัติ
 browse.navigationTitle	เรียกดู
 browse.scopeThisFolder	โฟลเดอร์นี้
@@ -79,9 +78,8 @@ browse.downloadAsTitle	ดาวน์โหลด %lld รายการเป
 browse.downloadOneArchive	ไฟล์บีบอัดเดียว
 browse.downloadSeparateFiles	แยกเป็นไฟล์
 browse.downloadSeparateFilesHint	แต่ละโฟลเดอร์จะมาเป็น ZIP แยกกัน
-browse.downloadSaveTo	บันทึกไปที่
+browse.downloadSaveTo	ส่งไปยัง
 browse.downloadToFilesApp	ไฟล์
-browse.downloadToShareSheet	แชร์
 browse.actionCompress	บีบอัด
 browse.actionDownload	ดาวน์โหลด
 browse.actionAddToFavorites	เพิ่มในรายการโปรด
@@ -94,11 +92,9 @@ browse.renameNamePlaceholder	ชื่อ
 browse.renameLabel	ชื่อใหม่
 browse.newFileLabel	ชื่อไฟล์
 browse.actionNewFolder	สร้างโฟลเดอร์
-browse.newFolderTitle	โฟลเดอร์ใหม่
 browse.newFolderPlaceholder	ชื่อโฟลเดอร์
 browse.newFolderConfirm	สร้าง
 browse.actionNewFile	สร้างไฟล์
-browse.newFileTitle	ไฟล์ใหม่
 browse.newFileTypeHint	ใช้ชนิดไฟล์ที่ตัวแก้ไขเปิดได้ เช่น .txt, .md หรือ .js
 browse.deleteConfirmTitle	ลบหรือไม่
 browse.deleteConfirmOne	ลบ “%@” หรือไม่
@@ -106,7 +102,6 @@ browse.deleteConfirmMany	ลบ %lld รายการหรือไม่
 browse.deleteMessage	ไม่สามารถเลิกทำได้
 browse.deleteLinkedSharesOne	การดำเนินการนี้จะนำลิงก์แชร์ 1 รายการที่ชี้มาที่นี่ออกด้วย
 browse.deleteLinkedSharesMany	การดำเนินการนี้จะนำลิงก์แชร์ %lld รายการที่ชี้มาที่นี่ออกด้วย
-browse.deleteLinkedSharesUnavailable	ไม่สามารถตรวจสอบลิงก์แชร์ที่ชี้มาที่นี่ได้ ลิงก์ที่มีอยู่จะหยุดทำงาน
 browse.searchNoMatchesInFolder	ไม่พบผลลัพธ์สำหรับ “%@”
 browse.searchEverywhere	ค้นหาทุกที่
 browse.searchFailed	ค้นหาไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
@@ -139,6 +134,8 @@ browse.actionMove	ย้าย
 browse.actionPaste	วาง
 browse.actionPasteCount	วาง %lld รายการ
 browse.actionPasteHere	วางที่นี่
+browse.readyToPaste	พร้อมวาง
+browse.readyToMove	พร้อมย้าย
 browse.actionPasteIntoFolder	วางลงในโฟลเดอร์
 browse.actionClearClipboard	ล้างคลิปบอร์ด
 browse.clipboardCopiedOne	คัดลอก %@ แล้ว
@@ -180,26 +177,25 @@ favorites.editSave	บันทึก
 favorites.reorderFailed	ไม่สามารถบันทึกลำดับใหม่ได้
 favorites.removeConfirm#other	นำรายการโปรดออก %lld รายการหรือไม่
 favorites.removeMessage	การดำเนินการนี้จะนำออกจากรายการโปรดเท่านั้น
-favorites.removeFailedOne	ไม่สามารถนำรายการโปรดนั้นออกได้
-favorites.removeFailedMany	ไม่สามารถนำรายการโปรดเหล่านั้นออกได้
-favorites.removePartial	นำออกแล้ว %1$lld จาก %2$lld
-downloads.deleteConfirmTitle	ลบหรือไม่
-downloads.deleteConfirmOne	ลบ “%@” หรือไม่
-downloads.deleteConfirmMany	ลบ %lld ไฟล์หรือไม่
-downloads.deleteSingleMessage	การดำเนินการนี้จะนำออกเฉพาะสำเนาในเครื่อง ไฟล์ยังอยู่บนเซิร์ฟเวอร์
-downloads.deleteBulkMessage	การดำเนินการนี้จะนำออกเฉพาะสำเนาในเครื่อง ไฟล์ยังอยู่บนเซิร์ฟเวอร์
+favorites.removeFailedCount#other	นำรายการโปรด %lld รายการออกไม่ได้
+favorites.unfavorite	เลิกเป็นรายการโปรด
+favorites.removeFailedNamed	นำ “%@” ออกจากรายการโปรดไม่ได้
+favorites.iconPosition	ไอคอน %lld จาก %lld
 downloads.errorNameExists	มีไฟล์ชื่อนี้อยู่แล้ว
 downloads.errorInvalidName	ไม่อนุญาตให้ใช้ชื่อนั้น
 downloads.errorMissing	ไม่พบไฟล์นั้นอีกต่อไป
 downloads.errorGeneric	ไม่สามารถดำเนินการนั้นให้เสร็จสิ้นได้
+downloads.shareNamed	แชร์ %@
+downloads.removeNamed	นำ %@ ออกจากออฟไลน์
 unsupportedPreview.genericType	ไฟล์
 unsupportedPreview.cannotOpen	แอปนี้ไม่สามารถเปิดไฟล์ชนิดนี้ได้
 unsupportedPreview.downloadInstead	ดาวน์โหลดแทน
 unsupportedPreview.noPreview	ไม่มีการแสดงตัวอย่างสำหรับไฟล์ %@
+unsupportedPreview.noPreviewForType	ไม่มีตัวอย่างสำหรับประเภทนี้
 uploads.navigationTitle	การอัปโหลด
 uploads.menuTitle	อัปโหลด
 uploads.actionUploadFromFiles	อัปโหลดจากไฟล์
-uploads.actionUploadFromPhotos	อัปโหลดจากคลังภาพ
+uploads.actionUploadFromPhotos	อัปโหลดจากรูปภาพ
 uploads.actionTakePhoto	ถ่ายภาพหรือวิดีโอ
 uploads.cameraDeniedTitle	ต้องใช้สิทธิ์เข้าถึงกล้อง
 uploads.cameraDeniedMessage	อนุญาตการเข้าถึงกล้องในการตั้งค่าเพื่อถ่ายภาพหรือวิดีโอ
@@ -219,7 +215,7 @@ uploads.reviewPreparing	กำลังเตรียม %lld…
 uploads.reviewAddMore	เพิ่มไฟล์อีก
 uploads.reviewPreviewFile	ดูตัวอย่าง %@
 uploads.reviewInsecureNetworkNotice	เชื่อมต่อผ่าน http หากเซิร์ฟเวอร์นี้อยู่ในเครือข่ายบ้านของคุณเท่านั้น การอัปโหลดจะใช้ไม่ได้เมื่อคุณอยู่นอกเครือข่าย
-uploads.stagingFailed	ไม่สามารถเพิ่มไฟล์เหล่านั้นได้ ลองอีกครั้ง
+uploads.stagingFailed	อ่านไฟล์เหล่านั้นไม่ได้
 uploads.stagingSkipped#other	ไม่สามารถเตรียม %lld รายการได้ และถูกข้ามไป
 uploads.discardTitle	ละทิ้งการอัปโหลดหรือไม่
 uploads.discardMessage	ไฟล์ที่คุณเพิ่มจะไม่ถูกอัปโหลด
@@ -268,7 +264,6 @@ shared.metaDownloads	ดาวน์โหลด
 shared.metaReceived	ได้รับเมื่อ
 shared.expiredFooter	ลิงก์นี้หยุดทำงานเมื่อ %@ ตั้งวันที่ใหม่เพื่อให้กลับมาใช้ได้
 shared.controlsShare	%@ ควบคุมการแชร์นี้
-shared.listFooter	แตะการแชร์เพื่อดูรายละเอียดทั้งหมด\nปุ่มลิงก์จะคัดลอกโดยไม่เปิด
 shared.publicLink	ลิงก์สาธารณะ
 shared.people	ผู้คน
 shared.canEdit	แก้ไขได้
@@ -278,7 +273,7 @@ shared.neverExpires	ไม่มีวันหมดอายุ
 shared.expiresUntil	ถึง %@
 shared.fromSharer	จาก %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#other	%lld การแชร์
+shared.shareCount#other	%lld ลิงก์
 shared.peopleCount#other	%lld คน
 shared.downloadCount#other	ดาวน์โหลด %lld ครั้ง
 shared.showMore	แสดงเพิ่มเติม
@@ -286,9 +281,9 @@ shared.showLess	แสดงน้อยลง
 shared.badgeExpired	หมดอายุแล้ว
 shared.emptyByMe	แชร์ไฟล์หรือโฟลเดอร์เพื่อดูลิงก์ที่นี่
 shared.emptyWithMe	ลิงก์ที่ผู้อื่นแชร์ให้คุณจะแสดงที่นี่
-shared.noSearchMatches	ไม่มีการแชร์ที่ตรงกับ “%@”
+shared.noSearchMatches	ไม่มีลิงก์แชร์ที่ตรงกับ “%@”
 shared.noSearchMatchesFiltered	ไม่มีรายการที่ตรงกับ “%@” ที่นี่ เลือกทั้งหมดเพื่อค้นหาในทุกลิงก์
-shared.searchPrompt	ค้นหารายการที่แชร์
+shared.searchPrompt	ค้นหาลิงก์แชร์
 shared.deleteLink	ลบลิงก์
 shared.links	ลิงก์
 shared.quotedLabel	“%@”
@@ -309,7 +304,6 @@ shared.inSevenDays	ใน 7 วัน
 shared.inThirtyDays	ใน 30 วัน
 shared.inSixtyDays	ใน 60 วัน
 shared.endsOn	สิ้นสุด %@
-shared.deleteTitle	ลบลิงก์แชร์หรือไม่
 shared.deleteMessage	ลิงก์จะหยุดทำงานทันที ตัวไฟล์หรือโฟลเดอร์จะไม่ได้รับผลกระทบ
 shared.sharedByUnknown	บางคน
 shared.metaAccess	การเข้าถึง
@@ -321,6 +315,8 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	คัดลอกลิงก์แชร์แล้ว
 shared.copiedFolderZip	คัดลอกลิงก์ ZIP ของโฟลเดอร์แล้ว
 shared.copiedDirectFile	คัดลอกลิงก์โดยตรงของไฟล์แล้ว
+shared.filteredByPeople#other	กรองตาม %lld คน
+shared.deleteNamedTitle	ลบ “%@” หรือไม่
 createShare.title	สร้างลิงก์แชร์
 createShare.titleCreated	สร้างการแชร์แล้ว
 createShare.sectionLabel	ป้ายกำกับ
@@ -335,7 +331,7 @@ createShare.loadingUsers	กำลังโหลดผู้ใช้…
 createShare.noOtherUsers	ไม่มีผู้ใช้อื่นให้แชร์ด้วย
 createShare.createdBanner	สร้างลิงก์แชร์สำเร็จแล้ว
 createShare.viewInShared	ดูในที่แชร์
-createShare.directLinkMode	โหมดลิงก์โดยตรง
+createShare.directLinkMode	เปิดเป็น
 createShare.directFolderLink	ลิงก์ ZIP โดยตรงของโฟลเดอร์
 createShare.directFileLink	ลิงก์โดยตรงของไฟล์
 createShare.summaryAccess	การเข้าถึง
@@ -346,7 +342,7 @@ createShare.summarySpecificPeople	บุคคลที่ระบุ
 createShare.errorPastExpiration	เลือกวันหมดอายุในอนาคต
 createShare.peopleCan	ผู้คนสามารถ
 createShare.accessViewOnly	ดูอย่างเดียว
-createShare.accessViewOnlyHint	เปิดและอ่าน ไม่มีสำเนา
+createShare.accessViewOnlyHint	เปิดและอ่านได้ ดาวน์โหลดไม่ได้
 createShare.accessCanDownload	ดาวน์โหลดได้
 createShare.accessCanDownloadHint	เปิดและดาวน์โหลด
 createShare.accessCanEdit	แก้ไขได้
@@ -410,8 +406,8 @@ searchIndexSettings.subtitle	ยกเว้นพาธจากการสร
 searchIndexSettings.running	รักษาดัชนีการค้นหา
 searchIndexSettings.runningHelp	อ่านเอกสารในวอลุ่มเบื้องหลัง เพื่อให้การค้นหาในเอกสารตอบกลับทันที
 searchIndexSettings.locked	กำหนดโดย %@ ในสภาพแวดล้อม จึงตัดสินที่นั่นไม่ใช่ที่นี่
-searchIndexSettings.environment	รายการยกเว้นที่สภาพแวดล้อมกำหนด
-searchIndexSettings.additional	รายการยกเว้นเพิ่มเติม
+searchIndexSettings.environment	กำหนดโดยเซิร์ฟเวอร์
+searchIndexSettings.additional	เพิ่มโดยคุณ
 searchIndexSettings.none	ไม่ได้กำหนดพาธ
 searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	เพิ่ม
@@ -426,8 +422,8 @@ folderSizeSettings.modeOff	ปิด
 folderSizeSettings.modeShallow	เฉพาะไฟล์ของโฟลเดอร์นั้นเอง
 folderSizeSettings.modeFull	ทุกอย่างข้างใน
 folderSizeSettings.locked	กำหนดโดย %@ ในสภาพแวดล้อม จึงตัดสินที่นั่นไม่ใช่ที่นี่
-folderSizeSettings.environment	รายการยกเว้นที่สภาพแวดล้อมกำหนด
-folderSizeSettings.additional	รายการยกเว้นเพิ่มเติม
+folderSizeSettings.environment	กำหนดโดยเซิร์ฟเวอร์
+folderSizeSettings.additional	เพิ่มโดยคุณ
 folderSizeSettings.none	ไม่ได้กำหนดพาธ
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	เพิ่ม
@@ -438,6 +434,9 @@ activityLog.navigationTitle	บันทึกกิจกรรม
 activityLog.subtitle	ใครทำอะไร เมื่อใด และจากที่ไหน ปิดอยู่เว้นแต่คุณจะเปิด
 activityLog.enabled	บันทึกกิจกรรม
 activityLog.enabledHelp	การเข้าสู่ระบบ ดาวน์โหลด อัปโหลด ลบ กู้คืน ลิงก์แชร์ และการเปลี่ยนแปลงบัญชีจะถูกบันทึกขณะที่เปิดอยู่ สิ่งที่เกิดขึ้นก่อนเปิดจะไม่อยู่ที่นี่
+activityLog.recordingOn	เปิดการบันทึก
+activityLog.recordingOff	ปิดการบันทึก
+activityLog.keptFor	เก็บไว้ %@
 activityLog.retention	เก็บไว้เป็นเวลา (วัน)
 activityLog.retentionInvalid	ระหว่าง 1 ถึง 3650 วัน
 activityLog.saveButton	บันทึกการเปลี่ยนแปลง
@@ -460,22 +459,22 @@ activityLog.more	แสดงเพิ่มเติม
 activityLog.refusedSuffix	ถูกปฏิเสธ
 activityLog.fromAddress	จาก %@
 activityLog.unavailable	บันทึกกิจกรรมใช้ได้สำหรับผู้ดูแลระบบเท่านั้น
-activityLog.action.signIn	เข้าสู่ระบบแล้ว
-activityLog.action.signOut	ออกจากระบบแล้ว
+activityLog.action.signIn	เข้าสู่ระบบ
+activityLog.action.signOut	ออกจากระบบ
 activityLog.action.accountPassword	เปลี่ยนรหัสผ่านแล้ว
-activityLog.action.accountTwoFactor	เปลี่ยนปัจจัยที่สองแล้ว
+activityLog.action.accountTwoFactor	เปลี่ยนการยืนยันตัวตนสองขั้นตอนแล้ว
 activityLog.action.accountPasskey	เปลี่ยนพาสคีย์แล้ว
 activityLog.action.accountToken	เปลี่ยนโทเคน API แล้ว
 activityLog.action.adminUser	เปลี่ยนบัญชีแล้ว
 activityLog.action.adminSettings	เปลี่ยนการตั้งค่าแล้ว
 activityLog.action.adminActivityClear	ล้างบันทึกแล้ว
-activityLog.action.shareCreate	สร้างการแชร์แล้ว
-activityLog.action.shareDelete	ลบการแชร์แล้ว
+activityLog.action.shareCreate	สร้างลิงก์แชร์แล้ว
+activityLog.action.shareDelete	ลบลิงก์แชร์แล้ว
 activityLog.action.shareDownload	ดาวน์โหลดผ่านลิงก์
 activityLog.action.shareUpload	อัปโหลดผ่านลิงก์
 activityLog.action.fileDownload	ดาวน์โหลดแล้ว
 activityLog.action.fileUpload	อัปโหลดแล้ว
-activityLog.action.fileDelete	ส่งไปที่ถังขยะแล้ว
+activityLog.action.fileDelete	ย้ายไปที่ถังขยะ
 activityLog.action.fileRestore	กู้คืนแล้ว
 activityLog.action.filePurge	นำออกถาวรแล้ว
 activityLog.action.versionsPurge	ลบเวอร์ชันแล้ว
@@ -570,7 +569,6 @@ versionedFiles.deleteSelectedNone	ลบที่เลือก
 versionedFiles.deleteSelected	ลบที่เลือก (%lld)
 versionedFiles.deleteAll	ลบทุกเวอร์ชัน
 versionedFiles.confirmAllTitle	ลบทุกเวอร์ชันของ “%@” หรือไม่
-versionedFiles.confirmSomeTitle	ลบเวอร์ชันที่เลือก (%lld) หรือไม่
 versionedFiles.confirmMessage	ไม่สามารถกู้คืนเวอร์ชันที่ลบแล้วได้
 versionedFiles.confirmDelete	ลบ
 versionedFiles.previous	ก่อนหน้า
@@ -580,7 +578,7 @@ accessRules.navigationTitle	กฎการเข้าถึงโฟลเด�
 accessRules.subtitle	แทนที่สิทธิ์การอ่านและเขียนสำหรับพาธที่ระบุ
 accessRules.addRule	เพิ่มกฎ
 accessRules.errorPath	“%@” ไม่ใช่เส้นทางของโฟลเดอร์ภายในวอลุ่ม
-accessRules.empty	ยังไม่ได้กำหนดกฎการเข้าถึง
+accessRules.empty	ยังไม่มีกฎของโฟลเดอร์
 accessRules.emptyHint	เพิ่มกฎเพื่อแทนที่การเข้าถึงสำหรับพาธ
 accessRules.pathLabel	พาธ
 accessRules.pathPlaceholder	Documents/Reports
@@ -605,8 +603,8 @@ settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	ทั่วไป
 settings.sectionDisplay	การแสดงผล
 settings.sectionStorage	พื้นที่จัดเก็บ
-settings.sectionServerStorage	พื้นที่จัดเก็บของเซิร์ฟเวอร์
-settings.serverStorageUsed	%1$@ จาก %2$@
+settings.sectionServerStorage	บนเซิร์ฟเวอร์
+settings.serverStorageUsed	ใช้ไป %1$@ จาก %2$@
 settings.sectionLicenses	ใบอนุญาต
 settings.sectionLegal	ข้อมูลทางกฎหมาย
 settings.sectionAdmin	การดูแลระบบ
@@ -638,26 +636,27 @@ settings.rowChangePassword	เปลี่ยนรหัสผ่าน
 settings.rowAddPassword	เพิ่มรหัสผ่าน
 settings.rowServer	เซิร์ฟเวอร์
 settings.rowBranding	การสร้างแบรนด์
-settings.storageFootnote	โฟลเดอร์จะดาวน์โหลดเป็นไฟล์ zip โดยไม่ทิ้งสิ่งใดไว้บนเซิร์ฟเวอร์ การนำการดาวน์โหลดออกหรือล้างแคชมีผลเฉพาะอุปกรณ์เครื่องนี้ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ถูกแตะต้อง
+settings.storageFootnote	มีผลกับอุปกรณ์นี้เท่านั้น ไม่มีการลบสิ่งใดบนเซิร์ฟเวอร์
 settings.storageFootnoteMac	การล้างแคชมีผลเฉพาะ Mac เครื่องนี้ ไม่มีสิ่งใดบนเซิร์ฟเวอร์ถูกแตะต้อง
 settings.removeAllDownloadsTitle	นำการดาวน์โหลดทั้งหมดออกหรือไม่
 settings.removeAllDownloadsConfirm	นำออกทั้งหมด
-settings.removeAllDownloadsMessage	การดำเนินการนี้จะลบไฟล์ที่ดาวน์โหลดทุกไฟล์ออกจากอุปกรณ์เครื่องนี้ ไฟล์ยังอยู่บนเซิร์ฟเวอร์
+settings.removeAllDownloadsMessage	การดำเนินการนี้จะลบรายการดาวน์โหลดที่เก็บไว้ในแอปบนอุปกรณ์นี้ ไฟล์ออฟไลน์จะยังอยู่ และทุกอย่างจะยังอยู่บนเซิร์ฟเวอร์
 settings.clearCacheTitle	ล้างแคชหรือไม่
 settings.clearCacheConfirm	ล้าง
 settings.clearCacheMessage	การดำเนินการนี้จะล้างตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ของบัญชีนี้ซึ่งใช้ในโหมดออฟไลน์ บัญชีอื่นและเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 settings.signOutAlertTitle	ออกจากระบบหรือไม่
-settings.signOutMessage	คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อเข้าถึงไฟล์ของคุณ ตัวอย่าง ภาพขนาดย่อ และรายการโฟลเดอร์ที่บันทึกไว้ในอุปกรณ์เครื่องนี้จะถูกล้าง
+settings.signOutMessage	คุณจะต้องเข้าสู่ระบบอีกครั้ง ไฟล์ออฟไลน์และรายการดาวน์โหลดของบัญชีนี้จะถูกนำออกจากอุปกรณ์นี้ ไฟล์บนเซิร์ฟเวอร์จะยังอยู่
 settings.signOutButton	ออกจากระบบ
 settings.switchAccountButton	สลับ
-settings.signOutOfAccount	ออกจากระบบ %@
 settings.signingOut	กำลังออกจากระบบ…
 settings.sectionAccounts	บัญชี
 settings.addAccount	เพิ่มบัญชี
 settings.accountSignOut	ออกจากระบบ
 settings.accountSignOutTitle	ออกจากระบบหรือไม่
-settings.accountSignOutMessage	ออกจากระบบ %@ บนอุปกรณ์เครื่องนี้หรือไม่ คุณจะต้องเข้าสู่ระบบอีกครั้งเพื่อใช้บัญชีนี้
+settings.accountSignOutMessage	ออกจากระบบ %@ หรือไม่ ไฟล์ออฟไลน์และรายการดาวน์โหลดของบัญชีนี้จะถูกนำออกจากอุปกรณ์นี้ ไฟล์บนเซิร์ฟเวอร์จะยังอยู่
 settings.accountChangeFailed	ไม่สามารถเปลี่ยนแปลงบัญชีของคุณได้ในขณะนี้ โปรดลองอีกครั้ง
+settings.signOutFailed	ไม่สามารถออกจากระบบได้ในขณะนี้ โปรดลองอีกครั้ง
+settings.switchFailed	ไม่สามารถสลับบัญชีได้ในขณะนี้ โปรดลองอีกครั้ง
 settings.accountActiveLabel	%1$@, %2$@, บัญชีที่ใช้งานอยู่
 settings.badgeActive	ใช้งานอยู่
 settings.dateFormatNavigationTitle	รูปแบบวันที่
@@ -667,13 +666,13 @@ language.systemDefault	ค่าเริ่มต้นของระบบ
 language.systemDefaultSubtitle	ใช้ภาษาของอุปกรณ์
 serverDetails.changeLogo	เปลี่ยนไอคอน
 serverDetails.takePhoto	ถ่ายภาพ
-serverDetails.chooseFromGallery	อัปโหลดจากคลังภาพ
+serverDetails.chooseFromGallery	เลือกจากรูปภาพ
 serverDetails.nameLabel	ชื่อเซิร์ฟเวอร์
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	ชื่อเซิร์ฟเวอร์ต้องไม่ว่างเปล่า
-serverDetails.urlLabel	URL ของเซิร์ฟเวอร์
-serverDetails.urlFootnote	ที่อยู่ที่ติดตั้ง NextExplorer ของคุณ หากต้องการเปลี่ยน ให้ออกจากระบบแล้วเพิ่มเซิร์ฟเวอร์ใหม่อีกครั้ง
-serverDetails.updateButton	อัปเดตเซิร์ฟเวอร์
+serverDetails.urlLabel	ที่อยู่เซิร์ฟเวอร์
+serverDetails.urlFootnote	หากต้องการใช้ที่อยู่อื่น ให้เพิ่มเป็นบัญชีใหม่
+serverDetails.updateButton	บันทึกการเปลี่ยนแปลง
 serverDetails.logoErrorTooLarge	รูปภาพนั้นใหญ่เกินไป เลือกรูปที่เล็กกว่า 2 MB
 serverDetails.cameraDeniedTitle	การเข้าถึงกล้องปิดอยู่
 serverDetails.cameraDeniedMessage	เปิดการเข้าถึงกล้องในการตั้งค่าเพื่อถ่ายภาพ
@@ -699,7 +698,7 @@ fileInfo.rowCamera	กล้อง
 fileInfo.rowLens	เลนส์
 fileInfo.rowDateTaken	วันที่ถ่าย
 fileInfo.rowDuration	ระยะเวลา
-fileInfo.partialScan	นับจากการสแกนบางส่วน: โฟลเดอร์นี้ใหญ่มาก
+fileInfo.partialScan	โฟลเดอร์มีขนาดใหญ่มาก จึงนับเพียงบางส่วน
 permissions.title	สิทธิ์
 permissions.errorAccountName	ใช้เฉพาะตัวอักษร ตัวเลข “.” “-” และ “_” โดยขึ้นต้นด้วยตัวอักษร ตัวเลข หรือ “_”
 permissions.titleFor	สิทธิ์ของ “%@”
@@ -730,8 +729,7 @@ archive.passwordProtected	ไฟล์บีบอัดนี้ได้รั
 archive.tooManyEntries	ไฟล์บีบอัดนี้มีรายการมากเกินไปที่จะเปิด
 archive.entryEncrypted	ไฟล์นี้ถูกเข้ารหัสและไม่สามารถแสดงตัวอย่างได้
 gallery.loadFailed	ไม่สามารถโหลดรูปภาพนี้ได้
-gallery.passwordProtected	เอกสารนี้มีการป้องกันด้วยรหัสผ่าน
-gallery.passwordPlaceholder	รหัสผ่าน
+gallery.passwordProtected	เอกสารนี้มีการป้องกัน ป้อนรหัสผ่านเพื่อเปิด
 gallery.passwordInvalid	รหัสผ่านไม่ถูกต้อง
 gallery.loadFailedTitle	โหลด %@ ไม่ได้
 gallery.decodeFailed	ไฟล์อาจเสียหายหรืออยู่ในรูปแบบที่ Mac เครื่องนี้อ่านไม่ได้
@@ -760,8 +758,8 @@ userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	ชื่อผู้ใช้ (ไม่บังคับ)
 userManagement.createUsernamePlaceholder	สร้างจากอีเมล
 userManagement.createPasswordPlaceholder	อย่างน้อย %lld อักขระ
-userManagement.createGrantAdminToggle	ให้สิทธิ์ผู้ดูแลระบบ
-userManagement.createGrantAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่
+userManagement.createGrantAdminToggle	ตั้งเป็นผู้ดูแลระบบ
+userManagement.createGrantAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้ทั้งหมด ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากแอปได้
 userManagement.createSubmit	สร้างผู้ใช้
 userManagement.setPasswordNavigationTitle	รหัสผ่าน
 userManagement.setPasswordNewField	รหัสผ่านใหม่
@@ -769,9 +767,9 @@ userManagement.setPasswordPlaceholder	อย่างน้อย %lld อัก
 userManagement.setPasswordResetTitle	รีเซ็ตรหัสผ่าน
 userManagement.setPasswordSetTitle	ตั้งรหัสผ่าน
 userManagement.setPasswordResetIntro	ตั้งรหัสผ่านภายในใหม่สำหรับ %@ รหัสผ่านปัจจุบันจะหยุดทำงาน
-userManagement.setPasswordSetIntro	ให้รหัสผ่านภายในแก่ %@ เพื่อให้เข้าสู่ระบบได้โดยไม่ต้องใช้ SSO
+userManagement.setPasswordSetIntro	กำหนดรหัสผ่านภายในให้ %@ เพื่อให้เข้าสู่ระบบได้โดยไม่ต้องใช้การลงชื่อเข้าใช้ครั้งเดียว
 userManagement.toastProfileUpdated	อัปเดตโปรไฟล์แล้ว
-userManagement.toastAdminGranted	ให้สิทธิ์ผู้ดูแลระบบแล้ว
+userManagement.toastAdminGranted	เป็นผู้ดูแลระบบแล้ว
 userManagement.toastUserRemoved	นำผู้ใช้ออกแล้ว
 userManagement.toastUnlocked	ปลดล็อกบัญชีแล้ว
 userManagement.toastTwoFactorReset	รีเซ็ตการยืนยันตัวตนสองขั้นตอนแล้ว
@@ -802,28 +800,30 @@ userDetail.profileSave	บันทึกการเปลี่ยนแปล
 userDetail.roleAdmin	ผู้ดูแลระบบ
 userDetail.roleAdminSubtitle	ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่
 userDetail.roleAdminLocked	ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากในแอปได้
-userDetail.roleGrantAdmin	ให้สิทธิ์ผู้ดูแลระบบ
+userDetail.roleMember	สมาชิก
+userDetail.roleMemberSubtitle	ใช้ไฟล์ที่มีสิทธิ์เข้าถึงได้
+userDetail.roleGrantAdmin	ตั้งเป็นผู้ดูแลระบบ
 userDetail.passwordHasLocal	ผู้ใช้นี้เข้าสู่ระบบด้วยอีเมลและรหัสผ่าน
-userDetail.passwordSSOOnly	ผู้ใช้นี้ไม่มีรหัสผ่านภายในและเข้าสู่ระบบด้วย SSO เท่านั้น
+userDetail.passwordSSOOnly	ผู้ใช้นี้ไม่มีรหัสผ่านภายในและเข้าสู่ระบบด้วยการลงชื่อเข้าใช้ครั้งเดียวเท่านั้น
 userDetail.passwordReset	รีเซ็ตรหัสผ่าน
 userDetail.passwordSet	ตั้งรหัสผ่าน
-userDetail.ssoNone	ไม่มีผู้ให้บริการ SSO ที่เชื่อมโยง
+userDetail.ssoNone	ไม่มีผู้ให้บริการการลงชื่อเข้าใช้ครั้งเดียวที่เชื่อมโยงไว้
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	เชื่อมโยงแล้ว
 userDetail.dangerZoneTitle	โซนอันตราย
 userDetail.dangerZoneSubtitle	การนำผู้ใช้ออกจะเพิกถอนสิทธิ์การเข้าถึงของผู้ใช้ทันที ไฟล์ที่ผู้ใช้เป็นเจ้าของบนเซิร์ฟเวอร์จะไม่ถูกลบ
 userDetail.dangerZoneRemoveUser	นำผู้ใช้ออก
 userDetail.volumesNone	ยังไม่ได้กำหนดวอลุ่ม
-userDetail.volumesNoneSubtitle	ผู้ใช้นี้เห็นเฉพาะพื้นที่ใช้ร่วมกันเริ่มต้น
+userDetail.volumesNoneSubtitle	หากไม่มีวอลุ่ม ผู้ใช้นี้จะเห็นเฉพาะโฟลเดอร์ที่แชร์ของเซิร์ฟเวอร์
 userDetail.volumesAssign	กำหนดวอลุ่ม
 userDetail.volumeErrorLabelTaken	ผู้ใช้นี้มีวอลุ่มชื่อนี้อยู่แล้ว
 userDetail.volumeErrorPathTaken	โฟลเดอร์นี้ถูกกำหนดให้ผู้ใช้นี้แล้ว
 userDetail.volumeErrorReservedLabel	เซิร์ฟเวอร์สงวน “%@” ไว้ใช้เอง โปรดเลือกชื่ออื่น
-userDetail.volumesFootnote	วอลุ่มให้ผู้ใช้เข้าถึงไดเรกทอรีนอกพื้นที่ใช้ร่วมกันเริ่มต้น การนำวอลุ่มออกจะไม่ลบไฟล์เลย
+userDetail.volumesFootnote	วอลุ่มให้ผู้ใช้เข้าถึงโฟลเดอร์ที่อยู่นอกพื้นที่แชร์เริ่มต้น การนำวอลุ่มออกจะไม่ลบไฟล์
 userDetail.volumeEditAccessibility	แก้ไข %@
 userDetail.volumeRemoveAccessibility	นำ %@ ออก
 userDetail.removeVolumeTitle	นำวอลุ่มออกหรือไม่
-userDetail.removeVolumeMessage	%@ ไม่ได้ถูกกำหนดให้ผู้ใช้นี้อีกต่อไป ตัวไดเรกทอรีเองไม่ได้รับผลกระทบ
+userDetail.removeVolumeMessage	ยกเลิกการกำหนด %@ ให้ผู้ใช้นี้ ตัวโฟลเดอร์จะไม่เปลี่ยนแปลง
 userDetail.removeUserTitle	นำผู้ใช้ออกหรือไม่
 userDetail.removeUserMessage	%@ สูญเสียสิทธิ์การเข้าถึงทันที ไฟล์ของผู้ใช้บนเซิร์ฟเวอร์จะไม่ถูกลบ
 userDetail.sectionAccountRecovery	การกู้คืนบัญชี
@@ -832,28 +832,33 @@ userDetail.lockedUntil	ถูกล็อกเนื่องจากลงช
 userDetail.lockRelease	ปลดล็อก
 userDetail.twoFactorTitle	การยืนยันตัวตนสองขั้นตอน
 userDetail.twoFactorOn	เปิดอยู่ รีเซ็ตหากผู้ใช้ทำอุปกรณ์และรหัสกู้คืนหาย
-userDetail.twoFactorReset	รีเซ็ต
+userDetail.twoFactorReset	รีเซ็ตสองขั้นตอน
 userDetail.passkeysTitle	พาสคีย์
-userDetail.passkeysSubtitle	เอาพาสคีย์ทั้งหมดออก ผู้ใช้จะลงชื่อเข้าใช้ด้วยรหัสผ่านและเพิ่มพาสคีย์ใหม่ได้ภายหลัง
-userDetail.passkeysRemove	เอาออกทั้งหมด
+userDetail.passkeysSubtitle	นำพาสคีย์ทั้งหมดออก ผู้ใช้เพิ่มพาสคีย์ใหม่ได้หลังจากเข้าสู่ระบบด้วยวิธีอื่น
+userDetail.passkeysRemove	นำพาสคีย์ออก
 userDetail.resetTwoFactorTitle	รีเซ็ตการยืนยันตัวตนสองขั้นตอนหรือไม่
 userDetail.resetTwoFactorMessage	%@ จะลงชื่อเข้าใช้ได้โดยไม่ต้องมีขั้นตอนที่สองจนกว่าจะตั้งค่าอีกครั้ง
 userDetail.resetPasskeysTitle	เอาพาสคีย์ออกหรือไม่
-userDetail.resetPasskeysMessage	พาสคีย์ทั้งหมดของ %@ จะถูกเอาออก ผู้ใช้จะลงชื่อเข้าใช้ด้วยรหัสผ่าน
-userDetail.grantAdminTitle	ให้สิทธิ์ผู้ดูแลระบบหรือไม่
+userDetail.resetPasskeysMessage	พาสคีย์ทั้งหมดของ %@ จะถูกนำออก การเข้าสู่ระบบจะใช้รหัสผ่านหรือการลงชื่อเข้าใช้ครั้งเดียว
+userDetail.grantAdminTitle	ตั้งเป็นผู้ดูแลระบบหรือไม่
 userDetail.grantAdminMessage	%@ จะเป็นผู้ดูแลระบบที่ควบคุมไฟล์ การแชร์ และผู้ใช้ได้อย่างเต็มที่ ไม่สามารถลดสิทธิ์ผู้ดูแลระบบจากในแอปได้
 userDetail.volumeSheetLabelField	ป้ายกำกับ
 userDetail.volumeSheetLabelPlaceholder	ป้ายกำกับวอลุ่ม
 userDetail.volumeSheetAccessMode	โหมดการเข้าถึง
-userDetail.volumeSheetDirectory	ไดเรกทอรี
+userDetail.volumeSheetDirectory	โฟลเดอร์
 userDetail.volumeSheetSaveEdit	บันทึกวอลุ่ม
 userDetail.volumeSheetSaveNew	กำหนดวอลุ่ม
 userDetail.volumeSheetTitleEdit	แก้ไขวอลุ่ม
 userDetail.volumeSheetTitleNew	กำหนดวอลุ่ม
-userDetail.directoryPickerGoUp	ขึ้นไปหนึ่งไดเรกทอรี
-userDetail.directoryPickerUseThis	ใช้ไดเรกทอรีนี้
+userDetail.directoryPickerGoUp	ขึ้นไปหนึ่งโฟลเดอร์
+userDetail.directoryPickerUseThis	ใช้โฟลเดอร์นี้
 userDetail.directoryPickerOpen	เปิด %@
-userDetail.directoryPickerFailed	ไม่สามารถแสดงรายการไดเรกทอรีได้
+userDetail.directoryPickerFailed	ไม่สามารถโหลดโฟลเดอร์ได้
+userDetail.volumeEditFolderHint	หากต้องการใช้โฟลเดอร์อื่น ให้นำวอลุ่มนี้ออกแล้วกำหนดวอลุ่มใหม่
+userDetail.failedGrantAdmin	ตั้ง %@ เป็นผู้ดูแลระบบไม่ได้
+userDetail.failedRemoveUser	นำ %@ ออกไม่ได้
+userDetail.failedRecovery	อัปเดตการกู้คืนบัญชีไม่ได้
+userDetail.failedVolume	นำวอลุ่มออกไม่ได้
 previewToolbar.close	ปิด
 previewToolbar.createShareLink	สร้างลิงก์แชร์
 previewToolbar.download	ดาวน์โหลด
@@ -880,18 +885,17 @@ login.serverInfoAdminTitle	มีคนตั้งค่าไว้ให้�
 login.serverInfoAdminBody	ขอที่อยู่เว็บของเซิร์ฟเวอร์และบัญชีของคุณ แล้วป้อนที่นี่
 login.serverInfoBack	กลับไปที่การลงชื่อเข้าใช้
 login.testConnection	ทดสอบการเชื่อมต่อ
-login.identifierField	อีเมลหรือชื่อผู้ใช้
+login.identifierField	ชื่อหรืออีเมล
 login.passwordField	รหัสผ่าน
 login.showPassword	แสดงรหัสผ่าน
 login.hidePassword	ซ่อนรหัสผ่าน
 login.submit	เข้าสู่ระบบ
-login.plaintextWarning	การเชื่อมต่อนี้ไม่ได้เข้ารหัส รหัสผ่านและเซสชันของคุณจะถูกส่งเป็นข้อความธรรมดาผ่านเครือข่ายภายใน
+login.plaintextWarning	การเชื่อมต่อนี้ไม่ได้เข้ารหัส ผู้อื่นอาจอ่านรหัสผ่านของคุณได้
 error.sessionExpired	เซสชันของคุณหมดอายุ เข้าสู่ระบบอีกครั้ง
 error.accountsSignedOut	ออกจากระบบ %@ แล้ว
-error.accountsSignedOutHint	ลงชื่อเข้าใช้อีกครั้งด้วยเพิ่มบัญชี
 error.rateLimited	คำขอมากเกินไป ลองอีกครั้งในอีกสักครู่
 error.network	ไม่สามารถติดต่อเซิร์ฟเวอร์ได้
-error.offline	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
+error.offline	ติดต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 error.decoding	เซิร์ฟเวอร์ตอบกลับโดยไม่คาดคิด
 error.server	ข้อผิดพลาดของเซิร์ฟเวอร์ (%lld)
 error.forbidden	คุณไม่มีสิทธิ์ดำเนินการนั้น
@@ -911,11 +915,18 @@ changePassword.addIntro	บัญชีนี้เข้าสู่ระบ�
 changePassword.addSubmitButton	เพิ่มรหัสผ่าน
 changePassword.errorMinLength	ใช้อย่างน้อย %lld อักขระ
 changePassword.errorMismatch	รหัสผ่านไม่ตรงกัน
+changePassword.wrongCurrent	รหัสผ่านปัจจุบันไม่ถูกต้อง
 twoFactor.navigationTitle	การยืนยันตัวตนสองขั้นตอน
 twoFactor.offTitle	การยืนยันตัวตนสองขั้นตอนปิดอยู่
 twoFactor.offIntro	เพิ่มขั้นตอนที่สองในการเข้าสู่ระบบ หลังจากรหัสผ่าน คุณจะป้อนรหัสจากแอปยืนยันตัวตน
 twoFactor.turnOnButton	เปิด
 twoFactor.enrollIntro	สแกนคิวอาร์โค้ดนี้ด้วยแอปยืนยันตัวตนของคุณ หรือพิมพ์คีย์ด้วยตนเอง จากนั้นป้อนรหัส 6 หลักที่แอปแสดง
+twoFactor.stepAddKey	เพิ่มคีย์ลงในแอปของคุณ
+twoFactor.openAppButton	เปิดในแอปยืนยันตัวตน
+twoFactor.showQRCode	แสดงคิวอาร์โค้ด
+twoFactor.hideQRCode	ซ่อนคิวอาร์โค้ด
+twoFactor.qrHint	สแกนด้วยแอปบนอุปกรณ์เครื่องอื่น
+twoFactor.stepEnterCode	ป้อนรหัสที่แสดง
 twoFactor.qrAccessibilityLabel	คิวอาร์โค้ดสำหรับแอปยืนยันตัวตนของคุณ
 twoFactor.keyLabel	คีย์การตั้งค่า
 twoFactor.copyKeyAccessibilityLabel	คัดลอกคีย์การตั้งค่า
@@ -933,8 +944,14 @@ twoFactor.turnOffButton	ปิด
 twoFactor.passwordNewCodesIntro	ป้อนรหัสผ่านของคุณเพื่อแทนที่รหัสกู้คืน รหัสเก่าจะหยุดทำงาน
 twoFactor.passwordTurnOffIntro	ป้อนรหัสผ่านของคุณเพื่อปิดการยืนยันตัวตนสองขั้นตอน
 twoFactor.passwordField	รหัสผ่าน
-twoFactor.passwordConfirmButton	ยืนยัน
+twoFactor.passwordConfirmButton	รับรหัสใหม่
 twoFactor.manageButton	จัดการ
+twoFactor.lowCodes#other	เหลือรหัสกู้คืนเพียง %lld รหัส
+twoFactor.leaveCodesTitle	ออกโดยไม่บันทึกรหัสของคุณหรือไม่
+twoFactor.leaveCodesMessage	รหัสจะไม่แสดงอีก หากไม่มีรหัส คุณจะเข้าสู่ระบบไม่ได้เมื่อแอปยืนยันตัวตนสูญหาย
+twoFactor.leaveCodesConfirm	ออก
+twoFactor.addStepTitle	เพิ่มขั้นตอนที่สอง
+twoFactor.lowCodesHint	รับรหัสใหม่ก่อนที่จะหมด
 apiTokens.navigationTitle	โทเคน API
 apiTokens.intro	โทเคน API ช่วยให้สคริปต์และเครื่องมืออื่นใช้บัญชีของคุณได้โดยไม่ต้องใช้รหัสผ่าน โทเคนทำได้เฉพาะสิ่งที่สิทธิ์การเข้าถึงอนุญาต และคุณเพิกถอนได้ทุกเมื่อ
 apiTokens.emptyTitle	ไม่มีโทเคน API
@@ -957,6 +974,7 @@ apiTokens.menuAccessibilityLabel	การดำเนินการสำห�
 apiTokens.formTitle	โทเคน API ใหม่
 apiTokens.fieldName	ชื่อ
 apiTokens.namePlaceholder	เช่น สคริปต์สำรองข้อมูล
+apiTokens.nameTooLong	ใช้ได้ไม่เกิน %lld อักขระ
 apiTokens.fieldAccess	การเข้าถึง
 apiTokens.fieldExpiry	หมดอายุ
 apiTokens.fieldLastUsed	ใช้ล่าสุด
@@ -965,6 +983,7 @@ apiTokens.fieldStatus	สถานะ
 apiTokens.expiry30	ใน 30 วัน
 apiTokens.expiry90	ใน 90 วัน
 apiTokens.expiryYear	ใน 1 ปี
+apiTokens.lengthYear	1 ปี
 apiTokens.expiryNever	ไม่เคย
 apiTokens.fieldPassword	รหัสผ่านของคุณ
 apiTokens.passwordHint	ป้อนรหัสผ่านของคุณเพื่อสร้างโทเคน
@@ -986,14 +1005,14 @@ login.errorInvalidCredentials	ชื่อผู้ใช้หรือรห�
 login.errorSessionExpired	เซสชันของคุณหมดอายุ โปรดเข้าสู่ระบบอีกครั้ง
 login.errorIncomplete	การเข้าสู่ระบบไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง
 login.errorUnreachable	ไม่สามารถติดต่อเซิร์ฟเวอร์นั้นได้ ตรวจสอบที่อยู่แล้วลองอีกครั้ง
-login.errorUnexpectedResponse	การตอบกลับจากเซิร์ฟเวอร์ที่ไม่คาดคิด
+login.errorUnexpectedResponse	นี่ไม่ใช่เซิร์ฟเวอร์ NextExplorer ตรวจสอบที่อยู่
 login.errorKeychain	ไม่สามารถบันทึกเซสชันของคุณบนอุปกรณ์เครื่องนี้ได้
 login.errorRateLimited	ลองหลายครั้งเกินไป โปรดรอสักครู่แล้วลองอีกครั้ง
 login.ssoButton	เข้าสู่ระบบด้วย SSO
 login.ssoOnlyNote	เซิร์ฟเวอร์นี้ใช้การลงชื่อเข้าใช้ครั้งเดียว คุณลงชื่อเข้าใช้ด้วยบัญชีขององค์กรในหน้าต่างที่ปลอดภัย
 login.orDivider	หรือ
 login.errorSso	การลงชื่อเข้าใช้ครั้งเดียวไม่เสร็จสมบูรณ์ โปรดลองอีกครั้ง
-login.errorNoAuthMethods	เซิร์ฟเวอร์นี้ไม่ได้เปิดใช้วิธีการเข้าสู่ระบบใดๆ
+login.errorNoAuthMethods	เซิร์ฟเวอร์นี้ไม่ได้เปิดใช้วิธีเข้าสู่ระบบใดๆ ขอให้ผู้ดูแลระบบเปิดใช้วิธีหนึ่ง
 login.errorClientCertificateRequired	เซิร์ฟเวอร์นี้ขอใบรับรองไคลเอนต์
 login.errorClientCertificateRejected	เซิร์ฟเวอร์ปฏิเสธใบรับรองไคลเอนต์นี้
 login.codeIntroAuthenticator	บัญชีนี้ขอขั้นตอนที่สอง ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ
@@ -1002,12 +1021,12 @@ login.codeUseRecovery	ใช้รหัสกู้คืนแทน
 login.codeUseAuthenticator	ใช้รหัสจากแอปยืนยันตัวตนแทน
 login.codeField	รหัส
 login.codeSubmit	ยืนยัน
-login.errorInvalidCode	รหัสนั้นไม่ถูกต้อง
+login.errorInvalidCode	รหัสไม่ถูกต้อง รอรหัสใหม่
 login.errorSecondFactorExpired	การเข้าสู่ระบบนั้นหมดอายุ ป้อนรหัสผ่านของคุณอีกครั้ง
 login.diagnosticsButton	แชร์บันทึกการเข้าสู่ระบบ
 login.diagnosticsTitle	บันทึกการเข้าสู่ระบบ
-login.diagnosticsIntro	บันทึกนี้แสดงสิ่งที่เซิร์ฟเวอร์ตอบกลับในแต่ละขั้นตอน เพื่อช่วยหาสาเหตุที่เข้าสู่ระบบไม่ได้ บันทึกนี้ไม่เคยมีรหัสผ่าน ที่อยู่ที่คุณพิมพ์ หรือชื่อผู้ใช้ของคุณ ส่งให้นักพัฒนา
-browse.nameErrorReserved	ไม่อนุญาตให้ใช้ชื่อนั้น
+login.diagnosticsIntro	บันทึกนี้แสดงสิ่งที่เซิร์ฟเวอร์ตอบในแต่ละขั้นตอน เพื่อช่วยหาสาเหตุที่เข้าสู่ระบบไม่สำเร็จ บันทึกไม่มีรหัสผ่าน ที่อยู่ที่คุณพิมพ์ หรือชื่อผู้ใช้ของคุณ ส่งให้ผู้ดูแลระบบของเซิร์ฟเวอร์หรือผู้พัฒนา
+browse.nameErrorReserved	เซิร์ฟเวอร์ใช้ชื่อนั้นอยู่ เลือกชื่ออื่น
 browse.nameErrorSeparators	ชื่อต้องไม่มี / หรือ \
 browse.searchMatchLineLabel	บรรทัด %lld
 browse.searchTooShort	พิมพ์อย่างน้อย %lld อักขระเพื่อค้นหาในโฟลเดอร์ย่อย
@@ -1017,8 +1036,11 @@ browse.searchShowMore	แสดงเพิ่มเติม
 browse.searchMatchedByName	ชื่อ
 browse.searchMatchedByContent	เนื้อหา
 browse.searchMatchedByBoth	ชื่อและเนื้อหา
-browse.searchFoundInLine	พบในบรรทัด %1$lld: “%2$@”
+browse.searchInFolder	ใน %@
+browse.searchLineSnippet	บรรทัด %1$lld: “%2$@”
 createShare.errorPasswordRequired	ป้อนรหัสผ่านหรือปิดการป้องกันด้วยรหัสผ่าน
+createShare.accessCustom	กำหนดเอง
+createShare.fieldDate	วันที่
 login.errorServer	เซิร์ฟเวอร์พบปัญหา (ข้อผิดพลาด %lld) โปรดลองอีกครั้งในภายหลัง
 filter.all	ทุกชนิด
 filter.folders	โฟลเดอร์
@@ -1093,6 +1115,7 @@ common.more	เพิ่มเติม
 openWith.print	พิมพ์
 select.slideTipTitle	เลื่อนเพื่อเลือก
 select.slideTipMessage	เลื่อนนิ้วไปด้านข้างผ่านรายการเพื่อเลือกหลายรายการพร้อมกัน
+select.selectItems	เลือกรายการ
 settings.rowAppearance	รูปลักษณ์
 appearance.system	ระบบ
 appearance.light	สว่าง
@@ -1141,6 +1164,9 @@ uploads.notifyDone	อัปโหลดเสร็จสิ้น
 uploads.notifyBody#other	อัปโหลดแล้ว %lld ไฟล์
 uploads.summary	อัปโหลดแล้ว %1$lld จาก %2$lld
 uploads.uploadMore	อัปโหลดไฟล์เพิ่ม
+uploads.reviewReady	พร้อมแล้ว %1$lld จาก %2$lld
+uploads.uploadedTo	อัปโหลดไปยัง %@ แล้ว
+uploads.reviewNothing	ไม่มีสิ่งใดให้อัปโหลด
 downloadQueue.notifyDone	ดาวน์โหลดเสร็จสิ้น
 fileInfo.rowSoftware	ซอฟต์แวร์
 fileInfo.sectionVersions	เวอร์ชัน
@@ -1159,7 +1185,6 @@ fileInfo.versionActions	การดำเนินการของเวอ�
 fileInfo.versionViewText	ดูข้อความ
 fileInfo.versionTextTruncated	กำลังแสดงส่วนแรกของเวอร์ชันนี้
 fileInfo.versionReplaced	แทนที่ %@ แล้ว
-fileInfo.versionDownload	ดาวน์โหลด
 fileInfo.versionSaveCopy	บันทึกเป็นสำเนา
 fileInfo.versionRename	เปลี่ยนชื่อ
 fileInfo.renameTitle	เปลี่ยนชื่อเวอร์ชัน
@@ -1167,7 +1192,6 @@ fileInfo.renamePlaceholder	ชื่อเวอร์ชัน
 fileInfo.versionPin	เก็บเวอร์ชันนี้ไว้
 fileInfo.versionUnpin	เลิกเก็บเวอร์ชันนี้
 fileInfo.versionKept	เก็บไว้แล้ว
-fileInfo.versionDelete	ลบ
 fileInfo.versionRestored	กู้คืนเวอร์ชันก่อนหน้าของ %@ แล้ว
 fileInfo.versionReplace	แทนที่ไฟล์อื่น
 fileInfo.replaceTitle	แทนที่ไฟล์นี้หรือไม่
@@ -1238,12 +1262,11 @@ settings.clientCertificateNone	ไม่มี
 login.clientCertificateAdded	เพิ่มใบรับรองแล้ว
 login.usingClientCertificate	กำลังใช้ใบรับรองไคลเอนต์ %@
 login.changeClientCertificate	เปลี่ยน
-login.ssoClientCertificateNote	การลงชื่อเข้าใช้ครั้งเดียวเปิดใน Safari ซึ่งใช้ใบรับรองไคลเอนต์ของแอปนี้ไม่ได้ เข้าสู่ระบบด้วยรหัสผ่านของคุณ หรือติดตั้งใบรับรองบนอุปกรณ์เครื่องนี้เพื่อใช้การลงชื่อเข้าใช้ครั้งเดียว
+login.ssoClientCertificateNote	การลงชื่อเข้าใช้ครั้งเดียวจะเปิด Safari หากต้องการใช้ ให้ติดตั้งใบรับรองในการตั้งค่าของอุปกรณ์นี้ด้วย
 settings.clientCertificateExpired	หมดอายุแล้ว
 settings.clientCertificateExpiresSoon	ใกล้หมดอายุ
 clientCertificate.expiringSoonWarning	ใบรับรองนี้จะหมดอายุเมื่อ %@ ขอใบรับรองใหม่ก่อนถึงวันนั้น
 shareUpload.title	อัปโหลดไปยัง NextExplorer
-shareUpload.itemCount	ไฟล์ที่จะอัปโหลด: %lld
 shareUpload.accountLabel	บัญชี
 shareUpload.folderLabel	โฟลเดอร์
 shareUpload.folderChoose	เลือกโฟลเดอร์
@@ -1258,17 +1281,16 @@ shareUpload.notificationDoneTitle	อัปโหลดเสร็จสิ้�
 shareUpload.notificationFailedTitle	บางไฟล์ไม่ได้อัปโหลด
 shareUpload.notificationDoneBody#other	อัปโหลด %lld ไฟล์ไปที่ “%@” แล้ว
 shareUpload.notificationAllFailedTitle	อัปโหลดไม่สำเร็จ
-shareUpload.failureUnauthorized#other	ไม่ได้อัปโหลด %lld ไฟล์ เข้าสู่ระบบอีกครั้งแล้วลองใหม่
+shareUpload.failureUnauthorized#other	ไม่ได้อัปโหลด %lld ไฟล์ เข้าสู่ระบบแล้วลองอีกครั้ง
 shareUpload.failureForbidden#other	ไม่ได้อัปโหลด %lld ไฟล์ คุณไม่มีสิทธิ์เพิ่มไฟล์ลงในโฟลเดอร์นั้น
 shareUpload.failureServerFull#other	ไม่ได้อัปโหลด %lld ไฟล์ พื้นที่จัดเก็บของเซิร์ฟเวอร์เต็ม
-shareUpload.failureNetwork#other	ไม่ได้อัปโหลด %lld ไฟล์ การเชื่อมต่อล้มเหลว ลองอีกครั้งเมื่อกลับมาออนไลน์
+shareUpload.failureNetwork#other	ไม่ได้อัปโหลด %lld ไฟล์ การเชื่อมต่อล้มเหลว ลองอีกครั้งเมื่อคุณกลับมาออนไลน์
 shareUpload.failureOther#other	ไม่สามารถอัปโหลด %lld ไฟล์ได้
-shareUpload.notificationRetry	ลองอีกครั้ง
 shareUpload.notificationHiddenPreview	เปิด NextExplorer เพื่อดูผลการอัปโหลดของคุณ
-shareUpload.retryFailedTitle	ไม่สามารถลองอีกครั้งได้
+shareUpload.retryFailedTitle	ลองอีกครั้งไม่ได้
 shareUpload.retryFailedBody	เปิด NextExplorer แล้วแชร์ไฟล์อีกครั้ง
 shareUpload.insufficientSpace	พื้นที่ว่างบนอุปกรณ์เครื่องนี้ไม่เพียงพอสำหรับเตรียมไฟล์เหล่านี้เพื่ออัปโหลด
-settings.uploadDefaultsRow	ไฟล์ที่แชร์
+settings.uploadDefaultsRow	การแชร์ไปยัง NextExplorer
 settings.uploadDefaultsFolder	โฟลเดอร์เริ่มต้น
 settings.uploadDefaultsFolderNone	ถามทุกครั้ง
 settings.uploadDefaultsWithoutAsking	อัปโหลดโดยไม่ถาม
@@ -1284,9 +1306,7 @@ shareUpload.certificateRequired	เซิร์ฟเวอร์นี้ต้
 shareUpload.certificateRejected	เซิร์ฟเวอร์ปฏิเสธใบรับรองไคลเอนต์ของคุณ เปิด NextExplorer แล้วแทนที่ในการตั้งค่า จากนั้นแชร์อีกครั้ง
 shareUpload.defaultFolderUnavailable	โฟลเดอร์เริ่มต้นของคุณไม่พร้อมใช้งานอีกต่อไป เลือกโฟลเดอร์อื่น
 shareUpload.failedItemsHeader	ไม่สามารถเตรียมไฟล์เหล่านี้ได้:
-shareUpload.readyCount	พร้อมอัปโหลด: %lld
 shareUpload.uploadReady	อัปโหลดไฟล์ที่พร้อม
-shareUpload.retryFailed	ลองไฟล์ที่ไม่สำเร็จอีกครั้ง
 shareUpload.fallbackItemName	ไฟล์ %lld
 shareUpload.causeCannotRead	ไม่สามารถอ่านได้
 shareUpload.causeNotEnoughSpace	พื้นที่ว่างบนอุปกรณ์เครื่องนี้ไม่เพียงพอ
@@ -1296,17 +1316,17 @@ shareUpload.accountHint	เลือกบัญชีที่จะรับ�
 error.timedOut	เซิร์ฟเวอร์ตอบกลับช้าเกินไป การดำเนินการอาจยังสำเร็จได้
 error.changedOnServer	ไฟล์นี้ถูกเปลี่ยนแปลงบนเซิร์ฟเวอร์หลังจากที่คุณเปิด
 textPreview.conflictTitle	“%@” เปลี่ยนแปลงบนเซิร์ฟเวอร์
-textPreview.conflictMessage	เขียนทับด้วยเวอร์ชันของคุณ หรือโหลดไฟล์ใหม่และทิ้งการแก้ไขของคุณ เวอร์ชันที่ถูกแทนที่จะยังอยู่ในประวัติเวอร์ชันของไฟล์
-textPreview.conflictOverwrite	เขียนทับ
-textPreview.conflictReload	โหลดใหม่
+textPreview.conflictMessage	เก็บเวอร์ชันของคุณไว้ หรือโหลดไฟล์ใหม่แล้วทิ้งการแก้ไขของคุณ เวอร์ชันที่ถูกแทนที่จะยังอยู่ในประวัติเวอร์ชัน
+textPreview.conflictOverwrite	เก็บเวอร์ชันของฉัน
+textPreview.conflictReload	ทิ้งการแก้ไขของฉันแล้วโหลดใหม่
 offline.waitingForNetwork	จะดาวน์โหลดเมื่อคุณกลับมาออนไลน์
-browse.bulkFavoriteFailed	ไม่สำเร็จ %1$lld จาก %2$lld
+browse.bulkFavoriteFailed	อัปเดตรายการโปรดไม่ได้ %1$lld จาก %2$lld
 shareUpload.livePhotoNote	Live Photos จะอัปโหลดพร้อมวิดีโอการเคลื่อนไหว
-shareUpload.retrySignInBody	เข้าสู่ระบบ NextExplorer แล้วแตะ “ลองอีกครั้ง” อีกครั้ง
+shareUpload.retrySignInBody	เข้าสู่ระบบ NextExplorer แล้วแตะลองอีกครั้ง
 shareUpload.causeFolder	ไม่สามารถแชร์โฟลเดอร์ได้ แชร์ไฟล์ข้างในแทน
 shareUpload.notificationMoreNames	อีก %lld
 versionedFiles.deleteFailed	ไม่สามารถลบบางเวอร์ชันได้ ตรวจสอบแล้วลองอีกครั้ง
-serverSettings.featureOffTitle	ไม่ได้เปิดใช้ฟีเจอร์นี้
+serverSettings.featureOffTitle	คุณสมบัตินี้ปิดอยู่
 serverSettings.featureOffKept	สิ่งที่คุณกำหนดค่าที่นี่จะถูกบันทึกและมีผลทันทีเมื่อเปิดใช้
 serverSettings.featureOffUseSwitch	เปิดด้วยสวิตช์ด้านบน
 serverSettings.featureOffHowTo	หากต้องการเปิด ให้ตั้งค่า %@ แล้วรีสตาร์ตคอนเทนเนอร์
@@ -1314,7 +1334,7 @@ trashSettings.environmentNote	ค่าเริ่มต้นมาจาก T
 trashSettings.versionsEnvironmentNote	ค่าเริ่มต้นมาจาก VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE และ VERSIONS_SESSION_CHECKPOINT_MINUTES
 trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	รีเฟรช
-browse.actionAvailableOffline	ใช้งานแบบออฟไลน์ได้
+browse.actionAvailableOffline	ทำให้ใช้งานแบบออฟไลน์ได้
 browse.actionKeepOffline	เก็บไว้ใช้ออฟไลน์
 browse.actionSaveToDevice	บันทึกลงอุปกรณ์
 previewToolbar.saveToDevice	บันทึกลงอุปกรณ์
@@ -1332,9 +1352,12 @@ search.inOtherFolders	ในโฟลเดอร์อื่น
 search.volumes	วอลุ่ม
 search.nothingInThisFolder	ไม่มีรายการที่ชื่อหรือมี “%@” ในโฟลเดอร์นี้
 search.showAllEverywhere	แสดงผลลัพธ์ทั้งหมดจากทุกที่
-offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “ใช้งานแบบออฟไลน์ได้” ที่ไฟล์หรือโฟลเดอร์
-offline.removeItemTitle	นำ “%@” ออกจากที่ใช้งานแบบออฟไลน์ได้ใช่ไหม
-offline.removeItemsTitle	นำ %lld รายการออกจากที่ใช้งานแบบออฟไลน์ได้ใช่ไหม
+search.fromAllFolders	ผลลัพธ์จากทุกโฟลเดอร์
+search.onlyFolder	เฉพาะ %@
+search.typeOneMoreLetter	พิมพ์อีกหนึ่งตัวอักษร
+offline.tabEmpty	ยังไม่มีสิ่งใดใช้งานแบบออฟไลน์ได้ เลือก “ทำให้ใช้งานแบบออฟไลน์ได้” ที่ไฟล์หรือโฟลเดอร์
+offline.removeItemTitle	นำ “%@” ออกจากอุปกรณ์นี้ใช่ไหม
+offline.removeItemsTitle	นำ %lld รายการออกจากอุปกรณ์นี้ใช่ไหม
 offline.removeItemMessage	การดำเนินการนี้จะลบไฟล์ที่บันทึกไว้สำหรับใช้แบบออฟไลน์บนอุปกรณ์เครื่องนี้ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
 offline.shareNotKept	ไฟล์เหล่านี้ยังไม่อยู่ในอุปกรณ์นี้
 browse.actionRemoveFromOffline	นำออกจากออฟไลน์
@@ -1344,7 +1367,13 @@ offline.rowUpdateFailed	อัปเดตไม่สำเร็จ
 pdfPreview.pageIndicator	%1$lld จาก %2$lld
 previewToolbar.savePhoto	บันทึกรูปภาพ
 previewToolbar.saveVideo	บันทึกวิดีโอ
-offline.removeEmptiesFolderMessage	จะไม่มีรายการอื่นใน “%@” เหลืออยู่บนอุปกรณ์เครื่องนี้ ระบบจึงนำโฟลเดอร์ออกจากที่ใช้งานแบบออฟไลน์ได้ด้วย ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
+previewToolbar.shareFailed	แชร์ไฟล์นี้ไม่ได้
+offline.removeEmptiesFolderMessage	ไม่มีสิ่งอื่นใน “%@” เหลืออยู่บนอุปกรณ์นี้ โฟลเดอร์จึงถูกนำออกจากออฟไลน์ด้วย ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
+offline.renameOnServerHint	การดำเนินการนี้จะเปลี่ยนชื่อไฟล์บนเซิร์ฟเวอร์ด้วย
+offline.keepOffline	เก็บไว้แบบออฟไลน์
+offline.removeItemsMessage	สำเนาบนอุปกรณ์นี้จะถูกลบ ไฟล์ของคุณบนเซิร์ฟเวอร์ไม่ได้รับผลกระทบ
+offline.added	เพิ่มเมื่อ %@
+offline.chooseFiles	เลือกไฟล์
 shareUpload.nameLabel	ชื่อไฟล์
 shareUpload.namesLabel	ชื่อไฟล์
 shareUpload.nameHint	ชื่อที่ใช้อัปโหลดไฟล์ นามสกุลไฟล์ยังคงเหมือนเดิม
@@ -1355,27 +1384,29 @@ trash.title	ถังขยะ
 trash.searchPrompt	ค้นหาในถังขยะ
 trash.moveToTrash	ย้ายไปที่ถังขยะ
 trash.deletePermanently	ลบถาวร
-trash.deleteMessage#other	ถังขยะเก็บรายการที่ลบไว้ %lld วันเพื่อให้กู้คืนได้
+trash.deleteMessage#other	ถังขยะเก็บรายการที่ลบไว้สูงสุด %lld วันเพื่อให้กู้คืนได้
 trash.deleteMessageGeneric	กู้คืนรายการที่ลบได้จากถังขยะ
 trash.deleteSomePermanent#other	มี %lld รายการที่ไปถังขยะไม่ได้และจะถูกลบถาวร
 trash.reasonDisabled	ถังขยะปิดอยู่
-trash.reasonOtherDevice	อยู่บนดิสก์คนละตัวกับถังขยะของวอลุ่ม
+trash.reasonOtherDevice	รายการอยู่คนละดิสก์กับถังขยะ
 trash.reasonTooLarge	มีขนาดใหญ่กว่าถังขยะทั้งหมดของวอลุ่ม
-trash.reasonZoneRoot	ย้ายทั้งวอลุ่มไปไว้ในถังขยะของตัวเองไม่ได้
-trash.reasonZoneUnwritable	เขียนลงถังขยะของวอลุ่มไม่ได้
-trash.reasonNoZone	ไม่ได้อยู่ในที่ที่มีถังขยะ
-trash.reasonUnknown	เซิร์ฟเวอร์ไม่ได้ระบุเหตุผล
+trash.reasonZoneRoot	ไม่สามารถย้ายทั้งวอลุ่มไปยังถังขยะของตัวเองได้
+trash.reasonZoneUnwritable	เขียนลงในถังขยะของวอลุ่มไม่ได้
+trash.reasonNoZone	รายการไม่ได้อยู่ในตำแหน่งที่มีถังขยะ
+trash.reasonUnknown	เซิร์ฟเวอร์ไม่ได้แจ้งสาเหตุ
 trash.deleteLinkedShares#other	เนื้อหานี้มีลิงก์แชร์ %lld ลิงก์ ลิงก์จะใช้ไม่ได้ขณะเนื้อหาอยู่ในถังขยะ และนำกลับมาได้เมื่อกู้คืน
-trash.keptTitle	ย้ายไปที่ถังขยะไม่ได้
+trash.keptTitle	ย้ายไปยังถังขยะไม่ได้
 trash.keptTooLarge	“%1$@” มีขนาด %2$@ เกิน %3$@ ที่ถังขยะของวอลุ่มรองรับได้
-trash.keptReason	“%1$@”: %2$@
+trash.keptReason	“%1$@” ยังอยู่ในโฟลเดอร์เดิม %2$@
 trash.movedToTrash#other	ย้าย %lld รายการไปที่ถังขยะแล้ว
-trash.replaceKept	“%@” ไปถังขยะไม่ได้ จึงไม่ได้แทนที่สิ่งใด
-trash.subtitle#other	รายการจะถูกลบถาวรหลังจากลบไปแล้ว %lld วัน
+trash.replaceKept	ไม่มีการแทนที่สิ่งใด เพราะย้าย “%@” ไปยังถังขยะไม่ได้
+trash.subtitle#other	รายการจะอยู่ได้สูงสุด %lld วันหลังจากคุณลบ หรือน้อยกว่านั้นหากพื้นที่ถังขยะเต็ม
 trash.emptyState	ถังขยะว่างเปล่า
 trash.disabledNotice	ถังขยะปิดอยู่: การลบจะลบรายการถาวร สิ่งที่ยังอยู่ที่นี่กู้คืนได้
 trash.unavailable	ใช้วอลุ่มไม่ได้
 trash.removedToday	ลบวันนี้
+trash.timeLeft	เหลือ %@
+trash.lastDay	วันสุดท้าย
 trash.removedIn#other	ลบในอีก %lld วัน
 trash.locationPersonal	โฟลเดอร์ส่วนตัว
 trash.locationUnknown	ไม่ทราบตำแหน่ง
@@ -1383,6 +1414,7 @@ trash.deletedByYou	คุณ
 trash.deletedByShareLink	ลิงก์แชร์
 trash.deletedByUnknown	ไม่ทราบ
 trash.deletedBy	ลบโดย %@
+trash.deletedThroughShareLink	ลบผ่านลิงก์แชร์
 trash.restore	กู้คืน
 trash.restoreTo	กู้คืนไปที่
 trash.restoreToTitle	กู้คืนไปที่
@@ -1390,11 +1422,11 @@ trash.restoreHere	กู้คืนที่นี่
 trash.restoreFolder	กู้คืนทั้งโฟลเดอร์
 trash.openLocation	เปิดตำแหน่งเดิม
 trash.emptyTrash	ล้างถังขยะ
-trash.forget	ลืม
+trash.confirmDeleteNamed	“%@” จะถูกลบอย่างถาวร ไม่สามารถเลิกทำได้
+trash.confirmDeleteUnavailable	โวลุ่มของ “%@” ไม่พร้อมใช้งาน รายการจะออกจากถังขยะ แต่ไฟล์ยังอยู่ในโวลุ่มนั้นและจะปรากฏที่นี่อีกครั้งหากโวลุ่มกลับมา
 trash.confirmDeleteTitle	ลบถาวรหรือไม่
 trash.confirmDeleteMessage#other	%lld รายการจะถูกลบถาวร ไม่สามารถเลิกทำได้
 trash.confirmEmptyTitle	ล้างถังขยะหรือไม่
-trash.confirmEmptyMessage	ทุกอย่างในถังขยะจะถูกลบถาวร ไม่สามารถเลิกทำได้
 trash.restored#other	กู้คืน %lld รายการแล้ว
 trash.renamed	กู้คืน “%1$@” เป็น “%2$@” เพราะชื่อเดิมถูกใช้แล้ว
 trash.notRestored#other	กู้คืน %lld รายการไม่ได้
@@ -1404,7 +1436,7 @@ trash.emptied#other	ล้างถังขยะแล้ว: ลบ %lld ร�
 trash.leftBehind#other	ลบ %lld รายการไม่ได้และยังอยู่ที่เดิม
 trash.failureForbidden	คุณไม่มีสิทธิ์เขียนในที่เดิมอีกต่อไป
 trash.failureBlocked	ตอนนี้มีสิ่งอื่นอยู่ในตำแหน่งโฟลเดอร์เดิม
-trash.failureUnavailable	ใช้วอลุ่มของรายการนี้ไม่ได้
+trash.failureUnavailable	วอลุ่มของรายการนี้ไม่พร้อมใช้งาน
 trash.failureBusy	กำลังดำเนินการอยู่แล้ว
 trash.failureLost	เนื้อหาหายไปแล้ว
 trash.failureNotFound	ไม่อยู่ในถังขยะแล้ว
@@ -1412,12 +1444,12 @@ trash.failureDestinationForbidden	คุณสร้างรายการใ�
 trash.failureInvalidDestination	โฟลเดอร์นั้นรับรายการนี้ไม่ได้
 trash.failureCancelled	การกู้คืนหยุดก่อนถึงรายการนี้
 trash.failureUnknown	ดำเนินการกับรายการนี้ไม่ได้
-trash.sharesBadge	แชร์แล้ว
-trash.sharesChooseTitle	จะทำอย่างไรกับลิงก์แชร์
+trash.sharesBadge	เคยมีลิงก์แชร์
+trash.sharesChooseTitle	กู้คืนลิงก์แชร์ด้วยหรือไม่
 trash.sharesChooseMessage#other	มีลิงก์แชร์ %lld ลิงก์ของสิ่งที่คุณกำลังกู้คืน ลิงก์ใช้ไม่ได้ตั้งแต่ถูกลบ
 trash.sharesChooseElsewhere	หากนำกลับมา ลิงก์จะชี้ไปที่ตำแหน่งใหม่
-trash.sharesKeep	กู้คืนลิงก์แชร์
-trash.sharesDrop	ลบลิงก์แชร์
+trash.sharesKeep	กู้คืนพร้อมลิงก์
+trash.sharesDrop	ลบลิงก์
 trash.sharesRestored#other	นำลิงก์แชร์กลับมา %lld ลิงก์
 trash.sharesDropped#other	ลบลิงก์แชร์ %lld ลิงก์
 trash.loadFailed	โหลดถังขยะไม่ได้
@@ -1428,6 +1460,24 @@ trash.columnOriginalLocation	ตำแหน่งเดิม
 trash.columnDeletedBy	ลบโดย
 trash.columnDeletedOn	วันที่ลบ
 trash.columnRemoved	ลบถาวร
+trash.stayedUnavailable#other	%lld รายการยังอยู่: วอลุ่มของรายการไม่พร้อมใช้งาน
+trash.confirmDeleteSomeUnavailable#other	%lld รายการในนั้นอยู่บนวอลุ่มที่ไม่พร้อมใช้งาน ไฟล์จึงยังอยู่ที่นั่น
+trash.moveManyTitle#other	ย้าย %lld รายการไปยังถังขยะหรือไม่
+trash.confirmEmptyCount#other	%lld รายการจะถูกลบถาวร
+trash.moveOneTitle	ย้าย “%@” ไปยังถังขยะหรือไม่
+trash.keptPermanentWarning	การลบถาวรไม่สามารถย้อนกลับได้
+trash.openFailedNamed	เปิด “%@” ไม่ได้
+trash.notDeletedNamed	ลบ “%@” ไม่ได้
+trash.notRestoredNamed	กู้คืน “%@” ไม่ได้
+trash.emptyFile	ไฟล์นี้ว่างเปล่า
+trash.inTrash	อยู่ในถังขยะ
+trash.inTrashFor	อยู่ในถังขยะ เหลือ %@
+trash.staysFor	เก็บไว้นาน
+trash.restoreToFolder	กู้คืนไปยังโฟลเดอร์
+trash.unavailableNote	วอลุ่มของรายการนี้ไม่พร้อมใช้งาน จึงกู้คืนตอนนี้ไม่ได้
+trash.offTitle	ถังขยะปิดอยู่
+trash.offBody	เมื่อลบ รายการจะถูกนำออกทันที
+trash.deletedOnDate	ลบเมื่อ %@
 emptyState.dropHintFiles	คุณยังลากไฟล์มาที่นี่จากแอปไฟล์หรือรูปภาพได้
 emptyState.dropHintFinder	คุณยังลากไฟล์มาที่นี่จาก Finder ได้
 login.stepServer	เซิร์ฟเวอร์
@@ -1449,11 +1499,13 @@ apiTokens.badgeActive	ใช้งานอยู่
 common.decrease	ลด
 common.increase	เพิ่ม
 common.moreInfo	ข้อมูลเพิ่มเติม
-common.retryFailed	ลองรายการที่ล้มเหลวอีกครั้ง
+common.retryFailed	ลองไฟล์ที่ไม่สำเร็จอีกครั้ง
 common.filters	ตัวกรอง
 common.clearFinished	ล้างรายการที่เสร็จแล้ว
 versionedFiles.pathHeader	เส้นทาง
 versionedFiles.versionsHeader	เวอร์ชัน
+versionedFiles.versionCount#other	%lld เวอร์ชัน
+versionedFiles.confirmDeleteCount#other	ลบ %lld เวอร์ชันหรือไม่
 fileInfo.sectionSelected	ที่เลือก
 fileInfo.selectionFootnote	การแชร์ เวอร์ชัน และสิทธิ์จะแสดงเมื่อเลือกรายการเดียว
 fileInfo.moreSelected	อีก %lld
@@ -1472,12 +1524,13 @@ lock.signIn	ลงชื่อเข้าใช้
 lock.otherAccount	นี่เป็นบัญชีอื่น ลงชื่อเข้าใช้เป็น %@ เพื่อปลดล็อก หรือออกจากระบบ
 lock.status	ล็อกอยู่
 lock.selectOrAddAccount	เลือกหรือเพิ่มบัญชี
+lock.errorUnreachable	ติดต่อ %@ ไม่ได้ ตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง
 lockedSettings.note	%@ ถูกล็อกอยู่ การตั้งค่าบัญชีและเซิร์ฟเวอร์จะกลับมาหลังจากคุณลงชื่อเข้าใช้อีกครั้ง
 lockedSettings.showLockScreen	แสดงหน้าจอล็อก
 lockedSettings.accountFooter	บัญชีนี้ถูกล็อกและเซสชันสิ้นสุดแล้ว ลงชื่อเข้าใช้อีกครั้งจากหน้าจอล็อกเพื่อดูการตั้งค่าของบัญชีและของเซิร์ฟเวอร์
-requireSignIn.footer	เมื่อคุณออกจากแอป บัญชีนี้จะถูกล็อกและเซสชันจะสิ้นสุด การปลดล็อกต้องลงชื่อเข้าใช้ใหม่ พร้อมกุญแจความปลอดภัยหากการลงชื่อเข้าใช้ของคุณต้องการ
-requireSignIn.sectionLock	ล็อก
-requireSignIn.appStart	เมื่อเปิดแอป
+requireSignIn.footer	บัญชีที่ล็อกต้องเข้าสู่ระบบใหม่ พร้อมกุญแจความปลอดภัยหากการเข้าสู่ระบบขอให้ใช้
+requireSignIn.sectionLock	ล็อกหลังออกจากแอป
+requireSignIn.appStart	เฉพาะเมื่อแอปเริ่มใหม่
 requireSignIn.immediately	ทันที
 requireSignIn.thirtySeconds	หลังจาก 30 วินาที
 requireSignIn.oneMinute	หลังจาก 1 นาที
@@ -1491,6 +1544,9 @@ shareUpload.failureTooLarge#other	อัปโหลดไม่สำเร็�
 shareUpload.startedDeferred	บันทึกไว้สำหรับ NextExplorer แล้ว เปิดแอปเพื่ออัปโหลดไฟล์ขนาดใหญ่ของคุณ
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.accountSummary	%1$@ · %2$@
+shareUpload.readyCount	ไฟล์พร้อมแล้ว %1$lld จาก %2$lld
+shareUpload.unreachable	ติดต่อ %@ ไม่ได้ การอัปโหลดจะเริ่มเมื่อเซิร์ฟเวอร์ตอบกลับ
+shareUpload.startedTitle	เริ่มอัปโหลดแล้ว
 requireSignIn.navigationTitle	กำหนดให้ลงชื่อเข้าใช้
 requireSignIn.toggle	กำหนดให้ลงชื่อเข้าใช้
 
@@ -1505,7 +1561,7 @@ emptyGuide.sharedTitle	แชร์ด้วยลิงก์
 emptyGuide.sharedTitleCard	ยังไม่ได้แชร์อะไร
 emptyGuide.sharedBody	คลิกขวาที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
 emptyGuide.sharedBodyTouch	แตะค้างที่ไฟล์หรือโฟลเดอร์ในเรียกดูแล้วเลือก “%@”\nลิงก์จะแสดงที่นี่ พร้อมผู้ที่เปิดได้และถึงเมื่อใด
-emptyGuide.sharedBodyCard	ลิงก์ที่คุณสร้างใน เรียกดู จะแสดงที่นี่ พร้อมผู้ที่เปิดได้
+emptyGuide.sharedBodyCard	แตะไฟล์หรือโฟลเดอร์ในเรียกดูค้างไว้ แล้วเลือกสร้างลิงก์แชร์
 emptyGuide.sharedWithMeTitle	ยังไม่มีใครแชร์อะไรกับคุณ
 emptyGuide.offlineTitle	เก็บไฟล์ไว้ใน Mac เครื่องนี้
 emptyGuide.offlineTitleDevice	เก็บไฟล์ไว้ในอุปกรณ์นี้
@@ -1527,11 +1583,11 @@ emptyGuide.trashTitle	ถังขยะว่างเปล่า
 emptyGuide.trashRestore	การกู้คืนจะนำรายการกลับไปที่เดิม หรือไปยังโฟลเดอร์ใดก็ได้ที่คุณเลือก
 emptyGuide.trashShareLinks	ลิงก์แชร์จะหยุดทำงานขณะที่ไฟล์อยู่ที่นี่\nการกู้คืนสามารถนำกลับมาได้
 emptyGuide.browseDropTitle	วางไฟล์ที่นี่เพื่ออัปโหลด
-emptyGuide.browseRootUnassignedTitle	ยังไม่ได้กำหนดวอลุ่ม
+emptyGuide.browseRootUnassignedTitle	ยังไม่มีวอลุ่ม
 emptyGuide.browseRootUnassignedBody	ผู้ดูแลระบบเป็นผู้กำหนดวอลุ่มให้คุณ\nลิงก์ที่ผู้อื่นแชร์กับคุณอยู่ในที่แชร์
 emptyGuide.goToShared	ไปที่ที่แชร์
 emptyGuide.browseRootNoVolumesTitle	เซิร์ฟเวอร์ไม่มีวอลุ่ม
-emptyGuide.browseRootVolumeFolders	แต่ละโฟลเดอร์ในไดเรกทอรีวอลุ่มของเซิร์ฟเวอร์จะแสดงที่นี่เป็นวอลุ่ม
+emptyGuide.browseRootVolumeFolders	แต่ละโฟลเดอร์ในโฟลเดอร์วอลุ่มของเซิร์ฟเวอร์จะแสดงที่นี่เป็นวอลุ่ม
 emptyGuide.browseRootAddFolder	เพิ่มโฟลเดอร์ที่ตำแหน่งนั้นบนเซิร์ฟเวอร์ แล้วเลือกรีเฟรช
 common.minimize	ย่อ
 emptyGuide.folderMissingTitle	ไม่มีโฟลเดอร์นี้ที่นี่
@@ -1553,8 +1609,8 @@ browse.launchFolderSet	%@ จะเปิดเมื่อเริ่มแอ
 browse.launchFolderMissing	ไม่พบ %@ แล้ว จึงเปิดโฟลเดอร์ที่ใกล้ที่สุดด้านบนแทน
 settings.rowOpensAtLaunch	เปิดเมื่อเริ่มแอป
 settings.launchFolderTopLevel	ระดับบนสุด
-settings.launchFolderClear	ล้าง
-settings.launchFolderFooter	กดค้างที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะโฟลเดอร์ด้านบนเพื่อเปลี่ยน สำหรับ %@ บนเซิร์ฟเวอร์นี้เท่านั้น
+settings.launchFolderClear	นำโฟลเดอร์เริ่มต้นออก
+settings.launchFolderFooter	แตะโฟลเดอร์ใดก็ได้ค้างไว้ เลือกเพิ่มเติม แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะโฟลเดอร์ด้านบน สำหรับ %@ บนเซิร์ฟเวอร์นี้เท่านั้น
 settings.launchFolderFooterMac	คลิกขวาที่โฟลเดอร์แล้วเลือกเปิดเมื่อเริ่มแอป หรือคลิกเลือก เพื่อเปลี่ยน
 settings.launchFolderFooterTouch	แตะโฟลเดอร์ค้างไว้แล้วเลือกเปิดเมื่อเริ่มแอป หรือแตะเลือก เพื่อเปลี่ยน
 settings.launchFolderAccount	สำหรับ %@ บนเซิร์ฟเวอร์นี้
@@ -1565,6 +1621,8 @@ media.skipForward	ข้ามไป 10 วินาที
 officeEditor.saving	กำลังบันทึก…
 officeEditor.saved	บันทึกการเปลี่ยนแปลงทั้งหมดแล้ว
 officeEditor.viewOnly	ดูอย่างเดียว
+officeEditor.openFailedTitle	เปิดตัวแก้ไขไม่ได้
+officeEditor.offlineCopy	แก้ไขขณะออฟไลน์ไม่ได้ กำลังแสดงสำเนาที่บันทึกไว้
 browse.actionPreview	แสดงตัวอย่าง
 browse.actionRefreshSize	รีเฟรชขนาด
 browse.newFilePlaceholder	notes.txt
@@ -1576,6 +1634,7 @@ browse.searchInspectorTip	เลือกผลลัพธ์เพื่อด
 fileInfo.rowMatched	ตรงกับ
 fileInfo.rowLine	บรรทัด
 fileInfo.quickShowInFolder	แสดงในโฟลเดอร์
+fileInfo.versionDeleteFailed	ลบเวอร์ชัน “%@” ไม่ได้
 emptyGuide.listFailedTitle	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์
 emptyGuide.listFailedChecks	ตรวจสอบสิ่งเหล่านี้ แล้วลองอีกครั้ง:
 emptyGuide.listFailedNetwork	Wi-Fi หรือเครือข่ายอื่นเปิดอยู่
@@ -1586,9 +1645,9 @@ emptyGuide.openOffline	เปิดออฟไลน์
 emptyGuide.listFailedOfflineTitle	คุณออฟไลน์อยู่
 emptyGuide.listFailedServerBody	เซิร์ฟเวอร์อาจไม่ว่างหรือกำลังรีสตาร์ต การลองอีกครั้งมักจะได้ผล
 emptyGuide.listFailedNoAccessTitle	คุณไม่มีสิทธิ์เข้าถึง
-emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
+emptyGuide.listFailedNoAccessBody	ขอให้ผู้ดูแลระบบของเซิร์ฟเวอร์ให้สิทธิ์เข้าถึงแก่บัญชีของคุณ
 emptyGuide.listFailedOtherTitle	ไม่สามารถโหลดรายการนี้
-emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้นอีก รายละเอียดด้านล่างจะช่วยผู้ดูแลเซิร์ฟเวอร์ได้
+emptyGuide.listFailedOtherBody	ลองอีกครั้งในอีกสักครู่ หากยังเกิดขึ้น รายละเอียดด้านล่างจะช่วยผู้ดูแลระบบของเซิร์ฟเวอร์ได้
 emptyGuide.listFailedOtherBodyShort	ลองอีกครั้งในอีกสักครู่
 emptyGuide.showDetails	แสดงรายละเอียด
 emptyGuide.hideDetails	ซ่อนรายละเอียด
@@ -1600,6 +1659,9 @@ emptyGuide.status500	ข้อผิดพลาดภายในเซิร�
 emptyGuide.status502	เกตเวย์ไม่ถูกต้อง
 emptyGuide.status503	บริการไม่พร้อมใช้งาน
 emptyGuide.status504	เกตเวย์หมดเวลา
+emptyGuide.listFailedOfflineBody	เชื่อมต่ออินเทอร์เน็ต หรือเปิดไฟล์ออฟไลน์ของคุณ
+emptyGuide.localNetworkBlocked	NextExplorer อาจไม่ได้รับอนุญาตให้ใช้เครือข่ายท้องถิ่น
+emptyGuide.favoritesBodyCard	แตะโฟลเดอร์ในเรียกดูค้างไว้ เลือกเพิ่มเติม แล้วเลือก %@
 macSettings.addAccountOnHeader	เพิ่มบัญชีบน
 macSettings.anotherServer	เซิร์ฟเวอร์อื่น
 macSettings.anotherServerDetail	ป้อนที่อยู่เซิร์ฟเวอร์
@@ -1607,16 +1669,22 @@ login.errorAccountAlreadyAdded	คุณลงชื่อเข้าใช้�
 common.saveFailed	บันทึกไม่ได้ ลองอีกครั้ง
 common.saveFailedTitle	บันทึกไม่ได้
 common.loadFailedTitle	โหลดไม่สำเร็จ
-common.unavailableTitle	ไม่ได้รับอนุญาต
+common.unavailableTitle	สำหรับผู้ดูแลระบบเท่านั้น
 dialog.keepFiles	เก็บไฟล์ไว้
 dialog.staySignedIn	คงการลงชื่อเข้าใช้
-error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ออกจากระบบแล้วลงชื่อเข้าใช้อีกครั้งเพื่อตรวจสอบ
-error.serverCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปนับตั้งแต่ที่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ
+error.serverCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
+error.serverCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ ตรวจสอบได้ในการตั้งค่าของ NextExplorer ในส่วนเซิร์ฟเวอร์
+error.accountsSignedOutHint	เซสชันของคุณบน %@ สิ้นสุดแล้ว
 login.errorServerCertificateNotTrusted	ใบรับรองของเซิร์ฟเวอร์นี้ไม่น่าเชื่อถือ
-login.errorServerCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปนับตั้งแต่ที่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ
+login.errorServerCertificateChanged	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไปตั้งแต่คุณเชื่อถือ หากคุณไม่ได้คาดไว้ อย่าดำเนินการต่อ
 login.trustCertificateTitle	เชื่อถือเซิร์ฟเวอร์นี้หรือไม่
 login.trustCertificateMessage	“%1$@” แสดงใบรับรองที่อุปกรณ์ของคุณตรวจสอบไม่ได้ ดำเนินการต่อเฉพาะเมื่อลายนิ้วมือนี้ตรงกับเซิร์ฟเวอร์ของคุณ:\n\n%2$@
 login.trustCertificateButton	เชื่อถือและดำเนินการต่อ
+login.sessionEndedNotice	เซสชันของคุณสิ้นสุดแล้ว ไฟล์ออฟไลน์บนอุปกรณ์นี้จึงถูกนำออก ไฟล์ของคุณบนเซิร์ฟเวอร์ปลอดภัย
+login.forgotPasswordHint	ลืมรหัสผ่านใช่ไหม ผู้ดูแลระบบของเซิร์ฟเวอร์ตั้งรหัสผ่านใหม่ให้ได้
+login.lostCodesHint	รหัสหายใช่ไหม ขอให้ผู้ดูแลระบบของเซิร์ฟเวอร์รีเซ็ตการยืนยันตัวตนสองขั้นตอน
+login.recoveryTitle	ป้อนรหัสกู้คืน
+login.diagnosticsEmpty	ยังไม่มีความพยายามเข้าสู่ระบบ
 settings.serverNeedsVersion	ต้องใช้เซิร์ฟเวอร์ %@
 settings.serverNeeds	ต้องใช้ %@
 settings.serverVersionRow	เวอร์ชันเซิร์ฟเวอร์
@@ -1628,24 +1696,40 @@ settings.serverFeatureArchives	แตกไฟล์
 settings.serverFeatureVersions	เวอร์ชันไฟล์
 settings.serverFeatureActivity	บันทึกกิจกรรม
 settings.serverFeatureFolderSizes	ขนาดโฟลเดอร์
-settings.serverOlderNote	เซิร์ฟเวอร์นี้เก่ากว่าที่แอปคาดไว้
 excludedPaths.newPath	เพิ่มเส้นทางใหม่
 common.defaultValue	ค่าเริ่มต้น: %@
 common.pair	%1$@, %2$@
+common.expanded	ขยายอยู่
+common.collapsed	ยุบอยู่
 settings.otherAccounts#other	อีก %lld บัญชี
 browse.searchEverywhereTitle	ไม่อยู่ที่นี่?
 browse.searchEverywhereSubtitle	ค้นหา “%@” ในทุกโฟลเดอร์
 transfers.title	การโอนไฟล์
+transfers.cancelAllQuestion	ยกเลิกทุกอย่างที่ยังไม่เสร็จหรือไม่
+transfers.keepGoing	ดำเนินต่อ
 transfers.downloads	ดาวน์โหลด
-transfers.retryAllFailed	ลองใหม่ทั้งหมดที่ล้มเหลว
-textPreview.saveFailedTitle	บันทึกไม่ได้
+transfers.retryAllFailed	ลองรายการที่ไม่สำเร็จทั้งหมดอีกครั้ง
 textPreview.saveFailedMessage	การเปลี่ยนแปลงของคุณยังอยู่ที่นี่
-browse.launchFolderChangeTitle	เปลี่ยนโฟลเดอร์หลักไหม
-browse.launchFolderChangeMessage	โฟลเดอร์หลักคือ %@ และจะถูกตั้งเป็น %@
-browse.launchFolderChangeConfirm	เปลี่ยนโฟลเดอร์หลัก
+textPreview.conflictMessageNoVersions	หากเก็บเวอร์ชันของคุณไว้ การเปลี่ยนแปลงบนเซิร์ฟเวอร์จะหายไป หรือทิ้งการแก้ไขของคุณแล้วโหลดไฟล์จากเซิร์ฟเวอร์
+browse.launchFolderChangeTitle	เปลี่ยนสิ่งที่เปิดเมื่อเริ่มแอปไหม
+browse.launchFolderChangeMessage	%2$@ จะเปิดเมื่อเริ่มแอปแทน %1$@
+browse.launchFolderChangeConfirm	เปลี่ยนโฟลเดอร์
 browse.launchFolderChangeKeep	เก็บอันเดิมไว้
-browse.launchFolderInfoTitle	โฟลเดอร์หลัก
-browse.launchFolderInfoMessage	โฟลเดอร์นี้จะเปิดเมื่อคุณเปิดแอป หากต้องการเปลี่ยน ให้เลือกเปิดเมื่อเริ่มต้นในเมนูเพิ่มเติมของโฟลเดอร์อื่น
+browse.launchFolderInfoTitle	เปิดเมื่อเริ่มแอป
+browse.launchFolderInfoMessage	โฟลเดอร์นี้จะเปิดเมื่อคุณเริ่มแอป หากต้องการเปลี่ยน ให้เลือกเปิดเมื่อเริ่มแอปในเมนูเพิ่มเติมของโฟลเดอร์อื่น
+browse.actionMoveToFolder	ย้ายไปยังโฟลเดอร์
+browse.destinationPickerMoveNamed	ย้าย “%@”
+browse.destinationPickerCopyNamed	คัดลอก “%@”
+browse.pasteOpenFolder	เปิดโฟลเดอร์เพื่อวาง
+browse.pasteAlreadyHere	อยู่ในโฟลเดอร์นี้แล้ว
+browse.openFolderAtLaunch	เปิดโฟลเดอร์นี้เมื่อเริ่มแอป
+browse.archivePasswordMessageNamed	ป้อนรหัสผ่านของ “%@” เพื่อแตกไฟล์
+browse.deleteChecking	กำลังตรวจสอบว่าย้ายไปยังถังขยะได้หรือไม่
+browse.deleteUnchecked	ตรวจสอบถังขยะหรือลิงก์แชร์ไม่ได้ หากเซิร์ฟเวอร์นี้มีถังขยะ สิ่งที่คุณลบจะไปอยู่ที่นั่น หากไม่มี จะย้อนกลับไม่ได้
+browse.progressMovingNamed	กำลังย้าย %@
+browse.progressCopyingNamed	กำลังคัดลอก %@
+browse.showDownloads	แสดงรายการดาวน์โหลด
+browse.openTrash	เปิดถังขยะ
 settings.toggleShowExtensionWhenRenaming	แสดงนามสกุลเมื่อเปลี่ยนชื่อ
 settings.toggleShowExtensionWhenRenamingInfo	ช่องเปลี่ยนชื่อจะซ่อนนามสกุลไฟล์ เช่น .pdf และใส่กลับให้เมื่อบันทึก เพื่อไม่ให้การเปลี่ยนชื่อทำให้ชนิดของไฟล์เปลี่ยนโดยไม่ตั้งใจ เปิดตัวเลือกนี้เพื่อดูและแก้ไขนามสกุล
 settings.toggleShowExtensionWhenRenamingHint	เมื่อปิดอยู่ การเปลี่ยนชื่อจะไม่เปลี่ยนประเภทไฟล์โดยไม่ตั้งใจ
@@ -1656,6 +1740,8 @@ settings.sectionPasting	การวาง
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	สลับบัญชีหรือไม่
 settings.switchAccountMessage	สลับไปยัง %1$@ บน %2$@ หรือไม่
+settings.serverOlderNote	อัปเดตเซิร์ฟเวอร์เป็น %@ หรือใหม่กว่าเพื่อใช้ทุกคุณสมบัติ
+settings.switchAccount	สลับบัญชี
 serverTools.unavailable	เครื่องมือเซิร์ฟเวอร์ใช้ได้เฉพาะผู้ดูแลระบบเท่านั้น
 serverTools.navigationTitle	เครื่องมือเซิร์ฟเวอร์
 serverTools.subtitle	โปรแกรมเสริมที่เซิร์ฟเวอร์ใช้สำหรับภาพย่อ การค้นหา และไฟล์บีบอัด
@@ -1667,4 +1753,13 @@ serverTools.missingFormats	เปิดไม่ได้: %@
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverCertificate.header	การเชื่อมต่อ
+serverCertificate.title	ใบรับรองเซิร์ฟเวอร์
+serverCertificate.check	ตรวจสอบ
+serverCertificate.trusted	เชื่อถือแล้ว
+serverCertificate.unreachable	ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์
+serverCertificate.notSaved	บันทึกตัวเลือกของคุณบนอุปกรณ์นี้ไม่ได้
+serverCertificate.changedTitle	ใบรับรองของเซิร์ฟเวอร์นี้เปลี่ยนไป
+serverCertificate.changedMessage	“%1$@” แสดงใบรับรองที่ต่างจากใบที่คุณเชื่อถือ อาจมีผู้ดักฟังอยู่ เชื่อถือเฉพาะเมื่อคุณทราบว่ามีการเปลี่ยนใบรับรองและลายนิ้วมือนี้ตรงกับเซิร์ฟเวอร์ของคุณ:\n\n%2$@
+serverCertificate.trustNew	เชื่อถือใบใหม่
 serverSettings.detailSeparator	 · 

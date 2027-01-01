@@ -49,10 +49,10 @@ struct AccountSwitchPanel: View {
             ZStack(alignment: .topLeading) {
                 if isAddPageShown {
                     addPage
-                        .transition(.move(edge: .trailing).combined(with: .opacity))
+                        .transition(.dsSlide(from: .trailing))
                 } else {
                     mainPage
-                        .transition(.move(edge: .leading).combined(with: .opacity))
+                        .transition(.dsSlide(from: .leading))
                 }
             }
             .padding(.space12)

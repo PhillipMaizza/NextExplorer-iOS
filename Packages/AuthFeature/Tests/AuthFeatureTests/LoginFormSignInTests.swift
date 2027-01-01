@@ -75,8 +75,12 @@ struct LoginFormSignInTests {
             $0.errorMessage = testCase.message
         }
         if let message = testCase.message {
-            await Support.revealError(store, clock: clock, message: message, highlighting: .identifier)
-            await Support.expireFieldHighlight(store, clock: clock)
+            await Support.revealError(
+                store,
+                clock: clock,
+                message: message,
+                highlighting: LoginFormFeature.InvalidFieldHighlight.none
+            )
         }
         await store.finish()
     }
@@ -102,7 +106,7 @@ struct LoginFormSignInTests {
             LoginCase(
                 identifier: "  phillip@example.com  ",
                 password: TestAccount.password,
-                sentIdentifier: LoginFormConstants.phillipEmail,
+                sentIdentifier: TestAccount.email,
                 sentPassword: TestAccount.password
             ),
             LoginCase(
@@ -113,9 +117,9 @@ struct LoginFormSignInTests {
             ),
             // The reducer has no client side password check: the server decides what a valid password is.
             LoginCase(
-                identifier: LoginFormConstants.phillipEmail,
+                identifier: TestAccount.email,
                 password: TestValue.blank,
-                sentIdentifier: LoginFormConstants.phillipEmail,
+                sentIdentifier: TestAccount.email,
                 sentPassword: TestValue.blank
             ),
         ]
@@ -141,7 +145,7 @@ struct LoginFormSignInTests {
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: Support.user)
 
         #expect(calls.value == [LoginCall(
-            url: Support.serverURL,
+            url: TestHost.nextExplorerURLString,
             identifier: testCase.sentIdentifier,
             password: testCase.sentPassword
         )])
@@ -214,20 +218,20 @@ struct LoginFormSignInTests {
                 error: .rateLimited,
                 message: L10n.Login.errorRateLimited,
                 scope: nil,
-                highlight: .identifier
+                highlight: .none
             ),
             LoginFailureCase(
                 error: .server(statusCode: 503),
                 message: L10n.Login.errorServer(503),
                 scope: nil,
-                highlight: .identifier
+                highlight: .none
             ),
         ]
     )
     func loginFailureShowsMessage(_ testCase: LoginFailureCase) async {
         let clock = TestClock()
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { [error = testCase.error] _, _, _ in throw error }
@@ -242,7 +246,6 @@ struct LoginFormSignInTests {
         }
         await Support.revealError(store, clock: clock, message: testCase.message, highlighting: testCase.highlight)
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
         await clock.advance(by: .seconds(60))
         await store.send(.binding(.set(\.password, TestAccount.password + "x"))) {
             $0.password = TestAccount.password + "x"
@@ -258,7 +261,7 @@ struct LoginFormSignInTests {
     func sessionCookieMissingDoesNotAutoDismiss() async {
         let clock = TestClock()
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { _, _, _ in throw AuthClientError.sessionCookieMissing }
@@ -274,12 +277,11 @@ struct LoginFormSignInTests {
             store,
             clock: clock,
             message: L10n.Login.errorIncomplete,
-            highlighting: .identifier
+            highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
         // The button still reexpands so the user can retry: only the message is sticky.
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertSubmitToIdle) { $0.submitPhase = .idle }
-        await Support.expireFieldHighlight(store, clock: clock)
 
         await clock.advance(by: .seconds(30))
         await store.finish()
@@ -287,7 +289,7 @@ struct LoginFormSignInTests {
 
     @Test("Continue during the hand off after a successful sign in sends nothing")
     func continueDuringTheHandOffIsIgnored() async {
-        var state = Support.credentialsState(identifier: LoginFormConstants.phillipEmail)
+        var state = Support.credentialsState(identifier: TestAccount.email)
         state.submitPhase = .success
         let store = Support.makeStore(state, clock: TestClock()) {
             $0.authClient.login = { _, _, _ in
@@ -306,7 +308,7 @@ struct LoginFormSignInTests {
         let startedCalls = LockIsolated(0)
         let completedCalls = LockIsolated<[Int]>([])
         let store = Support.makeStore(
-            Support.credentialsState(identifier: LoginFormConstants.phillipEmail),
+            Support.credentialsState(identifier: TestAccount.email),
             clock: clock
         ) {
             $0.authClient.login = { _, _, _ in

@@ -27,7 +27,7 @@ struct ListingFailedVariantTests {
     @Test(
         "Only a server that may be down offers checks and the Offline tab, no access and others do not",
         arguments: [
-            (ListingFailedVariant.offline, true, true),
+            (ListingFailedVariant.offline, false, true),
             (.unreachable, true, true),
             (.serverProblem, false, true),
             (.noAccess, false, false),

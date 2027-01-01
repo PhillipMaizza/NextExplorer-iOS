@@ -250,7 +250,7 @@ enum FilesClientFixture: String, FixtureFile {
              .trashRestoreToDone, .trashRestoreToError, .archiveExtractDone:
             "ndjson"
         default:
-            "json"
+            TestKind.json
         }
     }
 }

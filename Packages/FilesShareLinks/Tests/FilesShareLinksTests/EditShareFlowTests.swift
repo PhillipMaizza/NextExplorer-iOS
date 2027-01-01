@@ -88,7 +88,7 @@ struct EditShareFlowTests {
         #expect(unlabeled.savedLabel == TestFolder.quarterly)
         #expect(unlabeled.isSaveEnabled)
 
-        unlabeled.label = "   "
+        unlabeled.label = TestValue.blank
         #expect(unlabeled.hasChanges)
         #expect(!unlabeled.isSaveEnabled)
 

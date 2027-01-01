@@ -60,15 +60,15 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         })
 
         await store
-            .send(.detail(.presented(.binding(.set(\.editEmail, "dupe@example.com"))))) {
-                $0.detail?.editEmail = "dupe@example.com"
+            .send(.detail(.presented(.binding(.set(\.editEmail, TestUser.dupeEmail))))) {
+                $0.detail?.editEmail = TestUser.dupeEmail
             }
         await store.send(.detail(.presented(.saveProfileButtonTapped))) { $0.detail?.running.insert(.savingProfile) }
         await store.receive(\.detail.presented.profileResponse.failure) {
             $0.detail?.running.remove(.savingProfile)
-            $0.detail?.errorMessage = TestFailure.emailInUse
+            $0.detail?.failure = .init(operation: .savingProfile, message: TestFailure.emailInUse)
         }
-        #expect(store.state.detail?.editEmail == "dupe@example.com")
+        #expect(store.state.detail?.editEmail == TestUser.dupeEmail)
     }
 
     struct ProfileEditCase: Sendable {
@@ -239,7 +239,7 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.rolesResponse.failure) {
             $0.detail?.running.remove(.updatingRoles)
-            $0.detail?.errorMessage = TestFailure.adminRequired
+            $0.detail?.failure = .init(operation: .updatingRoles, message: TestFailure.adminRequired)
         }
     }
 
@@ -249,8 +249,11 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let store = makeStore(loadedState([makeUser(id: "1", admin: true), user], detail: "2"), deleteUser: {})
 
         await store.send(.detail(.presented(.deleteUserButtonTapped(user)))) { $0.detail?.userToDelete = user }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
-        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.send(.detail(.presented(.deleteUserConfirmed))) {
+            $0.detail?.userToDelete = nil
+            $0.detail?.running = [.removingUser]
+        }
+        await store.receive(\.detail.presented.deleteUserResponse) { $0.detail?.running = [] }
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "2")
             $0.detail = nil
@@ -265,8 +268,11 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         let store = makeStore(loadedState([makeUser(id: "2"), other], detail: "2"), deleteUser: {})
 
         await store.send(.detail(.presented(.deleteUserButtonTapped(other)))) { $0.detail?.userToDelete = other }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
-        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.send(.detail(.presented(.deleteUserConfirmed))) {
+            $0.detail?.userToDelete = nil
+            $0.detail?.running = [.removingUser]
+        }
+        await store.receive(\.detail.presented.deleteUserResponse) { $0.detail?.running = [] }
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.users.remove(id: "3")
             $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)
@@ -294,10 +300,14 @@ struct UserManagementAccountTests: UserManagementTestSupport {
         })
 
         await store.send(.detail(.presented(.deleteUserButtonTapped(admin)))) { $0.detail?.userToDelete = admin }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
-        await store
-            .receive(\.detail.presented.deleteUserResponse) { $0.detail?.errorMessage = "Cannot remove the last admin."
-            }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) {
+            $0.detail?.userToDelete = nil
+            $0.detail?.running = [.removingUser]
+        }
+        await store.receive(\.detail.presented.deleteUserResponse) {
+            $0.detail?.running = []
+            $0.detail?.failure = .init(operation: .removingUser, message: "Cannot remove the last admin.")
+        }
         #expect(store.state.users[id: "1"] == admin)
         #expect(store.state.phase.errorMessage == nil)
     }

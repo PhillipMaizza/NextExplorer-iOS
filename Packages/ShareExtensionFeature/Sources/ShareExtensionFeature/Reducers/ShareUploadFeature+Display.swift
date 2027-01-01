@@ -29,13 +29,17 @@ extension ShareUploadFeature.Phase {
 extension ShareUploadFeature.State {
     var subtitle: String? {
         switch phase {
-        case .ready: L10n.ShareUpload.itemCount(itemCount)
+        case .ready: L10n.Browse.fileCount(itemCount)
         case .checking: L10n.ShareUpload.checking(serverName)
         case .preparing, .handingOff: L10n.ShareUpload.preparing(preparingStep, preparingTotal)
-        case .partiallyPrepared: L10n.ShareUpload.readyCount(stagedCount)
+        case .partiallyPrepared: L10n.ShareUpload.readyCount(stagedCount, preparingTotal)
         case .loading, .started, .signedOut, .locked, .sessionUnreadable, .nothingToUpload, .failed,
              .certificateRequired, .certificateRejected, .serverRefused: nil
         }
+    }
+
+    var unreachableMessage: String? {
+        phase == .ready && connection == .unreachable ? L10n.ShareUpload.unreachable(serverName) : nil
     }
 
     var destinationLabel: String {

@@ -4,8 +4,10 @@ import DesignSystem
 import FilesSupport
 import Localization
 import SwiftUI
+import UniformTypeIdentifiers
 
 private enum Constants {
+    static let valueLines = 2
     static let cardSpacing: CGFloat = .space12
     static let cardPadding: CGFloat = .space16
     static let firstColumnShare: CGFloat = 0.4
@@ -51,16 +53,12 @@ struct FileInfoDetails: View {
                 }
             case .phone:
                 card {
-                    stackedPair((L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation)
-                    Divider()
-                    stackedPair(
-                        (L10n.FileInfo.rowDateModified, formatted(metadata.dateModified)),
-                        (L10n.FileInfo.rowDateCreated, formatted(metadata.dateCreated))
-                    )
-                    if metadata.directory == nil {
-                        Divider()
-                        stackedValue(L10n.FileInfo.rowLocation, location)
+                    if metadata.isDirectory {
+                        stackedValue(L10n.FileInfo.rowKind, kindTitle(for: metadata))
+                    } else {
+                        stackedPair((L10n.FileInfo.rowKind, kindTitle(for: metadata)), sizeOrLocation)
                     }
+                    phoneDates
                 }
             case .rows:
                 card {
@@ -76,12 +74,15 @@ struct FileInfoDetails: View {
 
             if let directory = metadata.directory {
                 card {
-                    row(L10n.FileInfo.rowFiles, directory.fileCount.formatted())
-                    row(L10n.FileInfo.rowFolders, directory.dirCount.formatted())
-                    row(L10n.FileInfo.rowTotalSize, FileSizeFormat.string(directory.totalSize))
+                    row(L10n.FileInfo.rowFiles, atLeast(directory.fileCount.formatted(), in: directory))
+                    row(L10n.FileInfo.rowFolders, atLeast(directory.dirCount.formatted(), in: directory))
+                    row(
+                        L10n.FileInfo.rowTotalSize,
+                        atLeast(FileSizeFormat.string(directory.totalSize), in: directory)
+                    )
                     if directory.isTruncated {
                         Text(L10n.FileInfo.partialScan)
-                            .type(.body3(.regular), style: .tertiary)
+                            .type(.body3(.regular), style: .secondary)
                             .padding(.top, .space4)
                     }
                 }
@@ -120,7 +121,7 @@ struct FileInfoDetails: View {
                         )
                     }
                     if let gps = image.gps {
-                        row(L10n.FileInfo.rowCoordinates, String(format: "%.4f, %.4f", gps.lat, gps.lon))
+                        coordinates(gps)
                     }
                 }
             }
@@ -135,6 +136,38 @@ struct FileInfoDetails: View {
                     }
                 }
             }
+        }
+    }
+
+    private func atLeast(_ value: String, in directory: FileMetadata.DirectorySummary) -> String {
+        directory.isTruncated ? value + "+" : value
+    }
+
+    @ViewBuilder
+    private var phoneDates: some View {
+        let dates = [
+            (L10n.FileInfo.rowDateModified, metadata.dateModified),
+            (L10n.FileInfo.rowDateCreated, metadata.dateCreated),
+        ].filter { $0.1 != FileItem.unknownDate }
+        if let first = dates.first, let last = dates.last {
+            Divider()
+            if dates.count == 1 {
+                stackedValue(first.0, formatted(first.1))
+            } else {
+                stackedPair((first.0, formatted(first.1)), (last.0, formatted(last.1)))
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func coordinates(_ gps: FileMetadata.ImageMetadata.GPSCoordinate) -> some View {
+        let text = String(format: "%.4f, %.4f", gps.lat, gps.lon)
+        if let map = URL(string: "https://maps.apple.com/?ll=\(gps.lat),\(gps.lon)") {
+            Link(destination: map) {
+                row(L10n.FileInfo.rowCoordinates, text, valueColor: .accentText)
+            }
+        } else {
+            row(L10n.FileInfo.rowCoordinates, text)
         }
     }
 
@@ -234,28 +267,31 @@ struct FileInfoDetails: View {
     }
 
     private func kindTitle(for metadata: FileMetadata) -> String {
-        metadata.isDirectory ? L10n.FileInfo.navigationTitleFolder : metadata.kind.uppercased()
+        metadata.isDirectory
+            ? L10n.FileInfo.navigationTitleFolder
+            : UTType(filenameExtension: metadata.kind).flatMap(\.localizedDescription) ?? metadata.kind.uppercased()
     }
 
     @ViewBuilder
-    private func row(_ label: String, _ value: String) -> some View {
+    private func row(_ label: String, _ value: String, valueColor: Color = .primaryDS) -> some View {
         if shouldStackValues {
             stackedValue(label, value, labelTrait: .semibold)
         } else {
-            sideBySideRow(label, value)
+            sideBySideRow(label, value, valueColor: valueColor)
         }
     }
 
-    private func sideBySideRow(_ label: String, _ value: String) -> some View {
+    private func sideBySideRow(_ label: String, _ value: String, valueColor: Color) -> some View {
         HStack(spacing: Constants.rowMinimumGap) {
             Text(label)
                 .type(.body2(.regular), style: .secondary)
                 .fixedSize(horizontal: true, vertical: false)
             Spacer(minLength: Constants.rowMinimumGap)
             Text(value)
-                .type(.body2(.regular), style: .primaryOnSurface)
+                .type(.body2(.regular))
+                .foregroundStyle(valueColor)
                 .multilineTextAlignment(.trailing)
-                .lineLimit(2)
+                .lineLimit(Constants.valueLines)
         }
         .padding(.vertical, Constants.rowVerticalPadding)
     }

@@ -14,7 +14,7 @@ extension UserDetailFeature {
 
         case .reopened:
             state.tab = .profile
-            state.errorMessage = nil
+            state.failure = nil
             state.volumes.volumes = []
             state.volumes.phase = .idle
             state.seedProfileForm()
@@ -26,7 +26,7 @@ extension UserDetailFeature {
             state.otherUsers = otherUsers
             state.isOwnAccount = isOwnAccount
             state.tab = .profile
-            state.errorMessage = nil
+            state.failure = nil
             state.volumes.userID = user.id
             state.volumes.volumes = []
             state.volumes.phase = .idle
@@ -57,7 +57,7 @@ extension UserDetailFeature {
         case .saveProfileButtonTapped:
             guard state.isProfileSaveEnabled else { return .none }
             state.running.insert(.savingProfile)
-            state.errorMessage = nil
+            state.failure = nil
             let request = UpdateUserRequest(
                 email: state.editEmail.trimmed,
                 username: state.editUsername.trimmed,
@@ -73,6 +73,11 @@ extension UserDetailFeature {
             }
             .cancellable(id: CancelID.saveProfile, cancelInFlight: true)
 
+        case .discardProfileButtonTapped:
+            state.failure = nil
+            state.seedProfileForm()
+            return .none
+
         case let .profileResponse(.success(user)):
             state.running.remove(.savingProfile)
             state.user = user.withListFields(from: state.user)
@@ -84,7 +89,7 @@ extension UserDetailFeature {
 
         case let .profileResponse(.failure(error)):
             state.running.remove(.savingProfile)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .savingProfile, message: error.userMessage)
             return .none
 
         default:
@@ -98,7 +103,7 @@ extension UserDetailFeature {
             return .send(.delegate(.toast(message)))
 
         case let .volumes(.delegate(.failed(message))):
-            state.errorMessage = message
+            state.failure = Failure(operation: .removingVolume, message: message)
             return .none
 
         default:

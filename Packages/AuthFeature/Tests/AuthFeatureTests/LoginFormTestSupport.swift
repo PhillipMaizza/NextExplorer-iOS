@@ -12,8 +12,6 @@ import TestUtils
 enum LoginFormTestSupport {
     typealias Store = TestStore<LoginFormFeature.State, LoginFormFeature.Action>
 
-    nonisolated static let host = TestHost.nextExplorer
-    nonisolated static let serverURL = TestHost.nextExplorerURLString
     nonisolated static let passwordOnly = AuthStatus(localEnabled: true, oidcEnabled: false)
     nonisolated static let user = User(id: "1", username: TestAccount.username, email: nil, roles: [])
 
@@ -37,7 +35,7 @@ enum LoginFormTestSupport {
     ) -> LoginFormFeature.State {
         LoginFormFeature.State(
             currentPage: .credentials,
-            host: host,
+            host: TestHost.nextExplorer,
             identifier: identifier,
             password: password,
             authStatus: passwordOnly
@@ -54,14 +52,14 @@ enum LoginFormTestSupport {
     ) async throws {
         await clock.advance(by: .seconds(0.25))
         if viaSecondFactor {
-            try await store.receive(.secondFactor(.delegate(.signedIn(user, url(serverURL))))) {
+            try await store.receive(.secondFactor(.delegate(.signedIn(user, url(TestHost.nextExplorerURLString))))) {
                 $0.secondFactor.phase = .success
             }
         } else {
             await store.receive(\.submitSucceeded) { $0.submitPhase = .success }
         }
         await clock.advance(by: .seconds(0.5))
-        try await store.receive(.delegate(.authenticated(user, url(serverURL))))
+        try await store.receive(.delegate(.authenticated(user, url(TestHost.nextExplorerURLString))))
     }
 
     static func revealError(
@@ -73,13 +71,6 @@ enum LoginFormTestSupport {
         await clock.advance(by: .seconds(0.4))
         await store.receive(.errorRevealed(message)) {
             $0.errorReveal = .shown(message: message, highlight: fields ?? $0.invalidFieldHighlight)
-        }
-    }
-
-    static func expireFieldHighlight(_ store: Store, clock: TestClock<Duration>) async {
-        await clock.advance(by: .seconds(2))
-        await store.receive(\.invalidFieldHighlightExpired) {
-            $0.errorReveal = .shown(message: $0.displayedErrorMessage ?? "", highlight: .none)
         }
     }
 

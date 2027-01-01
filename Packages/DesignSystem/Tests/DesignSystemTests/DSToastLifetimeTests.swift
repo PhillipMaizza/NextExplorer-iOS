@@ -1,14 +1,15 @@
 @testable import DesignSystem
 import SwiftUI
 import Testing
+import TestUtils
 
 @MainActor
 @Suite("DSToastMessage lifetime")
 struct DSToastLifetimeTests {
     @Test("a plain confirmation is brief and a message with an action leaves time to use it")
     func confirmationAndAction() {
-        #expect(DSToastMessage.success("Saved").dismissDelay == DSToastMessage.confirmationDelay)
-        #expect(DSToastMessage.success("Moved", actionTitle: "Undo", action: {}).dismissDelay == DSToastMessage
+        #expect(DSToastMessage.success(TestToast.saved).dismissDelay == DSToastMessage.confirmationDelay)
+        #expect(DSToastMessage.success(TestToast.moved, actionTitle: "Undo", action: {}).dismissDelay == DSToastMessage
             .actionDelay)
         #expect(DSToastMessage.notice("Careful", reason: nil, style: .warning).dismissDelay == DSToastMessage
             .confirmationDelay)
@@ -23,7 +24,7 @@ struct DSToastLifetimeTests {
 
     @Test("progress stays until its owner clears it")
     func progressStays() {
-        #expect(DSToastMessage.progress("Compressing").dismissDelay == nil)
+        #expect(DSToastMessage.progress(TestToast.compressing).dismissDelay == nil)
     }
 
     @Test("an action title without an action closure still counts as a plain message")

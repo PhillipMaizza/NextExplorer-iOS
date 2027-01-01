@@ -38,7 +38,13 @@ struct BrowseEmptyFolderActions: View {
                 actions
             }
         #elseif os(iOS)
-            if let guide = store.rootEmptyGuide ?? store.readOnlyEmptyGuide {
+            if isCompact, let guide = store.rootEmptyGuide {
+                NoVolumesCard(
+                    guide: guide,
+                    onOpenShared: { store.send(.delegate(.goToSharedTab)) },
+                    onRefresh: { store.send(.refreshButtonTapped) }
+                )
+            } else if let guide = store.rootEmptyGuide ?? store.readOnlyEmptyGuide {
                 ListGuideView(guide: guide)
             } else if !isCompact, hasAnyAction {
                 regularGuide
@@ -111,7 +117,7 @@ struct BrowseEmptyFolderActions: View {
     }
 
     private var showsPaste: Bool {
-        store.createAvailability.canCreateFolder
+        store.createAvailability.canCreateFolder && !isCompact
     }
 
     private var hasAnyAction: Bool {

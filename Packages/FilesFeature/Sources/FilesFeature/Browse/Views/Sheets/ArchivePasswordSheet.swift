@@ -23,7 +23,7 @@
                     DSSheetHeader(
                         icon: IconKit.lock,
                         title: L10n.Browse.archivePasswordTitle,
-                        message: L10n.Browse.archivePasswordMessage,
+                        message: L10n.Browse.archivePasswordMessageNamed(prompt.item.name),
                         closeAccessibilityLabel: L10n.Common.cancel,
                         onClose: { onCancel() }
                     )
@@ -31,15 +31,12 @@
                         DSSecureField(
                             L10n.Browse.archivePasswordPlaceholder,
                             text: $password,
-                            prompt: Text(L10n.Browse.archivePasswordPlaceholder)
+                            prompt: Text(L10n.Browse.archivePasswordPlaceholder),
+                            error: prompt.isInvalid ? L10n.Browse.archivePasswordInvalid : nil
                         )
                         .focused($isFocused)
                         .submitLabel(.go)
                         .onSubmit(submit)
-                        if prompt.isInvalid {
-                            DSNote(L10n.Browse.archivePasswordInvalid, kind: .error)
-                                .transition(.opacity)
-                        }
                     }
                     .animation(DSMotion.quickFade, value: prompt.invalidAttempts)
                     Button(L10n.Browse.actionExtract, action: submit)

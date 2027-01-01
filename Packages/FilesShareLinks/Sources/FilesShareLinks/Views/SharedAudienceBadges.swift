@@ -5,10 +5,10 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let avatarSize: CGFloat = 22
-    static let avatarOverlap: CGFloat = -.size6
+    static let avatarSize: CGFloat = 28
+    static let avatarOverlap: CGFloat = -.size4
     static let avatarRing: CGFloat = .size2
-    static let maxAvatars = 3
+    static let maxAvatars = 2
     static let globeSize: CGFloat = .iconXSmall
 }
 

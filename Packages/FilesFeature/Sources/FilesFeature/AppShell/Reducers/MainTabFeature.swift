@@ -60,10 +60,10 @@ public struct MainTabFeature {
         /// finished run never lingers on the new account's Settings screen.
         @Shared(.inMemory(OfflineDownloadProgress.sharedKey)) var offlineProgress = OfflineDownloadProgress()
         /// A run stored new files while another section was on screen: the Offline tab and sidebar row
-        /// show a dot until Offline is opened. Held in memory, so it ends with the session.
-        var hasUnseenOfflineFiles = false
+        /// show how many until Offline is opened. Held in memory, so it ends with the session.
+        var unseenOfflineFiles = 0
         @Shared(.inMemory(SharedFileInbox.sharedKey)) var sharedFileInbox: [URL] = []
-        var signedOutNotice: String?
+        var signedOutAccounts: [AccountSummary] = []
         public var saveFailedNotice: String?
         @Shared(.inMemory(LaunchFolder.sharedKey)) var launchFolder: String?
         var launchFolderChoice = LaunchFolderFeature.State()
@@ -166,11 +166,12 @@ public struct MainTabFeature {
         case launchFolderChoice(LaunchFolderFeature.Action)
         case transfers(TransfersFeature.Action)
         case titleBarDoubleClicked
-        case accountsSignedOut([String])
+        case accountsSignedOut([AccountSummary])
         case signedOutNoticeDismissed
         case saveFailed
         case saveFailedNoticeDismissed
-        case signedOutAddAccountButtonTapped
+        case signedOutSignInButtonTapped
+        case transferSignInButtonTapped
         case delegate(Delegate)
 
         @CasePathable
@@ -275,7 +276,7 @@ public struct MainTabFeature {
             Reduce { state, _ in
                 // However Offline was reached (a tap, a menu, a toast), its new files are now seen.
                 if tab == .downloads {
-                    state.hasUnseenOfflineFiles = false
+                    state.unseenOfflineFiles = 0
                 }
                 return .none
             }

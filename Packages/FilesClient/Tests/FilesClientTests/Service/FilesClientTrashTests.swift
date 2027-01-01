@@ -14,8 +14,7 @@ extension FilesClientLiveTests {
         private enum Constants {
             static let itemID = "t1"
             static let slashedID = "a/b"
-            static let destination = TestPath.filesRestored
-            static let entryPath = "2026/beach.jpg"
+            static let entryPath = TestPath.beach2026
         }
 
         @Test
@@ -84,15 +83,15 @@ extension FilesClientLiveTests {
             let result = try await makeClient().restoreTrash(
                 serverURL,
                 .items([Constants.itemID]),
-                Constants.destination,
+                TestPath.filesRestored,
                 .restore
             ) { fraction in fractions.withValue { $0.append(fraction) } }
 
             #expect(fractions.value == [0.5, 1])
             #expect(result.succeeded.count == 1)
-            #expect(result.items.first?.path == Constants.destination)
+            #expect(result.items.first?.path == TestPath.filesRestored)
             try expectRequest(.post, "/api/trash/restore-to")
-            try expectJSONBody(["ids": [Constants.itemID], "destination": Constants.destination, "shares": "restore"])
+            try expectJSONBody(["ids": [Constants.itemID], "destination": TestPath.filesRestored, "shares": "restore"])
         }
 
         @Test
@@ -102,7 +101,7 @@ extension FilesClientLiveTests {
             _ = try await makeClient().restoreTrash(
                 serverURL,
                 .entries(itemID: Constants.itemID, paths: [Constants.entryPath]),
-                Constants.destination,
+                TestPath.filesRestored,
                 .drop
             ) { _ in }
 
@@ -117,7 +116,7 @@ extension FilesClientLiveTests {
                 _ = try await makeClient().restoreTrash(
                     serverURL,
                     .items([Constants.itemID]),
-                    Constants.destination,
+                    TestPath.filesRestored,
                     .drop
                 ) { _ in }
             }
@@ -131,7 +130,7 @@ extension FilesClientLiveTests {
                 _ = try await makeClient().restoreTrash(
                     serverURL,
                     .items([Constants.itemID]),
-                    Constants.destination,
+                    TestPath.filesRestored,
                     .drop
                 ) { _ in }
             }

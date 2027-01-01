@@ -83,17 +83,21 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     @Test
     func directoryOpenRequestedReplacesThePathStackWithASingleLevel() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.stack.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Old", title: "Old"))
+        state.stack.path.append(BrowseFeature.State(
+            serverURL: serverURL,
+            directoryPath: TestFolder.old,
+            title: TestFolder.old
+        ))
 
         let store = TestStore(initialState: state) {
             FavoritesFeature()
         }
 
-        await store.send(.stack(.folderJumped(path: "Music", title: "Music"))) {
+        await store.send(.stack(.folderJumped(path: TestFolder.music, title: TestFolder.music))) {
             $0.stack.path = StackState([BrowseFeature.State(
                 serverURL: serverURL,
-                directoryPath: "Music",
-                title: "Music"
+                directoryPath: TestFolder.music,
+                title: TestFolder.music
             )])
         }
     }
@@ -101,7 +105,11 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
     @Test
     func directoryOpenRequestedWithAnEmptyPathClearsTheStackForForward() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.stack.path.append(BrowseFeature.State(serverURL: serverURL, directoryPath: "Old", title: "Old"))
+        state.stack.path.append(BrowseFeature.State(
+            serverURL: serverURL,
+            directoryPath: TestFolder.old,
+            title: TestFolder.old
+        ))
 
         let store = TestStore(initialState: state) {
             FavoritesFeature()
@@ -195,7 +203,7 @@ struct FavoritesNavigationTests: FavoritesTestSupport {
         let folder = BrowseFeature.State(
             serverURL: serverURL,
             directoryPath: "Docs/Work",
-            title: FilesFeatureTestValue.workFolder
+            title: TestFolder.work
         )
         state.stack.path.append(folder)
         let store = TestStore(initialState: state) { FavoritesFeature() }

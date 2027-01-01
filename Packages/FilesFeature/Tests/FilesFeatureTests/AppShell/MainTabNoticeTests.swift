@@ -9,28 +9,30 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct MainTabNoticeTests: MainTabTestSupport {
-    @Test("Accounts signed out by the server are named in one notice, joined with and")
-    func signedOutAccountsAreNamedInTheNotice() async {
+    private let ended = AccountSummary(
+        id: "ann", username: "ann", serverURL: URL(string: TestHost.serverURLString)!, isActive: false
+    )
+
+    @Test("Accounts signed out by the server are kept for the notice")
+    func signedOutAccountsAreKeptForTheNotice() async {
         let store = makeStore()
 
-        await store.send(.accountsSignedOut(["ann", "bo", "cy"])) {
-            $0.signedOutNotice = L10n.Error.accountsSignedOut("ann, bo, and cy")
-        }
+        await store.send(.accountsSignedOut([ended])) { $0.signedOutAccounts = [ended] }
     }
 
     @Test("Dismissing the signed out notice clears it")
     func dismissingTheSignedOutNotice() async {
-        let store = makeStore(makeState { $0.signedOutNotice = "x" })
+        let store = makeStore(makeState { $0.signedOutAccounts = [ended] })
 
-        await store.send(.signedOutNoticeDismissed) { $0.signedOutNotice = nil }
+        await store.send(.signedOutNoticeDismissed) { $0.signedOutAccounts = [] }
     }
 
-    @Test("Add Account from the signed out notice clears it and asks the app to add an account")
-    func addAccountFromTheSignedOutNotice() async {
-        let store = makeStore(makeState { $0.signedOutNotice = "x" })
+    @Test("Sign in from the signed out notice clears it and opens sign in for that server")
+    func signInFromTheSignedOutNotice() async {
+        let store = makeStore(makeState { $0.signedOutAccounts = [ended] })
 
-        await store.send(.signedOutAddAccountButtonTapped) { $0.signedOutNotice = nil }
-        await store.receive(\.delegate)
+        await store.send(.signedOutSignInButtonTapped) { $0.signedOutAccounts = [] }
+        await store.receive(\.delegate.addAccountRequested, ended.serverURL)
     }
 
     @Test("A failed save shows its notice until it is dismissed")
@@ -39,5 +41,17 @@ struct MainTabNoticeTests: MainTabTestSupport {
 
         await store.send(.saveFailed) { $0.saveFailedNotice = L10n.Common.saveFailed }
         await store.send(.saveFailedNoticeDismissed) { $0.saveFailedNotice = nil }
+    }
+
+    @Test("Sign in from a blocked transfer closes the queue and opens sign in for this server")
+    func signInFromTheQueue() async {
+        var state = makeState()
+        state.transfers.transferSheet = .uploads
+        let serverURL = state.settings.activeAccount.serverURL
+        let store = makeStore(state)
+
+        await store.send(.transferSignInButtonTapped)
+        await store.receive(\.transfers.transferSheetPresented) { $0.transfers.transferSheet = nil }
+        await store.receive(\.delegate.addAccountRequested, serverURL)
     }
 }

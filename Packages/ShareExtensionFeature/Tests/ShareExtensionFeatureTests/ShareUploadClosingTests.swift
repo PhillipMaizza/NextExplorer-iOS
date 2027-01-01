@@ -188,16 +188,14 @@ extension ShareUploadFeatureTests {
             #expect(store.state.phase == .handingOff)
         }
 
-        @Test
-        func aHandOffResultOutsideTheHandOffIsIgnored() async {
-            for phase in [ShareUploadFeature.Phase.ready, .preparing, .failed, .started, .nothingToUpload] {
-                var state = ShareUploadFeature.State()
-                state.phase = phase
-                let store = TestStore(initialState: state) { ShareUploadFeature() }
-                await store.send(.uploadResponse(.success(2)))
-                await store.send(.uploadResponse(.failure(.init())))
-                #expect(store.state.phase == phase)
-            }
+        @Test(arguments: [ShareUploadFeature.Phase.ready, .preparing, .failed, .started, .nothingToUpload])
+        func aHandOffResultOutsideTheHandOffIsIgnored(phase: ShareUploadFeature.Phase) async {
+            var state = ShareUploadFeature.State()
+            state.phase = phase
+            let store = TestStore(initialState: state) { ShareUploadFeature() }
+            await store.send(.uploadResponse(.success(2)))
+            await store.send(.uploadResponse(.failure(.init())))
+            #expect(store.state.phase == phase)
         }
 
         @Test

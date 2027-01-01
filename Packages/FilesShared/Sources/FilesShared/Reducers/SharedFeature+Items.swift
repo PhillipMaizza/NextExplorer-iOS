@@ -180,10 +180,7 @@ extension SharedFeature.State {
                 personCounts[id, default: 0] += 1
             }
         }
-        var picked: Set<String> = []
-        if segment == .byMe, case let .people(ids) = filter(for: segment) {
-            picked = ids
-        }
+        let picked = segment == .byMe ? pickedPeople(for: segment) : []
         var people: [SharedFeature.FilterOption] = []
         for (id, count) in personCounts {
             if let name = userNames[id] {
@@ -199,8 +196,16 @@ extension SharedFeature.State {
             guard lhs.count == rhs.count else { return lhs.count > rhs.count }
             return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
         }
+        let chosen = pickedPeople(for: segment)
         let anyone = anyoneCount > 0 ? [SharedFeature.FilterOption(filter: .anyone, name: "", count: anyoneCount)] : []
-        return [SharedFeature.FilterOption(filter: .all, name: "", count: groups.count)] + anyone + people
+        return [SharedFeature.FilterOption(filter: .all, name: "", count: groups.count)] + anyone
+            + people.filter { chosen.contains($0.filter.personID ?? "") }
+            + people.filter { !chosen.contains($0.filter.personID ?? "") }
+    }
+
+    func pickedPeople(for segment: SharedFeature.Segment) -> Set<String> {
+        guard case let .people(ids) = filter(for: segment) else { return [] }
+        return ids
     }
 
     /// Hidden while it could narrow to nothing useful, unless a filter is already active.

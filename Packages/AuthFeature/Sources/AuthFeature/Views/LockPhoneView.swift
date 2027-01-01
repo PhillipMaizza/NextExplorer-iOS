@@ -9,7 +9,7 @@
         static let avatarSize: CGFloat = .size72
         static let rowAvatarSize: CGFloat = .size36
         static let stackAvatarSize: CGFloat = .size32
-        static let stackOverlap: CGFloat = -.space12
+        static let stackOverlap: CGFloat = -.space8
         static let stackedAccounts = 2
         static let rowMinHeight: CGFloat = .size56
     }
@@ -240,10 +240,11 @@
             Button(action: action) {
                 LockPhoneRow(name: L10n.Lock.selectOrAddAccount, detail: nil) {
                     HStack(spacing: Constants.stackOverlap) {
-                        ForEach(accounts) { account in
+                        ForEach(Array(accounts.enumerated()), id: \.element.id) { index, account in
                             AvatarView.person(account.displayName, size: Constants.stackAvatarSize)
                                 .padding(.space2)
                                 .background(Circle().fill(Color.backgroundPrimary))
+                                .zIndex(Double(-index))
                         }
                     }
                 } trailing: {

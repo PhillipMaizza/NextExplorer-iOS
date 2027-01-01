@@ -17,7 +17,7 @@ extension OfflineDownloadsFeature {
         guard !roots.isEmpty else { return .run { _ in offlineFileStore.reconcile() } }
         let walkedRoots = rootPaths.map { paths in roots.filter { paths.contains($0.path) } } ?? roots
         let isFullSync = rootPaths == nil
-        let rootItems = walkedRoots.map(Self.fileItem(from:))
+        let rootItems = walkedRoots.map { Self.fileItem(from: $0) }
         let serverURL = state.serverURL
         let scope = state.scope
         let filesClient = filesClient
@@ -131,11 +131,11 @@ extension OfflineDownloadsFeature {
         FilesClientError.forbidden(message: nil).userMessage
     }
 
-    public static func fileItem(from root: OfflinePinnedRoot) -> FileItem {
+    public static func fileItem(from root: OfflinePinnedRoot, dateModified: Date = Date()) -> FileItem {
         FileItem(
             name: (root.path as NSString).lastPathComponent,
             path: (root.path as NSString).deletingLastPathComponent,
-            dateModified: Date(),
+            dateModified: dateModified,
             size: 0,
             kind: root.isDirectory ? FileItem.directoryKind : (root.path as NSString).pathExtension
         )

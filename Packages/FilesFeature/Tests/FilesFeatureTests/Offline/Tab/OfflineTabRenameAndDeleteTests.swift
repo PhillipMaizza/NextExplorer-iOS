@@ -11,15 +11,9 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct OfflineTabRenameAndDeleteTests {
-    private enum Constants {
-        static let oldName = "old.pdf"
-        static let newName = "new.pdf"
-        static let folderPath = TestPath.tmpDownloads
-    }
-
     private func download(_ name: String) -> LocalDownload {
         LocalDownload(
-            url: URL(fileURLWithPath: "\(Constants.folderPath)\(name)"),
+            url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)\(name)"),
             fileName: name,
             size: 10,
             modifiedDate: MockDate.date
@@ -37,7 +31,7 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func renameTappedOpensTheRenamePromptAndCancelClosesIt() async {
-        let item = download(Constants.oldName)
+        let item = download(TestFile.oldPDF)
         let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
 
         await store.send(.savedFile(.renameButtonTapped(item))) { $0.savedFile.renameItem = item }
@@ -46,8 +40,8 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func confirmingARenameTrimsTheNameRenamesOnDiskAndReloadsTheAccountsList() async {
-        let item = download(Constants.oldName)
-        let renamed = download(Constants.newName)
+        let item = download(TestFile.oldPDF)
+        let renamed = download(TestFile.newPDF)
         let renames = LockIsolated<[String]>([])
         let listedScopes = LockIsolated<[String]>([])
         let initial = state(downloads: [item], renameItem: item)
@@ -65,17 +59,17 @@ struct OfflineTabRenameAndDeleteTests {
             }
         }
 
-        await store.send(.savedFile(.renameConfirmed("  \(Constants.newName)\n")))
+        await store.send(.savedFile(.renameConfirmed("  \(TestFile.newPDF)\n")))
         await store.receive(\.savedFile.renameResponse.success) { $0.savedFile.renameItem = nil }
         await store.receive(\.savedFile.delegate.renamed) { $0.downloads = [renamed] }
 
-        #expect(renames.value == ["\(Constants.oldName)>\(Constants.newName)"])
+        #expect(renames.value == ["\(TestFile.oldPDF)>\(TestFile.newPDF)"])
         #expect(listedScopes.value == [TestAccountID.alice])
     }
 
-    @Test(arguments: ["", "   \n", Constants.oldName, "  \(Constants.oldName) "])
+    @Test(arguments: ["", "   \n", TestFile.oldPDF, "  \(TestFile.oldPDF) "])
     func aBlankOrUnchangedNameJustClosesThePromptWithoutTouchingTheDisk(_ name: String) async {
-        let item = download(Constants.oldName)
+        let item = download(TestFile.oldPDF)
         let store = TestStore(initialState: state(downloads: [item], renameItem: item)) { OfflineTabFeature() }
 
         await store.send(.savedFile(.renameConfirmed(name))) { $0.savedFile.renameItem = nil }
@@ -83,9 +77,9 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func confirmingWithNoRenameTargetDoesNothing() async {
-        let store = TestStore(initialState: state(downloads: [download(Constants.oldName)])) { OfflineTabFeature() }
+        let store = TestStore(initialState: state(downloads: [download(TestFile.oldPDF)])) { OfflineTabFeature() }
 
-        await store.send(.savedFile(.renameConfirmed(Constants.newName)))
+        await store.send(.savedFile(.renameConfirmed(TestFile.newPDF)))
     }
 
     struct FailureCase: Sendable {
@@ -104,11 +98,11 @@ struct OfflineTabRenameAndDeleteTests {
         ),
         FailureCase(
             error: CocoaError(.fileNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileReadNoSuchFile),
-            expected: .serverMessage(statusCode: 0, message: L10n.Downloads.errorMissing)
+            expected: .serverMessage(statusCode: 404, message: L10n.Downloads.errorMissing)
         ),
         FailureCase(
             error: CocoaError(.fileWriteOutOfSpace),
@@ -122,8 +116,8 @@ struct OfflineTabRenameAndDeleteTests {
     ]
 
     @Test(arguments: renameFailures)
-    func aFailedRenameClosesThePromptAndShowsTheSpecificReason(_ testCase: FailureCase) async {
-        let item = download(Constants.oldName)
+    func aFailedRenameSaysWhyInThePromptAndOnlyAMissingFileClosesIt(_ testCase: FailureCase) async {
+        let item = download(TestFile.oldPDF)
         let error = testCase.error
         let store = TestStore(initialState: state(downloads: [item], renameItem: item)) {
             OfflineTabFeature()
@@ -131,9 +125,14 @@ struct OfflineTabRenameAndDeleteTests {
             $0.localDownloadStore.rename = { _, _ in throw error }
         }
 
-        await store.send(.savedFile(.renameConfirmed(Constants.newName)))
-        await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
-        await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = testCase.expected.userMessage }
+        await store.send(.savedFile(.renameConfirmed(TestFile.newPDF)))
+        let message = testCase.expected.userMessage
+        if message == L10n.Downloads.errorMissing {
+            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameItem = nil }
+            await store.receive(\.savedFile.delegate.failed) { $0.actionErrorMessage = message }
+        } else {
+            await store.receive(\.savedFile.renameResponse.failure) { $0.savedFile.renameError = message }
+        }
 
         #expect(store.state.downloads == [item])
     }
@@ -142,14 +141,14 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func bulkDeleteNeedsASelectionBeforeItAsksForConfirmation() async {
-        let store = TestStore(initialState: state(downloads: [download(Constants.oldName)])) { OfflineTabFeature() }
+        let store = TestStore(initialState: state(downloads: [download(TestFile.oldPDF)])) { OfflineTabFeature() }
 
         await store.send(.bulkDeleteButtonTapped)
     }
 
     @Test
     func bulkDeleteAsksForConfirmationAndCancelDismissesItKeepingTheSelection() async {
-        let item = download(Constants.oldName)
+        let item = download(TestFile.oldPDF)
         var initial = state(downloads: [item])
         initial.selectedDownloadIDs = [item.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -162,9 +161,9 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func deletingTheTableSelectionReplacesAnEarlierSelectionAndAsksForConfirmation() async {
-        let earlier = download(Constants.oldName)
-        let first = download(Constants.newName)
-        let second = download("third.pdf")
+        let earlier = download(TestFile.oldPDF)
+        let first = download(TestFile.newPDF)
+        let second = download(TestFile.thirdPDF)
         var initial = state(downloads: [earlier, first, second])
         initial.selectedDownloadIDs = [earlier.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -177,7 +176,7 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func deletingAnEmptyTableSelectionClearsTheSelectionWithoutAsking() async {
-        let earlier = download(Constants.oldName)
+        let earlier = download(TestFile.oldPDF)
         var initial = state(downloads: [earlier])
         initial.selectedDownloadIDs = [earlier.id]
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -187,9 +186,9 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func confirmedBulkDeleteRemovesOnlyTheFilesThatWereActuallyDeletedAndKeepsTheOthersSelected() async {
-        let first = download(Constants.oldName)
+        let first = download(TestFile.oldPDF)
         let stuck = download("locked.pdf")
-        let last = download(Constants.newName)
+        let last = download(TestFile.newPDF)
         var initial = state(downloads: [first, stuck, last])
         initial.isSelecting = true
         initial.selectedDownloadIDs = [first.id, stuck.id, last.id]
@@ -217,7 +216,7 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func confirmingBulkDeleteWithNothingSelectedOnlyDismissesTheDialog() async {
-        var initial = state(downloads: [download(Constants.oldName)])
+        var initial = state(downloads: [download(TestFile.oldPDF)])
         initial.bulkDeletePhase = .confirming
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
 
@@ -236,7 +235,7 @@ struct OfflineTabRenameAndDeleteTests {
 
     @Test
     func aFailedRefreshOverAPopulatedListKeepsTheListAndToasts() async {
-        let item = download(Constants.oldName)
+        let item = download(TestFile.oldPDF)
         let store = TestStore(initialState: state(downloads: [item])) { OfflineTabFeature() }
 
         await store.send(.downloadsResponse(.failure(.offline))) {

@@ -9,10 +9,10 @@ import UniformTypeIdentifiers
 @Suite("Staging failures leave nothing behind")
 struct UploadStagingFailureTests {
     private enum Constants {
-        static let aBinary = "a.bin"
+        static let aBinary = TestFile.aBinary
         static let firstBinary = "first.bin"
         static let secondBinary = "second.bin"
-        static let sourceBinary = "source.bin"
+        static let sourceBinary = TestFile.sourceBinary
         static let sourceBytes = 100
         static let spareBytes: Int64 = 150
         static let concurrentReservations = 64
@@ -73,33 +73,30 @@ struct UploadStagingFailureTests {
         #expect(envelopes(of: batch).isEmpty)
     }
 
-    @Test("Every way a full disk is reported becomes insufficient space, and no partial envelope stays")
-    func fullDiskInAllItsForms() throws {
-        let posix = NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))
-        let quota = NSError(domain: NSPOSIXErrorDomain, code: Int(EDQUOT))
-        let wrapped = NSError(
-            domain: NSCocoaErrorDomain,
-            code: CocoaError.fileWriteUnknown.rawValue,
-            userInfo: [NSUnderlyingErrorKey: posix]
-        )
-        let errors: [any Error] = [
+    @Test(
+        "Every way a full disk is reported becomes insufficient space, and no partial envelope stays",
+        arguments: [
             CocoaError(.fileWriteOutOfSpace),
-            posix,
-            quota,
-            wrapped,
+            NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC)),
+            NSError(domain: NSPOSIXErrorDomain, code: Int(EDQUOT)),
+            NSError(
+                domain: NSCocoaErrorDomain,
+                code: CocoaError.fileWriteUnknown.rawValue,
+                userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(ENOSPC))]
+            ),
             ShareUploadError.insufficientSpace,
-        ]
-        for error in errors {
-            let root = try temporaryDirectory()
-            defer { try? FileManager.default.removeItem(at: root) }
-            var batch = try makeBatch(in: root)
-            batch.writeEnvelope = failingWriter(error)
+        ] as [any Error]
+    )
+    func fullDiskInAllItsForms(error: any Error) throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        var batch = try makeBatch(in: root)
+        batch.writeEnvelope = failingWriter(error)
 
-            #expect(throws: ShareUploadError.insufficientSpace, "\(error)") {
-                try batch.envelope(for: source(in: root), fileName: Constants.aBinary)
-            }
-            #expect(envelopes(of: batch).isEmpty, "\(error)")
+        #expect(throws: ShareUploadError.insufficientSpace) {
+            try batch.envelope(for: source(in: root), fileName: Constants.aBinary)
         }
+        #expect(envelopes(of: batch).isEmpty)
     }
 
     @Test("Other POSIX errors are not mistaken for a full disk")
@@ -114,7 +111,7 @@ struct UploadStagingFailureTests {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
         let still = try source(in: root, name: ShareUploadsTestValue.heicName)
-        let movie = try source(in: root, name: "0F3A.mov")
+        let movie = try source(in: root, name: TestFile.hashedClip)
         let provider = livePhotoProvider(still: still, movie: movie)
         var batch = try makeBatch(in: root)
         let write = batch.writeEnvelope

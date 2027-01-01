@@ -12,11 +12,15 @@ private enum Constants {
     #endif
 }
 
-public struct AlertDialog<Accessory: View>: View {
-    public enum ConfirmState: Sendable {
-        case ready, disabled, loading
-    }
+public enum DSConfirmState: Sendable {
+    case ready, disabled, preparing, loading
 
+    var isSpinning: Bool {
+        self == .preparing || self == .loading
+    }
+}
+
+public struct AlertDialog<Accessory: View>: View {
     let icon: DSAlertIcon
     let title: String
     let message: String?
@@ -24,7 +28,7 @@ public struct AlertDialog<Accessory: View>: View {
     let cancelTitle: String?
     let neutralTitle: String?
     let isDestructive: Bool
-    let confirmState: ConfirmState
+    let confirmState: DSConfirmState
     let accessory: Accessory
     let onConfirm: () -> Void
     let onNeutral: (() -> Void)?
@@ -38,7 +42,7 @@ public struct AlertDialog<Accessory: View>: View {
         cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
-        confirmState: ConfirmState = .ready,
+        confirmState: DSConfirmState = .ready,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
         onCancel: @escaping () -> Void,
@@ -92,7 +96,7 @@ public struct AlertDialog<Accessory: View>: View {
                 button(
                     confirmTitle,
                     style: isDestructive ? .failure : .primary,
-                    isLoading: confirmState == .loading,
+                    isLoading: confirmState.isSpinning,
                     action: onConfirm
                 )
                 .keyboardShortcut(isDestructive ? nil : .defaultAction)
@@ -152,7 +156,7 @@ public extension AlertDialog where Accessory == EmptyView {
         cancelTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         isDestructive: Bool = true,
-        confirmState: ConfirmState = .ready,
+        confirmState: DSConfirmState = .ready,
         onConfirm: @escaping () -> Void,
         onNeutral: (() -> Void)? = nil,
         onCancel: @escaping () -> Void

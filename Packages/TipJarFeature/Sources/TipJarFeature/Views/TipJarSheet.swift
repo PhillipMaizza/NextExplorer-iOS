@@ -58,9 +58,15 @@ struct TipJarSheet: View {
     private var content: some View {
         switch store.productsPhase {
         case .idle, .loading:
-            DSSpinner()
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, Metrics.verticalPadding)
+            VStack(spacing: Metrics.rowSpacing) {
+                ForEach(TipProductID.all, id: \.self) { id in
+                    tierRow(TipProduct(id: id, displayName: L10n.TipJar.title, displayPrice: ""))
+                }
+            }
+            .redacted(reason: .placeholder)
+            .shimmering()
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
         case let .failed(message, _):
             DSNote(message, kind: .error)
             Button(L10n.Common.retry) { store.send(.retryButtonTapped) }
@@ -92,13 +98,14 @@ struct TipJarSheet: View {
             .padding(.horizontal, Metrics.rowHorizontalPadding)
             .frame(maxWidth: .infinity)
             .background(
-                RoundedRectangle(cornerRadius: .radiusControl)
-                    .strokeBorder(Color.borderPrimary.opacity(.opacityDim), lineWidth: 1)
+                RoundedRectangle(cornerRadius: .radiusControl).fill(Color.backgroundSecondary)
             )
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.purchasingID != nil)
+        .opacity(store.purchasingID == nil || store.purchasingID == product.id ? 1 : .opacityHalf)
         .accessibilityLabel(L10n.Common.pair(product.displayName, product.displayPrice))
+        .accessibilityValue(store.purchasingID == product.id ? L10n.Common.loading : "")
     }
 }
 

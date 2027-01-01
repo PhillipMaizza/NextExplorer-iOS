@@ -9,6 +9,7 @@ import SwiftUI
 enum APITokensMetrics {
     static let sectionSpacing: CGFloat = .space16
     static let rowIconSize: CGFloat = .size20
+    static let iconFillOpacity: Double = .opacityFaint
     static let horizontalPadding: CGFloat = .space16
     static let sheetMinWidth: CGFloat = 420
     static let sheetMinHeight: CGFloat = 460
@@ -92,13 +93,14 @@ public struct APITokensView: View {
             .padding(.horizontal, Metrics.horizontalPadding)
             .padding(.vertical, Metrics.sectionSpacing)
         }
+        .guideAlignment(isGuideShown: store.phase != .loaded || store.tokens.isEmpty)
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ApiTokens.navigationTitle)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if !store.tokens.isEmpty {
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                InfoSheetButton(title: L10n.ApiTokens.navigationTitle, message: L10n.ApiTokens.intro)
+                if !store.tokens.isEmpty {
                     Button { store.send(.newTokenButtonTapped) } label: {
                         IconKit.plus.foregroundStyle(Color.primaryDS)
                     }
@@ -123,7 +125,6 @@ public struct APITokensView: View {
                 EmptyGuideTile(icon: IconKit.key)
             } detail: {
                 GuideBody(L10n.ApiTokens.emptyMessage)
-                DSNote(L10n.ApiTokens.intro, kind: .info)
                 GuideButton(L10n.ApiTokens.newButton) { store.send(.newTokenButtonTapped) }
                     .padding(.top, .space4)
             }
@@ -155,7 +156,10 @@ private struct APITokenRow: View {
                     .regularSquare(.iconSmall)
                     .foregroundStyle(Color.accent)
                     .frame(width: .size36, height: .size36)
-                    .background(RoundedRectangle(cornerRadius: .radiusControl).fill(Color.accent.opacity(0.12)))
+                    .background(
+                        RoundedRectangle(cornerRadius: .radiusControl)
+                            .fill(Color.accent.opacity(APITokensMetrics.iconFillOpacity))
+                    )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: .space2) {
                     HStack(spacing: .space8) {

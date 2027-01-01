@@ -5,6 +5,12 @@ import Testing
 import TestUtils
 import UserNotifications
 
+#if os(iOS)
+    private let answeredStatuses: [UNAuthorizationStatus] = [.authorized, .denied, .provisional, .ephemeral]
+#else
+    private let answeredStatuses: [UNAuthorizationStatus] = [.authorized, .denied, .provisional]
+#endif
+
 @Suite("Upload notifications")
 struct UploadNotificationTests {
     private func outcome(
@@ -48,7 +54,7 @@ struct UploadNotificationTests {
             let failures = (1 ... count).map { FailedUpload(name: "f\($0).jpg", cause: cause) }
             return english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)).body }
         }
-        #expect(body(.unauthorized) == "1 file wasn't uploaded. Sign in again, then retry.\nf1.jpg")
+        #expect(body(.unauthorized) == "1 file wasn't uploaded. Sign in, then try again.\nf1.jpg")
         #expect(body(.forbidden).contains("permission"))
         #expect(body(.serverFull).contains("out of storage"))
         #expect(body(.network).contains("connection failed"))
@@ -68,7 +74,7 @@ struct UploadNotificationTests {
         let notification = english { UploadNotification(outcome: outcome(uploaded: 0, failures: failures)) }
         let lines = notification.body.components(separatedBy: "\n")
         #expect(lines.count == 3)
-        #expect(lines[0].hasPrefix("1 file wasn't uploaded. Sign in again"))
+        #expect(lines[0].hasPrefix("1 file wasn't uploaded. Sign in, then try again."))
         #expect(lines[1].hasPrefix("4 files weren't uploaded."))
         #expect(lines[2] == "a.jpg, b.jpg, c.jpg, and 2 more")
     }
@@ -94,17 +100,17 @@ struct UploadNotificationTests {
         #expect(line("ar", 5) == "\u{2068}f1.jpg\u{2069} و\u{2068}f2.jpg\u{2069} و\u{2068}f3.jpg\u{2069} و2 أخرى")
     }
 
-    @Test("The user info carries the batch, its account and its folder, never file names or the server")
-    func userInfo() {
-        let failures = [FailedUpload(name: TestFile.aPhoto, cause: .serverFull)]
-        let failed = UploadNotification(outcome: outcome(uploaded: 1, failures: failures)).userInfo
-        let clean = UploadNotification(outcome: outcome(uploaded: 1)).userInfo
-        for info in [failed, clean] {
-            #expect(info.count == 3)
-            #expect(info[UploadNotificationKey.batchID] as? String == TestUpload.batchID)
-            #expect(info[UploadNotificationKey.accountID] as? String == TestUpload.accountID)
-            #expect(info[UploadNotificationKey.destination] as? String == TestPath.photos2026)
-        }
+    @Test("The user info carries the batch, its account and its folder, never file names or the server", arguments: [
+        [FailedUpload(name: TestFile.aPhoto, cause: .serverFull)],
+        [],
+    ])
+    func userInfo(failures: [FailedUpload]) {
+        let info = UploadNotification(outcome: outcome(uploaded: 1, failures: failures)).userInfo
+
+        #expect(info.count == 3)
+        #expect(info[UploadNotificationKey.batchID] as? String == TestUpload.batchID)
+        #expect(info[UploadNotificationKey.accountID] as? String == TestUpload.accountID)
+        #expect(info[UploadNotificationKey.destination] as? String == TestPath.photos2026)
     }
 
     @Test("Both categories hide the body behind a placeholder when previews are hidden")
@@ -157,10 +163,10 @@ struct UploadNotificationTests {
             repeating: UploadNotificationIdentifier.retryFailureNotification,
             count: 2
         ))
-        #expect(requests.map(\.content.title) == ["Couldn't retry", "Couldn't retry"])
+        #expect(requests.map(\.content.title) == ["Couldn't try again", "Couldn't try again"])
         #expect(requests.map(\.content.body) == [
             "Open NextExplorer and share the files again.",
-            "Sign in to NextExplorer, then tap Retry again.",
+            "Sign in to NextExplorer, then tap Try again.",
         ])
     }
 
@@ -249,17 +255,11 @@ struct UploadNotificationTests {
         #expect(requests.options == [[.alert, .sound]])
     }
 
-    @Test("An earlier answer, quiet or not, is never asked again")
-    func neverAsksTwice() async {
-        var answered: [UNAuthorizationStatus] = [.authorized, .denied, .provisional]
-        #if os(iOS)
-            answered.append(.ephemeral)
-        #endif
-        for status in answered {
-            let requests = Requests()
-            await UploadNotifier.requestPermission(using: authorization(status: status, requests: requests))
-            #expect(requests.options.isEmpty, "\(status.rawValue)")
-        }
+    @Test("An earlier answer, quiet or not, is never asked again", arguments: answeredStatuses)
+    func neverAsksTwice(status: UNAuthorizationStatus) async {
+        let requests = Requests()
+        await UploadNotifier.requestPermission(using: authorization(status: status, requests: requests))
+        #expect(requests.options.isEmpty)
     }
 
     @Test("Where the full prompt cannot be shown the quiet permission is the fallback")

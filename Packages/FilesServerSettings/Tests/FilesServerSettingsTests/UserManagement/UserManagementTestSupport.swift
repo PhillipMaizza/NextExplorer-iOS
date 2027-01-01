@@ -42,7 +42,7 @@ extension UserManagementTestSupport {
         UserVolume(
             id: TestETag.first,
             userId: "2",
-            label: TestFolder.projects,
+            label: SampleName.projects,
             path: TestPath.srvProjects,
             accessMode: .readwrite
         )

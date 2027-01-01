@@ -30,6 +30,18 @@ struct BrowseFilterChipRow: View {
                 onSelectAll: { store.send(.folderFilterCleared, animation: DSMotion.listDiff) }
             )
             .disabled(store.isSelecting)
+        } else if !isRegularLayout, !store.isListingKnown, store.phase.errorMessage == nil,
+                  !store.directoryPath.isEmpty
+        {
+            SearchFilterChips(
+                availableCategories: [.image, .document],
+                selectedCategories: [],
+                onToggle: { _ in },
+                onSelectAll: {}
+            )
+            .redacted(reason: .placeholder)
+            .shimmering()
+            .allowsHitTesting(false)
         }
     }
 }

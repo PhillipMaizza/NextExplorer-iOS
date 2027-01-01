@@ -72,13 +72,12 @@ struct SearchStatusFooter: View {
         private func searchEverywhereCard(action: @escaping () -> Void) -> some View {
             Button(action: action) {
                 HStack(spacing: .space12) {
-                    IconKit.search
-                        .foregroundStyle(Color.accentText)
+                    EmptyGuideTile(icon: IconKit.search, size: .size32)
                     VStack(alignment: .leading, spacing: .space2) {
                         Text(L10n.Browse.searchEverywhereTitle)
                             .type(.body2(.semibold), style: .primaryOnSurface)
                         Text(L10n.Browse.searchEverywhereSubtitle(searchQuery))
-                            .type(.body3(.regular), style: .primaryOnSurface)
+                            .type(.body3(.regular), style: .secondary)
                             .lineLimit(2)
                     }
                     Spacer(minLength: .space8)
@@ -88,7 +87,7 @@ struct SearchStatusFooter: View {
                 .padding(.horizontal, .space16)
                 .padding(.vertical, .space12)
                 .background(
-                    Color.accent.opacity(0.14),
+                    Color.backgroundSecondary,
                     in: RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
                 )
             }

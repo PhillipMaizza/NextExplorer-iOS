@@ -43,7 +43,10 @@ struct LoginFormStepActionTests {
         .credentials,
     ])
     func theCurrentStepDoesNothing(page: LoginFormFeature.Page) async {
-        let store = Support.makeStore(LoginFormFeature.State(currentPage: page, host: Support.host), clock: TestClock())
+        let store = Support.makeStore(
+            LoginFormFeature.State(currentPage: page, host: TestHost.nextExplorer),
+            clock: TestClock()
+        )
 
         await store.send(.stepSelected(page))
     }

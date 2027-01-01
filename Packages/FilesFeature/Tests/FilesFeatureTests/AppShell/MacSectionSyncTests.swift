@@ -53,7 +53,7 @@ import TestUtils
         )
         private nonisolated static let transferred = TransferResult(
             destination: TestFolder.docs,
-            items: [.init(from: "Other/a.txt", to: TestPath.docsAText)]
+            items: [.init(from: TestPath.otherAText, to: TestPath.docsAText)]
         )
 
         @Test(
@@ -312,7 +312,7 @@ import TestUtils
             arguments: savedToasts
         )
         func aFinishedSaveConfirmsWhereItLandedInFinder(_ toast: SavedToast) async {
-            let savedURL = URL(fileURLWithPath: "/Users/jdoe/Desktop/report.pdf")
+            let savedURL = URL(fileURLWithPath: TestPath.desktopReportPDF)
             let store = makeStore()
 
             await store.send(.downloadQueue(.delegate(.queueFinished(DownloadQueueFeature.FinishSummary(

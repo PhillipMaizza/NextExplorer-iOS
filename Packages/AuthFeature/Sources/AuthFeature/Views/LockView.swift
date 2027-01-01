@@ -41,11 +41,11 @@ public struct LockView: View {
             DSAlertSheet(
                 icon: .signOut,
                 title: L10n.Settings.signOutAlertTitle,
-                message: L10n.Settings.signOutMessage,
+                message: L10n.Settings.accountSignOutMessage(store.account.displayName),
                 confirmTitle: L10n.Settings.signOutButton,
                 dismissTitle: L10n.Dialog.staySignedIn,
                 role: .destructive,
-                isConfirmLoading: store.signOut.isRunning,
+                confirmState: store.signOut.isRunning ? .loading : .ready,
                 onConfirm: { store.send(.signOutConfirmed) },
                 onDismiss: { store.send(.signOutCancelled) }
             )
@@ -112,17 +112,26 @@ public struct LockView: View {
         #if os(macOS)
             .medium
         #elseif os(iOS)
-            .large
+            .medium
         #endif
     }
 
     #if os(iOS)
         private func signInSheet(_ loginStore: StoreOf<LoginFormFeature>) -> some View {
-            LoginFormView(
-                store: loginStore,
-                shouldAutoFocus: true,
-                presentation: .lock
-            )
+            ScrollView {
+                LoginFormView(
+                    store: loginStore,
+                    presentation: .lock,
+                    locked: LockedSignIn(account: store.account, onChangeServer: nil)
+                )
+            }
+            .scrollBounceBehavior(.basedOnSize)
+            .overlay(alignment: .topTrailing) {
+                DSCloseButton { store.send(.signIn(.dismiss)) }
+                    .padding(.space24)
+            }
+            .environment(\.regularInsetFill, .regularSegment)
+            .presentationBackground(Color.regularCard)
         }
     #endif
 }

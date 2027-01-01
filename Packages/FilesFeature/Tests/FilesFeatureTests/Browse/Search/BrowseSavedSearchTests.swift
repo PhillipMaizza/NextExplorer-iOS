@@ -15,7 +15,6 @@ import TestUtils
 @MainActor
 struct BrowseSavedSearchTests {
     private enum Constants {
-        static let deepPhoto = "vacation-plan.pdf"
         static let unopened = "Unopened"
         static let unopenedPath = "Docs/Unopened"
         static let serverError = 500
@@ -25,14 +24,14 @@ struct BrowseSavedSearchTests {
     private let photo = BrowseFixtures.file(SampleName.vacationJPG, in: TestFolder.docs, size: 4096)
     private let trips = BrowseFixtures.folder(TestFolder.trips, in: TestFolder.docs)
     private let unopened = BrowseFixtures.folder(Constants.unopened, in: TestFolder.docs)
-    private let deepPhoto = BrowseFixtures.file(Constants.deepPhoto, in: TestPath.docsTrips)
+    private let deepPhoto = BrowseFixtures.file(TestFile.vacationPlanPDF, in: TestPath.docsTrips)
 
     private var photoMatch: SearchResultItem {
         SearchResultItem(name: SampleName.vacationJPG, path: TestFolder.docs, kind: SearchResultItem.fileKind)
     }
 
     private var deepMatch: SearchResultItem {
-        SearchResultItem(name: Constants.deepPhoto, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
+        SearchResultItem(name: TestFile.vacationPlanPDF, path: TestPath.docsTrips, kind: SearchResultItem.fileKind)
     }
 
     /// `Docs` and `Docs/Trips` saved on the device; `Docs/Unopened` was never opened.

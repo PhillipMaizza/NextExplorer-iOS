@@ -9,44 +9,18 @@ struct DateDisplayFormatTests {
     /// stable across any reasonable local time zone the test machine might run in.
     private let date = MockDate.date.addingTimeInterval(49_600)
 
-    @Test
-    func slashMonthDayYearFormatsAsSlashSeparatedUSOrder() {
-        #expect(DateDisplayFormat.slashMonthDayYear.string(from: date) == "11/15/2023")
-    }
-
-    @Test
-    func slashDayMonthYearFormatsAsSlashSeparatedInternationalOrder() {
-        #expect(DateDisplayFormat.slashDayMonthYear.string(from: date) == "15/11/2023")
-    }
-
-    @Test
-    func dashYearMonthDayFormatsAsISO8601DateOnly() {
-        #expect(DateDisplayFormat.dashYearMonthDay.string(from: date) == "2023-11-15")
-    }
-
-    @Test
-    func dashDayMonthYearFormatsAsDashSeparatedInternationalOrder() {
-        #expect(DateDisplayFormat.dashDayMonthYear.string(from: date) == "15-11-2023")
-    }
-
-    @Test
-    func dashMonthDayYearFormatsAsDashSeparatedUSOrder() {
-        #expect(DateDisplayFormat.dashMonthDayYear.string(from: date) == "11-15-2023")
-    }
-
-    @Test
-    func dotDayMonthYearFormatsAsDotSeparatedInternationalOrder() {
-        #expect(DateDisplayFormat.dotDayMonthYear.string(from: date) == "15.11.2023")
-    }
-
-    @Test
-    func abbreviatedMonthDayYearFormatsWithAShortMonthName() {
-        #expect(DateDisplayFormat.abbreviatedMonthDayYear.string(from: date) == "Nov 15, 2023")
-    }
-
-    @Test
-    func dayAbbreviatedMonthYearFormatsWithTheDayFirst() {
-        #expect(DateDisplayFormat.dayAbbreviatedMonthYear.string(from: date) == "15 Nov 2023")
+    @Test("each format writes the date in its own order and separator", arguments: [
+        (DateDisplayFormat.slashMonthDayYear, "11/15/2023"),
+        (.slashDayMonthYear, "15/11/2023"),
+        (.dashYearMonthDay, "2023-11-15"),
+        (.dashDayMonthYear, "15-11-2023"),
+        (.dashMonthDayYear, "11-15-2023"),
+        (.dotDayMonthYear, "15.11.2023"),
+        (.abbreviatedMonthDayYear, "Nov 15, 2023"),
+        (.dayAbbreviatedMonthYear, "15 Nov 2023"),
+    ])
+    func formats(format: DateDisplayFormat, expected: String) {
+        #expect(format.string(from: date) == expected)
     }
 
     @Test

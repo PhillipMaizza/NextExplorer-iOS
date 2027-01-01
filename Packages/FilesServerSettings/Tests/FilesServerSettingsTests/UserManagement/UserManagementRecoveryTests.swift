@@ -122,7 +122,7 @@ struct UserManagementRecoveryTests: UserManagementTestSupport {
         }
         await store.receive(\.detail.presented.securityResetResponse) {
             $0.detail?.running.remove(.resettingSecurity)
-            $0.detail?.errorMessage = "User not found"
+            $0.detail?.failure = .init(operation: .resettingSecurity, message: "User not found")
         }
         #expect(store.state.users[id: "2"] == locked)
     }

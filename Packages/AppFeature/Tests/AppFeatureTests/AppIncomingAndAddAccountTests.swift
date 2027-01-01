@@ -40,7 +40,7 @@ extension AppSuites {
         )
         func incomingFilesWhileSignedInAreHandedOver() async {
             let scan = URL(fileURLWithPath: Constants.scanPath)
-            let prepared = PickedFile(id: TestID.uuid(), fileURL: scan, fileName: "Scan.pdf", size: 10)
+            let prepared = PickedFile(id: TestID.uuid(), fileURL: scan, fileName: TestFile.scannedPDF, size: 10)
             let stagedURLs = LockIsolated<[URL]>([])
             let store = makeStore(authenticated(AppFixtures.serverA, AppFixtures.userA)) {
                 $0.uploadStaging.stageDocuments = { urls in
@@ -179,18 +179,12 @@ extension AppSuites {
             await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
             await store.receive(\.addAccount.presented.accountAlreadyAdded) {
                 $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.alreadyAdded = summaryB
                 $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
             }
             await store.receive(\.accountsRefreshed)
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.addAccount.presented.errorRevealed) {
-                $0.addAccount?.errorReveal = .shown(
-                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
-                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
-                )
-            }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
                 $0.addAccount?.errorReveal = .shown(
                     message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
                     highlight: .none
@@ -219,6 +213,7 @@ extension AppSuites {
             await store.send(.addAccount(.presented(.delegate(.authenticated(AppFixtures.userB, AppFixtures.serverB)))))
             await store.receive(\.addAccount.presented.accountAlreadyAdded) {
                 $0.addAccount?.currentPage = .credentials
+                $0.addAccount?.alreadyAdded = summaryB
                 $0.addAccount?.errorMessage = L10n.Login.errorAccountAlreadyAdded(summaryB.displayName)
             }
             await store.receive(\.destination.authenticated.mainTab.saveFailed) {
@@ -229,13 +224,6 @@ extension AppSuites {
             await store.receive(\.accountsRefreshed)
             await clock.advance(by: .seconds(0.4))
             await store.receive(\.addAccount.presented.errorRevealed) {
-                $0.addAccount?.errorReveal = .shown(
-                    message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
-                    highlight: LoginFormFeature.InvalidFieldHighlight(scope: nil)
-                )
-            }
-            await clock.advance(by: .seconds(2))
-            await store.receive(\.addAccount.presented.invalidFieldHighlightExpired) {
                 $0.addAccount?.errorReveal = .shown(
                     message: L10n.Login.errorAccountAlreadyAdded(summaryB.displayName),
                     highlight: .none

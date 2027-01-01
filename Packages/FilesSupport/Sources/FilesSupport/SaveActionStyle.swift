@@ -31,7 +31,7 @@ public enum MoveActionStyle {
         #if os(macOS)
             L10n.Browse.actionMoveTo
         #elseif os(iOS)
-            L10n.Browse.actionMove
+            L10n.Browse.actionMoveToFolder
         #endif
     }
 }

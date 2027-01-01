@@ -16,9 +16,10 @@ public struct DSSheetHeader: View {
     private let message: String?
     private let tone: EmptyGuideTile.Tone
     private let closeAccessibilityLabel: String
-    private let onClose: () -> Void
+    private let onClose: (() -> Void)?
     private let back: Back?
     private let leading: AnyView?
+    @Environment(\.askBeforeClosing) private var askBeforeClosing
 
     public struct Back {
         let accessibilityLabel: String
@@ -39,7 +40,7 @@ public struct DSSheetHeader: View {
         closeAccessibilityLabel: String = "Close",
         back: Back? = nil,
         leading: AnyView? = nil,
-        onClose: @escaping () -> Void
+        onClose: (() -> Void)? = nil
     ) {
         self.back = back
         self.leading = leading
@@ -69,7 +70,15 @@ public struct DSSheetHeader: View {
 
                 Spacer(minLength: .space8)
 
-                DSCloseButton(accessibilityLabel: closeAccessibilityLabel, action: onClose)
+                if let onClose {
+                    DSCloseButton(accessibilityLabel: closeAccessibilityLabel) {
+                        if let askBeforeClosing {
+                            askBeforeClosing.ask(onClose)
+                        } else {
+                            onClose()
+                        }
+                    }
+                }
             }
 
             if let title {
@@ -78,6 +87,7 @@ public struct DSSheetHeader: View {
                         .type(.headline3)
                         .foregroundStyle(Color.primaryDS)
                         .lineLimit(titleLineLimit)
+                        .accessibilityAddTraits(.isHeader)
                     if let message {
                         Text(message)
                             .type(.body2(.regular), style: .secondary)

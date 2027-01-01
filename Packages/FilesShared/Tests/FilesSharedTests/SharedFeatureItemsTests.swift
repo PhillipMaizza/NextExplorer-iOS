@@ -13,8 +13,8 @@ import TestUtils
 struct SharedFeatureItemsTests {
     let serverURL = TestHost.serverURL
     let day: TimeInterval = 86_400
-    let anna = User(id: "u1", username: "anna", email: nil, displayName: "Anna Moreau")
-    let jonas = User(id: "u2", username: "jonas", email: nil, displayName: "Jonas Keller")
+    let anna = User(id: "u1", username: "anna", email: nil, displayName: TestUser.annaName)
+    let jonas = User(id: "u2", username: "jonas", email: nil, displayName: TestUser.jonasName)
     let lea = User(id: "u3", username: "lea", email: nil, displayName: "Lea Sato")
 
     /// A By me link on `path`, created `age` seconds after the mock date so the default
@@ -144,7 +144,7 @@ struct SharedFeatureItemsTests {
         let items = state(withMe: [first, second]).items(for: .withMe)
 
         #expect(items.map(\.id) == ["w1", "w2"])
-        #expect(items[0].badges[0].people == [SharePerson(id: "u1", name: "Anna Moreau")])
+        #expect(items[0].badges[0].people == [SharePerson(id: "u1", name: TestUser.annaName)])
         #expect(items[1].badges[0].people[0].name == state().sharedByLabel(for: second))
         #expect(items.allSatisfy { $0.location == nil })
     }
@@ -152,14 +152,14 @@ struct SharedFeatureItemsTests {
     @Test("A received share is titled by its owner's label, as the web names it, and keeps its file name")
     func withMeTitlesAShareByItsLabel() throws {
         let labelled = withMe("w1", owner: "u1", name: TestFile.capitalReportPDF, label: "Night notes")
-        let plain = withMe("w2", owner: "u1", name: "Notes.txt")
+        let plain = withMe("w2", owner: "u1", name: TestFile.capitalNotesText)
 
         let items = state(withMe: [labelled, plain]).items(for: .withMe)
         let titled = try #require(items.first { $0.id == "w1" })
         let untitled = try #require(items.first { $0.id == "w2" })
         #expect(titled.title == "Night notes")
         #expect(titled.name == TestFile.capitalReportPDF)
-        #expect(untitled.title == "Notes.txt")
+        #expect(untitled.title == TestFile.capitalNotesText)
     }
 
     @Test("Searching With me finds a labelled share by its file or folder name too, as the web does")
@@ -188,7 +188,7 @@ struct SharedFeatureItemsTests {
         let shares = [
             byMe("a", path: TestFolder.roadmap, age: 40),
             byMe("b", path: TestFolder.roadmap, users: ["u2", "u1"], age: 30),
-            byMe("c", path: "Budget.xlsx", users: ["u2"], age: 20),
+            byMe("c", path: TestFile.budgetSheet, users: ["u2"], age: 20),
             byMe("d", path: "Logo.png", users: ["u3", "u99"], age: 10),
         ]
 
@@ -224,14 +224,14 @@ struct SharedFeatureItemsTests {
         let shares = [
             byMe("a", path: TestFolder.roadmap, age: 30),
             byMe("b", path: TestFolder.roadmap, users: ["u1"], age: 20),
-            byMe("c", path: "Budget.xlsx", users: ["u2"], age: 10),
+            byMe("c", path: TestFile.budgetSheet, users: ["u2"], age: 10),
         ]
         let store = TestStore(initialState: state(byMe: shares)) {
             SharedFeature()
         }
 
         await store.send(.filterChanged(.byMe, .people(["u2"]))) { $0.filters[.byMe] = .people(["u2"]) }
-        #expect(store.state.items(for: .byMe).map(\.name) == ["Budget.xlsx"])
+        #expect(store.state.items(for: .byMe).map(\.name) == [TestFile.budgetSheet])
         #expect(store.state.items(for: .withMe).isEmpty)
 
         await store.send(.filterChanged(.byMe, .anyone)) { $0.filters[.byMe] = .anyone }
@@ -246,7 +246,7 @@ struct SharedFeatureItemsTests {
     func peopleWithASharedItemJoinThePickAndOthersStartANewOne() async {
         let shares = [
             byMe("a", path: TestFolder.roadmap, users: ["u1", "u2"], age: 30),
-            byMe("b", path: "Budget.xlsx", users: ["u1"], age: 20),
+            byMe("b", path: TestFile.budgetSheet, users: ["u1"], age: 20),
             byMe("c", path: "Notes.md", users: ["u3"], age: 10),
         ]
         let store = TestStore(initialState: state(byMe: shares)) {

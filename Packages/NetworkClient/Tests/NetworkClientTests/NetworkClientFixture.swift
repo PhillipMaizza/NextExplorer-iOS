@@ -24,7 +24,7 @@ enum NetworkClientFixture: String, FixtureFile {
         case .clientIdentity, .clientLegacyIdentity, .rogueClientIdentity, .serverIdentity:
             "p12"
         case .responseErrorNameRequired, .responseOkTrue:
-            "json"
+            TestKind.json
         }
     }
 }

@@ -29,6 +29,7 @@
         var onToggleBars: () -> Void = {}
 
         @Dependency(\.filesClient) private var filesClient
+        @Environment(\.screen) private var screen
 
         var body: some View {
             switch PreviewKind(item) {
@@ -36,6 +37,8 @@
                 // Without this each page stops at the safe area while the pager steps by the full
                 // width, so on iPhone Duo's inner panel the next page peeks in.
                 ImageGalleryPage(item: item, serverURL: serverURL, isNear: isNear)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(screen.usesPadDesign ? Color.backgroundPrimary : .black)
                     .ignoresSafeArea()
             case .media:
                 MediaGalleryPage(
@@ -43,11 +46,14 @@
                     serverURL: serverURL,
                     isPlaying: isPlaying,
                     contentInsets: barInsets,
+                    onDownload: onDownload,
                     onPlay: onPlay
                 )
                 .ignoresSafeArea()
             case .document where item.isPDF:
                 pdfPage
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.backgroundPrimary)
                     .ignoresSafeArea()
             case .text:
                 textPage
@@ -62,13 +68,8 @@
                 }
                 .ignoresSafeArea()
             case .unsupported:
-                FileSummaryView(
-                    item: item,
-                    message: L10n.UnsupportedPreview.cannotOpen,
-                    messageKind: .error,
-                    messageAction: onDownload.map { (L10n.UnsupportedPreview.downloadInstead, $0) }
-                )
-                .ignoresSafeArea()
+                NoPreviewPage(item: item, onDownload: onDownload)
+                    .ignoresSafeArea()
             }
         }
 

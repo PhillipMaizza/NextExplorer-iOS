@@ -18,7 +18,7 @@ struct BrowseClipboardAndShareTargetTests {
             state.$clipboard.withLock { $0 = FileClipboard(items: [item], operation: .copy) }
             state.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aText)
             #if os(iOS)
-                state.toast.raise(.success(L10n.Browse.clipboardCopiedOne(TestFile.aText)))
+                state.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedOne(TestFile.aText), isInPreview: false))
             #endif
         }
 

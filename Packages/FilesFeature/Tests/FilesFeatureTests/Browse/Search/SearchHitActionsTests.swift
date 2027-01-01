@@ -12,7 +12,7 @@ import TestUtils
 @MainActor
 struct SearchHitActionsTests {
     private enum Constants {
-        static let renamedName = "summary.pdf"
+        static let renamedName = TestFile.summaryPDF
         static let archiveName = "report.zip"
     }
 

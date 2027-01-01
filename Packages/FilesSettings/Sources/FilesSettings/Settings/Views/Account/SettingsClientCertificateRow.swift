@@ -14,24 +14,27 @@ struct SettingsClientCertificateRow: View {
     let onTap: () -> Void
 
     var body: some View {
-        HStack(spacing: .space16) {
+        Label {
+            HStack(spacing: .space8) {
+                VStack(alignment: .leading, spacing: .space2) {
+                    Text(name ?? L10n.Settings.clientCertificate)
+                        .type(.body2(.regular), style: .primaryOnSurface)
+                        .lineLimit(1)
+                    if name != nil, detail != name {
+                        Text(detail).type(.body3(.regular), style: .warning)
+                    }
+                }
+                Spacer(minLength: .zero)
+                Button(name == nil ? L10n.Common.add : L10n.Common.change, action: onTap)
+                    .buttonStyle(.ds(.secondary, size: .small))
+                    .disabled(isDisabled)
+            }
+        } icon: {
             IconKit.certificate
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
                 .regularSquare(.size20)
-            VStack(alignment: .leading, spacing: .space2) {
-                Text(name ?? L10n.Settings.clientCertificate)
-                    .type(.body2(.regular), style: .primaryOnSurface)
-                    .lineLimit(1)
-                if name != nil, detail != name {
-                    Text(detail).type(.body3(.regular), style: .warning)
-                }
-            }
-            Spacer(minLength: .space8)
-            Button(name == nil ? L10n.Common.add : L10n.Common.change, action: onTap)
-                .buttonStyle(.ds(.secondary, size: .small))
-                .disabled(isDisabled)
         }
     }
 }

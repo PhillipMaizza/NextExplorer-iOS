@@ -203,7 +203,7 @@ struct BrowseTextEditorTests {
         await store.receive(\.preview.textSaveResponse) { $0.preview.savingTexts = [:] }
         await store.receive(\.preview.delegate.saved) { $0.items[id: notes.id] = afterSave(notes, "one") }
         await store.receive(\.delegate.contentsChanged)
-        #expect(Set(saved.value) == [TestPath.docsNotes, "Docs/other.txt"])
+        #expect(Set(saved.value) == [TestPath.docsNotes, TestPath.docsOther])
     }
 
     @Test("Opening another file never cancels the save of the first")

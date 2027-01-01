@@ -234,7 +234,7 @@ struct ServerInfoFeatureTests {
     @Test(arguments: [
         (nil as ServerFeatures?, false, false),
         (ServerFeatures(isVolumeUsageEnabled: true), true, false),
-        (ServerFeatures(officeExtensions: ["docx"]), false, true),
+        (ServerFeatures(officeExtensions: [TestKind.word]), false, true),
     ])
     func theFeaturesDecideWhatTheScreenOffers(features: ServerFeatures?, volumes: Bool, office: Bool) {
         var state = makeState()

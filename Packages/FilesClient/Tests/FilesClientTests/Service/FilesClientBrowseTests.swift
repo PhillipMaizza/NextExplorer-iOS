@@ -40,26 +40,16 @@ extension FilesClientLiveTests {
             #expect(result.items.first?.dateModified == formatter.date(from: "2024-01-01T00:00:00.000Z"))
         }
 
-        @Test
-        func browseMaps401ToSessionExpired() async {
-            stub(statusCode: 401, body: Data())
-            await #expect(throws: FilesClientError.sessionExpired) {
-                _ = try await makeClient().browse(serverURL, "")
-            }
-        }
-
-        @Test
-        func browseMaps429ToRateLimited() async {
-            stub(statusCode: 429, body: Data())
-            await #expect(throws: FilesClientError.rateLimited) {
-                _ = try await makeClient().browse(serverURL, "")
-            }
-        }
-
-        @Test
-        func browseMaps500ToServerErrorWithStatusCode() async {
-            stub(statusCode: 500, body: Data())
-            await #expect(throws: FilesClientError.server(statusCode: 500)) {
+        @Test("A browse status maps to its error", arguments: [
+            (401, FilesClientError.sessionExpired),
+            (403, .forbidden(message: nil)),
+            (429, .rateLimited),
+            (500, .server(statusCode: 500)),
+            (503, .server(statusCode: 503)),
+        ])
+        func browseMapsAStatusToItsError(status: Int, expected: FilesClientError) async {
+            stub(statusCode: status, body: Data())
+            await #expect(throws: expected) {
                 _ = try await makeClient().browse(serverURL, "")
             }
         }

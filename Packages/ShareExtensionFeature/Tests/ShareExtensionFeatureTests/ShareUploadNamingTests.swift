@@ -12,9 +12,6 @@ extension ShareUploadFeatureTests {
     @Suite(.isolatedDependencies)
     struct ShareUploadNamingTests: ShareUploadHarness {
         private enum Constants {
-            static let reportBase = TestValue.report
-            static let reportExtension = "pdf"
-            static let photoBase = TestFile.cameraRollName
             static let newName = "Quarterly report"
             static let paddedNewName = "  Quarterly report  "
             static let separatorName = "2026/report"
@@ -23,8 +20,8 @@ extension ShareUploadFeatureTests {
 
         private var sharedNames: [SharedItemName] {
             [
-                SharedItemName(base: Constants.reportBase, fileExtension: Constants.reportExtension),
-                SharedItemName(base: Constants.photoBase),
+                SharedItemName(base: TestValue.report, fileExtension: TestKind.pdf),
+                SharedItemName(base: TestFile.cameraRollName),
             ]
         }
 
@@ -107,7 +104,7 @@ extension ShareUploadFeatureTests {
 
         @Test
         func aProblemNamesWhatIsWrong() {
-            var name = EditableItemName(SharedItemName(base: Constants.reportBase))
+            var name = EditableItemName(SharedItemName(base: TestValue.report))
             name.text = Constants.separatorName
             #expect(name.problem == .separators)
             name.text = Constants.reservedName

@@ -22,7 +22,7 @@ struct FavoritesFailurePathTests: FavoritesTestSupport {
 
     @Test("A failed refresh keeps the rows on screen and reports the error as a message")
     func aFailedRefreshKeepsTheRows() async {
-        let existing = makeFavorite(id: "1", path: "Old")
+        let existing = makeFavorite(id: "1", path: TestFolder.old)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.phase = .loading
         state.favorites = [existing]
@@ -37,7 +37,7 @@ struct FavoritesFailurePathTests: FavoritesTestSupport {
 
     @Test("A failed removal puts the row back to normal and reports the error")
     func aFailedRemovalReportsTheError() async {
-        let existing = makeFavorite(id: "1", path: "Old")
+        let existing = makeFavorite(id: "1", path: TestFolder.old)
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [existing]
         state.removingIDs = [existing.id]

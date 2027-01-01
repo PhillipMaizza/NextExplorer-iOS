@@ -16,12 +16,11 @@ struct OfflineTabListTests {
         static let zebra = "zebra.pdf"
         static let apple = "Apple.pdf"
         static let mango = "mango.txt"
-        static let folderPath = TestPath.tmpDownloads
     }
 
     private func download(_ name: String, size: Int64, modifiedOffset: TimeInterval) -> LocalDownload {
         LocalDownload(
-            url: URL(fileURLWithPath: "\(Constants.folderPath)\(name)"),
+            url: URL(fileURLWithPath: "\(TestPath.tmpDownloads)\(name)"),
             fileName: name,
             size: size,
             modifiedDate: MockDate.date.addingTimeInterval(modifiedOffset)

@@ -94,7 +94,7 @@ import CoreModels
         private func schedule(_ entry: Entry) {
             let message = entry.message
             guard !isPaused, !message.isPersistent,
-                  !(UITestEnvironment.isActive && message.action != nil) else { return }
+                  message.action == nil || !(UITestEnvironment.isActive || AssistiveReading.isRunning) else { return }
             let id = entry.id
             let delay = dismissDelay
             timers[id]?.cancel()

@@ -32,6 +32,7 @@ struct BrowseKeyboardActionsTests {
         items: [FileItem],
         selected: [FileItem],
         access: FileAccess? = nil,
+        isSelecting: Bool = false,
         configure: (inout DependencyValues) -> Void = { _ in }
     ) -> TestStoreOf<BrowseFeature> {
         var state = BrowseFixtures.state(
@@ -41,6 +42,7 @@ struct BrowseKeyboardActionsTests {
             access: access ?? self.access()
         )
         state.selectedItemIDs = Set(selected.map(\.id))
+        state.isSelecting = isSelecting
         return BrowseFixtures.store(state, configure: configure)
     }
 
@@ -56,7 +58,7 @@ struct BrowseKeyboardActionsTests {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first, third], operation: .copy) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCopiedMany(2)
             #if os(iOS)
-                $0.toast.raise(.success(L10n.Browse.clipboardCopiedMany(2)))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCopiedMany(2), isInPreview: false))
             #endif
         }
     }
@@ -69,8 +71,34 @@ struct BrowseKeyboardActionsTests {
             $0.$clipboard.withLock { $0 = FileClipboard(items: [first], operation: .move) }
             $0.clipboardStagedMessage = L10n.Browse.clipboardCutOne(TestFile.aText)
             #if os(iOS)
-                $0.toast.raise(.success(L10n.Browse.clipboardCutOne(TestFile.aText)))
+                $0.toast.raise(.clipboardStaged(L10n.Browse.clipboardCutOne(TestFile.aText), isInPreview: false))
             #endif
+        }
+    }
+
+    @Test("Copy and Cut from the keyboard leave select mode", arguments: [
+        (
+            BrowseFeature.Action.copySelectionButtonTapped,
+            TransferOperation.copy,
+            L10n.Browse.clipboardCopiedOne(TestFile.aText)
+        ),
+        (.cutSelectionButtonTapped, .move, L10n.Browse.clipboardCutOne(TestFile.aText)),
+    ])
+    func stagingInSelectModeLeavesIt(
+        action: BrowseFeature.Action,
+        operation: TransferOperation,
+        message: String
+    ) async {
+        let store = makeStore(items: [first], selected: [first], isSelecting: true)
+
+        await store.send(action) {
+            $0.$clipboard.withLock { $0 = FileClipboard(items: [first], operation: operation) }
+            $0.clipboardStagedMessage = message
+            #if os(iOS)
+                $0.toast.raise(.clipboardStaged(message, isInPreview: false))
+            #endif
+            $0.isSelecting = false
+            $0.selectedItemIDs = []
         }
     }
 

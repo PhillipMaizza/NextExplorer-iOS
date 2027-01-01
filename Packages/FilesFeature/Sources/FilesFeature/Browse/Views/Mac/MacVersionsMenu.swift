@@ -70,7 +70,7 @@
                         }
                     }
                     if history.rights.canDownload {
-                        Button(L10n.FileInfo.versionDownload) { onPick(); download(version) }
+                        Button(L10n.Common.download) { onPick(); download(version) }
                         if canSaveCopy {
                             Button(L10n.FileInfo.versionSaveCopy) {
                                 onPick()

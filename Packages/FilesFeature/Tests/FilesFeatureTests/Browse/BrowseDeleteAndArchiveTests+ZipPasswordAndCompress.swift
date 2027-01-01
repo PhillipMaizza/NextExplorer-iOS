@@ -42,7 +42,7 @@ extension BrowseDeleteAndArchiveTests {
 
     @Test("A protected zip asks for its password, says when it is wrong, and extracts with the right one")
     func protectedZipAsksForItsPasswordUntilItIsRight() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let extracted = BrowseFixtures.folder("bundle")
         let sent = LockIsolated<[String?]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
@@ -83,7 +83,7 @@ extension BrowseDeleteAndArchiveTests {
 
     @Test("Cancelling the password prompt leaves the archive alone")
     func cancellingThePasswordPromptClosesIt() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
             $0.filesClient.extractZipHere = { _, _, _ in throw FilesClientError.archivePasswordRequired }
         }
@@ -112,7 +112,7 @@ extension BrowseDeleteAndArchiveTests {
     @Test("Compressing adds the new archive, then reloads the listing so it carries the server's metadata")
     func compressTappedAddsTheNewArchiveOnSuccess() async {
         let folder = BrowseFixtures.folder(SampleName.photos, in: SampleName.documents)
-        let archive = BrowseFixtures.file("Photos.zip", in: SampleName.documents)
+        let archive = BrowseFixtures.file(TestFile.capitalPhotosArchive, in: SampleName.documents)
         let favorites = AsyncGate()
         let state = BrowseFixtures.state(SampleName.documents, items: [folder], access: BrowseTestSupport.fullAccess)
         let store = BrowseFixtures.store(state) {
@@ -189,7 +189,7 @@ extension BrowseDeleteAndArchiveTests {
 
     @Test("Compress and Extract do nothing where the server refuses new files or folders")
     func archiveActionsFollowTheCreateFlags() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let filesOnly = FileAccess(
             canRead: true, canWrite: true, canUpload: true, canDelete: true, canShare: true, canDownload: true,
             canCreateFolder: false, canCreateFile: true

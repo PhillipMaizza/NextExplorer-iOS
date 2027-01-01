@@ -3,10 +3,12 @@ public enum TestFolder {
     public static let inbox = "Inbox"
     public static let archive = "Archive"
     public static let files = "Files"
-    public static let other = "other"
     public static let reports = "Reports"
     public static let trips = "Trips"
     public static let holiday = "Holiday"
+    public static let music = "Music"
+    public static let old = "Old"
+    public static let payslips = "Payslips"
 }
 
 public enum TestFile {
@@ -26,6 +28,21 @@ public enum TestFile {
     public static let cameraClip = "a.MOV"
     public static let dotFile = ".env"
     public static let letter = "letter.docx"
+    public static let numberedPhoto = "IMG_1.jpg"
+    public static let photosArchive = "photos.zip"
+    public static let binary = "file.bin"
+    public static let hashedClip = "0F3A.mov"
+    public static let budgetSheet = "Budget.xlsx"
+    public static let brochurePDF = "brochure.pdf"
+    public static let capitalBText = "B.txt"
+    public static let internetPDF = "internet.pdf"
+    public static let newPDF = "new.pdf"
+    public static let oldPDF = "old.pdf"
+    public static let projectPlanPDF = "Project plan.pdf"
+    public static let savedText = "Saved.txt"
+    public static let tripPlanText = "Trip plan.txt"
+    public static let vacationPlanPDF = "vacation-plan.pdf"
+    public static let vacationThirdPhoto = "vacation-3.jpg"
 }
 
 public enum TestPath {
@@ -49,11 +66,25 @@ public enum TestPath {
     public static let docsTrips = "Docs/Trips"
     public static let docsAText = "Docs/a.txt"
     public static let personalSpace = "personal"
+    public static let cachedReportPDF = "/cache/report.pdf"
     public static let receivedShare = "share/CEDGWfwhCZ"
     public static let otherReceivedShare = "share/Other"
+    public static let documentsReportPDF = "Documents/Report.pdf"
+    public static let documentsLowercaseReportPDF = "Documents/report.pdf"
+    public static let desktopReportPDF = "/Users/jdoe/Desktop/report.pdf"
+    public static let optFFmpeg = "/opt/ffmpeg"
+    public static let pickedAPhoto = "/picked/a.jpg"
+    public static let pickedBText = "/picked/b.txt"
+    public static let stagedReportPDF = "/staged/report.pdf"
+    public static let tmpAPDF = "/tmp/a.pdf"
+    public static let tmpBPhoto = "/tmp/b.jpg"
+    public static let tmpNever = "/tmp/never"
+    public static let archiveMedia = "Archive/Media"
+    public static let otherAText = "Other/a.txt"
 }
 
 public enum TestMode {
     public static let standardFile = "644"
     public static let standardDirectory = "755"
+    public static let groupReadOnly = "745"
 }

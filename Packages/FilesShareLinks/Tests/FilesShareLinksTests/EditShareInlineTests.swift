@@ -48,15 +48,17 @@ struct EditShareInlineTests {
         await store.receive(.delegate(.saveFailed(L10n.CreateShare.errorPastExpiration)))
     }
 
-    @Test
-    func theLimitPopoverOpensOnSpecificUsersAndEveryOtherPresentationKeepsTheShareTarget() {
-        #expect(state(.popover(.limit)).target == .users)
-        for presentation in [
-            EditShareFeature.Presentation.sheet, .popover(.expiry), .popover(.renew),
-            .popover(.password), .popover(.label), .popover(.inline),
-        ] {
-            #expect(state(presentation).target == .anyone)
-        }
+    @Test("The limit popover opens on specific users; every other presentation keeps the share target", arguments: [
+        (EditShareFeature.Presentation.popover(.limit), ShareTarget.users),
+        (.sheet, .anyone),
+        (.popover(.expiry), .anyone),
+        (.popover(.renew), .anyone),
+        (.popover(.password), .anyone),
+        (.popover(.label), .anyone),
+        (.popover(.inline), .anyone),
+    ])
+    func thePresentationDecidesTheShareTarget(presentation: EditShareFeature.Presentation, target: ShareTarget) {
+        #expect(state(presentation).target == target)
     }
 
     @Test
@@ -114,24 +116,24 @@ struct EditShareInlineTests {
         await store.receive(.delegate(.updated(updated)))
     }
 
-    @Test
-    func endingARenameWithoutAChangeOrWithABlankNameAsksToDismiss() async {
-        let unchanged = store(state(.popover(.label)))
-        await unchanged.send(.labelEditEnded)
-        await unchanged.receive(.delegate(.dismissed))
+    @Test("Ending a rename without a change or with a blank name asks to dismiss", arguments: [
+        nil, "", TestValue.blank,
+    ])
+    func endingARenameWithNothingToSaveAsksToDismiss(typed: String?) async {
+        var initial = state(.popover(.label))
+        initial.label = typed ?? initial.label
+        let store = store(initial)
 
-        var blank = state(.popover(.label))
-        blank.label = "   "
-        let blanked = store(blank)
-        await blanked.send(.labelEditEnded)
-        await blanked.receive(.delegate(.dismissed))
+        await store.send(.labelEditEnded)
+        await store.receive(.delegate(.dismissed))
     }
 
-    @Test
-    func endingARenameOutsideTheLabelPopoverDoesNothing() async {
-        for presentation in [EditShareFeature.Presentation.sheet, .popover(.inline)] {
-            await store(state(presentation)).send(.labelEditEnded)
-        }
+    @Test("Ending a rename outside the label popover does nothing", arguments: [
+        EditShareFeature.Presentation.sheet, .popover(.inline), .popover(.expiry), .popover(.renew),
+        .popover(.password), .popover(.limit),
+    ])
+    func endingARenameOutsideTheLabelPopoverDoesNothing(presentation: EditShareFeature.Presentation) async {
+        await store(state(presentation)).send(.labelEditEnded)
     }
 
     @Test

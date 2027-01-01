@@ -15,12 +15,12 @@ struct UploadResumeLinksTests {
             fileName: SampleName.notesText, fingerprint: TestETag.first, defaults: defaults
         )
         link.uploadURL = TestHost.serverURL
-        defaults.set(true, forKey: TestFolder.other)
+        defaults.set(true, forKey: TestValue.other)
 
         UploadResumeLinks.forgetAll(in: defaults)
 
         #expect(link.uploadURL == nil)
-        #expect(defaults.bool(forKey: TestFolder.other))
+        #expect(defaults.bool(forKey: TestValue.other))
     }
 
     @Test

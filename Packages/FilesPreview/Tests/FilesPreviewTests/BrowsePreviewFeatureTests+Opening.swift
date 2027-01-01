@@ -10,8 +10,8 @@ import Testing
 import TestUtils
 
 private enum Constants {
-    static let file = URL(fileURLWithPath: "/cache/report.pdf")
-    static let link = "https://docs.google.com/spreadsheets/d/ABC/edit"
+    static let file = URL(fileURLWithPath: TestPath.cachedReportPDF)
+    static let link = TestHost.googleSheet
 }
 
 extension BrowsePreviewFeatureTests {

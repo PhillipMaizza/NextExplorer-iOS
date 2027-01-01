@@ -61,6 +61,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
                     VStack(spacing: .space8) {
                         Text(title)
                             .type(RegularGuideMetrics.titleType, style: .primaryOnSurface)
+                            .accessibilityAddTraits(.isHeader)
                         detail()
                             .frame(maxWidth: RegularGuideMetrics.bodyMaxWidth)
                     }
@@ -103,6 +104,7 @@ public struct EmptyGuide<Art: View, Detail: View>: View {
             Text(title)
                 .type(titleType)
                 .foregroundStyle(Color.primaryDS)
+                .accessibilityAddTraits(.isHeader)
             detail()
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -321,6 +323,7 @@ public struct GuideCard<Content: View>: View {
             GuideCardSurface(padding: .space16, content: content)
                 .padding(.space16)
         }
+        .defaultScrollAnchor(.center, for: .alignment)
     }
 }
 
@@ -376,4 +379,10 @@ private func guideBodyType(isRegularLayout: Bool) -> Typography.TextType {
     #else
         .body1(.regular)
     #endif
+}
+
+public extension View {
+    func guideAlignment(isGuideShown: Bool) -> some View {
+        defaultScrollAnchor(isGuideShown ? .center : .top, for: .alignment)
+    }
 }

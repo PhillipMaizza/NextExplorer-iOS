@@ -74,7 +74,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
     @Test
     func uploadModeConfirmEmitsTheChosenDestination() async {
         var state = DestinationPickerFeature.State(serverURL: serverURL, uploadStartingAt: SampleName.documents)
-        state.directoryPath = PickerConstants.documentsReports
+        state.directoryPath = TestPath.documentsReports
         state.currentAccess = FileAccess(
             canRead: true,
             canWrite: true,
@@ -87,7 +87,7 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         let store = TestStore(initialState: state) { DestinationPickerFeature() }
 
         await store.send(.confirmButtonTapped)
-        await store.receive(.delegate(.confirmed(destination: PickerConstants.documentsReports)))
+        await store.receive(.delegate(.confirmed(destination: TestPath.documentsReports)))
     }
 
     @Test
@@ -112,9 +112,9 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
         #expect(store.state.canNavigateBack == true)
 
         await store.send(.folderButtonTapped(folder(TestFolder.reports, path: SampleName.documents))) {
-            startLoading(&$0, at: PickerConstants.documentsReports, history: ["", SampleName.documents])
+            startLoading(&$0, at: TestPath.documentsReports, history: ["", SampleName.documents])
         }
-        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: PickerConstants.documentsReports) }
+        await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: TestPath.documentsReports) }
 
         await store.send(.backButtonTapped) { startLoading(&$0, at: SampleName.documents, history: [""]) }
         await store.receive(\.foldersResponse.success) { finishLoadChild(&$0, of: SampleName.documents) }
@@ -232,9 +232,9 @@ struct DestinationPickerFeatureTests: DestinationPickerTestHelpers {
     @Test
     func opensInTheFolderTheItemsAlreadyLiveIn() {
         let state = DestinationPickerFeature.State(
-            serverURL: serverURL, items: [file(TestFile.aText, path: PickerConstants.documentsReports)]
+            serverURL: serverURL, items: [file(TestFile.aText, path: TestPath.documentsReports)]
         )
-        #expect(state.directoryPath == PickerConstants.documentsReports)
+        #expect(state.directoryPath == TestPath.documentsReports)
         // Confirming right here would be a no-op move into the item's own parent.
         #expect(state.canConfirm == false)
     }

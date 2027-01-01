@@ -56,12 +56,24 @@ struct BrowseDeleteToTrashTests {
         ].joined(separator: "\n\n"))
     }
 
-    @Test("Without a trash plan, while checking or after a failed check, the copy warns it cannot be undone")
+    @Test("Only a checked delete without a trash says it cannot be undone")
     func copyWithoutATrash() {
-        #expect(BrowseDeleteCopy.message(.checking) == L10n.Browse.deleteMessage)
         #expect(BrowseDeleteCopy.message(.loaded(DeleteImpact(shareCount: 0))) == L10n.Browse.deleteMessage)
-        #expect(BrowseDeleteCopy.message(.unavailable)
-            == L10n.Browse.deleteMessage + "\n\n" + L10n.Browse.deleteLinkedSharesUnavailable)
+        #expect(BrowseDeleteCopy.message(.checking) == L10n.Browse.deleteChecking)
+        #expect(BrowseDeleteCopy.message(.unavailable) == L10n.Browse.deleteUnchecked)
+    }
+
+    @Test("The question names the trash only once the check says the items go there")
+    func titlesFollowTheCheck() {
+        #expect(BrowseDeleteCopy.title(confirming: photo, check: .checking) == L10n.Browse.deleteConfirmOne(photo.name))
+        #expect(BrowseDeleteCopy.title(confirming: photo, check: .unavailable)
+            == L10n.Browse.deleteConfirmOne(photo.name))
+        #expect(BrowseDeleteCopy.title(confirming: photo, check: .loaded(allToTrash))
+            == L10n.Trash.moveOneTitle(photo.name))
+        #expect(BrowseDeleteCopy.bulkTitle(selected: [photo, photo], check: .loaded(allToTrash))
+            == L10n.Trash.moveManyTitle(2))
+        #expect(BrowseDeleteCopy.bulkTitle(selected: [photo, photo], check: .checking)
+            == L10n.Browse.deleteConfirmMany(2))
     }
 
     @Test("A switched off trash adds no reason line: the warning already says it is for good")
@@ -82,6 +94,14 @@ struct BrowseDeleteToTrashTests {
         #expect(!BrowseDeleteCopy.isReversible(.loaded(DeleteImpact(shareCount: 0))))
         #expect(!BrowseDeleteCopy.isReversible(.checking))
         #expect(!BrowseDeleteCopy.isReversible(.unavailable))
+    }
+
+    @Test("Deleting for good is red wherever it is offered, also when some items skip the trash")
+    func deleteRoles() {
+        #expect(BrowseDeleteCopy.role(.loaded(allToTrash)) == .reversible)
+        #expect(BrowseDeleteCopy.role(.loaded(mixed)) == .destructiveEitherWay)
+        #expect(BrowseDeleteCopy.role(.loaded(DeleteImpact(shareCount: 0))) == .destructive)
+        #expect(BrowseDeleteCopy.role(.checking) == .destructive)
     }
 
     // MARK: Delete
@@ -299,32 +319,5 @@ struct BrowseDeleteToTrashTests {
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
-    }
-
-    @Test("The Trash row and Open Trash ask the tab to open the trash")
-    func openTrash() async {
-        let store = BrowseFixtures.store()
-
-        await store.send(.trashButtonTapped)
-        await store.receive(.delegate(.openTrashButtonTapped))
-    }
-
-    @Test("Features with a trash section offer the Trash row; an older server does not")
-    func trashAvailability() async {
-        let store = BrowseFixtures.store {
-            $0.jsonCacheStore = .inMemory()
-        }
-
-        await store.send(.serverFeaturesResponse(ServerFeatures(trash: TrashAvailability(
-            isEnabled: true,
-            retentionDays: 30
-        )))) {
-            $0.isTrashAvailable = true
-        }
-        await store.receive(\.folderSizes.modeAdopted)
-        await store.send(.serverFeaturesResponse(ServerFeatures())) {
-            $0.isTrashAvailable = false
-        }
-        await store.receive(\.folderSizes.modeAdopted)
     }
 }

@@ -70,19 +70,19 @@ struct ShareUploadsTests {
         let named = URL(fileURLWithPath: "/tmp/IMG_0042.HEIC")
         #expect(SharedItemLoader.fileName(
             fileURL: named,
-            suggestedName: ShareUploadsTestValue.imageBaseName,
+            suggestedName: TestFile.cameraRollName,
             type: .heic
         ) == ShareUploadsTestValue.heicName)
         let bare = URL(fileURLWithPath: "/tmp/7F2A1C")
         #expect(SharedItemLoader.fileName(
             fileURL: bare,
-            suggestedName: ShareUploadsTestValue.imageBaseName,
+            suggestedName: TestFile.cameraRollName,
             type: .heic
         ) == "IMG_0042.heic")
         #expect(SharedItemLoader.fileName(fileURL: bare, suggestedName: nil, type: .quickTimeMovie) == "7F2A1C.mov")
         #expect(SharedItemLoader
-            .fileName(fileURL: bare, suggestedName: ShareUploadsTestValue.reportName, type: .pdf) ==
-            ShareUploadsTestValue.reportName)
+            .fileName(fileURL: bare, suggestedName: TestFile.capitalReportPDF, type: .pdf) ==
+            TestFile.capitalReportPDF)
     }
 
     @Test("Staging writes the upload envelope with the destination, name and bytes, no cookie yet")
@@ -94,18 +94,18 @@ struct ShareUploadsTests {
         let uploader = BackgroundUploader(root: root, notifier: UploadNotifier { _ in })
 
         var batch = try uploader.makeBatch(credentials: credentials, destination: TestPath.photos2026)
-        let staged = try batch.envelope(for: source, fileName: Constants.numberedPhoto)
+        let staged = try batch.envelope(for: source, fileName: TestFile.numberedPhoto)
         batch.add(staged)
         try FileManager.default.removeItem(at: source)
 
         let envelope = try String(contentsOf: staged.envelopeURL, encoding: .utf8)
         #expect(envelope.contains(TestPath.photos2026))
-        #expect(envelope.contains(Constants.numberedPhoto))
+        #expect(envelope.contains(TestFile.numberedPhoto))
         #expect(envelope.contains(Constants.photoBytes))
         let request = try #require(staged.request)
         #expect(request.url?.absoluteString == "\(TestHost.serverURLString)/api/upload")
         #expect(request.httpMethod == HTTPMethod.post.rawValue)
-        #expect(request.value(forHTTPHeaderField: ShareUploadsTestValue.cookieHeader) == nil)
+        #expect(request.value(forHTTPHeaderField: TestHTTP.cookie) == nil)
         #expect(batch.count == 1)
 
         uploader.discard(batch)
@@ -147,5 +147,4 @@ struct ShareUploadsTests {
 private enum Constants {
     static let aEnvelope = "a.multipart"
     static let photoBytes = "photo bytes"
-    static let numberedPhoto = "IMG_1.jpg"
 }

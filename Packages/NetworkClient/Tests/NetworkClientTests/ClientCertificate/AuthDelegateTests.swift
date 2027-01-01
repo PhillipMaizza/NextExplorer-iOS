@@ -36,7 +36,7 @@ struct AuthDelegateTests {
         let delegate = makeDelegate(store: ClientIdentityStore(keychain: .inMemory()), calls: LockIsolated(0))
         var handSet = URLRequest(url: TestHost.serverURL)
         handSet.httpShouldHandleCookies = false
-        handSet.setValue(Constants.cookieHeader, forHTTPHeaderField: HTTPHeaderField.cookie)
+        handSet.setValue(TestSession.cookieHeader, forHTTPHeaderField: HTTPHeaderField.cookie)
         let target = try #require(URL(string: Constants.redirectTarget))
         let redirect = try #require(HTTPURLResponse(
             url: TestHost.serverURL,
@@ -139,7 +139,6 @@ struct AuthDelegateTests {
 }
 
 private enum Constants {
-    static let cookieHeader = "connect.sid=abc"
     static let redirectTarget = "https://sso.example.com/login"
     static let locationHeader = "Location"
     static let foundStatus = 302

@@ -11,7 +11,7 @@ import TestUtils
 extension FavoritesSearchTests {
     @Test("A term typed before the favorites loaded searches them as soon as they land")
     func aTermTypedBeforeTheListLoadedSearchesItWhenItLands() async {
-        let bills = makeFavorite(id: Constants.billsID, path: Constants.bills)
+        let bills = makeFavorite(id: Constants.billsID, path: TestFolder.bills)
         let gate = AsyncGate()
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(FavoritesFeature.State(serverURL: serverURL), gate: gate, queries: queries)
@@ -41,7 +41,7 @@ extension FavoritesSearchTests {
     @Test("The same favorites fetched again leave the results alone and ask nothing")
     func theSameFavoritesAgainLeaveTheResultsAlone() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         state.syncSearchPaths()
         state.phase = .loaded
         state.search.searchQuery = Constants.term
@@ -50,7 +50,7 @@ extension FavoritesSearchTests {
         let queries = LockIsolated<[String]>([])
         let store = heldSearchStore(state, gate: AsyncGate(), queries: queries)
 
-        await store.send(.favoritesResponse(.success([makeFavorite(id: Constants.billsID, path: Constants.bills)])))
+        await store.send(.favoritesResponse(.success([makeFavorite(id: Constants.billsID, path: TestFolder.bills)])))
         await store.receive(\.offlineAvailabilityComputed)
         #expect(queries.value.isEmpty)
     }
@@ -58,7 +58,7 @@ extension FavoritesSearchTests {
     @Test("Refreshing while searching searches again at once and keeps the results on screen meanwhile")
     func refreshingWhileSearchingSearchesAgain() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         state.syncSearchPaths()
         state.phase = .loaded
         state.search.searchQuery = Constants.term
@@ -91,7 +91,7 @@ extension FavoritesSearchTests {
     func aShortTermFiltersTheFavoritesByName() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: Constants.billsID, path: Constants.bills),
+            makeFavorite(id: Constants.billsID, path: TestFolder.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
         state.syncSearchPaths()
@@ -105,7 +105,7 @@ extension FavoritesSearchTests {
 
         #expect(!store.state.isSearching)
         #expect(store.state.isSearchTermTooShort)
-        #expect(store.state.displayedFavorites.map(\.path) == [Constants.bills])
+        #expect(store.state.displayedFavorites.map(\.path) == [TestFolder.bills])
         #expect(!store.state.hasNoMatchingFavorites)
         #expect(queries.value.isEmpty)
     }
@@ -113,7 +113,7 @@ extension FavoritesSearchTests {
     @Test("A short term no favorite holds says so instead of showing an empty list")
     func aShortTermMatchingNothingSaysSo() {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         state.syncSearchPaths()
         state.search.searchQuery = Constants.unmatchedShortTerm
 
@@ -128,7 +128,7 @@ extension FavoritesSearchTests {
     @Test("Show in Enclosing Folder pushes the folder that holds the result and keeps the search under it")
     func showInEnclosingFolderPushesTheFolderAndKeepsTheSearch() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
-        state.favorites = [makeFavorite(id: Constants.billsID, path: Constants.bills)]
+        state.favorites = [makeFavorite(id: Constants.billsID, path: TestFolder.bills)]
         state.syncSearchPaths()
         state.search.searchQuery = Constants.term
         state.search.fileSearchResults = [hit]
@@ -137,7 +137,7 @@ extension FavoritesSearchTests {
             FavoritesFeature()
         }
 
-        var folder = BrowseFeature.State(serverURL: serverURL, directoryPath: Constants.bills, title: Constants.bills)
+        var folder = BrowseFeature.State(serverURL: serverURL, directoryPath: TestFolder.bills, title: TestFolder.bills)
         folder.reveal = .select(hit.id)
         await store.send(.searchResultEnclosingFolderButtonTapped(hit))
         await store.receive(\.stack.folderPushedAndRevealed) {
@@ -151,7 +151,7 @@ extension FavoritesSearchTests {
     func mergedAnswersFollowTheServersOrder() async {
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [
-            makeFavorite(id: Constants.billsID, path: Constants.bills),
+            makeFavorite(id: Constants.billsID, path: TestFolder.bills),
             makeFavorite(id: Constants.photosID, path: SampleName.photos),
         ]
         state.syncSearchPaths()
@@ -164,7 +164,7 @@ extension FavoritesSearchTests {
         )
         let content = SearchResultItem(
             name: TestFile.readmeText,
-            path: Constants.bills,
+            path: TestFolder.bills,
             kind: SearchResultItem.fileKind,
             matchLine: Constants.term,
             matchLineNumber: 1,

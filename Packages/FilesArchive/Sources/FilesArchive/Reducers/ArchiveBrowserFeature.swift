@@ -330,12 +330,11 @@ public struct ArchiveBrowserFeature {
             return failure
         }
         if let readerError = error as? ArchiveReaderError {
-            return Failure(
-                message: readerError == .entryTooLarge
-                    ? L10n.Archive.entryTooLarge
-                    : L10n.Archive
-                        .unreadable
-            )
+            return switch readerError {
+            case .entryTooLarge: Failure(message: L10n.Archive.entryTooLarge)
+            case .entryNotFound: Failure(message: L10n.Archive.openFailed)
+            case .unsupportedFormat: Failure(message: L10n.Archive.unreadable)
+            }
         }
         guard let filesError = error as? FilesClientError else {
             return Failure(message: L10n.Archive.openArchiveFailed)
@@ -359,7 +358,7 @@ extension ArchiveListingEntry {
         FileItem(
             name: name,
             path: (path as NSString).deletingLastPathComponent,
-            dateModified: .distantPast,
+            dateModified: dateModified ?? .distantPast,
             size: size ?? 0,
             kind: kind
         )

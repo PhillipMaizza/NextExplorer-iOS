@@ -93,13 +93,19 @@ public struct SettingsView: View {
         #endif
             // One toast host for the whole Settings navigation stack: User Management raises toasts from
             // two levels down, and only above every `.navigationDestination` is a bottom overlay not occluded.
-            .dsToast(store.admin.userManagement?.toast) {
-                store.send(.admin(.userManagement(.presented(.toastDismissed))))
-            }
-            .dsToast(store.security.passwordToast) { store.send(.security(.passwordToastDismissed)) }
+            .dsToast(
+                store.admin.userManagement?.toast,
+                onDismiss: { store.send(.admin(.userManagement(.presented(.toastDismissed)))) },
+                placement: .top
+            )
+            .dsToast(
+                store.security.passwordToast,
+                onDismiss: { store.send(.security(.passwordToastDismissed)) },
+                placement: .top
+            )
         #if os(macOS)
             // The Settings window is its own window on the Mac, away from the main window's toast.
-            .featureToast(error: store.account.hasAccountChangeFailed ? L10n.Settings.accountChangeFailed : nil)
+            .featureToast(error: store.account.accountChangeError)
         #endif
     }
 
@@ -243,10 +249,6 @@ public struct SettingsView: View {
                     filter: filter
                 )
             }
-        case .support:
-            SettingsSubpage(title: page.title) { SupportSettingsSection(filter: filter) }
-        case .legal:
-            SettingsSubpage(title: page.title) { LegalSettingsSection(filter: filter) }
         case .licenses:
             LicensesView()
         }

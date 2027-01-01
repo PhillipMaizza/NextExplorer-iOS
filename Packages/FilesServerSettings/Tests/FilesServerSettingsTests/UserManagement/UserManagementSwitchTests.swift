@@ -25,7 +25,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         let store = makeStore(state, deleteUser: { try await gate.wait() })
 
         await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) {
+            $0.detail?.userToDelete = nil
+            $0.detail?.running = [.removingUser]
+        }
         await store.send(.userButtonTapped("3"))
         await store.receive(\.detail.presented.switchedTo) { $0.detail = detailState(of: second, in: state) }
         gate.open()
@@ -174,7 +177,10 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         )
 
         await store.send(.detail(.presented(.deleteUserButtonTapped(first)))) { $0.detail?.userToDelete = first }
-        await store.send(.detail(.presented(.deleteUserConfirmed))) { $0.detail?.userToDelete = nil }
+        await store.send(.detail(.presented(.deleteUserConfirmed))) {
+            $0.detail?.userToDelete = nil
+            $0.detail?.running = [.removingUser]
+        }
         await store.send(.refreshRequested)
         await store.receive(\.usersResponse.success) {
             $0.users = [admin]
@@ -183,7 +189,7 @@ struct UserManagementSwitchTests: UserManagementTestSupport {
         await store.receive(\.featuresResponse)
         #expect(store.state.detailUserID == nil)
         gate.open()
-        await store.receive(\.detail.presented.deleteUserResponse)
+        await store.receive(\.detail.presented.deleteUserResponse) { $0.detail?.running = [] }
         await store.receive(\.detail.presented.delegate.deleted) {
             $0.detail = nil
             $0.toast = DSToastNotice(L10n.UserManagement.toastUserRemoved, serial: 1)

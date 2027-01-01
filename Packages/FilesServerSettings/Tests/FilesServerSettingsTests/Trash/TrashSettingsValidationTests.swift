@@ -158,25 +158,18 @@ struct TrashSettingsValidationTests: TrashSettingsTestSupport {
         #expect(draft.parsed?.dailyDays == testCase.expectedDaily)
     }
 
-    @Test
-    func anUntouchedSizeCapIsSentBackAsTheServerHeldIt() async {
-        let store = store(state: loadedState(trash: TrashSettings(maxBytes: 1_536_000_000)))
+    @Test("An untouched size cap stays valid and is sent back as the server held it", arguments: [
+        (1_536_000_000, "1.43"),
+        (1_000_000, "0"),
+    ])
+    func anUntouchedSizeCapIsSentBackAsTheServerHeldIt(bytes: Int, shown: String) async {
+        let store = store(state: loadedState(trash: TrashSettings(maxBytes: bytes)))
 
         await store.send(.retentionChanged("14")) { $0.trashDraft.retentionText = "14" }
 
-        #expect(store.state.trashDraft.maxSizeText == "1.43")
-        #expect(store.state.trashDraft.parsed?.maxBytes == 1_536_000_000)
-    }
-
-    @Test
-    func aTinySizeCapThatShowsAsZeroStaysValidUntilEdited() async {
-        let store = store(state: loadedState(trash: TrashSettings(maxBytes: 1_000_000)))
-
-        await store.send(.retentionChanged("14")) { $0.trashDraft.retentionText = "14" }
-
-        #expect(store.state.trashDraft.maxSizeText == "0")
+        #expect(store.state.trashDraft.maxSizeText == shown)
         #expect(!store.state.isTrashInvalid)
-        #expect(store.state.trashDraft.parsed?.maxBytes == 1_000_000)
+        #expect(store.state.trashDraft.parsed?.maxBytes == bytes)
     }
 
     @Test

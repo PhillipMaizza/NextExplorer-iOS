@@ -192,7 +192,7 @@ struct OfficeEditorFeatureTests {
 private enum Constants {
     static let session = TestSession.firstID
     static let nextSession = "session-2"
-    static let documentServer = "https://office.example.com/"
+    static let documentServer = TestHost.office
     static let config = "signed-config"
 }
 

@@ -24,14 +24,14 @@ struct FavoriteEditFeatureTests {
     func seedsDraftsFromTheFavoriteAndStartsClean() {
         let state = FavoriteEditFeature.State(
             serverURL: serverURL,
-            favorite: favorite(icon: "solid:BriefcaseIcon", color: TestValue.accentHex)
+            favorite: favorite(icon: TestValue.briefcaseIcon, color: TestValue.accentHex)
         )
         #expect(state.nameDraft == TestFolder.docs)
         #expect(state.nameError == nil)
         #expect(state.iconDraft == "BriefcaseIcon")
         #expect(state.iconStyleDraft == .solid)
         #expect(state.colorDraft == TestValue.accentHex)
-        #expect(state.iconToken == "solid:BriefcaseIcon")
+        #expect(state.iconToken == TestValue.briefcaseIcon)
         #expect(state.isDirty == false)
     }
 
@@ -41,8 +41,8 @@ struct FavoriteEditFeatureTests {
         initial.phase = .failed(TestValue.stale)
         let store = TestStore(initialState: initial) { FavoriteEditFeature() }
 
-        await store.send(.nameChanged(TestFolder.projects)) {
-            $0.nameDraft = TestFolder.projects
+        await store.send(.nameChanged(SampleName.projects)) {
+            $0.nameDraft = SampleName.projects
             $0.phase = .idle
         }
         #expect(store.state.isDirty)
@@ -89,12 +89,12 @@ struct FavoriteEditFeatureTests {
     @Test
     func saveSendsTheDraftsAndForwardsTheUpdate() async {
         var initial = FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite())
-        initial.nameDraft = TestFolder.projects
+        initial.nameDraft = SampleName.projects
         initial.iconDraft = "BriefcaseIcon"
         initial.colorDraft = "#0bd336"
 
         let updated = Favorite(
-            id: "f1", path: SampleName.documents, label: TestFolder.projects, icon: "BriefcaseIcon", color: "#0bd336",
+            id: "f1", path: SampleName.documents, label: SampleName.projects, icon: "BriefcaseIcon", color: "#0bd336",
             position: 0, createdAt: initial.favorite.createdAt, updatedAt: MockDate.date
         )
         let store = TestStore(initialState: initial) {
@@ -102,7 +102,7 @@ struct FavoriteEditFeatureTests {
         } withDependencies: {
             $0.filesClient.updateFavorite = { _, id, label, icon, color in
                 #expect(id == "f1")
-                #expect(label == TestFolder.projects)
+                #expect(label == SampleName.projects)
                 #expect(icon == "outline:BriefcaseIcon")
                 #expect(color == "#0bd336")
                 return updated
@@ -149,7 +149,7 @@ struct FavoriteEditFeatureTests {
     @Test
     func aSaveFailureSurfacesAMessage() async {
         var initial = FavoriteEditFeature.State(serverURL: serverURL, favorite: favorite())
-        initial.nameDraft = TestFolder.projects
+        initial.nameDraft = SampleName.projects
         let store = TestStore(initialState: initial) {
             FavoriteEditFeature()
         } withDependencies: {

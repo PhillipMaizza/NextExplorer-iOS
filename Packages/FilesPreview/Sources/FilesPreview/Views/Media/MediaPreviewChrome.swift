@@ -31,6 +31,9 @@ struct MediaPreviewChrome<Content: View>: View {
                         onClose: onDismiss
                     )
             }
+            #if os(iOS)
+            .preferredColorScheme(.dark)
+            #endif
         }
     }
 }

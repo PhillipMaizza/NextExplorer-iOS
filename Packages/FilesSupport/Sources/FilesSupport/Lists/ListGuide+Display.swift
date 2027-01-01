@@ -139,7 +139,7 @@ extension ListGuide {
                         trailing: [IconKit.photo, IconKit.film]
                     ),
                     title: L10n.EmptyGuide.favoritesTitleCard,
-                    message: touchInstruction
+                    message: L10n.EmptyGuide.favoritesBodyCard(L10n.Browse.actionAddToFavorites)
                 )
             case .sharedByMe:
                 ListGuideCard(

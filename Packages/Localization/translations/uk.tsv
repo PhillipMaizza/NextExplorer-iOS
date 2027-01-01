@@ -46,11 +46,11 @@ emptyState.loadFailed	Не вдалося зв’язатися із серве�
 emptyState.noSearchMatches	Немає збігів для “%@”
 accessMode.readonly	Лише читання
 accessMode.readwrite	Читання й запис
-shareTarget.anyone	Будь-хто з посиланням
-shareTarget.users	Окремі користувачі
+shareTarget.anyone	Усі, хто має посилання
+shareTarget.users	Окремі люди
 directLinkMode.auto	Авто
 directLinkMode.inline	Перегляд
-directLinkMode.raw	Вихідний
+directLinkMode.raw	Звичайний файл
 directLinkMode.download	Завантажити
 thumbnailSize.small	Малий
 thumbnailSize.medium	Середній
@@ -60,7 +60,6 @@ grid.sectionFiles	Файли
 grid.settingsTitle	Сітка
 grid.settingsButton	Налаштування сітки
 grid.sizeTitle	Розмір
-grid.perRow	%lld у ряд
 dateFormat.automatic	Автоматично
 browse.navigationTitle	Огляд
 browse.scopeThisFolder	Ця папка
@@ -79,9 +78,8 @@ browse.downloadAsTitle	Завантажити об’єкти (%lld) як
 browse.downloadOneArchive	Один архів
 browse.downloadSeparateFiles	Окремі файли
 browse.downloadSeparateFilesHint	Кожна папка надійде окремим ZIP.
-browse.downloadSaveTo	Зберегти в
+browse.downloadSaveTo	Надіслати до
 browse.downloadToFilesApp	Файли
-browse.downloadToShareSheet	Поділитися
 browse.actionCompress	Стиснути
 browse.actionDownload	Завантажити
 browse.actionAddToFavorites	Додати до обраного
@@ -94,11 +92,9 @@ browse.renameNamePlaceholder	Ім’я
 browse.renameLabel	Нове ім’я
 browse.newFileLabel	Назва файлу
 browse.actionNewFolder	Створити папку
-browse.newFolderTitle	Нова папка
 browse.newFolderPlaceholder	Назва папки
 browse.newFolderConfirm	Створити
 browse.actionNewFile	Створити файл
-browse.newFileTitle	Новий файл
 browse.newFileTypeHint	Використайте тип файлу, який може відкрити редактор, наприклад .txt, .md або .js.
 browse.deleteConfirmTitle	Видалити?
 browse.deleteConfirmOne	Видалити “%@”?
@@ -106,7 +102,6 @@ browse.deleteConfirmMany	Видалити елементи (%lld)?
 browse.deleteMessage	Цю дію не можна скасувати.
 browse.deleteLinkedSharesOne	Також буде вилучено 1 посилання для спільного доступу, що веде сюди.
 browse.deleteLinkedSharesMany	Також буде вилучено посилання для спільного доступу, що ведуть сюди (%lld).
-browse.deleteLinkedSharesUnavailable	Не вдалося перевірити посилання для спільного доступу, що ведуть сюди. Наявні посилання перестануть працювати.
 browse.searchNoMatchesInFolder	Немає збігів для “%@”
 browse.searchEverywhere	Шукати всюди
 browse.searchFailed	Не вдалося виконати пошук. Перевірте з’єднання й спробуйте ще раз.
@@ -145,6 +140,8 @@ browse.actionMove	Перемістити
 browse.actionPaste	Вставити
 browse.actionPasteCount	Вставити елементи (%lld)
 browse.actionPasteHere	Вставити сюди
+browse.readyToPaste	Готово до вставлення
+browse.readyToMove	Готово до переміщення
 browse.actionPasteIntoFolder	Вставити в папку
 browse.actionClearClipboard	Очистити буфер обміну
 browse.clipboardCopiedOne	Скопійовано: %@
@@ -201,26 +198,28 @@ favorites.removeConfirm#few	Вилучити з обраного (%lld)?
 favorites.removeConfirm#many	Вилучити з обраного (%lld)?
 favorites.removeConfirm#other	Вилучити з обраного (%lld)?
 favorites.removeMessage	Це лише вилучить їх з обраного.
-favorites.removeFailedOne	Не вдалося вилучити цей елемент обраного.
-favorites.removeFailedMany	Не вдалося вилучити ці елементи обраного.
-favorites.removePartial	Вилучено %1$lld з %2$lld.
-downloads.deleteConfirmTitle	Видалити?
-downloads.deleteConfirmOne	Видалити “%@”?
-downloads.deleteConfirmMany	Видалити файли (%lld)?
-downloads.deleteSingleMessage	Це лише видалить локальну копію. Файл залишиться на сервері.
-downloads.deleteBulkMessage	Це лише видалить локальні копії. Файли залишаться на сервері.
+favorites.removeFailedCount#one	Не вдалося вилучити з обраного %lld елемент
+favorites.removeFailedCount#few	Не вдалося вилучити з обраного %lld елементи
+favorites.removeFailedCount#many	Не вдалося вилучити з обраного %lld елементів
+favorites.removeFailedCount#other	Не вдалося вилучити з обраного %lld елемента
+favorites.unfavorite	Вилучити з обраного
+favorites.removeFailedNamed	Не вдалося вилучити «%@» з обраного
+favorites.iconPosition	Значок %lld із %lld
 downloads.errorNameExists	Файл із такою назвою вже існує.
 downloads.errorInvalidName	Така назва недопустима.
 downloads.errorMissing	Цей файл більше не вдалося знайти.
 downloads.errorGeneric	Не вдалося виконати цю дію.
+downloads.shareNamed	Поділитися: %@
+downloads.removeNamed	Вилучити «%@» з розділу «Офлайн»
 unsupportedPreview.genericType	Файл
 unsupportedPreview.cannotOpen	Цей застосунок не може відкрити файл такого типу.
 unsupportedPreview.downloadInstead	Завантажити натомість
 unsupportedPreview.noPreview	Немає попереднього перегляду для файлів %@
+unsupportedPreview.noPreviewForType	Для цього типу немає перегляду
 uploads.navigationTitle	Вивантаження
 uploads.menuTitle	Вивантажити
 uploads.actionUploadFromFiles	Вивантажити з «Файлів»
-uploads.actionUploadFromPhotos	Вивантажити з галереї
+uploads.actionUploadFromPhotos	Вивантажити з «Фото»
 uploads.actionTakePhoto	Зробити фото чи відео
 uploads.cameraDeniedTitle	Потрібен доступ до камери
 uploads.cameraDeniedMessage	Дозвольте доступ до камери в Налаштуваннях, щоб зробити фото чи відео.
@@ -238,7 +237,7 @@ uploads.reviewPreparing	Підготовка: %lld…
 uploads.reviewAddMore	Додати ще файли
 uploads.reviewPreviewFile	Попередній перегляд %@
 uploads.reviewInsecureNetworkNotice	З’єднання через http. Якщо цей сервер є лише у вашій домашній мережі, вивантаження не працюватиме, коли ви поза нею.
-uploads.stagingFailed	Не вдалося додати ці файли. Спробуйте ще раз.
+uploads.stagingFailed	Не вдалося прочитати ці файли.
 uploads.stagingSkipped#one	Не вдалося підготувати елементи (%lld), їх пропущено.
 uploads.stagingSkipped#few	Не вдалося підготувати елементи (%lld), їх пропущено.
 uploads.stagingSkipped#many	Не вдалося підготувати елементи (%lld), їх пропущено.
@@ -294,7 +293,6 @@ shared.metaDownloads	Завантаження
 shared.metaReceived	Отримано
 shared.expiredFooter	Це посилання перестало працювати %@. Задайте нову дату, щоб повернути його.
 shared.controlsShare	%@ керує цим доступом.
-shared.listFooter	Торкніться посилання, щоб побачити все про нього.\nКнопка посилання копіює без відкриття.
 shared.publicLink	Публічне посилання
 shared.people	Люди
 shared.canEdit	може редагувати
@@ -321,9 +319,9 @@ shared.showLess	Показати менше
 shared.badgeExpired	термін дії минув
 shared.emptyByMe	Поділіться файлом або папкою, щоб побачити тут посилання.
 shared.emptyWithMe	Посилання, якими з вами діляться інші, з’являються тут.
-shared.noSearchMatches	Немає спільного доступу, що відповідав би “%@”.
+shared.noSearchMatches	Немає посилань для спільного доступу за запитом «%@».
 shared.noSearchMatchesFiltered	Тут немає збігів для “%@”. Виберіть «Усі», щоб шукати в усіх посиланнях.
-shared.searchPrompt	Пошук спільних ресурсів
+shared.searchPrompt	Пошук посилань для доступу
 shared.deleteLink	Видалити посилання
 shared.links	Посилання
 shared.quotedLabel	«%@»
@@ -344,7 +342,6 @@ shared.inSevenDays	Через 7 днів
 shared.inThirtyDays	Через 30 днів
 shared.inSixtyDays	Через 60 днів
 shared.endsOn	Закінчується %@
-shared.deleteTitle	Видалити посилання для спільного доступу?
 shared.deleteMessage	Посилання одразу перестане працювати. Сам файл чи папка не змінюються.
 shared.sharedByUnknown	Хтось
 shared.metaAccess	Доступ
@@ -356,6 +353,11 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	Посилання для спільного доступу скопійовано
 shared.copiedFolderZip	Посилання на ZIP папки скопійовано
 shared.copiedDirectFile	Пряме посилання на файл скопійовано
+shared.filteredByPeople#one	Фільтр: %lld особа
+shared.filteredByPeople#few	Фільтр: %lld особи
+shared.filteredByPeople#many	Фільтр: %lld осіб
+shared.filteredByPeople#other	Фільтр: %lld особи
+shared.deleteNamedTitle	Видалити “%@”?
 createShare.title	Створити посилання для спільного доступу
 createShare.titleCreated	Спільний доступ створено
 createShare.sectionLabel	Мітка
@@ -370,7 +372,7 @@ createShare.loadingUsers	Завантаження користувачів…
 createShare.noOtherUsers	Немає інших користувачів, з якими можна поділитися.
 createShare.createdBanner	Посилання для спільного доступу успішно створено!
 createShare.viewInShared	Переглянути в «Спільних»
-createShare.directLinkMode	Режим прямого посилання
+createShare.directLinkMode	Відкривається як
 createShare.directFolderLink	Пряме посилання на ZIP папки
 createShare.directFileLink	Пряме посилання на файл
 createShare.summaryAccess	Доступ
@@ -381,7 +383,7 @@ createShare.summarySpecificPeople	Окремі люди
 createShare.errorPastExpiration	Виберіть дату завершення в майбутньому.
 createShare.peopleCan	Користувачі можуть
 createShare.accessViewOnly	Лише перегляд
-createShare.accessViewOnlyHint	Відкривати й читати. Без копій.
+createShare.accessViewOnlyHint	Відкриття й читання. Без завантаження.
 createShare.accessCanDownload	Завантаження
 createShare.accessCanDownloadHint	Відкривати й завантажувати.
 createShare.accessCanEdit	Редагування
@@ -445,8 +447,8 @@ searchIndexSettings.subtitle	Виключіть шляхи з індексаці
 searchIndexSettings.running	Вести пошуковий індекс
 searchIndexSettings.runningHelp	Читає документи на томі у фоновому режимі, щоб пошук у них відповідав одразу.
 searchIndexSettings.locked	Задано змінною %@ у середовищі, тому це вирішується там, а не тут.
-searchIndexSettings.environment	Виключення, задані середовищем
-searchIndexSettings.additional	Додаткові виключення
+searchIndexSettings.environment	Задано сервером
+searchIndexSettings.additional	Додано вами
 searchIndexSettings.none	Шляхи не налаштовано
 searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	Додати
@@ -461,8 +463,8 @@ folderSizeSettings.modeOff	Вимкнено
 folderSizeSettings.modeShallow	Лише власні файли
 folderSizeSettings.modeFull	Усе всередині
 folderSizeSettings.locked	Задано змінною %@ у середовищі, тому це вирішується там, а не тут.
-folderSizeSettings.environment	Виключення, задані середовищем
-folderSizeSettings.additional	Додаткові виключення
+folderSizeSettings.environment	Задано сервером
+folderSizeSettings.additional	Додано вами
 folderSizeSettings.none	Шляхи не налаштовано
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Додати
@@ -473,11 +475,14 @@ activityLog.navigationTitle	Журнал дій
 activityLog.subtitle	Хто що зробив, коли і звідки. Вимкнено, доки ви не ввімкнете.
 activityLog.enabled	Записувати дії
 activityLog.enabledHelp	Входи, завантаження, вивантаження, видалення, відновлення, посилання для спільного доступу та зміни облікових записів записуються, доки це ввімкнено. Того, що було до ввімкнення, тут немає.
+activityLog.recordingOn	Запис увімкнено
+activityLog.recordingOff	Запис вимкнено
+activityLog.keptFor	Зберігається: %@
 activityLog.retention	Зберігати (днів)
 activityLog.retentionInvalid	Від 1 до 3650 днів.
 activityLog.saveButton	Зберегти зміни
 activityLog.off	Журнал вимкнено, тому нічого не записується.
-activityLog.none	Поки що нічого не записано.
+activityLog.none	Поки що нічого не записано
 activityLog.noMatches	Ніщо не відповідає цим фільтрам.
 activityLog.filterAction	Тип
 activityLog.anyAction	Будь-який тип
@@ -495,22 +500,22 @@ activityLog.more	Показати більше
 activityLog.refusedSuffix	Відхилено
 activityLog.fromAddress	З %@
 activityLog.unavailable	Журнал дій доступний лише адміністраторам.
-activityLog.action.signIn	Вхід виконано
-activityLog.action.signOut	Вихід виконано
+activityLog.action.signIn	Увійти
+activityLog.action.signOut	Вийти
 activityLog.action.accountPassword	Пароль змінено
-activityLog.action.accountTwoFactor	Другий фактор змінено
+activityLog.action.accountTwoFactor	Двофакторну автентифікацію змінено
 activityLog.action.accountPasskey	Ключ доступу змінено
 activityLog.action.accountToken	Токен API змінено
 activityLog.action.adminUser	Обліковий запис змінено
 activityLog.action.adminSettings	Налаштування змінено
 activityLog.action.adminActivityClear	Журнал очищено
-activityLog.action.shareCreate	Спільний доступ створено
-activityLog.action.shareDelete	Спільний доступ видалено
+activityLog.action.shareCreate	Посилання для доступу створено
+activityLog.action.shareDelete	Посилання для доступу видалено
 activityLog.action.shareDownload	Завантажено за посиланням
 activityLog.action.shareUpload	Вивантажено за посиланням
 activityLog.action.fileDownload	Завантажено
 activityLog.action.fileUpload	Вивантажено
-activityLog.action.fileDelete	Переміщено до кошика
+activityLog.action.fileDelete	Перемістити в кошик
 activityLog.action.fileRestore	Відновлено
 activityLog.action.filePurge	Видалено остаточно
 activityLog.action.versionsPurge	Версії видалено
@@ -605,7 +610,6 @@ versionedFiles.deleteSelectedNone	Видалити вибрані
 versionedFiles.deleteSelected	Видалити вибрані (%lld)
 versionedFiles.deleteAll	Видалити всі версії
 versionedFiles.confirmAllTitle	Видалити всі версії «%@»?
-versionedFiles.confirmSomeTitle	Видалити вибрані версії (%lld)?
 versionedFiles.confirmMessage	Видалені версії відновити не можна.
 versionedFiles.confirmDelete	Видалити
 versionedFiles.previous	Назад
@@ -615,7 +619,7 @@ accessRules.navigationTitle	Правила доступу до папок
 accessRules.subtitle	Перевизначте доступ на читання й запис для певних шляхів.
 accessRules.addRule	Додати правило
 accessRules.errorPath	«%@» не є шляхом до папки всередині тому.
-accessRules.empty	Правил доступу не налаштовано.
+accessRules.empty	Правил доступу не налаштовано
 accessRules.emptyHint	Додайте правило, щоб перевизначити доступ до шляху.
 accessRules.pathLabel	Шлях
 accessRules.pathPlaceholder	Documents/Reports
@@ -639,8 +643,8 @@ settings.navigationTitle	Налаштування
 settings.sectionGeneral	Загальні
 settings.sectionDisplay	Вигляд
 settings.sectionStorage	Сховище
-settings.sectionServerStorage	Сховище сервера
-settings.serverStorageUsed	%1$@ із %2$@
+settings.sectionServerStorage	На сервері
+settings.serverStorageUsed	Використано %1$@ із %2$@
 settings.sectionLicenses	Ліцензії
 settings.sectionLegal	Правова інформація
 settings.sectionAdmin	Адміністрування
@@ -672,26 +676,27 @@ settings.rowChangePassword	Змінити пароль
 settings.rowAddPassword	Додати пароль
 settings.rowServer	Сервер
 settings.rowBranding	Брендинг
-settings.storageFootnote	Папки завантажуються як zip, нічого не лишаючи на сервері. Вилучення завантажень чи очищення кешу стосується лише цього пристрою; на сервері нічого не змінюється.
+settings.storageFootnote	Це стосується лише цього пристрою. На сервері нічого не видаляється.
 settings.storageFootnoteMac	Очищення кешу стосується лише цього Mac; на сервері нічого не змінюється.
 settings.removeAllDownloadsTitle	Вилучити всі завантаження?
 settings.removeAllDownloadsConfirm	Вилучити все
-settings.removeAllDownloadsMessage	Це видалить усі завантажені файли з цього пристрою. Вони залишаться на сервері.
+settings.removeAllDownloadsMessage	Буде видалено завантаження, збережені в застосунку на цьому пристрої. Офлайн-файли залишаться, і все залишиться на сервері.
 settings.clearCacheTitle	Очистити кеш?
 settings.clearCacheConfirm	Очистити
 settings.clearCacheMessage	Це очистить кешовані попередні перегляди, мініатюри та збережені списки папок цього облікового запису для офлайн-використання. Інші облікові записи та сервер не зміняться.
 settings.signOutAlertTitle	Вийти?
-settings.signOutMessage	Щоб отримати доступ до файлів, потрібно буде ввійти знову. Кешовані попередні перегляди, мініатюри та збережені списки папок на цьому пристрої буде очищено.
+settings.signOutMessage	Вам потрібно буде ввійти знову. Офлайн-файли й завантаження цього облікового запису буде видалено з цього пристрою. Файли на сервері залишаться.
 settings.signOutButton	Вийти
 settings.switchAccountButton	Змінити
-settings.signOutOfAccount	Вийти з %@
 settings.signingOut	Вихід…
 settings.sectionAccounts	Облікові записи
 settings.addAccount	Додати обліковий запис
 settings.accountSignOut	Вийти
 settings.accountSignOutTitle	Вийти?
-settings.accountSignOutMessage	Вийти з облікового запису %@ на цьому пристрої? Щоб користуватися ним, потрібно буде ввійти знову.
+settings.accountSignOutMessage	Вийти з облікового запису %@? Офлайн-файли й завантаження цього облікового запису буде видалено з цього пристрою. Файли на сервері залишаться.
 settings.accountChangeFailed	Зараз не вдалося змінити облікові записи. Спробуйте ще раз.
+settings.signOutFailed	Зараз не вдалося вийти. Спробуйте ще раз.
+settings.switchFailed	Зараз не вдалося змінити обліковий запис. Спробуйте ще раз.
 settings.accountActiveLabel	%1$@, %2$@, активний обліковий запис
 settings.badgeActive	Активний
 settings.dateFormatNavigationTitle	Формат дати
@@ -701,13 +706,13 @@ language.systemDefault	Системна
 language.systemDefaultSubtitle	Відповідно до мови пристрою
 serverDetails.changeLogo	Змінити значок
 serverDetails.takePhoto	Зробити фото
-serverDetails.chooseFromGallery	Вивантажити з галереї
+serverDetails.chooseFromGallery	Вибрати з «Фото»
 serverDetails.nameLabel	Назва сервера
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	Назва сервера не може бути порожньою.
-serverDetails.urlLabel	URL сервера
-serverDetails.urlFootnote	Адреса, за якою встановлено ваш екземпляр NextExplorer. Щоб її змінити, вийдіть і додайте сервер знову.
-serverDetails.updateButton	Оновити сервер
+serverDetails.urlLabel	Адреса сервера
+serverDetails.urlFootnote	Щоб використовувати іншу адресу, додайте її як новий обліковий запис.
+serverDetails.updateButton	Зберегти зміни
 serverDetails.logoErrorTooLarge	Це зображення завелике. Виберіть менше за 2 МБ.
 serverDetails.cameraDeniedTitle	Доступ до камери вимкнено
 serverDetails.cameraDeniedMessage	Увімкніть доступ до камери в Налаштуваннях, щоб зробити фото.
@@ -733,7 +738,7 @@ fileInfo.rowCamera	Камера
 fileInfo.rowLens	Об’єктив
 fileInfo.rowDateTaken	Дата зйомки
 fileInfo.rowDuration	Тривалість
-fileInfo.partialScan	Підраховано частково: ця папка дуже велика.
+fileInfo.partialScan	Дуже велика папка, підраховано лише її частину.
 permissions.title	Дозволи
 permissions.errorAccountName	Використовуйте лише літери, цифри, «.», «-» і «_», починаючи з літери, цифри або «_».
 permissions.titleFor	Дозволи для «%@»
@@ -755,7 +760,7 @@ permissions.rightOpen	Відкрити
 permissions.rightRun	Запуск
 permissions.scopeEveryone	Усі
 archive.emptyFolder	Ця папка порожня
-archive.emptyArchive	Цей архів порожній.
+archive.emptyArchive	Цей архів порожній
 archive.unreadable	Цей архів порожній або його не вдається прочитати.
 archive.openFailed	Не вдалося відкрити цей файл.
 archive.openArchiveFailed	Не вдалося відкрити цей архів.
@@ -764,8 +769,7 @@ archive.passwordProtected	Цей архів захищено паролем.
 archive.tooManyEntries	У цьому архіві забагато об'єктів, щоб його відкрити.
 archive.entryEncrypted	Цей файл зашифровано, і його не можна переглянути.
 gallery.loadFailed	Не вдалося завантажити це зображення.
-gallery.passwordProtected	Цей документ захищено паролем.
-gallery.passwordPlaceholder	Пароль
+gallery.passwordProtected	Цей документ захищено паролем
 gallery.passwordInvalid	Неправильний пароль.
 gallery.loadFailedTitle	Не вдалося завантажити %@
 gallery.decodeFailed	Файл може бути пошкоджений або мати формат, який цей Mac не може прочитати.
@@ -794,8 +798,8 @@ userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	Ім’я користувача (необов’язково)
 userManagement.createUsernamePlaceholder	Походить з електронної пошти
 userManagement.createPasswordPlaceholder	Щонайменше символів: %lld
-userManagement.createGrantAdminToggle	Надати доступ адміністратора
-userManagement.createGrantAdminSubtitle	Повний контроль над файлами, спільним доступом і користувачами.
+userManagement.createGrantAdminToggle	Зробити адміністратором
+userManagement.createGrantAdminSubtitle	Повний контроль над файлами, посиланнями й користувачами. Скасувати права адміністратора в застосунку не можна.
 userManagement.createSubmit	Створити користувача
 userManagement.setPasswordNavigationTitle	Пароль
 userManagement.setPasswordNewField	Новий пароль
@@ -803,9 +807,9 @@ userManagement.setPasswordPlaceholder	Щонайменше символів: %ll
 userManagement.setPasswordResetTitle	Скинути пароль
 userManagement.setPasswordSetTitle	Установити пароль
 userManagement.setPasswordResetIntro	Установіть новий локальний пароль для %@. Поточний пароль перестане працювати.
-userManagement.setPasswordSetIntro	Дайте користувачеві %@ локальний пароль, щоб він міг входити без SSO.
+userManagement.setPasswordSetIntro	Установіть для %@ локальний пароль, щоб можна було входити без єдиного входу.
 userManagement.toastProfileUpdated	Профіль оновлено
-userManagement.toastAdminGranted	Адміністратора призначено
+userManagement.toastAdminGranted	Тепер адміністратор
 userManagement.toastUserRemoved	Користувача вилучено
 userManagement.toastUnlocked	Обліковий запис розблоковано
 userManagement.toastTwoFactorReset	Двофакторну автентифікацію скинуто
@@ -836,28 +840,30 @@ userDetail.profileSave	Зберегти зміни
 userDetail.roleAdmin	Адміністратор
 userDetail.roleAdminSubtitle	Повний контроль над файлами, спільним доступом і користувачами.
 userDetail.roleAdminLocked	Адміністраторів не можна понизити в застосунку.
-userDetail.roleGrantAdmin	Призначити адміністратором
+userDetail.roleMember	Учасник
+userDetail.roleMemberSubtitle	Може користуватися файлами, до яких має доступ.
+userDetail.roleGrantAdmin	Зробити адміністратором
 userDetail.passwordHasLocal	Цей користувач входить за електронною поштою та паролем.
-userDetail.passwordSSOOnly	Цей користувач не має локального пароля й входить лише через SSO.
+userDetail.passwordSSOOnly	Цей користувач не має локального пароля та входить лише через єдиний вхід.
 userDetail.passwordReset	Скинути пароль
 userDetail.passwordSet	Установити пароль
-userDetail.ssoNone	Немає пов’язаних провайдерів SSO.
+userDetail.ssoNone	Немає пов’язаних постачальників єдиного входу.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Пов’язано
 userDetail.dangerZoneTitle	Небезпечна зона
 userDetail.dangerZoneSubtitle	Вилучення користувача негайно скасовує його доступ. Файли, якими він володіє на сервері, не видаляються.
 userDetail.dangerZoneRemoveUser	Вилучити користувача
-userDetail.volumesNone	Томи не призначено.
-userDetail.volumesNoneSubtitle	Цей користувач бачить лише типовий спільний простір.
+userDetail.volumesNone	Томи не призначено
+userDetail.volumesNoneSubtitle	Без тому цей користувач бачить лише спільні папки сервера.
 userDetail.volumesAssign	Призначити том
 userDetail.volumeErrorLabelTaken	Цей користувач уже має том із такою назвою.
 userDetail.volumeErrorPathTaken	Цю папку вже призначено цьому користувачу.
 userDetail.volumeErrorReservedLabel	Сервер залишає «%@» за собою. Виберіть іншу назву.
-userDetail.volumesFootnote	Томи надають користувачеві доступ до каталогу поза типовим спільним простором. Вилучення тому ніколи не видаляє файли.
+userDetail.volumesFootnote	Томи надають користувачеві доступ до папки поза стандартним спільним простором. Вилучення тому ніколи не видаляє файли.
 userDetail.volumeEditAccessibility	Змінити %@
 userDetail.volumeRemoveAccessibility	Вилучити %@
 userDetail.removeVolumeTitle	Вилучити том?
-userDetail.removeVolumeMessage	%@ більше не призначено цьому користувачеві. Сам каталог не змінюється.
+userDetail.removeVolumeMessage	Том %@ більше не буде призначено цьому користувачеві. Сама папка не зміниться.
 userDetail.removeUserTitle	Вилучити користувача?
 userDetail.removeUserMessage	%@ негайно втрачає доступ. Його файли на сервері не видаляються.
 userDetail.sectionAccountRecovery	Відновлення облікового запису
@@ -866,28 +872,33 @@ userDetail.lockedUntil	Заблоковано через забагато нев
 userDetail.lockRelease	Розблокувати
 userDetail.twoFactorTitle	Двофакторна автентифікація
 userDetail.twoFactorOn	Увімкнено. Скиньте її, якщо користувач втратив пристрій і коди відновлення.
-userDetail.twoFactorReset	Скинути
+userDetail.twoFactorReset	Скинути двофакторну автентифікацію
 userDetail.passkeysTitle	Ключі допуску
-userDetail.passkeysSubtitle	Вилучає всі ключі допуску. Користувач входить за паролем і після цього може додати новий ключ.
-userDetail.passkeysRemove	Вилучити всі
+userDetail.passkeysSubtitle	Вилучає всі ключі допуску. Користувач зможе додати новий, увійшовши іншим способом.
+userDetail.passkeysRemove	Вилучити ключі допуску
 userDetail.resetTwoFactorTitle	Скинути двофакторну автентифікацію?
 userDetail.resetTwoFactorMessage	%@ може входити без другого кроку, доки не налаштує його знову.
 userDetail.resetPasskeysTitle	Вилучити ключі допуску?
-userDetail.resetPasskeysMessage	Усі ключі допуску користувача %@ буде вилучено. Вхід виконується за паролем.
-userDetail.grantAdminTitle	Призначити адміністратором?
+userDetail.resetPasskeysMessage	Усі ключі допуску %@ буде вилучено. Для входу знадобиться пароль або єдиний вхід.
+userDetail.grantAdminTitle	Зробити адміністратором?
 userDetail.grantAdminMessage	%@ стане адміністратором із повним контролем над файлами, спільним доступом і користувачами. Адміністраторів не можна понизити в застосунку.
 userDetail.volumeSheetLabelField	Мітка
 userDetail.volumeSheetLabelPlaceholder	Мітка тому
 userDetail.volumeSheetAccessMode	Режим доступу
-userDetail.volumeSheetDirectory	Каталог
+userDetail.volumeSheetDirectory	Папка
 userDetail.volumeSheetSaveEdit	Зберегти том
 userDetail.volumeSheetSaveNew	Призначити том
 userDetail.volumeSheetTitleEdit	Змінити том
 userDetail.volumeSheetTitleNew	Призначити том
-userDetail.directoryPickerGoUp	Піднятися на один каталог угору
-userDetail.directoryPickerUseThis	Використати цей каталог
+userDetail.directoryPickerGoUp	На папку вище
+userDetail.directoryPickerUseThis	Використати цю папку
 userDetail.directoryPickerOpen	Відкрити %@
-userDetail.directoryPickerFailed	Не вдалося показати список каталогів.
+userDetail.directoryPickerFailed	Не вдалося завантажити папки.
+userDetail.volumeEditFolderHint	Щоб використовувати іншу папку, вилучіть цей том і призначте новий.
+userDetail.failedGrantAdmin	Не вдалося зробити %@ адміністратором
+userDetail.failedRemoveUser	Не вдалося вилучити %@
+userDetail.failedRecovery	Не вдалося оновити відновлення облікового запису
+userDetail.failedVolume	Не вдалося вилучити том
 previewToolbar.close	Закрити
 previewToolbar.createShareLink	Створити посилання для спільного доступу
 previewToolbar.download	Завантажити
@@ -914,18 +925,17 @@ login.serverInfoAdminTitle	Хтось налаштував його для ме�
 login.serverInfoAdminBody	Попросіть вебадресу сервера та дані свого облікового запису, а потім введіть їх тут.
 login.serverInfoBack	Назад до входу
 login.testConnection	Перевірити з’єднання
-login.identifierField	Електронна пошта або ім’я користувача
+login.identifierField	Ім’я або e-mail
 login.passwordField	Пароль
 login.showPassword	Показати пароль
 login.hidePassword	Сховати пароль
 login.submit	Увійти
-login.plaintextWarning	Це з’єднання не зашифроване. Ваш пароль і сеанс передаються відкритим текстом локальною мережею.
+login.plaintextWarning	Це з’єднання не зашифровано. Інші можуть прочитати ваш пароль.
 error.sessionExpired	Ваш сеанс завершився. Увійдіть знову.
-error.accountsSignedOut	Виконано вихід з %@.
-error.accountsSignedOutHint	Увійдіть знову через «Додати обліковий запис».
+error.accountsSignedOut	Виконано вихід з %@
 error.rateLimited	Забагато запитів. Спробуйте ще раз трохи згодом.
 error.network	Не вдалося зв’язатися із сервером.
-error.offline	Не вдається зв’язатися із сервером. Перевірте підключення й спробуйте ще раз.
+error.offline	Не вдалося зв’язатися із сервером. Перевірте з’єднання та спробуйте ще раз.
 error.decoding	Сервер відповів несподівано.
 error.server	Помилка сервера (%lld).
 error.forbidden	У вас немає дозволу на цю дію.
@@ -945,11 +955,18 @@ changePassword.addIntro	Цей обліковий запис входить че
 changePassword.addSubmitButton	Додати пароль
 changePassword.errorMinLength	Використайте щонайменше символів: %lld.
 changePassword.errorMismatch	Паролі не збігаються.
+changePassword.wrongCurrent	Поточний пароль неправильний.
 twoFactor.navigationTitle	Двофакторна автентифікація
 twoFactor.offTitle	Двофакторну автентифікацію вимкнено
 twoFactor.offIntro	Додайте другий крок до входу. Після пароля ви вводитимете код із застосунку-автентифікатора.
 twoFactor.turnOnButton	Увімкнути
 twoFactor.enrollIntro	Скануйте цей QR-код застосунком-автентифікатором або введіть ключ уручну. Потім введіть 6-значний код, який показує застосунок.
+twoFactor.stepAddKey	Додайте ключ до застосунку
+twoFactor.openAppButton	Відкрити в застосунку для кодів
+twoFactor.showQRCode	Показати QR-код
+twoFactor.hideQRCode	Сховати QR-код
+twoFactor.qrHint	Відскануйте його застосунком на іншому пристрої
+twoFactor.stepEnterCode	Введіть показаний код
 twoFactor.qrAccessibilityLabel	QR-код для вашого застосунку-автентифікатора
 twoFactor.keyLabel	Ключ налаштування
 twoFactor.copyKeyAccessibilityLabel	Копіювати ключ налаштування
@@ -967,8 +984,17 @@ twoFactor.turnOffButton	Вимкнути
 twoFactor.passwordNewCodesIntro	Введіть пароль, щоб замінити коди відновлення. Старі перестануть працювати.
 twoFactor.passwordTurnOffIntro	Введіть пароль, щоб вимкнути двофакторну автентифікацію.
 twoFactor.passwordField	Пароль
-twoFactor.passwordConfirmButton	Підтвердити
+twoFactor.passwordConfirmButton	Отримати нові коди
 twoFactor.manageButton	Керувати
+twoFactor.lowCodes#one	Залишився лише %lld код відновлення
+twoFactor.lowCodes#few	Залишилося лише %lld коди відновлення
+twoFactor.lowCodes#many	Залишилося лише %lld кодів відновлення
+twoFactor.lowCodes#other	Залишилося лише %lld коду відновлення
+twoFactor.leaveCodesTitle	Вийти, не зберігши коди?
+twoFactor.leaveCodesMessage	Їх більше не буде показано. Без них ви не зможете ввійти, якщо втратите застосунок для автентифікації.
+twoFactor.leaveCodesConfirm	Вийти
+twoFactor.addStepTitle	Додайте другий крок
+twoFactor.lowCodesHint	Отримайте нові коди, перш ніж ці закінчаться.
 apiTokens.navigationTitle	Токени API
 apiTokens.intro	Токени API дають змогу скриптам та іншим інструментам використовувати ваш обліковий запис без пароля. Токен виконує лише те, що дозволяє його доступ, і ви можете відкликати його будь-коли.
 apiTokens.emptyTitle	Немає токенів API
@@ -991,6 +1017,7 @@ apiTokens.menuAccessibilityLabel	Дії для %@
 apiTokens.formTitle	Новий токен API
 apiTokens.fieldName	Назва
 apiTokens.namePlaceholder	Наприклад, скрипт резервного копіювання
+apiTokens.nameTooLong	Не більше %lld символів.
 apiTokens.fieldAccess	Доступ
 apiTokens.fieldExpiry	Спливає
 apiTokens.fieldLastUsed	Останнє використання
@@ -999,6 +1026,7 @@ apiTokens.fieldStatus	Стан
 apiTokens.expiry30	Через 30 днів
 apiTokens.expiry90	Через 90 днів
 apiTokens.expiryYear	Через 1 рік
+apiTokens.lengthYear	1 рік
 apiTokens.expiryNever	Ніколи
 apiTokens.fieldPassword	Ваш пароль
 apiTokens.passwordHint	Введіть пароль, щоб створити токен.
@@ -1020,14 +1048,14 @@ login.errorInvalidCredentials	Неправильне ім’я користув�
 login.errorSessionExpired	Ваш сеанс завершився. Увійдіть знову.
 login.errorIncomplete	Вхід не завершено. Спробуйте ще раз.
 login.errorUnreachable	Не вдалося зв’язатися із цим сервером. Перевірте адресу й спробуйте ще раз.
-login.errorUnexpectedResponse	Несподівана відповідь сервера.
+login.errorUnexpectedResponse	Це не сервер NextExplorer. Перевірте адресу.
 login.errorKeychain	Не вдалося зберегти ваш сеанс на цьому пристрої.
 login.errorRateLimited	Забагато спроб. Зачекайте кілька хвилин і спробуйте ще раз.
 login.ssoButton	Увійти через SSO
 login.ssoOnlyNote	Цей сервер використовує єдиний вхід. Ви входите з обліковим записом своєї організації в захищеному вікні.
 login.orDivider	або
 login.errorSso	Єдиний вхід не завершено. Спробуйте ще раз.
-login.errorNoAuthMethods	На цьому сервері не ввімкнено жодного способу входу.
+login.errorNoAuthMethods	На цьому сервері не ввімкнено жодного способу входу. Попросіть адміністратора ввімкнути один із них.
 login.errorClientCertificateRequired	Цей сервер запитує клієнтський сертифікат.
 login.errorClientCertificateRejected	Сервер відхилив цей клієнтський сертифікат.
 login.codeIntroAuthenticator	Цей обліковий запис вимагає другого кроку. Введіть 6-значний код із вашого застосунку-автентифікатора.
@@ -1036,12 +1064,12 @@ login.codeUseRecovery	Використати натомість код відн�
 login.codeUseAuthenticator	Використати натомість код автентифікатора
 login.codeField	Код
 login.codeSubmit	Перевірити
-login.errorInvalidCode	Цей код неправильний.
+login.errorInvalidCode	Код неправильний. Дочекайтеся нового.
 login.errorSecondFactorExpired	Цей вхід застарів. Введіть пароль ще раз.
 login.diagnosticsButton	Поділитися журналом входу
 login.diagnosticsTitle	Журнал входу
-login.diagnosticsIntro	Цей журнал показує, що відповів сервер на кожному кроці, щоб допомогти знайти причину збою входу. Він ніколи не містить вашого пароля, введеної адреси чи імені користувача. Надішліть його розробнику.
-browse.nameErrorReserved	Така назва недопустима.
+login.diagnosticsIntro	У цьому журналі показано, що сервер відповів на кожному кроці, щоб з’ясувати, чому не вдається ввійти. Він ніколи не містить вашого пароля, введеної адреси чи імені користувача. Надішліть його адміністратору сервера або розробнику.
+browse.nameErrorReserved	Цю назву використовує сервер. Виберіть іншу.
 browse.nameErrorSeparators	Назва не може містити / або \.
 browse.searchMatchLineLabel	Рядок %lld
 browse.searchTooShort	Введіть щонайменше символів: %lld, щоб шукати в підпапках.
@@ -1051,8 +1079,11 @@ browse.searchShowMore	Показати більше
 browse.searchMatchedByName	Ім’я
 browse.searchMatchedByContent	Вміст
 browse.searchMatchedByBoth	Ім’я та вміст
-browse.searchFoundInLine	Знайдено в рядку %1$lld: «%2$@»
+browse.searchInFolder	У папці %@
+browse.searchLineSnippet	рядок %1$lld: «%2$@»
 createShare.errorPasswordRequired	Введіть пароль або вимкніть захист паролем.
+createShare.accessCustom	Власний доступ
+createShare.fieldDate	Дата
 login.errorServer	На сервері сталася проблема (помилка %lld). Спробуйте пізніше.
 filter.all	Усі типи
 filter.folders	Папки
@@ -1127,6 +1158,7 @@ common.more	Більше
 openWith.print	Друк
 select.slideTipTitle	Вибір проведенням
 select.slideTipMessage	Проведіть пальцем убік по об’єктах, щоб вибрати кілька одразу.
+select.selectItems	Виберіть елементи
 settings.rowAppearance	Вигляд
 appearance.system	Системний
 appearance.light	Світлий
@@ -1182,6 +1214,9 @@ uploads.emptyHint	Файли, які ви вивантажуєте, з’явл�
 uploads.notifyBody#other	Вивантажено файлів: %lld
 uploads.summary	Завантажено %1$lld з %2$lld
 uploads.uploadMore	Завантажити ще файли
+uploads.reviewReady	Готово: %1$lld із %2$lld
+uploads.uploadedTo	Завантажено до %@
+uploads.reviewNothing	Немає чого завантажувати
 downloadQueue.notifyDone	Завантаження завершено
 fileInfo.rowSoftware	Програмне забезпечення
 fileInfo.sectionVersions	Версії
@@ -1200,7 +1235,6 @@ fileInfo.versionActions	Дії з версією
 fileInfo.versionViewText	Переглянути текст
 fileInfo.versionTextTruncated	Показано першу частину цієї версії.
 fileInfo.versionReplaced	Замінено: %@.
-fileInfo.versionDownload	Завантажити
 fileInfo.versionSaveCopy	Зберегти як копію
 fileInfo.versionRename	Перейменувати
 fileInfo.renameTitle	Перейменувати версію
@@ -1208,7 +1242,6 @@ fileInfo.renamePlaceholder	Назва версії
 fileInfo.versionPin	Зберегти цю версію
 fileInfo.versionUnpin	Припинити зберігати цю версію
 fileInfo.versionKept	Збережена
-fileInfo.versionDelete	Видалити
 fileInfo.versionRestored	Відновлено попередню версію %@.
 fileInfo.versionReplace	Замінити інший файл
 fileInfo.replaceTitle	Замінити цей файл?
@@ -1279,12 +1312,11 @@ settings.clientCertificateNone	Немає
 login.clientCertificateAdded	Сертифікат додано
 login.usingClientCertificate	Використовується клієнтський сертифікат %@
 login.changeClientCertificate	Змінити
-login.ssoClientCertificateNote	Єдиний вхід відкривається в Safari, який не може використовувати клієнтський сертифікат цього застосунку. Увійдіть із паролем або встановіть сертифікат на цьому пристрої, щоб користуватися єдиним входом.
+login.ssoClientCertificateNote	Єдиний вхід відкриває Safari. Щоб користуватися ним, установіть сертифікат також у Параметрах цього пристрою.
 settings.clientCertificateExpired	Термін дії минув
 settings.clientCertificateExpiresSoon	Невдовзі спливає
 clientCertificate.expiringSoonWarning	Термін дії цього сертифіката спливає %@. Попросіть новий до цього часу.
 shareUpload.title	Вивантажити до NextExplorer
-shareUpload.itemCount	Файлів для вивантаження: %lld
 shareUpload.accountLabel	Обліковий запис
 shareUpload.folderLabel	Папка
 shareUpload.folderChoose	Виберіть папку
@@ -1302,10 +1334,10 @@ shareUpload.notificationDoneBody#other	%lld файлу вивантажено д
 shareUpload.notificationDoneBody#few	%lld файли вивантажено до “%@”.
 shareUpload.notificationDoneBody#many	%lld файлів вивантажено до “%@”.
 shareUpload.notificationAllFailedTitle	Не вдалося вивантажити
-shareUpload.failureUnauthorized#one	%lld файл не вивантажено. Увійдіть знову й повторіть спробу.
-shareUpload.failureUnauthorized#other	%lld файлу не вивантажено. Увійдіть знову й повторіть спробу.
-shareUpload.failureUnauthorized#few	%lld файли не вивантажено. Увійдіть знову й повторіть спробу.
-shareUpload.failureUnauthorized#many	%lld файлів не вивантажено. Увійдіть знову й повторіть спробу.
+shareUpload.failureUnauthorized#one	Не завантажено %lld файл. Увійдіть і спробуйте ще раз.
+shareUpload.failureUnauthorized#other	Не завантажено %lld файлу. Увійдіть і спробуйте ще раз.
+shareUpload.failureUnauthorized#few	Не завантажено %lld файли. Увійдіть і спробуйте ще раз.
+shareUpload.failureUnauthorized#many	Не завантажено %lld файлів. Увійдіть і спробуйте ще раз.
 shareUpload.failureForbidden#one	%lld файл не вивантажено. У вас немає дозволу додавати файли до цієї папки.
 shareUpload.failureForbidden#other	%lld файлу не вивантажено. У вас немає дозволу додавати файли до цієї папки.
 shareUpload.failureForbidden#few	%lld файли не вивантажено. У вас немає дозволу додавати файли до цієї папки.
@@ -1314,20 +1346,19 @@ shareUpload.failureServerFull#one	%lld файл не вивантажено. Н�
 shareUpload.failureServerFull#other	%lld файлу не вивантажено. На сервері закінчилося місце для зберігання.
 shareUpload.failureServerFull#few	%lld файли не вивантажено. На сервері закінчилося місце для зберігання.
 shareUpload.failureServerFull#many	%lld файлів не вивантажено. На сервері закінчилося місце для зберігання.
-shareUpload.failureNetwork#one	%lld файл не вивантажено. З’єднання перервалося. Повторіть спробу, коли знову будете онлайн.
-shareUpload.failureNetwork#other	%lld файлу не вивантажено. З’єднання перервалося. Повторіть спробу, коли знову будете онлайн.
-shareUpload.failureNetwork#few	%lld файли не вивантажено. З’єднання перервалося. Повторіть спробу, коли знову будете онлайн.
-shareUpload.failureNetwork#many	%lld файлів не вивантажено. З’єднання перервалося. Повторіть спробу, коли знову будете онлайн.
+shareUpload.failureNetwork#one	Не завантажено %lld файл. Помилка з’єднання. Спробуйте ще раз, коли знову будете в мережі.
+shareUpload.failureNetwork#other	Не завантажено %lld файлу. Помилка з’єднання. Спробуйте ще раз, коли знову будете в мережі.
+shareUpload.failureNetwork#few	Не завантажено %lld файли. Помилка з’єднання. Спробуйте ще раз, коли знову будете в мережі.
+shareUpload.failureNetwork#many	Не завантажено %lld файлів. Помилка з’єднання. Спробуйте ще раз, коли знову будете в мережі.
 shareUpload.failureOther#one	%lld файл не вдалося вивантажити.
 shareUpload.failureOther#other	%lld файлу не вдалося вивантажити.
 shareUpload.failureOther#few	%lld файли не вдалося вивантажити.
 shareUpload.failureOther#many	%lld файлів не вдалося вивантажити.
-shareUpload.notificationRetry	Повторити
 shareUpload.notificationHiddenPreview	Відкрийте NextExplorer, щоб побачити, як минуло вивантаження.
-shareUpload.retryFailedTitle	Не вдалося повторити
+shareUpload.retryFailedTitle	Не вдалося повторити спробу
 shareUpload.retryFailedBody	Відкрийте NextExplorer і поділіться файлами знову.
 shareUpload.insufficientSpace	На цьому пристрої недостатньо вільного місця, щоб підготувати ці файли до вивантаження.
-settings.uploadDefaultsRow	Спільні файли
+settings.uploadDefaultsRow	Надсилання до NextExplorer
 settings.uploadDefaultsFolder	Типова папка
 settings.uploadDefaultsFolderNone	Питати щоразу
 settings.uploadDefaultsWithoutAsking	Вивантажувати без запитання
@@ -1343,9 +1374,7 @@ shareUpload.certificateRequired	Цьому серверу потрібен кл�
 shareUpload.certificateRejected	Сервер відхилив ваш клієнтський сертифікат. Відкрийте NextExplorer і замініть його в Налаштуваннях, потім поділіться знову.
 shareUpload.defaultFolderUnavailable	Ваша типова папка більше недоступна. Виберіть іншу папку.
 shareUpload.failedItemsHeader	Не вдалося підготувати ці файли:
-shareUpload.readyCount	Готово до вивантаження: %lld
 shareUpload.uploadReady	Вивантажити готові файли
-shareUpload.retryFailed	Повторити для невдалих файлів
 shareUpload.fallbackItemName	Файл %lld
 shareUpload.causeCannotRead	Не вдалося прочитати.
 shareUpload.causeNotEnoughSpace	На цьому пристрої недостатньо вільного місця.
@@ -1355,17 +1384,17 @@ shareUpload.accountHint	Виберіть, який обліковий запис
 error.timedOut	Сервер надто довго відповідав. Дія все ще може завершитися.
 error.changedOnServer	Цей файл було змінено на сервері після того, як ви його відкрили.
 textPreview.conflictTitle	“%@” змінено на сервері
-textPreview.conflictMessage	Перезапишіть його своєю версією або перезавантажте файл і відхиліть свої правки. Замінена версія залишається в історії версій файлу.
-textPreview.conflictOverwrite	Перезаписати
-textPreview.conflictReload	Перезавантажити
+textPreview.conflictMessage	Залиште свою версію або перезавантажте файл, відхиливши свої зміни. Замінена версія залишиться в історії версій.
+textPreview.conflictOverwrite	Залишити мою версію
+textPreview.conflictReload	Скасувати мої правки й завантажити знову
 offline.waitingForNetwork	Буде завантажено, коли ви знову будете онлайн
-browse.bulkFavoriteFailed	Не вдалося: %1$lld із %2$lld
+browse.bulkFavoriteFailed	Не вдалося оновити обране: %1$lld із %2$lld
 shareUpload.livePhotoNote	Live Photos вивантажуються разом зі своїм відео руху.
-shareUpload.retrySignInBody	Увійдіть у NextExplorer, потім знову торкніться «Повторити».
+shareUpload.retrySignInBody	Увійдіть у NextExplorer, а потім торкніться «Спробувати ще раз».
 shareUpload.causeFolder	Папками не можна ділитися. Поділіться файлами всередині.
 shareUpload.notificationMoreNames	Ще: %lld
 versionedFiles.deleteFailed	Не вдалося видалити деякі версії. Перевірте їх і спробуйте ще раз.
-serverSettings.featureOffTitle	Цю функцію не ввімкнено
+serverSettings.featureOffTitle	Цю функцію вимкнено
 serverSettings.featureOffKept	Усе, що ви налаштуєте тут, зберігається й почне діяти, щойно функцію буде ввімкнено.
 serverSettings.featureOffUseSwitch	Увімкніть її перемикачем угорі.
 serverSettings.featureOffHowTo	Щоб увімкнути її, задайте %@ і перезапустіть контейнер.
@@ -1373,7 +1402,7 @@ trashSettings.environmentNote	Типові значення беруться з 
 trashSettings.versionsEnvironmentNote	Типові значення беруться з VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE та VERSIONS_SESSION_CHECKPOINT_MINUTES.
 trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	Оновити
-browse.actionAvailableOffline	Доступно офлайн
+browse.actionAvailableOffline	Зробити доступним офлайн
 browse.actionKeepOffline	Зберегти офлайн
 browse.actionSaveToDevice	Зберегти на пристрій
 previewToolbar.saveToDevice	Зберегти на пристрій
@@ -1391,9 +1420,12 @@ search.inOtherFolders	В інших папках
 search.volumes	Томи
 search.nothingInThisFolder	У цій папці немає нічого з назвою чи вмістом «%@».
 search.showAllEverywhere	Показати всі результати звідусіль
-offline.tabEmpty	Поки що нічого немає в офлайн-доступі. Виберіть «Доступно офлайн» для файлу або папки.
-offline.removeItemTitle	Прибрати «%@» із доступних офлайн?
-offline.removeItemsTitle	Прибрати %lld об’єктів із доступних офлайн?
+search.fromAllFolders	Результати з усіх папок
+search.onlyFolder	Лише %@
+search.typeOneMoreLetter	Введіть ще одну літеру
+offline.tabEmpty	Поки що нічого немає в офлайн-доступі. Виберіть «Зробити доступним офлайн» для файлу або папки.
+offline.removeItemTitle	Прибрати «%@» з цього пристрою?
+offline.removeItemsTitle	Прибрати %lld об’єктів з цього пристрою?
 offline.removeItemMessage	Це видалить файли, збережені для офлайн-використання на цьому пристрої. Ваші файли на сервері не зачіпаються.
 offline.shareNotKept	Цих файлів ще немає на цьому пристрої.
 browse.actionRemoveFromOffline	Прибрати з офлайн
@@ -1403,7 +1435,13 @@ offline.rowUpdateFailed	Не вдалося оновити
 pdfPreview.pageIndicator	%1$lld із %2$lld
 previewToolbar.savePhoto	Зберегти фото
 previewToolbar.saveVideo	Зберегти відео
-offline.removeEmptiesFolderMessage	Із «%@» на цьому пристрої більше нічого не залишиться, тому папку теж буде прибрано з доступних офлайн. Ваші файли на сервері не зачіпаються.
+previewToolbar.shareFailed	Не вдалося поділитися цим файлом
+offline.removeEmptiesFolderMessage	Більше нічого з «%@» не залишається на цьому пристрої, тому папку теж буде вилучено з розділу «Офлайн». Це не впливає на ваші файли на сервері.
+offline.renameOnServerHint	Файл буде перейменовано й на сервері.
+offline.keepOffline	Залишити офлайн
+offline.removeItemsMessage	Копії на цьому пристрої буде видалено. Це не впливає на ваші файли на сервері.
+offline.added	Додано %@
+offline.chooseFiles	Вибрати файли
 shareUpload.nameLabel	Назва файлу
 shareUpload.namesLabel	Назви файлів
 shareUpload.nameHint	Назва, з якою файл буде завантажено. Розширення не зміниться.
@@ -1414,42 +1452,44 @@ trash.title	Кошик
 trash.searchPrompt	Пошук у кошику
 trash.moveToTrash	Перемістити в кошик
 trash.deletePermanently	Видалити назавжди
-trash.deleteMessage#one	Кошик зберігає видалене (днів: %lld), щоб його можна було відновити.
-trash.deleteMessage#few	Кошик зберігає видалене (днів: %lld), щоб його можна було відновити.
-trash.deleteMessage#many	Кошик зберігає видалене (днів: %lld), щоб його можна було відновити.
-trash.deleteMessage#other	Кошик зберігає видалене (днів: %lld), щоб його можна було відновити.
+trash.deleteMessage#one	Кошик зберігає видалені елементи до %lld дня, щоб їх можна було відновити.
+trash.deleteMessage#few	Кошик зберігає видалені елементи до %lld днів, щоб їх можна було відновити.
+trash.deleteMessage#many	Кошик зберігає видалені елементи до %lld днів, щоб їх можна було відновити.
+trash.deleteMessage#other	Кошик зберігає видалені елементи до %lld дня, щоб їх можна було відновити.
 trash.deleteMessageGeneric	Видалені об’єкти можна відновити з кошика.
 trash.deleteSomePermanent#one	Не можуть потрапити до кошика й будуть видалені назавжди: %lld.
 trash.deleteSomePermanent#few	Не можуть потрапити до кошика й будуть видалені назавжди: %lld.
 trash.deleteSomePermanent#many	Не можуть потрапити до кошика й будуть видалені назавжди: %lld.
 trash.deleteSomePermanent#other	Не можуть потрапити до кошика й будуть видалені назавжди: %lld.
 trash.reasonDisabled	Кошик вимкнено.
-trash.reasonOtherDevice	Він на іншому диску, ніж кошик його тому.
+trash.reasonOtherDevice	Елемент розташований не на тому диску, де кошик.
 trash.reasonTooLarge	Він більший за весь кошик свого тому.
-trash.reasonZoneRoot	Цілий том не може потрапити до власного кошика.
-trash.reasonZoneUnwritable	До кошика його тому неможливо записати.
-trash.reasonNoZone	Він не в місці, де є кошик.
-trash.reasonUnknown	Сервер не вказав причину.
+trash.reasonZoneRoot	Цілий том не можна помістити до його власного кошика.
+trash.reasonZoneUnwritable	До кошика цього тому не можна записувати дані.
+trash.reasonNoZone	Там, де розташований елемент, немає кошика.
+trash.reasonUnknown	Сервер не повідомив причину.
 trash.deleteLinkedShares#one	Посилання для спільного доступу до цього вмісту: %lld. Поки вміст у кошику, вони не працюють, а під час відновлення їх можна повернути.
 trash.deleteLinkedShares#few	Посилання для спільного доступу до цього вмісту: %lld. Поки вміст у кошику, вони не працюють, а під час відновлення їх можна повернути.
 trash.deleteLinkedShares#many	Посилання для спільного доступу до цього вмісту: %lld. Поки вміст у кошику, вони не працюють, а під час відновлення їх можна повернути.
 trash.deleteLinkedShares#other	Посилання для спільного доступу до цього вмісту: %lld. Поки вміст у кошику, вони не працюють, а під час відновлення їх можна повернути.
-trash.keptTitle	Не вдалося перемістити в кошик
-trash.keptTooLarge	«%1$@» займає %2$@ — більше, ніж %3$@, які вміщує кошик його тому.
-trash.keptReason	«%1$@»: %2$@
+trash.keptTitle	Не можна перемістити до кошика
+trash.keptTooLarge	«%1$@» займає %2$@. Це більше, ніж %3$@, які вміщує кошик його тому.
+trash.keptReason	«%1$@» залишається у своїй папці. %2$@
 trash.movedToTrash#one	Переміщено в кошик: %lld
 trash.movedToTrash#few	Переміщено в кошик: %lld
 trash.movedToTrash#many	Переміщено в кошик: %lld
 trash.movedToTrash#other	Переміщено в кошик: %lld
-trash.replaceKept	«%@» не вдалося перемістити в кошик, тому нічого не замінено.
-trash.subtitle#one	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
-trash.subtitle#few	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
-trash.subtitle#many	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
-trash.subtitle#other	Об’єкти видаляються назавжди через стільки днів після видалення: %lld.
+trash.replaceKept	Нічого не замінено, бо «%@» не вдалося перемістити до кошика.
+trash.subtitle#one	Елементи зберігаються до %lld дня після видалення, менше, якщо в кошику закінчиться місце.
+trash.subtitle#few	Елементи зберігаються до %lld днів після видалення, менше, якщо в кошику закінчиться місце.
+trash.subtitle#many	Елементи зберігаються до %lld днів після видалення, менше, якщо в кошику закінчиться місце.
+trash.subtitle#other	Елементи зберігаються до %lld дня після видалення, менше, якщо в кошику закінчиться місце.
 trash.emptyState	Кошик порожній.
 trash.disabledNotice	Кошик вимкнено: видалення прибирає об’єкти назавжди. Те, що ще тут, можна відновити.
 trash.unavailable	Том недоступний
 trash.removedToday	Видаляється сьогодні
+trash.timeLeft	Залишилося: %@
+trash.lastDay	Останній день
 trash.removedIn#one	Видаляється через (днів): %lld
 trash.removedIn#few	Видаляється через (днів): %lld
 trash.removedIn#many	Видаляється через (днів): %lld
@@ -1460,6 +1500,7 @@ trash.deletedByYou	Ви
 trash.deletedByShareLink	Посилання для спільного доступу
 trash.deletedByUnknown	Невідомо
 trash.deletedBy	Видалив: %@
+trash.deletedThroughShareLink	Видалено через посилання спільного доступу
 trash.restore	Відновити
 trash.restoreTo	Відновити в
 trash.restoreToTitle	Відновити в
@@ -1467,31 +1508,31 @@ trash.restoreHere	Відновити сюди
 trash.restoreFolder	Відновити всю папку
 trash.openLocation	Відкрити початкове розташування
 trash.emptyTrash	Очистити кошик
-trash.forget	Забути
+trash.confirmDeleteNamed	«%@» буде видалено назавжди. Цю дію не можна скасувати.
+trash.confirmDeleteUnavailable	Том об’єкта «%@» недоступний. Об’єкт зникне з кошика, але файл залишиться на цьому томі й знову з’явиться тут, якщо том повернеться.
 trash.confirmDeleteTitle	Видалити назавжди?
 trash.confirmDeleteMessage#one	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmDeleteMessage#few	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmDeleteMessage#many	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmDeleteMessage#other	Об’єкти буде видалено назавжди (кількість: %lld). Цю дію не можна скасувати.
 trash.confirmEmptyTitle	Очистити кошик?
-trash.confirmEmptyMessage	Усе в кошику буде видалено назавжди. Цю дію не можна скасувати.
 trash.restored#one	Відновлено: %lld
 trash.restored#few	Відновлено: %lld
 trash.restored#many	Відновлено: %lld
 trash.restored#other	Відновлено: %lld
 trash.renamed	«%1$@» відновлено як «%2$@»: назва була зайнята.
-trash.notRestored#one	Не вдалося відновити: %lld.
-trash.notRestored#few	Не вдалося відновити: %lld.
-trash.notRestored#many	Не вдалося відновити: %lld.
-trash.notRestored#other	Не вдалося відновити: %lld.
+trash.notRestored#one	Не вдалося відновити: %lld
+trash.notRestored#few	Не вдалося відновити: %lld
+trash.notRestored#many	Не вдалося відновити: %lld
+trash.notRestored#other	Не вдалося відновити: %lld
 trash.deletedPermanently#one	Видалено назавжди: %lld
 trash.deletedPermanently#few	Видалено назавжди: %lld
 trash.deletedPermanently#many	Видалено назавжди: %lld
 trash.deletedPermanently#other	Видалено назавжди: %lld
-trash.notDeleted#one	Не вдалося видалити: %lld.
-trash.notDeleted#few	Не вдалося видалити: %lld.
-trash.notDeleted#many	Не вдалося видалити: %lld.
-trash.notDeleted#other	Не вдалося видалити: %lld.
+trash.notDeleted#one	Не вдалося видалити: %lld
+trash.notDeleted#few	Не вдалося видалити: %lld
+trash.notDeleted#many	Не вдалося видалити: %lld
+trash.notDeleted#other	Не вдалося видалити: %lld
 trash.emptied#one	Кошик очищено, видалено: %lld
 trash.emptied#few	Кошик очищено, видалено: %lld
 trash.emptied#many	Кошик очищено, видалено: %lld
@@ -1502,22 +1543,22 @@ trash.leftBehind#many	Не вдалося прибрати, і досі там: 
 trash.leftBehind#other	Не вдалося прибрати, і досі там: %lld.
 trash.failureForbidden	Ви більше не можете записувати туди, де він був.
 trash.failureBlocked	На місці його папки тепер щось інше.
-trash.failureUnavailable	Його том недоступний.
+trash.failureUnavailable	Том цього елемента недоступний.
 trash.failureBusy	Він уже обробляється.
 trash.failureLost	Його вміст зник.
 trash.failureNotFound	Його вже немає в кошику.
-trash.failureDestinationForbidden	Ви не можете створювати об’єкти в цій папці.
-trash.failureInvalidDestination	Ця папка не може його прийняти.
+trash.failureDestinationForbidden	Ви не можете створювати елементи в цій папці.
+trash.failureInvalidDestination	Ця папка не може прийняти елемент.
 trash.failureCancelled	Відновлення зупинилося, перш ніж дійшло до нього.
 trash.failureUnknown	Не вдалося його обробити.
-trash.sharesBadge	Спільне
-trash.sharesChooseTitle	Що з посиланнями для спільного доступу?
+trash.sharesBadge	Мало посилання спільного доступу
+trash.sharesChooseTitle	Відновити й посилання для доступу?
 trash.sharesChooseMessage#one	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
 trash.sharesChooseMessage#few	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
 trash.sharesChooseMessage#many	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
 trash.sharesChooseMessage#other	До того, що ви відновлюєте, належали посилання для спільного доступу: %lld. Після видалення вони не працюють.
 trash.sharesChooseElsewhere	Повернуті посилання вказуватимуть на нове розташування.
-trash.sharesKeep	Відновити посилання
+trash.sharesKeep	Відновити з посиланнями
 trash.sharesDrop	Видалити посилання
 trash.sharesRestored#one	Повернуто посилань: %lld
 trash.sharesRestored#few	Повернуто посилань: %lld
@@ -1535,6 +1576,36 @@ trash.columnOriginalLocation	Початкове розташування
 trash.columnDeletedBy	Видалив
 trash.columnDeletedOn	Дата видалення
 trash.columnRemoved	Видалення
+trash.stayedUnavailable#one	Залишився %lld елемент: його том недоступний.
+trash.stayedUnavailable#few	Залишилося %lld елементи: їхній том недоступний.
+trash.stayedUnavailable#many	Залишилося %lld елементів: їхній том недоступний.
+trash.stayedUnavailable#other	Залишилося %lld елемента: їхній том недоступний.
+trash.confirmDeleteSomeUnavailable#one	%lld із них розташований на недоступному томі, тому його файл залишиться там.
+trash.confirmDeleteSomeUnavailable#few	%lld із них розташовані на недоступному томі, тому їхні файли залишаться там.
+trash.confirmDeleteSomeUnavailable#many	%lld із них розташовані на недоступному томі, тому їхні файли залишаться там.
+trash.confirmDeleteSomeUnavailable#other	%lld із них розташовані на недоступному томі, тому їхні файли залишаться там.
+trash.moveManyTitle#one	Перемістити %lld елемент до кошика?
+trash.moveManyTitle#few	Перемістити %lld елементи до кошика?
+trash.moveManyTitle#many	Перемістити %lld елементів до кошика?
+trash.moveManyTitle#other	Перемістити %lld елемента до кошика?
+trash.confirmEmptyCount#one	%lld елемент буде видалено остаточно.
+trash.confirmEmptyCount#few	%lld елементи буде видалено остаточно.
+trash.confirmEmptyCount#many	%lld елементів буде видалено остаточно.
+trash.confirmEmptyCount#other	%lld елемента буде видалено остаточно.
+trash.moveOneTitle	Перемістити «%@» до кошика?
+trash.keptPermanentWarning	Остаточне видалення не можна скасувати.
+trash.openFailedNamed	Не вдалося відкрити «%@»
+trash.notDeletedNamed	Не вдалося видалити «%@»
+trash.notRestoredNamed	Не вдалося відновити «%@»
+trash.emptyFile	Цей файл порожній
+trash.inTrash	У кошику
+trash.inTrashFor	У кошику, залишилося %@
+trash.staysFor	Зберігається
+trash.restoreToFolder	Відновити до папки
+trash.unavailableNote	Том цього елемента недоступний, тому зараз його не можна відновити.
+trash.offTitle	Кошик вимкнено
+trash.offBody	Видалені елементи зникають одразу.
+trash.deletedOnDate	Видалено %@
 shareUpload.deferredBody#one	Відкрийте NextExplorer, щоб вивантажити %lld великий файл.
 shareUpload.deferredBody#other	Відкрийте NextExplorer, щоб вивантажити %lld великого файлу.
 shareUpload.deferredBody#few	Відкрийте NextExplorer, щоб вивантажити %lld великі файли.
@@ -1564,11 +1635,19 @@ apiTokens.badgeActive	Активний
 common.decrease	Зменшити
 common.increase	Збільшити
 common.moreInfo	Докладніше
-common.retryFailed	Повторити невдалі
+common.retryFailed	Повторити невдалі файли
 common.filters	Фільтри
 common.clearFinished	Очистити завершені
 versionedFiles.pathHeader	Шлях
 versionedFiles.versionsHeader	Версії
+versionedFiles.versionCount#one	%lld версія
+versionedFiles.versionCount#few	%lld версії
+versionedFiles.versionCount#many	%lld версій
+versionedFiles.versionCount#other	%lld версії
+versionedFiles.confirmDeleteCount#one	Видалити %lld версію?
+versionedFiles.confirmDeleteCount#few	Видалити %lld версії?
+versionedFiles.confirmDeleteCount#many	Видалити %lld версій?
+versionedFiles.confirmDeleteCount#other	Видалити %lld версії?
 fileInfo.sectionSelected	Вибрано
 fileInfo.selectionFootnote	Спільний доступ, версії та дозволи показуються, коли вибрано один елемент.
 fileInfo.moreSelected	Ще: %lld
@@ -1593,12 +1672,13 @@ lock.signIn	Увійти
 lock.otherAccount	Це інший обліковий запис. Увійдіть як %@, щоб розблокувати, або вийдіть.
 lock.status	Заблоковано
 lock.selectOrAddAccount	Вибрати або додати обліковий запис
+lock.errorUnreachable	Не вдалося зв’язатися з %@. Перевірте з’єднання та спробуйте ще раз.
 lockedSettings.note	%@ заблоковано. Налаштування облікового запису й сервера повернуться після повторного входу.
 lockedSettings.showLockScreen	Показати екран блокування
 lockedSettings.accountFooter	Цей обліковий запис заблоковано, і його сеанс завершено. Увійдіть знову на екрані блокування, щоб побачити його налаштування й налаштування сервера.
-requireSignIn.footer	Коли ви виходите з застосунку, цей обліковий запис блокується, а його сеанс завершується. Для розблокування потрібен новий вхід, з ключем безпеки, якщо вхід його вимагає.
-requireSignIn.sectionLock	Блокування
-requireSignIn.appStart	Під час запуску застосунку
+requireSignIn.footer	Для заблокованого облікового запису потрібно ввійти знову, з ключем безпеки, якщо його запитують під час входу.
+requireSignIn.sectionLock	Блокувати після виходу
+requireSignIn.appStart	Лише після перезапуску застосунку
 requireSignIn.immediately	Одразу
 requireSignIn.thirtySeconds	Через 30 секунд
 requireSignIn.oneMinute	Через 1 хвилину
@@ -1610,6 +1690,9 @@ shareUpload.deferredTitle	Великі файли очікують
 shareUpload.startedDeferred	Збережено для NextExplorer. Відкрийте застосунок, щоб вивантажити великі файли.
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.accountSummary	%1$@ · %2$@
+shareUpload.readyCount	Готово файлів: %1$lld із %2$lld
+shareUpload.unreachable	Не вдалося зв’язатися з %@. Завантаження почнеться, коли сервер відповість.
+shareUpload.startedTitle	Завантаження почалося
 requireSignIn.navigationTitle	Вимагати вхід
 requireSignIn.toggle	Вимагати вхід
 
@@ -1624,7 +1707,7 @@ emptyGuide.sharedTitle	Поділитися посиланням
 emptyGuide.sharedTitleCard	Ви ще нічим не поділилися
 emptyGuide.sharedBody	Натисніть правою кнопкою на файл або папку в Огляді й виберіть «%@».\nПосилання з’явиться тут разом із тим, хто й до коли може його відкрити.
 emptyGuide.sharedBodyTouch	Натисніть і утримуйте файл або папку в Огляді й виберіть «%@».\nПосилання з’явиться тут разом із тим, хто й до коли може його відкрити.
-emptyGuide.sharedBodyCard	Посилання, створені в розділі «Огляд», з'являються тут разом із тим, хто може їх відкрити.
+emptyGuide.sharedBodyCard	Торкніться файлу або папки в розділі «Огляд» і утримуйте, а потім виберіть «Створити посилання для спільного доступу».
 emptyGuide.sharedWithMeTitle	З вами ще нічим не поділилися
 emptyGuide.offlineTitle	Зберігайте файли на цьому Mac
 emptyGuide.offlineTitleDevice	Зберігайте файли на цьому пристрої
@@ -1646,11 +1729,11 @@ emptyGuide.trashTitle	Кошик порожній
 emptyGuide.trashRestore	Відновлення повертає об’єкт на попереднє місце або в будь-яку вибрану папку.
 emptyGuide.trashShareLinks	Посилання для спільного доступу не працюють, поки файл тут.\nВідновлення може їх повернути.
 emptyGuide.browseDropTitle	Перетягніть файли сюди для завантаження
-emptyGuide.browseRootUnassignedTitle	Томи не призначено.
-emptyGuide.browseRootUnassignedBody	Томи вам призначає адміністратор.\nПосилання, якими з вами поділилися інші, є в розділі «Спільні».
+emptyGuide.browseRootUnassignedTitle	Томи не призначено
+emptyGuide.browseRootUnassignedBody	Томи вам призначає адміністратор.\nПосилання, якими з вами діляться інші, розташовані в розділі «Спільні».
 emptyGuide.goToShared	Перейти до Спільних
 emptyGuide.browseRootNoVolumesTitle	На сервері немає томів
-emptyGuide.browseRootVolumeFolders	Кожна папка в каталозі томів сервера відображається тут як том.
+emptyGuide.browseRootVolumeFolders	Кожна папка в папці томів на сервері з’являється тут як том.
 emptyGuide.browseRootAddFolder	Додайте туди папку на сервері, а потім виберіть «Оновити».
 common.minimize	Згорнути
 emptyGuide.folderMissingTitle	Цієї папки тут немає
@@ -1664,7 +1747,7 @@ emptyGuide.searchNoMatchesTip	Перевірте написання або по�
 emptyGuide.searchNoMatchesAnywhereTip	Перевірте написання або спробуйте частину назви.
 emptyGuide.searchFailedTitle	Пошук не завершено
 emptyGuide.clearSearch	Очистити пошук
-emptyGuide.searchFailedBanner	Пошук на сервері не завершено.
+emptyGuide.searchFailedBanner	Пошук на сервері не завершено
 settings.sectionFolders	Папки
 browse.actionOpenAtLaunch	Відкривати під час запуску
 browse.actionStopOpeningAtLaunch	Не відкривати під час запуску
@@ -1672,8 +1755,8 @@ browse.launchFolderSet	%@ відкривається під час запуск�
 browse.launchFolderMissing	%@ більше немає, тому відкрилася найближча папка вище.
 settings.rowOpensAtLaunch	Відкривається під час запуску
 settings.launchFolderTopLevel	Верхній рівень
-settings.launchFolderClear	Очистити
-settings.launchFolderFooter	Натисніть і утримуйте папку та виберіть «Відкривати під час запуску» або торкніться папки вище, щоб змінити. Лише для %@ на цьому сервері.
+settings.launchFolderClear	Прибрати папку запуску
+settings.launchFolderFooter	Торкніться будь-якої папки й утримуйте, виберіть «Більше», а потім «Відкривати під час запуску» або торкніться папки вище. Лише для %@ на цьому сервері.
 settings.launchFolderFooterMac	Клацніть правою кнопкою папку та виберіть «Відкривати під час запуску» або натисніть «Вибрати», щоб змінити.
 settings.launchFolderFooterTouch	Торкніться папки й утримуйте, потім виберіть «Відкривати під час запуску» або торкніться «Вибрати», щоб змінити.
 settings.launchFolderAccount	Для %@ на цьому сервері
@@ -1684,6 +1767,8 @@ media.skipForward	Вперед на 10 секунд
 officeEditor.saving	Збереження…
 officeEditor.saved	Усі зміни збережено
 officeEditor.viewOnly	Лише перегляд
+officeEditor.openFailedTitle	Не вдалося відкрити редактор
+officeEditor.offlineCopy	Редагувати офлайн не можна. Показано збережену копію.
 browse.actionPreview	Перегляд
 browse.actionRefreshSize	Оновити розмір
 browse.newFilePlaceholder	notes.txt
@@ -1695,6 +1780,7 @@ browse.searchInspectorTip	Виберіть результат, щоб побач
 fileInfo.rowMatched	Збіг
 fileInfo.rowLine	Рядок
 fileInfo.quickShowInFolder	Показати в папці
+fileInfo.versionDeleteFailed	Не вдалося видалити версію «%@»
 emptyGuide.listFailedTitle	Не вдалося зв’язатися із сервером
 emptyGuide.listFailedChecks	Перевірте наведене нижче й повторіть спробу:
 emptyGuide.listFailedNetwork	Wi-Fi або інша мережа ввімкнена
@@ -1707,7 +1793,7 @@ emptyGuide.listFailedServerBody	Можливо, він зайнятий або �
 emptyGuide.listFailedNoAccessTitle	У вас немає доступу
 emptyGuide.listFailedNoAccessBody	Попросіть адміністратора сервера надати доступ вашому обліковому запису.
 emptyGuide.listFailedOtherTitle	Не вдалося завантажити список
-emptyGuide.listFailedOtherBody	Спробуйте ще раз за мить. Якщо це повторюється, подробиці нижче допоможуть адміністратору сервера.
+emptyGuide.listFailedOtherBody	Спробуйте ще раз трохи згодом. Якщо це повторюється, подробиці нижче допоможуть адміністратору сервера.
 emptyGuide.listFailedOtherBodyShort	Спробуйте ще раз за мить.
 emptyGuide.showDetails	Показати деталі
 emptyGuide.hideDetails	Сховати деталі
@@ -1719,6 +1805,9 @@ emptyGuide.status500	Внутрішня помилка сервера
 emptyGuide.status502	Недійсний шлюз
 emptyGuide.status503	Сервіс недоступний
 emptyGuide.status504	Час очікування шлюзу вичерпано
+emptyGuide.listFailedOfflineBody	Під’єднайтеся до інтернету або відкрийте свої офлайн-файли.
+emptyGuide.localNetworkBlocked	Можливо, NextExplorer не має дозволу на використання локальної мережі.
+emptyGuide.favoritesBodyCard	Торкніться папки в розділі «Огляд» і утримуйте, виберіть «Більше», а потім «%@».
 macSettings.addAccountOnHeader	Додати обліковий запис на
 macSettings.anotherServer	Інший сервер
 macSettings.anotherServerDetail	Введіть адресу сервера
@@ -1726,16 +1815,22 @@ login.errorAccountAlreadyAdded	Ви вже ввійшли як %@. Перейд�
 common.saveFailed	Не вдалося зберегти. Спробуйте ще раз.
 common.saveFailedTitle	Не вдалося зберегти
 common.loadFailedTitle	Не вдалося завантажити
-common.unavailableTitle	Доступ заборонено
+common.unavailableTitle	Лише для адміністраторів
 dialog.keepFiles	Залишити файли
 dialog.staySignedIn	Залишитися в акаунті
-error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Вийдіть і увійдіть знову, щоб перевірити його.
-error.serverCertificateChanged	Сертифікат цього сервера змінився відтоді, як ви йому довірилися. Якщо ви цього не очікували, не продовжуйте.
+error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер».
+error.serverCertificateChanged	Сертифікат цього сервера змінився, відколи ви йому довірилися. Якщо ви цього не очікували, не продовжуйте. Перевірте його в налаштуваннях NextExplorer, у розділі «Сервер».
+error.accountsSignedOutHint	Ваш сеанс на %@ завершено
 login.errorServerCertificateNotTrusted	Сертифікат цього сервера не є довіреним.
-login.errorServerCertificateChanged	Сертифікат цього сервера змінився відтоді, як ви йому довірилися. Якщо ви цього не очікували, не продовжуйте.
+login.errorServerCertificateChanged	Сертифікат цього сервера змінився, відколи ви йому довірилися. Якщо ви цього не очікували, не продовжуйте.
 login.trustCertificateTitle	Довіряти цьому серверу?
-login.trustCertificateMessage	Сервер «%1$@» подає сертифікат, який ваш пристрій не може перевірити. Продовжуйте, лише якщо цей відбиток збігається з вашим сервером:\n\n%2$@
+login.trustCertificateMessage	«%1$@» надає сертифікат, який ваш пристрій не може перевірити. Продовжуйте, лише якщо цей відбиток збігається з відбитком вашого сервера:\n\n%2$@
 login.trustCertificateButton	Довіряти й продовжити
+login.sessionEndedNotice	Ваш сеанс завершено, тому офлайн-файли на цьому пристрої видалено. Ваші файли на сервері в безпеці.
+login.forgotPasswordHint	Забули пароль? Адміністратор сервера може встановити новий.
+login.lostCodesHint	Втратили коди? Попросіть адміністратора сервера скинути двофакторну автентифікацію.
+login.recoveryTitle	Введіть код відновлення
+login.diagnosticsEmpty	Спроб входу ще не було
 settings.serverNeedsVersion	Потрібен сервер %@
 settings.serverNeeds	потрібен %@
 settings.serverVersionRow	Версія сервера
@@ -1747,10 +1842,11 @@ settings.serverFeatureArchives	Розпакувати
 settings.serverFeatureVersions	Версії файлів
 settings.serverFeatureActivity	Журнал дій
 settings.serverFeatureFolderSizes	Розміри папок
-settings.serverOlderNote	Цей сервер старший, ніж очікує застосунок.
 excludedPaths.newPath	Додати новий шлях
 common.defaultValue	Типово: %@
 common.pair	%1$@, %2$@
+common.expanded	Розгорнуто
+common.collapsed	Згорнуто
 settings.otherAccounts#one	%lld інший обліковий запис
 settings.otherAccounts#few	%lld інші облікові записи
 settings.otherAccounts#many	%lld інших облікових записів
@@ -1759,16 +1855,31 @@ settings.otherAccounts#other	%lld іншого облікового запису
 browse.searchEverywhereTitle	Немає тут?
 browse.searchEverywhereSubtitle	Шукати «%@» у всіх папках
 transfers.title	Передачі
+transfers.cancelAllQuestion	Скасувати все, що ще не завершено?
+transfers.keepGoing	Продовжити
 transfers.downloads	Завантаження
 transfers.retryAllFailed	Повторити всі невдалі
-textPreview.saveFailedTitle	Не вдалося зберегти
 textPreview.saveFailedMessage	Ваші зміни все ще тут.
-browse.launchFolderChangeTitle	Змінити домашню папку?
-browse.launchFolderChangeMessage	Домашня папка: %@. Буде встановлено: %@.
-browse.launchFolderChangeConfirm	Змінити домашню папку
+textPreview.conflictMessageNoVersions	Якщо залишити свою версію, зміни на сервері буде втрачено. Або відхиліть свої зміни й завантажте файл із сервера.
+browse.launchFolderChangeTitle	Змінити те, що відкривається під час запуску?
+browse.launchFolderChangeMessage	Під час запуску відкриватиметься %2$@ замість %1$@.
+browse.launchFolderChangeConfirm	Змінити папку
 browse.launchFolderChangeKeep	Залишити попередню
-browse.launchFolderInfoTitle	Домашня папка
-browse.launchFolderInfoMessage	Ця папка відкривається під час запуску застосунку. Щоб змінити її, виберіть «Відкривати під час запуску» в меню «Ще» іншої папки.
+browse.launchFolderInfoTitle	Відкривається під час запуску
+browse.launchFolderInfoMessage	Ця папка відкривається під час запуску застосунку. Щоб змінити це, виберіть «Відкривати під час запуску» в меню «Більше» іншої папки.
+browse.actionMoveToFolder	Перемістити до папки
+browse.destinationPickerMoveNamed	Перемістити «%@»
+browse.destinationPickerCopyNamed	Копіювати «%@»
+browse.pasteOpenFolder	Відкрийте папку, щоб вставити
+browse.pasteAlreadyHere	Уже в цій папці
+browse.openFolderAtLaunch	Відкривати цю папку під час запуску
+browse.archivePasswordMessageNamed	Введіть пароль до «%@», щоб розпакувати.
+browse.deleteChecking	Перевіряємо, чи можна перемістити це до кошика.
+browse.deleteUnchecked	Не вдалося перевірити кошик або посилання для доступу. Якщо цей сервер має кошик, видалене потрапить туди. Якщо ні, скасувати це буде неможливо.
+browse.progressMovingNamed	Переміщення: %@
+browse.progressCopyingNamed	Копіювання: %@
+browse.showDownloads	Показати завантаження
+browse.openTrash	Відкрити кошик
 settings.toggleShowExtensionWhenRenaming	Показувати розширення під час перейменування
 settings.toggleShowExtensionWhenRenamingInfo	Поля перейменування приховують розширення файлу, наприклад .pdf, і повертають його під час збереження, щоб перейменування випадково не змінило тип файлу. Увімкніть, щоб бачити й редагувати розширення.
 settings.toggleShowExtensionWhenRenamingHint	Якщо вимкнено, перейменування не може випадково змінити тип файлу.
@@ -1779,6 +1890,8 @@ settings.sectionPasting	Вставлення
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Змінити обліковий запис?
 settings.switchAccountMessage	Перейти до %1$@ на %2$@?
+settings.serverOlderNote	Оновіть сервер до версії %@ або новішої, щоб користуватися всіма функціями.
+settings.switchAccount	Змінити обліковий запис
 serverTools.unavailable	Інструменти сервера доступні лише адміністраторам.
 serverTools.navigationTitle	Інструменти сервера
 serverTools.subtitle	Необов’язкові програми, які сервер використовує для мініатюр, пошуку й архівів.
@@ -1790,4 +1903,13 @@ serverTools.missingFormats	Не вдається відкрити: %@
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverCertificate.header	З’єднання
+serverCertificate.title	Сертифікат сервера
+serverCertificate.check	Перевірити
+serverCertificate.trusted	Довірений
+serverCertificate.unreachable	Не вдалося зв’язатися із сервером
+serverCertificate.notSaved	Не вдалося зберегти ваш вибір на цьому пристрої
+serverCertificate.changedTitle	Сертифікат цього сервера змінився
+serverCertificate.changedMessage	«%1$@» надає не той сертифікат, якому ви довірилися. Можливо, з’єднання прослуховують. Довіряйте йому, лише якщо знаєте, що сертифікат замінено, і цей відбиток збігається з відбитком вашого сервера:\n\n%2$@
+serverCertificate.trustNew	Довіряти новому
 serverSettings.detailSeparator	 · 

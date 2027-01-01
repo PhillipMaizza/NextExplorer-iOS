@@ -10,7 +10,7 @@ struct UserDecodingTests {
         let user = try CoreModelsFixture.userAdminWithEmail.decode(User.self)
         #expect(user.id == "1")
         #expect(user.username == TestAccount.username)
-        #expect(user.email == "p@example.com")
+        #expect(user.email == TestUser.shortEmail)
         #expect(user.isAdmin == true)
     }
 

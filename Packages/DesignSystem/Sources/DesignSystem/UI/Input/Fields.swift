@@ -47,6 +47,7 @@ public struct DSFieldLabel: View {
 
     public var body: some View {
         label
+            .textCase(nil)
             .padding(.leading, Device.isPhone ? .space4 : .zero)
     }
 
@@ -74,7 +75,7 @@ public struct DSFieldSection<Content: View>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: Device.isPhone ? .space12 : .space8) {
-            DSFieldLabel(title)
+            DSFieldLabel(title).accessibilityAddTraits(.isHeader)
             content.environment(\.hasOuterFieldLabel, true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -92,6 +93,7 @@ public struct DSTextField: View {
     private let prompt: Text?
     private let error: String?
     private let focus: FocusState<Bool>.Binding?
+    private let selection: Binding<TextSelection?>?
     @FocusState private var isOwnFocused: Bool
     @Environment(\.fieldSize) private var fieldSize
     @Environment(\.hasOuterFieldLabel) private var hasOuterLabel
@@ -101,13 +103,15 @@ public struct DSTextField: View {
         text: Binding<String>,
         prompt: Text? = nil,
         error: String? = nil,
-        focused focus: FocusState<Bool>.Binding? = nil
+        focused focus: FocusState<Bool>.Binding? = nil,
+        selection: Binding<TextSelection?>? = nil
     ) {
         self.title = title
         _text = text
         self.prompt = prompt
         self.error = error
         self.focus = focus
+        self.selection = selection
     }
 
     public init(_ title: String, text: Binding<String>, prompt: String, error: String? = nil) {
@@ -150,9 +154,18 @@ public struct DSTextField: View {
     @ViewBuilder
     private func field(prompt: Text) -> some View {
         if let focus {
-            TextField(title, text: $text, prompt: prompt).focused(focus)
+            input(prompt: prompt).focused(focus)
         } else {
-            TextField(title, text: $text, prompt: prompt).focused($isOwnFocused)
+            input(prompt: prompt).focused($isOwnFocused)
+        }
+    }
+
+    @ViewBuilder
+    private func input(prompt: Text) -> some View {
+        if let selection {
+            TextField(title, text: $text, selection: selection, prompt: prompt)
+        } else {
+            TextField(title, text: $text, prompt: prompt)
         }
     }
 }

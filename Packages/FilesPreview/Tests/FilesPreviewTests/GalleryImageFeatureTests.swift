@@ -84,7 +84,7 @@ struct GalleryImageFeatureTests {
     @Test
     func aGIFLoadsItsFileForPlayback() async {
         let gif = FileItem(
-            name: "loop.gif", path: SampleName.documents, dateModified: MockDate.date, size: 10, kind: "gif"
+            name: "loop.gif", path: SampleName.documents, dateModified: MockDate.date, size: 10, kind: TestKind.gif
         )
         let file = URL(fileURLWithPath: "/tmp/\(TestID.name()).gif")
         let store = makeStore { $0.filesClient.previewFile = { _, _ in file } }

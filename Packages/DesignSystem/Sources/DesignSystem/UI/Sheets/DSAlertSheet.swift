@@ -15,7 +15,7 @@ private enum Constants {
 /// It disables interactive (swipe) dismissal: like an alert it only closes through one of
 /// its own buttons, so give the presenting binding a no op setter and derive its getter from
 /// feature state. Like a system alert, VoiceOver starts on the title and message, Escape
-/// dismisses, and Return confirms a standard prompt (never a destructive one). While `isConfirmLoading` is true every
+/// dismisses, and Return confirms a standard prompt (never a destructive one). While `confirmState` is `.loading` every
 /// control but the confirm spinner
 /// locks. `closeAccessibilityLabel` / `dismissTitle` default to English; localized call sites
 /// pass their own `L10n` strings so DesignSystem stays free of an app copy dependency.
@@ -26,13 +26,29 @@ public struct DSAlertSheet: View {
         case standard
         case destructive
         case reversible
+        case destructiveEitherWay
 
-        var headerTone: EmptyGuideTile.Tone {
-            self == .standard ? .accent : .negative
+        func headerTone(for icon: DSAlertIcon) -> EmptyGuideTile.Tone {
+            switch icon {
+            case .warning: .accent
+            case .failure: .negative
+            case .shareLink: .accent
+            default: self == .standard ? .accent : .negative
+            }
         }
 
         var confirmStyle: DSButtonStyle {
-            self == .destructive ? .failure : .primary
+            switch self {
+            case .destructive, .destructiveEitherWay: .failure
+            case .standard, .reversible: .primary
+            }
+        }
+
+        var neutralRole: ButtonRole? {
+            switch self {
+            case .reversible, .destructiveEitherWay: .destructive
+            case .standard, .destructive: nil
+            }
         }
 
         var confirmShortcut: KeyboardShortcut? {
@@ -47,7 +63,7 @@ public struct DSAlertSheet: View {
     let dismissTitle: String?
     let neutralTitle: String?
     let role: Role
-    let isConfirmLoading: Bool
+    let confirmState: DSConfirmState
     let isDismissedByTappingOutside: Bool
     private let closeAccessibilityLabel: String
     let onConfirm: () -> Void
@@ -63,7 +79,7 @@ public struct DSAlertSheet: View {
         dismissTitle: String? = L10n.Common.cancel,
         neutralTitle: String? = nil,
         role: Role = .standard,
-        isConfirmLoading: Bool = false,
+        confirmState: DSConfirmState = .ready,
         isDismissedByTappingOutside: Bool = false,
         closeAccessibilityLabel: String = L10n.Common.close,
         onConfirm: @escaping () -> Void,
@@ -77,7 +93,7 @@ public struct DSAlertSheet: View {
         self.dismissTitle = dismissTitle
         self.neutralTitle = neutralTitle
         self.role = role
-        self.isConfirmLoading = isConfirmLoading
+        self.confirmState = confirmState
         self.isDismissedByTappingOutside = isDismissedByTappingOutside
         self.closeAccessibilityLabel = closeAccessibilityLabel
         self.onConfirm = onConfirm
@@ -90,13 +106,13 @@ public struct DSAlertSheet: View {
             VStack(alignment: .leading, spacing: .space16) {
                 DSSheetHeader(
                     icon: icon.image,
-                    tone: role.headerTone,
+                    tone: role.headerTone(for: icon),
                     closeAccessibilityLabel: closeAccessibilityLabel,
-                    onClose: onDismiss
+                    onClose: dismissTitle == nil ? onDismiss : nil
                 )
                 // While the confirm action runs, its spinner is the only live control: the
                 // close chip locks so the prompt can't be dismissed out from under the work.
-                .disabled(isConfirmLoading)
+                .disabled(confirmState == .loading)
 
                 prompt
             }
@@ -108,20 +124,20 @@ public struct DSAlertSheet: View {
             DSSheetFooter {
                 VStack(spacing: .space12) {
                     Button(confirmTitle, action: onConfirm)
-                        .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: isConfirmLoading))
+                        .buttonStyle(.ds(role.confirmStyle, width: .full, isLoading: confirmState.isSpinning))
                         .accessibilityIdentifier(AccessibilityIdentifiers.Alert.confirm)
                         // As a system alert: Return takes the safe default, never a destructive action.
                         .keyboardShortcut(role.confirmShortcut)
                     if let neutralTitle, let onNeutral {
-                        Button(neutralTitle, role: role == .reversible ? .destructive : nil, action: onNeutral)
+                        Button(neutralTitle, role: role.neutralRole, action: onNeutral)
                             .buttonStyle(.ds(.secondary, width: .full))
-                            .disabled(isConfirmLoading)
+                            .disabled(confirmState == .loading)
                     }
                     if let dismissTitle {
                         Button(dismissTitle, action: onDismiss)
                             .buttonStyle(.ds(.ghost, width: .full))
                             .keyboardShortcut(.cancelAction)
-                            .disabled(isConfirmLoading)
+                            .disabled(confirmState == .loading)
                     }
                 }
             }
@@ -202,7 +218,7 @@ public struct DSAlertSheet: View {
             title: "Sign out?",
             message: "You'll need to sign in again to access your files.",
             confirmTitle: "Log Out",
-            isConfirmLoading: true,
+            confirmState: .loading,
             onConfirm: {},
             onDismiss: {}
         )

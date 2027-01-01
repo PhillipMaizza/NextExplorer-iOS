@@ -4,10 +4,17 @@ import Localization
 import SwiftUI
 
 extension TransferOperation {
-    var progressTitle: String {
-        switch self {
-        case .copy: L10n.Browse.progressCopying
-        case .move: L10n.Browse.progressMoving
+    func progressTitle(for items: [FileItem]) -> String {
+        guard let first = items.first else {
+            return switch self {
+            case .copy: L10n.Browse.progressCopying
+            case .move: L10n.Browse.progressMoving
+            }
+        }
+        let name = items.count == 1 ? first.name : L10n.Shared.itemCount(items.count)
+        return switch self {
+        case .copy: L10n.Browse.progressCopyingNamed(name)
+        case .move: L10n.Browse.progressMovingNamed(name)
         }
     }
 

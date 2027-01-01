@@ -10,13 +10,16 @@ extension LoginFormFeature {
         let text = String(editedText.prefix(LoginFormConstants.maxHostInputLength))
         state.host = text
         guard text != previous else { return .none }
+        state.notice = nil
         let trimmed = text.trimmed.lowercased()
         if trimmed.isEmpty {
             state.schemeChoice = .inferred(state.scheme)
         } else if trimmed.hasPrefix("http://") {
-            state.schemeChoice = .inferred(.http)
+            state.schemeChoice = .chosen(.http)
+            state.host = Self.strippingSchemePrefix(text)
         } else if trimmed.hasPrefix("https://") {
-            state.schemeChoice = .inferred(.https)
+            state.schemeChoice = .chosen(.https)
+            state.host = Self.strippingSchemePrefix(text)
         } else if case .inferred = state.schemeChoice, let first = trimmed.first {
             state.scheme = first.isNumber ? .http : .https
         }
@@ -146,15 +149,8 @@ extension LoginFormFeature {
     }
 
     func errorRevealed(_ state: inout State, message: String) -> Effect<Action> {
-        guard state.currentPage == .credentials else {
-            state.errorReveal = .shown(message: message, highlight: state.invalidFieldHighlight)
-            return .none
-        }
         state.errorReveal = .shown(message: message, highlight: InvalidFieldHighlight(scope: state.invalidFieldsScope))
-        let clock = clock
-        return Self.after(
-            clock, LoginFormConstants.invalidFieldsDuration, send: .invalidFieldHighlightExpired, id: .errorReveal
-        )
+        return .none
     }
 
     func credentialsPageAppeared(_ state: State, isLocked: Bool) -> Effect<Action> {

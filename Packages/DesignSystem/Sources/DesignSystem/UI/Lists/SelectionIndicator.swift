@@ -15,6 +15,7 @@ public struct DSSelectionIndicator: View {
     public enum Mark {
         case check
         case radio
+        case square
     }
 
     private let isSelected: Bool
@@ -29,7 +30,9 @@ public struct DSSelectionIndicator: View {
 
     private var icon: Image {
         switch (isSelected, mark) {
+        case (false, .square): IconKit.squareUnselected
         case (false, _): IconKit.radioUnselected
+        case (true, .square): IconKit.checkmarkSquareFill
         case (true, .check): IconKit.checkmarkCircleFill
         case (true, .radio): IconKit.radioSelected
         }
@@ -39,11 +42,12 @@ public struct DSSelectionIndicator: View {
         icon
             .resizable()
             .scaledToFit()
-            .symbolRenderingMode(mark == .check ? .palette : .monochrome)
-            .foregroundStyle(isSelected ? mark == .check ? Color.onAccent : .accent : Color.secondaryDS, Color.accent)
+            .symbolRenderingMode(mark == .radio ? .monochrome : .palette)
+            .foregroundStyle(isSelected ? mark == .radio ? .accent : Color.onAccent : Color.secondaryDS, Color.accent)
             .frame(width: size, height: size)
             .symbolEffect(.bounce, options: .speed(Constants.bounceSpeed), value: isSelected)
             .transition(.scale.combined(with: .opacity))
+            .accessibilityHidden(true)
     }
 }
 
@@ -84,7 +88,6 @@ private struct ListSelectionModifier: ViewModifier {
                 .scaleEffect(isShown ? 1 : Constants.hiddenScale, anchor: .leading)
                 .opacity(isShown ? 1 : 0)
                 .frame(width: isShown ? .size20 : 0, alignment: .leading)
-                .accessibilityHidden(!isShown)
             content
         }
         .onAppear { isShown = indicatorsShown ?? isSelecting }

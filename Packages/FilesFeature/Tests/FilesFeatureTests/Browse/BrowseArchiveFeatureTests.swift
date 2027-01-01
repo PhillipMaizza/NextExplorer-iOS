@@ -9,13 +9,14 @@ import Testing
 import TestUtils
 
 private enum Constants {
-    static let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+    static let password = "secret"
+    static let archive = BrowseFixtures.file(TestFile.bundleZip)
     static let other = BrowseFixtures.file(TestFile.aText)
     static let extracted = BrowseFixtures.folder("bundle")
     static let prompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .newFolder)
     static let herePrompt = BrowseFeature.ArchivePasswordPrompt(item: archive, destination: .currentFolder)
     static let entries = [SampleName.notesText]
-    static let bundle = BrowseFixtures.file(FilesFeatureTestValue.bundleName, in: SampleName.documents)
+    static let bundle = BrowseFixtures.file(TestFile.bundleZip, in: SampleName.documents)
 }
 
 @Suite(.isolatedDependencies)
@@ -69,7 +70,7 @@ struct BrowseArchiveFeatureTests {
 
     @Test(
         "A password is not sent when it is empty or the folder no longer allows extracting",
-        arguments: [("", true), ("secret", false)]
+        arguments: [("", true), (Constants.password, false)]
     )
     func passwordNotSent(password: String, canExtract: Bool) async {
         let store = TestStore(initialState: state(prompt: Constants.prompt)) {
@@ -164,7 +165,7 @@ struct BrowseArchiveFeatureTests {
 
     @Test("Each extraction calls its own route and hands the new items to the screen", arguments: [
         (BrowseArchiveFeature.Extraction.entries(Constants.archive, Constants.entries), "entries"),
-        (.zip(Constants.prompt), "zip"),
+        (.zip(Constants.prompt), TestKind.archive),
         (.zip(Constants.herePrompt), "here"),
     ])
     func extractionRoutes(extraction: BrowseArchiveFeature.Extraction, route: String) async {
@@ -210,7 +211,7 @@ struct BrowseArchiveFeatureTests {
         ),
         .extractRequested(.zip(Constants.prompt), screenWork: .fileAction),
         .compressRequested([Constants.other], screenWork: .fileAction),
-        .archivePasswordSubmitted("secret", canExtract: true, screenWork: .fileAction),
+        .archivePasswordSubmitted(Constants.password, canExtract: true, screenWork: .fileAction),
     ])
     func busyScreenStartsNothing(action: BrowseArchiveFeature.Action) async {
         let calls = LockIsolated<[String]>([])
@@ -242,7 +243,7 @@ struct BrowseArchiveFeatureTests {
         let calls = LockIsolated<[String]>([])
         let store = store(state(prompt: Constants.herePrompt), calls: calls)
 
-        await store.send(.archivePasswordSubmitted("secret", canExtract: true, screenWork: [])) {
+        await store.send(.archivePasswordSubmitted(Constants.password, canExtract: true, screenWork: [])) {
             $0.inFlight = .fileAction
             $0.fileActionProgressMessage = L10n.Browse.progressExtracting
         }

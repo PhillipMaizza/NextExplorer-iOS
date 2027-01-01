@@ -18,9 +18,7 @@ public struct DSSaveButton: View {
     private let action: () -> Void
     @State private var phase: Phase
 
-    private static var savedHold: Duration {
-        .milliseconds(1200)
-    }
+    private static let savedHold = Duration.milliseconds(1200)
 
     public init(
         _ title: String,

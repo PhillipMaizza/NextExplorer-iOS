@@ -104,6 +104,7 @@ struct SharedSegmentList: View {
             guide: segment.guide,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+            onClearSearch: { store.send(.searchQueryChanged("")) },
             onRetry: { store.send(.refreshRequested) }
         )
         .padding(.top, showsRail ? railHeight : 0)
@@ -160,19 +161,33 @@ struct SharedSegmentList: View {
     }
 
     private var rail: some View {
-        SharedPeopleRail(
-            options: store.state.filterOptions(for: segment),
-            selection: store.state.filter(for: segment),
-            onSelect: { filter in
-                withAnimation(DSMotion.listDiff) { _ = store.send(.filterChanged(segment, filter)) }
+        let picked = store.state.pickedPeople(for: segment).count
+        return VStack(spacing: .space8) {
+            SharedPeopleRail(
+                options: store.state.filterOptions(for: segment),
+                selection: store.state.filter(for: segment),
+                onSelect: select
+            )
+            if picked > 0 {
+                HStack {
+                    Text(L10n.Shared.filteredByPeople(picked)).type(.body3(.regular), style: .secondary)
+                    Spacer(minLength: .space8)
+                    Button(L10n.Common.clear) { select(.all) }
+                        .buttonStyle(.ds(.ghost, size: .small))
+                }
+                .padding(.horizontal, .space16)
             }
-        )
+        }
         .padding(.vertical, .space12)
         .background(Color.backgroundSecondary)
         .clipShape(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous))
         .padding(.horizontal, .space16)
         .padding(.top, .space4)
         .padding(.bottom, .space12)
+    }
+
+    private func select(_ filter: SharedFeature.Filter) {
+        withAnimation(DSMotion.listDiff) { _ = store.send(.filterChanged(segment, filter)) }
     }
 
     private func section(for items: [SharedFeature.Item], header: String?) -> some View {

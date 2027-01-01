@@ -162,7 +162,7 @@ public struct LoginFormView: View {
                     displayedErrorMessage: store.displayedErrorMessage,
                     presentation: presentation
                 )
-                .transition(.move(edge: .leading).combined(with: .opacity))
+                .transition(.dsSlide(from: .leading))
             } else if page == .credentials {
                 LoginCredentialsPage(
                     store: store,
@@ -176,7 +176,7 @@ public struct LoginFormView: View {
                     ssoButtonRect: $ssoButtonRect,
                     presentation: presentation
                 )
-                .transition(.move(edge: .trailing).combined(with: .opacity))
+                .transition(.dsSlide(from: .trailing))
             } else {
                 LoginSecondFactorPage(
                     store: store,
@@ -185,7 +185,7 @@ public struct LoginFormView: View {
                     submitButtonRect: $submitButtonRect,
                     presentation: presentation
                 )
-                .transition(.move(edge: .trailing).combined(with: .opacity))
+                .transition(.dsSlide(from: .trailing))
             }
         }
         .animation(

@@ -9,7 +9,6 @@ struct DeferredUploadsTests {
     private enum Value {
         static let bigName = "Holiday.mov"
         static let bytes = "0123456789"
-        static let otherAccount = TestAccountID.someoneElse
     }
 
     private struct StagingFiles {
@@ -74,7 +73,7 @@ struct DeferredUploadsTests {
         _ = try store.stage(
             copying: files.source,
             fileName: Value.bigName,
-            accountID: Value.otherAccount,
+            accountID: TestAccountID.someoneElse,
             destination: ""
         )
 
@@ -100,7 +99,7 @@ struct DeferredUploadsTests {
         _ = try store.stage(
             copying: files.source,
             fileName: Value.bigName,
-            accountID: Value.otherAccount,
+            accountID: TestAccountID.someoneElse,
             destination: ""
         )
         _ = try store.stage(
@@ -109,7 +108,7 @@ struct DeferredUploadsTests {
 
         store.discard(keepingAccounts: [Harness.credentials.accountID])
 
-        let left = store.pending(accountID: Value.otherAccount)
+        let left = store.pending(accountID: TestAccountID.someoneElse)
         let kept = store.pending(accountID: Harness.credentials.accountID)
         #expect(left.isEmpty)
         #expect(kept.count == 1)
@@ -141,10 +140,10 @@ struct DeferredUploadsTests {
 
         try batch.add(batch.envelope(for: files.source, fileName: Value.bigName))
         batch.deferralBytes = Int64(Value.bytes.utf8.count)
-        try batch.add(batch.envelope(for: files.source, fileName: ShareUploadsTestValue.reportName))
+        try batch.add(batch.envelope(for: files.source, fileName: TestFile.capitalReportPDF))
 
         #expect(batch.count == 2)
-        #expect(batch.staged.map(\.fileName) == [ShareUploadsTestValue.reportName])
+        #expect(batch.staged.map(\.fileName) == [TestFile.capitalReportPDF])
         #expect(!store.isEmpty)
     }
 

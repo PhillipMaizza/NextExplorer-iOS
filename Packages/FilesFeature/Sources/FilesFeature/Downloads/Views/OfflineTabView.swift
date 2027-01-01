@@ -16,7 +16,7 @@ enum OfflineTabSkeleton {
     ].map { name, size, location in
         SkeletonEntry(
             name: SkeletonEntry.text(name),
-            subtitle: "\(SkeletonEntry.text(size)) • \(SkeletonEntry.text(location))"
+            subtitle: "\(SkeletonEntry.text(size))\(InspectorMetrics.separator)\(SkeletonEntry.text(location))"
         )
     }
 }
@@ -86,10 +86,10 @@ struct OfflineTabView: FileListModeView {
             .safeAreaInset(edge: .top, spacing: 0) {
                 PinnedTitleSearchHeader(
                     title: L10n.Tab.offline,
-                    selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedCount) : nil,
+                    selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedCount) : nil,
                     subtitle: isTable && !listPhase.showsChrome ? nil : L10n.Offline.footnote,
                     searchText: $store.searchQuery.sending(\.searchQueryChanged),
-                    shouldShowSearchField: listPhase.showsChrome,
+                    shouldShowSearchField: listPhase.showsSearch,
                     shouldFadeIntoContent: !isTable,
                     inspector: store.inspectorToggle
                 )
@@ -118,7 +118,7 @@ struct OfflineTabView: FileListModeView {
                 .modifier(PadOfflineChrome(
                     store: store,
                     offlineStore: offlineStore,
-                    pinnedPaths: displayedPinned.map(\.root.path),
+                    pinned: displayedPinned,
                     isGrid: viewModeRaw == FileListViewMode.grid.rawValue
                 ))
                 .transferRingToolbar()
@@ -155,6 +155,9 @@ struct OfflineTabView: FileListModeView {
                     onCancel: { offlineStore.send(.removeCancelled) }
                 )
                 .downloadSavedFileSheets(store: store, zoom: zoom)
+            #if os(iOS)
+                .keptFilesShareSheet(store.keptShare) { store.send(.shareDismissed) }
+            #endif
                 .navigationBarTitleDisplayMode(.inline)
                 .navigationHistoryTitle(L10n.Tab.offline)
                 .task {

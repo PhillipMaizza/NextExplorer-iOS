@@ -28,7 +28,7 @@ struct FileVersionHistoryTests {
             size: 2_000_000_000,
             modifiedAt: MockDate.date,
             capturedAt: MockDate.date.addingTimeInterval(600),
-            author: FileVersion.Author(label: "alice"),
+            author: FileVersion.Author(label: TestUser.alice),
             label: "Before refactor",
             isPinned: true,
             isAvailable: false

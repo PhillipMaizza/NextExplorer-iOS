@@ -15,6 +15,7 @@ public struct UploadsFeature {
     public struct State: Equatable, Sendable, TransferJobQueue {
         var serverURL: URL
         public var jobs: IdentifiedArrayOf<UploadJob> = []
+        var question: TransferQueueQuestion?
 
         public init(serverURL: URL) {
             self.serverURL = serverURL
@@ -35,6 +36,8 @@ public struct UploadsFeature {
         case progress(id: UUID, Double)
         case uploadResponse(id: UUID, Result<Bool, FilesClientError>)
         case cancelJobButtonTapped(id: UUID)
+        case cancelAllQuestionRequested
+        case cancelAllQuestionDismissed
         case cancelAllButtonTapped
         case retryButtonTapped(id: UUID)
         case retryAllFailedButtonTapped
@@ -158,6 +161,8 @@ public struct UploadsFeature {
                         .interrupted(message)
                     } else if error.isPayloadTooLarge {
                         .rejected(message)
+                    } else if let remedy = error.transferRemedy {
+                        .blocked(message, remedy)
                     } else {
                         .failed(message)
                     }
@@ -184,7 +189,16 @@ public struct UploadsFeature {
                     emptied(state)
                 )
 
+            case .cancelAllQuestionRequested:
+                state.question = .cancelAll
+                return .none
+
+            case .cancelAllQuestionDismissed:
+                state.question = nil
+                return .none
+
             case .cancelAllButtonTapped:
+                state.question = nil
                 let stagedURLs = state.jobs.map(\.fileURL)
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
                 let finished: Effect<Action> = state.hasLandedWhileActive
@@ -284,9 +298,10 @@ public struct UploadsFeature {
     private static func message(for error: FilesClientError) -> String {
         switch error {
         case let .serverMessage(_, message): message
-        case .sessionExpired, .rateLimited, .clientCertificateRequired, .clientCertificateRejected,
-             .serverCertificateNotTrusted, .serverCertificateChanged: error.userMessage
-        default: L10n.Uploads.failedGeneric
+        case .sessionExpired, .rateLimited, .forbidden, .network, .offline, .timedOut, .clientCertificateRequired,
+             .clientCertificateRejected, .serverCertificateNotTrusted, .serverCertificateChanged: error.userMessage
+        case .changedOnServer, .decoding, .server, .archivePasswordRequired, .archiveInvalidPassword:
+            L10n.Uploads.failedGeneric
         }
     }
 }

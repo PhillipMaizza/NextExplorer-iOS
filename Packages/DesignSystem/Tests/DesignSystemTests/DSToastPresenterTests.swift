@@ -10,7 +10,7 @@ struct DSToastPresenterTests {
     func repeatedSetPublishesNothing() {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
-        let toast = DSToastMessage.success("Copied")
+        let toast = DSToastMessage.success(TestToast.copied)
         let changed = ChangeFlag()
         withObservationTracking {
             presenter.set(toast, owner: owner)
@@ -76,7 +76,7 @@ struct DSToastPresenterTests {
         let presenter = DSToastPresenter()
         let raiser = TestID.uuid()
         presenter.didAppear(raiser)
-        presenter.set(.success("Saved"), owner: raiser)
+        presenter.set(.success(TestToast.saved), owner: raiser)
         #expect(presenter.visibleMessage != nil)
 
         presenter.dismissVisible()
@@ -88,7 +88,7 @@ struct DSToastPresenterTests {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
         presenter.hostAppeared()
-        presenter.set(.success("Copied"), owner: owner, placement: .screen)
+        presenter.set(.success(TestToast.copied), owner: owner, placement: .screen)
         #expect(!presenter.isDrawnByHost)
     }
 
@@ -97,7 +97,7 @@ struct DSToastPresenterTests {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
         presenter.didAppear(owner)
-        presenter.set(.success("Copied"), owner: owner)
+        presenter.set(.success(TestToast.copied), owner: owner)
 
         presenter.forget(owner)
 
@@ -110,7 +110,7 @@ struct DSToastPresenterTests {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
         let dismissed = ChangeFlag()
-        presenter.set(.success("Copied"), owner: owner, dismiss: { dismissed.value = true })
+        presenter.set(.success(TestToast.copied), owner: owner, dismiss: { dismissed.value = true })
 
         presenter.dismissVisible()
 
@@ -121,7 +121,7 @@ struct DSToastPresenterTests {
     func newToastWaitsForCurrent() async {
         let presenter = DSToastPresenter()
         let owner = TestID.uuid()
-        let first = DSToastMessage.success("Copied")
+        let first = DSToastMessage.success(TestToast.copied)
         let second = DSToastMessage.success("Ready to move")
         presenter.set(first, owner: owner)
         presenter.set(second, owner: owner)
@@ -148,7 +148,7 @@ struct DSToastPresenterTests {
         let progressOwner = TestID.uuid()
         let otherOwner = TestID.uuid()
         let progress = DSToastMessage.progress("Extracting…")
-        let success = DSToastMessage.success("Copied")
+        let success = DSToastMessage.success(TestToast.copied)
         presenter.set(progress, owner: progressOwner)
         presenter.set(success, owner: otherOwner)
         await presenter.swapTask?.value
@@ -182,7 +182,7 @@ struct DSToastPresenterTests {
 
     @Test("brief toasts with the same text stay distinct, so each gets its own timer")
     func briefToastsWithSameTextDiffer() {
-        #expect(DSToastMessage.success("Copied") != DSToastMessage.success("Copied"))
+        #expect(DSToastMessage.success(TestToast.copied) != DSToastMessage.success(TestToast.copied))
         #expect(DSToastMessage.failure("Could not copy") != DSToastMessage.failure("Could not copy"))
     }
 }

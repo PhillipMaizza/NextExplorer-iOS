@@ -1,0 +1,61 @@
+import ComposableArchitecture
+import CoreModels
+import FilesClient
+import FilesSupport
+import Localization
+
+extension TrashFeature {
+    static func notice(
+        after result: Result<TrashActionResult, FilesClientError>,
+        previous: TrashNotice?
+    ) -> TrashNotice {
+        switch result {
+        case let .success(result):
+            var lines: [String] = []
+            if !result.succeeded.isEmpty {
+                lines.append(L10n.Trash.deletedPermanently(result.succeeded.count))
+            }
+            if let failure = result.failed.first {
+                lines.append(
+                    result.failed.count == 1 && failure.name != nil
+                        ? L10n.Trash.notDeletedNamed(failure.name ?? "")
+                        : L10n.Trash.notDeleted(result.failed.count)
+                )
+                lines.append(failure.status.reason)
+            }
+            return .after(
+                previous,
+                lines: lines,
+                kind: result.succeeded.isEmpty ? .failure : (result.failed.isEmpty ? .success : .partial)
+            )
+        case let .failure(error):
+            return .after(previous, title: error.userMessage, kind: .failure)
+        }
+    }
+
+    static func notice(
+        after result: Result<TrashEmptySummary, FilesClientError>,
+        previous: TrashNotice?
+    ) -> TrashNotice {
+        switch result {
+        case let .success(summary):
+            var lines = [L10n.Trash.emptied(summary.purged)]
+            if summary.leftBehind > 0 {
+                lines.append(L10n.Trash.leftBehind(summary.leftBehind))
+            }
+            return .after(
+                previous,
+                lines: lines,
+                kind: summary.leftBehind == 0 ? .success : (summary.purged == 0 ? .failure : .partial)
+            )
+        case let .failure(error):
+            return .after(previous, title: error.userMessage, kind: .failure)
+        }
+    }
+}
+
+extension [TrashItem] {
+    var shareCount: Int {
+        reduce(0) { $0 + $1.shareCount }
+    }
+}

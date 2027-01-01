@@ -16,26 +16,15 @@
             return keys
         }
 
-        @Test("down starts at the first row and wraps after the last")
-        func downWraps() {
+        @Test("the arrows start at the near end and wrap past the far one", arguments: [(1, 0), (-1, 2)])
+        func arrowsWrap(step: Int, start: Int) {
             let keys = keys(enabled: [0, 1, 2])
-            keys.move(by: 1)
-            #expect(keys.highlighted == 0)
-            keys.move(by: 1)
-            keys.move(by: 1)
-            keys.move(by: 1)
-            #expect(keys.highlighted == 0)
-        }
-
-        @Test("up starts at the last row and wraps before the first")
-        func upWraps() {
-            let keys = keys(enabled: [0, 1, 2])
-            keys.move(by: -1)
-            #expect(keys.highlighted == 2)
-            keys.move(by: -1)
-            keys.move(by: -1)
-            keys.move(by: -1)
-            #expect(keys.highlighted == 2)
+            keys.move(by: step)
+            #expect(keys.highlighted == start)
+            keys.move(by: step)
+            keys.move(by: step)
+            keys.move(by: step)
+            #expect(keys.highlighted == start)
         }
 
         @Test("disabled rows are skipped, also from a hovered disabled row")

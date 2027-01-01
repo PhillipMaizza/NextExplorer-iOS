@@ -103,11 +103,12 @@ public struct UserManagementView: View {
         if store.phase == .loading, store.users.isEmpty {
             DSSpinner()
         } else if let error = store.phase.errorMessage, store.users.isEmpty {
-            EmptyStateView(
-                icon: IconKit.error,
-                message: error
-            ) {
-                store.send(.refreshRequested)
+            EmptyGuide(title: L10n.Common.loadFailedTitle) {
+                EmptyGuideTile(icon: IconKit.error, tone: .negative)
+            } detail: {
+                GuideBody(error)
+                GuideButton(L10n.Common.retry) { store.send(.refreshRequested) }
+                    .padding(.top, .space4)
             }
         } else if store.users.isEmpty {
             EmptyStateView(icon: IconKit.people, message: L10n.UserManagement.emptyList)

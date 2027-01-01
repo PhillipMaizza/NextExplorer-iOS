@@ -45,13 +45,13 @@ struct SplitBreadcrumbTests: MainTabTestSupport {
     func favoritesAnchorOnTheFavoritedFolder() {
         let state = makeState {
             $0.selectedTab = .favorites
-            $0.favorites.stack.path.append(folder("Media/Photos", title: SampleName.photos))
-            $0.favorites.stack.path.append(folder("Media/Photos/2024", title: "2024"))
+            $0.favorites.stack.path.append(folder(TestPath.mediaPhotos, title: SampleName.photos))
+            $0.favorites.stack.path.append(folder(TestPath.mediaPhotos2024, title: TestFolder.year2024))
         }
 
         #expect(state.splitBreadcrumb == SplitBreadcrumb(
-            directoryPath: "Media/Photos/2024",
-            root: .favorite(title: SampleName.photos, path: "Media/Photos")
+            directoryPath: TestPath.mediaPhotos2024,
+            root: .favorite(title: SampleName.photos, path: TestPath.mediaPhotos)
         ))
     }
 
@@ -61,7 +61,7 @@ struct SplitBreadcrumbTests: MainTabTestSupport {
         let state = makeState {
             $0.selectedTab = .shared
             $0.sharedBrowse.path.append(folder(root, title: "OnlyImg"))
-            $0.sharedBrowse.path.append(folder(root + "/2024", title: "2024"))
+            $0.sharedBrowse.path.append(folder(root + "/2024", title: TestFolder.year2024))
         }
 
         let breadcrumb = state.splitBreadcrumb

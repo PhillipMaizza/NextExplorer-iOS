@@ -31,7 +31,7 @@ struct SessionCredentialsTests {
         // secure regardless of its value: previously this always produced isSecure == true,
         // which would have silently broken plain HTTP homelab logins.
         let credentials = SessionCredentials(
-            serverBaseURL: URL(string: "http://192.168.1.50:3000")!,
+            serverBaseURL: URL(string: TestHost.localNetworkURL)!,
             authMode: .local,
             cookieName: TestSession.cookieName,
             cookieValue: TestSession.cookieValue,

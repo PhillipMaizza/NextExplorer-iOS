@@ -75,42 +75,42 @@ struct MacKeychainStoreFailureTests {
     @Test("eager migration skips an item it cannot read and still moves the others")
     func migrateAllSkipsUnreadableItem() {
         let modern = FakeKeychainStore()
-        let legacy = FakeKeychainStore(items: [Constants.firstKey: session, Constants.secondKey: outdated])
-        legacy.fail(.load, key: Constants.firstKey, with: Constants.locked)
+        let legacy = FakeKeychainStore(items: [TestValue.first: session, TestValue.second: outdated])
+        legacy.fail(.load, key: TestValue.first, with: Constants.locked)
 
         #expect(makeStore(modern: modern, legacy: legacy).migrateAll() == 1)
-        #expect(modern.contents == [Constants.secondKey: outdated])
-        #expect(legacy.contents == [Constants.firstKey: session])
+        #expect(modern.contents == [TestValue.second: outdated])
+        #expect(legacy.contents == [TestValue.first: session])
     }
 
     @Test("eager migration keeps the legacy copy of an item it fails to write and still moves the others")
     func migrateAllKeepsLegacyCopyOnWriteFailure() {
         let modern = FakeKeychainStore()
-        modern.fail(.save, key: Constants.firstKey, with: Constants.locked)
-        let legacy = FakeKeychainStore(items: [Constants.firstKey: session, Constants.secondKey: outdated])
+        modern.fail(.save, key: TestValue.first, with: Constants.locked)
+        let legacy = FakeKeychainStore(items: [TestValue.first: session, TestValue.second: outdated])
 
         #expect(makeStore(modern: modern, legacy: legacy).migrateAll() == 1)
-        #expect(modern.contents == [Constants.secondKey: outdated])
-        #expect(legacy.contents == [Constants.firstKey: session])
+        #expect(modern.contents == [TestValue.second: outdated])
+        #expect(legacy.contents == [TestValue.first: session])
     }
 
     @Test("eager migration leaves an item whose data protection copy cannot be checked")
     func migrateAllKeepsLegacyCopyOnCheckFailure() {
         let modern = FakeKeychainStore()
         modern.fail(.load, with: Constants.locked)
-        let legacy = FakeKeychainStore(items: [Constants.firstKey: session])
+        let legacy = FakeKeychainStore(items: [TestValue.first: session])
 
         #expect(makeStore(modern: modern, legacy: legacy).migrateAll() == 0)
-        #expect(legacy.contents == [Constants.firstKey: session])
+        #expect(legacy.contents == [TestValue.first: session])
         #expect(modern.contents.isEmpty)
     }
 
     @Test("a keychain that cannot list its keys has nothing migrated from it")
     func migrateAllWithoutListing() {
-        let legacy = FakeKeychainStore(items: [Constants.firstKey: session])
+        let legacy = FakeKeychainStore(items: [TestValue.first: session])
         legacy.fail(.allKeys, with: Constants.locked)
         #expect(makeStore(modern: FakeKeychainStore(), legacy: legacy).migrateAll() == 0)
-        #expect(legacy.contents == [Constants.firstKey: session])
+        #expect(legacy.contents == [TestValue.first: session])
     }
 
     @Test("the real keychains round trip an item and a delete leaves nothing behind")
@@ -132,6 +132,4 @@ struct MacKeychainStoreFailureTests {
 
 private enum Constants {
     static let locked = KeychainError.unexpectedStatus(errSecInteractionNotAllowed)
-    static let firstKey = TestValue.first
-    static let secondKey = TestValue.second
 }

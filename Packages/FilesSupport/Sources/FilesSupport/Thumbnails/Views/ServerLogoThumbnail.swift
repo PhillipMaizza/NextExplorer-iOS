@@ -8,6 +8,10 @@ import SwiftUI
     import UIKit
 #endif
 
+private enum Constants {
+    static let glyphInsetFraction: CGFloat = 0.2
+}
+
 /// The server's logo as a circle: the branding image once it loads, `IconKit.serverRack`
 /// until then / on failure / when no custom logo is set. Fetches `branding.appLogoUrl` with a
 /// plain `URLSession` request: one small image, refetched when the URL changes.
@@ -54,7 +58,7 @@ public struct ServerLogoThumbnail: View {
             IconKit.serverRack
                 .resizable().scaledToFit()
                 .foregroundStyle(Color.secondaryDS)
-                .padding(size * 0.2)
+                .padding(size * Constants.glyphInsetFraction)
         }
     }
 

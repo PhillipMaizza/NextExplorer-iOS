@@ -11,7 +11,9 @@
         let downloads: StoreOf<DownloadQueueFeature>
         let selected: TransferQueue
         let onSelect: (TransferQueue) -> Void
+        let onSignIn: () -> Void
         let close: () -> Void
+        @Environment(\.openURL) private var openURL
         @Environment(\.locale) private var locale
 
         public init(
@@ -19,12 +21,14 @@
             downloads: StoreOf<DownloadQueueFeature>,
             selected: TransferQueue,
             onSelect: @escaping (TransferQueue) -> Void,
+            onSignIn: @escaping () -> Void,
             close: @escaping () -> Void
         ) {
             self.uploads = uploads
             self.downloads = downloads
             self.selected = selected
             self.onSelect = onSelect
+            self.onSignIn = onSignIn
             self.close = close
         }
 
@@ -48,13 +52,31 @@
                 cancelAllTitle: selected.cancelTitle,
                 canRetryFailed: queue.canRetryFailed,
                 onSelect: onSelect,
-                onCancelAll: queue.cancelAll,
+                onCancelAll: queue.askToCancelAll,
                 onRetryFailed: queue.retryFailed,
                 onCancel: queue.cancel,
                 onRetry: queue.retry,
+                onRemedy: { remedy in
+                    switch remedy {
+                    case .signIn: onSignIn()
+                    case .openSettings: URL(string: UIApplication.openSettingsURLString).map { openURL($0) }
+                    case .retry, .fixCertificate: break
+                    }
+                },
                 onClear: queue.clear,
                 onClose: close
             )
+            .dsAlert(isShown: queue.question == .cancelAll) {
+                DSAlertSheet(
+                    icon: .warning,
+                    title: L10n.Transfers.cancelAllQuestion,
+                    confirmTitle: selected.cancelTitle,
+                    dismissTitle: L10n.Transfers.keepGoing,
+                    role: .destructive,
+                    onConfirm: queue.cancelAll,
+                    onDismiss: queue.keepGoing
+                )
+            }
         }
 
         private var uploadsQueue: Queue {
@@ -66,9 +88,16 @@
                         name: job.fileName,
                         status: job.status.queueStatus(
                             progress: job.progress,
-                            timeLeft: nil,
+                            detail: job.size.map {
+                                DownloadProgressText.progress(
+                                    received: Int64(Double($0) * job.progress),
+                                    total: $0,
+                                    locale: locale
+                                )
+                            },
                             destination: job.destination
-                        )
+                        ),
+                        subtitle: job.size.map { DownloadProgressText.bytes($0, locale: locale) }
                     )
                 },
                 emptyMessage: L10n.Uploads.emptyList,
@@ -76,6 +105,9 @@
                 emptyHint: L10n.Uploads.emptyHint,
                 canClear: uploads.hasClearableJobs,
                 canRetryFailed: uploads.canRetryFailed,
+                question: uploads.question,
+                askToCancelAll: { uploads.send(.cancelAllQuestionRequested) },
+                keepGoing: { uploads.send(.cancelAllQuestionDismissed) },
                 cancelAll: { uploads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
                 retryFailed: { uploads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
                 cancel: { uploads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
@@ -93,6 +125,9 @@
                 emptyHint: L10n.DownloadQueue.emptyHint,
                 canClear: downloads.hasClearableJobs,
                 canRetryFailed: downloads.canRetryFailed,
+                question: downloads.question,
+                askToCancelAll: { downloads.send(.cancelAllQuestionRequested) },
+                keepGoing: { downloads.send(.cancelAllQuestionDismissed) },
                 cancelAll: { downloads.send(.cancelAllButtonTapped, animation: DSMotion.listDiff) },
                 retryFailed: { downloads.send(.retryAllFailedButtonTapped, animation: DSMotion.listDiff) },
                 cancel: { downloads.send(.cancelJobButtonTapped(id: $0), animation: DSMotion.listDiff) },
@@ -110,6 +145,9 @@
         let emptyHint: String
         let canClear: Bool
         let canRetryFailed: Bool
+        let question: TransferQueueQuestion?
+        let askToCancelAll: () -> Void
+        let keepGoing: () -> Void
         let cancelAll: () -> Void
         let retryFailed: () -> Void
         let cancel: (UUID) -> Void
@@ -125,6 +163,7 @@
             },
             selected: .uploads,
             onSelect: { _ in },
+            onSignIn: {},
             close: {}
         )
     }

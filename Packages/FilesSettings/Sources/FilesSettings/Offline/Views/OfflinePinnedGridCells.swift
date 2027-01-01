@@ -18,9 +18,7 @@ public struct OfflinePinnedGridCells: View {
     /// The tab's preview zoom, so a kept file grows from its tile when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
-    var onRename: ((OfflinePinnedRoot) -> Void)?
-    var launchFolder: (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil }
-    var onRemove: (String) -> Void = { _ in }
+    var actions = OfflinePinnedActions()
 
     public init(
         usages: [OfflinePinnedRootUsage],
@@ -31,9 +29,7 @@ public struct OfflinePinnedGridCells: View {
         selectedPaths: Set<String> = [],
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
-        onRename: ((OfflinePinnedRoot) -> Void)? = nil,
-        launchFolder: @escaping (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil },
-        onRemove: @escaping (String) -> Void = { _ in }
+        actions: OfflinePinnedActions = OfflinePinnedActions()
     ) {
         self.usages = usages
         self.favorites = favorites
@@ -43,9 +39,7 @@ public struct OfflinePinnedGridCells: View {
         self.selectedPaths = selectedPaths
         self.zoom = zoom
         self.onOpen = onOpen
-        self.onRename = onRename
-        self.launchFolder = launchFolder
-        self.onRemove = onRemove
+        self.actions = actions
     }
 
     public var body: some View {
@@ -68,27 +62,11 @@ public struct OfflinePinnedGridCells: View {
                     customIcon: usage.root.isDirectory ? favorite.map { FavoriteIcon.symbol(for: $0.icon) } : nil,
                     customIconTint: favorite.flatMap { FavoriteColor.resolve($0.color) },
                     isCustomIconFilled: favorite.map { FavoriteIcon.isFilled($0.icon) } ?? false,
-                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
-                    isAvailableOffline: true
+                    matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path)
                 )
             } contextMenu: {
                 if !isSelecting {
-                    if let onRename {
-                        RemovableMenuButton(title: L10n.Browse.actionRename, icon: IconKit.rename, isRemoval: false) {
-                            onRename(usage.root)
-                        }
-                    }
-                    if let launchFolder = launchFolder(usage.root) {
-                        RemovableMenuButton(
-                            title: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).title,
-                            icon: LaunchFolderToggle(isLaunchFolder: launchFolder.isLaunchFolder).icon,
-                            isRemoval: false,
-                            action: launchFolder.onToggle
-                        )
-                    }
-                    RemovableMenuButton(title: L10n.Common.remove, icon: IconKit.delete, isRemoval: true) {
-                        onRemove(usage.root.path)
-                    }
+                    OfflinePinnedMenu(root: usage.root, actions: actions)
                 }
             }
         }

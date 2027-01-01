@@ -44,6 +44,13 @@ extension LoginFormFeature.CertificatePrompt.Kind {
 }
 
 extension LoginFormFeature.CodeMode {
+    var title: String {
+        switch self {
+        case .authenticator: L10n.Login.codeTitle
+        case .recovery: L10n.Login.recoveryTitle
+        }
+    }
+
     var intro: String {
         switch self {
         case .authenticator: L10n.Login.codeIntroAuthenticator

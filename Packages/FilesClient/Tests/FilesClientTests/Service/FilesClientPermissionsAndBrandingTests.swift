@@ -10,11 +10,8 @@ import TestUtils
 extension FilesClientLiveTests {
     struct FilesClientPermissionsAndBrandingTests: FilesClientLiveHarness {
         private enum Constants {
-            static let appName = "Acme Files"
             static let logoPath = "/uploads/logo.png"
             static let logoBytes = "JPEGBYTES"
-            static let ownerName = "alice"
-            static let groupName = TestUser.staff
             static let maxLogoBytes = 2 * 1024 * 1024
             static let defaultRequestTimeout = URLRequest(url: URL(fileURLWithPath: "/")).timeoutInterval
         }
@@ -30,8 +27,8 @@ extension FilesClientLiveTests {
             try expectRequest(.get, "/api/permissions/Docs/n.txt")
             #expect(permissions.path == TestPath.docsAText)
             #expect(permissions.octalString == TestMode.standardFile)
-            #expect(permissions.owner == Constants.ownerName)
-            #expect(permissions.group == Constants.groupName)
+            #expect(permissions.owner == TestUser.alice)
+            #expect(permissions.group == TestUser.staff)
             #expect(permissions.uid == 501)
             #expect(permissions.gid == 20)
             #expect(!permissions.isDirectory)
@@ -111,28 +108,28 @@ extension FilesClientLiveTests {
         func changeOwnershipSendsOwnerAndGroupWhenBothAreGiven() async throws {
             prepareEmpty(statusCode: 200)
 
-            try await makeClient().changeOwnership(serverURL, TestFolder.docs, Constants.ownerName, Constants.groupName)
+            try await makeClient().changeOwnership(serverURL, TestFolder.docs, TestUser.alice, TestUser.staff)
 
             try expectRequest(.post, "/api/permissions/chown")
-            try expectJSONBody(["path": TestFolder.docs, "owner": Constants.ownerName, "group": Constants.groupName])
+            try expectJSONBody(["path": TestFolder.docs, "owner": TestUser.alice, "group": TestUser.staff])
         }
 
         @Test
         func changeOwnershipOmitsTheGroupKeyWhenItIsNil() async throws {
             prepareEmpty(statusCode: 200)
 
-            try await makeClient().changeOwnership(serverURL, TestFolder.docs, Constants.ownerName, nil)
+            try await makeClient().changeOwnership(serverURL, TestFolder.docs, TestUser.alice, nil)
 
-            try expectJSONBody(["path": TestFolder.docs, "owner": Constants.ownerName])
+            try expectJSONBody(["path": TestFolder.docs, "owner": TestUser.alice])
         }
 
         @Test
         func changeOwnershipOmitsTheOwnerKeyWhenItIsNil() async throws {
             prepareEmpty(statusCode: 200)
 
-            try await makeClient().changeOwnership(serverURL, TestFolder.docs, nil, Constants.groupName)
+            try await makeClient().changeOwnership(serverURL, TestFolder.docs, nil, TestUser.staff)
 
-            try expectJSONBody(["path": TestFolder.docs, "group": Constants.groupName])
+            try expectJSONBody(["path": TestFolder.docs, "group": TestUser.staff])
         }
 
         @Test
@@ -157,18 +154,18 @@ extension FilesClientLiveTests {
             let branding = try await makeClient().fetchBranding(serverURL)
 
             try expectRequest(.get, "/api/branding")
-            #expect(branding == Branding(appName: Constants.appName, appLogoUrl: Constants.logoPath))
+            #expect(branding == Branding(appName: TestValue.brandName, appLogoUrl: Constants.logoPath))
         }
 
         @Test
         func updateBrandingPatchesTheNestedBrandingObjectAndReturnsTheEcho() async throws {
             try prepare(statusCode: 200, fixture: .brandingSettingsCustom)
 
-            let branding = try await makeClient().updateBranding(serverURL, Constants.appName, Constants.logoPath)
+            let branding = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
 
             try expectRequest(.patch, "/api/settings")
-            try expectJSONBody(["branding": ["appName": Constants.appName, "appLogoUrl": Constants.logoPath]])
-            #expect(branding == Branding(appName: Constants.appName, appLogoUrl: Constants.logoPath))
+            try expectJSONBody(["branding": ["appName": TestValue.brandName, "appLogoUrl": Constants.logoPath]])
+            #expect(branding == Branding(appName: TestValue.brandName, appLogoUrl: Constants.logoPath))
         }
 
         @Test
@@ -176,7 +173,7 @@ extension FilesClientLiveTests {
             try prepare(statusCode: 200, fixture: .commonEmptyObject)
 
             await #expect(throws: FilesClientError.decoding("Settings response carried no branding.")) {
-                _ = try await makeClient().updateBranding(serverURL, Constants.appName, Constants.logoPath)
+                _ = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
             }
         }
 
@@ -185,7 +182,7 @@ extension FilesClientLiveTests {
             try prepare(statusCode: 403, fixture: .systemSettingsErrorAdminRequired)
 
             await #expect(throws: FilesClientError.forbidden(message: TestFailure.adminRequiredForSystemSettings)) {
-                _ = try await makeClient().updateBranding(serverURL, Constants.appName, Constants.logoPath)
+                _ = try await makeClient().updateBranding(serverURL, TestValue.brandName, Constants.logoPath)
             }
         }
 

@@ -2,6 +2,7 @@ import ComposableArchitecture
 @testable import FilesPreview
 import FilesTextViewer
 import Testing
+import TestUtils
 
 @Suite(.isolatedDependencies)
 @MainActor
@@ -35,9 +36,9 @@ struct TextDocumentFeatureTests {
     #if os(macOS)
         @Test
         func compactJSONIsFormattedForReading() async throws {
-            let formatted = try #require(PrettyText.format(Constants.compactJSON, kind: "json"))
+            let formatted = try #require(PrettyText.format(Constants.compactJSON, kind: TestKind.json))
             let store = makeStore()
-            await store.send(.prettyPrintRequested(text: Constants.compactJSON, kind: "json"))
+            await store.send(.prettyPrintRequested(text: Constants.compactJSON, kind: TestKind.json))
             await store.receive(\.prettyPrinted) {
                 $0.pretty = .init(source: Constants.compactJSON, text: formatted)
             }

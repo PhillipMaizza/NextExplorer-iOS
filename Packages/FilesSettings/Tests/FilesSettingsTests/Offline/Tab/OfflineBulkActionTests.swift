@@ -8,7 +8,7 @@ struct OfflineBulkActionTests {
     private enum Constants {
         static let first = "A"
         static let second = "B"
-        static let tripsPhoto = "Docs/Trips/a.jpg"
+        static let tripsPhoto = TestPath.docsTripsPhoto
         static let docsPhoto = "Docs/a.jpg"
     }
 
@@ -19,24 +19,19 @@ struct OfflineBulkActionTests {
         #expect(action == nil)
     }
 
-    @Test
-    func anythingNotOfflineYetMeansAdd() {
+    @Test("The selection is added while anything in it is not offline yet, and removed once all of it is", arguments: [
+        (Set<String>(), OfflineBulkAction.add),
+        (Set([Constants.first]), .add),
+        (Set([Constants.second]), .add),
+        (Set([Constants.first, Constants.second]), .remove),
+    ])
+    func theActionFollowsWhatIsOffline(offlineIDs: Set<String>, expected: OfflineBulkAction) {
         let action = OfflineBulkAction.resolve(
             selectedIDs: [Constants.first, Constants.second],
-            offlineIDs: [Constants.first]
+            offlineIDs: offlineIDs
         )
 
-        #expect(action == .add)
-    }
-
-    @Test
-    func everythingOfflineMeansRemove() {
-        let action = OfflineBulkAction.resolve(
-            selectedIDs: [Constants.first, Constants.second],
-            offlineIDs: [Constants.first, Constants.second]
-        )
-
-        #expect(action == .remove)
+        #expect(action == expected)
     }
 
     @Test("A pinned item and covered ones picked together each come off, in the order picked")

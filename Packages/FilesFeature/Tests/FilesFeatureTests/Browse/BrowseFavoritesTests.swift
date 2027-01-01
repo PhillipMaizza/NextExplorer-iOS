@@ -45,15 +45,15 @@ struct BrowseFavoritesTests {
         }
 
         await store.send(.favoritesResponse([
-            BrowseFixtures.favorite(FilesFeatureTestValue.workFolder),
+            BrowseFixtures.favorite(TestFolder.work),
             BrowseFixtures.favorite(TestFolder.trips, position: 1),
         ])) {
-            $0.favoritePaths = [FilesFeatureTestValue.workFolder, TestFolder.trips]
+            $0.favoritePaths = [TestFolder.work, TestFolder.trips]
             $0.hasLoadedFavorites = true
         }
         await store.finish()
         // The folders are warmed side by side, so their order is not fixed.
-        #expect(Set(prefetched.value) == [FilesFeatureTestValue.workFolder, TestFolder.trips])
+        #expect(Set(prefetched.value) == [TestFolder.work, TestFolder.trips])
         #expect(prefetched.value.count == 2)
     }
 
@@ -67,13 +67,13 @@ struct BrowseFavoritesTests {
 
         await store.send(.favoritesResponse([
             BrowseFixtures.favorite(SampleName.notesText),
-            BrowseFixtures.favorite(FilesFeatureTestValue.workFolder, position: 1),
+            BrowseFixtures.favorite(TestFolder.work, position: 1),
         ])) {
-            $0.favoritePaths = [SampleName.notesText, FilesFeatureTestValue.workFolder]
+            $0.favoritePaths = [SampleName.notesText, TestFolder.work]
             $0.hasLoadedFavorites = true
         }
         await store.finish()
-        #expect(prefetched.value == [FilesFeatureTestValue.workFolder])
+        #expect(prefetched.value == [TestFolder.work])
     }
 
     // MARK: Toggling one folder

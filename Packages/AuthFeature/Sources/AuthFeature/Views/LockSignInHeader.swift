@@ -13,7 +13,7 @@ private enum Metrics {
 
 public struct LockedSignIn {
     let account: AccountSummary
-    let onChangeServer: () -> Void
+    let onChangeServer: (() -> Void)?
 }
 
 struct LockSignInHeader: View {
@@ -33,12 +33,14 @@ struct LockSignInHeader: View {
                     .type(.body2(.regular), style: .secondary)
                     .lineLimit(1)
                     .truncationMode(.middle)
-                Button(action: locked.onChangeServer) {
-                    DSChip(text: L10n.Common.change, tone: .amber)
+                if let onChangeServer = locked.onChangeServer {
+                    Button(action: onChangeServer) {
+                        DSChip(text: L10n.Common.change, tone: .amber)
+                    }
+                    .buttonStyle(DSPressableButtonStyle())
+                    .accessibilityValue(locked.account.serverHost)
+                    .accessibilityIdentifier(AccessibilityIdentifiers.Lock.changeServerButton)
                 }
-                .buttonStyle(DSPressableButtonStyle())
-                .accessibilityValue(locked.account.serverHost)
-                .accessibilityIdentifier(AccessibilityIdentifiers.Lock.changeServerButton)
             }
         }
         .frame(maxWidth: .infinity)

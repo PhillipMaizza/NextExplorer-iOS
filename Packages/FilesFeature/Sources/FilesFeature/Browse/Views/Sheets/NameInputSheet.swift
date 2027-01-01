@@ -28,17 +28,21 @@ struct NameInputSheet: View {
     let placeholder: String?
     let confirmTitle: String
     let isBusy: Bool
+    let serverError: String?
     /// A rule on top of the file name rules, such as "an extension the editor opens" for a new
     /// file: returns why the trimmed name can't be used, or `nil`.
     let additionalRule: ((String) -> String?)?
     let hint: String?
     let shouldCapitalizeWords: Bool
     let rule: NameInputRule
+    let shouldEditEnding: Bool
     let onConfirm: (String) -> Void
     let onCancel: () -> Void
 
     private let isRenaming: Bool
     @State private var name: String
+    @State private var refusal: Refusal?
+    @State private var selection: TextSelection?
     @FocusState private var isFieldFocused: Bool
     @Environment(\.isRegularLayout) private var isRegularLayout
 
@@ -50,10 +54,12 @@ struct NameInputSheet: View {
         confirmTitle: String,
         initialName: String = "",
         isBusy: Bool,
+        serverError: String? = nil,
         additionalRule: ((String) -> String?)? = nil,
         hint: String? = nil,
         shouldCapitalizeWords: Bool = true,
         rule: NameInputRule = .fileName,
+        shouldEditEnding: Bool = false,
         onConfirm: @escaping (String) -> Void,
         onCancel: @escaping () -> Void
     ) {
@@ -63,14 +69,21 @@ struct NameInputSheet: View {
         self.placeholder = placeholder
         self.confirmTitle = confirmTitle
         self.isBusy = isBusy
+        self.serverError = serverError
         self.additionalRule = additionalRule
         self.hint = hint
         self.shouldCapitalizeWords = shouldCapitalizeWords
         self.rule = rule
+        self.shouldEditEnding = shouldEditEnding
         self.onConfirm = onConfirm
         self.onCancel = onCancel
         isRenaming = !initialName.isEmpty
         _name = State(initialValue: initialName)
+    }
+
+    private struct Refusal: Equatable {
+        let name: String
+        let message: String
     }
 
     private var trimmedName: String {
@@ -86,12 +99,22 @@ struct NameInputSheet: View {
         if trimmedName.isEmpty {
             return isRenaming ? L10n.Favorites.editNameErrorEmpty : nil
         }
-        return additionalRule?(trimmedName)
+        if let refusal, refusal.name == trimmedName {
+            return refusal.message
+        }
+        let error = additionalRule?(trimmedName)
+        return error == hint && !trimmedName.contains(".") ? nil : error
+    }
+
+    private var baseNameEnd: String.Index {
+        guard shouldEditEnding else { return name.endIndex }
+        return name.index(name.startIndex, offsetBy: (name as NSString).deletingPathExtension.count)
     }
 
     private var canSubmit: Bool {
         guard rule == .fileName else { return true }
         return FileNameValidation.isAcceptable(trimmed: trimmedName) && additionalRule?(trimmedName) == nil
+            && refusal?.name != trimmedName
     }
 
     private var nameBinding: Binding<String> {
@@ -102,10 +125,16 @@ struct NameInputSheet: View {
     }
 
     var body: some View {
-        if isRegularLayout {
-            dialogBody
-        } else {
-            phoneBody
+        Group {
+            if isRegularLayout {
+                dialogBody
+            } else {
+                phoneBody
+            }
+        }
+        .onChange(of: serverError) { _, message in
+            guard let message else { return }
+            refusal = Refusal(name: trimmedName, message: message)
         }
     }
 
@@ -147,13 +176,17 @@ struct NameInputSheet: View {
                     text: nameBinding,
                     prompt: Text(placeholder ?? ""),
                     error: validationError,
-                    focused: $isFieldFocused
+                    focused: $isFieldFocused,
+                    selection: $selection
                 )
                 .textInputAutocapitalization(shouldCapitalizeWords ? .words : .never)
                 .autocorrectionDisabled()
                 .submitLabel(.done)
                 .onSubmit(submit)
                 .animation(DSMotion.quickFade, value: validationError)
+                if validationError == nil, let hint {
+                    DSNote(hint, kind: .info)
+                }
                 Button(confirmTitle, action: submit)
                     .buttonStyle(.ds(.primary, width: .full, isLoading: isBusy))
                     .disabled(!canSubmit)
@@ -161,7 +194,11 @@ struct NameInputSheet: View {
             .padding(.horizontal, Constants.horizontalPadding)
             .padding(.vertical, Constants.verticalPadding)
         }
-        .task { isFieldFocused = true }
+        .task {
+            isFieldFocused = true
+            guard isRenaming else { return }
+            selection = TextSelection(range: name.startIndex ..< baseNameEnd)
+        }
     }
 
     private func submit() {

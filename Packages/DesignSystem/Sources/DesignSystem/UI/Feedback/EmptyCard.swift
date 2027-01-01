@@ -58,6 +58,7 @@ public struct EmptyCard<Actions: View>: View {
                     Text(title)
                         .type(.headline4)
                         .foregroundStyle(Color.primaryDS)
+                        .accessibilityAddTraits(.isHeader)
                     Text(message)
                         .type(.body1(.regular), style: .secondary)
                 }

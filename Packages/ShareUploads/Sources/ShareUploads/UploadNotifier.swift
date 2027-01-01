@@ -143,7 +143,7 @@ struct UploadNotifier: Sendable {
     static func categories() -> [UNNotificationCategory] {
         let retry = UNNotificationAction(
             identifier: UploadNotificationIdentifier.retryAction,
-            title: L10n.ShareUpload.notificationRetry,
+            title: L10n.Common.retry,
             options: []
         )
         return [

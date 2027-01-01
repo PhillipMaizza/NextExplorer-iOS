@@ -5,6 +5,7 @@ import FilesClient
 @testable import FilesPreview
 import FilesSupportTestSupport
 import Foundation
+import Localization
 import Testing
 import TestUtils
 
@@ -244,6 +245,7 @@ struct BrowseOfficeEditorTests {
 
         await store.send(.officeEditor(.presented(.delegate(.unavailableOffline)))) {
             $0.officeEditor = nil
+            $0.toast.raise(.warning(L10n.OfficeEditor.offlineCopy))
         }
         await store.receive(\.preview.reloadRequested) {
             $0.preview.previewPhase = .loading

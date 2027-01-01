@@ -35,12 +35,18 @@
             #expect(pretty.contains("\n  \"limits\": {\n    \"mb\": 512,"))
         }
 
-        @Test("Already indented, invalid, empty or other kinds are left as they are")
-        func indentedInvalidOrOtherKindsAreLeftAlone() throws {
-            #expect(try PrettyText.format(text(.prettyIndented), kind: TestKind.json) == nil)
-            #expect(try PrettyText.format(text(.prettyTruncated), kind: TestKind.json) == nil)
+        @Test("Already indented, invalid or other kinds are left as they are", arguments: [
+            (FilesTextViewerFixture.prettyIndented, TestKind.json),
+            (.prettyTruncated, TestKind.json),
+            (.prettyCompact, TestKind.text),
+        ])
+        func indentedInvalidOrOtherKindsAreLeftAlone(fixture: FilesTextViewerFixture, kind: String) throws {
+            #expect(try PrettyText.format(text(fixture), kind: kind) == nil)
+        }
+
+        @Test("Empty text is left as it is")
+        func emptyTextIsLeftAlone() {
             #expect(PrettyText.format("", kind: TestKind.json) == nil)
-            #expect(try PrettyText.format(text(.prettyCompact), kind: TestKind.text) == nil)
         }
 
         @Test("Compact XML is indented, even after a declaration line")

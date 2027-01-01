@@ -46,11 +46,11 @@ emptyState.loadFailed	לא ניתן להגיע לשרת.
 emptyState.noSearchMatches	אין תוצאות עבור “%@”
 accessMode.readonly	קריאה בלבד
 accessMode.readwrite	קריאה וכתיבה
-shareTarget.anyone	כל מי שיש לו את הקישור
-shareTarget.users	משתמשים מסוימים
+shareTarget.anyone	כל מי שיש לו הקישור
+shareTarget.users	אנשים מסוימים
 directLinkMode.auto	אוטומטי
-directLinkMode.inline	תצוגה
-directLinkMode.raw	גולמי
+directLinkMode.inline	תצוגה מקדימה
+directLinkMode.raw	קובץ רגיל
 directLinkMode.download	הורדה
 thumbnailSize.small	קטן
 thumbnailSize.medium	בינוני
@@ -60,7 +60,6 @@ grid.sectionFiles	קבצים
 grid.settingsTitle	רשת
 grid.settingsButton	הגדרות רשת
 grid.sizeTitle	גודל
-grid.perRow	%lld בכל שורה
 dateFormat.automatic	אוטומטי
 browse.navigationTitle	עיון
 browse.scopeThisFolder	התיקייה הזו
@@ -79,9 +78,8 @@ browse.downloadAsTitle	הורדת %lld פריטים בתור
 browse.downloadOneArchive	ארכיון אחד
 browse.downloadSeparateFiles	קבצים נפרדים
 browse.downloadSeparateFilesHint	כל תיקייה מגיעה כ־ZIP נפרד.
-browse.downloadSaveTo	שמירה ב
+browse.downloadSaveTo	שליחה אל
 browse.downloadToFilesApp	קבצים
-browse.downloadToShareSheet	שיתוף
 browse.actionCompress	דחיסה
 browse.actionDownload	הורדה
 browse.actionAddToFavorites	הוספה למועדפים
@@ -94,11 +92,9 @@ browse.renameNamePlaceholder	שם
 browse.renameLabel	שם חדש
 browse.newFileLabel	שם הקובץ
 browse.actionNewFolder	יצירת תיקייה
-browse.newFolderTitle	תיקייה חדשה
 browse.newFolderPlaceholder	שם התיקייה
 browse.newFolderConfirm	יצירה
 browse.actionNewFile	יצירת קובץ
-browse.newFileTitle	קובץ חדש
 browse.newFileTypeHint	השתמשו בסוג קובץ שהעורך יכול לפתוח, כמו txt‎ ,md‎ או js‎.
 browse.deleteConfirmTitle	למחוק?
 browse.deleteConfirmOne	למחוק את “%@”?
@@ -106,7 +102,6 @@ browse.deleteConfirmMany	למחוק %lld פריטים?
 browse.deleteMessage	לא ניתן לבטל פעולה זו.
 browse.deleteLinkedSharesOne	פעולה זו תסיר גם קישור שיתוף אחד שמצביע לכאן.
 browse.deleteLinkedSharesMany	פעולה זו תסיר גם %lld קישורי שיתוף שמצביעים לכאן.
-browse.deleteLinkedSharesUnavailable	לא ניתן היה לבדוק קישורי שיתוף שמצביעים לכאן. קישורים קיימים יפסיקו לעבוד.
 browse.searchNoMatchesInFolder	אין תוצאות עבור “%@”
 browse.searchEverywhere	חיפוש בכל מקום
 browse.searchFailed	לא ניתן היה לחפש. בדקו את החיבור ונסו שוב.
@@ -143,6 +138,8 @@ browse.actionMove	העברה
 browse.actionPaste	הדבקה
 browse.actionPasteCount	הדבקת %lld פריטים
 browse.actionPasteHere	הדבקה כאן
+browse.readyToPaste	מוכן להדבקה
+browse.readyToMove	מוכן להעברה
 browse.actionPasteIntoFolder	הדבקה לתיקייה
 browse.actionClearClipboard	ניקוי הלוח
 browse.clipboardCopiedOne	%@ הועתק
@@ -194,26 +191,27 @@ favorites.removeConfirm#one	להסיר %lld מועדף?
 favorites.removeConfirm#two	להסיר %lld מועדפים?
 favorites.removeConfirm#other	להסיר %lld מועדפים?
 favorites.removeMessage	פעולה זו רק מסירה אותם מהמועדפים.
-favorites.removeFailedOne	לא ניתן היה להסיר את המועדף הזה.
-favorites.removeFailedMany	לא ניתן היה להסיר את המועדפים האלה.
-favorites.removePartial	הוסרו %1$lld מתוך %2$lld.
-downloads.deleteConfirmTitle	למחוק?
-downloads.deleteConfirmOne	למחוק את “%@”?
-downloads.deleteConfirmMany	למחוק %lld קבצים?
-downloads.deleteSingleMessage	פעולה זו מסירה רק את העותק המקומי. הקובץ נשאר בשרת.
-downloads.deleteBulkMessage	פעולה זו מסירה רק את העותקים המקומיים. הקבצים נשארים בשרת.
+favorites.removeFailedCount#one	לא ניתן היה להסיר מועדף %lld
+favorites.removeFailedCount#two	לא ניתן היה להסיר %lld מועדפים
+favorites.removeFailedCount#other	לא ניתן היה להסיר %lld מועדפים
+favorites.unfavorite	ביטול מועדף
+favorites.removeFailedNamed	לא ניתן היה להסיר את ״%@״ מהמועדפים
+favorites.iconPosition	סמל %lld מתוך %lld
 downloads.errorNameExists	כבר קיים קובץ בשם הזה.
 downloads.errorInvalidName	השם הזה אינו מותר.
 downloads.errorMissing	לא ניתן היה למצוא את הקובץ הזה יותר.
 downloads.errorGeneric	לא ניתן היה להשלים את הפעולה.
+downloads.shareNamed	שיתוף %@
+downloads.removeNamed	הסרת %@ מהלא מקוון
 unsupportedPreview.genericType	קובץ
 unsupportedPreview.cannotOpen	האפליקציה הזו לא יכולה לפתוח סוג קובץ זה.
 unsupportedPreview.downloadInstead	הורד במקום זאת
 unsupportedPreview.noPreview	אין תצוגה מקדימה לקובצי %@
+unsupportedPreview.noPreviewForType	אין תצוגה מקדימה לסוג הזה
 uploads.navigationTitle	העלאות
 uploads.menuTitle	העלאה
 uploads.actionUploadFromFiles	העלאה מ‏„קבצים”
-uploads.actionUploadFromPhotos	העלאה מהגלריה
+uploads.actionUploadFromPhotos	העלאה מ‏„תמונות”
 uploads.actionTakePhoto	צילום תמונה או וידאו
 uploads.cameraDeniedTitle	נדרשת גישה למצלמה
 uploads.cameraDeniedMessage	אפשרו גישה למצלמה בהגדרות כדי לצלם תמונה או וידאו.
@@ -231,7 +229,7 @@ uploads.reviewPreparing	מכין %lld…
 uploads.reviewAddMore	הוספת קבצים נוספים
 uploads.reviewPreviewFile	תצוגה מקדימה של %@
 uploads.reviewInsecureNetworkNotice	מחובר באמצעות http. אם השרת הזה נמצא רק ברשת הביתית שלכם, ההעלאות לא יעבדו כשאתם מחוץ לרשת.
-uploads.stagingFailed	לא ניתן היה להוסיף את הקבצים האלה. נסו שוב.
+uploads.stagingFailed	לא ניתן היה לקרוא את הקבצים האלה.
 uploads.stagingSkipped#one	לא ניתן היה להכין %lld פריט והוא הושמט.
 uploads.stagingSkipped#two	לא ניתן היה להכין %lld פריטים והם הושמטו.
 uploads.stagingSkipped#other	לא ניתן היה להכין %lld פריטים והם הושמטו.
@@ -284,7 +282,6 @@ shared.metaDownloads	הורדות
 shared.metaReceived	התקבל
 shared.expiredFooter	הקישור הזה הפסיק לעבוד ב %@. הגדירו תאריך חדש כדי להחזיר אותו.
 shared.controlsShare	%@ שולט בשיתוף הזה.
-shared.listFooter	הקישו על שיתוף כדי לראות הכול עליו.\nכפתור הקישור מעתיק בלי לפתוח.
 shared.publicLink	קישור ציבורי
 shared.people	אנשים
 shared.canEdit	יכול לערוך
@@ -294,9 +291,9 @@ shared.neverExpires	ללא תפוגה
 shared.expiresUntil	עד %@
 shared.fromSharer	מאת %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld שיתוף
-shared.shareCount#two	%lld שיתופים
-shared.shareCount#other	%lld שיתופים
+shared.shareCount#one	קישור %lld
+shared.shareCount#two	%lld קישורים
+shared.shareCount#other	%lld קישורים
 shared.peopleCount#one	%lld אדם
 shared.peopleCount#two	%lld אנשים
 shared.peopleCount#other	%lld אנשים
@@ -308,9 +305,9 @@ shared.showLess	הצג פחות
 shared.badgeExpired	פג תוקף
 shared.emptyByMe	שתפו קובץ או תיקייה כדי לראות כאן את הקישור שלהם.
 shared.emptyWithMe	קישורים שאחרים משתפים איתכם יופיעו כאן.
-shared.noSearchMatches	אין שיתופים התואמים ל-“%@”.
+shared.noSearchMatches	אין קישורי שיתוף שתואמים ל״%@״.
 shared.noSearchMatchesFiltered	שום דבר כאן לא תואם ל-“%@”. בחרו הכול כדי לחפש בכל הקישורים.
-shared.searchPrompt	חיפוש שיתופים
+shared.searchPrompt	חיפוש קישורי שיתוף
 shared.deleteLink	מחיקת קישור
 shared.links	קישורים
 shared.quotedLabel	”%@“
@@ -331,7 +328,6 @@ shared.inSevenDays	בעוד 7 ימים
 shared.inThirtyDays	בעוד 30 ימים
 shared.inSixtyDays	בעוד 60 ימים
 shared.endsOn	מסתיים ב־%@
-shared.deleteTitle	למחוק את קישור השיתוף?
 shared.deleteMessage	הקישור מפסיק לעבוד מיד. הקובץ או התיקייה עצמם לא ייפגעו.
 shared.sharedByUnknown	מישהו
 shared.metaAccess	גישה
@@ -343,6 +339,10 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	קישור השיתוף הועתק
 shared.copiedFolderZip	קישור ה-ZIP של התיקייה הועתק
 shared.copiedDirectFile	הקישור הישיר לקובץ הועתק
+shared.filteredByPeople#one	מסונן לפי אדם %lld
+shared.filteredByPeople#two	מסונן לפי %lld אנשים
+shared.filteredByPeople#other	מסונן לפי %lld אנשים
+shared.deleteNamedTitle	למחוק את “%@”?
 createShare.title	יצירת קישור שיתוף
 createShare.titleCreated	השיתוף נוצר
 createShare.sectionLabel	תווית
@@ -357,7 +357,7 @@ createShare.loadingUsers	טוען משתמשים…
 createShare.noOtherUsers	אין משתמשים נוספים לשתף איתם.
 createShare.createdBanner	קישור השיתוף נוצר בהצלחה!
 createShare.viewInShared	הצגה ב‏„משותפים”
-createShare.directLinkMode	מצב קישור ישיר
+createShare.directLinkMode	נפתח בתור
 createShare.directFolderLink	קישור ZIP ישיר לתיקייה
 createShare.directFileLink	קישור ישיר לקובץ
 createShare.summaryAccess	גישה
@@ -368,7 +368,7 @@ createShare.summarySpecificPeople	אנשים מסוימים
 createShare.errorPastExpiration	בחרו תאריך תפוגה בעתיד.
 createShare.peopleCan	אנשים יכולים
 createShare.accessViewOnly	צפייה בלבד
-createShare.accessViewOnlyHint	לפתוח ולקרוא. ללא עותקים.
+createShare.accessViewOnlyHint	פתיחה וקריאה. ללא הורדות.
 createShare.accessCanDownload	הורדה
 createShare.accessCanDownloadHint	לפתוח ולהוריד.
 createShare.accessCanEdit	עריכה
@@ -432,8 +432,8 @@ searchIndexSettings.subtitle	החרגת נתיבים מאינדוקס התוכן
 searchIndexSettings.running	שמירה על אינדקס חיפוש
 searchIndexSettings.runningHelp	קורא את המסמכים בכרך ברקע, כך שחיפוש בהם מחזיר תשובה מיד.
 searchIndexSettings.locked	מוגדר על ידי %@ בסביבה, ולכן ההחלטה מתקבלת שם ולא כאן.
-searchIndexSettings.environment	החרגות שהוגדרו על ידי הסביבה
-searchIndexSettings.additional	החרגות נוספות
+searchIndexSettings.environment	הוגדר על ידי השרת
+searchIndexSettings.additional	נוסף על ידכם
 searchIndexSettings.none	לא הוגדר נתיב
 searchIndexSettings.placeholder	Backups/2024
 searchIndexSettings.addButton	הוספה
@@ -448,8 +448,8 @@ folderSizeSettings.modeOff	כבוי
 folderSizeSettings.modeShallow	רק הקבצים הישירים שלהן
 folderSizeSettings.modeFull	כל מה שבתוכן
 folderSizeSettings.locked	מוגדר על ידי %@ בסביבה, ולכן ההחלטה מתקבלת שם ולא כאן.
-folderSizeSettings.environment	החרגות שהוגדרו על ידי הסביבה
-folderSizeSettings.additional	החרגות נוספות
+folderSizeSettings.environment	הוגדר על ידי השרת
+folderSizeSettings.additional	נוסף על ידכם
 folderSizeSettings.none	לא הוגדרו נתיבים
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	הוספה
@@ -460,11 +460,14 @@ activityLog.navigationTitle	יומן פעילות
 activityLog.subtitle	מי עשה מה, מתי ומאיפה. כבוי אלא אם תפעילו אותו.
 activityLog.enabled	תיעוד פעילות
 activityLog.enabledHelp	התחברויות, הורדות, העלאות, מחיקות, שחזורים, קישורי שיתוף ושינויים בחשבון נרשמים כל עוד האפשרות מופעלת. מה שקרה לפני ההפעלה לא מופיע כאן.
+activityLog.recordingOn	הרישום פועל
+activityLog.recordingOff	הרישום כבוי
+activityLog.keptFor	נשמר למשך %@
 activityLog.retention	שמירה למשך (ימים)
 activityLog.retentionInvalid	בין 1 ל-3650 ימים.
 activityLog.saveButton	שמירת שינויים
 activityLog.off	היומן כבוי, ולכן דבר אינו מתועד.
-activityLog.none	עדיין לא תועד דבר.
+activityLog.none	עדיין לא תועד דבר
 activityLog.noMatches	שום דבר לא תואם למסננים אלה.
 activityLog.filterAction	סוג
 activityLog.anyAction	כל סוג
@@ -485,19 +488,19 @@ activityLog.unavailable	יומן הפעילות זמין למנהלי מערכת
 activityLog.action.signIn	התחברות
 activityLog.action.signOut	התנתקות
 activityLog.action.accountPassword	הסיסמה שונתה
-activityLog.action.accountTwoFactor	הגורם השני שונה
+activityLog.action.accountTwoFactor	האימות הדו־שלבי שונה
 activityLog.action.accountPasskey	מפתח הגישה שונה
 activityLog.action.accountToken	אסימון ה-API שונה
 activityLog.action.adminUser	החשבון שונה
 activityLog.action.adminSettings	ההגדרות שונו
 activityLog.action.adminActivityClear	היומן נוקה
-activityLog.action.shareCreate	שיתוף נוצר
-activityLog.action.shareDelete	שיתוף נמחק
+activityLog.action.shareCreate	קישור השיתוף נוצר
+activityLog.action.shareDelete	קישור השיתוף נמחק
 activityLog.action.shareDownload	הורדה דרך קישור
 activityLog.action.shareUpload	העלאה דרך קישור
 activityLog.action.fileDownload	הורדה
 activityLog.action.fileUpload	העלאה
-activityLog.action.fileDelete	נשלח לפח האשפה
+activityLog.action.fileDelete	העברה לפח
 activityLog.action.fileRestore	שוחזר
 activityLog.action.filePurge	הוסר לצמיתות
 activityLog.action.versionsPurge	גרסאות נמחקו
@@ -592,7 +595,6 @@ versionedFiles.deleteSelectedNone	מחיקת הנבחרות
 versionedFiles.deleteSelected	מחיקת הנבחרות (%lld)
 versionedFiles.deleteAll	מחיקת כל הגרסאות
 versionedFiles.confirmAllTitle	למחוק כל גרסה של ‏„%@”?
-versionedFiles.confirmSomeTitle	למחוק את הגרסאות שנבחרו (%lld)?
 versionedFiles.confirmMessage	גרסאות שנמחקו לא ניתנות לשחזור.
 versionedFiles.confirmDelete	מחיקה
 versionedFiles.previous	הקודם
@@ -601,8 +603,8 @@ versionedFiles.pageRange	%1$lld עד %2$lld מתוך %3$lld
 accessRules.navigationTitle	כללי גישה לתיקיות
 accessRules.subtitle	עקיפת הרשאות הקריאה והכתיבה עבור נתיבים מסוימים.
 accessRules.addRule	הוספת כלל
-accessRules.errorPath	„%@” אינו נתיב של תיקייה בתוך כרך.
-accessRules.empty	לא הוגדרו כללי גישה.
+accessRules.errorPath	״%@״ אינו נתיב של תיקייה בתוך כרך.
+accessRules.empty	לא הוגדרו כללי גישה
 accessRules.emptyHint	הוסיפו כלל כדי לעקוף את הגישה לנתיב.
 accessRules.pathLabel	נתיב
 accessRules.pathPlaceholder	Documents/Reports
@@ -626,8 +628,8 @@ settings.navigationTitle	הגדרות
 settings.sectionGeneral	כללי
 settings.sectionDisplay	תצוגה
 settings.sectionStorage	אחסון
-settings.sectionServerStorage	אחסון השרת
-settings.serverStorageUsed	%1$@ מתוך %2$@
+settings.sectionServerStorage	בשרת
+settings.serverStorageUsed	בשימוש: %1$@ מתוך %2$@
 settings.sectionLicenses	רישיונות
 settings.sectionLegal	משפטי
 settings.sectionAdmin	ניהול
@@ -659,26 +661,27 @@ settings.rowChangePassword	שינוי סיסמה
 settings.rowAddPassword	הוספת סיסמה
 settings.rowServer	שרת
 settings.rowBranding	מיתוג
-settings.storageFootnote	תיקיות מורדות כקובץ ZIP, בלי להשאיר דבר בשרת. הסרת הורדות או ניקוי המטמון משפיעים רק על מכשיר זה; דבר לא משתנה בשרת.
+settings.storageFootnote	הפעולות האלה משפיעות רק על המכשיר הזה. דבר לא נמחק בשרת.
 settings.storageFootnoteMac	ניקוי המטמון משפיע רק על ה-Mac הזה; דבר לא משתנה בשרת.
 settings.removeAllDownloadsTitle	להסיר את כל ההורדות?
 settings.removeAllDownloadsConfirm	הסרת הכול
-settings.removeAllDownloadsMessage	פעולה זו מוחקת כל קובץ שהורד ממכשיר זה. הקבצים נשארים בשרת.
+settings.removeAllDownloadsMessage	הפעולה מוחקת את ההורדות שנשמרו ביישום במכשיר הזה. הקבצים הלא מקוונים נשארים, והכול נשאר בשרת.
 settings.clearCacheTitle	לנקות את המטמון?
 settings.clearCacheConfirm	ניקוי
 settings.clearCacheMessage	פעולה זו מנקה תצוגות מקדימות, תמונות ממוזערות ורשימות תיקיות שמורות של חשבון זה המשמשות במצב לא מקוון. חשבונות אחרים והשרת אינם מושפעים.
 settings.signOutAlertTitle	להתנתק?
-settings.signOutMessage	תצטרכו להתחבר שוב כדי לגשת לקבצים. תצוגות מקדימות, תמונות ממוזערות ורשימות תיקיות שמורות במכשיר זה יימחקו.
+settings.signOutMessage	תצטרכו להתחבר שוב. הקבצים הלא מקוונים וההורדות של החשבון הזה יוסרו מהמכשיר הזה. הקבצים בשרת יישארו.
 settings.signOutButton	התנתקות
 settings.switchAccountButton	החלפה
-settings.signOutOfAccount	התנתקות מ־%@
 settings.signingOut	מתנתק…
 settings.sectionAccounts	חשבונות
 settings.addAccount	הוספת חשבון
 settings.accountSignOut	התנתקות
 settings.accountSignOutTitle	להתנתק?
-settings.accountSignOutMessage	להתנתק מהחשבון של %@ במכשיר זה? תצטרכו להתחבר שוב כדי להשתמש בחשבון הזה.
+settings.accountSignOutMessage	לנתק את %@? הקבצים הלא מקוונים וההורדות של החשבון הזה יוסרו מהמכשיר הזה. הקבצים בשרת יישארו.
 settings.accountChangeFailed	לא ניתן לשנות את החשבונות שלכם כרגע. נסו שוב.
+settings.signOutFailed	לא ניתן להתנתק כרגע. נסו שוב.
+settings.switchFailed	לא ניתן להחליף חשבון כרגע. נסו שוב.
 settings.accountActiveLabel	%1$@, %2$@, חשבון פעיל
 settings.badgeActive	פעיל
 settings.dateFormatNavigationTitle	פורמט תאריך
@@ -688,13 +691,13 @@ language.systemDefault	ברירת מחדל של המערכת
 language.systemDefaultSubtitle	לפי שפת המכשיר
 serverDetails.changeLogo	שינוי סמל
 serverDetails.takePhoto	צילום תמונה
-serverDetails.chooseFromGallery	העלאה מהגלריה
+serverDetails.chooseFromGallery	בחירה מ‏„תמונות”
 serverDetails.nameLabel	שם השרת
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	שם השרת לא יכול להיות ריק.
 serverDetails.urlLabel	כתובת השרת
-serverDetails.urlFootnote	הכתובת שבה מותקן מופע ה-NextExplorer שלכם. כדי לשנות אותה, התנתקו והוסיפו את השרת מחדש.
-serverDetails.updateButton	עדכון השרת
+serverDetails.urlFootnote	כדי להשתמש בכתובת אחרת, הוסיפו אותה כחשבון חדש.
+serverDetails.updateButton	שמירת שינויים
 serverDetails.logoErrorTooLarge	התמונה הזו גדולה מדי. בחרו תמונה קטנה מ-2 MB.
 serverDetails.cameraDeniedTitle	הגישה למצלמה כבויה
 serverDetails.cameraDeniedMessage	הפעילו גישה למצלמה בהגדרות כדי לצלם תמונה.
@@ -720,7 +723,7 @@ fileInfo.rowCamera	מצלמה
 fileInfo.rowLens	עדשה
 fileInfo.rowDateTaken	תאריך צילום
 fileInfo.rowDuration	משך
-fileInfo.partialScan	נספרה סריקה חלקית: התיקייה הזו גדולה מאוד.
+fileInfo.partialScan	תיקייה גדולה מאוד, רק חלק ממנה נספר.
 permissions.title	הרשאות
 permissions.errorAccountName	השתמשו רק באותיות, במספרים וב-„.”, „-” ו-„_”, והתחילו באות, במספר או ב-„_”.
 permissions.titleFor	הרשאות עבור “%@”
@@ -742,7 +745,7 @@ permissions.rightOpen	פתיחה
 permissions.rightRun	הפעלה
 permissions.scopeEveryone	כולם
 archive.emptyFolder	התיקייה הזו ריקה
-archive.emptyArchive	הארכיון הזה ריק.
+archive.emptyArchive	הארכיון הזה ריק
 archive.unreadable	הארכיון הזה ריק או שלא ניתן לקרוא אותו.
 archive.openFailed	לא ניתן היה לפתוח את הקובץ הזה.
 archive.openArchiveFailed	לא ניתן היה לפתוח את הארכיון הזה.
@@ -751,8 +754,7 @@ archive.passwordProtected	הארכיון הזה מוגן בסיסמה.
 archive.tooManyEntries	הארכיון הזה מכיל יותר מדי פריטים לפתיחה.
 archive.entryEncrypted	הקובץ הזה מוצפן ולא ניתן להציג אותו.
 gallery.loadFailed	לא ניתן היה לטעון את התמונה הזו.
-gallery.passwordProtected	המסמך הזה מוגן בסיסמה.
-gallery.passwordPlaceholder	סיסמה
+gallery.passwordProtected	המסמך הזה מוגן בסיסמה
 gallery.passwordInvalid	סיסמה שגויה.
 gallery.loadFailedTitle	לא ניתן לטעון את %@
 gallery.decodeFailed	ייתכן שהקובץ פגום או בפורמט שה‑Mac הזה לא יכול לקרוא.
@@ -781,8 +783,8 @@ userManagement.createEmailPlaceholder	name@example.com
 userManagement.createUsernameField	שם משתמש (אופציונלי)
 userManagement.createUsernamePlaceholder	נגזר מהאימייל
 userManagement.createPasswordPlaceholder	לפחות %lld תווים
-userManagement.createGrantAdminToggle	הענקת גישת מנהל
-userManagement.createGrantAdminSubtitle	שליטה מלאה בקבצים, בשיתופים ובמשתמשים.
+userManagement.createGrantAdminToggle	הפיכה למנהל מערכת
+userManagement.createGrantAdminSubtitle	שליטה מלאה בקבצים, בשיתופים ובמשתמשים. לא ניתן לבטל הרשאות של מנהלי מערכת מהיישום.
 userManagement.createSubmit	יצירת משתמש
 userManagement.setPasswordNavigationTitle	סיסמה
 userManagement.setPasswordNewField	סיסמה חדשה
@@ -790,9 +792,9 @@ userManagement.setPasswordPlaceholder	לפחות %lld תווים
 userManagement.setPasswordResetTitle	איפוס סיסמה
 userManagement.setPasswordSetTitle	הגדרת סיסמה
 userManagement.setPasswordResetIntro	הגדירו סיסמה מקומית חדשה עבור %@. הסיסמה הנוכחית שלו מפסיקה לעבוד.
-userManagement.setPasswordSetIntro	תנו ל-%@ סיסמה מקומית כדי שיוכל להתחבר בלי SSO.
+userManagement.setPasswordSetIntro	הגדירו ל־%@ סיסמה מקומית, כדי לאפשר התחברות ללא כניסה יחידה.
 userManagement.toastProfileUpdated	הפרופיל עודכן
-userManagement.toastAdminGranted	גישת המנהל הוענקה
+userManagement.toastAdminGranted	כעת בתפקיד מנהל מערכת
 userManagement.toastUserRemoved	המשתמש הוסר
 userManagement.toastUnlocked	נעילת החשבון שוחררה
 userManagement.toastTwoFactorReset	האימות הדו־שלבי אופס
@@ -823,58 +825,65 @@ userDetail.profileSave	שמירת שינויים
 userDetail.roleAdmin	מנהל מערכת
 userDetail.roleAdminSubtitle	שליטה מלאה בקבצים, בשיתופים ובמשתמשים.
 userDetail.roleAdminLocked	לא ניתן להסיר הרשאת מנהל מתוך האפליקציה.
-userDetail.roleGrantAdmin	הענקת הרשאת מנהל
+userDetail.roleMember	חבר
+userDetail.roleMemberSubtitle	יכול להשתמש בקבצים שיש לו גישה אליהם.
+userDetail.roleGrantAdmin	הפיכה למנהל מערכת
 userDetail.passwordHasLocal	המשתמש הזה מתחבר באמצעות אימייל וסיסמה.
-userDetail.passwordSSOOnly	למשתמש הזה אין סיסמה מקומית והוא מתחבר באמצעות SSO בלבד.
+userDetail.passwordSSOOnly	למשתמש הזה אין סיסמה מקומית, וההתחברות היא בכניסה יחידה בלבד.
 userDetail.passwordReset	איפוס סיסמה
 userDetail.passwordSet	הגדרת סיסמה
-userDetail.ssoNone	אין ספקי SSO מקושרים.
+userDetail.ssoNone	אין ספקי כניסה יחידה מקושרים.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	מקושר
 userDetail.dangerZoneTitle	אזור מסוכן
 userDetail.dangerZoneSubtitle	הסרת משתמש מבטלת את הגישה שלו מיד. קבצים שבבעלותו בשרת אינם נמחקים.
 userDetail.dangerZoneRemoveUser	הסרת משתמש
-userDetail.volumesNone	לא הוקצו כרכים.
-userDetail.volumesNoneSubtitle	המשתמש הזה רואה רק את המרחב המשותף שמוגדר כברירת מחדל.
+userDetail.volumesNone	לא הוקצו כרכים
+userDetail.volumesNoneSubtitle	ללא כרך, המשתמש הזה רואה רק את התיקיות המשותפות של השרת.
 userDetail.volumesAssign	הקצאת כרך
 userDetail.volumeErrorLabelTaken	למשתמש הזה כבר יש כרך בשם הזה.
 userDetail.volumeErrorPathTaken	התיקייה הזו כבר מוקצית למשתמש הזה.
 userDetail.volumeErrorReservedLabel	השרת שומר את „%@” לעצמו. בחרו שם אחר.
-userDetail.volumesFootnote	כרכים מעניקים למשתמש גישה לספרייה מחוץ למרחב המשותף שמוגדר כברירת מחדל. הסרת כרך לעולם אינה מוחקת קבצים.
+userDetail.volumesFootnote	כרכים נותנים למשתמש גישה לתיקייה מחוץ לשטח המשותף הרגיל. הסרת כרך אף פעם לא מוחקת קבצים.
 userDetail.volumeEditAccessibility	עריכת %@
 userDetail.volumeRemoveAccessibility	הסרת %@
 userDetail.removeVolumeTitle	להסיר את הכרך?
-userDetail.removeVolumeMessage	%@ אינו מוקצה עוד למשתמש הזה. הספרייה עצמה לא נפגעת.
+userDetail.removeVolumeMessage	הכרך %@ לא יהיה משויך עוד למשתמש הזה. התיקייה עצמה לא משתנה.
 userDetail.removeUserTitle	להסיר את המשתמש?
 userDetail.removeUserMessage	%@ מאבד גישה מיד. הקבצים שלו בשרת אינם נמחקים.
 userDetail.sectionAccountRecovery	שחזור חשבון
 userDetail.lockTitle	נעילת כניסה
 userDetail.lockedUntil	נעול עקב יותר מדי ניסיונות כניסה כושלים עד %@.
 userDetail.lockRelease	שחרור נעילה
-userDetail.twoFactorTitle	אימות דו־שלבי
+userDetail.twoFactorTitle	אימות דו-שלבי
 userDetail.twoFactorOn	פעיל. אפסו אותו אם אבדו למשתמש המכשיר וקודי השחזור.
-userDetail.twoFactorReset	איפוס
+userDetail.twoFactorReset	איפוס אימות דו־שלבי
 userDetail.passkeysTitle	מפתחות גישה
-userDetail.passkeysSubtitle	הסרת כל מפתחות הגישה. הכניסה תתבצע עם הסיסמה, ולאחריה אפשר להוסיף מפתח גישה חדש.
-userDetail.passkeysRemove	הסרת הכול
+userDetail.passkeysSubtitle	מסיר את כל מפתחות הגישה. המשתמש יוכל להוסיף מפתח חדש אחרי התחברות בדרך אחרת.
+userDetail.passkeysRemove	הסרת מפתחות הגישה
 userDetail.resetTwoFactorTitle	לאפס את האימות הדו־שלבי?
 userDetail.resetTwoFactorMessage	%@ יוכל להיכנס ללא שלב שני עד להגדרה מחדש.
 userDetail.resetPasskeysTitle	להסיר את מפתחות הגישה?
-userDetail.resetPasskeysMessage	כל מפתחות הגישה של %@ יוסרו. הכניסה תתבצע עם הסיסמה.
-userDetail.grantAdminTitle	להעניק הרשאת מנהל?
+userDetail.resetPasskeysMessage	כל מפתחות הגישה של %@ יוסרו. ההתחברות תהיה בסיסמה או בכניסה יחידה.
+userDetail.grantAdminTitle	להפוך למנהל מערכת?
 userDetail.grantAdminMessage	%@ הופך למנהל מערכת עם שליטה מלאה בקבצים, בשיתופים ובמשתמשים. לא ניתן להסיר הרשאת מנהל מתוך האפליקציה.
 userDetail.volumeSheetLabelField	תווית
 userDetail.volumeSheetLabelPlaceholder	תווית הכרך
 userDetail.volumeSheetAccessMode	מצב גישה
-userDetail.volumeSheetDirectory	ספרייה
+userDetail.volumeSheetDirectory	תיקייה
 userDetail.volumeSheetSaveEdit	שמירת הכרך
 userDetail.volumeSheetSaveNew	הקצאת כרך
 userDetail.volumeSheetTitleEdit	עריכת כרך
 userDetail.volumeSheetTitleNew	הקצאת כרך
-userDetail.directoryPickerGoUp	מעבר לספרייה אחת למעלה
-userDetail.directoryPickerUseThis	שימוש בספרייה הזו
+userDetail.directoryPickerGoUp	תיקייה אחת למעלה
+userDetail.directoryPickerUseThis	שימוש בתיקייה הזאת
 userDetail.directoryPickerOpen	פתיחת %@
-userDetail.directoryPickerFailed	לא ניתן היה להציג את רשימת הספריות.
+userDetail.directoryPickerFailed	לא ניתן היה לטעון את התיקיות.
+userDetail.volumeEditFolderHint	כדי להשתמש בתיקייה אחרת, הסירו את הכרך הזה ושייכו כרך חדש.
+userDetail.failedGrantAdmin	לא ניתן היה להפוך את %@ למנהל מערכת
+userDetail.failedRemoveUser	לא ניתן היה להסיר את %@
+userDetail.failedRecovery	לא ניתן היה לעדכן את שחזור החשבון
+userDetail.failedVolume	לא ניתן היה להסיר את הכרך
 previewToolbar.close	סגירה
 previewToolbar.createShareLink	יצירת קישור שיתוף
 previewToolbar.download	הורדה
@@ -901,18 +910,17 @@ login.serverInfoAdminTitle	מישהו הגדיר אותו בשבילי
 login.serverInfoAdminBody	בקשו את כתובת האתר של השרת ואת פרטי החשבון שלכם, והזינו אותם כאן.
 login.serverInfoBack	חזרה לכניסה
 login.testConnection	בדיקת חיבור
-login.identifierField	אימייל או שם משתמש
+login.identifierField	שם או דוא״ל
 login.passwordField	סיסמה
 login.showPassword	הצגת סיסמה
 login.hidePassword	הסתרת סיסמה
 login.submit	התחברות
-login.plaintextWarning	החיבור הזה אינו מוצפן. הסיסמה והסשן שלכם נשלחים כטקסט גלוי ברשת המקומית.
+login.plaintextWarning	החיבור הזה אינו מוצפן. אחרים עלולים לקרוא את הסיסמה שלכם.
 error.sessionExpired	תוקף הסשן שלכם פג. התחברו שוב.
-error.accountsSignedOut	בוצעה התנתקות מ־%@.
-error.accountsSignedOutHint	יש להתחבר שוב דרך הוספת חשבון.
+error.accountsSignedOut	בוצעה התנתקות מ־%@
 error.rateLimited	יותר מדי בקשות. נסו שוב בעוד רגע.
 error.network	לא ניתן להגיע לשרת.
-error.offline	לא ניתן להגיע לשרת. בדקו את החיבור ונסו שוב.
+error.offline	לא ניתן היה להגיע לשרת. בדקו את החיבור ונסו שוב.
 error.decoding	השרת השיב באופן בלתי צפוי.
 error.server	שגיאת שרת (%lld).
 error.forbidden	אין לכם הרשאה לבצע זאת.
@@ -932,11 +940,18 @@ changePassword.addIntro	החשבון הזה מתחבר באמצעות כניסה
 changePassword.addSubmitButton	הוספת סיסמה
 changePassword.errorMinLength	השתמשו בלפחות %lld תווים.
 changePassword.errorMismatch	הסיסמאות אינן תואמות.
+changePassword.wrongCurrent	הסיסמה הנוכחית שגויה.
 twoFactor.navigationTitle	אימות דו-שלבי
 twoFactor.offTitle	האימות הדו-שלבי כבוי
 twoFactor.offIntro	הוסיפו שלב שני להתחברות. אחרי הסיסמה תזינו קוד מאפליקציית אימות.
 twoFactor.turnOnButton	הפעלה
 twoFactor.enrollIntro	סרקו את קוד ה-QR הזה באפליקציית האימות שלכם, או הקלידו את המפתח ידנית. לאחר מכן הזינו את הקוד בן 6 הספרות שהאפליקציה מציגה.
+twoFactor.stepAddKey	הוסיפו את המפתח לאפליקציה
+twoFactor.openAppButton	פתיחה באפליקציית האימות
+twoFactor.showQRCode	הצגת קוד QR
+twoFactor.hideQRCode	הסתרת קוד QR
+twoFactor.qrHint	סרקו אותו באפליקציה במכשיר אחר
+twoFactor.stepEnterCode	הזינו את הקוד שמופיע בה
 twoFactor.qrAccessibilityLabel	קוד QR לאפליקציית האימות שלכם
 twoFactor.keyLabel	מפתח הגדרה
 twoFactor.copyKeyAccessibilityLabel	העתקת מפתח ההגדרה
@@ -954,8 +969,16 @@ twoFactor.turnOffButton	כיבוי
 twoFactor.passwordNewCodesIntro	הזינו את הסיסמה כדי להחליף את קודי השחזור. הישנים מפסיקים לעבוד.
 twoFactor.passwordTurnOffIntro	הזינו את הסיסמה כדי לכבות את האימות הדו-שלבי.
 twoFactor.passwordField	סיסמה
-twoFactor.passwordConfirmButton	אישור
+twoFactor.passwordConfirmButton	קבלת קודים חדשים
 twoFactor.manageButton	ניהול
+twoFactor.lowCodes#one	נותר רק קוד שחזור %lld
+twoFactor.lowCodes#two	נותרו רק %lld קודי שחזור
+twoFactor.lowCodes#other	נותרו רק %lld קודי שחזור
+twoFactor.leaveCodesTitle	לצאת בלי לשמור את הקודים?
+twoFactor.leaveCodesMessage	הם לא יוצגו שוב. בלעדיהם לא תוכלו להתחבר אם תאבדו את יישום האימות.
+twoFactor.leaveCodesConfirm	יציאה
+twoFactor.addStepTitle	הוספת שלב שני
+twoFactor.lowCodesHint	קבלו קודים חדשים לפני שהם נגמרים.
 apiTokens.navigationTitle	אסימוני API
 apiTokens.intro	אסימוני API מאפשרים לסקריפטים ולכלים אחרים להשתמש בחשבון שלכם בלי הסיסמה. אסימון עושה רק את מה שהגישה שלו מתירה, ואפשר לבטל אותו בכל עת.
 apiTokens.emptyTitle	אין אסימוני API
@@ -978,6 +1001,7 @@ apiTokens.menuAccessibilityLabel	פעולות עבור %@
 apiTokens.formTitle	אסימון API חדש
 apiTokens.fieldName	שם
 apiTokens.namePlaceholder	לדוגמה, סקריפט גיבוי
+apiTokens.nameTooLong	אפשר להשתמש ב־%lld תווים לכל היותר.
 apiTokens.fieldAccess	גישה
 apiTokens.fieldExpiry	תפוגה
 apiTokens.fieldLastUsed	שימוש אחרון
@@ -986,6 +1010,7 @@ apiTokens.fieldStatus	מצב
 apiTokens.expiry30	בעוד 30 יום
 apiTokens.expiry90	בעוד 90 יום
 apiTokens.expiryYear	בעוד שנה
+apiTokens.lengthYear	שנה אחת
 apiTokens.expiryNever	לעולם לא
 apiTokens.fieldPassword	הסיסמה שלכם
 apiTokens.passwordHint	הזינו את הסיסמה כדי ליצור אסימון.
@@ -1005,16 +1030,16 @@ login.portHint	הוסיפו פורט (למשל ‎:3000‎). רוב שרתי ה-
 login.errorInvalidServer	הזינו כתובת שרת תקינה.
 login.errorInvalidCredentials	שם המשתמש או הסיסמה שגויים.
 login.errorSessionExpired	תוקף הסשן שלכם פג. אנא התחברו שוב.
-login.errorIncomplete	ההתחברות לא הושלמה. אנא נסו שוב.
+login.errorIncomplete	ההתחברות לא הושלמה. נסו שוב.
 login.errorUnreachable	לא ניתן היה להגיע לשרת הזה. בדקו את הכתובת ונסו שוב.
-login.errorUnexpectedResponse	תגובה בלתי צפויה מהשרת.
+login.errorUnexpectedResponse	זה אינו שרת NextExplorer. בדקו את הכתובת.
 login.errorKeychain	לא ניתן היה לשמור את הסשן שלכם במכשיר הזה.
 login.errorRateLimited	יותר מדי ניסיונות. אנא המתינו כמה דקות ונסו שוב.
 login.ssoButton	התחברות באמצעות SSO
 login.ssoOnlyNote	השרת הזה משתמש בכניסה יחידה. ההתחברות מתבצעת עם חשבון הארגון שלך בחלון מאובטח.
 login.orDivider	או
 login.errorSso	הכניסה היחידה לא הושלמה. אנא נסו שוב.
-login.errorNoAuthMethods	בשרת הזה לא מופעלות שיטות התחברות.
+login.errorNoAuthMethods	בשרת הזה לא מופעלת שיטת התחברות. בקשו ממנהל המערכת להפעיל אחת.
 login.errorClientCertificateRequired	השרת הזה מבקש אישור לקוח.
 login.errorClientCertificateRejected	השרת דחה את אישור הלקוח הזה.
 login.codeIntroAuthenticator	החשבון הזה מבקש שלב שני. הזינו את הקוד בן 6 הספרות מאפליקציית האימות שלכם.
@@ -1023,12 +1048,12 @@ login.codeUseRecovery	שימוש בקוד שחזור במקום זאת
 login.codeUseAuthenticator	שימוש בקוד אפליקציית האימות במקום זאת
 login.codeField	קוד
 login.codeSubmit	אימות
-login.errorInvalidCode	הקוד הזה אינו נכון.
+login.errorInvalidCode	הקוד אינו נכון. המתינו לקוד חדש.
 login.errorSecondFactorExpired	תוקף ההתחברות הזו פג. הזינו שוב את הסיסמה.
 login.diagnosticsButton	שיתוף יומן התחברות
 login.diagnosticsTitle	יומן התחברות
-login.diagnosticsIntro	היומן הזה מראה מה השרת השיב בכל שלב, כדי לעזור למצוא מדוע ההתחברות נכשלת. הוא לעולם אינו כולל את הסיסמה שלכם, את הכתובת שהקלדתם או את שם המשתמש שלכם. שלחו אותו למפתח.
-browse.nameErrorReserved	השם הזה אינו מותר.
+login.diagnosticsIntro	היומן הזה מראה מה השרת השיב בכל שלב, כדי לעזור לגלות למה ההתחברות נכשלת. הוא אף פעם לא מכיל את הסיסמה, את הכתובת שהקלדתם או את שם המשתמש שלכם. שלחו אותו למנהל המערכת של השרת או למפתח.
+browse.nameErrorReserved	השרת משתמש בשם הזה. בחרו שם אחר.
 browse.nameErrorSeparators	שם לא יכול להכיל / או \.
 browse.searchMatchLineLabel	שורה %lld
 browse.searchTooShort	הקלידו לפחות %lld תווים כדי לחפש בתיקיות משנה.
@@ -1038,8 +1063,11 @@ browse.searchShowMore	הצגת עוד
 browse.searchMatchedByName	שם
 browse.searchMatchedByContent	תוכן
 browse.searchMatchedByBoth	שם ותוכן
-browse.searchFoundInLine	נמצא בשורה %1$lld: „%2$@”
+browse.searchInFolder	בתיקייה %@
+browse.searchLineSnippet	שורה %1$lld: „%2$@”
 createShare.errorPasswordRequired	הזינו סיסמה או כבו את ההגנה בסיסמה.
+createShare.accessCustom	מותאם אישית
+createShare.fieldDate	תאריך
 login.errorServer	השרת נתקל בבעיה (שגיאה %lld). אנא נסו שוב מאוחר יותר.
 filter.all	כל הסוגים
 filter.folders	תיקיות
@@ -1114,6 +1142,7 @@ common.more	עוד
 openWith.print	הדפסה
 select.slideTipTitle	החלקה לבחירה
 select.slideTipMessage	החליקו אצבע לרוחב על פריטים כדי לבחור כמה בבת אחת.
+select.selectItems	בחירת פריטים
 settings.rowAppearance	מראה
 appearance.system	מערכת
 appearance.light	בהיר
@@ -1168,6 +1197,9 @@ uploads.emptyHint	קבצים שתעלו יופיעו כאן עם התקדמות 
 uploads.notifyBody#other	%lld קבצים הועלו
 uploads.summary	הועלו %1$lld מתוך %2$lld
 uploads.uploadMore	העלה קבצים נוספים
+uploads.reviewReady	%1$lld מתוך %2$lld מוכנים
+uploads.uploadedTo	הועלה אל %@
+uploads.reviewNothing	אין מה להעלות
 downloadQueue.notifyDone	ההורדות הסתיימו
 fileInfo.rowSoftware	תוכנה
 fileInfo.sectionVersions	גרסאות
@@ -1186,7 +1218,6 @@ fileInfo.versionActions	פעולות גרסה
 fileInfo.versionViewText	הצגת טקסט
 fileInfo.versionTextTruncated	מוצג החלק הראשון של הגרסה הזו.
 fileInfo.versionReplaced	%@ הוחלף.
-fileInfo.versionDownload	הורדה
 fileInfo.versionSaveCopy	שמירה כעותק
 fileInfo.versionRename	שינוי שם
 fileInfo.renameTitle	שינוי שם הגרסה
@@ -1194,7 +1225,6 @@ fileInfo.renamePlaceholder	שם הגרסה
 fileInfo.versionPin	שמירת הגרסה הזו
 fileInfo.versionUnpin	הפסקת שמירת הגרסה הזו
 fileInfo.versionKept	נשמרת
-fileInfo.versionDelete	מחיקה
 fileInfo.versionRestored	גרסה קודמת של %@ שוחזרה.
 fileInfo.versionReplace	החלפת קובץ אחר
 fileInfo.replaceTitle	להחליף את הקובץ הזה?
@@ -1265,12 +1295,11 @@ settings.clientCertificateNone	ללא
 login.clientCertificateAdded	האישור נוסף
 login.usingClientCertificate	משתמש באישור הלקוח %@
 login.changeClientCertificate	שינוי
-login.ssoClientCertificateNote	כניסה יחידה נפתחת ב-Safari, שאינו יכול להשתמש באישור הלקוח של האפליקציה הזו. התחברו עם הסיסמה שלכם, או התקינו את האישור במכשיר הזה כדי להשתמש בכניסה יחידה.
+login.ssoClientCertificateNote	כניסה יחידה פותחת את Safari. כדי להשתמש בה, התקינו את האישור גם בהגדרות המכשיר הזה.
 settings.clientCertificateExpired	פג תוקף
 settings.clientCertificateExpiresSoon	עומד לפוג
 clientCertificate.expiringSoonWarning	תוקף האישור הזה פג ב-%@. בקשו חדש לפני כן.
 shareUpload.title	העלאה ל-NextExplorer
-shareUpload.itemCount	קבצים להעלאה: %lld
 shareUpload.accountLabel	חשבון
 shareUpload.folderLabel	תיקייה
 shareUpload.folderChoose	בחירת תיקייה
@@ -1287,27 +1316,26 @@ shareUpload.notificationDoneBody#one	קובץ %lld הועלה אל “%@”.
 shareUpload.notificationDoneBody#other	%lld קבצים הועלו אל “%@”.
 shareUpload.notificationDoneBody#two	%lld קבצים הועלו אל “%@”.
 shareUpload.notificationAllFailedTitle	ההעלאה נכשלה
-shareUpload.failureUnauthorized#one	קובץ %lld לא הועלה. התחברו שוב ונסו שוב.
-shareUpload.failureUnauthorized#other	%lld קבצים לא הועלו. התחברו שוב ונסו שוב.
-shareUpload.failureUnauthorized#two	%lld קבצים לא הועלו. התחברו שוב ונסו שוב.
+shareUpload.failureUnauthorized#one	קובץ %lld לא הועלה. התחברו ונסו שוב.
+shareUpload.failureUnauthorized#other	%lld קבצים לא הועלו. התחברו ונסו שוב.
+shareUpload.failureUnauthorized#two	%lld קבצים לא הועלו. התחברו ונסו שוב.
 shareUpload.failureForbidden#one	קובץ %lld לא הועלה. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
 shareUpload.failureForbidden#other	%lld קבצים לא הועלו. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
 shareUpload.failureForbidden#two	%lld קבצים לא הועלו. אין לכם הרשאה להוסיף קבצים לתיקייה הזו.
 shareUpload.failureServerFull#one	קובץ %lld לא הועלה. אזל מקום האחסון בשרת.
 shareUpload.failureServerFull#other	%lld קבצים לא הועלו. אזל מקום האחסון בשרת.
 shareUpload.failureServerFull#two	%lld קבצים לא הועלו. אזל מקום האחסון בשרת.
-shareUpload.failureNetwork#one	קובץ %lld לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מחוברים.
-shareUpload.failureNetwork#other	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מחוברים.
-shareUpload.failureNetwork#two	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מחוברים.
+shareUpload.failureNetwork#one	קובץ %lld לא הועלה. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
+shareUpload.failureNetwork#other	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
+shareUpload.failureNetwork#two	%lld קבצים לא הועלו. החיבור נכשל. נסו שוב כשתחזרו להיות מקוונים.
 shareUpload.failureOther#one	לא ניתן היה להעלות קובץ %lld.
 shareUpload.failureOther#other	לא ניתן היה להעלות %lld קבצים.
 shareUpload.failureOther#two	לא ניתן היה להעלות %lld קבצים.
-shareUpload.notificationRetry	ניסיון חוזר
 shareUpload.notificationHiddenPreview	פתחו את NextExplorer כדי לראות איך עברה ההעלאה.
 shareUpload.retryFailedTitle	לא ניתן היה לנסות שוב
 shareUpload.retryFailedBody	פתחו את NextExplorer ושתפו את הקבצים שוב.
 shareUpload.insufficientSpace	אין מספיק מקום פנוי במכשיר הזה כדי להכין את הקבצים להעלאה.
-settings.uploadDefaultsRow	קבצים משותפים
+settings.uploadDefaultsRow	שיתוף אל NextExplorer
 settings.uploadDefaultsFolder	תיקיית ברירת מחדל
 settings.uploadDefaultsFolderNone	לשאול בכל פעם
 settings.uploadDefaultsWithoutAsking	העלאה ללא שאלה
@@ -1323,9 +1351,7 @@ shareUpload.certificateRequired	השרת הזה דורש אישור לקוח. פ
 shareUpload.certificateRejected	השרת דחה את אישור הלקוח שלכם. פתחו את NextExplorer והחליפו אותו בהגדרות, ואז שתפו שוב.
 shareUpload.defaultFolderUnavailable	תיקיית ברירת המחדל שלכם אינה זמינה עוד. בחרו תיקייה אחרת.
 shareUpload.failedItemsHeader	לא ניתן היה להכין את הקבצים האלה:
-shareUpload.readyCount	מוכנים להעלאה: %lld
 shareUpload.uploadReady	העלאת קבצים מוכנים
-shareUpload.retryFailed	ניסיון חוזר לקבצים שנכשלו
 shareUpload.fallbackItemName	קובץ %lld
 shareUpload.causeCannotRead	לא ניתן היה לקרוא אותו.
 shareUpload.causeNotEnoughSpace	אין מספיק מקום פנוי במכשיר הזה.
@@ -1335,17 +1361,17 @@ shareUpload.accountHint	בחרו איזה חשבון מקבל את הקבצים.
 error.timedOut	השרת התעכב יותר מדי בתגובה. ייתכן שהפעולה עדיין תושלם.
 error.changedOnServer	הקובץ הזה שונה בשרת אחרי שפתחתם אותו.
 textPreview.conflictTitle	“%@” השתנה בשרת
-textPreview.conflictMessage	החליפו אותו בגרסה שלכם, או טענו מחדש את הקובץ וזרקו את העריכות שלכם. הגרסה שהוחלפה נשארת בהיסטוריית הגרסאות של הקובץ.
-textPreview.conflictOverwrite	דריסה
-textPreview.conflictReload	טעינה מחדש
+textPreview.conflictMessage	שמרו את הגרסה שלכם, או טענו מחדש את הקובץ ובטלו את העריכות שלכם. הגרסה שהוחלפה נשארת בהיסטוריית הגרסאות.
+textPreview.conflictOverwrite	לשמור את הגרסה שלי
+textPreview.conflictReload	לבטל את השינויים שלי ולטעון מחדש
 offline.waitingForNetwork	יורד כשתחזרו להיות מחוברים
-browse.bulkFavoriteFailed	%1$lld מתוך %2$lld נכשלו
+browse.bulkFavoriteFailed	לא ניתן היה לעדכן %1$lld מתוך %2$lld מועדפים
 shareUpload.livePhotoNote	תמונות Live Photo מועלות יחד עם סרטון התנועה שלהן.
-shareUpload.retrySignInBody	התחברו ל-NextExplorer, ואז הקישו שוב על ‏„ניסיון חוזר”.
+shareUpload.retrySignInBody	התחברו ל־NextExplorer ולאחר מכן הקישו על ״נסה שוב״.
 shareUpload.causeFolder	לא ניתן לשתף תיקיות. שתפו במקום זאת את הקבצים שבתוכן.
 shareUpload.notificationMoreNames	עוד %lld
 versionedFiles.deleteFailed	לא ניתן היה למחוק חלק מהגרסאות. בדקו אותן ונסו שוב.
-serverSettings.featureOffTitle	התכונה הזו אינה מופעלת
+serverSettings.featureOffTitle	התכונה הזאת כבויה
 serverSettings.featureOffKept	מה שתגדירו כאן נשמר ויחול מיד כשהתכונה תופעל.
 serverSettings.featureOffUseSwitch	הפעילו אותה באמצעות המתג שלמעלה.
 serverSettings.featureOffHowTo	כדי להפעיל אותה, הגדירו את %@ והפעילו מחדש את הקונטיינר.
@@ -1353,7 +1379,7 @@ trashSettings.environmentNote	ערכי ברירת המחדל מגיעים מ-TRA
 trashSettings.versionsEnvironmentNote	ערכי ברירת המחדל מגיעים מ-VERSIONS_ENABLED, VERSIONS_KEEP_ALL_HOURS, VERSIONS_HOURLY_DAYS, VERSIONS_DAILY_DAYS, VERSIONS_MAX_PER_FILE ו-VERSIONS_SESSION_CHECKPOINT_MINUTES.
 trashSettings.violation	%1$@: %2$@
 versionedFiles.refresh	רענון
-browse.actionAvailableOffline	זמין במצב לא מקוון
+browse.actionAvailableOffline	הפיכה לזמין במצב לא מקוון
 browse.actionKeepOffline	שמירה במצב לא מקוון
 browse.actionSaveToDevice	שמירה במכשיר
 previewToolbar.saveToDevice	שמירה במכשיר
@@ -1371,9 +1397,12 @@ search.inOtherFolders	בתיקיות אחרות
 search.volumes	כרכים
 search.nothingInThisFolder	שום דבר בתיקייה זו אינו נקרא או מכיל „%@”.
 search.showAllEverywhere	הצגת כל התוצאות בכל מקום
-offline.tabEmpty	עדיין אין דבר זמין ללא חיבור. בחרו ״זמין במצב לא מקוון״ בקובץ או בתיקייה.
-offline.removeItemTitle	להסיר את ״%@״ מהזמינים ללא חיבור?
-offline.removeItemsTitle	להסיר %lld פריטים מהזמינים ללא חיבור?
+search.fromAllFolders	תוצאות מכל התיקיות
+search.onlyFolder	רק %@
+search.typeOneMoreLetter	הקלידו אות אחת נוספת
+offline.tabEmpty	עדיין אין דבר זמין ללא חיבור. בחרו ״הפיכה לזמין במצב לא מקוון״ בקובץ או בתיקייה.
+offline.removeItemTitle	להסיר את ״%@״ מהמכשיר הזה?
+offline.removeItemsTitle	להסיר %lld פריטים מהמכשיר הזה?
 offline.removeItemMessage	פעולה זו מוחקת את הקבצים ששמורים לשימוש לא מקוון במכשיר זה. הקבצים שלכם בשרת לא מושפעים.
 offline.shareNotKept	הקבצים האלה עדיין לא נמצאים במכשיר הזה.
 browse.actionRemoveFromOffline	הסרה מהזמינים ללא חיבור
@@ -1383,7 +1412,13 @@ offline.rowUpdateFailed	העדכון נכשל
 pdfPreview.pageIndicator	%1$lld מתוך %2$lld
 previewToolbar.savePhoto	שמירת תמונה
 previewToolbar.saveVideo	שמירת סרטון
-offline.removeEmptiesFolderMessage	שום דבר נוסף מ״%@״ לא נשאר במכשיר זה, ולכן גם התיקייה תוסר מהזמינים ללא חיבור. הקבצים שלכם בשרת לא מושפעים.
+previewToolbar.shareFailed	לא ניתן היה לשתף את הקובץ הזה
+offline.removeEmptiesFolderMessage	שום דבר אחר מתוך ״%@״ לא נשאר במכשיר הזה, ולכן גם התיקייה מוסרת מהלא מקוון. הקבצים שלכם בשרת לא מושפעים.
+offline.renameOnServerHint	הפעולה משנה את שם הקובץ גם בשרת.
+offline.keepOffline	שמירה במצב לא מקוון
+offline.removeItemsMessage	העותקים במכשיר הזה יימחקו. הקבצים שלכם בשרת לא מושפעים.
+offline.added	נוסף %@
+offline.chooseFiles	בחירת קבצים
 shareUpload.nameLabel	שם הקובץ
 shareUpload.namesLabel	שמות הקבצים
 shareUpload.nameHint	השם שתחתיו הקובץ יועלה. הסיומת נשארת זהה.
@@ -1394,37 +1429,39 @@ trash.title	פח אשפה
 trash.searchPrompt	חיפוש באשפה
 trash.moveToTrash	העברה לפח
 trash.deletePermanently	מחיקה לצמיתות
-trash.deleteMessage#one	הפח שומר פריטים שנמחקו (ימים: %lld) כדי שאפשר יהיה לשחזר אותם.
-trash.deleteMessage#two	הפח שומר פריטים שנמחקו (ימים: %lld) כדי שאפשר יהיה לשחזר אותם.
-trash.deleteMessage#other	הפח שומר פריטים שנמחקו (ימים: %lld) כדי שאפשר יהיה לשחזר אותם.
+trash.deleteMessage#one	הפח שומר פריטים שנמחקו עד יום %lld, כדי שאפשר יהיה לשחזר אותם.
+trash.deleteMessage#two	הפח שומר פריטים שנמחקו עד %lld ימים, כדי שאפשר יהיה לשחזר אותם.
+trash.deleteMessage#other	הפח שומר פריטים שנמחקו עד %lld ימים, כדי שאפשר יהיה לשחזר אותם.
 trash.deleteMessageGeneric	אפשר לשחזר פריטים שנמחקו מהפח.
 trash.deleteSomePermanent#one	פריטים שלא יכולים לעבור לפח וימחקו לצמיתות: %lld.
 trash.deleteSomePermanent#two	פריטים שלא יכולים לעבור לפח וימחקו לצמיתות: %lld.
 trash.deleteSomePermanent#other	פריטים שלא יכולים לעבור לפח וימחקו לצמיתות: %lld.
 trash.reasonDisabled	הפח כבוי.
-trash.reasonOtherDevice	הוא נמצא בדיסק אחר מזה של הפח של הכרך שלו.
+trash.reasonOtherDevice	הפריט נמצא בדיסק אחר מזה של הפח.
 trash.reasonTooLarge	הוא גדול מכל הפח של הכרך שלו.
-trash.reasonZoneRoot	כרך שלם לא יכול לעבור לפח של עצמו.
-trash.reasonZoneUnwritable	אי אפשר לכתוב לפח של הכרך שלו.
-trash.reasonNoZone	הוא לא נמצא במקום שיש בו פח.
-trash.reasonUnknown	השרת לא ציין סיבה.
+trash.reasonZoneRoot	לא ניתן להעביר כרך שלם לפח של עצמו.
+trash.reasonZoneUnwritable	לא ניתן לכתוב לפח של הכרך שלו.
+trash.reasonNoZone	הפריט אינו נמצא במקום שיש בו פח.
+trash.reasonUnknown	השרת לא ציין את הסיבה.
 trash.deleteLinkedShares#one	קישורי שיתוף לתוכן הזה: %lld. הם לא פועלים כל עוד התוכן בפח, ואפשר להחזיר אותם בשחזור.
 trash.deleteLinkedShares#two	קישורי שיתוף לתוכן הזה: %lld. הם לא פועלים כל עוד התוכן בפח, ואפשר להחזיר אותם בשחזור.
 trash.deleteLinkedShares#other	קישורי שיתוף לתוכן הזה: %lld. הם לא פועלים כל עוד התוכן בפח, ואפשר להחזיר אותם בשחזור.
 trash.keptTitle	לא ניתן להעביר לפח
 trash.keptTooLarge	‏„%1$@” בגודל %2$@, יותר מה־%3$@ שהפח של הכרך שלו יכול להכיל.
-trash.keptReason	‏„%1$@”: %2$@
+trash.keptReason	״%1$@״ עדיין נמצא בתיקייה שלו. %2$@
 trash.movedToTrash#one	פריטים שהועברו לפח: %lld
 trash.movedToTrash#two	פריטים שהועברו לפח: %lld
 trash.movedToTrash#other	פריטים שהועברו לפח: %lld
-trash.replaceKept	‏„%@” לא יכול היה לעבור לפח, לכן שום דבר לא הוחלף.
-trash.subtitle#one	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
-trash.subtitle#two	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
-trash.subtitle#other	פריטים נמחקים לצמיתות כעבור ימים מהמחיקה: %lld.
+trash.replaceKept	דבר לא הוחלף, כי לא ניתן היה להעביר את ״%@״ לפח.
+trash.subtitle#one	הפריטים נשארים עד יום %lld אחרי המחיקה, או פחות אם נגמר המקום בפח.
+trash.subtitle#two	הפריטים נשארים עד %lld ימים אחרי המחיקה, או פחות אם נגמר המקום בפח.
+trash.subtitle#other	הפריטים נשארים עד %lld ימים אחרי המחיקה, או פחות אם נגמר המקום בפח.
 trash.emptyState	הפח ריק.
 trash.disabledNotice	הפח כבוי: מחיקה מסירה פריטים לצמיתות. מה שעדיין כאן ניתן לשחזור.
 trash.unavailable	הכרך אינו זמין
 trash.removedToday	יוסר היום
+trash.timeLeft	נותרו %@
+trash.lastDay	היום האחרון
 trash.removedIn#one	יוסר בעוד (ימים): %lld
 trash.removedIn#two	יוסר בעוד (ימים): %lld
 trash.removedIn#other	יוסר בעוד (ימים): %lld
@@ -1434,6 +1471,7 @@ trash.deletedByYou	את/ה
 trash.deletedByShareLink	קישור שיתוף
 trash.deletedByUnknown	לא ידוע
 trash.deletedBy	נמחק על ידי %@
+trash.deletedThroughShareLink	נמחק דרך קישור שיתוף
 trash.restore	שחזור
 trash.restoreTo	שחזור אל
 trash.restoreToTitle	שחזור אל
@@ -1441,26 +1479,26 @@ trash.restoreHere	שחזור לכאן
 trash.restoreFolder	שחזור התיקייה כולה
 trash.openLocation	פתיחת המיקום המקורי
 trash.emptyTrash	ריקון הפח
-trash.forget	שכחה
+trash.confirmDeleteNamed	“%@” יוסר לצמיתות. לא ניתן לבטל פעולה זו.
+trash.confirmDeleteUnavailable	אמצעי האחסון של “%@” אינו זמין. הפריט יוסר מהאשפה, אך הקובץ יישאר באמצעי האחסון ויופיע כאן שוב אם הוא יחזור.
 trash.confirmDeleteTitle	למחוק לצמיתות?
 trash.confirmDeleteMessage#one	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
 trash.confirmDeleteMessage#two	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
 trash.confirmDeleteMessage#other	פריטים יוסרו לצמיתות (מספר: %lld). אי אפשר לבטל את הפעולה.
 trash.confirmEmptyTitle	לרוקן את הפח?
-trash.confirmEmptyMessage	כל מה שבפח יוסר לצמיתות. אי אפשר לבטל את הפעולה.
 trash.restored#one	פריטים ששוחזרו: %lld
 trash.restored#two	פריטים ששוחזרו: %lld
 trash.restored#other	פריטים ששוחזרו: %lld
 trash.renamed	‏„%1$@” שוחזר בשם „%2$@”: השם היה תפוס.
-trash.notRestored#one	פריטים שלא ניתן היה לשחזר: %lld.
-trash.notRestored#two	פריטים שלא ניתן היה לשחזר: %lld.
-trash.notRestored#other	פריטים שלא ניתן היה לשחזר: %lld.
+trash.notRestored#one	פריטים שלא ניתן היה לשחזר: %lld
+trash.notRestored#two	פריטים שלא ניתן היה לשחזר: %lld
+trash.notRestored#other	פריטים שלא ניתן היה לשחזר: %lld
 trash.deletedPermanently#one	פריטים שנמחקו לצמיתות: %lld
 trash.deletedPermanently#two	פריטים שנמחקו לצמיתות: %lld
 trash.deletedPermanently#other	פריטים שנמחקו לצמיתות: %lld
-trash.notDeleted#one	פריטים שלא ניתן היה למחוק: %lld.
-trash.notDeleted#two	פריטים שלא ניתן היה למחוק: %lld.
-trash.notDeleted#other	פריטים שלא ניתן היה למחוק: %lld.
+trash.notDeleted#one	פריטים שלא ניתן היה למחוק: %lld
+trash.notDeleted#two	פריטים שלא ניתן היה למחוק: %lld
+trash.notDeleted#other	פריטים שלא ניתן היה למחוק: %lld
 trash.emptied#one	הפח רוקן, פריטים שהוסרו: %lld
 trash.emptied#two	הפח רוקן, פריטים שהוסרו: %lld
 trash.emptied#other	הפח רוקן, פריטים שהוסרו: %lld
@@ -1473,18 +1511,18 @@ trash.failureUnavailable	הכרך שלו אינו זמין.
 trash.failureBusy	הוא כבר בטיפול.
 trash.failureLost	התוכן שלו נעלם.
 trash.failureNotFound	הוא כבר לא בפח.
-trash.failureDestinationForbidden	אי אפשר ליצור פריטים בתיקייה הזו.
-trash.failureInvalidDestination	התיקייה הזו לא יכולה לקבל אותו.
+trash.failureDestinationForbidden	אין לכם אפשרות ליצור פריטים בתיקייה הזאת.
+trash.failureInvalidDestination	התיקייה הזאת לא יכולה לקבל אותו.
 trash.failureCancelled	השחזור נעצר לפני שהגיע אליו.
 trash.failureUnknown	לא ניתן היה לטפל בו.
-trash.sharesBadge	משותף
-trash.sharesChooseTitle	מה לעשות בקישורי השיתוף?
+trash.sharesBadge	היו לו קישורי שיתוף
+trash.sharesChooseTitle	לשחזר גם את קישורי השיתוף?
 trash.sharesChooseMessage#one	קישורי שיתוף ששייכים למה שמשוחזר: %lld. הם לא פועלים מאז המחיקה.
 trash.sharesChooseMessage#two	קישורי שיתוף ששייכים למה שמשוחזר: %lld. הם לא פועלים מאז המחיקה.
 trash.sharesChooseMessage#other	קישורי שיתוף ששייכים למה שמשוחזר: %lld. הם לא פועלים מאז המחיקה.
 trash.sharesChooseElsewhere	אם יוחזרו, הם יצביעו למיקום החדש.
-trash.sharesKeep	שחזור קישורי השיתוף
-trash.sharesDrop	מחיקת קישורי השיתוף
+trash.sharesKeep	שחזור עם הקישורים
+trash.sharesDrop	מחיקת הקישורים
 trash.sharesRestored#one	קישורי שיתוף שהוחזרו: %lld
 trash.sharesRestored#two	קישורי שיתוף שהוחזרו: %lld
 trash.sharesRestored#other	קישורי שיתוף שהוחזרו: %lld
@@ -1499,6 +1537,32 @@ trash.columnOriginalLocation	מיקום מקורי
 trash.columnDeletedBy	נמחק על ידי
 trash.columnDeletedOn	תאריך מחיקה
 trash.columnRemoved	הסרה
+trash.stayedUnavailable#one	פריט %lld נשאר: הכרך שלו אינו זמין.
+trash.stayedUnavailable#two	%lld פריטים נשארו: הכרך שלהם אינו זמין.
+trash.stayedUnavailable#other	%lld פריטים נשארו: הכרך שלהם אינו זמין.
+trash.confirmDeleteSomeUnavailable#one	%lld מהם נמצא בכרך שאינו זמין, ולכן הקובץ שלו נשאר שם.
+trash.confirmDeleteSomeUnavailable#two	%lld מהם נמצאים בכרך שאינו זמין, ולכן הקבצים שלהם נשארים שם.
+trash.confirmDeleteSomeUnavailable#other	%lld מהם נמצאים בכרך שאינו זמין, ולכן הקבצים שלהם נשארים שם.
+trash.moveManyTitle#one	להעביר פריט %lld לפח?
+trash.moveManyTitle#two	להעביר %lld פריטים לפח?
+trash.moveManyTitle#other	להעביר %lld פריטים לפח?
+trash.confirmEmptyCount#one	פריט %lld יימחק לצמיתות.
+trash.confirmEmptyCount#two	%lld פריטים יימחקו לצמיתות.
+trash.confirmEmptyCount#other	%lld פריטים יימחקו לצמיתות.
+trash.moveOneTitle	להעביר את ״%@״ לפח?
+trash.keptPermanentWarning	לא ניתן לבטל מחיקה לצמיתות.
+trash.openFailedNamed	לא ניתן היה לפתוח את ״%@״
+trash.notDeletedNamed	לא ניתן היה למחוק את ״%@״
+trash.notRestoredNamed	לא ניתן היה לשחזר את ״%@״
+trash.emptyFile	הקובץ הזה ריק
+trash.inTrash	בפח
+trash.inTrashFor	בפח, נותרו %@
+trash.staysFor	נשמר למשך
+trash.restoreToFolder	שחזור לתיקייה
+trash.unavailableNote	הכרך שלו אינו זמין, ולכן לא ניתן לשחזר אותו כעת.
+trash.offTitle	הפח כבוי
+trash.offBody	פריטים שנמחקים מוסרים מיד.
+trash.deletedOnDate	נמחק %@
 shareUpload.deferredBody#one	פתחו את NextExplorer כדי להעלות קובץ גדול %lld.
 shareUpload.deferredBody#other	פתחו את NextExplorer כדי להעלות %lld קבצים גדולים.
 shareUpload.deferredBody#two	פתחו את NextExplorer כדי להעלות %lld קבצים גדולים.
@@ -1526,11 +1590,17 @@ apiTokens.badgeActive	פעיל
 common.decrease	הקטנה
 common.increase	הגדלה
 common.moreInfo	מידע נוסף
-common.retryFailed	נסה שוב את שנכשלו
+common.retryFailed	ניסיון חוזר לקבצים שנכשלו
 common.filters	מסננים
 common.clearFinished	נקה שהסתיימו
 versionedFiles.pathHeader	נתיב
 versionedFiles.versionsHeader	גרסאות
+versionedFiles.versionCount#one	גרסה %lld
+versionedFiles.versionCount#two	%lld גרסאות
+versionedFiles.versionCount#other	%lld גרסאות
+versionedFiles.confirmDeleteCount#one	למחוק גרסה %lld?
+versionedFiles.confirmDeleteCount#two	למחוק %lld גרסאות?
+versionedFiles.confirmDeleteCount#other	למחוק %lld גרסאות?
 fileInfo.sectionSelected	נבחרו
 fileInfo.selectionFootnote	שיתוף, גרסאות והרשאות מוצגים כשנבחר פריט אחד.
 fileInfo.moreSelected	עוד %lld
@@ -1553,12 +1623,13 @@ lock.signIn	התחברות
 lock.otherAccount	זה חשבון אחר. התחבר בתור %@ כדי לבטל את הנעילה, או התנתק.
 lock.status	נעול
 lock.selectOrAddAccount	בחירה או הוספה של חשבון
+lock.errorUnreachable	לא ניתן היה להגיע אל %@. בדקו את החיבור ונסו שוב.
 lockedSettings.note	%@ נעול. הגדרות החשבון והשרת יחזרו אחרי שתתחבר שוב.
 lockedSettings.showLockScreen	הצג מסך נעילה
 lockedSettings.accountFooter	החשבון הזה נעול וההפעלה שלו הסתיימה. התחבר שוב ממסך הנעילה כדי לראות את ההגדרות שלו ושל השרת.
-requireSignIn.footer	כשאתה יוצא מהאפליקציה, החשבון ננעל וההפעלה שלו מסתיימת. ביטול הנעילה דורש התחברות מחדש, עם מפתח האבטחה שלך אם ההתחברות מבקשת אותו.
-requireSignIn.sectionLock	נעילה
-requireSignIn.appStart	בהפעלת האפליקציה
+requireSignIn.footer	חשבון נעול דורש התחברות מחדש, עם מפתח האבטחה אם ההתחברות מבקשת אותו.
+requireSignIn.sectionLock	נעילה אחרי יציאה
+requireSignIn.appStart	רק כשהיישום מופעל מחדש
 requireSignIn.immediately	מיד
 requireSignIn.thirtySeconds	אחרי 30 שניות
 requireSignIn.oneMinute	אחרי דקה
@@ -1570,6 +1641,9 @@ shareUpload.deferredTitle	קבצים גדולים ממתינים
 shareUpload.startedDeferred	נשמר עבור NextExplorer. פתחו את האפליקציה כדי להעלות את הקבצים הגדולים.
 shareUpload.failedItemLine	%1$@: %2$@
 shareUpload.accountSummary	%1$@ · %2$@
+shareUpload.readyCount	%1$lld מתוך %2$lld קבצים מוכנים
+shareUpload.unreachable	לא ניתן היה להגיע אל %@. ההעלאה תתחיל כשהשרת ישיב.
+shareUpload.startedTitle	ההעלאה התחילה
 requireSignIn.navigationTitle	דרישת התחברות
 requireSignIn.toggle	דרישת התחברות
 
@@ -1584,7 +1658,7 @@ emptyGuide.sharedTitle	שיתוף בקישור
 emptyGuide.sharedTitleCard	עדיין לא שותף דבר
 emptyGuide.sharedBody	לחצו לחיצה ימנית על קובץ או תיקייה בעיון ובחרו ״%@״.\nהקישור יופיע כאן, עם מי יכול לפתוח אותו ועד מתי.
 emptyGuide.sharedBodyTouch	לחצו לחיצה ארוכה על קובץ או תיקייה בעיון ובחרו ״%@״.\nהקישור יופיע כאן, עם מי יכול לפתוח אותו ועד מתי.
-emptyGuide.sharedBodyCard	קישורים שיוצרים תחת עיון מופיעים כאן, עם מי שיכול לפתוח אותם.
+emptyGuide.sharedBodyCard	געו נגיעה ממושכת בקובץ או בתיקייה ב״עיון״ ובחרו ״יצירת קישור שיתוף״.
 emptyGuide.sharedWithMeTitle	עדיין לא שיתפו איתך דבר
 emptyGuide.offlineTitle	שמירת קבצים ב־Mac הזה
 emptyGuide.offlineTitleDevice	שמירת קבצים במכשיר הזה
@@ -1606,8 +1680,8 @@ emptyGuide.trashTitle	הפח ריק
 emptyGuide.trashRestore	שחזור מחזיר פריט למקומו, או לכל תיקייה שתבחרו.
 emptyGuide.trashShareLinks	קישורי שיתוף מפסיקים לעבוד כל עוד הקובץ כאן.\nשחזור יכול להחזיר אותם.
 emptyGuide.browseDropTitle	שחררו קבצים כאן כדי להעלות
-emptyGuide.browseRootUnassignedTitle	לא הוקצו כרכים.
-emptyGuide.browseRootUnassignedBody	מנהל מקצה לך כרכים.\nקישורים שאחרים משתפים איתך נמצאים במשותפים.
+emptyGuide.browseRootUnassignedTitle	לא הוקצו כרכים
+emptyGuide.browseRootUnassignedBody	מנהל מערכת משייך לכם כרכים.\nקישורים שאחרים משתפים אתכם נמצאים ב״משותפים״.
 emptyGuide.goToShared	מעבר למשותפים
 emptyGuide.browseRootNoVolumesTitle	אין כרכים בשרת
 emptyGuide.browseRootVolumeFolders	כל תיקייה בתיקיית הכרכים של השרת מופיעה כאן ככרך.
@@ -1624,7 +1698,7 @@ emptyGuide.searchNoMatchesTip	בדקו את האיות או חפשו בכל הת
 emptyGuide.searchNoMatchesAnywhereTip	בדקו את האיות או נסו חלק מהשם.
 emptyGuide.searchFailedTitle	החיפוש לא הסתיים
 emptyGuide.clearSearch	ניקוי החיפוש
-emptyGuide.searchFailedBanner	החיפוש בשרת לא הסתיים.
+emptyGuide.searchFailedBanner	החיפוש בשרת לא הסתיים
 settings.sectionFolders	תיקיות
 browse.actionOpenAtLaunch	פתיחה בהפעלה
 browse.actionStopOpeningAtLaunch	הפסקת פתיחה בהפעלה
@@ -1632,8 +1706,8 @@ browse.launchFolderSet	%@ ייפתח בהפעלה
 browse.launchFolderMissing	%@ כבר לא קיים, לכן נפתחה התיקייה הקרובה ביותר מעליו.
 settings.rowOpensAtLaunch	נפתח בהפעלה
 settings.launchFolderTopLevel	רמה עליונה
-settings.launchFolderClear	ניקוי
-settings.launchFolderFooter	לחצו לחיצה ארוכה על תיקייה ובחרו ״פתיחה בהפעלה״, או הקישו על התיקייה למעלה, כדי לשנות. רק עבור %@ בשרת הזה.
+settings.launchFolderClear	הסרת תיקיית ההפעלה
+settings.launchFolderFooter	געו נגיעה ממושכת בתיקייה כלשהי, בחרו ״עוד״ ואז ״פתיחה בהפעלה״, או הקישו על התיקייה שלמעלה. רק עבור %@ בשרת הזה.
 settings.launchFolderFooterMac	לחצו לחיצה ימנית על תיקייה ובחרו ״פתיחה בהפעלה״, או לחצו ״בחירה״, כדי לשנות.
 settings.launchFolderFooterTouch	געו בתיקייה והחזיקו ובחרו ״פתיחה בהפעלה״, או הקישו ״בחירה״, כדי לשנות.
 settings.launchFolderAccount	עבור %@ בשרת הזה
@@ -1644,6 +1718,8 @@ media.skipForward	10 שניות קדימה
 officeEditor.saving	שומר…
 officeEditor.saved	כל השינויים נשמרו
 officeEditor.viewOnly	לצפייה בלבד
+officeEditor.openFailedTitle	לא ניתן היה לפתוח את העורך
+officeEditor.offlineCopy	לא ניתן לערוך במצב לא מקוון. מוצג העותק השמור.
 browse.actionPreview	תצוגה מקדימה
 browse.actionRefreshSize	רענון הגודל
 browse.newFilePlaceholder	notes.txt
@@ -1655,6 +1731,7 @@ browse.searchInspectorTip	בחרו תוצאה כדי לראות היכן היא 
 fileInfo.rowMatched	התאמה
 fileInfo.rowLine	שורה
 fileInfo.quickShowInFolder	הצג בתיקייה
+fileInfo.versionDeleteFailed	לא ניתן היה למחוק את הגרסה ״%@״
 emptyGuide.listFailedTitle	לא ניתן להתחבר לשרת
 emptyGuide.listFailedChecks	יש לבדוק את הדברים הבאים ולנסות שוב:
 emptyGuide.listFailedNetwork	Wi-Fi או רשת אחרת פועלים
@@ -1665,9 +1742,9 @@ emptyGuide.openOffline	פתיחת לא מקוון
 emptyGuide.listFailedOfflineTitle	אין חיבור לאינטרנט
 emptyGuide.listFailedServerBody	ייתכן שהוא עמוס או מופעל מחדש, ולכן ניסיון נוסף בדרך כלל מצליח.
 emptyGuide.listFailedNoAccessTitle	אין לך גישה
-emptyGuide.listFailedNoAccessBody	יש לבקש ממנהל השרת לתת גישה לחשבון שלך.
+emptyGuide.listFailedNoAccessBody	בקשו ממנהל המערכת של השרת לתת גישה לחשבון שלכם.
 emptyGuide.listFailedOtherTitle	לא ניתן לטעון את הרשימה
-emptyGuide.listFailedOtherBody	יש לנסות שוב בעוד רגע. אם זה חוזר, הפרטים למטה יעזרו למנהל השרת.
+emptyGuide.listFailedOtherBody	נסו שוב בעוד רגע. אם זה ממשיך לקרות, הפרטים שלמטה יעזרו למנהל המערכת של השרת.
 emptyGuide.listFailedOtherBodyShort	נסו שוב בעוד רגע.
 emptyGuide.showDetails	הצג פרטים
 emptyGuide.hideDetails	הסתר פרטים
@@ -1679,6 +1756,9 @@ emptyGuide.status500	שגיאת שרת פנימית
 emptyGuide.status502	שער לא תקין
 emptyGuide.status503	השירות אינו זמין
 emptyGuide.status504	תם הזמן הקצוב לשער
+emptyGuide.listFailedOfflineBody	התחברו לאינטרנט, או פתחו את הקבצים הלא מקוונים שלכם.
+emptyGuide.localNetworkBlocked	ייתכן של־NextExplorer אין הרשאה להשתמש ברשת המקומית.
+emptyGuide.favoritesBodyCard	געו נגיעה ממושכת בתיקייה ב״עיון״, בחרו ״עוד״ ואז %@.
 macSettings.addAccountOnHeader	הוספת חשבון בשרת
 macSettings.anotherServer	שרת אחר
 macSettings.anotherServerDetail	יש להזין כתובת שרת
@@ -1686,16 +1766,22 @@ login.errorAccountAlreadyAdded	כבר התחברת בתור %@. עבור לחש�
 common.saveFailed	השמירה נכשלה. נסו שוב.
 common.saveFailedTitle	לא ניתן לשמור
 common.loadFailedTitle	לא ניתן לטעון
-common.unavailableTitle	ההרשאה נדחתה
+common.unavailableTitle	למנהלי מערכת בלבד
 dialog.keepFiles	השאר את הקבצים
 dialog.staySignedIn	הישאר מחובר
-error.serverCertificateNotTrusted	האישור של שרת זה אינו מהימן. התנתק והתחבר שוב כדי לבדוק אותו.
-error.serverCertificateChanged	האישור של שרת זה השתנה מאז שבטחת בו. אם לא ציפית לכך, אל תמשיך.
-login.errorServerCertificateNotTrusted	האישור של שרת זה אינו מהימן.
-login.errorServerCertificateChanged	האישור של שרת זה השתנה מאז שבטחת בו. אם לא ציפית לכך, אל תמשיך.
+error.serverCertificateNotTrusted	האישור של השרת הזה אינו מהימן. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״.
+error.serverCertificateChanged	האישור של השרת הזה השתנה מאז שנתתם בו אמון. אם לא ציפיתם לכך, אל תמשיכו. בדקו אותו בהגדרות NextExplorer, תחת ״שרת״.
+error.accountsSignedOutHint	הסשן שלכם ב־%@ הסתיים
+login.errorServerCertificateNotTrusted	האישור של השרת הזה אינו מהימן.
+login.errorServerCertificateChanged	האישור של השרת הזה השתנה מאז שנתתם בו אמון. אם לא ציפיתם לכך, אל תמשיכו.
 login.trustCertificateTitle	לסמוך על השרת הזה?
-login.trustCertificateMessage	„%1$@” מציג אישור שהמכשיר שלך אינו יכול לאמת. המשך רק אם טביעת האצבע הזו תואמת לשרת שלך:\n\n%2$@
+login.trustCertificateMessage	״%1$@״ מציג אישור שהמכשיר שלכם לא יכול לאמת. המשיכו רק אם טביעת האצבע הזאת תואמת לשרת שלכם:\n\n%2$@
 login.trustCertificateButton	סמוך והמשך
+login.sessionEndedNotice	הסשן שלכם הסתיים, ולכן הקבצים הלא מקוונים במכשיר הזה הוסרו. הקבצים שלכם בשרת בטוחים.
+login.forgotPasswordHint	שכחתם? מנהל המערכת של השרת יכול להגדיר סיסמה חדשה.
+login.lostCodesHint	איבדתם את הקודים? בקשו ממנהל המערכת של השרת לאפס את האימות הדו־שלבי.
+login.recoveryTitle	הזנת קוד שחזור
+login.diagnosticsEmpty	עדיין אין ניסיונות התחברות
 settings.serverNeedsVersion	דורש שרת %@
 settings.serverNeeds	דורש %@
 settings.serverVersionRow	גרסת השרת
@@ -1707,10 +1793,11 @@ settings.serverFeatureArchives	חילוץ
 settings.serverFeatureVersions	גרסאות קבצים
 settings.serverFeatureActivity	יומן פעילות
 settings.serverFeatureFolderSizes	גדלי תיקיות
-settings.serverOlderNote	השרת הזה ישן מכפי שהאפליקציה מצפה.
 excludedPaths.newPath	הוספת נתיב חדש
 common.defaultValue	ברירת מחדל: %@
 common.pair	%1$@, %2$@
+common.expanded	מורחב
+common.collapsed	מכווץ
 settings.otherAccounts#one	%lld חשבון נוסף
 settings.otherAccounts#two	%lld חשבונות נוספים
 settings.appVersion	v. %1$@ (b. %2$@)
@@ -1718,16 +1805,31 @@ settings.otherAccounts#other	%lld חשבונות נוספים
 browse.searchEverywhereTitle	לא כאן?
 browse.searchEverywhereSubtitle	חפש את “%@” בכל התיקיות
 transfers.title	העברות
+transfers.cancelAllQuestion	לבטל את כל מה שלא הסתיים?
+transfers.keepGoing	להמשיך
 transfers.downloads	הורדות
-transfers.retryAllFailed	נסה שוב את כל הכושלות
-textPreview.saveFailedTitle	השמירה נכשלה
+transfers.retryAllFailed	ניסיון חוזר לכל מה שנכשל
 textPreview.saveFailedMessage	השינויים שלך עדיין כאן.
-browse.launchFolderChangeTitle	לשנות את תיקיית הבית?
-browse.launchFolderChangeMessage	תיקיית הבית היא %@. היא תוגדר ל־%@.
-browse.launchFolderChangeConfirm	שנה תיקיית בית
+textPreview.conflictMessageNoVersions	אם תשמרו את הגרסה שלכם, השינויים בשרת יאבדו. לחלופין, בטלו את העריכות שלכם וטענו את הקובץ מהשרת.
+browse.launchFolderChangeTitle	לשנות מה נפתח בהפעלה?
+browse.launchFolderChangeMessage	בהפעלה תיפתח %2$@ במקום %1$@.
+browse.launchFolderChangeConfirm	שינוי תיקייה
 browse.launchFolderChangeKeep	השאר את הישנה
-browse.launchFolderInfoTitle	תיקיית בית
-browse.launchFolderInfoMessage	תיקייה זו נפתחת עם הפעלת האפליקציה. כדי לשנות, בחרו פתח בהפעלה בתפריט עוד של תיקייה אחרת.
+browse.launchFolderInfoTitle	נפתחת בהפעלה
+browse.launchFolderInfoMessage	התיקייה הזאת נפתחת כשמפעילים את היישום. כדי לשנות זאת, בחרו ״פתיחה בהפעלה״ בתפריט ״עוד״ של תיקייה אחרת.
+browse.actionMoveToFolder	העברה לתיקייה
+browse.destinationPickerMoveNamed	העברת ״%@״
+browse.destinationPickerCopyNamed	העתקת ״%@״
+browse.pasteOpenFolder	פתחו תיקייה כדי להדביק
+browse.pasteAlreadyHere	כבר נמצא בתיקייה הזאת
+browse.openFolderAtLaunch	פתיחת התיקייה הזאת בהפעלה
+browse.archivePasswordMessageNamed	הזינו את הסיסמה של ״%@״ כדי לחלץ אותו.
+browse.deleteChecking	נבדק אם אפשר להעביר את זה לפח.
+browse.deleteUnchecked	לא ניתן היה לבדוק את הפח או את קישורי השיתוף. אם יש בשרת הזה פח, מה שתמחקו יעבור לשם. אם לא, לא ניתן לבטל את הפעולה.
+browse.progressMovingNamed	מתבצעת העברה של %@
+browse.progressCopyingNamed	מתבצעת העתקה של %@
+browse.showDownloads	הצגת ההורדות
+browse.openTrash	פתיחת הפח
 settings.toggleShowExtensionWhenRenaming	הצג סיומת בעת שינוי שם
 settings.toggleShowExtensionWhenRenamingInfo	שדות שינוי השם מסתירים את סיומת הקובץ, כמו .pdf, ומחזירים אותה בשמירה, כך ששינוי שם לא ישנה בטעות את סוג הקובץ. הפעילו כדי לראות ולערוך את הסיומת.
 settings.toggleShowExtensionWhenRenamingHint	כשהאפשרות כבויה, שינוי שם לא יכול לשנות בטעות את סוג הקובץ.
@@ -1738,6 +1840,8 @@ settings.sectionPasting	הדבקה
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	להחליף חשבון?
 settings.switchAccountMessage	לעבור אל %1$@ ב-%2$@?
+settings.serverOlderNote	עדכנו את השרת לגרסה %@ ומעלה כדי להשתמש בכל התכונות.
+settings.switchAccount	החלפת חשבון
 serverTools.unavailable	כלי השרת זמינים למנהלים בלבד.
 serverTools.navigationTitle	כלי שרת
 serverTools.subtitle	תוכניות אופציונליות שהשרת משתמש בהן לתמונות ממוזערות, לחיפוש ולארכיונים.
@@ -1749,4 +1853,13 @@ serverTools.missingFormats	לא ניתן לפתוח: %@
 ffmpegSettings.navigationTitle	FFmpeg
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
+serverCertificate.header	חיבור
+serverCertificate.title	אישור השרת
+serverCertificate.check	בדיקה
+serverCertificate.trusted	מהימן
+serverCertificate.unreachable	לא ניתן להתחבר לשרת
+serverCertificate.notSaved	לא ניתן היה לשמור את הבחירה שלכם במכשיר הזה
+serverCertificate.changedTitle	האישור של השרת הזה השתנה
+serverCertificate.changedMessage	״%1$@״ מציג אישור שונה מזה שנתתם בו אמון. ייתכן שמישהו מצותת לחיבור. תנו בו אמון רק אם ידוע לכם שהוא הוחלף וטביעת האצבע הזאת תואמת לשרת שלכם:\n\n%2$@
+serverCertificate.trustNew	מתן אמון באישור החדש
 serverSettings.detailSeparator	 · 

@@ -181,4 +181,28 @@ struct OfflineManageFeatureTests {
         await store.send(.removeButtonTapped(path: TestFolder.elsewhere))
         await store.send(.removeConfirmed)
     }
+
+    @Test
+    func removingASelectionDropsItsRootsAndAnnouncesTheChange() async {
+        let offline = offlineStore()
+        var state = OfflineManageFeature.State()
+        state.usages = .init(uniqueElements: usages())
+        let store = TestStore(initialState: state) {
+            OfflineManageFeature()
+        } withDependencies: {
+            $0.offlineFileStore = offline
+        }
+
+        await store.send(.selectionRemoved(paths: [docs.path])) { $0.usages.remove(id: docs.path) }
+        await store.receive(.delegate(.changed))
+        #expect(offline.pinnedRoots() == [photo])
+    }
+
+    @Test
+    func chooseFilesAsksForThePicker() async {
+        let store = TestStore(initialState: OfflineManageFeature.State()) { OfflineManageFeature() }
+
+        await store.send(.chooseFilesButtonTapped)
+        await store.receive(.delegate(.pickerRequested))
+    }
 }

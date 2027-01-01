@@ -2,11 +2,13 @@
   "images": [
     {
       "filename": "signOut.svg",
-      "idiom": "universal"
+      "idiom": "universal",
+      "language-direction": "left-to-right"
     },
     {
       "filename": "signOut-mac.svg",
-      "idiom": "mac"
+      "idiom": "mac",
+      "language-direction": "left-to-right"
     }
   ],
   "info": {

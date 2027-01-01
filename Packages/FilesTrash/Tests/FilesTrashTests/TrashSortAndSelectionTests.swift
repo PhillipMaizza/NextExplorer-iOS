@@ -58,7 +58,7 @@ struct TrashSortAndSelectionTests {
             id: "p",
             name: "p.txt",
             expiresAt: Constants.earlier,
-            deletedBy: TrashItem.DeletedBy(label: "Ada", isYou: false),
+            deletedBy: TrashItem.DeletedBy(label: TestUser.adaName, isYou: false),
             location: TrashItem.Location(isPersonal: false, name: SampleName.photos, parent: "")
         )
         let offline = TrashItem(

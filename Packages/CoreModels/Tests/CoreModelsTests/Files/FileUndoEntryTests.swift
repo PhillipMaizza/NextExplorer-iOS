@@ -13,26 +13,19 @@ struct FileUndoEntryTests {
         FileUndoEntry(.renamed(item("new\(index).txt"), previousName: "old\(index).txt"))
     }
 
-    @Test("a stack exactly at the limit keeps every entry")
-    func limitIsInclusive() {
+    @Test("a stack keeps every entry up to the limit and drops only the oldest past it", arguments: [
+        (1, 0),
+        (Constants.limit, 0),
+        (Constants.limit + 1, 1),
+    ])
+    func keepsTheNewestEntries(recorded: Int, firstKept: Int) {
         var stack: [FileUndoEntry] = []
-        for index in 0 ..< FileUndoEntry.limit {
+        for index in 0 ..< recorded {
             stack.record(entry(index))
         }
-        #expect(stack.count == Constants.limit)
-        #expect(stack.first == entry(0))
-        #expect(stack.last == entry(19))
-    }
-
-    @Test("one entry past the limit drops only the oldest")
-    func overflowDropsOldest() {
-        var stack: [FileUndoEntry] = []
-        for index in 0 ... FileUndoEntry.limit {
-            stack.record(entry(index))
-        }
-        #expect(stack.count == Constants.limit)
-        #expect(stack.first == entry(1))
-        #expect(stack.last == entry(20))
+        #expect(stack.count == recorded - firstKept)
+        #expect(stack.first == entry(firstKept))
+        #expect(stack.last == entry(recorded - 1))
     }
 
     @Test("a stack already over the limit is trimmed on the next record")

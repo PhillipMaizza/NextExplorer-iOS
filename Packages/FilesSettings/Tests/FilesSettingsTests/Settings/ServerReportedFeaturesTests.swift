@@ -34,12 +34,15 @@ struct ServerReportedFeaturesTests {
                 isSearchIndexEnabled: true,
                 trash: TrashAvailability(isEnabled: true, retentionDays: 30),
                 isVersionsEnabled: true,
-                officeExtensions: ["docx"]
+                officeExtensions: [TestKind.word]
             ),
             [true, true, true, true]
         ),
         (
-            ServerFeatures(trash: TrashAvailability(isEnabled: false, retentionDays: nil), officeExtensions: ["docx"]),
+            ServerFeatures(
+                trash: TrashAvailability(isEnabled: false, retentionDays: nil),
+                officeExtensions: [TestKind.word]
+            ),
             [true, false, false, false]
         ),
     ])

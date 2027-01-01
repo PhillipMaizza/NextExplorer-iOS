@@ -35,12 +35,12 @@ struct SupportSettingsSection: View {
         if filter.anyMatch([L10n.Settings.rowRateApp, L10n.Settings.rowSupport]) {
             Section {
                 if filter.matches(L10n.Settings.rowRateApp) {
-                    row(title: L10n.Settings.rowRateApp, icon: IconKit.star, trailing: nil) {
+                    row(title: L10n.Settings.rowRateApp, icon: IconKit.star, trailing: IconKit.externalLink) {
                         requestReview()
                     }
                 }
                 if filter.matches(L10n.Settings.rowSupport) {
-                    row(title: L10n.Settings.rowSupport, icon: IconKit.help, trailing: nil) {
+                    row(title: L10n.Settings.rowSupport, icon: IconKit.help, trailing: IconKit.externalLink) {
                         openURL(AppLinks.supportMail)
                     }
                 }

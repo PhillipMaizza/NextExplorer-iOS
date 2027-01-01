@@ -7,6 +7,7 @@
     import SwiftUI
 
     private enum Metrics {
+        static let nameLines = 2
         static let pictureSize: CGFloat = 160
     }
 
@@ -44,7 +45,7 @@
                 Text(item.name)
                     .type(.subtitle1)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
+                    .lineLimit(Metrics.nameLines)
                     .truncationMode(.middle)
                     .padding(.top, .space4)
                 Text(item.macPeekFacts)

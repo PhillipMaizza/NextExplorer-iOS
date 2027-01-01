@@ -17,7 +17,7 @@ struct TransferStatusBars: View {
                 onRetry: { store.send(.offline(.resyncButtonTapped), animation: DSMotion.stateFade) },
                 onDismiss: { store.send(.offline(.dismissStatusButtonTapped), animation: DSMotion.stateFade) }
             )
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(.dsSlide(from: .bottom))
         }
     }
 }

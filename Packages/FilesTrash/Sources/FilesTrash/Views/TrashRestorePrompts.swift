@@ -59,6 +59,7 @@ struct TrashRestorePrompts: ViewModifier {
             message: lines.joined(separator: "\n\n"),
             confirmTitle: L10n.Trash.sharesKeep,
             neutralTitle: L10n.Trash.sharesDrop,
+            role: .reversible,
             onConfirm: { store.send(.shareChoiceMade(.restore)) },
             onNeutral: { store.send(.shareChoiceMade(.drop)) },
             onDismiss: { store.send(.shareChoiceDismissed) }
@@ -68,12 +69,18 @@ struct TrashRestorePrompts: ViewModifier {
 
 struct TrashTextSheet: View {
     let state: TrashTextPreview.State
+    var subtitle: String?
+    var onRestore: (() -> Void)?
+    var onDeletePermanently: (() -> Void)?
     let onClose: () -> Void
 
     var body: some View {
         NavigationStack {
             Group {
                 switch state {
+                case let .loaded(_, text) where text.content.isEmpty:
+                    EmptyStateView(icon: IconKit.document, message: L10n.Trash.emptyFile)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case let .loaded(_, text):
                     CodeEditorView(
                         kind: TrashRowText.kind(text.name, isDirectory: false),
@@ -90,6 +97,31 @@ struct TrashTextSheet: View {
             .navigationTitle(state.opened?.name ?? "")
             #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        VStack(spacing: .zero) {
+                            Text(state.opened?.name ?? "")
+                                .type(.body2(.semibold), style: .primaryOnSurface)
+                                .truncationMode(.middle)
+                            if let subtitle {
+                                Text(subtitle).type(.caption(.regular), style: .secondary)
+                            }
+                        }
+                        .lineLimit(1)
+                    }
+                }
+                .safeAreaInset(edge: .bottom, spacing: .zero) {
+                    if let onRestore {
+                        DSSheetFooter {
+                            TrashItemButtons(
+                                onRestore: onRestore,
+                                onRestoreTo: nil,
+                                onDeletePermanently: onDeletePermanently
+                            )
+                        }
+                        .dsBottomBarBackground()
+                    }
+                }
             #endif
                 .toolbar {
                     DismissToolbarItem(L10n.Common.close, action: onClose)

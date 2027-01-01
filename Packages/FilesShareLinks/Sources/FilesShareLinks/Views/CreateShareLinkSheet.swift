@@ -54,7 +54,8 @@ public struct CreateShareLinkSheet: View {
                 }
                 .background(Color.backgroundPrimary)
                 .presentationBackground(Color.backgroundPrimary)
-                .presentationDetents([.fraction(DSSheetHeight.tallFraction)])
+                .presentationDetents([.large])
+                .dsDiscardGuard(isDirty: store.isDirty)
                 .task { store.send(.onAppear) }
             } else {
                 createdSheet
@@ -106,15 +107,15 @@ public struct CreateShareLinkSheet: View {
                         .buttonStyle(.ds(.primary, width: .full))
                 }
             } else {
-                DSButtonPair {
+                VStack(spacing: .space12) {
+                    if let errorMessage = store.errorMessage {
+                        DSNote(errorMessage, kind: .error)
+                    }
                     Button(L10n.CreateShare.submit) {
                         store.send(.createButtonTapped)
                     }
                     .buttonStyle(.ds(.primary, width: .full, isLoading: store.isCreating))
                     .disabled(!store.isCreateEnabled)
-                } other: {
-                    Button(L10n.Common.cancel) { dismiss() }
-                        .buttonStyle(.ds(.ghost, width: .full))
                 }
             }
         }
@@ -140,17 +141,20 @@ public struct CreateShareLinkSheet: View {
                                 : L10n.CreateShare.directFileLink
                         )
                         Spacer()
-                        Picker(
-                            L10n.CreateShare.directLinkMode,
-                            selection: $store.directLinkMode.sending(\.directLinkModeChanged)
-                        ) {
-                            ForEach(DirectLinkMode.allCases) { mode in
-                                Text(mode.title).tag(mode)
+                        if !created.share.isDirectory {
+                            Text(L10n.CreateShare.directLinkMode).type(.body3(.regular), style: .secondary)
+                            Picker(
+                                L10n.CreateShare.directLinkMode,
+                                selection: $store.directLinkMode.sending(\.directLinkModeChanged)
+                            ) {
+                                ForEach(DirectLinkMode.allCases) { mode in
+                                    Text(mode.title).tag(mode)
+                                }
                             }
+                            .labelsHidden()
+                            .pickerStyle(.menu)
+                            .tint(Color.secondaryDS)
                         }
-                        .labelsHidden()
-                        .pickerStyle(.menu)
-                        .tint(Color.secondaryDS)
                     }
                     linkField(value: store.directLinkText, field: .directLink)
                 }

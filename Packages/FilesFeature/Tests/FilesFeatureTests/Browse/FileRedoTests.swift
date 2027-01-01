@@ -13,7 +13,6 @@ import TestUtils
 @MainActor
 struct FileRedoTests {
     private enum Constants {
-        static let archivePath = TestPath.docsArchive
         static let newFolderName = "Untitled Folder"
         static let newFolderTakenName = "Untitled Folder 2"
         static let renamedName = SampleName.beachJPG
@@ -23,7 +22,7 @@ struct FileRedoTests {
     private let answers = AsyncGate(isOpen: true)
     private let movedReport = FileItem(
         name: SampleName.reportPDF,
-        path: Constants.archivePath,
+        path: TestPath.docsArchive,
         dateModified: MockDate.date,
         size: 10,
         kind: TestKind.pdf

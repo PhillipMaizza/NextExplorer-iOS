@@ -31,9 +31,9 @@ struct OfflineTabSortAndSearchTests {
                 url: URL(fileURLWithPath: "/saved/\(name)"), fileName: name, size: 1, modifiedDate: MockDate.date
             )
         }
-        let report = download("report.txt")
+        let report = download(TestFile.reportText)
         var state = OfflineTabFeature.State(serverURL: TestHost.serverURL)
-        state.downloads = IdentifiedArray(uniqueElements: [download("a.txt"), report, download("b.txt")])
+        state.downloads = IdentifiedArray(uniqueElements: [download(TestFile.aText), report, download(TestFile.bText)])
         state.selectedDownloadIDs = Set(state.downloads.map(\.id))
         let store = TestStore(initialState: state) { OfflineTabFeature() }
 
@@ -55,18 +55,21 @@ struct OfflineTabSortAndSearchTests {
         }
         var state = OfflineTabFeature.State(serverURL: TestHost.serverURL)
         state.downloads = IdentifiedArray(uniqueElements: [
-            download("b.txt", size: 30), download("a.txt", size: 20), download("report.txt", size: 10),
+            download(TestFile.bText, size: 30), download(TestFile.aText, size: 20), download(
+                TestFile.reportText,
+                size: 10
+            ),
         ])
 
-        #expect(state.displayedDownloads.map(\.fileName) == ["a.txt", "b.txt", "report.txt"])
+        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.aText, TestFile.bText, TestFile.reportText])
 
         state.sortDirection = .descending
-        #expect(state.displayedDownloads.map(\.fileName) == ["report.txt", "b.txt", "a.txt"])
+        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.reportText, TestFile.bText, TestFile.aText])
 
         state.sortOption = .size
-        #expect(state.displayedDownloads.map(\.fileName) == ["b.txt", "a.txt", "report.txt"])
+        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.bText, TestFile.aText, TestFile.reportText])
 
         state.searchQuery = "rep"
-        #expect(state.displayedDownloads.map(\.fileName) == ["report.txt"])
+        #expect(state.displayedDownloads.map(\.fileName) == [TestFile.reportText])
     }
 }

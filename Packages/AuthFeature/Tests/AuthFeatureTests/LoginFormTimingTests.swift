@@ -58,19 +58,19 @@ struct LoginFormTimingTests {
             highlighting: .identifierAndPassword
         )
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
     }
 
-    @Test("A message on the address page is revealed without red borders on the credential fields")
-    func serverPageErrorHasNoBorders() async {
+    @Test("A refused address turns only the address field red")
+    func refusedAddressMarksTheAddress() async {
         let clock = TestClock()
         let store = Support.makeStore(LoginFormFeature.State(), clock: clock)
 
         await store.send(.testConnectionButtonTapped) {
             $0.connectionPhase = .failure
             $0.errorMessage = L10n.Login.errorInvalidServer
+            $0.invalidFieldsScope = .address
         }
-        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer)
+        await Support.revealError(store, clock: clock, message: L10n.Login.errorInvalidServer, highlighting: .address)
         await clock.advance(by: .seconds(1))
         await store.receive(\.revertToIdle) { $0.connectionPhase = .idle }
     }
@@ -130,7 +130,10 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
-        state.secondFactor = SecondFactorFeature.State(serverURL: URL(string: Support.serverURL), isCodeFocused: true)
+        state.secondFactor = SecondFactorFeature.State(
+            serverURL: URL(string: TestHost.nextExplorerURLString),
+            isCodeFocused: true
+        )
         let store = Support.makeStore(state, clock: clock)
 
         await store.send(.secondFactor(.focusRequested)) { $0.secondFactor.isCodeFocused = false }
@@ -143,7 +146,7 @@ struct LoginFormTimingTests {
         let clock = TestClock()
         var state = Support.credentialsState()
         state.currentPage = .secondFactor
-        state.secondFactor.serverURL = URL(string: Support.serverURL)
+        state.secondFactor.serverURL = URL(string: TestHost.nextExplorerURLString)
         let store = Support.makeStore(state, clock: clock)
 
         await store.send(.secondFactor(.focusRequested))

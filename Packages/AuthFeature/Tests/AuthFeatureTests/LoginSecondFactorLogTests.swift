@@ -36,7 +36,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         await store.receive(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         try await Support.finishSuccessfulSubmit(store, clock: clock, user: user, viaSecondFactor: true)
 
-        #expect(calls.value == [SecondFactorTOTPCall(url: Support.serverURL, code: TestAccount.totpCode)])
+        #expect(calls.value == [SecondFactorTOTPCall(url: TestHost.nextExplorerURLString, code: TestAccount.totpCode)])
     }
 
     struct NoAutoSubmitCase: Sendable {
@@ -152,15 +152,18 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
         let store = Support
             .makeStore(secondFactorState(code: SampleSecret.recoveryCode, mode: .recovery), clock: clock) {
                 $0.authClient
-                    .loginTOTP = { _, _ in throw AuthClientError.network("Could not connect to \(Support.host)") }
+                    .loginTOTP = { _, _ in
+                        throw AuthClientError.network("Could not connect to \(TestHost.nextExplorer)")
+                    }
             }
 
         await store.send(.secondFactor(.codeSubmitButtonTapped)) { $0.secondFactor.phase = .submitting }
         await clock.advance(by: .seconds(0.25))
-        await store.receive(.secondFactor(.delegate(.failed(.network("Could not connect to \(Support.host)"))))) {
-            $0.secondFactor.phase = .failure
-            $0.errorMessage = L10n.Login.errorUnreachable
-        }
+        await store
+            .receive(.secondFactor(.delegate(.failed(.network("Could not connect to \(TestHost.nextExplorer)"))))) {
+                $0.secondFactor.phase = .failure
+                $0.errorMessage = L10n.Login.errorUnreachable
+            }
         await Support.revealError(store, clock: clock, message: L10n.Login.errorUnreachable)
         await Support.expireCodeError(store, clock: clock)
 
@@ -194,7 +197,6 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             highlighting: .identifierAndPassword
         )
         await Support.expireSubmitError(store, clock: clock)
-        await Support.expireFieldHighlight(store, clock: clock)
 
         #expect(store.state.diagnostics.entries == [
             Support.entry("sign in: sending, name username shaped, 6 characters, password set"),
@@ -209,7 +211,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     @Test("a failed connection test is logged as a problem")
     func connectionFailureIsLogged() async {
         let clock = TestClock()
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in throw AuthClientError.server(statusCode: 502) }
         }
 
@@ -233,7 +235,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     @Test("a successful connection test logs what the server offers and is not a problem")
     func connectionSuccessIsLogged() async {
         let clock = TestClock()
-        let store = Support.makeStore(LoginFormFeature.State(host: Support.host), clock: clock) {
+        let store = Support.makeStore(LoginFormFeature.State(host: TestHost.nextExplorer), clock: clock) {
             $0.authClient.fetchStatus = { _ in Support.passwordOnly }
         }
 
@@ -254,11 +256,18 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
     }
 
     @Test("an account already added after the code returns to the credentials page with the error")
-    func accountAlreadyAddedAfterCodeReturnsToCredentials() async {
+    func accountAlreadyAddedAfterCodeReturnsToCredentials() async throws {
         let clock = TestClock()
         let store = Support.makeStore(secondFactorState(code: TestAccount.totpCode), clock: clock)
 
-        await store.send(.accountAlreadyAdded(Self.identifier)) {
+        let added = try AccountSummary(
+            id: Self.identifier,
+            username: Self.identifier,
+            serverURL: #require(URL(string: TestHost.nextExplorerURLString)),
+            isActive: false
+        )
+        await store.send(.accountAlreadyAdded(added)) {
+            $0.alreadyAdded = added
             $0.currentPage = .credentials
             $0.secondFactor = SecondFactorFeature.State()
             $0.errorMessage = L10n.Login.errorAccountAlreadyAdded(Self.identifier)
@@ -268,8 +277,7 @@ struct LoginSecondFactorLogTests: LoginSecondFactorSupport {
             store,
             clock: clock,
             message: L10n.Login.errorAccountAlreadyAdded(Self.identifier),
-            highlighting: .identifier
+            highlighting: LoginFormFeature.InvalidFieldHighlight.none
         )
-        await Support.expireFieldHighlight(store, clock: clock)
     }
 }

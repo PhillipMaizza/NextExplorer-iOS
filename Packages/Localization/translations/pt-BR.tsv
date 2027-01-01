@@ -47,10 +47,10 @@ emptyState.noSearchMatches	Sem resultados para “%@”
 accessMode.readonly	Somente leitura
 accessMode.readwrite	Leitura e gravação
 shareTarget.anyone	Qualquer pessoa com o link
-shareTarget.users	Usuários específicos
+shareTarget.users	Pessoas específicas
 directLinkMode.auto	Automático
 directLinkMode.inline	Visualizar
-directLinkMode.raw	Bruto
+directLinkMode.raw	Arquivo simples
 directLinkMode.download	Baixar
 thumbnailSize.small	Pequena
 thumbnailSize.medium	Média
@@ -60,7 +60,6 @@ grid.sectionFiles	Arquivos
 grid.settingsTitle	Grade
 grid.settingsButton	Ajustes da grade
 grid.sizeTitle	Tamanho
-grid.perRow	%lld por linha
 dateFormat.automatic	Automático
 browse.navigationTitle	Explorar
 browse.scopeThisFolder	Esta pasta
@@ -80,9 +79,8 @@ browse.downloadAsTitle	Baixar %lld itens como
 browse.downloadOneArchive	Um arquivo compactado
 browse.downloadSeparateFiles	Arquivos separados
 browse.downloadSeparateFilesHint	Cada pasta vem como um ZIP próprio.
-browse.downloadSaveTo	Salvar em
+browse.downloadSaveTo	Enviar para
 browse.downloadToFilesApp	Arquivos
-browse.downloadToShareSheet	Compartilhar
 browse.actionCompress	Comprimir
 browse.actionDownload	Baixar
 browse.actionAddToFavorites	Adicionar aos Favoritos
@@ -94,11 +92,9 @@ browse.renameTitle	Renomear
 browse.renameNamePlaceholder	Nome
 browse.renameLabel	Novo nome
 browse.actionNewFolder	Criar pasta
-browse.newFolderTitle	Nova Pasta
 browse.newFolderPlaceholder	Nome da pasta
 browse.newFolderConfirm	Criar
 browse.actionNewFile	Criar arquivo
-browse.newFileTitle	Novo Arquivo
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	Nome do arquivo
 browse.newFileTypeHint	Use um tipo de arquivo que o editor consiga abrir, como .txt, .md ou .js.
@@ -108,7 +104,6 @@ browse.deleteConfirmMany	Excluir %lld itens?
 browse.deleteMessage	Esta ação não pode ser desfeita.
 browse.deleteLinkedSharesOne	Isto também remove 1 link de compartilhamento que aponta para aqui.
 browse.deleteLinkedSharesMany	Isto também remove %lld links de compartilhamento que apontam para aqui.
-browse.deleteLinkedSharesUnavailable	Não foi possível verificar os links que apontam para cá. Os existentes deixarão de funcionar.
 browse.searchNoMatchesInFolder	Sem resultados para “%@”
 browse.searchEverywhere	Pesquisar em todo lugar
 browse.searchFailed	Não foi possível pesquisar. Verifique a conexão e tente novamente.
@@ -145,6 +140,8 @@ browse.actionMove	movimentação
 browse.actionPaste	Colar
 browse.actionPasteCount	Colar %lld itens
 browse.actionPasteHere	Colar aqui
+browse.readyToPaste	Pronto para colar
+browse.readyToMove	Pronto para mover
 browse.actionPasteIntoFolder	Colar na pasta
 browse.actionClearClipboard	Limpar área de transferência
 browse.clipboardCopiedOne	%@ copiado
@@ -192,26 +189,26 @@ favorites.reorderFailed	Não foi possível salvar a nova ordem.
 favorites.removeConfirm#one	Remover %lld favorito?
 favorites.removeConfirm#other	Remover %lld favoritos?
 favorites.removeMessage	Isto apenas os remove dos Favoritos.
-favorites.removeFailedOne	Não foi possível remover esse favorito.
-favorites.removeFailedMany	Não foi possível remover esses favoritos.
-favorites.removePartial	Removidos %1$lld de %2$lld.
-downloads.deleteConfirmTitle	Excluir?
-downloads.deleteConfirmOne	Excluir “%@”?
-downloads.deleteConfirmMany	Excluir %lld arquivos?
-downloads.deleteSingleMessage	Isto apenas remove a cópia local. O arquivo permanece no servidor.
-downloads.deleteBulkMessage	Isto apenas remove as cópias locais. Os arquivos permanecem no servidor.
+favorites.removeFailedCount#one	Não foi possível remover %lld favorito
+favorites.removeFailedCount#other	Não foi possível remover %lld favoritos
+favorites.unfavorite	Remover favorito
+favorites.removeFailedNamed	Não foi possível remover “%@” dos Favoritos
+favorites.iconPosition	Ícone %lld de %lld
 downloads.errorNameExists	Já existe um arquivo com esse nome.
 downloads.errorInvalidName	Esse nome não é permitido.
 downloads.errorMissing	Não foi possível encontrar esse arquivo.
 downloads.errorGeneric	Não foi possível concluir essa ação.
+downloads.shareNamed	Compartilhar %@
+downloads.removeNamed	Remover %@ do Offline
 unsupportedPreview.genericType	Arquivo
 unsupportedPreview.cannotOpen	Esta app não consegue abrir este tipo de arquivo.
 unsupportedPreview.downloadInstead	Baixar em vez disso
 unsupportedPreview.noPreview	Sem pré-visualização para arquivos %@
+unsupportedPreview.noPreviewForType	Sem pré-visualização para este tipo
 uploads.navigationTitle	Envios
 uploads.menuTitle	Enviar
 uploads.actionUploadFromFiles	Enviar a partir de Arquivos
-uploads.actionUploadFromPhotos	Enviar da galeria
+uploads.actionUploadFromPhotos	Enviar do Fotos
 uploads.actionTakePhoto	Tirar foto ou vídeo
 uploads.cameraDeniedTitle	É necessário acesso à câmera
 uploads.cameraDeniedMessage	Permita o acesso à câmera em Configurações para tirar uma foto ou gravar um vídeo.
@@ -231,7 +228,7 @@ uploads.reviewPreparing	Preparando %lld…
 uploads.reviewAddMore	Adicionar mais arquivos
 uploads.reviewPreviewFile	Pré-visualizar %@
 uploads.reviewInsecureNetworkNotice	Conectado por http. Se este servidor só for acessível na sua rede doméstica, os envios não funcionarão quando você estiver fora dela.
-uploads.stagingFailed	Não foi possível adicionar esses arquivos. Tente novamente.
+uploads.stagingFailed	Não foi possível ler esses arquivos.
 uploads.stagingSkipped#one	%lld item não pôde ser preparado e foi deixado de fora.
 uploads.stagingSkipped#other	%lld itens não puderam ser preparados e foram deixados de fora.
 uploads.discardTitle	Descartar o envio?
@@ -283,7 +280,6 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Recebido
 shared.expiredFooter	Este link parou de funcionar em %@. Defina uma nova data para reativá-lo.
 shared.controlsShare	%@ controla este compartilhamento.
-shared.listFooter	Toque em um compartilhamento para ver tudo sobre ele.\nO botão de link copia sem abrir.
 shared.publicLink	Link público
 shared.people	Pessoas
 shared.canEdit	pode editar
@@ -293,8 +289,8 @@ shared.neverExpires	nunca expira
 shared.expiresUntil	até %@
 shared.fromSharer	De %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld compartilhamento
-shared.shareCount#other	%lld compartilhamentos
+shared.shareCount#one	%lld link
+shared.shareCount#other	%lld links
 shared.peopleCount#one	%lld pessoa
 shared.peopleCount#other	%lld pessoas
 shared.downloadCount#one	%lld download
@@ -304,9 +300,9 @@ shared.showLess	Mostrar menos
 shared.badgeExpired	Expirado
 shared.emptyByMe	Compartilhe um arquivo ou pasta para ver o link aqui.
 shared.emptyWithMe	Os links que outras pessoas compartilham com você aparecem aqui.
-shared.noSearchMatches	Nenhum compartilhamento corresponde a “%@”.
+shared.noSearchMatches	Nenhum link de compartilhamento corresponde a “%@”.
 shared.noSearchMatchesFiltered	Nada aqui corresponde a “%@”. Escolha Tudo para buscar em todos os links.
-shared.searchPrompt	Pesquisar compartilhamentos
+shared.searchPrompt	Buscar links de compartilhamento
 shared.deleteLink	Apagar link
 shared.links	Links
 shared.quotedLabel	“%@”
@@ -327,7 +323,6 @@ shared.inSevenDays	Em 7 dias
 shared.inThirtyDays	Em 30 dias
 shared.inSixtyDays	Em 60 dias
 shared.endsOn	Termina em %@
-shared.deleteTitle	Excluir o link de compartilhamento?
 shared.deleteMessage	O link deixa de funcionar imediatamente. O arquivo ou a pasta em si não é afetado.
 shared.sharedByUnknown	Alguém
 shared.metaAccess	Acesso
@@ -339,6 +334,9 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	Link de compartilhamento copiado
 shared.copiedFolderZip	Link ZIP da pasta copiado
 shared.copiedDirectFile	Link direto do arquivo copiado
+shared.filteredByPeople#one	Filtrado por %lld pessoa
+shared.filteredByPeople#other	Filtrado por %lld pessoas
+shared.deleteNamedTitle	Excluir “%@”?
 createShare.title	Criar Link de Compartilhamento
 createShare.titleCreated	Compartilhamento criado
 createShare.sectionLabel	Rótulo
@@ -353,7 +351,7 @@ createShare.loadingUsers	Carregando usuários…
 createShare.noOtherUsers	Não há outros usuários com quem compartilhar.
 createShare.createdBanner	Link de compartilhamento criado com sucesso!
 createShare.viewInShared	Ver em Compartilhados
-createShare.directLinkMode	Modo de link direto
+createShare.directLinkMode	Abre como
 createShare.directFolderLink	Link direto da pasta (ZIP)
 createShare.directFileLink	Link direto do arquivo
 createShare.summaryAccess	Acesso
@@ -364,7 +362,7 @@ createShare.summarySpecificPeople	Pessoas específicas
 createShare.errorPastExpiration	Escolha uma data de validade futura.
 createShare.peopleCan	As pessoas podem
 createShare.accessViewOnly	Só ver
-createShare.accessViewOnlyHint	Abrir e ler. Sem cópias.
+createShare.accessViewOnlyHint	Abrir e ler. Sem downloads.
 createShare.accessCanDownload	Baixar
 createShare.accessCanDownloadHint	Abrir e baixar.
 createShare.accessCanEdit	Editar
@@ -428,8 +426,8 @@ searchIndexSettings.subtitle	Exclua caminhos da indexação de conteúdo.
 searchIndexSettings.running	Manter um índice de busca
 searchIndexSettings.runningHelp	Lê os documentos do volume em segundo plano, para que uma busca no conteúdo deles responda na hora.
 searchIndexSettings.locked	Definido por %@ no ambiente: isso é decidido lá, não aqui.
-searchIndexSettings.environment	Exclusões definidas pelo ambiente
-searchIndexSettings.additional	Exclusões adicionais
+searchIndexSettings.environment	Definido pelo servidor
+searchIndexSettings.additional	Adicionado por você
 searchIndexSettings.none	Nenhum caminho configurado
 searchIndexSettings.addButton	Adicionar
 searchIndexSettings.unavailable	As configurações do índice de pesquisa só estão disponíveis para administradores.
@@ -443,8 +441,8 @@ folderSizeSettings.modeOff	Desativado
 folderSizeSettings.modeShallow	Apenas os próprios arquivos
 folderSizeSettings.modeFull	Tudo o que contêm
 folderSizeSettings.locked	Definido por %@ no ambiente: isso é decidido lá, não aqui.
-folderSizeSettings.environment	Exclusões definidas pelo ambiente
-folderSizeSettings.additional	Exclusões adicionais
+folderSizeSettings.environment	Definido pelo servidor
+folderSizeSettings.additional	Adicionado por você
 folderSizeSettings.none	Nenhum caminho configurado
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Adicionar
@@ -455,11 +453,14 @@ activityLog.navigationTitle	Registro de atividades
 activityLog.subtitle	Quem fez o quê, quando e de onde. Desligado até você pedir.
 activityLog.enabled	Registrar atividade
 activityLog.enabledHelp	Logins, downloads, envios, exclusões, restaurações, links de compartilhamento e mudanças de conta são registrados enquanto isto estiver ativado. O que aconteceu antes não aparece aqui.
+activityLog.recordingOn	Registro ativado
+activityLog.recordingOff	Registro desativado
+activityLog.keptFor	Mantido por %@
 activityLog.retention	Guardar por (dias)
 activityLog.retentionInvalid	Entre 1 e 3650 dias.
 activityLog.saveButton	Salvar as alterações
 activityLog.off	O registro está desligado: nada está sendo anotado.
-activityLog.none	Nada registrado ainda.
+activityLog.none	Nada registrado ainda
 activityLog.noMatches	Nada corresponde a estes filtros.
 activityLog.filterAction	Tipo
 activityLog.anyAction	Qualquer tipo
@@ -477,22 +478,22 @@ activityLog.more	Mostrar mais
 activityLog.refusedSuffix	recusado
 activityLog.fromAddress	De %@
 activityLog.unavailable	O registro de atividade só está disponível para administradores.
-activityLog.action.signIn	Entrou
-activityLog.action.signOut	Saiu
+activityLog.action.signIn	Entrar
+activityLog.action.signOut	Sair
 activityLog.action.accountPassword	Senha alterada
-activityLog.action.accountTwoFactor	Segundo fator alterado
+activityLog.action.accountTwoFactor	Autenticação em duas etapas alterada
 activityLog.action.accountPasskey	Chave de acesso alterada
 activityLog.action.accountToken	Token de API alterado
 activityLog.action.adminUser	Conta alterada
 activityLog.action.adminSettings	Configurações alteradas
 activityLog.action.adminActivityClear	Registro limpo
-activityLog.action.shareCreate	Compartilhamento criado
-activityLog.action.shareDelete	Compartilhamento excluído
+activityLog.action.shareCreate	Link de compartilhamento criado
+activityLog.action.shareDelete	Link de compartilhamento apagado
 activityLog.action.shareDownload	Baixado por um link
 activityLog.action.shareUpload	Enviado por um link
 activityLog.action.fileDownload	Baixado
 activityLog.action.fileUpload	Enviado
-activityLog.action.fileDelete	Movido para a lixeira
+activityLog.action.fileDelete	Mover para a lixeira
 activityLog.action.fileRestore	Restaurado
 activityLog.action.filePurge	Excluído definitivamente
 activityLog.action.versionsPurge	Versões excluídas
@@ -587,7 +588,6 @@ versionedFiles.deleteSelectedNone	Excluir seleção
 versionedFiles.deleteSelected	Excluir seleção (%lld)
 versionedFiles.deleteAll	Excluir todas as versões
 versionedFiles.confirmAllTitle	Excluir todas as versões de «%@»?
-versionedFiles.confirmSomeTitle	Excluir as versões selecionadas (%lld)?
 versionedFiles.confirmMessage	As versões excluídas não podem ser recuperadas.
 versionedFiles.confirmDelete	Excluir
 versionedFiles.previous	Anterior
@@ -597,7 +597,7 @@ accessRules.navigationTitle	Regras de acesso a pastas
 accessRules.subtitle	Substitua o acesso de leitura e escrita para caminhos específicos.
 accessRules.addRule	Adicionar regra
 accessRules.errorPath	“%@” não é o caminho de uma pasta dentro de um volume.
-accessRules.empty	Nenhuma regra de acesso configurada.
+accessRules.empty	Nenhuma regra de acesso configurada
 accessRules.emptyHint	Adicione uma regra para substituir o acesso a um caminho.
 accessRules.pathLabel	Caminho
 accessRules.pathPlaceholder	Documentos/Relatórios
@@ -622,8 +622,8 @@ settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Geral
 settings.sectionDisplay	Tela
 settings.sectionStorage	Armazenamento
-settings.sectionServerStorage	Armazenamento do servidor
-settings.serverStorageUsed	%1$@ de %2$@
+settings.sectionServerStorage	No servidor
+settings.serverStorageUsed	%1$@ de %2$@ usados
 settings.sectionLicenses	Licenças
 settings.sectionLegal	Aspectos legais
 settings.sectionAdmin	Administrador
@@ -654,26 +654,27 @@ settings.rowUserManagement	Gerenciamento de Usuários
 settings.rowChangePassword	Alterar Senha
 settings.rowServer	Servidor
 settings.rowBranding	Identidade visual
-settings.storageFootnote	As pastas são baixadas como ZIP, sem deixar nada no servidor. Remover downloads ou limpar o cache afeta apenas este dispositivo; nada no servidor é alterado.
+settings.storageFootnote	Isto afeta apenas este dispositivo. Nada é apagado no servidor.
 settings.storageFootnoteMac	Limpar o cache afeta apenas este Mac; nada no servidor é alterado.
 settings.removeAllDownloadsTitle	Remover todos os downloads?
 settings.removeAllDownloadsConfirm	Remover todos
-settings.removeAllDownloadsMessage	Isto exclui todos os arquivos baixados deste dispositivo. Eles continuam no servidor.
+settings.removeAllDownloadsMessage	Isto apaga os downloads guardados no app neste dispositivo. Os arquivos offline ficam, e tudo permanece no servidor.
 settings.clearCacheTitle	Limpar o cache?
 settings.clearCacheConfirm	Limpar
 settings.clearCacheMessage	Isto limpa pré-visualizações, miniaturas e listas de pastas salvas desta conta para uso offline. Outras contas e o servidor não são afetados.
 settings.signOutAlertTitle	Sair?
-settings.signOutMessage	Você precisará entrar novamente para acessar seus arquivos.
+settings.signOutMessage	Você precisará entrar novamente. Os arquivos offline e os downloads desta conta são removidos deste dispositivo. Os arquivos no servidor permanecem.
 settings.signOutButton	Sair
 settings.switchAccountButton	Trocar
-settings.signOutOfAccount	Sair de %@
 settings.signingOut	Saindo…
 settings.sectionAccounts	Contas
 settings.addAccount	Adicionar conta
 settings.accountSignOut	Sair
 settings.accountSignOutTitle	Sair?
-settings.accountSignOutMessage	Sair da conta de %@ neste dispositivo? Você precisará entrar novamente para usar esta conta.
+settings.accountSignOutMessage	Sair da conta %@? Os arquivos offline e os downloads desta conta são removidos deste dispositivo. Os arquivos no servidor permanecem.
 settings.accountChangeFailed	Não foi possível alterar suas contas agora. Tente novamente.
+settings.signOutFailed	Não foi possível sair agora. Tente novamente.
+settings.switchFailed	Não foi possível trocar de conta agora. Tente novamente.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, conta ativa
 settings.badgeActive	Ativo
@@ -684,13 +685,13 @@ language.systemDefault	Padrão do sistema
 language.systemDefaultSubtitle	Seguir o idioma do dispositivo
 serverDetails.changeLogo	Alterar ícone
 serverDetails.takePhoto	Tirar foto
-serverDetails.chooseFromGallery	Escolher da galeria
+serverDetails.chooseFromGallery	Escolher no Fotos
 serverDetails.nameLabel	Nome do servidor
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	O nome do servidor não pode estar vazio.
-serverDetails.urlLabel	URL do servidor
-serverDetails.urlFootnote	O endereço onde sua instância do NextExplorer está instalada. Para alterá-lo, saia e adicione o servidor novamente.
-serverDetails.updateButton	Atualizar servidor
+serverDetails.urlLabel	Endereço do servidor
+serverDetails.urlFootnote	Para usar outro endereço, adicione-o como uma nova conta.
+serverDetails.updateButton	Salvar as alterações
 serverDetails.logoErrorTooLarge	Essa imagem é muito grande. Escolha uma com menos de 2 MB.
 serverDetails.cameraDeniedTitle	Acesso à câmera desativado
 serverDetails.cameraDeniedMessage	Ative o acesso à câmera em Configurações para tirar uma foto.
@@ -716,7 +717,7 @@ fileInfo.rowCamera	Câmera
 fileInfo.rowLens	Lente
 fileInfo.rowDateTaken	Data de captura
 fileInfo.rowDuration	Duração
-fileInfo.partialScan	Contagem parcial: esta pasta é muito grande.
+fileInfo.partialScan	Pasta muito grande: apenas parte dela foi contada.
 permissions.title	Permissões
 permissions.errorAccountName	Use apenas letras, números, “.”, “-” e “_”, começando com uma letra, um número ou “_”.
 permissions.titleFor	Permissões de “%@”
@@ -738,7 +739,7 @@ permissions.rightOpen	Abrir
 permissions.rightRun	Executar
 permissions.scopeEveryone	Todos
 archive.emptyFolder	Esta pasta está vazia
-archive.emptyArchive	Este arquivo compactado está vazio.
+archive.emptyArchive	Este arquivo compactado está vazio
 archive.unreadable	Este arquivo compactado está vazio ou não pode ser lido.
 archive.openFailed	Não foi possível abrir este arquivo.
 archive.openArchiveFailed	Não foi possível abrir este arquivo.
@@ -747,8 +748,7 @@ archive.passwordProtected	Este arquivo compactado está protegido por senha.
 archive.tooManyEntries	Este arquivo compactado tem itens demais para ser aberto.
 archive.entryEncrypted	Este arquivo está criptografado e não pode ser visualizado.
 gallery.loadFailed	Não foi possível carregar esta imagem.
-gallery.passwordProtected	Este documento é protegido por senha.
-gallery.passwordPlaceholder	Senha
+gallery.passwordProtected	Este documento é protegido por senha
 gallery.passwordInvalid	Senha incorreta.
 gallery.loadFailedTitle	Não foi possível carregar %@
 gallery.decodeFailed	O arquivo pode estar danificado ou em um formato que este Mac não consegue ler.
@@ -777,8 +777,8 @@ userManagement.createEmailPlaceholder	nome@exemplo.com
 userManagement.createUsernameField	Nome de usuário (opcional)
 userManagement.createUsernamePlaceholder	Derivado do e-mail
 userManagement.createPasswordPlaceholder	Pelo menos %lld caracteres
-userManagement.createGrantAdminToggle	Conceder acesso de administrador
-userManagement.createGrantAdminSubtitle	Controle total sobre arquivos, compartilhamentos e usuários.
+userManagement.createGrantAdminToggle	Tornar administrador
+userManagement.createGrantAdminSubtitle	Controle total sobre arquivos, links e usuários. Não é possível rebaixar administradores pelo app.
 userManagement.createSubmit	Criar Usuário
 userManagement.setPasswordNavigationTitle	Senha
 userManagement.setPasswordNewField	Nova senha
@@ -786,9 +786,9 @@ userManagement.setPasswordPlaceholder	Pelo menos %lld caracteres
 userManagement.setPasswordResetTitle	Redefinir Senha
 userManagement.setPasswordSetTitle	Definir Senha
 userManagement.setPasswordResetIntro	Defina uma nova senha local para %@. A senha atual deixa de funcionar.
-userManagement.setPasswordSetIntro	Dê a %@ uma senha local para poder entrar sem SSO.
+userManagement.setPasswordSetIntro	Dê a %@ uma senha local para permitir a entrada sem login único.
 userManagement.toastProfileUpdated	Perfil atualizado
-userManagement.toastAdminGranted	Administrador concedido
+userManagement.toastAdminGranted	Agora é administrador
 userManagement.toastUserRemoved	Usuário removido
 userManagement.toastUnlocked	Conta desbloqueada
 userManagement.toastTwoFactorReset	Autenticação em duas etapas redefinida
@@ -819,58 +819,65 @@ userDetail.profileSave	Salvar as alterações
 userDetail.roleAdmin	Administrador
 userDetail.roleAdminSubtitle	Controle total sobre arquivos, compartilhamentos e usuários.
 userDetail.roleAdminLocked	Administradores não podem ser rebaixados pelo app.
-userDetail.roleGrantAdmin	Conceder Admin
+userDetail.roleMember	Membro
+userDetail.roleMemberSubtitle	Pode usar os arquivos aos quais tem acesso.
+userDetail.roleGrantAdmin	Tornar administrador
 userDetail.passwordHasLocal	Este usuário entra com e-mail e senha.
-userDetail.passwordSSOOnly	Este usuário não tem senha local: apenas SSO.
+userDetail.passwordSSOOnly	Este usuário não tem senha local e entra apenas com login único.
 userDetail.passwordReset	Redefinir Senha
 userDetail.passwordSet	Definir Senha
-userDetail.ssoNone	Nenhum provedor de SSO vinculado.
+userDetail.ssoNone	Nenhum provedor de login único vinculado.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Vinculado
 userDetail.dangerZoneTitle	Zona de Perigo
 userDetail.dangerZoneSubtitle	Remover um usuário revoga o acesso dele imediatamente. Os arquivos que ele possui no servidor não são excluídos.
 userDetail.dangerZoneRemoveUser	Remover usuário
-userDetail.volumesNone	Nenhum volume atribuído.
-userDetail.volumesNoneSubtitle	Este usuário só vê o espaço compartilhado padrão.
+userDetail.volumesNone	Nenhum volume atribuído
+userDetail.volumesNoneSubtitle	Sem um volume, este usuário vê apenas as pastas compartilhadas do servidor.
 userDetail.volumesAssign	Atribuir volume
 userDetail.volumeErrorLabelTaken	Este usuário já tem um volume com este nome.
 userDetail.volumeErrorPathTaken	Esta pasta já está atribuída a este usuário.
 userDetail.volumeErrorReservedLabel	O servidor reserva “%@” para si. Escolha outro nome.
-userDetail.volumesFootnote	Os volumes dão a um usuário acesso a um diretório fora do espaço compartilhado padrão. Remover um volume nunca exclui arquivos.
+userDetail.volumesFootnote	Os volumes dão acesso a uma pasta fora do espaço compartilhado padrão. Remover um volume nunca apaga arquivos.
 userDetail.volumeEditAccessibility	Editar %@
 userDetail.volumeRemoveAccessibility	Remover %@
 userDetail.removeVolumeTitle	Remover o volume?
-userDetail.removeVolumeMessage	%@ é desvinculado deste usuário. O diretório em si não é afetado.
+userDetail.removeVolumeMessage	%@ deixa de estar atribuído a este usuário. A pasta em si não é alterada.
 userDetail.removeUserTitle	Remover o usuário?
 userDetail.removeUserMessage	%@ perde o acesso imediatamente. Os arquivos dele no servidor não são excluídos.
 userDetail.sectionAccountRecovery	Recuperação da conta
 userDetail.lockTitle	Bloqueio de login
 userDetail.lockedUntil	Bloqueada após muitas tentativas de login malsucedidas até %@.
 userDetail.lockRelease	Desbloquear
-userDetail.twoFactorTitle	Autenticação em duas etapas
+userDetail.twoFactorTitle	Autenticação de dois fatores
 userDetail.twoFactorOn	Ativa. Redefina se o usuário perdeu o dispositivo e os códigos de recuperação.
-userDetail.twoFactorReset	Redefinir
+userDetail.twoFactorReset	Redefinir duas etapas
 userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Remove todas as passkeys. O usuário entra com a senha e depois pode adicionar uma nova passkey.
-userDetail.passkeysRemove	Remover todas
+userDetail.passkeysSubtitle	Remove todas as passkeys. O usuário pode adicionar uma nova depois de entrar de outra forma.
+userDetail.passkeysRemove	Remover passkeys
 userDetail.resetTwoFactorTitle	Redefinir a autenticação em duas etapas?
 userDetail.resetTwoFactorMessage	%@ pode entrar sem uma segunda etapa até configurá-la novamente.
 userDetail.resetPasskeysTitle	Remover passkeys?
-userDetail.resetPasskeysMessage	Todas as passkeys de %@ serão removidas. O usuário entra com a senha.
-userDetail.grantAdminTitle	Conceder permissões de administrador?
+userDetail.resetPasskeysMessage	Todas as passkeys de %@ são removidas. A entrada passa a ser com a senha ou com login único.
+userDetail.grantAdminTitle	Tornar administrador?
 userDetail.grantAdminMessage	%@ passa a ser administrador, com controle total sobre arquivos, compartilhamentos e usuários. Administradores não podem ser rebaixados pelo app.
 userDetail.volumeSheetLabelField	Rótulo
 userDetail.volumeSheetLabelPlaceholder	Rótulo do Volume
 userDetail.volumeSheetAccessMode	Modo de Acesso
-userDetail.volumeSheetDirectory	Diretório
+userDetail.volumeSheetDirectory	Pasta
 userDetail.volumeSheetSaveEdit	Salvar volume
 userDetail.volumeSheetSaveNew	Atribuir volume
 userDetail.volumeSheetTitleEdit	Editar Volume
 userDetail.volumeSheetTitleNew	Atribuir volume
-userDetail.directoryPickerGoUp	Subir um diretório
-userDetail.directoryPickerUseThis	Usar este diretório
+userDetail.directoryPickerGoUp	Subir uma pasta
+userDetail.directoryPickerUseThis	Usar esta pasta
 userDetail.directoryPickerOpen	Abrir %@
-userDetail.directoryPickerFailed	Não foi possível listar os diretórios.
+userDetail.directoryPickerFailed	Não foi possível carregar as pastas.
+userDetail.volumeEditFolderHint	Para usar outra pasta, remova este volume e atribua um novo.
+userDetail.failedGrantAdmin	Não foi possível tornar %@ administrador
+userDetail.failedRemoveUser	Não foi possível remover %@
+userDetail.failedRecovery	Não foi possível atualizar a recuperação da conta
+userDetail.failedVolume	Não foi possível remover o volume
 previewToolbar.close	Fechar
 previewToolbar.createShareLink	Criar Link de Compartilhamento
 previewToolbar.download	Baixar
@@ -901,10 +908,9 @@ login.passwordField	Senha
 login.showPassword	Mostrar senha
 login.hidePassword	Ocultar senha
 login.submit	Entrar
-login.plaintextWarning	Esta conexão não é criptografada. Sua senha e sua sessão são enviadas em texto simples pela rede local.
+login.plaintextWarning	Esta conexão não é criptografada. Outras pessoas podem ler sua senha.
 error.sessionExpired	Sua sessão expirou. Entre novamente.
-error.accountsSignedOut	Sessão encerrada em %@.
-error.accountsSignedOutHint	Entre novamente com Adicionar conta.
+error.accountsSignedOut	Sessão encerrada em %@
 error.rateLimited	Muitas solicitações. Tente novamente em breve.
 error.network	Não foi possível conectar ao servidor.
 error.offline	Não foi possível acessar o servidor. Verifique sua conexão e tente novamente.
@@ -928,19 +934,19 @@ login.portHint	Adicione uma porta (por ex. :3000). A maioria dos servidores dom�
 login.errorInvalidServer	Digite um endereço de servidor válido.
 login.errorInvalidCredentials	Nome de usuário ou senha incorretos.
 login.errorSessionExpired	Sua sessão expirou. Entre novamente.
-login.errorIncomplete	O login não foi concluído. Tente novamente.
+login.errorIncomplete	A entrada não foi concluída. Tente novamente.
 login.errorUnreachable	Não foi possível entrar em contato com esse servidor. Verifique o endereço e tente novamente.
-login.errorUnexpectedResponse	Resposta inesperada do servidor.
+login.errorUnexpectedResponse	Este não é um servidor NextExplorer. Verifique o endereço.
 login.errorKeychain	Não foi possível salvar sua sessão neste dispositivo.
 login.errorRateLimited	Muitas tentativas. Aguarde alguns minutos e tente novamente.
 login.ssoButton	Entrar com SSO
 login.ssoOnlyNote	Este servidor usa login único. Você entra com a conta da sua organização em uma janela segura.
 login.orDivider	ou
 login.errorSso	O login único não foi concluído. Tente novamente.
-login.errorNoAuthMethods	Este servidor não tem métodos de login ativados.
+login.errorNoAuthMethods	Este servidor não tem nenhum método de entrada ativado. Peça ao administrador que ative um.
 login.errorClientCertificateRequired	Este servidor pede um certificado de cliente.
 login.errorClientCertificateRejected	O servidor recusou este certificado de cliente.
-browse.nameErrorReserved	Esse nome não é permitido.
+browse.nameErrorReserved	O servidor usa esse nome. Escolha outro.
 browse.nameErrorSeparators	Um nome não pode conter / ou \.
 browse.searchMatchLineLabel	Linha %lld
 browse.searchTooShort	Digite pelo menos %lld caracteres para pesquisar subpastas.
@@ -950,8 +956,11 @@ browse.searchShowMore	Mostrar mais
 browse.searchMatchedByName	Nome
 browse.searchMatchedByContent	conteúdo
 browse.searchMatchedByBoth	nome e conteúdo
-browse.searchFoundInLine	Encontrado na linha %1$lld: “%2$@”
+browse.searchInFolder	Em %@
+browse.searchLineSnippet	linha %1$lld: “%2$@”
 createShare.errorPasswordRequired	Digite uma senha ou desative a proteção por senha.
+createShare.accessCustom	Personalizado
+createShare.fieldDate	Data
 login.errorServer	O servidor teve um problema (erro %lld). Tente novamente mais tarde.
 filter.all	Todos os tipos
 filter.folders	pastas
@@ -1026,6 +1035,7 @@ common.more	Mais
 openWith.print	Imprimir
 select.slideTipTitle	Deslize para selecionar
 select.slideTipMessage	Deslize um dedo de lado sobre os itens para selecionar vários de uma vez.
+select.selectItems	Selecionar itens
 settings.rowAppearance	Aparência
 appearance.system	Sistema
 appearance.light	Claro
@@ -1075,6 +1085,9 @@ uploads.notifyBody#one	%lld arquivo enviado
 uploads.notifyBody#other	%lld arquivos enviados
 uploads.summary	%1$lld de %2$lld enviados
 uploads.uploadMore	Enviar mais arquivos
+uploads.reviewReady	%1$lld de %2$lld prontos
+uploads.uploadedTo	Enviado para %@
+uploads.reviewNothing	Nada para enviar
 downloadQueue.notifyDone	Downloads concluídos
 fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versões
@@ -1094,7 +1107,6 @@ fileInfo.versionViewText	Ver texto
 fileInfo.versionTextTruncated	Mostrando apenas o início desta versão.
 fileInfo.versionReplaced	%@ substituído.
 fileInfo.versionRestored	Uma versão anterior de %@ foi restaurada.
-fileInfo.versionDownload	Baixar
 fileInfo.versionSaveCopy	Salvar como cópia
 fileInfo.versionRename	Renomear
 fileInfo.versionReplace	Substituir outro arquivo
@@ -1105,7 +1117,6 @@ fileInfo.renamePlaceholder	Nome da versão
 fileInfo.versionPin	Manter esta versão
 fileInfo.versionUnpin	Deixar de manter esta versão
 fileInfo.versionKept	Mantida
-fileInfo.versionDelete	Apagar
 fileInfo.deleteTitle	Apagar esta versão?
 fileInfo.deleteAll	Apagar todas as versões
 fileInfo.deleteAllTitle	Excluir todas as versões?
@@ -1162,12 +1173,11 @@ settings.clientCertificateNone	Nenhum
 login.clientCertificateAdded	Certificado adicionado
 login.usingClientCertificate	Usando o certificado de cliente %@
 login.changeClientCertificate	Alterar
-login.ssoClientCertificateNote	O login único abre no Safari, que não consegue usar o certificado de cliente deste app. Entre com senha ou instale o certificado neste dispositivo para usar o login único.
+login.ssoClientCertificateNote	O login único abre o Safari. Para usá-lo, instale o certificado também nos Ajustes deste dispositivo.
 settings.clientCertificateExpired	Expirado
 settings.clientCertificateExpiresSoon	Expira em breve
 clientCertificate.expiringSoonWarning	Este certificado expira em %@. Peça um novo antes dessa data.
 shareUpload.title	Enviar para o NextExplorer
-shareUpload.itemCount	Arquivos para enviar: %lld
 shareUpload.accountLabel	Conta
 shareUpload.folderLabel	Pasta
 shareUpload.folderChoose	Escolher uma pasta
@@ -1183,22 +1193,21 @@ shareUpload.notificationFailedTitle	Alguns arquivos não foram enviados
 shareUpload.notificationDoneBody#one	%lld arquivo enviado para “%@”.
 shareUpload.notificationDoneBody#other	%lld arquivos enviados para “%@”.
 shareUpload.notificationAllFailedTitle	Falha no envio
-shareUpload.failureUnauthorized#one	%lld arquivo não foi enviado. Entre de novo e tente outra vez.
-shareUpload.failureUnauthorized#other	%lld arquivos não foram enviados. Entre de novo e tente outra vez.
+shareUpload.failureUnauthorized#one	%lld arquivo não foi enviado. Entre e tente novamente.
+shareUpload.failureUnauthorized#other	%lld arquivos não foram enviados. Entre e tente novamente.
 shareUpload.failureForbidden#one	%lld arquivo não foi enviado. Você não tem permissão para adicionar arquivos a essa pasta.
 shareUpload.failureForbidden#other	%lld arquivos não foram enviados. Você não tem permissão para adicionar arquivos a essa pasta.
 shareUpload.failureServerFull#one	%lld arquivo não foi enviado. O servidor ficou sem espaço de armazenamento.
 shareUpload.failureServerFull#other	%lld arquivos não foram enviados. O servidor ficou sem espaço de armazenamento.
-shareUpload.failureNetwork#one	%lld arquivo não foi enviado. A conexão falhou. Tente de novo quando voltar a ficar on-line.
-shareUpload.failureNetwork#other	%lld arquivos não foram enviados. A conexão falhou. Tente de novo quando voltar a ficar on-line.
+shareUpload.failureNetwork#one	%lld arquivo não foi enviado. A conexão falhou. Tente novamente quando estiver online.
+shareUpload.failureNetwork#other	%lld arquivos não foram enviados. A conexão falhou. Tente novamente quando estiver online.
 shareUpload.failureOther#one	%lld arquivo não pôde ser enviado.
 shareUpload.failureOther#other	%lld arquivos não puderam ser enviados.
-shareUpload.notificationRetry	Tentar de novo
 shareUpload.notificationHiddenPreview	Abra o NextExplorer para ver como foi o envio.
 shareUpload.retryFailedTitle	Não foi possível tentar novamente
 shareUpload.retryFailedBody	Abra o NextExplorer e compartilhe os arquivos novamente.
 shareUpload.insufficientSpace	Não há espaço livre suficiente neste dispositivo para preparar estes arquivos para envio.
-settings.uploadDefaultsRow	Arquivos compartilhados
+settings.uploadDefaultsRow	Compartilhar com o NextExplorer
 settings.uploadDefaultsFolder	Pasta padrão
 settings.uploadDefaultsFolderNone	Perguntar sempre
 settings.uploadDefaultsWithoutAsking	Enviar sem perguntar
@@ -1215,9 +1224,7 @@ shareUpload.certificateRejected	O servidor recusou seu certificado de cliente. A
 shareUpload.defaultFolderUnavailable	Sua pasta padrão não está mais disponível. Escolha outra pasta.
 shareUpload.failedItemsHeader	Não foi possível preparar estes arquivos:
 shareUpload.failedItemLine	%1$@: %2$@
-shareUpload.readyCount	Prontos para enviar: %lld
 shareUpload.uploadReady	Enviar arquivos prontos
-shareUpload.retryFailed	Tentar novamente os arquivos com falha
 shareUpload.fallbackItemName	Arquivo %lld
 shareUpload.causeCannotRead	Não foi possível lê-lo.
 shareUpload.causeNotEnoughSpace	Não há espaço livre suficiente neste dispositivo.
@@ -1227,18 +1234,18 @@ shareUpload.accountHint	Escolha qual conta recebe os arquivos.
 error.timedOut	O servidor demorou demais para responder. A ação ainda pode ser concluída.
 error.changedOnServer	Este arquivo foi alterado no servidor depois de você abri-lo.
 textPreview.conflictTitle	“%@” mudou no servidor
-textPreview.conflictMessage	Substitua-o pela sua versão ou recarregue o arquivo e descarte suas edições. A versão substituída permanece no histórico de versões do arquivo.
-textPreview.conflictOverwrite	Substituir
-textPreview.conflictReload	Recarregar
+textPreview.conflictMessage	Mantenha sua versão ou recarregue o arquivo e descarte suas edições. A versão substituída fica no histórico de versões.
+textPreview.conflictOverwrite	Manter minha versão
+textPreview.conflictReload	Descartar minhas alterações e recarregar
 offline.waitingForNetwork	Será baixado quando você voltar a ficar online
-browse.bulkFavoriteFailed	%1$lld de %2$lld falharam
+browse.bulkFavoriteFailed	Não foi possível atualizar %1$lld de %2$lld favoritos
 shareUpload.livePhotoNote	As Live Photos são enviadas com o vídeo de movimento correspondente.
-shareUpload.retrySignInBody	Entre no NextExplorer e toque em “Tentar de novo” novamente.
+shareUpload.retrySignInBody	Entre no NextExplorer e toque em Tentar novamente.
 shareUpload.causeFolder	Pastas não podem ser compartilhadas. Compartilhe os arquivos dentro delas.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	mais %lld
 versionedFiles.deleteFailed	Não foi possível excluir algumas versões. Verifique-as e tente novamente.
-serverSettings.featureOffTitle	Este recurso não está ativado
+serverSettings.featureOffTitle	Este recurso está desativado
 serverSettings.featureOffKept	O que você configurar aqui é salvo e se aplica assim que o recurso for ativado.
 serverSettings.featureOffUseSwitch	Ative-o com a chave acima.
 serverSettings.featureOffHowTo	Para ativá-lo, defina %@ e reinicie o contêiner.
@@ -1257,6 +1264,7 @@ apiTokens.expiry30	Em 30 dias
 apiTokens.expiry90	Em 90 dias
 apiTokens.expiryNever	Nunca
 apiTokens.expiryYear	Em 1 ano
+apiTokens.lengthYear	1 ano
 apiTokens.fieldAccess	Acesso
 apiTokens.fieldExpiry	Expira
 apiTokens.fieldLastUsed	Último uso
@@ -1274,6 +1282,7 @@ apiTokens.lastUsedFrom	Último uso: %1$@, de %2$@
 apiTokens.limitReached	Você atingiu o limite de %lld tokens. Revogue um para criar outro.
 apiTokens.menuAccessibilityLabel	Ações para %@
 apiTokens.namePlaceholder	Por exemplo, script de backup
+apiTokens.nameTooLong	Use no máximo %lld caracteres.
 apiTokens.navigationTitle	Tokens de API
 apiTokens.neverExpires	Nunca expira
 apiTokens.neverUsed	Nunca usado
@@ -1293,6 +1302,7 @@ apiTokens.scopeWriteWarning	Um token de leitura e gravação pode criar, alterar
 changePassword.addIntro	Esta conta entra com login único (SSO) e ainda não tem senha. Adicione uma para também entrar com seu e-mail ou nome de usuário.
 changePassword.addNavigationTitle	Adicionar senha
 changePassword.addSubmitButton	Adicionar senha
+changePassword.wrongCurrent	A senha atual está incorreta.
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
@@ -1303,11 +1313,11 @@ login.codeSubmit	Verificar
 login.codeUseAuthenticator	Usar o código do autenticador
 login.codeUseRecovery	Usar um código de recuperação
 login.diagnosticsButton	Compartilhar log de login
-login.diagnosticsIntro	Este log mostra o que o servidor respondeu em cada etapa, para ajudar a descobrir por que o login falha. Ele nunca contém sua senha, o endereço que você digitou nem seu nome de usuário. Envie-o ao desenvolvedor.
+login.diagnosticsIntro	Este registro mostra o que o servidor respondeu em cada etapa, para ajudar a descobrir por que a entrada falha. Ele nunca contém sua senha, o endereço digitado ou seu nome de usuário. Envie-o ao administrador do servidor ou ao desenvolvedor.
 login.diagnosticsTitle	Log de login
-login.errorInvalidCode	Esse código não está correto.
+login.errorInvalidCode	Esse código não está certo. Aguarde um novo.
 login.errorSecondFactorExpired	Esse login expirou. Digite sua senha novamente.
-login.identifierField	E-mail ou nome de usuário
+login.identifierField	Nome ou e-mail
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	Adicionar senha
@@ -1317,6 +1327,12 @@ twoFactor.confirmButton	Verificar e ativar
 twoFactor.copyCodesButton	Copiar códigos
 twoFactor.copyKeyAccessibilityLabel	Copiar chave de configuração
 twoFactor.enrollIntro	Escaneie este código QR com seu app autenticador ou digite a chave manualmente. Depois, digite o código de 6 dígitos que o app mostra.
+twoFactor.stepAddKey	Adicione a chave ao seu app
+twoFactor.openAppButton	Abrir no app autenticador
+twoFactor.showQRCode	Mostrar código QR
+twoFactor.hideQRCode	Ocultar código QR
+twoFactor.qrHint	Escaneie com um app em outro dispositivo
+twoFactor.stepEnterCode	Digite o código exibido
 twoFactor.keyLabel	Chave de configuração
 twoFactor.manageButton	Gerenciar
 twoFactor.navigationTitle	Autenticação de dois fatores
@@ -1324,7 +1340,7 @@ twoFactor.newCodesButton	Gerar novos códigos de recuperação
 twoFactor.offIntro	Adicione uma segunda etapa ao login. Depois da senha, você digitará um código de um app autenticador.
 twoFactor.offTitle	A autenticação de dois fatores está desativada
 twoFactor.onTitle	A autenticação de dois fatores está ativada
-twoFactor.passwordConfirmButton	Confirmar
+twoFactor.passwordConfirmButton	Obter novos códigos
 twoFactor.passwordField	Senha
 twoFactor.passwordNewCodesIntro	Digite sua senha para substituir seus códigos de recuperação. Os antigos deixam de funcionar.
 twoFactor.passwordTurnOffIntro	Digite sua senha para desativar a autenticação de dois fatores.
@@ -1336,7 +1352,14 @@ twoFactor.recoveryTitle	Salve seus códigos de recuperação
 twoFactor.shareCodesButton	Compartilhar códigos
 twoFactor.turnOffButton	Desativar
 twoFactor.turnOnButton	Ativar
-browse.actionAvailableOffline	Disponível offline
+twoFactor.lowCodes#one	Resta apenas %lld código de recuperação
+twoFactor.lowCodes#other	Restam apenas %lld códigos de recuperação
+twoFactor.leaveCodesTitle	Sair sem salvar seus códigos?
+twoFactor.leaveCodesMessage	Eles não serão mostrados novamente. Sem eles, você não poderá entrar se perder seu app autenticador.
+twoFactor.leaveCodesConfirm	Sair
+twoFactor.addStepTitle	Adicione uma segunda etapa
+twoFactor.lowCodesHint	Obtenha novos códigos antes que eles acabem.
+browse.actionAvailableOffline	Tornar disponível offline
 browse.actionKeepOffline	Manter offline
 browse.actionSaveToDevice	Salvar no dispositivo
 previewToolbar.saveToDevice	Salvar no dispositivo
@@ -1354,9 +1377,12 @@ search.inOtherFolders	Em outras pastas
 search.volumes	Volumes
 search.nothingInThisFolder	Nada nesta pasta se chama ou contém “%@”.
 search.showAllEverywhere	Mostrar todos os resultados em todos os lugares
-offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Disponível offline” em um arquivo ou pasta.
-offline.removeItemTitle	Remover “%@” de Disponível offline?
-offline.removeItemsTitle	Remover %lld itens de Disponível offline?
+search.fromAllFolders	Resultados de todas as pastas
+search.onlyFolder	Somente %@
+search.typeOneMoreLetter	Digite mais uma letra
+offline.tabEmpty	Ainda não há nada disponível offline. Escolha “Tornar disponível offline” em um arquivo ou pasta.
+offline.removeItemTitle	Remover “%@” deste dispositivo?
+offline.removeItemsTitle	Remover %lld itens deste dispositivo?
 offline.removeItemMessage	Isso exclui os arquivos salvos para uso offline neste dispositivo. Seus arquivos no servidor não são afetados.
 offline.shareNotKept	Estes arquivos ainda não estão neste dispositivo.
 browse.actionRemoveFromOffline	Remover de offline
@@ -1366,7 +1392,13 @@ offline.rowUpdateFailed	Não foi possível atualizar
 pdfPreview.pageIndicator	%1$lld de %2$lld
 previewToolbar.savePhoto	Salvar Foto
 previewToolbar.saveVideo	Salvar Vídeo
-offline.removeEmptiesFolderMessage	Nada mais de “%@” fica neste dispositivo, então a pasta também é removida de Disponível offline. Seus arquivos no servidor não são afetados.
+previewToolbar.shareFailed	Não foi possível compartilhar este arquivo
+offline.removeEmptiesFolderMessage	Nada mais de “%@” fica neste dispositivo, então a pasta também é removida do Offline. Seus arquivos no servidor não são afetados.
+offline.renameOnServerHint	Isto também renomeia o arquivo no servidor.
+offline.keepOffline	Manter offline
+offline.removeItemsMessage	As cópias neste dispositivo são apagadas. Seus arquivos no servidor não são afetados.
+offline.added	Adicionado %@
+offline.chooseFiles	Escolher arquivos
 shareUpload.nameLabel	Nome do arquivo
 shareUpload.namesLabel	Nomes dos arquivos
 shareUpload.nameHint	O nome com que o arquivo é enviado. A extensão continua a mesma.
@@ -1377,32 +1409,34 @@ trash.title	Lixeira
 trash.searchPrompt	Buscar na lixeira
 trash.moveToTrash	Mover para a lixeira
 trash.deletePermanently	Excluir permanentemente
-trash.deleteMessage#one	A lixeira guarda os itens excluídos por %lld dia para que possam ser restaurados.
-trash.deleteMessage#other	A lixeira guarda os itens excluídos por %lld dias para que possam ser restaurados.
+trash.deleteMessage#one	A lixeira guarda os itens apagados por até %lld dia para que possam ser restaurados.
+trash.deleteMessage#other	A lixeira guarda os itens apagados por até %lld dias para que possam ser restaurados.
 trash.deleteMessageGeneric	Os itens excluídos podem ser restaurados da lixeira.
 trash.deleteSomePermanent#one	%lld deles não pode ir para a lixeira e será excluído permanentemente.
 trash.deleteSomePermanent#other	%lld deles não podem ir para a lixeira e serão excluídos permanentemente.
 trash.reasonDisabled	A lixeira está desativada.
-trash.reasonOtherDevice	Está em um disco diferente do da lixeira do seu volume.
+trash.reasonOtherDevice	Está em um disco diferente do disco da lixeira.
 trash.reasonTooLarge	É maior que toda a lixeira do seu volume.
 trash.reasonZoneRoot	Um volume inteiro não pode ir para a própria lixeira.
-trash.reasonZoneUnwritable	Não é possível gravar na lixeira do seu volume.
-trash.reasonNoZone	Não está em um local com lixeira.
+trash.reasonZoneUnwritable	Não é possível gravar na lixeira do volume.
+trash.reasonNoZone	Não está em um local que tenha lixeira.
 trash.reasonUnknown	O servidor não informou o motivo.
 trash.deleteLinkedShares#one	Este conteúdo tem %lld link de compartilhamento. Ele deixa de funcionar enquanto o conteúdo estiver na lixeira e pode ser recuperado na restauração.
 trash.deleteLinkedShares#other	Este conteúdo tem %lld links de compartilhamento. Eles deixam de funcionar enquanto o conteúdo estiver na lixeira e podem ser recuperados na restauração.
-trash.keptTitle	Não foi possível mover para a lixeira
+trash.keptTitle	Não é possível mover para a lixeira
 trash.keptTooLarge	“%1$@” tem %2$@, mais do que os %3$@ que a lixeira do volume comporta.
-trash.keptReason	“%1$@”: %2$@
+trash.keptReason	“%1$@” ainda está na pasta dele. %2$@
 trash.movedToTrash#one	%lld item movido para a lixeira
 trash.movedToTrash#other	%lld itens movidos para a lixeira
-trash.replaceKept	“%@” não pôde ir para a lixeira, então nada foi substituído.
-trash.subtitle#one	Os itens são excluídos permanentemente %lld dia após serem apagados.
-trash.subtitle#other	Os itens são excluídos permanentemente %lld dias após serem apagados.
+trash.replaceKept	Nada foi substituído, porque não foi possível mover “%@” para a lixeira.
+trash.subtitle#one	Os itens ficam por até %lld dia depois de apagados, ou menos se a lixeira ficar sem espaço.
+trash.subtitle#other	Os itens ficam por até %lld dias depois de apagados, ou menos se a lixeira ficar sem espaço.
 trash.emptyState	A lixeira está vazia.
 trash.disabledNotice	A lixeira está desativada: excluir apaga permanentemente. O que ainda está aqui pode ser restaurado.
 trash.unavailable	Volume indisponível
 trash.removedToday	Removido hoje
+trash.timeLeft	Restam: %@
+trash.lastDay	Último dia
 trash.removedIn#one	Removido em %lld dia
 trash.removedIn#other	Removido em %lld dias
 trash.locationPersonal	Pasta pessoal
@@ -1411,6 +1445,7 @@ trash.deletedByYou	Você
 trash.deletedByShareLink	Link de compartilhamento
 trash.deletedByUnknown	Desconhecido
 trash.deletedBy	Excluído por %@
+trash.deletedThroughShareLink	Apagado por um link compartilhado
 trash.restore	Restaurar
 trash.restoreTo	Restaurar em
 trash.restoreToTitle	Restaurar em
@@ -1418,28 +1453,28 @@ trash.restoreHere	Restaurar aqui
 trash.restoreFolder	Restaurar a pasta inteira
 trash.openLocation	Abrir local original
 trash.emptyTrash	Esvaziar lixeira
-trash.forget	Esquecer
+trash.confirmDeleteNamed	“%@” será removido para sempre. Isso não pode ser desfeito.
+trash.confirmDeleteUnavailable	O volume de “%@” não está disponível. O item sai da lixeira, mas o arquivo continua nesse volume e aparecerá aqui de novo se o volume voltar.
 trash.confirmDeleteTitle	Excluir permanentemente?
 trash.confirmDeleteMessage#one	%lld item será removido definitivamente. Isso não pode ser desfeito.
 trash.confirmDeleteMessage#other	Estes %lld itens serão excluídos permanentemente. Esta ação não pode ser desfeita.
 trash.confirmEmptyTitle	Esvaziar a lixeira?
-trash.confirmEmptyMessage	Tudo o que está na sua lixeira será excluído permanentemente. Esta ação não pode ser desfeita.
 trash.restored#one	%lld item restaurado
 trash.restored#other	%lld itens restaurados
 trash.renamed	“%1$@” foi restaurado como “%2$@”: o nome já estava em uso.
-trash.notRestored#one	%lld item não pôde ser restaurado.
-trash.notRestored#other	%lld itens não puderam ser restaurados.
+trash.notRestored#one	%lld item não pôde ser restaurado
+trash.notRestored#other	%lld itens não puderam ser restaurados
 trash.deletedPermanently#one	%lld item excluído permanentemente
 trash.deletedPermanently#other	%lld itens excluídos permanentemente
-trash.notDeleted#one	%lld item não pôde ser excluído.
-trash.notDeleted#other	%lld itens não puderam ser excluídos.
+trash.notDeleted#one	%lld item não pôde ser excluído
+trash.notDeleted#other	%lld itens não puderam ser excluídos
 trash.emptied#one	Lixeira esvaziada: %lld item removido
 trash.emptied#other	Lixeira esvaziada: %lld itens removidos
 trash.leftBehind#one	%lld item não pôde ser removido e continua lá.
 trash.leftBehind#other	%lld itens não puderam ser removidos e continuam lá.
 trash.failureForbidden	Você não pode mais gravar onde ele estava.
 trash.failureBlocked	Algo agora ocupa o lugar da sua pasta.
-trash.failureUnavailable	Seu volume não está disponível.
+trash.failureUnavailable	O volume não está disponível.
 trash.failureBusy	Já está sendo processado.
 trash.failureLost	Seu conteúdo havia desaparecido.
 trash.failureNotFound	Não está mais na lixeira.
@@ -1447,13 +1482,13 @@ trash.failureDestinationForbidden	Você não pode criar itens nessa pasta.
 trash.failureInvalidDestination	Essa pasta não pode recebê-lo.
 trash.failureCancelled	A restauração parou antes de chegar a ele.
 trash.failureUnknown	Não foi possível processá-lo.
-trash.sharesBadge	Compartilhado
-trash.sharesChooseTitle	O que fazer com os links de compartilhamento?
+trash.sharesBadge	Tinha links compartilhados
+trash.sharesChooseTitle	Restaurar os links de compartilhamento também?
 trash.sharesChooseMessage#one	%lld link de compartilhamento pertencia ao que você está restaurando. Ele não funciona desde a exclusão.
 trash.sharesChooseMessage#other	%lld links de compartilhamento pertenciam ao que você está restaurando. Eles não funcionam desde a exclusão.
 trash.sharesChooseElsewhere	Recuperados, eles apontarão para o novo local.
-trash.sharesKeep	Restaurar os links de compartilhamento
-trash.sharesDrop	Excluir os links de compartilhamento
+trash.sharesKeep	Restaurar com links
+trash.sharesDrop	Apagar os links
 trash.sharesRestored#one	%lld link de compartilhamento recuperado
 trash.sharesRestored#other	%lld links de compartilhamento recuperados
 trash.sharesDropped#one	%lld link de compartilhamento excluído
@@ -1466,6 +1501,28 @@ trash.columnOriginalLocation	Local original
 trash.columnDeletedBy	Excluído por
 trash.columnDeletedOn	Excluído em
 trash.columnRemoved	Remoção
+trash.stayedUnavailable#one	%lld item ficou: o volume dele não está disponível.
+trash.stayedUnavailable#other	%lld itens ficaram: o volume deles não está disponível.
+trash.confirmDeleteSomeUnavailable#one	%lld deles está em um volume que não está disponível, então o arquivo continua lá.
+trash.confirmDeleteSomeUnavailable#other	%lld deles estão em um volume que não está disponível, então os arquivos continuam lá.
+trash.moveManyTitle#one	Mover %lld item para a lixeira?
+trash.moveManyTitle#other	Mover %lld itens para a lixeira?
+trash.confirmEmptyCount#one	%lld item será apagado permanentemente.
+trash.confirmEmptyCount#other	%lld itens serão apagados permanentemente.
+trash.moveOneTitle	Mover “%@” para a lixeira?
+trash.keptPermanentWarning	Não é possível desfazer o apagamento permanente.
+trash.openFailedNamed	Não foi possível abrir “%@”
+trash.notDeletedNamed	Não foi possível apagar “%@”
+trash.notRestoredNamed	Não foi possível restaurar “%@”
+trash.emptyFile	Este arquivo está vazio
+trash.inTrash	Na lixeira
+trash.inTrashFor	Na lixeira, restam %@
+trash.staysFor	Fica por
+trash.restoreToFolder	Restaurar em uma pasta
+trash.unavailableNote	O volume não está disponível, então não é possível restaurar agora.
+trash.offTitle	A lixeira está desativada
+trash.offBody	Ao apagar, os itens são removidos imediatamente.
+trash.deletedOnDate	Apagado %@
 media.audioTrack	Faixa de áudio
 media.subtitles	Legendas
 media.tracks	Áudio e legendas
@@ -1511,11 +1568,15 @@ apiTokens.badgeActive	Ativo
 common.decrease	Diminuir
 common.increase	Aumentar
 common.moreInfo	Mais informações
-common.retryFailed	Tentar novamente com falha
+common.retryFailed	Tentar os arquivos com falha novamente
 common.filters	Filtros
 common.clearFinished	Limpar concluídos
 versionedFiles.pathHeader	Caminho
 versionedFiles.versionsHeader	Versões
+versionedFiles.versionCount#one	%lld versão
+versionedFiles.versionCount#other	%lld versões
+versionedFiles.confirmDeleteCount#one	Apagar %lld versão?
+versionedFiles.confirmDeleteCount#other	Apagar %lld versões?
 fileInfo.sectionSelected	Selecionados
 fileInfo.selectionFootnote	Compartilhamento, versões e permissões aparecem quando um único item está selecionado.
 fileInfo.moreSelected	mais %lld
@@ -1536,12 +1597,13 @@ lock.signIn	Entrar
 lock.otherAccount	Essa é outra conta. Entre como %@ para desbloquear, ou saia.
 lock.status	Bloqueado
 lock.selectOrAddAccount	Escolher ou adicionar conta
+lock.errorUnreachable	Não foi possível acessar %@. Verifique sua conexão e tente novamente.
 lockedSettings.note	%@ está bloqueada. Os ajustes da conta e do servidor voltam depois que você entrar de novo.
 lockedSettings.showLockScreen	Mostrar tela de bloqueio
 lockedSettings.accountFooter	Esta conta está bloqueada e a sessão terminou. Entre de novo pela tela de bloqueio para ver os ajustes dela e do servidor.
-requireSignIn.footer	Quando você sai do app, esta conta é bloqueada e a sessão termina. Para desbloquear é preciso entrar de novo, com sua chave de segurança se o seu login pedir uma.
-requireSignIn.sectionLock	Bloquear
-requireSignIn.appStart	Ao abrir o app
+requireSignIn.footer	Uma conta bloqueada exige uma nova entrada, com sua chave de segurança se ela for solicitada.
+requireSignIn.sectionLock	Bloquear ao sair
+requireSignIn.appStart	Somente quando o app reiniciar
 requireSignIn.immediately	Imediatamente
 requireSignIn.thirtySeconds	Após 30 segundos
 requireSignIn.oneMinute	Após 1 minuto
@@ -1549,6 +1611,9 @@ requireSignIn.fiveMinutes	Após 5 minutos
 requireSignIn.keepOfflineFiles	Manter arquivos offline
 requireSignIn.keepOfflineFilesFooter	Se desativado, o bloqueio também remove deste dispositivo os arquivos offline e as pastas em cache desta conta.
 shareUpload.locked	O NextExplorer está bloqueado. Abra o app, entre novamente e compartilhe de novo.
+shareUpload.readyCount	%1$lld de %2$lld arquivos prontos
+shareUpload.unreachable	Não foi possível acessar %@. O envio começa quando o servidor responder.
+shareUpload.startedTitle	Seu envio começou
 requireSignIn.navigationTitle	Exigir login
 requireSignIn.toggle	Exigir login
 
@@ -1563,7 +1628,7 @@ emptyGuide.sharedTitle	Compartilhar com um link
 emptyGuide.sharedTitleCard	Nada compartilhado ainda
 emptyGuide.sharedBody	Clique com o botão direito em um arquivo ou pasta em Explorar e escolha “%@”.\nO link aparece aqui, com quem pode abrir e até quando.
 emptyGuide.sharedBodyTouch	Toque e segure um arquivo ou pasta em Explorar e escolha “%@”.\nO link aparece aqui, com quem pode abrir e até quando.
-emptyGuide.sharedBodyCard	Os links que você cria em Explorar aparecem aqui, com quem pode abri-los.
+emptyGuide.sharedBodyCard	Toque e segure um arquivo ou pasta em Explorar e escolha Criar link de compartilhamento.
 emptyGuide.sharedWithMeTitle	Nada foi compartilhado com você ainda
 emptyGuide.offlineTitle	Manter arquivos neste Mac
 emptyGuide.offlineTitleDevice	Manter arquivos neste dispositivo
@@ -1585,11 +1650,11 @@ emptyGuide.trashTitle	A lixeira está vazia
 emptyGuide.trashRestore	Restaurar devolve um item para onde estava, ou para a pasta que você escolher.
 emptyGuide.trashShareLinks	Os links de compartilhamento param de funcionar enquanto o arquivo está aqui.\nUma restauração pode trazê-los de volta.
 emptyGuide.browseDropTitle	Solte arquivos aqui para enviar
-emptyGuide.browseRootUnassignedTitle	Nenhum volume atribuído.
-emptyGuide.browseRootUnassignedBody	Um administrador atribui volumes a você.\nOs links que outras pessoas compartilham com você ficam em Compartilhado.
+emptyGuide.browseRootUnassignedTitle	Nenhum volume atribuído
+emptyGuide.browseRootUnassignedBody	Um administrador atribui volumes a você.\nOs links que outras pessoas compartilham com você estão em Compartilhado.
 emptyGuide.goToShared	Ir para Compartilhado
 emptyGuide.browseRootNoVolumesTitle	O servidor não tem volumes
-emptyGuide.browseRootVolumeFolders	Cada pasta no diretório de volumes do servidor aparece aqui como um volume.
+emptyGuide.browseRootVolumeFolders	Cada pasta na pasta de volumes do servidor aparece aqui como um volume.
 emptyGuide.browseRootAddFolder	Adicione uma pasta lá no servidor e depois escolha Atualizar.
 common.minimize	Minimizar
 emptyGuide.folderMissingTitle	Esta pasta não está aqui
@@ -1603,7 +1668,7 @@ emptyGuide.searchNoMatchesTip	Confira a ortografia ou procure em todas as pastas
 emptyGuide.searchNoMatchesAnywhereTip	Confira a ortografia ou tente parte do nome.
 emptyGuide.searchFailedTitle	A busca não terminou
 emptyGuide.clearSearch	Limpar busca
-emptyGuide.searchFailedBanner	A busca no servidor não terminou.
+emptyGuide.searchFailedBanner	A busca no servidor não terminou
 settings.sectionFolders	Pastas
 browse.actionOpenAtLaunch	Abrir ao Iniciar
 browse.actionStopOpeningAtLaunch	Parar de Abrir ao Iniciar
@@ -1611,8 +1676,8 @@ browse.launchFolderSet	%@ abre ao iniciar
 browse.launchFolderMissing	%@ não existe mais, então a pasta acima mais próxima foi aberta.
 settings.rowOpensAtLaunch	Abre ao Iniciar
 settings.launchFolderTopLevel	Nível Superior
-settings.launchFolderClear	Limpar
-settings.launchFolderFooter	Toque e segure uma pasta e escolha Abrir ao Iniciar, ou toque na pasta acima, para mudar. Só para %@ neste servidor.
+settings.launchFolderClear	Remover pasta inicial
+settings.launchFolderFooter	Toque e segure qualquer pasta, escolha Mais e depois Abrir ao iniciar, ou toque na pasta acima. Somente para %@ neste servidor.
 settings.launchFolderFooterMac	Clique com o botão direito em uma pasta e escolha Abrir ao Iniciar, ou clique em Escolher, para mudar.
 settings.launchFolderFooterTouch	Toque e segure uma pasta e escolha Abrir ao Iniciar, ou toque em Escolher, para mudar.
 settings.launchFolderAccount	Para %@ neste servidor
@@ -1623,12 +1688,15 @@ media.skipForward	Avançar 10 segundos
 officeEditor.saving	Salvando…
 officeEditor.saved	Todas as alterações salvas
 officeEditor.viewOnly	Somente leitura
+officeEditor.openFailedTitle	Não foi possível abrir o editor
+officeEditor.offlineCopy	Não é possível editar offline. Mostrando a cópia salva.
 browse.actionPreview	Visualizar
 browse.searchInspectorTitle	Nenhum resultado selecionado
 browse.searchInspectorTip	Selecione um resultado para ver onde ele está e como correspondeu.
 fileInfo.rowMatched	Correspondência
 fileInfo.rowLine	Linha
 fileInfo.quickShowInFolder	Mostrar na Pasta
+fileInfo.versionDeleteFailed	Não foi possível apagar a versão “%@”
 emptyGuide.listFailedTitle	Não foi possível acessar o servidor
 emptyGuide.listFailedChecks	Verifique estes itens e tente novamente:
 emptyGuide.listFailedNetwork	O Wi-Fi ou outra rede está ativado
@@ -1639,9 +1707,9 @@ emptyGuide.openOffline	Abrir Offline
 emptyGuide.listFailedOfflineTitle	Você está offline
 emptyGuide.listFailedServerBody	Ele pode estar ocupado ou reiniciando, então tentar de novo costuma funcionar.
 emptyGuide.listFailedNoAccessTitle	Você não tem acesso
-emptyGuide.listFailedNoAccessBody	Peça ao administrador do servidor para dar acesso à sua conta.
+emptyGuide.listFailedNoAccessBody	Peça ao administrador do servidor que dê acesso à sua conta.
 emptyGuide.listFailedOtherTitle	Não foi possível carregar esta lista
-emptyGuide.listFailedOtherBody	Tente novamente em instantes. Se continuar acontecendo, os detalhes abaixo ajudam o administrador do servidor.
+emptyGuide.listFailedOtherBody	Tente novamente daqui a pouco. Se continuar acontecendo, os detalhes abaixo ajudam o administrador do servidor.
 emptyGuide.listFailedOtherBodyShort	Tente novamente em instantes.
 emptyGuide.showDetails	Mostrar detalhes
 emptyGuide.hideDetails	Ocultar detalhes
@@ -1653,6 +1721,9 @@ emptyGuide.status500	Erro interno do servidor
 emptyGuide.status502	Gateway inválido
 emptyGuide.status503	Serviço indisponível
 emptyGuide.status504	Tempo limite do gateway esgotado
+emptyGuide.listFailedOfflineBody	Conecte-se à internet ou abra seus arquivos offline.
+emptyGuide.localNetworkBlocked	O NextExplorer pode não ter permissão para usar a rede local.
+emptyGuide.favoritesBodyCard	Toque e segure uma pasta em Explorar, escolha Mais e depois %@.
 macSettings.addAccountOnHeader	Adicionar uma conta em
 macSettings.anotherServer	Outro servidor
 macSettings.anotherServerDetail	Digite o endereço de um servidor
@@ -1660,16 +1731,22 @@ login.errorAccountAlreadyAdded	Você já está conectado como %@. Mude para essa
 common.saveFailed	Não foi possível salvar. Tente novamente.
 common.saveFailedTitle	Não foi possível salvar
 common.loadFailedTitle	Não foi possível carregar
-common.unavailableTitle	Permissão negada
+common.unavailableTitle	Somente para administradores
 dialog.keepFiles	Manter arquivos
 dialog.staySignedIn	Continuar conectado
-error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Saia e entre novamente para revisá-lo.
-error.serverCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue.
+error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Revise-o nas configurações do NextExplorer, em Servidor.
+error.serverCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue. Revise-o nas configurações do NextExplorer, em Servidor.
+error.accountsSignedOutHint	Sua sessão terminou em %@
 login.errorServerCertificateNotTrusted	O certificado deste servidor não é confiável.
 login.errorServerCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue.
 login.trustCertificateTitle	Confiar neste servidor?
 login.trustCertificateMessage	“%1$@” apresenta um certificado que seu dispositivo não consegue verificar. Continue somente se esta impressão digital corresponder ao seu servidor:\n\n%2$@
 login.trustCertificateButton	Confiar e continuar
+login.sessionEndedNotice	Sua sessão terminou, então os arquivos offline deste dispositivo foram removidos. Seus arquivos no servidor estão seguros.
+login.forgotPasswordHint	Esqueceu? O administrador do servidor pode definir uma nova.
+login.lostCodesHint	Perdeu seus códigos? Peça ao administrador do servidor que redefina a autenticação em duas etapas.
+login.recoveryTitle	Digite um código de recuperação
+login.diagnosticsEmpty	Nenhuma tentativa de entrada ainda
 settings.serverNeedsVersion	Requer o servidor %@
 settings.serverNeeds	requer %@
 settings.serverVersionRow	Versão do servidor
@@ -1681,24 +1758,40 @@ settings.serverFeatureArchives	Extrair
 settings.serverFeatureVersions	Versões de arquivos
 settings.serverFeatureActivity	Registro de atividades
 settings.serverFeatureFolderSizes	Tamanho das pastas
-settings.serverOlderNote	Este servidor é mais antigo do que o app espera.
 excludedPaths.newPath	Adicionar um novo caminho
 common.defaultValue	Padrão: %@
+common.expanded	Expandido
+common.collapsed	Recolhido
 settings.otherAccounts#one	%lld outra conta
 settings.otherAccounts#other	%lld outras contas
 browse.searchEverywhereTitle	Não está aqui?
 browse.searchEverywhereSubtitle	Buscar “%@” em todas as pastas
 transfers.title	Transferências
+transfers.cancelAllQuestion	Cancelar tudo o que não terminou?
+transfers.keepGoing	Continuar
 transfers.downloads	Downloads
-transfers.retryAllFailed	Tentar novamente todas as falhas
-textPreview.saveFailedTitle	Não foi possível salvar
+transfers.retryAllFailed	Tentar tudo o que falhou novamente
 textPreview.saveFailedMessage	Suas alterações ainda estão aqui.
-browse.launchFolderChangeTitle	Alterar a pasta inicial?
-browse.launchFolderChangeMessage	A pasta inicial é %@. Ela passará a ser %@.
-browse.launchFolderChangeConfirm	Alterar pasta inicial
+textPreview.conflictMessageNoVersions	Se você mantiver sua versão, as alterações no servidor serão perdidas. Ou descarte suas edições e carregue o arquivo do servidor.
+browse.launchFolderChangeTitle	Alterar o que abre ao iniciar?
+browse.launchFolderChangeMessage	%2$@ abrirá ao iniciar em vez de %1$@.
+browse.launchFolderChangeConfirm	Alterar pasta
 browse.launchFolderChangeKeep	Manter a antiga
-browse.launchFolderInfoTitle	Pasta inicial
-browse.launchFolderInfoMessage	Esta pasta abre ao iniciar o app. Para alterá-la, escolha Abrir ao iniciar no menu Mais de outra pasta.
+browse.launchFolderInfoTitle	Abre ao iniciar
+browse.launchFolderInfoMessage	Esta pasta abre quando você inicia o app. Para mudar, escolha Abrir ao iniciar no menu Mais de outra pasta.
+browse.actionMoveToFolder	Mover para pasta
+browse.destinationPickerMoveNamed	Mover “%@”
+browse.destinationPickerCopyNamed	Copiar “%@”
+browse.pasteOpenFolder	Abra uma pasta para colar
+browse.pasteAlreadyHere	Já está nesta pasta
+browse.openFolderAtLaunch	Abrir esta pasta ao iniciar
+browse.archivePasswordMessageNamed	Digite a senha de “%@” para extraí-lo.
+browse.deleteChecking	Verificando se isto pode ir para a lixeira.
+browse.deleteUnchecked	Não foi possível verificar a lixeira nem os links de compartilhamento. Se este servidor tiver uma lixeira, o que você apagar vai para lá. Se não tiver, isto não pode ser desfeito.
+browse.progressMovingNamed	Movendo %@
+browse.progressCopyingNamed	Copiando %@
+browse.showDownloads	Mostrar downloads
+browse.openTrash	Abrir lixeira
 settings.toggleShowExtensionWhenRenaming	Mostrar extensão ao renomear
 settings.toggleShowExtensionWhenRenamingInfo	Os campos de renomear escondem a extensão do arquivo, como .pdf, e a repõem ao salvar, para que renomear não mude o tipo do arquivo por engano. Ative para ver e editar a extensão.
 settings.toggleShowExtensionWhenRenamingHint	Quando desativado, renomear não altera o tipo do arquivo por acidente.
@@ -1709,3 +1802,14 @@ settings.sectionPasting	Colar
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Trocar de conta?
 settings.switchAccountMessage	Trocar para %1$@ em %2$@?
+serverCertificate.header	Conexão
+serverCertificate.title	Certificado do servidor
+serverCertificate.check	Verificar
+serverCertificate.trusted	Confiável
+serverCertificate.unreachable	Não foi possível acessar o servidor
+serverCertificate.notSaved	Não foi possível salvar sua escolha neste dispositivo
+serverCertificate.changedTitle	O certificado deste servidor mudou
+serverCertificate.changedMessage	“%1$@” apresenta um certificado diferente daquele em que você confiou. Alguém pode estar interceptando a conexão. Confie nele somente se souber que ele foi substituído e se esta impressão digital corresponder ao seu servidor:\n\n%2$@
+serverCertificate.trustNew	Confiar no novo
+settings.serverOlderNote	Atualize o servidor para %@ ou posterior para usar todos os recursos.
+settings.switchAccount	Trocar de conta

@@ -136,22 +136,25 @@ struct BrowseDeleteAndArchiveTests {
         }
     }
 
-    @Test("Deleting from the preview closes the cover at once and deletes after the settle delay")
-    func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle() async {
+    @Test(
+        "Delete confirmed from the preview closes the cover at once and deletes after the settle delay",
+        arguments: [false, true]
+    )
+    func deleteConfirmedFromPreviewDismissesTheCoverThenDeletesAfterASettle(isPermanent: Bool) async {
         var state = BrowseFixtures.state(SampleName.documents, items: [photo])
         state.preview.previewItem = photo
         state.delete.phase = .confirming(.item(photo), .idle)
         let clock = TestClock()
-        let deletes = LockIsolated(0)
+        let sent = LockIsolated<[Bool]>([])
         let store = BrowseFixtures.store(state) {
             $0.continuousClock = clock
-            $0.filesClient.deleteItems = { _, _, _, _ in
-                deletes.withValue { $0 += 1 }
+            $0.filesClient.deleteItems = { _, _, permanent, _ in
+                sent.withValue { $0.append(permanent) }
                 return DeleteOutcome()
             }
         }
 
-        await store.send(.deleteConfirmedFromPreview(permanent: false))
+        await store.send(.deleteConfirmedFromPreview(permanent: isPermanent))
         // The cover closes right away; the request waits for the settle so the row animates out of
         // the list, not in the middle of the transition.
         await store.receive(.previewDismissed)
@@ -165,7 +168,7 @@ struct BrowseDeleteAndArchiveTests {
         }
         await store.receive(\.preview.delegate.closed)
         await store.receive(.delegate(.previewClosed))
-        #expect(deletes.value == 0)
+        #expect(sent.value.isEmpty)
         await clock.advance(by: .milliseconds(350))
         await store.receive(\.delete.deleteResponse.success) {
             $0.isPerformingFileAction = false
@@ -176,55 +179,14 @@ struct BrowseDeleteAndArchiveTests {
         }
         await store.receive(\.delegate.contentsChanged)
         await store.receive(.delegate(.removed))
-        #expect(deletes.value == 1)
-    }
-
-    @Test("Deleting permanently from the preview closes the cover at once and deletes for good after the settle delay")
-    func deletePermanentlyConfirmedFromPreviewDeletesForGood() async {
-        var state = BrowseFixtures.state(SampleName.documents, items: [photo])
-        state.preview.previewItem = photo
-        state.delete.phase = .confirming(.item(photo), .idle)
-        let clock = TestClock()
-        let permanent = LockIsolated<[Bool]>([])
-        let store = BrowseFixtures.store(state) {
-            $0.continuousClock = clock
-            $0.filesClient.deleteItems = { _, _, isPermanent, _ in
-                permanent.withValue { $0.append(isPermanent) }
-                return DeleteOutcome()
-            }
-        }
-
-        await store.send(.deleteConfirmedFromPreview(permanent: true))
-        await store.receive(.previewDismissed)
-        await store.receive(\.delete.deleteConfirmedAfterPreview) {
-            $0.isPerformingFileAction = true
-            $0.delete.phase = .idle
-            $0.delete.inFlight.insert(.fileAction)
-        }
-        await store.receive(\.preview.dismissed) {
-            $0.preview.previewItem = nil
-        }
-        await store.receive(\.preview.delegate.closed)
-        await store.receive(.delegate(.previewClosed))
-        #expect(permanent.value.isEmpty)
-        await clock.advance(by: .milliseconds(350))
-        await store.receive(\.delete.deleteResponse.success) {
-            $0.isPerformingFileAction = false
-            $0.delete.inFlight.remove(.fileAction)
-        }
-        await store.receive(\.delete.delegate.deleted) {
-            $0.items = []
-        }
-        await store.receive(\.delegate.contentsChanged)
-        await store.receive(.delegate(.removed))
-        #expect(permanent.value == [true])
+        #expect(sent.value == [isPermanent])
     }
 
     // MARK: Extract and compress
 
     @Test("Extracting a zip adds the extracted folder beside it")
     func extractZipAddsTheExtractedFolderOnSuccess() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let extracted = BrowseFixtures.folder("bundle")
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
             $0.filesClient.extractZip = { _, _, _ in extracted }
@@ -251,7 +213,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("Extract here puts every entry of the archive in the folder on screen")
     func extractHerePlacesEveryEntryInTheFolder() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let notes = BrowseFixtures.file(SampleName.notesText)
         let photo = BrowseFixtures.file(TestFile.aPhoto)
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
@@ -279,7 +241,7 @@ struct BrowseDeleteAndArchiveTests {
 
     @Test("Entries picked inside an archive come out beside it through the archive route")
     func pickedEntriesExtractBesideTheArchive() async {
-        let archive = BrowseFixtures.file(FilesFeatureTestValue.bundleName)
+        let archive = BrowseFixtures.file(TestFile.bundleZip)
         let extracted = BrowseFixtures.file(SampleName.notesText)
         let asked = LockIsolated<[String]>([])
         let store = BrowseFixtures.store(BrowseFixtures.state(items: [archive], access: BrowseTestSupport.fullAccess)) {
@@ -315,7 +277,7 @@ struct BrowseDeleteAndArchiveTests {
             $0.filesClient.extractZip = { _, _, _ in throw FilesClientError.server(statusCode: 415) }
         }
 
-        await store.send(.extractButtonTapped(BrowseFixtures.file(FilesFeatureTestValue.bundleName)))
+        await store.send(.extractButtonTapped(BrowseFixtures.file(TestFile.bundleZip)))
         await store.receive(\.archive.extractRequested) {
             $0.isPerformingFileAction = true
             $0.archive.inFlight = .fileAction

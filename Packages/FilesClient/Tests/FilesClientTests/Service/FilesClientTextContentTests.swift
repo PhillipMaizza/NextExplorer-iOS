@@ -45,7 +45,7 @@ extension FilesClientLiveTests {
             #expect(json["path"] == Constants.docsMarkdown)
         }
 
-        @Test(arguments: [(400, "movie.mp4"), (415, "binary.dat")])
+        @Test(arguments: [(400, TestFile.clip), (415, "binary.dat")])
         func fetchTextContentMapsTooLargeBinaryOrUnsupportedToAServerError(status: Int, name: String) async {
             stub(statusCode: status, body: Data())
             await #expect(throws: FilesClientError.server(statusCode: status)) {
@@ -118,11 +118,11 @@ extension FilesClientLiveTests {
             let puts = { StubURLProtocol.requests.count { $0.httpMethod == HTTPMethod.put.rawValue } }
 
             await #expect(throws: FilesClientError.changedOnServer) {
-                try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             }
             #expect(puts() == 0, "a copy that may be older than the server's never overwrites it unasked")
 
-            try await client.saveTextContent(serverURL, TestPath.docsNote, FilesClientTestValue.localEdit)
+            try await client.saveTextContent(serverURL, TestPath.docsNote, TestValue.mine)
             #expect(puts() == 1, "Overwrite after the prompt goes through")
             resetStubs()
         }

@@ -71,7 +71,7 @@ struct BrowseFolderSizesFeatureTests {
             BrowseFolderSizesFeature()
         } withDependencies: {
             $0.filesClient.refreshFolderSize = { _, _ in
-                throw FilesClientError.serverMessage(statusCode: 400, message: "Excluded.")
+                throw FilesClientError.serverMessage(statusCode: 400, message: TestFailure.excluded)
             }
         }
 
@@ -80,7 +80,7 @@ struct BrowseFolderSizesFeatureTests {
             $0.refreshingFolderSizeIDs = []
             $0.refusedFolderSizeRefreshIDs = [docs.id]
         }
-        await store.receive(.delegate(.refreshFailed("Excluded.")))
+        await store.receive(.delegate(.refreshFailed(TestFailure.excluded)))
     }
 
     @Test("A rescan that fails for another reason reports up without marking the folder")

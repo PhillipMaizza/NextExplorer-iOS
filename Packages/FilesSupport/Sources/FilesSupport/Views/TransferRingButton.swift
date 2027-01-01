@@ -1,12 +1,18 @@
 import SwiftUI
 
 public struct TransferRing {
-    let progress: Double?
+    public enum Activity: Equatable {
+        case running(Double?)
+        case paused
+        case failed
+    }
+
+    let activity: Activity
     let hasFailures: Bool
     let open: () -> Void
 
-    public init(progress: Double?, hasFailures: Bool, open: @escaping () -> Void) {
-        self.progress = progress
+    public init(activity: Activity, hasFailures: Bool, open: @escaping () -> Void) {
+        self.activity = activity
         self.hasFailures = hasFailures
         self.open = open
     }
@@ -23,37 +29,72 @@ public extension EnvironmentValues {
     private enum Metrics {
         static let size: CGFloat = .size32
         static let lineWidth: CGFloat = 3
+        static let glyph: CGFloat = .size12
+        static let trackOpacity: Double = 0.25
+        static let minArcFraction = 0.03
+        static let percentScale: CGFloat = 0.5
     }
 
     private struct TransferRingButton: View {
         let ring: TransferRing
 
         private var tint: Color {
-            ring.hasFailures ? Color.negative : Color.accent
+            switch ring.activity {
+            case .running: Color.accent
+            case .paused: Color.secondaryDS
+            case .failed: Color.negative
+            }
+        }
+
+        private var progress: Double? {
+            if case let .running(progress) = ring.activity { progress } else { nil }
         }
 
         var body: some View {
             Button(action: ring.open) {
                 ZStack {
-                    Circle().stroke(tint.opacity(0.25), lineWidth: Metrics.lineWidth)
-                    if let progress = ring.progress {
+                    Circle().stroke(tint.opacity(Metrics.trackOpacity), lineWidth: Metrics.lineWidth)
+                    switch ring.activity {
+                    case .paused:
+                        glyph(IconKit.pause)
+                    case .failed:
+                        Circle().stroke(tint, lineWidth: Metrics.lineWidth)
+                        glyph(IconKit.exclamation)
+                    case .running(nil):
+                        DSSpinner(size: .small, color: tint)
+                    case let .running(progress?):
                         Circle()
-                            .trim(from: 0, to: ring.hasFailures ? 1 : max(progress, 0.03))
+                            .trim(from: 0, to: max(progress, Metrics.minArcFraction))
                             .stroke(tint, style: StrokeStyle(lineWidth: Metrics.lineWidth, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                         Text(progress, format: .percent.precision(.fractionLength(0)))
                             .type(.caption(.bold), style: .primaryOnSurface)
-                            .minimumScaleFactor(0.5)
+                            .minimumScaleFactor(Metrics.percentScale)
                             .lineLimit(1)
                             .padding(.space2)
-                    } else {
-                        DSSpinner(size: .small, color: tint)
                     }
                 }
                 .frame(width: Metrics.size, height: Metrics.size)
+                .overlay(alignment: .topTrailing) {
+                    if ring.hasFailures, ring.activity != .failed {
+                        Circle().fill(Color.negative).frame(width: .space8, height: .space8)
+                    }
+                }
             }
             .accessibilityLabel(L10n.Transfers.title)
-            .accessibilityValue(ring.progress?.formatted(.percent.precision(.fractionLength(0))) ?? "")
+            .accessibilityValue(accessibilityValue)
+        }
+
+        private func glyph(_ icon: Image) -> some View {
+            icon.resizable().scaledToFit().foregroundStyle(tint).frame(width: Metrics.glyph, height: Metrics.glyph)
+        }
+
+        private var accessibilityValue: String {
+            switch ring.activity {
+            case .paused: L10n.Uploads.statusWaiting
+            case .failed: L10n.ShareUpload.notificationAllFailedTitle
+            case .running: progress?.formatted(.percent.precision(.fractionLength(0))) ?? ""
+            }
         }
     }
 
@@ -61,7 +102,7 @@ public extension EnvironmentValues {
         NavigationStack {
             Color.clear.transferRingToolbar()
         }
-        .environment(\.transferRing, TransferRing(progress: 0.4, hasFailures: false, open: {}))
+        .environment(\.transferRing, TransferRing(activity: .running(0.4), hasFailures: true, open: {}))
     }
 
     private struct TransferRingToolbar: ViewModifier {

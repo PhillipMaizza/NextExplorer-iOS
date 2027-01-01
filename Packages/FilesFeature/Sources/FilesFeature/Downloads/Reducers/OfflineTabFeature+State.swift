@@ -73,19 +73,30 @@ extension OfflineTabFeature.State {
     }
 
     var deleteConfirmationTitle: String {
-        guard let item = savedFile.deleteConfirmationItem else { return L10n.Downloads.deleteConfirmTitle }
-        return L10n.Downloads.deleteConfirmOne(item.fileName)
+        OfflineRemovalRequest.title(names: savedFile.deleteConfirmationItem.map { [$0.fileName] } ?? [])
     }
 
     var bulkDeleteConfirmationTitle: String {
-        if selectedDownloadIDs.count == 1, let id = selectedDownloadIDs.first, let download = downloads[id: id] {
-            return L10n.Downloads.deleteConfirmOne(download.fileName)
-        }
-        return L10n.Downloads.deleteConfirmMany(selectedDownloadIDs.count)
+        OfflineRemovalRequest.title(
+            names: selectedPinnedPaths.map { ($0 as NSString).lastPathComponent }
+                + downloads.filter { selectedDownloadIDs.contains($0.id) }.map(\.fileName)
+        )
     }
 
     var selectedCount: Int {
         selectedDownloadIDs.count + selectedPinnedPaths.count
+    }
+
+    func canShareSelection(_ pinned: [OfflinePinnedRootUsage]) -> Bool {
+        !selectedDownloadIDs.isEmpty || !selectedPinnedFiles(pinned).isEmpty
+    }
+
+    func selectionShare(_ pinned: [OfflinePinnedRootUsage]) -> OfflineTabFeature.Action {
+        .shareButtonTapped(pinnedPaths: selectedPinnedFiles(pinned), saved: selectedDownloadURLs)
+    }
+
+    private func selectedPinnedFiles(_ pinned: [OfflinePinnedRootUsage]) -> [String] {
+        pinned.map(\.root).filter { !$0.isDirectory && selectedPinnedPaths.contains($0.path) }.map(\.path)
     }
 
     var selectedDownloadURLs: [URL] {

@@ -15,7 +15,7 @@ struct LoginFormBindingTests {
     @Test("Picking the scheme that is already selected still counts as the user's choice and resets the connection")
     func repickingTheSameSchemeResetsTheConnection() async {
         let store = Support.makeStore(
-            LoginFormFeature.State(connectionPhase: .success, scheme: .https, host: Support.host),
+            LoginFormFeature.State(connectionPhase: .success, scheme: .https, host: TestHost.nextExplorer),
             clock: TestClock()
         )
 

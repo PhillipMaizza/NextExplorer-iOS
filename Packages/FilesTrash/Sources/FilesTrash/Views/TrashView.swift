@@ -23,9 +23,10 @@ public struct TrashView: View {
             .safeAreaInset(edge: .top, spacing: 0) {
                 PinnedTitleSearchHeader(
                     title: L10n.Trash.title,
-                    selectionTitle: store.isSelecting ? L10n.Common.selectedCount(store.selectedIDs.count) : nil,
-                    searchText: .constant(""),
-                    shouldShowSearchField: false
+                    selectionTitle: store.isSelecting ? SelectionTitle.text(count: store.selectedIDs.count) : nil,
+                    searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                    shouldShowSearchField: (!store.items.isEmpty || store.phase == .loading || store.phase == .idle)
+                        && !store.isSelecting
                 )
             }
             .navigationHistoryTitle(L10n.Trash.title)
@@ -48,8 +49,28 @@ public struct TrashView: View {
             .dsAlert(isPresented: confirmationBinding) { confirmationAlert }
             .dsSheet(isPresented: $isSortSheetPresented) { sortSheet }
             .sheet(isPresented: textBinding) {
-                TrashTextSheet(state: store.text) { store.send(.textDismissed) }
+                TrashTextSheet(
+                    state: store.text,
+                    subtitle: store.openedItem
+                        .map { TrashRowText.inTrash($0, now: store.now, calendar: store.calendar) },
+                    onRestore: { store.send(.openedItemActionTapped(.restore)) },
+                    onDeletePermanently: { store.send(.openedItemActionTapped(.deletePermanently)) },
+                    onClose: { store.send(.textDismissed) }
+                )
             }
+        #if os(iOS)
+            .dsSheet(isPresented: .shown(store.details != nil, onDismiss: { store.send(.detailsDismissed) })) {
+                if let item = store.details {
+                    TrashItemSheet(
+                        item: item,
+                        now: store.now,
+                        calendar: store.calendar,
+                        onAction: { store.send(.openedItemActionTapped($0)) },
+                        onClose: { store.send(.detailsDismissed) }
+                    )
+                }
+            }
+        #endif
             .navigationDestination(item: $store.scope(state: \.folder, action: \.folder)) { folderStore in
                 TrashFolderView(store: folderStore)
             }
@@ -60,6 +81,7 @@ public struct TrashView: View {
             guard store.isSelecting, !store.selectedIDs.isEmpty else { return [] }
             return TrashSelectionPanel.actions(
                 isEnabled: !store.isBusy,
+                canRestore: store.selectedItems.contains(where: \.isAvailable),
                 onRestore: { store.send(.restoreButtonTapped(store.selectedItems)) },
                 onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedItems)) },
                 onDelete: { store.send(.deletePermanentlyButtonTapped(store.selectedItems)) }
@@ -74,15 +96,20 @@ public struct TrashView: View {
             searchMiss: store.searchMiss,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+            onClearSearch: { store.send(.searchQueryChanged("")) },
             onRetry: { store.send(.retryButtonTapped) }
         ) {
             VStack(spacing: .space12) {
                 #if os(iOS)
-                    ListGuideView(guide: .trash(retentionDays: store.retentionDays))
-                        .safeAreaInset(edge: .top, spacing: .zero) {
-                            footer
-                                .padding(.horizontal, .space16)
+                    if store.isEnabled {
+                        ListGuideView(guide: .trash(retentionDays: store.retentionDays))
+                    } else {
+                        EmptyGuide(title: L10n.Trash.offTitle) {
+                            EmptyGuideTile(icon: IconKit.delete)
+                        } detail: {
+                            GuideBody(L10n.Trash.offBody)
                         }
+                    }
                 #elseif os(macOS)
                     MacListGuideView(guide: .trash(retentionDays: store.retentionDays))
                         .padding(.space16)
@@ -143,16 +170,23 @@ public struct TrashView: View {
             isSelected: store.selectedIDs.contains(item.id),
             isFirst: isFirst,
             isLast: isLast,
-            onTap: { store.send(.itemButtonTapped(item)) }
+            onTap: { store.send(store.state.opensDetails(item) ? .detailsButtonTapped(item) : .itemButtonTapped(item)) }
         ) {
             FileRowView(
                 name: item.name,
                 isDirectory: item.isDirectory,
-                subtitle: TrashRowText.subtitle(item, now: store.now, calendar: store.calendar),
+                subtitle: TrashRowText.subtitle(
+                    item,
+                    sortedBy: store.sortOption,
+                    now: store.now,
+                    calendar: store.calendar
+                ),
+                subtitleWarning: TrashRowText.warning(item, now: store.now, calendar: store.calendar),
+                mark: TrashRowText.mark(item),
                 kind: TrashRowText.kind(item.name, isDirectory: item.isDirectory),
-                shouldWrapText: true
+                shouldWrapText: true,
+                isIconDimmed: !item.isAvailable
             )
-            .opacity(item.isAvailable ? 1 : TrashColumnMetrics.unavailableOpacity)
         } trailingSwipe: {
             BrowseQuickActionButtons(actions: BrowseQuickAction.trashActions(for: item, store: store), style: .swipe)
         } contextMenu: {
@@ -245,7 +279,7 @@ public struct TrashView: View {
 #Preview("Empty Trash confirmation") {
     NavigationStack {
         TrashView(store: TrashPreviewData.trash {
-            $0.confirmation = .empty
+            $0.confirmation = .empty(TrashPreviewData.items)
             $0.confirmPhase = .confirming
         })
     }

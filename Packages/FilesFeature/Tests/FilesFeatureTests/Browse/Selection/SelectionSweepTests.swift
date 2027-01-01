@@ -15,7 +15,6 @@ struct SelectionSweepTests: FavoritesTestSupport {
         static let firstID = "1"
         static let secondID = "2"
         static let goneID = "9"
-        static let savedFolder = TestPath.tmpDownloads
         static let gonePath = "/tmp/Downloads/gone.pdf"
     }
 
@@ -25,7 +24,7 @@ struct SelectionSweepTests: FavoritesTestSupport {
 
     private var savedReport: LocalDownload {
         LocalDownload(
-            url: URL(fileURLWithPath: Constants.savedFolder + SampleName.reportPDF),
+            url: URL(fileURLWithPath: TestPath.tmpDownloads + SampleName.reportPDF),
             fileName: SampleName.reportPDF,
             size: 1,
             modifiedDate: MockDate.date

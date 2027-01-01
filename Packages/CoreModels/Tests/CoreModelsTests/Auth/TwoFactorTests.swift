@@ -30,15 +30,12 @@ struct TwoFactorTests {
         #expect(try CoreModelsFixture.twoFactorWithoutConfirmedDate.decode(TwoFactorStatus.self).confirmedAt == nil)
     }
 
-    @Test("edge case: a status missing a required key does not decode")
-    func missingKeyFails() throws {
-        let json = try CoreModelsFixture.twoFactorMissingRequiredKeys.data()
-        #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
-    }
-
-    @Test("edge case: a status without the pending key does not decode")
-    func missingPendingKeyFails() throws {
-        let json = try CoreModelsFixture.twoFactorMissingPending.data()
+    @Test("edge case: a status missing a required key does not decode", arguments: [
+        CoreModelsFixture.twoFactorMissingRequiredKeys,
+        .twoFactorMissingPending,
+    ])
+    func missingKeyFails(_ fixture: CoreModelsFixture) throws {
+        let json = try fixture.data()
         #expect(throws: DecodingError.self) { try JSONDecoder().decode(TwoFactorStatus.self, from: json) }
     }
 

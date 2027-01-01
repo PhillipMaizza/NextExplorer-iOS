@@ -14,7 +14,7 @@
             AlertDialog(
                 icon: .lock,
                 title: L10n.Browse.archivePasswordTitle,
-                message: L10n.Browse.archivePasswordMessage,
+                message: L10n.Browse.archivePasswordMessageNamed(prompt.item.name),
                 confirmTitle: L10n.Browse.actionExtract,
                 isDestructive: false,
                 confirmState: isBusy ? .loading : password.isEmpty ? .disabled : .ready,

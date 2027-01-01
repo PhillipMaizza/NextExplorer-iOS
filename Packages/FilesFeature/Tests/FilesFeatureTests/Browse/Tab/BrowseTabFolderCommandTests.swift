@@ -55,8 +55,13 @@ struct BrowseTabFolderCommandTests: MainTabTestSupport {
         }
         await store.receive(\.path[id: id].copySelectionButtonTapped) {
             $0.path[id: id]?.clipboardStagedMessage = L10n.Browse.clipboardCopiedOne(TestFile.aPhoto)
+            $0.path[id: id]?.isSelecting = false
+            $0.path[id: id]?.selectedItemIDs = []
             #if os(iOS)
-                $0.path[id: id]?.toast.raise(.success(L10n.Browse.clipboardCopiedOne(TestFile.aPhoto)))
+                $0.path[id: id]?.toast.raise(.clipboardStaged(
+                    L10n.Browse.clipboardCopiedOne(TestFile.aPhoto),
+                    isInPreview: false
+                ))
             #endif
         }
     }

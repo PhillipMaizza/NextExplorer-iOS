@@ -52,7 +52,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test
     func loadingSeedsTheDraft() async {
-        let ffmpeg = FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: TestPath.ffprobe)
+        let ffmpeg = FFmpegSettings(ffmpegPath: TestPath.ffmpeg, ffprobePath: TestPath.ffprobe)
         let store = store(settings: { SystemSettings(ffmpeg: ffmpeg) })
 
         await store.send(.onAppear) { $0.form.phase = .loading }
@@ -168,7 +168,7 @@ struct FFmpegSettingsFeatureTests {
         await store.send(.ffprobePathChanged("\t/usr/bin/ffprobe")) { $0.form.draft.ffprobePath = "\t/usr/bin/ffprobe" }
 
         #expect(store.state.trimmedDraft == FFmpegSettings(
-            ffmpegPath: Constants.ffmpegPath,
+            ffmpegPath: TestPath.ffmpeg,
             ffprobePath: TestPath.ffprobe
         ))
     }
@@ -199,7 +199,7 @@ struct FFmpegSettingsFeatureTests {
 
     @Test
     func emptyPathsAreValidSoAnOverrideCanBeCleared() async {
-        let store = store(state: loadedState(FFmpegSettings(ffmpegPath: Constants.ffmpegPath)))
+        let store = store(state: loadedState(FFmpegSettings(ffmpegPath: TestPath.ffmpeg)))
 
         await store.send(.ffmpegPathChanged("")) { $0.form.draft.ffmpegPath = "" }
 
@@ -211,10 +211,10 @@ struct FFmpegSettingsFeatureTests {
 
     @Test
     func savingSendsOnlyTheChangedPathAndAdoptsTheEcho() async {
-        let echoed = FFmpegSettings(ffmpegPath: "/opt/ffmpeg", ffprobePath: "")
+        let echoed = FFmpegSettings(ffmpegPath: TestPath.optFFmpeg, ffprobePath: "")
         let store = store(state: loadedState(), update: { _ in SystemSettings(ffmpeg: echoed) })
 
-        await store.send(.ffmpegPathChanged("/opt/ffmpeg")) { $0.form.draft.ffmpegPath = "/opt/ffmpeg" }
+        await store.send(.ffmpegPathChanged(TestPath.optFFmpeg)) { $0.form.draft.ffmpegPath = TestPath.optFFmpeg }
         await store.send(.saveButtonTapped) { $0.form.phase = .saving }
         await store.receive(\.saveResponse.success) {
             $0.form.phase = .loaded
@@ -223,7 +223,7 @@ struct FFmpegSettingsFeatureTests {
         }
         await store.receive(.delegate(.saved))
 
-        #expect(patches.value.map(\.ffmpeg) == [SystemSettingsPatch.FFmpegPatch(ffmpegPath: "/opt/ffmpeg")])
+        #expect(patches.value.map(\.ffmpeg) == [SystemSettingsPatch.FFmpegPatch(ffmpegPath: TestPath.optFFmpeg)])
         #expect(patches.value.map(\.uploads) == [nil])
         #expect(!store.state.isDirty)
     }
@@ -276,7 +276,7 @@ struct FFmpegSettingsFeatureTests {
     @Test(arguments: [
         TrimCase(
             draft: FFmpegSettings(ffmpegPath: "  /usr/bin/ffmpeg ", ffprobePath: ""),
-            trimmed: FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: "")
+            trimmed: FFmpegSettings(ffmpegPath: TestPath.ffmpeg, ffprobePath: "")
         ),
         TrimCase(
             draft: FFmpegSettings(ffmpegPath: "/a", ffprobePath: "\t/b\t"),
@@ -309,7 +309,7 @@ struct FFmpegSettingsFeatureTests {
             patch: SystemSettingsPatch.FFmpegPatch(ffprobePath: "/opt/ffprobe")
         ),
         PatchCase(
-            loaded: FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: ""),
+            loaded: FFmpegSettings(ffmpegPath: TestPath.ffmpeg, ffprobePath: ""),
             draft: FFmpegSettings(ffmpegPath: "", ffprobePath: ""),
             patch: SystemSettingsPatch.FFmpegPatch(ffmpegPath: "")
         ),
@@ -320,8 +320,4 @@ struct FFmpegSettingsFeatureTests {
 
         #expect(state.patch == testCase.patch)
     }
-}
-
-private enum Constants {
-    static let ffmpegPath = TestPath.ffmpeg
 }

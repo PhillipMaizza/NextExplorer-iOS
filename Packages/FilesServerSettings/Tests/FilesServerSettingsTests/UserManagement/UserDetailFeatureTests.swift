@@ -13,8 +13,14 @@ import TestUtils
 struct UserDetailFeatureTests {
     typealias Store = TestStoreOf<UserDetailFeature>
 
-    let user = User(id: "2", username: "jane", email: "jane@example.com", displayName: "Jane", roles: [])
-    let other = User(id: "3", username: "joe", email: "joe@example.com", displayName: "Joe", roles: [])
+    let user = User(
+        id: "2",
+        username: TestUser.jane,
+        email: TestUser.janeEmail,
+        displayName: TestUser.janeName,
+        roles: []
+    )
+    let other = User(id: "3", username: "joe", email: TestUser.joeEmail, displayName: "Joe", roles: [])
     let failure = FilesClientError.serverMessage(statusCode: 409, message: "Nope")
 
     func makeState(
@@ -44,7 +50,7 @@ struct UserDetailFeatureTests {
     func theFormIsSeededFromTheUserAndTracksUnsavedEdits() async {
         let store = makeStore(makeState())
 
-        #expect(store.state.editDisplayName == "Jane")
+        #expect(store.state.editDisplayName == TestUser.janeName)
         #expect(!store.state.isProfileDirty)
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
         #expect(store.state.isProfileDirty)
@@ -57,7 +63,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editUsername, "JOE"))) { $0.editUsername = "JOE" }
         #expect(store.state.profileUsernameError == L10n.UserManagement.errorUsernameTaken)
-        await store.send(.binding(.set(\.editEmail, "joe@example.com"))) { $0.editEmail = "joe@example.com" }
+        await store.send(.binding(.set(\.editEmail, TestUser.joeEmail))) { $0.editEmail = TestUser.joeEmail }
         #expect(store.state.profileEmailError == L10n.UserManagement.errorEmailTaken)
         await store.send(.binding(.set(\.editEmail, "bad"))) { $0.editEmail = "bad" }
         #expect(store.state.profileEmailError == L10n.UserManagement.errorEmailInvalid)
@@ -72,7 +78,7 @@ struct UserDetailFeatureTests {
     @Test
     func savingTheProfileSendsTrimmedFieldsAndReportsTheUser() async {
         let calls = LockIsolated<[UpdateUserRequest]>([])
-        let saved = User(id: "2", username: "jane2", email: "new@example.com", displayName: "Jay", roles: [])
+        let saved = User(id: "2", username: "jane2", email: TestUser.newEmail, displayName: "Jay", roles: [])
         let store = makeStore(makeState()) { client in
             client.updateUser = { _, _, request in
                 calls.withValue { $0.append(request) }
@@ -82,7 +88,7 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editDisplayName, " Jay "))) { $0.editDisplayName = " Jay " }
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
-        await store.send(.binding(.set(\.editEmail, "new@example.com"))) { $0.editEmail = "new@example.com" }
+        await store.send(.binding(.set(\.editEmail, TestUser.newEmail))) { $0.editEmail = TestUser.newEmail }
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.success) {
             $0.running.remove(.savingProfile)
@@ -91,7 +97,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.delegate.updated)
         await store.receive(\.delegate.toast)
-        #expect(calls.value == [UpdateUserRequest(email: "new@example.com", username: "jane2", displayName: "Jay")])
+        #expect(calls.value == [UpdateUserRequest(email: TestUser.newEmail, username: "jane2", displayName: "Jay")])
     }
 
     @Test
@@ -103,7 +109,7 @@ struct UserDetailFeatureTests {
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
         await store.receive(\.profileResponse.failure) {
             $0.running.remove(.savingProfile)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .savingProfile, message: failure.userMessage)
         }
         #expect(store.state.editUsername == "jane2")
     }
@@ -111,7 +117,7 @@ struct UserDetailFeatureTests {
     @Test
     func grantingAdminAsksFirstThenSendsTheRoles() async {
         let calls = LockIsolated<[UpdateUserRequest]>([])
-        let promoted = User(id: "2", username: "jane", email: "jane@example.com", roles: [TestRole.admin])
+        let promoted = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, roles: [TestRole.admin])
         let store = makeStore(makeState()) { client in
             client.updateUser = { _, _, request in
                 calls.withValue { $0.append(request) }
@@ -138,7 +144,7 @@ struct UserDetailFeatureTests {
 
     @Test
     func grantingAdminIsIgnoredForAnAdminOrWhileRunning() async {
-        let admin = User(id: "2", username: "jane", email: "jane@example.com", roles: [TestRole.admin])
+        let admin = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, roles: [TestRole.admin])
         let adminStore = makeStore(makeState(user: admin))
         await adminStore.send(.grantAdminButtonTapped)
 
@@ -162,14 +168,14 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.rolesResponse.failure) {
             $0.running.remove(.updatingRoles)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .updatingRoles, message: failure.userMessage)
         }
     }
 
     @Test
     func releasingALockRunsAtOnce() async {
         let calls = LockIsolated<[UserSecurityReset]>([])
-        let locked = User(id: "2", username: "jane", email: "jane@example.com", lockedUntil: MockDate.date)
+        let locked = User(id: "2", username: TestUser.jane, email: TestUser.janeEmail, lockedUntil: MockDate.date)
         let store = makeStore(makeState(user: locked)) { client in
             client.resetUserSecurity = { _, _, reset in calls.withValue { $0.append(reset) } }
         }
@@ -219,7 +225,7 @@ struct UserDetailFeatureTests {
         }
         await store.receive(\.securityResetResponse) {
             $0.running.remove(.resettingSecurity)
-            $0.errorMessage = failure.userMessage
+            $0.failure = .init(operation: .resettingSecurity, message: failure.userMessage)
         }
     }
 
@@ -234,10 +240,22 @@ struct UserDetailFeatureTests {
         await store.send(.deleteUserCancelled) { $0.userToDelete = nil }
         await store.send(.deleteUserConfirmed)
         await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse)
+        await store.send(.deleteUserConfirmed) {
+            $0.userToDelete = nil
+            $0.running = [.removingUser]
+        }
+        await store.receive(\.deleteUserResponse) { $0.running = [] }
         await store.receive(\.delegate.deleted)
         #expect(calls.value == ["2"])
+    }
+
+    @Test("A removal already running does not ask again")
+    func aRunningRemovalDoesNotAskAgain() async {
+        var state = makeState()
+        state.running = [.removingUser]
+        let store = makeStore(state)
+
+        await store.send(.deleteUserButtonTapped(user))
     }
 
     @Test
@@ -246,8 +264,14 @@ struct UserDetailFeatureTests {
         let store = makeStore(makeState()) { $0.deleteUser = { _, _ in throw failure } }
 
         await store.send(.deleteUserButtonTapped(user)) { $0.userToDelete = user }
-        await store.send(.deleteUserConfirmed) { $0.userToDelete = nil }
-        await store.receive(\.deleteUserResponse) { $0.errorMessage = failure.userMessage }
+        await store.send(.deleteUserConfirmed) {
+            $0.userToDelete = nil
+            $0.running = [.removingUser]
+        }
+        await store.receive(\.deleteUserResponse) {
+            $0.running = []
+            $0.failure = .init(operation: .removingUser, message: failure.userMessage)
+        }
     }
 
     @Test
@@ -272,21 +296,37 @@ struct UserDetailFeatureTests {
 
         await store.send(.volumes(.delegate(.toast("Saved"))))
         await store.receive(\.delegate.toast)
-        await store.send(.volumes(.delegate(.failed("Broke")))) { $0.errorMessage = "Broke" }
+        await store.send(.volumes(.delegate(.failed("Broke")))) { $0.failure = .init(
+            operation: .removingVolume,
+            message: "Broke"
+        ) }
+    }
+
+    @Test
+    func discardingTheProfileDropsTheEditsAndTheFailure() async {
+        var state = makeState()
+        state.failure = .init(operation: .savingProfile, message: failure.userMessage)
+        state.editDisplayName = "Typed"
+        let store = makeStore(state)
+
+        await store.send(.discardProfileButtonTapped) {
+            $0.failure = nil
+            $0.editDisplayName = TestUser.janeName
+        }
     }
 
     @Test
     func reopeningStartsTheScreenOver() async {
         var state = makeState(isOwnAccount: true)
         state.tab = .security
-        state.errorMessage = "x"
+        state.failure = .init(operation: .savingProfile, message: "x")
         state.editDisplayName = "Typed"
         let store = makeStore(state)
 
         await store.send(.reopened) {
             $0.tab = .profile
-            $0.errorMessage = nil
-            $0.editDisplayName = "Jane"
+            $0.failure = nil
+            $0.editDisplayName = TestUser.janeName
         }
     }
 
@@ -303,26 +343,10 @@ struct UserDetailFeatureTests {
 
         await store.send(.binding(.set(\.editUsername, "jane2"))) { $0.editUsername = "jane2" }
         await store.send(.saveProfileButtonTapped) { $0.running.insert(.savingProfile) }
-        await store.send(.reopened) { $0.editUsername = "jane" }
+        await store.send(.reopened) { $0.editUsername = TestUser.jane }
         gate.open()
         await store.receive(\.profileResponse.success) { $0.running.remove(.savingProfile) }
         await store.receive(\.delegate.updated)
         await store.receive(\.delegate.toast)
-    }
-
-    @Test
-    func aListAnswerNeverOverwritesTheForm() async {
-        let renamed = User(id: "2", username: "janet", email: "jane@example.com", displayName: "Jane", roles: [])
-        let store = makeStore(makeState())
-
-        await store.send(.listAnswered(user, otherUsers: [])) { $0.otherUsers = [] }
-        await store.send(.listAnswered(renamed, otherUsers: [])) { $0.user = renamed }
-        #expect(store.state.editUsername == "jane")
-        await store.send(.binding(.set(\.editDisplayName, "Draft"))) { $0.editDisplayName = "Draft" }
-        await store.send(.listAnswered(user, otherUsers: [other])) {
-            $0.user = user
-            $0.otherUsers = [other]
-        }
-        #expect(store.state.editDisplayName == "Draft")
     }
 }

@@ -11,7 +11,7 @@
         public static let iconSize: CGFloat = .size40
         public static let columns = 4
         public static let tileAspect: CGFloat = 4.0 / 3.0
-        public static let dimmedOpacity: Double = 0.6
+        public static let dimmedOpacity: Double = .opacityMuted
         public static let previewWidth: CGFloat = 840
         public static let previewHeight: CGFloat = 560
         public static let shadowOpacity: Double = 0.35

@@ -75,7 +75,7 @@ public struct ThumbnailImage: View {
     /// Decode ceiling in pixels. A thumbnail is only ever shown at an icon/grid size, so
     /// decoding the server bytes (which can be a full size preview fallback) at full resolution
     /// is wasted memory and a main thread decode. Downsampled to this on a background task.
-    var maxPixelDimension: CGFloat = 512
+    var maxPixelDimension: CGFloat
     /// The file's size and modification date, when the caller has the file: a picture just
     /// shared into the app shows its seeded thumbnail (`LocalThumbnailStore`) until the server's
     /// own is in, but only if these say it is the file that was uploaded.

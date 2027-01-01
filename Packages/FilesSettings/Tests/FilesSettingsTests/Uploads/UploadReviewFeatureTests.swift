@@ -197,7 +197,7 @@ struct UploadReviewFeatureTests {
         let first = file(TestFile.aPhoto, id: 0, size: 1)
         let second = file(TestFile.aPhoto, id: 1, size: 1)
         #expect(first.pickerItem.id != second.pickerItem.id)
-        #expect(first.pickerItem.kind == "jpg")
+        #expect(first.pickerItem.kind == TestKind.photo)
         #expect(PickedFile(fileURL: first.fileURL, fileName: "README", size: 1).pickerItem.kind == FileItem.unknownKind)
     }
 
@@ -232,7 +232,7 @@ struct UploadReviewFeatureTests {
     func stagingStreamsFilesInAndUnlocksUploadWhenDone() async {
         let a = file(TestFile.aPhoto, id: 0, size: 10)
         let b = file(TestFile.bText, id: 1, size: 5)
-        let urls = [URL(fileURLWithPath: "/picked/a.jpg"), URL(fileURLWithPath: "/picked/b.txt")]
+        let urls = [URL(fileURLWithPath: TestPath.pickedAPhoto), URL(fileURLWithPath: TestPath.pickedBText)]
         let store = makeStore(state(), documents: [a, b])
 
         await store.send(.stage(.documents(urls))) { $0.preparingCount = 2 }
@@ -259,7 +259,7 @@ struct UploadReviewFeatureTests {
         let store = makeStore(state(files: [a]), documents: [b])
         #expect(store.state.canUpload)
 
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/b.txt")]))) { $0.preparingCount = 1 }
+        await store.send(.stage(.documents([URL(fileURLWithPath: TestPath.pickedBText)]))) { $0.preparingCount = 1 }
         #expect(!store.state.canUpload)
 
         await store.receive(\.filePrepared) {
@@ -302,7 +302,7 @@ struct UploadReviewFeatureTests {
     func stagingNothingWithNoFilesKeepsTheSheetWithAnError() async {
         let store = makeStore(state(), documents: [])
 
-        await store.send(.stage(.documents([URL(fileURLWithPath: "/picked/a.jpg")]))) { $0.preparingCount = 1 }
+        await store.send(.stage(.documents([URL(fileURLWithPath: TestPath.pickedAPhoto)]))) { $0.preparingCount = 1 }
         await store.receive(.stagingBatchFinished(requested: 1, staged: 0)) {
             $0.preparingCount = 0
             $0.skippedCount = 1

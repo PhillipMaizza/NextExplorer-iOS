@@ -1,12 +1,13 @@
 import Foundation
 import Security
+import TestUtils
 
 enum SelfSignedCertificates {
     static func trust(_ base64: String) -> SecTrust {
         let der = Data(base64Encoded: base64.filter { !$0.isNewline })!
         let certificate = SecCertificateCreateWithData(nil, der as CFData)!
         var trust: SecTrust?
-        SecTrustCreateWithCertificates(certificate, SecPolicyCreateSSL(true, "nas.local" as CFString), &trust)
+        SecTrustCreateWithCertificates(certificate, SecPolicyCreateSSL(true, TestHost.nasLocal as CFString), &trust)
         return trust!
     }
 

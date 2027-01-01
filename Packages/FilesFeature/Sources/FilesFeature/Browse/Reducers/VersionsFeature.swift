@@ -21,6 +21,8 @@ public struct VersionsFeature {
         var menuNotice: VersionsMenuNotice?
         #if os(iOS)
             var sharedDownload: KeptFilesShare?
+            var openingVersionID: FileVersion.ID?
+            var viewedVersion: ViewedVersion?
         #endif
         var serverURL: URL?
         var account: String?
@@ -144,8 +146,14 @@ public struct VersionsFeature {
             case downloadButtonTapped(FileVersion, of: FileItem? = nil)
             case downloadReady(URL)
             case shareFinished
+            case versionTapped(FileVersion)
+            case versionOpened(ViewedVersion)
+            case viewedVersionClosed
+            case viewedVersionRestoreTapped
+            case restorePrompted(FileVersion)
         #endif
         case dialogDismissed(VersionsDialog.Kind)
+        case noticeDismissed
 
         case changeRefreshed(
             FileVersionHistory?,

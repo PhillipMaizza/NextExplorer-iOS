@@ -49,7 +49,7 @@ struct LocalStorageFeatureTests {
         let store = makeStore {
             $0.localDownloadStore.list = { scope in
                 listed.withValue { $0.append(scope) }
-                return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+                return [Self.download(TestFile.aPDF, size: 10), Self.download(TestFile.bPhoto, size: 20)]
             }
             $0.previewCacheStore.size = { _ in 1000 }
             $0.directoryCacheStore = .inMemory()
@@ -107,7 +107,7 @@ struct LocalStorageFeatureTests {
         let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { scope in
                 listed.withValue { $0.append(scope) }
-                return [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
+                return [Self.download(TestFile.aPDF, size: 10), Self.download(TestFile.bPhoto, size: 20)]
                     .filter { !deleted.value.contains($0.url) }
             }
             $0.localDownloadStore.delete = { url in deleted.withValue { $0.append(url) } }
@@ -125,7 +125,7 @@ struct LocalStorageFeatureTests {
         await store.receive(\.delegate, .allDownloadsRemoved)
 
         #expect(listed.value == [scope, scope])
-        #expect(deleted.value == [URL(fileURLWithPath: "/tmp/a.pdf"), URL(fileURLWithPath: "/tmp/b.jpg")])
+        #expect(deleted.value == [URL(fileURLWithPath: TestPath.tmpAPDF), URL(fileURLWithPath: TestPath.tmpBPhoto)])
     }
 
     @Test
@@ -133,12 +133,12 @@ struct LocalStorageFeatureTests {
         let attempted = LockIsolated<[URL]>([])
         let store = makeStore(removeAllDownloadsPhase: .confirming) {
             $0.localDownloadStore.list = { _ in
-                [Self.download("a.pdf", size: 10), Self.download("b.jpg", size: 20)]
-                    .filter { $0.fileName == "a.pdf" || !attempted.value.contains($0.url) }
+                [Self.download(TestFile.aPDF, size: 10), Self.download(TestFile.bPhoto, size: 20)]
+                    .filter { $0.fileName == TestFile.aPDF || !attempted.value.contains($0.url) }
             }
             $0.localDownloadStore.delete = { url in
                 attempted.withValue { $0.append(url) }
-                if url.lastPathComponent == "a.pdf" {
+                if url.lastPathComponent == TestFile.aPDF {
                     throw FilesClientError.offline
                 }
             }

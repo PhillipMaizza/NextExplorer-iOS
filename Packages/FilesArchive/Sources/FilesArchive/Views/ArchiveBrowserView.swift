@@ -1,4 +1,5 @@
 #if os(iOS)
+    import AppStorageKeys
     import ComposableArchitecture
     import CoreModels
     import DesignSystem
@@ -38,6 +39,7 @@
 
         @State private var store: StoreOf<ArchiveBrowserFeature>
         @State private var toastMessage: DSToastMessage?
+        @AppStorage(AppStorageKeys.browseViewMode) private var viewModeRaw = FileListViewMode.list.rawValue
 
         private var item: FileItem {
             store.archive
@@ -134,6 +136,12 @@
 
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
+            ToolbarItem(placement: .topBarLeading) {
+                Button { onDismiss() } label: {
+                    IconKit.close.foregroundStyle(Color.primaryDS)
+                }
+                .accessibilityLabel(L10n.Common.close)
+            }
             if !store.path.isEmpty {
                 ToolbarItem(placement: .topBarLeading) {
                     Button { store.send(.backButtonTapped) } label: {
@@ -146,18 +154,12 @@
                     .accessibilityLabel(L10n.Common.back)
                 }
             }
-            ToolbarItem(placement: store.path.isEmpty ? .topBarLeading : .topBarTrailing) {
-                Button { onDismiss() } label: {
-                    IconKit.close.foregroundStyle(Color.primaryDS)
-                }
-                .accessibilityLabel(L10n.Common.close)
-            }
         }
 
         @ViewBuilder
         private var content: some View {
             if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.error, message: failure) {
+                EmptyStateView(icon: IconKit.error, message: L10n.Archive.openArchiveFailed + " " + failure) {
                     store.send(.retryButtonTapped)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -171,26 +173,53 @@
                     EmptyView()
                 }
             } else {
-                ScrollView {
-                    FileGrid {
-                        ForEach(store.entries) { entry in
-                            Button {
-                                store.send(.fileOpened(entry))
-                            } label: {
-                                ArchiveTile(
-                                    entry: entry,
-                                    thumbnail: store.thumbnails[entry.path]?.image,
-                                    loadThumbnail: { await store.send(.thumbnailRequested(entry)).finish() },
-                                    isOpening: store.entry?.path == entry.path && store.entry?.phase == .loading
-                                )
-                            }
-                            .buttonStyle(DSPressableButtonStyle())
-                            .disabled(store.entry?.phase == .loading)
-                        }
-                    }
-                    .padding(FileGridMetrics.margin)
+                switch FileListViewMode(rawValue: viewModeRaw) ?? .list {
+                case .list: list
+                case .grid: grid
                 }
             }
+        }
+
+        private var list: some View {
+            DSGroupedList {
+                ForEach(store.entries) { entry in
+                    openButton(entry) { ArchiveRow(entry: entry, isOpening: isOpening(entry)) }
+                        .listRowBackground(Color.backgroundSecondary)
+                }
+            }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+        }
+
+        private var grid: some View {
+            ScrollView {
+                FileGrid {
+                    ForEach(store.entries) { entry in
+                        openButton(entry) {
+                            ArchiveTile(
+                                entry: entry,
+                                thumbnail: store.thumbnails[entry.path]?.image,
+                                loadThumbnail: { await store.send(.thumbnailRequested(entry)).finish() },
+                                isOpening: isOpening(entry)
+                            )
+                        }
+                    }
+                }
+                .padding(FileGridMetrics.margin)
+            }
+        }
+
+        private func isOpening(_ entry: ArchiveListingEntry) -> Bool {
+            store.entry?.path == entry.path && store.entry?.phase == .loading
+        }
+
+        private func openButton(
+            _ entry: ArchiveListingEntry,
+            @ViewBuilder label: () -> some View
+        ) -> some View {
+            Button { store.send(.fileOpened(entry)) } label: { label() }
+                .buttonStyle(DSPressableButtonStyle())
+                .disabled(store.entry?.phase == .loading)
         }
     }
 

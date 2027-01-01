@@ -14,7 +14,7 @@ import TestUtils
 struct FavoritesLoadingTests: FavoritesTestSupport {
     @Test
     func refreshButtonTappedReloadsEvenWhenFavoritesAreAlreadyLoaded() async {
-        let existing = makeFavorite(id: "1", path: "Old")
+        let existing = makeFavorite(id: "1", path: TestFolder.old)
         let refreshed = makeFavorite(id: "2", path: "New")
         var state = FavoritesFeature.State(serverURL: serverURL)
         state.favorites = [existing]
@@ -37,9 +37,12 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
         await store.receive(\.offlineAvailabilityComputed)
     }
 
-    @Test
-    func rowTappedPushesTheFavoritedFolderOntoTheOwnPathStackWithoutLeavingTheTab() async {
-        let favorite = makeFavorite(path: TestPath.photosVacation, label: "My Trip")
+    @Test(
+        "A tapped favorite pushes its folder, titled by its label or else its last path component",
+        arguments: [(String?.some("My Trip"), "My Trip"), (nil, TestFolder.vacation)]
+    )
+    func rowTappedPushesTheFavoritedFolderOntoTheOwnPathStack(label: String?, title: String) async {
+        let favorite = makeFavorite(path: TestPath.photosVacation, label: label)
         let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
             FavoritesFeature()
         }
@@ -49,24 +52,7 @@ struct FavoritesLoadingTests: FavoritesTestSupport {
             $0.stack.path[id: 0] = BrowseFeature.State(
                 serverURL: serverURL,
                 directoryPath: TestPath.photosVacation,
-                title: "My Trip"
-            )
-        }
-    }
-
-    @Test
-    func rowTappedWithNoCustomLabelFallsBackToTheLastPathComponent() async {
-        let favorite = makeFavorite(path: TestPath.photosVacation, label: nil)
-        let store = TestStore(initialState: FavoritesFeature.State(serverURL: serverURL)) {
-            FavoritesFeature()
-        }
-
-        await store.send(.rowButtonTapped(favorite))
-        await store.receive(\.stack.folderPushed) {
-            $0.stack.path[id: 0] = BrowseFeature.State(
-                serverURL: serverURL,
-                directoryPath: TestPath.photosVacation,
-                title: TestFolder.vacation
+                title: title
             )
         }
     }

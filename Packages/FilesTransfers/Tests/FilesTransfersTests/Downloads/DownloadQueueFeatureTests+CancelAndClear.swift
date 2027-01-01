@@ -17,7 +17,7 @@ extension DownloadQueueFeatureTests {
             $0.filesClient.downloadItem = { _, _, _ in
                 started.continuation.yield()
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/never")
+                return URL(fileURLWithPath: TestPath.tmpNever)
             }
             $0.localDownloadStore.save = { _, _, _ in
                 Issue.record("a cancelled download must never be saved")
@@ -40,6 +40,23 @@ extension DownloadQueueFeatureTests {
         await store.receive(\.delegate.queueEmptied)
         await store.finish()
         #expect(store.state.isBarVisible == false)
+    }
+
+    @Test("Cancel all asks first: keeping on leaves the queue alone, confirming empties it")
+    func cancelAllAsksFirst() async {
+        var state = DownloadQueueFeature.State(serverURL: serverURL)
+        state.jobs = [Job(id: UUID(0), item: file(TestFile.aMKV), status: .running)]
+        let store = makeStore(state)
+
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllQuestionDismissed) { $0.question = nil }
+        await store.send(.cancelAllQuestionRequested) { $0.question = .cancelAll }
+        await store.send(.cancelAllButtonTapped) {
+            $0.question = nil
+            $0.jobs = []
+        }
+        await store.receive(\.delegate.queueEmptied)
+        await store.finish()
     }
 
     @Test
@@ -67,7 +84,7 @@ extension DownloadQueueFeatureTests {
         let store = makeStore(state) {
             $0.filesClient.downloadItem = { _, _, _ in
                 try await suspendUntilCancelled()
-                return URL(fileURLWithPath: "/tmp/never")
+                return URL(fileURLWithPath: TestPath.tmpNever)
             }
         }
 

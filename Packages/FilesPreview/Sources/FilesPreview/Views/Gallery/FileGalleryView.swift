@@ -34,6 +34,9 @@ public struct FileGalleryView: View {
     /// cover will actually dismiss back to, not the one first tapped.
     private let onCurrentItemChange: (FileItem) -> Void
 
+    #if os(iOS)
+        @Environment(\.screen) private var screen
+    #endif
     @State private var selection: String
     /// The pages on screen: `items`, taken over together with the selection in one update. A page
     /// `TabView` whose selected page vanishes jumps to its first page on its own, so a deleted or
@@ -94,6 +97,18 @@ public struct FileGalleryView: View {
         pages.first { $0.id == selection }
     }
 
+    private var isOnBlack: Bool {
+        #if os(iOS)
+            guard !screen.usesPadDesign, let currentItem else { return false }
+            return switch PreviewKind(currentItem) {
+            case .image, .media: true
+            case .document, .archive, .text, .unsupported: false
+            }
+        #else
+            false
+        #endif
+    }
+
     private var currentName: String {
         currentItem?.name ?? ""
     }
@@ -112,30 +127,35 @@ public struct FileGalleryView: View {
         /// underneath which took the bars as content insets, sized its pages wrong and now and then
         /// snapped back to the first page. A lazy stack also builds only the pages near the screen.
         private func pager(barInsets: EdgeInsets) -> some View {
-            ScrollView(.horizontal) {
-                LazyHStack(spacing: 0) {
-                    ForEach(Array(pages.enumerated()), id: \.element.id) { index, item in
-                        FileGalleryPage(
-                            item: item,
-                            serverURL: serverURL,
-                            isNear: isNear(index),
-                            preload: preload,
-                            isPlaying: playingItemID == item.id,
-                            barInsets: barInsets,
-                            onPlay: { send(.playButtonTapped(item.id)) },
-                            onOpen: { send(.itemOpened(item)) },
-                            onDownload: actions.onDownload.map { download in { download(item) } },
-                            onToggleBars: toggleControls
-                        )
-                        .containerRelativeFrame([.horizontal, .vertical])
-                        .clipped()
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) {
+                    LazyHStack(spacing: 0) {
+                        ForEach(Array(pages.enumerated()), id: \.element.id) { index, item in
+                            FileGalleryPage(
+                                item: item,
+                                serverURL: serverURL,
+                                isNear: isNear(index),
+                                preload: preload,
+                                isPlaying: playingItemID == item.id,
+                                barInsets: barInsets,
+                                onPlay: { send(.playButtonTapped(item.id)) },
+                                onOpen: { send(.itemOpened(item)) },
+                                onDownload: actions.onDownload.map { download in { download(item) } },
+                                onToggleBars: toggleControls
+                            )
+                            .containerRelativeFrame([.horizontal, .vertical])
+                            .clipped()
+                        }
                     }
+                    .scrollTargetLayout()
                 }
-                .scrollTargetLayout()
+                .scrollTargetBehavior(.paging)
+                .scrollPosition(id: scrolledID)
+                .scrollIndicators(.hidden)
+                .onGeometryChange(for: CGFloat.self, of: \.size.width) { _ in
+                    proxy.scrollTo(selection, anchor: .center)
+                }
             }
-            .scrollTargetBehavior(.paging)
-            .scrollPosition(id: scrolledID)
-            .scrollIndicators(.hidden)
         }
 
         /// The page on screen as the scroll position wants it.
@@ -233,7 +253,7 @@ public struct FileGalleryView: View {
                     onEdit: currentItem.map { PreviewKind($0) == .text } == true
                         ? currentItemAction(actions.onEdit)
                         : nil,
-                    hasFrostedBars: true,
+                    hasFrostedBars: !isOnBlack,
                     hasBottomBar: false,
                     file: currentItem,
                     onClose: onDismiss
@@ -242,6 +262,9 @@ public struct FileGalleryView: View {
                 .hidesBottomBar(areControlsHidden)
                 .statusBarHidden(areControlsHidden)
         }
+        #if os(iOS)
+        .preferredColorScheme(isOnBlack ? .dark : nil)
+        #endif
         .onAppear { OrientationLock.shared.unlock() }
         .onDisappear { OrientationLock.shared.lock() }
     }

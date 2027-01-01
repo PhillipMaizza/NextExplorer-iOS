@@ -44,10 +44,10 @@ emptyState.noSearchMatches	Geen resultaten voor “%@”
 accessMode.readonly	Alleen lezen
 accessMode.readwrite	Lezen en schrijven
 shareTarget.anyone	Iedereen met de link
-shareTarget.users	Specifieke gebruikers
+shareTarget.users	Specifieke personen
 directLinkMode.auto	Automatisch
-directLinkMode.inline	Weergeven
-directLinkMode.raw	Onbewerkt
+directLinkMode.inline	Voorvertoning
+directLinkMode.raw	Gewoon bestand
 directLinkMode.download	Downloaden
 thumbnailSize.small	Klein
 thumbnailSize.medium	Gemiddeld
@@ -57,7 +57,6 @@ grid.sectionFiles	Bestanden
 grid.settingsTitle	Raster
 grid.settingsButton	Rasterinstellingen
 grid.sizeTitle	Grootte
-grid.perRow	%lld per rij
 dateFormat.automatic	Automatisch
 browse.navigationTitle	Verkennen
 browse.scopeThisFolder	Deze map
@@ -76,9 +75,8 @@ browse.downloadAsTitle	%lld onderdelen downloaden als
 browse.downloadOneArchive	Eén archief
 browse.downloadSeparateFiles	Losse bestanden
 browse.downloadSeparateFilesHint	Elke map komt als eigen ZIP.
-browse.downloadSaveTo	Bewaar in
+browse.downloadSaveTo	Versturen naar
 browse.downloadToFilesApp	Bestanden
-browse.downloadToShareSheet	Delen
 browse.actionCompress	Comprimeren
 browse.actionDownload	Downloaden
 browse.actionAddToFavorites	Aan favorieten toevoegen
@@ -90,7 +88,6 @@ browse.renameTitle	Naam wijzigen
 browse.renameNamePlaceholder	Naam
 browse.renameLabel	Nieuwe naam
 browse.actionNewFolder	Map maken
-browse.newFolderTitle	Nieuwe map
 browse.newFolderPlaceholder	Mapnaam
 browse.newFolderConfirm	Maken
 browse.deleteConfirmTitle	Verwijderen?
@@ -99,7 +96,6 @@ browse.deleteConfirmMany	%lld items verwijderen?
 browse.deleteMessage	Dit kan niet ongedaan worden gemaakt.
 browse.deleteLinkedSharesOne	Hiermee wordt ook 1 deellink verwijderd die hierheen verwijst.
 browse.deleteLinkedSharesMany	Hiermee worden ook %lld deellinks verwijderd die hierheen verwijzen.
-browse.deleteLinkedSharesUnavailable	Kan de links die hierheen verwijzen niet controleren. Bestaande links werken niet meer.
 browse.searchNoMatchesInFolder	Geen resultaten voor “%@”
 browse.searchEverywhere	Overal zoeken
 browse.searchFailed	Zoeken mislukt. Controleer je verbinding en probeer het opnieuw.
@@ -136,6 +132,8 @@ browse.actionMove	Verplaatsen
 browse.actionPaste	Plakken
 browse.actionPasteCount	%lld items plakken
 browse.actionPasteHere	Hier plakken
+browse.readyToPaste	Klaar om te plakken
+browse.readyToMove	Klaar om te verplaatsen
 browse.actionPasteIntoFolder	Plak in map
 browse.actionClearClipboard	Klembord wissen
 browse.clipboardCopiedOne	%@ gekopieerd
@@ -182,25 +180,19 @@ favorites.reorderFailed	Kan de nieuwe volgorde niet bewaren.
 favorites.removeConfirm#one	%lld favoriet verwijderen?
 favorites.removeConfirm#other	%lld favorieten verwijderen?
 favorites.removeMessage	Hiermee worden ze alleen uit favorieten verwijderd.
-favorites.removeFailedOne	Kan die favoriet niet verwijderen.
-favorites.removeFailedMany	Kan die favorieten niet verwijderen.
-favorites.removePartial	%1$lld van %2$lld verwijderd.
-downloads.deleteConfirmTitle	Verwijderen?
-downloads.deleteConfirmOne	“%@” verwijderen?
-downloads.deleteConfirmMany	%lld bestanden verwijderen?
-downloads.deleteSingleMessage	Hiermee wordt alleen de lokale kopie verwijderd. Het bestand blijft op de server.
-downloads.deleteBulkMessage	Hiermee worden alleen de lokale kopieën verwijderd. De bestanden blijven op de server.
 downloads.errorNameExists	Er bestaat al een bestand met die naam.
 downloads.errorInvalidName	Die naam is niet toegestaan.
 downloads.errorMissing	Dat bestand kon niet meer worden gevonden.
 downloads.errorGeneric	Kan die actie niet voltooien.
+downloads.shareNamed	%@ delen
+downloads.removeNamed	%@ uit Offline verwijderen
 unsupportedPreview.genericType	Bestand
 unsupportedPreview.cannotOpen	Deze app kan dit bestandstype niet openen.
 unsupportedPreview.downloadInstead	Download in plaats daarvan
 uploads.navigationTitle	Uploads
 uploads.menuTitle	Uploaden
 uploads.actionUploadFromFiles	Uploaden vanuit Bestanden
-uploads.actionUploadFromPhotos	Uploaden vanuit galerij
+uploads.actionUploadFromPhotos	Uploaden vanuit Foto's
 uploads.actionTakePhoto	Foto of video maken
 uploads.cameraDeniedTitle	Cameratoegang vereist
 uploads.cameraDeniedMessage	Sta cameratoegang toe in Instellingen om een foto of video te maken.
@@ -220,7 +212,7 @@ uploads.reviewPreparing	%lld voorbereiden…
 uploads.reviewAddMore	Meer bestanden toevoegen
 uploads.reviewPreviewFile	Voorbeeld van %@
 uploads.reviewInsecureNetworkNotice	Verbonden via http. Als deze server alleen op je thuisnetwerk staat, werken uploads niet wanneer je er niet mee verbonden bent.
-uploads.stagingFailed	Kan die bestanden niet toevoegen. Probeer het opnieuw.
+uploads.stagingFailed	Deze bestanden konden niet worden gelezen.
 uploads.stagingSkipped#one	%lld item kon niet worden voorbereid en is weggelaten.
 uploads.stagingSkipped#other	%lld items konden niet worden voorbereid en zijn weggelaten.
 uploads.discardTitle	Upload verwerpen?
@@ -272,7 +264,6 @@ shared.metaDownloads	Downloads
 shared.metaReceived	Ontvangen
 shared.expiredFooter	Deze link werkt niet meer sinds %@. Stel een nieuwe datum in om hem terug te brengen.
 shared.controlsShare	%@ beheert deze deellink.
-shared.listFooter	Tik op een deellink voor alle details.\nDe linkknop kopieert zonder te openen.
 shared.publicLink	Openbare link
 shared.people	Personen
 shared.canEdit	kan bewerken
@@ -282,8 +273,8 @@ shared.neverExpires	verloopt nooit
 shared.expiresUntil	tot %@
 shared.fromSharer	Van %@
 shared.statusStep	%1$@ · %2$@
-shared.shareCount#one	%lld deellink
-shared.shareCount#other	%lld deellinks
+shared.shareCount#one	%lld link
+shared.shareCount#other	%lld links
 shared.peopleCount#one	%lld persoon
 shared.peopleCount#other	%lld personen
 shared.downloadCount#one	%lld download
@@ -293,9 +284,9 @@ shared.showLess	Toon minder
 shared.badgeExpired	verlopen
 shared.emptyByMe	Deel een bestand of map om de link hier te zien.
 shared.emptyWithMe	Links die anderen met je delen verschijnen hier.
-shared.noSearchMatches	Geen gedeelde items komen overeen met “%@”.
+shared.noSearchMatches	Geen deellinks gevonden voor “%@”.
 shared.noSearchMatchesFiltered	Niets hier komt overeen met “%@”. Kies Alles om in alle links te zoeken.
-shared.searchPrompt	Shares zoeken
+shared.searchPrompt	Zoek deellinks
 shared.deleteLink	Link verwijderen
 shared.links	Links
 shared.quotedLabel	‘%@’
@@ -316,7 +307,6 @@ shared.inSevenDays	Over 7 dagen
 shared.inThirtyDays	Over 30 dagen
 shared.inSixtyDays	Over 60 dagen
 shared.endsOn	Eindigt op %@
-shared.deleteTitle	Deellink verwijderen?
 shared.deleteMessage	De link werkt onmiddellijk niet meer. Het bestand of de map zelf blijft ongemoeid.
 shared.sharedByUnknown	Iemand
 shared.metaAccess	Toegang
@@ -328,6 +318,9 @@ shared.moreRecipients	+%lld
 shared.copiedShareLink	Deellink gekopieerd
 shared.copiedFolderZip	ZIP-link van map gekopieerd
 shared.copiedDirectFile	Directe bestandslink gekopieerd
+shared.filteredByPeople#one	Gefilterd op %lld persoon
+shared.filteredByPeople#other	Gefilterd op %lld personen
+shared.deleteNamedTitle	“%@” verwijderen?
 createShare.title	Deellink maken
 createShare.titleCreated	Deellink aangemaakt
 createShare.sectionLabel	Label
@@ -342,7 +335,7 @@ createShare.loadingUsers	Gebruikers laden…
 createShare.noOtherUsers	Geen andere gebruikers om mee te delen.
 createShare.createdBanner	Deellink succesvol aangemaakt!
 createShare.viewInShared	Bekijk in Gedeeld
-createShare.directLinkMode	Directe-linkmodus
+createShare.directLinkMode	Opent als
 createShare.directFolderLink	Directe ZIP-link van map
 createShare.directFileLink	Directe bestandslink
 createShare.summaryAccess	Toegang
@@ -353,7 +346,7 @@ createShare.summarySpecificPeople	Specifieke personen
 createShare.errorPastExpiration	Kies een vervaldatum in de toekomst.
 createShare.peopleCan	Mensen kunnen
 createShare.accessViewOnly	Alleen bekijken
-createShare.accessViewOnlyHint	Openen en lezen. Geen kopieën.
+createShare.accessViewOnlyHint	Openen en lezen. Geen downloads.
 createShare.accessCanDownload	Downloaden
 createShare.accessCanDownloadHint	Openen en downloaden.
 createShare.accessCanEdit	Bewerken
@@ -394,8 +387,8 @@ thumbnailSettings.saveButton	Wijzigingen bewaren
 accessRules.navigationTitle	Toegangsregels voor mappen
 accessRules.subtitle	Overschrijf lees- en schrijftoegang voor specifieke paden.
 accessRules.addRule	Regel toevoegen
-accessRules.errorPath	“%@” is geen pad van een map in een volume.
-accessRules.empty	Geen toegangsregels geconfigureerd.
+accessRules.errorPath	“%@” is niet het pad van een map binnen een volume.
+accessRules.empty	Geen toegangsregels geconfigureerd
 accessRules.emptyHint	Voeg een regel toe om de toegang tot een pad te overschrijven.
 accessRules.pathLabel	Pad
 accessRules.pathPlaceholder	Documenten/Rapporten
@@ -420,8 +413,8 @@ settings.appVersion	v. %1$@ (b. %2$@)
 settings.sectionGeneral	Algemeen
 settings.sectionDisplay	Weergave
 settings.sectionStorage	Opslag
-settings.sectionServerStorage	Serveropslag
-settings.serverStorageUsed	%1$@ van %2$@
+settings.sectionServerStorage	Op de server
+settings.serverStorageUsed	%1$@ van %2$@ gebruikt
 settings.sectionLicenses	Licenties
 settings.sectionLegal	Juridisch
 settings.sectionAdmin	Beheer
@@ -451,31 +444,30 @@ settings.rowUserManagement	Gebruikersbeheer
 settings.rowChangePassword	Wachtwoord wijzigen
 settings.rowServer	Server
 settings.rowBranding	Huisstijl
-settings.storageFootnote	Mappen worden als ZIP gedownload, zonder iets op de server achter te laten. Downloads verwijderen of de cache wissen heeft alleen invloed op dit apparaat; op de server verandert niets.
+settings.storageFootnote	Dit geldt alleen voor dit apparaat. Er wordt niets op de server verwijderd.
 settings.storageFootnoteMac	De cache wissen heeft alleen invloed op deze Mac; op de server verandert niets.
 settings.removeAllDownloadsTitle	Alle downloads verwijderen?
 settings.removeAllDownloadsConfirm	Alles verwijderen
-settings.removeAllDownloadsMessage	Hiermee worden alle gedownloade bestanden van dit apparaat verwijderd. Ze blijven op de server.
+settings.removeAllDownloadsMessage	Hiermee verwijder je de downloads die in de app op dit apparaat staan. Offlinebestanden blijven en alles blijft op de server.
 settings.clearCacheTitle	Cache wissen?
 settings.clearCacheConfirm	Wissen
 settings.clearCacheMessage	Hiermee worden de gecachte voorbeelden, miniaturen en offline bewaarde mapoverzichten van dit account gewist. Andere accounts en de server worden niet beïnvloed.
 settings.signOutAlertTitle	Uitloggen?
-settings.signOutMessage	Je moet opnieuw inloggen om bij je bestanden te komen.
+settings.signOutMessage	Je moet je opnieuw aanmelden. Offlinebestanden en downloads van dit account worden van dit apparaat verwijderd. Bestanden op de server blijven.
 settings.signOutButton	Uitloggen
 settings.switchAccountButton	Wissel
-settings.signOutOfAccount	%@ afmelden
 settings.signingOut	Uitloggen…
 settings.dateFormatNavigationTitle	Datumnotatie
 settings.dateFormatShowTime	Tijd tonen
 serverDetails.changeLogo	Symbool wijzigen
 serverDetails.takePhoto	Foto maken
-serverDetails.chooseFromGallery	Uploaden vanuit galerij
+serverDetails.chooseFromGallery	Kies uit Foto's
 serverDetails.nameLabel	Servernaam
 serverDetails.namePlaceholder	Explorer
 serverDetails.nameErrorEmpty	De servernaam mag niet leeg zijn.
-serverDetails.urlLabel	Server-URL
-serverDetails.urlFootnote	Het adres waar je NextExplorer-instantie is geïnstalleerd. Om het te wijzigen, log uit en voeg de server opnieuw toe.
-serverDetails.updateButton	Server bijwerken
+serverDetails.urlLabel	Serveradres
+serverDetails.urlFootnote	Voeg een ander adres toe als nieuw account om het te gebruiken.
+serverDetails.updateButton	Wijzigingen bewaren
 serverDetails.logoErrorTooLarge	Die afbeelding is te groot. Kies er een van minder dan 2 MB.
 serverDetails.cameraDeniedTitle	Cameratoegang uit
 serverDetails.cameraDeniedMessage	Zet cameratoegang aan in Instellingen om een foto te maken.
@@ -501,7 +493,7 @@ fileInfo.rowCamera	Camera
 fileInfo.rowLens	Lens
 fileInfo.rowDateTaken	Opnamedatum
 fileInfo.rowDuration	Duur
-fileInfo.partialScan	Gedeeltelijke scan geteld: deze map is erg groot.
+fileInfo.partialScan	Zeer grote map, slechts een deel is geteld.
 permissions.title	Rechten
 permissions.errorAccountName	Gebruik alleen letters, cijfers, ‘.’, ‘-’ en ‘_’, beginnend met een letter, een cijfer of ‘_’.
 permissions.titleFor	Rechten voor “%@”
@@ -523,7 +515,7 @@ permissions.rightOpen	Openen
 permissions.rightRun	Uitvoeren
 permissions.scopeEveryone	Iedereen
 archive.emptyFolder	Deze map is leeg
-archive.emptyArchive	Dit archief is leeg.
+archive.emptyArchive	Dit archief is leeg
 archive.unreadable	Dit archief is leeg of kan niet worden gelezen.
 archive.openFailed	Kan dit bestand niet openen.
 archive.openArchiveFailed	Kan dit archief niet openen.
@@ -532,8 +524,7 @@ archive.passwordProtected	Dit archief is beveiligd met een wachtwoord.
 archive.tooManyEntries	Dit archief bevat te veel onderdelen om te openen.
 archive.entryEncrypted	Dit bestand is versleuteld en kan niet worden bekeken.
 gallery.loadFailed	Kan deze afbeelding niet laden.
-gallery.passwordProtected	Dit document is beveiligd met een wachtwoord.
-gallery.passwordPlaceholder	Wachtwoord
+gallery.passwordProtected	Dit document is beveiligd met een wachtwoord
 gallery.passwordInvalid	Onjuist wachtwoord.
 gallery.loadFailedTitle	Kan %@ niet laden
 gallery.decodeFailed	Het bestand is mogelijk beschadigd of heeft een formaat dat deze Mac niet kan lezen.
@@ -559,8 +550,8 @@ userManagement.createEmailPlaceholder	naam@voorbeeld.com
 userManagement.createUsernameField	Gebruikersnaam (optioneel)
 userManagement.createUsernamePlaceholder	Afgeleid van e-mail
 userManagement.createPasswordPlaceholder	Minstens %lld tekens
-userManagement.createGrantAdminToggle	Beheerderstoegang verlenen
-userManagement.createGrantAdminSubtitle	Volledige controle over bestanden, deellinks en gebruikers.
+userManagement.createGrantAdminToggle	Beheerder maken
+userManagement.createGrantAdminSubtitle	Volledig beheer over bestanden, deellinks en gebruikers. Beheerdersrechten kunnen niet vanuit de app worden ingetrokken.
 userManagement.createSubmit	Gebruiker aanmaken
 userManagement.setPasswordNavigationTitle	Wachtwoord
 userManagement.setPasswordNewField	Nieuw wachtwoord
@@ -568,12 +559,12 @@ userManagement.setPasswordPlaceholder	Minstens %lld tekens
 userManagement.setPasswordResetTitle	Wachtwoord opnieuw instellen
 userManagement.setPasswordSetTitle	Wachtwoord instellen
 userManagement.setPasswordResetIntro	Stel een nieuw lokaal wachtwoord in voor %@. Het huidige wachtwoord werkt niet meer.
-userManagement.setPasswordSetIntro	Geef %@ een lokaal wachtwoord zodat aanmelden zonder SSO mogelijk is.
+userManagement.setPasswordSetIntro	Geef %@ een lokaal wachtwoord om zonder single sign-on te kunnen aanmelden.
 userManagement.toastProfileUpdated	Profiel bijgewerkt
-userManagement.toastAdminGranted	Beheerder verleend
+userManagement.toastAdminGranted	Is nu beheerder
 userManagement.toastUserRemoved	Gebruiker verwijderd
 userManagement.toastUnlocked	Account gedeblokkeerd
-userManagement.toastTwoFactorReset	Tweestapsverificatie teruggezet
+userManagement.toastTwoFactorReset	Tweestapsverificatie opnieuw ingesteld
 userManagement.toastPasskeysRemoved	Passkeys verwijderd
 userManagement.toastUserCreated	Gebruiker aangemaakt
 userManagement.toastPasswordUpdated	Wachtwoord bijgewerkt
@@ -601,19 +592,21 @@ userDetail.profileSave	Wijzigingen bewaren
 userDetail.roleAdmin	Beheerder
 userDetail.roleAdminSubtitle	Volledige controle over bestanden, deellinks en gebruikers.
 userDetail.roleAdminLocked	Beheerders kunnen niet vanuit de app worden gedegradeerd.
-userDetail.roleGrantAdmin	Beheerder verlenen
+userDetail.roleMember	Lid
+userDetail.roleMemberSubtitle	Kan de bestanden gebruiken waartoe toegang is.
+userDetail.roleGrantAdmin	Beheerder maken
 userDetail.passwordHasLocal	Deze gebruiker meldt zich aan met een e-mail en wachtwoord.
-userDetail.passwordSSOOnly	Deze gebruiker heeft geen lokaal wachtwoord: alleen SSO.
+userDetail.passwordSSOOnly	Deze gebruiker heeft geen lokaal wachtwoord en meldt zich alleen aan met single sign-on.
 userDetail.passwordReset	Wachtwoord opnieuw instellen
 userDetail.passwordSet	Wachtwoord instellen
-userDetail.ssoNone	Geen gekoppelde SSO-providers.
+userDetail.ssoNone	Geen gekoppelde aanbieders voor single sign-on.
 userDetail.ssoBadge	SSO
 userDetail.ssoLinked	Gekoppeld
 userDetail.dangerZoneTitle	Gevarenzone
 userDetail.dangerZoneSubtitle	Een gebruiker verwijderen trekt zijn toegang onmiddellijk in. Bestanden die hij op de server bezit, worden niet verwijderd.
 userDetail.dangerZoneRemoveUser	Gebruiker verwijderen
-userDetail.volumesNone	Geen volumes toegewezen.
-userDetail.volumesNoneSubtitle	Deze gebruiker ziet alleen de standaard gedeelde ruimte.
+userDetail.volumesNone	Geen volumes toegewezen
+userDetail.volumesNoneSubtitle	Zonder volume ziet deze gebruiker alleen de gedeelde mappen van de server.
 userDetail.volumesAssign	Volume toewijzen
 userDetail.volumeErrorLabelTaken	Deze gebruiker heeft al een volume met deze naam.
 userDetail.volumeErrorPathTaken	Deze map is al aan deze gebruiker toegewezen.
@@ -622,7 +615,7 @@ userDetail.volumesFootnote	Volumes geven een gebruiker toegang tot een map buite
 userDetail.volumeEditAccessibility	%@ wijzigen
 userDetail.volumeRemoveAccessibility	%@ verwijderen
 userDetail.removeVolumeTitle	Volume verwijderen?
-userDetail.removeVolumeMessage	%@ wordt van deze gebruiker losgekoppeld. De map zelf blijft ongemoeid.
+userDetail.removeVolumeMessage	%@ is niet meer aan deze gebruiker toegewezen. De map zelf blijft ongewijzigd.
 userDetail.removeUserTitle	Gebruiker verwijderen?
 userDetail.removeUserMessage	%@ verliest onmiddellijk de toegang. Zijn bestanden op de server worden niet verwijderd.
 userDetail.sectionAccountRecovery	Accountherstel
@@ -631,15 +624,15 @@ userDetail.lockedUntil	Geblokkeerd na te veel mislukte aanmeldpogingen tot %@.
 userDetail.lockRelease	Deblokkeren
 userDetail.twoFactorTitle	Tweestapsverificatie
 userDetail.twoFactorOn	Aan. Zet haar terug als de gebruiker zijn apparaat en herstelcodes kwijt is.
-userDetail.twoFactorReset	Terugzetten
+userDetail.twoFactorReset	Tweestaps opnieuw instellen
 userDetail.passkeysTitle	Passkeys
-userDetail.passkeysSubtitle	Verwijdert elke passkey. De gebruiker meldt zich aan met een wachtwoord en kan daarna een nieuwe passkey toevoegen.
-userDetail.passkeysRemove	Alles verwijderen
-userDetail.resetTwoFactorTitle	Tweestapsverificatie terugzetten?
+userDetail.passkeysSubtitle	Verwijdert alle passkeys. De gebruiker kan een nieuwe toevoegen na aanmelding op een andere manier.
+userDetail.passkeysRemove	Passkeys verwijderen
+userDetail.resetTwoFactorTitle	Tweestapsverificatie opnieuw instellen?
 userDetail.resetTwoFactorMessage	%@ kan zich zonder tweede stap aanmelden totdat dit opnieuw is ingesteld.
 userDetail.resetPasskeysTitle	Passkeys verwijderen?
-userDetail.resetPasskeysMessage	Alle passkeys van %@ worden verwijderd. De gebruiker meldt zich aan met een wachtwoord.
-userDetail.grantAdminTitle	Beheerdersrechten verlenen?
+userDetail.resetPasskeysMessage	Alle passkeys van %@ worden verwijderd. Aanmelden kan met het wachtwoord of single sign-on.
+userDetail.grantAdminTitle	Beheerder maken?
 userDetail.grantAdminMessage	%@ wordt beheerder met volledige controle over bestanden, shares en gebruikers. Beheerders kunnen niet vanuit de app worden gedegradeerd.
 userDetail.volumeSheetLabelField	Label
 userDetail.volumeSheetLabelPlaceholder	Volumelabel
@@ -652,7 +645,12 @@ userDetail.volumeSheetTitleNew	Volume toewijzen
 userDetail.directoryPickerGoUp	Eén map omhoog
 userDetail.directoryPickerUseThis	Deze map gebruiken
 userDetail.directoryPickerOpen	%@ openen
-userDetail.directoryPickerFailed	Kan de mappen niet weergeven.
+userDetail.directoryPickerFailed	Kan de mappen niet laden.
+userDetail.volumeEditFolderHint	Verwijder dit volume en wijs een nieuw toe om een andere map te gebruiken.
+userDetail.failedGrantAdmin	Kan %@ geen beheerder maken
+userDetail.failedRemoveUser	Kan %@ niet verwijderen
+userDetail.failedRecovery	Kan accountherstel niet bijwerken
+userDetail.failedVolume	Kan het volume niet verwijderen
 previewToolbar.close	Sluiten
 previewToolbar.createShareLink	Deellink maken
 previewToolbar.download	Downloaden
@@ -663,13 +661,11 @@ login.serverQuestion	Waar staat jouw NextExplorer-instantie?
 login.otherServerQuestion	Waar is de andere server?
 login.checkingServer	Server controleren
 login.testConnection	Verbinding testen
-login.emailField	E-mail
 login.passwordField	Wachtwoord
 login.submit	Inloggen
-login.plaintextWarning	Deze verbinding is niet versleuteld. Je wachtwoord en sessie worden onversleuteld over het lokale netwerk verzonden.
+login.plaintextWarning	Deze verbinding is niet versleuteld. Anderen kunnen je wachtwoord lezen.
 error.sessionExpired	Je sessie is verlopen. Meld je opnieuw aan.
-error.accountsSignedOut	Afgemeld bij %@.
-error.accountsSignedOutHint	Meld je opnieuw aan met Account toevoegen.
+error.accountsSignedOut	Afgemeld bij %@
 error.rateLimited	Te veel verzoeken. Probeer het zo dadelijk opnieuw.
 error.network	Kan de server niet bereiken.
 error.offline	Kan de server niet bereiken. Controleer je verbinding en probeer het opnieuw.
@@ -689,16 +685,15 @@ changePassword.errorMinLength	Gebruik minstens %lld tekens.
 changePassword.errorMismatch	De wachtwoorden komen niet overeen.
 login.portHint	Voeg een poort toe (bijv. :3000). De meeste thuisservers luisteren niet op poort 80.
 login.errorInvalidServer	Voer een geldig serveradres in.
-login.errorInvalidEmail	Voer een geldig e-mailadres in.
 login.errorInvalidCredentials	Onjuiste gebruikersnaam of wachtwoord.
 login.errorSessionExpired	Je sessie is verlopen. Meld je opnieuw aan.
-login.errorIncomplete	Aanmelden is niet voltooid. Probeer het opnieuw.
+login.errorIncomplete	Het aanmelden is niet voltooid. Probeer het opnieuw.
 login.errorUnreachable	Kan die server niet bereiken. Controleer het adres en probeer het opnieuw.
-login.errorUnexpectedResponse	Onverwacht antwoord van de server.
+login.errorUnexpectedResponse	Dit is geen NextExplorer-server. Controleer het adres.
 login.errorKeychain	Kan je sessie niet op dit apparaat bewaren.
 login.errorRateLimited	Te veel pogingen. Wacht enkele minuten en probeer het opnieuw.
 login.errorServer	De server heeft een probleem ondervonden (fout %lld). Probeer het later opnieuw.
-browse.nameErrorReserved	Die naam is niet toegestaan.
+browse.nameErrorReserved	De server gebruikt die naam. Kies een andere.
 browse.nameErrorSeparators	Een naam mag geen / of \ bevatten.
 browse.searchMatchLineLabel	Regel %lld
 browse.searchTooShort	Typ minstens %lld tekens om in submappen te zoeken.
@@ -708,8 +703,11 @@ browse.searchShowMore	Meer tonen
 browse.searchMatchedByName	Naam
 browse.searchMatchedByContent	Inhoud
 browse.searchMatchedByBoth	Naam en inhoud
-browse.searchFoundInLine	Gevonden in regel %1$lld: ‘%2$@’
+browse.searchInFolder	In %@
+browse.searchLineSnippet	regel %1$lld: ‘%2$@’
 createShare.errorPasswordRequired	Voer een wachtwoord in of schakel wachtwoordbeveiliging uit.
+createShare.accessCustom	Aangepast
+createShare.fieldDate	Datum
 filter.all	Alle types
 filter.folders	Mappen
 filter.images	Afbeeldingen
@@ -724,6 +722,11 @@ language.systemDefaultSubtitle	De taal van je apparaat volgen
 common.copy	Kopiëren
 common.copied	Gekopieerd
 favorites.accessibilityBadge	Favoriet
+favorites.removeFailedCount#one	Kan %lld favoriet niet verwijderen
+favorites.removeFailedCount#other	Kan %lld favorieten niet verwijderen
+favorites.unfavorite	Favoriet verwijderen
+favorites.removeFailedNamed	Kan “%@” niet uit favorieten verwijderen
+favorites.iconPosition	Pictogram %lld van %lld
 login.showPassword	Wachtwoord tonen
 login.hidePassword	Wachtwoord verbergen
 browse.breadcrumbHint	Opent deze map
@@ -748,7 +751,7 @@ login.ssoOnlyNote	Deze server gebruikt single sign-on. Je logt in met het accoun
 login.errorSso	Eenmalige aanmelding is niet voltooid. Probeer het opnieuw.
 settings.toggleShowTabLabels	Tabbladlabels tonen
 login.orDivider	of
-login.errorNoAuthMethods	Op deze server zijn geen aanmeldmethoden ingeschakeld.
+login.errorNoAuthMethods	Op deze server zijn geen aanmeldmethoden ingeschakeld. Vraag de beheerder er een in te schakelen.
 # Credits + tip jar
 settings.creditsMadeBy	Gemaakt met ❤️ door Phillip Maizza
 settings.creditsLikeApp	Vind je de app leuk?
@@ -767,8 +770,10 @@ settings.sectionAccounts	Accounts
 settings.addAccount	Account toevoegen
 settings.accountSignOut	Afmelden
 settings.accountSignOutTitle	Afmelden?
-settings.accountSignOutMessage	%@ afmelden op dit apparaat? Je moet opnieuw inloggen om dit account te gebruiken.
+settings.accountSignOutMessage	%@ afmelden? Offlinebestanden en downloads van dit account worden van dit apparaat verwijderd. Bestanden op de server blijven.
 settings.accountChangeFailed	Je accounts konden nu niet worden gewijzigd. Probeer het opnieuw.
+settings.signOutFailed	Uitloggen is nu niet gelukt. Probeer het opnieuw.
+settings.switchFailed	Wisselen van account is nu niet gelukt. Probeer het opnieuw.
 common.pair	%1$@, %2$@
 settings.accountActiveLabel	%1$@, %2$@, actief account
 settings.badgeActive	Actief
@@ -824,6 +829,7 @@ common.more	Meer
 openWith.print	Druk af
 select.slideTipTitle	Veeg om te selecteren
 select.slideTipMessage	Veeg met een vinger zijwaarts over onderdelen om er meerdere tegelijk te selecteren.
+select.selectItems	Selecteer items
 settings.rowAppearance	Weergave
 appearance.system	Systeem
 appearance.light	Licht
@@ -875,6 +881,9 @@ uploads.notifyBody#one	%lld bestand geüpload
 uploads.notifyBody#other	%lld bestanden geüpload
 uploads.summary	%1$lld van %2$lld geüpload
 uploads.uploadMore	Meer bestanden uploaden
+uploads.reviewReady	%1$lld van %2$lld klaar
+uploads.uploadedTo	Geüpload naar %@
+uploads.reviewNothing	Niets om te uploaden
 downloadQueue.notifyDone	Downloads voltooid
 fileInfo.rowSoftware	Software
 fileInfo.sectionVersions	Versies
@@ -894,7 +903,6 @@ fileInfo.versionViewText	Tekst bekijken
 fileInfo.versionTextTruncated	Alleen het eerste deel van deze versie wordt getoond.
 fileInfo.versionReplaced	%@ vervangen.
 fileInfo.versionRestored	Een eerdere versie van %@ is hersteld.
-fileInfo.versionDownload	Download
 fileInfo.versionSaveCopy	Bewaar als kopie
 fileInfo.versionRename	Wijzig naam
 fileInfo.versionReplace	Ander bestand vervangen
@@ -905,7 +913,6 @@ fileInfo.renamePlaceholder	Versienaam
 fileInfo.versionPin	Bewaar deze versie
 fileInfo.versionUnpin	Bewaar deze versie niet meer
 fileInfo.versionKept	Bewaard
-fileInfo.versionDelete	Verwijder
 fileInfo.deleteTitle	Deze versie verwijderen?
 fileInfo.deleteAll	Verwijder alle versies
 fileInfo.deleteAllTitle	Alle versies verwijderen?
@@ -970,17 +977,15 @@ clientCertificate.errorRemove	Kan het certificaat niet van dit apparaat verwijde
 login.clientCertificateAdded	Certificaat toegevoegd
 login.usingClientCertificate	Clientcertificaat %@ in gebruik
 login.changeClientCertificate	Wijzig
-login.ssoClientCertificateNote	Eenmalige aanmelding opent in Safari, dat het clientcertificaat van deze app niet kan gebruiken. Log in met je wachtwoord of installeer het certificaat op dit apparaat om eenmalige aanmelding te gebruiken.
+login.ssoClientCertificateNote	Single sign-on opent Safari. Installeer het certificaat ook in Instellingen op dit apparaat om het te gebruiken.
 settings.clientCertificateExpired	Verlopen
 settings.clientCertificateExpiresSoon	Verloopt binnenkort
 clientCertificate.expiringSoonWarning	Dit certificaat verloopt op %@. Vraag vóór die datum een nieuw aan.
 browse.actionNewFile	Bestand maken
-browse.newFileTitle	Nieuw bestand
 browse.newFileTypeHint	Gebruik een bestandstype dat de editor kan openen, zoals .txt, .md of .js.
 browse.newFilePlaceholder	notes.txt
 browse.newFileLabel	Bestandsnaam
 shareUpload.title	Uploaden naar NextExplorer
-shareUpload.itemCount	Te uploaden bestanden: %lld
 shareUpload.accountLabel	Account
 shareUpload.folderLabel	Map
 shareUpload.folderChoose	Kies een map
@@ -996,8 +1001,8 @@ shareUpload.notificationFailedTitle	Sommige bestanden zijn niet geüpload
 shareUpload.notificationDoneBody#one	%lld bestand geüpload naar ‘%@’.
 shareUpload.notificationDoneBody#other	%lld bestanden geüpload naar ‘%@’.
 shareUpload.notificationAllFailedTitle	Upload mislukt
-shareUpload.failureUnauthorized#one	%lld bestand is niet geüpload. Log opnieuw in en probeer het nog eens.
-shareUpload.failureUnauthorized#other	%lld bestanden zijn niet geüpload. Log opnieuw in en probeer het nog eens.
+shareUpload.failureUnauthorized#one	%lld bestand is niet geüpload. Meld je aan en probeer het opnieuw.
+shareUpload.failureUnauthorized#other	%lld bestanden zijn niet geüpload. Meld je aan en probeer het opnieuw.
 shareUpload.failureForbidden#one	%lld bestand is niet geüpload. Je hebt geen toestemming om bestanden aan die map toe te voegen.
 shareUpload.failureForbidden#other	%lld bestanden zijn niet geüpload. Je hebt geen toestemming om bestanden aan die map toe te voegen.
 shareUpload.failureServerFull#one	%lld bestand is niet geüpload. De server heeft geen opslagruimte meer.
@@ -1006,12 +1011,11 @@ shareUpload.failureNetwork#one	%lld bestand is niet geüpload. De verbinding is 
 shareUpload.failureNetwork#other	%lld bestanden zijn niet geüpload. De verbinding is mislukt. Probeer het opnieuw als je weer online bent.
 shareUpload.failureOther#one	%lld bestand kon niet worden geüpload.
 shareUpload.failureOther#other	%lld bestanden konden niet worden geüpload.
-shareUpload.notificationRetry	Opnieuw proberen
 shareUpload.notificationHiddenPreview	Open NextExplorer om te zien hoe je upload is gegaan.
-shareUpload.retryFailedTitle	Opnieuw proberen lukte niet
+shareUpload.retryFailedTitle	Opnieuw proberen is mislukt
 shareUpload.retryFailedBody	Open NextExplorer en deel de bestanden opnieuw.
 shareUpload.insufficientSpace	Er is niet genoeg vrije ruimte op dit apparaat om deze bestanden voor te bereiden voor upload.
-settings.uploadDefaultsRow	Gedeelde bestanden
+settings.uploadDefaultsRow	Delen met NextExplorer
 settings.uploadDefaultsFolder	Standaardmap
 settings.uploadDefaultsFolderNone	Elke keer vragen
 settings.uploadDefaultsWithoutAsking	Uploaden zonder te vragen
@@ -1028,9 +1032,7 @@ shareUpload.certificateRejected	De server heeft je clientcertificaat geweigerd. 
 shareUpload.defaultFolderUnavailable	Je standaardmap is niet meer beschikbaar. Kies een andere map.
 shareUpload.failedItemsHeader	Deze bestanden konden niet worden voorbereid:
 shareUpload.failedItemLine	%1$@: %2$@
-shareUpload.readyCount	Klaar om te uploaden: %lld
 shareUpload.uploadReady	Klare bestanden uploaden
-shareUpload.retryFailed	Mislukte bestanden opnieuw proberen
 shareUpload.fallbackItemName	Bestand %lld
 shareUpload.causeCannotRead	Het kon niet worden gelezen.
 shareUpload.causeNotEnoughSpace	Er is niet genoeg vrije ruimte op dit apparaat.
@@ -1040,17 +1042,18 @@ shareUpload.accountHint	Kies welk account de bestanden ontvangt.
 error.timedOut	De server deed er te lang over om te antwoorden. De actie kan alsnog slagen.
 error.changedOnServer	Dit bestand is op de server gewijzigd nadat je het opende.
 textPreview.conflictTitle	“%@” is gewijzigd op de server
-textPreview.conflictMessage	Overschrijf het met jouw versie, of laad het bestand opnieuw en gooi je wijzigingen weg. De vervangen versie blijft in de versiegeschiedenis van het bestand.
-textPreview.conflictOverwrite	Overschrijven
-textPreview.conflictReload	Opnieuw laden
+textPreview.conflictMessage	Behoud je versie, of laad het bestand opnieuw en verwerp je wijzigingen. De vervangen versie blijft in de versiegeschiedenis.
+textPreview.conflictOverwrite	Mijn versie behouden
+textPreview.conflictReload	Mijn wijzigingen weggooien en opnieuw laden
 offline.waitingForNetwork	Wordt gedownload zodra je weer online bent
-browse.bulkFavoriteFailed	%1$lld van %2$lld mislukt
+browse.bulkFavoriteFailed	Kan %1$lld van %2$lld favorieten niet bijwerken
 shareUpload.livePhotoNote	Live Photos worden met hun bewegingsvideo geüpload.
-shareUpload.retrySignInBody	Log in bij NextExplorer en tik daarna opnieuw op ‘Opnieuw proberen’.
+shareUpload.retrySignInBody	Meld je aan bij NextExplorer en tik op Opnieuw proberen.
 shareUpload.causeFolder	Mappen kunnen niet worden gedeeld. Deel in plaats daarvan de bestanden erin.
 shareUpload.accountSummary	%1$@ · %2$@
 shareUpload.notificationMoreNames	nog %lld
 unsupportedPreview.noPreview	Geen voorvertoning voor %@-bestanden
+unsupportedPreview.noPreviewForType	Geen voorvertoning voor dit type
 uploadSettings.navigationTitle	Uploads
 uploadSettings.subtitle	Stel in hoe bestanden naar de server worden verzonden.
 uploadSettings.chunkedEnable	Uploads in delen inschakelen
@@ -1077,8 +1080,8 @@ searchIndexSettings.subtitle	Paden uitsluiten van het indexeren van inhoud.
 searchIndexSettings.running	Een zoekindex bijhouden
 searchIndexSettings.runningHelp	Leest de documenten van het volume op de achtergrond, zodat zoeken in hun inhoud meteen antwoordt.
 searchIndexSettings.locked	Ingesteld door %@ in de omgeving: dat wordt daar beslist, niet hier.
-searchIndexSettings.environment	Uitsluitingen uit de omgevingsvariabelen
-searchIndexSettings.additional	Extra uitsluitingen
+searchIndexSettings.environment	Ingesteld door de server
+searchIndexSettings.additional	Door jou toegevoegd
 searchIndexSettings.none	Geen pad ingesteld
 searchIndexSettings.addButton	Toevoegen
 searchIndexSettings.unavailable	Instellingen voor de zoekindex zijn alleen beschikbaar voor beheerders.
@@ -1092,8 +1095,8 @@ folderSizeSettings.modeOff	Uit
 folderSizeSettings.modeShallow	Alleen hun eigen bestanden
 folderSizeSettings.modeFull	Alles wat erin zit
 folderSizeSettings.locked	Ingesteld door %@ in de omgeving: dat wordt daar beslist, niet hier.
-folderSizeSettings.environment	Uitsluitingen uit de omgevingsvariabelen
-folderSizeSettings.additional	Extra uitsluitingen
+folderSizeSettings.environment	Ingesteld door de server
+folderSizeSettings.additional	Door jou toegevoegd
 folderSizeSettings.none	Geen paden ingesteld
 folderSizeSettings.placeholder	Stacks/docker/overlay2
 folderSizeSettings.addButton	Toevoegen
@@ -1104,11 +1107,14 @@ activityLog.navigationTitle	Activiteitenlogboek
 activityLog.subtitle	Wie wat deed, wanneer en vanwaar. Uit tot je erom vraagt.
 activityLog.enabled	Activiteit vastleggen
 activityLog.enabledHelp	Aanmeldingen, downloads, uploads, verwijderingen, terugzettingen, deellinks en accountwijzigingen worden vastgelegd zolang dit aanstaat. Wat daarvoor gebeurde staat er niet in.
+activityLog.recordingOn	Registratie aan
+activityLog.recordingOff	Registratie uit
+activityLog.keptFor	Bewaard: %@
 activityLog.retention	Bewaren (dagen)
 activityLog.retentionInvalid	Tussen 1 en 3650 dagen.
 activityLog.saveButton	Wijzigingen bewaren
 activityLog.off	Het logboek staat uit, er wordt niets vastgelegd.
-activityLog.none	Nog niets vastgelegd.
+activityLog.none	Nog niets vastgelegd
 activityLog.noMatches	Niets komt overeen met deze filters.
 activityLog.filterAction	Soort
 activityLog.anyAction	Alle soorten
@@ -1126,10 +1132,10 @@ activityLog.more	Meer tonen
 activityLog.refusedSuffix	Geweigerd
 activityLog.fromAddress	Van %@
 activityLog.unavailable	Het activiteitenlogboek is alleen beschikbaar voor beheerders.
-activityLog.action.signIn	Aangemeld
-activityLog.action.signOut	Afgemeld
+activityLog.action.signIn	Inloggen
+activityLog.action.signOut	Uitloggen
 activityLog.action.accountPassword	Wachtwoord gewijzigd
-activityLog.action.accountTwoFactor	Tweede factor gewijzigd
+activityLog.action.accountTwoFactor	Tweestapsverificatie gewijzigd
 activityLog.action.accountPasskey	Passkey gewijzigd
 activityLog.action.accountToken	API-token gewijzigd
 activityLog.action.adminUser	Account gewijzigd
@@ -1141,7 +1147,7 @@ activityLog.action.shareDownload	Via een link gedownload
 activityLog.action.shareUpload	Via een link geüpload
 activityLog.action.fileDownload	Gedownload
 activityLog.action.fileUpload	Geüpload
-activityLog.action.fileDelete	Naar de prullenbak
+activityLog.action.fileDelete	Naar prullenbak verplaatsen
 activityLog.action.fileRestore	Teruggezet
 activityLog.action.filePurge	Definitief verwijderd
 activityLog.action.versionsPurge	Versies verwijderd
@@ -1236,14 +1242,13 @@ versionedFiles.deleteSelectedNone	Selectie verwijderen
 versionedFiles.deleteSelected	Selectie verwijderen (%lld)
 versionedFiles.deleteAll	Alle versies verwijderen
 versionedFiles.confirmAllTitle	Elke versie van „%@” verwijderen?
-versionedFiles.confirmSomeTitle	De geselecteerde versies verwijderen (%lld)?
 versionedFiles.confirmMessage	Verwijderde versies kunnen niet worden hersteld.
 versionedFiles.confirmDelete	Verwijderen
 versionedFiles.previous	Vorige
 versionedFiles.next	Volgende
 versionedFiles.pageRange	%1$lld tot %2$lld van %3$lld
 versionedFiles.deleteFailed	Sommige versies konden niet worden verwijderd. Controleer ze en probeer het opnieuw.
-serverSettings.featureOffTitle	Deze functie is niet ingeschakeld
+serverSettings.featureOffTitle	Deze functie staat uit
 serverSettings.featureOffKept	Wat je hier instelt, wordt opgeslagen en geldt zodra de functie is ingeschakeld.
 serverSettings.featureOffUseSwitch	Schakel de functie in met de schakelaar hierboven.
 serverSettings.featureOffHowTo	Stel %@ in en herstart de container om dit in te schakelen.
@@ -1262,6 +1267,7 @@ apiTokens.expiry30	Over 30 dagen
 apiTokens.expiry90	Over 90 dagen
 apiTokens.expiryNever	Nooit
 apiTokens.expiryYear	Over 1 jaar
+apiTokens.lengthYear	1 jaar
 apiTokens.fieldAccess	Toegang
 apiTokens.fieldExpiry	Verloopt
 apiTokens.fieldLastUsed	Laatst gebruikt
@@ -1279,6 +1285,7 @@ apiTokens.lastUsedFrom	Laatst gebruikt: %1$@ vanaf %2$@
 apiTokens.limitReached	Je hebt de limiet van %lld tokens bereikt. Trek er een in om een nieuw token te maken.
 apiTokens.menuAccessibilityLabel	Acties voor %@
 apiTokens.namePlaceholder	Bijvoorbeeld back-upscript
+apiTokens.nameTooLong	Gebruik maximaal %lld tekens.
 apiTokens.navigationTitle	API-tokens
 apiTokens.neverExpires	Verloopt nooit
 apiTokens.neverUsed	Nooit gebruikt
@@ -1298,6 +1305,7 @@ apiTokens.scopeWriteWarning	Een token met lees- en schrijftoegang kan met jouw t
 changePassword.addIntro	Dit account logt in met single sign-on en heeft nog geen wachtwoord. Voeg er een toe om ook in te loggen met je e-mailadres of gebruikersnaam.
 changePassword.addNavigationTitle	Wachtwoord toevoegen
 changePassword.addSubmitButton	Wachtwoord toevoegen
+changePassword.wrongCurrent	Het huidige wachtwoord is onjuist.
 ffmpegSettings.ffmpegPlaceholder	/usr/local/bin/ffmpeg
 ffmpegSettings.ffprobePlaceholder	/usr/local/bin/ffprobe
 ffmpegSettings.ffprobeTitle	FFprobe
@@ -1308,11 +1316,11 @@ login.codeSubmit	Verifiëren
 login.codeUseAuthenticator	Gebruik in plaats daarvan de code van de authenticatie-app
 login.codeUseRecovery	Gebruik in plaats daarvan een herstelcode
 login.diagnosticsButton	Inloglogboek delen
-login.diagnosticsIntro	Dit logboek laat zien wat de server bij elke stap antwoordde, om te achterhalen waarom inloggen mislukt. Het bevat nooit je wachtwoord, het adres dat je hebt getypt of je gebruikersnaam. Stuur het naar de ontwikkelaar.
+login.diagnosticsIntro	Dit logboek toont wat de server bij elke stap antwoordde, om te achterhalen waarom aanmelden mislukt. Het bevat nooit je wachtwoord, het ingevoerde adres of je gebruikersnaam. Stuur het naar de beheerder van je server of naar de ontwikkelaar.
 login.diagnosticsTitle	Inloglogboek
-login.errorInvalidCode	Die code klopt niet.
+login.errorInvalidCode	Die code klopt niet. Wacht op een nieuwe.
 login.errorSecondFactorExpired	Die inlogpoging is verlopen. Voer je wachtwoord opnieuw in.
-login.identifierField	E-mail of gebruikersnaam
+login.identifierField	Naam of e-mailadres
 searchIndexSettings.placeholder	Backups/2024
 serverSettings.detailSeparator	 · 
 settings.rowAddPassword	Wachtwoord toevoegen
@@ -1322,6 +1330,12 @@ twoFactor.confirmButton	Verifiëren en inschakelen
 twoFactor.copyCodesButton	Codes kopiëren
 twoFactor.copyKeyAccessibilityLabel	Installatiesleutel kopiëren
 twoFactor.enrollIntro	Scan deze QR-code met je authenticatie-app of typ de sleutel handmatig in. Voer daarna de 6-cijferige code in die de app toont.
+twoFactor.stepAddKey	Voeg de sleutel toe aan je app
+twoFactor.openAppButton	Open in authenticator-app
+twoFactor.showQRCode	Toon QR-code
+twoFactor.hideQRCode	Verberg QR-code
+twoFactor.qrHint	Scan hem met een app op een ander apparaat
+twoFactor.stepEnterCode	Voer de getoonde code in
 twoFactor.keyLabel	Installatiesleutel
 twoFactor.manageButton	Beheren
 twoFactor.navigationTitle	Tweestapsverificatie
@@ -1329,7 +1343,7 @@ twoFactor.newCodesButton	Nieuwe herstelcodes ophalen
 twoFactor.offIntro	Voeg een tweede stap toe aan het inloggen. Na je wachtwoord voer je een code uit een authenticatie-app in.
 twoFactor.offTitle	Tweestapsverificatie is uitgeschakeld
 twoFactor.onTitle	Tweestapsverificatie is ingeschakeld
-twoFactor.passwordConfirmButton	Bevestigen
+twoFactor.passwordConfirmButton	Nieuwe codes ophalen
 twoFactor.passwordField	Wachtwoord
 twoFactor.passwordNewCodesIntro	Voer je wachtwoord in om je herstelcodes te vervangen. De oude werken dan niet meer.
 twoFactor.passwordTurnOffIntro	Voer je wachtwoord in om tweestapsverificatie uit te schakelen.
@@ -1341,7 +1355,14 @@ twoFactor.recoveryTitle	Sla je herstelcodes op
 twoFactor.shareCodesButton	Codes delen
 twoFactor.turnOffButton	Uitschakelen
 twoFactor.turnOnButton	Inschakelen
-browse.actionAvailableOffline	Offline beschikbaar
+twoFactor.lowCodes#one	Nog maar %lld herstelcode over
+twoFactor.lowCodes#other	Nog maar %lld herstelcodes over
+twoFactor.leaveCodesTitle	Verlaten zonder je codes te bewaren?
+twoFactor.leaveCodesMessage	Ze worden niet opnieuw getoond. Zonder deze codes kun je je niet aanmelden als je je authenticator-app kwijtraakt.
+twoFactor.leaveCodesConfirm	Verlaten
+twoFactor.addStepTitle	Voeg een tweede stap toe
+twoFactor.lowCodesHint	Haal nieuwe codes op voordat ze op zijn.
+browse.actionAvailableOffline	Offline beschikbaar maken
 browse.actionKeepOffline	Offline bewaren
 browse.actionSaveToDevice	Bewaar op apparaat
 previewToolbar.saveToDevice	Bewaar op apparaat
@@ -1359,9 +1380,12 @@ search.inOtherFolders	In andere mappen
 search.volumes	Volumes
 search.nothingInThisFolder	Niets in deze map heet of bevat ‘%@’.
 search.showAllEverywhere	Alle resultaten overal tonen
-offline.tabEmpty	Er is nog niets offline beschikbaar. Kies ‘Offline beschikbaar’ bij een bestand of map.
-offline.removeItemTitle	‘%@’ verwijderen uit Offline beschikbaar?
-offline.removeItemsTitle	%lld onderdelen verwijderen uit Offline beschikbaar?
+search.fromAllFolders	Resultaten uit alle mappen
+search.onlyFolder	Alleen %@
+search.typeOneMoreLetter	Typ nog één letter
+offline.tabEmpty	Er is nog niets offline beschikbaar. Kies ‘Offline beschikbaar maken’ bij een bestand of map.
+offline.removeItemTitle	‘%@’ van dit apparaat verwijderen?
+offline.removeItemsTitle	%lld onderdelen van dit apparaat verwijderen?
 offline.removeItemMessage	Hiermee worden de voor offline gebruik opgeslagen bestanden op dit apparaat verwijderd. Je bestanden op de server worden niet gewijzigd.
 offline.shareNotKept	Deze bestanden staan nog niet op dit apparaat.
 browse.actionRemoveFromOffline	Verwijderen uit offline
@@ -1371,7 +1395,13 @@ offline.rowUpdateFailed	Bijwerken mislukt
 pdfPreview.pageIndicator	%1$lld van %2$lld
 previewToolbar.savePhoto	Bewaar foto
 previewToolbar.saveVideo	Bewaar video
-offline.removeEmptiesFolderMessage	Er blijft niets anders van ‘%@’ op dit apparaat staan, dus de map wordt ook verwijderd uit Offline beschikbaar. Je bestanden op de server worden niet gewijzigd.
+previewToolbar.shareFailed	Kan dit bestand niet delen
+offline.removeEmptiesFolderMessage	Er blijft niets anders uit “%@” op dit apparaat, dus de map wordt ook uit Offline verwijderd. Je bestanden op de server blijven ongewijzigd.
+offline.renameOnServerHint	Het bestand krijgt ook op de server een nieuwe naam.
+offline.keepOffline	Offline bewaren
+offline.removeItemsMessage	De kopieën op dit apparaat worden verwijderd. Je bestanden op de server blijven ongewijzigd.
+offline.added	Toegevoegd %@
+offline.chooseFiles	Kies bestanden
 shareUpload.nameLabel	Bestandsnaam
 shareUpload.namesLabel	Bestandsnamen
 shareUpload.nameHint	De naam waaronder het bestand wordt geüpload. De extensie blijft hetzelfde.
@@ -1382,32 +1412,34 @@ trash.title	Prullenbak
 trash.searchPrompt	Zoeken in prullenmand
 trash.moveToTrash	Naar prullenbak verplaatsen
 trash.deletePermanently	Definitief verwijderen
-trash.deleteMessage#one	De prullenbak bewaart verwijderde onderdelen %lld dag zodat ze teruggezet kunnen worden.
-trash.deleteMessage#other	De prullenbak bewaart verwijderde onderdelen %lld dagen zodat ze teruggezet kunnen worden.
+trash.deleteMessage#one	De prullenbak bewaart verwijderde items maximaal %lld dag, zodat je ze kunt terugzetten.
+trash.deleteMessage#other	De prullenbak bewaart verwijderde items maximaal %lld dagen, zodat je ze kunt terugzetten.
 trash.deleteMessageGeneric	Verwijderde onderdelen kunnen uit de prullenbak worden teruggezet.
 trash.deleteSomePermanent#one	%lld ervan kan niet naar de prullenbak en wordt definitief verwijderd.
 trash.deleteSomePermanent#other	%lld ervan kunnen niet naar de prullenbak en worden definitief verwijderd.
 trash.reasonDisabled	De prullenbak is uitgeschakeld.
-trash.reasonOtherDevice	Het staat op een andere schijf dan de prullenbak van het volume.
+trash.reasonOtherDevice	Het staat op een andere schijf dan de prullenbak.
 trash.reasonTooLarge	Het is groter dan de volledige prullenbak van het volume.
-trash.reasonZoneRoot	Een volledig volume kan niet in zijn eigen prullenbak.
-trash.reasonZoneUnwritable	Er kan niet naar de prullenbak van het volume worden geschreven.
+trash.reasonZoneRoot	Een heel volume kan niet in zijn eigen prullenbak.
+trash.reasonZoneUnwritable	Er kan niet naar de prullenbak van dit volume worden geschreven.
 trash.reasonNoZone	Het staat niet op een plek met een prullenbak.
-trash.reasonUnknown	De server gaf geen reden.
+trash.reasonUnknown	De server gaf geen reden op.
 trash.deleteLinkedShares#one	Deze inhoud heeft %lld deellink. Die werkt niet meer zolang de inhoud in de prullenbak ligt, en kan bij het terugzetten worden hersteld.
 trash.deleteLinkedShares#other	Deze inhoud heeft %lld deellinks. Die werken niet meer zolang de inhoud in de prullenbak ligt, en kunnen bij het terugzetten worden hersteld.
-trash.keptTitle	Kon niet naar de prullenbak
+trash.keptTitle	Kan niet naar de prullenbak verplaatsen
 trash.keptTooLarge	‘%1$@’ is %2$@, meer dan de %3$@ die de prullenbak van zijn volume kan bevatten.
-trash.keptReason	‘%1$@’: %2$@
+trash.keptReason	“%1$@” staat nog in de map. %2$@
 trash.movedToTrash#one	%lld onderdeel naar de prullenbak verplaatst
 trash.movedToTrash#other	%lld onderdelen naar de prullenbak verplaatst
-trash.replaceKept	‘%@’ kon niet naar de prullenbak, dus er is niets vervangen.
-trash.subtitle#one	Items worden %lld dag na het verwijderen definitief gewist.
-trash.subtitle#other	Items worden %lld dagen na het verwijderen definitief gewist.
+trash.replaceKept	Er is niets vervangen, omdat “%@” niet naar de prullenbak kon worden verplaatst.
+trash.subtitle#one	Items blijven na verwijdering maximaal %lld dag bewaard, korter als de prullenbak vol raakt.
+trash.subtitle#other	Items blijven na verwijdering maximaal %lld dagen bewaard, korter als de prullenbak vol raakt.
 trash.emptyState	De prullenbak is leeg.
 trash.disabledNotice	De prullenbak is uitgeschakeld: verwijderen wist items definitief. Wat hier nog staat, kan worden teruggezet.
 trash.unavailable	Volume niet beschikbaar
 trash.removedToday	Wordt vandaag verwijderd
+trash.timeLeft	Nog %@
+trash.lastDay	Laatste dag
 trash.removedIn#one	Wordt over %lld dag verwijderd
 trash.removedIn#other	Wordt over %lld dagen verwijderd
 trash.locationPersonal	Persoonlijke map
@@ -1416,6 +1448,7 @@ trash.deletedByYou	U
 trash.deletedByShareLink	Deellink
 trash.deletedByUnknown	Onbekend
 trash.deletedBy	Verwijderd door %@
+trash.deletedThroughShareLink	Verwijderd via een deellink
 trash.restore	Terugzetten
 trash.restoreTo	Terugzetten naar
 trash.restoreToTitle	Terugzetten naar
@@ -1423,21 +1456,21 @@ trash.restoreHere	Hier terugzetten
 trash.restoreFolder	Hele map terugzetten
 trash.openLocation	Oorspronkelijke locatie openen
 trash.emptyTrash	Prullenbak leegmaken
-trash.forget	Vergeten
+trash.confirmDeleteNamed	‘%@’ wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
+trash.confirmDeleteUnavailable	Het volume van ‘%@’ is niet beschikbaar. Het onderdeel verdwijnt uit de prullenmand, maar het bestand blijft op dat volume staan en verschijnt hier weer als het volume terugkomt.
 trash.confirmDeleteTitle	Definitief verwijderen?
 trash.confirmDeleteMessage#one	%lld onderdeel wordt definitief verwijderd. Dit kan niet ongedaan worden gemaakt.
 trash.confirmDeleteMessage#other	Deze %lld items worden definitief gewist. Dit kan niet ongedaan worden gemaakt.
 trash.confirmEmptyTitle	Prullenbak leegmaken?
-trash.confirmEmptyMessage	Alles in uw prullenbak wordt definitief gewist. Dit kan niet ongedaan worden gemaakt.
 trash.restored#one	%lld item teruggezet
 trash.restored#other	%lld items teruggezet
 trash.renamed	‘%1$@’ is teruggezet als ‘%2$@’: de naam was al in gebruik.
-trash.notRestored#one	%lld item kon niet worden teruggezet.
-trash.notRestored#other	%lld items konden niet worden teruggezet.
+trash.notRestored#one	%lld item kon niet worden teruggezet
+trash.notRestored#other	%lld items konden niet worden teruggezet
 trash.deletedPermanently#one	%lld item definitief verwijderd
 trash.deletedPermanently#other	%lld items definitief verwijderd
-trash.notDeleted#one	%lld item kon niet worden verwijderd.
-trash.notDeleted#other	%lld items konden niet worden verwijderd.
+trash.notDeleted#one	%lld item kon niet worden verwijderd
+trash.notDeleted#other	%lld items konden niet worden verwijderd
 trash.emptied#one	Prullenbak leeggemaakt: %lld item gewist
 trash.emptied#other	Prullenbak leeggemaakt: %lld items gewist
 trash.leftBehind#one	%lld item kon niet worden gewist en staat er nog.
@@ -1448,17 +1481,17 @@ trash.failureUnavailable	Het volume is niet beschikbaar.
 trash.failureBusy	Het wordt al verwerkt.
 trash.failureLost	De inhoud was verdwenen.
 trash.failureNotFound	Het staat niet meer in de prullenbak.
-trash.failureDestinationForbidden	U kunt in die map geen items aanmaken.
-trash.failureInvalidDestination	Die map kan het niet ontvangen.
+trash.failureDestinationForbidden	Je kunt in die map geen items maken.
+trash.failureInvalidDestination	Die map kan dit niet ontvangen.
 trash.failureCancelled	Het terugzetten stopte voordat het eraan toe kwam.
 trash.failureUnknown	Het kon niet worden verwerkt.
-trash.sharesBadge	Gedeeld
-trash.sharesChooseTitle	Wat gebeurt er met de deellinks?
+trash.sharesBadge	Had deellinks
+trash.sharesChooseTitle	Ook deellinks terugzetten?
 trash.sharesChooseMessage#one	%lld deellink hoorde bij wat u terugzet. Die werkt niet meer sinds het verwijderen.
 trash.sharesChooseMessage#other	%lld deellinks hoorden bij wat u terugzet. Die werken niet meer sinds het verwijderen.
 trash.sharesChooseElsewhere	Als ze terugkomen, wijzen ze naar de nieuwe locatie.
-trash.sharesKeep	Deellinks herstellen
-trash.sharesDrop	Deellinks verwijderen
+trash.sharesKeep	Terugzetten met links
+trash.sharesDrop	De links verwijderen
 trash.sharesRestored#one	%lld deellink hersteld
 trash.sharesRestored#other	%lld deellinks hersteld
 trash.sharesDropped#one	%lld deellink verwijderd
@@ -1471,6 +1504,28 @@ trash.columnOriginalLocation	Oorspronkelijke locatie
 trash.columnDeletedBy	Verwijderd door
 trash.columnDeletedOn	Verwijderd op
 trash.columnRemoved	Gewist
+trash.stayedUnavailable#one	%lld item is gebleven: het volume is niet beschikbaar.
+trash.stayedUnavailable#other	%lld items zijn gebleven: het volume is niet beschikbaar.
+trash.confirmDeleteSomeUnavailable#one	%lld daarvan staat op een volume dat niet beschikbaar is, dus het bestand blijft daar.
+trash.confirmDeleteSomeUnavailable#other	%lld daarvan staan op een volume dat niet beschikbaar is, dus de bestanden blijven daar.
+trash.moveManyTitle#one	%lld item naar de prullenbak verplaatsen?
+trash.moveManyTitle#other	%lld items naar de prullenbak verplaatsen?
+trash.confirmEmptyCount#one	%lld item wordt definitief verwijderd.
+trash.confirmEmptyCount#other	%lld items worden definitief verwijderd.
+trash.moveOneTitle	“%@” naar de prullenbak verplaatsen?
+trash.keptPermanentWarning	Definitief verwijderen kan niet ongedaan worden gemaakt.
+trash.openFailedNamed	Kan “%@” niet openen
+trash.notDeletedNamed	Kan “%@” niet verwijderen
+trash.notRestoredNamed	Kan “%@” niet terugzetten
+trash.emptyFile	Dit bestand is leeg
+trash.inTrash	In prullenbak
+trash.inTrashFor	In prullenbak, nog %@
+trash.staysFor	Blijft nog
+trash.restoreToFolder	Terugzetten in een map
+trash.unavailableNote	Het volume is niet beschikbaar, dus terugzetten kan nu niet.
+trash.offTitle	De prullenbak staat uit
+trash.offBody	Verwijderde items zijn meteen weg.
+trash.deletedOnDate	Verwijderd %@
 media.audioTrack	Audiospoor
 media.subtitles	Ondertitels
 media.tracks	Audio en ondertitels
@@ -1516,11 +1571,15 @@ apiTokens.badgeActive	Actief
 common.decrease	Verlagen
 common.increase	Verhogen
 common.moreInfo	Meer info
-common.retryFailed	Mislukte opnieuw proberen
+common.retryFailed	Mislukte bestanden opnieuw proberen
 common.filters	Filters
 common.clearFinished	Voltooide wissen
 versionedFiles.pathHeader	Pad
 versionedFiles.versionsHeader	Versies
+versionedFiles.versionCount#one	%lld versie
+versionedFiles.versionCount#other	%lld versies
+versionedFiles.confirmDeleteCount#one	%lld versie verwijderen?
+versionedFiles.confirmDeleteCount#other	%lld versies verwijderen?
 fileInfo.sectionSelected	Geselecteerd
 fileInfo.selectionFootnote	Delen, versies en rechten worden getoond als er één onderdeel is geselecteerd.
 fileInfo.moreSelected	nog %lld
@@ -1541,12 +1600,13 @@ lock.signIn	Inloggen
 lock.otherAccount	Dat is een ander account. Log in als %@ om te ontgrendelen, of log uit.
 lock.status	Vergrendeld
 lock.selectOrAddAccount	Account kiezen of toevoegen
+lock.errorUnreachable	Kan %@ niet bereiken. Controleer je verbinding en probeer het opnieuw.
 lockedSettings.note	%@ is vergrendeld. Account- en serverinstellingen komen terug nadat je opnieuw inlogt.
 lockedSettings.showLockScreen	Toon vergrendelscherm
 lockedSettings.accountFooter	Dit account is vergrendeld en de sessie is beëindigd. Log opnieuw in via het vergrendelscherm om de instellingen en die van de server te zien.
-requireSignIn.footer	Als je de app verlaat, wordt dit account vergrendeld en eindigt de sessie. Ontgrendelen vraagt een nieuwe login, met je beveiligingssleutel als je login daarom vraagt.
-requireSignIn.sectionLock	Vergrendelen
-requireSignIn.appStart	Bij het starten van de app
+requireSignIn.footer	Voor een vergrendeld account moet je je opnieuw aanmelden, met je beveiligingssleutel als daarom wordt gevraagd.
+requireSignIn.sectionLock	Vergrendelen na verlaten
+requireSignIn.appStart	Alleen als de app opnieuw start
 requireSignIn.immediately	Direct
 requireSignIn.thirtySeconds	Na 30 seconden
 requireSignIn.oneMinute	Na 1 minuut
@@ -1554,6 +1614,9 @@ requireSignIn.fiveMinutes	Na 5 minuten
 requireSignIn.keepOfflineFiles	Offline bestanden bewaren
 requireSignIn.keepOfflineFilesFooter	Als dit uit staat, verwijdert vergrendelen ook de offline bestanden en gecachete mappen van dit account van dit apparaat.
 shareUpload.locked	NextExplorer is vergrendeld. Open de app, log opnieuw in en deel daarna opnieuw.
+shareUpload.readyCount	%1$lld van %2$lld bestanden klaar
+shareUpload.unreachable	Kan %@ niet bereiken. De upload begint zodra de server antwoordt.
+shareUpload.startedTitle	Je upload is gestart
 requireSignIn.navigationTitle	Inloggen vereisen
 requireSignIn.toggle	Inloggen vereisen
 
@@ -1568,7 +1631,7 @@ emptyGuide.sharedTitle	Delen met een link
 emptyGuide.sharedTitleCard	Nog niets gedeeld
 emptyGuide.sharedBody	Klik in Verkennen met de rechtermuisknop op een bestand of map en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
 emptyGuide.sharedBodyTouch	Houd in Verkennen een bestand of map ingedrukt en kies ‘%@’.\nDe link verschijnt hier, met wie hem kan openen en tot wanneer.
-emptyGuide.sharedBodyCard	Links die je in Verkennen maakt, verschijnen hier, met wie ze kan openen.
+emptyGuide.sharedBodyCard	Houd een bestand of map in Verkennen ingedrukt en kies Deellink maken.
 emptyGuide.sharedWithMeTitle	Nog niets met je gedeeld
 emptyGuide.offlineTitle	Bestanden op deze Mac bewaren
 emptyGuide.offlineTitleDevice	Bestanden op dit apparaat bewaren
@@ -1590,8 +1653,8 @@ emptyGuide.trashTitle	De prullenmand is leeg
 emptyGuide.trashRestore	Herstellen zet een item terug waar het was, of in een map naar keuze.
 emptyGuide.trashShareLinks	Deellinks werken niet zolang hun bestand hier staat.\nHerstellen kan ze terugbrengen.
 emptyGuide.browseDropTitle	Zet bestanden hier neer om te uploaden
-emptyGuide.browseRootUnassignedTitle	Geen volumes toegewezen.
-emptyGuide.browseRootUnassignedBody	Een beheerder wijst je volumes toe.\nLinks die anderen met je delen, staan bij Gedeeld.
+emptyGuide.browseRootUnassignedTitle	Geen volumes toegewezen
+emptyGuide.browseRootUnassignedBody	Een beheerder wijst volumes aan je toe.\nLinks die anderen met je delen, staan in Gedeeld.
 emptyGuide.goToShared	Naar Gedeeld
 emptyGuide.browseRootNoVolumesTitle	De server heeft geen volumes
 emptyGuide.browseRootVolumeFolders	Elke map in de volumemap van de server verschijnt hier als volume.
@@ -1608,7 +1671,7 @@ emptyGuide.searchNoMatchesTip	Controleer de spelling of zoek in alle mappen.
 emptyGuide.searchNoMatchesAnywhereTip	Controleer de spelling of probeer een deel van de naam.
 emptyGuide.searchFailedTitle	Zoeken is niet voltooid
 emptyGuide.clearSearch	Zoekopdracht wissen
-emptyGuide.searchFailedBanner	Zoeken op de server is niet voltooid.
+emptyGuide.searchFailedBanner	Zoeken op de server is niet voltooid
 settings.sectionFolders	Mappen
 browse.actionOpenAtLaunch	Openen bij starten
 browse.actionStopOpeningAtLaunch	Niet meer openen bij starten
@@ -1616,8 +1679,8 @@ browse.launchFolderSet	%@ opent bij starten
 browse.launchFolderMissing	%@ bestaat niet meer, dus de dichtstbijzijnde map erboven is geopend.
 settings.rowOpensAtLaunch	Opent bij starten
 settings.launchFolderTopLevel	Hoogste niveau
-settings.launchFolderClear	Wis
-settings.launchFolderFooter	Houd een map ingedrukt en kies Openen bij starten, of tik op de map hierboven, om dit te wijzigen. Alleen voor %@ op deze server.
+settings.launchFolderClear	Startmap verwijderen
+settings.launchFolderFooter	Houd een map ingedrukt, kies Meer en dan Openen bij starten, of tik op de map hierboven. Alleen voor %@ op deze server.
 settings.launchFolderFooterMac	Klik met de rechtermuisknop op een map en kies Openen bij starten, of klik op Kies, om dit te wijzigen.
 settings.launchFolderFooterTouch	Houd een map ingedrukt en kies Openen bij starten, of tik op Kies, om dit te wijzigen.
 settings.launchFolderAccount	Voor %@ op deze server
@@ -1628,12 +1691,15 @@ media.skipForward	10 seconden vooruit
 officeEditor.saving	Bewaren…
 officeEditor.saved	Alle wijzigingen bewaard
 officeEditor.viewOnly	Alleen lezen
+officeEditor.openFailedTitle	Kan de editor niet openen
+officeEditor.offlineCopy	Offline bewerken kan niet. De bewaarde kopie wordt getoond.
 browse.actionPreview	Voorvertoning
 browse.searchInspectorTitle	Geen resultaat geselecteerd
 browse.searchInspectorTip	Selecteer een resultaat om te zien waar het staat en wat overeenkwam.
 fileInfo.rowMatched	Overeenkomst
 fileInfo.rowLine	Regel
 fileInfo.quickShowInFolder	Toon in map
+fileInfo.versionDeleteFailed	Kan de versie “%@” niet verwijderen
 emptyGuide.listFailedTitle	Kan de server niet bereiken
 emptyGuide.listFailedChecks	Controleer dit en probeer het opnieuw:
 emptyGuide.listFailedNetwork	Wifi of een ander netwerk staat aan
@@ -1646,7 +1712,7 @@ emptyGuide.listFailedServerBody	Hij is misschien druk of start opnieuw op, dus o
 emptyGuide.listFailedNoAccessTitle	Je hebt geen toegang
 emptyGuide.listFailedNoAccessBody	Vraag de beheerder van de server om je account toegang te geven.
 emptyGuide.listFailedOtherTitle	Kan deze lijst niet laden
-emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft het gebeuren, dan helpen de details hieronder de beheerder van de server.
+emptyGuide.listFailedOtherBody	Probeer het zo opnieuw. Blijft dit gebeuren, dan helpen de details hieronder de beheerder van de server.
 emptyGuide.listFailedOtherBodyShort	Probeer het zo opnieuw.
 emptyGuide.showDetails	Toon details
 emptyGuide.hideDetails	Verberg details
@@ -1658,6 +1724,9 @@ emptyGuide.status500	Interne serverfout
 emptyGuide.status502	Ongeldige gateway
 emptyGuide.status503	Service niet beschikbaar
 emptyGuide.status504	Gateway-time-out
+emptyGuide.listFailedOfflineBody	Maak verbinding met internet of open je offlinebestanden.
+emptyGuide.localNetworkBlocked	NextExplorer heeft mogelijk geen toestemming om het lokale netwerk te gebruiken.
+emptyGuide.favoritesBodyCard	Houd een map in Verkennen ingedrukt, kies Meer en dan %@.
 macSettings.addAccountOnHeader	Account toevoegen op
 macSettings.anotherServer	Andere server
 macSettings.anotherServerDetail	Voer een serveradres in
@@ -1665,16 +1734,22 @@ login.errorAccountAlreadyAdded	Je bent al ingelogd als %@. Schakel in plaats daa
 common.saveFailed	Opslaan is mislukt. Probeer het opnieuw.
 common.saveFailedTitle	Opslaan mislukt
 common.loadFailedTitle	Laden mislukt
-common.unavailableTitle	Toegang geweigerd
+common.unavailableTitle	Alleen voor beheerders
 dialog.keepFiles	Bestanden bewaren
 dialog.staySignedIn	Ingelogd blijven
-error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Meld je af en weer aan om het te bekijken.
-error.serverCertificateChanged	Het certificaat van deze server is veranderd sinds je het vertrouwde. Ga niet verder als je dat niet verwachtte.
+error.serverCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd. Controleer het in de instellingen van NextExplorer, onder Server.
+error.serverCertificateChanged	Het certificaat van deze server is gewijzigd sinds je het vertrouwde. Ga niet verder als je dit niet verwachtte. Controleer het in de instellingen van NextExplorer, onder Server.
+error.accountsSignedOutHint	Je sessie op %@ is beëindigd
 login.errorServerCertificateNotTrusted	Het certificaat van deze server wordt niet vertrouwd.
-login.errorServerCertificateChanged	Het certificaat van deze server is veranderd sinds je het vertrouwde. Ga niet verder als je dat niet verwachtte.
+login.errorServerCertificateChanged	Het certificaat van deze server is gewijzigd sinds je het vertrouwde. Ga niet verder als je dit niet verwachtte.
 login.trustCertificateTitle	Deze server vertrouwen?
-login.trustCertificateMessage	“%1$@” toont een certificaat dat je apparaat niet kan controleren. Ga alleen verder als deze vingerafdruk overeenkomt met je server:\n\n%2$@
+login.trustCertificateMessage	“%1$@” toont een certificaat dat je apparaat niet kan verifiëren. Ga alleen verder als deze vingerafdruk overeenkomt met je server:\n\n%2$@
 login.trustCertificateButton	Vertrouwen en doorgaan
+login.sessionEndedNotice	Je sessie is beëindigd, dus de offlinebestanden op dit apparaat zijn verwijderd. Je bestanden op de server zijn veilig.
+login.forgotPasswordHint	Vergeten? De beheerder van je server kan een nieuw wachtwoord instellen.
+login.lostCodesHint	Codes kwijt? Vraag de beheerder van je server om tweestapsverificatie opnieuw in te stellen.
+login.recoveryTitle	Voer een herstelcode in
+login.diagnosticsEmpty	Nog geen aanmeldpogingen
 settings.serverNeedsVersion	Vereist server %@
 settings.serverNeeds	vereist %@
 settings.serverVersionRow	Serverversie
@@ -1686,24 +1761,40 @@ settings.serverFeatureArchives	Uitpakken
 settings.serverFeatureVersions	Bestandsversies
 settings.serverFeatureActivity	Activiteitenlogboek
 settings.serverFeatureFolderSizes	Mapgroottes
-settings.serverOlderNote	Deze server is ouder dan de app verwacht.
 excludedPaths.newPath	Een nieuw pad toevoegen
 common.defaultValue	Standaard: %@
+common.expanded	Uitgevouwen
+common.collapsed	Samengevouwen
 settings.otherAccounts#one	%lld ander account
 settings.otherAccounts#other	%lld andere accounts
 browse.searchEverywhereTitle	Niet hier?
 browse.searchEverywhereSubtitle	Zoek “%@” in alle mappen
 transfers.title	Overdrachten
+transfers.cancelAllQuestion	Alles annuleren wat nog niet klaar is?
+transfers.keepGoing	Doorgaan
 transfers.downloads	Downloads
 transfers.retryAllFailed	Alle mislukte opnieuw proberen
-textPreview.saveFailedTitle	Kan niet bewaren
 textPreview.saveFailedMessage	Je wijzigingen staan er nog.
-browse.launchFolderChangeTitle	Thuismap wijzigen?
-browse.launchFolderChangeMessage	De thuismap is %@. Deze wordt %@.
-browse.launchFolderChangeConfirm	Thuismap wijzigen
+textPreview.conflictMessageNoVersions	Behoud je je versie, dan gaan de wijzigingen op de server verloren. Of verwerp je wijzigingen en laad het bestand van de server.
+browse.launchFolderChangeTitle	Wijzigen wat bij starten opent?
+browse.launchFolderChangeMessage	%2$@ opent bij starten in plaats van %1$@.
+browse.launchFolderChangeConfirm	Map wijzigen
 browse.launchFolderChangeKeep	Oude behouden
-browse.launchFolderInfoTitle	Thuismap
-browse.launchFolderInfoMessage	Deze map opent bij het starten van de app. Kies Open bij starten in het Meer menu van een andere map om dit te wijzigen.
+browse.launchFolderInfoTitle	Opent bij starten
+browse.launchFolderInfoMessage	Deze map opent als je de app start. Kies Openen bij starten in het menu Meer van een andere map om dit te wijzigen.
+browse.actionMoveToFolder	Naar map verplaatsen
+browse.destinationPickerMoveNamed	“%@” verplaatsen
+browse.destinationPickerCopyNamed	“%@” kopiëren
+browse.pasteOpenFolder	Open een map om te plakken
+browse.pasteAlreadyHere	Staat al in deze map
+browse.openFolderAtLaunch	Deze map openen bij starten
+browse.archivePasswordMessageNamed	Voer het wachtwoord van “%@” in om het uit te pakken.
+browse.deleteChecking	Controleren of dit naar de prullenbak kan.
+browse.deleteUnchecked	Kan de prullenbak of de deellinks niet controleren. Heeft deze server een prullenbak, dan komt wat je verwijdert daarin. Zo niet, dan kan dit niet ongedaan worden gemaakt.
+browse.progressMovingNamed	%@ verplaatsen
+browse.progressCopyingNamed	%@ kopiëren
+browse.showDownloads	Downloads tonen
+browse.openTrash	Prullenbak openen
 settings.toggleShowExtensionWhenRenaming	Extensie tonen bij hernoemen
 settings.toggleShowExtensionWhenRenamingInfo	Velden voor hernoemen verbergen de bestandsextensie, zoals .pdf, en zetten die bij het bewaren terug, zodat hernoemen niet per ongeluk het type van het bestand wijzigt. Zet dit aan om de extensie te zien en te bewerken.
 settings.toggleShowExtensionWhenRenamingHint	Als dit uit staat, kan een nieuwe naam het bestandstype niet per ongeluk wijzigen.
@@ -1713,4 +1804,15 @@ settings.storageFootnoteDevice	Het legen van de cache geldt alleen voor dit appa
 settings.sectionPasting	Plakken
 settings.moreAccountsBadge	+%lld
 settings.switchAccountTitle	Van account wisselen?
+serverCertificate.header	Verbinding
+serverCertificate.title	Servercertificaat
+serverCertificate.check	Controleren
+serverCertificate.trusted	Vertrouwd
+serverCertificate.unreachable	Kan de server niet bereiken
+serverCertificate.notSaved	Kan je keuze niet op dit apparaat bewaren
+serverCertificate.changedTitle	Het certificaat van deze server is gewijzigd
+serverCertificate.changedMessage	“%1$@” toont een ander certificaat dan het certificaat dat je vertrouwde. Mogelijk luistert er iemand mee. Vertrouw het alleen als je weet dat het is vervangen en deze vingerafdruk overeenkomt met je server:\n\n%2$@
+serverCertificate.trustNew	Het nieuwe vertrouwen
 settings.switchAccountMessage	Overschakelen naar %1$@ op %2$@?
+settings.serverOlderNote	Werk de server bij naar %@ of nieuwer om alle functies te gebruiken.
+settings.switchAccount	Wissel van account

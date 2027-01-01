@@ -2,11 +2,13 @@
   "images": [
     {
       "filename": "move.svg",
-      "idiom": "universal"
+      "idiom": "universal",
+      "language-direction": "left-to-right"
     },
     {
       "filename": "move-mac.svg",
-      "idiom": "mac"
+      "idiom": "mac",
+      "language-direction": "left-to-right"
     }
   ],
   "info": {

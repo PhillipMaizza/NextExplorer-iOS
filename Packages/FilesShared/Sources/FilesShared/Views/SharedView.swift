@@ -134,8 +134,15 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                 if !isRegularLayout {
                     PinnedTitleSearchHeader(
                         title: L10n.Shared.navigationTitle,
-                        searchText: $store.searchQuery.sending(\.searchQueryChanged)
-                    )
+                        searchText: $store.searchQuery.sending(\.searchQueryChanged),
+                        shouldShowSearchField: !store.isCurrentSegmentEmpty || !store.searchQuery.isEmpty
+                            || (!store.phase.hasLoaded && store.phase.errorMessage == nil)
+                    ) {
+                        if case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
+                            SavedCopyBanner(fetchedAt: fetchedAt) { store.send(.refreshRequested) }
+                                .transition(.opacity)
+                        }
+                    }
                 }
             }
         #endif
@@ -154,23 +161,14 @@ public struct SharedView<FolderStack: ViewModifier, Peek: ViewModifier>: View {
                         .transition(.opacity)
                 }
             }
-            .safeAreaInset(edge: .bottom, spacing: 0) {
-                if !isRegularLayout, case let .cached(fetchedAt) = store.dataSources[store.segment] ?? .live {
-                    DSNote(L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)), kind: .warning)
-                        .padding(.horizontal, .space16)
-                        .padding(.vertical, .space8)
-                        .background(Color.backgroundPrimary, ignoresSafeAreaEdges: .bottom)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
-                }
-            }
             .animation(DSMotion.stateFade, value: store.dataSources[store.segment])
             .prefersToolbarItemsInVerticalBar()
             .transferRingToolbar()
         #if os(iOS)
             .toolbar {
-                if !isRegularLayout {
+                if !isRegularLayout, !store.isCurrentSegmentEmpty {
                     ToolbarItem(placement: .sortControl) {
-                        SortToolbarButton(isDisabled: store.isCurrentSegmentEmpty) { isSortSheetPresented = true }
+                        SortToolbarButton(isDisabled: false) { isSortSheetPresented = true }
                     }
                 }
             }

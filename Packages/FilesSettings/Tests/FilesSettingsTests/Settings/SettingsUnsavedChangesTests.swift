@@ -52,7 +52,7 @@ struct SettingsUnsavedChangesTests: SettingsFeatureTestSupport {
     @Test("A half edited user profile counts as unsaved, so switching account asks first")
     func userProfileEditIsUnsaved() async {
         var users = UserManagementFeature.State(serverURL: serverURL, currentUserID: "1")
-        let jane = User(id: "2", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: "Jane")
+        let jane = User(id: "2", username: TestUser.jdoe, email: TestUser.janeEmail, displayName: TestUser.janeName)
         users.users = [jane]
         users.detail = UserDetailFeature.State(
             serverURL: serverURL,

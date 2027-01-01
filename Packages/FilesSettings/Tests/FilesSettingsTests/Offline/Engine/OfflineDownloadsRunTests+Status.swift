@@ -30,8 +30,8 @@ extension OfflineDownloadsRunTests {
     func dismissingTheStatusClearsTheFinishedRunWithoutTouchingThePins() async {
         let offline = pinnedStore(["A"])
         let store = makeStore(hold: BrowseHold(), offline: offline, browse: { [self] path in listing([], path: path) })
-        await store.send(.failed("Boom")) {
-            $0.$progress.withLock { $0.phase = .failed("Boom") }
+        await store.send(.failed(TestFailure.capitalBoom)) {
+            $0.$progress.withLock { $0.phase = .failed(TestFailure.capitalBoom) }
         }
         await store.receive(\.delegate.runChanged)
 

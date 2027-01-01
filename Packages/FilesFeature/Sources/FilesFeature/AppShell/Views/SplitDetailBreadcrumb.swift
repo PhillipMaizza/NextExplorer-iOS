@@ -27,7 +27,7 @@ struct SplitDetailBreadcrumb: View {
         ZStack {
             if let shownBreadcrumb {
                 bar(for: shownBreadcrumb)
-                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                    .transition(.dsSlide(from: .bottom))
             }
         }
         // The same step as the tab bar it stands in for: it leaves with the tab bar before the

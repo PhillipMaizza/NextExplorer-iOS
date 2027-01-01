@@ -22,7 +22,7 @@ extension UserDetailFeature {
             state.userToGrantAdmin = nil
             guard !user.isAdmin, !state.isUpdatingRoles else { return .none }
             state.running.insert(.updatingRoles)
-            state.errorMessage = nil
+            state.failure = nil
             let request = UpdateUserRequest(roles: (Set(user.roles).union([UserRole.admin])).sorted())
             let serverURL = state.serverURL
             let filesClient = filesClient
@@ -44,7 +44,7 @@ extension UserDetailFeature {
 
         case let .rolesResponse(.failure(error)):
             state.running.remove(.updatingRoles)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .updatingRoles, message: error.userMessage)
             return .none
 
         default:
@@ -67,7 +67,7 @@ extension UserDetailFeature {
             state.securityResetToConfirm = nil
             guard let reset, !state.isResettingSecurity else { return .none }
             state.running.insert(.resettingSecurity)
-            state.errorMessage = nil
+            state.failure = nil
             let serverURL = state.serverURL
             let filesClient = filesClient
             let id = state.user.id
@@ -89,7 +89,7 @@ extension UserDetailFeature {
 
         case let .securityResetResponse(_, _, .failure(error)):
             state.running.remove(.resettingSecurity)
-            state.errorMessage = error.userMessage
+            state.failure = Failure(operation: .resettingSecurity, message: error.userMessage)
             return .none
 
         default:
@@ -100,6 +100,7 @@ extension UserDetailFeature {
     func reduceDelete(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .deleteUserButtonTapped(user):
+            guard !state.isRemovingUser else { return .none }
             state.userToDelete = user
             return .none
 
@@ -110,6 +111,7 @@ extension UserDetailFeature {
         case .deleteUserConfirmed:
             guard let user = state.userToDelete else { return .none }
             state.userToDelete = nil
+            state.running.insert(.removingUser)
             let serverURL = state.serverURL
             let filesClient = filesClient
             return .run { send in
@@ -124,10 +126,12 @@ extension UserDetailFeature {
             .cancellable(id: CancelID.deleteUser, cancelInFlight: true)
 
         case let .deleteUserResponse(id, .success):
+            state.running.remove(.removingUser)
             return .run { send in await send(.delegate(.deleted(id)), animation: DSMotion.listDiff) }
 
         case let .deleteUserResponse(_, .failure(error)):
-            state.errorMessage = error.userMessage
+            state.running.remove(.removingUser)
+            state.failure = Failure(operation: .removingUser, message: error.userMessage)
             return .none
 
         case .setPasswordButtonTapped:

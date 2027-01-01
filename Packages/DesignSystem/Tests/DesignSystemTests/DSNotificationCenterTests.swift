@@ -13,8 +13,8 @@
         func newMessageStacks() {
             let first = TestID.uuid()
             let second = TestID.uuid()
-            let copied = DSToastMessage.success("Copied")
-            let moved = DSToastMessage.success("Moved")
+            let copied = DSToastMessage.success(TestToast.copied)
+            let moved = DSToastMessage.success(TestToast.moved)
             center.update(from: nil, to: copied, owner: first, surface: .host(first)) { _ in }
             center.update(from: nil, to: moved, owner: second, surface: .host(second)) { _ in }
             #expect(center.entries.map(\.id) == [copied.id, moved.id])
@@ -24,8 +24,8 @@
         @Test("a message replaced by its host stays until it times out, a replaced progress swaps in place")
         func replacing() {
             let owner = TestID.uuid()
-            let copied = DSToastMessage.success("Copied")
-            let moved = DSToastMessage.success("Moved")
+            let copied = DSToastMessage.success(TestToast.copied)
+            let moved = DSToastMessage.success(TestToast.moved)
             center.update(from: nil, to: copied, owner: owner, surface: .host(owner)) { _ in }
             center.update(from: copied, to: moved, owner: owner, surface: .host(owner)) { _ in }
             #expect(center.entries.map(\.id) == [copied.id, moved.id])
@@ -41,7 +41,7 @@
         @Test("closing a message clears its host only while the host still shows it")
         func closingClearsHost() {
             let owner = TestID.uuid()
-            let copied = DSToastMessage.success("Copied")
+            let copied = DSToastMessage.success(TestToast.copied)
             var cleared: [String] = []
             center.update(from: nil, to: copied, owner: owner, surface: .host(owner)) { cleared.append($0) }
             center.dismiss(copied.id)
@@ -52,7 +52,7 @@
         @Test("the action runs once and the message goes")
         func actionRuns() {
             var runs = 0
-            let undo = DSToastMessage.success("Moved", actionTitle: "Undo") { runs += 1 }
+            let undo = DSToastMessage.success(TestToast.moved, actionTitle: "Undo") { runs += 1 }
             center.update(from: nil, to: undo, owner: TestID.uuid(), surface: .pane) { _ in }
             center.run(undo.id)
             center.run(undo.id)
@@ -64,9 +64,9 @@
         func hostGone() {
             let first = TestID.uuid()
             let second = TestID.uuid()
-            let copied = DSToastMessage.success("Copied")
+            let copied = DSToastMessage.success(TestToast.copied)
             center.update(from: nil, to: copied, owner: first, surface: .host(first)) { _ in }
-            center.update(from: nil, to: .success("Moved"), owner: second, surface: .host(second)) { _ in }
+            center.update(from: nil, to: .success(TestToast.moved), owner: second, surface: .host(second)) { _ in }
             center.hostGone(second)
             #expect(center.entries.map(\.id) == [copied.id])
             #expect(center.renderer == .host(first))
@@ -76,7 +76,7 @@
         func paneHostsShareTheStack() {
             let browse = TestID.uuid()
             let uploads = TestID.uuid()
-            center.update(from: nil, to: .success("Moved"), owner: browse, surface: .pane) { _ in }
+            center.update(from: nil, to: .success(TestToast.moved), owner: browse, surface: .pane) { _ in }
             center.update(from: nil, to: .success("Uploaded"), owner: uploads, surface: .pane) { _ in }
             center.hostGone(uploads)
             #expect(center.entries.count == 1)
@@ -86,7 +86,7 @@
         @Test("the stack keeps at most five messages, dropping the oldest finished one")
         func trimsOldest() {
             let owner = TestID.uuid()
-            let progress = DSToastMessage.progress("Compressing")
+            let progress = DSToastMessage.progress(TestToast.compressing)
             center.update(from: nil, to: progress, owner: owner, surface: .host(owner)) { _ in }
             for index in 1 ... DSNotificationCenter.maxKept {
                 center.update(from: nil, to: .success("Done \(index)"), owner: TestID.uuid(), surface: .pane) { _ in }

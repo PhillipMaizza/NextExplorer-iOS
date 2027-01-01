@@ -33,8 +33,7 @@ public struct DSUsageBar: View {
             // Starts at 0 (see `displayFraction`), so this first assignment grows the fill in from empty.
             .onAppear { displayFraction = fraction }
             .onChange(of: fraction) { _, new in displayFraction = new }
-            .accessibilityElement()
-            .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
+            .accessibilityHidden(true)
     }
 }
 

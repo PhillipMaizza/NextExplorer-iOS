@@ -1,0 +1,11 @@
+{
+  "Packages/FilesFeature/Sources/FilesFeature/Browse/Views/Mac/MacBrowseTableView.swift": {
+    "view work": "the sort binding is written during the table's layout, the change has to leave that pass"
+  },
+  "Packages/FilesSupport/Sources/FilesSupport/Views/Mac/MacRefreshToolbarButton.swift": {
+    "view work": "the shared refresh modifier has no store and awaits what its screen passes in"
+  },
+  "Packages/FilesSupport/Sources/FilesSupport/Views/SelectSortToolbar.swift": {
+    "view work": "waits for the menu to close before the list changes under it"
+  }
+}

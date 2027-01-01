@@ -34,7 +34,7 @@ struct SidebarSections: View {
     }
 
     private func row(_ tab: MainTabFeature.Tab) -> some View {
-        let hasNewFiles = tab == .downloads && store.hasUnseenOfflineFiles
+        let hasNewFiles = tab == .downloads && store.unseenOfflineFiles > 0
         let isSelected = store.selectedTab == tab
         return SidebarRow(
             title: tab.title,

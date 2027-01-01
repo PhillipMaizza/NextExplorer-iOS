@@ -1,5 +1,6 @@
 public enum TransferJobStatus: Equatable, Sendable {
-    case queued, running, completed, failed(String), interrupted(String), blocked(String), rejected(String)
+    case queued, running, completed, failed(String), interrupted(String), blocked(String, TransferRemedy),
+         rejected(String)
 
     public var isTerminal: Bool {
         switch self {

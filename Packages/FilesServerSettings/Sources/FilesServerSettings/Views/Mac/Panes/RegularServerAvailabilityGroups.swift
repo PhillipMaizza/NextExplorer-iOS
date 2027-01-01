@@ -12,7 +12,7 @@ public struct RegularServerAvailabilityGroups: View {
 
     public var body: some View {
         if availability.isOlder {
-            DSNote(L10n.Settings.serverOlderNote, kind: .warning)
+            DSNote(L10n.Settings.serverOlderNote(availability.missing.neededVersion), kind: .warning)
         }
         FormGroup(L10n.Settings.rowServer) {
             FormRows {

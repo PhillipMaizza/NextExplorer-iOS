@@ -15,7 +15,12 @@ public struct UserDetailFeature {
     }
 
     enum Operation: Sendable {
-        case savingProfile, updatingRoles, resettingSecurity
+        case savingProfile, updatingRoles, resettingSecurity, removingUser, removingVolume
+    }
+
+    struct Failure: Equatable, Sendable {
+        let operation: Operation
+        let message: String
     }
 
     public enum DetailTab: String, Hashable, Sendable, CaseIterable {
@@ -39,7 +44,7 @@ public struct UserDetailFeature {
         var user: User
         var otherUsers: [User]
         var tab: DetailTab = .profile
-        var errorMessage: String?
+        var failure: Failure?
 
         var running: Set<Operation> = []
 
@@ -67,12 +72,34 @@ public struct UserDetailFeature {
             seedProfileForm()
         }
 
+        var errorMessage: String? {
+            failure?.message
+        }
+
+        func failure(of operation: Operation) -> Failure? {
+            failure?.operation == operation ? failure : nil
+        }
+
+        func title(for failure: Failure) -> String {
+            switch failure.operation {
+            case .savingProfile: L10n.Common.saveFailedTitle
+            case .updatingRoles: L10n.UserDetail.failedGrantAdmin(user.displayLabel)
+            case .resettingSecurity: L10n.UserDetail.failedRecovery
+            case .removingUser: L10n.UserDetail.failedRemoveUser(user.displayLabel)
+            case .removingVolume: L10n.UserDetail.failedVolume
+            }
+        }
+
         var isSavingProfile: Bool {
             running.contains(.savingProfile)
         }
 
         var isUpdatingRoles: Bool {
             running.contains(.updatingRoles)
+        }
+
+        var isRemovingUser: Bool {
+            running.contains(.removingUser)
         }
 
         var isResettingSecurity: Bool {
@@ -132,6 +159,7 @@ public struct UserDetailFeature {
         case volumes(UserVolumesFeature.Action)
 
         case saveProfileButtonTapped
+        case discardProfileButtonTapped
         case profileResponse(Result<User, FilesClientError>)
 
         case grantAdminButtonTapped

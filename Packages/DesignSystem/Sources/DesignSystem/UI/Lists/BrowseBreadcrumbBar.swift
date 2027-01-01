@@ -57,7 +57,6 @@ public struct BrowseBreadcrumbBar: View {
     let onSegmentTapped: (_ path: String, _ title: String) -> Void
     /// The segments' natural width: the capsule shrinks to it when the path is short.
     @State private var contentWidth: CGFloat?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #if os(iOS)
         @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     #endif
@@ -103,7 +102,7 @@ public struct BrowseBreadcrumbBar: View {
     /// A new level slides in from the trailing edge, a popped one slides back out; only fades with
     /// Reduce Motion.
     private var levelTransition: AnyTransition {
-        reduceMotion ? .opacity : .move(edge: .trailing).combined(with: .opacity)
+        .dsSlide(from: .trailing)
     }
 
     private var levelAnimation: Animation? {

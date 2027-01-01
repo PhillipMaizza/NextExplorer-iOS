@@ -22,6 +22,14 @@ extension DestinationPickerFeature.Purpose {
         }
     }
 
+    func phoneTitle(itemNames: [String]) -> String {
+        switch self {
+        case .move where itemNames.count == 1: L10n.Browse.destinationPickerMoveNamed(itemNames[0])
+        case .copy where itemNames.count == 1: L10n.Browse.destinationPickerCopyNamed(itemNames[0])
+        default: headerTitle(itemCount: itemNames.count, fallback: title)
+        }
+    }
+
     var confirmTitle: String {
         switch self {
         case .upload: L10n.Uploads.destinationConfirm
@@ -29,7 +37,7 @@ extension DestinationPickerFeature.Purpose {
         case .copy: L10n.Browse.destinationPickerConfirmCopy
         case .restore: L10n.Trash.restoreHere
         case .replaceFile: L10n.Browse.transferConflictReplace
-        case .launchFolder: L10n.Common.select
+        case .launchFolder: L10n.Browse.openFolderAtLaunch
         }
     }
 }

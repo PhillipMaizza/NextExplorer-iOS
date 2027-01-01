@@ -26,7 +26,7 @@
             )
             .overlay(Capsule().strokeBorder(Color.regularLine, lineWidth: .borderWidthHairline))
             .padding(.bottom, .space24)
-            .transition(.move(edge: .bottom).combined(with: .opacity))
+            .transition(.dsSlide(from: .bottom))
         }
     }
 

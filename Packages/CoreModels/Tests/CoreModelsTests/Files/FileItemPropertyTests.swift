@@ -5,7 +5,7 @@ import TestUtils
 
 struct FileItemPropertyTests {
     private enum Constants {
-        static let kinds = [FileItem.directoryKind, FileItem.unknownKind, "pdf", "image", "video"]
+        static let kinds = [FileItem.directoryKind, FileItem.unknownKind, TestKind.pdf, "image", "video"]
         static let readOnlyRules: [String?] = [nil, "access", "volume"]
         static let iterations = 4000
     }

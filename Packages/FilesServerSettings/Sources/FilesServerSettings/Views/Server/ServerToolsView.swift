@@ -107,6 +107,7 @@ public struct ServerToolsView: View {
                 .padding(.horizontal, ServerSettingsMetrics.horizontalPadding)
                 .padding(.vertical, ServerSettingsMetrics.contentSpacing)
             }
+            .guideAlignment(isGuideShown: store.phase != .loaded)
         }
         .backgroundGradient(bottomEdge: .faded)
         .navigationTitle(L10n.ServerTools.navigationTitle)

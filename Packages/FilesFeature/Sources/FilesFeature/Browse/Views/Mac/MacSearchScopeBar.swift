@@ -69,7 +69,7 @@
     }
 
     private struct MacScopeChipStyle: ButtonStyle {
-        static let countOpacity = 0.6
+        static let countOpacity: Double = .opacityMuted
         static let pressedOpacity = 0.75
 
         let isSelected: Bool

@@ -37,7 +37,7 @@ struct ThumbnailLoaderTests {
             $0.thumbnailCache = .testValue
             $0.offlineFileStore.localURLIgnoringStaleness = { _ in nil }
         } operation: {
-            await states(request(path: "Docs/\(TestID.name()).bin"))
+            await states(request(path: "\(TestFolder.docs)/\(TestID.name()).bin"))
         }
         #expect(result.count == 1)
         #expect(result.first?.isEmpty == true)
@@ -63,7 +63,7 @@ struct ThumbnailLoaderTests {
                     return nil
                 }
             } operation: {
-                await states(request(path: "Docs/\(TestID.name()).bin"))
+                await states(request(path: "\(TestFolder.docs)/\(TestID.name()).bin"))
             }
         }
         await clock.advance(by: .seconds(1))

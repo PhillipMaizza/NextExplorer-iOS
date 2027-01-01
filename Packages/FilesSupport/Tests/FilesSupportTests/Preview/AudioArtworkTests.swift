@@ -36,7 +36,7 @@ struct AudioArtworkTests {
         try silentWAV().write(to: url)
         defer { try? FileManager.default.removeItem(at: url) }
 
-        let image = await AudioArtwork.image(url: url, fileExtension: "wav", maxPixel: Constants.maxPixel)
+        let image = await AudioArtwork.image(url: url, fileExtension: TestKind.wav, maxPixel: Constants.maxPixel)
 
         #expect(image == nil)
     }
@@ -48,7 +48,7 @@ struct AudioArtworkTests {
         try Data("not audio".utf8).write(to: url)
         defer { try? FileManager.default.removeItem(at: url) }
 
-        let image = await AudioArtwork.image(url: url, fileExtension: "mp3", maxPixel: Constants.maxPixel)
+        let image = await AudioArtwork.image(url: url, fileExtension: TestKind.mp3, maxPixel: Constants.maxPixel)
 
         #expect(image == nil)
     }

@@ -107,7 +107,7 @@ struct BrowseTabFeatureTests {
     @Test("Opening a folder drops what Forward would have reopened")
     func openingAFolderClearsTheForwardStack() async {
         var state = makeState()
-        state.forwardStack = [screen("Old")]
+        state.forwardStack = [screen(TestFolder.old)]
         let item = FileItem(
             name: SampleName.photos,
             path: "",

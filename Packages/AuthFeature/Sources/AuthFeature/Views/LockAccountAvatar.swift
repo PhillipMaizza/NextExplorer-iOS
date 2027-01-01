@@ -27,6 +27,7 @@
                 .frame(width: size, height: size)
                 .background(Circle().fill(Color.accent))
                 .background(Circle().fill(ring).padding(Constants.ringPadding))
+                .accessibilityHidden(true)
         }
     }
 

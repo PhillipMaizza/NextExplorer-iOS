@@ -18,7 +18,7 @@
         case share
 
         var title: String {
-            self == .files ? L10n.Browse.downloadToFilesApp : L10n.Browse.downloadToShareSheet
+            self == .files ? L10n.Browse.downloadToFilesApp : L10n.Common.share
         }
 
         var destination: DeviceSaveDestination {

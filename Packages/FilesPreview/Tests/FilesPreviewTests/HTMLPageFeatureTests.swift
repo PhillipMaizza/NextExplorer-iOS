@@ -18,7 +18,7 @@ struct HTMLPageFeatureTests {
     func aStagedPageIsHandedToTheWebView() async throws {
         let cacheKey = TestID.name()
         let rules = try #require(await LocalOnlyContentRules.compiled())
-        let fileURL = TestHost.serverURL.appendingPathComponent("index.html")
+        let fileURL = TestHost.serverURL.appendingPathComponent(TestFile.indexHTML)
         let staged = LockIsolated<[String]>([])
         let store = TestStore(initialState: HTMLPageFeature.State()) {
             HTMLPageFeature()
@@ -50,7 +50,7 @@ struct HTMLPageFeatureTests {
             HTMLPageFeature()
         } withDependencies: {
             $0.htmlStaging.stage = { _, _, resolveAsset in
-                _ = await resolveAsset("logo.png")
+                _ = await resolveAsset(TestFile.logo)
                 return nil
             }
         }

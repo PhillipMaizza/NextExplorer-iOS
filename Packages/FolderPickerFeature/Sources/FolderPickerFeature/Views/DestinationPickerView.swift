@@ -49,6 +49,9 @@ public struct DestinationPickerView: View {
                 .navigationTitle(store.navigationTitle)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
+                    ToolbarItem(placement: .principal) {
+                        PickerTitle(title: store.navigationTitle, folder: store.openFolderName)
+                    }
                     ToolbarItem(placement: .topBarLeading) {
                         if store.canNavigateBack {
                             Button { store.send(.backButtonTapped) } label: {
@@ -72,7 +75,7 @@ public struct DestinationPickerView: View {
                             Button { store.send(.newFolderButtonTapped) } label: {
                                 toolbarIcon(IconKit.newFolder, color: Color.primaryDS)
                             }
-                            .accessibilityLabel(L10n.Browse.newFolderTitle)
+                            .accessibilityLabel(L10n.Browse.actionNewFolder)
                         }
                     }
                 }
@@ -83,7 +86,7 @@ public struct DestinationPickerView: View {
                 )
                 .safeAreaInset(edge: .bottom, spacing: 0) {
                     VStack(spacing: 0) {
-                        if !store.isSearchTermTooShort, let refusalMessage = store.refusalMessage {
+                        if !store.isSearchTermTooShort, let refusalMessage = store.phoneRefusalMessage {
                             PickerRefusalLine(message: refusalMessage)
                         }
                         if store.isSearchTermTooShort {
@@ -107,7 +110,7 @@ public struct DestinationPickerView: View {
                     }
                     .dsBottomBarBackground()
                 }
-                .animation(DSMotion.stateFade, value: store.refusalMessage)
+                .animation(DSMotion.stateFade, value: store.phoneRefusalMessage)
                 .dsSheet(item: $store.scope(state: \.newFolder, action: \.newFolder)) { folderStore in
                     @Bindable var folder = folderStore
                     PickerNewFolderSheet(
@@ -168,22 +171,26 @@ public struct DestinationPickerView: View {
                             }
                         } header: {
                             if let title = store.phoneFoldersTitle {
-                                Text(title)
+                                DSFieldLabel(title)
                             }
                         }
                     }
                     if store.showsRecentsSection {
-                        Section(L10n.Browse.destinationPickerRecent) {
+                        Section {
                             ForEach(store.phoneRecentRows) { row in
                                 Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
                             }
+                        } header: {
+                            DSFieldLabel(L10n.Browse.destinationPickerRecent)
                         }
                     }
                     if store.showsLocationsSection {
-                        Section(L10n.Browse.destinationPickerLocations) {
+                        Section {
                             ForEach(store.phoneLocationRows) { row in
                                 Button { store.send(.locationButtonTapped(row.id)) } label: { folderRow(row) }
                             }
+                        } header: {
+                            DSFieldLabel(L10n.Browse.destinationPickerLocations)
                         }
                     }
                 }
@@ -212,7 +219,7 @@ public struct DestinationPickerView: View {
                 FolderTile(size: Constants.rowIconSize, glyph: icon)
                 VStack(alignment: .leading, spacing: .space2) {
                     Text(name)
-                        .type(.body2(.regular), style: .primaryOnSurface)
+                        .type(.body2(.semibold), style: .primaryOnSurface)
                         .lineLimit(1)
                     if let subtitle {
                         Text(subtitle)

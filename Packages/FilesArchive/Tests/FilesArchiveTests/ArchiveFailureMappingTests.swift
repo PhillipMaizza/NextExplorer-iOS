@@ -10,7 +10,7 @@ struct ArchiveFailureMappingTests {
         (ArchiveBrowserFeature.Failure(message: "kept") as any Error, "kept"),
         (ArchiveReaderError.entryTooLarge, L10n.Archive.entryTooLarge),
         (ArchiveReaderError.unsupportedFormat, L10n.Archive.unreadable),
-        (ArchiveReaderError.entryNotFound, L10n.Archive.unreadable),
+        (ArchiveReaderError.entryNotFound, L10n.Archive.openFailed),
         (FilesClientError.server(statusCode: 409), L10n.Archive.passwordProtected),
         (FilesClientError.serverMessage(statusCode: 409, message: "x"), L10n.Archive.passwordProtected),
         (FilesClientError.server(statusCode: 413), L10n.Archive.tooManyEntries),

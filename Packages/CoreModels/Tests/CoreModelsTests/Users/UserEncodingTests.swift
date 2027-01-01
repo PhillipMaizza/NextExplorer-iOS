@@ -15,7 +15,7 @@ struct UserEncodingTests {
         let user = User(
             id: "7",
             username: TestAccount.username,
-            email: "p@example.com",
+            email: TestUser.shortEmail,
             displayName: "Phillip",
             roles: [UserRole.admin],
             isEmailVerified: true,

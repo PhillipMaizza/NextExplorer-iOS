@@ -32,10 +32,16 @@ public struct OfflineSelectionFeature {
         /// dimmed, not selectable, and never re downloaded.
         var alreadyOfflineIDs: Set<String> = []
         var locations: [FileItem] = []
+        var searchQuery = ""
 
         init(serverURL: URL, startingAt path: String = "") {
             self.serverURL = serverURL
             directoryPath = path
+        }
+
+        var shownItems: IdentifiedArrayOf<FileItem> {
+            let query = searchQuery.trimmed
+            return query.isEmpty ? items : items.filter { $0.name.localizedStandardContains(query) }
         }
 
         var canNavigateBack: Bool {
@@ -90,6 +96,7 @@ public struct OfflineSelectionFeature {
         case backButtonTapped
         case locationButtonTapped(String)
         case breadcrumbButtonTapped(path: String)
+        case searchQueryChanged(String)
         case selectionToggled(FileItem)
         case folderSizeResponse(path: String, Result<Int64, FilesClientError>)
         case listedFolderSizesResponse([FileItem.ID: FolderSize])
@@ -125,6 +132,10 @@ public struct OfflineSelectionFeature {
 
             case .retryButtonTapped:
                 return load(&state)
+
+            case let .searchQueryChanged(query):
+                state.searchQuery = query
+                return .none
 
             case let .itemsResponse(.success(listing)):
                 state.phase = .loaded
@@ -225,6 +236,7 @@ public struct OfflineSelectionFeature {
 
     private func load(_ state: inout State) -> Effect<Action> {
         state.phase = .loading
+        state.searchQuery = ""
         let serverURL = state.serverURL
         let directoryPath = state.directoryPath
         let filesClient = filesClient

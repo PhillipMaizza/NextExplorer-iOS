@@ -53,8 +53,8 @@ struct OfflineTabFeatureTests {
 
     @Test
     func refreshButtonTappedReloadsEvenWhenDownloadsAreAlreadyLoaded() async {
-        let existing = makeDownload(fileName: "old.pdf")
-        let refreshed = makeDownload(fileName: "new.pdf")
+        let existing = makeDownload(fileName: TestFile.oldPDF)
+        let refreshed = makeDownload(fileName: TestFile.newPDF)
         var state = OfflineTabFeature.State()
         state.downloads = [existing]
 
@@ -137,22 +137,19 @@ struct OfflineTabFeatureTests {
 
     // MARK: Edge cases
 
-    @Test
-    func onAppearIsANoOpWhileAlreadyLoading() async {
+    @Test(
+        "Appearing does nothing while a load runs or after one landed",
+        arguments: [
+            (DataPhase.loading, [String]()),
+            (.loaded, []),
+            (.loaded, [SampleName.reportPDF]),
+            (.loaded, [SampleName.reportPDF, SampleName.notesText])
+        ]
+    )
+    func onAppearIsANoOpOnceALoadStarted(phase: DataPhase, fileNames: [String]) async {
         var state = OfflineTabFeature.State()
-        state.phase = .loading
-        let store = TestStore(initialState: state) {
-            OfflineTabFeature()
-        }
-
-        await store.send(.onAppear)
-    }
-
-    @Test
-    func onAppearIsANoOpWhenDownloadsAreAlreadyLoaded() async {
-        var state = OfflineTabFeature.State()
-        state.downloads = [makeDownload()]
-        state.phase = .loaded
+        state.downloads = IdentifiedArray(uniqueElements: fileNames.map { makeDownload(fileName: $0) })
+        state.phase = phase
         let store = TestStore(initialState: state) {
             OfflineTabFeature()
         }

@@ -41,10 +41,19 @@ public struct SettingsFeature {
             case confirmingSignOut
             case signingOut
             case leaving
+            case switching
             /// Set by the parent when a sign out, removal or switch could not read the stored
             /// accounts, so the screen says why nothing happened; cleared when the next one starts.
             case failed
             case signOutFailed
+
+            var afterClearingFailure: Self {
+                switch self {
+                case .failed, .switching: .idle
+                case .signOutFailed: .confirmingSignOut
+                case .idle, .confirmingSignOut, .signingOut, .leaving: self
+                }
+            }
         }
 
         var pendingSelection: SettingsCategory?

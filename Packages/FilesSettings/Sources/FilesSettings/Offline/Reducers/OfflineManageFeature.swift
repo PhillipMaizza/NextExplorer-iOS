@@ -47,12 +47,15 @@ public struct OfflineManageFeature {
         /// The Mac table removes several rows at once; one confirmation covers them all.
         case removeSelectionButtonTapped(paths: [String])
         case removeConfirmed
+        case selectionRemoved(paths: [String])
         case removeCancelled
+        case chooseFilesButtonTapped
         case delegate(Delegate)
 
         public enum Delegate: Equatable, Sendable {
             /// The pinned set changed; Settings should reread its offline size.
             case changed
+            case pickerRequested
         }
     }
 
@@ -89,20 +92,29 @@ public struct OfflineManageFeature {
             case .removeConfirmed:
                 guard let request = state.removal else { return .none }
                 state.removal = nil
-                for path in request.paths {
-                    state.usages.remove(id: path)
-                }
-                let paths = request.paths
-                let offlineFileStore = offlineFileStore
-                // The change is announced once the roots are gone, so what refreshes reads the final state.
-                return .run { send in
-                    paths.forEach(offlineFileStore.removeRoot)
-                    await send(.delegate(.changed))
-                }
+                return remove(request.paths, &state)
+
+            case let .selectionRemoved(paths):
+                return remove(paths, &state)
+
+            case .chooseFilesButtonTapped:
+                return .send(.delegate(.pickerRequested))
 
             case .delegate:
                 return .none
             }
+        }
+    }
+
+    private func remove(_ paths: [String], _ state: inout State) -> Effect<Action> {
+        for path in paths {
+            state.usages.remove(id: path)
+        }
+        let offlineFileStore = offlineFileStore
+        // The change is announced once the roots are gone, so what refreshes reads the final state.
+        return .run { send in
+            paths.forEach(offlineFileStore.removeRoot)
+            await send(.delegate(.changed))
         }
     }
 

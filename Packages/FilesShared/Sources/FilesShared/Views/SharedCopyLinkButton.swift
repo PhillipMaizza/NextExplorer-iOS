@@ -29,7 +29,7 @@ struct SharedCopyLinkButton: View {
                 HStack(spacing: .space8) {
                     glyph(isExpired ? IconKit.calendar : IconKit.link, size: Constants.iconSize)
                     Text(isExpired ? L10n.Shared.setNewDate : L10n.Shared.copyLink)
-                        .type(.body2(.semibold), style: .primaryOnSurface)
+                        .type(.body2(.semibold), style: .custom(Color.onAccent))
                 }
                 .frame(maxWidth: .infinity, minHeight: Constants.height)
                 .contentShape(Rectangle())
@@ -37,7 +37,7 @@ struct SharedCopyLinkButton: View {
             .buttonStyle(DSPressableButtonStyle())
 
             Rectangle()
-                .fill(Color.borderPrimary.opacity(Constants.dividerOpacity))
+                .fill(Color.onAccent.opacity(Constants.dividerOpacity))
                 .frame(width: .borderWidthHairline, height: Constants.dividerHeight)
                 .accessibilityHidden(true)
 
@@ -65,13 +65,13 @@ struct SharedCopyLinkButton: View {
             }
             .accessibilityLabel(L10n.Shared.moreLinks)
         }
-        .background(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous).fill(Color.backgroundSecondary))
+        .background(RoundedRectangle(cornerRadius: .radiusCard, style: .continuous).fill(Color.accent))
     }
 
     private func glyph(_ image: Image, size: CGFloat) -> some View {
         image
             .resizable().scaledToFit()
-            .foregroundStyle(Color.accent)
+            .foregroundStyle(Color.onAccent)
             .frame(width: size, height: size)
     }
 

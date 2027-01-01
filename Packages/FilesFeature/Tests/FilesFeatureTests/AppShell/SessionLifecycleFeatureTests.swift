@@ -10,7 +10,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct SessionLifecycleFeatureTests {
-    private let serverURL = URL(string: "https://files.example.com:8443")!
+    private let serverURL = URL(string: TestHost.serverWithPortURLString)!
 
     private func makeStore(
         serverURL: URL? = nil,
@@ -75,7 +75,7 @@ struct SessionLifecycleFeatureTests {
         await store.send(.task)
         await store.finish()
 
-        #expect(asked.value == [ClientCertificateOrigin(host: "files.example.com", port: 8443)])
+        #expect(asked.value == [ClientCertificateOrigin(host: TestHost.server, port: 8443)])
     }
 
     @Test("A server address without a host looks nothing up")

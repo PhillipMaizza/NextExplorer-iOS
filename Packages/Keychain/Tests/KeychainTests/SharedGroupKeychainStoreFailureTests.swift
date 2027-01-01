@@ -32,11 +32,11 @@ struct SharedGroupKeychainStoreFailureTests {
     @Test("the keys listed are the shared group's, not the app's own group")
     func allKeysComesFromSharedGroup() throws {
         let stores = makeStores(
-            shared: FakeKeychainStore(items: [Constants.secondKey: session, Constants.firstKey: session]),
-            anyGroup: FakeKeychainStore(items: [Constants.otherKey: session]),
-            previous: FakeKeychainStore(items: [Constants.otherKey: session])
+            shared: FakeKeychainStore(items: [TestValue.second: session, TestValue.first: session]),
+            anyGroup: FakeKeychainStore(items: [TestValue.other: session]),
+            previous: FakeKeychainStore(items: [TestValue.other: session])
         )
-        #expect(try stores.store.allKeys() == [Constants.firstKey, Constants.secondKey])
+        #expect(try stores.store.allKeys() == [TestValue.first, TestValue.second])
     }
 
     @Test("a save that fails for another reason than the entitlement is thrown and keeps the old copy")
@@ -81,43 +81,43 @@ struct SharedGroupKeychainStoreFailureTests {
 
     @Test("eager migration skips an item it cannot read and still moves the others")
     func migrateAllSkipsUnreadableItem() {
-        let previous = FakeKeychainStore(items: [Constants.firstKey: session, Constants.secondKey: outdated])
-        previous.fail(.load, key: Constants.firstKey, with: Constants.locked)
+        let previous = FakeKeychainStore(items: [TestValue.first: session, TestValue.second: outdated])
+        previous.fail(.load, key: TestValue.first, with: Constants.locked)
         let stores = makeStores(previous: previous)
 
         #expect(stores.store.migrateAll() == 1)
-        #expect(stores.shared.contents == [Constants.secondKey: outdated])
-        #expect(stores.previous.contents == [Constants.firstKey: session])
+        #expect(stores.shared.contents == [TestValue.second: outdated])
+        #expect(stores.previous.contents == [TestValue.first: session])
     }
 
     @Test("eager migration keeps the old copy of an item it fails to write and still moves the others")
     func migrateAllKeepsOldCopyOnWriteFailure() {
         let shared = FakeKeychainStore()
-        shared.fail(.save, key: Constants.firstKey, with: Constants.locked)
+        shared.fail(.save, key: TestValue.first, with: Constants.locked)
         let stores = makeStores(
             shared: shared,
-            previous: FakeKeychainStore(items: [Constants.firstKey: session, Constants.secondKey: outdated])
+            previous: FakeKeychainStore(items: [TestValue.first: session, TestValue.second: outdated])
         )
 
         #expect(stores.store.migrateAll() == 1)
-        #expect(stores.shared.contents == [Constants.secondKey: outdated])
-        #expect(stores.previous.contents == [Constants.firstKey: session])
+        #expect(stores.shared.contents == [TestValue.second: outdated])
+        #expect(stores.previous.contents == [TestValue.first: session])
     }
 
     @Test("an app group that cannot be listed has nothing migrated")
     func migrateAllWithoutListing() {
-        let previous = FakeKeychainStore(items: [Constants.firstKey: session])
+        let previous = FakeKeychainStore(items: [TestValue.first: session])
         previous.fail(.allKeys, with: Constants.locked)
         let stores = makeStores(previous: previous)
 
         #expect(stores.store.migrateAll() == 0)
-        #expect(stores.previous.contents == [Constants.firstKey: session])
+        #expect(stores.previous.contents == [TestValue.first: session])
         #expect(stores.shared.contents.isEmpty)
     }
 
     @Test("a store that cannot list its keys leaves a Mac migration with nothing to move")
     func defaultListingIsEmpty() {
-        let legacy = KeyListingUnsupportedStore(items: [Constants.firstKey: session])
+        let legacy = KeyListingUnsupportedStore(items: [TestValue.first: session])
         let modern = FakeKeychainStore()
 
         #expect(MacKeychainStore(modern: modern, legacy: legacy).migrateAll() == 0)
@@ -140,7 +140,4 @@ private struct KeyListingUnsupportedStore: KeychainStore {
 
 private enum Constants {
     static let locked = KeychainError.unexpectedStatus(errSecInteractionNotAllowed)
-    static let firstKey = TestValue.first
-    static let secondKey = TestValue.second
-    static let otherKey = TestValue.other
 }

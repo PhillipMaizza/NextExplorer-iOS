@@ -3,6 +3,7 @@ import SwiftUI
 public enum DSAlertIcon: Sendable {
     case delete
     case warning
+    case failure
     case signOut
     case switchAccount
     case shield
@@ -21,6 +22,7 @@ public enum DSAlertIcon: Sendable {
         switch self {
         case .delete: IconKit.delete
         case .warning: IconKit.warning
+        case .failure: IconKit.error
         case .signOut: IconKit.signOut
         case .switchAccount: IconKit.people
         case .shield: IconKit.shield

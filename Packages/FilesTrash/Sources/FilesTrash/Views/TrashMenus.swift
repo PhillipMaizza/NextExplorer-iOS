@@ -10,6 +10,15 @@ struct TrashItemMenu: View {
     let store: StoreOf<TrashFeature>
 
     var body: some View {
+        if let history = TrashRowText.history(item) {
+            Section(history) { actions }
+        } else {
+            actions
+        }
+    }
+
+    @ViewBuilder
+    private var actions: some View {
         if item.isAvailable {
             MenuAction(L10n.Trash.restore, MenuIcon.restore.image) { store.send(.restoreButtonTapped([item])) }
             MenuAction(L10n.Trash.restoreTo, MenuIcon.restoreTo.image) { store.send(.restoreToButtonTapped([item])) }
@@ -24,7 +33,7 @@ struct TrashItemMenu: View {
             }
         } else {
             // Its volume is gone: an administrator may drop the record; the server refuses anyone else.
-            RemovableMenuButton(title: L10n.Trash.forget, icon: MenuIcon.delete.image, isRemoval: true) {
+            RemovableMenuButton(title: L10n.Trash.deletePermanently, icon: MenuIcon.delete.image, isRemoval: true) {
                 store.send(.forgetButtonTapped(item))
             }
         }
@@ -60,6 +69,7 @@ extension BrowseQuickAction {
     enum TrashSelectionPanel {
         static func actions(
             isEnabled: Bool,
+            canRestore: Bool,
             onRestore: @escaping () -> Void,
             onRestoreTo: @escaping () -> Void,
             onDelete: (() -> Void)?
@@ -68,13 +78,13 @@ extension BrowseQuickAction {
                 DSPanelAction(
                     L10n.Trash.restore,
                     icon: MenuIcon.restore.image,
-                    isEnabled: isEnabled,
+                    isEnabled: isEnabled && canRestore,
                     trigger: .run(onRestore)
                 ),
                 DSPanelAction(
                     L10n.Trash.restoreTo,
                     icon: MenuIcon.restoreTo.image,
-                    isEnabled: isEnabled,
+                    isEnabled: isEnabled && canRestore,
                     trigger: .run(onRestoreTo)
                 ),
             ]
@@ -91,7 +101,7 @@ extension BrowseQuickAction {
     }
 #endif
 
-/// The confirmations of Delete Permanently, Forget and Empty Trash.
+/// The confirmations of Delete Permanently and Empty Trash.
 @MainActor
 enum TrashConfirmation {
     static func alert(
@@ -100,14 +110,14 @@ enum TrashConfirmation {
         onConfirm: @escaping () -> Void,
         onDismiss: @escaping () -> Void
     ) -> DSAlertSheet {
-        let kind = confirmation ?? .purge(ids: [], forget: false)
+        let kind = confirmation ?? .purge([])
         return DSAlertSheet(
             icon: .delete,
             title: kind.title,
             message: kind.message,
             confirmTitle: kind.confirmTitle,
             role: .destructive,
-            isConfirmLoading: isRunning,
+            confirmState: isRunning ? .loading : .ready,
             onConfirm: onConfirm,
             onDismiss: onDismiss
         )
@@ -125,12 +135,12 @@ enum TrashConfirmation {
 
 #Preview("Delete confirmation") {
     Color.clear.sheet(isPresented: .constant(true)) {
-        TrashConfirmation.alert(.purge(ids: ["a", "b"], forget: false), isRunning: false, onConfirm: {}, onDismiss: {})
+        TrashConfirmation.alert(.purge(TrashPreviewData.items), isRunning: false, onConfirm: {}, onDismiss: {})
     }
 }
 
 #Preview("Empty Trash running") {
     Color.clear.sheet(isPresented: .constant(true)) {
-        TrashConfirmation.alert(.empty, isRunning: true, onConfirm: {}, onDismiss: {})
+        TrashConfirmation.alert(.empty(TrashPreviewData.items), isRunning: true, onConfirm: {}, onDismiss: {})
     }
 }

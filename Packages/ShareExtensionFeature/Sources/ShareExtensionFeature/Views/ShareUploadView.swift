@@ -55,12 +55,12 @@ public struct ShareUploadView: View {
                             ShareUploadNameFields(store: store)
                         }
                     }
-                    if store.showsAccountSection {
+                    if store.showsAccountSection, store.phase != .started {
                         section(L10n.ShareUpload.accountLabel) {
                             ShareUploadAccountMenu(store: store)
                         }
                     }
-                    if store.showsFolderSection {
+                    if store.showsFolderSection, store.phase != .started {
                         section(L10n.ShareUpload.folderLabel) {
                             ShareUploadFolderButton(store: store)
                         }
@@ -68,7 +68,7 @@ public struct ShareUploadView: View {
                 }
                 .padding(Metrics.padding)
             }
-            if store.hasActions {
+            if store.hasActions || store.phase == .started {
                 DSSheetFooter {
                     ShareUploadActions(store: store)
                 }
@@ -123,7 +123,6 @@ struct ShareUploadAccountMenu: View {
             Text(store.accountName)
                 .type(.body2(.regular))
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .dsCard()
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L10n.ShareUpload.accountLabel)
                 .accessibilityValue(store.accountName)
@@ -145,9 +144,12 @@ struct ShareUploadFolderButton: View {
                     .lineLimit(Metrics.singleLine)
                     .truncationMode(.head)
                 Spacer()
-                DSChevron()
+                if store.phase == .ready {
+                    DSChevron()
+                }
             }
             .dsCard()
+            .opacity(store.isWorking ? .opacityHalf : 1)
         }
         .buttonStyle(DSPressableButtonStyle())
         .disabled(store.phase != .ready)

@@ -70,7 +70,7 @@ extension FilesClientLiveTests {
             )
             let client = makeClient()
 
-            try await client.saveTextContent(serverURL, TestPath.docsNew, FilesClientTestValue.localEdit)
+            try await client.saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
             try await client.deleteVersions(serverURL, TestPath.docsNew, [TestETag.first], false)
             try await client.deleteVersions(serverURL, TestPath.docsNew, [], true)
 
@@ -83,7 +83,7 @@ extension FilesClientLiveTests {
 
             StubURLProtocol.failure = URLError(.timedOut)
             await #expect(throws: FilesClientError.timedOut) {
-                try await client.saveTextContent(serverURL, TestPath.docsNew, FilesClientTestValue.localEdit)
+                try await client.saveTextContent(serverURL, TestPath.docsNew, TestValue.mine)
             }
             await #expect(throws: FilesClientError.timedOut) {
                 try await client.deleteVersions(serverURL, TestPath.docsNew, [], true)

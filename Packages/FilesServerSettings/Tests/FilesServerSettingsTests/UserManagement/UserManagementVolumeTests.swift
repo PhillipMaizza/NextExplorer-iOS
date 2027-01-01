@@ -201,7 +201,7 @@ struct UserManagementVolumeTests: UserManagementTestSupport {
             $0.detail?.volumes.removingVolumeIDs = []
         }
         await store.receive(\.detail.presented.volumes.delegate.failed) {
-            $0.detail?.errorMessage = L10n.Error.server(500)
+            $0.detail?.failure = .init(operation: .removingVolume, message: L10n.Error.server(500))
         }
         #expect(store.state.detail?.volumes.volumes[id: TestETag.first] == projects)
     }

@@ -29,6 +29,7 @@ struct FoldersSettingsSection: View {
                         icon: IconKit.sort
                     )
                 }
+                .navigationLinkIndicatorVisibility(.hidden)
             } footer: {
                 Text(L10n.Settings.defaultSortFooter).type(.body3(.regular), style: .secondary)
             }
@@ -76,25 +77,26 @@ struct LaunchFolderRow: View {
 
     var body: some View {
         Button(action: onChoose) {
-            HStack(spacing: .space12) {
-                IconKit.home
-                    .resizable()
-                    .scaledToFit()
-                    .foregroundStyle(Color.secondaryDS)
-                    .frame(width: Constants.iconSize, height: Constants.iconSize)
-                VStack(alignment: .leading, spacing: Constants.textSpacing) {
-                    Text(path.map(LaunchFolder.name(of:)) ?? L10n.Settings.launchFolderTopLevel)
-                        .type(.body2(.regular), style: .primaryOnSurface)
-                        .lineLimit(1)
-                    if let path {
-                        Text(LaunchFolder.foldedCrumbs(of: path))
-                            .type(.body3(.regular), style: .secondary)
+            Label {
+                HStack(spacing: .space8) {
+                    VStack(alignment: .leading, spacing: Constants.textSpacing) {
+                        Text(path.map(LaunchFolder.name(of:)) ?? L10n.Settings.launchFolderTopLevel)
+                            .type(.body2(.regular), style: .primaryOnSurface)
                             .lineLimit(1)
-                            .truncationMode(.middle)
+                        if let path {
+                            Text(LaunchFolder.foldedCrumbs(of: path))
+                                .type(.body3(.regular), style: .secondary)
+                                .lineLimit(1)
+                                .truncationMode(.middle)
+                        }
                     }
+                    Spacer(minLength: .zero)
+                    DSChevron()
                 }
-                Spacer(minLength: .space8)
-                DSChevron()
+            } icon: {
+                IconKit.home
+                    .iconFrame(Constants.iconSize)
+                    .foregroundStyle(Color.secondaryDS)
             }
             .padding(.vertical, .space4)
             .contentShape(Rectangle())

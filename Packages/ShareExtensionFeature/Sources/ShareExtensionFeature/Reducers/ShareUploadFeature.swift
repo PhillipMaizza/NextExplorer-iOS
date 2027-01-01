@@ -65,6 +65,7 @@ public struct ShareUploadFeature {
         /// `""` until a folder is chosen: the server refuses uploads to the root.
         var destination = ""
         var entry = Entry.ask
+        var connection: ConnectionCheck?
         var names: [EditableItemName] = []
         /// Read once at creation: whether this platform can launch the app from the share sheet.
         var canOpenApp: Bool
@@ -173,8 +174,9 @@ public struct ShareUploadFeature {
 
             case let .connectionChecked(accountID, check):
                 guard state.phase == .checking, state.credentials?.accountID == accountID else { return .none }
+                state.connection = check == .unreachable ? check : nil
                 switch check {
-                case .usable:
+                case .usable, .unreachable:
                     guard state.entry == .direct, let credentials = state.credentials else {
                         state.phase = .ready
                         return .none

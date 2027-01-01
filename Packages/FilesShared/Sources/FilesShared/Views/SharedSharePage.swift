@@ -54,17 +54,6 @@ struct SharedSharePage: View {
         let facts = facts
         DSGroupedList {
             Section {
-                SharedDetailHero(
-                    share: share,
-                    iconName: item.name,
-                    title: title,
-                    subtitle: isByMe ? SharedDetailHero.fullPath(of: share) ?? item.title : nil,
-                    serverURL: store.serverURL,
-                    isByMe: isByMe,
-                    isExpired: isExpired,
-                    onClose: isPushed ? nil : { store.send(.detailDismissed) }
-                )
-                .clearRow()
                 if isByMe {
                     SharedCopyLinkButton(
                         share: share,
@@ -75,8 +64,31 @@ struct SharedSharePage: View {
                         onSetNewDate: { store.send(.editButtonTapped(share)) }
                     )
                     .clearRow()
-                    .padding(.top, .space12)
+                } else if !isExpired {
+                    VStack(spacing: .space8) {
+                        Button(L10n.Browse.open) { store.send(.openButtonTapped(share)) }
+                            .buttonStyle(.ds(.primary, width: .full))
+                        if share.permissions.canDownload {
+                            Button(L10n.Common.download) { store.send(.downloadButtonTapped(share)) }
+                                .buttonStyle(.ds(.secondary, width: .full))
+                        }
+                    }
+                    .clearRow()
                 }
+            } header: {
+                SharedDetailHero(
+                    share: share,
+                    iconName: item.name,
+                    title: title,
+                    subtitle: isByMe ? SharedDetailHero.fullPath(of: share) ?? item.title : nil,
+                    serverURL: store.serverURL,
+                    isByMe: isByMe,
+                    isExpired: isExpired,
+                    onClose: isPushed ? nil : { store.send(.detailDismissed) }
+                )
+                .padding(.horizontal, -SharedSheetMetrics.headerInset)
+                .padding(.bottom, .space4)
+                .textCase(nil)
             }
 
             if let badge {
@@ -100,11 +112,11 @@ struct SharedSharePage: View {
                 } else {
                     fact(facts.expiresTitle, facts.expires, style: facts.expiresStyle)
                 }
-                if isByMe {
+                if isByMe, !share.isDirectory {
                     DSMenuPickerRow(selection: $directLinkMode, value: directLinkMode.title) {
                         ForEach(DirectLinkMode.allCases) { Text($0.title).tag($0) }
                     } label: {
-                        Text(facts.linkModeTitle)
+                        Text(L10n.CreateShare.directLinkMode)
                             .type(.body2(.regular), style: .primaryOnSurface)
                     }
                     .tint(Color.secondaryDS)
@@ -136,7 +148,7 @@ struct SharedSharePage: View {
         .sharedSheetList()
         .opacity(store.state.isDeleting(share) ? SharedRowMetrics.deletingOpacity : 1)
         .disabled(store.state.isDeleting(share))
-        .navigationTitle(isPushed ? item.title : "")
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         #if os(iOS)
             .toolbar(isPushed ? .automatic : .hidden, for: .navigationBar)

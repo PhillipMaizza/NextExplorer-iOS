@@ -76,14 +76,18 @@ struct FilePreferencesFeatureTests {
         }
     }
 
-    @Test
-    func anAnswerFromAnotherAccountScopeIsDropped() async {
-        let scope = LockIsolated("first")
+    @Test("An answer or a failure from another account scope is dropped", arguments: [
+        Result<UserPreferences, FilesClientError>.success(UserPreferences(shouldShowHiddenFiles: true)),
+        .failure(.offline),
+        .failure(.server(statusCode: 500)),
+    ])
+    func aResultFromAnotherAccountScopeIsDropped(answer: Result<UserPreferences, FilesClientError>) async {
+        let scope = LockIsolated(TestValue.first)
         let store = makeStore {
             $0.cacheScope.current = { scope.value }
             $0.filesClient.fetchPreferences = { _ in
-                scope.setValue("second")
-                return UserPreferences(shouldShowHiddenFiles: true)
+                scope.setValue(TestValue.second)
+                return try answer.get()
             }
         }
 
@@ -167,14 +171,20 @@ struct FilePreferencesFeatureTests {
         #expect(launchFolders.load(accountID) == nil)
     }
 
-    @Test
-    func choosingOpensThePickerOneLevelAboveTheCurrentFolder() async {
-        let store = makeStore(state: makeState(launchFolder: TestPath.mediaPhotos))
+    @Test("Choosing opens the picker one level above the current folder, or at the top", arguments: [
+        (TestPath.mediaPhotos as String?, SampleName.media),
+        (TestPath.mediaPhotos2024, TestPath.mediaPhotos),
+        (SampleName.media, TestPath.root),
+        ("Médias/Été 2024", "Médias"),
+        (nil, TestPath.root),
+    ])
+    func choosingOpensThePickerAboveTheLaunchFolder(launchFolder: String?, startPath: String) async {
+        let store = makeStore(state: makeState(launchFolder: launchFolder))
 
         await store.send(.launchFolderChooseButtonTapped) {
             $0.launchFolderPicker = DestinationPickerFeature.State(
                 serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: SampleName.media
+                launchFolderStartingAt: startPath
             )
         }
     }
@@ -244,21 +254,6 @@ struct FilePreferencesFeatureTests {
     }
 
     @Test
-    func aFailureForAnotherAccountScopeIsDropped() async {
-        let scope = LockIsolated("first")
-        let store = makeStore {
-            $0.cacheScope.current = { scope.value }
-            $0.filesClient.fetchPreferences = { _ in
-                scope.setValue("second")
-                throw FilesClientError.offline
-            }
-        }
-
-        await store.send(.loadPreferences)
-        await store.finish()
-    }
-
-    @Test
     func aFailedReloadKeepsThePreferencesAlreadyAdopted() async {
         let adopted = UserPreferences(shouldShowHiddenFiles: true, shouldShowThumbnails: false)
         let state = makeState()
@@ -273,17 +268,5 @@ struct FilePreferencesFeatureTests {
         }
 
         #expect(store.state.preferences == adopted)
-    }
-
-    @Test
-    func theLaunchFolderPickerOpensAtTheTopForAFolderAtTheTopLevel() async {
-        let store = makeStore(state: makeState(launchFolder: SampleName.media))
-
-        await store.send(.launchFolderChooseButtonTapped) {
-            $0.launchFolderPicker = DestinationPickerFeature.State(
-                serverURL: SettingsTestSupport.serverURL,
-                launchFolderStartingAt: ""
-            )
-        }
     }
 }

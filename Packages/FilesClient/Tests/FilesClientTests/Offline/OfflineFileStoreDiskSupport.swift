@@ -7,7 +7,6 @@ import TestUtils
 enum OfflineDiskConstants {
     static let scopePrefix = "offline-disk-"
     static let sourcePrefix = "offline-disk-src-"
-    static let docsSibling = TestFolder.docs2
     static let docsSub = "Docs/sub"
     static let staleSizeDelta: Int64 = 1
 }

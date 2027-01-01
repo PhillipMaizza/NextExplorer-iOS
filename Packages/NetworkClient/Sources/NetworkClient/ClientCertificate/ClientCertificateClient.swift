@@ -19,6 +19,7 @@ public struct ClientCertificateClient: Sendable {
     public var removeAll: @Sendable (_ except: Set<ClientCertificateOrigin>) async -> Void
     public var hasCertificate: @Sendable (_ url: URL) -> Bool = { _ in false }
     public var trustServer: @Sendable (_ certificate: PresentedCertificate) async throws -> Void
+    public var inspectServer: @Sendable (_ serverURL: URL) async -> ServerCertificateReview = { _ in .trusted }
 }
 
 public extension ClientCertificateClient {
@@ -45,7 +46,18 @@ public extension ClientCertificateClient {
                 }.value
             },
             hasCertificate: { store.hasCertificate(for: $0) },
-            trustServer: { certificate in try trustedServers.trust(certificate) }
+            trustServer: { certificate in try trustedServers.trust(certificate) },
+            inspectServer: { serverURL in
+                @Dependency(\.networkClient) var networkClient
+                do {
+                    _ = try await networkClient.send(
+                        URLRequest(url: serverURL, cachePolicy: .reloadIgnoringLocalCacheData)
+                    )
+                    return .trusted
+                } catch {
+                    return ServerCertificateReview(error)
+                }
+            }
         )
     }
 
@@ -66,7 +78,8 @@ public extension ClientCertificateClient {
             hasCertificate: { url in
                 ClientCertificateOrigin(url: url).map { storage.value[$0] != nil } ?? false
             },
-            trustServer: { _ in }
+            trustServer: { _ in },
+            inspectServer: { _ in .trusted }
         )
     }
 }

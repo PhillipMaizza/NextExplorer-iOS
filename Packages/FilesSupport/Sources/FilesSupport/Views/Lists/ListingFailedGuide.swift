@@ -45,66 +45,6 @@ private enum Metrics {
     #endif
 }
 
-enum ListingFailedVariant {
-    case offline, unreachable, serverProblem, noAccess, folderMissing, other
-
-    init(_ reason: LoadFailure, network: DeviceNetwork) {
-        switch reason {
-        case .unreachable: self = network == .disconnected ? .offline : .unreachable
-        case .serverProblem: self = .serverProblem
-        case .noAccess: self = .noAccess
-        case .other: self = .other
-        }
-    }
-
-    var icon: Image {
-        switch self {
-        case .offline: IconKit.availableOffline
-        case .noAccess: IconKit.lock
-        case .folderMissing: IconKit.folder
-        case .unreachable, .serverProblem, .other: IconKit.error
-        }
-    }
-
-    var tone: EmptyGuideTile.Tone {
-        self == .offline ? .accent : .negative
-    }
-
-    var title: String {
-        switch self {
-        case .offline: L10n.EmptyGuide.listFailedOfflineTitle
-        case .unreachable: L10n.EmptyGuide.listFailedTitle
-        case .serverProblem: L10n.EmptyGuide.serverProblemTitle
-        case .noAccess: L10n.EmptyGuide.listFailedNoAccessTitle
-        case .folderMissing: L10n.EmptyGuide.folderMissingTitle
-        case .other: L10n.EmptyGuide.listFailedOtherTitle
-        }
-    }
-
-    var body: String {
-        switch self {
-        case .offline, .unreachable: L10n.EmptyGuide.listFailedChecks
-        case .serverProblem: L10n.EmptyGuide.listFailedServerBody
-        case .noAccess: L10n.EmptyGuide.listFailedNoAccessBody
-        case .folderMissing: L10n.EmptyGuide.folderMissingBody
-        case .other: L10n.EmptyGuide.listFailedOtherBody
-        }
-    }
-
-    func checks(serverHost: String?) -> [String] {
-        [L10n.EmptyGuide.listFailedNetwork, L10n.EmptyGuide.listFailedVPN]
-            + (serverHost.map { [L10n.EmptyGuide.listFailedServer($0)] } ?? [])
-    }
-
-    var hasChecks: Bool {
-        self == .offline || self == .unreachable
-    }
-
-    var shouldOfferOffline: Bool {
-        self == .offline || self == .unreachable || self == .serverProblem
-    }
-}
-
 public struct ListingFailedGuide: View {
     public init(
         message: String,
@@ -131,6 +71,8 @@ public struct ListingFailedGuide: View {
     @Environment(\.showOffline) private var showOffline
     @Environment(\.serverHost) private var serverHost
     @Environment(\.deviceNetwork) private var network
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.isPresented) private var isPresented
     #if os(iOS)
         @Environment(\.isRegularLayout) private var isRegularLayout
     #endif
@@ -175,11 +117,15 @@ public struct ListingFailedGuide: View {
             #endif
             explanation(isCard: isCard)
             if isCard {
-                if showsCardDetails {
-                    messageDetails
-                }
+                #if os(iOS)
+                    if variant == .unreachable, LocalNetworkHost.contains(serverHost) {
+                        LocalNetworkNote()
+                    }
+                #endif
                 buttons(isCard: true)
-                    .padding(.top, .space24)
+                #if os(iOS)
+                    statusDisclosure.frame(maxWidth: .infinity)
+                #endif
             } else {
                 buttons(isCard: false)
                     .padding(.top, .space4)
@@ -204,22 +150,14 @@ public struct ListingFailedGuide: View {
         VStack(alignment: columnAlignment(isCard: isCard), spacing: .space8) {
             Text(variant.title)
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
-            Text(
-                variant == .other && isCard && !showsCardDetails
-                    ? L10n.EmptyGuide.listFailedOtherBodyShort
-                    : variant.body
-            )
-            .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-            .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
+            Text(variant.body)
+                .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
+                .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
             if variant.hasChecks {
                 checkList(isCard: isCard)
             }
         }
         .accessibilityElement(children: .combine)
-    }
-
-    private var showsCardDetails: Bool {
-        variant != .folderMissing && message.firstMatch(of: ListingFailedVariant.statusCodePattern) != nil
     }
 
     private var status: GuideStatus? {
@@ -315,15 +253,27 @@ public struct ListingFailedGuide: View {
     @ViewBuilder
     private func buttons(isCard: Bool) -> some View {
         if isCard {
+            cardButtons
+        } else {
+            regularButtons
+        }
+    }
+
+    @ViewBuilder
+    private var cardButtons: some View {
+        if variant.needsGoingBack, isPresented {
+            GuideButton(L10n.EmptyGuide.goBack) { dismiss() }
+            GuideButton(L10n.Common.retry, role: .secondary, action: onRetry)
+        } else if variant == .offline, let showOffline {
+            GuideButton(L10n.EmptyGuide.openOffline) { showOffline() }
+            GuideButton(L10n.Common.retry, role: .secondary, action: onRetry)
+        } else {
             HStack(spacing: .space8) {
                 GuideButton(L10n.Common.retry, action: onRetry)
                 if variant.shouldOfferOffline, let showOffline {
-                    GuideButton(L10n.EmptyGuide.openOffline, role: .tertiary) { showOffline() }
+                    GuideButton(L10n.EmptyGuide.openOffline, role: .secondary) { showOffline() }
                 }
             }
-            .padding(.top, .space8)
-        } else {
-            regularButtons
         }
     }
 

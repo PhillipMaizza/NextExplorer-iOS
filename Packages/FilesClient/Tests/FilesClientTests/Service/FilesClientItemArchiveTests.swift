@@ -14,7 +14,7 @@ extension FilesClientLiveTests {
             stub(statusCode: 201, body: Data(json.utf8))
             StubURLProtocol.capturedRequest = nil
             let item = FileItem(
-                name: FilesClientTestValue.bundleName,
+                name: TestFile.bundleZip,
                 path: "",
                 dateModified: MockDate.date,
                 size: 0,
@@ -29,7 +29,7 @@ extension FilesClientLiveTests {
             #expect(request.url?.path == "/api/files/zip/extract")
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
-            #expect(bodyJSON["path"] == FilesClientTestValue.bundleName)
+            #expect(bodyJSON["path"] == TestFile.bundleZip)
         }
 
         @Test
@@ -123,7 +123,7 @@ extension FilesClientLiveTests {
             )
             StubURLProtocol.capturedRequest = nil
             let archive = FileItem(
-                name: "photos.zip",
+                name: TestFile.photosArchive,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,
@@ -132,7 +132,7 @@ extension FilesClientLiveTests {
 
             let extracted = try await makeClient().extractZipHere(serverURL, archive, nil)
 
-            #expect(extracted.map(\.name) == [TestFile.aPhoto, "b.jpg"])
+            #expect(extracted.map(\.name) == [TestFile.aPhoto, TestFile.bPhoto])
             let body = try #require(StubURLProtocol.capturedRequestBody)
             let bodyJSON = try #require(try JSONSerialization.jsonObject(with: body) as? [String: String])
             #expect(bodyJSON == ["path": archive.id, "destination": "current"])
@@ -146,7 +146,7 @@ extension FilesClientLiveTests {
                 headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let archive = FileItem(
-                name: "photos.zip",
+                name: TestFile.photosArchive,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,

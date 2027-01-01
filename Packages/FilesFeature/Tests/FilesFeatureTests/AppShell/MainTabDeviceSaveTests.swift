@@ -100,17 +100,15 @@ struct MainTabDeviceSaveTests: MainTabTestSupport {
         }
     }
 
-    @Test
-    func theOfflineBarShowsOnlyAfterARunFailsAndProgressIsTheToolbarRing() {
+    @Test(arguments: [OfflineDownloadProgress.Phase.idle, .preparing, .downloading, .completed, .waitingForNetwork])
+    func theOfflineBarShowsOnlyAfterARunFailsAndProgressIsTheToolbarRing(phase: OfflineDownloadProgress.Phase) {
         let state = makeState()
         #expect(!state.isOfflineFailureVisible)
 
         state.$offlineProgress.withLock { $0.phase = .failed("x") }
         #expect(state.isOfflineFailureVisible)
-        for phase in [OfflineDownloadProgress.Phase.idle, .preparing, .downloading, .completed, .waitingForNetwork] {
-            state.$offlineProgress.withLock { $0.phase = phase }
-            #expect(!state.isOfflineFailureVisible)
-        }
+        state.$offlineProgress.withLock { $0.phase = phase }
+        #expect(!state.isOfflineFailureVisible)
     }
 
     @Test

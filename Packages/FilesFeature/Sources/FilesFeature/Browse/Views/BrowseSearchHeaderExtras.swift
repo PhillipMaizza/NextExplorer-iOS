@@ -9,7 +9,7 @@ struct BrowseSearchHeaderExtras: View {
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     var body: some View {
-        if isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+        if !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
             SavedCopyBanner(
                 fetchedAt: fetchedAt,
                 reason: store.savedCopyFailure
@@ -17,19 +17,23 @@ struct BrowseSearchHeaderExtras: View {
                 store.send(.refreshButtonTapped)
             }
             .transition(.opacity)
-            .padding(.bottom, .space12)
+            .padding(.bottom, isRegularLayout ? .space12 : .zero)
         }
         #if os(iOS)
             BrowseFilterChipRow(store: store)
                 .padding(.horizontal, isRegularLayout ? PaneInset.sectionHeader : .zero)
                 .padding(.bottom, isRegularLayout ? .space12 : .zero)
-            if !isRegularLayout, !store.isSearching, case let .cached(fetchedAt) = store.dataSource {
+            if !isRegularLayout, store.isSearching, store.search.searchScope == .everywhere,
+               !store.directoryPath.isEmpty
+            {
                 DSNote(
-                    L10n.Browse.offlineBannerDetail(OfflineRelativeTime.string(from: fetchedAt)),
-                    kind: .warning
-                )
-                .padding(.horizontal, .space16)
-                .padding(.top, .space12)
+                    L10n.Search.fromAllFolders,
+                    kind: .info,
+                    actionTitle: L10n.Search.onlyFolder(store.title),
+                    actionStyle: .link
+                ) {
+                    store.send(.search(.searchScopeChanged(.thisFolder)))
+                }
                 .transition(.opacity)
             }
             if isRegularLayout, store.isSearchFailedBannerShown {

@@ -55,6 +55,32 @@ struct OfflineSelectionFeatureTests {
     }
 
     @Test
+    func searchNarrowsTheOpenFolderAndEndsWhenAnotherOpens() async {
+        let docs = folder(TestFolder.docs)
+        let note = file(TestFile.aText)
+        let empty = listing([], path: docs.id)
+        var state = OfflineSelectionFeature.State(serverURL: serverURL)
+        state.items = [docs, note]
+        let store = makeStore(state) { $0.filesClient.browse = { _, _ in empty } }
+
+        await store.send(.searchQueryChanged(" \(TestFolder.docs.uppercased()) ")) {
+            $0.searchQuery = " \(TestFolder.docs.uppercased()) "
+        }
+        #expect(store.state.shownItems == [docs])
+
+        await store.send(.folderButtonTapped(docs)) {
+            $0.navigationHistory = [""]
+            $0.directoryPath = docs.id
+            $0.phase = .loading
+            $0.searchQuery = ""
+        }
+        await store.receive(\.itemsResponse.success) {
+            $0.phase = .loaded
+            $0.items = []
+        }
+    }
+
+    @Test
     func onAppearLoadsFoldersBeforeFiles() async {
         let docs = folder(TestFolder.docs)
         let note = file(TestFile.aText)

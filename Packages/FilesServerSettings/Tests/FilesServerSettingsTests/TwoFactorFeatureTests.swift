@@ -66,29 +66,20 @@ struct TwoFactorFeatureTests {
 
     // MARK: Loading
 
-    @Test
-    func anAccountWithoutTwoFactorLoadsAsOff() async {
-        let store = makeStore(status: { TwoFactorStatus(isEnabled: false) })
+    @Test("The loaded status decides on or off; a setup never confirmed is still off", arguments: [
+        (TwoFactorStatus(isEnabled: false), TwoFactorFeature.Phase.off),
+        (TwoFactorStatus(isEnabled: false, isPending: true), .off),
+        (
+            TwoFactorStatus(isEnabled: true, confirmedAt: "2026-11-10", recoveryCodesLeft: 7),
+            .on(recoveryCodesLeft: 7)
+        ),
+        (TwoFactorStatus(isEnabled: true, recoveryCodesLeft: 0), .on(recoveryCodesLeft: 0)),
+    ])
+    func theLoadedStatusSetsThePhase(status: TwoFactorStatus, phase: TwoFactorFeature.Phase) async {
+        let store = makeStore(status: { status })
 
         await store.send(.task)
-        await store.receive(\.statusResponse.success) { $0.phase = .off }
-    }
-
-    @Test
-    func anAccountWithTwoFactorLoadsAsOnWithItsRecoveryCodesLeft() async {
-        let store =
-            makeStore(status: { TwoFactorStatus(isEnabled: true, confirmedAt: "2026-11-10", recoveryCodesLeft: 7) })
-
-        await store.send(.task)
-        await store.receive(\.statusResponse.success) { $0.phase = .on(recoveryCodesLeft: 7) }
-    }
-
-    @Test
-    func aPendingSetupThatWasNeverConfirmedIsStillOff() async {
-        let store = makeStore(status: { TwoFactorStatus(isEnabled: false, isPending: true) })
-
-        await store.send(.task)
-        await store.receive(\.statusResponse.success) { $0.phase = .off }
+        await store.receive(\.statusResponse.success) { $0.phase = phase }
     }
 
     @Test
@@ -133,6 +124,37 @@ struct TwoFactorFeatureTests {
         }
     }
 
+    @Test("Only an authenticator link can be opened from the set up page", arguments: [
+        ("otpauth://totp/Demo?secret=ABC", true),
+        ("OTPAUTH://totp/Demo?secret=ABC", true),
+        ("https://example.com", false),
+        ("", false),
+    ])
+    func onlyAnAuthenticatorLinkOpens(uri: String, opens: Bool) {
+        #expect((TwoFactorSetup(secret: "ABC", uri: uri).authenticatorURL != nil) == opens)
+    }
+
+    @Test("A new set up starts with the QR code closed")
+    func aNewSetUpStartsWithTheQRCodeClosed() async {
+        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.qrCodeDisplay = .shown })
+
+        await store.send(.turnOnButtonTapped) { $0.isWorking = true }
+        await store.receive(\.setupResponse.success) {
+            $0.isWorking = false
+            $0.phase = .enrolling(setup)
+            $0.qrCodeDisplay = .hidden
+        }
+        await store.receive(\.qrCodeRendered) { $0.qrCodePNG = TwoFactorFeature.qrCodePNG(for: setup.uri) }
+    }
+
+    @Test("The QR code opens and closes")
+    func theQRCodeOpensAndCloses() async {
+        let store = makeStore(phase: .enrolling(setup))
+
+        await store.send(.qrCodeToggled) { $0.qrCodeDisplay = .shown }
+        await store.send(.qrCodeToggled) { $0.qrCodeDisplay = .hidden }
+    }
+
     private static let pngSignature: [UInt8] = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]
 
     @Test
@@ -149,17 +171,15 @@ struct TwoFactorFeatureTests {
         #expect(store.state.phase == .off)
     }
 
-    @Test
-    func turnOnIsIgnoredWhenAlreadyOn() async {
-        let store = makeStore(phase: .on(recoveryCodesLeft: 1), beginSetup: { [setup] in setup })
-
-        await store.send(.turnOnButtonTapped)
-        #expect(setupCalls.value == 0)
-    }
-
-    @Test
-    func turnOnIsIgnoredWhileWorking() async {
-        let store = makeStore(phase: .off, beginSetup: { [setup] in setup }, initial: { $0.isWorking = true })
+    @Test("Turn on does nothing unless two factor is off and nothing is running", arguments: [
+        (TwoFactorFeature.Phase.on(recoveryCodesLeft: 1), false),
+        (.on(recoveryCodesLeft: 0), false),
+        (.loading, false),
+        (.failed(TestFailure.boom), false),
+        (.off, true),
+    ])
+    func turnOnIsIgnored(phase: TwoFactorFeature.Phase, isWorking: Bool) async {
+        let store = makeStore(phase: phase, beginSetup: { [setup] in setup }, initial: { $0.isWorking = isWorking })
 
         await store.send(.turnOnButtonTapped)
         #expect(setupCalls.value == 0)
@@ -189,34 +209,28 @@ struct TwoFactorFeatureTests {
         #expect(confirmCalls.value.isEmpty)
     }
 
-    @Test
-    func fiveDigitsDoNotConfirmEvenWhenTheButtonIsTapped() async {
-        let store = makeStore(phase: .enrolling(setup))
+    @Test("A short code, or one typed while a confirmation is in flight, is not sent", arguments: [
+        ("1", false),
+        (TestValue.shortCode, false),
+        (TestAccount.totpCode, true),
+    ])
+    func aCodeThatCannotBeConfirmedIsNotSent(code: String, isWorking: Bool) async {
+        let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes }, initial: {
+            $0.isWorking = isWorking
+        })
 
-        await store.send(.codeChanged(TestValue.shortCode)) { $0.code = TestValue.shortCode }
+        await store.send(.codeChanged(code)) { $0.code = code }
         await store.send(.confirmButtonTapped)
         #expect(confirmCalls.value.isEmpty)
     }
 
-    @Test
-    func theSixthDigitConfirmsAndSendsTheCode() async {
+    @Test("The sixth digit confirms, and only the first six digits are sent", arguments: [
+        TestAccount.totpCode, "1234567890", "123 456", "123-456",
+    ])
+    func theSixthDigitConfirmsAndSendsTheCode(typed: String) async {
         let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
 
-        await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
-        await store.receive(\.confirmResponse.success) {
-            $0.isWorking = false
-            $0.code = ""
-            $0.phase = .showingRecoveryCodes(codes)
-        }
-        #expect(confirmCalls.value == [TestAccount.totpCode])
-    }
-
-    @Test
-    func pastingMoreThanSixDigitsConfirmsTheFirstSix() async {
-        let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes })
-
-        await store.send(.codeChanged("1234567890")) { $0.code = TestAccount.totpCode }
+        await store.send(.codeChanged(typed)) { $0.code = TestAccount.totpCode }
         await store.receive(\.confirmButtonTapped) { $0.isWorking = true }
         await store.receive(\.confirmResponse.success) {
             $0.isWorking = false
@@ -252,15 +266,6 @@ struct TwoFactorFeatureTests {
             $0.errorMessage = L10n.Error.rateLimited
         }
         #expect(store.state.code == "111111")
-    }
-
-    @Test
-    func aCodeTypedWhileAConfirmationIsInFlightIsNotSentTwice() async {
-        let store = makeStore(phase: .enrolling(setup), confirm: { [codes] in codes }, initial: { $0.isWorking = true })
-
-        await store.send(.codeChanged(TestAccount.totpCode)) { $0.code = TestAccount.totpCode }
-        await store.send(.confirmButtonTapped)
-        #expect(confirmCalls.value.isEmpty)
     }
 
     @Test
@@ -321,4 +326,15 @@ struct TwoFactorFeatureTests {
     }
 
     // MARK: Password prompt
+
+    @Test
+    func leavingTheRecoveryCodesAsksFirst() async {
+        let store = makeStore(phase: .showingRecoveryCodes(codes))
+
+        await store.send(.leaveCodesButtonTapped) { $0.leavingCodes = .asking }
+        await store.send(.leaveCodesCancelled) { $0.leavingCodes = .notAsked }
+        #expect(store.state.isShowingRecoveryCodes)
+
+        await makeStore(phase: .off).send(.leaveCodesButtonTapped)
+    }
 }

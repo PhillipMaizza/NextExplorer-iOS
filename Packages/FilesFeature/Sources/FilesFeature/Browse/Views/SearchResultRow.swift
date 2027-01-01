@@ -1,11 +1,12 @@
 import CoreModels
+import DesignSystem
 import FilesSupport
 import SwiftUI
 
 /// A search hit as a list row, for Browse and Favorites alike: its name, the matched line under it,
 /// and what matched ("Contents, Line 12") when it is more than the name. When nothing matched inside
-/// it, the line under the name says where it lives, as the web client does; a hit in the folder on
-/// screen (`currentFolder`) known from its listing shows its size and date there instead.
+/// it, the line under the name says where it lives, as the web client does, with the size of a hit in the
+/// folder on screen (`currentFolder`).
 struct SearchResultRow: View {
     let result: SearchResultItem
     var knownItem: FileItem?
@@ -16,7 +17,6 @@ struct SearchResultRow: View {
     var matchedSource: PreviewMatchedSource?
     var isOpening = false
 
-    /// A hit in the folder on screen, whose size and date are known: where it lives goes unsaid.
     private var shownItem: FileItem? {
         guard let knownItem, result.path == currentFolder else { return nil }
         return knownItem
@@ -26,7 +26,7 @@ struct SearchResultRow: View {
         FileRowView(
             name: result.name,
             isDirectory: result.isDirectory,
-            subtitle: searchResultFinding(result) ?? (shownItem == nil ? searchResultLocation(result) : nil),
+            subtitle: searchResultFinding(result) ?? place,
             lineLabel: searchResultFinding(result) == nil ? searchResultRowLabel(result) : nil,
             isFavorite: isFavorite,
             kind: result.displayKind,
@@ -34,10 +34,13 @@ struct SearchResultRow: View {
             serverURL: serverURL,
             shouldShowThumbnails: shouldShowThumbnails,
             matchedSource: matchedSource,
-            isOpening: isOpening,
-            dateModified: shownItem.flatMap { $0.hasKnownDate ? $0.dateModified : nil },
-            size: shownItem?.size
+            isOpening: isOpening
         )
+    }
+
+    private var place: String {
+        let size = shownItem.flatMap { $0.isDirectory ? nil : FileSizeFormat.string($0.size) }
+        return [searchResultPlace(result), size].compactMap(\.self).joined(separator: InspectorMetrics.separator)
     }
 }
 

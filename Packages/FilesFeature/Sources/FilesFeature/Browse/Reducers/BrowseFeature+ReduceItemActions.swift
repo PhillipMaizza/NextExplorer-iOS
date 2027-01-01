@@ -49,6 +49,7 @@ extension BrowseFeature {
             return .none
 
         case let .renameConfirmed(newName):
+            state.fileActionErrorMessage = nil
             return confirmRename(&state, newName: newName)
 
         default:
@@ -158,22 +159,24 @@ extension BrowseFeature {
     func reduceNewItem(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case .newFolderButtonTapped:
-            state.canCreateFolderHere ? .send(.newItem(.newFolderSheetRequested)) : .none
+            return state.canCreateFolderHere ? .send(.newItem(.newFolderSheetRequested)) : .none
 
         case .newFileButtonTapped:
-            state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
+            return state.canCreateFileHere ? .send(.newItem(.newFileSheetRequested)) : .none
 
         case let .newFolderConfirmed(name):
-            .send(.newItem(.createFolder(name, screenWork: state.inFlight)))
+            state.fileActionErrorMessage = nil
+            return .send(.newItem(.createFolder(name, screenWork: state.inFlight)))
 
         case let .newFileConfirmed(name):
-            .send(.newItem(.createFile(name, screenWork: state.inFlight)))
+            state.fileActionErrorMessage = nil
+            return .send(.newItem(.createFile(name, screenWork: state.inFlight)))
 
         case let .newItem(.delegate(delegate)):
-            applyNewItem(&state, delegate)
+            return applyNewItem(&state, delegate)
 
         default:
-            reduceDeleteOutcome(&state, action)
+            return reduceDeleteOutcome(&state, action)
         }
     }
 

@@ -11,7 +11,8 @@ enum SharedRowMetrics {
 }
 
 private enum Constants {
-    static let iconSize: CGFloat = .size36
+    static let iconSize: CGFloat = .size32
+    static let titleLines = 3
     static var dividerInset: CGFloat {
         .space16 + iconSize + .space12
     }
@@ -37,11 +38,11 @@ struct SharedItemRow: View {
                     .frame(width: Constants.iconSize, height: Constants.iconSize)
                     .dimmedWhenExpired(item.isExpired)
 
-                VStack(alignment: .leading, spacing: .space4) {
+                VStack(alignment: .leading, spacing: .space2) {
                     HStack(alignment: .top, spacing: .space8) {
                         Text(item.title)
                             .type(.body2(.semibold), style: .primaryOnSurface)
-                            .lineLimit(3)
+                            .lineLimit(Constants.titleLines)
                             .fixedSize(horizontal: false, vertical: true)
                             .layoutPriority(1)
                             .dimmedWhenExpired(item.isExpired)
@@ -82,7 +83,7 @@ struct SharedItemRow: View {
                     .lineLimit(1)
                     .dimmedWhenExpired(item.isExpired)
                 if daysLeft != nil {
-                    Text(verbatim: "\u{2022}")
+                    Text(verbatim: InspectorMetrics.separator)
                         .type(.body3(.regular), style: .secondary)
                 }
             }

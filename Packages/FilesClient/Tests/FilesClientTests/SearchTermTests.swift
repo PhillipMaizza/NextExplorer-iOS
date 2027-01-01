@@ -66,14 +66,12 @@ struct SearchTermTests {
         #expect(term.serverQuery == testCase.serverQuery)
     }
 
-    @Test("A two letter term finds the names its shape finds")
-    func aTwoLetterTermMatchesLikeItsShape() {
+    @Test("A two letter term finds the names its shape finds", arguments: ["AI", "ai", "Maintenance", TestFolder.docs])
+    func aTwoLetterTermMatchesLikeItsShape(name: String) {
         let term = SearchTerm(TestSearch.twoLetterTerm)
         let shape = SearchTerm(TestSearch.twoLetterQuery)
 
-        for name in ["AI", "ai", "Maintenance", TestFolder.docs] {
-            #expect(term.matches(name) == shape.matches(name))
-        }
+        #expect(term.matches(name) == shape.matches(name))
     }
 
     @Test("Queries that differ only by surrounding spaces are the same term")
@@ -89,7 +87,7 @@ struct SearchTermTests {
         #expect(SearchTerm(" Pho ").matches(Constants.photos))
         #expect(SearchTerm("TOS").matches(Constants.photos))
         #expect(SearchTerm("").matches(Constants.photos))
-        #expect(SearchTerm("   ").matches(""))
+        #expect(SearchTerm(TestValue.blank).matches(""))
         #expect(!SearchTerm("pts").matches(Constants.photos))
         #expect(!SearchTerm("x").matches(""))
     }
@@ -165,7 +163,7 @@ struct SearchTermTests {
             "Z/rapport",
             "Rapports",
             "Archive/rapport.pdf",
-            "Docs/rapport.pdf",
+            TestPath.docsRapport,
             "vieux-rapport-2019-annexe.pdf",
             "A/memo.txt",
             TestPath.docsNotes,

@@ -8,8 +8,13 @@ private enum Constants {
     static let chipGlyphFraction: CGFloat = 0.52
     static let lightChipOpacity: Double = .opacityWash
     static let darkChipOpacity: Double = 0.24
+    static let darkLift: Double = 0.35
     /// Colours for kinds with none of their own, kept clear of the photo, video, audio and archive colours.
     static let palette: [UInt32] = [0x14B8A6, 0xF43F5E, 0x0EA5E9, 0x84CC16, 0x6366F1, 0xEC4899]
+    static let pictureTint: UInt32 = 0x059669
+    static let videoTint: UInt32 = 0x7C3AED
+    static let audioTint: UInt32 = 0x06B6D4
+    static let archiveTint: UInt32 = 0xF59E0B
     static let hashMultiplier = 31
     static let plainTextKind = "txt"
     static let minLuminance: Double = 0.08
@@ -20,9 +25,9 @@ private enum Constants {
     static let installerKinds: Set<String> = ["exe", "msi", "apk", "dmg", "pkg", "deb", "rpm", "ipa", "appimage"]
     static let databaseKinds: Set<String> = ["db", "sqlite", "sqlite3", "sql"]
     static let spreadsheetKinds: Set<String> = ["xls", "xlsx", "csv", "gsheet", "numbers", "ods"]
-    static let keyKinds: Set<String> = ["key", "pem", "crt", "cer", "pub", "p12", "pfx", "gpg", "asc"]
+    static let keyKinds: Set<String> = ["pem", "crt", "cer", "pub", "p12", "pfx", "gpg", "asc"]
     static let documentKinds: Set<String> = [
-        "doc", "docx", "rtf", "pdf", "txt", "md", "markdown", "pages", "odt", "gdoc", "log",
+        "doc", "docx", "rtf", "pdf", "txt", "md", "markdown", "pages", "key", "odt", "gdoc", "log",
     ]
 }
 
@@ -43,10 +48,16 @@ public struct FileTypeIcon: View {
         kind.lowercased() == Constants.plainTextKind
     }
 
+    private var tint: Color {
+        guard !isPlainText else { return .tertiaryDS }
+        let own = Self.color(forKind: kind)
+        return colorScheme == .dark ? own.mix(with: .white, by: Constants.darkLift) : own
+    }
+
     public var body: some View {
         GeometryReader { proxy in
             let side = min(proxy.size.width, proxy.size.height)
-            let color = isPlainText ? Color.tertiaryDS : Self.color(forKind: kind)
+            let color = tint
             RoundedRectangle(cornerRadius: side * Constants.chipCornerFraction, style: .continuous)
                 .fill(color.opacity(colorScheme == .dark ? Constants.darkChipOpacity : Constants.lightChipOpacity))
                 .frame(width: side, height: side)
@@ -91,13 +102,13 @@ public struct FileTypeIcon: View {
     /// The colour a kind is known by, `nil` for kinds with none of their own.
     static func tint(forKind kind: String) -> Color? {
         if FileItem.isImageKind(kind) || FileItem.isRawImageKind(kind) {
-            Color(hex: 0x10B981)
+            Color(hex: Constants.pictureTint)
         } else if FileItem.isVideoKind(kind) {
-            Color(hex: 0x7C3AED)
+            Color(hex: Constants.videoTint)
         } else if FileItem.isAudioKind(kind) {
-            Color(hex: 0x06B6D4)
+            Color(hex: Constants.audioTint)
         } else if FileItem.isArchiveKind(kind) || Constants.javaArchiveKinds.contains(kind.lowercased()) {
-            Color(hex: 0xF59E0B)
+            Color(hex: Constants.archiveTint)
         } else {
             FileItem.kindColor(forKind: kind)
         }

@@ -7,7 +7,6 @@ import TestUtils
 struct ProtectedCacheDirectoryTests {
     private enum Constants {
         static let name = "Cache"
-        static let fileExtension = "json"
         static let entryBytes = 100
         static let accountPrefix = "account-a-"
         static let otherPrefix = "account-b-"
@@ -27,7 +26,7 @@ struct ProtectedCacheDirectoryTests {
         _ name: String,
         in directory: ProtectedCacheDirectory,
         age: TimeInterval,
-        extension fileExtension: String = Constants.fileExtension
+        extension fileExtension: String = TestKind.json
     ) throws {
         let url = directory.url.appendingPathComponent(name).appendingPathExtension(fileExtension)
         try Data(count: Constants.entryBytes).write(to: url)
@@ -49,7 +48,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
 
         let values = try directory.url.resourceValues(forKeys: [.isDirectoryKey, .isExcludedFromBackupKey])
@@ -64,7 +63,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         try write("new", in: directory, age: 20)
         try write("old", in: directory, age: 10)
@@ -81,7 +80,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         for (age, name) in ["a", "b", "c"].enumerated() {
             try write(name, in: directory, age: TimeInterval(age))
@@ -99,7 +98,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         for (age, name) in ["a", "b", "c"].enumerated() {
             try write(name, in: directory, age: TimeInterval(age))
@@ -113,7 +112,7 @@ struct ProtectedCacheDirectoryTests {
     /// Writes `name.json` through the store's own `write` under an entry cap of two, then dates it
     /// `age` seconds after `MockDate.date`; `nil` leaves it dated now, newer than every dated entry.
     private func put(_ name: String, in directory: ProtectedCacheDirectory, age: TimeInterval?) throws {
-        let url = directory.url.appendingPathComponent(name).appendingPathExtension(Constants.fileExtension)
+        let url = directory.url.appendingPathComponent(name).appendingPathExtension(TestKind.json)
         try directory.write(
             Data(count: Constants.entryBytes),
             to: url,
@@ -135,7 +134,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         try put("a", in: directory, age: 0)
         try put("b", in: directory, age: 1)
@@ -155,12 +154,12 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         try put("a", in: directory, age: 0)
         try put("b", in: directory, age: 1)
         try FileManager.default.removeItem(
-            at: directory.url.appendingPathComponent("a").appendingPathExtension(Constants.fileExtension)
+            at: directory.url.appendingPathComponent("a").appendingPathExtension(TestKind.json)
         )
 
         try put("c", in: directory, age: nil)
@@ -175,7 +174,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         try write(Constants.accountPrefix + "1", in: directory, age: 0)
         try write(Constants.otherPrefix + "1", in: directory, age: 1)
@@ -192,7 +191,7 @@ struct ProtectedCacheDirectoryTests {
         let directory = try #require(ProtectedCacheDirectory(
             name: Constants.name,
             base: root,
-            fileExtension: Constants.fileExtension
+            fileExtension: TestKind.json
         ))
         try write("a", in: directory, age: 0)
         try write(TestValue.other, in: directory, age: 0, extension: Constants.otherExtension)

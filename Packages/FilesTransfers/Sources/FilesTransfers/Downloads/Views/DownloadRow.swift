@@ -11,6 +11,7 @@ import SwiftUI
 public struct DownloadListRow: View {
     let download: LocalDownload
     let zoom: PreviewZoomContext
+    let isSortedByDate: Bool
     let isFirst: Bool
     let isLast: Bool
     let isSelecting: Bool
@@ -23,6 +24,7 @@ public struct DownloadListRow: View {
     public init(
         download: LocalDownload,
         zoom: PreviewZoomContext,
+        isSortedByDate: Bool = false,
         isFirst: Bool,
         isLast: Bool,
         isSelecting: Bool,
@@ -34,6 +36,7 @@ public struct DownloadListRow: View {
     ) {
         self.download = download
         self.zoom = zoom
+        self.isSortedByDate = isSortedByDate
         self.isFirst = isFirst
         self.isLast = isLast
         self.isSelecting = isSelecting
@@ -42,6 +45,13 @@ public struct DownloadListRow: View {
         self.onPreview = onPreview
         self.onDelete = onDelete
         self.onRename = onRename
+    }
+
+    private var subtitle: String {
+        let size = FileSizeFormat.string(download.size)
+        guard isSortedByDate else { return size }
+        let added = download.modifiedDate.formatted(date: .abbreviated, time: .omitted)
+        return size + InspectorMetrics.separator + L10n.Offline.added(added)
     }
 
     public var body: some View {
@@ -56,7 +66,7 @@ public struct DownloadListRow: View {
             FileRowView(
                 name: download.fileName,
                 isDirectory: false,
-                subtitle: FileSizeFormat.string(download.size),
+                subtitle: subtitle,
                 kind: (download.fileName as NSString).pathExtension,
                 matchedSource: zoom.source(for: download.id),
                 shouldWrapText: true
@@ -68,10 +78,10 @@ public struct DownloadListRow: View {
                 // alert is answered. On Cancel the row is already gone, and the next data
                 // update crashes the collection view with a section count mismatch.
                 Button(action: onDelete) {
-                    IconKit.delete
+                    OfflineBulkAction.remove.icon
                 }
                 .tint(.negative)
-                .accessibilityLabel(L10n.Common.delete)
+                .accessibilityLabel(L10n.Downloads.removeNamed(download.fileName))
                 Button(action: onRename) {
                     IconKit.rename
                 }
@@ -83,7 +93,7 @@ public struct DownloadListRow: View {
                     IconKit.share
                 }
                 .tint(.accent)
-                .accessibilityLabel(L10n.Common.share)
+                .accessibilityLabel(L10n.Downloads.shareNamed(download.fileName))
             }
         } contextMenu: {
             if !isSelecting {

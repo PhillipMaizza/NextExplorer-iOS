@@ -155,6 +155,9 @@ public struct TextFilePreviewView: View {
                 guard wasSaving, !nowSaving, errorMessage == nil, saveFailureMessage == nil else { return }
                 mode = .reading
             }
+        #if os(iOS)
+            .interactiveDismissDisabled(hasUnsavedChanges)
+        #endif
     }
 
     private var chrome: some View {
@@ -269,7 +272,7 @@ public struct TextFilePreviewView: View {
                     DSNote(
                         L10n.TextPreview.saveFailedMessage,
                         kind: .error,
-                        title: L10n.TextPreview.saveFailedTitle,
+                        title: L10n.Common.saveFailedTitle,
                         actionTitle: L10n.Common.retry,
                         action: { onSave(currentText) }
                     )

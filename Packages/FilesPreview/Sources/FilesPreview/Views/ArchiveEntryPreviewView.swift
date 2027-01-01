@@ -57,6 +57,7 @@
             } else {
                 ArchiveTextEntryPreviewView(
                     item: item,
+                    fileURL: fileURL,
                     text: text,
                     loadText: loadText,
                     retryText: retryText,
@@ -82,6 +83,17 @@
         }
     }
 
+    private struct ArchiveEntryShare: ToolbarContent {
+        let fileURL: URL
+
+        var body: some ToolbarContent {
+            ToolbarItemGroup(placement: .bottomBar) {
+                SystemShareButton(source: .local(fileURL))
+                Spacer()
+            }
+        }
+    }
+
     private struct ArchiveImagePreviewView: View {
         let fileName: String
         let fileURL: URL
@@ -104,9 +116,11 @@
                             controls = controls.toggled
                         }
                     }
+                    .background(Color.black)
                     .navigationTitle(fileName)
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationBarBackgroundHidden()
+                    .toolbar { ArchiveEntryShare(fileURL: fileURL) }
                     .toolbar {
                         ToolbarItem(placement: .topBarLeading) {
                             Button { onDismiss() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
@@ -114,8 +128,10 @@
                         }
                     }
                     .hidesNavigationBar(controls.isHidden)
+                    .hidesBottomBar(controls.isHidden)
                     .statusBarHidden(controls.isHidden)
             }
+            .preferredColorScheme(.dark)
         }
 
         @ViewBuilder
@@ -128,14 +144,7 @@
                     case let .success(image):
                         ZoomableScrollView { image.resizable().scaledToFit() }
                     case .failure:
-                        VStack(spacing: Constants.statusSpacing) {
-                            IconKit.error
-                                .resizable()
-                                .scaledToFit()
-                                .foregroundStyle(Color.negative)
-                                .frame(width: .iconMedium, height: .iconMedium)
-                            Text(L10n.Gallery.loadFailed).type(.body1(.regular), style: .secondary)
-                        }
+                        PreviewErrorView(message: L10n.Gallery.loadFailed)
                     default:
                         DSSpinner()
                     }
@@ -149,13 +158,13 @@
     /// no edit toggle at all.
     private struct ArchiveTextEntryPreviewView: View {
         let item: FileItem
+        let fileURL: URL
         let text: ArchiveEntryText
         let loadText: (Bool) async -> Void
         let retryText: (Bool) -> Void
         let resolveAsset: @MainActor (String) async -> URL?
         let onDismiss: () -> Void
 
-        @Environment(\.screen) private var screen
         @AppStorage(AppStorageKeys.renderHTMLPages) private var shouldRenderHTMLPages = false
         @AppStorage(AppStorageKeys.renderMarkdownPages) private var shouldRenderMarkdownPages = false
 
@@ -170,6 +179,7 @@
                     .navigationTitle(item.name)
                     .navigationBarTitleDisplayMode(.inline)
                     .navigationBarBackgroundHidden()
+                    .toolbar { ArchiveEntryShare(fileURL: fileURL) }
                     .toolbar {
                         ToolbarItem(placement: .topBarLeading) {
                             Button { onDismiss() } label: { IconKit.close.foregroundStyle(Color.primaryDS) }
@@ -187,19 +197,6 @@
         @ViewBuilder
         private var body_: some View {
             switch text {
-            case .failed where screen == .phone:
-                GuideCard {
-                    VStack(alignment: .leading, spacing: .space16) {
-                        EmptyGuideTile(icon: IconKit.error, tone: .negative)
-                        Text(L10n.Archive.openFailed).type(.headline3, style: .primaryOnSurface)
-                        Text(item.name).type(.body2(.regular), style: .secondary)
-                        HStack(spacing: .space8) {
-                            GuideButton(L10n.Common.retry) { retryText(isMarkdown) }
-                            GuideButton(L10n.Common.close, role: .tertiary, action: onDismiss)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                }
             case .failed:
                 EmptyStateView(icon: IconKit.error, message: L10n.Archive.openFailed) {
                     retryText(isMarkdown)

@@ -27,6 +27,7 @@ struct AccessRuleSheet: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .environment(\.hasOuterFieldLabel, true)
+                    .leftToRightText()
                     .onSubmit { store.send(.saveButtonTapped) }
                 }
                 if let message = store.errorMessage {
@@ -59,17 +60,15 @@ struct AccessRuleSheet: View {
                     .buttonStyle(.ds(.primary, width: .full, isLoading: store.isSaving))
                     .disabled(!store.isSaveEnabled)
                     if !store.isNew {
-                        Button(L10n.AccessRules.removeRule) { store.send(.removeButtonTapped) }
-                            .buttonStyle(.ds(.destructiveText, width: .full))
+                        Button(L10n.AccessRules.removeRule, role: .destructive) { store.send(.removeButtonTapped) }
+                            .buttonStyle(.ds(.secondary, width: .full))
                             .disabled(store.isSaving)
                     }
-                    Button(L10n.Common.cancel, action: onClose)
-                        .buttonStyle(.ds(.ghost, width: .full))
-                        .disabled(store.isSaving)
                 }
             }
         }
         .interactiveDismissDisabled(store.isSaving)
+        .dsDiscardGuard(isDirty: store.isDirty)
         .dsAlert(isPresented: .shown(store.phase == .confirmingRemoval)) {
             DSAlertSheet(
                 icon: .delete,

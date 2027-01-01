@@ -16,6 +16,7 @@ public enum TestHost {
     public static let nextExplorerURLString = "https://\(nextExplorer)"
     /// A short host used where only the shape of the address matters.
     public static let shortHost = "a.com"
+    public static let nasLocal = "nas.local"
     /// A server address no test signs in to, for cross server checks.
     public static let otherServerURLString = "https://\(SampleServer.otherHost)"
 
@@ -29,6 +30,10 @@ public enum TestHost {
         components.host = host
         return components.url ?? URL(fileURLWithPath: "/")
     }
+
+    public static let localNetworkURL = "http://192.168.1.50:3000"
+    public static let office = "https://office.example.com/"
+    public static let googleSheet = "https://docs.google.com/spreadsheets/d/ABC/edit"
 }
 
 public enum TestHTTP {
@@ -50,8 +55,14 @@ public enum TestCacheKey {
 public enum TestFailure {
     /// The message a simulated transport failure carries.
     public static let offline = "offline"
+    public static let down = "down"
     public static let serverDown = "Server is down."
     public static let badResponse = "unexpected body"
+    public static let capitalBoom = "Boom"
+    public static let excluded = "Excluded."
+    public static let lostConnection = "Lost connection"
+    public static let nope = "Nope"
+    public static let nopeSentence = "Nope."
 }
 
 public enum TestMIME {
@@ -61,4 +72,8 @@ public enum TestMIME {
 
 public enum TestActivity {
     public static let fileDelete = "file.delete"
+}
+
+public extension TestValue {
+    static let briefcaseIcon = "solid:BriefcaseIcon"
 }

@@ -25,7 +25,7 @@ struct TextDecodingTests {
 
     @Test(
         "markless UTF-16 decodes in both byte orders instead of becoming NUL separated text",
-        arguments: [Constants.greeting, Constants.chinese, Constants.russian],
+        arguments: [TestValue.helloWorld, Constants.chinese, Constants.russian],
         [String.Encoding.utf16LittleEndian, .utf16BigEndian]
     )
     func marklessUTF16Decodes(text: String, encoding: String.Encoding) throws {
@@ -113,7 +113,6 @@ struct TextDecodingTests {
 }
 
 private enum Constants {
-    static let greeting = TestValue.helloWorld
     static let accentedText = "héllo"
     static let chinese = "你好世界，这是一个没有字节顺序标记的测试文件"
     static let russian = "Привет, мир! Это тестовый файл без метки порядка байтов."

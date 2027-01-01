@@ -70,7 +70,7 @@ struct SettingsPresentationTests: SettingsFeatureTestSupport {
         let store = makeStore(state: makeState(user: User(
             id: "admin-1",
             username: TestUser.boss,
-            email: "boss@example.com",
+            email: TestUser.bossEmail,
             roles: [TestRole.admin]
         )))
 

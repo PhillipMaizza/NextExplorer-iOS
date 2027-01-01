@@ -6,7 +6,6 @@ import Localization
 import SwiftUI
 
 private enum Constants {
-    static let identifierPrompt = "user@domain.com"
     static let maskedPasswordPlaceholder = "••••••••"
     static let topPadding: CGFloat = .space32
     #if os(macOS)
@@ -38,7 +37,6 @@ struct LoginCredentialsPage: View {
 
     @FocusState private var focusedField: LoginFormFeature.FocusField?
     @Environment(\.screen) private var screen
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         LoginPageScroll(isEmbedded: locked != nil || dialogCancel != nil, horizontalSizeClass: horizontalSizeClass) {
@@ -89,7 +87,10 @@ struct LoginCredentialsPage: View {
             if isSSOOnly, store.authStatus?.isOIDCEnabled == true {
                 DSNote(L10n.Login.ssoOnlyNote, kind: .info)
             }
-            if isLocalEnabled, dialogCancel == nil {
+            if store.alreadyAdded != nil {
+                Button(L10n.Settings.switchAccount) { store.send(.switchAccountButtonTapped) }
+                    .buttonStyle(.ds(.primary, width: .full))
+            } else if isLocalEnabled, dialogCancel == nil {
                 continueButton
             }
             if store.authStatus?.isOIDCEnabled == true {
@@ -103,6 +104,7 @@ struct LoginCredentialsPage: View {
                         buttonRect: $ssoButtonRect,
                         action: { submit(.singleSignOn) }
                     )
+                    .disabled(store.submitPhase != .idle)
                     if store.certificate.inUse != nil {
                         Text(L10n.Login.ssoClientCertificateNote)
                             .type(.body3(.regular), style: .secondary)
@@ -115,7 +117,7 @@ struct LoginCredentialsPage: View {
                     Spacer(minLength: .zero)
                     if store.isSignInLogOffered {
                         LoginDiagnosticsButton(isRow: true) { store.send(.diagnosticsButtonTapped) }
-                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                            .transition(.dsSlide(from: .bottom))
                     }
                 }
             #endif
@@ -164,14 +166,6 @@ struct LoginCredentialsPage: View {
         #if os(iOS)
             if screen.usesPadDesign {
                 serverHeading
-            } else if presentation.isLock {
-                HStack {
-                    Text(L10n.Login.welcomeBack)
-                        .type(.headline2)
-                        .accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: .zero)
-                    DSCloseButton { dismiss() }
-                }
             }
         #else
             serverHeading
@@ -200,8 +194,13 @@ struct LoginCredentialsPage: View {
     @ViewBuilder
     private var errorNote: some View {
         if let errorMessage = displayedErrorMessage, !errorMessage.isEmpty {
-            DSNote(errorMessage, kind: .error)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+            DSNote(
+                store.invalidFieldsScope == .identifierAndPassword
+                    ? errorMessage + " " + L10n.Login.forgotPasswordHint
+                    : errorMessage,
+                kind: .error
+            )
+            .transition(.dsSlide(from: .top))
         }
     }
 
@@ -220,14 +219,7 @@ struct LoginCredentialsPage: View {
             isInvalid: isIdentifierFieldInvalid,
             isFocused: focusedField == .identifier
         ) {
-            // Native `prompt:` rather than a ZStack placeholder overlay: a sibling view stacked
-            // on the field is a documented AutoFill target resolution hazard.
-            TextField(
-                text: $store.identifier,
-                // `verbatim` so the email shaped placeholder isn't markdown/link inferred (iOS 18
-                // renders an inferred email as a blue link, ignoring the prompt's own color).
-                prompt: Text(verbatim: Constants.identifierPrompt).foregroundStyle(Color.tertiaryText)
-            ) {
+            TextField(text: $store.identifier) {
                 EmptyView()
             }
             .textFieldStyle(.plain)
@@ -310,7 +302,7 @@ struct LoginCredentialsPage: View {
                         submit(.signIn)
                     }
 
-                if focusedField == .password {
+                if focusedField == .password || store.passwordReveal.isRevealed {
                     Button {
                         store.send(.togglePasswordVisibility)
                     } label: {
@@ -351,7 +343,7 @@ struct LoginCredentialsPage: View {
 extension LoginCredentialsPage {
     private var continueButton: some View {
         let phase = store.currentPage == .secondFactor ? .codeRequired : store.submitPhase
-        let isCollapsed = phase != .idle
+        let isCollapsed = phase == .success || phase == .codeRequired
         return DSAnimatedButton(
             phase: phase,
             isCollapsed: isCollapsed,

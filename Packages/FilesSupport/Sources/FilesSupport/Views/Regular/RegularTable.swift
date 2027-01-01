@@ -198,7 +198,7 @@ public enum RegularTableMetrics {
                                 isSelected: selectedIDs.contains(item.id),
                                 size: Metrics.selectionIndicator
                             )
-                            .transition(.move(edge: .leading).combined(with: .opacity))
+                            .transition(.dsSlide(from: .leading))
                         }
                         layout {
                             ForEach(columns) { column in

@@ -100,24 +100,25 @@ struct SessionScratchStoreTests {
         #expect(!fileManager.fileExists(atPath: html.path))
     }
 
-    @Test("Dropped file copies are purged on every kind of session boundary")
-    func purgeRemovesDroppedFileCopies() throws {
+    @Test("Dropped file copies are purged on every kind of session boundary", arguments: [
+        SessionScratchStore.Scope.everything,
+        .keepingActiveTransfers,
+    ])
+    func purgeRemovesDroppedFileCopies(scope: SessionScratchStore.Scope) throws {
         let fileManager = FileManager.default
-        for scope in [SessionScratchStore.Scope.everything, .keepingActiveTransfers] {
-            let root = fileManager.temporaryDirectory.appendingPathComponent(
-                "scratch-drop-\(TestID.name())",
-                isDirectory: true
-            )
-            defer { try? fileManager.removeItem(at: root) }
-            let dropped = root.appendingPathComponent(SessionScratchLocation.droppedFiles)
-                .appendingPathComponent(TestID.name())
-            try fileManager.createDirectory(at: dropped, withIntermediateDirectories: true)
-            try Data(Constants.scratchContent.utf8).write(to: dropped.appendingPathComponent(TestFile.aText))
+        let root = fileManager.temporaryDirectory.appendingPathComponent(
+            "scratch-drop-\(TestID.name())",
+            isDirectory: true
+        )
+        defer { try? fileManager.removeItem(at: root) }
+        let dropped = root.appendingPathComponent(SessionScratchLocation.droppedFiles)
+            .appendingPathComponent(TestID.name())
+        try fileManager.createDirectory(at: dropped, withIntermediateDirectories: true)
+        try Data(Constants.scratchContent.utf8).write(to: dropped.appendingPathComponent(TestFile.aText))
 
-            SessionScratchStore.live(temporaryDirectory: root).purge(scope)
+        SessionScratchStore.live(temporaryDirectory: root).purge(scope)
 
-            #expect(!fileManager.fileExists(atPath: dropped.deletingLastPathComponent().path))
-        }
+        #expect(!fileManager.fileExists(atPath: dropped.deletingLastPathComponent().path))
     }
 }
 

@@ -14,12 +14,12 @@ struct EmptyStateHeadlineTests {
         arguments: [
             SplitCase(
                 message: "Can't reach the server. Check your connection and try again.",
-                headline: "Can't reach the server.",
+                headline: "Can't reach the server",
                 detail: "Check your connection and try again."
             ),
-            SplitCase(message: "Couldn't open this archive.", headline: "Couldn't open this archive.", detail: nil),
-            SplitCase(message: "One. Two. Three.", headline: "One.", detail: "Two. Three."),
-            SplitCase(message: "No trailing space.", headline: "No trailing space.", detail: nil),
+            SplitCase(message: "Couldn't open this archive.", headline: "Couldn't open this archive", detail: nil),
+            SplitCase(message: "One. Two. Three.", headline: "One", detail: "Two. Three."),
+            SplitCase(message: "No trailing space.", headline: "No trailing space", detail: nil),
             SplitCase(message: "", headline: "", detail: nil),
         ]
     )

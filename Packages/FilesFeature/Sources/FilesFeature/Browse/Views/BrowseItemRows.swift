@@ -39,6 +39,7 @@ struct BrowseGridCells<Menu: View>: View {
                 }
             } label: {
                 cell(for: item)
+                    .cutTile(store.clipboard?.cutItemPaths.contains(item.id) == true)
                     .dsGridTile(
                         isSelecting: store.isSelecting,
                         isSelected: store.selectedItemIDs.contains(item.id)
@@ -82,7 +83,7 @@ struct BrowseGridCells<Menu: View>: View {
             folderSize: store.folderSizes[item.id],
             matchedSource: source.matched(item.id),
             isOpening: source.isOpening(item.id, in: store),
-            isAvailableOffline: store.offlineItemIDs.contains(item.id),
+            isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
             isLaunchFolder: store.launchFolder == item.id
         )
     }
@@ -110,6 +111,7 @@ struct BrowseFolderRows<Menu: View>: View {
                     }
                 } label: {
                     cell(for: item)
+                        .cutRow(store.clipboard?.cutItemPaths.contains(item.id) == true)
                         .dsListSelection(
                             isSelecting: store.isSelecting,
                             isSelected: store.selectedItemIDs.contains(item.id)
@@ -156,7 +158,7 @@ struct BrowseFolderRows<Menu: View>: View {
             shouldShowThumbnails: store.preferences.shouldShowThumbnails,
             matchedSource: source.matched(item.id),
             isOpening: source.isOpening(item.id, in: store),
-            isAvailableOffline: store.offlineItemIDs.contains(item.id),
+            isAvailableOffline: !store.shouldShowDeviceContent && store.offlineItemIDs.contains(item.id),
             isLaunchFolder: store.launchFolder == item.id,
             folderSize: store.folderSizes[item.id]
         )

@@ -21,7 +21,7 @@ extension FilesClientLiveTests {
                 headers: [HTTPHeaderField.contentType: TestMIME.ndjson]
             )
             let archive = FileItem(
-                name: "photos.zip",
+                name: TestFile.photosArchive,
                 path: TestFolder.files,
                 dateModified: MockDate.date,
                 size: 10,

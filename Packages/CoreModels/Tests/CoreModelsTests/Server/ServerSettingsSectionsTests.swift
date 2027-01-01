@@ -21,7 +21,7 @@ struct ServerSettingsSectionsTests {
             isChunkedAutoFallback: false,
             chunkSizeBytes: 16 * 1024 * 1024
         ))
-        #expect(settings.ffmpeg == FFmpegSettings(ffmpegPath: Constants.ffmpegPath, ffprobePath: ""))
+        #expect(settings.ffmpeg == FFmpegSettings(ffmpegPath: TestPath.ffmpeg, ffprobePath: ""))
         #expect(settings.searchIndex == SearchIndexSettings(
             isEnabled: true,
             excluded: ExcludedPaths(paths: ["Backups"], environmentPaths: ["tmp"])
@@ -81,7 +81,7 @@ struct ServerSettingsSectionsTests {
 
     @Test(arguments: [
         ("", "", true),
-        (Constants.ffmpegPath, "", true),
+        (TestPath.ffmpeg, "", true),
         ("", TestPath.ffprobe, true),
         ("/a", "/b", true),
         ("ffmpeg", "", false),
@@ -222,5 +222,4 @@ struct ServerSettingsSectionsTests {
 
 private enum Constants {
     static let alphaPath = "alpha"
-    static let ffmpegPath = TestPath.ffmpeg
 }

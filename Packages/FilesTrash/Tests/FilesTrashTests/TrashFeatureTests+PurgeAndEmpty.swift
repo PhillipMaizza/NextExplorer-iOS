@@ -23,7 +23,7 @@ extension TrashFeatureTests {
         }
 
         await store.send(.deletePermanentlyButtonTapped([report, notes])) {
-            $0.confirmation = .purge(ids: ["t1", "t3"], forget: false)
+            $0.confirmation = .purge([report, notes])
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
@@ -32,7 +32,7 @@ extension TrashFeatureTests {
             $0.confirmation = nil
             $0.notice = TrashNotice(
                 title: L10n.Trash.deletedPermanently(1),
-                reason: L10n.Trash.notDeleted(1) + "\n" + L10n.Trash.failureBusy,
+                reason: L10n.Trash.notDeletedNamed(SampleName.notesText) + "\n" + L10n.Trash.failureBusy,
                 kind: .partial,
                 sequence: 1
             )
@@ -51,7 +51,7 @@ extension TrashFeatureTests {
         }
 
         await store.send(.forgetButtonTapped(gone)) {
-            $0.confirmation = .purge(ids: ["t4"], forget: true)
+            $0.confirmation = .forget(gone)
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationConfirmed) { $0.confirmPhase = .running }
@@ -71,7 +71,7 @@ extension TrashFeatureTests {
         }
 
         await store.send(.emptyTrashButtonTapped) {
-            $0.confirmation = .empty
+            $0.confirmation = .empty([report, notes])
             $0.confirmPhase = .confirming
         }
         await store.send(.emptyTrashButtonTapped)
@@ -94,7 +94,7 @@ extension TrashFeatureTests {
         let store = store(loadedState([report]))
 
         await store.send(.deletePermanentlyButtonTapped([report])) {
-            $0.confirmation = .purge(ids: ["t1"], forget: false)
+            $0.confirmation = .purge([report])
             $0.confirmPhase = .confirming
         }
         await store.send(.confirmationDismissed) {

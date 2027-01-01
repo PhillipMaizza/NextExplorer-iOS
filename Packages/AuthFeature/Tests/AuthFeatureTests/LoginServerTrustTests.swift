@@ -13,7 +13,7 @@ import TestUtils
 struct LoginServerTrustTests: LoginClientCertificateSupport {
     private var certificate: PresentedCertificate {
         PresentedCertificate(
-            subject: "nas.local",
+            subject: TestHost.nasLocal,
             certificateData: Data("certificate".utf8),
             publicKey: Data("key".utf8),
             origin: origin

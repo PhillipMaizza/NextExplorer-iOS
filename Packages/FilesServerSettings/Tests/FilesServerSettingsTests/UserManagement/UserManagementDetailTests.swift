@@ -36,14 +36,14 @@ struct UserManagementDetailTests: UserManagementTestSupport {
         let user = makeUser(id: "2")
         var state = loadedState([user], detail: "2")
         state.detail?.tab = .security
-        state.detail?.errorMessage = TestValue.outdated
+        state.detail?.failure = .init(operation: .savingProfile, message: TestValue.outdated)
         state.detail?.editDisplayName = TestValue.renamed
         let store = makeStore(state)
 
         await store.send(.userButtonTapped("2"))
         await store.receive(\.detail.presented.reopened) {
             $0.detail?.tab = .profile
-            $0.detail?.errorMessage = nil
+            $0.detail?.failure = nil
             $0.detail?.editDisplayName = TestUser.user2Name
         }
     }
@@ -104,7 +104,7 @@ struct UserManagementDetailTests: UserManagementTestSupport {
             $0.detail?.volumes.phase = .failed(L10n.Error.server(500))
         }
         await store.receive(\.detail.presented.volumes.delegate.failed) {
-            $0.detail?.errorMessage = L10n.Error.server(500)
+            $0.detail?.failure = .init(operation: .removingVolume, message: L10n.Error.server(500))
         }
     }
 

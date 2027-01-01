@@ -43,6 +43,7 @@ struct SearchFilterChips: View {
             // Runs to the screen edges, starting in line with the header's text.
             .contentMargins(.horizontal, Constants.edgeInset, for: .scrollContent)
             .scrollStartOnResize()
+            .scrollClipDisabled()
             .onChange(of: selectedCategories) { previous, current in
                 guard let added = current.subtracting(previous).first else { return }
                 withAnimation(DSMotion.pop) { proxy.scrollTo(added) }
@@ -74,6 +75,7 @@ struct SearchFilterChips: View {
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)
+        .dsMinimumHitTarget()
         .hapticFeedback(.selection, trigger: isSelected)
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityIdentifier(AccessibilityIdentifiers.Browse.filterChip)

@@ -10,7 +10,7 @@ import TestUtils
 @Suite(.isolatedDependencies)
 @MainActor
 struct MainTabUserChangeTests: MainTabTestSupport {
-    private let boss = User(id: "admin-1", username: TestUser.boss, email: "boss@example.com", roles: [UserRole.admin])
+    private let boss = User(id: "admin-1", username: TestUser.boss, email: TestUser.bossEmail, roles: [UserRole.admin])
 
     @Test("A promoted user reaches Settings and its admin pages, and the admin flag every list reads")
     func promotedUserReachesTheChildren() async {

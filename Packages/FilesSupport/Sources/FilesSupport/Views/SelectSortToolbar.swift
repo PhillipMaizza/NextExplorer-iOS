@@ -62,11 +62,13 @@ public struct MoreMenuItems: OptionSet, Sendable {
     ) -> some ToolbarContent {
         if state.isSelecting {
             ToolbarItem(placement: .topBarLeading) {
-                Button(action: actions.toggleSelectAll) {
-                    IconKit.selectAll
-                }
+                Button(
+                    state.isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll,
+                    action: actions.toggleSelectAll
+                )
+                .fixedSize()
+                .padding(.horizontal, .space8)
                 .buttonStyle(DSPressableButtonStyle())
-                .accessibilityLabelWithTooltip(state.isAllSelected ? L10n.Select.deselectAll : L10n.Select.selectAll)
             }
             ToolbarItem(placement: .primaryAction) {
                 SelectModeCancelButton(action: actions.toggleSelectMode)
@@ -91,7 +93,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
     @ToolbarContentBuilder
     private func leadingTools(_ state: SelectSortState, actions: SelectSortActions) -> some ToolbarContent {
         if let trash = actions.trash {
-            ToolbarItem(placement: .topBarLeading) {
+            ToolbarItem(placement: .topBarTrailing) {
                 Button(action: trash) {
                     IconKit.delete.foregroundStyle(Color.primaryDS)
                 }
@@ -100,7 +102,7 @@ public struct MoreMenuItems: OptionSet, Sendable {
                 .accessibilityIdentifier(AccessibilityIdentifiers.Browse.trashButton)
             }
             if #available(iOS 26.0, *) {
-                ToolbarSpacer(.fixed, placement: .topBarLeading)
+                ToolbarSpacer(.fixed, placement: .topBarTrailing)
             }
         }
         if state.isGridView, state.menuItems.contains(.viewMode) {

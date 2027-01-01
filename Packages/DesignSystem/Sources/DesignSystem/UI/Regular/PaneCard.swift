@@ -3,11 +3,12 @@ import SwiftUI
 
 public extension View {
     func cardShadow(color: Color = .regularCardShadow) -> some View {
-        shadow(color: color, radius: 1.5, y: 1)
+        shadow(color: color, radius: Metrics.cardShadowRadius, y: 1)
     }
 }
 
 private enum Metrics {
+    static let cardShadowRadius: CGFloat = 1.5
     static let crumbGlyph: CGFloat = .space8
     #if os(macOS)
         static var titleType: Typography.TextType {

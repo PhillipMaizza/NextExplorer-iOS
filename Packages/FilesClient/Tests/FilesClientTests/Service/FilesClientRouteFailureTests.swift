@@ -46,7 +46,7 @@ extension FilesClientLiveTests {
                         serverURL,
                         TestPath.docsNotes,
                         "v1",
-                        "Docs/other.txt"
+                        TestPath.docsOther
                     )
                 case .userVolumes: _ = try await client.userVolumes(serverURL, Self.userID)
                 case .addUserVolume: _ = try await client.addUserVolume(

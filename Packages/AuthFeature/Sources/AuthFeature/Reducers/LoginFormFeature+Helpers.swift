@@ -114,7 +114,8 @@ extension LoginFormFeature {
     static func strippingSchemePrefix(_ host: String) -> String {
         let trimmed = host.trimmingCharacters(in: .whitespaces)
         for prefix in Self.schemePrefixes where trimmed.lowercased().hasPrefix(prefix) {
-            return String(trimmed.dropFirst(prefix.count))
+            let address = trimmed.dropFirst(prefix.count)
+            return String(address.hasSuffix("/") ? address.dropLast() : address)
         }
         return host
     }

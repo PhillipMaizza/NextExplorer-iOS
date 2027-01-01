@@ -3,6 +3,7 @@ import CoreModels
 import FilesClient
 import FilesPermissions
 import Foundation
+import Localization
 import SwiftUI
 
 extension BrowseFeature {
@@ -62,6 +63,7 @@ extension BrowseFeature {
 
         case .officeEditor(.presented(.delegate(.unavailableOffline))):
             state.officeEditor = nil
+            state.toast.raise(.warning(L10n.OfficeEditor.offlineCopy))
             return .send(.preview(.reloadRequested))
 
         case .preview(.delegate(.dismissRequested)):

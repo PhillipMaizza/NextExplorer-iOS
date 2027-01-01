@@ -48,7 +48,7 @@
                     name: job.fileName,
                     status: job.status.queueStatus(
                         progress: job.progress,
-                        timeLeft: timeLeft(job),
+                        detail: timeLeft(job),
                         destination: job.destination
                     ),
                     subtitle: size(job)

@@ -111,10 +111,10 @@ struct BrowseStackFeatureTests {
             $0.forwardStack = [trips]
             $0.path.pop(from: 1)
         }
-        await store.send(.folderJumped(path: "Music", title: "Music")) {
+        await store.send(.folderJumped(path: TestFolder.music, title: TestFolder.music)) {
             $0.forwardStack = []
             $0.path.removeAll()
-            $0.path[id: 2] = screen("Music", "Music")
+            $0.path[id: 2] = screen(TestFolder.music, TestFolder.music)
         }
     }
 

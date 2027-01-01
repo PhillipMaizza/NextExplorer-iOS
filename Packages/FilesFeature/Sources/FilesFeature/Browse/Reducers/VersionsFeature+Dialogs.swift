@@ -64,7 +64,10 @@ extension VersionsFeature {
 
         case let .deleteConfirmed(version):
             dismiss(.delete, &state)
-            return perform(&state) { client, serverURL, path, _ in
+            return perform(
+                &state,
+                failure: L10n.FileInfo.versionDeleteFailed(version.label ?? VersionFormat.date(version.modifiedAt))
+            ) { client, serverURL, path, _ in
                 try await client.deleteVersions(serverURL, path, [version.id], false)
             }
 
@@ -97,6 +100,11 @@ extension VersionsFeature {
         case let .textFailed(message, fileID):
             guard state.item?.id == fileID else { return .none }
             state.errorMessage = message
+            return .none
+
+        case .noticeDismissed:
+            state.errorMessage = nil
+            state.statusMessage = nil
             return .none
 
         case let .dialogDismissed(kind):
@@ -156,11 +164,50 @@ extension VersionsFeature {
             case .shareFinished:
                 let url = state.sharedDownload?.urls.first
                 state.sharedDownload = nil
-                return .run { _ in
-                    if let url {
-                        try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
-                    }
+                return removeTemporaryCopy(url)
+        #endif
+
+        default:
+            return reduceViewedVersion(&state, action)
+        }
+    }
+
+    func reduceViewedVersion(_ state: inout State, _ action: Action) -> Effect<Action> {
+        switch action {
+        #if os(iOS)
+            case let .versionTapped(version):
+                guard state.openingVersionID == nil, version.isAvailable != false,
+                      let destination = temporaryCopy(of: version, target: nil, in: state) else { return .none }
+                state.openingVersionID = version.id
+                return perform(&state, failure: L10n.Archive.openFailed) { client, serverURL, path, send in
+                    try await client.downloadVersion(serverURL, path, version.id, destination)
+                    await send(.versionOpened(ViewedVersion(version: version, url: destination)))
                 }
+
+            case let .versionOpened(viewed):
+                guard state.openingVersionID == viewed.id else { return removeTemporaryCopy(viewed.url) }
+                state.openingVersionID = nil
+                state.viewedVersion = viewed
+                return .none
+
+            case .viewedVersionClosed:
+                let url = state.viewedVersion?.url
+                state.viewedVersion = nil
+                return removeTemporaryCopy(url)
+
+            case .viewedVersionRestoreTapped:
+                guard let version = state.viewedVersion?.version else { return .none }
+                let clock = clock
+                return .concatenate(
+                    .send(.viewedVersionClosed),
+                    .run { send in
+                        try await clock.sleep(for: BrowseFeature.Constants.previewActionSettleDelay)
+                        await send(.restorePrompted(version))
+                    }
+                )
+
+            case let .restorePrompted(version):
+                return .send(.restoreButtonTapped(version))
         #endif
 
         default:
@@ -220,16 +267,25 @@ extension VersionsFeature {
     }
 
     #if os(iOS)
-        func download(_ state: inout State, _ version: FileVersion, of target: FileItem?) -> Effect<Action> {
-            guard let name = state.downloadName(of: version, target: target) else { return .none }
-            let destination = FileManager.default.temporaryDirectory
+        func temporaryCopy(of version: FileVersion, target: FileItem?, in state: State) -> URL? {
+            guard let name = state.downloadName(of: version, target: target) else { return nil }
+            let folder = FileManager.default.temporaryDirectory
                 .appendingPathComponent(uuid().uuidString, isDirectory: true)
-                .appendingPathComponent(name)
+            try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            return folder.appendingPathComponent(name)
+        }
+
+        func removeTemporaryCopy(_ url: URL?) -> Effect<Action> {
+            .run { _ in
+                if let url {
+                    try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
+                }
+            }
+        }
+
+        func download(_ state: inout State, _ version: FileVersion, of target: FileItem?) -> Effect<Action> {
+            guard let destination = temporaryCopy(of: version, target: target, in: state) else { return .none }
             return perform(&state, on: target) { client, serverURL, path, send in
-                try FileManager.default.createDirectory(
-                    at: destination.deletingLastPathComponent(),
-                    withIntermediateDirectories: true
-                )
                 try await client.downloadVersion(serverURL, path, version.id, destination)
                 await send(.downloadReady(destination))
             }

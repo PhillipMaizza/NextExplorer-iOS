@@ -12,11 +12,8 @@ extension FilesClientLiveTests {
         private enum Constants {
             static let volumeID = "v1"
             static let archiveVolumeID = "v2"
-            static let volumeLabel = TestFolder.projects
-            static let volumePath = TestPath.srvProjects
             static let serverRoot = "/srv"
             static let userID = "u1"
-            static let newEmail = TestUser.newEmail
             static let newPassword = "s3cret-pass"
             static let displayName = "Alice A"
         }
@@ -82,11 +79,11 @@ extension FilesClientLiveTests {
             try prepare(statusCode: 201, fixture: .adminUsersSingle)
 
             let user = try await makeClient().createUser(
-                serverURL, CreateUserRequest(email: Constants.newEmail, password: Constants.newPassword)
+                serverURL, CreateUserRequest(email: TestUser.newEmail, password: Constants.newPassword)
             )
 
             try expectRequest(.post, "/api/users")
-            try expectJSONBody(["email": Constants.newEmail, "password": Constants.newPassword, "roles": [String]()])
+            try expectJSONBody(["email": TestUser.newEmail, "password": Constants.newPassword, "roles": [String]()])
             #expect(user.id == Constants.userID)
             #expect(user.username == TestUser.alice)
         }
@@ -96,7 +93,7 @@ extension FilesClientLiveTests {
             try prepare(statusCode: 201, fixture: .adminUsersSingle)
 
             _ = try await makeClient().createUser(serverURL, CreateUserRequest(
-                email: Constants.newEmail,
+                email: TestUser.newEmail,
                 username: TestUser.bob,
                 password: Constants.newPassword,
                 displayName: Constants.displayName,
@@ -104,7 +101,7 @@ extension FilesClientLiveTests {
             ))
 
             try expectJSONBody([
-                "email": Constants.newEmail,
+                "email": TestUser.newEmail,
                 "username": TestUser.bob,
                 "password": Constants.newPassword,
                 "displayName": Constants.displayName,
@@ -118,7 +115,7 @@ extension FilesClientLiveTests {
 
             await #expect(throws: FilesClientError.serverMessage(statusCode: 409, message: TestFailure.emailInUse)) {
                 _ = try await makeClient().createUser(
-                    serverURL, CreateUserRequest(email: Constants.newEmail, password: Constants.newPassword)
+                    serverURL, CreateUserRequest(email: TestUser.newEmail, password: Constants.newPassword)
                 )
             }
         }
@@ -164,7 +161,7 @@ extension FilesClientLiveTests {
                 _ = try await makeClient().updateUser(
                     serverURL,
                     Constants.userID,
-                    UpdateUserRequest(email: Constants.newEmail)
+                    UpdateUserRequest(email: TestUser.newEmail)
                 )
             }
         }
@@ -261,8 +258,8 @@ extension FilesClientLiveTests {
 
             try expectRequest(.get, "/api/users/u1/volumes")
             #expect(volumes.map(\.id) == [Constants.volumeID, Constants.archiveVolumeID])
-            #expect(volumes.map(\.label) == [Constants.volumeLabel, TestFolder.archive])
-            #expect(volumes.map(\.path) == [Constants.volumePath, "/srv/archive"])
+            #expect(volumes.map(\.label) == [SampleName.projects, TestFolder.archive])
+            #expect(volumes.map(\.path) == [TestPath.srvProjects, "/srv/archive"])
             #expect(volumes.map(\.accessMode) == [.readwrite, .readonly])
             #expect(volumes[0].createdAt != nil)
             #expect(volumes[1].createdAt == nil)
@@ -274,14 +271,14 @@ extension FilesClientLiveTests {
 
             let volume = try await makeClient().addUserVolume(
                 serverURL, Constants.userID, AddUserVolumeRequest(
-                    label: Constants.volumeLabel,
-                    path: Constants.volumePath,
+                    label: SampleName.projects,
+                    path: TestPath.srvProjects,
                     accessMode: .readonly
                 )
             )
 
             try expectRequest(.post, "/api/users/u1/volumes")
-            try expectJSONBody(["label": Constants.volumeLabel, "path": Constants.volumePath, "accessMode": "readonly"])
+            try expectJSONBody(["label": SampleName.projects, "path": TestPath.srvProjects, "accessMode": "readonly"])
             #expect(volume.id == Constants.volumeID)
         }
 
@@ -368,7 +365,7 @@ extension FilesClientLiveTests {
             #expect(listing.current == Constants.serverRoot)
             #expect(listing.parent == "/")
             #expect(listing.directories == [
-                AdminDirectory(name: "projects", path: Constants.volumePath),
+                AdminDirectory(name: "projects", path: TestPath.srvProjects),
                 AdminDirectory(name: "archive", path: "/srv/archive"),
             ])
         }

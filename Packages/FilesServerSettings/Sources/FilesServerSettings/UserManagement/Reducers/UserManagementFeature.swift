@@ -56,6 +56,10 @@ public struct UserManagementFeature {
                 : nil
         }
 
+        var isDirty: Bool {
+            !email.isEmpty || !username.isEmpty || !password.isEmpty || isAdmin
+        }
+
         var request: CreateUserRequest {
             CreateUserRequest(
                 email: email.trimmed,

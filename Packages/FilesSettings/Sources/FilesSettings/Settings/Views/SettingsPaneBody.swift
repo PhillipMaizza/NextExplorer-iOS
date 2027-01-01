@@ -34,7 +34,10 @@ struct SettingsPaneBody: View {
                 Color.clear
             }
         case .serverInfo:
-            RegularServerInfoPane(availability: store.serverInfo.availability)
+            RegularServerInfoPane(
+                availability: store.serverInfo.availability,
+                certificate: store.scope(state: \.serverInfo.certificate, action: \.serverInfo.certificate)
+            )
         case .branding:
             if let detailStore = store.scope(state: \.admin.serverDetails, action: \.admin.serverDetails.presented) {
                 RegularServerSettingsPane(store: detailStore)

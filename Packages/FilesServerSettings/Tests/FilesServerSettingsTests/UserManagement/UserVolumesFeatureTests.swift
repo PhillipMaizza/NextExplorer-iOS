@@ -13,8 +13,14 @@ import TestUtils
 struct UserVolumesFeatureTests {
     typealias Store = TestStoreOf<UserVolumesFeature>
 
-    let projects = UserVolume(id: "v1", userId: "2", label: "Projects", path: "/srv/projects", accessMode: .readwrite)
-    let media = UserVolume(id: "v2", userId: "2", label: "Media", path: "/srv/media", accessMode: .readonly)
+    let projects = UserVolume(
+        id: "v1",
+        userId: "2",
+        label: SampleName.projects,
+        path: TestPath.srvProjects,
+        accessMode: .readwrite
+    )
+    let media = UserVolume(id: "v2", userId: "2", label: "Media", path: TestPath.srvMedia, accessMode: .readonly)
     let failure = FilesClientError.serverMessage(statusCode: 409, message: "Taken")
 
     func makeStore(
@@ -66,8 +72,8 @@ struct UserVolumesFeatureTests {
         await store.send(.addVolumeButtonTapped) {
             $0.sheet = .init(userID: "2", otherVolumes: [projects])
         }
-        await store.send(.volumePathSelected("/srv/media")) {
-            $0.sheet?.selectedPath = "/srv/media"
+        await store.send(.volumePathSelected(TestPath.srvMedia)) {
+            $0.sheet?.selectedPath = TestPath.srvMedia
             $0.sheet?.label = "media"
         }
         await store.send(.binding(.set(\.volumeLabel, "Media"))) { $0.sheet?.label = "Media" }
@@ -78,7 +84,11 @@ struct UserVolumesFeatureTests {
             $0.volumes = [projects, media]
         }
         await store.receive(\.delegate.toast)
-        #expect(requests.value == [AddUserVolumeRequest(label: "Media", path: "/srv/media", accessMode: .readonly)])
+        #expect(requests.value == [AddUserVolumeRequest(
+            label: "Media",
+            path: TestPath.srvMedia,
+            accessMode: .readonly
+        )])
     }
 
     @Test
@@ -98,7 +108,13 @@ struct UserVolumesFeatureTests {
     @Test
     func editingAVolumeSendsTheNewLabelAndMode() async {
         let calls = LockIsolated<[String]>([])
-        let renamed = UserVolume(id: "v1", userId: "2", label: "Work", path: "/srv/projects", accessMode: .readonly)
+        let renamed = UserVolume(
+            id: "v1",
+            userId: "2",
+            label: TestFolder.work,
+            path: TestPath.srvProjects,
+            accessMode: .readonly
+        )
         let store = makeStore(volumes: [projects]) { client in
             client.updateUserVolume = { _, _, id, label, mode in
                 calls.withValue { $0.append("\(id) \(label ?? "") \(mode.rawValue)") }
@@ -110,12 +126,12 @@ struct UserVolumesFeatureTests {
             $0.sheet = .init(
                 userID: "2",
                 editingVolumeID: "v1",
-                label: "Projects",
-                selectedPath: "/srv/projects",
+                label: SampleName.projects,
+                selectedPath: TestPath.srvProjects,
                 accessMode: .readwrite
             )
         }
-        await store.send(.binding(.set(\.volumeLabel, "Work"))) { $0.sheet?.label = "Work" }
+        await store.send(.binding(.set(\.volumeLabel, TestFolder.work))) { $0.sheet?.label = TestFolder.work }
         await store.send(.binding(.set(\.volumeAccessMode, .readonly))) { $0.sheet?.accessMode = .readonly }
         await store.send(.volumeSubmitButtonTapped) { $0.sheet?.phase = .loading }
         await store.receive(\.volumeResponse.success) {
@@ -233,8 +249,8 @@ struct UserVolumesFeatureTests {
             $0.sheet = .init(
                 userID: "2",
                 editingVolumeID: "v1",
-                label: "Projects",
-                selectedPath: "/srv/projects",
+                label: SampleName.projects,
+                selectedPath: TestPath.srvProjects,
                 accessMode: .readwrite
             )
         }

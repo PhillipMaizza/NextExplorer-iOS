@@ -5,11 +5,11 @@
 
     @Suite("Mac text scale")
     struct MacTextScaleTests {
-        @Test("the scale stays inside its range")
-        func scaleIsClamped() {
-            #expect(TextScale.clamped(0.5) == TextScale.range.lowerBound)
-            #expect(TextScale.clamped(3) == TextScale.range.upperBound)
-            #expect(TextScale.clamped(1.2) == 1.2)
+        @Test("the scale stays inside its range", arguments: [
+            (CGFloat(0.5), TextScale.range.lowerBound), (CGFloat(3), TextScale.range.upperBound), (CGFloat(1.2), 1.2),
+        ])
+        func scaleIsClamped(scale: CGFloat, expected: CGFloat) {
+            #expect(TextScale.clamped(scale) == expected)
         }
 
         @Test("large titles stop growing at the largest scaled size")
@@ -19,11 +19,11 @@
             #expect(Typography.TextType.headline1.regularPointSize(scale: 1.4) == TextScale.largestScaledPointSize)
         }
 
-        @Test("native controls step up in size as the text grows")
-        func nativeControlsFollowTheScale() {
-            #expect(TextScale.controlSize(1) == .regular)
-            #expect(TextScale.controlSize(1.2) == .large)
-            #expect(TextScale.controlSize(1.4) == .extraLarge)
+        @Test("native controls step up in size as the text grows", arguments: [
+            (CGFloat(1), ControlSize.regular), (CGFloat(1.2), .large), (CGFloat(1.4), .extraLarge),
+        ])
+        func nativeControlsFollowTheScale(scale: CGFloat, expected: ControlSize) {
+            #expect(TextScale.controlSize(scale) == expected)
         }
 
         @Test("control heights grow with the text and keep their order")

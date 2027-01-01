@@ -2,6 +2,7 @@ import ComposableArchitecture
 import FilesClient
 @testable import FilesFeature
 import FilesSettings
+import FilesSupport
 import Foundation
 import Localization
 import Testing
@@ -21,7 +22,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func aPreviewOpensFromARowAndClosesThroughItsBinding() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() }
 
         await store.send(.savedFile(.downloadPreviewButtonTapped(item))) { $0.savedFile.previewedDownload = item }
@@ -30,7 +31,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func renameAndDeleteFromThePreviewCloseItFirst() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         var initial = OfflineTabFeature.State()
         initial.savedFile.previewedDownload = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -56,7 +57,7 @@ struct OfflineTabPresentationTests {
 
     @Test
     func closingTheRenameSheetThroughItsBindingClearsTheItem() async {
-        let item = download("a.pdf")
+        let item = download(TestFile.aPDF)
         var initial = OfflineTabFeature.State()
         initial.savedFile.renameItem = item
         let store = TestStore(initialState: initial) { OfflineTabFeature() }
@@ -66,18 +67,17 @@ struct OfflineTabPresentationTests {
 
     @Test
     func theDeleteTitlesNameTheFileOrCountTheSelection() {
-        let first = download("a.pdf")
-        let second = download("b.pdf")
+        let first = download(TestFile.aPDF)
+        let second = download(TestFile.bPDF)
         var state = OfflineTabFeature.State()
         state.downloads = [first, second]
-        #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmTitle)
         state.savedFile.deleteConfirmationItem = first
-        #expect(state.deleteConfirmationTitle == L10n.Downloads.deleteConfirmOne("a.pdf"))
+        #expect(state.deleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.aPDF]))
 
         state.selectedDownloadIDs = [second.id]
-        #expect(state.bulkDeleteConfirmationTitle == L10n.Downloads.deleteConfirmOne("b.pdf"))
+        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.bPDF]))
         state.selectedDownloadIDs = [first.id, second.id]
-        #expect(state.bulkDeleteConfirmationTitle == L10n.Downloads.deleteConfirmMany(2))
+        #expect(state.bulkDeleteConfirmationTitle == OfflineRemovalRequest.title(names: [TestFile.aPDF, TestFile.bPDF]))
     }
 
     @Test
@@ -97,5 +97,36 @@ struct OfflineTabPresentationTests {
             $0.phase = .loaded
             $0.usages = [OfflinePinnedRootUsage(root: docs, sizeBytes: 0)]
         }
+    }
+
+    @Test
+    func sharingHandsTheKeptAndSavedFilesToTheShareSheet() async {
+        let kept = URL(fileURLWithPath: "\(TestPath.tmpDownloads)kept.pdf")
+        let saved = download(TestFile.aPDF)
+        var initial = OfflineTabFeature.State()
+        initial.downloads = [saved]
+        initial.isSelecting = true
+        initial.selectedDownloadIDs = [saved.id]
+        let store = TestStore(initialState: initial) { OfflineTabFeature() } withDependencies: {
+            $0.offlineFileStore = .inMemory(localURLs: [TestFile.aPhoto: kept])
+        }
+
+        await store.send(.shareButtonTapped(pinnedPaths: [TestFile.aPhoto], saved: [saved.url]))
+        await store.receive(.shareResolved([kept, saved.url])) {
+            $0.isSelecting = false
+            $0.selectedDownloadIDs = []
+            $0.keptShare = KeptFilesShare(urls: [kept, saved.url])
+        }
+        await store.send(.shareDismissed) { $0.keptShare = nil }
+    }
+
+    @Test
+    func sharingAFileThatIsNotKeptYetSaysSo() async {
+        let store = TestStore(initialState: OfflineTabFeature.State()) { OfflineTabFeature() } withDependencies: {
+            $0.offlineFileStore = .inMemory()
+        }
+
+        await store.send(.shareButtonTapped(pinnedPaths: [TestFile.aPhoto], saved: []))
+        await store.receive(.shareResolved([])) { $0.actionErrorMessage = L10n.Offline.shareNotKept }
     }
 }

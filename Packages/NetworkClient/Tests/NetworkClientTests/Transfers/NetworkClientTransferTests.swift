@@ -10,7 +10,7 @@ extension NetworkClientLiveTests {
 
     private func withBodyFile(_ body: (URL) async throws -> Void) async throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("upload-body-\(TestID.name())")
-        try Data(Constants.uploadBody.utf8).write(to: file)
+        try Data(TestValue.payload.utf8).write(to: file)
         defer { try? FileManager.default.removeItem(at: file) }
         try await body(file)
     }
@@ -62,7 +62,7 @@ struct NetworkClientNonHTTPTests {
         let client = NetworkClient.live(protocolClasses: [NonHTTPURLProtocol.self])
         let request = URLRequest(url: url)
         let body = FileManager.default.temporaryDirectory.appendingPathComponent("upload-body-\(TestID.name())")
-        try Data(Constants.uploadBody.utf8).write(to: body)
+        try Data(TestValue.payload.utf8).write(to: body)
         defer { try? FileManager.default.removeItem(at: body) }
 
         await #expect(throws: NetworkError.invalidResponse) { _ = try await client.send(request) }
@@ -112,7 +112,6 @@ struct NetworkClientCancellationTests {
 
 private enum Constants {
     static let uploadURLString = "\(TestHost.exampleURLString)/api/upload"
-    static let uploadBody = TestValue.payload
     static let uploadAnswer = "stored"
     static let badRequestBody = "400 Bad Request"
 }

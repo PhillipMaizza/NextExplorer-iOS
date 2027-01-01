@@ -44,6 +44,19 @@ or an oversized file grows, so older code is never blocked; it is fixed when tou
   child reducer call   a feature package line where a parent builds a child reducer and calls its method
                         (`FooFeature().load(...)`): send the child an input action and hear back through
                         delegates; files in Scripts/child-calls-baseline.json predate it, the list only shrinks
+  existing value        a new constant whose value a shared home already holds (TestUtils, SampleData
+                        and SampleName for tests, AppStorageKeys and HTTP names for the app), an opacity the
+                        design system names, or a new text that L10n.Common has: look before adding
+  test value            a file name, path, address or URL typed in a test that a shared constant holds, or
+                        that another test file types too
+  test shape            a loop over a fixed list around #expect, or tests that differ only in their values:
+                        use @Test(arguments:)
+  bare number           an opacity, scale, line limit over 2, size or duration typed in place: name it in
+                        Constants or Metrics
+  view work             a feature view that starts a Task or keeps a DataPhase in @State
+                        (these five live in Scripts/written_rules.py and skip the files and rules named in
+                        Scripts/written-rules-exempt.json, each with its reason)
+  simulator tests       staged iOS only package code that has not passed Scripts/verify.sh ios-tests as it is
   key material          a private key, App Store Connect key, GitHub token or signing file
   denylisted term       a term listed in .git/info/house-rules-denylist (local only, never committed);
                         a line "!prefix" there exempts paths starting with prefix
@@ -158,6 +171,10 @@ GENERATED_L10N = (
     "Packages/Localization/Sources/Localization/Resources/Localizable.xcstrings",
     "Packages/Localization/Sources/Localization/L10n.swift",
 )
+
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import written_rules  # noqa: E402
 
 
 def git(*args, check=True):
@@ -572,9 +589,41 @@ def check_change(diff_args, old_spec, new_spec, denylist):
     return findings, [path for path, (status, _) in statuses.items() if status != "D"]
 
 
+def is_feature_view(path, content):
+    return bool(FEATURE_SOURCES.match(path) and VIEW_DECL.search(content))
+
+
+def check_written(added, contents):
+    return written_rules.findings_for(added, contents, is_source, is_feature_view, first_preview_line, is_token_definition)
+
+
+def needed_for_written(path, changed):
+    homes = written_rules.SHARED_HOMES + written_rules.APP_HOMES + (TOKEN_DEFINITIONS,)
+    return path in changed or path.startswith(homes) or (path.startswith("Packages/") and is_test(path))
+
+
+def check_written_change(diff_args, changed, ref):
+    """The rules of written_rules.py over the added lines, read from the index (`ref` None) or a commit."""
+    added = parse_diff(git("diff", "-U0", "--no-color", "--find-renames", *diff_args))
+    wanted = [path for path in tracked(["Packages", "NextExplorer"], ref) if needed_for_written(path, changed)]
+    with tempfile.TemporaryDirectory() as temp:
+        into = pathlib.Path(temp)
+        materialize([path for path in wanted if path.endswith((".swift", ".tsv"))], ref, into)
+        contents = {path: (into / path).read_text(errors="replace") for path in wanted if (into / path).is_file()}
+    return check_written(added, contents)
+
+
+def check_staged_ios_tests(changed):
+    swift = [path for path in changed if path.endswith(".swift")]
+    if not swift:
+        return []
+    listing = [line.split(None, 3) for line in git("ls-files", "-s", "--", *swift).splitlines()]
+    return written_rules.check_ios_tests([(path, sha) for _, sha, _, path in listing], lambda path: blob(f":{path}"))
+
+
 def check_worktree(paths, denylist):
     """The working tree copies of `paths` against HEAD: what the editor hook runs after each save."""
-    findings = []
+    findings, added = [], {}
     for given in paths:
         file = pathlib.Path(given).resolve()
         if not file.is_file() or ROOT not in file.parents:
@@ -590,7 +639,11 @@ def check_worktree(paths, denylist):
         findings += check_size(path, old, new)
         if old is None:
             findings += check_new_file(path, new)
-    return findings
+        added[path] = lines
+    listing = git("ls-files", "-co", "--exclude-standard", "--", "Packages").splitlines()
+    wanted = {path for path in listing if path.endswith(".swift") and needed_for_written(path, added)} | set(added)
+    contents = {path: (ROOT / path).read_text(errors="replace") for path in wanted if (ROOT / path).is_file()}
+    return findings + check_written(added, contents)
 
 
 def main():
@@ -610,6 +663,8 @@ def main():
     elif args.staged:
         findings, changed = check_change(["--cached"], lambda p: f"HEAD:{p}", lambda p: f":{p}", denylist)
         findings += check_branch(git("branch", "--show-current").strip())
+        findings += check_written_change(["--cached"], changed, None)
+        findings += check_staged_ios_tests(changed)
         findings += check_localization(changed, None)
         findings += check_determinism(changed)
         findings += check_comments(changed, None)
@@ -623,6 +678,7 @@ def main():
             return 0
         findings, changed = check_change([f"{base}...HEAD"], lambda p: f"{base}:{p}", lambda p: f"HEAD:{p}", denylist)
         findings += check_localization(changed, "HEAD")
+        findings += check_written_change([f"{base}...HEAD"], changed, "HEAD")
         swift = git("ls-files", "*.swift").splitlines()
         sources = {path: blob(f"HEAD:{path}") or "" for path in swift}
         findings += check_all_flags(sources)

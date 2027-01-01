@@ -1,4 +1,5 @@
 #if os(iOS)
+    import AppStorageKeys
     import ComposableArchitecture
     import CoreModels
     import Dependencies
@@ -13,6 +14,7 @@
     }
 
     struct VersionsInfoSection: View {
+        @AppStorage(AppStorageKeys.dateDisplayFormat) private var dateFormatRaw = DateDisplayFormat.system.rawValue
         let item: FileItem
         let serverURL: URL
         let account: String
@@ -36,9 +38,13 @@
                                 surface: .backgroundSecondary
                             ) {
                                 VersionRow(
-                                    title: VersionFormat.date(item.dateModified),
+                                    title: VersionFormat.date(
+                                        item.dateModified,
+                                        format: DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
+                                    ),
                                     subtitle: FileSizeFormat.string(item.size),
-                                    badge: L10n.FileInfo.versionCurrent
+                                    badge: L10n.FileInfo.versionCurrent,
+                                    badgeTone: .amber
                                 )
                             }
                             ForEach(Array(earlier.enumerated()), id: \.element.id) { index, version in
@@ -49,7 +55,10 @@
                                     surface: .backgroundSecondary
                                 ) {
                                     VersionRow(
-                                        title: version.label ?? VersionFormat.date(version.modifiedAt),
+                                        title: version.label ?? VersionFormat.date(
+                                            version.modifiedAt,
+                                            format: DateDisplayFormat(rawValue: dateFormatRaw) ?? .system
+                                        ),
                                         subtitle: version.rowSubtitle,
                                         badge: version.keptBadge
                                     )

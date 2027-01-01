@@ -28,6 +28,7 @@ struct SettingsVersionFooter: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: Constants.versionLogoSize, height: Constants.versionLogoSize)
+                    .accessibilityHidden(true)
                 Text(AppDiagnostics.versionText)
                     .type(.body3(.semibold), style: .tertiary)
             }

@@ -33,14 +33,14 @@ struct PermissionsFeatureTests {
     func file(
         _ name: String = SampleName.reportPDF,
         path: String = SampleName.documents,
-        kind: String = "pdf"
+        kind: String = TestKind.pdf
     ) -> FileItem {
         FileItem(name: name, path: path, dateModified: MockDate.date, size: 10, kind: kind)
     }
 
     /// `stat` mode 33261 = `0o100755`: a regular file with `rwxr-xr-x`.
     nonisolated func permissions(
-        path: String = "Documents/report.pdf",
+        path: String = TestPath.documentsLowercaseReportPDF,
         mode: Int = 0o100_755,
         owner: String = TestAccount.username,
         group: String = TestUser.staff,
@@ -142,9 +142,9 @@ struct PermissionsFeatureTests {
         // Dropping the group execute bit turns r-x into r--, so 755 becomes 745.
         await store.send(.toggle(.group, .execute)) {
             $0.grid[.group] = [.read]
-            $0.numericDraft = "745"
+            $0.numericDraft = TestMode.groupReadOnly
         }
-        #expect(store.state.octalString == "745")
+        #expect(store.state.octalString == TestMode.groupReadOnly)
         #expect(store.state.isModeDirty)
 
         await store.send(.toggle(.group, .execute)) {
@@ -227,8 +227,8 @@ struct PermissionsFeatureTests {
     func editingTheOwnerDraftClearsAShownError() async {
         let store = makeStore(stateShowingAnError())
 
-        await store.send(.ownerDraftChanged("root")) {
-            $0.ownerDraft = "root"
+        await store.send(.ownerDraftChanged(TestUser.root)) {
+            $0.ownerDraft = TestUser.root
             $0.actionError = nil
         }
     }
@@ -237,17 +237,17 @@ struct PermissionsFeatureTests {
     func editingTheGroupDraftClearsAShownError() async {
         let store = makeStore(stateShowingAnError())
 
-        await store.send(.groupDraftChanged("wheel")) {
-            $0.groupDraft = "wheel"
+        await store.send(.groupDraftChanged(TestUser.wheelGroup)) {
+            $0.groupDraft = TestUser.wheelGroup
             $0.actionError = nil
         }
     }
 
     @Test
     func applyModeOnAFolderSendsTheOctalStringAndRecursiveFlagThenReloadsWhatStuck() async {
-        let before = permissions(path: TestFolder.projects, mode: 0o40_755, isDirectory: true)
-        let stuck = permissions(path: TestFolder.projects, mode: 0o40_754, isDirectory: true)
-        var state = loadedState(before, item: file(TestFolder.projects, path: "", kind: FileItem.directoryKind))
+        let before = permissions(path: SampleName.projects, mode: 0o40_755, isDirectory: true)
+        let stuck = permissions(path: SampleName.projects, mode: 0o40_754, isDirectory: true)
+        var state = loadedState(before, item: file(SampleName.projects, path: "", kind: FileItem.directoryKind))
         state.recursive = true
         let store = makeStore(state, fetch: { stuck }, chmod: {})
 
@@ -266,7 +266,7 @@ struct PermissionsFeatureTests {
             $0.recursive = false
         }
 
-        #expect(chmodCalls.value == [ChmodCall(path: TestFolder.projects, mode: "757", isRecursive: true)])
+        #expect(chmodCalls.value == [ChmodCall(path: SampleName.projects, mode: "757", isRecursive: true)])
         #expect(!store.state.isModeDirty)
     }
 

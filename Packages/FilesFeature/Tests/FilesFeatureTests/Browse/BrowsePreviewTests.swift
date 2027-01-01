@@ -39,7 +39,7 @@ struct BrowsePreviewTests {
             ViewerCase(name: "clip.webm", reason: "streamable but not natively playable"),
             ViewerCase(name: "bundle.7z", reason: "an archive the app cannot list"),
             ViewerCase(name: SampleName.clipMP4, reason: "streamable media plays live"),
-            ViewerCase(name: FilesFeatureTestValue.bundleName, reason: "a browsable archive lists itself"),
+            ViewerCase(name: TestFile.bundleZip, reason: "a browsable archive lists itself"),
         ]
     )
     func rowTappedOnAFileThatNeedsNoFetchSetsOnlyThePreviewItem(_ viewer: ViewerCase) async {
@@ -51,7 +51,7 @@ struct BrowsePreviewTests {
         await store.receive(\.preview.opened) {
             $0.preview.previewItem = file
             #if os(macOS)
-                if viewer.name == FilesFeatureTestValue.bundleName {
+                if viewer.name == TestFile.bundleZip {
                     $0.archiveBrowser = ArchiveBrowserFeature.State(archive: file, serverURL: $0.serverURL)
                 }
             #endif
@@ -113,7 +113,7 @@ struct BrowsePreviewTests {
             ),
             DownloadCase(name: "logo.svg", endpoint: "previewFile", fileURL: URL(fileURLWithPath: "/tmp/logo.svg")),
             DownloadCase(
-                name: "report.docx",
+                name: TestFile.reportWord,
                 endpoint: "downloadRawFile",
                 fileURL: URL(fileURLWithPath: "/tmp/report.docx")
             ),
@@ -201,7 +201,7 @@ struct BrowsePreviewTests {
         await store.receive(\.preview.googleDocsPointerResponse)
         await store.finish()
 
-        #expect(opened.value.map(\.absoluteString) == ["https://docs.google.com/spreadsheets/d/ABC/edit"])
+        #expect(opened.value.map(\.absoluteString) == [TestHost.googleSheet])
     }
 
     @Test("A Google Drive stub with no readable link falls back to the text viewer and opens nothing")

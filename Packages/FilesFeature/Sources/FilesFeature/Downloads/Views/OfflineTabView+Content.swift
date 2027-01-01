@@ -19,6 +19,7 @@ extension OfflineTabView {
             DownloadListRow(
                 download: download,
                 zoom: zoom,
+                isSortedByDate: store.sortOption == .dateAdded,
                 isFirst: download.id == firstID,
                 isLast: download.id == lastID,
                 isSelecting: store.isSelecting,
@@ -47,9 +48,7 @@ extension OfflineTabView {
                         selectedPaths: store.selectedPinnedPaths,
                         zoom: zoom,
                         onOpen: pinnedTapped,
-                        onRename: renamePinned,
-                        launchFolder: pinnedLaunchFolder,
-                        onRemove: removePinned
+                        actions: pinnedActions
                     )
                 }
                 if isShowingPinned, !store.downloads.isEmpty {
@@ -101,9 +100,7 @@ extension OfflineTabView {
             selectedPaths: store.selectedPinnedPaths,
             zoom: zoom,
             onOpen: pinnedTapped,
-            onRename: renamePinned,
-            launchFolder: pinnedLaunchFolder,
-            onRemove: removePinned
+            actions: pinnedActions
         )
     }
 
@@ -115,12 +112,16 @@ extension OfflineTabView {
         )
     }
 
-    func renamePinned(_ root: OfflinePinnedRoot) {
-        store.send(.pinnedRename(.renameButtonTapped(root)))
-    }
-
-    func removePinned(path: String) {
-        offlineStore.send(.removeButtonTapped(path: path), animation: DSMotion.listDiff)
+    var pinnedActions: OfflinePinnedActions {
+        OfflinePinnedActions(
+            onShare: BrowseFeature.State.canShareKeptFiles
+                ? { store.send(.shareButtonTapped(pinnedPaths: [$0.path], saved: [])) }
+                : nil,
+            onInfo: { store.send(.info(.infoButtonTapped($0))) },
+            onRename: { store.send(.pinnedRename(.renameButtonTapped($0))) },
+            launchFolder: pinnedLaunchFolder,
+            onRemove: { offlineStore.send(.removeButtonTapped(path: $0), animation: DSMotion.listDiff) }
+        )
     }
 
     var dragToSelect: OfflineTabDragToSelect {
@@ -163,6 +164,7 @@ extension OfflineTabView {
             guide: .offline,
             failureDetails: store.failureDetails,
             onFailureDetailsTapped: { store.send(.failureDetailsButtonTapped) },
+            onClearSearch: { store.send(.searchQueryChanged("")) },
             onRetry: { store.send(.refreshButtonTapped) }
         )
         .environment(\.showOffline, nil)

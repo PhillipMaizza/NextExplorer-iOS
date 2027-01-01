@@ -26,9 +26,19 @@ struct TrashFolderView: View {
             .safeAreaInset(edge: .top, spacing: .zero) {
                 if isRegularLayout {
                     paneHeader
+                } else {
+                    PinnedTitleSearchHeader(
+                        title: store.title,
+                        selectionTitle: store.isSelecting
+                            ? SelectionTitle.text(count: store.selectedNames.count)
+                            : nil,
+                        searchText: .constant(""),
+                        shouldShowSearchField: false
+                    )
                 }
             }
-            .navigationTitle(store.title)
+            .navigationTitle(isRegularLayout ? store.title : "")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if !isRegularLayout {
                     toolbar
@@ -175,27 +185,27 @@ struct TrashFolderView: View {
     #if os(iOS)
         @ToolbarContentBuilder
         private var toolbar: some ToolbarContent {
-            if store.canGoUp {
+            if store.canGoUp, !store.isSelecting {
                 ToolbarItem(placement: .navigation) {
                     Button { store.send(.upButtonTapped) } label: {
                         Label { Text(L10n.Common.back) } icon: { IconKit.levelUp }
                     }
                 }
             }
-            ToolbarItem(placement: .primaryAction) {
-                Menu {
-                    Button(store.isSelecting ? L10n.Common.done : L10n.Common.select) {
-                        store.send(.selectModeToggled)
-                    }
-                    .disabled(store.entries.isEmpty)
+            selectSortToolbar(
+                SelectSortState(
+                    isSelecting: store.isSelecting,
+                    isAllSelected: store.isAllSelected,
+                    menuItems: store.entries.isEmpty || store.restore.isRestoring ? [] : .select
+                ),
+                actions: SelectSortActions(
+                    toggleSelectMode: { store.send(.selectModeToggled) },
+                    toggleSelectAll: { store.send(.selectAllButtonTapped) }
+                ),
+                extraMenuItems: {
                     MenuAction(L10n.Trash.restoreFolder, IconKit.restore) { store.send(.restoreFolderButtonTapped) }
-                } label: {
-                    IconKit.moreOptions
-                        .foregroundStyle(Color.primaryDS)
                 }
-                .accessibilityLabel(L10n.Common.edit)
-                .disabled(store.restore.isRestoring)
-            }
+            ) {}
         }
     #endif
 
@@ -204,6 +214,7 @@ struct TrashFolderView: View {
             guard store.isSelecting, !store.selectedNames.isEmpty else { return [] }
             return TrashSelectionPanel.actions(
                 isEnabled: !store.restore.isRestoring,
+                canRestore: true,
                 onRestore: { store.send(.restoreButtonTapped(store.selectedEntries)) },
                 onRestoreTo: { store.send(.restoreToButtonTapped(store.selectedEntries)) },
                 onDelete: nil

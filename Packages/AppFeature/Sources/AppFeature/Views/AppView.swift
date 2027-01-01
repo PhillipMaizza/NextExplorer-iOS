@@ -26,6 +26,8 @@ public struct AppView: View {
         private static let splashTimeScale: Double = 1
     #endif
 
+    private static let contentSwapStartScale = 0.94
+
     @Bindable var store: StoreOf<AppFeature>
     /// `exiting` starts the moment the splash commits to its exit, while it still covers the screen:
     /// the authenticated tree mounts then (not after the splash is gone) so its wing opening
@@ -56,7 +58,7 @@ public struct AppView: View {
             return .opacity
         }
         return .asymmetric(
-            insertion: .scale(scale: 0.94).combined(with: .opacity),
+            insertion: .scale(scale: Self.contentSwapStartScale).combined(with: .opacity),
             removal: .opacity
         )
     }

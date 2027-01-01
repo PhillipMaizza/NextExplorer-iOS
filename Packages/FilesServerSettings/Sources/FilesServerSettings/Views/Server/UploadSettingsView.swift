@@ -68,6 +68,7 @@ public struct UploadSettingsView: View {
             isSaving: store.form.isSaving,
             isSaveEnabled: store.isSaveEnabled,
             isDirty: store.isDirty,
+            errorMessage: store.form.errorMessage,
             onSave: { store.send(.saveButtonTapped) },
             onDiscard: { store.send(.discardButtonTapped) }
         ))

@@ -5,26 +5,32 @@ import TestUtils
 
 @Suite("EditableTextFiles")
 struct EditableTextFilesTests {
-    @Test("Text and code files are editable, whatever the case")
-    func editable() {
-        for name in [
-            SampleName.notesText,
-            "README.md",
-            "app.js",
-            "config.YAML",
-            "script.sh",
-            TestFile.dotFile,
-            "styles.scss",
-        ] {
-            #expect(EditableTextFiles.isEditable(name: name), "\(name)")
-        }
+    @Test("Text and code files are editable, whatever the case", arguments: [
+        SampleName.notesText,
+        SampleName.readme,
+        "app.js",
+        "config.YAML",
+        "script.sh",
+        TestFile.dotFile,
+        "styles.scss",
+        "résumé 日本.TXT",
+    ])
+    func editable(name: String) {
+        #expect(EditableTextFiles.isEditable(name: name))
     }
 
-    @Test("Images, office files, archives and names without an extension are not")
-    func notEditable() {
-        for name in [TestFile.photo, "report.docx", "backup.zip", TestFile.makefile, "notes.", "movie.mp4"] {
-            #expect(!EditableTextFiles.isEditable(name: name), "\(name)")
-        }
+    @Test("Images, office files, archives and names without an extension are not", arguments: [
+        TestFile.photo,
+        TestFile.reportWord,
+        "backup.zip",
+        TestFile.makefile,
+        "notes.",
+        TestFile.clip,
+        "PHOTO.JPG",
+        TestPath.root,
+    ])
+    func notEditable(name: String) {
+        #expect(!EditableTextFiles.isEditable(name: name))
     }
 
     @Test("The server can add file types of its own")

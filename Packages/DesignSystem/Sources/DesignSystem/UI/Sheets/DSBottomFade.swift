@@ -1,11 +1,15 @@
 import SwiftUI
 
 public struct DSBottomFade: View {
-    public init() {}
+    private let color: Color
+
+    public init(color: Color = .backgroundPrimary) {
+        self.color = color
+    }
 
     public var body: some View {
         LinearGradient(
-            colors: [Color.backgroundPrimary.opacity(0), Color.backgroundPrimary],
+            colors: [color.opacity(0), color],
             startPoint: .top,
             endPoint: .bottom
         )

@@ -25,9 +25,7 @@ public struct OfflinePinnedSection: View {
     /// The tab's preview zoom, so a kept file grows from its row when opened.
     var zoom: PreviewZoomContext?
     var onOpen: (OfflinePinnedRoot) -> Void = { _ in }
-    var onRename: ((OfflinePinnedRoot) -> Void)?
-    var launchFolder: (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil }
-    var onRemove: (String) -> Void = { _ in }
+    var actions = OfflinePinnedActions()
 
     public init(
         usages: [OfflinePinnedRootUsage],
@@ -39,9 +37,7 @@ public struct OfflinePinnedSection: View {
         selectedPaths: Set<String> = [],
         zoom: PreviewZoomContext? = nil,
         onOpen: @escaping (OfflinePinnedRoot) -> Void = { _ in },
-        onRename: ((OfflinePinnedRoot) -> Void)? = nil,
-        launchFolder: @escaping (OfflinePinnedRoot) -> LaunchFolderOption? = { _ in nil },
-        onRemove: @escaping (String) -> Void = { _ in }
+        actions: OfflinePinnedActions = OfflinePinnedActions()
     ) {
         self.usages = usages
         self.phase = phase
@@ -52,9 +48,7 @@ public struct OfflinePinnedSection: View {
         self.selectedPaths = selectedPaths
         self.zoom = zoom
         self.onOpen = onOpen
-        self.onRename = onRename
-        self.launchFolder = launchFolder
-        self.onRemove = onRemove
+        self.actions = actions
     }
 
     public var body: some View {
@@ -72,11 +66,8 @@ public struct OfflinePinnedSection: View {
                     isSelecting: isSelecting,
                     isSelected: selectedPaths.contains(usage.root.path),
                     matchedSource: usage.root.isDirectory ? nil : zoom?.source(for: usage.root.path),
-                    onRename: onRename.map { rename in { rename(usage.root) } },
-                    launchFolder: launchFolder(usage.root)
-                ) {
-                    onRemove(usage.root.path)
-                }
+                    actions: actions
+                )
             }
         } header: {
             if phase == .waitingForNetwork {

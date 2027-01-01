@@ -70,12 +70,12 @@
                 .safeAreaInset(edge: .bottom, spacing: .zero) {
                     if isShown {
                         DSSelectionPanel(actions: actions)
-                            .padding(.bottom, .space8 - homeIndicatorInset)
+                            .padding(.bottom, .space24 - homeIndicatorInset)
                             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: {
                                 DSToastPresenter.shared.panelHeight = $0
                             }
                             .onDisappear { DSToastPresenter.shared.panelHeight = .zero }
-                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                            .transition(.dsSlide(from: .bottom))
                     }
                 }
                 .onGeometryChange(for: CGFloat.self) { $0.safeAreaInsets.bottom } action: {
@@ -218,7 +218,7 @@
         }
     }
 
-    @MainActor private let previewActions = [
+    @MainActor let previewSelectionActions = [
         DSPanelAction("Move", icon: IconKit.move, trigger: .run {}),
         DSPanelAction("Copy", icon: IconKit.copy, trigger: .run {}),
         DSPanelAction("Save", icon: IconKit.download, trigger: .run {}),
@@ -228,16 +228,16 @@
     ]
 
     #Preview("Six actions") {
-        Color.backgroundPrimary.selectionPanel(previewActions)
+        Color.backgroundPrimary.selectionPanel(previewSelectionActions)
     }
 
     #Preview("Two actions, dark") {
-        Color.backgroundPrimary.selectionPanel(Array(previewActions.suffix(2)))
+        Color.backgroundPrimary.selectionPanel(Array(previewSelectionActions.suffix(2)))
             .preferredColorScheme(.dark)
     }
 
     #Preview("Large text") {
-        Color.backgroundPrimary.selectionPanel(previewActions)
+        Color.backgroundPrimary.selectionPanel(previewSelectionActions)
             .dynamicTypeSize(.accessibility3)
     }
 #endif

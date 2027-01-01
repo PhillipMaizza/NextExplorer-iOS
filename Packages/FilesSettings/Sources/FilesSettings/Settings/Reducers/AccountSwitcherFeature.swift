@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import Foundation
+import Localization
 
 @Reducer
 public struct AccountSwitcherFeature {
@@ -19,12 +20,24 @@ public struct AccountSwitcherFeature {
             accountChange == .signingOut || accountChange == .leaving
         }
 
+        var isSwitching: Bool {
+            accountChange == .switching
+        }
+
+        var isBusy: Bool {
+            isSigningOut || isSwitching
+        }
+
         var isConfirmingSignOut: Bool {
             [.confirmingSignOut, .signingOut, .signOutFailed].contains(accountChange)
         }
 
-        public var hasAccountChangeFailed: Bool {
-            accountChange == .failed || accountChange == .signOutFailed
+        public var accountChangeError: String? {
+            switch accountChange {
+            case .failed: L10n.Settings.accountChangeFailed
+            case .signOutFailed: L10n.Settings.signOutFailed
+            case .idle, .confirmingSignOut, .signingOut, .leaving, .switching: nil
+            }
         }
     }
 
@@ -41,6 +54,7 @@ public struct AccountSwitcherFeature {
         case removeAccountCancelled
         case removeAccountConfirmed
         case signOutStarted
+        case switchStarted
         case changeFailed
         case failureCleared
         case changeResolved
@@ -85,7 +99,7 @@ public struct AccountSwitcherFeature {
             switch state.accountChange {
             case .confirmingSignOut: state.accountChange = .idle
             case .signOutFailed: state.accountChange = .failed
-            case .idle, .signingOut, .leaving, .failed: break
+            case .idle, .signingOut, .leaving, .switching, .failed: break
             }
             return .none
 
@@ -142,16 +156,20 @@ public struct AccountSwitcherFeature {
             state.accountChange = .signingOut
             return .none
 
+        case .switchStarted:
+            switch state.accountChange {
+            case .idle, .failed: state.accountChange = .switching
+            case .signOutFailed: state.accountChange = .confirmingSignOut
+            case .confirmingSignOut, .signingOut, .leaving, .switching: break
+            }
+            return .none
+
         case .changeFailed:
             state.accountChange = state.accountChange == .signingOut ? .signOutFailed : .failed
             return .none
 
         case .failureCleared:
-            switch state.accountChange {
-            case .failed: state.accountChange = .idle
-            case .signOutFailed: state.accountChange = .confirmingSignOut
-            case .idle, .confirmingSignOut, .signingOut, .leaving: break
-            }
+            state.accountChange = state.accountChange.afterClearingFailure
             return .none
 
         case .changeResolved:

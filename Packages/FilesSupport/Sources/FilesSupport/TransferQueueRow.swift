@@ -6,7 +6,7 @@ public struct TransferQueueRow: Identifiable {
         case running(progress: Double?, detail: String?)
         case done(String)
         case failed(String)
-        case blocked(String)
+        case blocked(String, TransferRemedy)
         case rejected(String)
 
         public var isUnfinished: Bool {
