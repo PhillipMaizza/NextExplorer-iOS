@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Du är redan inloggad som %@. Byt till det kontot
 common.saveFailed	Det gick inte att spara. Försök igen.
 dialog.keepFiles	Behåll filer
 dialog.staySignedIn	Förbli inloggad
+error.serverCertificateNotTrusted	Serverns certifikat är inte betrott. Logga ut och in igen för att granska det.
+error.serverCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det.
+login.errorServerCertificateNotTrusted	Serverns certifikat är inte betrott.
+login.errorServerCertificateChanged	Serverns certifikat har ändrats sedan du litade på det. Fortsätt inte om du inte väntade dig det.
+login.trustCertificateTitle	Lita på den här servern?
+login.trustCertificateMessage	”%1$@” visar ett certifikat som din enhet inte kan verifiera. Fortsätt bara om det här fingeravtrycket matchar din server:\n\n%2$@
+login.trustCertificateButton	Lita på och fortsätt
+settings.serverNeedsVersion	Kräver server %@
+settings.serverNeeds	kräver %@
+settings.serverVersionRow	Serverversion
+settings.serverAddressRow	Adress
+settings.serverNotAvailableHeader	Inte tillgängligt på den här servern
+settings.serverNotAvailableFooter	Uppdatera servern för att använda dem. Allt annat fungerar som förut.
+settings.serverFeatureTrash	Papperskorg
+settings.serverFeatureArchives	Extrahera
+settings.serverFeatureVersions	Filversioner
+settings.serverFeatureActivity	Aktivitetslogg
+settings.serverFeatureFolderSizes	Mappstorlekar
+settings.serverOlderNote	Den här servern är äldre än appen förväntar sig.

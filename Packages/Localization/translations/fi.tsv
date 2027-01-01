@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Olet jo kirjautunut tilillä %@. Vaihda siihen ti
 common.saveFailed	Tallennus epäonnistui. Yritä uudelleen.
 dialog.keepFiles	Säilytä tiedostot
 dialog.staySignedIn	Pysy kirjautuneena
+error.serverCertificateNotTrusted	Tämän palvelimen varmenteeseen ei luoteta. Kirjaudu ulos ja uudelleen sisään tarkistaaksesi sen.
+error.serverCertificateChanged	Tämän palvelimen varmenne on muuttunut sen jälkeen, kun luotit siihen. Älä jatka, jos et odottanut tätä.
+login.errorServerCertificateNotTrusted	Tämän palvelimen varmenteeseen ei luoteta.
+login.errorServerCertificateChanged	Tämän palvelimen varmenne on muuttunut sen jälkeen, kun luotit siihen. Älä jatka, jos et odottanut tätä.
+login.trustCertificateTitle	Luotetaanko tähän palvelimeen?
+login.trustCertificateMessage	”%1$@” esittää varmenteen, jota laitteesi ei voi vahvistaa. Jatka vain, jos tämä sormenjälki vastaa palvelintasi:\n\n%2$@
+login.trustCertificateButton	Luota ja jatka
+settings.serverNeedsVersion	Vaatii palvelimen %@
+settings.serverNeeds	vaatii %@
+settings.serverVersionRow	Palvelimen versio
+settings.serverAddressRow	Osoite
+settings.serverNotAvailableHeader	Ei saatavilla tällä palvelimella
+settings.serverNotAvailableFooter	Päivitä palvelin käyttääksesi näitä. Kaikki muu toimii kuten ennen.
+settings.serverFeatureTrash	Roskakori
+settings.serverFeatureArchives	Pura
+settings.serverFeatureVersions	Tiedostoversiot
+settings.serverFeatureActivity	Toimintaloki
+settings.serverFeatureFolderSizes	Kansioiden koot
+settings.serverOlderNote	Tämä palvelin on vanhempi kuin sovellus odottaa.

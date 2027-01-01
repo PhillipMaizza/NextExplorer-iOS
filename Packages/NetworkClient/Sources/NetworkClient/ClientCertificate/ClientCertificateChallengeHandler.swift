@@ -1,5 +1,6 @@
 import CoreModels
 import Foundation
+import Synchronization
 
 /// Answers `NSURLAuthenticationMethodClientCertificate` challenges from the identity store and
 /// remembers how each origin's latest handshake went. A server that demands a certificate and
@@ -8,8 +9,7 @@ import Foundation
 /// `NetworkError.from` turn that drop into `.clientCertificateRequired` or
 /// `.clientCertificateRejected` instead of a false "offline".
 ///
-/// `@unchecked Sendable`: all mutable state is behind `lock`.
-public final class ClientCertificateChallengeHandler: @unchecked Sendable {
+public final class ClientCertificateChallengeHandler: Sendable {
     enum Outcome: Equatable {
         case missing
         case presented
@@ -22,11 +22,14 @@ public final class ClientCertificateChallengeHandler: @unchecked Sendable {
 
     private let store: ClientIdentityStore
     private let now: @Sendable () -> Date
-    private let lock = NSLock()
-    private var outcomes: [ClientCertificateOrigin: (Outcome, Date)] = [:]
-    /// Origins that have answered since the certificate last changed: the handshake works there,
-    /// so a dropped connection is the network, never the certificate.
-    private var verified: Set<ClientCertificateOrigin> = []
+    private struct Attribution {
+        var outcomes: [ClientCertificateOrigin: (Outcome, Date)] = [:]
+        /// Origins that have answered since the certificate last changed: the handshake works there,
+        /// so a dropped connection is the network, never the certificate.
+        var verified: Set<ClientCertificateOrigin> = []
+    }
+
+    private let attribution = Mutex(Attribution())
 
     public init(store: ClientIdentityStore, now: @escaping @Sendable () -> Date = { Date() }) {
         self.store = store
@@ -67,22 +70,22 @@ public final class ClientCertificateChallengeHandler: @unchecked Sendable {
 
     func recentOutcome(for url: URL?) -> Outcome? {
         guard let url, let origin = ClientCertificateOrigin(url: url) else { return nil }
-        // Read before taking `lock`: the store has its own lock and calls back into this one.
+        // Read before taking the mutex: the store has its own lock and calls back into this one.
         let isExpired = store.summary(for: origin)?.isExpired(now: now()) == true
-        lock.lock()
-        defer { lock.unlock() }
-        guard
-            let (outcome, date) = outcomes[origin],
-            now().timeIntervalSince(date) <= Self.attributionWindow
-        else {
-            return nil
+        return attribution.withLock { state in
+            guard
+                let (outcome, date) = state.outcomes[origin],
+                now().timeIntervalSince(date) <= Self.attributionWindow
+            else {
+                return nil
+            }
+            // A certificate that expired since the origin last answered is the likely reason a fresh
+            // handshake failed, so it still counts there.
+            if state.verified.contains(origin), !(outcome == .presented && isExpired) {
+                return nil
+            }
+            return outcome
         }
-        // A certificate that expired since the origin last answered is the likely reason a fresh
-        // handshake failed, so it still counts there.
-        if verified.contains(origin), !(outcome == .presented && isExpired) {
-            return nil
-        }
-        return outcome
     }
 
     /// nginx with `ssl_verify_client on` does not drop the handshake: it answers 400 with a page
@@ -104,21 +107,21 @@ public final class ClientCertificateChallengeHandler: @unchecked Sendable {
     /// outage (offline fallback applies), not the certificate.
     func recordResponse(for url: URL?) {
         guard let url, let origin = ClientCertificateOrigin(url: url) else { return }
-        lock.withLock {
-            outcomes[origin] = nil
-            verified.insert(origin)
+        attribution.withLock {
+            $0.outcomes[origin] = nil
+            $0.verified.insert(origin)
         }
     }
 
     private func forgetVerified() {
-        lock.withLock {
-            verified.removeAll()
+        attribution.withLock {
+            $0.verified.removeAll()
         }
     }
 
     private func record(_ outcome: Outcome, for origin: ClientCertificateOrigin) {
-        lock.withLock {
-            outcomes[origin] = (outcome, now())
+        attribution.withLock {
+            $0.outcomes[origin] = (outcome, now())
         }
     }
 }

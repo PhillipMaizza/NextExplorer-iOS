@@ -75,7 +75,9 @@ extension SettingsFeature {
 
         case let .userChanged(user):
             state.user = user
-            return .send(.admin(.userChanged(user)))
+            let changed = Effect<Action>.send(.admin(.userChanged(user)))
+            guard state.windowOwnerAccountID == state.accountID else { return changed }
+            return .merge(changed, open(state.visibleMacCategory, in: state))
 
         case .tipToastShown:
             state.tipToast = nil

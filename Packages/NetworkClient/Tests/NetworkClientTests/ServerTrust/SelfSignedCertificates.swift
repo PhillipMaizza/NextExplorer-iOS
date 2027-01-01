@@ -1,0 +1,56 @@
+import Foundation
+import Security
+
+enum SelfSignedCertificates {
+    static func trust(_ base64: String) -> SecTrust {
+        let der = Data(base64Encoded: base64.filter { !$0.isNewline })!
+        let certificate = SecCertificateCreateWithData(nil, der as CFData)!
+        var trust: SecTrust?
+        SecTrustCreateWithCertificates(certificate, SecPolicyCreateSSL(true, "nas.local" as CFString), &trust)
+        return trust!
+    }
+
+    static let first = """
+    MIIC6DCCAdCgAwIBAgIUNl0ouqSGd5Se+s/KzpM7pMOthLowDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbmFzLm
+    xvY2FsMB4XDTI2MTIxMzEwMDE1MFoXDTM2MTIxMDEwMDE1MFowFDESMBAGA1UEAwwJbmFzLmxvY2FsMIIBIjANBgkq
+    hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7Dy2j39jj1cP3MzT+dyENc/ICKJSuALVlKXb8urPN8gedwFWM79uvT+8Tp
+    AfGT1lnoWCIShr4/zKidw6x5i93K2BAQuCIFpbOw13KgG+E3b/9lTyk8o3Gm74j8bmZIwEgG0WpbZA9oGzWl4J9BeW
+    KR0DrxUheOMFzy8+JqZCJsdnjCyqYztjDxUcwLOme9JHP59JU/0Cae2NP9AXZyHTiuy3SN0ThPIfwVm3V1MbHE+++E
+    YuJVCLFCpJTGMP61vV6BGDetPZHIVv5b2x4NHUoTngqu6dHJKYU4cGET9opE3RhAcgqu+SoDx1Zs4iVzHtHaR3s3om
+    EVHqXtDIBO23WwIDAQABozIwMDAdBgNVHQ4EFgQU0EaqMTdr7omp2ZUU2oLodu2JcBcwDwYDVR0TAQH/BAUwAwEB/z
+    ANBgkqhkiG9w0BAQsFAAOCAQEAPDwNEKKa9bqEG8n69tNf6wONgvs0yQATnhVfwChoRNFzDi3pWKej+iuSANwvCCNt
+    fKOOLlDwAwIU32VH7qRf7soDe0uf8msqltrruvIu4DYdl3nVSaA2OB4eJnRyDlKXwqFRUJ8InTixOHp5o1nM1fnbAB
+    S2IMSXZPjMlCBFTX43q0MRrfdqOaNWrFMhMtMnN4nL2C/draNrB7yzO56fkybZZt8LEi9B01KDSQ+fvVwbc/9P5Dim
+    mmkx+uAhNXxOP+RupRTpDtFR5Fkkw6qvNHaoQa2HjviCK6sl2oXfCGS3DTsqbdifhjXerIT8/1BJ1plE3FyzgV0qZp
+    KroT9M7g==
+    """
+
+    static let renewed = """
+    MIIC1TCCAb2gAwIBAgIBBzANBgkqhkiG9w0BAQsFADAUMRIwEAYDVQQDDAluYXMubG9jYWwwHhcNMjYxMjEzMTAwMT
+    UwWhcNMzYxMjEwMTAwMTUwWjAUMRIwEAYDVQQDDAluYXMubG9jYWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEK
+    AoIBAQDsPLaPf2OPVw/czNP53IQ1z8gIolK4AtWUpdvy6s83yB53AVYzv269P7xOkB8ZPWWehYIhKGvj/MqJ3DrHmL
+    3crYEBC4IgWls7DXcqAb4Tdv/2VPKTyjcabviPxuZkjASAbRaltkD2gbNaXgn0F5YpHQOvFSF44wXPLz4mpkImx2eM
+    LKpjO2MPFRzAs6Z70kc/n0lT/QJp7Y0/0BdnIdOK7LdI3ROE8h/BWbdXUxscT774Ri4lUIsUKklMYw/rW9XoEYN609
+    kchW/lvbHg0dShOeCq7p0ckphThwYRP2ikTdGEByCq75KgPHVmziJXMe0dpHezeiYRUepe0MgE7bdbAgMBAAGjMjAw
+    MB0GA1UdDgQWBBTQRqoxN2vuianZlRTaguh27YlwFzAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQ
+    CiS9E0zKkp+PlKaj7YLGc1V3jJRn+QW4o2kJhLhAdZCpSyNPWt/NogRw/lW4sblYXUZerRqvd5LwWKeCq+4OPXx1za
+    K77RQl03oC//T6ys+daJv7ZyuKa7Je9QS1oOpSALvxAOlgS+hfKEZekfu9KXuPU77XFMABDDg11vFDwMbip3nrCxuF
+    m5YFD0yeKscLKEv86tkz9k0pmxJABpwH6w6NT2uxXg5WeOOAeahO3S9z2d9vbFCXXl1thO4aZOjHu6kZVJdmFiQKcU
+    6/QrWW/FSrXQUfIbdY1RkwwnH0BZBjf2HswVnltD6nEM/nHGfn6uP+yHeGKlvgLdTnuo0oNM
+    """
+
+    static let other = """
+    MIIC6DCCAdCgAwIBAgIUDGEcQZVbfv+039AS8Qwtm7RZOFcwDQYJKoZIhvcNAQELBQAwFDESMBAGA1UEAwwJbmFzLm
+    xvY2FsMB4XDTI2MTIxMzEwMDE1MFoXDTM2MTIxMDEwMDE1MFowFDESMBAGA1UEAwwJbmFzLmxvY2FsMIIBIjANBgkq
+    hkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtPvZiMS0DkZjugZ77jADueIebauJYLRwFZt4xbooIx8TOf9vXYxr+hf9a6
+    XQBf8hm4tHw3jZTNGhT4QylcATUsHiqLoqNU1QgyZOWBJ2jlpfenHd49OMvprA6kKTtR5z9+s0aPMQpuer2obb47wv
+    oO1Okt1W2LhIN9bmpDuWYG3lxJ8bVcxFtrKTW8j2kz9Bp2mxoO7cOZXPYJ86pB3XpzBLqrDevvmyU5CL22QPMkjkCR
+    BgRwL6w+T2Do4MAuQ55ZGXnFgj41Ict2vf+qzLwAnrwl9odhci0JEqE273ufbk1eHI+wgqymXfJQaPuJ3GpoVwU0EG
+    99EXBKCGag7dxwIDAQABozIwMDAdBgNVHQ4EFgQUwpVVSgVcAxrVU85W085MqFc86NIwDwYDVR0TAQH/BAUwAwEB/z
+    ANBgkqhkiG9w0BAQsFAAOCAQEAWWt0oQCslIyKkRid9efqM0hB0Zwe5NjuVFnh7gz9nP3qE77AEEYAfhSWIKZgCrLW
+    27yC8UX8QgxG0JCzhEgj7JcaCBjHm83N+LQ1TubOvMWtHkXSOhF6MeRerT8huhHw9uq40LlmyE4zCZGCIy54g5htg9
+    aiMypxSgofk6lcOxjDnLPEXHZ1Mmp4r2CIr8Kyv3G2dM46tgHfmDGBx5CBDMSxDFr9kq9ct54YK5J9WWfAmwiR3o6m
+    F+S/gXLL9EYy46rAOAQlJU5cdirHswnLf+qu2g8J5g5fLB8IUeccY8y4Dv9Xlb63ZaWtQqLP5sTPdwpz2uA6p5v0P8
+    xjgAIStA==
+    """
+}

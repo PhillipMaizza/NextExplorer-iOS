@@ -124,10 +124,8 @@ struct SettingsView: View {
                                     SettingsSecuritySection(store: store)
                                     SettingsProfileSection(store: store)
                                     SettingsServerStorageSection(store: store)
-                                    SettingsMenuSection(store: store) { store.send(.pagesChanged(store.pages + [$0]))
-                                    } footer: {
-                                        SettingsVersionFooter(store: store)
-                                    }
+                                    SettingsMenuSection(store: store) { store.send(.pagesChanged(store.pages + [$0])) }
+                                    SettingsSignOutSection(store: store)
                                 }
                                 .navigationDestination(for: SettingsPage.self) { page in
                                     subpage(page)
@@ -173,7 +171,7 @@ struct SettingsView: View {
             state: \.admin.serverDetails,
             action: \.admin.serverDetails
         )) { serverDetailsStore in
-            ServerDetailsView(store: serverDetailsStore)
+            ServerDetailsView(store: serverDetailsStore, availability: store.serverInfo.availability)
         }
     }
 
@@ -232,6 +230,8 @@ struct SettingsView: View {
         case .administration:
             SettingsSubpage(title: page.title) { SettingsServerAdminSection(store: store) }
                 .modifier(SettingsAdminDestinations(store: store))
+        case .serverInfo:
+            SettingsSubpage(title: page.title) { SettingsServerInfoSection(store: store) }
         case .sharedFiles:
             SettingsSubpage(title: page.title) {
                 SettingsUploadDefaultsSection(

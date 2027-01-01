@@ -14,6 +14,7 @@ public enum SettingsPage: Hashable, Sendable {
     case storage
     case offline
     case administration
+    case serverInfo
     case support
     case legal
     case licenses
@@ -29,6 +30,7 @@ extension SettingsPage {
         case .storage: SettingsMenuEntry.storage.title
         case .offline: SettingsMenuEntry.offline.title
         case .administration: SettingsMenuEntry.administration.title
+        case .serverInfo: L10n.Settings.rowServer
         case .support: SettingsMenuEntry.support.title
         case .legal: SettingsMenuEntry.legal.title
         case .licenses: L10n.Settings.rowOpenSourceLicenses
@@ -139,10 +141,9 @@ struct SettingsSectionHeader: View {
 
 /// The Settings menu: every section as one row, the app's own (Support, Legal, Licenses) in a second
 /// untitled group with the footer under it. Admin only rows show for an admin.
-struct SettingsMenuSection<Footer: View>: View {
+struct SettingsMenuSection: View {
     let store: StoreOf<SettingsFeature>
     let onOpen: (SettingsPage) -> Void
-    @ViewBuilder var footer: Footer
 
     private var entries: [SettingsMenuEntry] {
         SettingsMenuEntry.allCases.filter { !$0.isAdminOnly || store.user.isAdmin }
@@ -155,8 +156,6 @@ struct SettingsMenuSection<Footer: View>: View {
         .listRowBackground(Color.backgroundSecondary)
         Section {
             rows(entries.filter(\.isAboutTheApp))
-        } footer: {
-            footer
         }
         .listRowBackground(Color.backgroundSecondary)
     }
@@ -215,7 +214,7 @@ struct SettingsSubpage<Content: View>: View {
 #Preview("Menu, admin") {
     NavigationStack {
         DSGroupedList {
-            SettingsMenuSection(store: .settingsMenuPreview(isAdmin: true), onOpen: { _ in }) { EmptyView() }
+            SettingsMenuSection(store: .settingsMenuPreview(isAdmin: true), onOpen: { _ in })
         }
         .backgroundGradient()
     }
@@ -224,7 +223,7 @@ struct SettingsSubpage<Content: View>: View {
 #Preview("Menu, not an admin") {
     NavigationStack {
         DSGroupedList {
-            SettingsMenuSection(store: .settingsMenuPreview(isAdmin: false), onOpen: { _ in }) { EmptyView() }
+            SettingsMenuSection(store: .settingsMenuPreview(isAdmin: false), onOpen: { _ in })
         }
         .backgroundGradient()
     }

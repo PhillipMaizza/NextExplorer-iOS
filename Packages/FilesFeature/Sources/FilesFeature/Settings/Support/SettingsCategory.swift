@@ -1,3 +1,4 @@
+import CoreModels
 import DesignSystem
 import Localization
 import SwiftUI
@@ -9,6 +10,7 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
     case folders
     case storage
     case apiTokens
+    case serverInfo
     case server
     case users
     case thumbnails
@@ -41,11 +43,15 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .serverTools: .serverTools
         case .trash: .trash
         case .versions: .versions
-        case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .about: nil
+        case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .serverInfo, .about: nil
         }
     }
 
     static let everyone: [Self] = [.accounts, .appearance, .files, .folders, .storage, .apiTokens]
+    static func visibleToEveryone(isAdmin: Bool) -> [Self] {
+        isAdmin ? everyone : everyone + [.serverInfo]
+    }
+
     static let admin: [Self] = [
         .server,
         .users,
@@ -62,6 +68,17 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
     ]
     static let app: [Self] = [.about]
 
+    var serverRequirement: ServerFeatureRequirement? {
+        switch self {
+        case .trash: .trash
+        case .versions: .fileVersions
+        case .activity: .activityLog
+        case .folderSize: .folderSizes
+        case .accounts, .appearance, .files, .folders, .storage, .apiTokens, .serverInfo, .server, .users,
+             .thumbnails, .accessRules, .uploads, .searchIndex, .ffmpeg, .serverTools, .about: nil
+        }
+    }
+
     var headerTitle: String? {
         self == .about ? nil : title
     }
@@ -77,7 +94,7 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .activity: L10n.ActivityLog.subtitle
         case .serverTools: L10n.ServerTools.subtitle
         case .apiTokens: L10n.ApiTokens.intro
-        case .accounts, .appearance, .files, .folders, .storage, .server, .users, .trash,
+        case .accounts, .appearance, .files, .folders, .storage, .serverInfo, .server, .users, .trash,
              .versions, .about: nil
         }
     }
@@ -90,7 +107,7 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .folders: L10n.Settings.sectionFolders
         case .storage: L10n.Settings.sectionStorage
         case .apiTokens: L10n.ApiTokens.navigationTitle
-        case .server: L10n.Settings.rowServer
+        case .serverInfo, .server: L10n.Settings.rowServer
         case .users: L10n.Settings.rowUserManagement
         case .thumbnails: L10n.Settings.rowThumbnails
         case .accessRules: L10n.Settings.rowAccessRules
@@ -114,7 +131,7 @@ public enum SettingsCategory: String, CaseIterable, Identifiable, Sendable {
         case .folders: IconKit.home
         case .storage: IconKit.storage
         case .apiTokens: IconKit.key
-        case .server: IconKit.serverRack
+        case .serverInfo, .server: IconKit.serverRack
         case .users: IconKit.people
         case .thumbnails: IconKit.photo
         case .accessRules: IconKit.accessRules

@@ -5,9 +5,8 @@ public protocol ServerTrustEvaluating: Sendable {
         -> (URLSession.AuthChallengeDisposition, URLCredential?)
 }
 
-/// Defers to standard system trust evaluation: self signed/internal CA certs fail exactly
-/// as they should today. The seam a later "trust this certificate" TOFU flow plugs into
-/// without touching anything else in this package.
+/// Defers to standard system trust evaluation. The app itself uses `PinnedServerTrustEvaluator`,
+/// which only adds the servers the person chose to trust.
 public struct DefaultServerTrustEvaluator: ServerTrustEvaluating {
     public init() {}
 

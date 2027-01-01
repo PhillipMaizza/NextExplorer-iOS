@@ -43,7 +43,7 @@ final class OfflineManifestState: Sendable {
 
     /// Runs `remove` after every queued write, so none lands after it, and forgets the cached values
     /// of `scope`, or of every scope when nil, under the same lock so no read sees them in between.
-    /// A queued `persist` must never take `lock`, or this would deadlock.
+    /// A queued `persist` must never take `entries`, or this would deadlock.
     func remove(scope: String?, _ remove: () -> Void) {
         entries.withLock { entries in
             writes.sync(execute: remove)

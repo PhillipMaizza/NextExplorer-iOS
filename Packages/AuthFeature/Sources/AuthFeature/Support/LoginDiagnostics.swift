@@ -115,6 +115,8 @@ struct LoginDiagnostics: Equatable, Sendable {
         case .rateLimited: "server answered 429, too many attempts or account locked"
         case .clientCertificateRequired: "TLS handshake wants a client certificate, none installed"
         case .clientCertificateRejected: "TLS handshake refused the installed client certificate"
+        case .untrustedServerCertificate: "server certificate is not trusted by the system and not by the person"
+        case .serverCertificateChanged: "server certificate is another key than the one trusted"
         }
     }
 

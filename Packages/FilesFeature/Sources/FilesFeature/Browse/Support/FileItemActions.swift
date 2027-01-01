@@ -1,4 +1,5 @@
 import CoreModels
+import Localization
 
 struct FileItemActions: Equatable {
     var canDownload = false
@@ -12,11 +13,12 @@ struct FileItemActions: Equatable {
     var canMove = false
     var canCompress = false
     var canExtract = false
+    var extractNeedsServer: String?
     var canShare = false
     var canDelete = false
 
     var hasOrganizeActions: Bool {
-        canRename || canDuplicate || canMove || canCopy || canCompress || canExtract
+        canRename || canDuplicate || canMove || canCopy || canCompress || canExtract || extractNeedsServer != nil
     }
 }
 
@@ -46,6 +48,9 @@ extension BrowseFeature.State {
             canMove: access.canMove && !isRoot,
             canCompress: access.canCompress && !isRoot,
             canExtract: isSingle && canExtract(first) && access.canExtract,
+            extractNeedsServer: isSingle && access.canExtract && needsNewerServerToExtract(first)
+                ? L10n.Settings.serverNeeds(ServerFeatureRequirement.archives.neededVersion)
+                : nil,
             canShare: access.canShare && isOnServer && !isRoot,
             canDelete: access.canDelete && !isRoot
         )

@@ -33,15 +33,17 @@ public extension NetworkClient {
     }
 
     static func live(
-        trustEvaluator: ServerTrustEvaluating = DefaultServerTrustEvaluator(),
+        trustedServers: TrustedServerStore = .shared,
+        trustEvaluator: ServerTrustEvaluating? = nil,
         certificates: ClientCertificateChallengeHandler = .shared,
         cookieStorage: HTTPCookieStorage = .appSession,
         protocolClasses: [AnyClass] = [],
         maxInMemoryResponseBytes: Int = NetworkClient.defaultMaxInMemoryResponseBytes
     ) -> NetworkClient {
         let network = LiveNetwork(
-            trustEvaluator: trustEvaluator,
+            trustEvaluator: trustEvaluator ?? PinnedServerTrustEvaluator(store: trustedServers),
             certificates: certificates,
+            trustedServers: trustedServers,
             cookieStorage: cookieStorage,
             protocolClasses: protocolClasses,
             maxInMemoryResponseBytes: maxInMemoryResponseBytes

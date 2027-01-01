@@ -36,7 +36,6 @@ struct SettingsAccountsSection: View {
                     ) {
                         cardContent
                     }
-                signOutRow
             } header: {
                 SettingsSectionHeader(L10n.Settings.sectionAccounts)
             }
@@ -57,19 +56,6 @@ struct SettingsAccountsSection: View {
         )
     }
 
-    private var signOutRow: some View {
-        DSNavigationRow(
-            title: store.account.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
-            icon: IconKit.signOut,
-            accessory: .none,
-            role: .destructive,
-            isLoading: store.account.isSigningOut
-        ) {
-            store.send(.account(.signOutButtonTapped))
-        }
-        .animation(DSMotion.quickFade, value: store.account.isSigningOut)
-    }
-
     private func finishPick() {
         guard case let .picked(pick) = card else { return }
         card = .hidden
@@ -78,6 +64,31 @@ struct SettingsAccountsSection: View {
         case let .server(serverURL): store.send(.account(.addAccountButtonTapped(on: serverURL)))
         case let .remove(account): store.send(.account(.removeAccountButtonTapped(account)))
         case .signOut: store.send(.account(.signOutButtonTapped))
+        }
+    }
+}
+
+struct SettingsSignOutSection: View {
+    let store: StoreOf<SettingsFeature>
+    @Environment(\.isSplitViewDetail) private var isSplitViewDetail
+
+    var body: some View {
+        if !isSplitViewDetail {
+            Section {
+                DSNavigationRow(
+                    title: store.account.isSigningOut ? L10n.Settings.signingOut : L10n.Settings.signOutButton,
+                    icon: IconKit.signOut,
+                    accessory: .none,
+                    role: .destructive,
+                    isLoading: store.account.isSigningOut
+                ) {
+                    store.send(.account(.signOutButtonTapped))
+                }
+                .animation(DSMotion.quickFade, value: store.account.isSigningOut)
+            } footer: {
+                SettingsVersionFooter(store: store)
+            }
+            .listRowBackground(Color.backgroundSecondary)
         }
     }
 }
@@ -147,13 +158,24 @@ struct SettingsProfileSection: View {
 
     var body: some View {
         Section {
-            if store.user.isAdmin {
-                DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
-                    store.send(.admin(.paneOpened(.server)))
+            Group {
+                if store.user.isAdmin {
+                    DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
+                        store.send(.admin(.paneOpened(.server)))
+                    }
+                    .disabled(store.account.isSigningOut)
+                } else {
+                    DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server) {
+                        store.send(.pagesChanged(store.pages + [.serverInfo]))
+                    }
                 }
-                .disabled(store.account.isSigningOut)
-            } else {
-                DSNavigationRow(title: L10n.Settings.rowServer, icon: IconKit.server, accessory: .none)
+            }
+            .overlay(alignment: .trailing) {
+                if store.serverInfo.showsOlderServerDot(on: .serverInfo) {
+                    NewFilesDot()
+                        .padding(.trailing, .space32)
+                        .accessibilityHidden(true)
+                }
             }
             SettingsClientCertificateRow(
                 detail: store.security.clientCertificateDetail,
@@ -180,9 +202,7 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.UploadSettings.navigationTitle, icon: IconKit.upload) {
                     store.send(.admin(.paneOpened(.uploads)))
                 }
-                DSNavigationRow(title: L10n.FolderSizeSettings.navigationTitle, icon: IconKit.folder) {
-                    store.send(.admin(.paneOpened(.folderSize)))
-                }
+                gatedRow(.folderSize, icon: IconKit.folder, pane: .folderSize)
                 DSNavigationRow(title: L10n.SearchIndexSettings.navigationTitle, icon: IconKit.search) {
                     store.send(.admin(.paneOpened(.searchIndex)))
                 }
@@ -197,25 +217,76 @@ struct SettingsServerAdminSection: View {
                 DSNavigationRow(title: L10n.Settings.rowAccessRules, icon: IconKit.shield) {
                     store.send(.admin(.paneOpened(.accessRules)))
                 }
-                DSNavigationRow(title: L10n.TrashSettings.navigationTitle, icon: IconKit.delete) {
-                    store.send(.admin(.paneOpened(.trash)))
-                }
-                DSNavigationRow(title: L10n.VersionedFiles.navigationTitle, icon: IconKit.archiveDocument) {
-                    store.send(.admin(.paneOpened(.versions)))
-                }
+                gatedRow(.trash, icon: IconKit.delete, pane: .trash)
+                gatedRow(.versions, icon: IconKit.archiveDocument, pane: .versions)
             } header: {
                 AdminGroupHeader(title: L10n.Settings.adminGroupAccess)
             }
             .listRowBackground(Color.backgroundSecondary)
             Section {
-                DSNavigationRow(title: L10n.ActivityLog.navigationTitle, icon: IconKit.time) {
-                    store.send(.admin(.paneOpened(.activity)))
-                }
+                gatedRow(.activity, icon: IconKit.time, pane: .activity)
                 DSNavigationRow(title: L10n.ServerTools.navigationTitle, icon: IconKit.gearshape) {
                     store.send(.admin(.paneOpened(.serverTools)))
                 }
             } header: {
                 AdminGroupHeader(title: L10n.Settings.adminGroupMonitoring)
+            }
+            .listRowBackground(Color.backgroundSecondary)
+        }
+    }
+}
+
+private extension SettingsServerAdminSection {
+    func gatedRow(
+        _ category: SettingsCategory,
+        icon: Image,
+        pane: SettingsFeature.AdminPane
+    ) -> some View {
+        let note = store.serverInfo.serverNote(for: category)
+        return DSNavigationRow(
+            title: category.title,
+            icon: icon,
+            accessory: note.map { .detail($0) } ?? .chevron
+        ) {
+            store.send(.admin(.paneOpened(pane)))
+        }
+        .disabled(note != nil)
+    }
+}
+
+struct SettingsServerInfoSection: View {
+    let store: StoreOf<SettingsFeature>
+
+    var body: some View {
+        let info = store.serverInfo
+        Section {
+            DSNavigationRow(
+                title: L10n.Settings.serverAddressRow,
+                icon: IconKit.server,
+                accessory: .detail(info.serverAddress)
+            )
+            if let version = info.serverVersion {
+                DSNavigationRow(
+                    title: L10n.Settings.serverVersionRow,
+                    icon: IconKit.info,
+                    accessory: .detail(version.description)
+                )
+            }
+        }
+        .listRowBackground(Color.backgroundSecondary)
+        if !info.missingFeatures.isEmpty {
+            Section {
+                ForEach(info.missingFeatures, id: \.self) { requirement in
+                    DSNavigationRow(
+                        title: requirement.title,
+                        icon: IconKit.info,
+                        accessory: .detail(L10n.Settings.serverNeeds(requirement.neededVersion))
+                    )
+                }
+            } header: {
+                SettingsSectionHeader(L10n.Settings.serverNotAvailableHeader)
+            } footer: {
+                Text(L10n.Settings.serverNotAvailableFooter)
             }
             .listRowBackground(Color.backgroundSecondary)
         }

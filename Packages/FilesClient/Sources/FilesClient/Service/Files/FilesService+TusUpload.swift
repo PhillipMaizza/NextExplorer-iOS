@@ -6,6 +6,8 @@ extension FilesService {
     private enum TusConstants {
         static let maxRetries = 3
         static let maxRestarts = 1
+        static let retryBaseMilliseconds = 500
+        static let retryCapMilliseconds = 4000
         static let copyBlockBytes = ByteSize.mebibyte
         static let tusFilePrefix = "\(SessionScratchLocation.uploadEnvelopePrefix)tus-"
         static let maxPlainMessageBytes = 300
@@ -108,6 +110,7 @@ extension FilesService {
             } catch let TusFailure.retryable(error) {
                 failures += 1
                 guard failures <= TusConstants.maxRetries else { throw error }
+                try await clock.sleep(for: Self.tusRetryDelay(afterFailure: failures))
                 offset = try await tusOffset(uploadURL: uploadURL)
             } catch let TusFailure.pieceTooLarge(error) {
                 guard let smaller = UploadMode.fallbackLadderMiB
@@ -116,6 +119,12 @@ extension FilesService {
                 pieceBytes = smaller * UploadSettings.bytesPerMiB
             }
         }
+    }
+
+    /// Doubles from half a second so a proxy restart or a Wi-Fi handover is outlasted instead of
+    /// spending every retry in the same instant; no jitter because one client talks to one server.
+    static func tusRetryDelay(afterFailure failures: Int) -> Duration {
+        .milliseconds(min(TusConstants.retryBaseMilliseconds << (failures - 1), TusConstants.retryCapMilliseconds))
     }
 
     private func createTusUpload(

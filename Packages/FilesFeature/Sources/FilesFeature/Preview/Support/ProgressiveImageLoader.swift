@@ -96,11 +96,14 @@ enum ProgressiveImageLoader {
         }
 
         /// A server behind mTLS asks this ephemeral session for the client certificate too; it
-        /// gets the same answer as every `NetworkClient` session. Server trust stays the system's.
+        /// gets the same answer as every `NetworkClient` session. Pinned servers are accepted too.
         func urlSession(
             _: URLSession, task _: URLSessionTask, didReceive challenge: URLAuthenticationChallenge
         ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
-            ClientCertificateChallengeHandler.shared.handle(challenge) ?? (.performDefaultHandling, nil)
+            if let answer = ClientCertificateChallengeHandler.shared.handle(challenge) {
+                return answer
+            }
+            return await PinnedServerTrustEvaluator(store: .shared).evaluate(challenge)
         }
 
         func urlSession(_: URLSession, task _: URLSessionTask, didCompleteWithError error: Error?) {

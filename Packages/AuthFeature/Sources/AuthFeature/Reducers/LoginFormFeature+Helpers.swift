@@ -12,6 +12,11 @@ extension LoginFormFeature {
         .send(.certificate(.lookUpRequested(Self.origin(scheme: state.scheme, host: state.host))))
     }
 
+    static func offerCertificate(for error: AuthClientError) -> Effect<Action> {
+        guard case let .untrustedServerCertificate(certificate) = error else { return .none }
+        return .send(.certificate(.serverCertificateOffered(certificate)))
+    }
+
     static func certificatePrompt(for error: AuthClientError, scheme: URLScheme, host: String) -> CertificatePrompt? {
         let kind: CertificatePrompt.Kind
         switch error {
@@ -223,6 +228,8 @@ extension LoginFormFeature {
         case .rateLimited: L10n.Login.errorRateLimited
         case .clientCertificateRequired: L10n.Login.errorClientCertificateRequired
         case .clientCertificateRejected: L10n.Login.errorClientCertificateRejected
+        case .untrustedServerCertificate: L10n.Login.errorServerCertificateNotTrusted
+        case .serverCertificateChanged: L10n.Login.errorServerCertificateChanged
         case .invalidCode: L10n.Login.errorInvalidCode
         case .secondFactorExpired: L10n.Login.errorSecondFactorExpired
         case .oidcCancelled, .oidcFailed: L10n.Login.errorSso

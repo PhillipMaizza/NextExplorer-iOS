@@ -1678,3 +1678,22 @@ login.errorAccountAlreadyAdded	Jesteś już zalogowany jako %@. Przełącz się 
 common.saveFailed	Nie udało się zapisać. Spróbuj ponownie.
 dialog.keepFiles	Zachowaj pliki
 dialog.staySignedIn	Pozostań zalogowany
+error.serverCertificateNotTrusted	Certyfikat tego serwera nie jest zaufany. Wyloguj się i zaloguj ponownie, aby go sprawdzić.
+error.serverCertificateChanged	Certyfikat tego serwera zmienił się od momentu nadania mu zaufania. Jeśli to nieoczekiwane, nie kontynuuj.
+login.errorServerCertificateNotTrusted	Certyfikat tego serwera nie jest zaufany.
+login.errorServerCertificateChanged	Certyfikat tego serwera zmienił się od momentu nadania mu zaufania. Jeśli to nieoczekiwane, nie kontynuuj.
+login.trustCertificateTitle	Zaufać temu serwerowi?
+login.trustCertificateMessage	„%1$@” przedstawia certyfikat, którego Twoje urządzenie nie może zweryfikować. Kontynuuj tylko wtedy, gdy ten odcisk palca pasuje do Twojego serwera:\n\n%2$@
+login.trustCertificateButton	Zaufaj i kontynuuj
+settings.serverNeedsVersion	Wymaga serwera %@
+settings.serverNeeds	wymaga %@
+settings.serverVersionRow	Wersja serwera
+settings.serverAddressRow	Adres
+settings.serverNotAvailableHeader	Niedostępne na tym serwerze
+settings.serverNotAvailableFooter	Zaktualizuj serwer, aby z nich korzystać. Wszystko inne działa jak dotąd.
+settings.serverFeatureTrash	Kosz
+settings.serverFeatureArchives	Wypakuj
+settings.serverFeatureVersions	Wersje plików
+settings.serverFeatureActivity	Dziennik aktywności
+settings.serverFeatureFolderSizes	Rozmiary folderów
+settings.serverOlderNote	Ten serwer jest starszy, niż oczekuje aplikacja.

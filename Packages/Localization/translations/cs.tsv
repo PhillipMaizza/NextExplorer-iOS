@@ -1612,3 +1612,22 @@ login.errorAccountAlreadyAdded	Už jste přihlášeni jako %@. Přepněte raděj
 common.saveFailed	Nepodařilo se uložit. Zkuste to znovu.
 dialog.keepFiles	Ponechat soubory
 dialog.staySignedIn	Zůstat přihlášen
+error.serverCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný. Odhlaste se a přihlaste se znovu, abyste ho zkontrolovali.
+error.serverCertificateChanged	Certifikát tohoto serveru se změnil od doby, kdy jste mu důvěřovali. Pokud jste to nečekali, nepokračujte.
+login.errorServerCertificateNotTrusted	Certifikát tohoto serveru není důvěryhodný.
+login.errorServerCertificateChanged	Certifikát tohoto serveru se změnil od doby, kdy jste mu důvěřovali. Pokud jste to nečekali, nepokračujte.
+login.trustCertificateTitle	Důvěřovat tomuto serveru?
+login.trustCertificateMessage	„%1$@“ předkládá certifikát, který vaše zařízení nedokáže ověřit. Pokračujte, jen pokud tento otisk odpovídá vašemu serveru:\n\n%2$@
+login.trustCertificateButton	Důvěřovat a pokračovat
+settings.serverNeedsVersion	Vyžaduje server %@
+settings.serverNeeds	vyžaduje %@
+settings.serverVersionRow	Verze serveru
+settings.serverAddressRow	Adresa
+settings.serverNotAvailableHeader	Na tomto serveru není k dispozici
+settings.serverNotAvailableFooter	Aktualizujte server, abyste je mohli používat. Vše ostatní funguje jako dřív.
+settings.serverFeatureTrash	Koš
+settings.serverFeatureArchives	Rozbalit
+settings.serverFeatureVersions	Verze souborů
+settings.serverFeatureActivity	Protokol aktivity
+settings.serverFeatureFolderSizes	Velikosti složek
+settings.serverOlderNote	Tento server je starší, než aplikace očekává.

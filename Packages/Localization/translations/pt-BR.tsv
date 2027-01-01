@@ -1593,3 +1593,22 @@ login.errorAccountAlreadyAdded	Você já está conectado como %@. Mude para essa
 common.saveFailed	Não foi possível salvar. Tente novamente.
 dialog.keepFiles	Manter arquivos
 dialog.staySignedIn	Continuar conectado
+error.serverCertificateNotTrusted	O certificado deste servidor não é confiável. Saia e entre novamente para revisá-lo.
+error.serverCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue.
+login.errorServerCertificateNotTrusted	O certificado deste servidor não é confiável.
+login.errorServerCertificateChanged	O certificado deste servidor mudou desde que você confiou nele. Se você não esperava isso, não continue.
+login.trustCertificateTitle	Confiar neste servidor?
+login.trustCertificateMessage	“%1$@” apresenta um certificado que seu dispositivo não consegue verificar. Continue somente se esta impressão digital corresponder ao seu servidor:\n\n%2$@
+login.trustCertificateButton	Confiar e continuar
+settings.serverNeedsVersion	Requer o servidor %@
+settings.serverNeeds	requer %@
+settings.serverVersionRow	Versão do servidor
+settings.serverAddressRow	Endereço
+settings.serverNotAvailableHeader	Indisponível neste servidor
+settings.serverNotAvailableFooter	Atualize o servidor para usá-los. Todo o resto funciona como antes.
+settings.serverFeatureTrash	Lixeira
+settings.serverFeatureArchives	Extrair
+settings.serverFeatureVersions	Versões de arquivos
+settings.serverFeatureActivity	Registro de atividades
+settings.serverFeatureFolderSizes	Tamanho das pastas
+settings.serverOlderNote	Este servidor é mais antigo do que o app espera.

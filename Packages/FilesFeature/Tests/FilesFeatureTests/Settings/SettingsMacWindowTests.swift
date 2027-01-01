@@ -64,6 +64,33 @@ struct SettingsMacWindowTests: SettingsFeatureTestSupport {
     }
 
     @Test
+    func anAccountThatBecomesAdminOpensTheStoredPaneOfAnOpenWindow() async {
+        let promoted = User(id: user.id, username: user.username, email: user.email, roles: [UserRole.admin])
+        var state = state(user: user, category: .thumbnails)
+        state.windowOwnerAccountID = state.accountID
+        let store = makeStore(state: state)
+
+        await store.send(.userChanged(promoted)) { $0.user = promoted }
+        await store.receive(\.admin.userChanged) {
+            $0.admin.isAdmin = true
+            $0.admin.userID = promoted.id
+        }
+        await store.receive(\.admin.paneOpened) { $0.admin.open(.thumbnails) }
+    }
+
+    @Test
+    func anAccountThatBecomesAdminOpensNothingWithoutAMacWindow() async {
+        let promoted = User(id: user.id, username: user.username, email: user.email, roles: [UserRole.admin])
+        let store = makeStore(state: state(user: user, category: .thumbnails))
+
+        await store.send(.userChanged(promoted)) { $0.user = promoted }
+        await store.receive(\.admin.userChanged) {
+            $0.admin.isAdmin = true
+            $0.admin.userID = promoted.id
+        }
+    }
+
+    @Test
     func leavingAnAdminPaneReleasesIt() async {
         let store = makeStore(state: state(user: admin, category: .files, isThumbnailsDirty: true))
 

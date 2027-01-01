@@ -88,15 +88,20 @@ struct SharedInspector: View {
         .defaultScrollAnchor(.top)
         .safeAreaInset(edge: .bottom, spacing: .zero) {
             if isByMe, let share {
-                Button(L10n.Shared.deleteLink) { store.send(.deleteButtonTapped(share)) }
-                    .buttonStyle(.plain)
-                    .type(.body3(.semibold))
-                    .foregroundStyle(Color.negativeText)
-                    .disabled(store.deletingIDs.contains(share.id))
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(InspectorMetrics.padding)
-                    .background(Color.regularCard)
-                    .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
+                Button {
+                    store.send(.deleteButtonTapped(share))
+                } label: {
+                    Text(L10n.Shared.deleteLink)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(InspectorMetrics.padding)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .type(.body3(.semibold))
+                .foregroundStyle(Color.negativeText)
+                .disabled(store.deletingIDs.contains(share.id))
+                .background(Color.regularCard)
+                .accessibilityIdentifier(AccessibilityIdentifiers.Shared.deleteShare)
             }
         }
         .id(share?.id ?? item.id)

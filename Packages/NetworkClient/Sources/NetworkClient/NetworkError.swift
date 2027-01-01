@@ -21,6 +21,8 @@ public enum NetworkError: Error, Equatable, Sendable {
     /// A client certificate was presented and the server refused it (untrusted issuer,
     /// expired, revoked).
     case clientCertificateRejected
+    case untrustedServerCertificate(PresentedCertificate)
+    case serverCertificateChanged(PresentedCertificate)
 }
 
 extension NetworkError {
@@ -31,7 +33,8 @@ extension NetworkError {
         _ error: Error,
         url: URL? = nil,
         isMutation: Bool = false,
-        certificates: ClientCertificateChallengeHandler? = nil
+        certificates: ClientCertificateChallengeHandler? = nil,
+        trustedServers: TrustedServerStore? = nil
     ) -> NetworkError {
         guard let urlError = error as? URLError else {
             return .transport(error.localizedDescription)
@@ -43,6 +46,14 @@ extension NetworkError {
             return .clientCertificateRejected
         default:
             break
+        }
+        if trustRefusalCodes.contains(urlError.code),
+           let failure = trustedServers?.recentFailure(for: url ?? urlError.failingURL)
+        {
+            switch failure {
+            case let .untrusted(certificate): return .untrustedServerCertificate(certificate)
+            case let .changed(certificate): return .serverCertificateChanged(certificate)
+            }
         }
         if certificateDropCodes.contains(urlError.code),
            let outcome = certificates?.recentOutcome(for: url ?? urlError.failingURL)
@@ -57,6 +68,14 @@ extension NetworkError {
         }
         return .transport(error.localizedDescription)
     }
+
+    private static let trustRefusalCodes: Set<URLError.Code> = [
+        .serverCertificateUntrusted,
+        .serverCertificateHasUnknownRoot,
+        .serverCertificateHasBadDate,
+        .serverCertificateNotYetValid,
+        .secureConnectionFailed,
+    ]
 
     private static let certificateDropCodes: Set<URLError.Code> = [
         .networkConnectionLost,

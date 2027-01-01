@@ -11,11 +11,16 @@ private enum Metrics {
 
 /// Permissions as a native Mac dialog: owner and group, the read, write and execute checkboxes
 /// with the numeric mode, then Save, which applies whichever of the two changed.
-struct PermissionsDialog: View {
+package struct PermissionsDialog: View {
     @Bindable var store: StoreOf<PermissionsFeature>
+
+    package init(store: StoreOf<PermissionsFeature>) {
+        self.store = store
+    }
+
     @Environment(\.dismiss) private var dismiss
 
-    var body: some View {
+    package var body: some View {
         FormSheet(
             title: L10n.Permissions.titleFor(store.item.name),
             confirmTitle: L10n.Common.save,

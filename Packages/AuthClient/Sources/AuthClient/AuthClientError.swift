@@ -30,6 +30,8 @@ public enum AuthClientError: Error, Equatable, Sendable {
     case clientCertificateRequired
     /// The installed client certificate was refused by the server.
     case clientCertificateRejected
+    case untrustedServerCertificate(PresentedCertificate)
+    case serverCertificateChanged
 }
 
 public extension AuthClientError {
@@ -40,7 +42,8 @@ public extension AuthClientError {
             true
         case .server, .network, .decoding, .keychain, .noAuthMethodsEnabled, .oidcCancelled, .oidcFailed,
              .secondFactorRequired, .invalidCode, .secondFactorExpired, .rateLimited,
-             .clientCertificateRequired, .clientCertificateRejected:
+             .clientCertificateRequired, .clientCertificateRejected, .untrustedServerCertificate,
+             .serverCertificateChanged:
             false
         }
     }

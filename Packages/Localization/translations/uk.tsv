@@ -1613,3 +1613,22 @@ login.errorAccountAlreadyAdded	Ви вже ввійшли як %@. Перейд�
 common.saveFailed	Не вдалося зберегти. Спробуйте ще раз.
 dialog.keepFiles	Залишити файли
 dialog.staySignedIn	Залишитися в акаунті
+error.serverCertificateNotTrusted	Сертифікат цього сервера не є довіреним. Вийдіть і увійдіть знову, щоб перевірити його.
+error.serverCertificateChanged	Сертифікат цього сервера змінився відтоді, як ви йому довірилися. Якщо ви цього не очікували, не продовжуйте.
+login.errorServerCertificateNotTrusted	Сертифікат цього сервера не є довіреним.
+login.errorServerCertificateChanged	Сертифікат цього сервера змінився відтоді, як ви йому довірилися. Якщо ви цього не очікували, не продовжуйте.
+login.trustCertificateTitle	Довіряти цьому серверу?
+login.trustCertificateMessage	Сервер «%1$@» подає сертифікат, який ваш пристрій не може перевірити. Продовжуйте, лише якщо цей відбиток збігається з вашим сервером:\n\n%2$@
+login.trustCertificateButton	Довіряти й продовжити
+settings.serverNeedsVersion	Потрібен сервер %@
+settings.serverNeeds	потрібен %@
+settings.serverVersionRow	Версія сервера
+settings.serverAddressRow	Адреса
+settings.serverNotAvailableHeader	Недоступно на цьому сервері
+settings.serverNotAvailableFooter	Оновіть сервер, щоб користуватися ними. Усе інше працює як раніше.
+settings.serverFeatureTrash	Кошик
+settings.serverFeatureArchives	Розпакувати
+settings.serverFeatureVersions	Версії файлів
+settings.serverFeatureActivity	Журнал дій
+settings.serverFeatureFolderSizes	Розміри папок
+settings.serverOlderNote	Цей сервер старший, ніж очікує застосунок.

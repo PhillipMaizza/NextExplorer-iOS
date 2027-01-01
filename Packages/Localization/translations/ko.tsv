@@ -1558,3 +1558,22 @@ login.errorAccountAlreadyAdded	이미 %@(으)로 로그인되어 있습니다. �
 common.saveFailed	저장할 수 없습니다. 다시 시도해 주세요.
 dialog.keepFiles	파일 유지
 dialog.staySignedIn	로그인 유지
+error.serverCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다. 확인하려면 로그아웃한 다음 다시 로그인하세요.
+error.serverCertificateChanged	이 서버의 인증서가 신뢰한 이후 변경되었습니다. 예상하지 못한 경우 계속하지 마세요.
+login.errorServerCertificateNotTrusted	이 서버의 인증서를 신뢰할 수 없습니다.
+login.errorServerCertificateChanged	이 서버의 인증서가 신뢰한 이후 변경되었습니다. 예상하지 못한 경우 계속하지 마세요.
+login.trustCertificateTitle	이 서버를 신뢰하시겠습니까?
+login.trustCertificateMessage	“%1$@”이(가) 기기에서 확인할 수 없는 인증서를 제시합니다. 이 지문이 내 서버와 일치하는 경우에만 계속하세요:\n\n%2$@
+login.trustCertificateButton	신뢰하고 계속
+settings.serverNeedsVersion	서버 %@ 필요
+settings.serverNeeds	%@ 필요
+settings.serverVersionRow	서버 버전
+settings.serverAddressRow	주소
+settings.serverNotAvailableHeader	이 서버에서는 사용할 수 없음
+settings.serverNotAvailableFooter	사용하려면 서버를 업데이트하세요. 그 밖의 기능은 이전처럼 작동합니다.
+settings.serverFeatureTrash	휴지통
+settings.serverFeatureArchives	압축 풀기
+settings.serverFeatureVersions	파일 버전
+settings.serverFeatureActivity	활동 로그
+settings.serverFeatureFolderSizes	폴더 크기
+settings.serverOlderNote	이 서버는 앱이 기대하는 것보다 오래된 버전입니다.

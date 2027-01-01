@@ -26,6 +26,8 @@ public enum FilesClientError: Error, Equatable, Sendable {
     case clientCertificateRequired
     /// The installed client certificate was refused by the server.
     case clientCertificateRejected
+    case serverCertificateNotTrusted
+    case serverCertificateChanged
     case archivePasswordRequired
     case archiveInvalidPassword
 }

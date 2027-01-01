@@ -1638,3 +1638,22 @@ login.errorAccountAlreadyAdded	Ești deja conectat ca %@. Comută la acel cont.
 common.saveFailed	Nu s-a putut salva. Încearcă din nou.
 dialog.keepFiles	Păstrează fișierele
 dialog.staySignedIn	Rămâi conectat
+error.serverCertificateNotTrusted	Certificatul acestui server nu este de încredere. Deconectează-te și conectează-te din nou pentru a-l verifica.
+error.serverCertificateChanged	Certificatul acestui server s-a schimbat de când ai avut încredere în el. Dacă nu te așteptai la asta, nu continua.
+login.errorServerCertificateNotTrusted	Certificatul acestui server nu este de încredere.
+login.errorServerCertificateChanged	Certificatul acestui server s-a schimbat de când ai avut încredere în el. Dacă nu te așteptai la asta, nu continua.
+login.trustCertificateTitle	Ai încredere în acest server?
+login.trustCertificateMessage	„%1$@” prezintă un certificat pe care dispozitivul tău nu îl poate verifica. Continuă doar dacă această amprentă se potrivește cu serverul tău:\n\n%2$@
+login.trustCertificateButton	Am încredere și continui
+settings.serverNeedsVersion	Necesită serverul %@
+settings.serverNeeds	necesită %@
+settings.serverVersionRow	Versiunea serverului
+settings.serverAddressRow	Adresă
+settings.serverNotAvailableHeader	Indisponibil pe acest server
+settings.serverNotAvailableFooter	Actualizează serverul pentru a le folosi. Tot restul funcționează ca înainte.
+settings.serverFeatureTrash	Coș de gunoi
+settings.serverFeatureArchives	Extrage
+settings.serverFeatureVersions	Versiuni de fișiere
+settings.serverFeatureActivity	Jurnal de activitate
+settings.serverFeatureFolderSizes	Dimensiunea dosarelor
+settings.serverOlderNote	Acest server este mai vechi decât se așteaptă aplicația.

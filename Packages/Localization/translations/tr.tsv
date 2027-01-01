@@ -1529,3 +1529,22 @@ login.errorAccountAlreadyAdded	Zaten %@ olarak oturum açtınız. Bunun yerine o
 common.saveFailed	Kaydedilemedi. Tekrar dene.
 dialog.keepFiles	Dosyaları koru
 dialog.staySignedIn	Oturumu açık tut
+error.serverCertificateNotTrusted	Bu sunucunun sertifikası güvenilir değil. İncelemek için oturumu kapatıp yeniden açın.
+error.serverCertificateChanged	Bu sunucunun sertifikası, ona güvendiğinizden beri değişti. Beklemiyorsanız devam etmeyin.
+login.errorServerCertificateNotTrusted	Bu sunucunun sertifikası güvenilir değil.
+login.errorServerCertificateChanged	Bu sunucunun sertifikası, ona güvendiğinizden beri değişti. Beklemiyorsanız devam etmeyin.
+login.trustCertificateTitle	Bu Sunucuya Güvenilsin mi?
+login.trustCertificateMessage	“%1$@” cihazınızın doğrulayamadığı bir sertifika sunuyor. Yalnızca bu parmak izi sunucunuzla eşleşiyorsa devam edin:\n\n%2$@
+login.trustCertificateButton	Güven ve Devam Et
+settings.serverNeedsVersion	Sunucu %@ gerekir
+settings.serverNeeds	%@ gerekir
+settings.serverVersionRow	Sunucu sürümü
+settings.serverAddressRow	Adres
+settings.serverNotAvailableHeader	Bu sunucuda kullanılamıyor
+settings.serverNotAvailableFooter	Kullanmak için sunucuyu güncelleyin. Diğer her şey eskisi gibi çalışır.
+settings.serverFeatureTrash	Çöp Kutusu
+settings.serverFeatureArchives	Arşivden Çıkar
+settings.serverFeatureVersions	Dosya Sürümleri
+settings.serverFeatureActivity	Etkinlik Günlüğü
+settings.serverFeatureFolderSizes	Klasör Boyutları
+settings.serverOlderNote	Bu sunucu, uygulamanın beklediğinden eski.

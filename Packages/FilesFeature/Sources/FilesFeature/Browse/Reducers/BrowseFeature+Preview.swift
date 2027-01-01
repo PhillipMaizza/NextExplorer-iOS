@@ -62,10 +62,15 @@ extension BrowseFeature.State {
         isVersionsEnabled = features.isVersionsEnabled
         officeExtensions = features.officeExtensions
         archiveExtensions = features.archiveExtensions ?? []
+        featuresNeedingNewerServer = features.featuresNeedingNewerServer
     }
 
     func canExtractOnServer(_ item: FileItem) -> Bool {
         archiveExtensions.contains(item.kind.lowercased())
+    }
+
+    func needsNewerServerToExtract(_ item: FileItem) -> Bool {
+        featuresNeedingNewerServer.contains(.archives) && item.isArchive && !canExtract(item)
     }
 
     func canExtract(_ item: FileItem) -> Bool {

@@ -1758,3 +1758,22 @@ login.errorAccountAlreadyAdded	أنت مسجّل الدخول بالفعل با�
 common.saveFailed	تعذّر الحفظ. حاول مرة أخرى.
 dialog.keepFiles	احتفظ بالملفات
 dialog.staySignedIn	ابقَ مسجّلاً الدخول
+error.serverCertificateNotTrusted	شهادة هذا الخادم غير موثوقة. سجّل الخروج ثم سجّل الدخول مرة أخرى لمراجعتها.
+error.serverCertificateChanged	تغيّرت شهادة هذا الخادم منذ أن وثقت بها. إذا لم تكن تتوقع ذلك، فلا تتابع.
+login.errorServerCertificateNotTrusted	شهادة هذا الخادم غير موثوقة.
+login.errorServerCertificateChanged	تغيّرت شهادة هذا الخادم منذ أن وثقت بها. إذا لم تكن تتوقع ذلك، فلا تتابع.
+login.trustCertificateTitle	هل تثق بهذا الخادم؟
+login.trustCertificateMessage	يقدّم «%1$@» شهادة لا يستطيع جهازك التحقق منها. تابع فقط إذا كانت هذه البصمة تطابق خادمك:\n\n%2$@
+login.trustCertificateButton	ثق وتابع
+settings.serverNeedsVersion	يتطلب الخادم %@
+settings.serverNeeds	يتطلب %@
+settings.serverVersionRow	إصدار الخادم
+settings.serverAddressRow	العنوان
+settings.serverNotAvailableHeader	غير متاح على هذا الخادم
+settings.serverNotAvailableFooter	حدّث الخادم لاستخدامها. كل شيء آخر يعمل كما كان.
+settings.serverFeatureTrash	سلة المحذوفات
+settings.serverFeatureArchives	استخراج
+settings.serverFeatureVersions	إصدارات الملفات
+settings.serverFeatureActivity	سجل النشاط
+settings.serverFeatureFolderSizes	أحجام المجلدات
+settings.serverOlderNote	هذا الخادم أقدم مما يتوقعه التطبيق.

@@ -39,7 +39,7 @@ def action_cases(text: str) -> list[str]:
 
 def tracked(pattern: str) -> list[Path]:
     out = subprocess.check_output(["git", "ls-files", pattern], cwd=ROOT, text=True)
-    return [ROOT / p for p in out.split("\n") if p]
+    return [ROOT / p for p in out.split("\n") if p and (ROOT / p).exists()]
 
 
 def main() -> int:

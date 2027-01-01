@@ -67,7 +67,7 @@ extension FilesClientLiveTests {
             )
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
-            let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let service = makeTusService(clock: RecordingClock())
 
             try await service.uploadChunked(
                 FilesService.TusJob(
@@ -208,7 +208,8 @@ extension FilesClientLiveTests {
             )
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
-            let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let clock = RecordingClock()
+            let service = makeTusService(clock: clock)
 
             try await service.uploadChunked(
                 FilesService.TusJob(
@@ -218,6 +219,7 @@ extension FilesClientLiveTests {
             ) { _ in }
 
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["POST", "PATCH", "HEAD", "PATCH"])
+            #expect(clock.sleeps == [.milliseconds(500)])
         }
 
         @Test
@@ -230,7 +232,8 @@ extension FilesClientLiveTests {
             )
             let fileURL = try makeTempFile(contents: "abcd")
             defer { try? FileManager.default.removeItem(at: fileURL) }
-            let service = FilesService(networkClient: .live(protocolClasses: [StubURLProtocol.self]))
+            let clock = RecordingClock()
+            let service = makeTusService(clock: clock)
 
             await #expect(throws: FilesClientError.server(statusCode: 502)) {
                 try await service.uploadChunked(
@@ -241,6 +244,7 @@ extension FilesClientLiveTests {
                 ) { _ in }
             }
             #expect(StubURLProtocol.requests.filter { $0.httpMethod == HTTPMethod.patch.rawValue }.count == 4)
+            #expect(clock.sleeps == [.milliseconds(500), .seconds(1), .seconds(2)])
 
             StubURLProtocol.requests = []
             StubURLProtocol.methodStubs["PATCH \(uploadPath)"] = tusStub(507)
@@ -253,6 +257,12 @@ extension FilesClientLiveTests {
                 ) { _ in }
             }
             #expect(StubURLProtocol.requests.map(\.httpMethod) == ["POST", "PATCH"])
+        }
+
+        @Test
+        func theRetryDelayDoublesFromHalfASecondAndStopsAtFourSeconds() {
+            let delays = (1 ... 5).map { FilesService.tusRetryDelay(afterFailure: $0) }
+            #expect(delays == [.milliseconds(500), .seconds(1), .seconds(2), .seconds(4), .seconds(4)])
         }
 
         @Test

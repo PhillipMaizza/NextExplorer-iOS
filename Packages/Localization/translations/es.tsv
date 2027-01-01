@@ -1598,3 +1598,22 @@ login.errorAccountAlreadyAdded	Ya has iniciado sesión como %@. Cambia a esa cue
 common.saveFailed	No se pudo guardar. Inténtalo de nuevo.
 dialog.keepFiles	Conservar archivos
 dialog.staySignedIn	Mantener sesión iniciada
+error.serverCertificateNotTrusted	El certificado de este servidor no es de confianza. Cierra sesión e inicia sesión de nuevo para revisarlo.
+error.serverCertificateChanged	El certificado de este servidor ha cambiado desde que confiaste en él. Si no lo esperabas, no continúes.
+login.errorServerCertificateNotTrusted	El certificado de este servidor no es de confianza.
+login.errorServerCertificateChanged	El certificado de este servidor ha cambiado desde que confiaste en él. Si no lo esperabas, no continúes.
+login.trustCertificateTitle	¿Confiar en este servidor?
+login.trustCertificateMessage	«%1$@» presenta un certificado que tu dispositivo no puede verificar. Continúa solo si esta huella coincide con tu servidor:\n\n%2$@
+login.trustCertificateButton	Confiar y continuar
+settings.serverNeedsVersion	Requiere el servidor %@
+settings.serverNeeds	requiere %@
+settings.serverVersionRow	Versión del servidor
+settings.serverAddressRow	Dirección
+settings.serverNotAvailableHeader	No disponible en este servidor
+settings.serverNotAvailableFooter	Actualiza el servidor para usarlas. Todo lo demás funciona como antes.
+settings.serverFeatureTrash	Papelera
+settings.serverFeatureArchives	Extraer
+settings.serverFeatureVersions	Versiones de archivos
+settings.serverFeatureActivity	Registro de actividad
+settings.serverFeatureFolderSizes	Tamaño de carpetas
+settings.serverOlderNote	Este servidor es más antiguo de lo que la app espera.

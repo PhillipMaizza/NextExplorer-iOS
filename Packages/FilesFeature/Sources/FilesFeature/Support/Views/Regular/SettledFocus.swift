@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// Takes focus when an inline editor appears and keeps it through the focus bounce that follows a
-/// context menu or the Return that started the edit: a loss within the first 0.6 s takes focus
-/// back instead of ending the edit.
+/// Takes focus when an inline editor appears and keeps it through the focus bounce after a context
+/// menu or Return: a loss within the first 0.6 s takes focus back instead of ending the edit.
 private struct SettledFocus: ViewModifier {
     static let settleInterval: TimeInterval = 0.6
 

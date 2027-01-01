@@ -67,7 +67,7 @@ public final class BackgroundUploader: NSObject, @unchecked Sendable {
         notifier: UploadNotifier = .live,
         notifications: NotificationCenterClient = .live,
         certificates: ClientCertificateChallengeHandler = .shared,
-        trustEvaluator: any ServerTrustEvaluating = DefaultServerTrustEvaluator(),
+        trustEvaluator: any ServerTrustEvaluating = PinnedServerTrustEvaluator(store: .shared),
         defaults: UserDefaults = AppGroup.defaults,
         now: @escaping @Sendable () -> Date = { Date() },
         availableCapacity: @escaping @Sendable (URL) -> Int64? = DiskSpace.availableCapacity,

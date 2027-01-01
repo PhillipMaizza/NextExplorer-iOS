@@ -14,13 +14,18 @@ public struct ClientCertificateClient: Sendable {
         _ origin: ClientCertificateOrigin
     ) async throws -> ClientCertificateSummary
     public var remove: @Sendable (_ origin: ClientCertificateOrigin) async -> Void
-    /// Removes every certificate except those for the given servers (an empty set removes all).
+    /// Removes every certificate and trusted server except those for the given servers (an empty set
+    /// removes all).
     public var removeAll: @Sendable (_ except: Set<ClientCertificateOrigin>) async -> Void
     public var hasCertificate: @Sendable (_ url: URL) -> Bool = { _ in false }
+    public var trustServer: @Sendable (_ certificate: PresentedCertificate) async throws -> Void
 }
 
 public extension ClientCertificateClient {
-    static func live(store: ClientIdentityStore) -> ClientCertificateClient {
+    static func live(
+        store: ClientIdentityStore,
+        trustedServers: TrustedServerStore = .shared
+    ) -> ClientCertificateClient {
         ClientCertificateClient(
             summary: { origin in
                 await Task.detached(priority: .userInitiated) { store.summary(for: origin) }.value
@@ -34,9 +39,13 @@ public extension ClientCertificateClient {
                 await Task.detached(priority: .userInitiated) { store.remove(for: origin) }.value
             },
             removeAll: { keep in
-                await Task.detached(priority: .userInitiated) { store.removeAll(except: keep) }.value
+                await Task.detached(priority: .userInitiated) {
+                    store.removeAll(except: keep)
+                    try? trustedServers.forget(except: keep)
+                }.value
             },
-            hasCertificate: { store.hasCertificate(for: $0) }
+            hasCertificate: { store.hasCertificate(for: $0) },
+            trustServer: { certificate in try trustedServers.trust(certificate) }
         )
     }
 
@@ -56,7 +65,8 @@ public extension ClientCertificateClient {
             removeAll: { keep in storage.withValue { $0 = $0.filter { keep.contains($0.key) } } },
             hasCertificate: { url in
                 ClientCertificateOrigin(url: url).map { storage.value[$0] != nil } ?? false
-            }
+            },
+            trustServer: { _ in }
         )
     }
 }

@@ -25,10 +25,8 @@ struct ScreenClassTests {
         #expect(screen.usesPadDesign == usesPadDesign)
     }
 
-    @Test("Phone family and iPad shapes are told apart")
+    @Test("iPad shapes are told apart")
     func families() {
-        #expect(ScreenClass.phoneOpen.isPhoneFamily)
-        #expect(!ScreenClass.padPortrait.isPhoneFamily)
         #expect(ScreenClass.padLandscape.isLandscape)
         #expect(!ScreenClass.padPortrait.isLandscape)
         #expect(!ScreenClass.phoneOpen.isPad)
