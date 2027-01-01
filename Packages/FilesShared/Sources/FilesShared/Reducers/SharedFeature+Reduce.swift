@@ -101,12 +101,7 @@ extension SharedFeature {
             state.phases[segment] = .loaded
             state.dataSources[segment] = .live
             state.refreshFailures[segment] = nil
-            let identified = IdentifiedArrayOf.firstWins(shares)
-            if segment == .byMe {
-                state.byMe = identified
-            } else {
-                state.withMe = identified
-            }
+            state.setShares(shares, for: segment)
             state.sharesChanged()
             syncCache(state, segment: segment)
             return .none
@@ -134,12 +129,7 @@ extension SharedFeature {
 
         case let .offlineSharesResolved(segment, cached, fetchedAt, error):
             guard let cached, let fetchedAt else { return failLoad(&state, segment: segment, error) }
-            let identified = IdentifiedArrayOf.firstWins(cached)
-            if segment == .byMe {
-                state.byMe = identified
-            } else {
-                state.withMe = identified
-            }
+            state.setShares(cached, for: segment)
             state.phases[segment] = .loaded
             state.dataSources[segment] = .cached(fetchedAt: fetchedAt)
             state.refreshFailures[segment] = nil
@@ -154,14 +144,8 @@ extension SharedFeature {
     func reduceCachedSharesPaintedAndUsersResponse(_ state: inout State, _ action: Action) -> Effect<Action> {
         switch action {
         case let .cachedSharesPainted(segment, cached):
-            let isEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
-            guard state.phases[segment] == .loading, isEmpty else { return .none }
-            let identified = IdentifiedArrayOf.firstWins(cached)
-            if segment == .byMe {
-                state.byMe = identified
-            } else {
-                state.withMe = identified
-            }
+            guard state.phases[segment] == .loading, state.shares(for: segment).isEmpty else { return .none }
+            state.setShares(cached, for: segment)
             state.phases[segment] = .loaded
             state.sharesChanged()
             return .none

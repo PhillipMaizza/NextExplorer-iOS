@@ -9,8 +9,7 @@ import SwiftUI
 
 extension SharedFeature {
     func failLoad(_ state: inout State, segment: Segment, _ error: FilesClientError) -> Effect<Action> {
-        let segmentEmpty = (segment == .byMe ? state.byMe : state.withMe).isEmpty
-        if segmentEmpty {
+        if state.shares(for: segment).isEmpty {
             state.phases[segment] = .failure(error)
             state.refreshFailures[segment] = nil
         } else {
@@ -31,9 +30,8 @@ extension SharedFeature {
     }
 
     func load(_ state: inout State, segment: Segment) -> Effect<Action> {
-        let current = segment == .byMe ? state.byMe : state.withMe
         let paint: Effect<Action>
-        if !(state.phases[segment]?.hasLoaded ?? false), current.isEmpty {
+        if !(state.phases[segment]?.hasLoaded ?? false), state.shares(for: segment).isEmpty {
             let cached = cachedShares(state, segment)
             paint = .run { send in
                 guard let cached = cached() else { return }
@@ -53,22 +51,22 @@ extension SharedFeature {
         let filesClient = filesClient
         return .run { send in
             try await send(.sharesResponse(segment, apiResult {
-                try segment == .byMe
-                    ? await filesClient.mySharedLinks(serverURL)
-                    : await filesClient.sharedWithMeLinks(serverURL)
+                switch segment {
+                case .byMe: try await filesClient.mySharedLinks(serverURL)
+                case .withMe: try await filesClient.sharedWithMeLinks(serverURL)
+                }
             }))
         }
         .cancellable(id: CancelID.load(segment), cancelInFlight: true)
     }
 
     func syncCache(_ state: State, segment: Segment) {
-        let shares = segment == .byMe ? state.byMe : state.withMe
         ListCache.save(
             jsonCacheStore,
             Self.cacheNamespace(segment),
             serverURL: state.serverURL,
             scope: state.cacheScope,
-            value: Array(shares)
+            value: Array(state.shares(for: segment))
         )
     }
 

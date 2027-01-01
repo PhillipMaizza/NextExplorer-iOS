@@ -267,6 +267,13 @@ public struct GuideButton: View {
         case primary
         case secondary
         case tertiary
+
+        var regularStyle: DSButtonStyle {
+            switch self {
+            case .primary: .primary
+            case .secondary, .tertiary: .secondary
+            }
+        }
     }
 
     private let title: String
@@ -298,7 +305,7 @@ public struct GuideButton: View {
 
     private var regular: some View {
         Button(title, action: action)
-            .buttonStyle(.ds(role == .primary ? .primary : .secondary))
+            .buttonStyle(.ds(role.regularStyle))
     }
 
     private var phoneStyle: DSButtonStyle {

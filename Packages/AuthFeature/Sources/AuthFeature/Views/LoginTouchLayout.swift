@@ -14,6 +14,13 @@
     enum LoginPageContent: Equatable {
         case shown
         case cleared
+
+        var opacity: Double {
+            switch self {
+            case .shown: 1
+            case .cleared: 0
+            }
+        }
     }
 
     struct LoginTouchLayout<Pages: View>: View {
@@ -87,7 +94,7 @@
                 )
             } content: {
                 pages(shownPage)
-                    .opacity(content == .shown ? 1 : 0)
+                    .opacity(content.opacity)
             }
             .environment(\.regularInsetFill, .regularSegment)
             .task(id: store.currentPage) { await turn(to: store.currentPage) }

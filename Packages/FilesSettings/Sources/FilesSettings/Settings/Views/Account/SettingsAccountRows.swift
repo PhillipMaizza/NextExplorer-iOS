@@ -63,7 +63,7 @@ struct AccountHeroRow: View {
     }
 
     private var disclosureValue: String {
-        let state = disclosure == .expanded ? L10n.Common.expanded : L10n.Common.collapsed
+        let state = disclosure?.accessibilityValue ?? L10n.Common.collapsed
         return account.adminBadgeValue.isEmpty ? state : L10n.Common.pair(account.adminBadgeValue, state)
     }
 

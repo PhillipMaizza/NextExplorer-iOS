@@ -3,19 +3,31 @@ import SwiftUI
 
 extension LoginStepState {
     var badgeFill: Color {
-        self == .upcoming ? .regularChromeButton : .accent
+        switch self {
+        case .upcoming: .regularChromeButton
+        case .done, .current: .accent
+        }
     }
 
     var titleTrait: Typography.Trait {
-        self == .current ? .semibold : .regular
+        switch self {
+        case .current: .semibold
+        case .done, .upcoming: .regular
+        }
     }
 
     var titleColor: Color {
-        self == .upcoming ? .secondaryDS : .regularChromeText
+        switch self {
+        case .upcoming: .secondaryDS
+        case .done, .current: .regularChromeText
+        }
     }
 
     var numberColor: Color {
-        self == .current ? .onAccent : .secondaryDS
+        switch self {
+        case .current: .onAccent
+        case .done, .upcoming: .secondaryDS
+        }
     }
 
     var isSelected: Bool {

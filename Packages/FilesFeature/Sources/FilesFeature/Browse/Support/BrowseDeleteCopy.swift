@@ -82,7 +82,7 @@ enum BrowseDeleteCopy {
             dismissTitle: L10n.Dialog.keepFiles,
             neutralTitle: isTrashBound ? L10n.Trash.deletePermanently : nil,
             role: role(check),
-            confirmState: check == .checking ? .preparing : .ready,
+            confirmState: check.confirmState,
             onConfirm: onConfirm,
             onNeutral: isTrashBound ? onDeletePermanently : nil,
             onDismiss: onDismiss
@@ -172,6 +172,15 @@ extension TrashRefusal {
         case .zoneUnwritable: L10n.Trash.reasonZoneUnwritable
         case .noZone: L10n.Trash.reasonNoZone
         case .unknown: L10n.Trash.reasonUnknown
+        }
+    }
+}
+
+private extension BrowseFeature.DeleteImpactCheck {
+    var confirmState: DSConfirmState {
+        switch self {
+        case .checking: .preparing
+        case .idle, .loaded, .unavailable: .ready
         }
     }
 }

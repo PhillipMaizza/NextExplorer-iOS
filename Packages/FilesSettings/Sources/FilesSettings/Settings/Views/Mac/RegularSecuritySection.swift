@@ -1,6 +1,7 @@
 import ComposableArchitecture
 import CoreModels
 import DesignSystem
+import FilesServerSettings
 import FilesSupport
 import Localization
 import SwiftUI
@@ -17,9 +18,7 @@ struct RegularSecuritySection: View {
             if store.security.shouldShowPasswordRow {
                 FormRow(L10n.Common.password) {
                     actionButton(
-                        store.security.passwordStatus == .absent
-                            ? L10n.Settings.rowAddPassword
-                            : L10n.MacSettings.changePassword
+                        store.security.passwordStatus.buttonTitle
                     ) {
                         store.send(.security(.changePasswordButtonTapped))
                     }
@@ -75,6 +74,15 @@ struct RegularSecuritySection: View {
         Button(title, action: action)
             .buttonStyle(.ds(.secondary, size: .small))
             .fixedSize()
+    }
+}
+
+private extension AccountSecurityFeature.PasswordStatus {
+    var buttonTitle: String {
+        switch self {
+        case .absent: L10n.Settings.rowAddPassword
+        case .unknown, .present, .unconfirmed: L10n.MacSettings.changePassword
+        }
     }
 }
 

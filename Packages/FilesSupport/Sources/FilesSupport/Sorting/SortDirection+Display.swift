@@ -6,11 +6,24 @@ public extension SortDirection {
     }
 
     var sortOrder: SortOrder {
-        self == .ascending ? .forward : .reverse
+        switch self {
+        case .ascending: .forward
+        case .descending: .reverse
+        }
     }
 
     var toggled: Self {
-        self == .ascending ? .descending : .ascending
+        switch self {
+        case .ascending: .descending
+        case .descending: .ascending
+        }
+    }
+
+    func ordered<Element>(_ ascending: [Element]) -> [Element] {
+        switch self {
+        case .ascending: ascending
+        case .descending: ascending.reversed()
+        }
     }
 
     func afterTapping<Option: Equatable>(_ option: Option, current: Option) -> Self {

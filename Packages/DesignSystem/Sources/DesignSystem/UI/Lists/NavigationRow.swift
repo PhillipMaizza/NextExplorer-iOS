@@ -173,7 +173,10 @@ extension DSNavigationRow.Role {
     }
 
     var buttonRole: ButtonRole? {
-        self == .destructive ? .destructive : nil
+        switch self {
+        case .destructive: .destructive
+        case .standard, .accent, .accentIcon, .unavailable: nil
+        }
     }
 }
 

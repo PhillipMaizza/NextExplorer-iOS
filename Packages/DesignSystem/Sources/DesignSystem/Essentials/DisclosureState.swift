@@ -1,8 +1,16 @@
+import Localization
 import SwiftUI
 
 public enum DisclosureState: Hashable {
     case collapsed
     case expanded
+
+    public var accessibilityValue: String {
+        switch self {
+        case .collapsed: L10n.Common.collapsed
+        case .expanded: L10n.Common.expanded
+        }
+    }
 
     public var isExpanded: Bool {
         self == .expanded

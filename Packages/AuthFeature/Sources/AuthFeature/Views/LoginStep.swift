@@ -14,7 +14,10 @@ enum LoginStep: Int, CaseIterable, Hashable {
     }
 
     static func visible(on page: LoginFormFeature.Page) -> [Self] {
-        page == .secondFactor ? allCases : [.server, .logIn]
+        switch page {
+        case .secondFactor: allCases
+        case .server, .credentials: [.server, .logIn]
+        }
     }
 
     var page: LoginFormFeature.Page {

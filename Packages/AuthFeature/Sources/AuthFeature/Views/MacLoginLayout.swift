@@ -46,7 +46,10 @@ enum LoginCardKeyboard {
     case staysPut
 
     var ignoredRegions: SafeAreaRegions {
-        self == .staysPut ? .keyboard : []
+        switch self {
+        case .staysPut: .keyboard
+        case .lifts: []
+        }
     }
 }
 

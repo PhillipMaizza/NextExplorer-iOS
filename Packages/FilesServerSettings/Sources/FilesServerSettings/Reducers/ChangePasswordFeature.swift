@@ -27,6 +27,13 @@ public struct ChangePasswordFeature {
     public enum Mode: Equatable, Sendable {
         case change
         case add
+
+        var succeeded: Action.Delegate {
+            switch self {
+            case .change: .passwordChanged
+            case .add: .passwordAdded
+            }
+        }
     }
 
     /// Where the form is: being filled in, sent, confirmed, or refused with the server's reason.
@@ -38,6 +45,13 @@ public struct ChangePasswordFeature {
         case succeeded
         case failed(String)
         case wrongCurrentPassword
+
+        var currentPasswordError: String? {
+            switch self {
+            case .wrongCurrentPassword: L10n.ChangePassword.wrongCurrent
+            case .editing, .submitting, .succeeded, .failed: nil
+            }
+        }
     }
 
     @ObservableState
@@ -66,7 +80,7 @@ public struct ChangePasswordFeature {
         }
 
         var currentPasswordError: String? {
-            phase == .wrongCurrentPassword ? L10n.ChangePassword.wrongCurrent : nil
+            phase.currentPasswordError
         }
 
         /// Shown once the field has content. An empty field is "not filled in yet", not wrong.
@@ -151,7 +165,7 @@ public struct ChangePasswordFeature {
                 state.newPassword = ""
                 state.confirmPassword = ""
                 state.phase = .succeeded
-                return .send(.delegate(state.mode == .add ? .passwordAdded : .passwordChanged))
+                return .send(.delegate(state.mode.succeeded))
 
             case let .response(.failure(error)):
                 state.phase = state.mode == .change && error.statusCode == HTTPStatus.unauthorized.rawValue

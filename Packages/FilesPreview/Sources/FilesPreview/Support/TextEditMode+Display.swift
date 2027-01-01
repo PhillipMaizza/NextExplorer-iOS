@@ -7,18 +7,30 @@ enum TextEditMode: CaseIterable {
     case editing
 
     var toggled: TextEditMode {
-        self == .editing ? .reading : .editing
+        switch self {
+        case .editing: .reading
+        case .reading: .editing
+        }
     }
 
     var actionTitle: String {
-        self == .editing ? L10n.Common.save : L10n.Common.edit
+        switch self {
+        case .editing: L10n.Common.save
+        case .reading: L10n.Common.edit
+        }
     }
 
     var actionIcon: Image {
-        self == .editing ? IconKit.checkmark : IconKit.rename
+        switch self {
+        case .editing: IconKit.checkmark
+        case .reading: IconKit.rename
+        }
     }
 
     var shortcut: KeyboardShortcut? {
-        self == .editing ? KeyboardShortcut("s") : nil
+        switch self {
+        case .editing: KeyboardShortcut("s")
+        case .reading: nil
+        }
     }
 }

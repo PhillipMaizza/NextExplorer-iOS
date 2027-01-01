@@ -7,7 +7,10 @@ public enum FileListViewMode: String {
     case list, grid
 
     public var toggled: FileListViewMode {
-        self == .list ? .grid : .list
+        switch self {
+        case .list: .grid
+        case .grid: .list
+        }
     }
 }
 

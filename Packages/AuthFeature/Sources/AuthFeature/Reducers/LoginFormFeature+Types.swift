@@ -43,6 +43,13 @@ public extension LoginFormFeature {
     enum CodeMode: Equatable, Sendable {
         case authenticator
         case recovery
+
+        var toggled: Self {
+            switch self {
+            case .authenticator: .recovery
+            case .recovery: .authenticator
+            }
+        }
     }
 
     enum SubmitPhase: Equatable, Sendable {

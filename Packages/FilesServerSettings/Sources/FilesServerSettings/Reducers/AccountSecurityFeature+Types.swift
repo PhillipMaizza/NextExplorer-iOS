@@ -14,6 +14,13 @@ public extension AccountSecurityFeature {
         case present
         case absent
         case unconfirmed
+
+        var changeMode: ChangePasswordFeature.Mode {
+            switch self {
+            case .absent: .add
+            case .unknown, .present, .unconfirmed: .change
+            }
+        }
     }
 
     enum LocalSignInStatus: Equatable, Sendable {

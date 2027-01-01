@@ -5,7 +5,7 @@
 
     extension SortOption {
         func tableComparator(_ direction: SortDirection) -> KeyPathComparator<FileItem> {
-            let order: SortOrder = direction == .ascending ? .forward : .reverse
+            let order = direction.sortOrder
             return switch self {
             case .name: KeyPathComparator(\.name, order: order)
             case .dateModified: KeyPathComparator(\.dateModified, order: order)

@@ -23,7 +23,10 @@ package extension PermissionRight {
 
 package extension PermissionScope {
     var macTitle: String {
-        self == .others ? L10n.Permissions.scopeEveryone : title
+        switch self {
+        case .others: L10n.Permissions.scopeEveryone
+        case .owner, .group: title
+        }
     }
 }
 

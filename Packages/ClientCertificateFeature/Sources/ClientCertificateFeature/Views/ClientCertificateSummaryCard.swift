@@ -49,7 +49,7 @@ public struct ClientCertificateExpiryWarning: View {
         if let summary, let text = Self.text(for: summary, now: now) {
             DSNote(
                 text,
-                kind: summary.expiry(now: now) == .expired ? .error : .warning,
+                kind: summary.expiry(now: now).noteKind,
                 surface: .tinted
             )
         }
@@ -112,6 +112,15 @@ extension ClientCertificateSummary {
         issuer: "Homelab Client CA",
         expiresAt: Date(timeIntervalSince1970: 1_700_000_000)
     )
+}
+
+private extension ClientCertificateSummary.Expiry {
+    var noteKind: DSNote.Kind {
+        switch self {
+        case .expired: .error
+        case .valid, .expiringSoon: .warning
+        }
+    }
 }
 
 #Preview("Installed") {

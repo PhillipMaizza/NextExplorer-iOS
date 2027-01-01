@@ -94,7 +94,10 @@ public enum DSButtonSize: CaseIterable, Hashable, Sendable {
     }
 
     var textType: Typography.TextType {
-        self == .small ? .body3(.semibold) : .body2(.semibold)
+        switch self {
+        case .small: .body3(.semibold)
+        case .large, .medium: .body2(.semibold)
+        }
     }
 }
 
@@ -106,7 +109,10 @@ public enum DSButtonWidth: Sendable {
         #if os(iOS)
             size.touchHeight
         #else
-            self == .full ? size.touchHeight : size.pointerHeight
+            switch self {
+            case .full: size.touchHeight
+            case .fitting: size.pointerHeight
+            }
         #endif
     }
 
@@ -120,7 +126,10 @@ public enum DSButtonWidth: Sendable {
     }
 
     var maximum: CGFloat? {
-        self == .full ? .infinity : nil
+        switch self {
+        case .full: .infinity
+        case .fitting: nil
+        }
     }
 }
 

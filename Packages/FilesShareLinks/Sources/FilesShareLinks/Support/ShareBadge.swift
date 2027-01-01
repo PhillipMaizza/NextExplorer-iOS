@@ -43,14 +43,23 @@ public struct ShareBadge: Equatable, Identifiable, Sendable {
 
 extension ShareExpiryNotice? {
     public var statusStyle: Typography.TextStyle {
-        self == .expired ? .error : .secondary
+        switch self {
+        case .expired: .error
+        case .daysLeft, nil: .secondary
+        }
     }
 
     var linkTint: Color {
-        self == .expired ? .negative : .secondaryDS
+        switch self {
+        case .expired: .negative
+        case .daysLeft, nil: .secondaryDS
+        }
     }
 
     var badgeOpacity: Double {
-        self == .expired ? .opacityDim : 1
+        switch self {
+        case .expired: .opacityDim
+        case .daysLeft, nil: 1
+        }
     }
 }

@@ -53,7 +53,10 @@ extension TrashSortOption {
     #endif
 
     var tableTitle: String {
-        self == .removed ? L10n.Trash.columnDaysLeft : title
+        switch self {
+        case .removed: L10n.Trash.columnDaysLeft
+        case .name, .size, .deletedOn, .location, .deletedBy: title
+        }
     }
 
     static let displayOrder: [Self] = [.name, .location, .deletedBy, .deletedOn, .removed, .size]

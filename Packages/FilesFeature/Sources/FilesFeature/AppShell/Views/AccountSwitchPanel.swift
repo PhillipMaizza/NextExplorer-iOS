@@ -258,7 +258,10 @@ private struct AccountFooterButton: View {
         case neutral, negative
 
         var foreground: Color {
-            self == .negative ? .negativeText : .primaryDS
+            switch self {
+            case .negative: .negativeText
+            case .neutral: .primaryDS
+            }
         }
     }
 
@@ -304,13 +307,7 @@ private struct PanelDivider: View {
         #if os(macOS)
             Divider()
         #else
-            Rectangle()
-                .fill(Color.regularLine)
-                .frame(
-                    width: axis == .vertical ? .borderWidthHairline : nil,
-                    height: axis == .horizontal ? .borderWidthHairline : nil
-                )
-                .accessibilityHidden(true)
+            Hairline(axis).accessibilityHidden(true)
         #endif
     }
 }

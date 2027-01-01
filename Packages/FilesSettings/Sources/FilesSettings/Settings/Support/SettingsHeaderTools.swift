@@ -44,7 +44,12 @@ enum SettingsHeaderTap: Equatable {
     }
 
     var animation: Animation? {
-        self == .addAccessRule ? DSMotion.listDiff : nil
+        switch self {
+        case .addAccessRule: DSMotion.listDiff
+        case .newToken, .serverSave, .thumbnailsSave, .newAccessRule, .accessRulesSave, .uploadsSave, .ffmpegSave,
+             .searchIndexDiscard, .searchIndexSave, .folderSizeDiscard, .folderSizeSave, .activitySave, .createUser,
+             .trashMaintenance, .trashSave: nil
+        }
     }
 }
 

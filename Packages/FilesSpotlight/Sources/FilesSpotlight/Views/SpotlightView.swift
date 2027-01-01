@@ -16,8 +16,6 @@
         static let resultsMaxHeight: CGFloat = 400
         static let topOffset: CGFloat = 76
         static let fieldHeight: CGFloat = 62
-        static let scrimDarkOpacity: Double = 0.55
-        static let scrimLightOpacity: Double = 0.28
         static let zoomScale: CGFloat = 0.94
     }
 
@@ -37,7 +35,7 @@
 
         public var body: some View {
             ZStack(alignment: .top) {
-                Color.black.opacity(colorScheme == .dark ? Constants.scrimDarkOpacity : Constants.scrimLightOpacity)
+                Color.black.opacity(MacPeekMetrics.scrimOpacity(for: colorScheme))
                     .ignoresSafeArea()
                     .onTapGesture { store.send(.closeRequested) }
                     .accessibilityHidden(true)

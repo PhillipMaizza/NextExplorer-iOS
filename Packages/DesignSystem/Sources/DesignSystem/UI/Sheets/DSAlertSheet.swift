@@ -26,10 +26,25 @@ public struct DSAlertSheet: View {
 
         func headerTone(for icon: DSAlertIcon) -> EmptyGuideTile.Tone {
             switch icon {
-            case .warning: confirmStyle == .failure ? .negative : .accent
+            case .warning: warningTone
             case .failure: .negative
             case .shareLink: .accent
-            default: self == .standard ? .accent : .negative
+            case .delete, .signOut, .switchAccount, .shield, .drive, .home, .unfavorite, .restore, .rename,
+                 .download, .offline, .lock, .camera: actionTone
+            }
+        }
+
+        private var warningTone: EmptyGuideTile.Tone {
+            switch self {
+            case .standard, .reversible: .accent
+            case .destructive, .destructiveEitherWay: .negative
+            }
+        }
+
+        private var actionTone: EmptyGuideTile.Tone {
+            switch self {
+            case .standard: .accent
+            case .destructive, .reversible, .destructiveEitherWay: .negative
             }
         }
 
@@ -48,7 +63,10 @@ public struct DSAlertSheet: View {
         }
 
         var confirmShortcut: KeyboardShortcut? {
-            self == .standard ? .defaultAction : nil
+            switch self {
+            case .standard: .defaultAction
+            case .destructive, .reversible, .destructiveEitherWay: nil
+            }
         }
     }
 

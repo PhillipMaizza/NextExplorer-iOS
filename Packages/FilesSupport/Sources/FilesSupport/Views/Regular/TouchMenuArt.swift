@@ -64,7 +64,10 @@
         }
 
         var tint: Color {
-            self == .delete ? Color.negativeText : Color.primaryDS
+            switch self {
+            case .delete: Color.negativeText
+            case .getInfo, .rename, .compress, .copy, .move, .copyTo, .shareLink, .offline, .favorite: Color.primaryDS
+            }
         }
 
         var icon: Image {

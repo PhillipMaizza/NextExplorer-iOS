@@ -179,7 +179,7 @@ public struct AccountSecurityFeature {
         case .changePasswordButtonTapped:
             state.changePassword = ChangePasswordFeature.State(
                 serverURL: state.serverURL,
-                mode: state.passwordStatus == .absent ? .add : .change
+                mode: state.passwordStatus.changeMode
             )
             return .none
 

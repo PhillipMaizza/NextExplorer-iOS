@@ -15,7 +15,7 @@
                 .staged(
                     staged.title,
                     detail: staged.detail,
-                    icon: staged.operation == .move ? IconKit.cut : IconKit.copy,
+                    icon: staged.operation.pasteIcon,
                     actionTitle: L10n.Browse.actionPasteHere,
                     action: staged.refusal == nil ? onPaste : nil
                 ),
@@ -29,6 +29,22 @@
         }
     }
 
+    private extension TransferOperation {
+        var pasteIcon: Image {
+            switch self {
+            case .move: IconKit.cut
+            case .copy: IconKit.copy
+            }
+        }
+
+        var readyText: String {
+            switch self {
+            case .move: L10n.Browse.readyToMove
+            case .copy: L10n.Browse.readyToPaste
+            }
+        }
+    }
+
     private extension StagedClipboard {
         var detail: String {
             switch refusal {
@@ -36,7 +52,7 @@
             case .noRights: L10n.Browse.destinationPickerNoRights
             case .intoItself: L10n.Browse.destinationPickerIntoItself
             case .alreadyThere: L10n.Browse.pasteAlreadyHere
-            case nil: operation == .move ? L10n.Browse.readyToMove : L10n.Browse.readyToPaste
+            case nil: operation.readyText
             }
         }
     }

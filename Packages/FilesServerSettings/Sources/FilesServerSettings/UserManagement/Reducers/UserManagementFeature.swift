@@ -192,7 +192,7 @@ public struct UserManagementFeature {
                     return cmp == .orderedSame ? lhs.id < rhs.id : cmp == .orderedAscending
                 }
             }
-            return sortDirection == .ascending ? sorted : sorted.reversed()
+            return sortDirection.ordered(sorted)
         }
 
         public enum ListDisplay: Equatable, Sendable {
