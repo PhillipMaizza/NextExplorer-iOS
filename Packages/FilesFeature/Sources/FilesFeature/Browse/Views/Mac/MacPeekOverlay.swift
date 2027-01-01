@@ -14,13 +14,9 @@
         let onShare: (FileItem) -> Void
         @ViewBuilder let more: (FileItem) -> More
 
-        private var item: FileItem? {
-            guard store.selectedItemIDs.count == 1, let id = store.selectedItemIDs.first else { return nil }
-            return store.displayedItems.first { $0.id == id }
-        }
-
         func body(content: Content) -> some View {
-            content
+            let item = store.selectedItemIDs.count == 1 ? store.unsortedPicks.first : nil
+            return content
                 .modifier(MacItemPeek(
                     item: item,
                     items: store.displayedItems.elements,

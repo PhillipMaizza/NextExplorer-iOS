@@ -158,6 +158,10 @@ public enum RegularTableMetrics {
             return .handled
         }
 
+        private func isSelected(_ item: Item) -> Bool? {
+            selectedIDs?.contains(item.id)
+        }
+
         private func rows(_ items: [Item]) -> some View {
             ForEach(items) { item in
                 Button {
@@ -165,12 +169,9 @@ public enum RegularTableMetrics {
                     onOpen(item)
                 } label: {
                     HStack(spacing: Metrics.columnSpacing / 2) {
-                        if let selectedIDs {
-                            DSSelectionIndicator(
-                                isSelected: selectedIDs.contains(item.id),
-                                size: Metrics.selectionIndicator
-                            )
-                            .transition(.dsSlide(from: .leading))
+                        if let isSelected = isSelected(item) {
+                            DSSelectionIndicator(isSelected: isSelected, size: Metrics.selectionIndicator)
+                                .transition(.dsSlide(from: .leading))
                         }
                         layout {
                             ForEach(columns) { column in
@@ -192,6 +193,7 @@ public enum RegularTableMetrics {
                     isAtCursor: isFocused && item.id == cursorID,
                     isHighlighted: item.id == highlightedID
                 ))
+                .accessibilityAddTraits(isSelected(item) == true ? .isSelected : [])
                 .contextMenu { menu(item).labelStyle(.titleAndIcon) }
                 .swipeActions(edge: .trailing) { swipeActions(item) }
                 .listRowInsets(EdgeInsets())

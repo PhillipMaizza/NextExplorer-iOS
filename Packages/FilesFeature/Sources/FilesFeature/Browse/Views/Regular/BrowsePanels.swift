@@ -59,7 +59,7 @@ struct BrowsePanels: ViewModifier {
             return item.isDirectory ? nil : item
         }
         #if os(macOS)
-            let selected = store.state.selectedItems
+            let selected = store.state.unsortedPicks
             guard selected.count == 1, let item = selected.first, !item.isDirectory else { return nil }
             return item
         #else

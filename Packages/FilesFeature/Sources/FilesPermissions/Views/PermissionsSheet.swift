@@ -171,6 +171,8 @@ package struct PermissionsSheet: View {
                 .frame(minHeight: .size44)
         }
         .buttonStyle(DSPressableButtonStyle())
+        .accessibilityLabel(L10n.Common.pair(scope.title, right.title))
+        .accessibilityAddTraits(isOn ? .isSelected : [])
         .hapticFeedback(.selection, trigger: isOn)
     }
 

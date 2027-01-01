@@ -13,18 +13,18 @@ extension BrowseFeature.State {
     /// Rename only makes sense for a single target: `nil` (hiding the toolbar icon) for
     /// zero or multiple selected items.
     var singleSelectedItem: FileItem? {
-        let selected = selectedItems
+        let selected = unsortedPicks
         return selected.count == 1 ? selected.first : nil
     }
 
     func commandItem(at id: FileItem.ID?) -> FileItem? {
-        id.flatMap { displayedItems[id: $0] } ?? singleSelectedItem ?? infoItem
+        id.flatMap { id in filteredItems.first { $0.id == id } } ?? singleSelectedItem ?? infoItem
     }
 
     var selectionAvailability: SelectionActionsMenu.Availability {
         // Device content offers only what works on kept files, and only once every pick is kept.
         let isDevice = shouldShowDeviceContent
-        let picked = selectedItems
+        let picked = unsortedPicks
         let actions = actions(for: picked)
         let isAllKept = picked.allSatisfy { offlineItemIDs.contains($0.id) }
         return SelectionActionsMenu.Availability(
@@ -38,11 +38,15 @@ extension BrowseFeature.State {
             canCompress: actions.canCompress,
             canMove: actions.canMove,
             canDelete: actions.canDelete,
-            canSave: isSaveActionVisible && (!isDevice || isAllKept),
+            canSave: actions.canDownload && picked.contains { SaveActionStyle.isAvailable(for: $0.isDirectory) }
+                && (!isDevice || isAllKept),
             canKeepOffline: actions.canDownload && (!isDevice || isAllKept),
-            offlineAction: selectedOfflineAction,
-            canFavorite: isFavoriteActionVisible,
-            isAllFavorite: isEntireSelectionAlreadyFavorited,
+            offlineAction: offlineAction(for: picked),
+            // Only directories can be favorited, so a selection mixing a file in with a folder has
+            // no well defined bulk target: the icon disappears entirely rather than silently
+            // ignoring the file, which a merely disabled icon would leave ambiguous.
+            canFavorite: !isDevice && !picked.isEmpty && picked.allSatisfy(\.isDirectory),
+            isAllFavorite: !picked.isEmpty && picked.allSatisfy { favoritePaths.contains($0.id) },
             canChangeFavorite: hasLoadedFavorites
         )
     }
@@ -89,11 +93,22 @@ extension BrowseFeature.State {
     /// The selected items on screen, in the order shown: every bulk action and count reads these, so a
     /// pick a setting has since hidden (hidden files turned off in another window) is never acted on.
     var selectedItems: [FileItem] {
-        let listed = displayedItems.filter { selectedItemIDs.contains($0.id) }
-        guard isSelecting, isSearching else { return listed.elements }
-        return listed.elements + selectableHits.filter {
-            selectedItemIDs.contains($0.id) && displayedItems[id: $0.id] == nil
-        }
+        sorted(pickedListedItems) + pickedHits
+    }
+
+    var unsortedPicks: [FileItem] {
+        pickedListedItems + pickedHits
+    }
+
+    private var pickedListedItems: [FileItem] {
+        guard !selectedItemIDs.isEmpty else { return [] }
+        return filteredItems.filter { selectedItemIDs.contains($0.id) }
+    }
+
+    private var pickedHits: [FileItem] {
+        guard isSelecting, isSearching, !selectedItemIDs.isEmpty else { return [] }
+        let listed = Set(filteredItems.map(\.id))
+        return selectableHits.filter { selectedItemIDs.contains($0.id) && !listed.contains($0.id) }
     }
 
     var selectableHits: IdentifiedArrayOf<FileItem> {
@@ -110,35 +125,12 @@ extension BrowseFeature.State {
         #endif
     }
 
-    /// Only directories can be favorited, so a selection mixing a file in with a folder has
-    /// no well defined bulk target: the icon disappears entirely rather than silently
-    /// ignoring the file, which a merely disabled icon would leave ambiguous.
-    var isFavoriteActionVisible: Bool {
-        let picked = selectedItems
-        return !shouldShowDeviceContent && !picked.isEmpty && picked.allSatisfy(\.isDirectory)
-    }
-
-    /// Filled when tapping the toolbar star would unfavorite the whole selection, matching
-    /// the single item context menu icon's own filled or outline convention.
-    var isEntireSelectionAlreadyFavorited: Bool {
-        let picked = selectedItems
-        return !picked.isEmpty && picked.allSatisfy { favoritePaths.contains($0.id) }
-    }
-
-    var isDownloadActionVisible: Bool {
-        actions(for: selectedItems).canDownload
-    }
-
-    var isSaveActionVisible: Bool {
-        isDownloadActionVisible && selectedItems.contains { SaveActionStyle.isAvailable(for: $0.isDirectory) }
-    }
-
     var isDeleteActionVisible: Bool {
-        actions(for: selectedItems).canDelete
+        actions(for: unsortedPicks).canDelete
     }
 
     /// Whether any pick is on screen: a selection only a setting has since hidden offers nothing.
     var hasSelectionOnScreen: Bool {
-        !selectedItems.isEmpty
+        !unsortedPicks.isEmpty
     }
 }
