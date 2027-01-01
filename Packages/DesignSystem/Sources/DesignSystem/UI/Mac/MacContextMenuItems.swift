@@ -146,6 +146,7 @@
         let onHover: (Bool) -> Void
         @Environment(MacContextMenuKeys.self) private var keys: MacContextMenuKeys?
         @Environment(\.macContextMenuRowIndex) private var index
+        @Environment(\.regularMenuShortcut) private var shortcut
         @Environment(\.isEnabled) private var isEnabled
         @State private var isHovered = false
 
@@ -176,7 +177,9 @@
 
         private func register() {
             if let index {
-                keys?.register(index, isEnabled: isEnabled, isSubmenu: isSubmenu, action: action)
+                keys?.register(
+                    index, isEnabled: isEnabled, isSubmenu: isSubmenu, shortcut: shortcut, action: action
+                )
             }
         }
     }

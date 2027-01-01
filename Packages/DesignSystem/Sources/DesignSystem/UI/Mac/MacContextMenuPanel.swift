@@ -158,8 +158,11 @@
                     let timestamp = event.timestamp
                     if event.type == .keyDown {
                         let keyCode = event.keyCode
-                        let isHandled = MainActor.assumeIsolated { self?.handleKey(keyCode) ?? false }
-                        return isHandled ? nil : event
+                        let shortcut = KeyboardShortcut(
+                            characters: event.charactersIgnoringModifiers, flags: event.modifierFlags
+                        )
+                        let isConsumed = MainActor.assumeIsolated { self?.consumeKey(keyCode, shortcut) ?? false }
+                        return isConsumed ? nil : event
                     }
                     guard Self.isDismissing(event) else { return event }
                     MainActor.assumeIsolated {
@@ -189,10 +192,15 @@
             }
         }
 
-        private func handleKey(_ keyCode: UInt16) -> Bool {
-            guard let key = Key(rawValue: keyCode) else { return false }
+        private func consumeKey(_ keyCode: UInt16, _ shortcut: KeyboardShortcut?) -> Bool {
+            guard !levels.isEmpty else { return false }
+            guard let key = Key(rawValue: keyCode) else {
+                if let shortcut {
+                    levels.forEach { $0.keys.activate(shortcut) }
+                }
+                return true
+            }
             let active = levels.lastIndex { $0.keys.highlighted != nil } ?? 0
-            guard levels.indices.contains(active) else { return false }
             let keys = levels[active].keys
             switch key {
             case .escape:
