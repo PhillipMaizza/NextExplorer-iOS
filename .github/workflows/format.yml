@@ -30,7 +30,7 @@ jobs:
       TITLE: Format Swift code
       GH_TOKEN: ${{ secrets.FORMAT_BOT_TOKEN || github.token }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           ref: main
           token: ${{ secrets.FORMAT_BOT_TOKEN || github.token }}
