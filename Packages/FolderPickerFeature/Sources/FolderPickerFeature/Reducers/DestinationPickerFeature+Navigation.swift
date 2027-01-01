@@ -17,6 +17,7 @@ extension DestinationPickerFeature {
             clearHighlight(&state)
         }
         state.directoryPath = path
+        state.folders = []
         state.searchQuery = ""
         state.searchResults = []
         return load(&state)

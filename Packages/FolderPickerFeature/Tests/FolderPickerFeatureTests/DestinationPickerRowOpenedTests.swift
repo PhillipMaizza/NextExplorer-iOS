@@ -248,11 +248,9 @@ struct DestinationPickerRowOpenedTests: DestinationPickerTestHelpers {
             $0.navigationHistory = [TestPath.srv]
             $0.directoryPath = TestPath.srvMedia
             $0.phase = .loading
-        }
-        await store.receive(\.serverFoldersResponse.success) {
-            $0.phase = .loaded
             $0.folders = []
         }
+        await store.receive(\.serverFoldersResponse.success) { $0.phase = .loaded }
         #expect(store.state.crumbs.map(\.path) == [TestPath.srv, TestPath.srvMedia])
     }
 }
