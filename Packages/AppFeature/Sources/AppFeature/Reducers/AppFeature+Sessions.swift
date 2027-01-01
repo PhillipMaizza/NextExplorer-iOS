@@ -36,7 +36,7 @@ extension AppFeature {
         if case .authenticated = state.destination {} else {
             state.destination = authenticatedDestination(
                 serverURL: credentials.serverBaseURL,
-                user: User(id: "", username: credentials.username ?? "", email: nil),
+                user: credentials.storedUser,
                 accountID: credentials.accountID
             )
         }
@@ -104,7 +104,7 @@ extension AppFeature {
         state.didAuthenticateFromLogin = false
         state.show(authenticatedDestination(
             serverURL: credentials.serverBaseURL,
-            user: User(id: "", username: credentials.username ?? "", email: nil),
+            user: credentials.storedUser,
             accountID: credentials.accountID
         ))
         return .merge(
