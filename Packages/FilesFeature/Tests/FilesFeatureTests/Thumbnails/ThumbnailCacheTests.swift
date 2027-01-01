@@ -212,13 +212,13 @@ struct ThumbnailCacheTests {
     func clearMemoryEmptiesEveryInMemoryCache() throws {
         let url = try #require(URL(string: "\(TestHost.exampleURLString)/static/thumbnails/\(TestID.name()).webp"))
         let key = TestID.name()
-        ThumbnailMemoryCache.remember(PlatformImage(), for: url, scope: CacheAccountScope.current)
+        ThumbnailMemoryCache.remember(PlatformImage(), for: url, maxPixel: 64, scope: CacheAccountScope.current)
         ThumbnailMisses.insert(key)
         TextSnippetCache.remember(key, for: key)
 
         store.clearMemory()
 
-        #expect(ThumbnailMemoryCache.image(for: url, scope: CacheAccountScope.current) == nil)
+        #expect(ThumbnailMemoryCache.image(for: url, maxPixel: 64, scope: CacheAccountScope.current) == nil)
         #expect(!ThumbnailMisses.contains(key))
         #expect(TextSnippetCache.snippet(for: key) == nil)
     }

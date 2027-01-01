@@ -56,7 +56,12 @@ struct AudioArtworkTests {
         }
 
         CacheAccountScope.withPinned(TestAccountID.alice) {
-            ThumbnailMemoryCache.remember(PlatformImage(), for: url, scope: TestAccountID.alice)
+            ThumbnailMemoryCache.remember(
+                PlatformImage(),
+                for: url,
+                maxPixel: Constants.maxPixel,
+                scope: TestAccountID.alice
+            )
         }
 
         #expect(await artwork(for: TestAccountID.alice) != nil)

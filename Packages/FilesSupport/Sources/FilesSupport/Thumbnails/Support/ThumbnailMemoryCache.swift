@@ -15,18 +15,18 @@ enum ThumbnailMemoryCache {
         return Mutex(cache)
     }()
 
-    static func key(for url: URL, scope: String) -> String {
-        CacheAccountScope.scopedFileName(url.absoluteString, scope: scope)
+    static func key(for url: URL, maxPixel: CGFloat, scope: String) -> String {
+        CacheAccountScope.scopedFileName("\(url.absoluteString)#\(Int(maxPixel))", scope: scope)
     }
 
-    static func image(for url: URL, scope: String) -> PlatformImage? {
-        let key = key(for: url, scope: scope)
+    static func image(for url: URL, maxPixel: CGFloat, scope: String) -> PlatformImage? {
+        let key = key(for: url, maxPixel: maxPixel, scope: scope)
         return shared.withLock { $0.object(forKey: key as NSString) }
     }
 
-    static func remember(_ image: PlatformImage, for url: URL, scope: String) {
+    static func remember(_ image: PlatformImage, for url: URL, maxPixel: CGFloat, scope: String) {
         guard scope == CacheAccountScope.current else { return }
-        let key = key(for: url, scope: scope)
+        let key = key(for: url, maxPixel: maxPixel, scope: scope)
         let cost = decodedByteCost(of: image)
         shared.withLock { $0.setObject(image, forKey: key as NSString, cost: cost) }
     }

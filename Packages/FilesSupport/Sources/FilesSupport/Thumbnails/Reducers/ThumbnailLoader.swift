@@ -182,7 +182,9 @@ extension ThumbnailLoader: DependencyKey {
         guard let thumbnailURL else {
             return await ThumbState(image: loader.deviceDecodedImage(), isFinal: !Task.isCancelled)
         }
-        if let cached = ThumbnailMemoryCache.image(for: thumbnailURL, scope: request.scope) {
+        if let cached = ThumbnailMemoryCache
+            .image(for: thumbnailURL, maxPixel: request.maxPixel, scope: request.scope)
+        {
             dropSeedIfSeeded()
             return .image(cached)
         }
@@ -197,7 +199,7 @@ extension ThumbnailLoader: DependencyKey {
             return nil
         }
         if let decoded {
-            ThumbnailMemoryCache.remember(decoded, for: thumbnailURL, scope: request.scope)
+            ThumbnailMemoryCache.remember(decoded, for: thumbnailURL, maxPixel: request.maxPixel, scope: request.scope)
             dropSeedIfSeeded()
         }
         return ThumbState(image: decoded ?? seeded, isFinal: true)
@@ -240,8 +242,7 @@ extension ThumbnailLoader: DependencyKey {
         let target = loader.request.maxPixel
         let item = loader.item
         guard let local = await loader.keptCopy() else { return nil }
-        let key = local.appendingPathComponent(String(Int(target)))
-        if let cached = ThumbnailMemoryCache.image(for: key, scope: loader.request.scope) {
+        if let cached = ThumbnailMemoryCache.image(for: local, maxPixel: target, scope: loader.request.scope) {
             return cached
         }
         let image: PlatformImage? = if item.isVideo {
@@ -250,7 +251,7 @@ extension ThumbnailLoader: DependencyKey {
             await downsampled(local, maxPixel: target)
         }
         if let image {
-            ThumbnailMemoryCache.remember(image, for: key, scope: loader.request.scope)
+            ThumbnailMemoryCache.remember(image, for: local, maxPixel: target, scope: loader.request.scope)
         }
         return image
     }
