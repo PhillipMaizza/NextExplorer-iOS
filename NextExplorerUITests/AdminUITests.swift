@@ -48,6 +48,32 @@
             }
         }
 
+        func testLeavingAnAdminPageWithUnsavedEditsAsksFirst() throws {
+            try XCTSkipIf(UITestDevice.isPad, "iPad settings ask already")
+            let app = launchApp()
+            let settings = SettingsScreen(app: app)
+            selectTab(TabBar(app: app).settings, until: settings.root)
+            let server = app.buttons[AccessibilityIdentifiers.Settings.serverButton].firstMatch
+            XCTAssertTrue(server.waitToAppear())
+            server.tap()
+            open(L10n.Settings.rowBranding, on: AdminScreen(app: app), in: settings)
+
+            let name = app.textFields.firstMatch
+            XCTAssertTrue(name.waitToAppear())
+            name.tap()
+            name.typeText("X")
+            settings.back.tap()
+
+            let keepEditing = app.labeledButton(L10n.Common.cancel)
+            XCTAssertTrue(app.staticTexts[L10n.Dialog.saveChangesTitle].waitToAppear(), "Back asks about the edits")
+            keepEditing.tap()
+            XCTAssertTrue(name.waitToAppear())
+            settings.back.tap()
+            XCTAssertTrue(app.labeledButton(L10n.TextPreview.dontSave).waitToAppear())
+            app.labeledButton(L10n.TextPreview.dontSave).tap()
+            XCTAssertTrue(name.waitToVanish(), "Leaving without saving goes back")
+        }
+
         private func open(_ title: String, on admin: AdminScreen, in settings: SettingsScreen) {
             let row = settings.listsCategories ? settings.category(title) : admin.row(title)
             XCTAssertTrue(scrollTo(row, in: settings.app), "Settings lists \(title)")
