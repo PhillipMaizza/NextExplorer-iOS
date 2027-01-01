@@ -257,8 +257,6 @@ shared.setNewDate	Задать новую дату
 shared.noAccountNeeded	Для открытия не нужна учётная запись
 shared.metaExpires	Истекает
 shared.metaExpired	Истёк
-shared.folderLinkOpensAs	Ссылка на папку открывается как
-shared.fileLinkOpensAs	Ссылка на файл открывается как
 shared.metaLabel	Метка
 shared.metaShared	Отправлено
 shared.metaLastOpened	Последнее открытие

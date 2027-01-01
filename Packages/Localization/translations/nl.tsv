@@ -245,8 +245,6 @@ shared.setNewDate	Nieuwe datum instellen
 shared.noAccountNeeded	Geen account nodig om te openen
 shared.metaExpires	Verloopt
 shared.metaExpired	Verlopen
-shared.folderLinkOpensAs	Maplink opent als
-shared.fileLinkOpensAs	Bestandslink opent als
 shared.metaLabel	Label
 shared.metaShared	Gedeeld
 shared.metaLastOpened	Laatst geopend

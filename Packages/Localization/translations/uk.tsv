@@ -268,8 +268,6 @@ shared.setNewDate	Задати нову дату
 shared.noAccountNeeded	Для відкриття не потрібен обліковий запис
 shared.metaExpires	Спливає
 shared.metaExpired	Сплив
-shared.folderLinkOpensAs	Посилання на папку відкривається як
-shared.fileLinkOpensAs	Посилання на файл відкривається як
 shared.metaLabel	Мітка
 shared.metaShared	Надіслано
 shared.metaLastOpened	Востаннє відкрито

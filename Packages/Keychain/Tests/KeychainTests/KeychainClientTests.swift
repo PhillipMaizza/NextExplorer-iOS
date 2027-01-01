@@ -20,6 +20,7 @@ struct KeychainClientTests {
     func saveOverwrites() throws {
         let client = makeClient()
         try client.save(TestStorageKey.session, Data(TestValue.first.utf8))
+        defer { try? client.delete(TestStorageKey.session) }
         try client.save(TestStorageKey.session, Data(TestValue.second.utf8))
         let loaded = try client.load(TestStorageKey.session)
         #expect(loaded == Data(TestValue.second.utf8))
@@ -38,6 +39,7 @@ struct KeychainClientTests {
     func deleteMissingKeyIsNoop() throws {
         let client = makeClient()
         try client.save(Constants.keptValue, Data("value".utf8))
+        defer { try? client.delete(Constants.keptValue) }
 
         try client.delete(Constants.missingKey)
 
@@ -49,6 +51,7 @@ struct KeychainClientTests {
     func emptyDataRoundTrips() throws {
         let client = makeClient()
         try client.save(TestStorageKey.session, Data())
+        defer { try? client.delete(TestStorageKey.session) }
         let loaded = try client.load(TestStorageKey.session)
         #expect(loaded == Data())
     }
@@ -61,6 +64,7 @@ struct KeychainClientTests {
         let clientB = KeychainClient.live(configuration: serviceB)
 
         try clientA.save(TestStorageKey.session, Data("a".utf8))
+        defer { try? clientA.delete(TestStorageKey.session) }
         let loadedFromB = try clientB.load(TestStorageKey.session)
         #expect(loadedFromB == nil)
     }

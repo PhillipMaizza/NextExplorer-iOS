@@ -237,8 +237,6 @@ shared.setNewDate	새 날짜 설정
 shared.noAccountNeeded	열 때 계정이 필요 없음
 shared.metaExpires	만료
 shared.metaExpired	만료됨
-shared.folderLinkOpensAs	폴더 링크 열기 방식
-shared.fileLinkOpensAs	파일 링크 열기 방식
 shared.metaLabel	레이블
 shared.metaShared	공유일
 shared.metaLastOpened	마지막 열람

@@ -159,9 +159,7 @@ extension DownloadQueueFeatureTests {
         await store.receive(\.downloadResponse) {
             $0.jobs[id: UUID(0)]?.status = .completed
             #if os(iOS)
-                let staged = URL(fileURLWithPath: "/staged/\(kept.name)")
-                $0.jobs[id: UUID(0)]?.savedURL = staged
-                summary.exportURLs = [staged]
+                summary.exportURLs = [URL(fileURLWithPath: "/staged/\(kept.name)")]
             #endif
         }
         await store.receive(.delegate(.itemSaved))

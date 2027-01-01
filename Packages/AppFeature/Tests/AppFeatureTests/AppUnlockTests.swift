@@ -203,6 +203,7 @@ extension AppSuites {
 
             await store.send(.destination(.locked(.delegate(.addAccountRequested(on: nil))))) {
                 $0.addAccount = LoginFormFeature.State()
+                $0.addAccount?.savedServers = [lockedSummaryA.serverURL]
             }
 
             #expect(recorder.events.value.isEmpty)

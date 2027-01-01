@@ -11,8 +11,6 @@ enum APITokensMetrics {
     static let rowIconSize: CGFloat = .size20
     static let iconFillOpacity: Double = .opacityFaint
     static let horizontalPadding: CGFloat = .space16
-    static let sheetMinWidth: CGFloat = 420
-    static let sheetMinHeight: CGFloat = 460
 }
 
 private typealias Metrics = APITokensMetrics

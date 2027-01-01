@@ -232,6 +232,7 @@ struct LoginCredentialsPage: View {
             .type(fieldType)
             .tint(Color.accent)
             .textContentType(.username)
+            .keyboardType(.emailAddress)
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             .accessibilityLabel(L10n.Login.identifierField)

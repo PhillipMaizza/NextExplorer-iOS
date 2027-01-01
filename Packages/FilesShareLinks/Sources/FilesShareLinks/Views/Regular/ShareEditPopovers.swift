@@ -192,6 +192,7 @@ public struct SharePasswordPopover: View {
                     prompt: Text(L10n.Common.password),
                     textType: .body3(.regular)
                 )
+                .textContentType(.newPassword)
                 if store.share.hasPassword {
                     DSNote(L10n.EditShare.passwordKeepHint, kind: .info)
                 }

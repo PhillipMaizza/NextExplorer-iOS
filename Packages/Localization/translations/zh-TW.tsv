@@ -237,8 +237,6 @@ shared.setNewDate	設定新日期
 shared.noAccountNeeded	不需帳號即可開啟
 shared.metaExpires	到期
 shared.metaExpired	已過期
-shared.folderLinkOpensAs	資料夾連結開啟方式
-shared.fileLinkOpensAs	檔案連結開啟方式
 shared.metaLabel	標籤
 shared.metaShared	共享於
 shared.metaLastOpened	上次開啟

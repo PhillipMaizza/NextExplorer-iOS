@@ -35,6 +35,7 @@ public struct DSSecureField: View {
                 if reveal.isRevealed {
                     TextField(title, text: $text, prompt: hint)
                         .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
                 } else {
                     SecureField(title, text: $text, prompt: hint)
                 }

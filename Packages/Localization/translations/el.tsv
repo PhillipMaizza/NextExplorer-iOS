@@ -254,8 +254,6 @@ shared.setNewDate	Ορισμός νέας ημερομηνίας
 shared.noAccountNeeded	Δεν χρειάζεται λογαριασμός για άνοιγμα
 shared.metaExpires	Λήγει
 shared.metaExpired	Έληξε
-shared.folderLinkOpensAs	Ο σύνδεσμος φακέλου ανοίγει ως
-shared.fileLinkOpensAs	Ο σύνδεσμος αρχείου ανοίγει ως
 shared.metaLabel	Ετικέτα
 shared.metaShared	Κοινοποιήθηκε
 shared.metaLastOpened	Τελευταίο άνοιγμα

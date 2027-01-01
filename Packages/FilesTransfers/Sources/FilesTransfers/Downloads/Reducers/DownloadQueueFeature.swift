@@ -137,16 +137,14 @@ public struct DownloadQueueFeature {
                 if state.jobs.contains(where: { $0.status == .queued }) {
                     return .merge(saved, .send(.startNextIfIdle))
                 }
-                return .concatenate(saved, .send(.delegate(.queueFinished(state.finishSummary))))
+                return .concatenate(saved, finish(&state))
 
             case let .cancelJobButtonTapped(id):
                 let discard = discardStaged(state.jobs[id: id].map { [$0] } ?? [])
                 let drained = state.removeJob(id: id)
                 // Cancelling the last pending job means no download response will announce the
                 // drain, so items that already landed still need their confirmation and refresh.
-                let finished: Effect<Action> = drained
-                    ? .send(.delegate(.queueFinished(state.finishSummary)))
-                    : .none
+                let finished = drained ? finish(&state) : .none
                 return .merge(.cancel(id: CancelID.job(id)), discard, .send(.startNextIfIdle), finished, emptied(state))
 
             case .cancelAllQuestionRequested:
@@ -159,11 +157,9 @@ public struct DownloadQueueFeature {
 
             case .cancelAllButtonTapped:
                 state.question = nil
+                let finished = state.hasLandedWhileActive ? finish(&state) : .none
                 let discard = discardStaged(Array(state.jobs))
                 let cancels = state.jobs.map { Effect<Action>.cancel(id: CancelID.job($0.id)) }
-                let finished: Effect<Action> = state.hasLandedWhileActive
-                    ? .send(.delegate(.queueFinished(state.finishSummary)))
-                    : .none
                 state.jobs.removeAll()
                 return .merge(cancels + [discard, finished, emptied(state)])
 
@@ -200,6 +196,14 @@ private extension DownloadQueueFeature {
         return .send(.startNextIfIdle)
     }
 
+    func finish(_ state: inout State) -> Effect<Action> {
+        let summary = state.finishSummary
+        #if os(iOS)
+            state.handOverStagedFiles()
+        #endif
+        return .send(.delegate(.queueFinished(summary)))
+    }
+
     func emptied(_ state: State) -> Effect<Action> {
         state.jobs.isEmpty ? .send(.delegate(.queueEmptied)) : .none
     }
@@ -215,6 +219,14 @@ private extension DownloadQueueFeature.DownloadJob {
 }
 
 private extension DownloadQueueFeature.State {
+    #if os(iOS)
+        mutating func handOverStagedFiles() {
+            for id in jobs.ids where jobs[id: id]?.status == .completed {
+                jobs[id: id]?.savedURL = nil
+            }
+        }
+    #endif
+
     var finishSummary: DownloadQueueFeature.FinishSummary {
         let completed = jobs.filter { $0.status == .completed }
         var summary = DownloadQueueFeature.FinishSummary(

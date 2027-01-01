@@ -254,8 +254,6 @@ shared.setNewDate	Új dátum beállítása
 shared.noAccountNeeded	A megnyitásához nem kell fiók
 shared.metaExpires	Lejár
 shared.metaExpired	Lejárt
-shared.folderLinkOpensAs	A mappalink így nyílik meg
-shared.fileLinkOpensAs	A fájllink így nyílik meg
 shared.metaLabel	Címke
 shared.metaShared	Megosztva
 shared.metaLastOpened	Utoljára megnyitva

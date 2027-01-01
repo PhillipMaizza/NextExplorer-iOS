@@ -245,8 +245,6 @@ shared.setNewDate	Definir nova data
 shared.noAccountNeeded	Não é preciso conta para abrir
 shared.metaExpires	Expira
 shared.metaExpired	Expirado
-shared.folderLinkOpensAs	A ligação da pasta abre como
-shared.fileLinkOpensAs	A ligação do ficheiro abre como
 shared.metaLabel	Etiqueta
 shared.metaShared	Partilhado
 shared.metaLastOpened	Última abertura

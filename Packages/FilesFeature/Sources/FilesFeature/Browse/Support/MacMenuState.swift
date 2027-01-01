@@ -26,8 +26,8 @@
             isGetInfoEnabled = fileActions != nil || hasInspector
             isUndoEnabled = isSheetInFront || (fileActions.map { $0.undo != nil } ?? true)
             isRedoEnabled = isSheetInFront || (fileActions.map { $0.redo != nil } ?? true)
-            isCutEnabled = fileActions.map { $0.cut != nil } ?? true
-            isPasteEnabled = fileActions.map(\.canPaste) ?? true
+            isCutEnabled = isSheetInFront || (fileActions.map { $0.cut != nil } ?? true)
+            isPasteEnabled = isSheetInFront || (fileActions.map(\.canPaste) ?? true)
             isDeleteEnabled = fileActions.map { $0.delete != nil } ?? true
             isCopyPathEnabled = fileActions != nil
         }

@@ -237,8 +237,6 @@ shared.setNewDate	新しい日付を設定
 shared.noAccountNeeded	開くのにアカウントは不要
 shared.metaExpires	有効期限
 shared.metaExpired	期限切れ
-shared.folderLinkOpensAs	フォルダリンクの開き方
-shared.fileLinkOpensAs	ファイルリンクの開き方
 shared.metaLabel	ラベル
 shared.metaShared	共有日
 shared.metaLastOpened	最終アクセス

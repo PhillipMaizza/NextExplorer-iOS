@@ -127,6 +127,7 @@ struct RegularExcludedPathsGroups: View {
             }
             FormRow {
                 DSTextField(placeholder, text: $newPath, prompt: placeholder)
+                    .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .onSubmit(onAdd)
             } control: {

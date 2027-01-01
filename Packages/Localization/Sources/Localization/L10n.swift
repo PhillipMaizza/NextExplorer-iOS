@@ -1389,11 +1389,9 @@ public enum L10n {
         public static func endsOn(_ a0: CVarArg) -> String { tr("shared.endsOn", a0) }
         public static func expiredFooter(_ a0: CVarArg) -> String { tr("shared.expiredFooter", a0) }
         public static func expiresUntil(_ a0: CVarArg) -> String { tr("shared.expiresUntil", a0) }
-        public static var fileLinkOpensAs: String { tr("shared.fileLinkOpensAs") }  // "File link opens as"
         public static var filterAll: String { tr("shared.filterAll") }  // "All"
         public static var filterAnyone: String { tr("shared.filterAnyone") }  // "Anyone"
         public static func filteredByPeople(_ a0: CVarArg) -> String { tr("shared.filteredByPeople", a0) }
-        public static var folderLinkOpensAs: String { tr("shared.folderLinkOpensAs") }  // "Folder link opens as"
         public static func fromSharer(_ a0: CVarArg) -> String { tr("shared.fromSharer", a0) }
         public static var inSevenDays: String { tr("shared.inSevenDays") }  // "In 7 days"
         public static var inSixtyDays: String { tr("shared.inSixtyDays") }  // "In 60 days"

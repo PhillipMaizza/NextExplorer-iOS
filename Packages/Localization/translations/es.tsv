@@ -245,8 +245,6 @@ shared.setNewDate	Elegir una nueva fecha
 shared.noAccountNeeded	No hace falta una cuenta para abrirlo
 shared.metaExpires	Caduca
 shared.metaExpired	Caducado
-shared.folderLinkOpensAs	El enlace de carpeta se abre como
-shared.fileLinkOpensAs	El enlace de archivo se abre como
 shared.metaLabel	Etiqueta
 shared.metaShared	Compartido
 shared.metaLastOpened	Última apertura

@@ -150,6 +150,13 @@ extension ClientCertificateAssetLoader: AVAssetResourceLoaderDelegate {
 
 extension ClientCertificateAssetLoader: URLSessionDataDelegate {
     public func urlSession(
+        _: URLSession, task: URLSessionTask, willPerformHTTPRedirection _: HTTPURLResponse,
+        newRequest request: URLRequest
+    ) async -> URLRequest? {
+        HandSetCookieRedirect.allowed(request, after: task.originalRequest)
+    }
+
+    public func urlSession(
         _: URLSession, task _: URLSessionTask, didReceive challenge: URLAuthenticationChallenge
     ) async -> (URLSession.AuthChallengeDisposition, URLCredential?) {
         await ClientCertificateChallengeHandler.shared.answer(challenge)

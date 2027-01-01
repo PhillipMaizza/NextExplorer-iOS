@@ -254,8 +254,6 @@ shared.setNewDate	Yeni tarih belirle
 shared.noAccountNeeded	Açmak için hesap gerekmez
 shared.metaExpires	Sona erer
 shared.metaExpired	Süresi doldu
-shared.folderLinkOpensAs	Klasör bağlantısı şöyle açılır
-shared.fileLinkOpensAs	Dosya bağlantısı şöyle açılır
 shared.metaLabel	Etiket
 shared.metaShared	Paylaşıldı
 shared.metaLastOpened	Son açılma

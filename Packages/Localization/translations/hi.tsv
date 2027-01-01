@@ -245,8 +245,6 @@ shared.setNewDate	नई तारीख सेट करें
 shared.noAccountNeeded	खोलने के लिए खाते की ज़रूरत नहीं
 shared.metaExpires	समाप्त होता है
 shared.metaExpired	समाप्त
-shared.folderLinkOpensAs	फ़ोल्डर लिंक इस रूप में खुलता है
-shared.fileLinkOpensAs	फ़ाइल लिंक इस रूप में खुलता है
 shared.metaLabel	लेबल
 shared.metaShared	शेयर किया गया
 shared.metaLastOpened	आख़िरी बार खोला गया

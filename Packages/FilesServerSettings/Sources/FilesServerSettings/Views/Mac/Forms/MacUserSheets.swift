@@ -29,6 +29,8 @@ struct RegularCreateUserSheet: View {
                     error: sheet?.emailError
                 )
                 .textContentType(.emailAddress)
+                .keyboardType(.emailAddress)
+                .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             }
             FormSheetRow(L10n.UserManagement.createUsernameField) {
@@ -38,6 +40,7 @@ struct RegularCreateUserSheet: View {
                     prompt: L10n.UserManagement.createUsernamePlaceholder,
                     error: sheet?.usernameError
                 )
+                .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             }
             FormSheetRow(L10n.Common.password) {
@@ -50,6 +53,7 @@ struct RegularCreateUserSheet: View {
                     ),
                     error: sheet?.passwordError
                 )
+                .textContentType(.newPassword)
             }
         } below: {
             FormGroup(L10n.UserDetail.sectionRoles) {
@@ -104,6 +108,7 @@ struct RegularSetPasswordSheet: View {
                     prompt: Text(L10n.UserManagement.setPasswordPlaceholder(CredentialRules.minimumPasswordLength)),
                     error: sheet?.passwordError
                 )
+                .textContentType(.newPassword)
             }
         }
     }
