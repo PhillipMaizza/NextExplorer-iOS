@@ -20,6 +20,7 @@ public struct ArchiveBrowserFeature {
         var phase: DataPhase = .idle
         var entry: OpenedEntry?
         var thumbnails: [String: ArchiveThumbnail] = [:]
+        var thumbnailOrder: [String] = []
         var sortOption = SortOption.name
         var sortDirection = SortDirection.ascending
 
@@ -111,7 +112,6 @@ public struct ArchiveBrowserFeature {
 
     @Dependency(\.filesClient) var filesClient
     @Dependency(\.archiveReader) var archiveReader
-    @Dependency(\.sessionScratchStore) var sessionScratchStore
 
     public init() {}
 
@@ -205,7 +205,8 @@ public struct ArchiveBrowserFeature {
                 .cancellable(id: CancelID.thumbnails)
 
             case let .thumbnailLoaded(path, thumbnail):
-                state.thumbnails[path] = thumbnail
+                guard let thumbnail else { return .none }
+                state.keep(thumbnail, at: path)
                 return .none
 
             case let .textRequested(rendersMarkdown):
@@ -239,21 +240,21 @@ public struct ArchiveBrowserFeature {
                 let cancels = Effect<Action>.merge(
                     [CancelID.source, .level, .entry, .text, .thumbnails, .asset].map { .cancel(id: $0) }
                 )
-                let scratch = Self.scratchDirectory(for: state.archive)
-                let sessionScratchStore = sessionScratchStore
-                return .merge(
-                    cancels,
-                    Self.release(state.source),
-                    .run { _ in sessionScratchStore.remove(scratch) }
-                )
+                return .merge(cancels, Self.release(state))
             }
         }
     }
 
-    public static func release<A>(_ source: Source) -> Effect<A> {
+    public static func release<A>(_ state: State) -> Effect<A> {
         @Dependency(\.archiveReader) var archiveReader
-        guard case let .local(url) = source else { return .none }
-        return .run { _ in await archiveReader.release(url) }
+        @Dependency(\.sessionScratchStore) var sessionScratchStore
+        let scratch = scratchDirectory(for: state.archive)
+        return .run { [source = state.source] _ in
+            if case let .local(url) = source {
+                await archiveReader.release(url)
+            }
+            sessionScratchStore.remove(scratch)
+        }
     }
 
     private func start(_ state: inout State) -> Effect<Action> {

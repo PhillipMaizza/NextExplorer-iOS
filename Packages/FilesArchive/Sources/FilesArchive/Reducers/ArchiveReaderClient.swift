@@ -73,6 +73,7 @@ private actor ArchiveSourceCache {
     }
 
     func extract(_ fileURL: URL, kind: String, entryPath: String, to destination: URL) throws {
+        try Task.checkCancellation()
         let source = try open(fileURL, kind: kind).source
         try FileManager.default.createDirectory(
             at: destination.deletingLastPathComponent(),

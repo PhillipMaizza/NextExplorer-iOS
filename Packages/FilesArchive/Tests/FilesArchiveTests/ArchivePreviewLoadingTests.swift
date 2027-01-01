@@ -227,8 +227,33 @@ struct ArchivePreviewLoadingTests {
 
         await store.send(.thumbnailRequested(photo))
         await store
-            .receive(\.thumbnailLoaded) { $0.thumbnails[pngName] = ArchiveThumbnail(image: Self.eightPixelImage()) }
+            .receive(\.thumbnailLoaded) {
+                $0.thumbnails[pngName] = ArchiveThumbnail(image: Self.eightPixelImage())
+                $0.thumbnailOrder = [pngName]
+            }
         await store.send(.thumbnailRequested(photo))
         #expect(downloads.value == 1)
+    }
+
+    @Test("A folder of thousands of pictures keeps only the newest thumbnails in memory")
+    func onlyTheNewestThumbnailsStay() {
+        let store = Store(initialState: state()) { ArchiveBrowserFeature() }
+        let image = ArchiveThumbnail(image: Self.eightPixelImage())
+        for number in 0 ... 200 {
+            store.send(.thumbnailLoaded(path: "\(number)", image))
+        }
+        #expect(store.thumbnails.count == 200)
+        #expect(store.thumbnails["0"] == nil)
+        #expect(store.thumbnails["200"] == image)
+    }
+
+    @Test("An entry nobody waits for any more is not unpacked")
+    func aCancelledExtractionStopsBeforeUnpacking() async {
+        let missing = FileManager.default.temporaryDirectory.appendingPathComponent(TestID.name())
+        let task = Task {
+            withUnsafeCurrentTask { $0?.cancel() }
+            try await ArchiveReaderClient.liveValue.extract(missing, TestKind.archive, TestFile.photo, missing)
+        }
+        await #expect(throws: CancellationError.self) { try await task.value }
     }
 }
