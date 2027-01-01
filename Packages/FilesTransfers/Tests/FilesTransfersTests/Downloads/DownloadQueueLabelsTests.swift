@@ -59,11 +59,14 @@ struct DownloadQueueLabelsTests {
         #expect(failing.failure == TransferFailureText.downloads(1))
     }
 
-    @Test("The queue line adds up bytes over every job and stays empty until a size is known")
-    func queueLineSumsBytes() {
-        #expect(state([]).queueLine(locale: locale) == nil)
-        let line = state([job(.completed, id: 1), job(.queued, id: 2)]).queueLine(locale: locale)
-        #expect(line == L10n.DownloadQueue.bytesOf("2", DownloadProgressText.bytes(4_000_000, locale: locale)))
+    @Test("The queue total adds up bytes over every job and stays empty until a size is known")
+    func queueTotalSumsBytes() {
+        #expect(state([]).queueTotal(locale: locale) == nil)
+        let total = state([job(.completed, id: 1), job(.queued, id: 2)]).queueTotal(locale: locale)
+        #expect(total == TransferQueueTotal(
+            text: L10n.DownloadQueue.bytesOf("2", DownloadProgressText.bytes(4_000_000, locale: locale)),
+            fraction: 0.5
+        ))
     }
 
     @Test("Nothing received yet reads as a number, never as a spelled out zero")

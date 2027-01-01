@@ -146,6 +146,7 @@ browse.progressCompressing	Compressing…
 browse.offlineBannerDetail	Showing a saved copy from %@
 
 browse.actionCopy	Copy
+browse.actionCopyPath	Copy path
 browse.destinationPickerMoveTitle	Move to
 browse.destinationPickerConfirmMove	Move here
 browse.destinationPickerCopyTitle	Copy to
@@ -1361,6 +1362,7 @@ downloadQueue.savedToPhotos	Saved to Photos
 downloadQueue.savedToDevice	Saved to your device
 downloadQueue.photosAccessDenied	Allow Photos access in Settings to save pictures and videos.
 downloadQueue.photosSaveFailed	Couldn't add this to Photos.
+downloadQueue.failedGeneric	Couldn't download this file.
 downloadQueue.bytesOf	%1$@ of %2$@
 downloadQueue.timeLeft	%@ left
 browse.sectionPersonal	Personal
@@ -1761,7 +1763,7 @@ login.schemeHttpsDetail	Encrypted, recommended
 login.schemeHttpDetail	Not encrypted, local networks only
 login.schemeAccessibility	Connection type
 login.continueButton	Continue
-login.sessionEndedNotice	Your session ended, so the offline files on this device were removed. Your files on the server are safe.
+login.sessionEndedNotice	Your session ended, so the offline files on this device were removed.\nYour files on the server are safe.
 login.forgotPasswordHint	Forgot it? Your server's administrator can set a new one.
 login.lostCodesHint	Lost your codes? Ask your server's administrator to reset two-factor authentication.
 login.recoveryTitle	Enter a recovery code

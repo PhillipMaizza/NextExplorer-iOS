@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Onjuist wachtwoord, of het archief is beschadigd.
 browse.progressCompressing	Comprimeren…
 browse.offlineBannerDetail	Bewaarde kopie van %@ wordt getoond
 browse.actionCopy	Kopiëren
+browse.actionCopyPath	Kopieer pad
 browse.destinationPickerMoveTitle	Verplaatsen naar
 browse.destinationPickerConfirmMove	Hierheen verplaatsen
 browse.destinationPickerCopyTitle	Kopiëren naar
@@ -1370,6 +1371,7 @@ downloadQueue.savedToPhotos	Bewaard in Foto’s
 downloadQueue.savedToDevice	Bewaard op je apparaat
 downloadQueue.photosAccessDenied	Sta in Instellingen toegang tot Foto’s toe om afbeeldingen en video’s te bewaren.
 downloadQueue.photosSaveFailed	Kon dit niet aan Foto’s toevoegen.
+downloadQueue.failedGeneric	Kan dit bestand niet downloaden.
 downloadQueue.summary	%1$lld van %2$lld bewaard
 tab.offline	Offline
 offline.sectionSavedEarlier	Eerder bewaard
@@ -1745,7 +1747,7 @@ login.errorServerCertificateChanged	Het certificaat van deze server is gewijzigd
 login.trustCertificateTitle	Deze server vertrouwen?
 login.trustCertificateMessage	“%1$@” toont een certificaat dat je apparaat niet kan verifiëren. Ga alleen verder als deze vingerafdruk overeenkomt met je server:\n\n%2$@
 login.trustCertificateButton	Vertrouwen en doorgaan
-login.sessionEndedNotice	Je sessie is beëindigd, dus de offlinebestanden op dit apparaat zijn verwijderd. Je bestanden op de server zijn veilig.
+login.sessionEndedNotice	Je sessie is beëindigd, dus de offlinebestanden op dit apparaat zijn verwijderd.\nJe bestanden op de server zijn veilig.
 login.forgotPasswordHint	Vergeten? De beheerder van je server kan een nieuw wachtwoord instellen.
 login.lostCodesHint	Codes kwijt? Vraag de beheerder van je server om tweestapsverificatie opnieuw in te stellen.
 login.recoveryTitle	Voer een herstelcode in

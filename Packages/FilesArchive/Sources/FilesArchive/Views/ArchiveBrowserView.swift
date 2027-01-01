@@ -158,8 +158,8 @@
 
         @ViewBuilder
         private var content: some View {
-            if let failure = store.phase.errorMessage {
-                EmptyStateView(icon: IconKit.error, message: L10n.Archive.openArchiveFailed + " " + failure) {
+            if let failure = store.openingFailure {
+                EmptyStateView(icon: IconKit.error, message: failure) {
                     store.send(.retryButtonTapped)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

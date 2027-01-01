@@ -99,10 +99,14 @@ public struct ListingFailedGuide: View {
 
     private func columnAlignment(isCard: Bool) -> HorizontalAlignment {
         #if os(iOS)
-            isCard ? .leading : .center
+            isCard && variant.hasChecks ? .leading : .center
         #else
             .leading
         #endif
+    }
+
+    private func textAlignment(isCard: Bool) -> TextAlignment {
+        columnAlignment(isCard: isCard) == .center ? .center : .leading
     }
 
     private func column(isCard: Bool) -> some View {
@@ -122,12 +126,13 @@ public struct ListingFailedGuide: View {
                         LocalNetworkNote()
                     }
                 #endif
-                buttons(isCard: true)
+                VStack(spacing: .space8) { cardButtons }
+                    .padding(.top, .space8)
                 #if os(iOS)
                     statusDisclosure.frame(maxWidth: .infinity)
                 #endif
             } else {
-                buttons(isCard: false)
+                regularButtons
                     .padding(.top, .space4)
                 #if os(macOS)
                     messageDetails
@@ -136,7 +141,7 @@ public struct ListingFailedGuide: View {
                 #endif
             }
         }
-        .multilineTextAlignment(columnAlignment(isCard: isCard) == .center ? .center : .leading)
+        .multilineTextAlignment(textAlignment(isCard: isCard))
         .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: isCard ? nil : Metrics.maxWidth)
         .padding(.horizontal, isCard ? .zero : .space32)
@@ -152,7 +157,10 @@ public struct ListingFailedGuide: View {
                 .type(isCard ? .headline3 : Metrics.titleType, style: .primaryOnSurface)
             Text(variant.body)
                 .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .secondary)
-                .frame(maxWidth: isCard ? nil : Metrics.bodyMaxWidth)
+                .frame(
+                    maxWidth: isCard ? (variant.hasChecks ? .infinity : nil) : Metrics.bodyMaxWidth,
+                    alignment: Alignment(horizontal: columnAlignment(isCard: isCard), vertical: .center)
+                )
             if variant.hasChecks {
                 checkList(isCard: isCard)
             }
@@ -248,15 +256,7 @@ public struct ListingFailedGuide: View {
             }
         }
         .type(isCard ? .body2(.regular) : Metrics.bodyType, style: .primaryOnSurface)
-    }
-
-    @ViewBuilder
-    private func buttons(isCard: Bool) -> some View {
-        if isCard {
-            cardButtons
-        } else {
-            regularButtons
-        }
+        .multilineTextAlignment(.leading)
     }
 
     @ViewBuilder

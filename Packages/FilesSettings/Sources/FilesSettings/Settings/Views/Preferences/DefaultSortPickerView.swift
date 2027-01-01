@@ -32,6 +32,7 @@ struct DefaultSortPickerView: View {
             } footer: {
                 Text(L10n.Settings.defaultSortFooter)
                     .type(.body3(.regular), style: .tertiary)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
         }

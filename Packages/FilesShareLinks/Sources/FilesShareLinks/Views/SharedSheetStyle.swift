@@ -1,8 +1,22 @@
+import CoreModels
 import DesignSystem
+import Localization
 import SwiftUI
 
-public enum SharedSheetMetrics {
-    public static let headerInset: CGFloat = .space16
+struct ShareFieldSection<Field: View>: View {
+    let label: String
+    @ViewBuilder let field: Field
+
+    var body: some View {
+        Section {} header: {
+            VStack(alignment: .leading, spacing: .space8) {
+                DSFieldLabel(label)
+                field.environment(\.hasOuterFieldLabel, true)
+            }
+            .textCase(nil)
+            .padding(.horizontal, -ListSectionMetrics.headerInset)
+        }
+    }
 }
 
 public extension View {
@@ -19,4 +33,18 @@ public extension View {
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
     }
+}
+
+#Preview("Field and section") {
+    List {
+        ShareFieldSection(label: L10n.CreateShare.sectionLabel) {
+            DSTextField(L10n.CreateShare.sectionLabel, text: .constant(SampleName.photos))
+        }
+        Section {
+            Text(L10n.Shared.anyoneWithLink)
+        } header: {
+            DSFieldLabel(L10n.CreateShare.sectionWhoCanAccess).listTitleEdge()
+        }
+    }
+    .sharedSheetList()
 }

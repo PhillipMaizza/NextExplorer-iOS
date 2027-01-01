@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Feil passord, eller arkivet er skadet.
 browse.progressCompressing	Komprimerer…
 browse.offlineBannerDetail	Viser en lagret kopi fra %@
 browse.actionCopy	Kopier
+browse.actionCopyPath	Kopier sti
 browse.destinationPickerMoveTitle	Flytt til
 browse.destinationPickerConfirmMove	Flytt hit
 browse.destinationPickerCopyTitle	Kopier til
@@ -1365,6 +1366,7 @@ downloadQueue.savedToPhotos	Arkivert i Bilder
 downloadQueue.savedToDevice	Arkivert på enheten din
 downloadQueue.photosAccessDenied	Gi tilgang til Bilder i Innstillinger for å arkivere bilder og videoer.
 downloadQueue.photosSaveFailed	Kunne ikke legge dette til i Bilder.
+downloadQueue.failedGeneric	Kunne ikke laste ned denne filen.
 downloadQueue.summary	%1$lld av %2$lld lagret
 tab.offline	Frakoblet
 offline.sectionSavedEarlier	Arkivert tidligere
@@ -1729,7 +1731,7 @@ login.errorServerCertificateChanged	Sertifikatet til serveren er endret siden du
 login.trustCertificateTitle	Klarere denne serveren?
 login.trustCertificateMessage	«%1$@» viser et sertifikat som enheten din ikke kan bekrefte. Fortsett bare hvis dette fingeravtrykket stemmer med serveren din:\n\n%2$@
 login.trustCertificateButton	Klarer og fortsett
-login.sessionEndedNotice	Økten din er avsluttet, så de frakoblede filene på denne enheten ble fjernet. Filene dine på serveren er trygge.
+login.sessionEndedNotice	Økten din er avsluttet, så de frakoblede filene på denne enheten ble fjernet.\nFilene dine på serveren er trygge.
 login.forgotPasswordHint	Glemt det? Administratoren av serveren kan angi et nytt.
 login.lostCodesHint	Mistet kodene? Be administratoren av serveren om å tilbakestille totrinnsbekreftelsen.
 login.recoveryTitle	Skriv inn en gjenopprettingskode

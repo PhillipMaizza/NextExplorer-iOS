@@ -68,10 +68,10 @@ public extension EnvironmentValues {
                             .stroke(tint, style: StrokeStyle(lineWidth: Metrics.lineWidth, lineCap: .round))
                             .rotationEffect(.degrees(-90))
                         Text(progress, format: .percent.precision(.fractionLength(0)))
-                            .type(.caption(.bold), style: .primaryOnSurface)
+                            .type(.badge, style: .primaryOnSurface)
                             .minimumScaleFactor(Metrics.percentScale)
                             .lineLimit(1)
-                            .padding(.space2)
+                            .padding(.space4)
                     }
                 }
                 .frame(width: Metrics.size, height: Metrics.size)

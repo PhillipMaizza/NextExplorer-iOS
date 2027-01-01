@@ -15,6 +15,13 @@ public enum TransferRemedy: Equatable, Sendable {
         case .openSettings: L10n.Common.openSettings
         }
     }
+
+    public var isExplainedAboveTheQueue: Bool {
+        switch self {
+        case .openSettings, .fixCertificate: true
+        case .retry, .signIn: false
+        }
+    }
 }
 
 public extension FilesClientError {

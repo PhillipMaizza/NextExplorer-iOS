@@ -73,7 +73,7 @@ public struct DestinationPickerView: View {
                     if store.canCreateFolder {
                         ToolbarItem(placement: .topBarTrailing) {
                             Button { store.send(.newFolderButtonTapped) } label: {
-                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS)
+                                toolbarIcon(IconKit.newFolder, color: Color.primaryDS, size: .iconMedium)
                             }
                             .accessibilityLabel(L10n.Browse.actionNewFolder)
                         }
@@ -171,7 +171,7 @@ public struct DestinationPickerView: View {
                             }
                         } header: {
                             if let title = store.phoneFoldersTitle {
-                                DSFieldLabel(title)
+                                DSFieldLabel(title).listTitleEdge()
                             }
                         }
                     }
@@ -181,7 +181,7 @@ public struct DestinationPickerView: View {
                                 Button { store.send(.recentButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         } header: {
-                            DSFieldLabel(L10n.Browse.destinationPickerRecent)
+                            DSFieldLabel(L10n.Browse.destinationPickerRecent).listTitleEdge()
                         }
                     }
                     if store.showsLocationsSection {
@@ -190,7 +190,7 @@ public struct DestinationPickerView: View {
                                 Button { store.send(.locationButtonTapped(row.id)) } label: { folderRow(row) }
                             }
                         } header: {
-                            DSFieldLabel(L10n.Browse.destinationPickerLocations)
+                            DSFieldLabel(L10n.Browse.destinationPickerLocations).listTitleEdge()
                         }
                     }
                 }
@@ -202,12 +202,16 @@ public struct DestinationPickerView: View {
             Button { store.send(.rowOpened(row.id)) } label: { folderRow(row) }
         }
 
-        private func toolbarIcon(_ icon: Image, color: Color) -> some View {
+        private func toolbarIcon(
+            _ icon: Image,
+            color: Color,
+            size: CGFloat = Constants.chevronSize
+        ) -> some View {
             icon
                 .resizable()
                 .scaledToFit()
                 .foregroundStyle(color)
-                .frame(width: Constants.chevronSize, height: Constants.chevronSize)
+                .frame(width: size, height: size)
         }
 
         private func folderRow(_ row: PickerFolderRow) -> some View {

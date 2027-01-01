@@ -94,14 +94,14 @@ struct ServerCertificateFeatureTests {
         #expect(ServerCertificateFeature.State(serverURL: url).isAvailable == isAvailable)
     }
 
-    @Test("A replaced certificate gets the stronger question")
+    @Test("Return never trusts a replaced certificate")
     func question() {
         let first = ServerCertificateFeature.Phase.untrusted(Self.certificate).question(onTrust: {}, onDismiss: {})
         let changed = ServerCertificateFeature.Phase.changed(Self.certificate).question(onTrust: {}, onDismiss: {})
         #expect(first.title == L10n.Login.trustCertificateTitle)
         #expect(first.role == .standard)
         #expect(changed.title == L10n.ServerCertificate.changedTitle)
-        #expect(changed.role == .destructive)
+        #expect(changed.role == .reversible)
     }
 
     @Test("The Server page drives the check through its child")

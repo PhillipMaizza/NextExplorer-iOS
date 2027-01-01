@@ -83,13 +83,13 @@ struct FavoritesSearchResultsList: View {
                 Section {
                     rows(sections.onDevice)
                 } header: {
-                    BrowseRootSectionHeader(title: L10n.Search.onDevice)
+                    BrowseRootSectionHeader(title: L10n.Search.onDevice).listTitleEdge()
                 }
                 if !sections.remote.isEmpty {
                     Section {
                         rows(sections.remote)
                     } header: {
-                        BrowseRootSectionHeader(title: L10n.Search.remote)
+                        BrowseRootSectionHeader(title: L10n.Search.remote).listTitleEdge()
                     }
                 }
             } else {

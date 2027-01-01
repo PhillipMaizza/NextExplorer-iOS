@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	密码不正确，或压缩包已损坏。
 browse.progressCompressing	正在压缩…
 browse.offlineBannerDetail	正在显示来自 %@ 的已保存副本
 browse.actionCopy	拷贝
+browse.actionCopyPath	拷贝路径
 browse.destinationPickerMoveTitle	移动到
 browse.destinationPickerConfirmMove	移动到此处
 browse.destinationPickerCopyTitle	拷贝到
@@ -1347,6 +1348,7 @@ downloadQueue.savedToPhotos	已存储到“照片”
 downloadQueue.savedToDevice	已存储到你的设备
 downloadQueue.photosAccessDenied	请在“设置”中允许访问“照片”，以存储图片和视频。
 downloadQueue.photosSaveFailed	无法添加到“照片”。
+downloadQueue.failedGeneric	无法下载此文件。
 downloadQueue.summary	已保存 %1$lld/%2$lld
 tab.offline	离线
 offline.sectionSavedEarlier	之前存储的
@@ -1696,7 +1698,7 @@ login.errorServerCertificateChanged	自你信任以来，此服务器的证书�
 login.trustCertificateTitle	信任此服务器？
 login.trustCertificateMessage	“%1$@”出示的证书无法由你的设备验证。仅当此指纹与你的服务器一致时才继续：\n\n%2$@
 login.trustCertificateButton	信任并继续
-login.sessionEndedNotice	你的会话已结束，因此此设备上的离线文件已移除。服务器上的文件是安全的。
+login.sessionEndedNotice	你的会话已结束，因此此设备上的离线文件已移除。\n服务器上的文件是安全的。
 login.forgotPasswordHint	忘记了？服务器管理员可以设置新密码。
 login.lostCodesHint	代码丢失了？请让服务器管理员重置双重身份验证。
 login.recoveryTitle	输入恢复代码

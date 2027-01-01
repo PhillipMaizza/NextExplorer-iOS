@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Parola yanlış ya da arşiv hasarlı.
 browse.progressCompressing	Sıkıştırılıyor…
 browse.offlineBannerDetail	%@ tarihli kayıtlı bir kopya gösteriliyor
 browse.actionCopy	Kopyala
+browse.actionCopyPath	Yolu kopyala
 browse.destinationPickerMoveTitle	Şuraya taşı
 browse.destinationPickerConfirmMove	Buraya Taşı
 browse.destinationPickerCopyTitle	Şuraya kopyala
@@ -1365,6 +1366,7 @@ downloadQueue.savedToPhotos	Fotoğraflar’a kaydedildi
 downloadQueue.savedToDevice	Aygıtınıza kaydedildi
 downloadQueue.photosAccessDenied	Resim ve videoları kaydetmek için Ayarlar’da Fotoğraflar erişimine izin verin.
 downloadQueue.photosSaveFailed	Bu, Fotoğraflar’a eklenemedi.
+downloadQueue.failedGeneric	Bu dosya indirilemedi.
 downloadQueue.summary	%2$lld dosyadan %1$lld kaydedildi
 tab.offline	Çevrimdışı
 offline.sectionSavedEarlier	Daha önce kaydedilenler
@@ -1729,7 +1731,7 @@ login.errorServerCertificateChanged	Bu sunucunun sertifikası, güvendiğinizden
 login.trustCertificateTitle	Bu Sunucuya Güvenilsin mi?
 login.trustCertificateMessage	“%1$@”, cihazınızın doğrulayamadığı bir sertifika sunuyor. Yalnızca bu parmak izi sunucunuzla eşleşiyorsa devam edin:\n\n%2$@
 login.trustCertificateButton	Güven ve Devam Et
-login.sessionEndedNotice	Oturumunuz sona erdiği için bu cihazdaki çevrimdışı dosyalar kaldırıldı. Sunucudaki dosyalarınız güvende.
+login.sessionEndedNotice	Oturumunuz sona erdiği için bu cihazdaki çevrimdışı dosyalar kaldırıldı.\nSunucudaki dosyalarınız güvende.
 login.forgotPasswordHint	Unuttunuz mu? Sunucunuzun yöneticisi yeni bir parola belirleyebilir.
 login.lostCodesHint	Kodlarınızı mı kaybettiniz? Sunucunuzun yöneticisinden iki faktörlü doğrulamayı sıfırlamasını isteyin.
 login.recoveryTitle	Bir kurtarma kodu girin

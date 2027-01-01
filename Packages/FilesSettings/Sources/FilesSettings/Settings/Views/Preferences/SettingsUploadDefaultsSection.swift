@@ -36,7 +36,9 @@ struct SettingsUploadDefaultsSection: View {
             } header: {
                 SettingsSectionHeader(L10n.Settings.uploadDefaultsRow)
             } footer: {
-                Text(L10n.Settings.uploadDefaultsFooter).type(.body3(.regular), style: .secondary)
+                Text(L10n.Settings.uploadDefaultsFooter)
+                    .type(.body3(.regular), style: .secondary)
+                    .listFooterEdge()
             }
             .listRowBackground(Color.backgroundSecondary)
         }

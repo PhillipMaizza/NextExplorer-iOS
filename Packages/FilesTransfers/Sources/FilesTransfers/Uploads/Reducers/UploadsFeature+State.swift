@@ -18,12 +18,12 @@ public extension UploadsFeature.State {
         return (Double(completedCount) + inFlight) / Double(jobs.count)
     }
 
-    func queueLine(locale: Locale) -> String? {
+    func queueTotal(locale: Locale) -> TransferQueueTotal? {
         let sizes = jobs.map { job -> (received: Int64, total: Int64) in
             let total = job.size ?? 0
             return (job.status == .completed ? total : Int64(Double(total) * job.progress), total)
         }
-        return DownloadProgressText.queueLine(
+        return DownloadProgressText.queueTotal(
             received: sizes.reduce(0) { $0 + $1.received },
             total: sizes.reduce(0) { $0 + $1.total },
             secondsLeft: estimatedSecondsRemaining,

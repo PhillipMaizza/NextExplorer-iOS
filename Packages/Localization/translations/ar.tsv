@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	كلمة المرور غير صحيحة، أو ا�
 browse.progressCompressing	جارٍ الضغط…
 browse.offlineBannerDetail	يتم عرض نسخة محفوظة من %@
 browse.actionCopy	نسخ
+browse.actionCopyPath	نسخ المسار
 browse.destinationPickerMoveTitle	نقل إلى
 browse.destinationPickerConfirmMove	النقل إلى هنا
 browse.destinationPickerCopyTitle	نسخ إلى
@@ -1462,6 +1463,7 @@ downloadQueue.savedToPhotos	تم الحفظ في الصور
 downloadQueue.savedToDevice	تم الحفظ على جهازك
 downloadQueue.photosAccessDenied	اسمح بالوصول إلى الصور في الإعدادات لحفظ الصور ومقاطع الفيديو.
 downloadQueue.photosSaveFailed	تعذّرت إضافة هذا العنصر إلى الصور.
+downloadQueue.failedGeneric	تعذّر تنزيل هذا الملف.
 downloadQueue.summary	تم حفظ %1$lld من %2$lld
 tab.offline	دون اتصال
 offline.sectionSavedEarlier	محفوظ سابقًا
@@ -1941,7 +1943,7 @@ login.errorServerCertificateChanged	تغيّرت شهادة هذا الخادم 
 login.trustCertificateTitle	هل تثق بهذا الخادم؟
 login.trustCertificateMessage	يقدّم “%1$@” شهادة لا يستطيع جهازك التحقق منها. تابع فقط إذا كانت هذه البصمة تطابق خادمك:\n\n%2$@
 login.trustCertificateButton	ثق وتابع
-login.sessionEndedNotice	انتهت جلستك، لذا أُزيلت الملفات المتاحة دون اتصال من هذا الجهاز. ملفاتك على الخادم بأمان.
+login.sessionEndedNotice	انتهت جلستك، لذا أُزيلت الملفات المتاحة دون اتصال من هذا الجهاز.\nملفاتك على الخادم بأمان.
 login.forgotPasswordHint	هل نسيتها؟ يمكن لمسؤول الخادم تعيين كلمة سر جديدة.
 login.lostCodesHint	هل فقدت رموزك؟ اطلب من مسؤول الخادم إعادة تعيين المصادقة الثنائية.
 login.recoveryTitle	إدخال رمز استرداد

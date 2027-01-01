@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	密碼不正確，或壓縮檔已損毀。
 browse.progressCompressing	正在壓縮…
 browse.offlineBannerDetail	正在顯示來自 %@ 的已儲存副本
 browse.actionCopy	拷貝
+browse.actionCopyPath	拷貝路徑
 browse.destinationPickerMoveTitle	移動到
 browse.destinationPickerConfirmMove	移動到此處
 browse.destinationPickerCopyTitle	拷貝到
@@ -1347,6 +1348,7 @@ downloadQueue.savedToPhotos	已儲存到「照片」
 downloadQueue.savedToDevice	已儲存到你的裝置
 downloadQueue.photosAccessDenied	請在「設定」中允許存取「照片」，以儲存圖片和影片。
 downloadQueue.photosSaveFailed	無法加入「照片」。
+downloadQueue.failedGeneric	無法下載此檔案。
 downloadQueue.summary	已儲存 %1$lld/%2$lld
 tab.offline	離線
 offline.sectionSavedEarlier	先前儲存的
@@ -1696,7 +1698,7 @@ login.errorServerCertificateChanged	自你信任後，此伺服器的憑證已�
 login.trustCertificateTitle	信任此伺服器？
 login.trustCertificateMessage	「%1$@」出示的憑證無法由你的裝置驗證。只有在此指紋與你的伺服器相符時才繼續：\n\n%2$@
 login.trustCertificateButton	信任並繼續
-login.sessionEndedNotice	你的工作階段已結束，因此已移除此裝置上的離線檔案。伺服器上的檔案安全無虞。
+login.sessionEndedNotice	你的工作階段已結束，因此已移除此裝置上的離線檔案。\n伺服器上的檔案安全無虞。
 login.forgotPasswordHint	忘記了嗎？伺服器管理員可以設定新密碼。
 login.lostCodesHint	遺失代碼了嗎？請伺服器管理員重置雙重驗證。
 login.recoveryTitle	輸入復原代碼

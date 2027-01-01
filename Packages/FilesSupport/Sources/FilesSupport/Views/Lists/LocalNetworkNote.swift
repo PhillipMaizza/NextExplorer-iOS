@@ -12,7 +12,7 @@
         public var body: some View {
             DSNote(
                 L10n.EmptyGuide.localNetworkBlocked,
-                kind: .info,
+                kind: .warning,
                 actionTitle: L10n.Common.openSettings,
                 actionStyle: .link
             ) {

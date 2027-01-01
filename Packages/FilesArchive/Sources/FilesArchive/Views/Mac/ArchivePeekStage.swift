@@ -99,14 +99,6 @@
             PreviewKind(item) == .text && item.size <= PreviewKind.maxTextBytes
         }
 
-        private var shownText: String? {
-            switch text {
-            case let .loaded(text, _): text
-            case .failed: ""
-            case .loading: nil
-            }
-        }
-
         var body: some View {
             if item.isUnsupportedForPreview || item.isArchive {
                 FileSummaryView(item: item, message: nil) {
@@ -115,13 +107,16 @@
                 }
             } else if isText {
                 Group {
-                    if let shownText {
-                        CodeEditorView(kind: item.kind, text: .constant(shownText), isEditable: false)
+                    switch text {
+                    case let .loaded(text, _):
+                        CodeEditorView(kind: item.kind, text: .constant(text), isEditable: false)
                             .background(
                                 Color.regularCard,
                                 in: RoundedRectangle(cornerRadius: .radiusControl, style: .continuous)
                             )
-                    } else {
+                    case .failed:
+                        FileSummaryView(item: item, message: L10n.Archive.openFailed)
+                    case .loading:
                         DSSpinner()
                     }
                 }

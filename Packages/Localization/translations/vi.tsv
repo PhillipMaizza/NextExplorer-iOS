@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Mật khẩu không đúng, hoặc tệp nén bị
 browse.progressCompressing	Đang nén…
 browse.offlineBannerDetail	Đang hiển thị bản sao đã lưu từ %@
 browse.actionCopy	Sao chép
+browse.actionCopyPath	Sao chép đường dẫn
 browse.destinationPickerMoveTitle	Di chuyển đến
 browse.destinationPickerConfirmMove	Di chuyển vào đây
 browse.destinationPickerCopyTitle	Sao chép đến
@@ -1342,6 +1343,7 @@ downloadQueue.savedToPhotos	Đã lưu vào Ảnh
 downloadQueue.savedToDevice	Đã lưu vào thiết bị của bạn
 downloadQueue.photosAccessDenied	Cho phép truy cập Ảnh trong Cài đặt để lưu hình ảnh và video.
 downloadQueue.photosSaveFailed	Không thể thêm mục này vào Ảnh.
+downloadQueue.failedGeneric	Không thể tải tệp này xuống.
 downloadQueue.summary	Đã lưu %1$lld/%2$lld
 tab.offline	Ngoại tuyến
 offline.sectionSavedEarlier	Đã lưu trước đây
@@ -1680,7 +1682,7 @@ login.errorServerCertificateChanged	Chứng chỉ của máy chủ này đã tha
 login.trustCertificateTitle	Tin cậy máy chủ này?
 login.trustCertificateMessage	“%1$@” đưa ra một chứng chỉ mà thiết bị của bạn không thể xác minh. Chỉ tiếp tục nếu dấu vân tay này khớp với máy chủ của bạn:\n\n%2$@
 login.trustCertificateButton	Tin cậy và tiếp tục
-login.sessionEndedNotice	Phiên của bạn đã kết thúc nên các tệp ngoại tuyến trên thiết bị này đã bị xóa. Các tệp của bạn trên máy chủ vẫn an toàn.
+login.sessionEndedNotice	Phiên của bạn đã kết thúc nên các tệp ngoại tuyến trên thiết bị này đã bị xóa.\nCác tệp của bạn trên máy chủ vẫn an toàn.
 login.forgotPasswordHint	Bạn quên mật khẩu? Quản trị viên máy chủ có thể đặt mật khẩu mới.
 login.lostCodesHint	Bạn bị mất mã? Hãy nhờ quản trị viên máy chủ đặt lại xác thực hai yếu tố.
 login.recoveryTitle	Nhập mã khôi phục

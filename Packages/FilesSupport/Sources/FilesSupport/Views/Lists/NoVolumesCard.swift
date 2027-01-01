@@ -29,10 +29,12 @@
                 message: message
             ) {
                 VStack(spacing: .space12) {
-                    Button(L10n.EmptyGuide.goToShared, action: onOpenShared)
-                        .buttonStyle(.ds(.primary, width: .full))
+                    if guide == .browseRootUnassigned {
+                        Button(L10n.EmptyGuide.goToShared, action: onOpenShared)
+                            .buttonStyle(.ds(.primary, width: .full))
+                    }
                     Button(L10n.Menu.refresh, action: onRefresh)
-                        .buttonStyle(.ds(.secondary, width: .full))
+                        .buttonStyle(.ds(guide == .browseRootUnassigned ? .secondary : .primary, width: .full))
                 }
             }
         }

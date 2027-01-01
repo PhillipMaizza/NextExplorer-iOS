@@ -64,20 +64,9 @@
                     if !item.isAvailable {
                         DSNote(L10n.Trash.unavailableNote, kind: .warning)
                     }
-                    VStack(alignment: .leading, spacing: .space16) {
-                        ForEach(facts, id: \.label) { fact in
-                            DSTitleValueStack {
-                                Text(fact.label).type(.body2(.regular), style: .secondary)
-                            } value: {
-                                Text(fact.value)
-                                    .type(.body2(.regular), style: .primaryOnSurface)
-                                    .multilineTextAlignment(.trailing)
-                            }
-                            .accessibilityElement(children: .combine)
-                        }
+                    DSFactCard {
+                        ForEach(facts, id: \.label) { DSFactRow($0.label, $0.value) }
                     }
-                    .padding(.space16)
-                    .dsCard()
                 }
                 .padding(.space24)
             } footer: {

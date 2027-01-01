@@ -112,6 +112,7 @@ public struct BrowseSkeletonView: View {
                 }
             }
             .listStyle(.insetGrouped)
+            .contentMargins(.top, .space4, for: .scrollContent)
             .scrollContentBackground(.hidden)
             .scrollDisabled(true)
         }

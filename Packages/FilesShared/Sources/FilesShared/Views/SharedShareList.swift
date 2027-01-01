@@ -51,8 +51,8 @@ struct SharedShareList: View {
                         isExpired: item.isExpired,
                         onClose: { store.send(.detailDismissed) }
                     )
-                    .padding(.horizontal, -SharedSheetMetrics.headerInset)
-                    DSFieldLabel(L10n.Shared.shareCount(item.shares.count))
+                    .padding(.horizontal, -ListSectionMetrics.headerInset)
+                    DSFieldLabel(L10n.Shared.shareCount(item.shares.count)).listTitleEdge()
                 }
                 .textCase(nil)
             }

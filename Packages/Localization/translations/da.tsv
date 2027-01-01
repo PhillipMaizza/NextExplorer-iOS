@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	Forkert adgangskode, eller arkivet er beskadiget.
 browse.progressCompressing	Komprimerer…
 browse.offlineBannerDetail	Viser en gemt kopi fra %@
 browse.actionCopy	Kopiér
+browse.actionCopyPath	Kopiér sti
 browse.destinationPickerMoveTitle	Flyt til
 browse.destinationPickerConfirmMove	Flyt hertil
 browse.destinationPickerCopyTitle	Kopiér til
@@ -1365,6 +1366,7 @@ downloadQueue.savedToPhotos	Gemt i Fotos
 downloadQueue.savedToDevice	Gemt på din enhed
 downloadQueue.photosAccessDenied	Tillad adgang til Fotos i Indstillinger for at gemme billeder og videoer.
 downloadQueue.photosSaveFailed	Kunne ikke føje dette til Fotos.
+downloadQueue.failedGeneric	Filen kunne ikke downloades.
 downloadQueue.summary	%1$lld af %2$lld gemt
 tab.offline	Offline
 offline.sectionSavedEarlier	Gemt tidligere
@@ -1729,7 +1731,7 @@ login.errorServerCertificateChanged	Serverens certifikat er ændret, siden du go
 login.trustCertificateTitle	Betro denne server?
 login.trustCertificateMessage	“%1$@” viser et certifikat, som din enhed ikke kan bekræfte. Fortsæt kun, hvis dette fingeraftryk passer til din server:\n\n%2$@
 login.trustCertificateButton	Betro og fortsæt
-login.sessionEndedNotice	Din session er afsluttet, så offlinefilerne på denne enhed er fjernet. Dine filer på serveren er i sikkerhed.
+login.sessionEndedNotice	Din session er afsluttet, så offlinefilerne på denne enhed er fjernet.\nDine filer på serveren er i sikkerhed.
 login.forgotPasswordHint	Glemt den? Serverens administrator kan angive en ny.
 login.lostCodesHint	Mistet dine koder? Bed serverens administrator om at nulstille totrinsgodkendelsen.
 login.recoveryTitle	Indtast en gendannelseskode

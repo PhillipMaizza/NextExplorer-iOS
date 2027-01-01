@@ -353,6 +353,14 @@ public struct ArchiveBrowserFeature {
     }
 }
 
+extension ArchiveBrowserFeature.State {
+    var openingFailure: String? {
+        guard let reason = phase.errorMessage else { return nil }
+        let headline = L10n.Archive.openArchiveFailed
+        return reason == headline ? headline : headline + " " + reason
+    }
+}
+
 extension ArchiveListingEntry {
     var fileItem: FileItem {
         FileItem(

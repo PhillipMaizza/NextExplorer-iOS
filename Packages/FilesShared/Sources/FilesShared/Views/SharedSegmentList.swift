@@ -209,7 +209,7 @@ struct SharedSegmentList: View {
             }
         } header: {
             if let header {
-                DSFieldLabel(header)
+                DSFieldLabel(header).listTitleEdge()
             }
         }
     }

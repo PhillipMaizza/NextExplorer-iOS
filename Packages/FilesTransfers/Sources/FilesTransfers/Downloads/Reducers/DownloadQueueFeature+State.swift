@@ -40,12 +40,12 @@ extension DownloadQueueFeature.State {
         }
     }
 
-    func queueLine(locale: Locale) -> String? {
+    func queueTotal(locale: Locale) -> TransferQueueTotal? {
         let sizes = jobs.map { job -> (received: Int64, total: Int64) in
             let total = job.expectedBytes ?? (job.item.isDirectory ? 0 : job.item.size)
             return (job.status == .completed ? total : job.receivedBytes, total)
         }
-        return DownloadProgressText.queueLine(
+        return DownloadProgressText.queueTotal(
             received: sizes.reduce(0) { $0 + $1.received },
             total: sizes.reduce(0) { $0 + $1.total },
             secondsLeft: currentJob?.estimatedSecondsRemaining,

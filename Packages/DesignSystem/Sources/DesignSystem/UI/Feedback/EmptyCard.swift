@@ -51,16 +51,16 @@ public struct EmptyCard<Actions: View>: View {
 
     private var card: some View {
         GuideCardSurface(padding: .space16) {
-            VStack(spacing: .space16) {
+            VStack(spacing: .space24) {
                 EmptyCardIconStrip(icons: icons)
                     .padding(.top, .space8)
-                VStack(spacing: .space4) {
+                VStack(spacing: .space8) {
                     Text(title)
-                        .type(.headline4)
+                        .type(.headline3)
                         .foregroundStyle(Color.primaryDS)
                         .accessibilityAddTraits(.isHeader)
                     Text(message)
-                        .type(.body1(.regular), style: .secondary)
+                        .type(.body2(.regular), style: .secondary)
                 }
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)

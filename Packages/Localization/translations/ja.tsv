@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	パスワードが正しくないか、アーカ�
 browse.progressCompressing	圧縮中…
 browse.offlineBannerDetail	%@ の保存済みコピーを表示中
 browse.actionCopy	コピー
+browse.actionCopyPath	パスをコピー
 browse.destinationPickerMoveTitle	移動先
 browse.destinationPickerConfirmMove	ここに移動
 browse.destinationPickerCopyTitle	コピー先
@@ -1347,6 +1348,7 @@ downloadQueue.savedToPhotos	写真に保存しました
 downloadQueue.savedToDevice	デバイスに保存しました
 downloadQueue.photosAccessDenied	画像や動画を保存するには、設定で写真へのアクセスを許可してください。
 downloadQueue.photosSaveFailed	写真に追加できませんでした。
+downloadQueue.failedGeneric	このファイルをダウンロードできませんでした。
 downloadQueue.summary	%2$lld 件中 %1$lld 件保存済み
 tab.offline	オフライン
 offline.sectionSavedEarlier	以前に保存したもの
@@ -1696,7 +1698,7 @@ login.errorServerCertificateChanged	このサーバの証明書は、信頼し�
 login.trustCertificateTitle	このサーバーを信頼しますか？
 login.trustCertificateMessage	“%1$@”が提示する証明書を、お使いのデバイスで検証できません。このフィンガープリントがサーバのものと一致する場合のみ続けてください:\n\n%2$@
 login.trustCertificateButton	信頼して続行
-login.sessionEndedNotice	セッションが終了したため、このデバイスのオフラインファイルは削除されました。サーバ上のファイルは安全です。
+login.sessionEndedNotice	セッションが終了したため、このデバイスのオフラインファイルは削除されました。\nサーバ上のファイルは安全です。
 login.forgotPasswordHint	お忘れですか？サーバの管理者が新しいパスワードを設定できます。
 login.lostCodesHint	コードをなくしましたか？サーバの管理者に2 要素認証のリセットを依頼してください。
 login.recoveryTitle	復旧コードを入力

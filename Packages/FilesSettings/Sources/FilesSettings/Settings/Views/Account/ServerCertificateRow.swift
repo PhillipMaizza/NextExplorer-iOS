@@ -99,7 +99,7 @@ extension ServerCertificateFeature.Phase {
             title: isChanged ? L10n.ServerCertificate.changedTitle : L10n.Login.trustCertificateTitle,
             message: message,
             confirmTitle: isChanged ? L10n.ServerCertificate.trustNew : L10n.Login.trustCertificateButton,
-            role: isChanged ? .destructive : .standard,
+            role: isChanged ? .reversible : .standard,
             onConfirm: onTrust,
             onDismiss: onDismiss
         )

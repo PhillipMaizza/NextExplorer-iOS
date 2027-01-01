@@ -3,7 +3,6 @@ import Localization
 import SwiftUI
 
 public struct DSNoticeCard: View {
-    @Environment(\.colorScheme) private var colorScheme
     @Environment(\.isRegularLayout) private var isRegularLayout
 
     let message: DSToastMessage
@@ -57,9 +56,10 @@ public struct DSNoticeCard: View {
     private var surface: some View {
         let shape = RoundedRectangle(cornerRadius: .radiusCard, style: .continuous)
         return shape.fill(Color.regularRaisedSurface)
-            .overlay(shape.fill(message.cardTint.opacity(.opacityFaint)))
-            .overlay(shape.strokeBorder(message.cardTint.opacity(.opacityHalf), lineWidth: .borderWidthHairline))
-            .elevation(.level4, alpha: colorScheme == .dark ? Elevation.defaultAlpha : 0)
+            .overlay(shape.fill(Color.regularButtonRaised.opacity(.opacityHalf)))
+            .overlay(shape.strokeBorder(Color.regularRaisedLine, lineWidth: .borderWidthHairline))
+            .compositingGroup()
+            .elevation(.level4, alpha: .opacityFaint)
     }
 
     private var halo: some View {

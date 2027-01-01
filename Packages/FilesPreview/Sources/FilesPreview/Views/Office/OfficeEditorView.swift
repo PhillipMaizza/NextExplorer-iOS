@@ -13,6 +13,7 @@ public struct OfficeEditorView: View {
 
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.isRegularLayout) private var isRegularLayout
 
     public init(
         store: StoreOf<OfficeEditorFeature>,
@@ -57,7 +58,7 @@ public struct OfficeEditorView: View {
                 OfficeWebView(launch: launch) { store.send(.editor($0)) }
                     .ignoresSafeArea(edges: .bottom)
             } else if let message = store.phase.errorMessage {
-                EmptyGuide(title: L10n.OfficeEditor.openFailedTitle, isEmbedded: true) {
+                EmptyGuide(title: L10n.OfficeEditor.openFailedTitle, isEmbedded: !isRegularLayout) {
                     EmptyGuideTile(icon: IconKit.error, tone: .negative)
                 } detail: {
                     GuideBody(message)

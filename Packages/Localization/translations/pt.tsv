@@ -107,6 +107,7 @@ browse.archivePasswordInvalid	Palavra-passe incorreta, ou o arquivo está danifi
 browse.progressCompressing	A comprimir…
 browse.offlineBannerDetail	A mostrar uma cópia guardada de %@
 browse.actionCopy	Copiar
+browse.actionCopyPath	Copiar caminho
 browse.destinationPickerMoveTitle	Mover para
 browse.destinationPickerConfirmMove	Mover para aqui
 browse.destinationPickerCopyTitle	Copiar para
@@ -1370,6 +1371,7 @@ downloadQueue.savedToPhotos	Guardado em Fotos
 downloadQueue.savedToDevice	Guardado no seu dispositivo
 downloadQueue.photosAccessDenied	Permita o acesso a Fotos nas Definições para guardar imagens e vídeos.
 downloadQueue.photosSaveFailed	Não foi possível adicionar a Fotos.
+downloadQueue.failedGeneric	Não foi possível descarregar este ficheiro.
 downloadQueue.summary	%1$lld de %2$lld guardados
 tab.offline	Offline
 offline.sectionSavedEarlier	Guardados anteriormente
@@ -1745,7 +1747,7 @@ login.errorServerCertificateChanged	O certificado deste servidor mudou desde que
 login.trustCertificateTitle	Confiar neste servidor?
 login.trustCertificateMessage	“%1$@” apresenta um certificado que o seu dispositivo não consegue verificar. Continue apenas se esta impressão digital corresponder ao seu servidor:\n\n%2$@
 login.trustCertificateButton	Confiar e continuar
-login.sessionEndedNotice	A sua sessão terminou, por isso os ficheiros offline deste dispositivo foram removidos. Os seus ficheiros no servidor estão seguros.
+login.sessionEndedNotice	A sua sessão terminou, por isso os ficheiros offline deste dispositivo foram removidos.\nOs seus ficheiros no servidor estão seguros.
 login.forgotPasswordHint	Esqueceu-se? O administrador do servidor pode definir uma nova.
 login.lostCodesHint	Perdeu os seus códigos? Peça ao administrador do servidor que reponha a autenticação de dois fatores.
 login.recoveryTitle	Introduza um código de recuperação

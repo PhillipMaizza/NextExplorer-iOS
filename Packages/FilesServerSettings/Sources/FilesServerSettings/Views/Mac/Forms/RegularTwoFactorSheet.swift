@@ -249,7 +249,7 @@ public struct RegularTwoFactorSheet: View {
             Button(L10n.Common.cancel) { store.send(.passwordPromptCancelled) }
                 .buttonStyle(.ds(.secondary, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.cancelAction)
-            Button(L10n.TwoFactor.passwordConfirmButton) { store.send(.passwordPromptConfirmed) }
+            Button(prompt.action.confirmTitle) { store.send(.passwordPromptConfirmed) }
                 .buttonStyle(.ds(prompt.action.confirmStyle, size: FormSheetMetrics.buttonSize))
                 .keyboardShortcut(.defaultAction)
                 .disabled(!store.isPasswordPromptConfirmEnabled || store.isWorking)

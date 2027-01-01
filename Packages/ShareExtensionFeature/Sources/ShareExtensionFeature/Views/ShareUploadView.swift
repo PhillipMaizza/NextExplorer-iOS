@@ -108,24 +108,58 @@ struct ShareUploadAccountMenu: View {
                 }
                 .pickerStyle(.inline)
             } label: {
-                HStack(spacing: .space8) {
-                    Text(store.accountName).type(.body2(.regular)).lineLimit(Metrics.singleLine).truncationMode(.middle)
-                    Spacer()
+                ShareUploadAccountRow(name: store.accountDisplayName, server: store.serverName) {
                     IconKit.chevronUpDown.foregroundStyle(Color.secondaryDS)
                 }
-                .dsCard()
             }
             .buttonStyle(DSPressableButtonStyle())
             .accessibilityLabel(L10n.ShareUpload.accountLabel)
             .accessibilityValue(store.accountName)
             .accessibilityHint(L10n.ShareUpload.accountHint)
         } else {
-            Text(store.accountName)
-                .type(.body2(.regular))
-                .frame(maxWidth: .infinity, alignment: .leading)
+            ShareUploadAccountRow(name: store.accountDisplayName, server: store.serverName)
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(L10n.ShareUpload.accountLabel)
                 .accessibilityValue(store.accountName)
+        }
+    }
+}
+
+struct ShareUploadAccountRow<Accessory: View>: View {
+    let name: String
+    let server: String
+    @ViewBuilder var accessory: Accessory
+
+    var body: some View {
+        HStack(spacing: .space12) {
+            AvatarView.person(name, size: .iconLarge)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: .space2) {
+                Text(name).type(.body2(.semibold), style: .primaryOnSurface)
+                if server != name {
+                    Text(server).type(.body3(.regular), style: .secondary)
+                }
+            }
+            .lineLimit(Metrics.singleLine)
+            .truncationMode(.middle)
+            Spacer()
+            accessory
+        }
+        .dsCard()
+    }
+}
+
+extension ShareUploadAccountRow where Accessory == EmptyView {
+    init(name: String, server: String) {
+        self.init(name: name, server: server) { EmptyView() }
+    }
+}
+
+#Preview("Account row") {
+    VStack {
+        ShareUploadAccountRow(name: SampleName.janeDoe, server: SampleServer.url.serverHost)
+        ShareUploadAccountRow(name: SampleName.janeDoe, server: SampleServer.url.serverHost) {
+            IconKit.chevronUpDown
         }
     }
 }

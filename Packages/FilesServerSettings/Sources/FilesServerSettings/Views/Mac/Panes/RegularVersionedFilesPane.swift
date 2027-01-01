@@ -18,7 +18,7 @@ public struct RegularVersionedFilesPane: View {
 
     public var body: some View {
         RegularAdminPane(
-            isUnavailable: false,
+            isUnavailable: store.isNoAccess,
             unavailableMessage: L10n.VersionedFiles.unavailable,
             failureMessage: store.phase.errorMessage,
             isLoadingFirstTime: store.phase == .loading && store.page == nil,

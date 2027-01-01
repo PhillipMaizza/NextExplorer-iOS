@@ -92,10 +92,12 @@
                     )
                     .listRowBackground(rowFill)
                 } header: {
-                    DSFieldLabel(item.name)
+                    DSFieldLabel(item.name).listTitleEdge()
                 } footer: {
                     if history.versions.isEmpty {
-                        Text(L10n.FileInfo.versionsNone).type(.body3(.regular), style: .secondary)
+                        Text(L10n.FileInfo.versionsNone)
+                            .type(.body3(.regular), style: .secondary)
+                            .listFooterEdge()
                     }
                 }
                 ForEach(Self.days(history.versions), id: \.day) { group in
@@ -105,7 +107,7 @@
                                 .listRowBackground(rowFill)
                         }
                     } header: {
-                        DSFieldLabel(dateFormat.string(from: group.day))
+                        DSFieldLabel(dateFormat.string(from: group.day)).listTitleEdge()
                     }
                 }
             }

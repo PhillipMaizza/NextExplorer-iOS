@@ -37,7 +37,7 @@
                     .tint(Color.accent)
                 }
             } header: {
-                DSFieldLabel(L10n.CreateShare.summaryExpires)
+                DSFieldLabel(L10n.CreateShare.summaryExpires).listTitleEdge()
             } footer: {
                 footer
             }

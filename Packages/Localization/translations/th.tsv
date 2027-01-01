@@ -113,6 +113,7 @@ browse.archivePasswordInvalid	รหัสผ่านไม่ถูกต้�
 browse.progressCompressing	กำลังบีบอัด…
 browse.offlineBannerDetail	กำลังแสดงสำเนาที่บันทึกไว้จาก %@
 browse.actionCopy	คัดลอก
+browse.actionCopyPath	คัดลอกพาธ
 browse.destinationPickerMoveTitle	ย้ายไปที่
 browse.destinationPickerConfirmMove	ย้ายมาที่นี่
 browse.destinationPickerCopyTitle	คัดลอกไปที่
@@ -1342,6 +1343,7 @@ downloadQueue.savedToPhotos	บันทึกลงในรูปภาพแ�
 downloadQueue.savedToDevice	บันทึกลงในอุปกรณ์ของคุณแล้ว
 downloadQueue.photosAccessDenied	อนุญาตการเข้าถึงรูปภาพในการตั้งค่าเพื่อบันทึกรูปภาพและวิดีโอ
 downloadQueue.photosSaveFailed	ไม่สามารถเพิ่มลงในรูปภาพได้
+downloadQueue.failedGeneric	ไม่สามารถดาวน์โหลดไฟล์นี้ได้
 downloadQueue.summary	บันทึกแล้ว %1$lld จาก %2$lld
 tab.offline	ออฟไลน์
 offline.sectionSavedEarlier	ที่บันทึกไว้ก่อนหน้านี้
@@ -1680,7 +1682,7 @@ login.errorServerCertificateChanged	ใบรับรองของเซิ�
 login.trustCertificateTitle	เชื่อถือเซิร์ฟเวอร์นี้หรือไม่
 login.trustCertificateMessage	“%1$@” แสดงใบรับรองที่อุปกรณ์ของคุณตรวจสอบไม่ได้ ดำเนินการต่อเฉพาะเมื่อลายนิ้วมือนี้ตรงกับเซิร์ฟเวอร์ของคุณ:\n\n%2$@
 login.trustCertificateButton	เชื่อถือและดำเนินการต่อ
-login.sessionEndedNotice	เซสชันของคุณสิ้นสุดแล้ว ไฟล์ออฟไลน์บนอุปกรณ์นี้จึงถูกนำออก ไฟล์ของคุณบนเซิร์ฟเวอร์ปลอดภัย
+login.sessionEndedNotice	เซสชันของคุณสิ้นสุดแล้ว ไฟล์ออฟไลน์บนอุปกรณ์นี้จึงถูกนำออก\nไฟล์ของคุณบนเซิร์ฟเวอร์ปลอดภัย
 login.forgotPasswordHint	ลืมรหัสผ่านใช่ไหม ผู้ดูแลระบบของเซิร์ฟเวอร์ตั้งรหัสผ่านใหม่ให้ได้
 login.lostCodesHint	รหัสหายใช่ไหม ขอให้ผู้ดูแลระบบของเซิร์ฟเวอร์รีเซ็ตการยืนยันตัวตนสองขั้นตอน
 login.recoveryTitle	ป้อนรหัสกู้คืน

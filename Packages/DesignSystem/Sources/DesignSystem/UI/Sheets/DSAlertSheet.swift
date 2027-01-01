@@ -22,7 +22,7 @@ private enum Constants {
 public struct DSAlertSheet: View {
     /// Standard prompts tile the header icon in the accent and confirm in `.primary`;
     /// `.destructive` tiles it in `.negative` and confirms in `.failure`. The title stays primary.
-    public enum Role {
+    public enum Role: Sendable {
         case standard
         case destructive
         case reversible
@@ -30,7 +30,7 @@ public struct DSAlertSheet: View {
 
         func headerTone(for icon: DSAlertIcon) -> EmptyGuideTile.Tone {
             switch icon {
-            case .warning: .accent
+            case .warning: confirmStyle == .failure ? .negative : .accent
             case .failure: .negative
             case .shareLink: .accent
             default: self == .standard ? .accent : .negative
@@ -117,9 +117,7 @@ public struct DSAlertSheet: View {
                 prompt
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, .space24)
-            .padding(.top, .space24)
-            .padding(.bottom, .space8)
+            .padding(.space24)
         } footer: {
             DSSheetFooter {
                 VStack(spacing: .space12) {

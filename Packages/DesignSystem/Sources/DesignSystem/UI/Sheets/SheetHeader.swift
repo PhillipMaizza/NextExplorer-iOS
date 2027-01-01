@@ -12,7 +12,6 @@ import SwiftUI
 public struct DSSheetHeader: View {
     private let icon: Image
     private let title: String?
-    private let titleLineLimit: Int?
     private let message: String?
     private let tone: EmptyGuideTile.Tone
     private let closeAccessibilityLabel: String
@@ -34,7 +33,6 @@ public struct DSSheetHeader: View {
     public init(
         icon: Image,
         title: String? = nil,
-        titleLineLimit: Int? = 2,
         message: String? = nil,
         tone: EmptyGuideTile.Tone = .accent,
         closeAccessibilityLabel: String = "Close",
@@ -46,7 +44,6 @@ public struct DSSheetHeader: View {
         self.leading = leading
         self.icon = icon
         self.title = title
-        self.titleLineLimit = titleLineLimit
         self.message = message
         self.tone = tone
         self.closeAccessibilityLabel = closeAccessibilityLabel
@@ -86,7 +83,7 @@ public struct DSSheetHeader: View {
                     Text(title)
                         .type(.headline3)
                         .foregroundStyle(Color.primaryDS)
-                        .lineLimit(titleLineLimit)
+                        .lineLimit(2)
                         .accessibilityAddTraits(.isHeader)
                     if let message {
                         Text(message)

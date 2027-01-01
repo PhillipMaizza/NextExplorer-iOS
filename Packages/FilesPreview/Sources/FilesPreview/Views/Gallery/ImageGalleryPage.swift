@@ -121,6 +121,7 @@ public struct ImageGalleryPage: View {
                     signature: item.cacheSignature,
                     fallbackIcon: IconKit.document,
                     iconTint: Color.secondaryDS,
+                    fallbackSize: .zero,
                     fileSize: item.size,
                     modified: item.dateModified
                 )

@@ -112,7 +112,31 @@ extension TransferQueueRow.Status {
     }
 }
 
+struct TransferQueueNote: Hashable {
+    let message: String
+    let remedy: TransferRemedy
+}
+
+extension [TransferQueueRow] {
+    var notes: [TransferQueueNote] {
+        compactMap(\.note).reduce(into: []) { notes, note in
+            if !notes.contains(note) {
+                notes.append(note)
+            }
+        }
+    }
+}
+
 extension TransferQueueRow {
+    var note: TransferQueueNote? {
+        guard case let .blocked(message, remedy) = status, remedy.isExplainedAboveTheQueue else { return nil }
+        return TransferQueueNote(message: message, remedy: remedy)
+    }
+
+    func shownCaption(in queue: TransferQueue) -> String? {
+        note == nil ? phoneCaption : queue.failedText
+    }
+
     var spokenStatus: String {
         guard case let .running(progress, detail) = status else { return phoneCaption ?? "" }
         return detail ?? progress?.formatted(.percent.precision(.fractionLength(0))) ?? L10n.Common.loading

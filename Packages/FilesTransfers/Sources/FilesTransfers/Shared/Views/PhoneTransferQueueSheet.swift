@@ -15,7 +15,7 @@
 
     struct PhoneTransferQueueSheet: View {
         let selected: TransferQueue
-        let summary: String?
+        let total: TransferQueueTotal?
         let rows: [TransferQueueRow]
         let emptyIcon: Image
         let emptyMessage: String
@@ -53,6 +53,7 @@
                         onSelect: onSelect
                     ) { $0 == .uploads ? L10n.Uploads.navigationTitle : L10n.Transfers.downloads }
                         .padding(.horizontal, .space16)
+                    notes
                     content
                 }
                 .safeAreaInset(edge: .bottom) { bulkButtons }
@@ -79,6 +80,9 @@
             let hasRunning = rows.contains { $0.status.isPending }
             if hasRunning || canRetryFailed {
                 VStack(spacing: .space8) {
+                    if hasRunning, let total {
+                        totalProgress(total)
+                    }
                     if canRetryFailed {
                         Button(L10n.Transfers.retryAllFailed, action: onRetryFailed)
                             .buttonStyle(.ds(.primary, width: .full))
@@ -100,6 +104,25 @@
             }
         }
 
+        private func totalProgress(_ total: TransferQueueTotal) -> some View {
+            VStack(alignment: .leading, spacing: .space8) {
+                Text(total.text)
+                    .type(.body3(.regular), style: .secondary)
+                    .monospacedDigit()
+                DSProgressBar(value: total.fraction)
+            }
+            .padding(.horizontal, .space4)
+            .padding(.bottom, .space8)
+            .accessibilityElement(children: .combine)
+        }
+
+        private var notes: some View {
+            ForEach(rows.notes, id: \.self) { note in
+                DSNote(note.message, kind: .error, actionTitle: note.remedy.buttonTitle) { onRemedy(note.remedy) }
+                    .padding(.horizontal, .space16)
+            }
+        }
+
         @ViewBuilder
         private var content: some View {
             if rows.isEmpty {
@@ -113,12 +136,6 @@
                 DSGroupedList {
                     Section {
                         ForEach(rows) { row($0) }
-                    } footer: {
-                        if let summary {
-                            Text(summary)
-                                .type(.body3(.regular), style: .secondary)
-                                .monospacedDigit()
-                        }
                     }
                 }
                 .listStyle(.insetGrouped)
@@ -191,7 +208,7 @@
         private func subtitle(_ row: TransferQueueRow) -> some View {
             switch row.status {
             case .waiting, .done, .failed, .blocked, .rejected:
-                if let text = row.phoneCaption {
+                if let text = row.shownCaption(in: selected) {
                     Text(text)
                         .type(.body3(.regular), style: textStyle(row.status))
                         .fixedSize(horizontal: false, vertical: true)
@@ -213,7 +230,7 @@
         @ViewBuilder
         private func control(_ row: TransferQueueRow) -> some View {
             let glyph = icon(row.status.phoneControlIcon, color: row.status.phoneControlTint)
-            if case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
+            if row.note == nil, case let .blocked(_, remedy) = row.status, let title = remedy.buttonTitle {
                 Button(title) { onRemedy(remedy) }
                     .buttonStyle(.ds(.secondary, size: .small))
                     .fixedSize()
@@ -262,7 +279,10 @@
     private func queuePreview(_ rows: [TransferQueueRow]) -> some View {
         PhoneTransferQueueSheet(
             selected: .uploads,
-            summary: "1,2 MB of 5,4 GB" + InspectorMetrics.separator + "3h 57m left",
+            total: TransferQueueTotal(
+                text: "1,2 MB of 5,4 GB" + InspectorMetrics.separator + "3h 57m left",
+                fraction: 0.3
+            ),
             rows: rows,
             emptyIcon: IconKit.upload,
             emptyMessage: L10n.Uploads.emptyList,
@@ -293,6 +313,21 @@
             TransferQueueRow(id: UUID(), name: "itinerary.pdf", status: .waiting),
             TransferQueueRow(id: UUID(), name: SampleName.notesText, status: .done("Uploaded")),
             TransferQueueRow(id: UUID(), name: "movie.mkv", status: .failed("The connection was lost.")),
+        ])
+    }
+
+    #Preview("Blocked") {
+        queuePreview([
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.beachJPG,
+                status: .blocked(L10n.EmptyGuide.localNetworkBlocked, .openSettings)
+            ),
+            TransferQueueRow(
+                id: UUID(),
+                name: SampleName.photos,
+                status: .blocked(L10n.Error.clientCertificateRejected, .fixCertificate)
+            ),
         ])
     }
 

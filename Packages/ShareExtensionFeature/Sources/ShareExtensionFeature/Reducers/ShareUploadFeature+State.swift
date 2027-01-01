@@ -30,6 +30,12 @@ extension ShareUploadFeature.State {
         credentials.map(Self.name(for:)) ?? ""
     }
 
+    var accountDisplayName: String {
+        credentials.flatMap {
+            AccountSummary.name(fullName: $0.displayName, username: $0.username, email: $0.email)
+        } ?? serverName
+    }
+
     var serverName: String {
         credentials.map { $0.serverBaseURL.host() ?? $0.serverBaseURL.absoluteString } ?? ""
     }
